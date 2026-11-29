@@ -378,10 +378,15 @@ code only presents and compares them.
 - **Empty state:** with no runs, a card explains what to do and what will appear, instead
   of an empty chart.
 - **Tabs:** four tabs scroll; three tabs wrap long labels instead of truncating them.
+- Evidence: [Progress review](design-review/claude-e-progress/README.md). Implementation
+  `571bbf3df5e84625c8218d8f312b22a5b83359b6`. ProgressReviewTest (light, dark, 200%), SharedDashboardScreenTest (14) and
+  TrainingTrendsScreenTest (8) pass on the API 28 emulator, and the iOS Kotlin compiles.
+  Full CI, running natively on iOS, physical devices and manual screen-reader checks remain
+  unverified.
 
 ## Next safe step
 
-Checkpoint D is approved with refinements. Checkpoint E (Progress and analytics) is in
-progress. Stop for owner visual approval after E; do not start F before approval. Continue D → G on this branch, one
+Checkpoint E (Progress and analytics) is implemented and awaiting owner visual approval.
+Stop here; do not start F (supporting screens) before approval. Continue D → G on this branch, one
 checkpoint at a time. No PR, merge or release without owner authorisation. Use
 the [continuation guide](../CONTINUE_CODEX.md).
