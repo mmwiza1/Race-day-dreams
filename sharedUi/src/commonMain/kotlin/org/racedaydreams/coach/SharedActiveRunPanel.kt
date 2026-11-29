@@ -1,27 +1,41 @@
 package org.racedaydreams.coach
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import org.racedaydreams.domain.execution.WorkoutExecutionEngine
 import org.racedaydreams.domain.recording.RunMetricsEngine
 
 /**
- * Glanceable primary controls. All state and platform content are supplied by the authoritative
- * recorder, never timed here.
+ * A dedicated running computer: the distance leads, elapsed time and current pace follow, and the
+ * pause and finish controls stay pinned within reach. All state and platform content are supplied
+ * by the authoritative recorder, never timed here.
  */
 @Composable
 fun SharedActiveRunPanel(
@@ -44,6 +58,13 @@ fun SharedActiveRunPanel(
     val gps = s.gps() ?: "GPS status unavailable"
     var routeView by rememberSaveable { mutableStateOf(false) }
     val largeText = LocalDensity.current.fontScale >= 1.5f
+    val unit = if (imperial) "mi" else "km"
+    val pace =
+        s.secondsPerKm()
+            ?.takeIf { s.hasReliablePace() }
+            ?.let { "${formatPace(it*if(imperial)1.609344 else 1.0)} /$unit" } ?: "Pace unavailable"
+    val distance = formatDistance(s.metres())
+    val elapsed = formatTime(s.elapsedMillis())
     Column(
         Modifier.fillMaxSize()
             .testTag("live-running-panel")
@@ -53,148 +74,21 @@ fun SharedActiveRunPanel(
     ) {
         Column(
             Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+            verticalArrangement = Arrangement.spacedBy(CoachSpace.Section),
         ) {
-            FlowRow(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-                itemVerticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    "Live run",
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.semantics { heading() },
-                )
-                Surface(
-                    shape = MaterialTheme.shapes.small,
-                    color =
-                        if (s.paused()) MaterialTheme.colorScheme.secondaryContainer
-                        else MaterialTheme.colorScheme.primaryContainer,
-                    contentColor =
-                        if (s.paused()) MaterialTheme.colorScheme.onSecondaryContainer
-                        else MaterialTheme.colorScheme.onPrimaryContainer,
-                ) {
-                    Text(
-                        if (s.paused()) "PAUSED" else "Recording",
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
-                        style = MaterialTheme.typography.labelLarge,
-                    )
-                }
+            LiveRunHeader(s.paused(), gps, notice)
+            if (s.paused()) LivePausedBanner()
+            if (!routeView) {
+                LiveHeroDistance(distance, s.paused())
+                LiveSplitMetrics(elapsed, pace, s.paused(), largeText)
             }
-            val pace =
-                s.secondsPerKm()
-                    ?.takeIf { s.hasReliablePace() }
-                    ?.let {
-                        "${formatPace(it*if(imperial)1.609344 else 1.0)} /${if(imperial)"mi"else"km"}"
-                    } ?: "Pace unavailable"
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    gps,
-                    style = MaterialTheme.typography.labelLarge,
-                    modifier =
-                        Modifier.semantics {
-                            if (!s.paused() && gps.contains("temporarily lost"))
-                                liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite
-                        },
-                )
-                if (gps == "GPS signal weak")
-                    Text(
-                        "Your pace may be temporarily inaccurate. Continue by effort.",
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                notice?.let {
-                    Text(
-                        it,
-                        modifier =
-                            Modifier.semantics {
-                                liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite
-                            },
-                    )
-                }
-            }
-            if (!routeView) LivePrimaryMetrics(s, pace, largeText, formatTime, formatDistance)
-            BoxWithConstraints(Modifier.fillMaxWidth()) {
-                if (largeText && maxWidth < 360.dp) {
-                    Column(
-                        Modifier.fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        listOf(false to "Statistics", true to "Route").forEach { (route, label) ->
-                            CoachFilterChip(
-                                selected = routeView == route,
-                                onClick = { routeView = route },
-                                label = { Text(label) },
-                                modifier =
-                                    Modifier.fillMaxWidth()
-                                        .heightIn(min = 48.dp)
-                                        .testTag(
-                                            if (route) "live-route-tab" else "live-statistics-tab"
-                                        ),
-                            )
-                        }
-                    }
-                } else {
-                    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                        SegmentedButton(
-                            selected = !routeView,
-                            onClick = { routeView = false },
-                            shape = SegmentedButtonDefaults.itemShape(0, 2),
-                            modifier =
-                                Modifier.weight(1f)
-                                    .heightIn(min = 48.dp)
-                                    .testTag("live-statistics-tab"),
-                        ) {
-                            Text("Statistics")
-                        }
-                        SegmentedButton(
-                            selected = routeView,
-                            onClick = { routeView = true },
-                            shape = SegmentedButtonDefaults.itemShape(1, 2),
-                            modifier =
-                                Modifier.weight(1f).heightIn(min = 48.dp).testTag("live-route-tab"),
-                        ) {
-                            Text("Route")
-                        }
-                    }
-                }
-            }
+            LiveViewSwitch(routeView, largeText) { routeView = it }
             if (routeView) {
                 routeContent()
-                LivePrimaryMetrics(s, pace, largeText, formatTime, formatDistance)
+                LiveCompactMetrics(distance, elapsed, pace, largeText)
             }
-            if (w?.complete() == true)
-                Text("Workout steps finished", style = MaterialTheme.typography.titleMedium)
-            else if (w != null) LiveWorkoutProgress(w, imperial, formatDecimal)
-            FlowRow(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
-                verticalArrangement = Arrangement.spacedBy(CoachSpace.Related),
-                maxItemsInEachRow = if (largeText) 1 else 2,
-            ) {
-                LiveMetricCard("Active time", formatTime(s.movingMillis()), Modifier.weight(1f))
-                if (s.metres() > 0 && s.movingMillis() > 0)
-                    LiveMetricCard(
-                        "Active average pace",
-                        "${formatPace(s.movingMillis()/1000.0/(s.metres()/if(imperial)1609.344 else 1000.0))} /${if(imperial)"mi"else"km"}",
-                        Modifier.weight(1f),
-                    )
-                hr?.let { LiveMetricCard("Heart rate", "${it.toInt()} bpm", Modifier.weight(1f)) }
-            }
-            w?.current()?.let { step ->
-                val fast = step.fastPace()
-                val slow = step.slowPace()
-                if (fast != null && slow != null)
-                    Text(
-                        "Target ${formatPace(fast*if(imperial)1.609344 else 1.0)}–${formatPace(slow*if(imperial)1.609344 else 1.0)}/${if(imperial)"mi"else"km"}"
-                    )
-                else
-                    step.rpe()?.let {
-                        Text(
-                            "Aim for a ${org.racedaydreams.domain.presentation.StrengthPrescriptionText.effortDescription(it)} effort. Use how hard running feels to guide you."
-                        )
-                    }
-            }
+            if (w?.complete() == true) LiveStepsFinished()
+            else if (w != null) LiveWorkoutStep(w, imperial, formatDecimal, formatPace)
             w?.current()?.let { step ->
                 val fast = step.fastPace()
                 val slow = step.slowPace()
@@ -207,6 +101,18 @@ fun SharedActiveRunPanel(
                         formatPace,
                     )
             }
+            val averagePace =
+                if (s.metres() > 0 && s.movingMillis() > 0)
+                    "${formatPace(s.movingMillis()/1000.0/(s.metres()/if(imperial)1609.344 else 1000.0))} /$unit"
+                else null
+            LiveSecondaryMetrics(
+                buildList {
+                    add(LiveFigure(Glyph.TIMER, "Active time", formatTime(s.movingMillis())))
+                    averagePace?.let { add(LiveFigure(Glyph.GAUGE, "Active average pace", it)) }
+                    hr?.let { add(LiveFigure(Glyph.HEART, "Heart rate", "${it.toInt()} bpm")) }
+                },
+                largeText,
+            )
             ExpandableSection(
                 "Workout details / controls",
                 "Workout steps, pace and coaching",
@@ -257,32 +163,14 @@ fun SharedActiveRunPanel(
             }
         }
         var confirmFinish by rememberSaveable { mutableStateOf(false) }
-        FlowRow(
-            Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            maxItemsInEachRow = if (largeText) 1 else 2,
-        ) {
-            Button(
-                onClick = { send(if (s.paused()) "RESUME" else "PAUSE") },
-                modifier = Modifier.weight(1f).heightIn(min = 64.dp),
-            ) {
-                Text(if (s.paused()) "Resume" else "Pause")
-            }
-            OutlinedButton(
-                onClick = { confirmFinish = true },
-                modifier = Modifier.weight(1f).heightIn(min = 64.dp),
-            ) {
-                Text("Finish & save")
-            }
-        }
+        LiveControls(s.paused(), largeText, send) { confirmFinish = true }
         if (confirmFinish)
             AlertDialog(
                 onDismissRequest = { confirmFinish = false },
                 title = { Text("Finish this run?") },
                 text = { Text("Save the distance and time recorded so far.") },
                 confirmButton = {
-                    TextButton(
+                    Button(
                         onClick = {
                             confirmFinish = false
                             send("FINISH")
@@ -298,69 +186,419 @@ fun SharedActiveRunPanel(
     }
 }
 
+/** Activity identity, the recording state and GPS quality in one line of sight. */
 @Composable
-private fun LivePrimaryMetrics(
-    status: RunMetricsEngine.Status,
-    pace: String,
-    largeText: Boolean,
-    formatTime: (Long) -> String,
-    formatDistance: (Double) -> String,
-) {
-    LiveDistance(formatDistance(status.metres()))
-    val elapsed = formatTime(status.elapsedMillis())
-    if (largeText) {
-        // Give each metric the whole row, including long elapsed values at 200% text.
-        Column(
-            Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(CoachSpace.Related),
-        ) {
-            LiveMetricCard("Elapsed time", elapsed, Modifier.fillMaxWidth().testTag("live-elapsed"))
-            LiveMetricCard("Current pace", pace, Modifier.fillMaxWidth())
-        }
-    } else {
+private fun LiveRunHeader(paused: Boolean, gps: String, notice: String?) {
+    val colours = MaterialTheme.colorScheme
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(
             Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Card),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            LiveMetricCard("Elapsed time", elapsed, Modifier.weight(1f).testTag("live-elapsed"))
-            LiveMetricCard("Current pace", pace, Modifier.weight(1f))
-        }
-    }
-}
-
-@Composable
-private fun LiveDistance(distance: String) {
-    Surface(
-        color = MaterialTheme.colorScheme.primaryContainer,
-        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        shape = MaterialTheme.shapes.extraLarge,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(
-            Modifier.fillMaxWidth().padding(CoachSpace.Inset).semantics(mergeDescendants = true) {},
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Text("Distance", style = MaterialTheme.typography.labelLarge)
+            Box(
+                Modifier.size(44.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(colours.primaryContainer)
+                    .clearAndSetSemantics {},
+                contentAlignment = Alignment.Center,
+            ) {
+                GlyphIcon(Glyph.RUN, colours.onPrimaryContainer, 26.dp)
+            }
             Text(
-                distance,
-                modifier = Modifier.fillMaxWidth(),
+                "Live run",
+                Modifier.weight(1f).semantics { heading() },
                 style =
-                    MaterialTheme.typography.displayMedium.copy(
+                    MaterialTheme.typography.headlineSmall.copy(
                         fontWeight = FontWeight.Bold,
-                        fontFeatureSettings = "tnum",
+                        letterSpacing = (-0.3).sp,
                     ),
+            )
+            LiveStatePill(paused)
+        }
+        val lost = gps.contains("lost") || gps.contains("unavailable")
+        val weak = gps.contains("weak")
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                Modifier.size(8.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(
+                        when {
+                            lost -> colours.error
+                            weak -> colours.tertiary
+                            else -> colours.primary
+                        }
+                    )
+            )
+            Text(
+                gps,
+                style = MaterialTheme.typography.labelLarge,
+                color = colours.onSurfaceVariant,
+                modifier =
+                    Modifier.semantics {
+                        if (!paused && gps.contains("temporarily lost"))
+                            liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite
+                    },
+            )
+        }
+        if (gps == "GPS signal weak")
+            Text(
+                "Your pace may be temporarily inaccurate. Continue by effort.",
+                style = MaterialTheme.typography.bodySmall,
+            )
+        notice?.let {
+            Text(
+                it,
+                style = MaterialTheme.typography.bodyMedium,
+                modifier =
+                    Modifier.semantics {
+                        liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite
+                    },
             )
         }
     }
 }
 
 @Composable
-private fun LiveWorkoutProgress(
+private fun LiveStatePill(paused: Boolean) {
+    val colours = MaterialTheme.colorScheme
+    Surface(
+        shape = RoundedCornerShape(50),
+        color = if (paused) colours.tertiaryContainer else colours.primaryContainer,
+        contentColor = if (paused) colours.onTertiaryContainer else colours.onPrimaryContainer,
+        border = BorderStroke(1.dp, if (paused) colours.tertiary else colours.primary),
+    ) {
+        Row(
+            Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (paused)
+                Box(Modifier.clearAndSetSemantics {}) {
+                    GlyphIcon(Glyph.PAUSE, colours.onTertiaryContainer, 14.dp)
+                }
+            else Box(Modifier.size(10.dp).clip(RoundedCornerShape(50)).background(colours.primary))
+            Text(
+                if (paused) "PAUSED" else "RECORDING",
+                style = MaterialTheme.typography.labelLarge.copy(letterSpacing = 1.sp),
+                fontWeight = FontWeight.Bold,
+            )
+        }
+    }
+}
+
+@Composable
+private fun LivePausedBanner() {
+    val colours = MaterialTheme.colorScheme
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = colours.tertiaryContainer,
+        contentColor = colours.onTertiaryContainer,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Text(
+            "Recording is paused. Active time stops until you resume; elapsed time keeps counting.",
+            Modifier.padding(horizontal = CoachSpace.Inset, vertical = CoachSpace.Related),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+    }
+}
+
+/** Splits "5.24 km" or "6:10 /km" into its figure and unit, keeping the whole text for search. */
+private fun figure(value: String, unitScale: Float, unitColour: Color) = buildAnnotatedString {
+    val cut = value.lastIndexOf(' ')
+    if (
+        cut <= 0 ||
+            value.substring(cut + 1).any { it.isDigit() } ||
+            value.substring(0, cut).none { it.isDigit() }
+    )
+        append(value)
+    else {
+        append(value.substring(0, cut))
+        withStyle(
+            SpanStyle(fontSize = unitScale.em, fontWeight = FontWeight.Medium, color = unitColour)
+        ) {
+            append(value.substring(cut))
+        }
+    }
+}
+
+@Composable
+internal fun LiveHeroDistance(distance: String, paused: Boolean, label: String = "Distance") {
+    val colours = MaterialTheme.colorScheme
+    val fontScale = LocalDensity.current.fontScale
+    Row(
+        Modifier.fillMaxWidth().height(IntrinsicSize.Min).semantics(mergeDescendants = true) {},
+        horizontalArrangement = Arrangement.spacedBy(CoachSpace.Inset),
+    ) {
+        Box(
+            Modifier.width(6.dp)
+                .fillMaxHeight()
+                .clip(RoundedCornerShape(50))
+                .background(if (paused) colours.outline else colours.primary)
+        )
+        BoxWithConstraints(Modifier.weight(1f)) {
+            // The headline figure is already the largest text on screen, so it keeps a fixed
+            // physical size (scaled only to fit the width) rather than doubling with font scale.
+            val size = minOf(88f, maxWidth.value / 4.4f) / fontScale
+            Column(Modifier.alpha(if (paused) 0.6f else 1f)) {
+                Text(
+                    label,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = colours.onSurfaceVariant,
+                )
+                Text(
+                    figure(distance, 0.36f, colours.onSurfaceVariant),
+                    style =
+                        MaterialTheme.typography.displayLarge.copy(
+                            fontSize = size.sp,
+                            lineHeight = (size * 1.05f).sp,
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = (-1.5).sp,
+                            fontFeatureSettings = "tnum",
+                        ),
+                    maxLines = 1,
+                    softWrap = false,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun LiveSplitMetrics(elapsed: String, pace: String, paused: Boolean, largeText: Boolean) =
+    RunSplitFigures(
+        LiveFigure(Glyph.TIMER, "Elapsed time", elapsed),
+        LiveFigure(Glyph.GAUGE, "Current pace", pace),
+        paused,
+        largeText,
+        "live-elapsed",
+    )
+
+/** Two headline figures side by side with a divider, stacked with enlarged text. */
+@Composable
+internal fun RunSplitFigures(
+    first: LiveFigure,
+    second: LiveFigure,
+    dim: Boolean,
+    largeText: Boolean,
+    firstTag: String? = null,
+) {
+    val cells: List<@Composable (Modifier) -> Unit> =
+        listOf(
+            { m ->
+                LiveSplitFigure(
+                    first.glyph,
+                    first.label,
+                    first.value,
+                    if (firstTag != null) m.testTag(firstTag) else m,
+                )
+            },
+            { m -> LiveSplitFigure(second.glyph, second.label, second.value, m) },
+        )
+    Box(Modifier.alpha(if (dim) 0.6f else 1f)) {
+        if (largeText)
+            Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Card)) {
+                cells.forEach { it(Modifier.fillMaxWidth()) }
+            }
+        else
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+                cells[0](Modifier.weight(1f))
+                VerticalDivider(Modifier.padding(horizontal = CoachSpace.Card))
+                cells[1](Modifier.weight(1f))
+            }
+    }
+}
+
+@Composable
+private fun LiveSplitFigure(glyph: Glyph, label: String, value: String, modifier: Modifier) {
+    val colours = MaterialTheme.colorScheme
+    Column(
+        modifier.semantics(mergeDescendants = true) {},
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.clearAndSetSemantics {}) { GlyphIcon(glyph, colours.primary, 18.dp) }
+            Text(
+                label,
+                style = MaterialTheme.typography.labelLarge,
+                color = colours.onSurfaceVariant,
+            )
+        }
+        Text(
+            figure(value, 0.5f, colours.onSurfaceVariant),
+            style =
+                MaterialTheme.typography.displaySmall.copy(
+                    fontWeight = FontWeight.Bold,
+                    fontFeatureSettings = "tnum",
+                ),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+@Composable
+private fun LiveViewSwitch(routeView: Boolean, largeText: Boolean, choose: (Boolean) -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        if (largeText && maxWidth < 360.dp) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(false to "Statistics", true to "Route").forEach { (route, label) ->
+                    CoachFilterChip(
+                        selected = routeView == route,
+                        onClick = { choose(route) },
+                        label = { Text(label) },
+                        modifier =
+                            Modifier.fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .testTag(if (route) "live-route-tab" else "live-statistics-tab"),
+                    )
+                }
+            }
+        } else {
+            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                SegmentedButton(
+                    selected = !routeView,
+                    onClick = { choose(false) },
+                    shape = SegmentedButtonDefaults.itemShape(0, 2),
+                    modifier =
+                        Modifier.weight(1f).heightIn(min = 48.dp).testTag("live-statistics-tab"),
+                ) {
+                    Text("Statistics")
+                }
+                SegmentedButton(
+                    selected = routeView,
+                    onClick = { choose(true) },
+                    shape = SegmentedButtonDefaults.itemShape(1, 2),
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("live-route-tab"),
+                ) {
+                    Text("Route")
+                }
+            }
+        }
+    }
+}
+
+/** Distance, elapsed time and pace in one compact strip beneath the route. */
+@Composable
+private fun LiveCompactMetrics(
+    distance: String,
+    elapsed: String,
+    pace: String,
+    largeText: Boolean,
+) {
+    LiveSecondaryMetrics(
+        listOf(
+            LiveFigure(Glyph.RUN, "Distance", distance),
+            LiveFigure(Glyph.TIMER, "Elapsed time", elapsed),
+            LiveFigure(Glyph.GAUGE, "Current pace", pace),
+        ),
+        largeText,
+    )
+}
+
+internal class LiveFigure(val glyph: Glyph, val label: String, val value: String)
+
+/** Supporting figures in one divided strip, stacked with enlarged text. */
+@Composable
+internal fun LiveSecondaryMetrics(figures: List<LiveFigure>, largeText: Boolean) {
+    val colours = MaterialTheme.colorScheme
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = colours.surfaceContainerLow,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        val cell: @Composable (LiveFigure, Modifier) -> Unit = { f, m ->
+            Column(
+                m.padding(vertical = CoachSpace.Card).semantics(mergeDescendants = true) {},
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(Modifier.clearAndSetSemantics {}) {
+                        GlyphIcon(
+                            f.glyph,
+                            if (f.glyph == Glyph.HEART) colours.error else colours.onSurfaceVariant,
+                            16.dp,
+                        )
+                    }
+                    Text(
+                        f.label,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = colours.onSurfaceVariant,
+                        maxLines = if (largeText) 3 else 2,
+                    )
+                }
+                Text(
+                    figure(f.value, 0.7f, colours.onSurfaceVariant),
+                    style =
+                        MaterialTheme.typography.titleLarge.copy(
+                            fontWeight = FontWeight.SemiBold,
+                            fontFeatureSettings = "tnum",
+                        ),
+                )
+            }
+        }
+        if (largeText)
+            Column(Modifier.padding(horizontal = CoachSpace.Inset)) {
+                figures.forEachIndexed { i, f ->
+                    if (i > 0) HorizontalDivider()
+                    cell(f, Modifier.fillMaxWidth())
+                }
+            }
+        else
+            Row(
+                Modifier.fillMaxWidth()
+                    .height(IntrinsicSize.Min)
+                    .padding(horizontal = CoachSpace.Inset)
+            ) {
+                figures.forEachIndexed { i, f ->
+                    if (i > 0) VerticalDivider(Modifier.padding(horizontal = CoachSpace.Related))
+                    cell(f, Modifier.weight(1f))
+                }
+            }
+    }
+}
+
+@Composable
+private fun LiveStepsFinished() {
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            Modifier.padding(CoachSpace.Inset),
+            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Card),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.clearAndSetSemantics {}) {
+                GlyphIcon(Glyph.CHECK, MaterialTheme.colorScheme.onPrimaryContainer, 24.dp)
+            }
+            Text("Workout steps finished", style = MaterialTheme.typography.titleMedium)
+        }
+    }
+}
+
+/** The structured-workout step in focus: what it is, what remains, the target and what follows. */
+@Composable
+private fun LiveWorkoutStep(
     w: WorkoutExecutionEngine.State,
     imperial: Boolean,
     formatDecimal: (Double) -> String,
+    formatPace: (Double) -> String,
 ) {
     val step = w.current() ?: return
+    val colours = MaterialTheme.colorScheme
     val metres = step.metres()
     val metresRemaining = w.metresRemaining()
     val millis = step.millis()
@@ -372,19 +610,34 @@ private fun LiveWorkoutProgress(
             else -> null
         }
     Surface(
-        color = MaterialTheme.colorScheme.tertiaryContainer,
-        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-        shape = MaterialTheme.shapes.large,
+        shape = RoundedCornerShape(24.dp),
+        color = colours.surfaceContainerHigh,
+        border = BorderStroke(1.dp, colours.primary.copy(alpha = 0.35f)),
         modifier = Modifier.fillMaxWidth().testTag("live-workout-progress"),
     ) {
         Column(
             Modifier.padding(CoachSpace.Inset),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text(
-                "Step ${w.index()+1} of ${w.total()} · ${step.kind().name.lowercase().replace('_', ' ')}",
-                style = MaterialTheme.typography.titleMedium,
-            )
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    "Step ${w.index()+1} of ${w.total()}",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = colours.primary,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    step.kind().name.lowercase().replace('_', ' ').replaceFirstChar {
+                        it.uppercase()
+                    },
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            }
             Text(
                 w.metresRemaining()?.let {
                     if (imperial) "${formatDecimal(it/1609.344)} mi remaining"
@@ -392,47 +645,94 @@ private fun LiveWorkoutProgress(
                 }
                     ?: w.millisRemaining()?.let { "${it/1000} sec remaining" }
                     ?: "Continue by effort",
-                style = MaterialTheme.typography.titleLarge,
+                style =
+                    MaterialTheme.typography.headlineMedium.copy(
+                        fontWeight = FontWeight.Bold,
+                        fontFeatureSettings = "tnum",
+                    ),
             )
             progress?.let {
                 LinearProgressIndicator(
                     progress = { it.coerceIn(0.0, 1.0).toFloat() },
-                    modifier = Modifier.fillMaxWidth().height(8.dp),
-                    color = MaterialTheme.colorScheme.tertiary,
-                    trackColor = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = .12f),
+                    modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50)),
+                    color = colours.primary,
+                    trackColor = colours.primary.copy(alpha = .16f),
+                    drawStopIndicator = {},
+                )
+            }
+            val fast = step.fastPace()
+            val slow = step.slowPace()
+            if (fast != null && slow != null)
+                Text(
+                    "Target ${formatPace(fast*if(imperial)1.609344 else 1.0)}–${formatPace(slow*if(imperial)1.609344 else 1.0)}/${if(imperial)"mi"else"km"}",
+                    style = MaterialTheme.typography.titleSmall,
+                )
+            else
+                step.rpe()?.let {
+                    Text(
+                        "Aim for a ${org.racedaydreams.domain.presentation.StrengthPrescriptionText.effortDescription(it)} effort. Use how hard running feels to guide you.",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            w.next()?.let {
+                Text(
+                    "Then · ${it.label()}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colours.onSurfaceVariant,
                 )
             }
         }
     }
 }
 
+/** Pause or resume and finish: large, pinned and distinct, with icons as well as words. */
 @Composable
-private fun LiveMetricCard(label: String, value: String, modifier: Modifier = Modifier) {
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        shape = MaterialTheme.shapes.large,
-        modifier = modifier,
-    ) {
-        Column(
-            Modifier.fillMaxWidth().padding(CoachSpace.Related).semantics(
-                mergeDescendants = true
-            ) {},
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Text(
-                label,
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(
-                value,
-                modifier = Modifier.fillMaxWidth(),
-                style =
-                    MaterialTheme.typography.titleLarge.copy(
-                        fontWeight = FontWeight.SemiBold,
-                        fontFeatureSettings = "tnum",
-                    ),
-            )
-        }
+private fun LiveControls(
+    paused: Boolean,
+    largeText: Boolean,
+    send: (String) -> Unit,
+    finish: () -> Unit,
+) {
+    val shape = RoundedCornerShape(50)
+    val height = Modifier.heightIn(min = 64.dp)
+    val content: @Composable RowScope.(Glyph, String, Color) -> Unit = { glyph, label, tint ->
+        Box(Modifier.clearAndSetSemantics {}) { GlyphIcon(glyph, tint, 22.dp) }
+        Spacer(Modifier.width(10.dp))
+        Text(label, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     }
+    val colours = MaterialTheme.colorScheme
+    val pauseButton: @Composable (Modifier) -> Unit = { m ->
+        if (paused)
+            Button(onClick = { send("RESUME") }, shape = shape, modifier = m.then(height)) {
+                content(Glyph.PLAY, "Resume", colours.onPrimary)
+            }
+        else
+            FilledTonalButton(
+                onClick = { send("PAUSE") },
+                shape = shape,
+                modifier = m.then(height),
+            ) {
+                content(Glyph.PAUSE, "Pause", colours.onSecondaryContainer)
+            }
+    }
+    val finishButton: @Composable (Modifier) -> Unit = { m ->
+        if (paused)
+            FilledTonalButton(onClick = finish, shape = shape, modifier = m.then(height)) {
+                content(Glyph.STOP, "Finish & save", colours.onSecondaryContainer)
+            }
+        else
+            Button(onClick = finish, shape = shape, modifier = m.then(height)) {
+                content(Glyph.STOP, "Finish & save", colours.onPrimary)
+            }
+    }
+    if (largeText)
+        Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Related)) {
+            pauseButton(Modifier.fillMaxWidth())
+            finishButton(Modifier.fillMaxWidth())
+        }
+    else
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            pauseButton(Modifier.weight(1f))
+            finishButton(Modifier.weight(1f))
+        }
 }

@@ -1,5 +1,7 @@
 package org.racedaydreams.coach
 
+import androidx.compose.foundation.selection.toggleable
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -108,9 +110,16 @@ fun CoachField(label: String, value: String, update: (String) -> Unit, supportin
 
 @Composable
 fun CheckRow(label: String, checked: Boolean, changed: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-        Checkbox(checked, changed)
-        TextButton(onClick = { changed(!checked) }, modifier = Modifier.weight(1f)) { Text(label) }
+    // One toggleable row: the whole row is the touch target and is announced as one checkbox.
+    Row(
+        Modifier.fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .toggleable(value = checked, role = androidx.compose.ui.semantics.Role.Checkbox, onValueChange = changed),
+        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Checkbox(checked, onCheckedChange = null)
+        Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
     }
 }
 

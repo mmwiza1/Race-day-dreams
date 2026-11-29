@@ -212,9 +212,25 @@ colours, bottom navigation, Dream Routes and Material You preserved.
   runs were repeated after a cold restart. The full CI suite has not run on this
   branch. Native iOS, physical devices and manual TalkBack/VoiceOver remain unverified.
 
+### Owner decision on A and B
+
+On 29 November the owner visually approved checkpoints A and B and set the Strength
+quality as the minimum benchmark for the remaining redesign. Checkpoint C (Running
+and Today) is authorised; pause for visual approval after C before Bouldering.
+
+### Phase 8 integration follow-ups (not blockers)
+
+- Verify current-set and finish-workout accessibility in larger workouts with several
+  exercises and four or more sets per exercise.
+- Keep historical draft and permanently saved set states unmistakably distinct.
+- Confirm "Authored session" is fixture data, not developer terminology shown to users.
+- Review the density of the exercise card and the optional rest-timer section.
+- Deferred enhancement: genuine personal-best notifications in the Gym Now summary,
+  using the authoritative PB data source rather than the bounded recent history.
+
 ## Next safe step
 
-Wait for explicit owner visual approval of checkpoint B Strength. Do not start
-checkpoint C (Running and Today) before approval. Then continue C → G on this branch,
-one checkpoint at a time. No PR, merge or release without owner authorisation. Use
+Checkpoint C (Running and Today) is in progress. Stop for owner visual approval after
+C; do not start D (Bouldering) before approval. Continue D → G on this branch, one
+checkpoint at a time. No PR, merge or release without owner authorisation. Use
 the [continuation guide](../CONTINUE_CODEX.md).
