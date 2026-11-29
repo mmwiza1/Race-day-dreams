@@ -1,7 +1,10 @@
 package org.racedaydreams.coach.strength
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
@@ -13,9 +16,15 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.CoachSpace
+import org.racedaydreams.coach.Glyph
+import org.racedaydreams.coach.GlyphIcon
 import org.racedaydreams.coach.activityNumberStyle
 import org.racedaydreams.domain.body.MassUnit
 import org.racedaydreams.domain.presentation.MassText
@@ -31,17 +40,54 @@ enum class StrengthRowState(val label: String) {
     PREVIOUS("Previous"),
 }
 
+/** One editable value in the inline entry row. [label] is the field's accessible name. */
+class StrengthEntryCell(
+    val label: String,
+    val value: String,
+    val onValue: (String) -> Unit,
+    val keyboard: KeyboardType,
+)
+
+/**
+ * The set being entered, shown as a row of the same table. [replaces] is the index of the row being
+ * edited, or null for a new set after the last row. [commitLabel] names the tick action ("Save
+ * actual set", "Add set", "Update set").
+ */
+class StrengthSetEntry(
+    val number: Int,
+    val previous: String?,
+    val load: StrengthEntryCell?,
+    val amounts: List<StrengthEntryCell>,
+    val commitLabel: String,
+    val onCommit: () -> Unit,
+    val enabled: Boolean,
+    val canCommit: Boolean = enabled,
+    val replaces: Int? = null,
+    val modifier: Modifier = Modifier,
+)
+
 private class SetColumns(exercise: StrengthExercise, val mass: MassUnit, val yards: Boolean) {
     private val profile = exercise.measurement()
+    private val perHand = exercise.id() == "farmers-carry" || exercise.id() == "suitcase-carry"
+    /** Full label, used by screen readers and the stacked layout. */
     val loadLabel =
         if (!profile.usesLoad()) null
-        else if (exercise.id() == "farmers-carry" || exercise.id() == "suitcase-carry")
-            "Per hand (${MassText.symbol(mass)})"
+        else if (perHand) "Per hand (${MassText.symbol(mass)})"
         else "Load (${MassText.symbol(mass)})"
+    /** Short column heading for the table. */
+    val loadHeading =
+        if (!profile.usesLoad()) null
+        else if (perHand) "${MassText.symbol(mass)}/hand" else MassText.symbol(mass)
     val amountLabel =
         when {
             profile.usesDuration() -> "Time"
             profile.usesDistance() -> if (yards) "Distance (yd)" else "Distance (m)"
+            else -> "Reps"
+        }
+    val amountHeading =
+        when {
+            profile.usesDuration() -> "Time"
+            profile.usesDistance() -> if (yards) "yd" else "m"
             else -> "Reps"
         }
 
@@ -58,6 +104,16 @@ private class SetColumns(exercise: StrengthExercise, val mass: MassUnit, val yar
         }
     }
 
+    /** Compact previous performance on one line: "80 × 5", "× 12", "1:30" or "40 m". */
+    fun compactPrevious(set: ActualSet): String {
+        val amount =
+            if (profile.usesReps()) set.reps().toString()
+            else if (profile.usesDistance()) "${amount(set)} ${if (yards) "yd" else "m"}"
+            else amount(set)
+        return if (loadLabel != null) "${load(set)} × $amount"
+        else "× $amount".takeIf { profile.usesReps() } ?: amount
+    }
+
     fun previous(set: ActualSet): String =
         listOfNotNull(
                 MassText.label(set.kilograms(), mass).takeIf { loadLabel != null },
@@ -68,6 +124,23 @@ private class SetColumns(exercise: StrengthExercise, val mass: MassUnit, val yar
             .joinToString(" · ")
 }
 
+/** Compact previous-performance text for an entry row, in the table's own format. */
+fun strengthCompactPrevious(
+    exercise: StrengthExercise,
+    mass: MassUnit,
+    set: ActualSet,
+    yards: Boolean = false,
+): String = SetColumns(exercise, mass, yards).compactPrevious(set)
+
+private val SetColumnWidth = 36.dp
+private val TickColumnWidth = 44.dp
+
+/**
+ * The set-logging workspace: one table of set number, previous performance, load and the exercise's
+ * own measurement, with a completion tick. Saved and draft rows are read-only cells; an optional
+ * [entry] row is edited in place in the same grid. With enlarged text or a narrow screen each set
+ * becomes a labelled stack so nothing clips.
+ */
 @Composable
 fun StrengthSetTable(
     exercise: StrengthExercise,
@@ -79,138 +152,407 @@ fun StrengthSetTable(
     yards: Boolean = false,
     editing: Int? = null,
     onEdit: ((Int) -> Unit)? = null,
+    entry: StrengthSetEntry? = null,
     actions: (@Composable (Int) -> Unit)? = null,
 ) {
-    if (sets.isEmpty()) return
+    if (sets.isEmpty() && entry == null) return
     val columns = SetColumns(exercise, mass, yards)
     val previousWorking = previous.filterNot { it.warmUp() }
+    val showPrevious = previousWorking.isNotEmpty() || entry?.previous != null
     val colours = MaterialTheme.colorScheme
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        val table = maxWidth >= 254.dp && LocalDensity.current.fontScale < 1.5f
-        Surface(shape = MaterialTheme.shapes.small, color = colours.surfaceContainerLow) {
-            Column(Modifier.fillMaxWidth()) {
+        val table = maxWidth >= 280.dp && LocalDensity.current.fontScale < 1.5f
+        Surface(
+            shape = MaterialTheme.shapes.large,
+            color = colours.surfaceContainerLow,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(
+                Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
                 if (table)
-                    Surface(color = colours.surfaceContainerHighest) {
-                        Row(
-                            Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
-                            TableLabel("Set", Modifier.width(24.dp))
-                            if (previousWorking.isNotEmpty())
-                                TableLabel("Previous", Modifier.weight(1.2f))
-                            columns.loadLabel?.let { TableLabel(it, Modifier.weight(1f)) }
-                            TableLabel(columns.amountLabel, Modifier.weight(1f))
-                            TableLabel("State", Modifier.width(40.dp))
-                            if (actions != null) Spacer(Modifier.width(CoachSpace.Touch))
+                    Row(
+                        Modifier.fillMaxWidth().padding(horizontal = 4.dp).clearAndSetSemantics {},
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        ColumnHeading("Set", Modifier.width(SetColumnWidth), TextAlign.Center)
+                        if (showPrevious) ColumnHeading("Previous", Modifier.weight(1.15f))
+                        columns.loadHeading?.let {
+                            ColumnHeading(it, Modifier.weight(1f), TextAlign.Center)
                         }
+                        ColumnHeading(columns.amountHeading, Modifier.weight(1f), TextAlign.Center)
+                        if (state != StrengthRowState.PREVIOUS || entry != null)
+                            Spacer(Modifier.width(TickColumnWidth))
+                        if (actions != null) Spacer(Modifier.width(CoachSpace.Touch))
                     }
                 var workingIndex = 0
                 sets.forEachIndexed { index, set ->
-                    if (index > 0) HorizontalDivider(color = colours.outlineVariant)
                     val prior =
                         if (set.warmUp()) null
-                        else previousWorking.getOrNull(workingIndex++)?.let(columns::previous)
-                    val number = index + 1
-                    val stateLabel = if (editing == index) "Editing" else state.label
-                    val action =
-                        if (onEdit != null) Modifier.clickable(role = Role.Button) { onEdit(index) }
-                        else Modifier
-                    val label = if (onEdit != null) "Edit set $number" else "Set $number"
-                    Surface(
-                        color =
-                            if (editing == index) colours.surfaceContainerHigh
-                            else colours.surfaceContainerLow
-                    ) {
-                        Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
-                            Row(
-                                Modifier.fillMaxWidth().heightIn(min = CoachSpace.Touch),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                val figure =
-                                    Modifier.weight(1f)
-                                        .then(action)
-                                        .testTag("strength-set-${state.name.lowercase()}-$number")
-                                        .semantics(mergeDescendants = true) {
-                                            contentDescription = label
-                                            stateDescription = stateLabel
-                                        }
-                                        .heightIn(min = CoachSpace.Touch)
-                                        .padding(vertical = 8.dp)
-                                if (table) {
-                                    Row(
-                                        figure,
-                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                    ) {
-                                        Text(
-                                            number.toString(),
-                                            Modifier.width(24.dp),
-                                            style = activityNumberStyle(),
-                                        )
-                                        if (previousWorking.isNotEmpty())
-                                            TableLabel(prior ?: "—", Modifier.weight(1.2f))
-                                        columns.loadLabel?.let {
-                                            ValueCell(it, columns.load(set), Modifier.weight(1f))
-                                        }
-                                        ValueCell(
-                                            columns.amountLabel,
-                                            columns.amount(set),
-                                            Modifier.weight(1f),
-                                        )
-                                        if (state == StrengthRowState.SAVED)
-                                            Text(
-                                                "✓",
-                                                Modifier.width(40.dp).clearAndSetSemantics {},
-                                                color = colours.primary,
-                                            )
-                                        else TableLabel(stateLabel, Modifier.width(40.dp))
-                                    }
-                                } else {
-                                    Column(
-                                        figure,
-                                        verticalArrangement = Arrangement.spacedBy(4.dp),
-                                    ) {
-                                        Text("Set $number", style = activityNumberStyle())
-                                        prior?.let { TableLabel("Previous · $it") }
-                                        columns.loadLabel?.let {
-                                            ValueCell(
-                                                it,
-                                                columns.load(set),
-                                                Modifier.fillMaxWidth(),
-                                                showLabel = true,
-                                            )
-                                        }
-                                        ValueCell(
-                                            columns.amountLabel,
-                                            columns.amount(set),
-                                            Modifier.fillMaxWidth(),
-                                            showLabel = true,
-                                        )
-                                        TableLabel(stateLabel)
-                                    }
-                                }
-                                actions?.invoke(index)
-                            }
-                            val effort =
-                                set.repetitionsInReserve()?.let {
-                                    "RIR ${StrengthPrescriptionText.number(it)}"
-                                } ?: set.rpe()?.let { "RPE ${StrengthPrescriptionText.number(it)}" }
-                            if (set.warmUp() || effort != null)
-                                TableLabel(
-                                    listOfNotNull("Warm-up".takeIf { set.warmUp() }, effort)
-                                        .joinToString(" · "),
-                                    Modifier.padding(bottom = 8.dp),
-                                )
-                        }
+                        else
+                            previousWorking.getOrNull(workingIndex++)?.let(columns::compactPrevious)
+                    if (entry != null && entry.replaces == index) {
+                        EntryRow(entry, columns, showPrevious, table, actions != null)
+                    } else {
+                        SetRow(
+                            index,
+                            set,
+                            prior,
+                            columns,
+                            state,
+                            showPrevious,
+                            table,
+                            editing == index,
+                            onEdit,
+                            actions,
+                        )
                     }
                 }
+                if (entry != null && entry.replaces == null)
+                    EntryRow(entry, columns, showPrevious, table, actions != null)
             }
         }
     }
 }
 
 @Composable
-private fun TableLabel(text: String, modifier: Modifier = Modifier) {
+private fun SetRow(
+    index: Int,
+    set: ActualSet,
+    prior: String?,
+    columns: SetColumns,
+    state: StrengthRowState,
+    showPrevious: Boolean,
+    table: Boolean,
+    editing: Boolean,
+    onEdit: ((Int) -> Unit)?,
+    actions: (@Composable (Int) -> Unit)?,
+) {
+    val colours = MaterialTheme.colorScheme
+    val number = index + 1
+    val stateLabel = if (editing) "Editing" else state.label
+    val label = if (onEdit != null) "Edit set $number" else "Set $number"
+    val effort =
+        set.repetitionsInReserve()?.let { "RIR ${StrengthPrescriptionText.number(it)}" }
+            ?: set.rpe()?.let { "RPE ${StrengthPrescriptionText.number(it)}" }
+    val note = listOfNotNull("Warm-up".takeIf { set.warmUp() }, effort).joinToString(" · ")
+    val load = columns.loadLabel?.let { columns.load(set) }
+    val amount = columns.amount(set)
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = if (editing) colours.secondaryContainer else colours.surfaceContainerLow,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            val figure =
+                Modifier.weight(1f)
+                    .then(
+                        if (onEdit != null) Modifier.clickable(role = Role.Button) { onEdit(index) }
+                        else Modifier
+                    )
+                    .testTag("strength-set-${state.name.lowercase()}-$number")
+                    .semantics(mergeDescendants = true) {
+                        contentDescription = label
+                        stateDescription = stateLabel
+                    }
+                    .heightIn(min = 52.dp)
+            if (table)
+                Row(
+                    figure,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    SetNumber(number, set.warmUp(), Modifier.width(SetColumnWidth))
+                    if (showPrevious)
+                        Column(Modifier.weight(1.15f)) {
+                            Text(
+                                prior ?: "—",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = colours.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.clearAndSetSemantics {},
+                            )
+                            if (note.isNotEmpty())
+                                Text(
+                                    note,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = colours.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                        }
+                    load?.let { ValueCell(columns.loadLabel!!, it, Modifier.weight(1f)) }
+                    ValueCell(columns.amountLabel, amount, Modifier.weight(1f))
+                    if (!showPrevious && note.isNotEmpty())
+                        Text(note, style = MaterialTheme.typography.labelSmall)
+                }
+            else
+                Column(
+                    figure.padding(vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Text("Set $number", style = activityNumberStyle())
+                    prior?.let { Hint("Previous · $it") }
+                    columns.loadLabel?.let { ValueCell(it, load!!, Modifier.fillMaxWidth(), true) }
+                    ValueCell(columns.amountLabel, amount, Modifier.fillMaxWidth(), true)
+                    if (note.isNotEmpty()) Hint(note)
+                    Hint(stateLabel)
+                }
+            if (state != StrengthRowState.PREVIOUS)
+                Box(Modifier.width(TickColumnWidth), contentAlignment = Alignment.Center) {
+                    StateTick(state)
+                }
+            actions?.invoke(index)
+        }
+    }
+}
+
+/** The set being entered: number badge, previous, inline cells and the tick that commits it. */
+@Composable
+private fun EntryRow(
+    entry: StrengthSetEntry,
+    columns: SetColumns,
+    showPrevious: Boolean,
+    table: Boolean,
+    hasActions: Boolean,
+) {
+    val colours = MaterialTheme.colorScheme
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = colours.surfaceContainerHigh,
+        border = BorderStroke(1.5.dp, colours.primary),
+        modifier = entry.modifier.fillMaxWidth().testTag("strength-set-entry"),
+    ) {
+        if (table)
+            Row(
+                Modifier.fillMaxWidth()
+                    .heightIn(min = 60.dp)
+                    .padding(horizontal = 4.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(Modifier.width(SetColumnWidth), contentAlignment = Alignment.Center) {
+                    Surface(
+                        shape = CircleShape,
+                        color = colours.primary,
+                        contentColor = colours.onPrimary,
+                    ) {
+                        Text(
+                            entry.number.toString(),
+                            Modifier.size(28.dp).wrapContentHeight(),
+                            textAlign = TextAlign.Center,
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
+                }
+                if (showPrevious)
+                    Text(
+                        entry.previous ?: "—",
+                        Modifier.weight(1.15f),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = colours.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                entry.load?.let { CellField(it, entry.enabled, Modifier.weight(1f)) }
+                // Timed and distance exercises may record more than one measurement; share the
+                // width.
+                entry.amounts.forEach { CellField(it, entry.enabled, Modifier.weight(1f)) }
+                Box(Modifier.width(TickColumnWidth), contentAlignment = Alignment.Center) {
+                    CommitTick(entry)
+                }
+                if (hasActions) Spacer(Modifier.width(CoachSpace.Touch))
+            }
+        else
+            Column(
+                Modifier.fillMaxWidth().padding(CoachSpace.Card),
+                verticalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+            ) {
+                Text("Set ${entry.number}", style = activityNumberStyle())
+                entry.previous?.let { Hint("Previous · $it") }
+                entry.load?.let {
+                    StrengthEntryField(
+                        it.label,
+                        it.value,
+                        it.onValue,
+                        it.keyboard,
+                        Modifier.fillMaxWidth(),
+                        entry.enabled,
+                    )
+                }
+                entry.amounts.forEach {
+                    StrengthEntryField(
+                        it.label,
+                        it.value,
+                        it.onValue,
+                        it.keyboard,
+                        Modifier.fillMaxWidth(),
+                        entry.enabled,
+                    )
+                }
+                Button(
+                    onClick = entry.onCommit,
+                    enabled = entry.canCommit,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                ) {
+                    Text(entry.commitLabel)
+                }
+            }
+    }
+}
+
+/** A compact centred input cell. Its accessible text is the full field label. */
+@Composable
+private fun CellField(cell: StrengthEntryCell, enabled: Boolean, modifier: Modifier) {
+    val colours = MaterialTheme.colorScheme
+    var focused by remember { mutableStateOf(false) }
+    BasicTextField(
+        value = cell.value,
+        onValueChange = cell.onValue,
+        singleLine = true,
+        enabled = enabled,
+        keyboardOptions = KeyboardOptions(keyboardType = cell.keyboard),
+        cursorBrush = SolidColor(colours.primary),
+        textStyle =
+            activityNumberStyle()
+                .copy(
+                    textAlign = TextAlign.Center,
+                    color = if (enabled) colours.onSurface else colours.onSurfaceVariant,
+                ),
+        modifier =
+            modifier
+                .heightIn(min = CoachSpace.Touch)
+                .onFocusChanged { focused = it.isFocused }
+                .semantics { text = AnnotatedString(cell.label) },
+        decorationBox = { field ->
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = colours.surfaceContainerHighest,
+                border =
+                    BorderStroke(
+                        if (focused) 2.dp else 1.dp,
+                        if (focused) colours.primary else colours.outlineVariant,
+                    ),
+            ) {
+                Box(
+                    Modifier.fillMaxWidth()
+                        .heightIn(min = CoachSpace.Touch)
+                        .padding(horizontal = 6.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (cell.value.isEmpty() && !focused)
+                        Text(
+                            "–",
+                            Modifier.clearAndSetSemantics {},
+                            style = activityNumberStyle(),
+                            color = colours.onSurfaceVariant,
+                        )
+                    field()
+                }
+            }
+        },
+    )
+}
+
+/** The entry row's tick: an outlined square that fills once the set can be committed. */
+@Composable
+private fun CommitTick(entry: StrengthSetEntry) {
+    val colours = MaterialTheme.colorScheme
+    val ready = entry.canCommit
+    Surface(
+        onClick = entry.onCommit,
+        enabled = ready,
+        shape = RoundedCornerShape(12.dp),
+        color = if (ready) colours.primary else colours.surfaceContainerHighest,
+        contentColor = if (ready) colours.onPrimary else colours.onSurfaceVariant,
+        border = if (ready) null else BorderStroke(1.5.dp, colours.outline),
+        modifier =
+            Modifier.size(CoachSpace.Touch).clearAndSetSemantics {
+                text = AnnotatedString(entry.commitLabel)
+                role = Role.Button
+                if (!ready) disabled()
+                onClick(entry.commitLabel) {
+                    if (ready) entry.onCommit()
+                    ready
+                }
+            },
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            GlyphIcon(
+                Glyph.CHECK,
+                if (ready) colours.onPrimary else colours.onSurfaceVariant,
+                22.dp,
+            )
+        }
+    }
+}
+
+/**
+ * Read-only completion state: a solid accent tick once saved, a tonal tick for a set added to a
+ * draft that is not saved yet. The row's state description names which.
+ */
+@Composable
+private fun StateTick(state: StrengthRowState) {
+    val colours = MaterialTheme.colorScheme
+    val saved = state == StrengthRowState.SAVED
+    Surface(
+        shape = RoundedCornerShape(8.dp),
+        color = if (saved) colours.primary else colours.secondaryContainer,
+        modifier = Modifier.size(28.dp).clearAndSetSemantics {},
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            GlyphIcon(
+                Glyph.CHECK,
+                if (saved) colours.onPrimary else colours.onSecondaryContainer,
+                18.dp,
+            )
+        }
+    }
+}
+
+@Composable
+private fun SetNumber(number: Int, warmUp: Boolean, modifier: Modifier) {
+    val colours = MaterialTheme.colorScheme
+    Box(modifier, contentAlignment = Alignment.Center) {
+        Surface(
+            shape = CircleShape,
+            color = if (warmUp) colours.tertiaryContainer else colours.surfaceContainerHighest,
+            contentColor = if (warmUp) colours.onTertiaryContainer else colours.onSurface,
+        ) {
+            Text(
+                if (warmUp) "W" else number.toString(),
+                Modifier.size(28.dp).wrapContentHeight().clearAndSetSemantics {},
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ColumnHeading(text: String, modifier: Modifier, align: TextAlign = TextAlign.Start) {
+    Text(
+        text.uppercase(),
+        modifier,
+        textAlign = align,
+        style = MaterialTheme.typography.labelSmall,
+        fontWeight = FontWeight.SemiBold,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 1,
+    )
+}
+
+@Composable
+private fun Hint(text: String, modifier: Modifier = Modifier) {
     Text(
         text,
         modifier,
@@ -226,8 +568,11 @@ private fun ValueCell(
     modifier: Modifier,
     showLabel: Boolean = false,
 ) {
-    Column(modifier.semantics { contentDescription = "$label $value" }) {
-        if (showLabel) TableLabel(label, Modifier.clearAndSetSemantics {})
+    Column(
+        modifier.semantics { contentDescription = "$label $value" },
+        horizontalAlignment = if (showLabel) Alignment.Start else Alignment.CenterHorizontally,
+    ) {
+        if (showLabel) Hint(label, Modifier.clearAndSetSemantics {})
         Text(value, style = activityNumberStyle(), modifier = Modifier.clearAndSetSemantics {})
     }
 }
@@ -253,11 +598,7 @@ fun StrengthEntryField(
         cursorBrush = SolidColor(colours.primary),
         textStyle =
             activityNumberStyle()
-                .copy(
-                    color =
-                        if (focused) colours.onPrimaryContainer
-                        else if (enabled) colours.onSurface else colours.onSurfaceVariant
-                ),
+                .copy(color = if (enabled) colours.onSurface else colours.onSurfaceVariant),
         modifier =
             modifier
                 .heightIn(min = CoachSpace.Touch)
@@ -265,23 +606,32 @@ fun StrengthEntryField(
                 .semantics(mergeDescendants = true) {},
         decorationBox = { field ->
             Surface(
-                color = if (focused) colours.primaryContainer else colours.surfaceContainerHigh,
-                contentColor = if (focused) colours.onPrimaryContainer else colours.onSurface,
-                shape = MaterialTheme.shapes.small,
+                color = colours.surfaceContainerHighest,
+                shape = RoundedCornerShape(12.dp),
+                border =
+                    BorderStroke(
+                        if (focused) 2.dp else 1.dp,
+                        if (focused) colours.primary else colours.outlineVariant,
+                    ),
             ) {
                 Column(
                     Modifier.fillMaxWidth()
                         .heightIn(min = CoachSpace.Touch)
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
                     verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
                 ) {
-                    Text(label, style = MaterialTheme.typography.labelMedium)
+                    Text(
+                        label,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = if (focused) colours.primary else colours.onSurfaceVariant,
+                    )
                     Box {
                         if (value.isEmpty() && !focused)
                             Text(
-                                "—",
+                                "–",
                                 Modifier.clearAndSetSemantics {},
                                 style = activityNumberStyle(),
+                                color = colours.onSurfaceVariant,
                             )
                         field()
                     }

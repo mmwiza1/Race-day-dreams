@@ -6,6 +6,7 @@ import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -202,13 +203,43 @@ internal fun StrengthForm(
         error = null
     }
 
+    val operation = editingSet
+
+    fun commitSet() {
+        try {
+            val usingRir = rir && profile.usesReps()
+            val effortValue = effort.takeIf { it.isNotBlank() }?.toDouble()
+            val pending =
+                ActualSet(
+                    operation?.let { decodeSet(sets[it]).id() } ?: UUID.randomUUID().toString(),
+                    if (profile.usesReps()) measure.toInt() else 0,
+                    if (profile.usesLoad()) unit.toKilograms(load.toDouble()) else 0.0,
+                    effortValue.takeUnless { usingRir },
+                    warmUp,
+                    if (profile.usesDuration()) StrengthMeasurements.seconds(measure) else null,
+                    if (profile.usesDistance()) measure.toDouble() * metresPerUnit else null,
+                    effortValue.takeIf { usingRir },
+                )
+            val revised = sets.map(::decodeSet).toMutableList()
+            if (operation == null) revised.add(pending) else revised[operation] = pending
+            StrengthSession.ExerciseSets(exercise, revised)
+            sets = ArrayList(revised.map(::encodeSet))
+            dirty = false
+            editingSet = null
+            error = null
+            setError = null
+        } catch (e: IllegalArgumentException) {
+            setError =
+                if (e is NumberFormatException) "Enter a number for each set measurement."
+                else e.message ?: "Check the set measurements and effort."
+        }
+    }
+
     Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Card)) {
-        Text(
-            if (editing != null) "Edit strength workout" else "Log strength workout",
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.semantics { heading() },
+        org.racedaydreams.coach.strength.StrengthWorkoutTitle(
+            if (editing != null) "Edit strength workout" else "Log strength workout"
         )
-        DateInput("Session date", date, { date = it }, latest = today)
+        DateInput("Session date", date, { date = it }, latest = today, compact = true)
         StrengthExerciseHeader(
             exercise.name(),
             previousWorking?.let {
@@ -220,9 +251,12 @@ internal fun StrengthForm(
             },
             progress =
                 if (sets.isEmpty()) null
-                else "${sets.size} draft ${if (sets.size == 1) "set" else "sets"}",
+                else "${sets.size} ${if (sets.size == 1) "set" else "sets"} logged · not saved yet",
         ) {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+                verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
+            ) {
                 ExercisePicker(
                     s,
                     selected,
@@ -230,14 +264,15 @@ internal fun StrengthForm(
                     "Change exercise",
                     showExclusionNotice = true,
                     modifier = Modifier,
+                    chip = true,
                 )
                 if (previous != null)
-                    ActivityAction(
+                    org.racedaydreams.coach.strength.StrengthChipAction(
                         "Use previous sets",
+                        Glyph.LIST,
                         onClick = {
                             if (sets.isEmpty() && !dirty) reuse() else confirmReuse = true
                         },
-                        role = ActivityActionRole.SECONDARY,
                     )
             }
         }
@@ -260,208 +295,146 @@ internal fun StrengthForm(
                     TextButton(onClick = { confirmReuse = false }) { Text("Cancel") }
                 },
             )
-        if (sets.isNotEmpty()) {
-            SectionTitle("Draft sets", "${sets.size} in this exercise")
-            if (copied)
-                Text(
-                    "Copied as a draft. Keep only the sets you actually did.",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            val decoded = sets.map(::decodeSet)
-            val editable = editingSet == null && !dirty
-            StrengthSetTable(
-                exercise = exercise,
-                mass = unit,
-                sets = decoded,
-                state = StrengthRowState.DRAFT,
-                modifier = Modifier.testTag("draft-strength-sets"),
-                previous = previous?.sets().orEmpty(),
-                yards = imperial,
-                editing = editingSet,
-                onEdit = if (editable) ({ index -> readIntoEntry(decoded[index], index) }) else null,
-            ) { index ->
-                val number = index + 1
-                var showActions by remember(decoded[index].id()) { mutableStateOf(false) }
-                Box {
-                    IconButton(
-                        onClick = { showActions = true },
-                        enabled = editable,
-                        modifier =
-                            Modifier.size(CoachSpace.Touch).semantics {
-                                contentDescription = "Set $number options"
-                            },
-                    ) {
-                        Text(
-                            "⋮",
-                            Modifier.clearAndSetSemantics {},
-                            style = MaterialTheme.typography.titleLarge,
-                        )
-                    }
-                    DropdownMenu(
-                        expanded = showActions,
-                        onDismissRequest = { showActions = false },
-                    ) {
-                        DropdownMenuItem(
-                            text = { Text("Remove set $number") },
-                            onClick = {
-                                showActions = false
-                                sets = ArrayList(sets.filterIndexed { i, _ -> i != index })
-                            },
-                        )
-                    }
-                }
-            }
-        }
-        val operation = editingSet
-        Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Related)) {
-            SectionTitle(
-                if (operation == null) "Current set" else "Editing set ${operation + 1}",
-                if (operation == null) "Set ${sets.size + 1}" else null,
+        if (copied && sets.isNotEmpty())
+            Text(
+                "Copied from last time. Keep only the sets you actually did.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            val weightLabel =
-                if (selected == "farmers-carry" || selected == "suitcase-carry") "Load per hand"
-                else "Weight"
-            val measureLabel =
-                when {
-                    profile.usesReps() -> "Reps"
-                    profile.usesDuration() -> "Duration (seconds or m:ss)"
-                    else -> distanceLabel
-                }
-            StrengthSetFields(
-                modifier = Modifier.bringIntoViewRequester(editorLocation),
-                load =
-                    if (profile.usesLoad())
-                        { modifier ->
-                            SetInput(
+
+        // One table: the sets in this draft, then the set being entered (or edited) in place.
+        val decoded = sets.map(::decodeSet)
+        val editable = editingSet == null && !dirty
+        val weightLabel =
+            if (selected == "farmers-carry" || selected == "suitcase-carry") "Load per hand"
+            else "Weight"
+        val measureLabel =
+            when {
+                profile.usesReps() -> "Reps"
+                profile.usesDuration() -> "Duration (seconds or m:ss)"
+                else -> distanceLabel
+            }
+        val previousSets = previous?.sets().orEmpty().filterNot { it.warmUp() }
+        val entryIndex = operation ?: decoded.count { !it.warmUp() }
+        StrengthSetTable(
+            exercise = exercise,
+            mass = unit,
+            sets = decoded,
+            state = StrengthRowState.DRAFT,
+            modifier = Modifier.testTag("draft-strength-sets"),
+            previous = previous?.sets().orEmpty(),
+            yards = imperial,
+            editing = editingSet,
+            onEdit = if (editable) ({ index -> readIntoEntry(decoded[index], index) }) else null,
+            entry =
+                org.racedaydreams.coach.strength.StrengthSetEntry(
+                    number = (operation ?: sets.size) + 1,
+                    previous =
+                        previousSets.getOrNull(entryIndex)?.let {
+                            org.racedaydreams.coach.strength.strengthCompactPrevious(
+                                exercise,
+                                unit,
+                                it,
+                                imperial,
+                            )
+                        },
+                    load =
+                        if (profile.usesLoad())
+                            org.racedaydreams.coach.strength.StrengthEntryCell(
                                 "$weightLabel (${unit.name.lowercase()})",
                                 load,
                                 {
                                     load = it
                                     dirty = true
                                 },
-                                modifier,
+                                KeyboardType.Decimal,
                             )
-                        }
-                    else null,
-                amount = { modifier ->
-                    SetInput(
-                        measureLabel,
-                        measure,
-                        {
-                            measure = it
-                            dirty = true
-                        },
-                        modifier,
-                        if (profile.usesDuration()) KeyboardType.Text
-                        else if (profile.usesReps()) KeyboardType.Number else KeyboardType.Decimal,
-                    )
-                },
-            )
-            if (sets.isEmpty() && !dirty && previousWorking != null)
-                TextButton(
-                    onClick = { readIntoEntry(previousWorking) },
-                    modifier = Modifier.heightIn(min = CoachSpace.Touch),
-                ) {
-                    Text("Use last working set values")
-                }
-            StrengthDetailsToggle("Warm-up and effort (optional)", setDetails) {
-                setDetails = !setDetails
-            }
-            if (setDetails) {
-                if (profile.usesReps())
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        listOf(false, true).forEach { useRir ->
-                            CoachFilterChip(
-                                rir == useRir,
+                        else null,
+                    amounts =
+                        listOf(
+                            org.racedaydreams.coach.strength.StrengthEntryCell(
+                                measureLabel,
+                                measure,
                                 {
-                                    rir = useRir
-                                    effort = ""
+                                    measure = it
                                     dirty = true
                                 },
-                                { Text(if (useRir) "RIR" else "RPE") },
+                                if (profile.usesDuration()) KeyboardType.Text
+                                else if (profile.usesReps()) KeyboardType.Number
+                                else KeyboardType.Decimal,
                             )
-                        }
-                    }
-                CoachInput(
-                    if (rir && profile.usesReps()) "Reps in reserve (optional)"
-                    else "Set RPE 0–10 (optional)",
-                    effort,
-                    {
-                        effort = it
-                        dirty = true
-                    },
-                    true,
-                )
-                CheckRow(
-                    "Warm-up set",
-                    warmUp,
-                    {
-                        warmUp = it
-                        dirty = true
-                    },
-                )
-            }
-            setError?.let { message ->
-                Surface(
-                    color = MaterialTheme.colorScheme.errorContainer,
-                    contentColor = MaterialTheme.colorScheme.onErrorContainer,
-                    shape = MaterialTheme.shapes.small,
+                        ),
+                    commitLabel = if (operation == null) "Add set" else "Update set",
+                    onCommit = ::commitSet,
+                    enabled = !saving,
+                    replaces = operation,
+                    modifier = Modifier.bringIntoViewRequester(editorLocation),
+                ),
+        ) { index ->
+            val number = index + 1
+            var showActions by remember(decoded[index].id()) { mutableStateOf(false) }
+            Box {
+                IconButton(
+                    onClick = { showActions = true },
+                    enabled = editable,
                     modifier =
-                        Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
+                        Modifier.size(CoachSpace.Touch).semantics {
+                            contentDescription = "Set $number options"
+                        },
                 ) {
-                    Text(message, Modifier.padding(CoachSpace.Card))
+                    Text(
+                        "⋮",
+                        Modifier.clearAndSetSemantics {},
+                        style = MaterialTheme.typography.titleLarge,
+                    )
+                }
+                DropdownMenu(expanded = showActions, onDismissRequest = { showActions = false }) {
+                    DropdownMenuItem(
+                        text = { Text("Remove set $number") },
+                        onClick = {
+                            showActions = false
+                            sets = ArrayList(sets.filterIndexed { i, _ -> i != index })
+                        },
+                    )
                 }
             }
-            ActivityAction(
-                if (operation == null) "Add set" else "Update set",
-                onClick = {
-                    try {
-                        val usingRir = rir && profile.usesReps()
-                        val effortValue = effort.takeIf { it.isNotBlank() }?.toDouble()
-                        val pending =
-                            ActualSet(
-                                operation?.let { decodeSet(sets[it]).id() }
-                                    ?: UUID.randomUUID().toString(),
-                                if (profile.usesReps()) measure.toInt() else 0,
-                                if (profile.usesLoad()) unit.toKilograms(load.toDouble()) else 0.0,
-                                effortValue.takeUnless { usingRir },
-                                warmUp,
-                                if (profile.usesDuration()) StrengthMeasurements.seconds(measure)
-                                else null,
-                                if (profile.usesDistance()) measure.toDouble() * metresPerUnit
-                                else null,
-                                effortValue.takeIf { usingRir },
-                            )
-                        val revised = sets.map(::decodeSet).toMutableList()
-                        if (operation == null) revised.add(pending)
-                        else revised[operation] = pending
-                        StrengthSession.ExerciseSets(exercise, revised)
-                        sets = ArrayList(revised.map(::encodeSet))
-                        dirty = false
-                        editingSet = null
+        }
+        setError?.let { message ->
+            Surface(
+                color = MaterialTheme.colorScheme.errorContainer,
+                contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                shape = MaterialTheme.shapes.small,
+                modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
+            ) {
+                Text(message, Modifier.padding(CoachSpace.Card))
+            }
+        }
+        // Quick reuse and editing controls sit directly under the table.
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+            verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
+        ) {
+            if (operation != null || dirty) {
+                TextButton(
+                    onClick = {
+                        clearEntry()
                         error = null
-                        setError = null
-                    } catch (e: IllegalArgumentException) {
-                        setError =
-                            if (e is NumberFormatException)
-                                "Enter a number for each set measurement."
-                            else e.message ?: "Check the set measurements and effort."
-                    }
-                },
-                modifier = Modifier.fillMaxWidth(),
-            )
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (operation != null || dirty) {
-                    TextButton(
-                        onClick = {
-                            clearEntry()
-                            error = null
-                        }
-                    ) {
-                        Text(if (operation == null) "Clear set entry" else "Cancel set edit")
-                    }
-                } else if (sets.size in 1..99) {
-                    TextButton(
+                    },
+                    modifier = Modifier.heightIn(min = CoachSpace.Touch),
+                ) {
+                    Text(if (operation == null) "Clear set entry" else "Cancel set edit")
+                }
+            } else {
+                if (sets.isEmpty() && previousWorking != null)
+                    org.racedaydreams.coach.strength.StrengthChipAction(
+                        "Use last working set values",
+                        Glyph.PLUS,
+                        onClick = { readIntoEntry(previousWorking) },
+                    )
+                if (sets.size in 1..99)
+                    org.racedaydreams.coach.strength.StrengthChipAction(
+                        "Duplicate previous set",
+                        Glyph.PLUS,
                         onClick = {
                             sets =
                                 ArrayList(
@@ -472,34 +445,94 @@ internal fun StrengthForm(
                                         )
                                 )
                             error = null
-                        }
-                    ) {
-                        Text("Duplicate previous set")
+                        },
+                    )
+            }
+        }
+        StrengthDetailsToggle("Warm-up and effort (optional)", setDetails) {
+            setDetails = !setDetails
+        }
+        if (setDetails) {
+            if (profile.usesReps())
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf(false, true).forEach { useRir ->
+                        CoachFilterChip(
+                            rir == useRir,
+                            {
+                                rir = useRir
+                                effort = ""
+                                dirty = true
+                            },
+                            { Text(if (useRir) "RIR" else "RPE") },
+                        )
                     }
                 }
-            }
+            CoachInput(
+                if (rir && profile.usesReps()) "Reps in reserve (optional)"
+                else "Set RPE 0–10 (optional)",
+                effort,
+                {
+                    effort = it
+                    dirty = true
+                },
+                true,
+            )
+            CheckRow(
+                "Warm-up set",
+                warmUp,
+                {
+                    warmUp = it
+                    dirty = true
+                },
+            )
         }
 
         val otherBlocks = blocks.withIndex().filter { it.index != activeIndex }
         if (otherBlocks.isNotEmpty()) {
-            Text("Other exercises in this workout", style = MaterialTheme.typography.titleSmall)
+            Text(
+                "Also in this workout",
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.padding(top = CoachSpace.Related),
+            )
             otherBlocks.forEach { (index, block) ->
                 val id = block.substringBefore('\t')
                 val name = s.exercises.firstOrNull { it.id() == id }?.name() ?: id
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = { switchExercise(id, index) }) { Text("Edit $name") }
-                    TextButton(
-                        onClick = {
-                            blocks = ArrayList(blocks.filterIndexed { i, _ -> i != index })
-                            if (activeIndex > index) activeIndex--
-                        }
+                val count = block.substringAfter('\t').count { it == ';' } + 1
+                Surface(
+                    shape = MaterialTheme.shapes.large,
+                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(
+                        Modifier.padding(start = CoachSpace.Inset, end = CoachSpace.Tiny),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text("Remove $name")
+                        Column(Modifier.weight(1f)) {
+                            Text(name, style = MaterialTheme.typography.titleSmall)
+                            Text(
+                                "$count ${if (count == 1) "set" else "sets"}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        TextButton(onClick = { switchExercise(id, index) }) { Text("Edit $name") }
+                        TextButton(
+                            onClick = {
+                                blocks = ArrayList(blocks.filterIndexed { i, _ -> i != index })
+                                if (activeIndex > index) activeIndex--
+                            },
+                            colors =
+                                ButtonDefaults.textButtonColors(
+                                    contentColor = MaterialTheme.colorScheme.error
+                                ),
+                        ) {
+                            Text("Remove $name")
+                        }
                     }
                 }
             }
         }
-        StrengthDetailsToggle("Session details (optional)", sessionDetails) {
+        StrengthDetailsToggle("Session details (optional)", sessionDetails, Glyph.NOTES) {
             sessionDetails = !sessionDetails
         }
         if (sessionDetails)
@@ -531,9 +564,11 @@ internal fun StrengthForm(
                     }
             val exercisesLabel = if (exerciseCount == 1) "exercise" else "exercises"
             val setsLabel = if (setCount == 1) "set" else "sets"
-            SectionTitle(
-                "Workout summary",
-                "$exerciseCount $exercisesLabel · $setCount $setsLabel in draft",
+            Text(
+                "$exerciseCount $exercisesLabel · $setCount $setsLabel",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = CoachSpace.Related),
             )
         }
         Button(

@@ -86,7 +86,7 @@ class AuthoredGymNowScreenTest {
             model.saveSet()
         }
         await { execution()!!.actualSets().size == 1 }
-        compose.onNodeWithText("Saved sets").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("strength-set-saved-1").performScrollTo().assertIsDisplayed()
         capturePart2(app, "gym-planned-set")
         compose.runOnIdle { model.finish(true) }
         await { execution()!!.status() == GymExecution.Status.FINISHED }

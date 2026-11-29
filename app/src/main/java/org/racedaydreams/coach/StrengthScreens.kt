@@ -140,12 +140,14 @@ internal fun ExercisePicker(
     buttonLabel: String? = null,
     showExclusionNotice: Boolean = buttonLabel == null,
     modifier: Modifier = Modifier.fillMaxWidth(),
+    chip: Boolean = false,
 ) {
     var menu by remember { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
-    OutlinedButton(onClick = { menu = true }, modifier = modifier.heightIn(min = 48.dp)) {
-        Text(buttonLabel ?: state.exercises.firstOrNull { it.id() == selected }?.name() ?: "Choose exercise")
-    }
+    val label = buttonLabel ?: state.exercises.firstOrNull { it.id() == selected }?.name() ?: "Choose exercise"
+    // A compact chip inside the exercise card; a full-width button elsewhere.
+    if (chip) org.racedaydreams.coach.strength.StrengthChipAction(label, Glyph.SWAP, { menu = true }, modifier = modifier)
+    else OutlinedButton(onClick = { menu = true }, modifier = modifier.heightIn(min = 48.dp)) { Text(label) }
     if (showExclusionNotice && state.exerciseExclusions.any { it.exerciseId() == selected }) {
         Text("Excluded from recommendations. Existing actuals remain editable; search to choose it explicitly.", style = MaterialTheme.typography.bodySmall)
     }

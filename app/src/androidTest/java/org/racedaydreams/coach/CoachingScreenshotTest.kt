@@ -2219,7 +2219,7 @@ class CoachingScreenshotTest {
             awaitGymReady {
                 it.view?.accepted()?.execution()?.origin() == GymExecution.Origin.CUSTOM
             }
-            await("Current set")
+            await("Save actual set")
             val executionId = gymNowModel().state.value.view!!.accepted()!!.execution().id()
             Assert.assertEquals("", gymNowModel().state.value.form.kilograms)
             Assert.assertEquals("", gymNowModel().state.value.form.repetitions)
@@ -2245,14 +2245,14 @@ class CoachingScreenshotTest {
                 context.resources.configuration.uiMode and
                     android.content.res.Configuration.UI_MODE_NIGHT_MASK,
             )
-            alignHeading("Current set")
+            alignHeading("Bench Press")
             capture("gym-workout-dark")
             pauseGymForRelaunch()
 
             shell("settings put system font_scale 2.0")
             reopenAndRecoverGym(executionId, 2)
             Assert.assertTrue(context.resources.configuration.fontScale >= 1.99f)
-            alignHeading("Current set")
+            alignHeading("Bench Press")
             capture("gym-workout-large-font")
             pauseGymForRelaunch()
 

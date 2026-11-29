@@ -28,15 +28,49 @@ fun DateInput(
     onChange: (String) -> Unit,
     optional: Boolean = false,
     latest: LocalDate? = null,
+    compact: Boolean = false,
 ) {
     var open by rememberSaveable { mutableStateOf(false) }
     val parsed = runCatching { LocalDate.parse(value) }.getOrNull()
-    OutlinedButton(
-        onClick = { open = true },
-        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-    ) {
-        Text("$label: ${parsed?.let(::friendlyDate) ?: "Choose date"}")
-    }
+    val text = "$label: ${parsed?.let(::friendlyDate) ?: "Choose date"}"
+    if (compact) {
+        // A small date pill under a page title; its accessible text keeps the field's name.
+        val colours = MaterialTheme.colorScheme
+        Surface(
+            onClick = { open = true },
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(50),
+            color = colours.secondaryContainer,
+            contentColor = colours.onSecondaryContainer,
+            modifier =
+                Modifier.heightIn(min = 48.dp).clearAndSetSemantics {
+                    this.text = androidx.compose.ui.text.AnnotatedString(text)
+                    role = Role.Button
+                    onClick {
+                        open = true
+                        true
+                    }
+                },
+        ) {
+            Row(
+                Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+            ) {
+                GlyphIcon(Glyph.CALENDAR, colours.onSecondaryContainer, 18.dp)
+                Text(
+                    parsed?.let(::friendlyDate) ?: "Choose date",
+                    style = MaterialTheme.typography.labelLarge,
+                )
+                Text("▾", color = colours.onSecondaryContainer)
+            }
+        }
+    } else
+        OutlinedButton(
+            onClick = { open = true },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        ) {
+            Text(text)
+        }
     if (optional && parsed != null)
         TextButton(onClick = { onChange("") }, modifier = Modifier.heightIn(min = 48.dp)) {
             Text("Clear date")

@@ -155,7 +155,7 @@ class GymNowScreenTest {
         enter("Actual repetitions", "7")
         compose.onNodeWithText("RPE · optional").assertDoesNotExist()
         androidx.test.espresso.Espresso.closeSoftKeyboard()
-        compose.onNodeWithText("Current set").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("strength-set-entry").performScrollTo().assertIsDisplayed()
         capturePart2(application, "gym-current-set")
         click("Warm-up and effort (optional)")
         click("Use RIR")
@@ -166,7 +166,7 @@ class GymNowScreenTest {
         assertNotEquals(originalInputId, model.state.value.form.id)
         assertEquals("", model.state.value.form.repetitions)
         assertEquals("", model.state.value.form.effort)
-        compose.onNodeWithText("Saved sets").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("strength-set-saved-1").performScrollTo().assertIsDisplayed()
         compose
             .onNodeWithTag("strength-set-saved-1")
             .assertIsDisplayed()
