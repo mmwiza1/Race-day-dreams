@@ -10,6 +10,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
@@ -345,7 +348,7 @@ class GymNowScreenTest {
             compose.onNodeWithText("Bench Press").performScrollTo()
             compose.onNodeWithTag("strength-set-saved-1").assertIsDisplayed()
             compose.onNodeWithText("Last time").assertIsDisplayed()
-            capturePart2(application, "rich-workspace")
+            reviewCapture("rich-workspace")
             enter("Actual repetitions", "6")
             click("Save actual set")
             await { execution()?.actualSets()?.size == 3 }
@@ -354,13 +357,13 @@ class GymNowScreenTest {
             log("52.5", "9")
             add("overhead-press")
             log("40", "8")
-            capturePart2(application, "rich-third-exercise")
+            reviewCapture("rich-third-exercise")
             click("Finish and save workout")
             await { execution()?.status() == GymExecution.Status.FINISHED }
             compose.onNodeWithText("Workout saved").performScrollTo().assertIsDisplayed()
-            capturePart2(application, "rich-completion")
+            reviewCapture("rich-completion")
             compose.onNodeWithText("Done").performScrollTo()
-            capturePart2(application, "rich-completion-sets")
+            reviewCapture("rich-completion-sets")
             val saved =
                 io { CoachingStore(application).strength() }
                     .single { it.id() == execution()!!.id() }
@@ -831,6 +834,22 @@ class GymNowScreenTest {
             }
         return ViewModelProvider(store, factory)[GymNowViewModel::class.java].also {
             models.add(it)
+        }
+    }
+
+    /**
+     * Visual-review capture rendered by Compose itself (no system screenshot service), written to
+     * the app's files only when the review argument is supplied. Name gets the theme suffix.
+     */
+    private fun reviewCapture(name: String) {
+        val arguments = androidx.test.platform.app.InstrumentationRegistry.getArguments()
+        val label = arguments.getString("part2Evidence") ?: return
+        if (label !in setOf("light", "dark")) return
+        val suffix = if (arguments.getString("largeText") == "true") "large" else label
+        compose.waitForIdle()
+        val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
+        java.io.File(application.filesDir, "$name-$suffix.png").outputStream().use {
+            check(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it))
         }
     }
 
