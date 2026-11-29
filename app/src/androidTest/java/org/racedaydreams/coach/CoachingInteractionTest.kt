@@ -294,6 +294,12 @@ internal fun androidx.compose.ui.test.junit4.ComposeTestRule.reviewRootCapture(c
     val label = arguments.getString("part2Evidence") ?: return
     if (label !in setOf("light", "dark")) return
     val suffix = if (arguments.getString("largeText") == "true") "large" else label
+    // Dialogs open in their own window, which takes the device font scale rather than a
+    // test's density override, so 200% evidence needs the device itself at 200%.
+    if (suffix == "large")
+        check(context.resources.configuration.fontScale >= 1.5f) {
+            "200% evidence requires the device font scale at 2.0 so dialogs scale too"
+        }
     waitForIdle()
     val dialogs = onAllNodes(isDialog())
     val target =

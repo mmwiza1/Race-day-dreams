@@ -318,9 +318,34 @@ Logging a problem takes a grade tap, an attempts count and one outcome.
   200% pass on the API 28 emulator. Full CI, native iOS, physical devices and manual
   screen-reader checks remain unverified.
 
+### Owner decision on D
+
+On 29 November the owner visually approved checkpoint D and the two Running corrections.
+These items were handled before checkpoint E:
+
+- **Problem dialog compacted at standard text sizes:**
+  - a one-line selected-grade heading;
+  - a single "Grade" label;
+  - the attempts stepper inline with its label;
+  - the three outcome choices side by side where width allows (stacked at large text).
+  Grade systems, grade options, outcome rules, 48 dp targets and storage are unchanged.
+- **200% evidence defect fixed.** The 200% runs emulated large text with a composition
+  density override. Dialogs open in their own window and take the device font scale
+  instead, so the Bouldering grade and attempts dialogs and the Running finish dialog were
+  captured at 100% (byte-identical to dark). 200% runs now set the device font scale to
+  2.0, and both capture helpers refuse to save 200% evidence otherwise. The real app is
+  unaffected: its large text comes from the device setting, which dialogs inherit.
+
+### Phase 8 integration follow-ups from D (not blockers)
+
+- Test larger climbing sessions: many problems, long names, both grade systems and long
+  durations.
+- Capture the Strength dashboard Bouldering card in dark and at 200%; its test has a fixed
+  light theme.
+
 ## Next safe step
 
-Checkpoint D (Bouldering) is implemented and awaiting owner visual approval.
-Stop here; do not start E (Progress) before approval. Continue D → G on this branch, one
+Checkpoint D is approved with refinements. Checkpoint E (Progress and analytics) is in
+progress. Stop for owner visual approval after E; do not start F before approval. Continue D → G on this branch, one
 checkpoint at a time. No PR, merge or release without owner authorisation. Use
 the [continuation guide](../CONTINUE_CODEX.md).

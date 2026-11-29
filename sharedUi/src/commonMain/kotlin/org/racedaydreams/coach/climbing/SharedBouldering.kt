@@ -498,6 +498,8 @@ private fun OutcomeOption(
     outcome: ClimbOutcome,
     selected: Boolean,
     enabled: Boolean,
+    compact: Boolean = false,
+    modifier: Modifier = Modifier.fillMaxWidth(),
     choose: () -> Unit,
 ) {
     val colours = MaterialTheme.colorScheme
@@ -511,8 +513,8 @@ private fun OutcomeOption(
                 if (selected) colours.primary else colours.outline,
             ),
         modifier =
-            Modifier.fillMaxWidth()
-                .heightIn(min = 56.dp)
+            modifier
+                .heightIn(min = if (compact) 72.dp else 56.dp)
                 .alpha(if (enabled) 1f else 0.45f)
                 .testTag("outcome-${outcome.name}")
                 .selectable(
@@ -522,19 +524,34 @@ private fun OutcomeOption(
                     onClick = choose,
                 ),
     ) {
-        Row(
-            Modifier.padding(horizontal = CoachSpace.Card, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Card),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            OutcomeDisc(outcome, 36.dp)
-            Text(
-                outcome.label,
-                Modifier.weight(1f),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-            )
-        }
+        if (compact)
+            Column(
+                Modifier.padding(vertical = 8.dp, horizontal = 4.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+            ) {
+                OutcomeDisc(outcome, 30.dp)
+                Text(
+                    outcome.label,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                    maxLines = 1,
+                )
+            }
+        else
+            Row(
+                Modifier.padding(horizontal = CoachSpace.Card, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(CoachSpace.Card),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                OutcomeDisc(outcome, 36.dp)
+                Text(
+                    outcome.label,
+                    Modifier.weight(1f),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                )
+            }
     }
 }
 
@@ -811,16 +828,25 @@ private fun ProblemEditor(
                     shape = MaterialTheme.shapes.large,
                     modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
                 ) {
-                    Column(Modifier.padding(CoachSpace.Inset)) {
-                        Text("Selected grade", style = MaterialTheme.typography.labelLarge)
+                    // One compact line: the choice stays prominent without pushing the grid down.
+                    Row(
+                        Modifier.padding(horizontal = CoachSpace.Inset, vertical = 10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(CoachSpace.Card),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            "Selected grade",
+                            Modifier.weight(1f),
+                            style = MaterialTheme.typography.labelLarge,
+                        )
                         Text(
                             grade ?: "Ungraded",
-                            style = MaterialTheme.typography.displaySmall,
+                            style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.Bold,
                         )
                     }
                 }
-                Text("Grade system", style = MaterialTheme.typography.labelLarge)
+                Text("Grade", style = MaterialTheme.typography.labelLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     for (s in GradeSystem.values()) CoachFilterChip(
                         selected = s == system,
@@ -834,7 +860,6 @@ private fun ProblemEditor(
                         modifier = Modifier.heightIn(min = 48.dp),
                     )
                 }
-                Text("Grade", style = MaterialTheme.typography.labelLarge)
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalArrangement = Arrangement.spacedBy(2.dp),
@@ -852,26 +877,26 @@ private fun ProblemEditor(
                         modifier = Modifier.testTag("grade-$label"),
                     )
                 }
-                Text("Attempts", style = MaterialTheme.typography.labelLarge)
                 Row(
                     Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(CoachSpace.Card),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
+                    Text("Attempts", style = MaterialTheme.typography.labelLarge)
                     FilledTonalButton(
                         onClick = { attempts = (attempts - 1).coerceAtLeast(1) },
                         enabled = attempts > 1,
                         shape = RoundedCornerShape(50),
                         contentPadding = PaddingValues(0.dp),
                         modifier =
-                            Modifier.size(56.dp).semantics { contentDescription = "Fewer attempts" },
+                            Modifier.size(48.dp).semantics { contentDescription = "Fewer attempts" },
                     ) {
                         Text("−", style = MaterialTheme.typography.headlineSmall)
                     }
                     Text(
                         attempts.toString(),
                         style =
-                            MaterialTheme.typography.displaySmall.copy(
+                            MaterialTheme.typography.headlineMedium.copy(
                                 fontWeight = FontWeight.Bold,
                                 fontFeatureSettings = "tnum",
                             ),
@@ -890,20 +915,37 @@ private fun ProblemEditor(
                         shape = RoundedCornerShape(50),
                         contentPadding = PaddingValues(0.dp),
                         modifier =
-                            Modifier.size(56.dp).semantics { contentDescription = "More attempts" },
+                            Modifier.size(48.dp).semantics { contentDescription = "More attempts" },
                     ) {
                         Text("+", style = MaterialTheme.typography.headlineSmall)
                     }
                 }
                 Text("Outcome", style = MaterialTheme.typography.labelLarge)
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    for (o in ClimbOutcome.values()) OutcomeOption(
-                        o,
-                        selected = o == outcome,
-                        enabled = o != ClimbOutcome.FLASH || attempts == 1,
-                    ) {
-                        outcome = o
-                    }
+                // Side by side where width and text size allow; stacked otherwise.
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val together = maxWidth >= 260.dp && LocalDensity.current.fontScale < 1.5f
+                    if (together)
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            for (o in ClimbOutcome.values()) OutcomeOption(
+                                o,
+                                selected = o == outcome,
+                                enabled = o != ClimbOutcome.FLASH || attempts == 1,
+                                compact = true,
+                                modifier = Modifier.weight(1f),
+                            ) {
+                                outcome = o
+                            }
+                        }
+                    else
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            for (o in ClimbOutcome.values()) OutcomeOption(
+                                o,
+                                selected = o == outcome,
+                                enabled = o != ClimbOutcome.FLASH || attempts == 1,
+                            ) {
+                                outcome = o
+                            }
+                        }
                 }
                 if (attempts > 1)
                     Text(

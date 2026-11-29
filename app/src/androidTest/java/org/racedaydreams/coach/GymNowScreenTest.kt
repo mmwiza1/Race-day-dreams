@@ -841,6 +841,11 @@ class GymNowScreenTest {
         val label = arguments.getString("part2Evidence") ?: return
         if (label !in setOf("light", "dark")) return
         val suffix = if (arguments.getString("largeText") == "true") "large" else label
+        // Keep 200% evidence honest: dialogs take the device font scale, not the override.
+        if (suffix == "large")
+            check(application.resources.configuration.fontScale >= 1.5f) {
+                "200% evidence requires the device font scale at 2.0 so dialogs scale too"
+            }
         compose.waitForIdle()
         val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
         java.io.File(application.filesDir, "$name-$suffix.png").outputStream().use {
