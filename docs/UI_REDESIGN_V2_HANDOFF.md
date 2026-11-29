@@ -343,6 +343,42 @@ These items were handled before checkpoint E:
 - Capture the Strength dashboard Bouldering card in dark and at 200%; its test has a fixed
   light theme.
 
+## Claude checkpoint E · Progress and analytics
+
+Direction: Progress leads with the answer. For the chosen period it gives the headline
+figure, how it changed against the equivalent previous period, and exactly which dates are
+compared. Charts and supporting figures follow, then drill-downs. All numbers come from the
+existing authoritative calculations (`DashboardAnalytics`, `ClimbingAnalytics`); the new
+code only presents and compares them.
+
+- **Period headline** (`PeriodHeadline`), in the Progress green:
+  - the metric and period, a large figure and a detail line;
+  - a comparison pill against the previous period;
+  - both date ranges.
+  Running uses distance (tagged `kpi-Distance`); Bouldering uses sends.
+- **Comparisons** (`Comparison`, `ComparisonPill`):
+  - an arrow and words, never colour alone, with green only when the change is an
+    improvement (a lower pace is better);
+  - tiles show the change alone, with the full sentence read to screen readers;
+  - the section caption names the comparison period;
+  - with no earlier history, the screen says so instead of showing a pill.
+- **Running:**
+  - the headline, then the existing weekly trend explorer and its run drill-down;
+  - average pace, longest run (drill-down to the run), consistency and plan completion;
+  - consistency counts weeks of the period with a run, from the existing weekly series.
+- **Strength:** stays chart-first (exercise progression with recorded heaviest sets and
+  estimated 1RM), then workouts, working sets with change, recorded-best improvements and
+  programme completion. No tonnage.
+- **Bouldering:** a new tab, shown only when climbing sessions exist. It has:
+  - a sends headline;
+  - sessions, highest send, flashes and send rate (sends ÷ problems tried);
+  - grade distribution and hardest send by week, reusing the Bouldering charts;
+  - an "Open bouldering sessions" drill-down.
+  Android and iOS now pass climbing sessions into Progress; the iOS Kotlin compiles.
+- **Empty state:** with no runs, a card explains what to do and what will appear, instead
+  of an empty chart.
+- **Tabs:** four tabs scroll; three tabs wrap long labels instead of truncating them.
+
 ## Next safe step
 
 Checkpoint D is approved with refinements. Checkpoint E (Progress and analytics) is in

@@ -43,9 +43,15 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 - Checkpoint D (Bouldering) is implemented: live session, problem editor, outcome marks,
   home, history and the Strength card. Read the handoff's "Claude checkpoint D" section and
   the [Bouldering review](docs/design-review/claude-d-bouldering/README.md).
-- Stop for owner visual approval of checkpoint D. E (Progress), F (supporting screens)
-  and G (integration) follow only after explicit approval. No PR, main merge, release
-  or manual CI run.
+- The owner approved D with refinements (compact problem dialog, honest 200% dialog
+  evidence), both done, and authorised E.
+- Checkpoint E (Progress and analytics) is implemented: period headlines with previous-period
+  comparisons and date ranges, comparison pills, running consistency, a Bouldering tab and a
+  useful empty state. Read the handoff's "Claude checkpoint E" section and the
+  [Progress review](docs/design-review/claude-e-progress/README.md).
+- Stop for owner visual approval of checkpoint E. F (supporting screens) and G
+  (integration) follow only after explicit approval. No PR, main merge, release or manual
+  CI run.
 
 ## Previous task — Parts 1–4 integration and 0.17.0-test1 publication
 
