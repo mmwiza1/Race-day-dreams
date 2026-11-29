@@ -258,10 +258,15 @@ figure system is reused before, during and after a run, and on Today.
 - **Shared fix:** the Android `CheckRow` is now one toggleable, left-aligned row (it
   previously centred its label in a text button) across all 23 uses.
 - New glyphs: pause, stop, timer, gauge and heart.
+- Evidence: [Running and Today review](design-review/claude-c-running/README.md).
+  Implementation `554522016c7050c231a75581d28eb08224db845e`. Review flows pass in light, dark and 200%, and the existing
+  live-panel, run-summary and recorded-workout tests pass on the API 28 emulator. The
+  full GymNowScreenTest class did not complete within its time limit. Full CI, native
+  iOS, physical devices and manual screen-reader checks remain unverified.
 
 ## Next safe step
 
-Checkpoint C (Running and Today) is in progress. Stop for owner visual approval after
-C; do not start D (Bouldering) before approval. Continue D → G on this branch, one
+Checkpoint C (Running and Today) is implemented and awaiting owner visual approval.
+Stop here; do not start D (Bouldering) before approval. Continue D → G on this branch, one
 checkpoint at a time. No PR, merge or release without owner authorisation. Use
 the [continuation guide](../CONTINUE_CODEX.md).
