@@ -264,9 +264,33 @@ figure system is reused before, during and after a run, and on Today.
   full GymNowScreenTest class did not complete within its time limit. Full CI, native
   iOS, physical devices and manual screen-reader checks remain unverified.
 
+### Owner decision on C
+
+On 29 November the owner visually approved checkpoint C, subject to two refinements made
+before checkpoint D:
+- Pause/Resume is always the filled primary control. Finish & save is a distinct outlined
+  action that keeps its confirmation.
+- In the route view, a compact distance, elapsed-time and pace strip sits above the
+  route, so the figures stay glanceable without scrolling. The offline route itself is
+  unchanged.
+
+Checkpoint D (Bouldering) is authorised after those refinements. Pause for approval
+after D.
+
+### Phase 8 integration follow-ups from C (not blockers)
+
+- Re-run the full GymNowScreenTest class, which did not complete within its limit.
+- Verify checkbox-row interaction and accessibility on every screen using `CheckRow`.
+- Verify paused-state metric contrast in light and dark modes.
+- Verify long-duration clocks, marathon distances, imperial units and compact devices.
+- Confirm treadmill entry and recovery guidance stay consistent with the redesigned
+  running experience.
+- Verify physical-device GPS recording, background recording and native iOS.
+- Review Today density, and keep meaningful actions prominent on rest days.
+
 ## Next safe step
 
-Checkpoint C (Running and Today) is implemented and awaiting owner visual approval.
-Stop here; do not start D (Bouldering) before approval. Continue D → G on this branch, one
+Checkpoint C is approved with refinements. Checkpoint D (Bouldering) is in progress.
+Stop for owner visual approval after D; do not start E (Progress) before approval. Continue D → G on this branch, one
 checkpoint at a time. No PR, merge or release without owner authorisation. Use
 the [continuation guide](../CONTINUE_CODEX.md).

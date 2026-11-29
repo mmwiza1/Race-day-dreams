@@ -90,7 +90,7 @@ class SharedBoulderingScreenTest {
                     .onNode(hasText("Selected grade") and hasText("V4"))
                     .performScrollTo()
                     .assertIsDisplayed()
-                capturePart2(context, "piece5-grade")
+                compose.reviewRootCapture(context, "piece5-grade")
             }
         }
         val flash = compose.onNodeWithTag("outcome-FLASH")
@@ -109,7 +109,7 @@ class SharedBoulderingScreenTest {
         selectedOutcome.assertIsSelected()
         if (outcome == ClimbOutcome.SEND && extraAttempts > 0) {
             compose.onNodeWithTag("climbing-attempts").assert(hasContentDescription("4 attempts"))
-            capturePart2(context, "piece5-attempts")
+            compose.reviewRootCapture(context, "piece5-attempts")
         }
         compose.onNodeWithTag("climbing-save-problem").assertIsDisplayed().performClick()
         compose.waitForIdle()
@@ -122,7 +122,17 @@ class SharedBoulderingScreenTest {
         var detail by mutableStateOf("")
         val today = LocalDate.now()
         compose.setContent {
-            val dark = InstrumentationRegistry.getArguments().getString("part2Evidence") == "dark"
+            val arguments = InstrumentationRegistry.getArguments()
+            val large = arguments.getString("largeText") == "true"
+            val dark = arguments.getString("part2Evidence") == "dark" || large
+            val density = androidx.compose.ui.platform.LocalDensity.current
+            androidx.compose.runtime.CompositionLocalProvider(
+                androidx.compose.ui.platform.LocalDensity provides
+                    androidx.compose.ui.unit.Density(
+                        density.density,
+                        if (large) 2f else density.fontScale,
+                    )
+            ) {
             RaceDayTheme(darkTheme = dark, dynamicColour = false) {
                 DisciplineAppearance(
                     if (dark) mapOf(ColourDiscipline.BOULDERING to AccentColour.VIOLET)
@@ -185,6 +195,7 @@ class SharedBoulderingScreenTest {
                     }
                 }
             }
+            }
         }
         // New climber: honest empty state, offered only after the device has been read.
         compose.waitUntil(5_000) {
@@ -201,17 +212,19 @@ class SharedBoulderingScreenTest {
             .performScrollTo()
             .assertExists()
 
-        capturePart2(context, "piece5-empty")
+        compose.reviewRootCapture(context, "piece5-empty")
         compose.onNodeWithText("Start bouldering session").performScrollTo().performClick()
         awaitTag("climbing-elapsed", model)
-        capturePart2(context, "piece5-active")
+        compose.reviewRootCapture(context, "piece5-active")
         addProblem("V4", 0, ClimbOutcome.FLASH)
         addProblem("V5", 3, ClimbOutcome.SEND)
         addProblem(null, 1, ClimbOutcome.NOT_SENT)
         assertSessionFigures(7)
+        compose.onNodeWithTag("climbing-elapsed").performScrollTo()
+        compose.reviewRootCapture(context, "piece5-session-logged")
         compose.onNodeWithText("Recent problems").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Not sent", substring = false).performScrollTo().assertIsDisplayed()
-        capturePart2(context, "piece5-recent-problems")
+        compose.reviewRootCapture(context, "piece5-recent-problems")
 
         // An interrupted app: a new coordinator over the same database finds the unsaved session.
         compose.waitUntil(5_000) { SqliteClimbing(database).draft()?.problems?.size == 3 }
@@ -231,7 +244,7 @@ class SharedBoulderingScreenTest {
             .performScrollTo()
             .assertIsDisplayed()
         compose.onNodeWithTag("climbing-save-session").performScrollTo().assertIsDisplayed()
-        capturePart2(context, "piece5-save-error")
+        compose.reviewRootCapture(context, "piece5-save-error")
         assertEquals(0, SqliteClimbing(database).sessions().size)
         compose.onNodeWithTag("climbing-minutes").performScrollTo().performTextReplacement("75")
         assertEquals(75L * 60, resumed.state.value.draft?.durationSeconds)
@@ -240,7 +253,7 @@ class SharedBoulderingScreenTest {
         compose.onNodeWithText("1 h 15 min", substring = true).assertExists()
         assertSessionFigures(7)
         compose.onNodeWithText("Bouldering session saved.").performScrollTo().assertIsDisplayed()
-        capturePart2(context, "piece5-saved")
+        compose.reviewRootCapture(context, "piece5-saved")
         assertEquals(null, SqliteClimbing(database).draft())
 
         compose.onNodeWithText("Back").performScrollTo().performClick()
@@ -277,7 +290,7 @@ class SharedBoulderingScreenTest {
         historyRow.performScrollTo().assertIsDisplayed().assertHasClickAction()
         val summary = hasText("2 / 3 sent", substring = true)
         historyRow.assert(summary or hasAnyDescendant(summary))
-        capturePart2(context, "piece5-history")
+        compose.reviewRootCapture(context, "piece5-history")
         historyRow.performClick()
         assertEquals(saved.id, detail)
         compose.onNodeWithText("Correct session").performScrollTo().performClick()

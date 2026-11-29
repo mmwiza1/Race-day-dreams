@@ -2,23 +2,30 @@
 
 package org.racedaydreams.coach.climbing
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import org.racedaydreams.coach.*
 import org.racedaydreams.domain.climbing.*
@@ -90,7 +97,7 @@ fun SharedBoulderingHome(
     // Same composition as the Strength tab: one hero carries starting or resuming a session.
     ScreenHero(
         Discipline.BOULDERING,
-        Glyph.TREND,
+        Glyph.PEAK,
         "Climbing",
         "Bouldering",
         when {
@@ -273,9 +280,30 @@ private fun SessionRow(
             Modifier.fillMaxWidth()
                 .heightIn(min = CoachSpace.Touch)
                 .padding(vertical = CoachSpace.Related),
-            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Card),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            // The session's hardest send leads, as a grade tile; a peak marks none sent.
+            Box(
+                Modifier.size(56.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(
+                        if (hardest != null) MaterialTheme.colorScheme.primaryContainer
+                        else MaterialTheme.colorScheme.surfaceContainerHighest
+                    )
+                    .clearAndSetSemantics {},
+                contentAlignment = Alignment.Center,
+            ) {
+                if (hardest != null)
+                    Text(
+                        gradeText(hardest, preferred).substringBefore(" "),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        maxLines = 1,
+                    )
+                else GlyphIcon(Glyph.PEAK, MaterialTheme.colorScheme.onSurfaceVariant, 24.dp)
+            }
             Column(
                 Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
@@ -283,6 +311,7 @@ private fun SessionRow(
                 Text(
                     session.location.ifBlank { "Bouldering" },
                     style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
                 )
                 Text(
                     "${friendlyDate(session.date())} · ${climbingTime(session.durationSeconds)}",
@@ -389,81 +418,156 @@ private fun Progression(
 
 @Composable
 private fun SessionFigures(problems: List<ClimbingProblem>) {
-    val figures =
-        listOf(
-            Stat("Attempts", problems.sumOf { it.attempts }.toString()),
-            Stat("Sends", problems.count { it.sent() }.toString()),
-            Stat("Flashes", problems.count { it.outcome == ClimbOutcome.FLASH }.toString()),
+    Box(Modifier.fillMaxWidth().testTag("climbing-problem-summary")) {
+        LiveSecondaryMetrics(
+            listOf(
+                LiveFigure(Glyph.LIST, "Attempts", problems.sumOf { it.attempts }.toString()),
+                LiveFigure(Glyph.CHECK, "Sends", problems.count { it.sent() }.toString()),
+                LiveFigure(
+                    Glyph.SPARK,
+                    "Flashes",
+                    problems.count { it.outcome == ClimbOutcome.FLASH }.toString(),
+                ),
+            ),
+            LocalDensity.current.fontScale >= 1.5f,
         )
-    BoxWithConstraints(Modifier.fillMaxWidth().testTag("climbing-problem-summary")) {
-        if (LocalDensity.current.fontScale < 1.5f && maxWidth >= 230.dp) {
+    }
+}
+
+/** Activity identity and, for a session in progress, a live state pill. */
+@Composable
+private fun BoulderingSessionHeader(title: String, live: Boolean) {
+    val colours = MaterialTheme.colorScheme
+    val large = LocalDensity.current.fontScale >= 1.5f
+    val pill: @Composable () -> Unit = {
+        Surface(
+            shape = RoundedCornerShape(50),
+            color = colours.primaryContainer,
+            contentColor = colours.onPrimaryContainer,
+            border = BorderStroke(1.dp, colours.primary),
+        ) {
             Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+                Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                figures.forEach { StatBlock(it, Modifier.weight(1f)) }
-            }
-        } else {
-            Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Related)) {
-                figures.forEach { StatBlock(it) }
+                Box(Modifier.size(10.dp).clip(RoundedCornerShape(50)).background(colours.primary))
+                Text(
+                    "LIVE SESSION",
+                    style = MaterialTheme.typography.labelLarge.copy(letterSpacing = 1.sp),
+                    fontWeight = FontWeight.Bold,
+                )
             }
         }
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Card),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                Modifier.size(44.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(colours.primaryContainer)
+                    .clearAndSetSemantics {},
+                contentAlignment = Alignment.Center,
+            ) {
+                GlyphIcon(Glyph.PEAK, colours.onPrimaryContainer, 26.dp)
+            }
+            Text(
+                title,
+                Modifier.weight(1f).semantics { heading() },
+                style =
+                    MaterialTheme.typography.headlineSmall.copy(
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = (-0.3).sp,
+                    ),
+            )
+            if (live && !large) pill()
+        }
+        if (live && large) pill()
+    }
+}
+
+/** A distinct mark per outcome: shape, glyph and words, never colour alone. */
+@Composable
+private fun OutcomeDisc(outcome: ClimbOutcome, size: androidx.compose.ui.unit.Dp = 48.dp) {
+    val colours = MaterialTheme.colorScheme
+    val (fill, tint, glyph) =
+        when (outcome) {
+            ClimbOutcome.FLASH -> Triple(colours.primary, colours.onPrimary, Glyph.SPARK)
+            ClimbOutcome.SEND ->
+                Triple(colours.primaryContainer, colours.onPrimaryContainer, Glyph.CHECK)
+            ClimbOutcome.NOT_SENT ->
+                Triple(Color.Transparent, colours.onSurfaceVariant, Glyph.CROSS)
+        }
+    Box(
+        Modifier.size(size)
+            .clip(RoundedCornerShape(50))
+            .background(fill)
+            .then(
+                if (outcome == ClimbOutcome.NOT_SENT)
+                    Modifier.border(1.5.dp, colours.outline, RoundedCornerShape(50))
+                else Modifier
+            )
+            .clearAndSetSemantics {},
+        contentAlignment = Alignment.Center,
+    ) {
+        GlyphIcon(glyph, tint, size * 0.5f)
     }
 }
 
 @Composable
 private fun ClimbRow(problem: ClimbingProblem, preferred: GradeSystem, edit: (() -> Unit)? = null) {
-    val summary: @Composable (Modifier) -> Unit = { modifier ->
-        Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(gradeText(problem.grade, preferred), style = MaterialTheme.typography.titleLarge)
-            if (problem.name.isNotBlank())
-                Text(problem.name, style = MaterialTheme.typography.bodyMedium)
-            Text(plural(problem.attempts, "attempt"), style = MaterialTheme.typography.bodySmall)
-        }
-    }
-    val outcome: @Composable () -> Unit = {
-        Surface(
-            color =
-                if (problem.sent()) Discipline.BOULDERING.container()
-                else MaterialTheme.colorScheme.surfaceContainerHighest,
-            contentColor =
-                if (problem.sent()) Discipline.BOULDERING.onContainer()
-                else MaterialTheme.colorScheme.onSurface,
-            shape = MaterialTheme.shapes.small,
-        ) {
-            Text(
-                problem.outcome.label,
-                modifier =
-                    Modifier.padding(horizontal = CoachSpace.Related, vertical = CoachSpace.Tiny),
-                style = MaterialTheme.typography.labelMedium,
-            )
-        }
-    }
+    val colours = MaterialTheme.colorScheme
+    val large = LocalDensity.current.fontScale >= 1.5f
     val content: @Composable () -> Unit = {
-        FlowRow(
+        Row(
             Modifier.fillMaxWidth()
-                .heightIn(min = CoachSpace.Touch)
-                .padding(vertical = CoachSpace.Related)
+                .heightIn(min = 72.dp)
+                .padding(horizontal = CoachSpace.Inset, vertical = CoachSpace.Related)
                 .semantics(mergeDescendants = true) {},
-            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
-            verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
-            maxItemsInEachRow = if (LocalDensity.current.fontScale >= 1.5f) 1 else 3,
-            itemVerticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Card),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            summary(Modifier.weight(1f))
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                outcome()
-                if (edit != null)
-                    GlyphIcon(Glyph.CHEVRON, MaterialTheme.colorScheme.onSurfaceVariant)
+            OutcomeDisc(problem.outcome)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    gradeText(problem.grade, preferred),
+                    style =
+                        MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                )
+                if (problem.name.isNotBlank())
+                    Text(problem.name, style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    plural(problem.attempts, "attempt"),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colours.onSurfaceVariant,
+                )
+                if (large)
+                    Text(
+                        problem.outcome.label,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = if (problem.sent()) colours.primary else colours.onSurfaceVariant,
+                    )
             }
+            if (!large)
+                Text(
+                    problem.outcome.label,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = if (problem.sent()) colours.primary else colours.onSurfaceVariant,
+                )
+            if (edit != null)
+                Box(Modifier.clearAndSetSemantics {}) {
+                    GlyphIcon(Glyph.CHEVRON, colours.onSurfaceVariant)
+                }
         }
     }
     if (edit == null) content()
-    else
-        Surface(onClick = edit, color = MaterialTheme.colorScheme.surfaceContainerLow) { content() }
+    else Surface(onClick = edit, color = Color.Transparent) { content() }
 }
 
 /** Logging problems for the unsaved session (live or past) or a saved session being corrected. */
@@ -486,7 +590,7 @@ fun SharedBoulderingSession(
         return@CoachPage
     }
     val editing = state.editing != null
-    CoachHeading(if (editing) "Correct session" else "Bouldering session")
+    BoulderingSessionHeader(if (editing) "Correct session" else "Bouldering session", target.live())
     Feedback(state)
     if (target.live()) {
         var elapsed by remember { mutableStateOf(target.elapsedSeconds(now())) }
@@ -497,21 +601,17 @@ fun SharedBoulderingSession(
                 delay(1_000)
             }
         }
-        HeroSurface(Discipline.BOULDERING, Glyph.TREND, "Live session") {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Climbing for", style = MaterialTheme.typography.titleMedium)
-                Text(
-                    climbingTime(elapsed),
-                    style = MaterialTheme.typography.displaySmall,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.testTag("climbing-elapsed"),
-                )
-                Text(
-                    "Started ${friendlyDate(org.racedaydreams.domain.time.CalendarDates.atOffset(target.startedAt, target.offset))}",
-                    color = LocalContentColor.current.copy(alpha = 0.85f),
-                )
-            }
-        }
+        LiveHeroDistance(
+            climbingTime(elapsed),
+            paused = false,
+            label = "Climbing for",
+            tag = "climbing-elapsed",
+        )
+        Text(
+            "Started ${friendlyDate(org.racedaydreams.domain.time.CalendarDates.atOffset(target.startedAt, target.offset))}",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     } else {
         Text(
             "${friendlyDate(org.racedaydreams.domain.time.CalendarDates.atOffset(target.startedAt, target.offset))} · ${climbingTime(target.durationSeconds ?: 0)}",
@@ -520,32 +620,44 @@ fun SharedBoulderingSession(
     }
     var editingProblem by remember { mutableStateOf<ClimbingProblem?>(null) }
     var adding by remember { mutableStateOf(false) }
-    Panel {
-        Text("Session summary", style = MaterialTheme.typography.titleMedium)
-        SessionFigures(target.problems)
-    }
+    SessionFigures(target.problems)
     Button(
         onClick = { adding = true },
-        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("climbing-add-problem"),
+        shape = RoundedCornerShape(50),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).testTag("climbing-add-problem"),
     ) {
-        Text("Add problem")
+        Box(Modifier.clearAndSetSemantics {}) {
+            GlyphIcon(Glyph.PLUS, MaterialTheme.colorScheme.onPrimary, 24.dp)
+        }
+        Spacer(Modifier.width(10.dp))
+        Text(
+            "Add problem",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+        )
     }
     OutlinedButton(
         onClick = {
             model.stopTimer()
             openReview()
         },
-        modifier = Modifier.fillMaxWidth().heightIn(min = CoachSpace.Touch),
+        shape = RoundedCornerShape(50),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
     ) {
-        Text(if (editing) "Review corrections" else "Finish and review")
+        Text(
+            if (editing) "Review corrections" else "Finish and review",
+            style = MaterialTheme.typography.titleSmall,
+        )
     }
     ExpressiveSection(
         "Recent problems",
         Glyph.LIST,
         ChartHue.PLUM,
         caption = plural(target.problems.size, "problem"),
+        contentPadding = PaddingValues(0.dp),
     ) {
-        if (target.problems.isEmpty()) Text("Add the first problem you tried.")
+        if (target.problems.isEmpty())
+            Text("Add the first problem you tried.", Modifier.padding(CoachSpace.Inset))
         for (problem in target.problems.asReversed()) ClimbRow(problem, state.gradeSystem) {
             editingProblem = problem
         }
@@ -693,49 +805,85 @@ private fun ProblemEditor(
                     )
                 }
                 Text("Attempts", style = MaterialTheme.typography.labelLarge)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    OutlinedButton(
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(CoachSpace.Card),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    FilledTonalButton(
                         onClick = { attempts = (attempts - 1).coerceAtLeast(1) },
                         enabled = attempts > 1,
+                        shape = RoundedCornerShape(50),
+                        contentPadding = PaddingValues(0.dp),
                         modifier =
-                            Modifier.heightIn(min = 48.dp).semantics {
-                                contentDescription = "Fewer attempts"
-                            },
+                            Modifier.size(56.dp).semantics { contentDescription = "Fewer attempts" },
                     ) {
-                        Text("−")
+                        Text("−", style = MaterialTheme.typography.headlineSmall)
                     }
                     Text(
                         attempts.toString(),
-                        style = MaterialTheme.typography.titleLarge,
+                        style =
+                            MaterialTheme.typography.displaySmall.copy(
+                                fontWeight = FontWeight.Bold,
+                                fontFeatureSettings = "tnum",
+                            ),
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                         modifier =
-                            Modifier.padding(horizontal = 16.dp)
-                                .testTag("climbing-attempts")
-                                .semantics { contentDescription = plural(attempts, "attempt") },
+                            Modifier.weight(1f).testTag("climbing-attempts").semantics {
+                                contentDescription = plural(attempts, "attempt")
+                            },
                     )
-                    OutlinedButton(
+                    FilledTonalButton(
                         onClick = {
                             attempts += 1
                             if (outcome == ClimbOutcome.FLASH) outcome = ClimbOutcome.SEND
                         },
                         enabled = attempts < ClimbingProblem.MAX_ATTEMPTS,
+                        shape = RoundedCornerShape(50),
+                        contentPadding = PaddingValues(0.dp),
                         modifier =
-                            Modifier.heightIn(min = 48.dp).semantics {
-                                contentDescription = "More attempts"
-                            },
+                            Modifier.size(56.dp).semantics { contentDescription = "More attempts" },
                     ) {
-                        Text("+")
+                        Text("+", style = MaterialTheme.typography.headlineSmall)
                     }
                 }
                 Text("Outcome", style = MaterialTheme.typography.labelLarge)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    for (o in ClimbOutcome.values()) CoachFilterChip(
+                val stackOutcomes = LocalDensity.current.fontScale >= 1.5f
+                val outcomeChoice: @Composable (ClimbOutcome, Modifier) -> Unit = { o, m ->
+                    CoachFilterChip(
                         selected = o == outcome,
                         enabled = o != ClimbOutcome.FLASH || attempts == 1,
                         onClick = { outcome = o },
-                        label = { Text(o.label) },
-                        modifier = Modifier.testTag("outcome-${o.name}"),
+                        label = {
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Box(Modifier.clearAndSetSemantics {}) {
+                                    GlyphIcon(
+                                        when (o) {
+                                            ClimbOutcome.FLASH -> Glyph.SPARK
+                                            ClimbOutcome.SEND -> Glyph.CHECK
+                                            ClimbOutcome.NOT_SENT -> Glyph.CROSS
+                                        },
+                                        LocalContentColor.current,
+                                        18.dp,
+                                    )
+                                }
+                                Text(o.label, maxLines = 1)
+                            }
+                        },
+                        modifier = m.heightIn(min = 56.dp).testTag("outcome-${o.name}"),
                     )
                 }
+                if (stackOutcomes)
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        for (o in ClimbOutcome.values()) outcomeChoice(o, Modifier.fillMaxWidth())
+                    }
+                else
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        for (o in ClimbOutcome.values()) outcomeChoice(o, Modifier.weight(1f))
+                    }
                 if (attempts > 1)
                     Text(
                         "A flash is a send on the first attempt.",

@@ -87,8 +87,9 @@ fun SharedActiveRunPanel(
             }
             LiveViewSwitch(routeView, largeText) { routeView = it }
             if (routeView) {
-                routeContent()
+                // The figures stay above the route so they remain glanceable without scrolling.
                 LiveCompactMetrics(distance, elapsed, pace, largeText)
+                routeContent()
             }
             if (w?.complete() == true) LiveStepsFinished()
             else if (w != null) LiveWorkoutStep(w, imperial, formatDecimal, formatPace)
@@ -336,13 +337,19 @@ private fun figure(value: String, unitScale: Float, unitColour: Color) = buildAn
 }
 
 @Composable
-internal fun LiveHeroDistance(distance: String, paused: Boolean, label: String = "Distance") {
+internal fun LiveHeroDistance(
+    distance: String,
+    paused: Boolean,
+    label: String = "Distance",
+    tag: String? = null,
+) {
     val colours = MaterialTheme.colorScheme
     val density = LocalDensity.current
     val accent = if (paused) colours.outline else colours.primary
     // The accent bar is drawn behind the figure, so no intrinsic measurement is needed.
     BoxWithConstraints(
         Modifier.fillMaxWidth()
+            .then(if (tag != null) Modifier.testTag(tag) else Modifier)
             .semantics(mergeDescendants = true) {}
             .drawBehind {
                 drawRoundRect(
@@ -735,45 +742,29 @@ private fun LiveControls(
     }
     val padding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
     val colours = MaterialTheme.colorScheme
+    // Pause and Resume are always the primary, filled action; Finish & save is a distinct
+    // outlined action that still asks for confirmation before saving.
     val pauseButton: @Composable (Modifier) -> Unit = { m ->
-        if (paused)
-            Button(
-                onClick = { send("RESUME") },
-                shape = shape,
-                contentPadding = padding,
-                modifier = m.then(height),
-            ) {
-                content(Glyph.PLAY, "Resume", colours.onPrimary)
-            }
-        else
-            FilledTonalButton(
-                onClick = { send("PAUSE") },
-                shape = shape,
-                contentPadding = padding,
-                modifier = m.then(height),
-            ) {
-                content(Glyph.PAUSE, "Pause", colours.onSecondaryContainer)
-            }
+        Button(
+            onClick = { send(if (paused) "RESUME" else "PAUSE") },
+            shape = shape,
+            contentPadding = padding,
+            modifier = m.then(height),
+        ) {
+            if (paused) content(Glyph.PLAY, "Resume", colours.onPrimary)
+            else content(Glyph.PAUSE, "Pause", colours.onPrimary)
+        }
     }
     val finishButton: @Composable (Modifier) -> Unit = { m ->
-        if (paused)
-            FilledTonalButton(
-                onClick = finish,
-                shape = shape,
-                contentPadding = padding,
-                modifier = m.then(height),
-            ) {
-                content(Glyph.STOP, "Finish & save", colours.onSecondaryContainer)
-            }
-        else
-            Button(
-                onClick = finish,
-                shape = shape,
-                contentPadding = padding,
-                modifier = m.then(height),
-            ) {
-                content(Glyph.STOP, "Finish & save", colours.onPrimary)
-            }
+        OutlinedButton(
+            onClick = finish,
+            shape = shape,
+            contentPadding = padding,
+            border = BorderStroke(1.5.dp, colours.outline),
+            modifier = m.then(height),
+        ) {
+            content(Glyph.STOP, "Finish & save", colours.onSurface)
+        }
     }
     if (largeText)
         Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Related)) {
