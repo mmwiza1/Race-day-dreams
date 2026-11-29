@@ -79,7 +79,7 @@ fun SharedActiveRunPanel(
             Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(CoachSpace.Section),
         ) {
-            LiveRunHeader(s.paused(), gps, notice)
+            LiveRunHeader(s.paused(), gps, notice, largeText)
             if (s.paused()) LivePausedBanner()
             if (!routeView) {
                 LiveHeroDistance(distance, s.paused())
@@ -191,7 +191,7 @@ fun SharedActiveRunPanel(
 
 /** Activity identity, the recording state and GPS quality in one line of sight. */
 @Composable
-private fun LiveRunHeader(paused: Boolean, gps: String, notice: String?) {
+private fun LiveRunHeader(paused: Boolean, gps: String, notice: String?, largeText: Boolean) {
     val colours = MaterialTheme.colorScheme
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(
@@ -217,8 +217,10 @@ private fun LiveRunHeader(paused: Boolean, gps: String, notice: String?) {
                         letterSpacing = (-0.3).sp,
                     ),
             )
-            LiveStatePill(paused)
+            if (!largeText) LiveStatePill(paused)
         }
+        // With enlarged text the state gets its own line so the heading is never squeezed.
+        if (largeText) LiveStatePill(paused)
         val lost = gps.contains("lost") || gps.contains("unavailable")
         val weak = gps.contains("weak")
         Row(
@@ -336,7 +338,7 @@ private fun figure(value: String, unitScale: Float, unitColour: Color) = buildAn
 @Composable
 internal fun LiveHeroDistance(distance: String, paused: Boolean, label: String = "Distance") {
     val colours = MaterialTheme.colorScheme
-    val fontScale = LocalDensity.current.fontScale
+    val density = LocalDensity.current
     val accent = if (paused) colours.outline else colours.primary
     // The accent bar is drawn behind the figure, so no intrinsic measurement is needed.
     BoxWithConstraints(
@@ -353,7 +355,10 @@ internal fun LiveHeroDistance(distance: String, paused: Boolean, label: String =
     ) {
         // The headline figure is already the largest text on screen, so it keeps a fixed
         // physical size (scaled only to fit the width) rather than doubling with font scale.
-        val size = minOf(88f, maxWidth.value / 4.4f) / fontScale
+        // Sized in dp and converted with the current density, which applies Compose's
+        // non-linear font scaling correctly.
+        val sizeDp = minOf(88f, maxWidth.value / 4.4f)
+        val size = with(density) { sizeDp.dp.toSp() }.value
         Column(Modifier.alpha(if (paused) 0.6f else 1f)) {
             Text(
                 label,
