@@ -179,13 +179,15 @@ fun SharedProgressDashboard(
                         if (overview.comparable && currentPace != null && previousPace != null) {
                             val change = kotlin.math.round(currentPace - previousPace).toInt()
                             val direction = change.compareTo(0)
+                            val amount =
+                                "${if (change > 0) "+" else "−"}${presentation.paceSeconds(kotlin.math.abs(change).toDouble())}"
                             Comparison(
                                 if (change == 0) "Level with previous ${period.label}"
-                                else
-                                    "${if (change > 0) "+" else "−"}${presentation.paceSeconds(kotlin.math.abs(change).toDouble())} per km vs previous ${period.label}",
+                                else "$amount per km vs previous ${period.label}",
                                 direction,
                                 // A lower pace (seconds per kilometre) is faster.
                                 if (direction == 0) null else direction < 0,
+                                if (change == 0) "Level" else "$amount /km",
                             )
                         } else null,
                 ),
@@ -291,7 +293,12 @@ fun SharedProgressDashboard(
                 openWorkout ?: {},
             )
             // Piece 2: accomplishments and progress first; no tonnage headline or volume chart.
-            SectionLabel("At a glance", Glyph.DUMBBELL, ChartHue.PLUM, "${period.label} · recorded")
+            SectionLabel(
+                "At a glance",
+                Glyph.DUMBBELL,
+                ChartHue.PLUM,
+                "${period.label} · changes compare with the previous ${period.label}",
+            )
             StrengthKpis(strength, strengthRecords)
             RecentWorkoutsCard(strength, presentation.friendlyDate, ::mass, null, openWorkout)
             MuscleWorkloadCard(strength, presentation.decimal)
@@ -317,7 +324,12 @@ fun SharedProgressDashboard(
             periodSelector()
             runningHeadline()
             explorer()
-            SectionLabel("At a glance", Glyph.RUN, ChartHue.BLUE, "${period.label} · recorded")
+            SectionLabel(
+                "At a glance",
+                Glyph.RUN,
+                ChartHue.BLUE,
+                "${period.label} · changes compare with the previous ${period.label}",
+            )
             runningKpis()
         }
         ProgressTab.BOULDERING -> {
@@ -857,7 +869,7 @@ private fun KpiTile(tile: Kpi, modifier: Modifier) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            tile.comparison?.let { ComparisonPill(it) }
+            tile.comparison?.let { ComparisonPill(it, compact = true) }
             if (tile.onClick != null)
                 Text(
                     "Details ›",

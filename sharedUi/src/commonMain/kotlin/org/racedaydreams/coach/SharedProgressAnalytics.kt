@@ -12,6 +12,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -28,7 +29,13 @@ import org.racedaydreams.domain.time.LocalDate
  * [better] says whether the change is an improvement for this metric (lower pace is better); null
  * when the direction carries no judgement.
  */
-internal class Comparison(val text: String, val direction: Int, val better: Boolean?)
+internal class Comparison(
+    val text: String,
+    val direction: Int,
+    val better: Boolean?,
+    /** The change alone ("+24%", "−0:11 /km") for compact tiles; [text] stays the full sentence. */
+    val short: String = text,
+)
 
 /** Percentage change, or null when there is nothing earlier to compare with. */
 internal fun percentComparison(current: Double, previous: Double, period: Period): Comparison? {
@@ -42,6 +49,7 @@ internal fun percentComparison(current: Double, previous: Double, period: Period
         else "$sign$rounded% vs previous ${period.label}",
         direction,
         if (direction == 0) null else direction > 0,
+        if (rounded == 0) "Level" else "$sign$rounded%",
     )
 }
 
@@ -54,12 +62,13 @@ internal fun countComparison(current: Int, previous: Int, period: Period): Compa
         else "${if (change > 0) "+" else ""}$change vs previous ${period.label}",
         direction,
         if (direction == 0) null else direction > 0,
+        if (change == 0) "Level" else "${if (change > 0) "+" else ""}$change",
     )
 }
 
 /** A small arrow and words; colour reinforces, never replaces, the direction. */
 @Composable
-internal fun ComparisonPill(comparison: Comparison) {
+internal fun ComparisonPill(comparison: Comparison, compact: Boolean = false) {
     val colours = MaterialTheme.colorScheme
     val good = comparison.better == true
     Surface(
@@ -82,7 +91,15 @@ internal fun ComparisonPill(comparison: Comparison) {
                 // The words carry the direction for screen readers.
                 modifier = Modifier.clearAndSetSemantics {},
             )
-            Text(comparison.text, style = MaterialTheme.typography.labelMedium)
+            Text(
+                if (compact) comparison.short else comparison.text,
+                style = MaterialTheme.typography.labelMedium,
+                maxLines = 1,
+                // The compact pill is read in full: "+24% vs previous 12 weeks".
+                modifier =
+                    if (compact) Modifier.semantics { contentDescription = comparison.text }
+                    else Modifier,
+            )
         }
     }
 }
@@ -167,7 +184,12 @@ internal fun BoulderingProgress(
     PeriodHeadline(
         "Sends · ${period.label}",
         summary.sends.toString(),
-        "${plural(summary.problems, "problem")} · ${plural(summary.attempts, "attempt")}",
+        listOfNotNull(
+                plural(summary.problems, "problem"),
+                plural(summary.attempts, "attempt"),
+                if (comparable) null else "no earlier ${period.label} to compare",
+            )
+            .joinToString(" · "),
         if (comparable) countComparison(summary.sends, previous.sends, period) else null,
         periodRange(summary.window, if (comparable) previous.window else null, shortDate),
         "progress-bouldering-headline",
