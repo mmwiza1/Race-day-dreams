@@ -154,8 +154,9 @@ fun SharedGymWorkoutScreen(
                     )
                 }
 
-            // Exercise navigation: every exercise in the workout, then Add exercise, in one strip.
-            if (active || execution.slots().size > 1)
+            // Exercise navigation once there is more than one exercise; Add exercise ends the
+            // strip.
+            if (execution.slots().size > 1)
                 Row(
                     Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
@@ -361,36 +362,50 @@ fun SharedGymWorkoutScreen(
                         state.form.repetitions.isBlank() &&
                         state.form.seconds.isBlank() &&
                         state.form.metres.isBlank()
-                if (canEdit && formEmpty && repeat != null) {
-                    val compact = strengthCompactPrevious(slot.exercise(), state.massUnit, repeat)
-                    StrengthChipAction(
-                        if (currentSets.isEmpty()) "Use last time · $compact"
-                        else "Repeat · $compact",
-                        Glyph.PLUS,
-                        onClick = {
-                            model.updateForm {
-                                it.copy(
-                                    kilograms =
-                                        if (hasLoad)
-                                            org.racedaydreams.domain.presentation.MassText.number(
-                                                repeat.kilograms(),
-                                                state.massUnit,
-                                            )
-                                        else it.kilograms,
-                                    repetitions =
-                                        if (profile.usesReps()) repeat.reps().toString()
-                                        else it.repetitions,
-                                    seconds = repeat.durationSeconds()?.toString() ?: it.seconds,
-                                    metres =
-                                        repeat.distanceMetres()?.let {
-                                            org.racedaydreams.domain.presentation
-                                                .StrengthPrescriptionText
-                                                .number(it)
-                                        } ?: it.metres,
-                                )
-                            }
-                        },
-                    )
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+                    verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
+                ) {
+                    if (canEdit && formEmpty && repeat != null) {
+                        val compact =
+                            strengthCompactPrevious(slot.exercise(), state.massUnit, repeat)
+                        StrengthChipAction(
+                            if (currentSets.isEmpty()) "Use last time · $compact"
+                            else "Repeat · $compact",
+                            Glyph.PLUS,
+                            onClick = {
+                                model.updateForm {
+                                    it.copy(
+                                        kilograms =
+                                            if (hasLoad)
+                                                org.racedaydreams.domain.presentation.MassText
+                                                    .number(repeat.kilograms(), state.massUnit)
+                                            else it.kilograms,
+                                        repetitions =
+                                            if (profile.usesReps()) repeat.reps().toString()
+                                            else it.repetitions,
+                                        seconds =
+                                            repeat.durationSeconds()?.toString() ?: it.seconds,
+                                        metres =
+                                            repeat.distanceMetres()?.let {
+                                                org.racedaydreams.domain.presentation
+                                                    .StrengthPrescriptionText
+                                                    .number(it)
+                                            } ?: it.metres,
+                                    )
+                                }
+                            },
+                        )
+                    }
+                    // With one exercise, the next one is added after its sets, where the athlete
+                    // is.
+                    if (active && execution.slots().size <= 1)
+                        StrengthChipAction(
+                            "Add exercise",
+                            Glyph.PLUS,
+                            onClick = { chooseExercise = true },
+                            enabled = enabled && execution.slots().size < 100,
+                        )
                 }
                 if (!active)
                     Text(
@@ -527,6 +542,14 @@ fun SharedGymWorkoutScreen(
                 SemanticCard(Tile.Insight) {
                     Text("Choose your first exercise", style = MaterialTheme.typography.titleLarge)
                     Text("Add exercises as you go. Nothing is logged until you enter a set.")
+                    if (active && execution.slots().size <= 1)
+                        Button(
+                            onClick = { chooseExercise = true },
+                            enabled = enabled,
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                        ) {
+                            Text("Add exercise")
+                        }
                 }
             }
 
