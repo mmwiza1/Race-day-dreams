@@ -312,7 +312,11 @@ private fun LivePausedBanner() {
 
 /** Splits "5.24 km" or "6:10 /km" into its figure and unit, keeping the whole text for search. */
 private fun figure(value: String, unitScale: Float, unitColour: Color) = buildAnnotatedString {
-    val cut = value.lastIndexOf(' ')
+    // "6:16/km" has no space before its unit; treat the slash as the boundary.
+    val slash = value.lastIndexOf('/')
+    val cut =
+        if (value.lastIndexOf(' ') < 0 && slash > 0 && value[slash - 1].isDigit()) slash
+        else value.lastIndexOf(' ')
     if (
         cut <= 0 ||
             value.substring(cut + 1).any { it.isDigit() } ||

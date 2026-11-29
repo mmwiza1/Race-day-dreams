@@ -94,9 +94,13 @@ class RunSummaryPresentationTest {
                         emptyMap(),
                         org.racedaydreams.domain.settings.ColourDiscipline.RUNNING,
                     ) {
-                        CoachPage {
-                            RecordedRunSummary(run, CoachUiState())
-                            RecordedHeartRateSummary(run)
+                        androidx.compose.material3.Surface(
+                            color = androidx.compose.material3.MaterialTheme.colorScheme.background
+                        ) {
+                            CoachPage {
+                                RecordedRunSummary(run, CoachUiState())
+                                RecordedHeartRateSummary(run)
+                            }
                         }
                     }
                 }

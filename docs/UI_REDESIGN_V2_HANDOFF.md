@@ -228,6 +228,37 @@ and Today) is authorised; pause for visual approval after C before Bouldering.
 - Deferred enhancement: genuine personal-best notifications in the Gym Now summary,
   using the authoritative PB data source rather than the bounded recent history.
 
+## Claude checkpoint C · Running and Today
+
+Direction: live running is a dedicated running computer, not a page of cards. The same
+figure system is reused before, during and after a run, and on Today.
+
+- **Live run** (`SharedActiveRunPanel`, shared with iOS):
+  - Identity row: run tile, "Live run" heading, and a RECORDING or PAUSED status pill
+    with a GPS quality dot.
+  - The distance leads at a fixed physical size beside an accent bar. Elapsed time and
+    current pace follow in a divided split row.
+  - A structured-workout step card shows step number, kind, remaining distance or time,
+    progress, target pace and the next step. The existing pace-range gauge follows.
+  - Active time, average pace and heart rate sit in one divided strip.
+  - Pause/Resume and Finish & save are pinned 64 dp pills with icons. When paused,
+    Resume becomes primary.
+  - Paused is unmistakable: tertiary pill, banner, dimmed distance and pace. Elapsed
+    time stays bright because it keeps counting.
+  - Statistics/Route switching, the route outline, workout details, Dream Route,
+    troubleshooting and finish approval are unchanged. All labels, tags and recorder
+    commands are preserved.
+- **Record a run:** a running header, then one "Ready to run" start card with a 72 dp
+  start action. Workout notes, privacy and treadmill entry follow, then an "Audio and
+  haptics" section. Permission and start logic are unchanged.
+- **Run summary:** the post-run summary reuses the live hero distance and split figures;
+  recorded heart rate is a divided strip. Text and semantics are unchanged.
+- **Today:** hero figures use tabular headline digits and the primary hero action is a
+  64 dp pill, so Today and the live screen read as one system for every discipline.
+- **Shared fix:** the Android `CheckRow` is now one toggleable, left-aligned row (it
+  previously centred its label in a text button) across all 23 uses.
+- New glyphs: pause, stop, timer, gauge and heart.
+
 ## Next safe step
 
 Checkpoint C (Running and Today) is in progress. Stop for owner visual approval after
