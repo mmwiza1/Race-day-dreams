@@ -1,6 +1,6 @@
 # UI Redesign v2 handoff
 
-**Phase 5A.1 and 5A.2 are implemented. The owner visual review gate is at 5A.2 Strength.** The redesign uses `feature/rdd-ui-v2`, based on published main `ce2efe6806caca0eeb26530f1edc20e1b31944ac` (0.17.0-test1 / 30). Keep subsequent pieces on this branch in one development session. The branch has no PR.
+**Claude has taken over the redesign. Checkpoints A (review and shared foundations) and B (Strength and gym polish) are implemented. The owner visual review gate is at checkpoint B Strength.** The redesign uses `feature/rdd-ui-v2`, based on published main `ce2efe6806caca0eeb26530f1edc20e1b31944ac` (0.17.0-test1 / 30). Keep subsequent pieces on this branch in one development session. The branch has no PR.
 
 ## Eight-piece roadmap
 
@@ -158,8 +158,63 @@ All six approved images were reviewed alongside the published app and the curren
   storage tests and 14 API 28 scenario and theme combinations passed. Native iOS,
   physical devices and manual TalkBack/VoiceOver remain unverified.
 
+## Claude takeover · checkpoints A and B
+
+Claude continued from Codex checkpoint `fcbdd470`. The direction is a calm, data-first
+gym logger in the class of Hevy and Strong, on Material 3 with the existing discipline
+colours, bottom navigation, Dream Routes and Material You preserved.
+
+### A · review and shared foundations
+
+- Codex's 5A.1/5A.2 work kept the functionality but still read as stacked cards and
+  form fields; the live set was separate from the sets around it and every control
+  had similar weight.
+- The top bar uses icon actions (Back, Settings) with full screen-reader labels.
+  New vector glyphs: back, settings, check, plus, swap, trophy, notes and tune.
+- Shared Strength components: workout title with status pill and caption, a hero
+  exercise card, tonal chip actions, headline stat tiles and a disclosure row.
+
+### B · Strength and gym polish
+
+- **Set table with inline entry.** One table holds previous performance, saved sets
+  and the set being entered. The entry row has compact cells and a tick that
+  stays outlined until every value is entered (pressing it early still explains
+  what is missing). Saved, draft and previous rows have distinct ticks. Below 280 dp
+  or at 150%+ text the table becomes labelled stacked rows.
+- **Exercise hero card.** Name, last time, progress, and for programme sessions a
+  one-line target such as "Target 3 × 6 reps · RIR 3". Swap and equipment actions
+  sit inside the card. At large text the last-time line stacks.
+- **Gym Now workspace.** One live clock, In progress/Paused status and the workout
+  origin in plain words. An exercise strip appears only with several exercises,
+  and the current exercise is shown selected, not disabled. Repeat/Use last time
+  prefills the entry row. Effort, warm-up, rest and exercise details are
+  collapsed or compact. The rest timer is a neutral strip.
+- **Completion.** A "Workout saved" summary with exercises, working sets and active
+  time, then each exercise's best set and its saved table.
+- **Past workouts.** Compact date pill, the same hero card and table, copied-draft
+  hint, Duplicate previous set, and plain-language history cards with personal-best
+  markers.
+- Behaviour, storage, programmes, PB calculations, Health Connect, backups and GPS
+  are unchanged. Genuine new-PR callouts in the Gym Now summary are deferred: the
+  live workout state holds only the last ten sessions, so it shows a factual best
+  set per exercise instead.
+
+### Evidence and verification
+
+- [Before, target and after review](design-review/claude-ab-strength/README.md):
+  realistic three-exercise workout, programme session, past-workout logging and
+  early start, in light, dark and 200% text.
+- Implementation `1fe42c45df50120c68aecc17f38f483a3f39f1ea`. Debug app and
+  instrumentation builds, scoped formatting and the Strength prescription JVM tests
+  pass. On an API 28 software emulator, the multi-exercise Gym Now, historical
+  logging, planned-session and early-start tests passed in light, dark and 200%.
+  The emulator's system process repeatedly crashed under software emulation; affected
+  runs were repeated after a cold restart. The full CI suite has not run on this
+  branch. Native iOS, physical devices and manual TalkBack/VoiceOver remain unverified.
+
 ## Next safe step
 
-Wait for explicit owner visual approval of 5A.2 Strength. Then continue with 5A.3
-Running and Today on the existing branch. Bouldering remediation and Phase 6
-remain outside this checkpoint. Use the [continuation guide](../CONTINUE_CODEX.md).
+Wait for explicit owner visual approval of checkpoint B Strength. Do not start
+checkpoint C (Running and Today) before approval. Then continue C → G on this branch,
+one checkpoint at a time. No PR, merge or release without owner authorisation. Use
+the [continuation guide](../CONTINUE_CODEX.md).

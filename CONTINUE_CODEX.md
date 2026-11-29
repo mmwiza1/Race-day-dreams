@@ -28,8 +28,13 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   table and activity-focused layout. The [Strength comparisons](docs/design-review/5a-2-strength/README.md)
   record actual Android captures, the published baseline, the approved references
   and focused verification.
-- Stop for owner review at 5A.2. Running and Today, Bouldering remediation and
-  Phase 6 follow a later explicit approval. No PR, main merge, release or manual CI run.
+- Claude took over from `fcbdd470`. Checkpoints A (foundations) and B (Strength)
+  are implemented at `1fe42c45df50120c68aecc17f38f483a3f39f1ea`; read the
+  [Claude A/B review](docs/design-review/claude-ab-strength/README.md) and the
+  handoff's "Claude takeover" section.
+- Stop for owner visual approval of checkpoint B. Checkpoints C (Running and Today),
+  D (Bouldering), E (Progress), F (supporting screens) and G (integration) follow
+  only after explicit approval. No PR, main merge, release or manual CI run.
 
 ## Previous task — Parts 1–4 integration and 0.17.0-test1 publication
 
