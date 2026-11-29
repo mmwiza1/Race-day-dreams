@@ -313,10 +313,14 @@ Logging a problem takes a grade tap, an attempts count and one outcome.
   grade systems and conversions, analytics, review validation, corrections and deletion,
   and all tags and labels. The reference's per-attempt tick and cross chips were not
   copied, because attempts are stored as a count, not individually.
+- Evidence: [Bouldering review](design-review/claude-d-bouldering/README.md). Implementation
+  `37c82184b6660f19ce33a8ad5464c5cc06ce76ba`. The full SharedBoulderingScreenTest class and the review flow in light, dark and
+  200% pass on the API 28 emulator. Full CI, native iOS, physical devices and manual
+  screen-reader checks remain unverified.
 
 ## Next safe step
 
-Checkpoint C is approved with refinements. Checkpoint D (Bouldering) is in progress.
-Stop for owner visual approval after D; do not start E (Progress) before approval. Continue D → G on this branch, one
+Checkpoint D (Bouldering) is implemented and awaiting owner visual approval.
+Stop here; do not start E (Progress) before approval. Continue D → G on this branch, one
 checkpoint at a time. No PR, merge or release without owner authorisation. Use
 the [continuation guide](../CONTINUE_CODEX.md).
