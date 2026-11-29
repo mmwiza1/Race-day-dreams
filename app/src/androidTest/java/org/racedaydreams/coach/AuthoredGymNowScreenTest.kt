@@ -87,7 +87,7 @@ class AuthoredGymNowScreenTest {
         }
         await { execution()!!.actualSets().size == 1 }
         compose.onNodeWithTag("strength-set-saved-1").performScrollTo().assertIsDisplayed()
-        capturePart2(app, "gym-planned-set")
+        compose.reviewRootCapture(app, "gym-planned-set")
         compose.runOnIdle { model.finish(true) }
         await { execution()!!.status() == GymExecution.Status.FINISHED }
         val actual = io { CoachingStore(app).strength().single() }
@@ -131,7 +131,7 @@ class AuthoredGymNowScreenTest {
         compose
             .onNodeWithText("Finishing today will complete", substring = true)
             .assertIsDisplayed()
-        capturePart2(app, "gym-start-early")
+        compose.reviewRootCapture(app, "gym-start-early")
         compose.onNodeWithText("Start today's workout").assertIsDisplayed().performClick()
         await { execution() != null }
         val started = execution()!!

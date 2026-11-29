@@ -3,6 +3,7 @@ package org.racedaydreams.coach
 import android.content.Context
 import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
@@ -198,10 +199,10 @@ class CoachingInteractionTest {
         compose.onNodeWithText("Last time").assertExists()
         compose.onNodeWithText("Session details (optional)").assertExists()
         compose.onNodeWithText("Duration (minutes)").assertDoesNotExist()
-        capturePart2(context, "historical-entry")
+        compose.reviewRootCapture(context, "historical-entry")
         compose.onNodeWithText("Add set").performScrollTo().performClick()
         compose.onNodeWithText("Enter a number for each set measurement.").performScrollTo().assertIsDisplayed()
-        capturePart2(context, "strength-entry-error")
+        compose.reviewRootCapture(context, "strength-entry-error")
         compose.onNodeWithText("Use last working set values").performScrollTo().performClick()
         compose.onNodeWithTag("strength-set-draft-1").assertDoesNotExist()
         compose.onNodeWithText("Clear set entry").performScrollTo().performClick()
@@ -210,17 +211,17 @@ class CoachingInteractionTest {
         compose.onNodeWithText("Copied from last time. Keep only the sets you actually did.").assertExists()
         compose.onNodeWithTag("strength-set-draft-1").performScrollTo().assertIsDisplayed()
             .assert(hasContentDescription("Load (kg) 80") and hasContentDescription("Reps 5"))
-        capturePart2(context, "historical-draft")
+        compose.reviewRootCapture(context, "historical-draft")
         compose.onNodeWithText("Duplicate previous set").performScrollTo().performClick()
         val setsBeforeSave = CoachingStore(context).strength().single()
         Assert.assertEquals(original, setsBeforeSave)
         compose.onNodeWithText("Save strength workout").performScrollTo().assertIsDisplayed()
-        capturePart2(context, "historical-save")
+        compose.reviewRootCapture(context, "historical-save")
         compose.onNodeWithText("Save strength workout").performClick()
         compose.waitUntil(20_000) { CoachingStore(context).strength().size == 2 }
         await("Workout saved")
         compose.onNodeWithText("Workout saved").performScrollTo().assertIsDisplayed()
-        capturePart2(context, "historical-completion")
+        compose.reviewRootCapture(context, "historical-completion")
         val logged = CoachingStore(context).strength().first()
         Assert.assertEquals(LocalDate.now(), logged.startedAt().atOffset(logged.offset()).toLocalDate())
         Assert.assertFalse(logged.hasRecordedDuration())
@@ -283,3 +284,19 @@ internal fun capturePart2(context: Context, name: String) {
             check(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it))
         }
     }
+
+/**
+ * Review evidence from the topmost Compose root (a dialog when one is open). It avoids a
+ * whole-device screenshot, which stalls slow software emulators.
+ */
+internal fun androidx.compose.ui.test.junit4.ComposeTestRule.reviewRootCapture(context: Context, name: String) {
+    val arguments = androidx.test.platform.app.InstrumentationRegistry.getArguments()
+    val label = arguments.getString("part2Evidence") ?: return
+    if (label !in setOf("light", "dark")) return
+    val suffix = if (arguments.getString("largeText") == "true") "large" else label
+    waitForIdle()
+    val bitmap = onAllNodes(isRoot()).onLast().captureToImage().asAndroidBitmap()
+    java.io.File(context.filesDir, "$name-$suffix.png").outputStream().use {
+        check(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it))
+    }
+}
