@@ -1,6 +1,9 @@
 # Claude checkpoint C · Running and Today design review
 
-**Awaiting owner visual approval.** These frames are actual captures of the redesigned
+**Approved on 29 November with two refinements, now applied.** Pause/Resume is the filled
+primary control and Finish & save an outlined secondary that keeps its confirmation. In the
+route view, distance, elapsed time and pace sit above the route. The live-run frames below
+were recaptured after these refinements. These frames are actual captures of the redesigned
 Android app at `554522016c7050c231a75581d28eb08224db845e` on branch `feature/rdd-ui-v2`. They are not mock-ups. Click any
 image to open the original.
 
