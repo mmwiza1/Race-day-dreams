@@ -288,6 +288,32 @@ after D.
 - Verify physical-device GPS recording, background recording and native iOS.
 - Review Today density, and keep meaningful actions prominent on rest days.
 
+## Claude checkpoint D · Bouldering
+
+Direction: the live bouldering session uses the same running-computer system as Running,
+in the Bouldering colour (default plum, violet when chosen as in the approved reference).
+Logging a problem takes a grade tap, an attempts count and one outcome.
+
+- **Live session** (`SharedBoulderingSession`, shared with iOS):
+  - an identity row with the bouldering peak and a LIVE SESSION pill;
+  - climbing time as the hero figure, then attempts, sends and flashes in a divided strip;
+  - a 64 dp "Add problem" primary pill and an outlined "Finish and review";
+  - recent problems that lead with a distinct outcome disc. Flash is a filled spark,
+    sent a tonal tick and not sent an outlined cross; the outcome is also written out.
+    The grade is large.
+- **Problem editor:**
+  - the selected grade leads;
+  - a large round −/+ attempts stepper;
+  - full-width outcome choices with their marks, full labels and a single tick.
+  Flash stays unavailable after the first attempt.
+- **Home and history:** the hero uses the peak glyph, and recent sessions lead with their
+  hardest send as a grade tile. Saved sessions and the Strength dashboard's Bouldering
+  card share the peak identity.
+- **Unchanged:** the data model (one record per problem: grade, attempts, outcome, name),
+  grade systems and conversions, analytics, review validation, corrections and deletion,
+  and all tags and labels. The reference's per-attempt tick and cross chips were not
+  copied, because attempts are stored as a count, not individually.
+
 ## Next safe step
 
 Checkpoint C is approved with refinements. Checkpoint D (Bouldering) is in progress.

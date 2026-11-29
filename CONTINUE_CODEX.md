@@ -38,9 +38,14 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   run start card, post-run summary and Today hero figures. Read the handoff's
   "Claude checkpoint C" section and the
   [Running review](docs/design-review/claude-c-running/README.md).
-- Stop for owner visual approval of checkpoint C. D (Bouldering), E (Progress),
-  F (supporting screens) and G (integration) follow only after explicit approval.
-  No PR, main merge, release or manual CI run.
+- The owner approved C with two refinements (Pause primary, route figures above the
+  route), both applied and recaptured, and authorised D.
+- Checkpoint D (Bouldering) is implemented: live session, problem editor, outcome marks,
+  home, history and the Strength card. Read the handoff's "Claude checkpoint D" section and
+  the [Bouldering review](docs/design-review/claude-d-bouldering/README.md).
+- Stop for owner visual approval of checkpoint D. E (Progress), F (supporting screens)
+  and G (integration) follow only after explicit approval. No PR, main merge, release
+  or manual CI run.
 
 ## Previous task — Parts 1–4 integration and 0.17.0-test1 publication
 
