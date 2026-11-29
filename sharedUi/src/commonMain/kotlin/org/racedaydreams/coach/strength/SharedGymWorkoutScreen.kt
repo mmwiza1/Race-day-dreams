@@ -167,8 +167,10 @@ fun SharedGymWorkoutScreen(
                             val current = exerciseSlot.id() == execution.selectedSlotId()
                             CoachFilterChip(
                                 selected = current,
-                                enabled = enabled && active && !current,
-                                onClick = { model.select(exerciseSlot.id()) },
+                                // The current exercise stays visibly selected rather than greyed
+                                // out.
+                                enabled = enabled && active,
+                                onClick = { if (!current) model.select(exerciseSlot.id()) },
                                 label = { Text(exerciseSlot.exercise().name(), maxLines = 1) },
                             )
                         }

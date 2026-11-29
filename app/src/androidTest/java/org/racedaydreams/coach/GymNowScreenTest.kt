@@ -320,6 +320,9 @@ class GymNowScreenTest {
                 val before = execution()!!.slots().size
                 compose.runOnIdle { model.addExercise(exercise(id)) }
                 await { execution()?.slots()?.size == before + 1 }
+                val added = execution()!!.slots().last().id()
+                compose.runOnIdle { model.select(added) }
+                await { execution()?.selectedSlotId() == added }
             }
             fun log(kg: String, reps: String) {
                 val before = execution()!!.actualSets().size
