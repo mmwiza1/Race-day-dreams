@@ -1,6 +1,11 @@
 # Claude checkpoint D · Bouldering design review
 
-**Awaiting owner visual approval.** These frames are actual captures of the redesigned
+**Approved on 29 November with refinements, now applied.** The problem dialog is
+compacted at standard text sizes, with the outcomes side by side where width allows. The
+200% dialog frames were previously captured at 100%, because the test's large-text emulation
+did not reach dialog windows. They are now recaptured with the device font scale at 200%, so
+grade and attempts dialogs show the real large-text layout. All frames below are from the
+refined build. These frames are actual captures of the redesigned
 Android app at `37c82184b6660f19ce33a8ad5464c5cc06ce76ba` on branch `feature/rdd-ui-v2`. They are not mock-ups. Click any
 image to open the original.
 
