@@ -13,6 +13,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -330,40 +333,38 @@ private fun figure(value: String, unitScale: Float, unitColour: Color) = buildAn
 internal fun LiveHeroDistance(distance: String, paused: Boolean, label: String = "Distance") {
     val colours = MaterialTheme.colorScheme
     val fontScale = LocalDensity.current.fontScale
-    Row(
-        Modifier.fillMaxWidth().height(IntrinsicSize.Min).semantics(mergeDescendants = true) {},
-        horizontalArrangement = Arrangement.spacedBy(CoachSpace.Inset),
-    ) {
-        Box(
-            Modifier.width(6.dp)
-                .fillMaxHeight()
-                .clip(RoundedCornerShape(50))
-                .background(if (paused) colours.outline else colours.primary)
-        )
-        BoxWithConstraints(Modifier.weight(1f)) {
-            // The headline figure is already the largest text on screen, so it keeps a fixed
-            // physical size (scaled only to fit the width) rather than doubling with font scale.
-            val size = minOf(88f, maxWidth.value / 4.4f) / fontScale
-            Column(Modifier.alpha(if (paused) 0.6f else 1f)) {
-                Text(
-                    label,
-                    style = MaterialTheme.typography.labelLarge,
-                    color = colours.onSurfaceVariant,
-                )
-                Text(
-                    figure(distance, 0.36f, colours.onSurfaceVariant),
-                    style =
-                        MaterialTheme.typography.displayLarge.copy(
-                            fontSize = size.sp,
-                            lineHeight = (size * 1.05f).sp,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = (-1.5).sp,
-                            fontFeatureSettings = "tnum",
-                        ),
-                    maxLines = 1,
-                    softWrap = false,
+    val accent = if (paused) colours.outline else colours.primary
+    // The accent bar is drawn behind the figure, so no intrinsic measurement is needed.
+    BoxWithConstraints(
+        Modifier.fillMaxWidth()
+            .semantics(mergeDescendants = true) {}
+            .drawBehind {
+                drawRoundRect(
+                    accent,
+                    size = Size(6.dp.toPx(), size.height),
+                    cornerRadius = CornerRadius(3.dp.toPx()),
                 )
             }
+            .padding(start = 22.dp)
+    ) {
+        // The headline figure is already the largest text on screen, so it keeps a fixed
+        // physical size (scaled only to fit the width) rather than doubling with font scale.
+        val size = minOf(88f, maxWidth.value / 4.4f) / fontScale
+        Column(Modifier.alpha(if (paused) 0.6f else 1f)) {
+            Text(label, style = MaterialTheme.typography.labelLarge, color = colours.onSurfaceVariant)
+            Text(
+                figure(distance, 0.36f, colours.onSurfaceVariant),
+                style =
+                    MaterialTheme.typography.displayLarge.copy(
+                        fontSize = size.sp,
+                        lineHeight = (size * 1.05f).sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = (-1.5).sp,
+                        fontFeatureSettings = "tnum",
+                    ),
+                maxLines = 1,
+                softWrap = false,
+            )
         }
     }
 }
