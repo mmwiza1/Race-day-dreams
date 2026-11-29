@@ -508,6 +508,9 @@ private fun AppleAppContent(
                             strengthRecordReturn = ApplePage.PROGRESS
                             page = ApplePage.STRENGTH_RECORD
                         },
+                        climbing = climbingState.sessions,
+                        climbingGradeSystem = climbingState.gradeSystem,
+                        openBouldering = { page = ApplePage.BOULDERING },
                     ) { link ->
                         page =
                             when (link) {

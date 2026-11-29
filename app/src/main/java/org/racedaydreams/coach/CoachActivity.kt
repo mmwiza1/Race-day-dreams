@@ -250,6 +250,7 @@ private fun CoachApp(
                         requestBodyPermissions = {
                             permissions.launch(HealthConnectGateway.BODY_PERMISSIONS)
                         },
+                        boulderingModel = boulderingModel,
                     )
                     settingsGraph(
                         { state },

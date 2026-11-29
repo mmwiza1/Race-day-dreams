@@ -12,6 +12,7 @@ fun NavGraphBuilder.progressGraph(
     model: CoachViewModel,
     nav: NavHostController,
     requestBodyPermissions: () -> Unit = {},
+    boulderingModel: (() -> org.racedaydreams.coach.climbing.BoulderingViewModel)? = null,
 ) {
     composable("progress/body") {
         val body: org.racedaydreams.coach.body.BodyMeasurementsViewModel =
@@ -42,7 +43,9 @@ fun NavGraphBuilder.progressGraph(
         }
     }
 
-    composable("progress") { ProgressDashboard(readState()) { nav.navigate(it) } }
+    composable("progress") {
+        ProgressDashboard(readState(), boulderingModel?.invoke()) { nav.navigate(it) }
+    }
 
     listOf("pbs", "trends", "weight").forEach { section ->
         composable("progress/$section") {

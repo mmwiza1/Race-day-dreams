@@ -197,7 +197,7 @@ fun SharedBoulderingHome(
     ) {
         if (summary.distribution.isEmpty())
             Text("No ${state.gradeSystem.label} problems in this period.")
-        else GradeDistribution(summary.distribution)
+        else GradeDistributionChart(summary.distribution)
         val excluded =
             listOfNotNull(
                 summary.otherSystemProblems
@@ -223,7 +223,7 @@ fun SharedBoulderingHome(
     ) {
         if (summary.progression.none { it.highestSend != null })
             Text("Send a graded problem to see your progression.")
-        else Progression(summary.progression, state.gradeSystem, friendlyDate)
+        else GradeProgressionChart(summary.progression, state.gradeSystem, friendlyDate)
     }
 
     ExpressiveSection("Grades", Glyph.LIST, ChartHue.PLUM) {
@@ -336,7 +336,7 @@ private fun SessionRow(
 }
 
 @Composable
-private fun GradeDistribution(rows: List<ClimbingAnalytics.GradeCount>) {
+internal fun GradeDistributionChart(rows: List<ClimbingAnalytics.GradeCount>) {
     val most = rows.maxOf { it.attempted }.coerceAtLeast(1)
     val tones = chartAccent(ChartHue.PLUM)
     val tried = tones.soft.copy(alpha = 0.3f)
@@ -372,7 +372,7 @@ private fun GradeDistribution(rows: List<ClimbingAnalytics.GradeCount>) {
 }
 
 @Composable
-private fun Progression(
+internal fun GradeProgressionChart(
     weeks: List<ClimbingAnalytics.WeekPoint>,
     system: GradeSystem,
     friendlyDate: (LocalDate) -> String,

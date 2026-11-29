@@ -57,7 +57,20 @@ import org.racedaydreams.domain.UnitSystem
     climbingDraft = climbing?.draft != null,
     gradeSystem = climbing?.gradeSystem ?: org.racedaydreams.domain.climbing.GradeSystem.V_SCALE,
 )
-@Composable fun ProgressDashboard(state:CoachUiState,open:(String)->Unit)=SharedProgressDashboard(
+@Composable fun ProgressDashboard(
+    state:CoachUiState,
+    bouldering:org.racedaydreams.coach.climbing.BoulderingViewModel?=null,
+    open:(String)->Unit,
+) {
+    val climbing = bouldering?.coordinator?.state?.collectAsState()?.value
+    ProgressDashboardContent(state, climbing, open)
+}
+
+@Composable internal fun ProgressDashboardContent(
+    state:CoachUiState,
+    climbing:org.racedaydreams.coach.climbing.BoulderingState?,
+    open:(String)->Unit,
+)=SharedProgressDashboard(
     state,
     androidHomePresentation(state),
     { it.atZone(java.time.ZoneId.systemDefault()).toLocalDate() },
@@ -65,6 +78,9 @@ import org.racedaydreams.domain.UnitSystem
     { open("activity/${android.net.Uri.encode(it)}") },
     java.time.Instant.now(),
     { open("strength/source/${android.net.Uri.encode(it)}") },
+    climbing = climbing?.sessions.orEmpty(),
+    climbingGradeSystem = climbing?.gradeSystem ?: org.racedaydreams.domain.climbing.GradeSystem.V_SCALE,
+    openBouldering = { open("bouldering") },
 ) { link ->
     open(
         when (link) {
