@@ -351,7 +351,11 @@ internal fun LiveHeroDistance(distance: String, paused: Boolean, label: String =
         // physical size (scaled only to fit the width) rather than doubling with font scale.
         val size = minOf(88f, maxWidth.value / 4.4f) / fontScale
         Column(Modifier.alpha(if (paused) 0.6f else 1f)) {
-            Text(label, style = MaterialTheme.typography.labelLarge, color = colours.onSurfaceVariant)
+            Text(
+                label,
+                style = MaterialTheme.typography.labelLarge,
+                color = colours.onSurfaceVariant,
+            )
             Text(
                 figure(distance, 0.36f, colours.onSurfaceVariant),
                 style =
@@ -388,6 +392,7 @@ internal fun RunSplitFigures(
     largeText: Boolean,
     firstTag: String? = null,
 ) {
+    // Only the second figure dims: elapsed time keeps counting while a run is paused.
     val cells: List<@Composable (Modifier) -> Unit> =
         listOf(
             { m ->
@@ -398,9 +403,16 @@ internal fun RunSplitFigures(
                     if (firstTag != null) m.testTag(firstTag) else m,
                 )
             },
-            { m -> LiveSplitFigure(second.glyph, second.label, second.value, m) },
+            { m ->
+                LiveSplitFigure(
+                    second.glyph,
+                    second.label,
+                    second.value,
+                    m.alpha(if (dim) 0.6f else 1f),
+                )
+            },
         )
-    Box(Modifier.alpha(if (dim) 0.6f else 1f)) {
+    Box {
         if (largeText)
             Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Card)) {
                 cells.forEach { it(Modifier.fillMaxWidth()) }
@@ -432,14 +444,19 @@ private fun LiveSplitFigure(glyph: Glyph, label: String, value: String, modifier
                 color = colours.onSurfaceVariant,
             )
         }
+        // A figure gets the display size; a word such as "Pace unavailable" reads as a status.
+        val numeric = value.any { it.isDigit() }
         Text(
             figure(value, 0.5f, colours.onSurfaceVariant),
             style =
-                MaterialTheme.typography.displaySmall.copy(
-                    fontWeight = FontWeight.Bold,
-                    fontFeatureSettings = "tnum",
-                ),
-            maxLines = 1,
+                if (numeric)
+                    MaterialTheme.typography.displaySmall.copy(
+                        fontWeight = FontWeight.Bold,
+                        fontFeatureSettings = "tnum",
+                    )
+                else MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold),
+            color = if (numeric) colours.onSurface else colours.onSurfaceVariant,
+            maxLines = if (numeric) 1 else 2,
             overflow = TextOverflow.Ellipsis,
         )
     }
@@ -699,18 +716,31 @@ private fun LiveControls(
     val content: @Composable RowScope.(Glyph, String, Color) -> Unit = { glyph, label, tint ->
         Box(Modifier.clearAndSetSemantics {}) { GlyphIcon(glyph, tint, 22.dp) }
         Spacer(Modifier.width(10.dp))
-        Text(label, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        Text(
+            label,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            maxLines = if (largeText) 2 else 1,
+            softWrap = largeText,
+        )
     }
+    val padding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
     val colours = MaterialTheme.colorScheme
     val pauseButton: @Composable (Modifier) -> Unit = { m ->
         if (paused)
-            Button(onClick = { send("RESUME") }, shape = shape, modifier = m.then(height)) {
+            Button(
+                onClick = { send("RESUME") },
+                shape = shape,
+                contentPadding = padding,
+                modifier = m.then(height),
+            ) {
                 content(Glyph.PLAY, "Resume", colours.onPrimary)
             }
         else
             FilledTonalButton(
                 onClick = { send("PAUSE") },
                 shape = shape,
+                contentPadding = padding,
                 modifier = m.then(height),
             ) {
                 content(Glyph.PAUSE, "Pause", colours.onSecondaryContainer)
@@ -718,11 +748,21 @@ private fun LiveControls(
     }
     val finishButton: @Composable (Modifier) -> Unit = { m ->
         if (paused)
-            FilledTonalButton(onClick = finish, shape = shape, modifier = m.then(height)) {
+            FilledTonalButton(
+                onClick = finish,
+                shape = shape,
+                contentPadding = padding,
+                modifier = m.then(height),
+            ) {
                 content(Glyph.STOP, "Finish & save", colours.onSecondaryContainer)
             }
         else
-            Button(onClick = finish, shape = shape, modifier = m.then(height)) {
+            Button(
+                onClick = finish,
+                shape = shape,
+                contentPadding = padding,
+                modifier = m.then(height),
+            ) {
                 content(Glyph.STOP, "Finish & save", colours.onPrimary)
             }
     }

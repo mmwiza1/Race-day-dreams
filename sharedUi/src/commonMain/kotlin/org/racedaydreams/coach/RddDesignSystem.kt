@@ -213,11 +213,12 @@ fun StatBlock(stat: Stat, modifier: Modifier = Modifier, large: Boolean = false)
                 }
             },
             style =
-                if (large) MaterialTheme.typography.displaySmall
-                else MaterialTheme.typography.titleLarge,
+                (if (large) MaterialTheme.typography.displaySmall
+                    else MaterialTheme.typography.headlineMedium)
+                    .copy(fontFeatureSettings = "tnum"),
             fontWeight = FontWeight.Bold,
         )
-        Text(stat.label, style = MaterialTheme.typography.labelMedium)
+        Text(stat.label, style = MaterialTheme.typography.labelLarge)
     }
 }
 

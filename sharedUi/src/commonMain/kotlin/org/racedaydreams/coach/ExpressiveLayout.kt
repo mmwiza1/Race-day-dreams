@@ -206,12 +206,13 @@ fun HeroPrimaryAction(discipline: Discipline, label: String, onClick: () -> Unit
                 containerColor = discipline.accent(),
                 contentColor = discipline.onAccent(),
             ),
+        shape = RoundedCornerShape(50),
         contentPadding = PaddingValues(horizontal = CoachSpace.Inset, vertical = CoachSpace.Card),
-        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
     ) {
-        GlyphIcon(Glyph.PLAY, discipline.onAccent(), 18.dp)
+        GlyphIcon(Glyph.PLAY, discipline.onAccent(), 22.dp)
         Spacer(Modifier.width(10.dp))
-        Text(label, style = MaterialTheme.typography.titleMedium)
+        Text(label, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     }
 }
 
