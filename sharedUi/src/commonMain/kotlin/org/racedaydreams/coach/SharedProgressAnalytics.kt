@@ -96,7 +96,8 @@ internal fun ComparisonPill(comparison: Comparison, compact: Boolean = false) {
             Text(
                 if (compact) comparison.short else comparison.text,
                 style = MaterialTheme.typography.labelMedium,
-                maxLines = 1,
+                // Compact tile pills stay on one line; the headline's full sentence may wrap.
+                maxLines = if (compact) 1 else 3,
                 // The compact pill is read in full: "+24% vs previous 12 weeks".
                 modifier =
                     if (compact) Modifier.semantics { contentDescription = comparison.text }
