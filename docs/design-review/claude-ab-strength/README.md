@@ -27,7 +27,7 @@ Bench Press after two saved sets, with the third set being typed. Last time and 
 <td><a href="../../design-reference/06_strength_dark_violet.png"><img src="../../design-reference/06_strength_dark_violet.png" width="160" alt="Approved design reference"></a></td>
 <td><a href="after/light/rich-workspace.png"><img src="after/light/rich-workspace.png" width="160" alt="Redesigned app, light"></a></td>
 <td><a href="after/dark/rich-workspace.png"><img src="after/dark/rich-workspace.png" width="160" alt="Redesigned app, dark"></a></td>
-<td>Not captured</td>
+<td><a href="after/large/rich-workspace.png"><img src="after/large/rich-workspace.png" width="160" alt="Redesigned app, large"></a></td>
 </tr>
 </table>
 
@@ -42,7 +42,7 @@ The exercise strip selects between Bench Press, Barbell Row and Overhead Press. 
 <td><a href="../../design-reference/02_strength_dark_lime.png"><img src="../../design-reference/02_strength_dark_lime.png" width="160" alt="Approved design reference"></a></td>
 <td><a href="after/light/rich-third-exercise.png"><img src="after/light/rich-third-exercise.png" width="160" alt="Redesigned app, light"></a></td>
 <td><a href="after/dark/rich-third-exercise.png"><img src="after/dark/rich-third-exercise.png" width="160" alt="Redesigned app, dark"></a></td>
-<td>Not captured</td>
+<td><a href="after/large/rich-third-exercise.png"><img src="after/large/rich-third-exercise.png" width="160" alt="Redesigned app, large"></a></td>
 </tr>
 </table>
 
@@ -57,7 +57,7 @@ A planned session shows its one-line target on the exercise card and records eff
 <td><a href="../../design-reference/06_strength_dark_violet.png"><img src="../../design-reference/06_strength_dark_violet.png" width="160" alt="Approved design reference"></a></td>
 <td><a href="after/light/gym-planned-set.png"><img src="after/light/gym-planned-set.png" width="160" alt="Redesigned app, light"></a></td>
 <td><a href="after/dark/gym-planned-set.png"><img src="after/dark/gym-planned-set.png" width="160" alt="Redesigned app, dark"></a></td>
-<td>Not captured</td>
+<td><a href="after/large/gym-planned-set.png"><img src="after/large/gym-planned-set.png" width="160" alt="Redesigned app, large"></a></td>
 </tr>
 </table>
 
@@ -72,7 +72,7 @@ Exercises, working sets and active time lead; each exercise shows its best set a
 <td><a href="../../design-reference/06_strength_dark_violet.png"><img src="../../design-reference/06_strength_dark_violet.png" width="160" alt="Approved design reference"></a></td>
 <td><a href="after/light/rich-completion.png"><img src="after/light/rich-completion.png" width="160" alt="Redesigned app, light"></a></td>
 <td><a href="after/dark/rich-completion.png"><img src="after/dark/rich-completion.png" width="160" alt="Redesigned app, dark"></a></td>
-<td>Not captured</td>
+<td><a href="after/large/rich-completion.png"><img src="after/large/rich-completion.png" width="160" alt="Redesigned app, large"></a></td>
 </tr>
 </table>
 
@@ -87,7 +87,7 @@ The same summary scrolled to the per-exercise tables and the Done action.
 <td><a href="../../design-reference/06_strength_dark_violet.png"><img src="../../design-reference/06_strength_dark_violet.png" width="160" alt="Approved design reference"></a></td>
 <td><a href="after/light/rich-completion-sets.png"><img src="after/light/rich-completion-sets.png" width="160" alt="Redesigned app, light"></a></td>
 <td><a href="after/dark/rich-completion-sets.png"><img src="after/dark/rich-completion-sets.png" width="160" alt="Redesigned app, dark"></a></td>
-<td>Not captured</td>
+<td><a href="after/large/rich-completion-sets.png"><img src="after/large/rich-completion-sets.png" width="160" alt="Redesigned app, large"></a></td>
 </tr>
 </table>
 
@@ -102,7 +102,7 @@ Compact date pill, exercise card with Change exercise and Use previous sets, the
 <td><a href="../../design-reference/02_strength_dark_lime.png"><img src="../../design-reference/02_strength_dark_lime.png" width="160" alt="Approved design reference"></a></td>
 <td><a href="after/light/historical-entry.png"><img src="after/light/historical-entry.png" width="160" alt="Redesigned app, light"></a></td>
 <td><a href="after/dark/historical-entry.png"><img src="after/dark/historical-entry.png" width="160" alt="Redesigned app, dark"></a></td>
-<td>Not captured</td>
+<td><a href="after/large/historical-entry.png"><img src="after/large/historical-entry.png" width="160" alt="Redesigned app, large"></a></td>
 </tr>
 </table>
 
@@ -117,7 +117,7 @@ Previous sets copied as unsaved drafts that the person keeps, edits or removes.
 <td><a href="../../design-reference/02_strength_dark_lime.png"><img src="../../design-reference/02_strength_dark_lime.png" width="160" alt="Approved design reference"></a></td>
 <td><a href="after/light/historical-draft.png"><img src="after/light/historical-draft.png" width="160" alt="Redesigned app, light"></a></td>
 <td><a href="after/dark/historical-draft.png"><img src="after/dark/historical-draft.png" width="160" alt="Redesigned app, dark"></a></td>
-<td>Not captured</td>
+<td><a href="after/large/historical-draft.png"><img src="after/large/historical-draft.png" width="160" alt="Redesigned app, large"></a></td>
 </tr>
 </table>
 
@@ -132,7 +132,7 @@ Pressing the tick before entering values explains what is missing instead of sav
 <td><a href="../../design-reference/02_strength_dark_lime.png"><img src="../../design-reference/02_strength_dark_lime.png" width="160" alt="Approved design reference"></a></td>
 <td><a href="after/light/strength-entry-error.png"><img src="after/light/strength-entry-error.png" width="160" alt="Redesigned app, light"></a></td>
 <td><a href="after/dark/strength-entry-error.png"><img src="after/dark/strength-entry-error.png" width="160" alt="Redesigned app, dark"></a></td>
-<td>Not captured</td>
+<td><a href="after/large/strength-entry-error.png"><img src="after/large/strength-entry-error.png" width="160" alt="Redesigned app, large"></a></td>
 </tr>
 </table>
 
@@ -147,7 +147,7 @@ The rest of the workout, optional session details and the save action.
 <td><a href="../../design-reference/03_workout_builder_light.png"><img src="../../design-reference/03_workout_builder_light.png" width="160" alt="Approved design reference"></a></td>
 <td><a href="after/light/historical-save.png"><img src="after/light/historical-save.png" width="160" alt="Redesigned app, light"></a></td>
 <td><a href="after/dark/historical-save.png"><img src="after/dark/historical-save.png" width="160" alt="Redesigned app, dark"></a></td>
-<td>Not captured</td>
+<td><a href="after/large/historical-save.png"><img src="after/large/historical-save.png" width="160" alt="Redesigned app, large"></a></td>
 </tr>
 </table>
 
@@ -162,7 +162,7 @@ Confirmation after saving a past workout.
 <td><a href="../../design-reference/06_strength_dark_violet.png"><img src="../../design-reference/06_strength_dark_violet.png" width="160" alt="Approved design reference"></a></td>
 <td><a href="after/light/historical-completion.png"><img src="after/light/historical-completion.png" width="160" alt="Redesigned app, light"></a></td>
 <td><a href="after/dark/historical-completion.png"><img src="after/dark/historical-completion.png" width="160" alt="Redesigned app, dark"></a></td>
-<td>Not captured</td>
+<td><a href="after/large/historical-completion.png"><img src="after/large/historical-completion.png" width="160" alt="Redesigned app, large"></a></td>
 </tr>
 </table>
 
@@ -187,6 +187,8 @@ Starting tomorrow's programme session today asks first; the confirm action is th
 - Hierarchy: workout title and clock, then the exercise card, then the table, with
   optional effort, warm-up, rest and details collapsed beneath.
 - 200% text: rows become labelled stacks and card actions wrap; nothing is clipped.
+- Known polish item: at 200% a long exercise name in the saved summary wraps beside
+  its best set.
 - Dark theme uses the Strength violet on neutral dark surfaces, like the reference.
 
 ## Verification scope
