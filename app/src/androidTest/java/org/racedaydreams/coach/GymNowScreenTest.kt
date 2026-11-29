@@ -10,8 +10,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
@@ -22,6 +20,8 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -316,8 +316,14 @@ class GymNowScreenTest {
             fun add(id: String) {
                 val before = execution()!!.slots().size
                 click("Add exercise")
-                compose.onNodeWithText("Exercise name or alias").performTextInput(exercise(id).name().lowercase())
-                compose.onAllNodesWithText(exercise(id).name()).onLast().performScrollTo().performClick()
+                compose
+                    .onNodeWithText("Exercise name or alias")
+                    .performTextInput(exercise(id).name().lowercase())
+                compose
+                    .onAllNodesWithText(exercise(id).name())
+                    .onLast()
+                    .performScrollTo()
+                    .performClick()
                 await { execution()?.slots()?.size == before + 1 }
             }
             fun log(kg: String, reps: String) {
@@ -355,11 +361,17 @@ class GymNowScreenTest {
             capturePart2(application, "rich-completion")
             compose.onNodeWithText("Done").performScrollTo()
             capturePart2(application, "rich-completion-sets")
-            val saved = io { CoachingStore(application).strength() }.single { it.id() == execution()!!.id() }
+            val saved =
+                io { CoachingStore(application).strength() }
+                    .single { it.id() == execution()!!.id() }
             assertEquals(3, saved.exercises().size)
             assertEquals(6, saved.exercises().sumOf { it.sets().size })
         } finally {
-            io { CoachingStore(application).strength().forEach { CoachingStore(application).deleteStrength(it.id()) } }
+            io {
+                CoachingStore(application).strength().forEach {
+                    CoachingStore(application).deleteStrength(it.id())
+                }
+            }
         }
     }
 

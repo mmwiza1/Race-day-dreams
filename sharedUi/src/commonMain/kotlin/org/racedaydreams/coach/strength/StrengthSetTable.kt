@@ -462,14 +462,20 @@ private fun CellField(cell: StrengthEntryCell, enabled: Boolean, modifier: Modif
     )
 }
 
-/** The entry row's tick: an outlined square that fills once the set can be committed. */
+/**
+ * The entry row's tick: outlined until every value is entered, then filled. It stays tappable while
+ * enabled so an incomplete set still gets its validation message.
+ */
 @Composable
 private fun CommitTick(entry: StrengthSetEntry) {
     val colours = MaterialTheme.colorScheme
-    val ready = entry.canCommit
+    val complete =
+        (entry.load?.value?.isNotBlank() ?: true) && entry.amounts.all { it.value.isNotBlank() }
+    val ready = entry.canCommit && complete
+    val clickable = entry.canCommit
     Surface(
         onClick = entry.onCommit,
-        enabled = ready,
+        enabled = clickable,
         shape = RoundedCornerShape(12.dp),
         color = if (ready) colours.primary else colours.surfaceContainerHighest,
         contentColor = if (ready) colours.onPrimary else colours.onSurfaceVariant,
@@ -478,10 +484,10 @@ private fun CommitTick(entry: StrengthSetEntry) {
             Modifier.size(CoachSpace.Touch).clearAndSetSemantics {
                 text = AnnotatedString(entry.commitLabel)
                 role = Role.Button
-                if (!ready) disabled()
+                if (!clickable) disabled()
                 onClick(entry.commitLabel) {
-                    if (ready) entry.onCommit()
-                    ready
+                    if (clickable) entry.onCommit()
+                    clickable
                 }
             },
     ) {
