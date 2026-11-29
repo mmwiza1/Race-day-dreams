@@ -1,5 +1,6 @@
 package org.racedaydreams.coach
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -7,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Size
@@ -264,4 +266,37 @@ internal fun BoulderingProgress(
         ) {
             Text("Open bouldering sessions")
         }
+}
+
+/** A useful empty state: what is missing, what to do, and what will appear once it exists. */
+@Composable
+internal fun ProgressEmptyState(glyph: Glyph, title: String, action: String, promise: String) {
+    val colours = MaterialTheme.colorScheme
+    Surface(
+        shape = RoundedCornerShape(24.dp),
+        color = colours.surfaceContainerLow,
+        modifier = Modifier.fillMaxWidth().testTag("progress-empty-state"),
+    ) {
+        Column(
+            Modifier.padding(CoachSpace.Inset),
+            verticalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+        ) {
+            Box(
+                Modifier.size(48.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(Discipline.PROGRESS.container())
+                    .clearAndSetSemantics {},
+                contentAlignment = Alignment.Center,
+            ) {
+                GlyphIcon(glyph, Discipline.PROGRESS.onContainer(), 24.dp)
+            }
+            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text(action, style = MaterialTheme.typography.bodyLarge)
+            Text(
+                promise,
+                style = MaterialTheme.typography.bodyMedium,
+                color = colours.onSurfaceVariant,
+            )
+        }
+    }
 }

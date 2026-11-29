@@ -106,23 +106,31 @@ fun SharedProgressDashboard(
                         } ?: "")
             }
     val explorer: @Composable () -> Unit = {
-        if (!overview.hasAnyRun()) Text("Record or import runs to see your trend.")
-        RunningTrendExplorer(
-            overview.weeklyTrend,
-            state.activities,
-            today,
-            dateAt,
-            state.profile?.preferences()?.units() == UnitSystem.IMPERIAL,
-            distance,
-            presentation.decimal,
-            presentation.paceSeconds,
-            presentation.shortDate,
-            presentation.friendlyDate,
-            comparison,
-            openRun,
-            if (ProgressLink.HISTORY in links) ({ open(ProgressLink.HISTORY) }) else null,
-            if (ProgressLink.TRENDS in links) ({ open(ProgressLink.TRENDS) }) else null,
-        )
+        // Nothing to chart yet: say what will appear rather than drawing an empty chart.
+        if (!overview.hasAnyRun())
+            ProgressEmptyState(
+                Glyph.RUN,
+                "No runs yet",
+                "Record or import runs to see your trend.",
+                "Distance, pace, consistency and your longest run will appear here, week by week, compared with the previous period.",
+            )
+        else
+            RunningTrendExplorer(
+                overview.weeklyTrend,
+                state.activities,
+                today,
+                dateAt,
+                state.profile?.preferences()?.units() == UnitSystem.IMPERIAL,
+                distance,
+                presentation.decimal,
+                presentation.paceSeconds,
+                presentation.shortDate,
+                presentation.friendlyDate,
+                comparison,
+                openRun,
+                if (ProgressLink.HISTORY in links) ({ open(ProgressLink.HISTORY) }) else null,
+                if (ProgressLink.TRENDS in links) ({ open(ProgressLink.TRENDS) }) else null,
+            )
     }
     // The period's distance leads, with its change against the equivalent previous period.
     val runningHeadline: @Composable () -> Unit = {
@@ -367,18 +375,19 @@ private fun ProgressTabs(
     selected: ProgressTab,
     choose: (ProgressTab) -> Unit,
 ) {
+    val scrolling = tabs.size > 3
     val content: @Composable () -> Unit = {
         tabs.forEach { tab ->
             Tab(
                 selected = tab == selected,
                 onClick = { choose(tab) },
                 modifier = Modifier.heightIn(min = 48.dp).testTag("progress-tab-${tab.name}"),
-                text = { Text(tab.label, maxLines = 1) },
+                text = { Text(tab.label, maxLines = if (scrolling) 1 else 2) },
             )
         }
     }
     // Four disciplines do not fit side by side with full labels, so they scroll.
-    if (tabs.size > 3)
+    if (scrolling)
         ScrollableTabRow(
             selectedTabIndex = tabs.indexOf(selected).coerceAtLeast(0),
             containerColor = MaterialTheme.colorScheme.surface,
