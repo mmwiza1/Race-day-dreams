@@ -7,6 +7,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.Density
@@ -238,27 +239,27 @@ class ProgressReviewTest {
         compose.waitForIdle()
         compose.reviewRootCapture(context, "progress-overview")
 
-        compose.onNodeWithTag("progress-tab-RUNNING").performClick()
+        compose.onNodeWithTag("progress-tab-RUNNING").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithTag("period-TWELVE_WEEKS").performScrollTo().performClick()
         compose.onNodeWithTag("kpi-Distance").performScrollTo().assertExists()
-        compose.onNodeWithTag("progress-tab-RUNNING").performScrollTo()
+        compose.onNodeWithTag("period-FOUR_WEEKS").performScrollTo()
         compose.reviewRootCapture(context, "progress-running")
-        compose.onNodeWithText("At a glance").performScrollTo()
+        compose.onNodeWithTag("kpi-Consistency").performScrollTo()
         compose.reviewRootCapture(context, "progress-running-figures")
         compose.onNodeWithTag("period-SIX_MONTHS").performScrollTo().performClick()
-        compose.onNodeWithTag("progress-tab-RUNNING").performScrollTo()
+        compose.onNodeWithTag("period-FOUR_WEEKS").performScrollTo()
         compose.reviewRootCapture(context, "progress-running-6-months")
 
-        compose.onNodeWithTag("progress-tab-STRENGTH").performScrollTo().performClick()
+        compose.onNodeWithTag("progress-tab-STRENGTH").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithTag("kpi-Working sets").performScrollTo().assertExists()
-        compose.onNodeWithTag("progress-tab-STRENGTH").performScrollTo()
+        compose.onNodeWithTag("period-FOUR_WEEKS").performScrollTo()
         compose.reviewRootCapture(context, "progress-strength")
         compose.onNodeWithTag("kpi-Working sets").performScrollTo()
         compose.reviewRootCapture(context, "progress-strength-figures")
 
-        compose.onNodeWithTag("progress-tab-BOULDERING").performScrollTo().performClick()
+        compose.onNodeWithTag("progress-tab-BOULDERING").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithTag("progress-bouldering-headline").performScrollTo().assertExists()
-        compose.onNodeWithTag("progress-tab-BOULDERING").performScrollTo()
+        compose.onNodeWithTag("period-FOUR_WEEKS").performScrollTo()
         compose.reviewRootCapture(context, "progress-bouldering")
         compose.onNodeWithText("Grade distribution").performScrollTo()
         compose.reviewRootCapture(context, "progress-bouldering-charts")
