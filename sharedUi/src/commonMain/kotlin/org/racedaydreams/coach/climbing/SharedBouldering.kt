@@ -8,6 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -15,6 +16,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -490,6 +492,56 @@ private fun BoulderingSessionHeader(title: String, live: Boolean) {
     }
 }
 
+/** One full-width outcome choice with its mark, its name and a tick when chosen. */
+@Composable
+private fun OutcomeOption(
+    outcome: ClimbOutcome,
+    selected: Boolean,
+    enabled: Boolean,
+    choose: () -> Unit,
+) {
+    val colours = MaterialTheme.colorScheme
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = if (selected) colours.primaryContainer else Color.Transparent,
+        contentColor = if (selected) colours.onPrimaryContainer else colours.onSurface,
+        border =
+            BorderStroke(
+                if (selected) 2.dp else 1.dp,
+                if (selected) colours.primary else colours.outline,
+            ),
+        modifier =
+            Modifier.fillMaxWidth()
+                .heightIn(min = 56.dp)
+                .alpha(if (enabled) 1f else 0.45f)
+                .testTag("outcome-${outcome.name}")
+                .selectable(
+                    selected = selected,
+                    enabled = enabled,
+                    role = Role.RadioButton,
+                    onClick = choose,
+                ),
+    ) {
+        Row(
+            Modifier.padding(horizontal = CoachSpace.Card, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Card),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            OutcomeDisc(outcome, 36.dp)
+            Text(
+                outcome.label,
+                Modifier.weight(1f),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            )
+            if (selected)
+                Box(Modifier.clearAndSetSemantics {}) {
+                    GlyphIcon(Glyph.CHECK, colours.primary, 22.dp)
+                }
+        }
+    }
+}
+
 /** A distinct mark per outcome: shape, glyph and words, never colour alone. */
 @Composable
 private fun OutcomeDisc(outcome: ClimbOutcome, size: androidx.compose.ui.unit.Dp = 48.dp) {
@@ -848,42 +900,15 @@ private fun ProblemEditor(
                     }
                 }
                 Text("Outcome", style = MaterialTheme.typography.labelLarge)
-                val stackOutcomes = LocalDensity.current.fontScale >= 1.5f
-                val outcomeChoice: @Composable (ClimbOutcome, Modifier) -> Unit = { o, m ->
-                    CoachFilterChip(
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    for (o in ClimbOutcome.values()) OutcomeOption(
+                        o,
                         selected = o == outcome,
                         enabled = o != ClimbOutcome.FLASH || attempts == 1,
-                        onClick = { outcome = o },
-                        label = {
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Box(Modifier.clearAndSetSemantics {}) {
-                                    GlyphIcon(
-                                        when (o) {
-                                            ClimbOutcome.FLASH -> Glyph.SPARK
-                                            ClimbOutcome.SEND -> Glyph.CHECK
-                                            ClimbOutcome.NOT_SENT -> Glyph.CROSS
-                                        },
-                                        LocalContentColor.current,
-                                        18.dp,
-                                    )
-                                }
-                                Text(o.label, maxLines = 1)
-                            }
-                        },
-                        modifier = m.heightIn(min = 56.dp).testTag("outcome-${o.name}"),
-                    )
+                    ) {
+                        outcome = o
+                    }
                 }
-                if (stackOutcomes)
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        for (o in ClimbOutcome.values()) outcomeChoice(o, Modifier.fillMaxWidth())
-                    }
-                else
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        for (o in ClimbOutcome.values()) outcomeChoice(o, Modifier.weight(1f))
-                    }
                 if (attempts > 1)
                     Text(
                         "A flash is a send on the first attempt.",
@@ -1043,7 +1068,7 @@ fun SharedBoulderingDetail(
         Text(if (state.loading) "Loading…" else "This session is no longer saved.")
         return@CoachPage
     }
-    HeroSurface(Discipline.BOULDERING, Glyph.TREND, "Saved session") {
+    HeroSurface(Discipline.BOULDERING, Glyph.PEAK, "Saved session") {
         HeroTitle(session.location.ifBlank { "Bouldering session" })
         Text("${friendlyDate(session.date())} · ${climbingTime(session.durationSeconds)}")
     }

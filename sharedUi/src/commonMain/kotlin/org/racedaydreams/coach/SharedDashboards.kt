@@ -10,10 +10,12 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -624,15 +626,39 @@ fun SharedStrengthDashboard(
                 ),
             modifier = Modifier.fillMaxWidth().testTag("strength-bouldering-card"),
         ) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text("Bouldering", style = MaterialTheme.typography.titleMedium)
-                Text(
-                    if (climbingDraft) "Unsaved session · tap to resume"
-                    else
-                        "${plural(climbs.sessions, "session")} · ${plural(climbs.sends, "send")}" +
-                            (hardest?.let { " · hardest ${it.label}" } ?: "") +
-                            " · ${period.label}"
-                )
+            Row(
+                Modifier.padding(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(CoachSpace.Card),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                androidx.compose.foundation.layout.Box(
+                    Modifier.size(44.dp)
+                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(14.dp))
+                        .background(Discipline.BOULDERING.container())
+                        .clearAndSetSemantics {},
+                    contentAlignment = Alignment.Center,
+                ) {
+                    GlyphIcon(Glyph.PEAK, Discipline.BOULDERING.onContainer(), 24.dp)
+                }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        "Bouldering",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                    )
+                    Text(
+                        if (climbingDraft) "Unsaved session · tap to resume"
+                        else
+                            "${plural(climbs.sessions, "session")} · ${plural(climbs.sends, "send")}" +
+                                (hardest?.let { " · hardest ${it.label}" } ?: "") +
+                                " · ${period.label}",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                androidx.compose.foundation.layout.Box(Modifier.clearAndSetSemantics {}) {
+                    GlyphIcon(Glyph.CHEVRON, MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
         }
     }

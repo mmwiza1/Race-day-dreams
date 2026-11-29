@@ -406,6 +406,8 @@ class SharedBoulderingScreenTest {
         compose.onNodeWithText("Bouldering").performScrollTo().assertExists()
         climbing = listOf(climb)
         compose.onNodeWithTag("strength-bouldering-card").assertExists()
+        compose.onNodeWithTag("strength-bouldering-card").performScrollTo()
+        compose.reviewRootCapture(context, "strength-bouldering-card")
         compose
             .onNodeWithTag("strength-bouldering-card")
             .assert(hasText("hardest V3", substring = true))
