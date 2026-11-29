@@ -492,7 +492,7 @@ private fun BoulderingSessionHeader(title: String, live: Boolean) {
     }
 }
 
-/** One full-width outcome choice with its mark, its name and a tick when chosen. */
+/** One full-width outcome choice with its mark and name; the chosen one is filled and bordered. */
 @Composable
 private fun OutcomeOption(
     outcome: ClimbOutcome,
@@ -534,10 +534,6 @@ private fun OutcomeOption(
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             )
-            if (selected)
-                Box(Modifier.clearAndSetSemantics {}) {
-                    GlyphIcon(Glyph.CHECK, colours.primary, 22.dp)
-                }
         }
     }
 }
