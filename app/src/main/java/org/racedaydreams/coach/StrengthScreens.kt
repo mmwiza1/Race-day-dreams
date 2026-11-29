@@ -95,12 +95,19 @@ import org.racedaydreams.domain.strength.*
         if(state.strengthSessions.isEmpty())Text("No strength workouts yet. Log your first workout from Strength.")
         state.strengthSessions.filter{sourceId==null||it.id()==sourceId}.sortedByDescending{it.startedAt()}.take(historyLimit).forEach{s->CoachCard{
             Text(friendlyDate(s.startedAt().atOffset(s.offset()).toLocalDate()) + if (s.hasRecordedDuration()) " · ${s.duration().toMinutes()} min" else "")
-            state.strengthPlannedDates[s.id()]?.let{Text("Linked planned strength date: ${friendlyDate(it)}") }
-            state.gymLinks[s.id()]?.let{Text("Prescribed block: ${it.versionKey().substringAfterLast(":")} · original prescription retained")}
-            val context=StrengthAnalytics.context(s);Text("${requireNotNull(context.region()).name.lowercase().replace('_',' ')} · ${context.effort()} · lower-body involvement ${requireNotNull(context.lowerBody()).name.lowercase()}")
-            WhyDetails(requireNotNull(context.reasons()).joinToString("\n"),"Why this strength context?")
+            state.strengthPlannedDates[s.id()]?.let{Text("Planned for ${friendlyDate(it)}",style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant) }
+            state.gymLinks[s.id()]?.let{Text("From your programme",style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)}
             val newRecords=progression.filter{r->r.sessionId()==s.id()&&r.category()!="Estimated 1RM"&&timeline.none{it.sessionId()==null&&it.exerciseId()==r.exerciseId()&&it.category()==r.category()&&it.value()>=r.value()}}
-            if(newRecords.isNotEmpty())Text("PB evidence recorded · ${newRecords.map{it.exerciseId()}.distinct().size} exercises",style=MaterialTheme.typography.titleSmall)
+            if(newRecords.isNotEmpty()){
+                val count=newRecords.map{it.exerciseId()}.distinct().size
+                Row(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
+                    GlyphIcon(Glyph.TROPHY,MaterialTheme.colorScheme.primary,18.dp)
+                    Text(if(count==1)"New personal best" else "New personal bests in $count exercises",style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.primary)
+                }
+            }
+            // How the workout was classified for recovery and run planning: available on request.
+            val context=StrengthAnalytics.context(s)
+            WhyDetails((listOf("${requireNotNull(context.region()).name.lowercase().replace('_',' ').replaceFirstChar{it.uppercase()}} · ${context.effort()} · lower-body load ${requireNotNull(context.lowerBody()).name.lowercase()}")+requireNotNull(context.reasons())).joinToString("\n"),"Why this strength context?")
             SectionTitle("Recorded sets")
             s.exercises().forEach{b->
                 Text(b.exercise().name(),style=MaterialTheme.typography.titleMedium)

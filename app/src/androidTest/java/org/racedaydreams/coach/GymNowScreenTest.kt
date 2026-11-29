@@ -10,6 +10,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
@@ -267,6 +269,98 @@ class GymNowScreenTest {
         compose
             .onNode(androidx.compose.ui.test.hasContentDescription("Load (kg) 0"))
             .assertDoesNotExist()
+    }
+
+    /**
+     * Visual review fixture: a realistic three-exercise workout with several sets each, logged
+     * through the production screen against a previous workout, then finished. Captures are taken
+     * only when the review argument is supplied; the assertions run everywhere.
+     */
+    @Test
+    fun multiExerciseWorkoutLogsAgainstPreviousPerformanceAndSummarisesOnFinish() {
+        val arguments = androidx.test.platform.app.InstrumentationRegistry.getArguments()
+        val dark = arguments.getString("part2Evidence") == "dark"
+        val large = arguments.getString("largeText") == "true"
+        val exercise = { id: String -> requireNotNull(ExerciseCatalog.definition(id)).exercise() }
+        val set = { id: String, reps: Int, kg: Double ->
+            org.racedaydreams.domain.strength.StrengthSession.SetEntry(id, reps, kg, null, false)
+        }
+        val previous =
+            org.racedaydreams.domain.strength.StrengthSession(
+                "visual-previous",
+                Instant.now().minusSeconds(3 * 86_400),
+                java.time.ZoneId.systemDefault().rules.getOffset(Instant.now()),
+                java.time.Duration.ofMinutes(55),
+                null,
+                "",
+                listOf(
+                    org.racedaydreams.domain.strength.StrengthSession.ExerciseSets(
+                        exercise("bench-press"),
+                        listOf(set("p1", 8, 60.0), set("p2", 8, 60.0), set("p3", 6, 62.5)),
+                    ),
+                    org.racedaydreams.domain.strength.StrengthSession.ExerciseSets(
+                        exercise("barbell-row"),
+                        listOf(set("p4", 10, 50.0), set("p5", 10, 50.0), set("p6", 9, 50.0)),
+                    ),
+                    org.racedaydreams.domain.strength.StrengthSession.ExerciseSets(
+                        exercise("overhead-press"),
+                        listOf(set("p7", 8, 40.0), set("p8", 7, 40.0)),
+                    ),
+                ),
+            )
+        io { CoachingStore(application).saveStrength(previous) }
+        try {
+            install(largeDark = large, darkTheme = dark || large)
+            click("Start open workout")
+            await { execution()?.origin() == GymExecution.Origin.FREE }
+            fun add(id: String) {
+                val before = execution()!!.slots().size
+                click("Add exercise")
+                compose.onNodeWithText("Exercise name or alias").performTextInput(exercise(id).name().lowercase())
+                compose.onAllNodesWithText(exercise(id).name()).onLast().performScrollTo().performClick()
+                await { execution()?.slots()?.size == before + 1 }
+            }
+            fun log(kg: String, reps: String) {
+                val before = execution()!!.actualSets().size
+                enter("Actual load · kg", kg)
+                enter("Actual repetitions", reps)
+                click("Save actual set")
+                await {
+                    execution()?.actualSets()?.size == before + 1 &&
+                        model.state.value.form.kilograms.isEmpty()
+                }
+            }
+            add("bench-press")
+            log("62.5", "8")
+            log("62.5", "7")
+            // Mid-exercise: two saved sets, last time alongside, the third set being typed.
+            enter("Actual load · kg", "65")
+            androidx.test.espresso.Espresso.closeSoftKeyboard()
+            compose.onNodeWithText("Bench Press").performScrollTo()
+            compose.onNodeWithTag("strength-set-saved-1").assertIsDisplayed()
+            compose.onNodeWithText("Last time").assertIsDisplayed()
+            capturePart2(application, "rich-workspace")
+            enter("Actual repetitions", "6")
+            click("Save actual set")
+            await { execution()?.actualSets()?.size == 3 }
+            add("barbell-row")
+            log("52.5", "10")
+            log("52.5", "9")
+            add("overhead-press")
+            log("40", "8")
+            capturePart2(application, "rich-third-exercise")
+            click("Finish and save workout")
+            await { execution()?.status() == GymExecution.Status.FINISHED }
+            compose.onNodeWithText("Workout saved").performScrollTo().assertIsDisplayed()
+            capturePart2(application, "rich-completion")
+            compose.onNodeWithText("Done").performScrollTo()
+            capturePart2(application, "rich-completion-sets")
+            val saved = io { CoachingStore(application).strength() }.single { it.id() == execution()!!.id() }
+            assertEquals(3, saved.exercises().size)
+            assertEquals(6, saved.exercises().sumOf { it.sets().size })
+        } finally {
+            io { CoachingStore(application).strength().forEach { CoachingStore(application).deleteStrength(it.id()) } }
+        }
     }
 
     @Test

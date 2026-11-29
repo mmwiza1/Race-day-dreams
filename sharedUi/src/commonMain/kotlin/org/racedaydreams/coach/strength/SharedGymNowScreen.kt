@@ -253,7 +253,7 @@ fun SharedGymNowScreen(
                         Glyph.CALENDAR,
                         ChartHue.PLUM,
                         caption =
-                            "Programme version ${authored?.revision() ?: programme!!.version()}. Starting a session preserves this exact prescription.",
+                            "Version ${authored?.revision() ?: programme!!.version()} · each session starts exactly as planned",
                     )
                     val sessions =
                         remember(programme, authored, state.exercises) {
@@ -383,7 +383,7 @@ fun SharedGymNowScreen(
                                     }
                                 },
                                 confirmButton = {
-                                    TextButton(
+                                    Button(
                                         onClick = {
                                             earlySessionId = null
                                             model.startPlanned(session.id, onWorkout)
