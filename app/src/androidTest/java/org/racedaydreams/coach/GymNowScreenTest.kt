@@ -340,9 +340,10 @@ class GymNowScreenTest {
             log("62.5", "7")
             // Mid-exercise: two saved sets, last time alongside, the third set typed on screen.
             enter("Actual load · kg", "65")
-            compose.onNodeWithTag("strength-set-saved-1").performScrollTo().assertIsDisplayed()
-            compose.onNodeWithText("Last time").performScrollTo().assertIsDisplayed()
+            compose.onNodeWithText("Last time").performScrollTo()
             reviewCapture("rich-workspace")
+            compose.onNodeWithText("Last time").assertIsDisplayed()
+            compose.onNodeWithTag("strength-set-saved-1").performScrollTo().assertIsDisplayed()
             enter("Actual repetitions", "6")
             click("Save actual set")
             await { execution()?.actualSets()?.size == 3 }

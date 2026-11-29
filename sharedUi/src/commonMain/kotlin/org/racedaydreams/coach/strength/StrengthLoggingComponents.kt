@@ -33,6 +33,7 @@ fun StrengthExerciseHeader(
     exercise: String,
     previous: String?,
     progress: String? = null,
+    target: String? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colours = MaterialTheme.colorScheme
@@ -69,16 +70,22 @@ fun StrengthExerciseHeader(
                             ),
                         modifier = Modifier.semantics { heading() },
                     )
-                    if (previous != null)
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
+                    target?.let {
+                        Text(
+                            it,
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
+                    if (previous != null) {
+                        val label: @Composable () -> Unit = {
                             Text(
                                 "Last time",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = colours.onSurfaceVariant,
                             )
+                        }
+                        val value: @Composable () -> Unit = {
                             Text(
                                 previous,
                                 style = MaterialTheme.typography.bodyMedium,
@@ -87,6 +94,22 @@ fun StrengthExerciseHeader(
                                 overflow = TextOverflow.Ellipsis,
                             )
                         }
+                        // Side by side normally; stacked with enlarged text so neither part is
+                        // squeezed.
+                        if (LocalDensity.current.fontScale >= 1.5f)
+                            Column {
+                                label()
+                                value()
+                            }
+                        else
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                label()
+                                value()
+                            }
+                    }
                     progress?.let {
                         Text(
                             it,

@@ -206,6 +206,17 @@ object StrengthPrescriptionText {
     private fun reps(target: GymWorkoutDefinition.Target?): String? =
         target?.minimumReps()?.let { range(it.toDouble(), target.maximumReps()!!.toDouble()) }
 
+    /** One short line for the exercise in focus, such as "Target 3 × 6–8 reps · RIR 2–3". */
+    @JvmStatic
+    fun compactTarget(target: GymWorkoutDefinition.Target): String {
+        val task =
+            if (target.minimumReps() != null) "${reps(target)} reps"
+            else if (target.seconds() != null) duration(target.seconds()!!)
+            else number(target.metres()!!) + " m"
+        return "Target ${target.sets()} × $task" +
+            (compactEffort(target.effort())?.let { " · $it" } ?: "")
+    }
+
     @JvmStatic
     fun compactEffort(effort: GymWorkoutDefinition.EffortRange?): String? =
         effort?.let {

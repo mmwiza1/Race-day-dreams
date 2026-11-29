@@ -214,6 +214,11 @@ fun SharedGymWorkoutScreen(
                     slot.exercise().name(),
                     previous?.lastOrNull()?.let { formatActual(it, slot.exercise()) },
                     progress = position + progress,
+                    target =
+                        target?.let {
+                            org.racedaydreams.domain.presentation.StrengthPrescriptionText
+                                .compactTarget(it)
+                        },
                 ) {
                     if (active)
                         FlowRow(

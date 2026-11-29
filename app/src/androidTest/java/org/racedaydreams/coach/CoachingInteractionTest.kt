@@ -295,7 +295,10 @@ internal fun androidx.compose.ui.test.junit4.ComposeTestRule.reviewRootCapture(c
     if (label !in setOf("light", "dark")) return
     val suffix = if (arguments.getString("largeText") == "true") "large" else label
     waitForIdle()
-    val bitmap = onAllNodes(isRoot()).onLast().captureToImage().asAndroidBitmap()
+    val dialogs = onAllNodes(isDialog())
+    val target =
+        if (dialogs.fetchSemanticsNodes().isNotEmpty()) dialogs.onLast() else onAllNodes(isRoot()).onLast()
+    val bitmap = target.captureToImage().asAndroidBitmap()
     java.io.File(context.filesDir, "$name-$suffix.png").outputStream().use {
         check(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it))
     }

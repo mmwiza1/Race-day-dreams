@@ -51,6 +51,12 @@ class StrengthPrescriptionTextContractTest {
     }
 
     @Test
+    fun compactTargetSummarisesSetsTaskAndEffortOnOneLine() {
+        assertEquals("Target 2 × 4–6 reps · RPE 5–7/10", Text.compactTarget(target))
+        assertEquals("Target 2 × 4–6 reps", Text.compactTarget(target.copy(effort = null)))
+    }
+
+    @Test
     fun referenceChangesAreNotInstructionsOrRecordedLifts() {
         val lines = Text.weight(slot, target.copy(referenceLoadKg = 82.0))
         assertEquals("Your current weight reference is 80 kg.", lines[0])
