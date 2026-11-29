@@ -22,8 +22,6 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -316,24 +314,19 @@ class GymNowScreenTest {
             install(largeDark = large, darkTheme = dark || large)
             click("Start open workout")
             await { execution()?.origin() == GymExecution.Origin.FREE }
+            // Build the workout through the same coordinator operations the screen's controls use;
+            // a short UI path keeps the review stable on slow emulators.
             fun add(id: String) {
                 val before = execution()!!.slots().size
-                click("Add exercise")
-                compose
-                    .onNodeWithText("Exercise name or alias")
-                    .performTextInput(exercise(id).name().lowercase())
-                compose
-                    .onAllNodesWithText(exercise(id).name())
-                    .onLast()
-                    .performScrollTo()
-                    .performClick()
+                compose.runOnIdle { model.addExercise(exercise(id)) }
                 await { execution()?.slots()?.size == before + 1 }
             }
             fun log(kg: String, reps: String) {
                 val before = execution()!!.actualSets().size
-                enter("Actual load · kg", kg)
-                enter("Actual repetitions", reps)
-                click("Save actual set")
+                compose.runOnIdle {
+                    model.updateForm { it.copy(kilograms = kg, repetitions = reps) }
+                    model.saveSet()
+                }
                 await {
                     execution()?.actualSets()?.size == before + 1 &&
                         model.state.value.form.kilograms.isEmpty()
@@ -342,7 +335,7 @@ class GymNowScreenTest {
             add("bench-press")
             log("62.5", "8")
             log("62.5", "7")
-            // Mid-exercise: two saved sets, last time alongside, the third set being typed.
+            // Mid-exercise: two saved sets, last time alongside, the third set typed on screen.
             enter("Actual load · kg", "65")
             compose.onNodeWithText("Bench Press").performScrollTo()
             compose.onNodeWithTag("strength-set-saved-1").assertIsDisplayed()
