@@ -80,12 +80,12 @@ fun SharedActivityHistoryScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
-                CoachHeading("Activity calendar")
-                Text(
+                // The same header as the Week and Month views, so the three calendar views match.
+                ScreenHeader(
+                    Discipline.RUNNING,
+                    Glyph.LIST,
                     "Recorded runs · list view",
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 4.dp),
+                    "Activity calendar",
                 )
                 Text(
                     "Your week can change. Recorded activities are retained independently of planned workouts.",
