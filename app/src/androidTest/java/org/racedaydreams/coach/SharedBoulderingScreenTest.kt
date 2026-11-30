@@ -363,6 +363,8 @@ class SharedBoulderingScreenTest {
                     )
             ) {
                 RaceDayTheme(darkTheme = dark, dynamicColour = false) {
+                  // The Bouldering screens' own colour, as the app shell provides it.
+                  DisciplineAppearance(emptyMap(), ColourDiscipline.BOULDERING) {
                     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                         when (page) {
                             "detail" ->
@@ -382,6 +384,7 @@ class SharedBoulderingScreenTest {
                                 )
                         }
                     }
+                  }
                 }
             }
         }
