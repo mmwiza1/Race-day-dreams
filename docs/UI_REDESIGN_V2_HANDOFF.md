@@ -544,11 +544,8 @@ no release-blocking defect.
 
 ## Next safe step
 
-Checkpoints A–F are approved. Checkpoint G (integration and release verification) is complete on
-pull request #56: full CI matrix green on `91cdd3d0` (Android API 28/35/36, shared, iOS
-simulator build and UI tests, gallery `0c0ae815`). Read the
-[final report](UI_REDESIGN_V2_FINAL_REPORT.md) and the [Phase 8 matrix](UI_REDESIGN_V2_PHASE8.md).
-Stop for the owner's final review. Open decisions: the sweep findings (Shoes, Run now, Run
-Analysis, data sources) and the unexplained iOS intermittent on `42048fa1`. Do not merge, bump
-the version or publish a release without the owner's explicit authorisation. Use the
-[continuation guide](../CONTINUE_CODEX.md).
+Checkpoints A–G are approved, and G.1 is authorised through merge and release. Once pull request
+#56 is merged and 0.18.0-test1 is published and verified, the UI redesign programme is closed.
+The [final report](UI_REDESIGN_V2_FINAL_REPORT.md) and this handoff record the outcome. Future
+work starts from `main` on a new owner instruction. The GPS under-recording investigation
+(issue #54) stays separate. Use the [continuation guide](../CONTINUE_CODEX.md).

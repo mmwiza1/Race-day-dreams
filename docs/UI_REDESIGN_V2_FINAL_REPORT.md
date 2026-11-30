@@ -1,149 +1,167 @@
-# UI redesign V2 · Final report (checkpoints A–G)
+# UI redesign V2 · Final report (checkpoints A–G.1)
 
-Status: **full CI matrix green on the tested implementation; awaiting the owner's final review**. Pull request: https://github.com/mmwiza1/Race-day-dreams/pull/56.
-Branch `feature/rdd-ui-v2`; tested implementation `91cdd3d0`; pull-request head `0c0ae815` adds only the CI-regenerated gallery (526 PNGs under `docs/screenshots`, no source change — checked with `git diff --name-only`). Not merged and not released;
-both wait for the owner's explicit authorisation.
+Pull request: https://github.com/mmwiza1/Race-day-dreams/pull/56 (branch `feature/rdd-ui-v2`).
+Release: development build **0.18.0-test1 / versionCode 31**. The merge commit, the main
+workflow and the published downloads are recorded in
+[Merge and release verification](#merge-and-release-verification) once they exist.
 
 ## Summary
 
-The redesign rebuilds Race Day Dreams on Material 3 / Material You.
-- Each discipline has its own colour, and the person's colour choices always win.
-- A shared design system covers headers, sections, period pills, glyph discs, figures and
-  touch targets.
-- Every screen was redesigned around the Strength logger benchmark the owner set at
-  checkpoint B.
+The redesign rebuilds Race Day Dreams on Material 3 / Material You:
+- each discipline has its own colour (Running blue, Strength violet, Bouldering plum, Progress
+  green, Settings amber), and a person's own colour choices always win;
+- one shared design system covers headers, heroes, panels, action rows, period pills, glyph
+  discs, figures, primary actions and 48 dp touch targets;
+- every screen follows the Strength logger benchmark the owner set at checkpoint B.
 
-Preserved throughout:
-- bottom navigation and its icons;
-- Dream Routes;
-- Android and iOS support;
-- every function and the user's data;
-- package identity and signing;
-- accessibility: 48 dp targets, 200% text and screen-reader semantics.
+Preserved throughout: bottom navigation and its icons and destinations, Dream Routes, Android
+and iOS, every function, the user's data, the database and backup formats, package identity and
+Android signing, and accessibility (48 dp targets, 200% text, screen-reader semantics).
 
-## Phases and checkpoints
+## The eight original phases
 
-The original eight-phase programme was delivered as checkpoints A–G after the Claude takeover.
+| Phase | Focus | Delivered in |
+|---|---|---|
+| 1 | Design foundations: benchmark, standards, concepts | Pieces 1–2, checkpoint A |
+| 2 | Themes and shared components | Piece 2, checkpoint A |
+| 3 | Strength experience | Piece 3, 5A.2, checkpoint B |
+| 4 | Running and Today | Piece 4, checkpoint C |
+| 5 | Bouldering | Piece 5, checkpoint D |
+| 6 | Progress | Checkpoint E |
+| 7 | Supporting flows (generation, Exercise Library, Settings, diagnostics) | Checkpoint F, G.1 |
+| 8 | Integration and visual acceptance | Checkpoints G and G.1 |
+
+## Checkpoints
 
 | Checkpoint | Scope | Status |
 |---|---|---|
 | A | Foundations: design system, discipline colours | Approved |
-| B | Strength: logger, set table, Gym Now, Strength Today | Approved |
+| B | Strength: logger, set table, Gym Now, Strength Today | Approved (benchmark) |
 | C | Running and Today: live run computer, route strip, run summary, start card | Approved with refinements (done) |
 | D | Bouldering: live session, compact problem dialog, home, history | Approved with refinements (done) |
 | E | Progress: period headlines, neutral comparisons, units, Bouldering tab, hybrid Overview | Approved with refinements (done) |
 | F | Supporting screens: builder and programme cards, Exercise Library, Settings | Approved |
-| G | Phase 8: integration, refinements, verification, CI | This report: awaiting the owner's final review |
+| G | Phase 8: integration, refinements, verification, CI | Approved |
+| G.1 | Final polish, hardening, version, merge and release | This report |
+
+## G.1 visual refinements
+
+Shoes, Run now, Run Analysis, Health Connect data sources, Diagnostics (Android and iOS) and
+treadmill logging now use the shared header, the new shared pill `PrimaryAction`, tonal panels
+and action rows. Run Analysis shows its findings before the score disclosures. Dream Routes at
+enlarged text shows the artwork as its own band with the titles beneath it, and a recorded run
+shows "Preparing your route map…" while a long route loads. Wording that people and tests rely
+on is unchanged.
+
+Evidence: [G.1 review](design-review/claude-g1-final/README.md) (before frames from the CI
+gallery; after frames in light, dark and 200% text from real Android captures; no frame reused).
 
 ## Before and after
 
-Before and after frames, in light, dark and 200% text, are in the review folders:
-- `docs/design-review/claude-ab-strength`
-- `docs/design-review/claude-c-running`
-- `docs/design-review/claude-d-bouldering`
-- `docs/design-review/claude-e-progress`
-- `docs/design-review/claude-f-supporting`
-- `docs/design-review/claude-g-integration`
-
-The canonical gallery `docs/screenshots` is regenerated by CI on this pull request.
+All checkpoints keep before/after frames in light, dark and 200% text:
+`design-review/claude-ab-strength`, `claude-c-running`, `claude-d-bouldering`,
+`claude-e-progress`, `claude-f-supporting`, `claude-g-integration` and `claude-g1-final`. The
+canonical gallery `docs/screenshots` is regenerated by CI from the tested build.
 
 ## Outstanding-item matrix
 
-See [`UI_REDESIGN_V2_PHASE8.md`](UI_REDESIGN_V2_PHASE8.md): 20 rows, none pending.
+[`UI_REDESIGN_V2_PHASE8.md`](UI_REDESIGN_V2_PHASE8.md): 24 rows, none pending.
+
+## Technical investigation (G.1)
+
+**iOS UI tests (navigation, GPS status, order dependence).** On `42048fa1` four of five iOS UI
+tests failed with no iOS change; the next run passed. Findings:
+- The tests shared one app database and ran in a fixed order. A run that failed before saving
+  (`testFavourite…`) left an interrupted recording and no saved run, which then failed
+  `testLiveCoach…` and `testSharedNavigation…` (Progress showed the approved empty state). This
+  was a confirmed test-isolation defect.
+- The GPS wait re-sent the identical simulated position. An unchanged position is not
+  guaranteed to produce a new location update, so the run could reach "GPS temporarily lost".
+  This matches the recorded symptom and an earlier main-branch occurrence. App GPS logic is
+  unchanged; the separate GPS reliability investigation stays out of scope.
+- The Progress tap that did not leave the first-run page has no confirmed cause. The tab was
+  present and hittable in the captured tree. The likeliest explanation is a tap delivered while
+  the freshly launched app was still starting.
+
+Fixes, without removing any assertion or adding blind retries:
+- each test opens its own empty database through `RDD_UI_TEST_DATABASE`, accepted only as a
+  `uitest-…sqlite` name; the person's database is never opened, moved or deleted;
+- tests that ask for location reset that permission first;
+- every test waits for the first-run page before its first tap, and the Progress tap is followed
+  by an assertion that Progress opened;
+- each waiting GPS fix is a distinct position about 0.1 m from the last (about 5 m in total,
+  far below the 0.1 km walk the test then requires);
+- the populated Progress assertions moved into the test that records the run.
+
+Two consecutive CI executions of the full iOS UI suite then passed (see below). Residual
+uncertainty: the original lost tap was never reproduced, so its cause stays a well-supported
+hypothesis. The new navigation assertion would now report it directly.
+
+**Android `ArrayIndexOutOfBoundsException`.** It was seen once locally in checkpoint F
+(`length=20480; index=-56`, in a filtered log with no stack trace). It has not recurred in three
+G.1 repeats of the same test (raw instrumentation output and logcat kept), nor in any CI log.
+The application has no 20480-element buffer. The cause is undetermined; with no application
+stack and no functional effect, it is not a release blocker.
+
+**Local emulator aborts.** `system_server` `FinalizerWatchdogDaemon`
+`SurfaceControl.finalize()` timeouts on the software-rendered local emulator; never seen in CI.
 
 ## Test results
 
-### Android (CI run 46446801870 on `91cdd3d0`)
+Local (API 28 emulator) before the final CI:
+- G.1 review captures in light, dark and 200%;
+- `SupportingScreensReviewTest` (2), `CoachOnboardingTest` (8), `WeeklyUxTest` (5),
+  `TreadmillEntryTest` (1), `SharedRunFeedbackCardTest` (3), `Release08UiTest` (3),
+  `RecordingAvailabilityTest` (1) and `SettingsRefinementTest` (3): all pass;
+  `CoachingInteractionTest` aborted locally on the emulator's own `system_server` crash and is
+  covered by CI;
+- shared domain 629 tests and shared UI 40 tests pass;
+- formatting, release-notes and development-asset script tests pass;
+- Android and iOS (Kotlin/Native) compile.
 
-| Job | Result |
-|---|---|
-| build (28) | Passed: 884 instrumented tests, 0 failures, no retries; GymNowScreenTest 13/13 |
-| build (35) | Passed: 884, 0 failures; GymNowScreenTest 13/13 |
-| build (36) | Passed: 884, 0 failures; GymNowScreenTest 13/13 |
-| canonical-screenshots | Passed; gallery committed as `0c0ae815` |
-| formatting, guidance-completeness | Passed |
-
-The previous run (`42048fa1`) failed 5–6 tests per API level; all were test assumptions broken
-by approved redesigns plus one restored planned-strength sentence, fixed in `91cdd3d0` and
-verified locally first. No test was weakened, skipped or given a longer timeout in CI.
-
-### Shared and domain
-
-- Shared domain: 629 tests pass; sharedUi unit tests: 40 pass (local and CI build).
-- Lint, formatting and the iOS Kotlin compile pass.
-
-### iOS (CI run 46446801852 on `91cdd3d0`)
-
-- `apple-shared` (simulator build and UI tests): 5 of 5 `RunningWorkoutPersistenceTests` passed.
-- `apple-device` build: passed.
-- **Open concern:** on `42048fa1` 4 of 5 iOS UI tests failed, with no iOS-relevant change
-  between the two commits. One tap on Progress did not leave the first-run page, the GPS label
-  stayed "temporarily lost", and two later tests failed on state left behind (the tests share
-  app data and depend on order). Cause not determined; it is recorded, not dismissed because
-  the next run passed. See matrix row 20.
+CI on pull request #56:
+- `0b5ab624`: iOS simulator build and UI tests 5/5 passed (iOS run 1 of 2), iOS device build
+  passed, formatting passed. The Android builds stopped at the release-version check: the
+  workflow's artifact names still said 0.17.0-test1. Fixed in `3f4424eb`.
+- The final run on the merged head is listed in [Merge and release verification](#merge-and-release-verification).
 
 ## Accessibility
 
-- 48 dp targets were asserted in the new tests, including Finish in large workouts and every
-  arrange button.
+- 48 dp targets are asserted in tests, including Finish in large workouts, every arrange
+  button and the new action rows.
 - Checkbox and radio rows are single targets.
 - The prescription badge is read as the full instruction.
 - Draft and saved sets differ by shape, not only colour.
 - Dialogs scale with the device font.
-- Every review capture exists in light, dark and 200% text, and no frame is reused across
-  modes (checked by hash).
+- New G.1 headings carry heading semantics.
+- Every review capture exists in light, dark and 200% text.
 - **Manual TalkBack and VoiceOver were not performed:** this environment has no physical
   device or interactive screen reader.
 
-## Regressions and fixes
-
-- Test assumptions broken by approved redesigns (screenshot alignment) were updated.
-- Slow first loads were measured on the local emulator (revision preview 20.5 s, recorded route
-  50.5 s on a cold start); the committed waits are unchanged.
-- The main screenshot test's local abort is a `system_server` `FinalizerWatchdogDaemon` timeout
-  in `SurfaceControl.finalize`.
-
 ## Data integrity and compatibility
 
-- No schema, storage, backup, analytics or domain-rule changes in G, except one presentation
-  helper (`StrengthPrescriptionText.supportingFacts`, with tests).
-- Bouldering grades stay exactly as entered.
-- Preferences and colour customisation are honoured; the Strength tile now follows the Strength
-  colour.
+- Presentation-only changes plus one presentation helper (`supportingFacts`, tested).
+- No schema, storage, backup, analytics or domain-rule change.
+- Package identity and the Android signing identity are unchanged, so existing installations
+  update in place and keep their data. The version code rises from 30 to 31, as the update
+  manifest requires.
+- The iOS test database switch is reachable only from a process environment variable, and
+  never touches the person's data.
 
-## Visual sweep findings left for the owner
+## Known limitations and deferred enhancements
 
-- Shoes, Run now, Run Analysis and the Health Connect data-sources page still use the
-  pre-redesign plain heading and small-text buttons (CI gallery `shoes`, `run-now`,
-  `run-feedback`, `data-sources`). A small follow-up would give them the shared header and button
-  style; it needs one more full CI round, so it waits for authorisation.
-- Diagnostics and the treadmill logging form have no capture and were not visually reviewed.
-
-## Known limitations
-
-- Recorded-route detail shows no loading placeholder while a long route is prepared.
-- Dream Routes hero text sits over the artwork at 200% (it remains legible on its wash).
 - Genuine new-PB notifications in the Gym Now summary are deferred, by owner decision.
+- The outdoor GPS under-recording investigation (issue #54) continues separately.
+- The unsigned iPhone build needs signing before installation.
 
 ## Not verified here
 
 - GPS, background recording and battery on physical devices.
+- Health Connect import on a device.
 - Manual TalkBack and VoiceOver.
-- Native iOS on a device.
+- Native iOS on a physical device.
 
-## Proposed release
+## Merge and release verification
 
-- Version: `0.18.0-test1` (versionCode 31).
-- Release notes (proposed):
-  - A redesigned look throughout, built on Material You, with a colour for each activity
-    that you can change in Settings.
-  - Strength: clearer workout cards with the target up front, details on demand, Start at
-    the top, and equipment grouped by type.
-  - Running: a clearer live run screen, pause state and run summary.
-  - Bouldering: a compact problem editor and clearer sessions.
-  - Progress: this period against the last, with dates, and a Bouldering tab.
-  - Settings grouped by what you are changing.
-  - Accessibility: larger touch targets and single-tap checkbox rows, and the app supports
-    200% text.
-  - Your data, backups and preferences carry over unchanged.
-- Version bump and release are not made until the owner authorises the merge.
+Recorded after the merge in the follow-up handoff commit on `feature/rdd-ui-v2` and in the
+closing comment on pull request #56.

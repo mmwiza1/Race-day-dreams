@@ -15,55 +15,22 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Active task — UI Redesign v2, checkpoint G (awaiting final review)
+## Active task — UI Redesign v2, checkpoint G.1 (final polish, merge and release)
 
-- Use the single `feature/rdd-ui-v2` branch in `/workspace/scratch/rdd-ui-v2`.
-  The owner requested visual remediation of Phases 2–5. Start from Piece 5
-  `a0222559bc32655b57c804434201bbfe9aab8290` and preserve the existing behaviour.
-- 5A.1 foundation implementation is `76a2af5045ba965a644f1ac7d9bfedd8fe412b90`. Read the
-  [review evidence](docs/design-review/5a-1-foundations/README.md) and
-  [redesign handoff](docs/UI_REDESIGN_V2_HANDOFF.md).
-- 5A.2 Strength implementation is `3489046d76a0b2c4f46a868d621f8da2aa17ff79`. The
-  historical, live and planned loggers and recorded-workout review share a set
-  table and activity-focused layout. The [Strength comparisons](docs/design-review/5a-2-strength/README.md)
-  record actual Android captures, the published baseline, the approved references
-  and focused verification.
-- Claude took over from `fcbdd470`. Checkpoints A (foundations) and B (Strength)
-  are implemented at `1fe42c45df50120c68aecc17f38f483a3f39f1ea`; read the
-  [Claude A/B review](docs/design-review/claude-ab-strength/README.md) and the
-  handoff's "Claude takeover" section.
-- The owner approved A and B on 29 November (Strength is the minimum quality benchmark)
-  and authorised checkpoint C. Phase 8 follow-ups are listed in the handoff.
-- Checkpoint C (Running and Today) is implemented on this branch: live running computer,
-  run start card, post-run summary and Today hero figures. Read the handoff's
-  "Claude checkpoint C" section and the
-  [Running review](docs/design-review/claude-c-running/README.md).
-- The owner approved C with two refinements (Pause primary, route figures above the
-  route), both applied and recaptured, and authorised D.
-- Checkpoint D (Bouldering) is implemented: live session, problem editor, outcome marks,
-  home, history and the Strength card. Read the handoff's "Claude checkpoint D" section and
-  the [Bouldering review](docs/design-review/claude-d-bouldering/README.md).
-- The owner approved D with refinements (compact problem dialog, honest 200% dialog
-  evidence), both done, and authorised E.
-- Checkpoint E (Progress and analytics) is implemented: period headlines with previous-period
-  comparisons and date ranges, comparison pills, running consistency, a Bouldering tab and a
-  useful empty state. Read the handoff's "Claude checkpoint E" section and the
-  [Progress review](docs/design-review/claude-e-progress/README.md).
-- The owner approved E with seven refinements (compact header, neutral comparisons, units,
-  thin history, hybrid Overview with Bouldering, evidence correction, preservation), all
-  applied and recaptured, and authorised F.
-- Checkpoint F (supporting screens) is implemented: Gym Now builder cards, programme dated
-  workout cards with named chip actions, bold Exercise Library names and grouped amber
-  Settings. Read the handoff's "Claude checkpoint F" section and the
-  [Supporting screens review](docs/design-review/claude-f-supporting/README.md).
-- The owner approved F and authorised G. Checkpoint G is implemented and verified on
-  [PR #56](https://github.com/mmwiza1/Race-day-dreams/pull/56): full CI green on `91cdd3d0`;
-  head `0c0ae815` adds only the CI gallery. Read the
-  [final report](docs/UI_REDESIGN_V2_FINAL_REPORT.md) and the
-  [Phase 8 matrix](docs/UI_REDESIGN_V2_PHASE8.md).
-- Stop for the owner's final review. No merge, version bump or release without explicit
-  authorisation. Open owner decisions: sweep findings (Shoes, Run now, Run Analysis, data
-  sources) and the unexplained iOS UI-test intermittent seen on `42048fa1`.
+- The owner approved checkpoints A–G and authorised G.1: the six remaining screen refinements,
+  iOS test hardening, version 0.18.0-test1 / 31, full CI, squash merge of
+  [PR #56](https://github.com/mmwiza1/Race-day-dreams/pull/56) and publication of the development
+  release, with no further approval gate unless a release blocker appears. No stable tag.
+- Implementation and evidence: the handoff's "Claude checkpoint G.1" section, the
+  [final report](docs/UI_REDESIGN_V2_FINAL_REPORT.md), the
+  [Phase 8 matrix](docs/UI_REDESIGN_V2_PHASE8.md) and the
+  [G.1 review](docs/design-review/claude-g1-final/README.md).
+- If resumed before the merge: check the PR head's CI. If it is green, confirm that the merge
+  tree differs from the tested commit only in `docs/`, then squash-merge.
+- If resumed after the merge: verify the main workflow and the `development` release (APK and
+  iOS downloads, checksums, signing certificate, update manifest version code 31). Record the
+  results, then close the programme.
+- Earlier checkpoint history is in the handoff (Phase 5A, Claude A–F, G).
 
 ## Previous task — Parts 1–4 integration and 0.17.0-test1 publication
 
