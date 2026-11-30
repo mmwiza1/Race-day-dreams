@@ -309,6 +309,95 @@ class SharedBoulderingScreenTest {
         compose.waitUntil(5_000) { SqliteClimbing(database).sessions().isEmpty() }
     }
 
+    /**
+     * Phase 8: a long session (five hours, thirty problems with 80-character names, V-scale and
+     * Fontainebleau grades together, an 80-character location) stays readable in the detail and
+     * history screens at every scale, and every grade stays exactly as entered.
+     */
+    @Test
+    fun largeSessionWithLongNamesAndBothGradeSystemsStaysReadable() {
+        val today = LocalDate.now()
+        val longName = "Overhanging crimp traverse into the slab finish on the north wall (blue)"
+        val v = ClimbingGrade.V_SCALE.drop(2).take(8)
+        val font = ClimbingGrade.FONTAINEBLEAU.drop(4).take(8)
+        val problems =
+            (1..30).map { n ->
+                val fontainebleau = n % 2 == 0
+                val labels = if (fontainebleau) font else v
+                ClimbingProblem(
+                    "p$n",
+                    ClimbingGrade(
+                        if (fontainebleau) GradeSystem.FONTAINEBLEAU else GradeSystem.V_SCALE,
+                        labels[n % labels.size],
+                    ),
+                    if (n % 5 == 0 && n % 3 != 0) 1 else 1 + n % 6,
+                    if (n % 3 == 0) ClimbOutcome.NOT_SENT
+                    else if (n % 5 == 0) ClimbOutcome.FLASH else ClimbOutcome.SEND,
+                    "$n. $longName".take(ClimbingProblem.MAX_NAME),
+                )
+            }
+        val session =
+            ClimbingSession(
+                "long-session",
+                today.atTime(9, 0).toInstant(ZoneOffset.UTC),
+                ZoneOffset.UTC,
+                5 * 3600L + 47 * 60L,
+                "The Climbing Hangar, Unit 4 Riverside Industrial Estate, Long Lane (upstairs)"
+                    .take(ClimbingSession.MAX_LOCATION),
+                "",
+                problems,
+            )
+        SqliteClimbing(database).saveNew(session)
+        val model = model()
+        var page by mutableStateOf("detail")
+        compose.setContent {
+            val arguments = InstrumentationRegistry.getArguments()
+            val large = arguments.getString("largeText") == "true"
+            val dark = arguments.getString("part2Evidence") == "dark" || large
+            val density = androidx.compose.ui.platform.LocalDensity.current
+            androidx.compose.runtime.CompositionLocalProvider(
+                androidx.compose.ui.platform.LocalDensity provides
+                    androidx.compose.ui.unit.Density(
+                        density.density,
+                        if (large) 2f else density.fontScale,
+                    )
+            ) {
+                RaceDayTheme(darkTheme = dark, dynamicColour = false) {
+                    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                        when (page) {
+                            "detail" ->
+                                SharedBoulderingDetail(
+                                    model,
+                                    session.id,
+                                    ::friendlyDate,
+                                    onBack = {},
+                                    openCorrection = {},
+                                )
+                            else ->
+                                SharedBoulderingHistory(
+                                    model,
+                                    ::friendlyDate,
+                                    onBack = {},
+                                    openDetail = {},
+                                )
+                        }
+                    }
+                }
+            }
+        }
+        compose.waitUntil(5_000) {
+            compose.onAllNodesWithText(problems.first().name).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.reviewRootCapture(context, "climbing-large-session")
+        compose.onNodeWithText(problems.last().name).performScrollTo().assertIsDisplayed()
+        compose.reviewRootCapture(context, "climbing-large-session-end")
+        compose.runOnIdle { page = "history" }
+        compose.onNodeWithTag("climbing-session-${session.id}").performScrollTo().assertIsDisplayed()
+        compose.reviewRootCapture(context, "climbing-large-history")
+        // Both systems are kept exactly as entered; nothing is converted.
+        assertEquals(problems.map { it.grade }, SqliteClimbing(database).sessions().single().problems.map { it.grade })
+    }
+
     private fun assertSessionFigures(attempts: Int) {
         val summary = hasAnyAncestor(hasTestTag("climbing-problem-summary"))
         for ((label, value) in
@@ -387,7 +476,13 @@ class SharedBoulderingScreenTest {
         var climbing by mutableStateOf(emptyList<ClimbingSession>())
         val opened = mutableListOf<StrengthLink>()
         compose.setContent {
-            MaterialTheme {
+            val arguments = InstrumentationRegistry.getArguments()
+            val dark =
+                arguments.getString("part2Evidence") == "dark" ||
+                    arguments.getString("largeText") == "true"
+            // 200% comes from the device font scale set by the review batch.
+            RaceDayTheme(darkTheme = dark, dynamicColour = false) {
+              Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                 SharedStrengthDashboard(
                     CoachUiState(loading = false),
                     today,
@@ -400,6 +495,7 @@ class SharedBoulderingScreenTest {
                     openWorkout = {},
                     climbing = climbing,
                 )
+              }
             }
         }
         compose.onNodeWithTag("strength-bouldering-card").assertDoesNotExist()

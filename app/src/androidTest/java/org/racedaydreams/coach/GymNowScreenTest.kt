@@ -22,6 +22,8 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -364,6 +366,75 @@ class GymNowScreenTest {
                     .single { it.id() == execution()!!.id() }
             assertEquals(3, saved.exercises().size)
             assertEquals(6, saved.exercises().sumOf { it.sets().size })
+        } finally {
+            io {
+                CoachingStore(application).strength().forEach {
+                    CoachingStore(application).deleteStrength(it.id())
+                }
+            }
+        }
+    }
+
+    /**
+     * Phase 8: a larger workout (four exercises, four or five sets each) keeps the current-set
+     * entry and the finish action reachable, named and at least 48 dp at every scale, and every
+     * saved set stays marked as saved.
+     */
+    @Test
+    fun largeWorkoutKeepsCurrentSetAndFinishReachable() {
+        val arguments = androidx.test.platform.app.InstrumentationRegistry.getArguments()
+        val large = arguments.getString("largeText") == "true"
+        val dark = arguments.getString("part2Evidence") == "dark" || large
+        val exercise = { id: String -> requireNotNull(ExerciseCatalog.definition(id)).exercise() }
+        try {
+            install(largeDark = large, darkTheme = dark)
+            click("Start open workout")
+            await { execution()?.origin() == GymExecution.Origin.FREE }
+            fun add(id: String) {
+                val before = execution()!!.slots().size
+                compose.runOnIdle { model.addExercise(exercise(id)) }
+                await { execution()?.slots()?.size == before + 1 }
+                val added = execution()!!.slots().last().id()
+                compose.runOnIdle { model.select(added) }
+                await { execution()?.selectedSlotId() == added }
+            }
+            fun log(kg: String, reps: String) {
+                val before = execution()!!.actualSets().size
+                compose.runOnIdle {
+                    model.updateForm { it.copy(kilograms = kg, repetitions = reps) }
+                    model.saveSet()
+                }
+                await {
+                    execution()?.actualSets()?.size == before + 1 &&
+                        model.state.value.form.kilograms.isEmpty()
+                }
+            }
+            listOf("bench-press", "barbell-row", "overhead-press").forEach { id ->
+                add(id)
+                repeat(4) { log("50", "8") }
+            }
+            add("back-squat")
+            repeat(4) { log("80", "5") }
+            // The fifth set of the fourth exercise is being entered.
+            enter("Actual load · kg", "82.5")
+            compose.onNodeWithTag("strength-set-entry").performScrollTo().assertIsDisplayed()
+            reviewCapture("large-workout-current-set")
+            (1..4).forEach {
+                // Only the selected exercise's sets are listed; earlier ones may repeat a number.
+                compose
+                    .onAllNodesWithTag("strength-set-saved-$it")
+                    .onFirst()
+                    .performScrollTo()
+                    .assertIsDisplayed()
+            }
+            compose
+                .onNodeWithText("Finish and save workout")
+                .performScrollTo()
+                .assertIsDisplayed()
+                .assert(hasClickAction())
+                .assertHeightIsAtLeast(48.dp)
+            reviewCapture("large-workout-finish")
+            assertEquals(16, execution()!!.actualSets().size)
         } finally {
             io {
                 CoachingStore(application).strength().forEach {
