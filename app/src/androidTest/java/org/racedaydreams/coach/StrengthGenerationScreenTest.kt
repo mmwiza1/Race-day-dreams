@@ -183,6 +183,21 @@ class StrengthGenerationScreenTest {
     }
 
     @Test
+    fun reviewGroupedEquipmentSelector() {
+        val arguments = androidx.test.platform.app.InstrumentationRegistry.getArguments()
+        val large = arguments.getString("largeText") == "true"
+        install(largeDark = large, dark = arguments.getString("part2Evidence") == "dark" || large)
+        click("Configure 4-day Upper / Lower")
+        click("Available equipment · 0 capabilities")
+        compose.onNodeWithText("Barbells · 0 of 3").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Dumbbells", substring = false).performScrollTo()
+        compose.reviewRootCapture(app, "programme-equipment")
+        compose.onNodeWithText("Machines", substring = true).performScrollTo()
+        compose.reviewRootCapture(app, "programme-equipment-machines")
+        assertNull(io { programmes.currentReference() })
+    }
+
+    @Test
     fun darkLargeTextLibraryAndRecoveryRemainScrollableAndDoNotActivate() {
         install(largeDark = true)
         compose.onNodeWithText("Templates & generation").assertIsDisplayed()
