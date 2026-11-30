@@ -442,6 +442,13 @@ already met the benchmark were reviewed and left alone.
 - **Evidence:** [Supporting screens review](design-review/claude-f-supporting/README.md),
   from GymNowScreenTest, StrengthGenerationScreenTest and the new
   `SupportingScreensReviewTest` (full app, so Settings shows its real amber route colour).
+  In light, dark and 200%, all review captures pass, as do StrengthGenerationScreenTest (20),
+  SettingsRefinementTest (3) and ExerciseLibraryDesignTest (3). The full GymNowScreenTest
+  class, full CI, native iOS, physical devices and manual screen readers remain unverified.
+- **Phase 8 follow-ups from F:** the first plain-language target line repeats the
+  prescription badge on builder and programme cards (shared target text, joins the card
+  density item); a fresh visual sweep of Calendar, history, Recovery, race day, Dream Routes
+  and Diagnostics.
 
 ## Next safe step
 
