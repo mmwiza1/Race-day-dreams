@@ -67,8 +67,6 @@ import org.racedaydreams.coach.SemanticCard
 import org.racedaydreams.coach.Tile
 import org.racedaydreams.coach.WhyDetails
 import org.racedaydreams.coach.chartAccent
-import org.racedaydreams.coach.container
-import org.racedaydreams.coach.onContainer
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
 import org.racedaydreams.domain.strength.GymNowWorkouts
@@ -906,26 +904,6 @@ private fun OneOffWorkoutPicker(
     }
 }
 
-/** "3 × 8–10" with its caption, from the prescription; null for an open target. */
-private fun prescriptionBadge(
-    target: org.racedaydreams.domain.strength.GymWorkoutDefinition.Target?
-): Pair<String, String>? {
-    target ?: return null
-    val sets = target.sets()
-    return when {
-        target.minimumReps() != null -> {
-            val low = target.minimumReps()!!
-            val high = target.maximumReps() ?: low
-            "$sets × ${if (low == high) "$low" else "$low–$high"}" to "Sets × reps"
-        }
-        target.seconds() != null -> "$sets × ${target.seconds()}s" to "Sets × time"
-        target.metres() != null ->
-            "$sets × ${org.racedaydreams.domain.presentation.StrengthPrescriptionText.number(target.metres()!!)} m" to
-                "Sets × distance"
-        else -> null
-    }
-}
-
 /** One suggested exercise: artwork or number, name and equipment, the prescription badge, swap. */
 @Composable
 private fun GeneratedExerciseCard(
@@ -1008,27 +986,6 @@ private fun GeneratedExerciseCard(
                     if (!enabled) disabled()
                 },
             )
-        }
-    }
-}
-
-@Composable
-private fun PrescriptionBadge(value: String, caption: String) {
-    Surface(
-        shape = RoundedCornerShape(14.dp),
-        color = Discipline.STRENGTH.container(),
-        contentColor = Discipline.STRENGTH.onContainer(),
-    ) {
-        Column(
-            Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Text(
-                value,
-                style = MaterialTheme.typography.titleLarge.copy(fontFeatureSettings = "tnum"),
-                fontWeight = FontWeight.Bold,
-            )
-            Text(caption, style = MaterialTheme.typography.labelSmall)
         }
     }
 }

@@ -26,7 +26,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -37,7 +42,9 @@ import org.racedaydreams.coach.Glyph
 import org.racedaydreams.coach.GlyphIcon
 import org.racedaydreams.coach.accent
 import org.racedaydreams.coach.chartAccent
+import org.racedaydreams.coach.container
 import org.racedaydreams.coach.onAccent
+import org.racedaydreams.coach.onContainer
 
 /*
  * W4b gym composition: small, internal building blocks shared by Gym Now and the programme
@@ -226,3 +233,72 @@ internal fun GymTextLink(text: String, enabled: Boolean, onClick: () -> Unit) {
 
 /** Exercise count with correct plural, e.g. "1 exercise", "5 exercises". */
 internal fun exerciseCount(count: Int) = if (count == 1) "1 exercise" else "$count exercises"
+
+/** "3 × 8–10" with its caption, from the prescription; null for an open target. */
+internal fun prescriptionBadge(
+    target: org.racedaydreams.domain.strength.GymWorkoutDefinition.Target?
+): Pair<String, String>? {
+    target ?: return null
+    val sets = target.sets()
+    return when {
+        target.minimumReps() != null -> {
+            val low = target.minimumReps()!!
+            val high = target.maximumReps() ?: low
+            "$sets × ${if (low == high) "$low" else "$low–$high"}" to "Sets × reps"
+        }
+        target.seconds() != null -> "$sets × ${target.seconds()}s" to "Sets × time"
+        target.metres() != null ->
+            "$sets × ${org.racedaydreams.domain.presentation.StrengthPrescriptionText.number(target.metres()!!)} m" to
+                "Sets × distance"
+        else -> null
+    }
+}
+
+@Composable
+internal fun PrescriptionBadge(value: String, caption: String) {
+    Surface(
+        shape = RoundedCornerShape(14.dp),
+        color = Discipline.STRENGTH.container(),
+        contentColor = Discipline.STRENGTH.onContainer(),
+    ) {
+        Column(
+            Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(
+                value,
+                style = MaterialTheme.typography.titleLarge.copy(fontFeatureSettings = "tnum"),
+                fontWeight = FontWeight.Bold,
+            )
+            Text(caption, style = MaterialTheme.typography.labelSmall)
+        }
+    }
+}
+
+/**
+ * A compact chip action whose screen-reader name is the full action ("Move Bench Press up"), so a
+ * row of short chips stays unambiguous.
+ */
+@Composable
+internal fun NamedChipAction(
+    label: String,
+    fullLabel: String,
+    glyph: org.racedaydreams.coach.Glyph,
+    enabled: Boolean,
+    onClick: () -> Unit,
+) =
+    StrengthChipAction(
+        label,
+        glyph,
+        onClick,
+        enabled,
+        Modifier.clearAndSetSemantics {
+            text = androidx.compose.ui.text.AnnotatedString(fullLabel)
+            role = Role.Button
+            onClick {
+                onClick()
+                true
+            }
+            if (!enabled) disabled()
+        },
+    )
