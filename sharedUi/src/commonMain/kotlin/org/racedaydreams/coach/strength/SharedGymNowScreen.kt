@@ -837,6 +837,11 @@ private fun OneOffWorkoutPicker(
             horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
             verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
         ) {
+            // A start within reach at the top of a long workout; the full start action stays
+            // after the cards, once the person has reviewed them.
+            NamedChipAction("Start", "Start this workout now", Glyph.PLAY, mayStart) {
+                model.startGenerated(quick, onWorkout)
+            }
             StrengthChipAction("Edit workout choices", Glyph.TUNE, { showPreview = false }, enabled)
             if (groups.isNotEmpty())
                 StrengthChipAction("Regenerate suggested workout", Glyph.SPARK, generate, enabled)
@@ -961,14 +966,27 @@ private fun GeneratedExerciseCard(
                 }
                 if (!large)
                     prescriptionBadge(slot.target())?.let { (value, caption) ->
-                        PrescriptionBadge(value, caption)
+                        PrescriptionBadge(
+                            value,
+                            caption,
+                            org.racedaydreams.domain.presentation.StrengthPrescriptionText
+                                .instructions(slot)
+                                .first(),
+                        )
                     }
             }
             if (large)
                 prescriptionBadge(slot.target())?.let { (value, caption) ->
-                    PrescriptionBadge(value, caption)
+                    PrescriptionBadge(
+                        value,
+                        caption,
+                        org.racedaydreams.domain.presentation.StrengthPrescriptionText.instructions(
+                                slot
+                            )
+                            .first(),
+                    )
                 }
-            SharedPlainWorkoutTarget(slot, formatTarget)
+            SharedCompactWorkoutTarget(slot, formatTarget)
             // Compact on screen; read in full so the exercise it replaces is clear.
             StrengthChipAction(
                 "Replace",

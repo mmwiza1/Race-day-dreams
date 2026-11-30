@@ -50,6 +50,45 @@ object StrengthPrescriptionText {
         return Immutable.copyList(lines)
     }
 
+    /**
+     * The short supporting facts shown beside a sets × reps badge ("Rest 1 min 30 s", "Moderate to
+     * hard effort", "Body weight"). The full sentences from [instructions] stay available behind
+     * the card's training details; this only shortens what is always visible.
+     */
+    @JvmStatic
+    fun supportingFacts(slot: GymWorkoutDefinition.Slot): List<String> {
+        val target = slot.target() ?: return Immutable.list()
+        val facts = mutableListOf<String>()
+        target.restSeconds()?.let {
+            facts.add(if (it == 0) "No rest" else "Rest ${shortDuration(it.toLong())}")
+        }
+        target.effort()?.let { effort ->
+            facts.add(
+                if (effort.scale() == GymWorkoutDefinition.EffortScale.RIR)
+                    "${range(effort.minimum(), effort.maximum())} reps in reserve"
+                else {
+                    val low = effortWord(effort.minimum())
+                    val high = effortWord(effort.maximum())
+                    (if (low == high) low else "$low to $high").replaceFirstChar {
+                        it.uppercase()
+                    } + " effort"
+                }
+            )
+        }
+        if (slot.exercise().mode() == StrengthExercise.Mode.BODYWEIGHT) facts.add("Body weight")
+        return Immutable.copyList(facts)
+    }
+
+    private fun shortDuration(seconds: Long): String {
+        val minutes = seconds / 60
+        val remainder = seconds % 60
+        return when {
+            minutes == 0L -> "$remainder s"
+            remainder == 0L -> "$minutes min"
+            else -> "$minutes min $remainder s"
+        }
+    }
+
     @JvmStatic
     fun effortDetails(effort: GymWorkoutDefinition.EffortRange?): String {
         if (effort == null) return "No effort target is specified."

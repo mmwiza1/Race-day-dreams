@@ -61,6 +61,10 @@ enum class Glyph(internal val path: String) {
     FLAG("M5,2 L7,2 L7,22 L5,22 Z M8,3 L20,3 L17,7.5 L20,12 L8,12 Z"),
     SPARK("M12,2 L14.2,9.8 L22,12 L14.2,14.2 L12,22 L9.8,14.2 L2,12 L9.8,9.8 Z"),
     CHEVRON("M9,5 L16,12 L9,19 L7.5,17.5 L13,12 L7.5,6.5 Z"),
+    /** Move earlier: an upward arrow. */
+    ARROW_UP("M11,20 L11,7.83 L5.41,13.42 L4,12 L12,4 L20,12 L18.59,13.41 L13,7.83 L13,20 Z"),
+    /** Move later: a downward arrow. */
+    ARROW_DOWN("M13,4 L13,16.17 L18.59,10.58 L20,12 L12,20 L4,12 L5.41,10.59 L11,16.17 L11,4 Z"),
     /** Navigation back: a left arrow. */
     BACK("M20,11 L7.83,11 L13.42,5.41 L12,4 L4,12 L12,20 L13.41,18.59 L7.83,13 L20,13 Z"),
     /** Settings: a gear with an open centre. */

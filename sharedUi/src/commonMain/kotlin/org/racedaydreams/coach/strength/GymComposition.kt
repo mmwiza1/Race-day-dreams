@@ -28,6 +28,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
@@ -255,8 +256,12 @@ internal fun prescriptionBadge(
 }
 
 @Composable
-internal fun PrescriptionBadge(value: String, caption: String) {
+internal fun PrescriptionBadge(value: String, caption: String, spoken: String? = null) {
     Surface(
+        // Read as the plain instruction ("Complete 2 sets of 4–6 repetitions."), not "2 × 4–6".
+        modifier =
+            if (spoken != null) Modifier.clearAndSetSemantics { contentDescription = spoken }
+            else Modifier,
         shape = RoundedCornerShape(14.dp),
         color = Discipline.STRENGTH.container(),
         contentColor = Discipline.STRENGTH.onContainer(),
@@ -302,3 +307,54 @@ internal fun NamedChipAction(
             if (!enabled) disabled()
         },
     )
+
+/**
+ * Arranging an exercise (move earlier, move later, remove) as one compact cluster of 48 dp icon
+ * buttons beside the card's main actions: the same single tap as before, with less visual weight.
+ * Each button is named in full for screen readers ("Move Bench Press up").
+ */
+@Composable
+internal fun ArrangeActions(
+    name: String,
+    enabled: Boolean,
+    up: (() -> Unit)?,
+    down: (() -> Unit)?,
+    remove: (() -> Unit)?,
+) {
+    if (up == null && down == null && remove == null) return
+    Surface(
+        shape = RoundedCornerShape(50),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+    ) {
+        Row {
+            listOf(
+                    Triple(up, org.racedaydreams.coach.Glyph.ARROW_UP, "Move $name up"),
+                    Triple(down, org.racedaydreams.coach.Glyph.ARROW_DOWN, "Move $name down"),
+                    Triple(remove, org.racedaydreams.coach.Glyph.CROSS, "Remove $name"),
+                )
+                .forEach { (action, glyph, label) ->
+                    if (action != null)
+                        androidx.compose.material3.IconButton(
+                            onClick = action,
+                            enabled = enabled,
+                            modifier =
+                                Modifier.size(48.dp).clearAndSetSemantics {
+                                    text = androidx.compose.ui.text.AnnotatedString(label)
+                                    role = Role.Button
+                                    onClick {
+                                        action()
+                                        true
+                                    }
+                                    if (!enabled) disabled()
+                                },
+                        ) {
+                            org.racedaydreams.coach.GlyphIcon(
+                                glyph,
+                                if (enabled) MaterialTheme.colorScheme.onSurface
+                                else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                            )
+                        }
+                }
+        }
+    }
+}

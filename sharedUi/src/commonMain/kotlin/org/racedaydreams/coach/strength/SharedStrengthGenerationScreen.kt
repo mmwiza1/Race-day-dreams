@@ -361,10 +361,17 @@ fun SharedStrengthGenerationScreen(
                                             fontWeight = FontWeight.Bold,
                                         )
                                         prescriptionBadge(slot.target())?.let { (value, caption) ->
-                                            PrescriptionBadge(value, caption)
+                                            PrescriptionBadge(
+                                                value,
+                                                caption,
+                                                org.racedaydreams.domain.presentation
+                                                    .StrengthPrescriptionText
+                                                    .instructions(slot)
+                                                    .first(),
+                                            )
                                         }
                                     }
-                                    SharedPlainWorkoutTarget(slot, presentation.formatTarget)
+                                    SharedCompactWorkoutTarget(slot, presentation.formatTarget)
                                     if (editable) {
                                         val retained =
                                             state.baseProgramme?.let {
@@ -407,33 +414,19 @@ fun SharedStrengthGenerationScreen(
                                                 ) {
                                                     model.openProgrammeSwap(workout.id(), slot.id())
                                                 }
-                                            if (index > 0)
-                                                NamedChipAction(
-                                                    "Move up",
-                                                    "Move $name up",
-                                                    Glyph.CHEVRON,
-                                                    enabled,
-                                                ) {
-                                                    model.reorder(workout.id(), slot.id(), -1)
-                                                }
-                                            if (index < last)
-                                                NamedChipAction(
-                                                    "Move down",
-                                                    "Move $name down",
-                                                    Glyph.CHEVRON,
-                                                    enabled,
-                                                ) {
-                                                    model.reorder(workout.id(), slot.id(), 1)
-                                                }
-                                            if (workout.definition().slots().size > 1)
-                                                NamedChipAction(
-                                                    "Remove",
-                                                    "Remove $name",
-                                                    Glyph.CROSS,
-                                                    enabled,
-                                                ) {
-                                                    model.removeSlot(workout.id(), slot.id())
-                                                }
+                                            ArrangeActions(
+                                                name,
+                                                enabled,
+                                                if (index > 0) {
+                                                    { model.reorder(workout.id(), slot.id(), -1) }
+                                                } else null,
+                                                if (index < last) {
+                                                    { model.reorder(workout.id(), slot.id(), 1) }
+                                                } else null,
+                                                if (workout.definition().slots().size > 1) {
+                                                    { model.removeSlot(workout.id(), slot.id()) }
+                                                } else null,
+                                            )
                                         }
                                     }
                                 }
