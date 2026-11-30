@@ -623,7 +623,12 @@ fun SharedExerciseBrowseScreen(
                                 )
                                 LibraryOpenIcon()
                             }
-                        } else Text(exercise.name(), style = MaterialTheme.typography.titleMedium)
+                        } else
+                            Text(
+                                exercise.name(),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                            )
                         Text(
                             if (
                                 query.isNotBlank() ||

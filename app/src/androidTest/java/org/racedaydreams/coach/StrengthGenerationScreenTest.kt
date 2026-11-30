@@ -163,6 +163,24 @@ class StrengthGenerationScreenTest {
     }
 
     @Test
+    fun reviewProgrammePreviewAndDatedWorkout() {
+        val arguments = androidx.test.platform.app.InstrumentationRegistry.getArguments()
+        val large = arguments.getString("largeText") == "true"
+        install(largeDark = large, dark = arguments.getString("part2Evidence") == "dark" || large)
+        generate()
+        val workout = model.state.value.draft!!.programme().workouts().first()
+        compose.waitForIdle()
+        compose.reviewRootCapture(app, "programme-preview")
+        click(
+            "${friendlyDate(workout.date())} · ${workout.definition().title()} · about ${workout.expectedMinutes()} min"
+        )
+        compose
+            .onNodeWithText(workout.definition().slots().first().exercise().name())
+            .performScrollTo()
+        compose.reviewRootCapture(app, "programme-dated-workout")
+    }
+
+    @Test
     fun darkLargeTextLibraryAndRecoveryRemainScrollableAndDoNotActivate() {
         install(largeDark = true)
         compose.onNodeWithText("Templates & generation").assertIsDisplayed()
@@ -1018,7 +1036,7 @@ class StrengthGenerationScreenTest {
         await { model.state.value.draft != null }
     }
 
-    private fun install(largeDark: Boolean = false) {
+    private fun install(largeDark: Boolean = false, dark: Boolean = largeDark) {
         compose.runOnIdle { model = create(SavedStateHandle()) }
         compose.setContent {
             val density = LocalDensity.current
@@ -1026,7 +1044,7 @@ class StrengthGenerationScreenTest {
                 LocalDensity provides Density(density.density, if (largeDark) 2f else 1f)
             ) {
                 MaterialTheme(
-                    colorScheme = if (largeDark) darkColorScheme() else MaterialTheme.colorScheme
+                    colorScheme = if (dark) darkColorScheme() else MaterialTheme.colorScheme
                 ) {
                     StrengthGenerationScreen(model, {}, { activations++ })
                 }

@@ -824,12 +824,11 @@ private fun OneOffWorkoutPicker(
         // with its prescription badge, then the start action.
         Box(Modifier.bringIntoViewRequester(previewTop)) {
             SectionLabel(
-                "Your workout",
+                suggestion.definition().title(),
                 Glyph.SPARK,
                 ChartHue.PLUM,
                 caption =
-                    suggestion.definition().title() +
-                        " · " +
+                    "Your workout · " +
                         exerciseCount(suggestion.definition().slots().size) +
                         " · about $minutes min",
             )

@@ -375,10 +375,10 @@ class GymNowScreenTest {
 
     @Test
     fun multiGroupPreviewCanReplaceAnExerciseBeforeStarting() {
-        val dark =
-            androidx.test.platform.app.InstrumentationRegistry.getArguments()
-                .getString("part2Evidence") == "dark"
-        install(largeDark = dark)
+        val arguments = androidx.test.platform.app.InstrumentationRegistry.getArguments()
+        val large = arguments.getString("largeText") == "true"
+        val dark = arguments.getString("part2Evidence") == "dark" || large
+        install(largeDark = large, darkTheme = dark)
         click("Design a workout for me")
         click("Full gym")
         click("Chest")
@@ -387,8 +387,10 @@ class GymNowScreenTest {
         click("Review suggested workout")
         await { model.state.value.generated != null }
         compose.onNodeWithText("Chest + Shoulders + Arms").performScrollTo().assertIsDisplayed()
-        if (!dark) compose.onNodeWithText("Edit workout choices").assertIsDisplayed()
-        capturePart2(application, "gym-multi-group-preview")
+        if (!large) compose.onNodeWithText("Edit workout choices").assertIsDisplayed()
+        reviewCapture("gym-multi-group-preview")
+        compose.onNodeWithTag("generated-exercise-2").performScrollTo()
+        reviewCapture("gym-builder-cards")
         val firstPreview = model.state.value.generated!!.definition().id()
         click("Edit workout choices")
         click("Review suggested workout")
@@ -418,7 +420,7 @@ class GymNowScreenTest {
         assertTrue("At least one compatible preview alternative was exercised", swapped)
         assertNull(execution())
         compose.onNodeWithText("Start generated workout").performScrollTo().assertIsDisplayed()
-        capturePart2(application, "gym-generated-start")
+        reviewCapture("gym-generated-start")
         click("Start generated workout")
         await { execution()?.origin() == GymExecution.Origin.GENERATED }
         assertTrue(execution()!!.actualSets().isEmpty())
@@ -428,11 +430,15 @@ class GymNowScreenTest {
 
     @Test
     fun advancedTrainingPreferencesAreOptionalAndKeepSelectionsWhenCollapsed() {
-        val dark =
-            androidx.test.platform.app.InstrumentationRegistry.getArguments()
-                .getString("part2Evidence") == "dark"
-        install(largeDark = dark)
+        val arguments = androidx.test.platform.app.InstrumentationRegistry.getArguments()
+        val large = arguments.getString("largeText") == "true"
+        install(
+            largeDark = large,
+            darkTheme = arguments.getString("part2Evidence") == "dark" || large,
+        )
         click("Design a workout for me")
+        compose.onNodeWithText("Available time").performScrollTo()
+        reviewCapture("gym-builder-choices")
         val advanced = compose.onNodeWithTag("gym-now-advanced-training-preferences")
         advanced.performScrollTo()
         advanced.assert(
@@ -441,7 +447,7 @@ class GymNowScreenTest {
         compose.onNodeWithText("Effort guidance").assertDoesNotExist()
         compose.onNodeWithText("Training priority").assertDoesNotExist()
         compose.onNodeWithText("Review suggested workout").performScrollTo().assertIsEnabled()
-        capturePart2(application, "gym-advanced-collapsed")
+        reviewCapture("gym-advanced-collapsed")
 
         advanced.performScrollTo().performClick()
         advanced.assert(
@@ -465,12 +471,12 @@ class GymNowScreenTest {
                 "RIR: Estimate how many more repetitions you could complete before stopping."
             )
             .performScrollTo()
-        capturePart2(application, "gym-advanced-effort")
+        reviewCapture("gym-advanced-effort")
 
         compose.onNodeWithText("Strength first").performScrollTo().assertIsSelected()
         click("Balanced")
         compose.onNodeWithText("Balanced").assertIsSelected()
-        capturePart2(application, "gym-advanced-priority")
+        reviewCapture("gym-advanced-priority")
         advanced.performScrollTo().performClick()
         compose.onNodeWithText("RIR").assertDoesNotExist()
         click("Review suggested workout")
