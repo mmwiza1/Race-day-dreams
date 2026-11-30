@@ -2,16 +2,21 @@
 
 package org.racedaydreams.coach.strength
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
@@ -19,6 +24,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -30,7 +36,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.ChartHue
@@ -51,6 +67,8 @@ import org.racedaydreams.coach.SemanticCard
 import org.racedaydreams.coach.Tile
 import org.racedaydreams.coach.WhyDetails
 import org.racedaydreams.coach.chartAccent
+import org.racedaydreams.coach.container
+import org.racedaydreams.coach.onContainer
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
 import org.racedaydreams.domain.strength.GymNowWorkouts
@@ -73,6 +91,8 @@ fun SharedGymNowScreen(
     plannedDate: LocalDate? = null,
     backHandler: @Composable (Boolean, () -> Unit) -> Unit,
     appBarBack: Boolean = false,
+    /** Exercise artwork where the platform has it; a numbered tile otherwise. */
+    exerciseThumbnail: (@Composable (String) -> Unit)? = null,
 ) {
     LaunchedEffect(model) { model.refresh() }
     var section by
@@ -420,6 +440,7 @@ fun SharedGymNowScreen(
                     mayStart = mayStart,
                     enabled = mutable,
                     onWorkout = onWorkout,
+                    exerciseThumbnail = exerciseThumbnail,
                 )
             "Favourite workouts" -> {
                 Text("Start a saved prescription with empty actual sets, or edit a new revision.")
@@ -569,6 +590,7 @@ private fun OneOffWorkoutPicker(
     mayStart: Boolean,
     enabled: Boolean,
     onWorkout: () -> Unit,
+    exerciseThumbnail: (@Composable (String) -> Unit)? = null,
 ) {
     var minutes by rememberSaveable(quick) { mutableStateOf(30) }
     var equipment by rememberSaveable(quick) { mutableStateOf(listOf("bodyweight")) }
@@ -800,33 +822,30 @@ private fun OneOffWorkoutPicker(
             withFrameNanos {}
             previewTop.bringIntoView()
         }
+        // The suggestion as a workout: a header with its size and length, one card per exercise
+        // with its prescription badge, then the start action.
         Box(Modifier.bringIntoViewRequester(previewTop)) {
             SectionLabel(
-                suggestion.definition().title(),
+                "Your workout",
                 Glyph.SPARK,
                 ChartHue.PLUM,
-                caption = exerciseCount(suggestion.definition().slots().size) + " · $minutes min",
+                caption =
+                    suggestion.definition().title() +
+                        " · " +
+                        exerciseCount(suggestion.definition().slots().size) +
+                        " · about $minutes min",
             )
         }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related)) {
-            OutlinedButton(onClick = { showPreview = false }, enabled = enabled) {
-                Text("Edit workout choices")
-            }
-            if (groups.isNotEmpty()) {
-                TextButton(onClick = generate, enabled = enabled) {
-                    Text("Regenerate suggested workout")
-                }
-            }
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+            verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
+        ) {
+            StrengthChipAction("Edit workout choices", Glyph.TUNE, { showPreview = false }, enabled)
+            if (groups.isNotEmpty())
+                StrengthChipAction("Regenerate suggested workout", Glyph.SPARK, generate, enabled)
         }
-        Panel {
+        Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Related)) {
             suggestion.definition().slots().forEachIndexed { index, slot ->
-                if (index > 0) HorizontalDivider()
-                Text(
-                    slot.exercise().name(),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                )
-                SharedPlainWorkoutTarget(slot, formatTarget)
                 val requirements = ExerciseMetadataCatalog.find(slot.exercise().id())?.equipment()
                 val capabilities = GymNowWorkouts.capabilities(equipment.toSet())
                 val setup =
@@ -834,45 +853,182 @@ private fun OneOffWorkoutPicker(
                 val equipmentText =
                     setup?.joinToString { gymEnumLabel(it.name) }?.ifEmpty { "Bodyweight" }
                         ?: ExerciseCatalog.definition(slot.exercise().id())?.equipment()
-                equipmentText?.let { Text("Equipment: $it") }
-                TextButton(
-                    onClick = { model.openGeneratedAlternatives(slot.id()) },
-                    enabled = enabled,
+                GeneratedExerciseCard(
+                    index + 1,
+                    slot,
+                    equipmentText,
+                    formatTarget,
+                    exerciseThumbnail,
+                    enabled,
                 ) {
-                    Text("Find alternative to ${slot.exercise().name()}")
+                    model.openGeneratedAlternatives(slot.id())
                 }
                 state.generatedSwap
                     ?.takeIf { it.slotId == slot.id() }
                     ?.let { review ->
-                        if (review.choices.isEmpty())
-                            Text("No compatible alternative fits the chosen equipment and target.")
-                        review.choices.forEach { alternative ->
-                            TextButton(
-                                onClick = {
-                                    model.replaceGenerated(slot.id(), alternative.exercise())
-                                },
-                                enabled = enabled,
-                            ) {
-                                Text("Use ${alternative.exercise().name()}")
-                            }
+                        Panel {
                             Text(
-                                alternative.explanation(),
-                                style = MaterialTheme.typography.bodySmall,
+                                "Alternatives for ${slot.exercise().name()}",
+                                style = MaterialTheme.typography.titleSmall,
                             )
-                        }
-                        TextButton(onClick = model::closeGeneratedAlternatives) {
-                            Text("Keep original exercise")
+                            if (review.choices.isEmpty())
+                                Text(
+                                    "No compatible alternative fits the chosen equipment and target."
+                                )
+                            review.choices.forEach { alternative ->
+                                TextButton(
+                                    onClick = {
+                                        model.replaceGenerated(slot.id(), alternative.exercise())
+                                    },
+                                    enabled = enabled,
+                                ) {
+                                    Text("Use ${alternative.exercise().name()}")
+                                }
+                                Text(
+                                    alternative.explanation(),
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                            }
+                            TextButton(onClick = model::closeGeneratedAlternatives) {
+                                Text("Keep original exercise")
+                            }
                         }
                     }
             }
-            suggestion.limitations().forEach { limitation -> Text(limitation) }
-            WhyDetails(suggestion.explanation(), title = "How this workout was chosen")
-            GymStartAction(
-                if (quick) "Start quick workout" else "Start generated workout",
-                mayStart,
+        }
+        suggestion.limitations().forEach { limitation ->
+            Text(limitation, style = MaterialTheme.typography.bodySmall)
+        }
+        GymStartAction(if (quick) "Start quick workout" else "Start generated workout", mayStart) {
+            model.startGenerated(quick, onWorkout)
+        }
+        WhyDetails(suggestion.explanation(), title = "How this workout was chosen")
+    }
+}
+
+/** "3 × 8–10" with its caption, from the prescription; null for an open target. */
+private fun prescriptionBadge(
+    target: org.racedaydreams.domain.strength.GymWorkoutDefinition.Target?
+): Pair<String, String>? {
+    target ?: return null
+    val sets = target.sets()
+    return when {
+        target.minimumReps() != null -> {
+            val low = target.minimumReps()!!
+            val high = target.maximumReps() ?: low
+            "$sets × ${if (low == high) "$low" else "$low–$high"}" to "Sets × reps"
+        }
+        target.seconds() != null -> "$sets × ${target.seconds()}s" to "Sets × time"
+        target.metres() != null ->
+            "$sets × ${org.racedaydreams.domain.presentation.StrengthPrescriptionText.number(target.metres()!!)} m" to
+                "Sets × distance"
+        else -> null
+    }
+}
+
+/** One suggested exercise: artwork or number, name and equipment, the prescription badge, swap. */
+@Composable
+private fun GeneratedExerciseCard(
+    number: Int,
+    slot: org.racedaydreams.domain.strength.GymWorkoutDefinition.Slot,
+    equipment: String?,
+    formatTarget: (org.racedaydreams.domain.strength.GymWorkoutDefinition.Slot) -> String,
+    thumbnail: (@Composable (String) -> Unit)?,
+    enabled: Boolean,
+    findAlternative: () -> Unit,
+) {
+    val colours = MaterialTheme.colorScheme
+    val large = LocalDensity.current.fontScale >= 1.5f
+    val name = slot.exercise().name()
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = colours.surfaceContainerLow,
+        modifier = Modifier.fillMaxWidth().testTag("generated-exercise-$number"),
+    ) {
+        Column(
+            Modifier.padding(CoachSpace.Card),
+            verticalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+        ) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(CoachSpace.Card),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                model.startGenerated(quick, onWorkout)
+                Box(
+                    Modifier.size(56.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(colours.surfaceContainerHighest)
+                        .clearAndSetSemantics {},
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (thumbnail != null) thumbnail(slot.exercise().id())
+                    else
+                        Text(
+                            "$number",
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold,
+                        )
+                }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        name,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    equipment?.let {
+                        Text(
+                            "Equipment: $it",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colours.onSurfaceVariant,
+                        )
+                    }
+                }
+                if (!large)
+                    prescriptionBadge(slot.target())?.let { (value, caption) ->
+                        PrescriptionBadge(value, caption)
+                    }
             }
+            if (large)
+                prescriptionBadge(slot.target())?.let { (value, caption) ->
+                    PrescriptionBadge(value, caption)
+                }
+            SharedPlainWorkoutTarget(slot, formatTarget)
+            // Compact on screen; read in full so the exercise it replaces is clear.
+            StrengthChipAction(
+                "Replace",
+                Glyph.SWAP,
+                findAlternative,
+                enabled,
+                Modifier.clearAndSetSemantics {
+                    text = androidx.compose.ui.text.AnnotatedString("Find alternative to $name")
+                    role = Role.Button
+                    onClick {
+                        findAlternative()
+                        true
+                    }
+                    if (!enabled) disabled()
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun PrescriptionBadge(value: String, caption: String) {
+    Surface(
+        shape = RoundedCornerShape(14.dp),
+        color = Discipline.STRENGTH.container(),
+        contentColor = Discipline.STRENGTH.onContainer(),
+    ) {
+        Column(
+            Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(
+                value,
+                style = MaterialTheme.typography.titleLarge.copy(fontFeatureSettings = "tnum"),
+                fontWeight = FontWeight.Bold,
+            )
+            Text(caption, style = MaterialTheme.typography.labelSmall)
         }
     }
 }

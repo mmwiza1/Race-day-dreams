@@ -75,12 +75,17 @@ internal fun GymStartAction(label: String, enabled: Boolean, onClick: () -> Unit
                 containerColor = strength.accent(),
                 contentColor = strength.onAccent(),
             ),
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(50),
         contentPadding = PaddingValues(horizontal = 20.dp, vertical = 14.dp),
-        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
     ) {
-        GlyphIcon(Glyph.PLAY, androidx.compose.material3.LocalContentColor.current, 18.dp)
+        GlyphIcon(Glyph.PLAY, androidx.compose.material3.LocalContentColor.current, 22.dp)
         Spacer(Modifier.width(10.dp))
-        Text(label, style = MaterialTheme.typography.titleMedium)
+        Text(
+            label,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+        )
     }
 }
 
