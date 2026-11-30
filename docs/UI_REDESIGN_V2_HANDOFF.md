@@ -450,6 +450,74 @@ already met the benchmark were reviewed and left alone.
   density item); a fresh visual sweep of Calendar, history, Recovery, race day, Dream Routes
   and Diagnostics.
 
+### Owner decision on F
+
+The owner visually approved F and the Progress refinements (subject to final technical
+verification) and authorised checkpoint G: final integration and release verification.
+
+## Claude checkpoint G · Phase 8 integration and release verification
+
+Every Phase 8 follow-up from A–F is tracked in the
+[Phase 8 verification matrix](UI_REDESIGN_V2_PHASE8.md); nothing recorded earlier was dropped.
+
+### Visual refinements
+
+- **Exercise cards (generated workout, programme, custom builder):**
+  - the sets × reps badge, read to screen readers as the full instruction;
+  - one line of short facts ("Rest 1 min 30 s · Moderate to hard effort", "RIR",
+    "Body weight"), from the new domain `StrengthPrescriptionText.supportingFacts`;
+  - every full sentence, the exact target, the weight reference and the effort scale behind
+    "Training details" (`SharedCompactWorkoutTarget`). Nothing is dropped.
+  The standalone plain-language target (`SharedPlainWorkoutTarget`) is unchanged elsewhere.
+- **Arranging an exercise:** Move up, Move down and Remove are one compact cluster of named
+  48 dp icon buttons (`ArrangeActions`); still a single tap each.
+- **Start:** a Start chip at the top of a generated workout; the full Start action stays after
+  the cards.
+- **Equipment selector:** programme equipment chips grouped under headings with "N of M"
+  counts. Options, meaning and generation are unchanged.
+- **Custom "Build a workout" cards** match the approved exercise card.
+- **Strength cards (`Tile.Strength`)** use the Strength discipline colour (and any chosen
+  Strength colour) instead of the theme's tertiary teal; the storage card is neutral.
+- **Calendar list view** uses the same header as Week and Month.
+- **Checkbox and radio rows:** shoe, race-result, assessment (checkbox and distance radios),
+  manual-baseline, custom-exercise and logger warm-up rows are one toggleable/selectable target
+  each (previously a checkbox plus a separate text button).
+- **Draft sets** show an outlined note mark; saved sets keep the solid tick.
+
+### Visual sweep
+
+Actual renders, from the app's own screenshot tests at the CI display size (540 × 1200, density
+210) on the local API 28 emulator, were inspected for:
+- Calendar (list, week, month), the training plan, the weekly review and a planned workout;
+- Today and the rest day, run detail and comparison, the recorded route and warm-up;
+- Recovery (light, dark, 200%), Strength analytics and PB history, the programme builder,
+  preview and custom exercise;
+- Gym Now, live bouldering, Bouldering home (dark), live running (paused, route, narrow 200%);
+- running records, trends and heart rate, body weight, and Dream Routes (London, Tokyo, dark,
+  200%).
+
+Confirmed inconsistencies (teal Strength cards, old custom-builder cards, the Calendar list
+header) were fixed. Race day, shoes, data sources, run recording and treadmill follow a system
+crash in the local main screenshot test (see below), so their final renders are reviewed from
+the CI canonical gallery.
+
+### Test investigations (local API 28 emulator, software rendering)
+
+- **Gym Now builder screenshot:** the logger names the current exercise twice since checkpoint
+  B (switcher chip and heading); `alignHeading` now aligns the heading. Test-only.
+- **Future revision screenshot:** revision preview appears after 20.5 s (light, cold), 15.5 s
+  (dark) and 12.7 s (200%) with a temporary timing probe; the test then passes in all modes. The
+  committed 20 s wait is unchanged; CI is the deciding run.
+- **Run summaries screenshot:** the recorded route appears after 50.5 s (first, cold), 6.0 s
+  and 1.3 s; the page is usable while it loads. The route code is unchanged since main.
+- **Main screenshot test:** aborts with "System has crashed". The crash buffer shows
+  `FATAL EXCEPTION IN SYSTEM PROCESS: FinalizerWatchdogDaemon — SurfaceControl.finalize() timed
+  out after 10 seconds` in `system_server`: a platform graphics stall on the software-rendered
+  emulator, not an application exception.
+- **`ArrayIndexOutOfBoundsException` (F):** printed once in the instrumentation stream of one
+  dark Gym Now run; the frames were written and the test passed on re-run. It has not recurred in
+  any later run with raw output kept.
+
 ## Next safe step
 
 Checkpoint E is approved and its refinements are applied. Checkpoint F (supporting screens)
