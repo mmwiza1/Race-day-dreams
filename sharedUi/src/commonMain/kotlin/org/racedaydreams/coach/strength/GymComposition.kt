@@ -30,8 +30,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -355,6 +357,51 @@ internal fun ArrangeActions(
                             )
                         }
                 }
+        }
+    }
+}
+
+/**
+ * An exercise card's header: a strength number tile, the bold name and, when the exercise has a
+ * target, the sets × reps badge read as its full instruction.
+ */
+@Composable
+internal fun NumberedExerciseHeader(
+    number: Int,
+    name: String,
+    slot: org.racedaydreams.domain.strength.GymWorkoutDefinition.Slot,
+) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(org.racedaydreams.coach.CoachSpace.Card),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            Modifier.size(40.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(Discipline.STRENGTH.container())
+                .clearAndSetSemantics {},
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                "$number",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                color = Discipline.STRENGTH.onContainer(),
+            )
+        }
+        Text(
+            name,
+            Modifier.weight(1f).semantics { heading() },
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+        )
+        prescriptionBadge(slot.target())?.let { (value, caption) ->
+            PrescriptionBadge(
+                value,
+                caption,
+                org.racedaydreams.domain.presentation.StrengthPrescriptionText.instructions(slot)
+                    .first(),
+            )
         }
     }
 }
