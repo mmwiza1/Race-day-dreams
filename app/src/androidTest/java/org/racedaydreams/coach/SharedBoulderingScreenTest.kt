@@ -388,7 +388,8 @@ class SharedBoulderingScreenTest {
                 }
             }
         }
-        compose.waitUntil(5_000) {
+        // Thirty problems load from the database; allow the project's standard screen wait.
+        compose.waitUntil(20_000) {
             compose.onAllNodesWithText(problems.first().name).fetchSemanticsNodes().isNotEmpty()
         }
         compose.reviewRootCapture(context, "climbing-large-session")
