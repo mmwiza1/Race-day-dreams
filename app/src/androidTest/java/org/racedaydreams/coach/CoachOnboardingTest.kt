@@ -248,6 +248,10 @@ class CoachOnboardingTest {
             .onNodeWithText("Result date: ${friendlyDate(LocalDate.now())}")
             .performScrollTo()
             .performClick()
+        // The date picker opens in its own dialog window, which a slow emulator can register
+        // after the tap returns (API 28 run on a7eadfdd); wait for it before confirming, as
+        // CoachingInteractionTest does.
+        waitForText("Choose date")
         compose.onNodeWithText("Choose date").performClick()
         field("Race or event name (optional)")
             .performScrollTo()
