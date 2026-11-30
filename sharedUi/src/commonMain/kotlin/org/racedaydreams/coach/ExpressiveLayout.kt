@@ -395,6 +395,34 @@ class QuickStart(
  * A compact tonal header for screens whose content, not an action, is the point (Progress): the
  * same discipline colour, glyph and bold title as [ScreenHero] in about a third of the height.
  */
+/**
+ * A compact page title for data-first screens: the glyph disc, an eyebrow and the title on one
+ * short row without a container, so the content starts sooner.
+ */
+@Composable
+fun CompactScreenHeader(discipline: Discipline, glyph: Glyph, eyebrow: String, title: String) {
+    Row(
+        Modifier.fillMaxWidth().testTag("screen-header"),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(CoachSpace.Card),
+    ) {
+        GlyphDisc(glyph, discipline.accent(), discipline.onAccent(), 36.dp)
+        Column(Modifier.weight(1f)) {
+            Eyebrow(
+                eyebrow,
+                MaterialTheme.typography.labelMedium,
+                MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                title,
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.semantics { heading() },
+            )
+        }
+    }
+}
+
 @Composable
 fun ScreenHeader(
     discipline: Discipline,

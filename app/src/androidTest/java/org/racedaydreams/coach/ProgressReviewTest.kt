@@ -261,8 +261,49 @@ class ProgressReviewTest {
         compose.onNodeWithTag("progress-bouldering-headline").performScrollTo().assertExists()
         compose.onNodeWithTag("period-FOUR_WEEKS").performScrollTo()
         compose.reviewRootCapture(context, "progress-bouldering")
-        compose.onNodeWithText("Grade distribution").performScrollTo()
+        // Separate frames for each chart: distribution, then the hardest send by week.
+        compose.onNodeWithText("Filled: sent · light: tried but not sent").performScrollTo()
         compose.reviewRootCapture(context, "progress-bouldering-charts")
+        compose.onNodeWithText("Open bouldering sessions").performScrollTo()
+        compose.reviewRootCapture(context, "progress-bouldering-progression")
+    }
+
+    @Test
+    fun runningPaceAndItsComparisonUseThePersonsUnits() {
+        val profile =
+            org.racedaydreams.domain.UserProfile(
+                org.racedaydreams.domain.RaceGoal(
+                    org.racedaydreams.domain.RaceDistance.GENERAL_FITNESS,
+                    "",
+                    null,
+                    org.racedaydreams.domain.GoalMode.FINISH,
+                    null,
+                ),
+                org.racedaydreams.domain.TrainingPreferences(
+                    org.racedaydreams.domain.TrainingStrategy.ZONE_2,
+                    java.util.EnumSet.allOf(java.time.DayOfWeek::class.java),
+                    3,
+                    java.time.DayOfWeek.SUNDAY,
+                    java.util.EnumSet.noneOf(java.time.DayOfWeek::class.java),
+                    org.racedaydreams.domain.ScheduleType.FLEXIBLE,
+                    org.racedaydreams.domain.UnitSystem.IMPERIAL,
+                ),
+                false,
+            )
+        show(
+            CoachUiState(
+                loading = false,
+                primaryFocus = PrimaryFocus.RUNNING,
+                profile = profile,
+                activities = runs(),
+            ),
+            emptyList(),
+        )
+        compose.onNodeWithTag("period-TWELVE_WEEKS").performScrollTo().performClick()
+        compose.onNodeWithTag("kpi-Average pace").performScrollTo()
+        compose.onNodeWithTag("kpi-Average pace").assert(hasText("/mi", substring = true))
+        compose.onNodeWithTag("kpi-Average pace").assert(!hasText("/km", substring = true))
+        compose.reviewRootCapture(context, "progress-running-imperial")
     }
 
     @Test
