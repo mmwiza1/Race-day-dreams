@@ -518,6 +518,30 @@ the CI canonical gallery.
   dark Gym Now run; the frames were written and the test passed on re-run. It has not recurred in
   any later run with raw output kept.
 
+## Claude checkpoint G.1 · Final polish, integration and release
+
+The owner approved G and authorised G.1 (final refinements, hardening, merge and the
+0.18.0-test1 development release) without a further approval gate, subject to green checks and
+no release-blocking defect.
+
+- **Screens:** Shoes, Run now, Run Analysis, Health Connect data sources, Diagnostics (Android
+  and iOS) and treadmill logging now use `ScreenHeader`, the new shared `PrimaryAction` (pill,
+  discipline accent or the route's primary in Settings), `Panel`, `ActionGroup`/`ActionRow` and
+  bold headings. Run Analysis puts its findings before the score disclosures. Text that tests
+  and people rely on is unchanged. Evidence: [G.1 review](design-review/claude-g1-final/README.md).
+- **Dream Routes:** at font scale ≥ 1.4 the art is a band above the titles, never under them.
+- **Recorded route:** a "Preparing your route map…" placeholder while the projection loads.
+- **iOS tests:** per-test empty database through `RDD_UI_TEST_DATABASE` (validated
+  `uitest-…sqlite` name; the person's database is never opened, moved or deleted), location
+  permission reset where a test asks for it, a startup wait, a navigation assertion after the
+  first tab tap, distinct simulated GPS fixes, and populated Progress asserted after the run
+  that creates it. Tests no longer depend on order.
+- **Android `ArrayIndexOutOfBoundsException`:** not reproduced in three local repeats with raw
+  output and logcat, nor in any CI log. Recorded, not a blocker.
+- **Version:** 0.18.0-test1 / 31 (`app/build.gradle`, iOS `Info.plist`), notes in
+  [RELEASE_0_18_0.md](RELEASE_0_18_0.md).
+- Results, merge and release verification: [final report](UI_REDESIGN_V2_FINAL_REPORT.md).
+
 ## Next safe step
 
 Checkpoints A–F are approved. Checkpoint G (integration and release verification) is complete on
