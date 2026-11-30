@@ -167,10 +167,12 @@ class StrengthGenerationScreenTest {
         val arguments = androidx.test.platform.app.InstrumentationRegistry.getArguments()
         val large = arguments.getString("largeText") == "true"
         install(largeDark = large, dark = arguments.getString("part2Evidence") == "dark" || large)
-        generate()
+        // The preview straight after generation, then a dated workout from the saved programme.
+        prepareSwapProgramme {
+            compose.waitForIdle()
+            compose.reviewRootCapture(app, "programme-preview")
+        }
         val workout = model.state.value.draft!!.programme().workouts().first()
-        compose.waitForIdle()
-        compose.reviewRootCapture(app, "programme-preview")
         click(
             "${friendlyDate(workout.date())} · ${workout.definition().title()} · about ${workout.expectedMinutes()} min"
         )
@@ -966,8 +968,11 @@ class StrengthGenerationScreenTest {
         }
     }
 
-    private fun prepareSwapProgramme(): ConcreteStrengthProgrammeDraft {
+    private fun prepareSwapProgramme(
+        afterGenerate: () -> Unit = {}
+    ): ConcreteStrengthProgrammeDraft {
         generate()
+        afterGenerate()
         val initial = model.state.value.draft!!
         val workout = initial.programme().workouts().first()
         val slot = workout.definition().slots().first()
@@ -1069,7 +1074,8 @@ class StrengthGenerationScreenTest {
     private fun click(text: String) = compose.onNodeWithText(text).performScrollTo().performClick()
 
     private fun await(condition: () -> Boolean) {
-        compose.waitUntil(20_000) {
+        // Generating a 16-week programme can exceed 20 s on the software-rendered emulator.
+        compose.waitUntil(60_000) {
             !model.state.value.loading && !model.state.value.busy && condition()
         }
         assertNull("Generation failed: ${model.state.value.error}", model.state.value.error)

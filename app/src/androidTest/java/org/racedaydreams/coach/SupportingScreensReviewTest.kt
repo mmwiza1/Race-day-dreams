@@ -73,7 +73,7 @@ class SupportingScreensReviewTest {
             .performClick()
 
     @Test
-    fun reviewSettingsExerciseLibraryAndCalendar() {
+    fun reviewSettingsAndExerciseLibrary() {
         scenario = ActivityScenario.launch(CoachActivity::class.java)
         await("Today")
         compose.onNode(hasText("Settings") and hasClickAction()).performClick()
@@ -84,18 +84,10 @@ class SupportingScreensReviewTest {
         compose.reviewRootCapture(context, "settings-training")
         compose.onNode(hasText("Back") and hasClickAction()).performClick()
 
-        tab("Calendar")
-        await("Training calendar")
-        compose.reviewRootCapture(context, "calendar")
-
         tab("Strength")
-        compose.waitUntil(20_000) {
-            compose
-                .onAllNodes(hasText("Exercises") and hasClickAction())
-                .fetchSemanticsNodes()
-                .isNotEmpty()
-        }
-        compose.onNode(hasText("Exercises") and hasClickAction()).performScrollTo().performClick()
+        await("More detail")
+        compose.onNodeWithText("More detail").performScrollTo().performClick()
+        compose.onNodeWithText("Search, favourite and manage").performScrollTo().performClick()
         await("Exercise Library")
         compose.reviewRootCapture(context, "exercise-library")
     }

@@ -434,11 +434,11 @@ already met the benchmark were reviewed and left alone.
   - one line explaining the grouping;
   - a glyph for each preference group (`ExpandableSection(glyph = …)`).
   The groups and their contents are unchanged.
-- **Not changed in F:** Calendar (recaptured, see the review), activity history and details,
+- **Not changed in F:** Calendar, activity history and details,
   Recovery, the race-day experience, Dream Routes, Diagnostics and the remaining dialogs.
   They already use the shared components from A–E, and changing them now would be redesign
-  without benefit. Only Calendar has fresh F captures; the others rely on earlier evidence
-  and are listed for the Phase 8 visual sweep.
+  without benefit. They have no fresh F captures; they rely on earlier evidence and are
+  listed for the Phase 8 visual sweep.
 - **Evidence:** [Supporting screens review](design-review/claude-f-supporting/README.md),
   from GymNowScreenTest, StrengthGenerationScreenTest and the new
   `SupportingScreensReviewTest` (full app, so Settings shows its real amber route colour).
