@@ -28,7 +28,7 @@ import org.racedaydreams.domain.strength.*
         if (!logging || section != "log") CoachHeading("Strength")
         if (section != "log" || !logging)
             Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){org.racedaydreams.domain.body.MassUnit.entries.forEach{u->CoachFilterChip(selected=state.massUnit==u,onClick={model.settings.setting("mass.unit",u.name)},label={Text(u.name.lowercase())})}}
-        if(plannedDate!=null)Text("Planned strength · ${friendlyDate(plannedDate)}")
+        if(plannedDate!=null)Text("Planned strength · ${friendlyDate(plannedDate)}. Log what you actually did.")
         if(section=="log" && !logging) {
             val today=LocalDate.now()
             val upcoming=(0L..6L).map{today.plusDays(it)}.firstOrNull { day -> state.profile?.preferences()?.gymDays()?.contains(day.dayOfWeek)==true && state.strengthSessions.none{it.startedAt().atOffset(it.offset()).toLocalDate()==day} && state.strengthPlannedDates.values.none{it==day} }

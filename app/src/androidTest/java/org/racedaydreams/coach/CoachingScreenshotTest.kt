@@ -967,10 +967,8 @@ class CoachingScreenshotTest {
         compose.waitForIdle()
         capture("strength-log-timed")
         compose.onNodeWithText("Clear set entry").performScrollTo().performClick()
-        compose
-            .onNode(hasText("Plank") and hasClickAction() and !hasSetTextAction())
-            .performScrollTo()
-            .performClick()
+        // Checkpoint B: the exercise hero opens the picker with "Change exercise".
+        compose.onNodeWithText("Change exercise").performScrollTo().performClick()
         compose.onNodeWithTag("exercise-search").performTextReplacement("Farmer")
         compose.onNodeWithText("Farmer’s Carry").performClick()
         compose.onNodeWithText("Distance (metres)").performScrollTo().performTextReplacement("60")
@@ -1223,7 +1221,13 @@ class CoachingScreenshotTest {
             // Strength focus opens Progress on its strength tab; this is its empty state.
             await("Exercise progression")
             capture("progress-dashboard-empty")
-            click("Strength")
+            // The bottom-navigation Strength tab; since checkpoint E, Progress also has a
+            // "Strength" tab of its own.
+            compose
+                .onAllNodes(hasText("Strength") and hasClickAction())
+                .filterToOne(hasTestTag("progress-tab-STRENGTH").not())
+                .performClick()
+            compose.waitForIdle()
             await("Muscle-group workload")
             compose.onAllNodesWithText("No strength workouts recorded yet.").assertCountEquals(1)
             capture("strength-dashboard-empty")
@@ -5248,6 +5252,7 @@ class CoachingScreenshotTest {
         heading.performScrollTo()
         // The page's vertical scroll, not the switcher's horizontal row of exercise chips.
         val container = compose.onNode(hasScrollAction() and hasAnyDescendant(target))
+        var previousTop: Float? = null
         repeat(8) {
             compose.waitForIdle()
             // boundsInRoot is CLIPPED: an offscreen node can report an empty Rect
@@ -5259,6 +5264,13 @@ class CoachingScreenshotTest {
                 heading.assertIsDisplayed()
                 return
             }
+            // A heading near the end of a page cannot rise further once the page is fully
+            // scrolled; it is then aligned as far as the content allows and must be on screen.
+            if (shift > 0 && previousTop != null && kotlin.math.abs(previousTop!! - top) < 1f) {
+                heading.assertIsDisplayed()
+                return
+            }
+            previousTop = top
             container.performSemanticsAction(
                 androidx.compose.ui.semantics.SemanticsActions.ScrollBy
             ) {

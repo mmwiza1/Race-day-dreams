@@ -242,11 +242,18 @@ class RefinementUiTest {
         enter("Weight (kg)", "80")
         enter("Reps", "5")
         compose.onNodeWithText("Add set").performScrollTo().performClick()
-        compose.onNodeWithText("Edit").performScrollTo().performClick()
+        // Checkpoint B set table: each set is a structured row opened by "Edit set N".
+        compose.onNodeWithContentDescription("Edit set 1").performScrollTo().performClick()
         enter("Weight (kg)", "85")
         compose.onNodeWithText("Update set").performScrollTo().performClick()
-        compose.onNodeWithText("1: 85.0 kg × 5 reps").performScrollTo().assertExists()
+        compose
+            .onNodeWithTag("strength-set-draft-1")
+            .performScrollTo()
+            .assert(hasContentDescription("Load (kg) 85") and hasContentDescription("Reps 5"))
         compose.onNodeWithText("Duplicate previous set").performScrollTo().performClick()
-        compose.onNodeWithText("2: 85.0 kg × 5 reps").performScrollTo().assertExists()
+        compose
+            .onNodeWithTag("strength-set-draft-2")
+            .performScrollTo()
+            .assert(hasContentDescription("Load (kg) 85") and hasContentDescription("Reps 5"))
     }
 }

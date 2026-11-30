@@ -6,6 +6,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -251,7 +252,13 @@ class CoachOnboardingTest {
         field("Race or event name (optional)")
             .performScrollTo()
             .performTextInput("Synthetic fixture 5K")
-        compose.onNodeWithText("This is my official chip time").performScrollTo().performClick()
+        // The keyboard from the event name must not cover the row being tapped.
+        androidx.test.espresso.Espresso.closeSoftKeyboard()
+        compose
+            .onNodeWithText("This is my official chip time")
+            .performScrollTo()
+            .performClick()
+            .assertIsOn()
         compose.onNodeWithText("Save result").performScrollTo().performClick()
 
         compose.waitUntil(15_000) { FeatureStore(context).results().size == 1 }
