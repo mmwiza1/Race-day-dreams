@@ -64,11 +64,13 @@ fun RunFeedbackSection(state: CoachUiState, model: CoachViewModel, activity: Act
     } else {
         var showLink by rememberSaveable { mutableStateOf(false) }
         if (currentPlan != null) {
-            TextButton(
-                onClick = { showLink = !showLink },
-                modifier = Modifier.heightIn(min = 48.dp),
-            ) {
-                Text("Link to a planned workout…")
+            ActionGroup(null) {
+                ActionRow(
+                    if (showLink) "Hide planned workouts" else "Link to a planned workout…",
+                    "Count this run as one of your recent planned sessions",
+                ) {
+                    showLink = !showLink
+                }
             }
             if (showLink)
                 currentPlan

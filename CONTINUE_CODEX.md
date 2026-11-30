@@ -15,7 +15,32 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Active task — Parts 1–4 integration and 0.17.0-test1 publication
+## Active task — UI Redesign v2, checkpoint G.1 (final polish, merge and release)
+
+- The owner approved checkpoints A–G and authorised G.1: the six remaining screen refinements,
+  iOS test hardening, version 0.18.0-test1 / 31, full CI, squash merge of
+  [PR #56](https://github.com/mmwiza1/Race-day-dreams/pull/56) and publication of the development
+  release, with no further approval gate unless a release blocker appears. No stable tag.
+- Implementation and evidence: the handoff's "Claude checkpoint G.1" section, the
+  [final report](docs/UI_REDESIGN_V2_FINAL_REPORT.md), the
+  [Phase 8 matrix](docs/UI_REDESIGN_V2_PHASE8.md) and the
+  [G.1 review](docs/design-review/claude-g1-final/README.md).
+- If resumed before the merge: check the PR head's CI. If it is green, confirm that the merge
+  tree differs from the tested commit only in `docs/`, then squash-merge.
+- If resumed after the merge: verify the main workflow and the `development` release (APK and
+  iOS downloads, checksums, signing certificate, update manifest version code 31). Record the
+  results, then close the programme.
+- Earlier checkpoint history is in the handoff (Phase 5A, Claude A–F, G).
+
+## Previous task — Parts 1–4 integration and 0.17.0-test1 publication
+
+- Completed. [PR #55](https://github.com/mmwiza1/Race-day-dreams/pull/55) was merged as
+  `ce2efe6806caca0eeb26530f1edc20e1b31944ac`. The
+  [merged-main workflow](https://github.com/mmwiza1/Race-day-dreams/actions/runs/45959066129)
+  passed after a focused retry for an iOS UI-test build timeout. The signed APK, update
+  manifest and iOS developer downloads were verified on the
+  [rolling release](https://github.com/mmwiza1/Race-day-dreams/releases/tag/development).
+  The following entries are historical. Physical checks and independent audits remain separate.
 
 - On 26 November the owner authorised pushing the existing reliability branch, opening
   one integration PR against `main`, merging after all mandatory exact-head checks and

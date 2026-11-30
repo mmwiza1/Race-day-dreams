@@ -59,6 +59,9 @@ jobs:
       # androidTest class is either named in RDD_FOCUSED_CLASSES below or excluded here, one class
       # per RDD_FOCUSED_EXCLUDED line, with its reason.
       # RDD_FOCUSED_EXCLUDED: org.racedaydreams.coach.CoachingScreenshotTest | The full canonical capture matrix (35 tests, about 14.5 minutes on API 35 in main run 45243713104) would double this draft gate. Every ready-PR and main matrix job runs it, after a fail-fast guard of its key captures.
+      # RDD_FOCUSED_EXCLUDED: org.racedaydreams.coach.LiveRunReviewTest | Owner visual-review captures of the live run computer in light, dark and 200%; the full suite runs it in every ready-PR and main matrix job.
+      # RDD_FOCUSED_EXCLUDED: org.racedaydreams.coach.ProgressReviewTest | Owner visual-review captures of Progress over a seven-month fixture (including the imperial pace check); the full suite runs it in every ready-PR and main matrix job.
+      # RDD_FOCUSED_EXCLUDED: org.racedaydreams.coach.SupportingScreensReviewTest | Owner visual-review captures of Settings and the Exercise Library through the full app; the full suite runs it in every ready-PR and main matrix job.
       - name: Exercise migrated UI, health and durable workout flows
         # 134 classes took 12-14 of the former 15 minutes (draft runs 45215886639, 45215835912 and
         # 45229084598). The 24 classes added for D-5 took about 75 seconds in total on API 35 in

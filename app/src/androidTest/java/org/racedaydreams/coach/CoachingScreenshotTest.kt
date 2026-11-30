@@ -955,9 +955,9 @@ class CoachingScreenshotTest {
         click("Log strength workout")
         compose.onNodeWithText("Use previous sets").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Last time").assertIsDisplayed()
-        compose.onNodeWithText("Completed strength workout").assertIsDisplayed()
+        compose.onNode(hasText("Log strength workout") and isHeading()).assertIsDisplayed()
         capture("strength-log-previous")
-        compose.onNodeWithText("Back Squat").performScrollTo().performClick()
+        compose.onNodeWithText("Change exercise").performScrollTo().performClick()
         compose.onNodeWithTag("exercise-search").performTextReplacement("Plank")
         compose.onNode(hasText("Plank") and hasClickAction() and !hasSetTextAction()).performClick()
         compose
@@ -967,10 +967,8 @@ class CoachingScreenshotTest {
         compose.waitForIdle()
         capture("strength-log-timed")
         compose.onNodeWithText("Clear set entry").performScrollTo().performClick()
-        compose
-            .onNode(hasText("Plank") and hasClickAction() and !hasSetTextAction())
-            .performScrollTo()
-            .performClick()
+        // Checkpoint B: the exercise hero opens the picker with "Change exercise".
+        compose.onNodeWithText("Change exercise").performScrollTo().performClick()
         compose.onNodeWithTag("exercise-search").performTextReplacement("Farmer")
         compose.onNodeWithText("Farmer’s Carry").performClick()
         compose.onNodeWithText("Distance (metres)").performScrollTo().performTextReplacement("60")
@@ -1223,7 +1221,13 @@ class CoachingScreenshotTest {
             // Strength focus opens Progress on its strength tab; this is its empty state.
             await("Exercise progression")
             capture("progress-dashboard-empty")
-            click("Strength")
+            // The bottom-navigation Strength tab; since checkpoint E, Progress also has a
+            // "Strength" tab of its own.
+            compose
+                .onAllNodes(hasText("Strength") and hasClickAction())
+                .filterToOne(hasTestTag("progress-tab-STRENGTH").not())
+                .performClick()
+            compose.waitForIdle()
             await("Muscle-group workload")
             compose.onAllNodesWithText("No strength workouts recorded yet.").assertCountEquals(1)
             capture("strength-dashboard-empty")
@@ -1419,7 +1423,7 @@ class CoachingScreenshotTest {
             compose.onNodeWithTag("strength-bouldering-card").performScrollTo().performClick()
             await("Resume session")
             compose.onNodeWithText("Resume session").performClick()
-            await("4 problems · 3 sent · 1 flashed")
+            await("4 problems")
             capture("bouldering-session")
             climbs.clearDraft()
             closeScenario()
@@ -2219,7 +2223,7 @@ class CoachingScreenshotTest {
             awaitGymReady {
                 it.view?.accepted()?.execution()?.origin() == GymExecution.Origin.CUSTOM
             }
-            await("Current set")
+            await("Save actual set")
             val executionId = gymNowModel().state.value.view!!.accepted()!!.execution().id()
             Assert.assertEquals("", gymNowModel().state.value.form.kilograms)
             Assert.assertEquals("", gymNowModel().state.value.form.repetitions)
@@ -2245,14 +2249,14 @@ class CoachingScreenshotTest {
                 context.resources.configuration.uiMode and
                     android.content.res.Configuration.UI_MODE_NIGHT_MASK,
             )
-            alignHeading("Current set")
+            alignHeading("Bench Press")
             capture("gym-workout-dark")
             pauseGymForRelaunch()
 
             shell("settings put system font_scale 2.0")
             reopenAndRecoverGym(executionId, 2)
             Assert.assertTrue(context.resources.configuration.fontScale >= 1.99f)
-            alignHeading("Current set")
+            alignHeading("Bench Press")
             capture("gym-workout-large-font")
             pauseGymForRelaunch()
 
@@ -3381,7 +3385,12 @@ class CoachingScreenshotTest {
                 compose.onNodeWithTag("live-elapsed").performScrollTo().assertIsDisplayed()
                 compose.onNodeWithText("Pause").assertIsDisplayed()
                 compose.onNodeWithText("Finish & save").assertIsDisplayed()
+                compose.onNodeWithText("Live run").performScrollTo().assertIsDisplayed()
                 capture("live-refined-statistics$suffix")
+                compose.onNodeWithText("Finish & save").performClick()
+                compose.onNodeWithText("Keep recording").assertIsDisplayed()
+                capturePart2(context, "piece4-live-finish$suffix")
+                compose.onNodeWithText("Keep recording").performClick()
 
                 compose.onNodeWithTag("live-route-tab").performScrollTo().performClick()
                 compose.waitUntil(20000) {
@@ -3417,7 +3426,7 @@ class CoachingScreenshotTest {
                 await("PAUSED")
                 compose.onNodeWithText("Resume").assertIsDisplayed()
                 compose.onNodeWithText("Finish & save").assertIsDisplayed()
-                compose.onNodeWithTag("live-elapsed").performScrollTo()
+                compose.onNodeWithText("PAUSED").performScrollTo().assertIsDisplayed()
                 capture("live-refined-paused$suffix")
                 Assert.assertEquals(originalPoints, store.points(sessionId))
             } finally {
@@ -3632,7 +3641,7 @@ class CoachingScreenshotTest {
             val paragraph = paragraphs.single()
             Assert.assertEquals("10:28:14", paragraph.layoutInput.text.text)
             Assert.assertFalse(
-                "Long elapsed time must not overflow horizontally",
+                "Long elapsed time must not overflow horizontally: ${paragraph.size}, ${paragraph.layoutInput.constraints}",
                 paragraph.didOverflowWidth,
             )
             Assert.assertFalse(
@@ -5075,7 +5084,10 @@ class CoachingScreenshotTest {
             .performScrollTo()
             .performTextReplacement(kilograms)
         compose.onNodeWithText("Actual repetitions").performScrollTo().performTextReplacement(reps)
-        compose.onNodeWithText("RPE · optional").performScrollTo().performTextReplacement("7")
+        val effort = compose.onNodeWithText("RPE · optional")
+        if (compose.onAllNodesWithText("RPE · optional").fetchSemanticsNodes().isEmpty())
+            compose.onNodeWithText("Warm-up and effort (optional)").performScrollTo().performClick()
+        effort.performScrollTo().performTextReplacement("7")
         androidx.test.espresso.Espresso.closeSoftKeyboard()
         compose.onNodeWithText("Save actual set").performScrollTo().performClick()
         awaitGymReady { it.view?.accepted()?.execution()?.actualSets()?.size == expectedSets }
@@ -5230,9 +5242,17 @@ class CoachingScreenshotTest {
     }
 
     private fun alignHeading(text: String) {
-        val heading = compose.onNodeWithText(text)
+        // The strength logger also names the current exercise in its exercise switcher (a
+        // selected chip), so when a heading with this text exists, align that heading.
+        val headingMatch = hasText(text) and isHeading()
+        val target =
+            if (compose.onAllNodes(headingMatch).fetchSemanticsNodes().size == 1) headingMatch
+            else hasText(text)
+        val heading = compose.onNode(target)
         heading.performScrollTo()
-        val container = compose.onNode(hasScrollAction() and hasAnyDescendant(hasText(text)))
+        // The page's vertical scroll, not the switcher's horizontal row of exercise chips.
+        val container = compose.onNode(hasScrollAction() and hasAnyDescendant(target))
+        var previousTop: Float? = null
         repeat(8) {
             compose.waitForIdle()
             // boundsInRoot is CLIPPED: an offscreen node can report an empty Rect
@@ -5244,6 +5264,13 @@ class CoachingScreenshotTest {
                 heading.assertIsDisplayed()
                 return
             }
+            // A heading near the end of a page cannot rise further once the page is fully
+            // scrolled; it is then aligned as far as the content allows and must be on screen.
+            if (shift > 0 && previousTop != null && kotlin.math.abs(previousTop!! - top) < 1f) {
+                heading.assertIsDisplayed()
+                return
+            }
+            previousTop = top
             container.performSemanticsAction(
                 androidx.compose.ui.semantics.SemanticsActions.ScrollBy
             ) {

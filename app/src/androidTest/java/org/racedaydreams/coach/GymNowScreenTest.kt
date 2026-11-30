@@ -4,10 +4,10 @@ import android.app.Application
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
@@ -17,13 +17,17 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
@@ -53,11 +57,14 @@ import org.racedaydreams.coach.strength.GymNowScreen
 import org.racedaydreams.coach.strength.GymNowViewModel
 import org.racedaydreams.coach.strength.GymWorkoutBuilderScreen
 import org.racedaydreams.coach.strength.GymWorkoutScreen
+import org.racedaydreams.coach.theme.DisciplineAppearance
+import org.racedaydreams.coach.theme.RaceDayTheme
 import org.racedaydreams.data.CoachingStore
 import org.racedaydreams.data.DevelopmentStore
 import org.racedaydreams.data.GymProgrammeStore
 import org.racedaydreams.data.SqliteGymExecutionRepository
 import org.racedaydreams.data.SqliteUserPreferencesRepository
+import org.racedaydreams.domain.settings.ColourDiscipline
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.GymExecution
 import org.racedaydreams.domain.strength.GymProgramme
@@ -130,7 +137,13 @@ class GymNowScreenTest {
 
     @Test
     fun openWorkoutSavesOnlyEnteredActualsAndPauseRequiresExplicitResume() {
-        install()
+        val dark =
+            androidx.test.platform.app.InstrumentationRegistry.getArguments()
+                .getString("part2Evidence") == "dark"
+        val standard =
+            androidx.test.platform.app.InstrumentationRegistry.getArguments()
+                .getString("standardText") == "true"
+        install(largeDark = dark && !standard, darkTheme = dark)
         click("Start open workout")
         await { execution()?.origin() == GymExecution.Origin.FREE }
         assertTrue(execution()!!.actualSets().isEmpty())
@@ -145,13 +158,28 @@ class GymNowScreenTest {
         assertEquals("", model.state.value.form.repetitions)
         enter("Actual load · kg", "65")
         enter("Actual repetitions", "7")
+        compose.onNodeWithText("RPE · optional").assertDoesNotExist()
+        androidx.test.espresso.Espresso.closeSoftKeyboard()
+        compose.onNodeWithTag("strength-set-entry").performScrollTo().assertIsDisplayed()
+        capturePart2(application, "gym-current-set")
+        click("Warm-up and effort (optional)")
         click("Use RIR")
+        compose.onNodeWithText("RIR").assertIsSelected()
         enter("RIR · optional", "3")
         click("Save actual set")
         await { execution()?.actualSets()?.size == 1 && model.state.value.form.kilograms.isEmpty() }
         assertNotEquals(originalInputId, model.state.value.form.id)
         assertEquals("", model.state.value.form.repetitions)
         assertEquals("", model.state.value.form.effort)
+        compose.onNodeWithTag("strength-set-saved-1").performScrollTo().assertIsDisplayed()
+        compose
+            .onNodeWithTag("strength-set-saved-1")
+            .assertIsDisplayed()
+            .assert(
+                androidx.compose.ui.test.hasContentDescription("Load (kg) 65") and
+                    androidx.compose.ui.test.hasContentDescription("Reps 7")
+            )
+        capturePart2(application, "gym-saved-set")
         val entered = execution()!!.actualSets().single().actual()
         assertEquals(65.0, entered.kilograms(), 0.0)
         assertEquals(7, entered.reps())
@@ -168,6 +196,7 @@ class GymNowScreenTest {
         click("Finish and save workout")
         await { execution()?.status() == GymExecution.Status.FINISHED }
         compose.onNodeWithText("Workout saved").performScrollTo().assertIsDisplayed()
+        capturePart2(application, "gym-completion")
         val saved = io { CoachingStore(application).strength().single() }
         assertEquals(execution()!!.id(), saved.id())
         assertEquals(entered, saved.exercises().single().sets().single())
@@ -177,11 +206,250 @@ class GymNowScreenTest {
     }
 
     @Test
+    fun structuredSetRowsKeepBodyweightTimeAndCarryMeasurementsDistinct() {
+        val bodyweight = requireNotNull(ExerciseCatalog.definition("push-up")).exercise()
+        val timed = requireNotNull(ExerciseCatalog.definition("plank")).exercise()
+        val carry = requireNotNull(ExerciseCatalog.definition("farmers-carry")).exercise()
+        val saved = org.racedaydreams.coach.strength.StrengthRowState.SAVED
+        val kg = org.racedaydreams.domain.body.MassUnit.KG
+        val timedSet =
+            org.racedaydreams.domain.strength.StrengthSession.SetEntry(
+                "time",
+                0,
+                0.0,
+                null,
+                false,
+                75L,
+                null,
+            )
+        val carrySet =
+            org.racedaydreams.domain.strength.StrengthSession.SetEntry(
+                "carry",
+                0,
+                24.0,
+                null,
+                false,
+                null,
+                18.288,
+            )
+        val bodyweightSet =
+            org.racedaydreams.domain.strength.StrengthSession.SetEntry("body", 8, 0.0, null, false)
+        compose.setContent {
+            RaceDayTheme(dynamicColour = false) {
+                CoachPage {
+                    org.racedaydreams.coach.strength.StrengthSetTable(
+                        bodyweight,
+                        kg,
+                        listOf(bodyweightSet),
+                        saved,
+                    )
+                    org.racedaydreams.coach.strength.StrengthSetTable(
+                        timed,
+                        kg,
+                        listOf(timedSet),
+                        saved,
+                    )
+                    org.racedaydreams.coach.strength.StrengthSetTable(
+                        carry,
+                        kg,
+                        listOf(carrySet),
+                        saved,
+                        yards = true,
+                    )
+                }
+            }
+        }
+        val cells = listOf("Reps 8", "Time 1 minute and 15 seconds", "Distance (yd) 20")
+        for (cell in cells) {
+            compose
+                .onNode(androidx.compose.ui.test.hasContentDescription(cell))
+                .performScrollTo()
+                .assertIsDisplayed()
+        }
+        compose
+            .onNode(androidx.compose.ui.test.hasContentDescription("Per hand (kg) 24"))
+            .assertIsDisplayed()
+        compose
+            .onNode(androidx.compose.ui.test.hasContentDescription("Load (kg) 0"))
+            .assertDoesNotExist()
+    }
+
+    /**
+     * Visual review fixture: a realistic three-exercise workout with several sets each, logged
+     * through the production screen against a previous workout, then finished. Captures are taken
+     * only when the review argument is supplied; the assertions run everywhere.
+     */
+    @Test
+    fun multiExerciseWorkoutLogsAgainstPreviousPerformanceAndSummarisesOnFinish() {
+        val arguments = androidx.test.platform.app.InstrumentationRegistry.getArguments()
+        val dark = arguments.getString("part2Evidence") == "dark"
+        val large = arguments.getString("largeText") == "true"
+        val exercise = { id: String -> requireNotNull(ExerciseCatalog.definition(id)).exercise() }
+        val set = { id: String, reps: Int, kg: Double ->
+            org.racedaydreams.domain.strength.StrengthSession.SetEntry(id, reps, kg, null, false)
+        }
+        val previous =
+            org.racedaydreams.domain.strength.StrengthSession(
+                "visual-previous",
+                Instant.now().minusSeconds(3 * 86_400),
+                java.time.ZoneId.systemDefault().rules.getOffset(Instant.now()),
+                java.time.Duration.ofMinutes(55),
+                null,
+                "",
+                listOf(
+                    org.racedaydreams.domain.strength.StrengthSession.ExerciseSets(
+                        exercise("bench-press"),
+                        listOf(set("p1", 8, 60.0), set("p2", 8, 60.0), set("p3", 6, 62.5)),
+                    ),
+                    org.racedaydreams.domain.strength.StrengthSession.ExerciseSets(
+                        exercise("barbell-row"),
+                        listOf(set("p4", 10, 50.0), set("p5", 10, 50.0), set("p6", 9, 50.0)),
+                    ),
+                    org.racedaydreams.domain.strength.StrengthSession.ExerciseSets(
+                        exercise("overhead-press"),
+                        listOf(set("p7", 8, 40.0), set("p8", 7, 40.0)),
+                    ),
+                ),
+            )
+        io { CoachingStore(application).saveStrength(previous) }
+        try {
+            install(largeDark = large, darkTheme = dark || large)
+            click("Start open workout")
+            await { execution()?.origin() == GymExecution.Origin.FREE }
+            // Build the workout through the same coordinator operations the screen's controls use;
+            // a short UI path keeps the review stable on slow emulators.
+            fun add(id: String) {
+                val before = execution()!!.slots().size
+                compose.runOnIdle { model.addExercise(exercise(id)) }
+                await { execution()?.slots()?.size == before + 1 }
+                val added = execution()!!.slots().last().id()
+                compose.runOnIdle { model.select(added) }
+                await { execution()?.selectedSlotId() == added }
+            }
+            fun log(kg: String, reps: String) {
+                val before = execution()!!.actualSets().size
+                compose.runOnIdle {
+                    model.updateForm { it.copy(kilograms = kg, repetitions = reps) }
+                    model.saveSet()
+                }
+                await {
+                    execution()?.actualSets()?.size == before + 1 &&
+                        model.state.value.form.kilograms.isEmpty()
+                }
+            }
+            add("bench-press")
+            log("62.5", "8")
+            log("62.5", "7")
+            // Mid-exercise: two saved sets, last time alongside, the third set typed on screen.
+            enter("Actual load · kg", "65")
+            compose.onNodeWithText("Last time").performScrollTo()
+            reviewCapture("rich-workspace")
+            compose.onNodeWithText("Last time").assertIsDisplayed()
+            compose.onNodeWithTag("strength-set-saved-1").performScrollTo().assertIsDisplayed()
+            enter("Actual repetitions", "6")
+            click("Save actual set")
+            await { execution()?.actualSets()?.size == 3 }
+            add("barbell-row")
+            log("52.5", "10")
+            log("52.5", "9")
+            add("overhead-press")
+            log("40", "8")
+            reviewCapture("rich-third-exercise")
+            click("Finish and save workout")
+            await { execution()?.status() == GymExecution.Status.FINISHED }
+            compose.onNodeWithText("Workout saved").performScrollTo().assertIsDisplayed()
+            reviewCapture("rich-completion")
+            compose.onNodeWithText("Done").performScrollTo()
+            reviewCapture("rich-completion-sets")
+            val saved =
+                io { CoachingStore(application).strength() }
+                    .single { it.id() == execution()!!.id() }
+            assertEquals(3, saved.exercises().size)
+            assertEquals(6, saved.exercises().sumOf { it.sets().size })
+        } finally {
+            io {
+                CoachingStore(application).strength().forEach {
+                    CoachingStore(application).deleteStrength(it.id())
+                }
+            }
+        }
+    }
+
+    /**
+     * Phase 8: a larger workout (four exercises, four or five sets each) keeps the current-set
+     * entry and the finish action reachable, named and at least 48 dp at every scale, and every
+     * saved set stays marked as saved.
+     */
+    @Test
+    fun largeWorkoutKeepsCurrentSetAndFinishReachable() {
+        val arguments = androidx.test.platform.app.InstrumentationRegistry.getArguments()
+        val large = arguments.getString("largeText") == "true"
+        val dark = arguments.getString("part2Evidence") == "dark" || large
+        val exercise = { id: String -> requireNotNull(ExerciseCatalog.definition(id)).exercise() }
+        try {
+            install(largeDark = large, darkTheme = dark)
+            click("Start open workout")
+            await { execution()?.origin() == GymExecution.Origin.FREE }
+            fun add(id: String) {
+                val before = execution()!!.slots().size
+                compose.runOnIdle { model.addExercise(exercise(id)) }
+                await { execution()?.slots()?.size == before + 1 }
+                val added = execution()!!.slots().last().id()
+                compose.runOnIdle { model.select(added) }
+                await { execution()?.selectedSlotId() == added }
+            }
+            fun log(kg: String, reps: String) {
+                val before = execution()!!.actualSets().size
+                compose.runOnIdle {
+                    model.updateForm { it.copy(kilograms = kg, repetitions = reps) }
+                    model.saveSet()
+                }
+                await {
+                    execution()?.actualSets()?.size == before + 1 &&
+                        model.state.value.form.kilograms.isEmpty()
+                }
+            }
+            listOf("bench-press", "barbell-row", "overhead-press").forEach { id ->
+                add(id)
+                repeat(4) { log("50", "8") }
+            }
+            add("back-squat")
+            repeat(4) { log("80", "5") }
+            // The fifth set of the fourth exercise is being entered.
+            enter("Actual load · kg", "82.5")
+            compose.onNodeWithTag("strength-set-entry").performScrollTo().assertIsDisplayed()
+            reviewCapture("large-workout-current-set")
+            (1..4).forEach {
+                // Only the selected exercise's sets are listed; earlier ones may repeat a number.
+                compose
+                    .onAllNodesWithTag("strength-set-saved-$it")
+                    .onFirst()
+                    .performScrollTo()
+                    .assertIsDisplayed()
+            }
+            compose
+                .onNodeWithText("Finish and save workout")
+                .performScrollTo()
+                .assertIsDisplayed()
+                .assert(hasClickAction())
+                .assertHeightIsAtLeast(48.dp)
+            reviewCapture("large-workout-finish")
+            assertEquals(16, execution()!!.actualSets().size)
+        } finally {
+            io {
+                CoachingStore(application).strength().forEach {
+                    CoachingStore(application).deleteStrength(it.id())
+                }
+            }
+        }
+    }
+
+    @Test
     fun multiGroupPreviewCanReplaceAnExerciseBeforeStarting() {
-        val dark =
-            androidx.test.platform.app.InstrumentationRegistry.getArguments()
-                .getString("part2Evidence") == "dark"
-        install(largeDark = dark)
+        val arguments = androidx.test.platform.app.InstrumentationRegistry.getArguments()
+        val large = arguments.getString("largeText") == "true"
+        val dark = arguments.getString("part2Evidence") == "dark" || large
+        install(largeDark = large, darkTheme = dark)
         click("Design a workout for me")
         click("Full gym")
         click("Chest")
@@ -190,8 +458,10 @@ class GymNowScreenTest {
         click("Review suggested workout")
         await { model.state.value.generated != null }
         compose.onNodeWithText("Chest + Shoulders + Arms").performScrollTo().assertIsDisplayed()
-        if (!dark) compose.onNodeWithText("Edit workout choices").assertIsDisplayed()
-        capturePart2(application, "gym-multi-group-preview")
+        if (!large) compose.onNodeWithText("Edit workout choices").assertIsDisplayed()
+        reviewCapture("gym-multi-group-preview")
+        compose.onNodeWithTag("generated-exercise-2").performScrollTo()
+        reviewCapture("gym-builder-cards")
         val firstPreview = model.state.value.generated!!.definition().id()
         click("Edit workout choices")
         click("Review suggested workout")
@@ -221,7 +491,7 @@ class GymNowScreenTest {
         assertTrue("At least one compatible preview alternative was exercised", swapped)
         assertNull(execution())
         compose.onNodeWithText("Start generated workout").performScrollTo().assertIsDisplayed()
-        capturePart2(application, "gym-generated-start")
+        reviewCapture("gym-generated-start")
         click("Start generated workout")
         await { execution()?.origin() == GymExecution.Origin.GENERATED }
         assertTrue(execution()!!.actualSets().isEmpty())
@@ -231,11 +501,15 @@ class GymNowScreenTest {
 
     @Test
     fun advancedTrainingPreferencesAreOptionalAndKeepSelectionsWhenCollapsed() {
-        val dark =
-            androidx.test.platform.app.InstrumentationRegistry.getArguments()
-                .getString("part2Evidence") == "dark"
-        install(largeDark = dark)
+        val arguments = androidx.test.platform.app.InstrumentationRegistry.getArguments()
+        val large = arguments.getString("largeText") == "true"
+        install(
+            largeDark = large,
+            darkTheme = arguments.getString("part2Evidence") == "dark" || large,
+        )
         click("Design a workout for me")
+        compose.onNodeWithText("Available time").performScrollTo()
+        reviewCapture("gym-builder-choices")
         val advanced = compose.onNodeWithTag("gym-now-advanced-training-preferences")
         advanced.performScrollTo()
         advanced.assert(
@@ -244,7 +518,7 @@ class GymNowScreenTest {
         compose.onNodeWithText("Effort guidance").assertDoesNotExist()
         compose.onNodeWithText("Training priority").assertDoesNotExist()
         compose.onNodeWithText("Review suggested workout").performScrollTo().assertIsEnabled()
-        capturePart2(application, "gym-advanced-collapsed")
+        reviewCapture("gym-advanced-collapsed")
 
         advanced.performScrollTo().performClick()
         advanced.assert(
@@ -268,12 +542,12 @@ class GymNowScreenTest {
                 "RIR: Estimate how many more repetitions you could complete before stopping."
             )
             .performScrollTo()
-        capturePart2(application, "gym-advanced-effort")
+        reviewCapture("gym-advanced-effort")
 
         compose.onNodeWithText("Strength first").performScrollTo().assertIsSelected()
         click("Balanced")
         compose.onNodeWithText("Balanced").assertIsSelected()
-        capturePart2(application, "gym-advanced-priority")
+        reviewCapture("gym-advanced-priority")
         advanced.performScrollTo().performClick()
         compose.onNodeWithText("RIR").assertDoesNotExist()
         click("Review suggested workout")
@@ -577,6 +851,7 @@ class GymNowScreenTest {
     private fun install(
         retained: SavedStateHandle = SavedStateHandle(),
         largeDark: Boolean = false,
+        darkTheme: Boolean = largeDark,
     ) {
         compose.runOnIdle {
             model = createModel(retained)
@@ -588,26 +863,29 @@ class GymNowScreenTest {
                 LocalDensity provides
                     Density(density.density, if (largeDark) 2f else density.fontScale)
             ) {
-                MaterialTheme(
-                    colorScheme = if (largeDark) darkColorScheme() else MaterialTheme.colorScheme
-                ) {
-                    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                        shown.value?.let { feature ->
-                            when (page.value) {
-                                "hub" ->
-                                    GymNowScreen(
-                                        feature,
-                                        { page.value = "workout" },
-                                        { page.value = "builder" },
-                                        {},
-                                    )
-                                "builder" ->
-                                    GymWorkoutBuilderScreen(
-                                        feature,
-                                        { page.value = "workout" },
-                                        { page.value = "hub" },
-                                    )
-                                "workout" -> GymWorkoutScreen(feature) { page.value = "hub" }
+                RaceDayTheme(darkTheme = darkTheme, dynamicColour = false) {
+                    DisciplineAppearance(emptyMap(), ColourDiscipline.STRENGTH) {
+                        Surface(
+                            Modifier.fillMaxSize(),
+                            color = MaterialTheme.colorScheme.background,
+                        ) {
+                            shown.value?.let { feature ->
+                                when (page.value) {
+                                    "hub" ->
+                                        GymNowScreen(
+                                            feature,
+                                            { page.value = "workout" },
+                                            { page.value = "builder" },
+                                            {},
+                                        )
+                                    "builder" ->
+                                        GymWorkoutBuilderScreen(
+                                            feature,
+                                            { page.value = "workout" },
+                                            { page.value = "hub" },
+                                        )
+                                    "workout" -> GymWorkoutScreen(feature) { page.value = "hub" }
+                                }
                             }
                         }
                     }
@@ -628,6 +906,27 @@ class GymNowScreenTest {
             }
         return ViewModelProvider(store, factory)[GymNowViewModel::class.java].also {
             models.add(it)
+        }
+    }
+
+    /**
+     * Visual-review capture rendered by Compose itself (no system screenshot service), written to
+     * the app's files only when the review argument is supplied. Name gets the theme suffix.
+     */
+    private fun reviewCapture(name: String) {
+        val arguments = androidx.test.platform.app.InstrumentationRegistry.getArguments()
+        val label = arguments.getString("part2Evidence") ?: return
+        if (label !in setOf("light", "dark")) return
+        val suffix = if (arguments.getString("largeText") == "true") "large" else label
+        // Keep 200% evidence honest: dialogs take the device font scale, not the override.
+        if (suffix == "large")
+            check(application.resources.configuration.fontScale >= 1.5f) {
+                "200% evidence requires the device font scale at 2.0 so dialogs scale too"
+            }
+        compose.waitForIdle()
+        val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
+        java.io.File(application.filesDir, "$name-$suffix.png").outputStream().use {
+            check(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it))
         }
     }
 

@@ -7,8 +7,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -74,14 +78,14 @@ fun CoachShell(
                                 route != "strength?date={date}" &&
                                 route != "goals"
                         ) {
-                            TextButton(onClick = onBack) { Text("Back") }
+                            ShellIconAction(Glyph.BACK, "Back", onBack)
                         }
                     },
                     // Already in Settings: Back is the way out, so a second Settings action would
                     // only reload the screen people are on.
                     actions = {
                         if (route != "settings" && !firstRun)
-                            TextButton(onClick = onSettings) { Text("Settings") }
+                            ShellIconAction(Glyph.SETTINGS, "Settings", onSettings)
                     },
                 )
             },
@@ -151,4 +155,26 @@ internal fun cappedTextStyle(style: TextStyle): TextStyle {
         fontSize = if (style.fontSize.isSp) style.fontSize * factor else style.fontSize,
         lineHeight = if (style.lineHeight.isSp) style.lineHeight * factor else style.lineHeight,
     )
+}
+
+/**
+ * A top-bar icon action. Its accessible text is the action's name, so screen readers announce
+ * "Back" or "Settings" exactly as the earlier text buttons did.
+ */
+@Composable
+private fun ShellIconAction(glyph: Glyph, label: String, onClick: () -> Unit) {
+    androidx.compose.material3.IconButton(
+        onClick = onClick,
+        modifier =
+            Modifier.clearAndSetSemantics {
+                text = androidx.compose.ui.text.AnnotatedString(label)
+                role = androidx.compose.ui.semantics.Role.Button
+                onClick(label) {
+                    onClick()
+                    true
+                }
+            },
+    ) {
+        GlyphIcon(glyph, MaterialTheme.colorScheme.onSurface, 24.dp)
+    }
 }

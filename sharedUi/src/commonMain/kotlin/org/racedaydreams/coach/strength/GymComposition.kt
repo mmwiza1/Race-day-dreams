@@ -26,7 +26,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -37,7 +45,9 @@ import org.racedaydreams.coach.Glyph
 import org.racedaydreams.coach.GlyphIcon
 import org.racedaydreams.coach.accent
 import org.racedaydreams.coach.chartAccent
+import org.racedaydreams.coach.container
 import org.racedaydreams.coach.onAccent
+import org.racedaydreams.coach.onContainer
 
 /*
  * W4b gym composition: small, internal building blocks shared by Gym Now and the programme
@@ -75,12 +85,17 @@ internal fun GymStartAction(label: String, enabled: Boolean, onClick: () -> Unit
                 containerColor = strength.accent(),
                 contentColor = strength.onAccent(),
             ),
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(50),
         contentPadding = PaddingValues(horizontal = 20.dp, vertical = 14.dp),
-        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
     ) {
-        GlyphIcon(Glyph.PLAY, androidx.compose.material3.LocalContentColor.current, 18.dp)
+        GlyphIcon(Glyph.PLAY, androidx.compose.material3.LocalContentColor.current, 22.dp)
         Spacer(Modifier.width(10.dp))
-        Text(label, style = MaterialTheme.typography.titleMedium)
+        Text(
+            label,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+        )
     }
 }
 
@@ -221,3 +236,172 @@ internal fun GymTextLink(text: String, enabled: Boolean, onClick: () -> Unit) {
 
 /** Exercise count with correct plural, e.g. "1 exercise", "5 exercises". */
 internal fun exerciseCount(count: Int) = if (count == 1) "1 exercise" else "$count exercises"
+
+/** "3 × 8–10" with its caption, from the prescription; null for an open target. */
+internal fun prescriptionBadge(
+    target: org.racedaydreams.domain.strength.GymWorkoutDefinition.Target?
+): Pair<String, String>? {
+    target ?: return null
+    val sets = target.sets()
+    return when {
+        target.minimumReps() != null -> {
+            val low = target.minimumReps()!!
+            val high = target.maximumReps() ?: low
+            "$sets × ${if (low == high) "$low" else "$low–$high"}" to "Sets × reps"
+        }
+        target.seconds() != null -> "$sets × ${target.seconds()}s" to "Sets × time"
+        target.metres() != null ->
+            "$sets × ${org.racedaydreams.domain.presentation.StrengthPrescriptionText.number(target.metres()!!)} m" to
+                "Sets × distance"
+        else -> null
+    }
+}
+
+@Composable
+internal fun PrescriptionBadge(value: String, caption: String, spoken: String? = null) {
+    Surface(
+        // Read as the plain instruction ("Complete 2 sets of 4–6 repetitions."), not "2 × 4–6".
+        modifier =
+            if (spoken != null) Modifier.clearAndSetSemantics { contentDescription = spoken }
+            else Modifier,
+        shape = RoundedCornerShape(14.dp),
+        color = Discipline.STRENGTH.container(),
+        contentColor = Discipline.STRENGTH.onContainer(),
+    ) {
+        Column(
+            Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(
+                value,
+                style = MaterialTheme.typography.titleLarge.copy(fontFeatureSettings = "tnum"),
+                fontWeight = FontWeight.Bold,
+            )
+            Text(caption, style = MaterialTheme.typography.labelSmall)
+        }
+    }
+}
+
+/**
+ * A compact chip action whose screen-reader name is the full action ("Move Bench Press up"), so a
+ * row of short chips stays unambiguous.
+ */
+@Composable
+internal fun NamedChipAction(
+    label: String,
+    fullLabel: String,
+    glyph: org.racedaydreams.coach.Glyph,
+    enabled: Boolean,
+    onClick: () -> Unit,
+) =
+    StrengthChipAction(
+        label,
+        glyph,
+        onClick,
+        enabled,
+        Modifier.clearAndSetSemantics {
+            text = androidx.compose.ui.text.AnnotatedString(fullLabel)
+            role = Role.Button
+            onClick {
+                onClick()
+                true
+            }
+            if (!enabled) disabled()
+        },
+    )
+
+/**
+ * Arranging an exercise (move earlier, move later, remove) as one compact cluster of 48 dp icon
+ * buttons beside the card's main actions: the same single tap as before, with less visual weight.
+ * Each button is named in full for screen readers ("Move Bench Press up").
+ */
+@Composable
+internal fun ArrangeActions(
+    name: String,
+    enabled: Boolean,
+    up: (() -> Unit)?,
+    down: (() -> Unit)?,
+    remove: (() -> Unit)?,
+) {
+    if (up == null && down == null && remove == null) return
+    Surface(
+        shape = RoundedCornerShape(50),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+    ) {
+        Row {
+            listOf(
+                    Triple(up, org.racedaydreams.coach.Glyph.ARROW_UP, "Move $name up"),
+                    Triple(down, org.racedaydreams.coach.Glyph.ARROW_DOWN, "Move $name down"),
+                    Triple(remove, org.racedaydreams.coach.Glyph.CROSS, "Remove $name"),
+                )
+                .forEach { (action, glyph, label) ->
+                    if (action != null)
+                        androidx.compose.material3.IconButton(
+                            onClick = action,
+                            enabled = enabled,
+                            modifier =
+                                Modifier.size(48.dp).clearAndSetSemantics {
+                                    text = androidx.compose.ui.text.AnnotatedString(label)
+                                    role = Role.Button
+                                    onClick {
+                                        action()
+                                        true
+                                    }
+                                    if (!enabled) disabled()
+                                },
+                        ) {
+                            org.racedaydreams.coach.GlyphIcon(
+                                glyph,
+                                if (enabled) MaterialTheme.colorScheme.onSurface
+                                else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                            )
+                        }
+                }
+        }
+    }
+}
+
+/**
+ * An exercise card's header: a strength number tile, the bold name and, when the exercise has a
+ * target, the sets × reps badge read as its full instruction.
+ */
+@Composable
+internal fun NumberedExerciseHeader(
+    number: Int,
+    name: String,
+    slot: org.racedaydreams.domain.strength.GymWorkoutDefinition.Slot,
+) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(org.racedaydreams.coach.CoachSpace.Card),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            Modifier.size(40.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(Discipline.STRENGTH.container())
+                .clearAndSetSemantics {},
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                "$number",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                color = Discipline.STRENGTH.onContainer(),
+            )
+        }
+        Text(
+            name,
+            Modifier.weight(1f).semantics { heading() },
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+        )
+        prescriptionBadge(slot.target())?.let { (value, caption) ->
+            PrescriptionBadge(
+                value,
+                caption,
+                org.racedaydreams.domain.presentation.StrengthPrescriptionText.instructions(slot)
+                    .first(),
+            )
+        }
+    }
+}

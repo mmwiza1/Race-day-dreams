@@ -31,9 +31,13 @@ class RecordingAvailabilityTest {
   val available=HealthConnectGateway(context).availability()==HealthAvailability.AVAILABLE
   scenario=ActivityScenario.launch(CoachActivity::class.java)
   compose.waitUntil(20000){compose.onAllNodesWithText("Today").fetchSemanticsNodes().isNotEmpty()}
+  compose.reviewRootCapture(context,"today")
   compose.onNode(hasText("Run now") and hasClickAction()).performScrollTo().performClick();compose.onNodeWithText("Free run").performScrollTo().performClick()
   compose.waitUntil(20000){compose.onAllNodesWithText("Start GPS recording").fetchSemanticsNodes().isNotEmpty()}
   compose.onNodeWithText("Start GPS recording").assertIsEnabled()
+  compose.reviewRootCapture(context,"run-start")
+  compose.onNodeWithText("Audio and haptics").performScrollTo()
+  compose.reviewRootCapture(context,"run-start-settings")
   compose.waitUntil(20000){compose.onAllNodes(hasText("to Health Connect",substring=true) and hasClickAction()).fetchSemanticsNodes().isNotEmpty()}
   val write=compose.onNode(hasText("to Health Connect",substring=true) and hasClickAction()).performScrollTo()
   if(available)write.assertIsEnabled()else{write.assertIsNotEnabled();compose.onNodeWithText("Health Connect is not currently available. Local recording and route export still work.").assertExists()}

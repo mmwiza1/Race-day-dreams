@@ -1,11 +1,15 @@
 package org.racedaydreams.coach
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.domain.*
@@ -73,23 +77,17 @@ fun SharedPlannedWorkoutScreen(
                 "The current programme no longer contains this workout. Completed prescriptions remain linked to their preserved version."
             )
         } else {
-            CoachHeading(presentation.workoutName(workout.category()))
-            Text("${dates.label(workout.date())} · plan version ${version.version()}")
-            Text(
+            val target =
                 workout.distanceKm()?.let { presentation.distance(it * 1000) }
                     ?: workout.duration()?.let { "${it.getSeconds() / 60} min" }
                     ?: "Runner-owned race"
-            )
-            if (
+            val estimatedDistance =
                 workout.distanceKm() != null &&
                     workout.segments().any {
                         it.kind() == WorkoutSegment.Kind.RECOVERY &&
                             it.distanceKm() == null &&
                             it.duration() != null
                     }
-            ) {
-                Text("The total includes an estimate for timed recoveries. Recover by time.")
-            }
             val briefing =
                 org.racedaydreams.domain.coaching.WorkoutContext.briefing(
                     workout,
@@ -98,12 +96,21 @@ fun SharedPlannedWorkoutScreen(
                     state.strengthSessions,
                     state.weeklyReview,
                 )
-            CoachCard {
-                Text("Today’s focus", style = MaterialTheme.typography.titleMedium)
-                Text(requireNotNull(briefing.title()))
-                WhyDetails(
-                    requireNotNull(briefing.observations()).joinToString("\n"),
-                    "Before you run",
+            HeroSurface(Discipline.RUNNING, Glyph.RUN, dates.label(workout.date())) {
+                HeroTitle(presentation.workoutName(workout.category()))
+                StatRow(listOf(Stat("Planned target", target)))
+                Text(requireNotNull(briefing.title()), style = MaterialTheme.typography.bodyLarge)
+                if (estimatedDistance)
+                    Text(
+                        "The total includes an estimate for timed recoveries. Recover by time.",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+            }
+            WhyDetails("Before you run") {
+                Text(requireNotNull(briefing.observations()).joinToString("\n"))
+                Text(
+                    "Plan version ${version.version()}",
+                    style = MaterialTheme.typography.bodySmall,
                 )
             }
             if (
@@ -111,7 +118,9 @@ fun SharedPlannedWorkoutScreen(
                     state.activities.none { it.plannedWorkoutId() == workout.id() }
             )
                 recovery(if (workout.category() == WorkoutCategory.RACE) null else workout.id())
-            CoachButton("Start with Live Coach") { startRun(version.id(), workout.id()) }
+            HeroPrimaryAction(Discipline.RUNNING, "Start with Live Coach") {
+                startRun(version.id(), workout.id())
+            }
             val warm =
                 org.racedaydreams.domain.support.RunningRoutines.warmup(
                     workout.category(),
@@ -320,11 +329,20 @@ fun SharedTreadmillEntry(
     input: @Composable (String, String, (String) -> Unit, Boolean) -> Unit,
 ) {
     var open by rememberSaveable(versionId, workoutId) { mutableStateOf(false) }
+    // An indoor run is the alternative to GPS recording: an outlined pill with the timer glyph,
+    // quieter than Start, that opens the form in place.
     OutlinedButton(
         onClick = { open = !open },
-        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        shape = RoundedCornerShape(50),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
     ) {
-        Text(if (open) "Hide treadmill form" else "Log an indoor treadmill run")
+        GlyphIcon(Glyph.TIMER, MaterialTheme.colorScheme.primary, 20.dp)
+        Spacer(Modifier.width(10.dp))
+        Text(
+            if (open) "Hide treadmill form" else "Log an indoor treadmill run",
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+        )
     }
     if (open)
         SharedCompletionForm(
@@ -361,10 +379,12 @@ private fun SharedCompletionForm(
     var time by rememberSaveable { mutableStateOf("08:00") }
     var notes by rememberSaveable { mutableStateOf("") }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
-    CoachCard {
+    Panel(contentPadding = PaddingValues(CoachSpace.Inset)) {
         Text(
             if (treadmill) "Indoor treadmill run" else "Actual workout — manually entered",
-            style = MaterialTheme.typography.titleMedium,
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.semantics { heading() },
         )
         if (!treadmillOnly)
             FilterChip(
@@ -401,12 +421,15 @@ private fun SharedCompletionForm(
         } else input("Actual duration (mm:ss or h:mm:ss)", duration, { duration = it }, false)
         if (treadmillOnly) {
             Text(
-                if (details)
-                    "Use the actual start time for an older run or to match a watch recording."
-                else "Defaults to finishing now.",
-                style = MaterialTheme.typography.bodyMedium,
+                if (details) "Enter the start time to match an earlier recording."
+                else "The run will be logged as finishing now.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            TextButton(onClick = { details = !details }) {
+            TextButton(
+                onClick = { details = !details },
+                modifier = Modifier.heightIn(min = CoachSpace.Touch),
+            ) {
                 Text(if (details) "Use the current finish time" else "Set start time or add notes")
             }
         }
@@ -416,8 +439,11 @@ private fun SharedCompletionForm(
             input("RPE 0–10 (optional)", rpe, { rpe = it }, true)
             input("Notes (optional)", notes, { notes = it }, false)
         }
-        error?.let { Text(it) }
-        Button(
+        error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        PrimaryAction(
+            Discipline.RUNNING,
+            if (treadmill) "Save treadmill run" else "Save actual run",
+            Glyph.CHECK,
             enabled = !state.busy,
             onClick = {
                 try {
@@ -441,9 +467,6 @@ private fun SharedCompletionForm(
                     error = e.message ?: "Check actual values."
                 }
             },
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-        ) {
-            Text(if (treadmill) "Save treadmill run" else "Save actual run")
-        }
+        )
     }
 }

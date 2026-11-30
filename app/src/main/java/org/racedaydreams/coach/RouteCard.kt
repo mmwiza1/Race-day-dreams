@@ -61,7 +61,22 @@ fun RecordedRouteCard(activity: ActivityRecord) {
                     )
                 }
         }
-    val prepared = projection ?: return
+    val prepared = projection
+    if (prepared == null) {
+        // A long route can take a moment to read and fit; say so instead of leaving a gap. The
+        // heading differs from the finished card's, so nothing mistakes the placeholder for the
+        // map.
+        SectionLabel("Recorded route", Glyph.FLAG, ChartHue.BLUE)
+        Panel {
+            Text(
+                "Preparing your route map…",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            LinearProgressIndicator(Modifier.fillMaxWidth())
+        }
+        return
+    }
     val points = prepared.points
     val xy = prepared.xy
     val km = prepared.kilometres

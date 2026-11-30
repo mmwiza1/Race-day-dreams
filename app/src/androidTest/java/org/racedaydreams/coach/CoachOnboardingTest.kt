@@ -6,6 +6,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -247,11 +248,21 @@ class CoachOnboardingTest {
             .onNodeWithText("Result date: ${friendlyDate(LocalDate.now())}")
             .performScrollTo()
             .performClick()
+        // The date picker opens in its own dialog window, which a slow emulator can register
+        // after the tap returns (API 28 run on a7eadfdd); wait for it before confirming, as
+        // CoachingInteractionTest does.
+        waitForText("Choose date")
         compose.onNodeWithText("Choose date").performClick()
         field("Race or event name (optional)")
             .performScrollTo()
             .performTextInput("Synthetic fixture 5K")
-        compose.onNodeWithText("This is my official chip time").performScrollTo().performClick()
+        // The keyboard from the event name must not cover the row being tapped.
+        androidx.test.espresso.Espresso.closeSoftKeyboard()
+        compose
+            .onNodeWithText("This is my official chip time")
+            .performScrollTo()
+            .performClick()
+            .assertIsOn()
         compose.onNodeWithText("Save result").performScrollTo().performClick()
 
         compose.waitUntil(15_000) { FeatureStore(context).results().size == 1 }

@@ -3,6 +3,8 @@ package org.racedaydreams.coach.application
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
@@ -20,6 +22,7 @@ import kotlinx.serialization.json.jsonPrimitive
 import org.racedaydreams.coach.CoachHeading
 import org.racedaydreams.coach.CoachPage
 import org.racedaydreams.coach.ExpandableSection
+import org.racedaydreams.coach.Glyph
 import org.racedaydreams.coach.SharedBackupSettings
 import org.racedaydreams.coach.SharedPrimaryFocusSettings
 import org.racedaydreams.coach.documents.AppleBackupDocuments
@@ -150,12 +153,13 @@ fun AppleSettingsScreen(
 
     CoachPage {
         CoachHeading("Settings")
-        Text("Everything is grouped below. Open a section to change it.")
+        Text("Grouped by what you are changing. Open a section to edit it.")
         ExpandableSection(
             "Training",
             "Primary focus, session choices and Dream routes",
             "settings-training",
             lastOpened = lastOpened,
+            glyph = Glyph.FLAG,
         ) {
             SharedPrimaryFocusSettings(state) { session.services.settings.primaryFocus(it) }
             AppleScheduleSettings(session.runningSupport)
@@ -166,6 +170,7 @@ fun AppleSettingsScreen(
             "Apple Health, body measurements and shoes",
             "settings-health",
             lastOpened = lastOpened,
+            glyph = Glyph.HEART,
         ) {
             health()
         }
@@ -174,6 +179,7 @@ fun AppleSettingsScreen(
             "Discipline colours",
             "settings-appearance",
             lastOpened = lastOpened,
+            glyph = Glyph.SPARK,
         ) {
             org.racedaydreams.coach.theme.DisciplineColourSettings(
                 state.disciplineColours,
@@ -186,6 +192,7 @@ fun AppleSettingsScreen(
             "Backup, restore, GPX import, recording storage and diagnostics",
             "settings-data",
             lastOpened = lastOpened,
+            glyph = Glyph.LIST,
         ) {
             SharedBackupSettings(
                 busy = state.busy || exporting || importing,
@@ -230,32 +237,51 @@ fun AppleSettingsScreen(
                 Text("Import recorded route (GPX)")
             }
             AppleRecordingStorage(session.backupDocuments)
-            Text(
-                "Basic diagnostics show app, device and permission information. Recording reports add session and GPS delivery evidence without coordinates or health measurements."
-            )
-            TextButton(onClick = { previewReport() }, enabled = !exporting) {
-                Text("Review basic diagnostics")
-            }
-            TextButton(
-                onClick = {
-                    diagnosticRuns =
-                        if (diagnosticRuns == null) AppleRecordingDiagnostics.recent() else null
-                },
-                enabled = !exporting,
-            ) {
+            // Diagnostics as on Android: a quiet panel with one main action and report rows.
+            org.racedaydreams.coach.Panel {
                 Text(
-                    if (diagnosticRuns == null) "Find recording troubleshooting reports"
-                    else "Hide recording reports"
+                    "Diagnostics",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                 )
-            }
-            diagnosticRuns?.let { runs ->
-                if (runs.isEmpty()) Text("No troubleshooting reports are available yet.")
-                runs.forEach { run ->
-                    TextButton(onClick = { previewReport(run) }) {
-                        Text(
-                            "Review recording from ${run["startedAt"]?.jsonPrimitive?.content.orEmpty()}"
-                        )
-                    }
+                Text(
+                    "Basic diagnostics show app, device and permission information. Recording reports add session and GPS delivery evidence without coordinates or health measurements.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                org.racedaydreams.coach.PrimaryAction(
+                    null,
+                    "Review basic diagnostics",
+                    Glyph.LIST,
+                    enabled = !exporting,
+                ) {
+                    previewReport()
+                }
+                OutlinedButton(
+                    onClick = {
+                        diagnosticRuns =
+                            if (diagnosticRuns == null) AppleRecordingDiagnostics.recent() else null
+                    },
+                    enabled = !exporting,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                ) {
+                    Text(
+                        if (diagnosticRuns == null) "Find recording troubleshooting reports"
+                        else "Hide recording reports"
+                    )
+                }
+                diagnosticRuns?.let { runs ->
+                    if (runs.isEmpty()) Text("No troubleshooting reports are available yet.")
+                    if (runs.isNotEmpty())
+                        org.racedaydreams.coach.ActionGroup(null) {
+                            runs.forEach { run ->
+                                org.racedaydreams.coach.ActionRow(
+                                    "Review recording from ${run["startedAt"]?.jsonPrimitive?.content.orEmpty()}"
+                                ) {
+                                    previewReport(run)
+                                }
+                            }
+                        }
                 }
             }
             diagnosticPreview?.let { report ->
@@ -297,6 +323,7 @@ fun AppleSettingsScreen(
             "How your data is kept, fitness guidance and open-source notices",
             "settings-about",
             lastOpened = lastOpened,
+            glyph = Glyph.CHECK,
         ) {
             ApplePrivacyAndLicences()
         }

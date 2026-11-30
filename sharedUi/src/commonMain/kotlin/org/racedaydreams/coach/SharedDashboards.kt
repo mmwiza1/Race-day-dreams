@@ -10,10 +10,13 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -59,6 +62,10 @@ fun SharedProgressDashboard(
     openRun: (String) -> Unit,
     asOf: Instant? = null,
     openWorkout: ((String) -> Unit)? = null,
+    climbing: List<org.racedaydreams.domain.climbing.ClimbingSession> = emptyList(),
+    climbingGradeSystem: org.racedaydreams.domain.climbing.GradeSystem =
+        org.racedaydreams.domain.climbing.GradeSystem.V_SCALE,
+    openBouldering: (() -> Unit)? = null,
     open: (ProgressLink) -> Unit,
 ) = CoachPage {
     val today = presentation.currentDate()
@@ -80,6 +87,7 @@ fun SharedProgressDashboard(
             )
         }
     val distance = presentation.distance
+    val imperial = DisplayUnits.imperial(state)
     val focus = state.primaryFocus
     var exerciseId by rememberSaveable { mutableStateOf<String?>(null) }
     val unit = state.massUnit
@@ -100,47 +108,78 @@ fun SharedProgressDashboard(
                         } ?: "")
             }
     val explorer: @Composable () -> Unit = {
-        if (!overview.hasAnyRun()) Text("Record or import runs to see your trend.")
-        RunningTrendExplorer(
-            overview.weeklyTrend,
-            state.activities,
-            today,
-            dateAt,
-            state.profile?.preferences()?.units() == UnitSystem.IMPERIAL,
-            distance,
-            presentation.decimal,
-            presentation.paceSeconds,
-            presentation.shortDate,
-            presentation.friendlyDate,
-            comparison,
-            openRun,
-            if (ProgressLink.HISTORY in links) ({ open(ProgressLink.HISTORY) }) else null,
-            if (ProgressLink.TRENDS in links) ({ open(ProgressLink.TRENDS) }) else null,
-        )
+        // Nothing to chart yet: say what will appear rather than drawing an empty chart.
+        if (!overview.hasAnyRun())
+            ProgressEmptyState(
+                Glyph.RUN,
+                "No runs yet",
+                "Record or import runs to see your trend.",
+                "Distance, pace, consistency and your longest run will appear here, week by week, compared with the previous period.",
+            )
+        else
+            RunningTrendExplorer(
+                overview.weeklyTrend,
+                state.activities,
+                today,
+                dateAt,
+                state.profile?.preferences()?.units() == UnitSystem.IMPERIAL,
+                distance,
+                presentation.decimal,
+                presentation.paceSeconds,
+                presentation.shortDate,
+                presentation.friendlyDate,
+                comparison,
+                openRun,
+                if (ProgressLink.HISTORY in links) ({ open(ProgressLink.HISTORY) }) else null,
+                if (ProgressLink.TRENDS in links) ({ open(ProgressLink.TRENDS) }) else null,
+            )
     }
-    val runningKpis: @Composable () -> Unit = {
+    // The period's distance leads, with its change against the equivalent previous period.
+    val runningHeadline: @Composable () -> Unit = {
         val current = overview.current
         val currentDistance = current.distanceMetres
         val previousDistance = overview.previous.distanceMetres
         val previousNote =
             when {
                 !overview.comparable -> "no earlier ${period.label} to compare"
-                currentDistance != null && previousDistance != null ->
-                    "${change(currentDistance - previousDistance, distance)} vs previous"
+                currentDistance != null && previousDistance != null -> null
                 else -> "previous ${period.label}: ${plural(overview.previous.runs, "run")}"
             }
+        PeriodHeadline(
+            "Distance · ${period.label}",
+            if (current.runs == 0) "No runs" else currentDistance?.let(distance) ?: "Unavailable",
+            listOfNotNull(
+                    plural(current.runs, "run"),
+                    plural(current.runningDays, "running day"),
+                    previousNote,
+                )
+                .joinToString(" · "),
+            if (overview.comparable && currentDistance != null && previousDistance != null)
+                percentComparison(currentDistance, previousDistance, period)
+            else null,
+            periodRange(
+                overview.window,
+                if (overview.comparable) overview.previousWindow else null,
+                presentation.shortDate,
+            ),
+            "kpi-Distance",
+        )
+    }
+    val runningKpis: @Composable () -> Unit = {
+        val current = overview.current
+        val previous = overview.previous
+        val currentPace = current.movingSecondsPerKm
+        val previousPace = previous.movingSecondsPerKm
+        // Consistency from the existing weekly series: weeks of the period with a recorded run.
+        val weeks = overview.weeklyTrend
+        val activeWeeks = weeks.count { it.activityCount() > 0 }
         KpiGrid(
             listOf(
                 Kpi(
-                    "Distance",
-                    if (current.runs == 0) "No runs"
-                    else currentDistance?.let(distance) ?: "Unavailable",
-                    "${plural(current.runs, "run")} · $previousNote",
-                ),
-                Kpi(
                     "Average pace",
-                    current.movingSecondsPerKm?.let { presentation.paceSeconds(it) }
-                        ?: "Not enough data",
+                    currentPace?.let {
+                        "${presentation.paceSeconds(DisplayUnits.pace(it, imperial))} /${DisplayUnits.distanceUnit(imperial)}"
+                    } ?: "Not enough data",
                     // An average from part of the period says how many runs qualified.
                     when {
                         current.pacedRuns == 0 -> "Needs distance and moving time"
@@ -148,12 +187,47 @@ fun SharedProgressDashboard(
                             "Moving pace · based on ${current.pacedRuns} of ${plural(current.runs, "run")}"
                         else -> "Moving pace · ${plural(current.runs, "run")}"
                     },
+                    comparison =
+                        if (overview.comparable && currentPace != null && previousPace != null) {
+                            // Shown in the person's unit; a faster or slower average is a change,
+                            // not a verdict, because run mix and intent vary between periods.
+                            val unit = DisplayUnits.distanceUnit(imperial)
+                            val change =
+                                kotlin.math
+                                    .round(
+                                        DisplayUnits.pace(currentPace, imperial) -
+                                            DisplayUnits.pace(previousPace, imperial)
+                                    )
+                                    .toInt()
+                            val direction = change.compareTo(0)
+                            val amount =
+                                "${if (change > 0) "+" else "−"}${presentation.paceSeconds(kotlin.math.abs(change).toDouble())}"
+                            Comparison(
+                                if (change == 0) "Level with previous ${period.label}"
+                                else
+                                    "$amount per ${if (imperial) "mile" else "kilometre"} vs previous ${period.label}",
+                                direction,
+                                null,
+                                if (change == 0) "Level" else "$amount /$unit",
+                            )
+                        } else null,
                 ),
                 Kpi(
                     "Longest run",
                     current.longestMetres?.let(distance) ?: "No runs",
                     current.longestDate?.let { presentation.shortDate(it) } ?: period.label,
                     current.longestActivityId?.let { id -> { openRun(id) } },
+                    comparison =
+                        current.longestMetres?.let { now ->
+                            previous.longestMetres
+                                ?.takeIf { overview.comparable }
+                                ?.let { percentComparison(now, it, period) }
+                        },
+                ),
+                Kpi(
+                    "Consistency",
+                    if (weeks.isEmpty()) "No weeks" else "$activeWeeks / ${weeks.size}",
+                    "Weeks with at least one run",
                 ),
                 Kpi(
                     "Plan completion",
@@ -186,18 +260,19 @@ fun SharedProgressDashboard(
             focus == org.racedaydreams.domain.settings.PrimaryFocus.STRENGTH ->
                 listOf(ProgressTab.STRENGTH, ProgressTab.RUNNING)
             else -> listOf(ProgressTab.RUNNING, ProgressTab.STRENGTH)
-        }
+        } +
+            if (asOf != null && climbing.isNotEmpty()) listOf(ProgressTab.BOULDERING)
+            else emptyList()
     var tabName by rememberSaveable(tabs) { mutableStateOf(tabs.firstOrNull()?.name) }
     val tab = tabName?.let { ProgressTab.valueOf(it) } ?: ProgressTab.RUNNING
-    // Hero: Progress's identity, tinted by the discipline of the selected tab.
-    // Compact: Progress has no primary action, so the charts, not the header, lead the screen.
-    ScreenHeader(
+    // The page accent identifies Progress. The charts retain their own metric colours.
+    CompactScreenHeader(
+        Discipline.PROGRESS,
         when (tab) {
-            ProgressTab.STRENGTH -> Discipline.STRENGTH
-            ProgressTab.OVERVIEW -> Discipline.RECOVERY
-            ProgressTab.RUNNING -> Discipline.RUNNING
+            ProgressTab.STRENGTH -> Glyph.DUMBBELL
+            ProgressTab.BOULDERING -> Glyph.PEAK
+            else -> Glyph.TREND
         },
-        if (tab == ProgressTab.STRENGTH) Glyph.DUMBBELL else Glyph.TREND,
         eyebrow = if (tabs.size > 1) tab.label else "Running",
         title = "Progress",
     )
@@ -220,14 +295,8 @@ fun SharedProgressDashboard(
     val strengthRecords: (() -> Unit)? =
         if (ProgressLink.STRENGTH_ANALYTICS in links) ({ open(ProgressLink.STRENGTH_ANALYTICS) })
         else null
-    val tabDiscipline =
-        when (tab) {
-            ProgressTab.STRENGTH -> Discipline.STRENGTH
-            ProgressTab.OVERVIEW -> Discipline.RECOVERY
-            ProgressTab.RUNNING -> Discipline.RUNNING
-        }
     val periodSelector: @Composable () -> Unit = {
-        PeriodSelector(period, tabDiscipline) { periodName = it.name }
+        PeriodSelector(period, Discipline.PROGRESS) { periodName = it.name }
     }
     when (tab) {
         // Strength (V3): exercise progression with actual lifts first, then volume, workload,
@@ -245,7 +314,12 @@ fun SharedProgressDashboard(
                 openWorkout ?: {},
             )
             // Piece 2: accomplishments and progress first; no tonnage headline or volume chart.
-            SectionLabel("At a glance", Glyph.DUMBBELL, ChartHue.PLUM, "${period.label} · recorded")
+            SectionLabel(
+                "At a glance",
+                Glyph.DUMBBELL,
+                ChartHue.PLUM,
+                "${period.label} · changes compare with the previous ${period.label}",
+            )
             StrengthKpis(strength, strengthRecords)
             RecentWorkoutsCard(strength, presentation.friendlyDate, ::mass, null, openWorkout)
             MuscleWorkloadCard(strength, presentation.decimal)
@@ -253,23 +327,55 @@ fun SharedProgressDashboard(
         // Hybrid: one split summary, then the running chart, then both sets of figures.
         ProgressTab.OVERVIEW -> {
             val strength = rememberStrengthPeriod(state, today, requireNotNull(asOf), period, null)
-            SplitSummary(state, overview, today, dateAt, presentation)
+            SplitSummary(state, overview, today, dateAt, presentation, climbing)
             periodSelector()
-            explorer()
-            // Both disciplines' figures at the same depth: one labelled section each, in the
-            // running (blue) and strength (plum) hues.
+            // Each discipline at the same depth: a headline or figures and its main evidence.
+            // Running's detailed figures stay on its own tab so it does not dominate.
             SectionLabel("Running", Glyph.RUN, ChartHue.BLUE, "${period.label} · recorded")
-            runningKpis()
+            runningHeadline()
+            explorer()
             SectionLabel("Strength", Glyph.DUMBBELL, ChartHue.PLUM, "${period.label} · recorded")
             StrengthKpis(strength, strengthRecords)
             RecentWorkoutsCard(strength, presentation.friendlyDate, ::mass, null, openWorkout)
+            if (climbing.isNotEmpty()) {
+                SectionLabel("Bouldering", Glyph.PEAK, ChartHue.PLUM, "${period.label} · recorded")
+                BoulderingProgress(
+                    climbing,
+                    today,
+                    period,
+                    climbingGradeSystem,
+                    presentation.shortDate,
+                    presentation.friendlyDate,
+                    openBouldering,
+                    charts = false,
+                )
+            }
         }
-        // Running: chart first, with the week's runs as its drill-down, then the figures.
+        // Running: the period's distance and its change, the weekly chart with the week's runs as
+        // its drill-down, then the supporting figures.
         ProgressTab.RUNNING -> {
             periodSelector()
+            runningHeadline()
             explorer()
-            SectionLabel("At a glance", Glyph.RUN, ChartHue.BLUE, "${period.label} · recorded")
+            SectionLabel(
+                "At a glance",
+                Glyph.RUN,
+                ChartHue.BLUE,
+                "${period.label} · changes compare with the previous ${period.label}",
+            )
             runningKpis()
+        }
+        ProgressTab.BOULDERING -> {
+            periodSelector()
+            BoulderingProgress(
+                climbing,
+                today,
+                period,
+                climbingGradeSystem,
+                presentation.shortDate,
+                presentation.friendlyDate,
+                openBouldering,
+            )
         }
     }
     ProgressDrillDowns(
@@ -284,7 +390,8 @@ internal enum class ProgressTab(val label: String) {
     OVERVIEW("Overview"),
     RUNNING("Running"),
     // Not "Strength": that exact label belongs to the bottom navigation destination.
-    STRENGTH("Strength training"),
+    STRENGTH("Strength"),
+    BOULDERING("Bouldering"),
 }
 
 @Composable
@@ -293,19 +400,46 @@ private fun ProgressTabs(
     selected: ProgressTab,
     choose: (ProgressTab) -> Unit,
 ) {
-    TabRow(
-        selectedTabIndex = tabs.indexOf(selected).coerceAtLeast(0),
-        containerColor = MaterialTheme.colorScheme.surface,
-    ) {
+    val scrolling = tabs.size > 3
+    val content: @Composable () -> Unit = {
         tabs.forEach { tab ->
             Tab(
                 selected = tab == selected,
                 onClick = { choose(tab) },
                 modifier = Modifier.heightIn(min = 48.dp).testTag("progress-tab-${tab.name}"),
-                text = { Text(tab.label) },
+                text = {
+                    Text(
+                        tab.label,
+                        maxLines = if (scrolling) 1 else 2,
+                        // Read as "Strength training" so it is distinct from the Strength
+                        // destination in the bottom navigation.
+                        modifier =
+                            if (tab == ProgressTab.STRENGTH)
+                                Modifier.clearAndSetSemantics {
+                                    text = AnnotatedString("Strength training")
+                                }
+                            else Modifier,
+                    )
+                },
             )
         }
     }
+    // Four disciplines do not fit side by side with full labels, so they scroll.
+    if (scrolling)
+        ScrollableTabRow(
+            selectedTabIndex = tabs.indexOf(selected).coerceAtLeast(0),
+            containerColor = MaterialTheme.colorScheme.surface,
+            edgePadding = 0.dp,
+        ) {
+            content()
+        }
+    else
+        TabRow(
+            selectedTabIndex = tabs.indexOf(selected).coerceAtLeast(0),
+            containerColor = MaterialTheme.colorScheme.surface,
+        ) {
+            content()
+        }
 }
 
 /**
@@ -319,6 +453,7 @@ private fun SplitSummary(
     today: LocalDate,
     dateAt: (Instant) -> LocalDate,
     presentation: HomePresentation,
+    climbing: List<org.racedaydreams.domain.climbing.ClimbingSession> = emptyList(),
 ) {
     val start = WeekAtAGlance.weekStart(today)
     val dates =
@@ -341,6 +476,7 @@ private fun SplitSummary(
                 .maxByOrNull { it.toEpochDay() }
                 ?.let { "Last: ${presentation.shortDate(it)}" } ?: "No runs recorded",
             modifier.testTag("progress-running-summary"),
+            compact = climbing.isNotEmpty(),
         )
     }
     val strength: @Composable (Modifier) -> Unit = { modifier ->
@@ -354,8 +490,28 @@ private fun SplitSummary(
                 .maxByOrNull { it.toEpochDay() }
                 ?.let { "Last: ${presentation.shortDate(it)}" } ?: "No workouts recorded",
             modifier.testTag("progress-strength-hero"),
+            compact = climbing.isNotEmpty(),
         )
     }
+    // Climbers see bouldering alongside, with the same count and last date.
+    val climbs = climbing.map { it.date() }.filter { it.toEpochDay() <= today.toEpochDay() }
+    val climbedThisWeek = climbs.count { it.toEpochDay() >= start.toEpochDay() }
+    val bouldering: (@Composable (Modifier) -> Unit)? =
+        if (climbing.isEmpty()) null
+        else
+            { modifier ->
+                SummaryColumn(
+                    Discipline.BOULDERING,
+                    Glyph.PEAK,
+                    "Climbing this week",
+                    if (climbedThisWeek == 0) "None yet" else plural(climbedThisWeek, "session"),
+                    climbs
+                        .maxByOrNull { it.toEpochDay() }
+                        ?.let { "Last: ${presentation.shortDate(it)}" } ?: "No sessions recorded",
+                    modifier.testTag("progress-bouldering-summary"),
+                    compact = true,
+                )
+            }
     // One borderless panel holds both disciplines at the same depth, as Home's hybrid day does:
     // the same glyph disc, label, figure and last date for each, in its discipline colour.
     // Side by side on phones; stacked at very large text so neither figure is squeezed.
@@ -371,11 +527,22 @@ private fun SplitSummary(
                 color = MaterialTheme.colorScheme.outlineVariant,
             )
             strength(Modifier.fillMaxWidth())
+            if (bouldering != null) {
+                HorizontalDivider(
+                    Modifier.padding(horizontal = 20.dp),
+                    color = MaterialTheme.colorScheme.outlineVariant,
+                )
+                bouldering(Modifier.fillMaxWidth())
+            }
         } else
             Row(Modifier.height(IntrinsicSize.Min)) {
                 running(Modifier.weight(1f))
                 VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 strength(Modifier.weight(1f))
+                if (bouldering != null) {
+                    VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    bouldering(Modifier.weight(1f))
+                }
             }
     }
 }
@@ -388,9 +555,12 @@ private fun SummaryColumn(
     value: String,
     detail: String,
     modifier: Modifier,
+    compact: Boolean = false,
 ) {
     Column(
-        modifier.padding(horizontal = 20.dp).semantics(mergeDescendants = true) {},
+        modifier.padding(horizontal = if (compact) 12.dp else 20.dp).semantics(
+            mergeDescendants = true
+        ) {},
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         // Decorative: the label names the discipline.
@@ -499,6 +669,10 @@ internal fun StrengthKpis(data: StrengthPeriod, openRecords: (() -> Unit)?) {
                 overview.previousWorkingSets?.let {
                     "${signed(overview.workingSets - it)} vs previous ${period.label}"
                 } ?: "No earlier ${period.label} to compare",
+                comparison =
+                    overview.previousWorkingSets?.let {
+                        percentComparison(overview.workingSets.toDouble(), it.toDouble(), period)
+                    },
             ),
             Kpi(
                 "New records",
@@ -635,15 +809,39 @@ fun SharedStrengthDashboard(
                 ),
             modifier = Modifier.fillMaxWidth().testTag("strength-bouldering-card"),
         ) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text("Bouldering", style = MaterialTheme.typography.titleMedium)
-                Text(
-                    if (climbingDraft) "Unsaved session · tap to resume"
-                    else
-                        "${plural(climbs.sessions, "session")} · ${plural(climbs.sends, "send")}" +
-                            (hardest?.let { " · hardest ${it.label}" } ?: "") +
-                            " · ${period.label}"
-                )
+            Row(
+                Modifier.padding(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(CoachSpace.Card),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                androidx.compose.foundation.layout.Box(
+                    Modifier.size(44.dp)
+                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(14.dp))
+                        .background(Discipline.BOULDERING.container())
+                        .clearAndSetSemantics {},
+                    contentAlignment = Alignment.Center,
+                ) {
+                    GlyphIcon(Glyph.PEAK, Discipline.BOULDERING.onContainer(), 24.dp)
+                }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        "Bouldering",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                    )
+                    Text(
+                        if (climbingDraft) "Unsaved session · tap to resume"
+                        else
+                            "${plural(climbs.sessions, "session")} · ${plural(climbs.sends, "send")}" +
+                                (hardest?.let { " · hardest ${it.label}" } ?: "") +
+                                " · ${period.label}",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                androidx.compose.foundation.layout.Box(Modifier.clearAndSetSemantics {}) {
+                    GlyphIcon(Glyph.CHEVRON, MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
         }
     }
@@ -706,6 +904,7 @@ internal class Kpi(
     val value: String,
     val detail: String,
     val onClick: (() -> Unit)? = null,
+    val comparison: Comparison? = null,
 )
 
 /** Four tiles: two per row on phones, one per row with very large text, four on wide screens. */
@@ -745,7 +944,7 @@ private fun KpiTile(tile: Kpi, modifier: Modifier) {
             )
             Text(
                 tile.value,
-                style = MaterialTheme.typography.headlineSmall,
+                style = MaterialTheme.typography.headlineMedium.copy(fontFeatureSettings = "tnum"),
                 fontWeight = FontWeight.Bold,
             )
             Text(
@@ -753,6 +952,7 @@ private fun KpiTile(tile: Kpi, modifier: Modifier) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            tile.comparison?.let { ComparisonPill(it, compact = true) }
             if (tile.onClick != null)
                 Text(
                     "Details ›",

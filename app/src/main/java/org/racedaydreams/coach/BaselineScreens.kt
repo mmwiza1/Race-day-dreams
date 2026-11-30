@@ -1,11 +1,15 @@
 package org.racedaydreams.coach
 
+import androidx.compose.foundation.selection.toggleable
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import org.racedaydreams.domain.PaceCalculator
 import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.baseline.AssessmentAnalyzer
@@ -54,13 +58,13 @@ fun HealthConnectionCard(state: CoachUiState, model: CoachViewModel, historyAvai
                          connect: (Boolean, Boolean) -> Unit, providerUpdate: () -> Unit) {
     var heartRate by rememberSaveable { mutableStateOf(false) }
     var history by rememberSaveable { mutableStateOf(false) }
-    CoachCard {
-        Text("Optional Health Connect", style = MaterialTheme.typography.titleMedium)
+    Panel {
+        Text("Optional Health Connect", style = MaterialTheme.typography.titleMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, modifier = Modifier.semantics { heading() })
         when (state.healthAvailability) {
             HealthAvailability.UNAVAILABLE -> Text("Health Connect is unavailable on this device. Optional manual details and assessment results remain available; an account is never required.")
             HealthAvailability.UPDATE_REQUIRED -> {
                 Text("Health Connect needs installation or an update. You can continue without it.")
-                OutlinedButton(providerUpdate, enabled = !state.busy) { Text("Open Health Connect update") }
+                OutlinedButton(providerUpdate, enabled = !state.busy, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Open Health Connect update") }
             }
             HealthAvailability.AVAILABLE -> {
                 Text("Exercise sessions and distance are used for your running history and baseline. Missing or declined permissions do not block the app.")
@@ -68,9 +72,9 @@ fun HealthConnectionCard(state: CoachUiState, model: CoachViewModel, historyAvai
                 if (historyAvailable) CheckRow("Request up to 12 weeks of existing history", history) { history = it }
                 Text("Without extended-history access, Android may make only recent history available. We show the actual accessible window.")
                 if (state.healthPermissions.containsAll(HealthConnectGateway.BASELINE_PERMISSIONS)) {
-                    Button(onClick = model::syncHealth, enabled = !state.busy, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Refresh recorded runs") }
-                    if (heartRate || history) OutlinedButton(onClick = { connect(heartRate, history) }, enabled = !state.busy) { Text("Request selected optional access") }
-                } else Button(onClick = { connect(heartRate, history) }, enabled = !state.busy, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Connect Health Connect") }
+                    PrimaryAction(null, "Refresh recorded runs", Glyph.SWAP, enabled = !state.busy, onClick = model::syncHealth)
+                    if (heartRate || history) OutlinedButton(onClick = { connect(heartRate, history) }, enabled = !state.busy, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Request selected optional access") }
+                } else PrimaryAction(null, "Connect Health Connect", Glyph.HEART, enabled = !state.busy) { connect(heartRate, history) }
             }
         }
     }
@@ -108,9 +112,16 @@ fun CoachField(label: String, value: String, update: (String) -> Unit, supportin
 
 @Composable
 fun CheckRow(label: String, checked: Boolean, changed: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-        Checkbox(checked, changed)
-        TextButton(onClick = { changed(!checked) }, modifier = Modifier.weight(1f)) { Text(label) }
+    // One toggleable row: the whole row is the touch target and is announced as one checkbox.
+    Row(
+        Modifier.fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .toggleable(value = checked, role = androidx.compose.ui.semantics.Role.Checkbox, onValueChange = changed),
+        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Checkbox(checked, onCheckedChange = null)
+        Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
     }
 }
 

@@ -51,6 +51,49 @@ class StrengthPrescriptionTextContractTest {
     }
 
     @Test
+    fun supportingFactsShortenRestAndEffortWithoutDroppingThem() {
+        assertEquals(
+            listOf("Rest 3 min", "Moderate to challenging effort"),
+            Text.supportingFacts(slot),
+        )
+        assertEquals(
+            listOf("Rest 1 min 30 s", "1.5–3.5 reps in reserve"),
+            Text.supportingFacts(
+                slot.copy(
+                    target =
+                        target.copy(
+                            restSeconds = 90,
+                            effort =
+                                GymWorkoutDefinition.EffortRange(
+                                    GymWorkoutDefinition.EffortScale.RIR,
+                                    1.5,
+                                    3.5,
+                                ),
+                        )
+                )
+            ),
+        )
+        assertEquals(
+            listOf("No rest"),
+            Text.supportingFacts(slot.copy(target = target.copy(restSeconds = 0, effort = null))),
+        )
+        assertEquals(emptyList(), Text.supportingFacts(slot.copy(target = null)))
+        val pushUp = ExerciseCatalog.definition("push-up")!!.exercise()
+        assertTrue(
+            Text.supportingFacts(
+                    GymWorkoutDefinition.Slot("p", pushUp, target.withoutLoadReference(), null)
+                )
+                .contains("Body weight")
+        )
+    }
+
+    @Test
+    fun compactTargetSummarisesSetsTaskAndEffortOnOneLine() {
+        assertEquals("Target 2 × 4–6 reps · RPE 5–7/10", Text.compactTarget(target))
+        assertEquals("Target 2 × 4–6 reps", Text.compactTarget(target.copy(effort = null)))
+    }
+
+    @Test
     fun referenceChangesAreNotInstructionsOrRecordedLifts() {
         val lines = Text.weight(slot, target.copy(referenceLoadKg = 82.0))
         assertEquals("Your current weight reference is 80 kg.", lines[0])

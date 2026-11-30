@@ -187,24 +187,39 @@ fun ColumnScope.SharedGenerationConfiguration(
     Text(
         "Bodyweight needs no checkbox. Select the equipment you can actually use; unavailable setups will not be prescribed."
     )
+    // Grouped under short headings (barbells, machines, benches and other) so the long list
+    // scans quickly. Every option and its meaning are unchanged.
     if (showEquipment)
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-            verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-        ) {
-            ExerciseMetadata.Equipment.values().forEach { item ->
-                CoachFilterChip(
-                    item.name in equipment,
-                    {
-                        equipment =
-                            if (item.name in equipment) equipment - item.name
-                            else equipment + item.name
-                    },
-                    enabled = enabled,
-                    label = { Text(formatLabel(item.name)) },
+        ExerciseMetadata.Equipment.values()
+            .groupBy { it.group() }
+            .toList()
+            .sortedBy { (group, _) -> EQUIPMENT_GROUP_ORDER.indexOf(group) }
+            .forEach { (group, items) ->
+                val chosen = items.count { it.name in equipment }
+                Text(
+                    "${equipmentGroupTitle(group)} · $chosen of ${items.size}",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.semantics { heading() },
                 )
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                    verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                ) {
+                    items.forEach { item ->
+                        CoachFilterChip(
+                            item.name in equipment,
+                            {
+                                equipment =
+                                    if (item.name in equipment) equipment - item.name
+                                    else equipment + item.name
+                            },
+                            enabled = enabled,
+                            label = { Text(formatLabel(item.name)) },
+                        )
+                    }
+                }
             }
-        }
     Row(
         Modifier.fillMaxWidth()
             .toggleable(
@@ -308,3 +323,31 @@ private fun GenerationChoices(
         }
     }
 }
+
+private val EQUIPMENT_GROUP_ORDER =
+    listOf(
+        ExerciseMetadata.EquipmentGroup.BARBELL,
+        ExerciseMetadata.EquipmentGroup.DUMBBELLS,
+        ExerciseMetadata.EquipmentGroup.KETTLEBELLS,
+        ExerciseMetadata.EquipmentGroup.PULL_UP_BAR,
+        ExerciseMetadata.EquipmentGroup.CABLES,
+        ExerciseMetadata.EquipmentGroup.SMITH_MACHINE,
+        ExerciseMetadata.EquipmentGroup.MACHINES,
+        ExerciseMetadata.EquipmentGroup.RESISTANCE_BANDS,
+        ExerciseMetadata.EquipmentGroup.SLED,
+        ExerciseMetadata.EquipmentGroup.OTHER,
+    )
+
+private fun equipmentGroupTitle(group: ExerciseMetadata.EquipmentGroup): String =
+    when (group) {
+        ExerciseMetadata.EquipmentGroup.BARBELL -> "Barbells"
+        ExerciseMetadata.EquipmentGroup.DUMBBELLS -> "Dumbbells"
+        ExerciseMetadata.EquipmentGroup.KETTLEBELLS -> "Kettlebells"
+        ExerciseMetadata.EquipmentGroup.PULL_UP_BAR -> "Bars"
+        ExerciseMetadata.EquipmentGroup.CABLES -> "Cables"
+        ExerciseMetadata.EquipmentGroup.SMITH_MACHINE -> "Smith machine"
+        ExerciseMetadata.EquipmentGroup.MACHINES -> "Machines"
+        ExerciseMetadata.EquipmentGroup.RESISTANCE_BANDS -> "Bands"
+        ExerciseMetadata.EquipmentGroup.SLED -> "Sled"
+        ExerciseMetadata.EquipmentGroup.OTHER -> "Benches, racks and other"
+    }

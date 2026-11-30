@@ -80,12 +80,12 @@ fun SharedActivityHistoryScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
-                CoachHeading("Activity calendar")
-                Text(
+                // The same header as the Week and Month views, so the three calendar views match.
+                ScreenHeader(
+                    Discipline.RUNNING,
+                    Glyph.LIST,
                     "Recorded runs · list view",
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 4.dp),
+                    "Activity calendar",
                 )
                 Text(
                     "Your week can change. Recorded activities are retained independently of planned workouts.",
@@ -179,9 +179,18 @@ fun SharedActivityHistoryScreen(
                             )
                             pace?.let { HistoryFigure(it, "elapsed average pace") }
                         }
-                        RowDetail(
-                            "Source: ${org.racedaydreams.domain.activity.ActivitySources.friendly(activity.source())}"
-                        )
+                        val source =
+                            org.racedaydreams.domain.activity.ActivitySources.friendly(
+                                activity.source()
+                            )
+                        val environment =
+                            when (activity.environment()) {
+                                org.racedaydreams.domain.activity.RunEnvironment.TREADMILL ->
+                                    "Treadmill"
+                                org.racedaydreams.domain.activity.RunEnvironment.INDOOR -> "Indoor"
+                                null -> null
+                            }
+                        RowDetail(listOfNotNull(environment, "Source: $source").joinToString(" · "))
                         val score =
                             remember(activity, state.runResponses, state.planVersions) {
                                 val response =
@@ -204,7 +213,7 @@ fun SharedActivityHistoryScreen(
                                         .score()
                             }
                         score?.let { RowDetail("Run Score $it/10") }
-                        RowDetail("Completed · tap for details")
+                        RowDetail("Completed")
                     }
                 }
             }

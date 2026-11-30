@@ -28,6 +28,19 @@ fun SharedRunFeedbackCard(result: RunFeedback) {
                 )
             }
         }
+        // What the run tells you comes first; how the score works stays behind the disclosures.
+        if (result.wentWell().isNotEmpty()) {
+            FeedbackHeading("What went well")
+            result.wentWell().forEach { FeedbackText(it) }
+        }
+        if (result.differed().isNotEmpty()) {
+            FeedbackHeading("What differed from the plan")
+            result.differed().forEach { FeedbackText(it) }
+        }
+        FeedbackHeading("What we learned")
+        result.learned()?.let { FeedbackText(it) }
+        FeedbackHeading("Next step")
+        result.nextStep()?.let { FeedbackText(it) }
         WhyDetails(
             "RPE describes how hard this felt. Run Score describes execution of the intended purpose; neither is a health or fitness-improvement score.",
             "What does this score mean?",
@@ -38,23 +51,16 @@ fun SharedRunFeedbackCard(result: RunFeedback) {
             },
             "Score components",
         )
-        if (result.wentWell().isNotEmpty()) {
-            FeedbackHeading("What went well")
-            result.wentWell().forEach { Text(it) }
-        }
-        if (result.differed().isNotEmpty()) {
-            FeedbackHeading("What differed from the plan")
-            result.differed().forEach { Text(it) }
-        }
-        FeedbackHeading("What we learned")
-        result.learned()?.let { Text(it) }
-        FeedbackHeading("Next step")
-        result.nextStep()?.let { Text(it) }
         WhyDetails(
             "Deterministic product heuristics, rule version ${RunScoreEngine.RULE_VERSION}; not scientifically validated weights. Missing evidence is excluded.",
             "How was this calculated?",
         )
     }
+}
+
+@Composable
+private fun FeedbackText(text: String) {
+    Text(text, style = MaterialTheme.typography.bodyLarge)
 }
 
 @Composable

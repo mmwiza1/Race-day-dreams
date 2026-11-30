@@ -30,12 +30,32 @@ import org.racedaydreams.data.RecordingStore
     val workout by RunRecordingService.workoutState.collectAsState()
     val cue by RunRecordingService.cue.collectAsState()
     val race by RunRecordingService.raceContext.collectAsState()
-    status?.let{ActiveRunPanel(it,workout,hr,cue,race,notice?:recovery,model.state.value.profile?.preferences()?.units()==org.racedaydreams.domain.UnitSystem.IMPERIAL,::send);return}
+    status?.let {
+        ActiveRunPanel(
+            it, workout, hr, cue, race, notice ?: recovery,
+            model.state.value.profile?.preferences()?.units() == org.racedaydreams.domain.UnitSystem.IMPERIAL,
+            ::send,
+            diagnostics = {
+                val state by model.state.collectAsState()
+                DiagnosticExport(state)
+            },
+        )
+        return
+    }
     CoachPage {
+    ScreenHeader(Discipline.RUNNING, Glyph.RUN, "Running", if(workoutId!=null)"Live Coach"else "Record a run")
     if(running&&status==null)Text("Preparing recording…")
-    CoachHeading(if(workoutId!=null)"Live Coach"else "Record a run")
+    if(!running&&status==null&&unfinished==null)
+        SharedRunStartCard(
+            if (workoutId != null) "Ready for your workout" else "Ready to run",
+            if (workoutId != null) "Live Coach guides each step. Distance, pace and route are recorded on this device, even with the screen locked."
+            else "Distance, pace and route are recorded on this device, even with the screen locked.",
+            "Start GPS recording",
+        ) {
+            if(context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED)send(RunRecordingService.START)else permission.launch((listOf(Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION)+if(android.os.Build.VERSION.SDK_INT>=33)listOf(Manifest.permission.POST_NOTIFICATIONS)else emptyList()).toTypedArray())
+        }
+    if(workoutId!=null&&status==null)Text("This uses the preserved workout version. Starting does not change your race goal or recurring availability. Finish early or skip a step whenever needed.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
     if(status==null)WhyDetails("Phone GPS stays active with the screen locked. No route leaves your device. Elapsed time includes pauses; moving time excludes manual pauses. Poor fixes and gaps are excluded from distance.","Recording and privacy")
-    if(!running&&status==null&&unfinished==null)CoachButton("Start GPS recording"){if(context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED)send(RunRecordingService.START)else permission.launch((listOf(Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION)+if(android.os.Build.VERSION.SDK_INT>=33)listOf(Manifest.permission.POST_NOTIFICATIONS)else emptyList()).toTypedArray())}
     if (checked && !running && unfinished == null) {
         val state by model.state.collectAsState()
         SharedTreadmillEntry(
@@ -77,13 +97,14 @@ import org.racedaydreams.data.RecordingStore
         var splitAnnouncements by remember{mutableStateOf(settings.getBoolean("splits",true))}
         var miles by remember{mutableStateOf(settings.getBoolean("miles",model.state.value.profile?.preferences()?.units()==org.racedaydreams.domain.UnitSystem.IMPERIAL))}
         LaunchedEffect(Unit){if(!settings.contains("miles"))settings.edit().putBoolean("miles",miles).apply()}
-        CheckRow("Announce recorded distance splits",splitAnnouncements){splitAnnouncements=it;settings.edit().putBoolean("splits",it).apply()}
-        CheckRow("Use mile announcements",miles){miles=it;settings.edit().putBoolean("miles",it).apply()}
-        CheckRow("Spoken cues (uses an installed offline voice)",speech){speech=it;settings.edit().putBoolean("speech",it).apply()}
-        CheckRow("Transition haptics",haptics){haptics=it;settings.edit().putBoolean("haptics",it).apply()}
-        CheckRow("Less frequent pace guidance",gentle){gentle=it;settings.edit().putLong("sustained",if(it)60000 else 45000).apply()}
+        ExpressiveSection("Audio and haptics", Glyph.TUNE, ChartHue.BLUE, caption = "Used while you record") {
+            CheckRow("Announce recorded distance splits",splitAnnouncements){splitAnnouncements=it;settings.edit().putBoolean("splits",it).apply()}
+            CheckRow("Use mile announcements",miles){miles=it;settings.edit().putBoolean("miles",it).apply()}
+            CheckRow("Spoken cues (uses an installed offline voice)",speech){speech=it;settings.edit().putBoolean("speech",it).apply()}
+            CheckRow("Transition haptics",haptics){haptics=it;settings.edit().putBoolean("haptics",it).apply()}
+            CheckRow("Less frequent pace guidance",gentle){gentle=it;settings.edit().putLong("sustained",if(it)60000 else 45000).apply()}
+        }
         RecordingSensors();RecordingFiles(model)
     }
-    if(workoutId!=null&&status==null)Text("This uses the preserved workout version. Starting does not change your race goal or recurring availability. Finish early or skip a step whenever needed.")
 }
 }

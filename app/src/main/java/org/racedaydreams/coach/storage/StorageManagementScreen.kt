@@ -112,7 +112,7 @@ fun StorageManagementContent(
             }
         }
         state.inventory?.let { inventory ->
-            SemanticCard(Tile.Strength) {
+            SemanticCard(Tile.Neutral) {
                 Text("Local storage", style = MaterialTheme.typography.titleLarge)
                 Text(
                     "Database and working files: about ${storageBytes(inventory.usage().databaseFileBytes())}"

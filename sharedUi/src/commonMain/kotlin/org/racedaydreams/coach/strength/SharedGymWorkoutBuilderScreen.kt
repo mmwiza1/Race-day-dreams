@@ -2,6 +2,7 @@ package org.racedaydreams.coach.strength
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -34,7 +35,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -49,7 +49,6 @@ import org.racedaydreams.coach.ScreenHeader
 import org.racedaydreams.coach.SectionLabel
 import org.racedaydreams.coach.SemanticCard
 import org.racedaydreams.coach.Tile
-import org.racedaydreams.coach.accent
 import org.racedaydreams.domain.body.MassUnit
 import org.racedaydreams.domain.presentation.MassText
 import org.racedaydreams.domain.strength.ExerciseSearch
@@ -118,116 +117,87 @@ fun SharedGymWorkoutBuilderScreen(
             )
             draft.slots.forEachIndexed { index, slot ->
                 key(slot.id()) {
-                    // Borderless exercise panel; the order number and name lead in strength colour.
+                    val name = slot.exercise().name()
+                    // The same exercise card as the generated workout and programme: number tile,
+                    // bold name and badge, short facts, then compact named actions.
                     Panel(contentPadding = PaddingValues(16.dp)) {
-                        Text(
-                            "${index + 1}. ${slot.exercise().name()}",
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.SemiBold,
-                            color = Discipline.STRENGTH.accent(),
-                        )
+                        NumberedExerciseHeader(index + 1, name, slot)
                         Text(
                             formatExercise(slot.exercise()),
                             style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                        Text(formatTarget(slot))
+                        val facts =
+                            org.racedaydreams.domain.presentation.StrengthPrescriptionText
+                                .supportingFacts(slot)
+                        if (slot.target() == null || facts.isEmpty()) Text(formatTarget(slot))
+                        else
+                            Text(
+                                facts.joinToString(" · "),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
                         val supersetGroup = slot.supersetGroup()
-                        if (supersetGroup != null) {
-                            Text("Superset · record each movement separately")
-                            if (
-                                index < draft.slots.lastIndex &&
-                                    draft.slots[index + 1].supersetGroup() == null
-                            ) {
-                                TextButton(
-                                    onClick = { model.builderExtend(slot.id()) },
-                                    enabled = enabled,
-                                ) {
-                                    Text("Add next exercise to superset")
-                                }
-                            }
-
-                            TextButton(
-                                onClick = { model.builderUngroup(supersetGroup) },
-                                enabled = enabled,
-                            ) {
-                                Text("Break this superset")
-                            }
-                        } else if (
+                        val canPair =
                             index < draft.slots.lastIndex &&
                                 draft.slots[index + 1].supersetGroup() == null
-                        ) {
-                            TextButton(
-                                onClick = { model.builderPair(slot.id()) },
-                                enabled = enabled,
-                            ) {
-                                Text("Pair with next exercise")
-                            }
-                        }
-
-                        Row(
-                            Modifier.fillMaxWidth(),
+                        if (supersetGroup != null)
+                            Text("Superset · record each movement separately")
+                        FlowRow(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            OutlinedButton(
-                                onClick = {
-                                    model.clearMessage()
-                                    editingSlotId = slot.id()
-                                    editorOpen = true
-                                },
-                                enabled = enabled,
-                                modifier =
-                                    Modifier.weight(1f).heightIn(min = 48.dp).semantics {
-                                        contentDescription = "Edit ${slot.exercise().name()}"
-                                    },
-                            ) {
-                                Text("Edit")
+                            NamedChipAction("Edit", "Edit $name", Glyph.TUNE, enabled) {
+                                model.clearMessage()
+                                editingSlotId = slot.id()
+                                editorOpen = true
                             }
-                            OutlinedButton(
-                                onClick = { model.builderDuplicate(slot.id()) },
-                                enabled = enabled && draft.slots.size < 100,
-                                modifier =
-                                    Modifier.weight(1f).heightIn(min = 48.dp).semantics {
-                                        contentDescription = "Duplicate ${slot.exercise().name()}"
-                                    },
+                            NamedChipAction(
+                                "Duplicate",
+                                "Duplicate $name",
+                                Glyph.PLUS,
+                                enabled && draft.slots.size < 100,
                             ) {
-                                Text("Duplicate")
+                                model.builderDuplicate(slot.id())
                             }
-                        }
-                        Row(
-                            Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            TextButton(
-                                onClick = { model.builderMove(slot.id(), -1) },
-                                enabled = enabled && index > 0,
-                                modifier =
-                                    Modifier.weight(1f).heightIn(min = 48.dp).semantics {
-                                        contentDescription = "Move ${slot.exercise().name()} up"
-                                    },
-                            ) {
-                                Text("Move up")
-                            }
-                            TextButton(
-                                onClick = { model.builderMove(slot.id(), 1) },
-                                enabled = enabled && index < draft.slots.lastIndex,
-                                modifier =
-                                    Modifier.weight(1f).heightIn(min = 48.dp).semantics {
-                                        contentDescription = "Move ${slot.exercise().name()} down"
-                                    },
-                            ) {
-                                Text("Move down")
-                            }
-                        }
-                        TextButton(
-                            onClick = { model.builderRemove(slot.id()) },
-                            enabled = enabled,
-                            modifier =
-                                Modifier.fillMaxWidth().heightIn(min = 48.dp).semantics {
-                                    contentDescription =
-                                        "Remove ${slot.exercise().name()} from this draft"
-                                },
-                        ) {
-                            Text("Remove exercise")
+                            if (supersetGroup != null) {
+                                if (canPair)
+                                    NamedChipAction(
+                                        "Add next to superset",
+                                        "Add next exercise to superset",
+                                        Glyph.SWAP,
+                                        enabled,
+                                    ) {
+                                        model.builderExtend(slot.id())
+                                    }
+                                NamedChipAction(
+                                    "Break superset",
+                                    "Break this superset",
+                                    Glyph.CROSS,
+                                    enabled,
+                                ) {
+                                    model.builderUngroup(supersetGroup)
+                                }
+                            } else if (canPair)
+                                NamedChipAction(
+                                    "Pair with next",
+                                    "Pair with next exercise",
+                                    Glyph.SWAP,
+                                    enabled,
+                                ) {
+                                    model.builderPair(slot.id())
+                                }
+                            ArrangeActions(
+                                name,
+                                enabled,
+                                if (index > 0) {
+                                    { model.builderMove(slot.id(), -1) }
+                                } else null,
+                                if (index < draft.slots.lastIndex) {
+                                    { model.builderMove(slot.id(), 1) }
+                                } else null,
+                                { model.builderRemove(slot.id()) },
+                            )
                         }
                     }
                 }

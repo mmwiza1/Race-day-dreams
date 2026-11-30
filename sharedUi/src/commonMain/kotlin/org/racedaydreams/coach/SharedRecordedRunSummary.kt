@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.domain.PaceCalculator
@@ -11,8 +12,8 @@ import org.racedaydreams.domain.activity.ActivityRecord
 
 /**
  * Presentation only: source summaries retain their original distance and timing semantics. The
- * headline figures lead (elapsed time, then distance and elapsed pace in their measure hues) on a
- * borderless panel under a glyph-labelled section heading.
+ * post-run view mirrors the live running computer: the distance leads, then elapsed time and pace,
+ * with moving time and its explanation beneath.
  */
 @Composable
 fun SharedRecordedRunSummary(
@@ -20,9 +21,10 @@ fun SharedRecordedRunSummary(
     formatDistance: (Double) -> String,
     elapsedPace: String?,
 ) {
+    val largeText = LocalDensity.current.fontScale >= 1.5f
     Column(
         Modifier.fillMaxWidth().testTag("run-summary-metrics"),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(CoachSpace.Section),
     ) {
         SectionLabel("Recorded summary", Glyph.RUN, ChartHue.TEAL)
         when (activity.environment()) {
@@ -30,28 +32,21 @@ fun SharedRecordedRunSummary(
             org.racedaydreams.domain.activity.RunEnvironment.INDOOR -> Text("Indoor run")
             null -> Unit
         }
-        Panel(contentPadding = PaddingValues(20.dp)) {
-            MeasureFigure(
+        LiveHeroDistance(
+            activity.distanceMetres()?.let(formatDistance) ?: "Distance unavailable",
+            paused = false,
+        )
+        RunSplitFigures(
+            LiveFigure(
+                Glyph.TIMER,
                 "Elapsed time",
                 PaceCalculator.formatTime(activity.elapsedTime()),
-                ChartHue.TEAL,
-                large = true,
-            )
-            Spacer(Modifier.height(4.dp))
-            MeasureFigureRow(
-                listOf(
-                    Triple(
-                        "Distance",
-                        activity.distanceMetres()?.let(formatDistance) ?: "Distance unavailable",
-                        ChartHue.BLUE,
-                    ),
-                    Triple(
-                        "Elapsed average pace",
-                        elapsedPace ?: "Pace unavailable",
-                        ChartHue.VIOLET,
-                    ),
-                )
-            )
+            ),
+            LiveFigure(Glyph.GAUGE, "Elapsed average pace", elapsedPace ?: "Pace unavailable"),
+            dim = false,
+            largeText = largeText,
+        )
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             activity.movingTime()?.let {
                 Text(
                     "Moving time: ${PaceCalculator.formatTime(it)}",
@@ -59,7 +54,7 @@ fun SharedRecordedRunSummary(
                 )
             }
             Text(
-                "Elapsed time includes pauses. Average pace uses the whole elapsed time and recorded distance. Moving time, when available, is reported separately by the recording or provider.",
+                "Elapsed time includes pauses. Average pace uses elapsed time and distance. Moving time is shown when recorded.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -70,36 +65,35 @@ fun SharedRecordedRunSummary(
 /** No zone boundaries, missing values or whole-session HR streams are inferred from summaries. */
 @Composable
 fun SharedRecordedHeartRateSummary(activity: ActivityRecord, decimal: (Double) -> String) {
+    val largeText = LocalDensity.current.fontScale >= 1.5f
     Column(
         Modifier.fillMaxWidth().testTag("recorded-heart-rate"),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         SectionLabel("Recorded heart rate", Glyph.TREND, ChartHue.CORAL)
-        Panel {
-            if (activity.averageHeartRate() == null && activity.maxHeartRate() == null) {
-                Text("Average and maximum heart-rate summaries are unavailable for this run.")
-            } else {
-                MeasureFigureRow(
-                    listOf(
-                        Triple(
-                            "Average recorded heart rate",
-                            activity.averageHeartRate()?.let { "${decimal(it)} bpm" }
-                                ?: "Unavailable",
-                            ChartHue.CORAL,
-                        ),
-                        Triple(
-                            "Maximum recorded heart rate",
-                            activity.maxHeartRate()?.let { "${decimal(it)} bpm" } ?: "Unavailable",
-                            ChartHue.CORAL,
-                        ),
-                    )
-                )
-                Text(
-                    "Source-supplied measurements. Missing heart-rate observations remain unknown.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+        if (activity.averageHeartRate() == null && activity.maxHeartRate() == null) {
+            Text("Average and maximum heart-rate summaries are unavailable for this run.")
+        } else {
+            LiveSecondaryMetrics(
+                listOf(
+                    LiveFigure(
+                        Glyph.HEART,
+                        "Average recorded heart rate",
+                        activity.averageHeartRate()?.let { "${decimal(it)} bpm" } ?: "Unavailable",
+                    ),
+                    LiveFigure(
+                        Glyph.HEART,
+                        "Maximum recorded heart rate",
+                        activity.maxHeartRate()?.let { "${decimal(it)} bpm" } ?: "Unavailable",
+                    ),
+                ),
+                largeText,
+            )
+            Text(
+                "Source-supplied measurements. Missing heart-rate observations remain unknown.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

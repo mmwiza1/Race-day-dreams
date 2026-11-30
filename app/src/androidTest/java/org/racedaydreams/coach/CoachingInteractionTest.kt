@@ -3,6 +3,7 @@ package org.racedaydreams.coach
 import android.content.Context
 import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
@@ -46,14 +47,20 @@ class CoachingInteractionTest {
         compose.onNodeWithText("Gym / Strength").performScrollTo().performClick()
         compose.onNodeWithText("Amber").performScrollTo().performClick()
         compose.waitUntil(15_000) { FeatureStore(context).getSetting("appearance.accent.strength") == "AMBER" }
+        compose.onNodeWithText("Progress").performScrollTo().performClick()
+        compose.onNodeWithText("Default (green)").performScrollTo().assertIsSelected()
+        compose.onNodeWithText("Plum").performScrollTo().performClick()
+        compose.waitUntil(15_000) { FeatureStore(context).getSetting("appearance.accent.progress") == "PLUM" }
         scenario?.close()
         launch()
         openAppearance()
         compose.onNodeWithText("Teal").performScrollTo().assertIsSelected()
         compose.onNodeWithText("Gym / Strength").performScrollTo().performClick()
         compose.onNodeWithText("Amber").performScrollTo().assertIsSelected()
-        compose.onNodeWithText("Default").performScrollTo().performClick()
+        compose.onNodeWithText("Default (violet)").performScrollTo().performClick()
         compose.waitUntil(15_000) { FeatureStore(context).getSetting("appearance.accent.strength") == null }
+        compose.onNodeWithText("Progress").performScrollTo().performClick()
+        compose.onNodeWithText("Plum").performScrollTo().assertIsSelected()
         Assert.assertEquals("TEAL", FeatureStore(context).getSetting("appearance.accent.running"))
     }
 
@@ -76,11 +83,19 @@ class CoachingInteractionTest {
     @Test fun plannedTreadmillEntryKeepsItsPrescriptionAndNoRouteEvidence() {
         seedToday()
         launch()
+        await("Start with Live Coach")
+        compose.reviewRootCapture(context, "piece4-today")
+        compose.onNodeWithText("Start with Live Coach").performScrollTo().assertIsDisplayed()
+        compose.reviewRootCapture(context, "piece4-today-action")
         compose.onNodeWithText("Plan").performClick()
         compose.waitUntil(20_000) {
             compose.onAllNodesWithContentDescription("View workout and purpose").fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithContentDescription("View workout and purpose").performScrollTo().performClick()
+        await("Start with Live Coach")
+        compose.reviewRootCapture(context, "piece4-planned-workout")
+        compose.onNodeWithText("Start with Live Coach").performScrollTo().assertIsDisplayed()
+        compose.reviewRootCapture(context, "piece4-planned-workout-action")
         await("Record actual run")
         compose.onNodeWithText("Record actual run").performScrollTo().performClick()
         compose.onNodeWithText("Indoor treadmill run").performScrollTo().performClick()
@@ -99,6 +114,11 @@ class CoachingInteractionTest {
         Assert.assertNull(result.movingTime())
         Assert.assertEquals(5.0, CoachingStore(context).current()!!.plan().workouts().single().distanceKm()!!, 0.0)
         Assert.assertEquals("test-version", CoachingStore(context).responses().single().planVersionId())
+        await("Recorded summary")
+        compose.onNodeWithText("Recorded summary").performScrollTo().assertIsDisplayed()
+        compose.reviewRootCapture(context, "piece4-run-summary")
+        compose.onNodeWithText("Elapsed average pace").performScrollTo().assertIsDisplayed()
+        compose.reviewRootCapture(context, "piece4-run-metrics")
     }
 
     @Test fun actualRunFormPreservesPrescriptionAndShowsPurposeScore(){
@@ -157,7 +177,11 @@ class CoachingInteractionTest {
             ZoneId.systemDefault().rules.getOffset(Instant.now()), Duration.ofMinutes(30),
             null, "", listOf(org.racedaydreams.domain.strength.StrengthSession.ExerciseSets(
                 requireNotNull(org.racedaydreams.domain.strength.ExerciseCatalog.definition("back-squat")).exercise(),
-                listOf(org.racedaydreams.domain.strength.StrengthSession.SetEntry("original-set", 5, 80.0, null, false)),
+                listOf(
+                    org.racedaydreams.domain.strength.StrengthSession.SetEntry("original-set", 5, 80.0, null, false),
+                    org.racedaydreams.domain.strength.StrengthSession.SetEntry("original-set-2", 5, 80.0, null, false),
+                    org.racedaydreams.domain.strength.StrengthSession.SetEntry("original-set-3", 4, 82.5, null, false),
+                ),
             )),
         )
         CoachingStore(context).saveStrength(original)
@@ -169,31 +193,44 @@ class CoachingInteractionTest {
         compose.onNodeWithText("Log strength workout").performClick()
 
         val reuse = compose.onNodeWithText("Use previous sets")
-        if (androidx.test.platform.app.InstrumentationRegistry.getArguments().getString("part2Evidence") == "dark") reuse.performScrollTo()
+        if (context.resources.configuration.fontScale >= 1.5f) reuse.performScrollTo()
         reuse.assertIsDisplayed()
+        compose.onNodeWithText("Back Squat").assertExists()
+        compose.onNodeWithText("Last time").assertExists()
         compose.onNodeWithText("Session details (optional)").assertExists()
         compose.onNodeWithText("Duration (minutes)").assertDoesNotExist()
-        capturePart2(context, "historical-entry")
+        compose.reviewRootCapture(context, "historical-entry")
+        compose.onNodeWithText("Add set").performScrollTo().performClick()
+        compose.onNodeWithText("Enter a number for each set measurement.").performScrollTo().assertIsDisplayed()
+        compose.reviewRootCapture(context, "strength-entry-error")
         compose.onNodeWithText("Use last working set values").performScrollTo().performClick()
-        compose.onNodeWithText("1: 80.0 kg × 5 reps").assertDoesNotExist()
+        compose.onNodeWithTag("strength-set-draft-1").assertDoesNotExist()
         compose.onNodeWithText("Clear set entry").performScrollTo().performClick()
-        compose.onNodeWithText("Use previous sets").performScrollTo().performClick()
-        compose.onNodeWithText("Copied as a draft. Keep only the sets you actually did.").assertExists()
+        reuse.performScrollTo().performClick()
+        compose.onNodeWithTag("draft-strength-sets").assertExists()
+        compose.onNodeWithText("Copied from last time. Keep only the sets you actually did.").assertExists()
+        compose.onNodeWithTag("strength-set-draft-1").performScrollTo().assertIsDisplayed()
+            .assert(hasContentDescription("Load (kg) 80") and hasContentDescription("Reps 5"))
+        compose.reviewRootCapture(context, "historical-draft")
         compose.onNodeWithText("Duplicate previous set").performScrollTo().performClick()
         val setsBeforeSave = CoachingStore(context).strength().single()
         Assert.assertEquals(original, setsBeforeSave)
         compose.onNodeWithText("Save strength workout").performScrollTo().assertIsDisplayed()
-        capturePart2(context, "historical-save")
+        compose.reviewRootCapture(context, "historical-save")
         compose.onNodeWithText("Save strength workout").performClick()
         compose.waitUntil(20_000) { CoachingStore(context).strength().size == 2 }
+        await("Workout saved")
+        compose.onNodeWithText("Workout saved").performScrollTo().assertIsDisplayed()
+        compose.reviewRootCapture(context, "historical-completion")
         val logged = CoachingStore(context).strength().first()
         Assert.assertEquals(LocalDate.now(), logged.startedAt().atOffset(logged.offset()).toLocalDate())
         Assert.assertFalse(logged.hasRecordedDuration())
         Assert.assertNull(logged.rpe())
         val newSets = logged.exercises().single().sets()
-        Assert.assertEquals(listOf(80.0, 80.0), newSets.map { it.kilograms() })
-        Assert.assertEquals(2, newSets.map { it.id() }.toSet().size)
-        Assert.assertTrue(newSets.none { it.id() == "original-set" })
+        Assert.assertEquals(listOf(80.0, 80.0, 82.5, 82.5), newSets.map { it.kilograms() })
+        Assert.assertEquals(listOf(5, 5, 4, 4), newSets.map { it.reps() })
+        Assert.assertEquals(4, newSets.map { it.id() }.toSet().size)
+        Assert.assertTrue(newSets.none { it.id() in original.exercises().single().sets().map { old -> old.id() } })
         Assert.assertEquals(original, CoachingStore(context).strength().last())
 
     }
@@ -247,3 +284,28 @@ internal fun capturePart2(context: Context, name: String) {
             check(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it))
         }
     }
+
+/**
+ * Review evidence from the topmost Compose root (a dialog when one is open). It avoids a
+ * whole-device screenshot, which stalls slow software emulators.
+ */
+internal fun androidx.compose.ui.test.junit4.ComposeTestRule.reviewRootCapture(context: Context, name: String) {
+    val arguments = androidx.test.platform.app.InstrumentationRegistry.getArguments()
+    val label = arguments.getString("part2Evidence") ?: return
+    if (label !in setOf("light", "dark")) return
+    val suffix = if (arguments.getString("largeText") == "true") "large" else label
+    // Dialogs open in their own window, which takes the device font scale rather than a
+    // test's density override, so 200% evidence needs the device itself at 200%.
+    if (suffix == "large")
+        check(context.resources.configuration.fontScale >= 1.5f) {
+            "200% evidence requires the device font scale at 2.0 so dialogs scale too"
+        }
+    waitForIdle()
+    val dialogs = onAllNodes(isDialog())
+    val target =
+        if (dialogs.fetchSemanticsNodes().isNotEmpty()) dialogs.onLast() else onAllNodes(isRoot()).onLast()
+    val bitmap = target.captureToImage().asAndroidBitmap()
+    java.io.File(context.filesDir, "$name-$suffix.png").outputStream().use {
+        check(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it))
+    }
+}
