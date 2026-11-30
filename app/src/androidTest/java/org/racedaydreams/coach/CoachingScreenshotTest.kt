@@ -5241,12 +5241,13 @@ class CoachingScreenshotTest {
         // The strength logger also names the current exercise in its exercise switcher (a
         // selected chip), so when a heading with this text exists, align that heading.
         val headingMatch = hasText(text) and isHeading()
-        val heading =
-            if (compose.onAllNodes(headingMatch).fetchSemanticsNodes().size == 1)
-                compose.onNode(headingMatch)
-            else compose.onNodeWithText(text)
+        val target =
+            if (compose.onAllNodes(headingMatch).fetchSemanticsNodes().size == 1) headingMatch
+            else hasText(text)
+        val heading = compose.onNode(target)
         heading.performScrollTo()
-        val container = compose.onNode(hasScrollAction() and hasAnyDescendant(hasText(text)))
+        // The page's vertical scroll, not the switcher's horizontal row of exercise chips.
+        val container = compose.onNode(hasScrollAction() and hasAnyDescendant(target))
         repeat(8) {
             compose.waitForIdle()
             // boundsInRoot is CLIPPED: an offscreen node can report an empty Rect
