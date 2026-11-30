@@ -520,8 +520,11 @@ the CI canonical gallery.
 
 ## Next safe step
 
-Checkpoint E is approved and its refinements are applied. Checkpoint F (supporting screens)
-is implemented and awaiting owner visual approval. Stop here; do not start G (integration) or
-the full Phase 8 CI matrix before authorisation. Continue on this branch, one
-checkpoint at a time. No PR, merge or release without owner authorisation. Use
-the [continuation guide](../CONTINUE_CODEX.md).
+Checkpoints A–F are approved. Checkpoint G (integration and release verification) is complete on
+pull request #56: full CI matrix green on `91cdd3d0` (Android API 28/35/36, shared, iOS
+simulator build and UI tests, gallery `0c0ae815`). Read the
+[final report](UI_REDESIGN_V2_FINAL_REPORT.md) and the [Phase 8 matrix](UI_REDESIGN_V2_PHASE8.md).
+Stop for the owner's final review. Open decisions: the sweep findings (Shoes, Run now, Run
+Analysis, data sources) and the unexplained iOS intermittent on `42048fa1`. Do not merge, bump
+the version or publish a release without the owner's explicit authorisation. Use the
+[continuation guide](../CONTINUE_CODEX.md).

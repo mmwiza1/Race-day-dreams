@@ -15,7 +15,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Active task — UI Redesign v2, Phase 5A · MAJOR
+## Active task — UI Redesign v2, checkpoint G (awaiting final review)
 
 - Use the single `feature/rdd-ui-v2` branch in `/workspace/scratch/rdd-ui-v2`.
   The owner requested visual remediation of Phases 2–5. Start from Piece 5
@@ -56,8 +56,14 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   workout cards with named chip actions, bold Exercise Library names and grouped amber
   Settings. Read the handoff's "Claude checkpoint F" section and the
   [Supporting screens review](docs/design-review/claude-f-supporting/README.md).
-- Stop for owner visual approval of checkpoint F. G (integration) and the full Phase 8 CI
-  matrix follow only after explicit authorisation. No PR, main merge, release or manual CI run.
+- The owner approved F and authorised G. Checkpoint G is implemented and verified on
+  [PR #56](https://github.com/mmwiza1/Race-day-dreams/pull/56): full CI green on `91cdd3d0`;
+  head `0c0ae815` adds only the CI gallery. Read the
+  [final report](docs/UI_REDESIGN_V2_FINAL_REPORT.md) and the
+  [Phase 8 matrix](docs/UI_REDESIGN_V2_PHASE8.md).
+- Stop for the owner's final review. No merge, version bump or release without explicit
+  authorisation. Open owner decisions: sweep findings (Shoes, Run now, Run Analysis, data
+  sources) and the unexplained iOS UI-test intermittent seen on `42048fa1`.
 
 ## Previous task — Parts 1–4 integration and 0.17.0-test1 publication
 
