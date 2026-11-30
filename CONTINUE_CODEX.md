@@ -49,9 +49,15 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   comparisons and date ranges, comparison pills, running consistency, a Bouldering tab and a
   useful empty state. Read the handoff's "Claude checkpoint E" section and the
   [Progress review](docs/design-review/claude-e-progress/README.md).
-- Stop for owner visual approval of checkpoint E. F (supporting screens) and G
-  (integration) follow only after explicit approval. No PR, main merge, release or manual
-  CI run.
+- The owner approved E with seven refinements (compact header, neutral comparisons, units,
+  thin history, hybrid Overview with Bouldering, evidence correction, preservation), all
+  applied and recaptured, and authorised F.
+- Checkpoint F (supporting screens) is implemented: Gym Now builder cards, programme dated
+  workout cards with named chip actions, bold Exercise Library names and grouped amber
+  Settings. Read the handoff's "Claude checkpoint F" section and the
+  [Supporting screens review](docs/design-review/claude-f-supporting/README.md).
+- Stop for owner visual approval of checkpoint F. G (integration) and the full Phase 8 CI
+  matrix follow only after explicit authorisation. No PR, main merge, release or manual CI run.
 
 ## Previous task — Parts 1–4 integration and 0.17.0-test1 publication
 

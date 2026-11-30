@@ -261,9 +261,8 @@ class ProgressReviewTest {
         compose.onNodeWithTag("progress-bouldering-headline").performScrollTo().assertExists()
         compose.onNodeWithTag("period-FOUR_WEEKS").performScrollTo()
         compose.reviewRootCapture(context, "progress-bouldering")
-        // Separate frames for each chart: distribution, then the hardest send by week.
-        compose.onNodeWithText("Filled: sent · light: tried but not sent").performScrollTo()
-        compose.reviewRootCapture(context, "progress-bouldering-charts")
+        // The first frame holds the headline and grade distribution; this one the hardest send by
+        // week. (A separate distribution frame duplicated the first at 100% text.)
         compose.onNodeWithText("Open bouldering sessions").performScrollTo()
         compose.reviewRootCapture(context, "progress-bouldering-progression")
     }

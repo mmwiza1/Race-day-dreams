@@ -384,9 +384,69 @@ code only presents and compares them.
   Full CI, running natively on iOS, physical devices and manual screen-reader checks remain
   unverified.
 
+### Owner decision on E
+
+The owner approved E with seven refinements, applied without redesigning Progress again:
+
+1. **Compact top.** A one-line `CompactScreenHeader`, tabs reading "Strength" (announced
+   "Strength training") and one period row, so the first figure appears sooner.
+2. **Change, not judgement.** Every comparison pill is neutral (`better = null`). More mileage,
+   sets or sessions is not automatically an improvement. Genuine personal records keep their
+   positive recognition.
+3. **Units.** Average pace and its change use `DisplayUnits.pace` with the person's metric
+   or imperial choice (`runningPaceAndItsComparisonUseThePersonsUnits` asserts "/mi").
+4. **Thin history.** A zero previous value gives no percentage. Missing earlier history says
+   "no earlier … to compare". Partial current weeks are marked "in progress".
+   `ProgressComparisonTest` (common) covers zero previous, rounding, level and neutral
+   verdicts.
+5. **Hybrid Overview.** Running, strength and climbing this week side by side, then a
+   Running, Strength and Bouldering section each. The Bouldering section shows only with
+   climbing history and has no charts.
+6. **Evidence.** The earlier dark `progress-bouldering.png` and `progress-bouldering-charts.png`
+   were byte-identical: at 100% text the grade distribution already fits the first frame, so
+   the second capture never scrolled. That capture is removed; the hardest-send-by-week chart
+   has its own frame (`progress-bouldering-progression`).
+7. **Preserved.** Calculations, records, periods, drill-downs and discipline colours are
+   unchanged. No aggregate tonnage.
+
+## Claude checkpoint F · Supporting screens
+
+Direction: bring the workout builder and programme screens up to the Strength logger and the
+approved `03_workout_builder_light.png`. Settings keeps its amber identity. Screens that
+already met the benchmark were reviewed and left alone.
+
+- **Gym Now builder** (`SharedGymNowScreen`, `GymComposition`):
+  - the generated workout's title leads, with exercise count and minutes;
+  - "Edit workout choices" and "Regenerate" are compact chips;
+  - each exercise is a `GeneratedExerciseCard`: library thumbnail (Android), bold name,
+    equipment, a `PrescriptionBadge` ("3 × 8–10"), the target, and a Replace chip
+    announced as "Find alternative to X";
+  - a 64 dp Start workout pill; the reasoning stays below.
+- **Programme preview and dated workout** (`SharedStrengthGenerationScreen`):
+  - each slot is a card with a number tile, bold name, prescription badge and instructions;
+  - actions are `NamedChipAction`s (Edit, Progression, Swap, Move up/down, Remove), each
+    announcing the exercise it acts on;
+  - the generation, activation and draft logic is unchanged.
+- **Exercise Library:** bold exercise names. Search, filters, thumbnails and detail tabs
+  already met the benchmark.
+- **Settings** (Android and iOS):
+  - an amber settings disc in the title;
+  - one line explaining the grouping;
+  - a glyph for each preference group (`ExpandableSection(glyph = …)`).
+  The groups and their contents are unchanged.
+- **Not changed in F:** Calendar (recaptured, see the review), activity history and details,
+  Recovery, the race-day experience, Dream Routes, Diagnostics and the remaining dialogs.
+  They already use the shared components from A–E, and changing them now would be redesign
+  without benefit. Only Calendar has fresh F captures; the others rely on earlier evidence
+  and are listed for the Phase 8 visual sweep.
+- **Evidence:** [Supporting screens review](design-review/claude-f-supporting/README.md),
+  from GymNowScreenTest, StrengthGenerationScreenTest and the new
+  `SupportingScreensReviewTest` (full app, so Settings shows its real amber route colour).
+
 ## Next safe step
 
-Checkpoint E (Progress and analytics) is implemented and awaiting owner visual approval.
-Stop here; do not start F (supporting screens) before approval. Continue D → G on this branch, one
+Checkpoint E is approved and its refinements are applied. Checkpoint F (supporting screens)
+is implemented and awaiting owner visual approval. Stop here; do not start G (integration) or
+the full Phase 8 CI matrix before authorisation. Continue on this branch, one
 checkpoint at a time. No PR, merge or release without owner authorisation. Use
 the [continuation guide](../CONTINUE_CODEX.md).
