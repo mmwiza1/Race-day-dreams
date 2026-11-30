@@ -5238,7 +5238,13 @@ class CoachingScreenshotTest {
     }
 
     private fun alignHeading(text: String) {
-        val heading = compose.onNodeWithText(text)
+        // The strength logger also names the current exercise in its exercise switcher (a
+        // selected chip), so when a heading with this text exists, align that heading.
+        val headingMatch = hasText(text) and isHeading()
+        val heading =
+            if (compose.onAllNodes(headingMatch).fetchSemanticsNodes().size == 1)
+                compose.onNode(headingMatch)
+            else compose.onNodeWithText(text)
         heading.performScrollTo()
         val container = compose.onNode(hasScrollAction() and hasAnyDescendant(hasText(text)))
         repeat(8) {
