@@ -43,9 +43,8 @@ fun SharedResultEditor(
         CoachTextInput("Finishing time (MM:SS or H:MM:SS)", time, { time = it })
         resultDateField(date) { date = it }
         CoachTextInput("Race or event name (optional)", event, { event = it })
-        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Checkbox(official, { official = it })
-            TextButton(onClick = { official = !official }) { Text("This is my official chip time") }
+        org.racedaydreams.coach.CheckRow("This is my official chip time", official) {
+            official = it
         }
         Text(
             "Otherwise this is a manually entered result. Both are kept independently of GPS-recorded totals."

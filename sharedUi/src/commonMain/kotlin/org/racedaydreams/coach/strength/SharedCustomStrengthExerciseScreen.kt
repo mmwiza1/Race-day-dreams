@@ -85,25 +85,9 @@ fun SharedCustomStrengthExerciseScreen(
             Text(
                 "Select everything needed for this exercise, or explicitly choose no equipment. This does not change your programme's available equipment."
             )
-            Row {
-                Checkbox(
-                    equipmentFree,
-                    {
-                        equipmentFree = it
-                        if (it) equipment = emptyList()
-                    },
-                    enabled = enabled,
-                    modifier = Modifier.semantics { contentDescription = "No equipment required" },
-                )
-                TextButton(
-                    onClick = {
-                        equipmentFree = !equipmentFree
-                        if (equipmentFree) equipment = emptyList()
-                    },
-                    enabled = enabled,
-                ) {
-                    Text("No equipment required")
-                }
+            org.racedaydreams.coach.CheckRow("No equipment required", equipmentFree, enabled) {
+                equipmentFree = it
+                if (it) equipment = emptyList()
             }
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),

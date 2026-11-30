@@ -6,6 +6,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -19,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -466,20 +468,24 @@ fun SharedGymWorkoutScreen(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                        // The whole row toggles, announced as one checkbox with its explanation.
                         Row(
-                            Modifier.fillMaxWidth(),
+                            Modifier.fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .toggleable(
+                                    value = state.form.warmUp,
+                                    enabled = canEdit,
+                                    role = Role.Checkbox,
+                                    onValueChange = { value ->
+                                        model.updateForm { it.copy(warmUp = value) }
+                                    },
+                                ),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Checkbox(
                                 checked = state.form.warmUp,
-                                onCheckedChange = { value ->
-                                    model.updateForm { it.copy(warmUp = value) }
-                                },
+                                onCheckedChange = null,
                                 enabled = canEdit,
-                                modifier =
-                                    Modifier.semantics {
-                                        contentDescription = "Mark this set as a warm-up"
-                                    },
                             )
                             Column(Modifier.weight(1f)) {
                                 Text("Warm-up set")

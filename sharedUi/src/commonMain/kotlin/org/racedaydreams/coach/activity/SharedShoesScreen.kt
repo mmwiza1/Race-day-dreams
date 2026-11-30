@@ -192,8 +192,6 @@ private fun ShoeEditor(
 
 @Composable
 private fun ShoeCheckRow(label: String, checked: Boolean, changed: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-        Checkbox(checked, changed)
-        TextButton(onClick = { changed(!checked) }, modifier = Modifier.weight(1f)) { Text(label) }
-    }
+    // One toggleable row announced as a single checkbox (was a checkbox plus a separate button).
+    org.racedaydreams.coach.CheckRow(label, checked, onCheckedChange = changed)
 }

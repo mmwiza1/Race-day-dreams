@@ -12,6 +12,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -502,8 +503,9 @@ private fun CommitTick(entry: StrengthSetEntry) {
 }
 
 /**
- * Read-only completion state: a solid accent tick once saved, a tonal tick for a set added to a
- * draft that is not saved yet. The row's state description names which.
+ * Read-only completion state. A saved set has a solid accent tick. A set in a draft that is not
+ * saved yet has an outlined note mark instead, so the two differ by shape as well as colour. The
+ * row's state description names which.
  */
 @Composable
 private fun StateTick(state: StrengthRowState) {
@@ -511,14 +513,15 @@ private fun StateTick(state: StrengthRowState) {
     val saved = state == StrengthRowState.SAVED
     Surface(
         shape = RoundedCornerShape(8.dp),
-        color = if (saved) colours.primary else colours.secondaryContainer,
+        color = if (saved) colours.primary else Color.Transparent,
+        border = if (saved) null else BorderStroke(1.5.dp, colours.outline),
         modifier = Modifier.size(28.dp).clearAndSetSemantics {},
     ) {
         Box(contentAlignment = Alignment.Center) {
             GlyphIcon(
-                Glyph.CHECK,
-                if (saved) colours.onPrimary else colours.onSecondaryContainer,
-                18.dp,
+                if (saved) Glyph.CHECK else Glyph.NOTES,
+                if (saved) colours.onPrimary else colours.onSurfaceVariant,
+                if (saved) 18.dp else 16.dp,
             )
         }
     }
