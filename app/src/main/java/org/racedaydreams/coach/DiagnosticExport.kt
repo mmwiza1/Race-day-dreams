@@ -2,15 +2,18 @@ package org.racedaydreams.coach
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -53,20 +56,31 @@ fun DiagnosticExport(state: CoachUiState) {
     fun basic() =
         DiagnosticReport.build(context, state.healthAvailability.name, state.healthPermissions)
 
-    SemanticCard(Tile.Neutral) {
-        Text("Diagnostics", style = MaterialTheme.typography.titleLarge)
-        Text("Basic diagnostics show device, app and permission information.")
-        CoachButton("Review basic diagnostics") { preview = basic().toString(2) }
+    // Inside Settings' Data and storage group: a quiet panel with one main action, so it reads as
+    // a tool for troubleshooting rather than a feature.
+    Panel {
+        Text(
+            "Diagnostics",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.semantics { heading() },
+        )
+        Text(
+            "Basic diagnostics show device, app and permission information. You review the report before anything is exported.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        PrimaryAction(null, "Review basic diagnostics", Glyph.LIST) { preview = basic().toString(2) }
         OutlinedButton(
             onClick = {
-            if (sessions != null) sessions = null
-            else
-                scope.launch {
-                    sessions =
-                        withContext(Dispatchers.IO) { RecordingDiagnostics(context).recent() }
-                }
+                if (sessions != null) sessions = null
+                else
+                    scope.launch {
+                        sessions =
+                            withContext(Dispatchers.IO) { RecordingDiagnostics(context).recent() }
+                    }
             },
-            modifier = Modifier.heightIn(min = CoachSpace.Touch),
+            modifier = Modifier.fillMaxWidth().heightIn(min = CoachSpace.Touch),
         ) {
             Text(if (sessions == null) "Find recording troubleshooting reports" else "Hide recording reports")
         }
@@ -75,15 +89,15 @@ fun DiagnosticExport(state: CoachUiState) {
                 "Reports cover up to 12 recent recording attempts on this device. They include the session time, GPS delivery and saving evidence. Coordinates, routes and health measurements are excluded."
             )
             if (runs.isEmpty()) Text("No troubleshooting reports are available yet.")
-            runs.forEach { run ->
+            if (runs.isNotEmpty()) ActionGroup(null) { runs.forEach { run ->
                 val whenRecorded =
                     Instant.parse(run.getString("startedAt"))
                         .atZone(ZoneId.systemDefault())
                         .format(DateTimeFormatter.ofPattern("d MMM uuuu, HH:mm", Locale.UK))
-                TextButton(onClick = { preview = basic().put("recording", run).toString(2) }) {
-                    Text("Review recording from $whenRecorded")
+                ActionRow("Review recording from $whenRecorded") {
+                    preview = basic().put("recording", run).toString(2)
                 }
-            }
+            } }
         }
         message?.let { Text(it) }
     }

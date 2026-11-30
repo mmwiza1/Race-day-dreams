@@ -5,7 +5,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import org.racedaydreams.coach.*
 import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.activity.Shoe
@@ -35,20 +37,17 @@ fun SharedShoesScreen(
             }
         }
     CoachPage {
-        CoachHeading("Your shoes")
+        ScreenHeader(Discipline.RUNNING, Glyph.GAUGE, "Running kit", "Your shoes")
         Text(
-            "Mileage is recalculated from the current run assignments. Import updates and later corrections therefore change the recorded total."
+            "Mileage is recalculated from the current run assignments. Import updates and later corrections therefore change the recorded total.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Button(
-            onClick = {
+        if (!showEditor)
+            PrimaryAction(Discipline.RUNNING, "Add shoes", Glyph.PLUS, enabled = !state.busy) {
                 editingId = null
                 showEditor = true
-            },
-            enabled = !state.busy,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-        ) {
-            Text("Add shoes")
-        }
+            }
         if (showEditor)
             ShoeEditor(
                 state.shoes.firstOrNull { it.id() == editingId },
@@ -62,8 +61,19 @@ fun SharedShoesScreen(
             ) {
                 showEditor = false
             }
-        if (state.shoes.isEmpty())
-            Text("No shoes have been added. You can assign shoes to runs after adding them here.")
+        if (state.shoes.isEmpty() && !showEditor)
+            Panel {
+                Text(
+                    "No shoes yet",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    "No shoes have been added. You can assign shoes to runs after adding them here.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         state.shoes.forEach { shoe ->
             val summary = metrics.getValue(shoe.id())
             ShoeHistoryCard(
@@ -117,10 +127,12 @@ private fun ShoeEditor(
     var default by rememberSaveable(id) { mutableStateOf(shoe?.defaultShoe() ?: false) }
     var notes by rememberSaveable(id) { mutableStateOf(shoe?.notes() ?: "") }
     var error by rememberSaveable(id) { mutableStateOf<String?>(null) }
-    CoachCard {
+    Panel {
         Text(
             if (shoe == null) "Add shoes" else "Edit shoes",
             style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.semantics { heading() },
         )
         CoachTextInput("Brand (optional)", brand, { brand = it })
         CoachTextInput("Model", name, { name = it })
@@ -146,7 +158,11 @@ private fun ShoeEditor(
             modifier = Modifier.fillMaxWidth(),
         )
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-        Button(
+        PrimaryAction(
+            Discipline.RUNNING,
+            "Save shoes",
+            Glyph.CHECK,
+            enabled = !state.busy,
             onClick = {
                 try {
                     val purchase = date.trim().takeIf { it.isNotEmpty() }?.let(parseDate)
@@ -181,12 +197,10 @@ private fun ShoeEditor(
                     error = failure.message ?: "Check the shoe details."
                 }
             },
-            enabled = !state.busy,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-        ) {
-            Text("Save shoes")
+        )
+        TextButton(onClick = onDone, modifier = Modifier.heightIn(min = CoachSpace.Touch)) {
+            Text("Cancel shoe changes")
         }
-        TextButton(onClick = onDone) { Text("Cancel shoe changes") }
     }
 }
 

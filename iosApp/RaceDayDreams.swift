@@ -16,13 +16,25 @@ struct RaceDayRoot: UIViewControllerRepresentable {
                 appropriateFor: nil, create: true
             )
             return AppleAppHostKt.raceDayViewController(
-                databasePath: directory.appendingPathComponent("racedaydreams.sqlite").path,
+                databasePath: directory.appendingPathComponent(Self.databaseFileName()).path,
                 bundleIdentifier: Bundle.main.bundleIdentifier ?? "org.racedaydreams.ios"
             )
         } catch {
             let controller = UIHostingController(rootView: Text("Could not open local training data."))
             return controller
         }
+    }
+
+    /// The app's own database. The UI tests launch the app with a process environment variable
+    /// (which a home-screen launch never has) naming a separate, empty database, so each test
+    /// starts from a known first-run state. Only a `uitest-…sqlite` file name is accepted, and
+    /// the person's own database is never opened, moved or deleted by this path.
+    private static func databaseFileName() -> String {
+        if let name = ProcessInfo.processInfo.environment["RDD_UI_TEST_DATABASE"],
+           name.range(of: "^uitest-[A-Za-z0-9-]{1,64}\\.sqlite$", options: .regularExpression) != nil {
+            return name
+        }
+        return "racedaydreams.sqlite"
     }
 
     func updateUIViewController(_ controller: UIViewController, context: Context) {}

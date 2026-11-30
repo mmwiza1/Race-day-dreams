@@ -227,6 +227,43 @@ fun HeroPrimaryAction(discipline: Discipline, label: String, onClick: () -> Unit
 }
 
 /**
+ * A screen's main action outside a hero: full width, pill-shaped, in the discipline accent (or the
+ * route's own primary colour when [discipline] is null, as in Settings), with an optional leading
+ * glyph and a bold label, matching [HeroPrimaryAction] at a calmer height.
+ */
+@Composable
+fun PrimaryAction(
+    discipline: Discipline?,
+    label: String,
+    glyph: Glyph? = null,
+    enabled: Boolean = true,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    Button(
+        onClick = onClick,
+        enabled = enabled,
+        colors =
+            if (discipline == null) ButtonDefaults.buttonColors()
+            else
+                ButtonDefaults.buttonColors(
+                    containerColor = discipline.accent(),
+                    contentColor = discipline.onAccent(),
+                ),
+        shape = RoundedCornerShape(50),
+        contentPadding =
+            PaddingValues(horizontal = CoachSpace.Inset, vertical = CoachSpace.Related),
+        modifier = modifier.fillMaxWidth().heightIn(min = 56.dp),
+    ) {
+        if (glyph != null) {
+            GlyphIcon(glyph, LocalContentColor.current, 20.dp)
+            Spacer(Modifier.width(10.dp))
+        }
+        Text(label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+    }
+}
+
+/**
  * Quieter hero actions: translucent rows with a chevron, side by side when there are two and the
  * text is normal size, otherwise stacked full width.
  */

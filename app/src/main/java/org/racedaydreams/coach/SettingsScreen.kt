@@ -15,6 +15,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import java.time.LocalTime
 import java.time.ZoneId
@@ -101,18 +103,39 @@ fun SettingsScreen(
         glyph = Glyph.HEART,
     ) {
         HealthConnectionCard(state, model, historyAvailable, connect, providerUpdate)
-        CoachCard {
-            Text("Activity data source", style = MaterialTheme.typography.titleMedium)
-            Text("Health Connect · optional. Manual entry works independently.")
-            TextButton(providerSettings) { Text("Manage Health Connect permissions") }
-            TextButton(
-                onClick = weightPermissions,
-                enabled =
-                    state.healthAvailability ==
-                        org.racedaydreams.health.HealthAvailability.AVAILABLE,
-            ) {
-                Text("Allow optional Health Connect weight")
+        Panel {
+            Text(
+                "Activity data source",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                modifier = Modifier.semantics { heading() },
+            )
+            Text(
+                "Health Connect · optional. Manual entry works independently.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            val weightAvailable =
+                state.healthAvailability == org.racedaydreams.health.HealthAvailability.AVAILABLE
+            ActionGroup(null) {
+                ActionRow(
+                    "Manage Health Connect permissions",
+                    "Opens Health Connect",
+                    onClick = providerSettings,
+                )
+                if (weightAvailable)
+                    ActionRow(
+                        "Allow optional Health Connect weight",
+                        "For your weight trend only",
+                        onClick = weightPermissions,
+                    )
             }
+            if (!weightAvailable)
+                Text(
+                    "Optional weight access becomes available once Health Connect is installed and up to date.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             WhyDetails(
                 "Revoking access stops future reads. Existing locally imported records remain until you delete local data. Optional native-run totals are written only through your explicit Record a run → Write action. The app never deletes Health Connect records.\n\n" +
                     "Optional weight observations support your personal trend and any general protein guidance you choose to enable. Body measurements are not required for training.",

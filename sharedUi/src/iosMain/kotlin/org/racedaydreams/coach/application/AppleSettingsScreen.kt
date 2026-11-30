@@ -3,6 +3,8 @@ package org.racedaydreams.coach.application
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
@@ -235,32 +237,51 @@ fun AppleSettingsScreen(
                 Text("Import recorded route (GPX)")
             }
             AppleRecordingStorage(session.backupDocuments)
-            Text(
-                "Basic diagnostics show app, device and permission information. Recording reports add session and GPS delivery evidence without coordinates or health measurements."
-            )
-            TextButton(onClick = { previewReport() }, enabled = !exporting) {
-                Text("Review basic diagnostics")
-            }
-            TextButton(
-                onClick = {
-                    diagnosticRuns =
-                        if (diagnosticRuns == null) AppleRecordingDiagnostics.recent() else null
-                },
-                enabled = !exporting,
-            ) {
+            // Diagnostics as on Android: a quiet panel with one main action and report rows.
+            org.racedaydreams.coach.Panel {
                 Text(
-                    if (diagnosticRuns == null) "Find recording troubleshooting reports"
-                    else "Hide recording reports"
+                    "Diagnostics",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                 )
-            }
-            diagnosticRuns?.let { runs ->
-                if (runs.isEmpty()) Text("No troubleshooting reports are available yet.")
-                runs.forEach { run ->
-                    TextButton(onClick = { previewReport(run) }) {
-                        Text(
-                            "Review recording from ${run["startedAt"]?.jsonPrimitive?.content.orEmpty()}"
-                        )
-                    }
+                Text(
+                    "Basic diagnostics show app, device and permission information. Recording reports add session and GPS delivery evidence without coordinates or health measurements.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                org.racedaydreams.coach.PrimaryAction(
+                    null,
+                    "Review basic diagnostics",
+                    Glyph.LIST,
+                    enabled = !exporting,
+                ) {
+                    previewReport()
+                }
+                OutlinedButton(
+                    onClick = {
+                        diagnosticRuns =
+                            if (diagnosticRuns == null) AppleRecordingDiagnostics.recent() else null
+                    },
+                    enabled = !exporting,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                ) {
+                    Text(
+                        if (diagnosticRuns == null) "Find recording troubleshooting reports"
+                        else "Hide recording reports"
+                    )
+                }
+                diagnosticRuns?.let { runs ->
+                    if (runs.isEmpty()) Text("No troubleshooting reports are available yet.")
+                    if (runs.isNotEmpty())
+                        org.racedaydreams.coach.ActionGroup(null) {
+                            runs.forEach { run ->
+                                org.racedaydreams.coach.ActionRow(
+                                    "Review recording from ${run["startedAt"]?.jsonPrimitive?.content.orEmpty()}"
+                                ) {
+                                    previewReport(run)
+                                }
+                            }
+                        }
                 }
             }
             diagnosticPreview?.let { report ->

@@ -43,18 +43,25 @@ import org.racedaydreams.domain.support.DreamRoutes
             if (!artwork.loading && !artwork.ready) {
                 Text("City illustrations are unavailable. Your route and progress are preserved.", Modifier.padding(16.dp))
             }
-            Box(Modifier.fillMaxWidth().heightIn(min = 176.dp)) {
+            val titles: @Composable ColumnScope.() -> Unit = {
+                Text("Dream Route · ${route.name()}", color = Color(0xff153657), style = MaterialTheme.typography.labelLarge, modifier = Modifier.semantics { heading() })
+                Spacer(Modifier.height(14.dp))
+                Text(city.city, color = Color(0xff0D294B), style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+                Text(city.course, color = Color(0xff183B60), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.fillMaxWidth(if (expandedText) 1f else .72f))
+                Text(city.edition, color = Color(0xff284767), style = MaterialTheme.typography.labelSmall)
+            }
+            if (expandedText) {
+                // Enlarged text no longer fits beside the skyline: show the art as its own band and
+                // the titles beneath it on the same light wash, so no text sits over the artwork.
+                if (hero != null) Image(hero, contentDescription = "Original illustrated ${city.city} skyline. Atmospheric city art, not geographic landmark placement.",
+                    modifier = Modifier.fillMaxWidth().height(140.dp), contentScale = ContentScale.Crop)
+                Column(Modifier.fillMaxWidth().background(Color(0xffF2F7FF)).padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp), content = titles)
+            } else Box(Modifier.fillMaxWidth().heightIn(min = 176.dp)) {
                 if (hero != null) Image(hero, contentDescription = "Original illustrated ${city.city} skyline. Atmospheric city art, not geographic landmark placement.",
                     modifier = Modifier.matchParentSize(), contentScale = ContentScale.Crop)
                 // Keep the illustration luminous in dark mode, with its own legible navy title panel.
                 Box(Modifier.matchParentSize().background(Brush.horizontalGradient(listOf(Color(0xffF2F7FF).copy(alpha = .92f), Color(0xffF2F7FF).copy(alpha = .50f), Color.Transparent))))
-                Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("Dream Route · ${route.name()}", color = Color(0xff153657), style = MaterialTheme.typography.labelLarge, modifier = Modifier.semantics { heading() })
-                    Spacer(Modifier.height(14.dp))
-                    Text(city.city, color = Color(0xff0D294B), style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
-                    Text(city.course, color = Color(0xff183B60), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.fillMaxWidth(.72f))
-                    Text(city.edition, color = Color(0xff284767), style = MaterialTheme.typography.labelSmall)
-                }
+                Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp), content = titles)
             }
             DreamDrawing(route, assignment.startMetres(), assignment.startMetres() + progress.highlightedMetres())
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
