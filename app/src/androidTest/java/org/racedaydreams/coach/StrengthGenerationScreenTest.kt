@@ -1051,7 +1051,10 @@ class StrengthGenerationScreenTest {
                 MaterialTheme(
                     colorScheme = if (dark) darkColorScheme() else MaterialTheme.colorScheme
                 ) {
-                    StrengthGenerationScreen(model, {}, { activations++ })
+                    // A themed page behind the screen, as the app shell provides.
+                    androidx.compose.material3.Surface {
+                        StrengthGenerationScreen(model, {}, { activations++ })
+                    }
                 }
             }
         }
