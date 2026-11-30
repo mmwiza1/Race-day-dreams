@@ -7,11 +7,13 @@ import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import java.time.LocalTime
@@ -39,12 +41,29 @@ fun SettingsScreen(
     healthContext: () -> Unit = {},
     storage: (() -> Unit)? = null,
 ) = CoachPage {
-    CoachHeading("Settings")
-    Text(
-        "Everything is grouped below. Open a section to change it.",
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
+    // Settings keeps its amber identity from the route's theme: a compact title with its mark.
+    Row(
+        Modifier.fillMaxWidth(),
+        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Box(
+            Modifier.size(44.dp)
+                .clip(androidx.compose.foundation.shape.CircleShape)
+                .background(MaterialTheme.colorScheme.primary),
+            contentAlignment = androidx.compose.ui.Alignment.Center,
+        ) {
+            GlyphIcon(Glyph.SETTINGS, MaterialTheme.colorScheme.onPrimary, 24.dp)
+        }
+        Column(Modifier.weight(1f)) {
+            CoachHeading("Settings")
+            Text(
+                "Grouped by what you are changing. Open a section to edit it.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
     val context = LocalContext.current
     var showLicence by rememberSaveable { mutableStateOf(false) }
     var noticeAsset by rememberSaveable { mutableStateOf<String?>(null) }
@@ -55,6 +74,7 @@ fun SettingsScreen(
         "Primary focus, race goal, baseline, shoes and session choices",
         "settings-training",
         lastOpened = model.settingsSection,
+        glyph = Glyph.FLAG,
     ) {
         SharedPrimaryFocusSettings(state) { model.settings.primaryFocus(it) }
         ActionGroup(null) {
@@ -78,6 +98,7 @@ fun SettingsScreen(
         "Health Connect access, activity source and weight",
         "settings-health",
         lastOpened = model.settingsSection,
+        glyph = Glyph.HEART,
     ) {
         HealthConnectionCard(state, model, historyAvailable, connect, providerUpdate)
         CoachCard {
@@ -105,6 +126,7 @@ fun SettingsScreen(
         "Evening-before preparation for planned runs",
         "settings-reminders",
         lastOpened = model.settingsSection,
+        glyph = Glyph.CALENDAR,
     ) {
         ReminderSettings(state, model)
     }
@@ -114,6 +136,7 @@ fun SettingsScreen(
         "Colours and app updates",
         "settings-app",
         lastOpened = model.settingsSection,
+        glyph = Glyph.SPARK,
     ) {
         AppearanceSettings()
         org.racedaydreams.coach.theme.DisciplineColourSettings(
@@ -129,6 +152,7 @@ fun SettingsScreen(
         "Backup, restore, recording storage and diagnostics",
         "settings-data",
         lastOpened = model.settingsSection,
+        glyph = Glyph.LIST,
     ) {
         SharedBackupSettings(state.busy, export, restore)
         storage?.let {
@@ -151,6 +175,7 @@ fun SettingsScreen(
         "How your data is kept, fitness guidance and open-source notices",
         "settings-about",
         lastOpened = model.settingsSection,
+        glyph = Glyph.CHECK,
     ) {
         CoachCard {
             Text("Privacy", style = MaterialTheme.typography.titleLarge)

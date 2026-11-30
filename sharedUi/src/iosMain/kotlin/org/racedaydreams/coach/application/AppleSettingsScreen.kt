@@ -20,6 +20,7 @@ import kotlinx.serialization.json.jsonPrimitive
 import org.racedaydreams.coach.CoachHeading
 import org.racedaydreams.coach.CoachPage
 import org.racedaydreams.coach.ExpandableSection
+import org.racedaydreams.coach.Glyph
 import org.racedaydreams.coach.SharedBackupSettings
 import org.racedaydreams.coach.SharedPrimaryFocusSettings
 import org.racedaydreams.coach.documents.AppleBackupDocuments
@@ -150,12 +151,13 @@ fun AppleSettingsScreen(
 
     CoachPage {
         CoachHeading("Settings")
-        Text("Everything is grouped below. Open a section to change it.")
+        Text("Grouped by what you are changing. Open a section to edit it.")
         ExpandableSection(
             "Training",
             "Primary focus, session choices and Dream routes",
             "settings-training",
             lastOpened = lastOpened,
+            glyph = Glyph.FLAG,
         ) {
             SharedPrimaryFocusSettings(state) { session.services.settings.primaryFocus(it) }
             AppleScheduleSettings(session.runningSupport)
@@ -166,6 +168,7 @@ fun AppleSettingsScreen(
             "Apple Health, body measurements and shoes",
             "settings-health",
             lastOpened = lastOpened,
+            glyph = Glyph.HEART,
         ) {
             health()
         }
@@ -174,6 +177,7 @@ fun AppleSettingsScreen(
             "Discipline colours",
             "settings-appearance",
             lastOpened = lastOpened,
+            glyph = Glyph.SPARK,
         ) {
             org.racedaydreams.coach.theme.DisciplineColourSettings(
                 state.disciplineColours,
@@ -186,6 +190,7 @@ fun AppleSettingsScreen(
             "Backup, restore, GPX import, recording storage and diagnostics",
             "settings-data",
             lastOpened = lastOpened,
+            glyph = Glyph.LIST,
         ) {
             SharedBackupSettings(
                 busy = state.busy || exporting || importing,
@@ -297,6 +302,7 @@ fun AppleSettingsScreen(
             "How your data is kept, fitness guidance and open-source notices",
             "settings-about",
             lastOpened = lastOpened,
+            glyph = Glyph.CHECK,
         ) {
             ApplePrivacyAndLicences()
         }
