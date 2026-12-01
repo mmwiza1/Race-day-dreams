@@ -153,7 +153,7 @@ internal object BlockReassessment {
         // Part 3: weeks before the plan started are not counted as missing.
         val planWeeks =
             (0 until 4).count {
-                end.minusDays(28L - 7 * it + 0).plusDays(6).toEpochDay() >=
+                end.minusDays(28L - 7 * it).plusDays(6).toEpochDay() >=
                     version.plan().startDate().toEpochDay()
             }
         val missingWeeks =
@@ -164,7 +164,10 @@ internal object BlockReassessment {
             }
         if (planWeeks > 0 && missingWeeks > 0)
             observations +=
-                "$missingWeeks of the last ${if (planWeeks == 1) "week has" else "$planWeeks weeks have"} no recorded runs. ${if (missingWeeks == 1) "It is" else "They are"} treated as unknown, not as rest, so no increase is suggested from ${if (missingWeeks == 1) "it" else "them"}."
+                (if (planWeeks == 1) "Last week has no recorded runs. It is"
+                else
+                    "$missingWeeks of the last $planWeeks weeks ${if (missingWeeks == 1) "has" else "have"} no recorded runs. ${if (missingWeeks == 1) "It is" else "They are"}") +
+                    " treated as unknown, not as rest, so no increase is suggested from ${if (missingWeeks == 1) "it" else "them"}."
         // Realism: much of the planned training was missed close to the race.
         if (
             daysToRace != null &&

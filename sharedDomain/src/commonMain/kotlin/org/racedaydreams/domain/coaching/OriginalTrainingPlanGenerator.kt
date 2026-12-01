@@ -468,9 +468,8 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
             val heldLong = longBase * taperFactor
             val guided =
                 max(weekly * longShare, min(usefulLong, weekly * (if (frequency <= 3) .5 else .45)))
-            // Long-run growth also follows the phase: about 80% of the ceiling in foundation, 90%
-            // in
-            // endurance development, the full ceiling once race-specific (Part 3).
+            // Long-run growth also follows the phase (Part 3): about 80% of the ceiling in
+            // foundation, 90% in endurance development, the full ceiling once race-specific.
             val phaseLongCap =
                 if (race == null) longCap
                 else
