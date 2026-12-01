@@ -332,8 +332,11 @@ class RunRecordingService : Service() {
                     publish()
                     return@start
                 }
+                // A late fix (released from a batch) is route evidence only: it never decides an
+                // automatic pause or resume, which must reflect what is happening now.
                 if (
                     !manualPause &&
+                        !currentEngine.lastDeliveryWasLate() &&
                         getSharedPreferences("run-sensors", MODE_PRIVATE)
                             .getBoolean("auto-pause", false)
                 ) {
@@ -383,7 +386,9 @@ class RunRecordingService : Service() {
      * discards the empty run, so an indoor or no-signal start can still be ended cleanly.
      */
     private suspend fun requestFinish() {
-        val active = recording ?: return finishRecording()
+        // A repeated Finish after the run was saved has nothing left to finish. Treating it as a
+        // new finish used to fail and replace "Run saved" with an error.
+        val active = recording ?: return
         when (active.requestFinish(SystemClock.elapsedRealtime())) {
             SharedRecordingSessionCoordinator.FinishRequest.SAVE -> finishRecording()
             SharedRecordingSessionCoordinator.FinishRequest.NEEDS_GPS -> {

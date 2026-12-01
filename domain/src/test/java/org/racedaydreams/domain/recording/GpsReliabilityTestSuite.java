@@ -44,10 +44,14 @@ public final class GpsReliabilityTestSuite {
         engine.accept(fix(0, 0, 3.0, 3.0));
         engine.accept(fix(1000, 3, 3.0, 3.0));
         engine.missingFix(20000, Instant.EPOCH.plusSeconds(20));
+        // Silence is not evidence: a late fix observed one second after the anchor continues it.
+        check(engine.accept(fix(2000, 6, 3.0, 3.0)), "Ordered late observation discarded");
+        check(Math.abs(engine.status(20000).metres() - 6) < .01, "Late evidence lost distance");
+        check(engine.accept(fix(40000, 500, 3.0, 3.0)), "Reacquisition failed");
         check(
-                !engine.accept(fix(2000, 6, 3.0, 3.0)),
-                "Old observation reopened a declared GPS gap");
-        check(engine.pointCount() == 2, "Stale observation entered retained evidence");
+                Math.abs(engine.status(40000).metres() - 6) < .01,
+                "Distance bridged across 38 s without evidence");
+        check(engine.points().get(3).discontinuity(), "Gap after late evidence not marked");
     }
 
     private static void sparseAutoPause() {
@@ -78,15 +82,16 @@ public final class GpsReliabilityTestSuite {
                 deliver(engine, fix(2000, 6, 3.0, 3.0), 2100),
                 "Future timestamp poisoned later valid fix");
         check(
-                !deliver(engine, fix(2500, 7, 3.0, 3.0), 20000),
-                "Old batch accepted as current evidence");
+                deliver(engine, fix(2500, 7, 3.0, 3.0), 20000),
+                "Ordered late evidence inside the session discarded");
+        check(engine.lastDeliveryWasLate(), "Late evidence treated as live evidence");
+        check(!engine.status(20000).hasReliablePace(), "Late evidence made the live pace fresh");
         engine.missingFix(20000, Instant.EPOCH.plusSeconds(20));
-        check(!deliver(engine, fix(19500, 100, 3.0, 3.0), 20000), "Pre-loss batch reopened gap");
         check(deliver(engine, fix(21000, 100, 3.0, 3.0), 21000), "Reacquisition failed");
         check(
-                Math.abs(engine.status(21000).metres() - 6) < 0.01,
+                Math.abs(engine.status(21000).metres() - 7) < 0.01,
                 "Loss invented a distance bridge");
-        check(engine.points().get(3).discontinuity(), "Reacquisition lacks discontinuity");
+        check(engine.points().get(4).discontinuity(), "Reacquisition lacks discontinuity");
         check(engine.status(21000).gps().equals("GPS recovered"), "Recovery not explained");
         check(!engine.status(21000).hasReliablePace(), "Pace invented across reacquisition");
         check(
@@ -96,8 +101,10 @@ public final class GpsReliabilityTestSuite {
         check(
                 deliver(engine, fix(24000, 110, 3.0, 3.0), 24000),
                 "Recovery after weak observation failed");
+        var later = new RunMetricsEngine(10000, Instant.EPOCH.plusSeconds(10));
+        check(!deliver(later, fix(5000, 0, 3.0, 3.0), 10500), "Pre-session fix accepted");
         check(
-                engine.events().stream().anyMatch(e -> e.type().equals("GPS_FIX_STALE")),
+                later.events().stream().anyMatch(e -> e.type().equals("GPS_FIX_STALE")),
                 "Stale reason missing");
         check(
                 engine.events().stream().anyMatch(e -> e.type().equals("GPS_FIX_ACCURACY")),

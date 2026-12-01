@@ -39,7 +39,7 @@ class RecordingMetricsContractTest {
     }
 
     @Test
-    fun receiptQualificationRejectsStaleFutureAndDuplicateFixesWithoutRetainingCoordinates() {
+    fun receiptQualificationRejectsFutureAndDuplicateFixesAndMarksOrderedLateFixes() {
         val e = engine()
         assertTrue(e.qualifyDelivery(fix(0, 0.0), 0, wall(0)))
         assertTrue(e.accept(fix(0, 0.0)))
@@ -47,12 +47,16 @@ class RecordingMetricsContractTest {
         assertFalse(e.qualifyDelivery(fix(0, 9999.0), 2000, wall(2000)))
         assertEquals(1, e.events().count { it.type() == "GPS_FIX_ORDER" })
         assertFalse(e.qualifyDelivery(fix(5000, 15.0), 3000, wall(3000)))
-        assertFalse(e.qualifyDelivery(fix(1000, 3.0), 12000, wall(12000)))
-        assertEquals(
-            listOf("GPS_FIX_ORDER", "GPS_FIX_FUTURE", "GPS_FIX_STALE"),
-            e.events().drop(2).map { it.type() },
-        )
-        assertEquals(1, e.pointCount())
+        // Observed 11 s before delivery but ordered and inside the session: route evidence.
+        assertTrue(e.qualifyDelivery(fix(1000, 3.0), 12000, wall(12000)))
+        assertTrue(e.lastDeliveryWasLate())
+        assertTrue(e.accept(fix(1000, 3.0)))
+        assertEquals(listOf("GPS_FIX_ORDER", "GPS_FIX_FUTURE"), e.events().drop(2).map { it.type() })
+        assertEquals(2, e.pointCount())
+        assertEquals(3.0, e.status(12000).metres(), 1e-8)
+        // Late evidence never makes the live state look fresh.
+        assertNull(e.status(12000).secondsPerKm())
+        assertFalse(e.status(12000).hasReliablePace())
         assertFailsWith<IllegalArgumentException> {
             e.qualifyDelivery(fix(10000, 30.0), 11000, wall(11000))
         }
@@ -125,13 +129,18 @@ class RecordingMetricsContractTest {
         assertNull(e.status(7000).secondsPerKm())
         e.missingFix(17000, wall(17000))
         assertTrue(e.status(17000).gps()!!.contains("temporarily lost"))
-        assertFalse(e.accept(fix(2000, 6.0)))
+        // A late fix observed one second after the anchor still continues that segment.
+        assertTrue(e.accept(fix(2000, 6.0)))
+        assertNotEquals("GPS ready", e.status(17000).gps())
+        assertNull(e.status(17000).secondsPerKm())
         e.accept(fix(18000, 500.0))
         assertEquals("GPS recovered", e.status(18000).gps())
-        assertEquals(3.0, e.status(18000).metres(), 1e-7)
+        assertEquals(6.0, e.status(18000).metres(), 1e-7)
         assertNull(e.status(18000).secondsPerKm())
         e.accept(fix(19000, 503.0))
-        assertEquals(6.0, e.status(19000).metres(), 1e-7)
+        assertEquals(9.0, e.status(19000).metres(), 1e-7)
+        // The gap is dated where evidence ended, not when its absence was noticed.
+        assertEquals(2000L, e.events().single { it.type() == "GPS_LOST" }.monotonicMillis())
         assertEquals(1, e.events().count { it.type() == "GPS_LOST" })
         assertEquals(2, e.points().count { it.discontinuity() })
     }
