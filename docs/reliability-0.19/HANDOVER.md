@@ -107,3 +107,45 @@
   needs owner approval.
 - **Next:** the owner's normal S24 run (staged plan, section 11).
 - **Stop.** Do not merge, bump the version or publish. Part 1D and Part 2 need explicit approval.
+
+## Release 0.19.0-test1 (1 December 2026)
+
+The owner withdrew Part 1D's separate signed-candidate plan; no signing workflow, environment or
+distribution mechanism was added. Parts 1B and 1C were released through the existing pipeline.
+
+- **Pull request:** [PR #58](https://github.com/mmwiza1/Race-day-dreams/pull/58).
+  - Tested head `e3528094`. Ready-PR CI all green:
+    - Android API 28, 35 and 36;
+    - canonical screenshots;
+    - formatting and guidance;
+    - iOS shared tests with the UI suite, and the iOS device build.
+  - CI's canonical screenshot commit `ecaaa4e8` changes only `docs/screenshots`.
+  - Squash-merged as **`b3c13c32597c9cebb6a99f97462c13d9fd1c3d0e`**.
+- **Main run:** [46705420221](https://github.com/mmwiza1/Race-day-dreams/actions/runs/46705420221)
+  passed: the full Android matrix, Apple shared and device, and `publish-test-release`.
+- **Published:** [development release](https://github.com/mmwiza1/Race-day-dreams/releases/tag/development):
+  - APK: <https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-0.19.0-test1.apk>;
+  - SHA-256 `8e7726ba77f113aeda5e66525bcc94ae4bef2ccb67f92af4bcf245af00913e5a`. This matches the
+    `.sha256` asset, the `latest-test` alias and the update manifest.
+- **Verified (downloaded and checked here):**
+  - **Signing:** `apksigner` reports one signer, `CN=Race Day Dreams`, certificate SHA-256
+    `e7af758a…afd929d`, equal to `config/android-signing-certificate.sha256`.
+  - **Identity:** `aapt` reports `org.racedaydreams` 0.19.0-test1 / 32, not debuggable.
+  - **Update manifest:** versionCode 32, commit `b3c13c32`.
+  - **Build info:** names the same commit and run.
+- **Upgrade compatibility.** Checked on the local API 28 emulator with the existing
+  `UpgradePathTest` seed and verify phases, and builds of main `59c71874` (0.18.0-test1 / 31) and
+  the release source (0.19.0-test1 / 32) signed with the same throwaway key:
+  - the seeded data (profile, plan, workout response, shoe, strength, running support,
+    preferences) had an identical whole-database fingerprint after `adb install -r`;
+  - Android refused the downgrade (`INSTALL_FAILED_VERSION_DOWNGRADE`).
+
+  The release signing identity is unchanged, so the phone updates in place the same way.
+- **Version codes:** 32 is now used; the next published build needs 33 or higher.
+- **Outstanding:**
+  - **Physical GPS acceptance:** the owner will check during normal running on the Galaxy S24
+    (phone locked, Samsung Health alongside, Battery Saver off, exemption allowed, native GPS), then
+    export diagnostics. This is stated in the release notes.
+  - **Restore into 0.18:** restoring a 0.19 backup into 0.18 may let 0.18 derive rolling efforts
+    from partial-run samples. Kept for the final release review.
+- **Stop:** do not start Part 2 without explicit approval.

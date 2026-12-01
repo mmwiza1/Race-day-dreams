@@ -15,7 +15,18 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Active task — 0.19 running reliability programme, Part 1C · MAJOR
+## Active task — 0.19 running reliability programme, physical acceptance · MAJOR
+
+- **Released.** 0.19.0-test1 / 32 was merged as `b3c13c32` (PR #58) and published by main
+  [run 46705420221](https://github.com/mmwiza1/Race-day-dreams/actions/runs/46705420221). The APK,
+  checksum, certificate, manifest and in-place upgrade from 0.18 are verified; see the
+  [handover](docs/reliability-0.19/HANDOVER.md), "Release 0.19.0-test1".
+- **Next:** the owner's physical GPS run with the published build, then its diagnostic export
+  decides the smallest follow-up.
+- **Stop:** Part 2 needs explicit approval. The next published build needs versionCode 33 or
+  higher.
+
+## Previous task — 0.19 running reliability programme, Part 1C · MAJOR
 
 - Part 1C (recording quality, data integrity, final GPS hardening) is committed on
   `feature/0.19-running-reliability` from `52b21729`: `9736e2f6`, `4ca50bf2` and the documentation
