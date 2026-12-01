@@ -480,7 +480,7 @@ internal object BlockReassessment {
         }
 
     /** Whether the rebuilt plan lowers the race-readiness rating; judged as a finish goal. */
-    private fun realism(version: PlanVersion, replacements: List<PlannedWorkout>): String? {
+    internal fun realism(version: PlanVersion, replacements: List<PlannedWorkout>): String? {
         val goal = version.goalSnapshot().raceGoal()
         if (goal.raceDate() == null) return null
         val finish =

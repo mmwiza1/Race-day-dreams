@@ -216,7 +216,8 @@ See [ADAPTIVE_SIMULATION_RESULTS.md](ADAPTIVE_SIMULATION_RESULTS.md).
 ## 7. Tests and results
 
 **New tests:**
-- **`CoachingIntelligenceTest` (19 tests), one or more per policy:**
+- **`CoachingIntelligenceTest` (23 tests), one or more per policy, including the four owner
+  amendments in section 8:**
   - returning: the hold, reduced tolerance, single-week cap and recent credit;
   - the 30-day longest run;
   - two-day eligibility;
@@ -243,29 +244,45 @@ See [ADAPTIVE_SIMULATION_RESULTS.md](ADAPTIVE_SIMULATION_RESULTS.md).
   gradual rebuild, never raise them, and bridge weeks stay easy.
 
 **Local results:**
-- `:sharedDomain:jvmTest`: 695 passed, 0 failed.
-- `:domain:test`: all suites passed, including `CoachingTestSuite` (29,628 checks), `WeeklyCoachingTestSuite` (96),
+- `:sharedDomain:jvmTest`: 699 passed, 0 failed.
+- `:domain:test`: all suites passed, including `CoachingTestSuite` (29,763 checks), `WeeklyCoachingTestSuite` (96),
   `SixMonthAthleteTestSuite` (4,226) and `TrainingRecoveryTestSuite` (321).
 - `:sharedUi:testDebugUnitTest` and `:app:compileDebugKotlin` passed.
 - `scripts/format-code.py --check` is clean.
 
-**Kotlin/Native:** the new shared tests also need iOS compilation. One focused "Shared Android and
-iOS checks" run on the final head is recorded in the handover.
+**Kotlin/Native (CI run 46763135942 on `035b1965`):**
+- **Failure:** `apple-shared` failed at "Compile and test the real shared code for this simulator
+  architecture". `:sharedDomain:compileTestKotlinIosX64` reported "Unresolved reference
+  'minusWeeks'" in the two new test files.
+- **Cause:** a genuine defect in the Part 3 test code, not the earlier iOS UI timeout. The shared
+  `LocalDate` (`expect class`) has `plusWeeks` and `minusDays` but no `minusWeeks`, so it compiled
+  on the JVM (where `LocalDate` is `java.time.LocalDate`) but not on Kotlin/Native. Production code
+  was not affected.
+- **Fix:** every use in the tests is replaced with `minusDays(7L * n)`.
+- **Similar risks checked:** a search for other JVM-only calls in the Part 3 diff (`minusWeeks`,
+  `toSortedMap`, `String.format`, `LocalDate.isBefore/isAfter`) found none. The one `isBefore` is on
+  the shared `Instant`, which has it.
+- **Not yet confirmed on CI:** the fixed head has not been compiled on Kotlin/Native. That needs
+  one focused "Shared Android and iOS checks" run, deliberately not started here (no unnecessary
+  CI). It should be the first CI step of Part 3A, or run on request.
 
-## 8. Outstanding coaching-policy questions (owner)
+## 8. Owner policy decisions after review (amendments applied in Part 3)
 
-1. **Short session formats on short days.** Sessions need about 5.5 km. Should 4–5 km days allow a
-   shorter threshold format (for example 2 × 1 km)? Simulation B gets only three sessions in 24
-   weeks.
-2. **Realism after repeated reductions.** Should repeated reductions close to a race show a
-   readiness note, as a rebuild does?
-3. **Existing long runs above the growth limit.** Should they stay held up to 70% of the week
-   (Piece 3 decision, kept), or follow the new limits (60% for three days, 50% for four, 45% for
-   five or more)?
-4. **Hold on run/walk plans.** Hold has no effect on time-based plans. Should it scale minutes, as
-   "repeat a shorter level" does?
-5. **Heuristic values.** Confirm the new numbers in [COACHING_POLICY.md](COACHING_POLICY.md): long-run
-   shares, phase caps, two-day eligibility, the marathon taper and the 60% reduction floor.
+The owner answered the five questions raised in the first version of this record. Each answer is
+implemented and covered by a focused test in `CoachingIntelligenceTest`, unless noted.
+
+| # | Owner decision | Implementation | Test |
+|---|---|---|---|
+| 1 | Shorter controlled threshold sessions on suitable 4–5 km days, if warm-up, recovery and cool-down fit | `QualityWorkouts.build`: on 4–5.5 km days, threshold is 2–3 × 1 km with a 90 s jog, at least 1 km warm-up and 0.8 km cool-down. Below about 4.1 km the day stays easy | `fourToFiveKilometreDaysGetAShortControlledThresholdSession`; athlete B now gets 13 sessions instead of 3 |
+| 2 | Readiness warnings after repeated reductions close to an event | `WeeklyCoaching`: when strain continues after an earlier hold, reduction or easy week, within eight weeks of race day, the review warns that training has been reduced more than once and that missed training is not made up. It adds the readiness effect of the reduction when the rating would drop | `AdaptiveAthleteSimulationTest` (athlete C) |
+| 3 | Keep the 70% existing long-run exception only with recent reliable evidence of tolerance, never for returning runners on historical mileage | `OriginalTrainingPlanGenerator`: the long run is held up to 70% only with a counted run at least that long in the last 30 days, or a manual baseline confirmed within 21 days, and never after an interruption; otherwise the growth limit applies | `theSeventyPercentLongRunExceptionNeedsRecentReliableEvidence` |
+| 4 | Hold must work on time-based run/walk programmes | Hold limits the coming weeks' minutes to the time recorded in the reviewed week (reduce: 80% of it), followed by the gradual rebuild | `holdShortensRunWalkMinutesToWhatWasRecorded` |
+| 5 | Heuristics provisionally approved, but the 60% floor must not prevent further reductions, rest or rebuilding under continued strain | The floor applies to a one-off reduction only. If strain continues after an earlier hold, reduction or easy week (within three weeks): reduce is 80% of what was recorded (no floor), "Take an easy week" is offered (about half, all easy, then the gradual rebuild), and the recommendation suggests an easy week or rest, and advice from a qualified health professional for pain or illness. Rebuild and resume remain available once strain is no longer reported | `aOneOffReductionStopsAtSixtyPercentButContinuedStrainCanGoFurtherOrRest`; simulations A and C |
+
+**Plan snapshots after the amendments:** the reviewed `:domain` whole-plan snapshots change in two
+ways:
+- 4–5.5 km days that previously held only strides now carry the short threshold session;
+- a short-horizon plan without recent long-run evidence keeps its long run within the growth limit.
 
 ## 9. Known limitations
 
@@ -280,6 +297,8 @@ iOS checks" run on the final head is recorded in the handover.
 - **The confirm button has not been rendered.** Actual renders, including large text and dark
   mode, are needed at the release screenshot gate (Part 3A or release).
 - **CI failures carried from Part 2 are not fixed here** (section 10).
+- **Hybrid athletes returning from a break still build modestly.** Athlete B peaks at 30 km with a
+  15 km long run for a sub-2:00 half. The readiness card rates this Limited and says why.
 
 ## 10. CI limitations carried from Part 2
 

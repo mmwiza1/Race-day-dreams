@@ -83,9 +83,10 @@ class CoachingIntelligenceTest {
         // 60 km a week, a 10-day break, then two complete four-run weeks of 20 km.
         val start = lastSunday.plusDays(1)
         val old =
-            CoachingFixtures.history(lastSunday.minusWeeks(3), 8, 60.0, 20.0).filter {
+            CoachingFixtures.history(lastSunday.minusDays(7L * (3)), 8, 60.0, 20.0).filter {
                 it.start().getEpochSecond() <
-                    CoachingFixtures.instant(lastSunday.minusWeeks(3).minusDays(4)).getEpochSecond()
+                    CoachingFixtures.instant(lastSunday.minusDays(7L * (3)).minusDays(4))
+                        .getEpochSecond()
             }
         val recent = CoachingFixtures.history(lastSunday, 2, 20.0, 7.0, runsPerWeek = 4)
         val plan =
@@ -124,9 +125,9 @@ class CoachingIntelligenceTest {
     fun recentBuildingAboveTheTwelveWeekAverageIsCreditedFromAnAverageNotTheBestWeek() {
         // Eight weeks at 20 km, then 30 and 34 km on the usual five runs.
         val start = lastSunday.plusDays(1)
-        val old = CoachingFixtures.history(lastSunday.minusWeeks(2), 8, 20.0, 7.0)
+        val old = CoachingFixtures.history(lastSunday.minusDays(7L * (2)), 8, 20.0, 7.0)
         val recent =
-            CoachingFixtures.history(lastSunday.minusWeeks(1), 1, 30.0, 10.0) +
+            CoachingFixtures.history(lastSunday.minusDays(7L * (1)), 1, 30.0, 10.0) +
                 CoachingFixtures.history(lastSunday, 1, 34.0, 11.0)
         val plan =
             CoachingFixtures.generate(
@@ -383,7 +384,9 @@ class CoachingIntelligenceTest {
                 CoachingFixtures.manual(start, 35.0, 4.0, 14.0, 8),
                 start,
                 strength =
-                    (1..4).map { session(start.minusWeeks(it.toLong()).plusDays(1), legsOnTuesday) },
+                    (1..4).map {
+                        session(start.minusDays(7L * (it.toLong())).plusDays(1), legsOnTuesday)
+                    },
             )
         val legs = plan(true)
         // Hard legs on Tuesdays: no structured session on Wednesday, or a shorter threshold one.
@@ -407,8 +410,9 @@ class CoachingIntelligenceTest {
         // pattern itself distinguishes the two.
         val upper = plan(false)
         assertTrue(upper.workouts().none { it.note()!!.contains("hard lower-body training") })
-        val legLogs = (1..4).map { session(start.minusWeeks(it.toLong()).plusDays(1), true) }
-        val upperLogs = (1..4).map { session(start.minusWeeks(it.toLong()).plusDays(1), false) }
+        val legLogs = (1..4).map { session(start.minusDays(7L * (it.toLong())).plusDays(1), true) }
+        val upperLogs =
+            (1..4).map { session(start.minusDays(7L * (it.toLong())).plusDays(1), false) }
         assertEquals(
             setOf(DayOfWeek.TUESDAY),
             GymPattern.from(legLogs, start, gymDays).lowerBodyDays,
@@ -497,7 +501,11 @@ class CoachingIntelligenceTest {
             weekStart = { week, monday ->
                 if (week == 4)
                     sim.interruption =
-                        WeeklyCoaching.Interruption(monday.minusWeeks(2), monday, "Travel / life")
+                        WeeklyCoaching.Interruption(
+                            monday.minusDays(7L * (2)),
+                            monday,
+                            "Travel / life",
+                        )
             },
         )
         assertEquals(1, sim.events().count { it.contains("chose return") }, "${sim.events()}")
@@ -527,11 +535,11 @@ class CoachingIntelligenceTest {
             AdaptiveSimulation(
                 "S",
                 profile(RaceDistance.HALF_MARATHON, five, DayOfWeek.SUNDAY),
-                start.minusWeeks(18),
+                start.minusDays(7L * (18)),
                 330.0,
-                CoachingFixtures.history(start.minusWeeks(18).minusDays(1), 10, 40.0, 15.0),
+                CoachingFixtures.history(start.minusDays(7L * (18)).minusDays(1), 10, 40.0, 15.0),
             )
-        sim.generate(start.minusWeeks(18), "Runner requested initial programme")
+        sim.generate(start.minusDays(7L * (18)), "Runner requested initial programme")
         sim.run(
             12,
             { week, _ -> if (week >= 9) Outcome.Done(rpe = 8.0) else Outcome.Done(rpe = 3.0) },
@@ -641,5 +649,217 @@ class CoachingIntelligenceTest {
         assertTrue(
             withPartial.workouts().first().note()!!.contains("incomplete or time-only recordings")
         )
+    }
+
+    // Owner policy decisions after Part 3 review
+
+    @Test
+    fun fourToFiveKilometreDaysGetAShortControlledThresholdSession() {
+        val none = QualityWorkouts.paces(null)
+        val short =
+            QualityWorkouts.build(
+                QualityWorkouts.Template.THRESHOLD,
+                4.5,
+                QualityWorkouts.Readiness.CONTROLLED,
+                none,
+                false,
+            )!!
+        val reps = short.segments.filter { it.kind() == WorkoutSegment.Kind.RUN }
+        assertEquals(listOf(1.0, 1.0), reps.map { it.distanceKm() })
+        assertTrue(short.segments.first().distanceKm()!! >= 1.0, "warm-up")
+        assertEquals(.8, short.segments.last().distanceKm())
+        assertEquals(
+            90L,
+            short.segments
+                .single { it.kind() == WorkoutSegment.Kind.RECOVERY }
+                .duration()!!
+                .getSeconds(),
+        )
+        assertTrue(short.explanation.contains("short format"))
+        // Too short for a proper warm-up and cool-down: the day stays easy.
+        assertNull(
+            QualityWorkouts.build(
+                QualityWorkouts.Template.THRESHOLD,
+                4.0,
+                QualityWorkouts.Readiness.CONTROLLED,
+                none,
+                false,
+            )
+        )
+        // Longer days keep the usual 1.6 km repetitions; strides-only readiness gets nothing.
+        val usual =
+            QualityWorkouts.build(
+                QualityWorkouts.Template.THRESHOLD,
+                6.5,
+                QualityWorkouts.Readiness.CONTROLLED,
+                none,
+                false,
+            )!!
+        assertTrue(
+            usual.segments
+                .filter { it.kind() == WorkoutSegment.Kind.RUN }
+                .all { it.distanceKm() == 1.6 }
+        )
+        assertNull(
+            QualityWorkouts.build(
+                QualityWorkouts.Template.THRESHOLD,
+                4.5,
+                QualityWorkouts.Readiness.STRIDES,
+                none,
+                false,
+            )
+        )
+    }
+
+    @Test
+    fun theSeventyPercentLongRunExceptionNeedsRecentReliableEvidence() {
+        // 30 km a week on four days with 18 km long runs (60% of the week).
+        val history = CoachingFixtures.history(start.minusDays(1), 8, 30.0, 18.0, runsPerWeek = 4)
+        val baseline = CoachingFixtures.derive(start, history)
+        val p = profile(RaceDistance.HALF_MARATHON, days("TU", "TH", "SA", "SU"), DayOfWeek.SUNDAY)
+        fun first(recentLongest: Double?) =
+            longIn(
+                OriginalTrainingPlanGenerator()
+                    .generate(
+                        PlanRequest(
+                            p,
+                            baseline,
+                            start,
+                            emptySet(),
+                            emptyList(),
+                            null,
+                            "BALANCED",
+                            recentLongest,
+                        )
+                    ),
+                start,
+            )!!
+        // A counted 18 km run in the last 30 days: held, within 70% of the week.
+        assertTrue(first(18.0) >= 17.5, "${first(18.0)}")
+        // No reliable recent evidence of that run: growth limit (50% on four days) applies.
+        assertTrue(first(null) <= 30.0 * .5 + .1, "${first(null)}")
+        // A returning runner never gets the exception from historical mileage.
+        val lastSunday = start.minusDays(22)
+        val returning =
+            CoachingFixtures.derive(
+                start,
+                CoachingFixtures.history(
+                    lastSunday,
+                    8,
+                    30.0,
+                    18.0,
+                    listOf(start.minusDays(1) to 4.0),
+                    runsPerWeek = 4,
+                ),
+            )
+        val plan =
+            OriginalTrainingPlanGenerator()
+                .generate(
+                    PlanRequest(
+                        p,
+                        returning,
+                        start,
+                        emptySet(),
+                        emptyList(),
+                        null,
+                        "BALANCED",
+                        18.0,
+                    )
+                )
+        val week = weekKm(plan, start)
+        assertTrue(longIn(plan, start)!! <= week * .5 + .1, "${longIn(plan, start)} of $week")
+    }
+
+    @Test
+    fun holdShortensRunWalkMinutesToWhatWasRecorded() {
+        val empty =
+            org.racedaydreams.domain.baseline.RunnerBaseline.empty(
+                CoachingFixtures.instant(start.minusDays(84)),
+                CoachingFixtures.instant(start),
+            )
+        val sim =
+            AdaptiveSimulation(
+                "H",
+                profile(RaceDistance.TEN_K, days("TU", "TH", "SA"), DayOfWeek.SATURDAY),
+                start,
+                450.0,
+            )
+        sim.generate(start, "Runner requested initial programme")
+        val generated = sim.current().plan()
+        var hold: List<PlannedWorkout> = emptyList()
+        sim.run(
+            6,
+            { week, _ ->
+                if (week in 3..4) Outcome.Done(.6, rpe = 7.0) else Outcome.Done(rpe = 3.0)
+            },
+            weekly = { _, r ->
+                r.choices()
+                    .firstOrNull { it.id() == "hold" }
+                    ?.let { if (hold.isEmpty()) hold = it.replacements() }
+                null
+            },
+        )
+        assertTrue(empty.weeklyHistory().isEmpty())
+        assertTrue(hold.isNotEmpty(), "hold offered with replacements")
+        for (w in hold) {
+            val original = generated.workouts().first { it.id() == w.id() }
+            assertTrue(w.duration()!! <= original.duration()!!)
+            assertNull(w.distanceKm())
+        }
+        assertTrue(
+            hold.any { w ->
+                w.duration()!! < generated.workouts().first { it.id() == w.id() }.duration()!!
+            }
+        )
+    }
+
+    @Test
+    fun aOneOffReductionStopsAtSixtyPercentButContinuedStrainCanGoFurtherOrRest() {
+        val reviews = mutableListOf<WeeklyCoaching.Review>()
+        val sim =
+            AdaptiveSimulation(
+                "F",
+                profile(RaceDistance.HALF_MARATHON, five, DayOfWeek.SUNDAY),
+                start,
+                330.0,
+                CoachingFixtures.history(start.minusDays(1), 10, 40.0, 15.0),
+            )
+        sim.generate(start, "Runner requested initial programme")
+        sim.run(
+            6,
+            { week, _ ->
+                if (week in 2..3) Outcome.Done(.4, rpe = 8.0) else Outcome.Done(rpe = 3.0)
+            },
+            weekly = { _, r ->
+                reviews += r
+                if (r.choices().any { it.id() == "reduce" }) "reduce" else null
+            },
+        )
+        val first = reviews.first { r -> r.choices().any { it.id() == "reduce" } }
+        val second =
+            reviews.drop(reviews.indexOf(first) + 1).first { r ->
+                r.choices().any { it.id() == "reduce" }
+            }
+        fun lowest(r: WeeklyCoaching.Review) =
+            r.choices()
+                .first { it.id() == "reduce" }
+                .replacements()
+                .filter { it.note()!!.startsWith("Runner-selected") }
+                .groupBy { (it.date().toEpochDay() - start.toEpochDay()) / 7 }
+                .values
+                .minOf { w -> w.sumOf { it.distanceKm() ?: 0.0 } }
+        // One-off: never below the lower of what was recorded and 60% of the original 40 km week.
+        assertTrue(
+            lowest(first) >= minOf(first.kilometres(), 40.0 * .6) - 1,
+            "${lowest(first)} of ${first.kilometres()}",
+        )
+        assertTrue(first.choices().none { it.id() == "easy-week" })
+        // Continued strain after a reduction: a further reduction (80% of what was recorded, with
+        // no
+        // floor), and an easy week or rest is suggested.
+        assertTrue(lowest(second) < lowest(first), "${lowest(second)} vs ${lowest(first)}")
+        assertTrue(lowest(second) <= second.kilometres() * .8 + .5)
+        assertTrue(second.choices().any { it.id() == "easy-week" })
+        assertTrue(second.recommendation()!!.contains("easy week or rest"))
     }
 }

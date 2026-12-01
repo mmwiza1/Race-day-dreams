@@ -56,22 +56,41 @@
   - "Still accurate: confirm my details" is added for manual baselines.
 - **Correction:** NHS Couch to 5K is not in the app. The Part 2 record said it was; it is now
   corrected.
+- **Owner amendments after review (all implemented with focused tests, section 8 of the Part 3
+  record):**
+  1. short controlled threshold sessions (2–3 × 1 km) on 4–5.5 km days;
+  2. readiness warnings after repeated reductions close to a race;
+  3. the 70% long-run exception only with recent reliable evidence, never for returning runners;
+  4. hold works on run/walk plans;
+  5. the 60% reduction floor applies to one-off reductions only. Continued strain allows a further
+     reduction or an easy week, with a rest and health-advice prompt.
 
 ## Part 3 commits
 
 - `b2ae2a74`: coaching policy, adaptation fixes and the six-month simulations.
-- The documentation commit that adds the Part 3 records and the focused policy tests.
+- `035b1965`: Part 3 records and the focused policy tests.
+- `049aa6f0`: wording fix for unrecorded weeks.
+- The commit that adds the owner amendments, the Kotlin/Native test fix and these records.
 
 ## Part 3 verification
 
 - **Local results:**
-  - `:sharedDomain:jvmTest`: 695 passed, 0 failed (including `CoachingIntelligenceTest` with 19
+  - `:sharedDomain:jvmTest`: 699 passed, 0 failed (including `CoachingIntelligenceTest` with 23
     tests and `AdaptiveAthleteSimulationTest` with 3 simulations);
   - `:domain:test`: all suites passed, with plan snapshots regenerated and reviewed;
   - `:sharedUi:testDebugUnitTest` and `:app:compileDebugKotlin` passed;
   - format check clean.
-- **CI:** one focused "Shared Android and iOS checks" run on the final head, to compile and run the
-  new tests on Kotlin/Native. Its result is recorded below.
+- **CI:** run 46763135942 (`035b1965`).
+  - **`apple-shared` failed compiling the new tests for iOS:** "Unresolved reference
+    'minusWeeks'".
+    - **Cause:** a real Part 3 test-code defect. The shared `LocalDate` has no `minusWeeks`; only
+      the JVM one does. Production code was not affected.
+    - **Fix:** replaced with `minusDays(7L * n)`, and the Part 3 diff was checked for other
+      JVM-only calls.
+    - **Separate from the earlier iOS UI timeout.**
+  - **The fixed head is not yet compiled on Kotlin/Native.** That needs one focused run, the first
+    CI step of Part 3A or on request.
+  - **`android-shared`:** result below.
 - **Not verified:** the new confirm button is not rendered (no renderer here). Render it at the
   Part 3A or release screenshot gate.
 

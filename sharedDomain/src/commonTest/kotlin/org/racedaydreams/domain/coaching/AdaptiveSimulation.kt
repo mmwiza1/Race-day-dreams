@@ -405,9 +405,12 @@ internal class AdaptiveSimulation(
             for (o in review.observations()) if (
                 o.startsWith("Your race was") ||
                     o.contains("performance") ||
-                    o.contains("pace guides")
+                    o.contains("pace guides") ||
+                    o.contains("reduced more than once")
             )
-                week.events += if (o.contains("pace guides")) o else o.substringBefore(". ") + "."
+                week.events +=
+                    if (o.contains("pace guides") || o.contains("reduced more than once")) o
+                    else o.substringBefore(". ") + "."
         }
         check()
     }
@@ -540,7 +543,7 @@ internal class AdaptiveSimulation(
             for (id in
                 listOf(
                     "return",
-                    "ease",
+                    "easy-week",
                     "hold",
                     "repeat-level",
                     "hold-progression",

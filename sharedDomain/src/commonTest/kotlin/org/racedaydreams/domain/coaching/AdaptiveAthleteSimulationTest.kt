@@ -82,7 +82,7 @@ class AdaptiveAthleteSimulationTest {
             weekStart = { week, monday ->
                 if (week == 10) {
                     sim.interruption =
-                        WeeklyCoaching.Interruption(monday.minusWeeks(2), monday, "Illness")
+                        WeeklyCoaching.Interruption(monday.minusDays(7L * (2)), monday, "Illness")
                 }
                 // After about three months of running, the runner rebuilds the plan from what
                 // they have recorded (the app's "Rebuild remaining programme").
@@ -99,8 +99,15 @@ class AdaptiveAthleteSimulationTest {
                 .filter { it.category() != WorkoutCategory.RACE }
                 .all { it.distanceKm() == null }
         )
-        // Time-based plans now have lighter weeks.
-        val minutes = sim.weeks.take(8).map { it.plannedMinutes }
+        // Time-based plans now have lighter weeks (as generated; holds also shorten minutes).
+        val minutes =
+            first
+                .workouts()
+                .filter { it.category() != WorkoutCategory.RACE }
+                .groupBy { (it.date().toEpochDay() - start.toEpochDay()) / 7 }
+                .entries
+                .sortedBy { it.key }
+                .map { e -> e.value.sumOf { it.duration()!!.getSeconds() / 60 } }
         assertTrue(minutes[3] < minutes[2] && minutes[7] < minutes[6], "$minutes")
         // No structured sessions are ever introduced to this beginner before the rebuild, and no
         // interval or threshold session at all within the first 20 weeks.
@@ -161,7 +168,7 @@ class AdaptiveAthleteSimulationTest {
             sim.gym(monday.plusDays(2), hardLegs = false, upper = true)
             sim.gym(monday.plusDays(4), hardLegs = false, upper = false)
         }
-        for (w in 1..4) gymWeek(start.minusWeeks(w.toLong()))
+        for (w in 1..4) gymWeek(start.minusDays(7L * (w.toLong())))
         // An earlier 10K before the break (53:00), so a later result can show improvement.
         sim.results +=
             RecordedResult(
@@ -369,12 +376,10 @@ class AdaptiveAthleteSimulationTest {
                 it.category() == WorkoutCategory.RACE_PACE_RUN
             }
         )
-        // Repeated reductions while strain continued do not compound below about 60% of the
-        // original prescription.
-        assertTrue(
-            sim.weeks.subList(16, 22).all { it.plannedKm >= 30.0 },
-            "${planned.subList(16, 22)}",
-        )
+        // Strain that continues after a reduction may be reduced further, and an easy week is
+        // offered (owner decision); close to race day the review warns about readiness.
+        assertTrue(sim.events().any { it.contains("easy-week") }, "${sim.events()}")
+        assertTrue(sim.events().any { it.contains("reduced more than once") }, "${sim.events()}")
         // The missed travel week is not made up.
         assertTrue(planned[8] <= planned[6] * 1.10 + 1)
         // Accumulated fatigue is answered by reduce or hold.

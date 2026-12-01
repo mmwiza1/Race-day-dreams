@@ -42,6 +42,10 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   4. the normal signed development release.
 - **The iOS UI-step investigation** (section 10 of the Part 3 record) must be acted on before the
   final release verification.
+- **Owner amendments after review** are implemented (section 8 of the Part 3 record).
+- **First CI step of Part 3A:** compile the shared tests on Kotlin/Native. Part 3's first run
+  failed on a JVM-only `minusWeeks` in tests, since fixed but not yet re-verified on CI. Shared test
+  code must use only the `expect` `LocalDate` API.
 - **NHS Couch to 5K is not implemented.** The beginner plan is original; see
   `LICENCES_AND_ATTRIBUTION.md`.
 

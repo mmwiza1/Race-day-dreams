@@ -229,6 +229,14 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                     request.recentLongestKm()?.takeIf { it > 0 } ?: longestEvidence,
                 )
         val longBase = if (established) min(longestNow, base * .7) else 0.0
+        // Part 3 (owner decision): a long run above the growth limit is only held when recent
+        // reliable evidence shows it is tolerated now: a counted run at least that long in the last
+        // 30 days, or a recently confirmed manual baseline. Never for a returning runner on the
+        // strength of historical mileage.
+        val demonstratedLong =
+            established &&
+                reentry == null &&
+                (manualCurrent || (request.recentLongestKm() ?: 0.0) >= longBase - .05)
         val distance = goal.distance().kilometres()
         var taperDays =
             if (race == null) 0
@@ -486,17 +494,22 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
             var longKm =
                 min(
                     max(minOf(longCap, phaseLongCap, durationCap), heldLong),
-                    // Growth stops at the concentration limit; a long run the runner already does
-                    // is held within the 70% safeguard (Piece 3 owner decision).
+                    // Growth stops at the concentration limit. A long run the runner already does
+                    // is
+                    // held within the 70% safeguard (Piece 3) only when recent reliable evidence
+                    // shows it is tolerated now (owner decision, Part 3).
                     min(
                         progressionLimit,
-                        max(min(guided, weekly * concentration), min(heldLong, weekly * .7)),
+                        max(
+                            min(guided, weekly * concentration),
+                            min(heldLong, weekly * (if (demonstratedLong) .7 else concentration)),
+                        ),
                     ),
                 )
             longKm = min(longKm, longCap)
             val concentrated =
-                guided > weekly * concentration + .05 &&
-                    heldLong <= weekly * concentration &&
+                max(guided, heldLong) > weekly * concentration + .05 &&
+                    (!demonstratedLong || heldLong <= weekly * concentration) &&
                     longKm >= weekly * concentration - .05
             val durationLimited = durationCap < weekly * longShare && longKm >= durationCap - .05
             // General-fitness maintenance also holds the long run at the runner's own level.

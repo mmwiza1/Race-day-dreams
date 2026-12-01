@@ -154,8 +154,14 @@ internal object QualityWorkouts {
     ): Session? {
         if (readiness < Readiness.CONTROLLED) return null
         if (template == Template.PROGRESSION) return progression(km, occurrence)
-        val s = shape(template)
-        val coolDown = 1.0
+        // Part 3 (owner decision): a day of about 4–5.5 km is too short for 1.6 km threshold
+        // repetitions with a proper warm-up and cool-down, so it gets a shorter controlled format,
+        // 2–3 × 1 km with 90 s jog, still with at least 1 km warm-up and 0.8 km cool-down.
+        val short = template == Template.THRESHOLD && km >= 4.0 && km < 5.6
+        val s =
+            if (short) Shape(1.0, 90, 2, 3, 3, 6.0, WorkoutCategory.TEMPO_THRESHOLD_RUN)
+            else shape(template)
+        val coolDown = if (short) .8 else 1.0
         // Faster repetitions need a fuller warm-up; threshold on a shorter day can start after 1
         // km.
         val minimumWarmUp = if (km >= 8) 2.0 else if (template == Template.THRESHOLD) 1.0 else 1.5
@@ -286,7 +292,10 @@ internal object QualityWorkouts {
                 Template.PROGRESSION -> ""
             }
         val dose =
-            if (reduced) " A shorter, familiar version to stay sharp without tiring you." else ""
+            (if (short) " A short format that fits this day with a full warm-up and cool-down."
+            else "") +
+                if (reduced) " A shorter, familiar version to stay sharp without tiring you."
+                else ""
         return Session(template, s.category, segments, "$name. $purpose$dose")
     }
 

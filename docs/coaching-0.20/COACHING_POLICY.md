@@ -215,8 +215,15 @@ longest endurance run related to performance and running injuries*, Scand J Med 
     days): 5K 8 km, 10K 12 km, half 16 km, marathon 28 km.
   - **Growth limit (new):** growth stops at 70% (2 days), 60% (3), 50% (4) or 45% (5 or more) of
     the week, so other runs keep useful distance.
-  - **Existing long runs (Piece 3 owner decision):** a long run the runner already does is held
-    up to 70% of the week.
+  - **Existing long runs (amended by the owner after Part 3 review):** a long run the runner
+    already does is held up to 70% of the week only with recent reliable evidence that it is
+    tolerated now:
+    - a counted run at least that long in the last 30 days (partial and time-only recordings do
+      not count); or
+    - a manual baseline confirmed within 21 days.
+
+    Otherwise the growth limit applies. It never applies automatically to a returning runner on the
+    strength of historical mileage.
   - **30-day guide (new):** long runs grow from the longest run of the last 30 days. Each step is
     about 10% (at most 1.5 km).
   - **Phase limits (new):** 80% of the distance's ceiling in foundation, 90% in endurance
@@ -253,10 +260,15 @@ longest endurance run related to performance and running injuries*, Scand J Med 
     a template. Controlled runners start at the minimum, Performance at the controlled dose.
   - **Readiness and capacity:** readiness, the day's distance and the session time decide the
     session. If it does not fit, the day stays easy with strides.
+  - **Short threshold format (owner amendment):** on days of about 4–5.5 km, too short for
+    1.6 km repetitions:
+    - 2–3 × 1 km at threshold effort, with a 90 s jog;
+    - at least 1 km of warm-up and 0.8 km of cool-down;
+    - below about 4.1 km the day stays easy.
   - **Paces:** from recent race results only (Riegel-style), never from a goal time; otherwise by
     effort.
   - **Variety:** deterministic rotation, no random variation.
-- **Heuristic:** the rotation and the dose steps.
+- **Heuristic:** the rotation, the dose steps and the short format.
 
 ### Two-day programmes (owner decision)
 
@@ -317,9 +329,19 @@ longest endurance run related to performance and running injuries*, Scand J Med 
 ### Adaptation
 
 - **Policy (all choices optional; nothing changes without the runner):**
-  - **Hold or reduce** is offered only while strain is reported in the reviewed week:
-    - hold keeps the coming weeks at what was recorded;
-    - reduce goes to 80% of it, but never below 60% of that week's original prescription.
+  - **Hold or reduce** is offered only while strain is reported in the reviewed week.
+  - **Hold** keeps the coming weeks at what was recorded. On run/walk plans it limits minutes to
+    the time recorded (owner amendment).
+  - **Reduce, as a one-off:** 80% of what was recorded, not below about 60% of that week's
+    original prescription. This prevents compounding from a single bad week.
+  - **Continued strain (owner amendment):** when strain continues after an earlier hold,
+    reduction or easy week (within three weeks):
+    - the floor no longer applies, and reduce is 80% of what was recorded;
+    - "Take an easy week" is offered: next week at about half, all easy, then the gradual rebuild;
+    - the recommendation suggests an easy week or rest, and advice from a qualified health
+      professional for pain or illness;
+    - within eight weeks of a race, the review warns that training has been reduced more than once
+      and that missed training is not made up, and shows the readiness effect.
   - **Gradual rebuild (new):** after a hold, reduction or return bridge, later weeks rebuild by
     about 10% a week from the adjusted level instead of jumping back to where the calendar had
     reached. In the taper they step down.
@@ -337,6 +359,8 @@ longest endurance run related to performance and running injuries*, Scand J Med 
     get pace guides.
   - **Session proposals:** one per workout and plan version.
 - **Heuristic:** every factor above.
+- **Owner status:** these heuristics are provisionally approved (Part 3 review), with the
+  continued-strain amendment above.
 
 ### Readiness and explanations
 
