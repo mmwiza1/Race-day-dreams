@@ -19,10 +19,12 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -943,8 +945,37 @@ class GymNowScreenTest {
     private fun awaitReady() = await { true }
 
     private fun await(condition: () -> Boolean) {
-        compose.waitUntil(20_000) {
-            !model.state.value.loading && !model.state.value.busy && condition()
+        try {
+            compose.waitUntil(20_000) {
+                !model.state.value.loading && !model.state.value.busy && condition()
+            }
+        } catch (timeout: androidx.compose.ui.test.ComposeTimeoutException) {
+            // Report what the screen model was doing, so an intermittent timeout can be explained.
+            val state = model.state.value
+            throw AssertionError(
+                "Gym condition not met in 20 s: loading=${state.loading} busy=${state.busy} " +
+                    "error=${state.error} notice=${state.notice} " +
+                    "pending=${state.view?.pending() != null} form=${state.form} " +
+                    "sets=${execution()?.actualSets()?.size} status=${execution()?.status()}" +
+                    "\nroot=${runCatching { compose.onRoot().fetchSemanticsNode().boundsInRoot }.getOrNull()}" +
+                    "\nsave=" +
+                    runCatching {
+                            compose
+                                .onAllNodesWithText("Save actual set")
+                                .fetchSemanticsNodes()
+                                .joinToString { "${it.boundsInRoot} ${it.config}" }
+                        }
+                        .getOrNull() +
+                    "\nfields=" +
+                    runCatching {
+                            compose
+                                .onAllNodes(hasSetTextAction())
+                                .fetchSemanticsNodes()
+                                .joinToString { "${it.boundsInRoot} ${it.config}" }
+                        }
+                        .getOrNull(),
+                timeout,
+            )
         }
         assertNull("Real gym operation failed: ${model.state.value.error}", model.state.value.error)
     }
