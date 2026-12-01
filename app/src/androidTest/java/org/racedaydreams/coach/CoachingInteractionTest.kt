@@ -101,7 +101,12 @@ class CoachingInteractionTest {
         compose.onNodeWithText("Indoor treadmill run").performScrollTo().performClick()
         enter("Actual distance (km)", "5")
         enter("Duration", "31:20")
-        enter("Start time (HH:mm, local)", "00:01")
+        // A completed run must end before now, so a fixed early start time fails shortly after
+        // midnight (main run on f3360449 at 00:10). Start an hour ago instead, on yesterday's date
+        // when that hour falls before midnight.
+        val start = java.time.LocalDateTime.now().minusHours(1).withSecond(0).withNano(0)
+        if (start.toLocalDate() != LocalDate.now()) choosePastDate("Start date")
+        enter("Start time (HH:mm, local)", start.toLocalTime().toString())
         compose.onNodeWithText("Save treadmill run").performScrollTo().performClick()
         compose.waitUntil(20_000) { FeatureStore(context).activitySummaries().size == 1 }
         val result = FeatureStore(context).activitySummaries().single()

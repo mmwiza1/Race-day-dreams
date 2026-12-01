@@ -943,8 +943,20 @@ class GymNowScreenTest {
     private fun awaitReady() = await { true }
 
     private fun await(condition: () -> Boolean) {
-        compose.waitUntil(20_000) {
-            !model.state.value.loading && !model.state.value.busy && condition()
+        try {
+            compose.waitUntil(20_000) {
+                !model.state.value.loading && !model.state.value.busy && condition()
+            }
+        } catch (timeout: androidx.compose.ui.test.ComposeTimeoutException) {
+            // Report what the screen model was doing, so an intermittent timeout can be explained.
+            val state = model.state.value
+            throw AssertionError(
+                "Gym condition not met in 20 s: loading=${state.loading} busy=${state.busy} " +
+                    "error=${state.error} notice=${state.notice} " +
+                    "pending=${state.view?.pending() != null} form=${state.form} " +
+                    "sets=${execution()?.actualSets()?.size} status=${execution()?.status()}",
+                timeout,
+            )
         }
         assertNull("Real gym operation failed: ${model.state.value.error}", model.state.value.error)
     }
