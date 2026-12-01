@@ -69,7 +69,11 @@ class CrossWeekSchedulingTest {
                 )) {
                 for (b in listOf(experienced, intermediate)) {
                     val p = plan(distance, set, DayOfWeek.SUNDAY, b)
-                    assertEquals(19, CoachingFixtures.quality(p), "$distance $set")
+                    // Part 3: the intermediate runner's cutback-week runs can be slightly too
+                    // short for a session since long runs take a smaller share of the week.
+                    val q = CoachingFixtures.quality(p)
+                    if (b == experienced) assertEquals(19, q, "$distance $set")
+                    else assertTrue(q in 17..19, "$distance $set $q")
                     demandingAreSpaced(p)
                 }
             }
@@ -184,13 +188,23 @@ class CrossWeekSchedulingTest {
             0,
             CoachingFixtures.quality(plan(RaceDistance.GENERAL_FITNESS, set, DayOfWeek.SUNDAY)),
         )
-        // Two running days: one is the long run, the other stays easy with strides.
+        // Two running days without enough consistent evidence stay easy with strides (Part 3:
+        // an established, consistent runner on two days gets a session every other week).
+        val newer = CoachingFixtures.manual(start, 30.0, 2.0, 12.0, 4)
         assertEquals(
             0,
             CoachingFixtures.quality(
-                plan(RaceDistance.HALF_MARATHON, days("MO", "TH"), DayOfWeek.MONDAY)
+                plan(RaceDistance.HALF_MARATHON, days("MO", "TH"), DayOfWeek.MONDAY, newer)
             ),
         )
+        val twoDay = plan(RaceDistance.HALF_MARATHON, days("MO", "TH"), DayOfWeek.MONDAY)
+        val weeks =
+            twoDay
+                .workouts()
+                .filter { it.category() !in CoachingFixtures.easy }
+                .map { (it.date().toEpochDay() - start.toEpochDay()) / 7 }
+        assertTrue(weeks.isNotEmpty())
+        for (i in 1 until weeks.size) assertTrue(weeks[i] - weeks[i - 1] >= 2, "$weeks")
     }
 
     @Test

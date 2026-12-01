@@ -49,6 +49,7 @@ object ConstraintScheduler {
         wantQuality: Boolean,
         raceDate: LocalDate?,
         previousDemanding: LocalDate? = null,
+        lightGymDays: Set<org.racedaydreams.domain.time.DayOfWeek> = emptySet(),
     ): Schedule {
         fun recovered(day: LocalDate) =
             previousDemanding == null || day.toEpochDay() - previousDemanding.toEpochDay() >= 2
@@ -111,7 +112,10 @@ object ConstraintScheduler {
                         val demanding = d == longDay || d == quality
                         if (demanding && d.minusDays(1) in hardLowerBody) cost += 120
                         if (demanding && d in hardLowerBody) cost += 90
-                        if (demanding && d.minusDays(1).getDayOfWeek() in preferences.gymDays())
+                        // Part 3: a gym weekday the runner's logs show as light (no hard
+                        // lower-body work) carries no cost; an unknown one a small preference.
+                        val gym = d.minusDays(1).getDayOfWeek()
+                        if (demanding && gym in preferences.gymDays() && gym !in lightGymDays)
                             cost += 4
                     }
                     if (cost < bestCost) {

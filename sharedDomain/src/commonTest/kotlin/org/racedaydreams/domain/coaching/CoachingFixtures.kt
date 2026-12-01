@@ -25,6 +25,9 @@ internal object CoachingFixtures {
             WorkoutCategory.ZONE_2_RUN,
             WorkoutCategory.LONG_RUN,
             WorkoutCategory.RACE,
+            // Part 3: an aerobic progression run (easy, finishing steady) before the session
+            // window is not a structured session.
+            WorkoutCategory.PROGRESSION_RUN,
         )
 
     fun instant(day: LocalDate, hour: Int = 7): Instant =

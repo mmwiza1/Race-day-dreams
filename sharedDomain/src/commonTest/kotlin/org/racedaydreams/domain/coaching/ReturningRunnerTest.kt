@@ -177,7 +177,9 @@ class ReturningRunnerTest {
         val plan = CoachingFixtures.generate(half(start), baseline, start)
         val week = firstFullWeek(plan).first
         assertTrue(week in 44.0..52.0, "$week")
-        assertTrue(plan.workouts().first().note()!!.contains("because you have already run about"))
+        assertTrue(
+            plan.workouts().first().note()!!.contains("your one complete week of running since")
+        )
     }
 
     @Test
@@ -349,9 +351,14 @@ class ReturningRunnerTest {
                 longs.count { it.date().getDayOfWeek() == DayOfWeek.MONDAY } >= longs.size * 0.8
             )
         }
-        // Two running days: easy with strides only. Three: structured sessions once returning
-        // weeks are over, never on the long-run Monday.
-        assertEquals(0, CoachingFixtures.quality(two))
+        // Part 3 (owner decision): two running days can hold a controlled session every other
+        // week once the returning weeks are over, because this runner was established and
+        // consistent before the break. Three days: one a week. Never on the long-run Monday.
+        val twoSessions = two.workouts().filter { it.category() !in CoachingFixtures.easy }
+        assertTrue(twoSessions.isNotEmpty())
+        assertTrue(twoSessions.all { it.date().toEpochDay() - start.toEpochDay() >= 14 })
+        val twoWeeks = twoSessions.map { (it.date().toEpochDay() - start.toEpochDay()) / 7 }
+        for (i in 1 until twoWeeks.size) assertTrue(twoWeeks[i] - twoWeeks[i - 1] >= 2)
         assertTrue(CoachingFixtures.quality(three) > 0)
         assertTrue(
             three

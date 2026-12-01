@@ -193,7 +193,9 @@ object AdaptiveCoaching {
         options.add(
             AdjustmentProposal.Option("rest", "Rest instead", AdjustmentProposal.Action.REST, null)
         )
-        val id = StrengthProgrammeEditor.nameUuid(version.id() + next.id() + evidenceIds)
+        // Part 3: one proposal per workout and plan version. New evidence about the same workout
+        // does not re-prompt a runner who has already decided; a new plan version can.
+        val id = StrengthProgrammeEditor.nameUuid(version.id() + next.id())
         return AdjustmentProposal(
             id,
             version.id(),

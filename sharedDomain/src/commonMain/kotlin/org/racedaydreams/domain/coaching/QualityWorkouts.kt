@@ -37,6 +37,11 @@ internal object QualityWorkouts {
         INTERVALS_10K,
         HALF_PACE,
         MARATHON_PACE,
+        /**
+         * Part 3: an aerobic progression run (easy, finishing steady) for established runners
+         * before the race-specific window opens. Effort-based; it is the week's one structured run.
+         */
+        PROGRESSION,
     }
 
     /** Training paces in seconds per km, from the closest recent race result; null without one. */
@@ -116,6 +121,7 @@ internal object QualityWorkouts {
             Template.HALF_PACE -> Shape(2.0, 120, 2, 3, 4, 7.0, WorkoutCategory.RACE_PACE_RUN)
             // One steady block: the marathon is the one distance practised continuously.
             Template.MARATHON_PACE -> Shape(1.0, 0, 5, 8, 14, 6.0, WorkoutCategory.RACE_PACE_RUN)
+            Template.PROGRESSION -> Shape(1.0, 0, 2, 3, 4, 5.0, WorkoutCategory.PROGRESSION_RUN)
         }
 
     /** About how far a recovery jog covers, for fitting a session into its planned distance. */
@@ -132,6 +138,11 @@ internal object QualityWorkouts {
     /**
      * Builds [template] within [km] for [readiness]. [reduced] (taper or after hard legs) uses the
      * smallest dose. Returns null when the session does not fit, so the day stays easy.
+     *
+     * Part 3: [occurrence] is how many times this template has already been planned. The dose grows
+     * by one repetition (or 1 km of marathon pace) every second time, from a starting dose up to
+     * the readiness maximum, so a block progresses through structure rather than only distance.
+     * Deterministic: the same plan inputs give the same sessions.
      */
     fun build(
         template: Template,
@@ -139,17 +150,21 @@ internal object QualityWorkouts {
         readiness: Readiness,
         paces: Paces,
         reduced: Boolean,
+        occurrence: Int = 0,
     ): Session? {
         if (readiness < Readiness.CONTROLLED) return null
+        if (template == Template.PROGRESSION) return progression(km, occurrence)
         val s = shape(template)
         val coolDown = 1.0
         // Faster repetitions need a fuller warm-up; threshold on a shorter day can start after 1
         // km.
         val minimumWarmUp = if (km >= 8) 2.0 else if (template == Template.THRESHOLD) 1.0 else 1.5
         val recoveryKm = s.recoverySeconds * RECOVERY_KM_PER_SECOND
-        val maxReps =
-            if (reduced) s.minReps
-            else if (readiness == Readiness.PERFORMANCE) s.performanceReps else s.controlledReps
+        val ceilingReps =
+            if (readiness == Readiness.PERFORMANCE) s.performanceReps else s.controlledReps
+        val startReps = if (readiness == Readiness.PERFORMANCE) s.controlledReps else s.minReps
+        val step = if (template == Template.MARATHON_PACE) occurrence else occurrence / 2
+        val maxReps = if (reduced) s.minReps else minOf(ceilingReps, startReps + step)
         val room = km - coolDown - minimumWarmUp
         var reps =
             if (template == Template.MARATHON_PACE) floor(room).toInt()
@@ -166,6 +181,7 @@ internal object QualityWorkouts {
                 Template.INTERVALS_10K -> paces.tenK
                 Template.HALF_PACE -> paces.half
                 Template.MARATHON_PACE -> paces.marathon
+                Template.PROGRESSION -> null
             }
         val effort =
             when (template) {
@@ -179,6 +195,7 @@ internal object QualityWorkouts {
                     "Half-marathon effort: steady and sustainable; slower if it feels like racing."
                 Template.MARATHON_PACE ->
                     "Marathon effort: relaxed and steady; practise rhythm, drinks and fuelling."
+                Template.PROGRESSION -> ""
             }
         val paceNote =
             if (pace != null) " Pace guide from ${paces.source}; effort comes first."
@@ -256,6 +273,7 @@ internal object QualityWorkouts {
                 Template.HALF_PACE ->
                     "Half-marathon pace: $reps × 2 km with ${minutes(s.recoverySeconds)} jog"
                 Template.MARATHON_PACE -> "Marathon pace: ${km(work)} steady inside an easy run"
+                Template.PROGRESSION -> ""
             }
         val purpose =
             when (template) {
@@ -265,10 +283,50 @@ internal object QualityWorkouts {
                     "Builds speed for your race in short pieces, with recoveries so it stays controlled."
                 Template.HALF_PACE -> "Practises the steady rhythm you will hold on race day."
                 Template.MARATHON_PACE -> "Practises race rhythm and fuelling on tired legs."
+                Template.PROGRESSION -> ""
             }
         val dose =
             if (reduced) " A shorter, familiar version to stay sharp without tiring you." else ""
         return Session(template, s.category, segments, "$name. $purpose$dose")
+    }
+
+    /**
+     * An easy run whose last part builds to a steady, comfortably strong effort (RPE about 5). It
+     * needs at least 6 km; the steady finish grows from 2 to 4 km over the block. Effort-based.
+     */
+    private fun progression(km: Double, occurrence: Int): Session? {
+        if (km < 6) return null
+        val steady = minOf(4.0, 2.0 + occurrence / 2, floor(km * .35))
+        if (steady < 2) return null
+        val segments =
+            listOf(
+                WorkoutSegment(
+                    WorkoutSegment.Kind.RUN,
+                    round1(km - steady),
+                    null,
+                    null,
+                    null,
+                    null,
+                    3.0,
+                    "Easy conversational running.",
+                ),
+                WorkoutSegment(
+                    WorkoutSegment.Kind.RUN,
+                    steady,
+                    null,
+                    null,
+                    null,
+                    null,
+                    5.0,
+                    "Build gradually to a steady, comfortably strong effort: you can still speak in short sentences. Never a race; ease back if it feels hard.",
+                ),
+            )
+        return Session(
+            Template.PROGRESSION,
+            WorkoutCategory.PROGRESSION_RUN,
+            segments,
+            "Progression run: easy, finishing with ${km(steady)} steady. Builds aerobic strength before harder sessions begin, by effort rather than pace.",
+        )
     }
 
     /**

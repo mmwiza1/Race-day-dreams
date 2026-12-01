@@ -36,17 +36,17 @@ PHASE ENDURANCE_DEVELOPMENT 2026-11-21..2027-01-17
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null
   RUN|null km|PT7M|RPE 3.0|pace null..null
   COOL_DOWN|null km|PT5M|RPE 2.0|pace null..null
-2026-11-17|ZONE_2_RUN|null km|PT17M
+2026-11-17|ZONE_2_RUN|null km|PT15M
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null
-  RUN|null km|PT7M|RPE 3.0|pace null..null
+  RUN|null km|PT5M|RPE 3.0|pace null..null
   COOL_DOWN|null km|PT5M|RPE 2.0|pace null..null
-2026-11-19|ZONE_2_RUN|null km|PT17M
+2026-11-19|ZONE_2_RUN|null km|PT15M
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null
-  RUN|null km|PT7M|RPE 3.0|pace null..null
+  RUN|null km|PT5M|RPE 3.0|pace null..null
   COOL_DOWN|null km|PT5M|RPE 2.0|pace null..null
-2026-11-22|LONG_RUN|null km|PT17M
+2026-11-22|LONG_RUN|null km|PT15M
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null
-  RUN|null km|PT7M|RPE 3.0|pace null..null
+  RUN|null km|PT5M|RPE 3.0|pace null..null
   COOL_DOWN|null km|PT5M|RPE 2.0|pace null..null
 2026-11-24|ZONE_2_RUN|null km|PT19M
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null
@@ -84,17 +84,17 @@ PHASE ENDURANCE_DEVELOPMENT 2026-11-21..2027-01-17
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null
   RUN|null km|PT11M|RPE 3.0|pace null..null
   COOL_DOWN|null km|PT5M|RPE 2.0|pace null..null
-2026-12-15|ZONE_2_RUN|null km|PT21M
+2026-12-15|ZONE_2_RUN|null km|PT16M
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null
-  RUN|null km|PT11M|RPE 3.0|pace null..null
+  RUN|null km|PT6M|RPE 3.0|pace null..null
   COOL_DOWN|null km|PT5M|RPE 2.0|pace null..null
-2026-12-17|ZONE_2_RUN|null km|PT21M
+2026-12-17|ZONE_2_RUN|null km|PT16M
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null
-  RUN|null km|PT11M|RPE 3.0|pace null..null
+  RUN|null km|PT6M|RPE 3.0|pace null..null
   COOL_DOWN|null km|PT5M|RPE 2.0|pace null..null
-2026-12-20|LONG_RUN|null km|PT21M
+2026-12-20|LONG_RUN|null km|PT16M
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null
-  RUN|null km|PT11M|RPE 3.0|pace null..null
+  RUN|null km|PT6M|RPE 3.0|pace null..null
   COOL_DOWN|null km|PT5M|RPE 2.0|pace null..null
 2026-12-22|ZONE_2_RUN|null km|PT23M
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null
@@ -132,15 +132,15 @@ PHASE ENDURANCE_DEVELOPMENT 2026-11-21..2027-01-17
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null
   RUN|null km|PT15M|RPE 3.0|pace null..null
   COOL_DOWN|null km|PT5M|RPE 2.0|pace null..null
-2027-01-12|ZONE_2_RUN|null km|PT25M
+2027-01-12|ZONE_2_RUN|null km|PT20M
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null
-  RUN|null km|PT15M|RPE 3.0|pace null..null
+  RUN|null km|PT10M|RPE 3.0|pace null..null
   COOL_DOWN|null km|PT5M|RPE 2.0|pace null..null
-2027-01-14|ZONE_2_RUN|null km|PT25M
+2027-01-14|ZONE_2_RUN|null km|PT20M
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null
-  RUN|null km|PT15M|RPE 3.0|pace null..null
+  RUN|null km|PT10M|RPE 3.0|pace null..null
   COOL_DOWN|null km|PT5M|RPE 2.0|pace null..null
-2027-01-17|LONG_RUN|null km|PT25M
+2027-01-17|LONG_RUN|null km|PT20M
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null
-  RUN|null km|PT15M|RPE 3.0|pace null..null
+  RUN|null km|PT10M|RPE 3.0|pace null..null
   COOL_DOWN|null km|PT5M|RPE 2.0|pace null..null
