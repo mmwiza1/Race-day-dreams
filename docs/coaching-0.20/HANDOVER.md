@@ -90,7 +90,13 @@
     - **Separate from the earlier iOS UI timeout.**
   - **The fixed head is not yet compiled on Kotlin/Native.** That needs one focused run, the first
     CI step of Part 3A or on request.
-  - **`android-shared`:** result below.
+  - **`android-shared` (`035b1965`):**
+    - the shared JVM tests and retained domain suites passed;
+    - 845 of 846 instrumented tests passed;
+    - the one failure is the same `GymNowScreenTest#explicitPausedRecoveryRetainsTimedActualsAndUnsubmittedFormAtLargeTextInDarkMode`
+      ("Gym condition not met in 20 s", the set form left unsubmitted).
+    - **Now the third failure in three runs.** It is consistent enough to treat as a likely real
+      defect rather than a flake; it is first in line for Part 3A.
 - **Not verified:** the new confirm button is not rendered (no renderer here). Render it at the
   Part 3A or release screenshot gate.
 

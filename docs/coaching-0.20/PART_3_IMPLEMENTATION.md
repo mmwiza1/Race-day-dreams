@@ -262,6 +262,9 @@ See [ADAPTIVE_SIMULATION_RESULTS.md](ADAPTIVE_SIMULATION_RESULTS.md).
 - **Similar risks checked:** a search for other JVM-only calls in the Part 3 diff (`minusWeeks`,
   `toSortedMap`, `String.format`, `LocalDate.isBefore/isAfter`) found none. The one `isBefore` is on
   the shared `Instant`, which has it.
+- **`android-shared` in the same run:** shared JVM and domain suites passed, and 845 of 846
+  instrumented tests passed. The only failure is the `GymNowScreenTest` paused-recovery timeout
+  (section 10), now seen in three of three runs.
 - **Not yet confirmed on CI:** the fixed head has not been compiled on Kotlin/Native. That needs
   one focused "Shared Android and iOS checks" run, deliberately not started here (no unnecessary
   CI). It should be the first CI step of Part 3A, or run on request.
