@@ -15,7 +15,20 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Active task — 0.19 running reliability programme, Part 1B · MAJOR
+## Active task — 0.19 running reliability programme, Part 1C · MAJOR
+
+- Part 1C (recording quality, data integrity, final GPS hardening) is committed on
+  `feature/0.19-running-reliability` from `52b21729`: `9736e2f6`, `4ca50bf2` and the documentation
+  commit. Read [PART_1C_IMPLEMENTATION.md](docs/reliability-0.19/PART_1C_IMPLEMENTATION.md) first.
+- iOS is verified only in CI. Check
+  [run 46674568745](https://github.com/mmwiza1/Race-day-dreams/actions/runs/46674568745) and record
+  the result in the handover.
+- An owner test build needs the signing proposal in section 12 approved. Then comes the staged
+  physical run in section 11. Do not claim GPS is fixed without it.
+- Stop for owner review. Part 1D or Part 2 needs explicit approval. No version bump, release or
+  main merge is authorised.
+
+## Previous task — 0.19 running reliability programme, Part 1B · MAJOR
 
 - Part 1B (GPS reliability implementation) is committed on `feature/0.19-running-reliability`
   from `c7b2e9cc`: commits `3f3bab6c`, `360d6106` and the documentation commit. Read

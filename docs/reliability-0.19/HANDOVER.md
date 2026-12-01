@@ -75,3 +75,33 @@
   - the iOS compile (macOS CI only).
 - **Stop:** wait for owner review and explicit approval before Part 1C. Do not merge, bump the
   version or publish.
+
+## Part 1C implementation (Claude, 1 December 2026)
+
+- **Record:** [PART_1C_IMPLEMENTATION.md](PART_1C_IMPLEMENTATION.md).
+- **Commits:** `9736e2f6` (implementation), `4ca50bf2` (instrumentation, iOS contract, wording),
+  then the documentation commit.
+- **Delivered:**
+  - durable recording quality (Measured / Partial / Time only, plus Legacy) assessed once at finish
+    on Android and in the shared (iOS) finalisation;
+  - partial and time-only runs have no counted distance, so every distance consumer, and older app
+    versions, treat it as unknown;
+  - live coaching uses live distance only (no historical cues, no cursor jump);
+  - a bounded finish flush and boundary;
+  - a named pause-boundary rejection;
+  - failed-registration cleanup and a notification during sustained loss;
+  - explicit time-only saving;
+  - incomplete runs never win duplicate selection by source priority.
+- **Verified:**
+  - shared JVM: 656 + 692 + 44 tests, plus the domain suites;
+  - Android API 28 emulator: the targeted recording, storage, backup and live-run classes.
+- **Pre-existing:** `RecordingAvailabilityTest` fails identically on the Part 1A baseline in this
+  emulator (first-run page shown).
+- **iOS:** verified only in CI —
+  [run 46674568745](https://github.com/mmwiza1/Race-day-dreams/actions/runs/46674568745)
+  (`workflow_dispatch`, one run).
+- **Test build:** no safe branch-signed delivery exists. The proposal (an owner-approved manual
+  signing job producing a private artifact, version code 32) is in section 12 of the record. It
+  needs owner approval.
+- **Next:** the owner's normal S24 run (staged plan, section 11).
+- **Stop.** Do not merge, bump the version or publish. Part 1D and Part 2 need explicit approval.
