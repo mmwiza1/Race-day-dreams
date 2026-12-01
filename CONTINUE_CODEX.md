@@ -15,7 +15,24 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Active task — 0.19 running reliability programme, Part 1C · MAJOR
+## Active task — 0.20 coaching correctness, Part 2 · MAJOR
+
+- **Branch:** `feature/0.20-coaching-correctness`, from main `b3c13c32`.
+- **Part 2 is done:**
+  - cross-week quality scheduling (the Monday/Sunday defect);
+  - returning-runner restart;
+  - readiness across short breaks;
+  - accurate explanations.
+- **Records:** read [docs/coaching-0.20/HANDOVER.md](docs/coaching-0.20/HANDOVER.md) and
+  [PART_2_IMPLEMENTATION.md](docs/coaching-0.20/PART_2_IMPLEMENTATION.md).
+- **Stop:** wait for owner review before Part 3. No version bump, merge or publication until both
+  parts are approved; the next published build is 0.20.0-test1 / 33.
+- **0.19.0-test1 / 32:** published from `b3c13c32`, and its APK, certificate and upgrade from 0.18
+  are verified. The publication record is in `docs/reliability-0.19/HANDOVER.md` on
+  `feature/0.19-running-reliability`. Physical GPS acceptance continues during the owner's normal
+  running.
+
+## Previous task — 0.19 running reliability programme, Part 1C · MAJOR
 
 - Part 1C (recording quality, data integrity, final GPS hardening) is committed on
   `feature/0.19-running-reliability` from `52b21729`: `9736e2f6`, `4ca50bf2` and the documentation
