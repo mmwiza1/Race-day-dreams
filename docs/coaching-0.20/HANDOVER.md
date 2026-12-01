@@ -30,7 +30,9 @@
 
 - `47aee1e6`: scheduler and generator fixes (scheduling, returning-runner restart).
 - `2245bb54`: readiness across short breaks, wording and regression tests.
-- The documentation commit that adds this file.
+- `9fe80980`: documentation (this file and the implementation record).
+- `a0319244`: `CONTINUE_CODEX.md` update.
+- The commit that records the CI result.
 
 ## Verification
 
@@ -40,8 +42,26 @@
   - `:sharedUi:testDebugUnitTest` passed;
   - `:app:compileDebugKotlin` passed;
   - format check passed.
-- **iOS:** the new shared tests need Kotlin/Native (macOS). One focused manual run of "Shared
-  Android and iOS checks" is triggered on the documentation commit; its result is recorded below.
+- **CI:** one manual run of "Shared Android and iOS checks" (run 46721775190, on `9fe80980`),
+  with one re-run of its failed jobs. Neither failure involves coaching code, and the run was not
+  re-run again.
+  - **Shared code on both platforms passed in both attempts.** Android shared tests and the iOS
+    Kotlin/Native shared tests (`:sharedDomain:iosX64Test`, which include the new Part 2 tests)
+    passed. So did the iOS shared UI tests, the simulator build, and (in attempt 2) the iOS
+    launch and local-database startup check.
+  - **Android instrumented UI, both attempts:** 845 of 846 passed. The same gym-screen test failed
+    each time: `GymNowScreenTest#explicitPausedRecoveryRetainsTimedActualsAndUnsubmittedFormAtLargeTextInDarkMode`,
+    "Gym condition not met in 20 s" (the set form stayed unsubmitted on the emulator). Part 2 does
+    not touch gym or UI code. Recorded as an emulator timing failure; this test should be looked at
+    separately.
+  - **iOS app UI step "Exercise workout persistence through the iOS app":** it hit its 16-minute
+    step limit in both attempts. Attempt 1: three tests passed before the limit. Attempt 2: four of
+    five passed; `testFavouriteSurvivesRelaunchWithoutLocationPermission` failed with "The fresh
+    app did not reach the first-run choice" after 208 s; the suite took 812 s, and the step then ran
+    out of time while it was exporting results. Each test takes 65–242 s on the hosted simulator.
+    None of these tests exercises plan generation. Recorded as a hosted-simulator speed limit. The
+    step's time limit, or the speed of the simulator, should be looked at separately, before the
+    release CI for 0.20.
 
 ## Next
 

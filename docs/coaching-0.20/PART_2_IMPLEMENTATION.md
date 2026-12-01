@@ -196,8 +196,11 @@ Historical ability is kept: the peak is unchanged.
 - **Platforms:** Android and iOS both generate plans through
   `SharedCoachApplicationServices` → `RunningPlanCoordinator` → `OriginalTrainingPlanGenerator`
   (shared `commonMain`). No platform code changed.
-- **iOS:** Kotlin/Native compile of the new tests runs only on macOS. The one CI run used for this
-  is recorded in the handover.
+- **iOS and CI:** the one manual "Shared Android and iOS checks" run (46721775190), with one re-run
+  of its failed jobs, compiled and passed the new tests on Kotlin/Native (`:sharedDomain:iosX64Test`)
+  and the Android shared tests in both attempts. It still ended as failed because of two UI checks
+  that do not involve coaching: the same Android gym-screen test timed out in both attempts, and
+  the iOS workout-persistence UI step hit its 16-minute limit in both. Details are in the handover.
 
 ## 7. Known limitations
 
