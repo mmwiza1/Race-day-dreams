@@ -126,7 +126,31 @@ import org.racedaydreams.domain.strength.*
                     savedWorkout = true
                 }
             }
-            TextButton(onClick={model.strength.deleteStrength(s.id())}){Text("Delete session and recalculate PBs")}
+            var deleteMenu by remember { mutableStateOf(false) }
+            var confirmDelete by remember { mutableStateOf(false) }
+            Box {
+                TextButton(onClick = { deleteMenu = true }) { Text("Workout options") }
+                DropdownMenu(deleteMenu, { deleteMenu = false }) {
+                    DropdownMenuItem(
+                        text = { Text("Delete workout") },
+                        onClick = { deleteMenu = false; confirmDelete = true },
+                    )
+                }
+            }
+            if (confirmDelete) AlertDialog(
+                onDismissRequest = { confirmDelete = false },
+                title = { Text("Delete this workout?") },
+                text = { Text("The recorded sets will be removed and personal bests recalculated.") },
+                confirmButton = {
+                    TextButton(onClick = {
+                        confirmDelete = false
+                        model.strength.deleteStrength(s.id())
+                    }) { Text("Delete workout") }
+                },
+                dismissButton = {
+                    TextButton(onClick = { confirmDelete = false }) { Text("Cancel") }
+                },
+            )
         }}
         if(state.strengthSessions.size>historyLimit)TextButton(onClick={historyLimit+=20}){Text("Load more workouts")}
         }

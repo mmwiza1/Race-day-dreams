@@ -8,11 +8,11 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
@@ -23,7 +23,6 @@ import org.racedaydreams.coach.strength.StrengthDetailsToggle
 import org.racedaydreams.coach.strength.StrengthEntryField
 import org.racedaydreams.coach.strength.StrengthExerciseHeader
 import org.racedaydreams.coach.strength.StrengthRowState
-import org.racedaydreams.coach.strength.StrengthSetFields
 import org.racedaydreams.coach.strength.StrengthSetTable
 import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.body.MassUnit
@@ -101,6 +100,11 @@ internal fun StrengthForm(
     var warmUp by rememberSaveable { mutableStateOf(false) }
     var dirty by rememberSaveable { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
+    var exerciseSaved by rememberSaveable { mutableStateOf(false) }
+    var exerciseNotice by rememberSaveable { mutableStateOf<String?>(null) }
+    var finishIncludesExercise by rememberSaveable { mutableStateOf(false) }
+    val workoutId = rememberSaveable { editing?.id() ?: UUID.randomUUID().toString() }
+
     val exercise =
         editing?.exercises()?.firstOrNull { it.exercise().id() == selected }?.exercise()
             ?: s.exercises.first { it.id() == selected }
@@ -187,6 +191,8 @@ internal fun StrengthForm(
             ArrayList(refreshed.getOrNull(activeIndex)?.substringAfter('\t')?.split(';').orEmpty())
         clearEntry()
         copied = false
+        exerciseSaved = false
+        exerciseNotice = null
         error = null
     }
 
@@ -200,6 +206,8 @@ internal fun StrengthForm(
                 }
             )
         copied = true
+        exerciseSaved = false
+        exerciseNotice = null
         error = null
     }
 
@@ -223,6 +231,8 @@ internal fun StrengthForm(
             val revised = sets.map(::decodeSet).toMutableList()
             if (operation == null) revised.add(pending) else revised[operation] = pending
             StrengthSession.ExerciseSets(exercise, revised)
+            exerciseSaved = false
+            exerciseNotice = null
             sets = ArrayList(revised.map(::encodeSet))
             dirty = false
             editingSet = null
@@ -251,7 +261,8 @@ internal fun StrengthForm(
             },
             progress =
                 if (sets.isEmpty()) null
-                else "${sets.size} ${if (sets.size == 1) "set" else "sets"} logged · not saved yet",
+                else
+                    "${sets.size} ${if (sets.size == 1) "set" else "sets"} · ${if (exerciseSaved) "saved to workout draft" else "exercise not saved yet"}",
         ) {
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
@@ -270,9 +281,7 @@ internal fun StrengthForm(
                     org.racedaydreams.coach.strength.StrengthChipAction(
                         "Use previous sets",
                         Glyph.LIST,
-                        onClick = {
-                            if (sets.isEmpty() && !dirty) reuse() else confirmReuse = true
-                        },
+                        onClick = { if (sets.isEmpty() && !dirty) reuse() else confirmReuse = true },
                     )
             }
         }
@@ -345,6 +354,7 @@ internal fun StrengthForm(
                                 load,
                                 {
                                     load = it
+                                    exerciseSaved = false
                                     dirty = true
                                 },
                                 KeyboardType.Decimal,
@@ -357,6 +367,7 @@ internal fun StrengthForm(
                                 measure,
                                 {
                                     measure = it
+                                    exerciseSaved = false
                                     dirty = true
                                 },
                                 if (profile.usesDuration()) KeyboardType.Text
@@ -394,6 +405,8 @@ internal fun StrengthForm(
                         onClick = {
                             showActions = false
                             sets = ArrayList(sets.filterIndexed { i, _ -> i != index })
+                            exerciseSaved = false
+                            exerciseNotice = null
                         },
                     )
                 }
@@ -461,6 +474,7 @@ internal fun StrengthForm(
                             {
                                 rir = useRir
                                 effort = ""
+                                exerciseSaved = false
                                 dirty = true
                             },
                             { Text(if (useRir) "RIR" else "RPE") },
@@ -473,6 +487,7 @@ internal fun StrengthForm(
                 effort,
                 {
                     effort = it
+                    exerciseSaved = false
                     dirty = true
                 },
                 true,
@@ -482,19 +497,54 @@ internal fun StrengthForm(
                 warmUp,
                 {
                     warmUp = it
+                    exerciseSaved = false
                     dirty = true
                 },
             )
         }
 
-        val otherBlocks = blocks.withIndex().filter { it.index != activeIndex }
-        if (otherBlocks.isNotEmpty()) {
+        Button(
+            onClick = {
+                if (dirty || editingSet != null) commitSet()
+                if (!dirty && editingSet == null && sets.isNotEmpty()) {
+                    blocks = draftBlocks()
+                    if (activeIndex < 0) activeIndex = blocks.lastIndex
+                    exerciseSaved = true
+                    exerciseNotice = "${exercise.name()} saved to workout draft."
+                } else if (sets.isEmpty() && setError == null) {
+                    setError = "Add at least one set for this exercise."
+                }
+            },
+            enabled = !saving && !s.busy && !exerciseSaved,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        ) {
+            Text("Save exercise")
+        }
+        exerciseNotice?.let {
             Text(
-                "Also in this workout",
+                it,
+                Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
+        if (exerciseSaved)
+            ExercisePicker(
+                s,
+                selected,
+                { switchExercise(it) },
+                "Add another exercise",
+                showExclusionNotice = true,
+            )
+
+        val otherBlocks = blocks.withIndex().filter { it.index != activeIndex }
+        val savedBlocks = blocks.withIndex().filter { it.index != activeIndex || exerciseSaved }
+        if (savedBlocks.isNotEmpty()) {
+            Text(
+                "Saved exercises",
                 style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.padding(top = CoachSpace.Related),
             )
-            otherBlocks.forEach { (index, block) ->
+            savedBlocks.forEach { (index, block) ->
                 val id = block.substringBefore('\t')
                 val name = s.exercises.firstOrNull { it.id() == id }?.name() ?: id
                 val count = block.substringAfter('\t').count { it == ';' } + 1
@@ -503,31 +553,51 @@ internal fun StrengthForm(
                     color = MaterialTheme.colorScheme.surfaceContainerLow,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Row(
-                        Modifier.padding(start = CoachSpace.Inset, end = CoachSpace.Tiny),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(Modifier.weight(1f)) {
-                            Text(name, style = MaterialTheme.typography.titleSmall)
-                            Text(
-                                "$count ${if (count == 1) "set" else "sets"}",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        TextButton(onClick = { switchExercise(id, index) }) { Text("Edit $name") }
-                        TextButton(
-                            onClick = {
-                                blocks = ArrayList(blocks.filterIndexed { i, _ -> i != index })
-                                if (activeIndex > index) activeIndex--
-                            },
-                            colors =
-                                ButtonDefaults.textButtonColors(
-                                    contentColor = MaterialTheme.colorScheme.error
-                                ),
+                    val enlarged = LocalDensity.current.fontScale >= 1.5f
+                    Column(Modifier.padding(CoachSpace.Inset)) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
                         ) {
-                            Text("Remove $name")
+                            GlyphIcon(Glyph.DUMBBELL, MaterialTheme.colorScheme.primary)
+                            Column(Modifier.weight(1f)) {
+                                Text(name, style = MaterialTheme.typography.titleSmall)
+                                Text(
+                                    "$count ${if (count == 1) "set" else "sets"}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            if (!enlarged)
+                                SavedExerciseActions(
+                                    name,
+                                    edit = { switchExercise(id, index) },
+                                    remove = {
+                                        blocks =
+                                            ArrayList(blocks.filterIndexed { i, _ -> i != index })
+                                        if (activeIndex == index) {
+                                        activeIndex = -1
+                                        sets = arrayListOf()
+                                        exerciseSaved = false
+                                        clearEntry()
+                                    } else if (activeIndex > index) activeIndex--
+                                    },
+                                )
                         }
+                        if (enlarged)
+                            SavedExerciseActions(
+                                name,
+                                edit = { switchExercise(id, index) },
+                                remove = {
+                                    blocks = ArrayList(blocks.filterIndexed { i, _ -> i != index })
+                                    if (activeIndex == index) {
+                                        activeIndex = -1
+                                        sets = arrayListOf()
+                                        exerciseSaved = false
+                                        clearEntry()
+                                    } else if (activeIndex > index) activeIndex--
+                                },
+                            )
                     }
                 }
             }
@@ -571,9 +641,39 @@ internal fun StrengthForm(
                 modifier = Modifier.padding(top = CoachSpace.Related),
             )
         }
+        if (finishIncludesExercise)
+            AlertDialog(
+                onDismissRequest = { finishIncludesExercise = false },
+                title = { Text("Include the current exercise?") },
+                text = { Text("Keep these sets in the workout before finishing.") },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            finishIncludesExercise = false
+                            if (dirty || editingSet != null) commitSet()
+                            if (!dirty && editingSet == null && sets.isNotEmpty()) {
+                                blocks = draftBlocks()
+                                if (activeIndex < 0) activeIndex = blocks.lastIndex
+                                exerciseSaved = true
+                                exerciseNotice =
+                                    "Exercise included. Select Finish workout to save the session."
+                            }
+                        }
+                    ) {
+                        Text("Include exercise")
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { finishIncludesExercise = false }) { Text("Cancel") }
+                },
+            )
         Button(
             onClick = {
                 try {
+                    if (!exerciseSaved && (sets.isNotEmpty() || dirty || operation != null)) {
+                        finishIncludesExercise = true
+                        return@Button
+                    }
                     require(operation == null && !dirty) {
                         "Add, update or clear the current set before saving."
                     }
@@ -601,7 +701,7 @@ internal fun StrengthForm(
                         )
                     val actual =
                         StrengthSession(
-                            editing?.id() ?: UUID.randomUUID().toString(),
+                            workoutId,
                             start.toInstant(),
                             start.offset,
                             duration,
@@ -618,7 +718,7 @@ internal fun StrengthForm(
             enabled = !saving && !s.busy,
             modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
         ) {
-            Text("Save strength workout")
+            Text("Finish workout")
         }
     }
 }
@@ -697,4 +797,35 @@ private fun decodeSet(line: String): ActualSet {
         fields[6].toDoubleOrNull(),
         fields[7].toDoubleOrNull(),
     )
+}
+
+@Composable
+private fun SavedExerciseActions(name: String, edit: () -> Unit, remove: () -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        IconButton(
+            onClick = { expanded = true },
+            modifier = Modifier.semantics { contentDescription = "Actions for $name" },
+        ) {
+            Text("⋮", Modifier.clearAndSetSemantics {})
+        }
+        DropdownMenu(expanded, { expanded = false }) {
+            DropdownMenuItem(
+                text = { Text("Edit") },
+                onClick = {
+                    expanded = false
+                    edit()
+                },
+                modifier = Modifier.semantics { contentDescription = "Edit $name" },
+            )
+            DropdownMenuItem(
+                text = { Text("Remove") },
+                onClick = {
+                    expanded = false
+                    remove()
+                },
+                modifier = Modifier.semantics { contentDescription = "Remove $name" },
+            )
+        }
+    }
 }

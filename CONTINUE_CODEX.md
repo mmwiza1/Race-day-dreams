@@ -15,7 +15,19 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Active task — 0.20 coaching correctness, Part 3 · MAJOR
+## Active task — Part 3A and authorised 0.20 integration/publication
+
+- Continue `feature/0.20-coaching-correctness` from preserved Claude head `fa886a8b`.
+- Owner authorised completing Part 3A, final release gates, squash merge and publication.
+  Earlier Part 3 owner-review stops are superseded.
+- Read [Part 3A partial checkpoint](docs/coaching-0.20/PART_3A_IMPLEMENTATION.md).
+  Worktree `/tmp/rdd-020` uses temporary storage because /workspace is full.
+- Initial logging changes require compilation, focused UI/storage tests and completion of
+  draft/navigation safety. Android recovery and iOS CI failures remain unresolved.
+- No merge until all mandatory exact-source gates pass. Target 0.20.0-test1 / 33,
+  subject to verifying live version allocation.
+
+## Previous checkpoint — 0.20 coaching correctness, Part 3 · MAJOR
 
 - **Branch:** `feature/0.20-coaching-correctness` (Part 2 ended at `bf96ed31`).
 - **Part 3 (coaching intelligence and programme quality) is done.** It covers:
