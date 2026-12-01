@@ -1,5 +1,12 @@
 # 0.20 coaching correctness · Handover
 
+## Active continuation
+
+The owner has authorised Part 3A through final 0.20 publication. Continue without another
+approval checkpoint. Read [PART_3A_IMPLEMENTATION.md](PART_3A_IMPLEMENTATION.md) for the
+partial logging implementation and outstanding verification. Earlier stop instructions below
+are historical.
+
 ## State
 
 - **Branch:** `feature/0.20-coaching-correctness`, from main `b3c13c32` (published 0.19.0-test1 / 32).
