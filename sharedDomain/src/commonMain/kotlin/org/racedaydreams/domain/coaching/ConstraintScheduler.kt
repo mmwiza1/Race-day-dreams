@@ -1,5 +1,6 @@
 package org.racedaydreams.domain.coaching
 
+import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 import kotlin.math.abs
 import kotlin.math.min
@@ -29,7 +30,15 @@ object ConstraintScheduler {
             "Schedule[days=$days, longRun=$longRun, quality=$quality, cost=$cost, explanation=$explanation]"
     }
 
+    /**
+     * [previousDemanding] is the last long run or quality session before [from], usually in the
+     * previous week (Part 2). A quality day must be at least two days after it, as the generator
+     * requires; otherwise a Monday quality day after a Sunday long run was chosen here, then
+     * cancelled by the generator with no other day considered. Long-run placement is unchanged:
+     * the generator moves a long run that follows it too closely, and explains the move.
+     */
     @JvmStatic
+    @JvmOverloads
     fun select(
         from: LocalDate,
         to: LocalDate,
@@ -39,7 +48,10 @@ object ConstraintScheduler {
         hardLowerBody: Set<LocalDate>,
         wantQuality: Boolean,
         raceDate: LocalDate?,
+        previousDemanding: LocalDate? = null,
     ): Schedule {
+        fun recovered(day: LocalDate) =
+            previousDemanding == null || day.toEpochDay() - previousDemanding.toEpochDay() >= 2
         val candidates = mutableListOf<LocalDate>()
         var date = from
         while (date.toEpochDay() <= to.toEpochDay()) {
@@ -68,7 +80,9 @@ object ConstraintScheduler {
             for (longDay in days) {
                 val qualities = mutableListOf<LocalDate?>(null)
                 if (wantQuality)
-                    for (d in days) if (abs(d.toEpochDay() - longDay.toEpochDay()) >= 2)
+                    for (d in days) if (
+                        abs(d.toEpochDay() - longDay.toEpochDay()) >= 2 && recovered(d)
+                    )
                         qualities.add(d)
                 for (quality in qualities) {
                     var cost = 0

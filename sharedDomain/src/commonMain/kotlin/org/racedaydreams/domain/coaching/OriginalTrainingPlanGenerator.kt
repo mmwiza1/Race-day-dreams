@@ -81,12 +81,20 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                 else -> QualityWorkouts.Readiness.STRIDES
             }
         // Returning from a break of two weeks or more in the last six: easy running first.
-        val returning =
-            baseline.gaps().any {
-                it.daysWithoutRecordedRun() >= 14 &&
-                    !it.before()
-                        .isBefore(Instants.ofEpochSecond(start.minusDays(42).toEpochDay() * 86400))
+        val sixWeeksAgo = Instants.ofEpochSecond(start.minusDays(42).toEpochDay() * 86400)
+        val recentGaps =
+            baseline.gaps().filter {
+                it.daysWithoutRecordedRun() >= 14 && !it.before().isBefore(sixWeeksAgo)
             }
+        // Part 2: a break with no recorded runs up to the plan's start counts too (it used to be
+        // missed when there was no comeback run yet).
+        val startInstant = Instants.ofEpochSecond(start.toEpochDay() * 86400)
+        val trailingDays =
+            if (last == null) 0L
+            else (startInstant.getEpochSecond() - last.getEpochSecond()) / 86400
+        val returning = recentGaps.isNotEmpty() || established && trailingDays >= 14
+        val interruptionDays =
+            max(recentGaps.maxOfOrNull { it.daysWithoutRecordedRun() } ?: 0L, trailingDays)
         val paces = QualityWorkouts.paces(baseline)
         var lastTemplate: QualityWorkouts.Template? = null
         var qualitySessions = 0
@@ -94,6 +102,22 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
         val previousFrequency = baseline.runsPerWeek()
         if (established && previousFrequency != null && previousFrequency > frequency)
             base *= frequency / previousFrequency
+        // Part 2: after an interruption the weekly average still describes the runner's earlier
+        // running (weeks without records are deliberately not counted as zero), not what they
+        // tolerate now. The plan restarts below it and rebuilds with the usual bounded growth;
+        // the earlier level stays the target. Product heuristic within common coaching guidance
+        // to restart at about 50–75% of previous volume after a 2–4 week break, lower after
+        // longer ones (docs/coaching-0.20/PART_2_IMPLEMENTATION.md). A manually stated, recently
+        // reviewed weekly volume is the runner's own current number and is not reduced.
+        val historicalBase = base
+        val manualCurrent =
+            baseline.provenance()[RunnerBaseline.WEEKLY_DISTANCE] == BaselineProvenance.MANUAL &&
+                reviewed != null &&
+                !reviewed.isBefore(recentBoundary)
+        val reentry =
+            if (!established || manualCurrent || interruptionDays < 14) null
+            else ReturningRunner.reentry(interruptionDays, recentGaps, baseline, historicalBase)
+        if (reentry != null) base = reentry.startKm
         // Piece 3: the long run's share of the week is contextual guidance that depends on how
         // many days the runner runs (fewer runs concentrate more of the week in the long run),
         // not one universal 48% rule.
@@ -107,13 +131,19 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
         // The share is guidance for how far the long run grows, never a reason to cut a credible,
         // recent long run the runner already does (Piece 3 correction). A recovery safeguard
         // still keeps at least 30% of each week for the other runs.
-        val longBase = if (established) min(longestEvidence!!, base * .7) else 0.0
+        // The recent longest run guides long-run growth; after an interruption it is reduced in
+        // the same proportion as the week (a single comeback run does not restore it).
+        val longestNow =
+            if (!established) 0.0
+            else if (reentry != null) longestEvidence!! * reentry.fraction
+            else longestEvidence!!
+        val longBase = if (established) min(longestNow, base * .7) else 0.0
         val distance = goal.distance().kilometres()
         var taperDays =
             if (race == null) 0
             else
                 when (goal.distance()) {
-                    RaceDistance.MARATHON -> if (base >= 45) 21 else 14
+                    RaceDistance.MARATHON -> if (historicalBase >= 45) 21 else 14
                     RaceDistance.HALF_MARATHON -> 14
                     RaceDistance.TEN_K -> 10
                     else -> 7
@@ -148,9 +178,20 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
         val gentleProgression = prefs.strategy() == TrainingStrategy.DISTANCE_FIRST
         val volumeCap =
             if (generalFitness)
-                (if (gentleProgression) max(base, min(30.0, base * 1.3 + 2)) else base)
+                (if (gentleProgression)
+                    max(historicalBase, min(30.0, historicalBase * 1.3 + 2))
+                else historicalBase)
             // Experienced runners already near or above the reference may build about 30% more.
-            else max(base, min(max(referencePeak, base * 1.3), max(base * 1.8, base + 10)))
+            // After an interruption the busiest week still follows the earlier level (Part 2):
+            // historical ability is the target; the restart only lowers where the plan begins.
+            else
+                max(
+                    historicalBase,
+                    min(
+                        max(referencePeak, historicalBase * 1.3),
+                        max(historicalBase * 1.8, historicalBase + 10),
+                    ),
+                )
         // The long-run ceiling is the usual peak for the distance, but never below the longest run
         // the runner already does: established 5K and 10K runners keep their tolerated long runs.
         val longCap =
@@ -211,6 +252,7 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                     heavy,
                     wantsQuality,
                     race,
+                    previousDemanding,
                 )
             val selectedDays = requireNotNull(schedule.days())
             var quality = schedule.quality()
@@ -246,7 +288,7 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
             val windowStart = from.minusDays(30)
             val recentLong =
                 max(
-                    if (established && days(start, from) < 30) longestEvidence!! else 0.0,
+                    if (established && days(start, from) < 30) longestNow else 0.0,
                     plannedLongs.filter { after(it.first, windowStart) }.maxOfOrNull { it.second }
                         ?: 0.0,
                 )
@@ -262,7 +304,11 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                     min(progressionLimit, min(max(weekly * longShare, heldLong), weekly * .7)),
                 )
             // General-fitness maintenance also holds the long run at the runner's own level.
-            if (generalFitness && !gentleProgression) longKm = min(longKm, longBase)
+            // After an interruption it rebuilds towards the earlier long run (Part 2), still within
+            // the 30-day progression guide above.
+            if (generalFitness && !gentleProgression)
+                longKm =
+                    min(longKm, if (reentry != null) longestEvidence ?: longBase else longBase)
             if (distantFoundation) longKm = min(longKm, longBase + 3)
             if (cutback) longKm = min(longKm, lastFullLong * .8)
             // A long run kept in the taper is clearly shorter than the last full one.
@@ -509,10 +555,23 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                             else "")
                     else
                         "Build aerobic endurance while keeping effort controlled to leave room for recovery. ") +
+                        // Part 2: say so when a structured session was due but could not be placed.
+                        (if (!isLong && session == null && wantsQuality && effectiveQuality == null)
+                            "No structured session this week: no running day leaves at least two days' recovery from the long run and the previous demanding run, so every run stays easy. "
+                        else "") +
                         (if (established)
                             "Starting availability-adjusted weekly evidence: ${rounded(base)} km. This week's budget: ${rounded(weekly)} km. Busiest week this plan builds towards: about ${rounded(volumeCap)} km, reached gradually and then held. "
                         else
                             "Current workload evidence is missing, low or stale, so this is a short run/walk session rather than a mileage prescription. ") +
+                        // Part 2: why a returning runner is below their earlier mileage.
+                        (if (reentry != null && level < historicalBase - .5)
+                            "You averaged about ${rounded(historicalBase)} km a week before ${reentry.interruptionDays} days without a recorded run. " +
+                                "The plan restarts at about ${rounded(reentry.startKm)} km and builds back gradually; that earlier level stays the target, not the starting point. " +
+                                (if (reentry.recentKm != null)
+                                    "Your recent running since the break (about ${rounded(reentry.recentKm)} km in a week) is counted. "
+                                else "") +
+                                "If you kept running without recording it, update your recent running and rebuild your plan. "
+                        else "") +
                         "Phase: $phase. " +
                         (if (taper)
                             "Volume is reduced before race day; arriving recovered is the priority. "
