@@ -33,6 +33,15 @@ internal class SampleSeries(activity: ActivityRecord) {
     }
 
     private fun initialize(activity: ActivityRecord) {
+        // Part 1C: an incomplete native recording keeps its samples for route review only. Its
+        // segments are not performance evidence (best efforts, splits, durability, milestones).
+        if (RecordingEvidence.limited(activity)) {
+            quality = SampleQuality.UNAVAILABLE
+            reasons.add(
+                "GPS evidence for this recording is incomplete, so it is not used for rolling efforts or distance splits."
+            )
+            return
+        }
         if (samples.size < 2) {
             quality = SampleQuality.UNAVAILABLE
             reasons.add(

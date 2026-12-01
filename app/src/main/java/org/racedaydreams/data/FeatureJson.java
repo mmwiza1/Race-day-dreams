@@ -93,8 +93,21 @@ final class FeatureJson {
         try {
             if (!choices.isEmpty()) row.put("duplicateChoices", new JSONObject(choices));
             if (a.environment() != null) row.put("runEnvironment", a.environment().name());
+            if (a.recordingQuality() != null) row.put("recordingQuality", quality(a.recordingQuality()));
         } catch (JSONException e) { throw invalid(e); }
         return row;
+    }
+    /** Part 1C: the durable quality decision of a native recording (additive, optional). */
+    static JSONObject quality(RecordingQuality q) {
+        return json("level", q.getLevel().name(), "observedMetres", q.getObservedMetres(), "activeMillis", q.getActiveMillis(),
+                "acquisitionMillis", q.getAcquisitionMillis(), "coveredMillis", q.getCoveredMillis(), "uncoveredMillis", q.getUncoveredMillis(),
+                "longestGapMillis", q.getLongestGapMillis(), "interrupted", q.getInterrupted(), "version", q.getVersion());
+    }
+    static RecordingQuality quality(JSONObject j) throws JSONException {
+        if (j == null) return null;
+        return new RecordingQuality(RecordingQualityLevel.valueOf(j.getString("level")), number(j, "observedMetres"), j.getLong("activeMillis"),
+                j.getLong("acquisitionMillis"), j.getLong("coveredMillis"), j.getLong("uncoveredMillis"), j.getLong("longestGapMillis"),
+                j.optBoolean("interrupted", false), j.optInt("version", 1));
     }
     static ActivityRecord activity(JSONObject j) {
         try {
@@ -124,7 +137,8 @@ final class FeatureJson {
             return new ActivityRecord(required(j,"id"), new SourceIdentity(required(source,"provider"), required(source,"recordId"), text(source,"originPackage")),
                     Instant.parse(j.getString("start")), Instant.parse(j.getString("end")), text(j,"startOffset") == null ? null : ZoneOffset.of(j.getString("startOffset")),
                     text(j,"endOffset") == null ? null : ZoneOffset.of(j.getString("endOffset")), number(j,"distanceMetres"), duration(j,"movingTime"), number(j,"averageHeartRate"), number(j,"maxHeartRate"),
-                    number(j,"elevationGainMetres"), number(j,"cadence"), number(j,"rpe"), text(j,"notes"), samples, laps, text(j,"plannedWorkoutId"), text(j,"shoeId"), choices, text(j,"runEnvironment") == null ? null : RunEnvironment.valueOf(j.getString("runEnvironment")));
+                    number(j,"elevationGainMetres"), number(j,"cadence"), number(j,"rpe"), text(j,"notes"), samples, laps, text(j,"plannedWorkoutId"), text(j,"shoeId"), choices, text(j,"runEnvironment") == null ? null : RunEnvironment.valueOf(j.getString("runEnvironment")),
+                    j.has("recordingQuality") && !j.isNull("recordingQuality") ? quality(j.getJSONObject("recordingQuality")) : null);
         } catch (JSONException | DateTimeException e) { throw invalid(e); }
     }
     static JSONObject result(RecordedResult r) {

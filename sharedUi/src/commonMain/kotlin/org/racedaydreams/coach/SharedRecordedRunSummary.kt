@@ -9,7 +9,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.domain.PaceCalculator
 import org.racedaydreams.domain.activity.ActivityRecord
-import org.racedaydreams.domain.activity.RecordingCoverage
+import org.racedaydreams.domain.activity.RecordingEvidence
+import org.racedaydreams.domain.activity.RecordingQualityAssessor
+import org.racedaydreams.domain.activity.RecordingQualityLevel
 
 /**
  * Presentation only: source summaries retain their original distance and timing semantics. The
@@ -34,10 +36,13 @@ fun SharedRecordedRunSummary(
             null -> Unit
         }
         LiveHeroDistance(
-            activity.distanceMetres()?.let(formatDistance) ?: "Distance unavailable",
+            activity.distanceMetres()?.let(formatDistance)
+                ?: if (RecordingEvidence.of(activity) == RecordingEvidence.Evidence.PARTIAL)
+                    "Distance not counted"
+                else "Distance unavailable",
             paused = false,
         )
-        sharedRecordedCoverageNotice(activity)?.let {
+        sharedRecordingQualityNotice(activity, formatDistance)?.let {
             Text(
                 it,
                 style = MaterialTheme.typography.bodyMedium,
@@ -106,31 +111,52 @@ fun SharedRecordedHeartRateSummary(activity: ActivityRecord, decimal: (Double) -
     }
 }
 
-/**
- * Whole-run average pace, or null when it would mislead: a run whose GPS evidence is partial
- * (RecordingCoverage), or a pace slower than [SLOWEST_SUMMARY_SECONDS_PER_KM] (the 30 Nov run
- * showed 459:15/km from 0.2 km over 70 minutes).
- */
+/** Whole-run average pace, or null when the run has no counted distance (Part 1C). */
 fun sharedRecordedElapsedPace(
     activity: ActivityRecord,
     imperial: Boolean,
     formatPaceSeconds: (Double) -> String,
 ): String? {
     val metres = activity.distanceMetres()?.takeIf { it > 0 } ?: return null
-    val secondsPerKm = activity.elapsedTime().toMillis() / metres
-    if (secondsPerKm > SLOWEST_SUMMARY_SECONDS_PER_KM) return null
-    if (activity.samples().isNotEmpty() && RecordingCoverage.isPartial(activity)) return null
+    if (!RecordingEvidence.countsDistance(activity)) return null
     val unitMetres = if (imperial) 1609.344 else 1000.0
     return "${formatPaceSeconds(activity.elapsedTime().toMillis() / 1000.0 / (metres / unitMetres))}/${if (imperial) "mi" else "km"}"
 }
 
-/** Slower than a 30 minute kilometre is not a running average pace. */
-const val SLOWEST_SUMMARY_SECONDS_PER_KM = 1800.0
+private fun minutesText(millis: Long): String {
+    val seconds = (millis + 500) / 1000
+    return if (seconds < 90) "$seconds s" else "${(seconds + 30) / 60} min"
+}
 
-/** Explains a recorded run whose GPS evidence has gaps, or null when it is covered. */
-fun sharedRecordedCoverageNotice(activity: ActivityRecord): String? {
-    if (activity.samples().isEmpty() || !RecordingCoverage.isPartial(activity)) return null
-    val minutes = ((RecordingCoverage.uncoveredMillis(activity) ?: 0L) + 30_000L) / 60_000L
-    return "GPS was interrupted for about $minutes min. Distance includes only the parts with " +
-        "GPS, so average pace is not shown and this run is not used for pace comparisons."
+/**
+ * Plain explanation of a native recording's quality, or null for a measured, legacy or imported
+ * run. States what was observed; it never names a cause the app cannot know.
+ */
+fun sharedRecordingQualityNotice(
+    activity: ActivityRecord,
+    formatDistance: (Double) -> String,
+): String? {
+    val quality = activity.recordingQuality() ?: return null
+    val acquisition =
+        if (quality.acquisitionMillis > RecordingQualityAssessor.ACQUISITION_GRACE_MILLIS)
+            " GPS positions began ${minutesText(quality.acquisitionMillis)} after the start; " +
+                "distance before that was not recorded."
+        else ""
+    return when (quality.level) {
+        RecordingQualityLevel.MEASURED -> acquisition.trim().ifEmpty { null }
+        RecordingQualityLevel.PARTIAL -> {
+            val observed =
+                quality.observedMetres?.let { " ${formatDistance(it)} was observed by GPS." } ?: ""
+            "Incomplete GPS recording. No positions were received for " +
+                "${minutesText(quality.uncoveredMillis)} of ${minutesText(quality.activeMillis)} " +
+                "moving time (longest ${minutesText(quality.longestGapMillis)})." +
+                observed +
+                " Distance and pace are not counted, so this run adds time but no distance to " +
+                "your totals, PBs or comparisons." +
+                acquisition
+        }
+        RecordingQualityLevel.TIME_ONLY ->
+            "Time-only run. GPS did not record a usable route, so distance and pace are " +
+                "unavailable. Elapsed and moving time are counted."
+    }
 }

@@ -38,7 +38,7 @@ object RunScoreEngine {
         val plannedDuration = planned.duration()
         // GPS gaps make recorded distance a lower bound, not what was run: judge completion by
         // time instead, never "less than prescribed" from missing evidence (Part 1B safeguard).
-        val partial = RecordingCoverage.isPartial(record)
+        val partial = RecordingEvidence.limited(record)
         val ratio =
             if (plannedKm != null && plannedKm > 0 && actualMetres != null && !partial)
                 actualMetres / (plannedKm * 1000)

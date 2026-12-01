@@ -177,7 +177,8 @@ class LateEvidenceReplayTest {
         r.engine.resume(50_000, wall(50_000))
         // Queued while paused, observed before the resume: not route evidence.
         r.deliver(50_500, listOf(fix(49_000, 130.0)))
-        assertEquals("GPS_FIX_STALE", r.rejected.last())
+        // Part 1C: the rejection names the committed boundary it crossed.
+        assertEquals("GPS_FIX_BEFORE_RESUME", r.rejected.last())
         r.live(51_000, 53_000, { 200.0 + (it - 51_000) * 0.003 }) { t, m -> fix(t, m) }
         assertEquals(123.0, r.engine.status(53_000).metres(), 1e-6)
         assertEquals(43_000L, r.engine.status(53_000).movingMillis())

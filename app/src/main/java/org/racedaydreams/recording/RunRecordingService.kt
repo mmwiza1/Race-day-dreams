@@ -110,6 +110,10 @@ class RunRecordingService : Service() {
         const val PAUSE = "PAUSE"
         const val RESUME = "RESUME"
         const val FINISH = "FINISH"
+        /** Keeps a run that never got a usable GPS route as time only (Part 1C). */
+        const val SAVE_TIME_ONLY = "SAVE_TIME_ONLY"
+        /** Longest Finish waits for the provider to release held observations (API 31+). */
+        private const val FLUSH_TIMEOUT_MILLIS = 3_000L
         /** Sent when the runner swipes the notification away; it is shown again. */
         const val NOTIFICATION_DISMISSED = "NOTIFICATION_DISMISSED"
         /** Testing preference in "run-sensors": "gps" (default) or "fused" (API 31+). */
@@ -215,6 +219,7 @@ class RunRecordingService : Service() {
                             publish()
                         }
                         FINISH -> requestFinish()
+                        SAVE_TIME_ONLY -> if (recording != null) finishRecording(timeOnly = true)
                         NOTIFICATION_DISMISSED -> {
                             diagnosticEvent("notification_dismissed")
                             notificationGate.invalidate()
@@ -547,14 +552,29 @@ class RunRecordingService : Service() {
         }
     }
 
-    private suspend fun finishRecording() {
-        check((engine?.pointCount() ?: 0) >= 2) { "Waiting for usable GPS" }
+    /**
+     * Finish boundary (Part 1C): observations from before now are still accepted while the provider
+     * releases what it holds (bounded by [FLUSH_TIMEOUT_MILLIS], API 31+); nothing observed later
+     * can extend the run. A repeated Finish finds no recording and does nothing, and the store
+     * saves a session exactly once.
+     */
+    private suspend fun finishRecording(timeOnly: Boolean = false) {
+        val active = recording ?: return
+        check(timeOnly || active.engine.pointCount() >= 2) { "Waiting for usable GPS" }
+        active.engine.finishAt(SystemClock.elapsedRealtime())
+        diagnosticEvent("finish_boundary")
+        diagnosticEvent(
+            if (location.flush(FLUSH_TIMEOUT_MILLIS)) "location_flush_complete"
+            else "location_flush_unavailable"
+        )
         stopRecordingResources()
         execution?.finishEarly()
         publish()
         engine?.event("FINISH", SystemClock.elapsedRealtime(), Instant.now())
         flush()
-        val saved = recording?.finish() ?: error("No staged recording")
+        val saved =
+            if (timeOnly && active.engine.pointCount() < 2) active.finishTimeOnly()
+            else active.finish()
         diagnosticEvent("session_saved")
         diagnosticEvent("service_stopping")
         checkpointDiagnostics("saved", force = true)
@@ -694,7 +714,15 @@ class RunRecordingService : Service() {
         // pause and resume, so an unchanged notification is not rebuilt or posted again on every
         // tick and fix.
         val content =
-            shown(if (status.value?.paused() == true) "Run paused" else "Recording your run")
+            shown(
+                when {
+                    status.value?.paused() == true -> "Run paused"
+                    // Sustained loss only (no usable fix for over 15 s); posted once per change.
+                    status.value?.gps()?.contains("temporarily lost") == true ->
+                        "Recording · no GPS signal"
+                    else -> "Recording your run"
+                }
+            )
         if (!notificationGate.shouldPost(content)) return
         if (
             Build.VERSION.SDK_INT < 33 ||
@@ -751,6 +779,7 @@ class RunRecordingService : Service() {
     private fun notification(text: String): Notification {
         val paused = status.value?.paused() == true
         return Notification.Builder(this, "recording")
+            .setOnlyAlertOnce(true)
             .setContentTitle(text)
             .setContentText(
                 "Location is used only during this run. Open the app to review or finish."

@@ -1,5 +1,6 @@
 package org.racedaydreams.domain.recording
 
+import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 import kotlin.math.*
 import org.racedaydreams.domain.activity.DistanceSample
@@ -124,15 +125,26 @@ class RunMetricsEngine(monotonicMillis: Long, wall: Instant?) {
             "Event[type=$type, monotonicMillis=$monotonicMillis, timestamp=$timestamp, value=$value]"
     }
 
-    data class Status(
+    data class Status
+    @JvmOverloads
+    constructor(
         private val metres: Double,
         private val elapsedMillis: Long,
         private val movingMillis: Long,
         private val secondsPerKm: Double?,
         private val gps: String?,
         private val paused: Boolean,
+        private val coachingMetres: Double = metres,
     ) {
+        /** Everything recorded, including late evidence: what is saved and shown as distance. */
         fun metres(): Double = metres
+
+        /**
+         * Distance observed live (Part 1C). Workout steps, splits and race cues use this, so a late
+         * batch adds to the saved route without replaying cues or moving the workout cursor through
+         * steps that were already behind the runner.
+         */
+        fun coachingMetres(): Double = coachingMetres
 
         fun elapsedMillis(): Long = elapsedMillis
 
@@ -169,6 +181,11 @@ class RunMetricsEngine(monotonicMillis: Long, wall: Instant?) {
     private var lastUsableFix = -1L
     private var lastRejection: String? = null
     private var distance = 0.0
+    /** Distance added by late fixes: saved, but never seen by live coaching. */
+    private var lateMetres = 0.0
+    private var lateEventOpen = false
+    /** Observation time after which nothing belongs to the run (Finish was requested). */
+    private var finishBoundary = Long.MAX_VALUE
     private var anchor: Fix? = null
     private var distanceAnchor: Fix? = null
     private var gap = true
@@ -287,8 +304,22 @@ class RunMetricsEngine(monotonicMillis: Long, wall: Instant?) {
         lastDeliveryLate = false
         if (f.monotonicMillis() > receivedMillis)
             return reject("GPS_FIX_FUTURE", receivedMillis, receivedWall, true)
-        if (f.monotonicMillis() < max(started, minimumFixTime))
-            return reject("GPS_FIX_STALE", receivedMillis, receivedWall, true)
+        if (f.monotonicMillis() > finishBoundary)
+            return reject("GPS_FIX_AFTER_FINISH", receivedMillis, receivedWall, false)
+        if (f.monotonicMillis() < max(started, minimumFixTime)) {
+            // Observed before a resume that is already committed: its place in the route (before
+            // the pause) can no longer be reconstructed safely, so it is not used (Part 1C).
+            val beforeResume =
+                lastResume >= 0 &&
+                    f.monotonicMillis() < lastResume &&
+                    f.monotonicMillis() >= started
+            return reject(
+                if (beforeResume) "GPS_FIX_BEFORE_RESUME" else "GPS_FIX_STALE",
+                receivedMillis,
+                receivedWall,
+                !beforeResume,
+            )
+        }
         if (f.monotonicMillis() <= lastDelivery)
             return reject("GPS_FIX_ORDER", receivedMillis, receivedWall, false)
         lastDelivery = f.monotonicMillis()
@@ -329,9 +360,19 @@ class RunMetricsEngine(monotonicMillis: Long, wall: Instant?) {
         return dt > 0 && dt <= 15000 && metres(previous, f) / (dt / 1000.0) > 12
     }
 
+    /**
+     * Sets the finish boundary (Part 1C): fixes observed after [time] never extend the run, while
+     * fixes observed before it and still pending delivery (a flush) can be kept.
+     */
+    fun finishAt(time: Long) {
+        finishBoundary = min(finishBoundary, max(time, started))
+    }
+
     fun accept(f: Fix): Boolean {
+        val late = lastDeliveryLate && f.monotonicMillis() == lastDelivery
         if (
-            f.monotonicMillis() < max(started, minimumFixTime) ||
+            f.monotonicMillis() > finishBoundary ||
+                f.monotonicMillis() < max(started, minimumFixTime) ||
                 pointRows.isNotEmpty() &&
                     f.monotonicMillis() <= pointRows.last().fix().monotonicMillis()
         )
@@ -359,7 +400,15 @@ class RunMetricsEngine(monotonicMillis: Long, wall: Instant?) {
             // Never bridge more than 15 s without evidence; the gap is dated where evidence ended.
             if (dt > 15000) lost(previous.monotonicMillis(), previous.timestamp())
             else if (!stationaryCluster(f)) {
-                distance += metres(distanceAnchor!!, f)
+                val added = metres(distanceAnchor!!, f)
+                distance += added
+                if (late) {
+                    lateMetres += added
+                    if (!lateEventOpen) {
+                        lateEventOpen = true
+                        eventRows.add(Event(LATE_DISTANCE, f.monotonicMillis(), f.timestamp()))
+                    }
+                }
                 distanceAnchor = f
             }
         }
@@ -371,6 +420,7 @@ class RunMetricsEngine(monotonicMillis: Long, wall: Instant?) {
         }
         gps = if (pausedSince >= 0) "GPS ready · paused" else "GPS ready"
         lastRejection = null
+        if (!late) lateEventOpen = false
         pointRows.add(
             Point(
                 f,
@@ -489,7 +539,15 @@ class RunMetricsEngine(monotonicMillis: Long, wall: Instant?) {
             description = "GPS signal weak" + if (pausedSince >= 0) " · paused" else ""
         if (description == "GPS ready" && now <= recoveredUntil) description = "GPS recovered"
         if (description == "GPS signal weak" || description.contains("lost")) pace = null
-        return Status(distance, now - started, active(now), pace, description, pausedSince >= 0)
+        return Status(
+            distance,
+            now - started,
+            active(now),
+            pace,
+            description,
+            pausedSince >= 0,
+            distance - lateMetres,
+        )
     }
 
     fun pointsFrom(index: Int): List<Point> =
@@ -522,6 +580,9 @@ class RunMetricsEngine(monotonicMillis: Long, wall: Instant?) {
     companion object {
         /** About two minutes of 1 Hz fixes: covers any resume confirmation window. */
         private const val PAUSED_FIX_LIMIT = 120
+
+        /** Event marking delayed distance that live coaching did not see (Part 1C). */
+        const val LATE_DISTANCE = "LATE_DISTANCE"
 
         /** A fix older than this at delivery is late: route evidence, not live evidence. */
         const val LIVE_FIX_MILLIS = 10_000L

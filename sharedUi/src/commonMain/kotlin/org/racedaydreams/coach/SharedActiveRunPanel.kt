@@ -80,6 +80,18 @@ fun SharedActiveRunPanel(
             verticalArrangement = Arrangement.spacedBy(CoachSpace.Section),
         ) {
             LiveRunHeader(s.paused(), gps, notice, largeText)
+            // Part 1C: with no usable route the runner may keep the run as time only instead of
+            // discarding it. Distance and pace stay unavailable.
+            if (
+                notice ==
+                    org.racedaydreams.recording.SharedRecordingSessionCoordinator.NEEDS_GPS_MESSAGE
+            )
+                OutlinedButton(
+                    onClick = { send("SAVE_TIME_ONLY") },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = CoachSpace.Touch),
+                ) {
+                    Text("Save as time-only run")
+                }
             if (s.paused()) LivePausedBanner()
             if (!routeView) {
                 LiveHeroDistance(distance, s.paused())

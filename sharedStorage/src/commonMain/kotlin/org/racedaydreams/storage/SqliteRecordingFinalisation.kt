@@ -29,6 +29,8 @@ class SqliteRecordingFinalisation(
         session: SqliteRecordingStaging.Session,
         movingMillis: Long?,
         recovered: Boolean,
+        /** The runner explicitly chose to keep a recording without a usable route (Part 1C). */
+        allowTimeOnly: Boolean = false,
     ): String =
         database.transaction {
             val key = listOf(Text(session.id))
@@ -54,10 +56,23 @@ class SqliteRecordingFinalisation(
                 }
             }
             val points = payloads("recording_points", session.id).map(RecordingPointJson::decode)
-            require(points.size >= 2) {
+            require(points.size >= 2 || allowTimeOnly) {
                 "At least two usable GPS points are needed. Staged evidence is retained."
             }
             val events = readRecordingEvents(database, session.id)
+            val provider = if (session.id.startsWith("gpx-")) "gpx" else "rdd"
+            // Only this app's live recordings are assessed; imported GPX keeps its own semantics.
+            val quality =
+                if (provider == "rdd")
+                    RecordingTimeline.quality(
+                        session.startedMono,
+                        session.lastMono,
+                        points,
+                        events,
+                        recovered,
+                    )
+                else null
+            val counts = quality == null || quality.level == RecordingQualityLevel.MEASURED
             val elapsed = (session.lastMono - session.startedMono).coerceAtLeast(1)
             val active =
                 movingMillis
@@ -73,9 +88,8 @@ class SqliteRecordingFinalisation(
                         it.discontinuity(),
                     )
                 }
-            val provider = if (session.id.startsWith("gpx-")) "gpx" else "rdd"
             val id = "$provider:${session.id}"
-            val distance = points.last().cumulativeMetres()
+            val distance = points.lastOrNull()?.cumulativeMetres()?.takeIf { counts }
             val offset = Offsets.ofTotalSeconds(0)
             val start = session.start
             val end =
@@ -88,6 +102,9 @@ class SqliteRecordingFinalisation(
             val sourceNote =
                 if (provider == "rdd") "Recorded on this phone"
                 else "Imported GPX (accuracy not supplied by file)"
+            // A time-only recording keeps no samples: one or no fix is not a route.
+            val retainedSamples =
+                if (quality?.level == RecordingQualityLevel.TIME_ONLY) emptyList() else samples
             val activity =
                 ActivityRecord(
                     id,
@@ -105,18 +122,25 @@ class SqliteRecordingFinalisation(
                     cadences.takeIf { it.isNotEmpty() }?.average(),
                     null,
                     "$sourceNote. Distance excludes gaps; raw timestamps and events retained.",
-                    samples,
+                    retainedSamples,
                     emptyList(),
                     null,
                     null,
+                    recordingQuality = quality,
                 )
             activities.putActivity(activity, userOwned = true)
             database.execute(
                 "UPDATE recording_sessions SET state='FINISHED',activity_id=? WHERE id=?",
                 listOf(Text(id), Text(session.id)),
             )
-            linkDream(session.id, id, distance)
-            linkExecution(session.id, id, recovered, samples)
+            distance?.let { linkDream(session.id, id, it) }
+            linkExecution(
+                session.id,
+                id,
+                recovered,
+                samples,
+                counts && events.none { it.type() == RunMetricsEngine.LATE_DISTANCE },
+            )
             id
         }
 
@@ -158,6 +182,8 @@ class SqliteRecordingFinalisation(
         activityId: String,
         recovered: Boolean,
         samples: List<DistanceSample>,
+        /** False when distance was incomplete or delayed past live coaching (Part 1C). */
+        evidenceCounts: Boolean,
     ) {
         val original =
             database
@@ -185,7 +211,7 @@ class SqliteRecordingFinalisation(
                     .filter { it.text("type") == "STEP_SKIPPED" }
                     .map { integer(it, "step") }
                     .toSet()
-            val reliable = samples.drop(1).none { it.discontinuity() }
+            val reliable = evidenceCounts && samples.drop(1).none { it.discontinuity() }
             val evidence =
                 steps.mapIndexedNotNull { index, step ->
                     val stepEvents = byStep[index].orEmpty()

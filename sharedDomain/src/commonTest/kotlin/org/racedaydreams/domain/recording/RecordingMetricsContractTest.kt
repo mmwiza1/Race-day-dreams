@@ -51,10 +51,12 @@ class RecordingMetricsContractTest {
         assertTrue(e.qualifyDelivery(fix(1000, 3.0), 12000, wall(12000)))
         assertTrue(e.lastDeliveryWasLate())
         assertTrue(e.accept(fix(1000, 3.0)))
+        // Part 1C: the delayed distance is marked, and live coaching does not see it.
         assertEquals(
-            listOf("GPS_FIX_ORDER", "GPS_FIX_FUTURE"),
+            listOf("GPS_FIX_ORDER", "GPS_FIX_FUTURE", RunMetricsEngine.LATE_DISTANCE),
             e.events().drop(2).map { it.type() },
         )
+        assertEquals(0.0, e.status(12000).coachingMetres(), 1e-8)
         assertEquals(2, e.pointCount())
         assertEquals(3.0, e.status(12000).metres(), 1e-8)
         // Late evidence never makes the live state look fresh.

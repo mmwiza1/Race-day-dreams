@@ -31,7 +31,8 @@ class WorkoutExecutionCoordinator(steps: List<WorkoutExecutionEngine.Step>) {
     fun update(metrics: RunMetricsEngine.Status): Update {
         val input =
             WorkoutExecutionEngine.Input(
-                metrics.metres(),
+                // Live distance only: delayed distance never moves the step cursor (Part 1C).
+                metrics.coachingMetres(),
                 metrics.movingMillis(),
                 metrics.elapsedMillis(),
                 metrics.secondsPerKm(),

@@ -79,9 +79,12 @@ import org.racedaydreams.data.RecordingStore
                 if(summary.structured)Text("Your preserved workout and saved step events are retained.")
             }
             Text("Recording was interrupted. Save the retained portion; time and movement after the last checkpoint are unknown. GPS will not restart automatically.")
-            CoachButton("Recover recorded portion") {
+            // Part 1C: without two GPS positions the retained time can still be kept as time only.
+            val timeOnly=retainedSummary?.let{it.points<2}==true
+            if(timeOnly)Text("No usable GPS route was retained. Saving keeps the time only; distance and pace stay unavailable.")
+            CoachButton(if(timeOnly)"Save as time-only run" else "Recover recorded portion") {
                 scope.launch {
-                    try { val id=withContext(Dispatchers.IO){RecordingStore(context).finish(unfinished!!)};unfinished=null;model.refresh();onSaved(id) }
+                    try { val id=withContext(Dispatchers.IO){RecordingStore(context).finish(unfinished!!,allowTimeOnly=timeOnly)};unfinished=null;model.refresh();onSaved(id) }
                     catch(_:Exception){recovery="Recovery could not finish. Staged evidence is retained. Reopen this screen to refresh the checkpoint or export the raw archive."}
                 }
             }

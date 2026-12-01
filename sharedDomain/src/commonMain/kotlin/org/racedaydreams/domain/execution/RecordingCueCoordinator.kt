@@ -37,6 +37,8 @@ class RecordingCueCoordinator {
     private var hadHeartRate = false
     private var raceHalf = false
     private var raceFive = false
+    /** Late distance seen so far; a rise means this update carries historical evidence. */
+    private var lateMetres = 0.0
 
     /** Initial connection failure is not loss of a connected sensor. */
     fun heartRateConnection(connected: Boolean): Boolean {
@@ -60,6 +62,11 @@ class RecordingCueCoordinator {
     ): Update {
         val candidates = mutableListOf<CoachCues.Cue>()
         val active = metrics.movingMillis()
+        // Part 1C: a late batch adds recorded distance. Thresholds it crosses are marked as passed
+        // without a cue, so neither this update nor a later fresh one replays historical cues.
+        val late = metrics.metres() - metrics.coachingMetres()
+        val historical = late > lateMetres + 1e-9
+        lateMetres = maxOf(lateMetres, late)
         val lost =
             !metrics.paused() &&
                 (metrics.gps()!!.contains("interrupted") ||
@@ -89,27 +96,29 @@ class RecordingCueCoordinator {
             }
             if (!raceHalf && metrics.metres() >= race.metres() / 2) {
                 raceHalf = true
-                candidates.add(
-                    CoachCues.Cue(
-                        "race-half",
-                        "Halfway by recorded distance. Keep your effort controlled.",
-                        2,
-                        active,
-                        false,
+                if (!historical)
+                    candidates.add(
+                        CoachCues.Cue(
+                            "race-half",
+                            "Halfway by recorded distance. Keep your effort controlled.",
+                            2,
+                            active,
+                            false,
+                        )
                     )
-                )
             }
             if (!raceFive && race.metres() > 10000 && metrics.metres() >= race.metres() - 5000) {
                 raceFive = true
-                candidates.add(
-                    CoachCues.Cue(
-                        "race-five",
-                        "Five kilometres remaining by recorded distance.",
-                        2,
-                        active,
-                        false,
+                if (!historical)
+                    candidates.add(
+                        CoachCues.Cue(
+                            "race-five",
+                            "Five kilometres remaining by recorded distance.",
+                            2,
+                            active,
+                            false,
+                        )
                     )
-                )
             }
         }
         var paceEvent: String? = null
@@ -141,7 +150,7 @@ class RecordingCueCoordinator {
             if (!hilly) {
                 val input =
                     WorkoutExecutionEngine.Input(
-                        metrics.metres(),
+                        metrics.coachingMetres(),
                         active,
                         metrics.elapsedMillis(),
                         metrics.secondsPerKm(),
@@ -166,7 +175,7 @@ class RecordingCueCoordinator {
         val split = (metrics.metres() / unit).toInt()
         if (split > lastSplit) {
             lastSplit = split
-            if (announceSplits)
+            if (announceSplits && !historical)
                 candidates.add(
                     CoachCues.Cue(
                         "split-$split",

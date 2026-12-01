@@ -101,7 +101,7 @@ object ComparableRuns {
         val distance = a.distanceMetres() ?: return false
         if (distance <= 0) return false
         val pace = a.elapsedTime().toMillis() / distance
-        return pace >= 100 && pace <= 3600 && !RecordingCoverage.isPartial(a)
+        return pace >= 100 && pace <= 3600 && RecordingEvidence.countsDistance(a)
     }
 
     @JvmStatic

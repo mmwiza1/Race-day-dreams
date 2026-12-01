@@ -44,7 +44,8 @@ class SupportStore(context:Context) {
         if(race){val f=FeatureStore(contextRef);val p=org.racedaydreams.domain.race.RacePredictionEngine.predict(goal.distance().kilometres()*1000,f.results(),f.activitySummaries(),java.time.LocalDate.now());j.put("predictionLow",p.lowSeconds() as Any?).put("predictionHigh",p.highSeconds() as Any?).put("predictionConfidence",p.confidence())}
         validatePayload("execution",j);return j
     }
-    fun linkFinished(sessionId:String,activityId:String,recovered:Boolean){
+    /** [evidenceCounts] is false when distance was incomplete or arrived late for live coaching (Part 1C). */
+    fun linkFinished(sessionId:String,activityId:String,recovered:Boolean,evidenceCounts:Boolean=true){
         val j=get("execution",sessionId)?:return
         if(j.getString("mode") !in listOf("workout","race")){j.put("activityId",activityId).put("interrupted",recovered);save("execution",sessionId,j);return}
         val events=j.optJSONArray("events")?:JSONArray();val targets=steps(j)
@@ -53,7 +54,7 @@ class SupportStore(context:Context) {
         val reps=targets.indices.count{targets[it].kind()==WorkoutSegment.Kind.RUN&&it in completed}
         val recoveries=targets.indices.filter{targets[it].kind()==WorkoutSegment.Kind.RECOVERY}.all{it in completed}
         val measured=FeatureStore(contextRef).activityDetail(activityId)
-        val reliable=measured!=null&&measured.samples().size>=2&&measured.samples().drop(1).none{it.discontinuity()}
+        val reliable=evidenceCounts&&measured!=null&&measured.samples().size>=2&&measured.samples().drop(1).none{it.discontinuity()}
         val stepEvidence=mutableListOf<org.racedaydreams.domain.coaching.RunExecution.StepEvidence>()
         targets.forEachIndexed{index,target->
             var start:JSONObject?=null;var end:JSONObject?=null

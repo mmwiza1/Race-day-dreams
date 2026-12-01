@@ -25,6 +25,13 @@ interface LocationSource {
     ): String?
 
     fun stop()
+
+    /**
+     * Asks the provider to deliver observations it is still holding, waiting at most
+     * [timeoutMillis]. Returns false when unsupported (before API 31), refused or timed out; Finish
+     * never waits longer than the timeout (Part 1C).
+     */
+    suspend fun flush(timeoutMillis: Long): Boolean = false
 }
 
 /**
@@ -69,8 +76,11 @@ class AndroidLocationSource(context: Context, private val requested: () -> Strin
                 return provider
             } catch (failure: RuntimeException) {
                 // SecurityException (permission withdrawn) or IllegalArgumentException (provider
-                // missing). Try the next candidate; never retry in a loop.
+                // missing). Fence and remove the failed listener so no orphaned subscription can
+                // deliver into the fallback, then try the next candidate; never retry in a loop.
+                registration.active = false
                 current = null
+                runCatching { manager.removeUpdates(registration) }
                 onEvent("location_registration_failed_${provider.lowercase()}")
             }
         }
@@ -95,6 +105,21 @@ class AndroidLocationSource(context: Context, private val requested: () -> Strin
         }
     }
 
+    override suspend fun flush(timeoutMillis: Long): Boolean {
+        val registration = current ?: return false
+        if (Build.VERSION.SDK_INT < 31) return false
+        val done = kotlinx.coroutines.CompletableDeferred<Unit>()
+        registration.flushed = done
+        return try {
+            manager.requestFlush(registration.provider, registration, FLUSH_REQUEST)
+            kotlinx.coroutines.withTimeoutOrNull(timeoutMillis) { done.await() } != null
+        } catch (_: RuntimeException) {
+            false
+        } finally {
+            registration.flushed = null
+        }
+    }
+
     override fun stop() {
         val registration = current ?: return
         current = null
@@ -103,12 +128,17 @@ class AndroidLocationSource(context: Context, private val requested: () -> Strin
     }
 
     private inner class Registration(
-        private val provider: String,
+        val provider: String,
         private val onBatch: (Int, Long?) -> Unit,
         private val onFix: (RunMetricsEngine.Fix) -> Unit,
         private val onEvent: (String) -> Unit,
     ) : LocationListener {
         var active = true
+        var flushed: kotlinx.coroutines.CompletableDeferred<Unit>? = null
+
+        override fun onFlushComplete(requestCode: Int) {
+            if (requestCode == FLUSH_REQUEST) flushed?.complete(Unit)
+        }
 
         private fun live() = active && current === this
 
@@ -166,5 +196,6 @@ class AndroidLocationSource(context: Context, private val requested: () -> Strin
         const val GPS = LocationManager.GPS_PROVIDER
         const val FUSED = "fused"
         private const val INTERVAL_MILLIS = 1000L
+        private const val FLUSH_REQUEST = 1
     }
 }

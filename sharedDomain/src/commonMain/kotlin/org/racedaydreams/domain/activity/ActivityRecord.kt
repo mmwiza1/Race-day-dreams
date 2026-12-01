@@ -28,6 +28,8 @@ constructor(
     private val shoeId: String?,
     private var duplicateChoices: Map<String, DuplicateRunChoice> = emptyMap(),
     private val environment: RunEnvironment? = null,
+    /** Native recordings only (Part 1C); null for imports, manual entries and older recordings. */
+    private val recordingQuality: RecordingQuality? = null,
 ) {
     init {
         id = ActivityChecks.required(id, "Activity ID")
@@ -57,6 +59,15 @@ constructor(
                 duplicateChoices.keys.all { it != id && it.isNotBlank() && it.length <= 256 }
         ) {
             "Invalid run comparison choices."
+        }
+        // Incomplete GPS evidence never carries a counted distance; the observed distance stays in
+        // the quality record and the samples for review.
+        require(
+            recordingQuality == null ||
+                recordingQuality.level == RecordingQualityLevel.MEASURED ||
+                distanceMetres == null
+        ) {
+            "Incomplete recordings have no counted distance."
         }
         duplicateChoices = Immutable.copyMap(duplicateChoices)
         samples = ActivityChecks.copy(samples)
@@ -105,6 +116,8 @@ constructor(
         copy(duplicateChoices = value)
 
     fun environment(): RunEnvironment? = environment
+
+    fun recordingQuality(): RecordingQuality? = recordingQuality
 
     fun elapsedTime(): Duration = Durations.between(start(), end())
 

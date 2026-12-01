@@ -107,7 +107,10 @@ class SqliteActivities(private val database: SqlDatabase, private val now: () ->
     /** Hydrate normalized evidence in bounded SQL pages; stored totals/laps remain unchanged. */
     internal fun withRetainedSamples(activity: ActivityRecord): ActivityRecord {
         if (
-            activity.samples().isNotEmpty() || activity.source().provider() !in listOf("rdd", "gpx")
+            activity.samples().isNotEmpty() ||
+                activity.source().provider() !in listOf("rdd", "gpx") ||
+                // A time-only recording has no route: its retained point is not reattached.
+                activity.recordingQuality()?.level == RecordingQualityLevel.TIME_ONLY
         )
             return activity
         val session =
