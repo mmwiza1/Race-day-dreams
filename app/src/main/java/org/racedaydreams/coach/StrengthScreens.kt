@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -15,11 +16,12 @@ import org.racedaydreams.coach.strength.StrengthRowState
 import org.racedaydreams.coach.strength.StrengthSetTable
 import org.racedaydreams.domain.strength.*
 
-@Composable fun StrengthScreen(state:CoachUiState,model:CoachViewModel,planned:String?=null, section:String="log", sourceId:String?=null){
+@Composable fun StrengthScreen(state:CoachUiState,model:CoachViewModel,planned:String?=null, section:String="log", sourceId:String?=null, onLeave:(()->Unit)?=null){
     var routineDate by rememberSaveable(planned){mutableStateOf(planned)}
     val plannedDate=routineDate?.let{runCatching{LocalDate.parse(it)}.getOrNull()}
     var logging by rememberSaveable(planned){mutableStateOf(plannedDate!=null)};var historical by rememberSaveable{mutableStateOf(false)}
 
+    val draftState = rememberSaveableStateHolder()
     var savedWorkout by rememberSaveable { mutableStateOf(false) }
     val progression=remember(state.strengthSessions){StrengthAnalytics.progression(state.strengthSessions)}
     val timeline=remember(state.strengthSessions,state.historicalStrength){StrengthProgression.timeline(state.strengthSessions,state.historicalStrength)}
@@ -36,10 +38,14 @@ import org.racedaydreams.domain.strength.*
         }
         if(section=="log"){
         if (logging) {
-            StrengthForm(state, model, plannedDate) {
-                logging = false
-                routineDate = null
-                savedWorkout = true
+            val draftKey = "log:${plannedDate ?: "free"}"
+            draftState.SaveableStateProvider(draftKey) {
+                StrengthForm(state, model, plannedDate, onLeave = onLeave) {
+                    draftState.removeState(draftKey)
+                    logging = false
+                    routineDate = null
+                    savedWorkout = true
+                }
             }
             TextButton(onClick = { logging = false }, modifier = Modifier.heightIn(min = CoachSpace.Touch)) {
                 Text("Hide workout form")
@@ -121,9 +127,12 @@ import org.racedaydreams.domain.strength.*
             var editing by rememberSaveable(s.id()){mutableStateOf(sourceId==s.id())}
             TextButton(onClick={editing=!editing; if (editing) savedWorkout = false}){Text("Edit source workout")}
             if(editing)key(s.id()){
-                StrengthForm(state,model,state.strengthPlannedDates[s.id()],s){
-                    editing=false
-                    savedWorkout = true
+                draftState.SaveableStateProvider("edit:${s.id()}") {
+                    StrengthForm(state,model,state.strengthPlannedDates[s.id()],s,onLeave=onLeave){
+                        draftState.removeState("edit:${s.id()}")
+                        editing=false
+                        savedWorkout = true
+                    }
                 }
             }
             var deleteMenu by remember { mutableStateOf(false) }

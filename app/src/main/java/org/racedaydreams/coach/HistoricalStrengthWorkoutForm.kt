@@ -1,5 +1,6 @@
 package org.racedaydreams.coach
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
@@ -38,6 +39,7 @@ internal fun StrengthForm(
     model: CoachViewModel,
     plannedDate: LocalDate?,
     editing: StrengthSession? = null,
+    onLeave: (() -> Unit)? = null,
     done: () -> Unit,
 ) {
     val today = LocalDate.now()
@@ -100,7 +102,7 @@ internal fun StrengthForm(
     var warmUp by rememberSaveable { mutableStateOf(false) }
     var dirty by rememberSaveable { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
-    var exerciseSaved by rememberSaveable { mutableStateOf(false) }
+    var exerciseSaved by rememberSaveable { mutableStateOf(editing != null) }
     var exerciseNotice by rememberSaveable { mutableStateOf<String?>(null) }
     var finishIncludesExercise by rememberSaveable { mutableStateOf(false) }
     val workoutId = rememberSaveable { editing?.id() ?: UUID.randomUUID().toString() }
@@ -175,25 +177,31 @@ internal fun StrengthForm(
             } else if (sets.isNotEmpty()) add(encodeBlock(selected, sets.map(::decodeSet)))
         }
 
-    fun switchExercise(next: String, index: Int? = null) {
-        if (editingSet != null || dirty) {
-            error = "Add, update or clear the current set before switching exercises."
-            return
-        }
-        if (next == selected && (index == null || index == activeIndex)) return
-        val refreshed = draftBlocks()
-        activeIndex =
-            if (index == null) refreshed.indexOfFirst { it.substringBefore('\t') == next }
-            else if (activeIndex in 0 until index && sets.isEmpty()) index - 1 else index
+    var switchTarget by rememberSaveable { mutableStateOf<String?>(null) }
+    var switchIndex by rememberSaveable { mutableIntStateOf(-1) }
+
+    fun openExercise(next: String, index: Int) {
+        activeIndex = index
         selected = next
-        blocks = refreshed
-        sets =
-            ArrayList(refreshed.getOrNull(activeIndex)?.substringAfter('\t')?.split(';').orEmpty())
+        sets = ArrayList(blocks.getOrNull(index)?.substringAfter('\t')?.split(';').orEmpty())
         clearEntry()
         copied = false
-        exerciseSaved = false
+        exerciseSaved = index >= 0
         exerciseNotice = null
         error = null
+    }
+
+    fun switchExercise(next: String, index: Int = -1) {
+        if (index >= 0 && index == activeIndex) {
+            exerciseNotice = "You are editing ${exercise.name()}."
+            return
+        }
+        if (dirty || editingSet != null || (sets.isNotEmpty() && !exerciseSaved)) {
+            switchTarget = next
+            switchIndex = index
+        } else {
+            openExercise(next, index)
+        }
     }
 
     fun reuse() {
@@ -244,6 +252,60 @@ internal fun StrengthForm(
                 else e.message ?: "Check the set measurements and effort."
         }
     }
+
+    fun saveExercise(): Boolean {
+        if (dirty || editingSet != null) commitSet()
+        if (dirty || editingSet != null) return false
+        if (sets.isEmpty()) {
+            setError = "Add at least one set for this exercise."
+            return false
+        }
+        blocks = draftBlocks()
+        if (activeIndex < 0) activeIndex = blocks.lastIndex
+        exerciseSaved = true
+        exerciseNotice = "${exercise.name()} saved to workout draft."
+        return true
+    }
+
+    var confirmLeave by rememberSaveable { mutableStateOf(false) }
+    val originalBlocks =
+        editing?.exercises()?.map { encodeBlock(it.exercise().id(), it.sets()) }.orEmpty()
+    val draftChanged =
+        dirty ||
+            editingSet != null ||
+            draftBlocks() != originalBlocks ||
+            date != (existingDate ?: plannedDate?.coerceAtMost(today) ?: today).toString() ||
+            notes != editing?.notes().orEmpty() ||
+            rpe != editing?.rpe()?.toString().orEmpty() ||
+            minutes !=
+                editing
+                    ?.takeIf { it.hasRecordedDuration() }
+                    ?.duration()
+                    ?.toMinutes()
+                    ?.toString()
+                    .orEmpty()
+    BackHandler(enabled = onLeave != null && (draftChanged || saving)) {
+        if (!saving) confirmLeave = true
+    }
+    if (confirmLeave)
+        AlertDialog(
+            onDismissRequest = { confirmLeave = false },
+            title = { Text("Discard this workout draft?") },
+            text = { Text("Changes are kept only if you stay here or finish the workout.") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        confirmLeave = false
+                        onLeave?.invoke()
+                    }
+                ) {
+                    Text("Discard draft")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmLeave = false }) { Text("Keep editing") }
+            },
+        )
 
     Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Card)) {
         org.racedaydreams.coach.strength.StrengthWorkoutTitle(
@@ -504,17 +566,7 @@ internal fun StrengthForm(
         }
 
         Button(
-            onClick = {
-                if (dirty || editingSet != null) commitSet()
-                if (!dirty && editingSet == null && sets.isNotEmpty()) {
-                    blocks = draftBlocks()
-                    if (activeIndex < 0) activeIndex = blocks.lastIndex
-                    exerciseSaved = true
-                    exerciseNotice = "${exercise.name()} saved to workout draft."
-                } else if (sets.isEmpty() && setError == null) {
-                    setError = "Add at least one set for this exercise."
-                }
-            },
+            onClick = { saveExercise() },
             enabled = !saving && !s.busy && !exerciseSaved,
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         ) {
@@ -536,7 +588,6 @@ internal fun StrengthForm(
                 showExclusionNotice = true,
             )
 
-        val otherBlocks = blocks.withIndex().filter { it.index != activeIndex }
         val savedBlocks = blocks.withIndex().filter { it.index != activeIndex || exerciseSaved }
         if (savedBlocks.isNotEmpty()) {
             Text(
@@ -576,11 +627,11 @@ internal fun StrengthForm(
                                         blocks =
                                             ArrayList(blocks.filterIndexed { i, _ -> i != index })
                                         if (activeIndex == index) {
-                                        activeIndex = -1
-                                        sets = arrayListOf()
-                                        exerciseSaved = false
-                                        clearEntry()
-                                    } else if (activeIndex > index) activeIndex--
+                                            activeIndex = -1
+                                            sets = arrayListOf()
+                                            exerciseSaved = false
+                                            clearEntry()
+                                        } else if (activeIndex > index) activeIndex--
                                     },
                                 )
                         }
@@ -625,13 +676,9 @@ internal fun StrengthForm(
                 Text(it, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             }
         }
-        val exerciseCount = otherBlocks.size + if (sets.isEmpty()) 0 else 1
+        val exerciseCount = blocks.size
         if (exerciseCount > 0) {
-            val setCount =
-                sets.size +
-                    otherBlocks.sumOf { (_, block) ->
-                        block.substringAfter('\t').count { it == ';' } + 1
-                    }
+            val setCount = blocks.sumOf { it.substringAfter('\t').count { c -> c == ';' } + 1 }
             val exercisesLabel = if (exerciseCount == 1) "exercise" else "exercises"
             val setsLabel = if (setCount == 1) "set" else "sets"
             Text(
@@ -639,6 +686,36 @@ internal fun StrengthForm(
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = CoachSpace.Related),
+            )
+        }
+        switchTarget?.let { next ->
+            AlertDialog(
+                onDismissRequest = { switchTarget = null },
+                title = { Text("Keep changes to ${exercise.name()}?") },
+                text = { Text("Save these changes to the draft before switching exercises.") },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            switchTarget = null
+                            if (saveExercise()) openExercise(next, switchIndex)
+                        }
+                    ) {
+                        Text("Save and switch")
+                    }
+                },
+                dismissButton = {
+                    FlowRow {
+                        TextButton(onClick = { switchTarget = null }) { Text("Cancel") }
+                        TextButton(
+                            onClick = {
+                                switchTarget = null
+                                openExercise(next, switchIndex)
+                            }
+                        ) {
+                            Text("Discard changes")
+                        }
+                    }
+                },
             )
         }
         if (finishIncludesExercise)
@@ -715,7 +792,7 @@ internal fun StrengthForm(
                     error = e.message ?: "Check workout values."
                 }
             },
-            enabled = !saving && !s.busy,
+            enabled = !saving && !s.busy && (blocks.isNotEmpty() || sets.isNotEmpty() || dirty),
             modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
         ) {
             Text("Finish workout")

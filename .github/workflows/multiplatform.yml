@@ -406,19 +406,25 @@ jobs:
       - name: Exercise workout persistence through the iOS app
         id: ios_workout_ui
         if: ${{ steps.ios_scope.outputs.ui == 'true' && (!cancelled() && steps.ios_workout_build.outcome == 'success') }}
-        timeout-minutes: 16
+        timeout-minutes: 25
         shell: bash
         run: |
           set -euo pipefail
+          # The previous hosted suite took 812 seconds before result export.
+          # Let XCTest finish its bundle even if a single test stalls.
           xcodebuild test-without-building -project iosApp/RaceDayDreams.xcodeproj \
             -scheme RaceDayDreams -destination "platform=iOS Simulator,id=$RDD_IOS_UI_SIMULATOR" \
             -parallel-testing-enabled NO -derivedDataPath "$RUNNER_TEMP/rdd-ios-ui" \
-            -resultBundlePath "$RUNNER_TEMP/rdd-ios-workout.xcresult"
+            -test-timeouts-enabled YES -maximum-test-execution-time-allowance 300 \
+            -resultBundlePath "$RUNNER_TEMP/rdd-ios-workout.xcresult" \
+            2>&1 | tee "$RUNNER_TEMP/rdd-ios-workout.log"
       - uses: actions/upload-artifact@v4
         if: ${{ steps.ios_scope.outputs.ui == 'true' && (always()) }}
         with:
           name: experimental-ios-workout-ui-results
-          path: ${{ runner.temp }}/rdd-ios-workout.xcresult
+          path: |
+            ${{ runner.temp }}/rdd-ios-workout.xcresult
+            ${{ runner.temp }}/rdd-ios-workout.log
           if-no-files-found: ignore
       - name: Export named iOS review screenshots
         # Evidence for visual review (e.g. the shared dashboards); not a pass/fail gate.

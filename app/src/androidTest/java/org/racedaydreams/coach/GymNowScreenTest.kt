@@ -9,6 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
@@ -32,6 +33,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -713,7 +715,12 @@ class GymNowScreenTest {
         }
         await { execution()?.slots()?.size == 1 }
         enter("Actual duration · seconds", "20")
-        click("Save actual set")
+        compose
+            .onNodeWithText("Save actual set")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .assertIsEnabled()
+            .performSemanticsAction(SemanticsActions.OnClick)
         await { execution()?.actualSets()?.size == 1 }
         enter("Actual duration · seconds", "25")
         val unsubmittedId = model.state.value.form.id
@@ -750,7 +757,12 @@ class GymNowScreenTest {
         compose.onNodeWithText("Actual duration · seconds").performScrollTo().assertIsNotEnabled()
         click("Resume workout")
         await { execution()?.status() == GymExecution.Status.ACTIVE }
-        click("Save actual set")
+        compose
+            .onNodeWithText("Save actual set")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .assertIsEnabled()
+            .performSemanticsAction(SemanticsActions.OnClick)
         await { execution()?.actualSets()?.size == 2 }
         assertEquals(
             listOf(20L, 25L),
