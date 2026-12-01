@@ -1,0 +1,28 @@
+# 0.19 running reliability handover
+
+**Checkpoint:** Part 1A complete for independent source/design review. Implementation awaits owner approval.
+
+- Repository [mmwiza1/Race-day-dreams](https://github.com/mmwiza1/Race-day-dreams). Dedicated integration branch `feature/0.19-running-reliability`, cut from `59c71874d92765ad922c49c3c8121490e22606d8`. The baseline rolling build is 0.18.0-test1 / 31 from that exact commit. [Verified main workflow](https://github.com/mmwiza1/Race-day-dreams/actions/runs/46594662099)
+- The [research](PART_1A_GPS_RESEARCH.md) gives the Android and Apple source trace, exact upstream revisions, licence links and platform policy interpretation. The [technical design](PART_1A_TECHNICAL_DESIGN.md) gives the architecture, metric eligibility and implementation sequence. The [acceptance plan](GPS_ACCEPTANCE_TEST_PLAN.md) gives deterministic fixtures, hardware control and tolerances.
+
+## Evidence to keep separate
+
+1. **Confirmed source behaviour and historically replayed bug.** Receipt checks and a receipt-time loss barrier discard valid late contiguous observations. Issue #54's prior engine replay matched the approximate November 25 shortfall under a synthetic batch schedule. It does not explain where that incident's fixes were lost. Recreate only the original replay and new gap fixture when implementing.
+2. **Strong incident evidence.** On 30 November, 32 callbacks and a 2,285-second gap with zero batching/late deliveries or reported staging failures describe starvation at the recorder boundary. Seven rejected jumps do not explain absent callbacks. No exact incident replay trace is available here. Battery Saver and exemption data were taken at export. System policy, Samsung controls, provider state and process/looper behaviour during the gap remain unresolved.
+3. **Confirmed data-integrity gap.** Finishing on two points can persist significantly incomplete distance as normal activity evidence. Existing route/PB and workout gap safeguards do not provide a universal durable eligibility policy.
+4. **Verified version comparison.** Named core paths and manifest match 0.17, while screen and diagnostic presentation and version metadata differ. No physical run or app test executed in 1A.
+
+| Upstream | Reviewed revision | Reuse decision |
+| --- | --- | --- |
+| OpenTracks · Codeberg | `fa46ac6f3fc530e2155d0b8192a4ae8e70d81a3e` | Apache-2.0 code may be reviewable with notices. App-wide coupling makes direct adoption unsuitable. |
+| FitoTrack · Codeberg | `b60eb9d56ca5c4570130f1b86891659b4a75f504` | GPLv3-or-later file notices. Patterns only. |
+| OsmAnd · GitHub | `5bfbc7375d90f224c4f87099ba6bb23ad0286208` | Repository GPLv3 with exceptions. Patterns only. |
+| GPSLogger · GitHub | `cac8114a1f2e23063daea39d847f7187190cfc85` | GPLv2. Patterns only. |
+
+## Review decisions and next safe action
+
+- Review A (native provider hardening) as the initial architecture. FLP with fallback adds a provider and dependency while leaving the known data-integrity bug and OEM uncertainty. Defer to a controlled trial if hardware evidence supports it. Full adoption of upstream recorders has licensing, portability and testing costs and conflicts with existing KMP and storage semantics.
+- Approve the Part 1B boundary, the minimum quality eligibility guard before tester exposure, and provisional thresholds for physical calibration. Resolve any changes to acceptable metadata scope, time-only participant milestones and handling of manual versus reliable imported evidence before 1C. Extra permission requests, automatic restarts or GMS integration need a separately evidenced decision.
+- Physical work is outstanding across locked S24 API 37 A–D, another Android family and native non-GMS where feasible, iPhone background and Low Power Mode, 2–4 hour energy, denied/changed permissions, ordinary termination and interrupted-prefix recovery. Owner-supplied redacted event timelines, if available, can narrow the incident cause before hardware reruns.
+- **After explicit Part 1B approval:** fetch the existing integration branch and main. Check status, current source and whether requirements or baseline changed. Begin with shared replay tests for the Issue #54 batch failure and hard-boundary safety, then a fake platform provider and recording-time diagnostics at start/transition. Preserve native API 28 and existing service, make callback clocks and provider generations explicit, and prove transaction/recovery safety before exposing changed official totals. Keep early implementation behind an internal-only replay boundary if the quality gate is unfinished. Add targeted platform checks after source tests pass. Commit coherent checkpoints on this same branch. Resume with `Read CONTINUE_CODEX.md and continue from the current repo state`.
+- Work in a single session under [AGENTS.md](../../AGENTS.md) and the [development workflow](../DEVELOPMENT_WORKFLOW.md). The Part 1A commit changes documentation only. Main, version, release assets and workflows remain as at the verified baseline.

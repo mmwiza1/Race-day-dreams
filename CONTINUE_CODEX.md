@@ -15,7 +15,20 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Active task — UI Redesign v2, checkpoint G.1 (final polish, merge and release)
+## Active task — 0.19 running reliability programme, Part 1A · MAJOR
+
+- Part 1A is a documentation-only investigation and design on
+  `feature/0.19-running-reliability`, based on `59c71874d92765ad922c49c3c8121490e22606d8`.
+  Main and the published development build are 0.18.0-test1 / 31 at this baseline.
+- Start with the [Part 1A handover](docs/reliability-0.19/HANDOVER.md) and its
+  linked research, design and test plan. The published recorder retains the
+  known late-batch rejection mechanism. The 30 November recording instead
+  strongly supports callback starvation at the recorder boundary. Its cause
+  remains open.
+- Stop at owner review before any Part 1B implementation. No version bump,
+  release, or main merge is authorised at this checkpoint.
+
+## Completed task — UI Redesign v2, checkpoint G.1
 
 - The owner approved checkpoints A–G and authorised G.1: the six remaining screen refinements,
   iOS test hardening, version 0.18.0-test1 / 31, full CI, squash merge of
