@@ -50,6 +50,7 @@ updated while preserving persistence assertions.
 ## Validation
 
 git diff --check passed. Compilation was started with the cached SDK/JDK and offline Gradle,
-using /tmp build outputs. Its result must be checked in /tmp/rdd-020-compile.log.
+using /tmp build outputs. It completed successfully in 3m 29s (44 tasks), recorded in /tmp/rdd-020-compile.log.
+Implementation checkpoint is b84b771665128a1b575f5857b4178e9b86fcc8b0.
 No focused test, renderer or CI pass is claimed. No app version or workflow was changed.
 Physical GPS acceptance from 0.19 remains outstanding.
