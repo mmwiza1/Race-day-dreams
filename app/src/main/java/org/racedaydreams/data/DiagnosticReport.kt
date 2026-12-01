@@ -24,7 +24,7 @@ object DiagnosticReport {
         val notifications = context.getSystemService(NotificationManager::class.java)
         return JSONObject()
             .put("format", "rdd-diagnostic")
-            .put("version", 2)
+            .put("version", 3)
             .put("appVersion", info.versionName)
             .put("versionCode", info.longVersionCode)
             .put("schema", ProfileDatabase.VERSION)
@@ -57,5 +57,45 @@ object DiagnosticReport {
                 context.getSystemService(ActivityManager::class.java)?.isBackgroundRestricted
                     ?: JSONObject.NULL,
             )
+            .put("locationPowerSaveMode", power?.locationPowerSaveMode ?: JSONObject.NULL)
+            .put(
+                "batteryExemptionDeclined",
+                context
+                    .getSharedPreferences("recording-readiness", Context.MODE_PRIVATE)
+                    .getBoolean("battery-exemption-declined", false),
+            )
+            .put(
+                "locationProviderPreference",
+                context
+                    .getSharedPreferences("run-sensors", Context.MODE_PRIVATE)
+                    .getString("location-provider", "gps"),
+            )
+            .put("manufacturer", Build.MANUFACTURER)
+            .put("processExits", processExits(context))
+    }
+
+    /**
+     * Why the app's recent processes ended (API 30+), so an interrupted run can be told apart:
+     * user stop, low memory, Android 17 memory limits, crashes or system restrictions. Reasons and
+     * times only; descriptions are system text with no personal data.
+     */
+    private fun processExits(context: Context): Any {
+        if (Build.VERSION.SDK_INT < 30) return JSONObject.NULL
+        val manager = context.getSystemService(ActivityManager::class.java) ?: return JSONObject.NULL
+        return runCatching {
+                JSONArray().apply {
+                    manager.getHistoricalProcessExitReasons(context.packageName, 0, 5).forEach {
+                        put(
+                            JSONObject()
+                                .put("at", java.time.Instant.ofEpochMilli(it.timestamp).toString())
+                                .put("reason", it.reason)
+                                .put("status", it.status)
+                                .put("importance", it.importance)
+                                .put("description", it.description?.take(100) ?: JSONObject.NULL)
+                        )
+                    }
+                }
+            }
+            .getOrDefault(JSONObject.NULL)
     }
 }

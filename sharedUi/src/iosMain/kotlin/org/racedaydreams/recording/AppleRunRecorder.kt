@@ -97,6 +97,9 @@ class AppleRunRecorder(
     private val mutableRecovery = MutableStateFlow<SqliteRecordingStaging.Recovery?>(null)
     val recovery = mutableRecovery.asStateFlow()
 
+    /** Whether Finish can save a route; otherwise the runner chooses time only (Part 1C). */
+    fun canFinish(): Boolean = (session?.engine?.pointCount() ?: 0) >= 2
+
     fun routePoints(): List<RunMetricsEngine.Point> {
         check(NSThread.isMainThread)
         return session?.engine?.points().orEmpty()
@@ -274,11 +277,17 @@ class AppleRunRecorder(
         flushWithDiagnostics(active)
     }
 
-    suspend fun finish(): String = command {
+    /**
+     * [timeOnly] keeps a run without a usable route as time only, after the runner chose it (Part
+     * 1C). Core Location has no equivalent of Android's flush, so the finish boundary is set and
+     * updates stop; fixes already delivered are kept, later ones cannot extend the run.
+     */
+    suspend fun finish(timeOnly: Boolean = false): String = command {
         val active = checkNotNull(session)
-        check(active.engine.pointCount() >= 2) { "Waiting for usable GPS" }
+        check(timeOnly || active.engine.pointCount() >= 2) { "Waiting for usable GPS" }
         if (!finishing) {
             finishing = true
+            active.engine.finishAt(AppleRecordingClock.monotonicMillis())
             speech?.stop()
             location.stop()
             monitor?.stop()
@@ -303,7 +312,12 @@ class AppleRunRecorder(
                             pendingFinish = it
                         }
                 }
-        val id = withContext(io) { repository.finish(retained, finalMovingMillis, false) }
+        val id =
+            withContext(io) {
+                if (timeOnly && active.engine.pointCount() < 2)
+                    repository.finishTimeOnly(retained, finalMovingMillis, false)
+                else repository.finish(retained, finalMovingMillis, false)
+            }
         troubleshooting?.event("session_saved", AppleRecordingClock.monotonicMillis())
         checkpointDiagnostics(active, "saved", force = true)
         troubleshooting = null

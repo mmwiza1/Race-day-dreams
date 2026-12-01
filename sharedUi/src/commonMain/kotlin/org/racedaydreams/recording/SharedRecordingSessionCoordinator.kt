@@ -35,6 +35,13 @@ interface RecordingStageRepository {
     fun unfinished(): RecordingStageSession?
 
     fun finish(session: RecordingStageSession, movingMillis: Long?, recovered: Boolean): String
+
+    /** Saves the run as time only after the runner chose to keep it without a route (Part 1C). */
+    fun finishTimeOnly(
+        session: RecordingStageSession,
+        movingMillis: Long?,
+        recovered: Boolean,
+    ): String = error("Time-only saving is not supported by this repository")
 }
 
 /**
@@ -120,13 +127,24 @@ class SharedRecordingSessionCoordinator(
         return withContext(io) { repository.finish(retained, movingMillis, false) }
     }
 
+    /**
+     * Keeps a run that never got a usable GPS route as time only: elapsed and moving time are
+     * saved, distance and pace stay unavailable (Part 1C). The caller stops sensors and flushes.
+     */
+    suspend fun finishTimeOnly(): String {
+        val retained = withContext(io) { repository.unfinished() } ?: error("No staged recording")
+        val movingMillis = engine.recordedMovingMillis(monotonicMillis())
+        return withContext(io) { repository.finishTimeOnly(retained, movingMillis, false) }
+    }
+
     companion object {
         /** Matches the storage rule: a saved run needs at least two usable GPS points. */
         const val MIN_FINISH_POINTS = 2
         const val DISCARD_CONFIRM_MILLIS = 10_000L
         const val NEEDS_GPS_MESSAGE =
-            "Waiting for a GPS lock: at least two GPS positions are needed to save this run. " +
-                "Recording continues. Tap Finish again within 10 seconds to discard it instead."
+            "Waiting for a GPS lock: at least two GPS positions are needed to save a route. " +
+                "Recording continues. You can save it as a time-only run, or tap Finish again " +
+                "within 10 seconds to discard it."
         const val DISCARDED_EMPTY_MESSAGE =
             "Run discarded. Without a GPS lock there was no route to save."
     }

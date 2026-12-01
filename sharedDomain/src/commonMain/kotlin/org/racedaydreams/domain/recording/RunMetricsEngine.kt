@@ -1,5 +1,6 @@
 package org.racedaydreams.domain.recording
 
+import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 import kotlin.math.*
 import org.racedaydreams.domain.activity.DistanceSample
@@ -124,15 +125,26 @@ class RunMetricsEngine(monotonicMillis: Long, wall: Instant?) {
             "Event[type=$type, monotonicMillis=$monotonicMillis, timestamp=$timestamp, value=$value]"
     }
 
-    data class Status(
+    data class Status
+    @JvmOverloads
+    constructor(
         private val metres: Double,
         private val elapsedMillis: Long,
         private val movingMillis: Long,
         private val secondsPerKm: Double?,
         private val gps: String?,
         private val paused: Boolean,
+        private val coachingMetres: Double = metres,
     ) {
+        /** Everything recorded, including late evidence: what is saved and shown as distance. */
         fun metres(): Double = metres
+
+        /**
+         * Distance observed live (Part 1C). Workout steps, splits and race cues use this, so a late
+         * batch adds to the saved route without replaying cues or moving the workout cursor through
+         * steps that were already behind the runner.
+         */
+        fun coachingMetres(): Double = coachingMetres
 
         fun elapsedMillis(): Long = elapsedMillis
 
@@ -164,10 +176,16 @@ class RunMetricsEngine(monotonicMillis: Long, wall: Instant?) {
     private var pausedTotal = 0L
     private var segment = 0
     private var lastDelivery = -1L
+    private var lastDeliveryLate = false
     private var recoveredUntil = -1L
     private var lastUsableFix = -1L
     private var lastRejection: String? = null
     private var distance = 0.0
+    /** Distance added by late fixes: saved, but never seen by live coaching. */
+    private var lateMetres = 0.0
+    private var lateEventOpen = false
+    /** Observation time after which nothing belongs to the run (Finish was requested). */
+    private var finishBoundary = Long.MAX_VALUE
     private var anchor: Fix? = null
     private var distanceAnchor: Fix? = null
     private var gap = true
@@ -215,12 +233,10 @@ class RunMetricsEngine(monotonicMillis: Long, wall: Instant?) {
         tick(time)
         if (pausedSince < 0) {
             val from = minOf(time, maxOf(effectiveFrom, started, lastResume))
-            minimumFixTime = time
+            // The evidence anchor is kept: a late fix observed before the pause still belongs to
+            // the segment it was observed in. Fixes observed after it are only queued (accept).
             pausedSince = time
             stillCredit += time - from
-            anchor = null
-            distanceAnchor = null
-            gap = true
             pausedFixes.clear()
             eventRows.add(Event(if (auto) "AUTO_PAUSE" else "PAUSE", from, wall))
         }
@@ -275,40 +291,55 @@ class RunMetricsEngine(monotonicMillis: Long, wall: Instant?) {
 
     /**
      * Live receipt qualification; historical GPX imports still deliberately call accept directly.
+     *
+     * Observation time, not delivery time, decides what a fix is evidence of. An ordered fix
+     * observed inside the session but delivered late (a batch released after the screen was off) is
+     * accepted as route evidence with no age limit; it is marked late, so it never drives live
+     * freshness, automatic pause or pace cues. Fixes from before the start or the current pause
+     * boundary, duplicates and fixes from the future are still rejected.
      */
     fun qualifyDelivery(f: Fix, receivedMillis: Long, receivedWall: Instant?): Boolean {
         require(receivedMillis >= lastTime) { "Receipt clock moved backwards" }
         lastTime = receivedMillis
+        lastDeliveryLate = false
         if (f.monotonicMillis() > receivedMillis)
             return reject("GPS_FIX_FUTURE", receivedMillis, receivedWall, true)
-        if (
-            f.monotonicMillis() < max(started, minimumFixTime) ||
-                receivedMillis - f.monotonicMillis() > 10000
-        )
-            return reject("GPS_FIX_STALE", receivedMillis, receivedWall, true)
+        if (f.monotonicMillis() > finishBoundary)
+            return reject("GPS_FIX_AFTER_FINISH", receivedMillis, receivedWall, false)
+        if (f.monotonicMillis() < max(started, minimumFixTime)) {
+            // Observed before a resume that is already committed: its place in the route (before
+            // the pause) can no longer be reconstructed safely, so it is not used (Part 1C).
+            val beforeResume =
+                lastResume >= 0 &&
+                    f.monotonicMillis() < lastResume &&
+                    f.monotonicMillis() >= started
+            return reject(
+                if (beforeResume) "GPS_FIX_BEFORE_RESUME" else "GPS_FIX_STALE",
+                receivedMillis,
+                receivedWall,
+                !beforeResume,
+            )
+        }
         if (f.monotonicMillis() <= lastDelivery)
             return reject("GPS_FIX_ORDER", receivedMillis, receivedWall, false)
         lastDelivery = f.monotonicMillis()
+        lastDeliveryLate = receivedMillis - f.monotonicMillis() > LIVE_FIX_MILLIS
         if (f.accuracy() == null || f.accuracy()!! > 35) {
-            lost(
-                Fix(
-                    receivedWall,
-                    receivedMillis,
-                    f.latitude(),
-                    f.longitude(),
-                    f.accuracy(),
-                    null,
-                    null,
-                    null,
-                )
-            )
-            gps = "GPS signal weak"
+            // The weak observation breaks continuity where it was observed, never at receipt.
+            lost(f.monotonicMillis(), f.timestamp())
+            if (!lastDeliveryLate) gps = "GPS signal weak"
             return reject("GPS_FIX_ACCURACY", receivedMillis, receivedWall, false)
         }
         if (implausible(f)) return reject("GPS_FIX_JUMP", receivedMillis, receivedWall, true)
-        lastUsableFix = f.monotonicMillis()
+        lastUsableFix = max(lastUsableFix, f.monotonicMillis())
         return true
     }
+
+    /**
+     * Whether the fix just qualified was observed more than [LIVE_FIX_MILLIS] before delivery. Late
+     * evidence belongs in the route but must not drive live decisions such as auto-pause.
+     */
+    fun lastDeliveryWasLate(): Boolean = lastDeliveryLate
 
     /** Read immediately after a failed delivery qualification. */
     fun deliveryRejection(): String? = lastRejection
@@ -316,27 +347,39 @@ class RunMetricsEngine(monotonicMillis: Long, wall: Instant?) {
     private fun reject(reason: String, time: Long, wall: Instant?, weak: Boolean): Boolean {
         if (reason != lastRejection) eventRows.add(Event(reason, time, wall))
         lastRejection = reason
-        if (weak && !gap) gps = "GPS signal weak"
+        if (weak && !gap && pausedSince < 0) gps = "GPS signal weak"
         return false
     }
 
     private fun implausible(f: Fix): Boolean {
         if (f.speed() != null && f.speed()!! > 12) return true
+        // A fix observed while paused is not measured against the route before the pause.
+        if (pausedSince >= 0 && f.monotonicMillis() >= pausedSince) return false
         val previous = anchor ?: return false
         val dt = f.monotonicMillis() - previous.monotonicMillis()
         return dt > 0 && dt <= 15000 && metres(previous, f) / (dt / 1000.0) > 12
     }
 
+    /**
+     * Sets the finish boundary (Part 1C): fixes observed after [time] never extend the run, while
+     * fixes observed before it and still pending delivery (a flush) can be kept.
+     */
+    fun finishAt(time: Long) {
+        finishBoundary = min(finishBoundary, max(time, started))
+    }
+
     fun accept(f: Fix): Boolean {
+        val late = lastDeliveryLate && f.monotonicMillis() == lastDelivery
         if (
-            f.monotonicMillis() < max(started, minimumFixTime) ||
+            f.monotonicMillis() > finishBoundary ||
+                f.monotonicMillis() < max(started, minimumFixTime) ||
                 pointRows.isNotEmpty() &&
                     f.monotonicMillis() <= pointRows.last().fix().monotonicMillis()
         )
             return false
         lastTime = max(lastTime, f.monotonicMillis())
         if (f.accuracy() != null && f.accuracy()!! > 35) {
-            lost(f)
+            lost(f.monotonicMillis(), f.timestamp())
             gps = "GPS signal weak"
             return false
         }
@@ -345,7 +388,7 @@ class RunMetricsEngine(monotonicMillis: Long, wall: Instant?) {
             return false
         }
         lastUsableFix = max(lastUsableFix, f.monotonicMillis())
-        if (pausedSince >= 0) {
+        if (pausedSince >= 0 && f.monotonicMillis() >= pausedSince) {
             gps = "GPS ready · paused"
             pausedFixes.addLast(f)
             if (pausedFixes.size > PAUSED_FIX_LIMIT) pausedFixes.removeFirst()
@@ -354,9 +397,18 @@ class RunMetricsEngine(monotonicMillis: Long, wall: Instant?) {
         val previous = anchor
         if (previous != null) {
             val dt = f.monotonicMillis() - previous.monotonicMillis()
-            if (dt > 15000) lost(f)
+            // Never bridge more than 15 s without evidence; the gap is dated where evidence ended.
+            if (dt > 15000) lost(previous.monotonicMillis(), previous.timestamp())
             else if (!stationaryCluster(f)) {
-                distance += metres(distanceAnchor!!, f)
+                val added = metres(distanceAnchor!!, f)
+                distance += added
+                if (late) {
+                    lateMetres += added
+                    if (!lateEventOpen) {
+                        lateEventOpen = true
+                        eventRows.add(Event(LATE_DISTANCE, f.monotonicMillis(), f.timestamp()))
+                    }
+                }
                 distanceAnchor = f
             }
         }
@@ -366,8 +418,9 @@ class RunMetricsEngine(monotonicMillis: Long, wall: Instant?) {
             eventRows.add(Event("GPS_RETURNED", f.monotonicMillis(), f.timestamp()))
             distanceAnchor = f
         }
-        gps = "GPS ready"
+        gps = if (pausedSince >= 0) "GPS ready · paused" else "GPS ready"
         lastRejection = null
+        if (!late) lateEventOpen = false
         pointRows.add(
             Point(
                 f,
@@ -420,30 +473,42 @@ class RunMetricsEngine(monotonicMillis: Long, wall: Instant?) {
         eventRows.add(Event("GPS_LOST", time, wall))
     }
 
-    private fun lost(f: Fix) {
+    /** Ends the current evidence segment at observation [time]; later fixes start a new one. */
+    private fun lost(time: Long, wall: Instant?) {
         if (!gap) {
-            eventRows.add(Event("GPS_LOST", f.monotonicMillis(), f.timestamp()))
+            eventRows.add(Event("GPS_LOST", time, wall))
             segment++
         }
-        minimumFixTime = max(minimumFixTime, f.monotonicMillis())
+        minimumFixTime = max(minimumFixTime, time)
         gap = true
         anchor = null
         distanceAnchor = null
         gps = "GPS temporarily lost · distance incomplete"
     }
 
+    /**
+     * Live freshness only. Missing delivery is not evidence that the runner stopped or that the
+     * route broke: a late batch may still deliver fixes observed during this silence, so the
+     * evidence anchor and barrier are left untouched. The route breaks only when the next accepted
+     * fix is more than 15 s after the last one (see [accept]).
+     */
     fun missingFix(time: Long, wall: Instant?) {
         tick(time)
-        val previous = anchor
-        if (previous != null && time - previous.monotonicMillis() > 15000) {
-            lost(Fix(wall, time, previous.latitude(), previous.longitude(), 99.0, null, null, null))
-            anchor = null
-        } else if (previous != null && time - previous.monotonicMillis() > 5000)
-            gps = "GPS signal weak"
+        if (pausedSince >= 0) return
+        val previous = anchor ?: return
+        val age = time - previous.monotonicMillis()
+        if (age > 15000) gps = "GPS temporarily lost · distance incomplete"
+        else if (age > 5000) gps = "GPS signal weak"
     }
 
     private fun active(time: Long): Long =
-        max(0L, time - started - pausedTotal - if (pausedSince >= 0) time - pausedSince else 0)
+        max(
+            0L,
+            time -
+                started -
+                pausedTotal -
+                if (pausedSince >= 0 && time > pausedSince) time - pausedSince else 0,
+        )
 
     fun status(time: Long): Status {
         val now = max(time, lastTime)
@@ -474,7 +539,15 @@ class RunMetricsEngine(monotonicMillis: Long, wall: Instant?) {
             description = "GPS signal weak" + if (pausedSince >= 0) " · paused" else ""
         if (description == "GPS ready" && now <= recoveredUntil) description = "GPS recovered"
         if (description == "GPS signal weak" || description.contains("lost")) pace = null
-        return Status(distance, now - started, active(now), pace, description, pausedSince >= 0)
+        return Status(
+            distance,
+            now - started,
+            active(now),
+            pace,
+            description,
+            pausedSince >= 0,
+            distance - lateMetres,
+        )
     }
 
     fun pointsFrom(index: Int): List<Point> =
@@ -507,6 +580,12 @@ class RunMetricsEngine(monotonicMillis: Long, wall: Instant?) {
     companion object {
         /** About two minutes of 1 Hz fixes: covers any resume confirmation window. */
         private const val PAUSED_FIX_LIMIT = 120
+
+        /** Event marking delayed distance that live coaching did not see (Part 1C). */
+        const val LATE_DISTANCE = "LATE_DISTANCE"
+
+        /** A fix older than this at delivery is late: route evidence, not live evidence. */
+        const val LIVE_FIX_MILLIS = 10_000L
 
         @JvmStatic
         fun metres(a: Fix, b: Fix): Double {

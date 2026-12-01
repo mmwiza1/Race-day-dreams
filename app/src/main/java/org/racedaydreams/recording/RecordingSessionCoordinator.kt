@@ -26,6 +26,13 @@ internal interface RecordingRepository {
     fun unfinished(): RecordingStore.Session?
 
     fun finish(session: RecordingStore.Session, movingMillis: Long?, recovered: Boolean): String
+
+    /** Keeps a run without a usable route as time only, by the runner's choice (Part 1C). */
+    fun finishTimeOnly(
+        session: RecordingStore.Session,
+        movingMillis: Long?,
+        recovered: Boolean,
+    ): String = error("Time-only saving is not supported by this repository")
 }
 
 /** Retains the existing SQLite helper and transaction; no second database or format. */
@@ -47,6 +54,12 @@ internal class SqliteRecordingRepository(private val store: RecordingStore) : Re
 
     override fun finish(session: RecordingStore.Session, movingMillis: Long?, recovered: Boolean) =
         store.finish(session, movingMillis, recovered = recovered)
+
+    override fun finishTimeOnly(
+        session: RecordingStore.Session,
+        movingMillis: Long?,
+        recovered: Boolean,
+    ) = store.finish(session, movingMillis, recovered = recovered, allowTimeOnly = true)
 }
 
 /**
@@ -86,6 +99,23 @@ internal class RecordingSessionCoordinator(
                     )
 
                 override fun unfinished() = repository.unfinished()?.shared()
+
+                override fun finishTimeOnly(
+                    session: RecordingStageSession,
+                    movingMillis: Long?,
+                    recovered: Boolean,
+                ) =
+                    repository.finishTimeOnly(
+                        RecordingStore.Session(
+                            session.id,
+                            session.state,
+                            session.start,
+                            session.mono,
+                            session.last,
+                        ),
+                        movingMillis,
+                        recovered,
+                    )
 
                 override fun finish(
                     session: RecordingStageSession,
@@ -134,6 +164,8 @@ internal class RecordingSessionCoordinator(
     fun requestFinish(now: Long) = shared.requestFinish(now)
 
     suspend fun finish(): String = shared.finish()
+
+    suspend fun finishTimeOnly(): String = shared.finishTimeOnly()
 }
 
 private fun RecordingStore.Session.shared() = RecordingStageSession(id, state, start, mono, last)

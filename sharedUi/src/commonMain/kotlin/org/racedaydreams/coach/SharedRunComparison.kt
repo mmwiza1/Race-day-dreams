@@ -283,9 +283,22 @@ private fun CompareRunRecord(
     }
 }
 
+private fun formatCompared(metres: Double, imperial: Boolean): String {
+    val units = if (imperial) 1609.344 else 1000.0
+    val hundredths = kotlin.math.round(metres / units * 100).toLong()
+    return "${hundredths / 100}.${(hundredths % 100).toString().padStart(2, '0')} ${if (imperial) "mi" else "km"}"
+}
+
+/** Part 1C: an incomplete recording says so, with what GPS observed, never a counted distance. */
 private fun compareDistance(run: ActivityRecord, imperial: Boolean): String =
-    run.distanceMetres()?.let { metres ->
-        val units = if (imperial) 1609.344 else 1000.0
-        val hundredths = kotlin.math.round(metres / units * 100).toLong()
-        "${hundredths / 100}.${(hundredths % 100).toString().padStart(2, '0')} ${if (imperial) "mi" else "km"}"
-    } ?: "Distance unavailable"
+    run.distanceMetres()?.let { formatCompared(it, imperial) }
+        ?: when (org.racedaydreams.domain.activity.RecordingEvidence.of(run)) {
+            org.racedaydreams.domain.activity.RecordingEvidence.Evidence.PARTIAL ->
+                "Incomplete GPS" +
+                    (run.recordingQuality()?.observedMetres?.let {
+                        " · ${formatCompared(it, imperial)} observed"
+                    } ?: "")
+            org.racedaydreams.domain.activity.RecordingEvidence.Evidence.TIME_ONLY ->
+                "Time only · no GPS route"
+            else -> "Distance unavailable"
+        }

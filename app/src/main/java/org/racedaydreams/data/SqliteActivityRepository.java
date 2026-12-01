@@ -156,7 +156,8 @@ public final class SqliteActivityRepository extends SqliteStoreAccess
                                     cursor.getString(5),
                                     a.shoeId(),
                                     a.duplicateChoices(),
-                                    a.environment());
+                                    a.environment(),
+                                    a.recordingQuality());
                 if (includeSamples) a = RecordingStore.withRetainedSamples(db, a);
                 out.add(a);
             }
@@ -186,7 +187,8 @@ public final class SqliteActivityRepository extends SqliteStoreAccess
                 a.plannedWorkoutId(),
                 shoe,
                 a.duplicateChoices(),
-                a.environment());
+                a.environment(),
+                a.recordingQuality());
     }
 
     @Override
@@ -436,7 +438,8 @@ public final class SqliteActivityRepository extends SqliteStoreAccess
                 a.plannedWorkoutId(),
                 a.shoeId(),
                 a.duplicateChoices(),
-                a.environment());
+                a.environment(),
+                a.recordingQuality());
     }
 
     static boolean isUserActivity(ActivityRecord a) {

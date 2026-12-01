@@ -72,6 +72,7 @@ object ActivityJson {
                 put("plannedWorkoutId", StoredJson.nullable(activity.plannedWorkoutId()))
                 put("shoeId", StoredJson.nullable(activity.shoeId()))
                 activity.environment()?.let { put("runEnvironment", it.name) }
+                activity.recordingQuality()?.let { put("recordingQuality", qualityJson(it)) }
                 if (activity.duplicateChoices().isNotEmpty())
                     putJsonObject("duplicateChoices") {
                         activity.duplicateChoices().forEach { (peer, choice) ->
@@ -145,6 +146,37 @@ object ActivityJson {
                 }
                 .orEmpty(),
             row.text("runEnvironment")?.let(RunEnvironment::valueOf),
+            (row["recordingQuality"] as? JsonObject)?.let(::quality),
+        )
+    }
+
+    /** Part 1C: the durable quality decision of a native recording (additive, optional). */
+    fun qualityJson(q: RecordingQuality): JsonObject = buildJsonObject {
+        put("level", q.level.name)
+        put("observedMetres", StoredJson.nullable(q.observedMetres))
+        put("activeMillis", q.activeMillis)
+        put("acquisitionMillis", q.acquisitionMillis)
+        put("coveredMillis", q.coveredMillis)
+        put("uncoveredMillis", q.uncoveredMillis)
+        put("longestGapMillis", q.longestGapMillis)
+        put("interrupted", q.interrupted)
+        put("version", q.version)
+    }
+
+    fun quality(row: JsonObject): RecordingQuality {
+        fun long(key: String): Long =
+            (row[key] as? JsonPrimitive)?.longOrNull
+                ?: throw IllegalArgumentException("Invalid recording quality.")
+        return RecordingQuality(
+            RecordingQualityLevel.valueOf(row.required("level")),
+            row.number("observedMetres"),
+            long("activeMillis"),
+            long("acquisitionMillis"),
+            long("coveredMillis"),
+            long("uncoveredMillis"),
+            long("longestGapMillis"),
+            (row["interrupted"] as? JsonPrimitive)?.booleanOrNull ?: false,
+            (row["version"] as? JsonPrimitive)?.intOrNull ?: 1,
         )
     }
 }

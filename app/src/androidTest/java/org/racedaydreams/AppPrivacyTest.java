@@ -36,6 +36,7 @@ public final class AppPrivacyTest extends AndroidTestCase {
         for(String required:new String[]{"android.permission.ACCESS_FINE_LOCATION","android.permission.FOREGROUND_SERVICE_LOCATION","android.permission.health.READ_SLEEP","android.permission.health.READ_RESTING_HEART_RATE","android.permission.health.READ_HEART_RATE_VARIABILITY","android.permission.health.READ_STEPS","android.permission.health.WRITE_EXERCISE","android.permission.health.WRITE_DISTANCE"})assertTrue("Implemented optional permission missing: "+required,permissions.contains(required));
         assertTrue(permissions.contains("android.permission.INTERNET"));
         assertTrue(permissions.contains("android.permission.REQUEST_INSTALL_PACKAGES"));
+        assertTrue(permissions.contains("android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"));
         assertEquals("Cleartext network traffic must stay disabled", 0,
                 info.applicationInfo.flags & ApplicationInfo.FLAG_USES_CLEARTEXT_TRAFFIC);
         assertEquals(0, info.applicationInfo.flags & ApplicationInfo.FLAG_ALLOW_BACKUP);

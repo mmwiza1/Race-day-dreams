@@ -103,7 +103,13 @@ fun AppleRecordingScreen(
                 when (action) {
                     "PAUSE" -> command { recorder.pause() }
                     "RESUME" -> command { recorder.resume() }
-                    "FINISH" -> command { saved(recorder.finish()) }
+                    "FINISH" ->
+                        if (recorder.canFinish()) command { saved(recorder.finish()) }
+                        else
+                            error =
+                                org.racedaydreams.recording.SharedRecordingSessionCoordinator
+                                    .NEEDS_GPS_MESSAGE
+                    "SAVE_TIME_ONLY" -> command { saved(recorder.finish(timeOnly = true)) }
                     "COMPLETE_OPEN" -> command { recorder.changeWorkoutStep(skip = false) }
                     "SKIP_STEP" -> command { recorder.changeWorkoutStep(skip = true) }
                     else -> Unit

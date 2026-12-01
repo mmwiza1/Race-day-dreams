@@ -9,6 +9,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.domain.PaceCalculator
 import org.racedaydreams.domain.activity.ActivityRecord
+import org.racedaydreams.domain.activity.RecordingEvidence
+import org.racedaydreams.domain.activity.RecordingQualityAssessor
+import org.racedaydreams.domain.activity.RecordingQualityLevel
 
 /**
  * Presentation only: source summaries retain their original distance and timing semantics. The
@@ -33,9 +36,19 @@ fun SharedRecordedRunSummary(
             null -> Unit
         }
         LiveHeroDistance(
-            activity.distanceMetres()?.let(formatDistance) ?: "Distance unavailable",
+            activity.distanceMetres()?.let(formatDistance)
+                ?: if (RecordingEvidence.of(activity) == RecordingEvidence.Evidence.PARTIAL)
+                    "Distance not counted"
+                else "Distance unavailable",
             paused = false,
         )
+        sharedRecordingQualityNotice(activity, formatDistance)?.let {
+            Text(
+                it,
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.testTag("run-summary-coverage"),
+            )
+        }
         RunSplitFigures(
             LiveFigure(
                 Glyph.TIMER,
@@ -98,15 +111,53 @@ fun SharedRecordedHeartRateSummary(activity: ActivityRecord, decimal: (Double) -
     }
 }
 
+/** Whole-run average pace, or null when the run has no counted distance (Part 1C). */
 fun sharedRecordedElapsedPace(
     activity: ActivityRecord,
     imperial: Boolean,
     formatPaceSeconds: (Double) -> String,
-): String? =
-    activity
-        .distanceMetres()
-        ?.takeIf { it > 0 }
-        ?.let { metres ->
-            val unitMetres = if (imperial) 1609.344 else 1000.0
-            "${formatPaceSeconds(activity.elapsedTime().toMillis() / 1000.0 / (metres / unitMetres))}/${if (imperial) "mi" else "km"}"
+): String? {
+    val metres = activity.distanceMetres()?.takeIf { it > 0 } ?: return null
+    if (!RecordingEvidence.countsDistance(activity)) return null
+    val unitMetres = if (imperial) 1609.344 else 1000.0
+    return "${formatPaceSeconds(activity.elapsedTime().toMillis() / 1000.0 / (metres / unitMetres))}/${if (imperial) "mi" else "km"}"
+}
+
+private fun minutesText(millis: Long): String {
+    val seconds = (millis + 500) / 1000
+    return if (seconds < 90) "$seconds s" else "${(seconds + 30) / 60} min"
+}
+
+/**
+ * Plain explanation of a native recording's quality, or null for a measured, legacy or imported
+ * run. States what was observed; it never names a cause the app cannot know.
+ */
+fun sharedRecordingQualityNotice(
+    activity: ActivityRecord,
+    formatDistance: (Double) -> String,
+): String? {
+    val quality = activity.recordingQuality() ?: return null
+    val acquisition =
+        if (quality.acquisitionMillis > RecordingQualityAssessor.ACQUISITION_GRACE_MILLIS)
+            " GPS positions began ${minutesText(quality.acquisitionMillis)} after the start; " +
+                "distance before that was not recorded."
+        else ""
+    return when (quality.level) {
+        RecordingQualityLevel.MEASURED -> acquisition.trim().ifEmpty { null }
+        RecordingQualityLevel.PARTIAL -> {
+            val observed =
+                quality.observedMetres?.let { " ${formatDistance(it)} was observed by GPS." } ?: ""
+            "Incomplete GPS recording. No positions were received for " +
+                "${minutesText(quality.uncoveredMillis)} of ${minutesText(quality.activeMillis)} " +
+                "moving time (longest ${minutesText(quality.longestGapMillis)})." +
+                observed +
+                " Distance and pace are not counted, so this run adds time but no distance to " +
+                "your totals, PBs or comparisons. If a watch or another app also recorded it, " +
+                "choose which record counts under Possible duplicate runs." +
+                acquisition
         }
+        RecordingQualityLevel.TIME_ONLY ->
+            "Time-only run. GPS did not record a usable route, so distance and pace are " +
+                "unavailable. Elapsed and moving time are counted."
+    }
+}

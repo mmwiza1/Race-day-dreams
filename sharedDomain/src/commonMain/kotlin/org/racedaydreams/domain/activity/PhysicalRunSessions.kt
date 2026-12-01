@@ -91,8 +91,15 @@ object PhysicalRunSessions {
                 val preservedWorkout =
                     others.mapNotNull { it.plannedWorkoutId() }.distinct().singleOrNull()
                 val preservedShoe = others.mapNotNull { it.shoeId() }.distinct().singleOrNull()
+                // An incomplete native recording never wins by source priority. When a complete
+                // record from another source is counted instead, the workout and shoe the runner
+                // linked to the native recording still apply to the run (Part 1C).
+                val demoted =
+                    !reviewed &&
+                        !RecordingEvidence.limited(chosen) &&
+                        others.any { RecordingEvidence.limited(it) }
                 val counted =
-                    if (reviewed)
+                    if (reviewed || demoted)
                         chosen.copy(
                             plannedWorkoutId = chosen.plannedWorkoutId() ?: preservedWorkout,
                             shoeId = chosen.shoeId() ?: preservedShoe,
@@ -160,12 +167,14 @@ object PhysicalRunSessions {
     ): Double = ActivityChecks.seconds(org.racedaydreams.domain.time.Durations.between(from, to))
 
     /**
-     * Which representation supplies a run's totals: one the runner linked to a planned workout
-     * first, then this app's own recording (it has the route and samples), imported files, health
-     * platforms and manual entries; a record with a distance is preferred over one without.
+     * Which representation supplies a run's totals: never an incomplete native recording when
+     * another source describes the run; then one the runner linked to a planned workout first, then
+     * this app's own recording (it has the route and samples), imported files, health platforms and
+     * manual entries; a record with a distance is preferred over one without.
      */
     private val PREFERENCE =
         compareBy<ActivityRecord>(
+            { if (RecordingEvidence.limited(it)) 1 else 0 },
             { if (it.plannedWorkoutId() != null) 0 else 1 },
             { providerRank(it.source().provider()) },
             { if (it.distanceMetres() != null) 0 else 1 },

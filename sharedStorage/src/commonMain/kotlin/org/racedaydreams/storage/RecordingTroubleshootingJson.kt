@@ -11,7 +11,7 @@ fun recordingTroubleshootingJson(
     trace: RunTroubleshooting.Snapshot,
 ): JsonObject = buildJsonObject {
     put("format", "rdd-recording-troubleshooting")
-    put("version", 1)
+    put("version", 2)
     put("sessionId", id)
     put("startedAt", startedAt)
     put("lastCheckpointState", state)
@@ -34,6 +34,18 @@ fun recordingTroubleshootingJson(
         put("stagedInMemory", trace.pointCount)
         put("acknowledgedOnDisk", trace.acknowledgedPointCount)
         put("flushFailures", trace.flushFailures)
+    }
+    // Version 2: a bounded heartbeat covering the whole run (see RunTroubleshooting.heartbeat).
+    putJsonArray("heartbeat") {
+        trace.heartbeats.forEach { beat ->
+            addJsonObject {
+                put("elapsedMillis", beat.elapsedMillis)
+                put("callbacks", beat.callbacks)
+                put("acceptedFixes", beat.acceptedFixes)
+                put("sinceCallbackMillis", beat.sinceCallbackMillis)
+                put("state", beat.state)
+            }
+        }
     }
     put("omittedTimelineEvents", trace.omittedEvents)
     putJsonArray("timeline") {

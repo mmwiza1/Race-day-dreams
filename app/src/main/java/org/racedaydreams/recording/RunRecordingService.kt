@@ -6,7 +6,10 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.os.Build
@@ -107,8 +110,17 @@ class RunRecordingService : Service() {
         const val PAUSE = "PAUSE"
         const val RESUME = "RESUME"
         const val FINISH = "FINISH"
+        /** Keeps a run that never got a usable GPS route as time only (Part 1C). */
+        const val SAVE_TIME_ONLY = "SAVE_TIME_ONLY"
+        /** Longest Finish waits for the provider to release held observations (API 31+). */
+        private const val FLUSH_TIMEOUT_MILLIS = 3_000L
         /** Sent when the runner swipes the notification away; it is shown again. */
         const val NOTIFICATION_DISMISSED = "NOTIFICATION_DISMISSED"
+        /** Testing preference in "run-sensors": "gps" (default) or "fused" (API 31+). */
+        const val LOCATION_PROVIDER = "location-provider"
+        /** Renewed well before it could expire, so a long run never loses the CPU (defect D1). */
+        private const val WAKE_LOCK_MILLIS = 30 * 60 * 1000L
+        private const val WAKE_RENEW_TICKS = 10 * 60
     }
 
     override fun onCreate() {
@@ -128,7 +140,12 @@ class RunRecordingService : Service() {
                 )
             }
         }
-        location = AndroidLocationSource(this)
+        location =
+            AndroidLocationSource(this) {
+                getSharedPreferences("run-sensors", MODE_PRIVATE)
+                    .getString(LOCATION_PROVIDER, AndroidLocationSource.GPS)
+                    ?: AndroidLocationSource.GPS
+            }
         sensors =
             RecordingSensorCoordinator({ StepMotionSource(this) }, { BleHeartRateSource(this) })
         audio = runCatching { CoachAudio(this) }.getOrNull()
@@ -202,6 +219,7 @@ class RunRecordingService : Service() {
                             publish()
                         }
                         FINISH -> requestFinish()
+                        SAVE_TIME_ONLY -> if (recording != null) finishRecording(timeOnly = true)
                         NOTIFICATION_DISMISSED -> {
                             diagnosticEvent("notification_dismissed")
                             notificationGate.invalidate()
@@ -217,6 +235,7 @@ class RunRecordingService : Service() {
                     // empty staging so the next Start is not blocked (audit A-R6).
                     if (intent.action == START) discardEmptyUnfinished()
                     if (engine == null || intent.action == FINISH || intent.action == START) {
+                        stopRecordingResources()
                         recording = null
                         status.value = null
                         stopForeground(STOP_FOREGROUND_REMOVE)
@@ -284,22 +303,27 @@ class RunRecordingService : Service() {
         diagnosticEvent("service_started")
         diagnosticEvent("foreground_service_entered")
         publish()
+        acquireWakeLock()
+        startDeviceStateDiagnostics()
         startLocation()
-        diagnosticEvent("location_requested")
-        wake =
-            getSystemService(PowerManager::class.java)
-                .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "RaceDayDreams:recording")
-                .apply { acquire(30 * 60 * 1000L) }
         startSensors()
         ticker =
             scope.launch {
                 var ticks = 0
                 while (isActive) {
                     delay(1000)
-                    if (wake?.isHeld == false) wake?.acquire(30 * 60 * 1000L)
+                    ticks++
+                    // A non-reference-counted lock re-acquired with a fresh timeout replaces the
+                    // old one, so renewing every ten minutes keeps a 30 minute lock always held.
+                    // Before, it was renewed only once already expired.
+                    if (wake?.isHeld == false) {
+                        diagnosticEvent("wake_lock_expired")
+                        acquireWakeLock()
+                    } else if (ticks % WAKE_RENEW_TICKS == 0) wake?.acquire(WAKE_LOCK_MILLIS)
                     engine?.missingFix(SystemClock.elapsedRealtime(), Instant.now())
+                    troubleshooting?.heartbeat(SystemClock.elapsedRealtime(), deviceState())
                     publish()
-                    if (++ticks % 5 == 0) {
+                    if (ticks % 5 == 0) {
                         try {
                             flush()
                         } catch (_: Exception) {
@@ -312,68 +336,179 @@ class RunRecordingService : Service() {
         flush()
     }
 
-    private fun startLocation() {
-        location.start(
-            onBatch = { count, oldest ->
-                troubleshooting?.callback(SystemClock.elapsedRealtime(), count, oldest)
+    private fun acquireWakeLock() {
+        val lock =
+            wake
+                ?: getSystemService(PowerManager::class.java)
+                    .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "RaceDayDreams:recording")
+                    .apply { setReferenceCounted(false) }
+                    .also { wake = it }
+        lock.acquire(WAKE_LOCK_MILLIS)
+        diagnosticEvent("wake_lock_acquired")
+    }
+
+    private fun releaseWakeLock() {
+        val lock = wake ?: return
+        wake = null
+        if (lock.isHeld) {
+            lock.release()
+            diagnosticEvent("wake_lock_released")
+        }
+    }
+
+    private var deviceReceiver: BroadcastReceiver? = null
+
+    /** Coordinate-free device conditions that can stop or throttle location (D4, section 7). */
+    private fun deviceState(): String {
+        val power = getSystemService(PowerManager::class.java)
+        return listOf(
+                "screen=" + if (power.isInteractive) "on" else "off",
+                "saver=" + if (power.isPowerSaveMode) "on" else "off",
+                "locationSaver=" + power.locationPowerSaveMode,
+                "idle=" + if (power.isDeviceIdleMode) "on" else "off",
+                "wake=" + if (wake?.isHeld == true) "held" else "none",
+                "exempt=" + if (power.isIgnoringBatteryOptimizations(packageName)) "yes" else "no",
+            )
+            .joinToString(",")
+    }
+
+    private fun startDeviceStateDiagnostics() {
+        troubleshooting?.event("device_" + deviceState(), SystemClock.elapsedRealtime())
+        val receiver =
+            object : BroadcastReceiver() {
+                override fun onReceive(context: Context, intent: Intent) {
+                    val power = getSystemService(PowerManager::class.java)
+                    val kind =
+                        when (intent.action) {
+                            Intent.ACTION_SCREEN_ON -> "screen_on"
+                            Intent.ACTION_SCREEN_OFF -> "screen_off"
+                            PowerManager.ACTION_POWER_SAVE_MODE_CHANGED ->
+                                (if (power.isPowerSaveMode) "power_save_on" else "power_save_off") +
+                                    "_location_mode_" +
+                                    power.locationPowerSaveMode
+                            PowerManager.ACTION_DEVICE_IDLE_MODE_CHANGED ->
+                                if (power.isDeviceIdleMode) "device_idle_on" else "device_idle_off"
+                            else -> return
+                        }
+                    diagnosticEvent(kind)
+                }
             }
-        ) { fix ->
-            try {
-                val currentEngine = engine ?: return@start
-                val receivedMillis = SystemClock.elapsedRealtime()
-                val receivedWall = Instant.now()
-                if (!currentEngine.qualifyDelivery(fix, receivedMillis, receivedWall)) {
-                    troubleshooting?.fix(
-                        receivedMillis,
-                        fix.monotonicMillis(),
-                        false,
-                        currentEngine.deliveryRejection(),
-                    )
-                    publish()
-                    return@start
+        val filter =
+            IntentFilter().apply {
+                addAction(Intent.ACTION_SCREEN_ON)
+                addAction(Intent.ACTION_SCREEN_OFF)
+                addAction(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED)
+                addAction(PowerManager.ACTION_DEVICE_IDLE_MODE_CHANGED)
+            }
+        runCatching {
+                if (Build.VERSION.SDK_INT >= 33) {
+                    registerReceiver(receiver, filter, RECEIVER_NOT_EXPORTED)
+                } else {
+                    registerReceiver(receiver, filter)
                 }
-                if (
-                    !manualPause &&
-                        getSharedPreferences("run-sensors", MODE_PRIVATE)
-                            .getBoolean("auto-pause", false)
-                ) {
-                    // Transitions apply from when they happened, not when they were confirmed:
-                    // the start of the still window, or the first moving fix (audit A-B3).
-                    when (autoPause.observe(fix)) {
-                        AutoPausePolicy.Decision.PAUSE -> {
-                            diagnosticEvent("auto_pause")
-                            currentEngine.pause(
-                                receivedMillis,
-                                receivedWall,
-                                true,
-                                autoPause.transitionMillis(),
-                            )
-                        }
-                        AutoPausePolicy.Decision.RESUME -> {
-                            diagnosticEvent("auto_resume")
-                            currentEngine.resume(
-                                receivedMillis,
-                                receivedWall,
-                                true,
-                                autoPause.transitionMillis(),
-                            )
-                        }
-                        else -> Unit
-                    }
-                }
-                val accepted = currentEngine.accept(fix)
+                deviceReceiver = receiver
+            }
+            .onFailure { diagnosticEvent("device_state_receiver_failed") }
+    }
+
+    private fun stopDeviceStateDiagnostics() {
+        deviceReceiver?.let { runCatching { unregisterReceiver(it) } }
+        deviceReceiver = null
+    }
+
+    /** Stops every recording resource; safe to call more than once on any terminal path. */
+    private fun stopRecordingResources() {
+        sensors.stop()
+        location.stop()
+        ticker?.cancel()
+        stopDeviceStateDiagnostics()
+        releaseWakeLock()
+    }
+
+    private fun locationEvent(kind: String) {
+        diagnosticEvent(kind)
+        when (kind) {
+            "location_provider_disabled" ->
+                message.value = "Location is turned off. Turn it on to keep recording your route."
+            "location_provider_enabled" -> message.value = null
+        }
+    }
+
+    private fun startLocation() {
+        diagnosticEvent("location_requested")
+        val actual =
+            location.start(
+                onBatch = { count, oldest ->
+                    troubleshooting?.callback(SystemClock.elapsedRealtime(), count, oldest)
+                },
+                onFix = ::onLocationFix,
+                onEvent = ::locationEvent,
+            )
+        if (actual == null) {
+            message.value =
+                "Location could not be started. Check that location access is allowed, then " +
+                    "finish or keep recording."
+        }
+    }
+
+    private fun onLocationFix(fix: RunMetricsEngine.Fix) {
+        try {
+            val currentEngine = engine ?: return
+            val receivedMillis = SystemClock.elapsedRealtime()
+            val receivedWall = Instant.now()
+            if (!currentEngine.qualifyDelivery(fix, receivedMillis, receivedWall)) {
                 troubleshooting?.fix(
                     receivedMillis,
                     fix.monotonicMillis(),
-                    accepted,
-                    if (!accepted && currentEngine.status(receivedMillis).paused()) "paused"
-                    else null,
+                    false,
+                    currentEngine.deliveryRejection(),
                 )
                 publish()
-            } catch (_: Exception) {
-                diagnosticEvent("location_processing_failed")
-                message.value = "GPS observation rejected."
+                return
             }
+            // A late fix (released from a batch) is route evidence only: it never decides an
+            // automatic pause or resume, which must reflect what is happening now.
+            if (
+                !manualPause &&
+                    !currentEngine.lastDeliveryWasLate() &&
+                    getSharedPreferences("run-sensors", MODE_PRIVATE)
+                        .getBoolean("auto-pause", false)
+            ) {
+                // Transitions apply from when they happened, not when they were confirmed:
+                // the start of the still window, or the first moving fix (audit A-B3).
+                when (autoPause.observe(fix)) {
+                    AutoPausePolicy.Decision.PAUSE -> {
+                        diagnosticEvent("auto_pause")
+                        currentEngine.pause(
+                            receivedMillis,
+                            receivedWall,
+                            true,
+                            autoPause.transitionMillis(),
+                        )
+                    }
+                    AutoPausePolicy.Decision.RESUME -> {
+                        diagnosticEvent("auto_resume")
+                        currentEngine.resume(
+                            receivedMillis,
+                            receivedWall,
+                            true,
+                            autoPause.transitionMillis(),
+                        )
+                    }
+                    else -> Unit
+                }
+            }
+            val accepted = currentEngine.accept(fix)
+            troubleshooting?.fix(
+                receivedMillis,
+                fix.monotonicMillis(),
+                accepted,
+                if (!accepted && currentEngine.status(receivedMillis).paused()) "paused" else null,
+            )
+            publish()
+        } catch (_: Exception) {
+            diagnosticEvent("location_processing_failed")
+            message.value = "GPS observation rejected."
         }
     }
 
@@ -383,7 +518,9 @@ class RunRecordingService : Service() {
      * discards the empty run, so an indoor or no-signal start can still be ended cleanly.
      */
     private suspend fun requestFinish() {
-        val active = recording ?: return finishRecording()
+        // A repeated Finish after the run was saved has nothing left to finish. Treating it as a
+        // new finish used to fail and replace "Run saved" with an error.
+        val active = recording ?: return
         when (active.requestFinish(SystemClock.elapsedRealtime())) {
             SharedRecordingSessionCoordinator.FinishRequest.SAVE -> finishRecording()
             SharedRecordingSessionCoordinator.FinishRequest.NEEDS_GPS -> {
@@ -391,9 +528,7 @@ class RunRecordingService : Service() {
                 publish()
             }
             SharedRecordingSessionCoordinator.FinishRequest.DISCARD_EMPTY -> {
-                sensors.stop()
-                location.stop()
-                ticker?.cancel()
+                stopRecordingResources()
                 withContext(io) { store.discardUnfinished(active.session.id) }
                 diagnosticEvent("empty_session_discarded")
                 diagnosticEvent("service_stopping")
@@ -417,16 +552,29 @@ class RunRecordingService : Service() {
         }
     }
 
-    private suspend fun finishRecording() {
-        check((engine?.pointCount() ?: 0) >= 2) { "Waiting for usable GPS" }
-        sensors.stop()
-        location.stop()
-        ticker?.cancel()
+    /**
+     * Finish boundary (Part 1C): observations from before now are still accepted while the provider
+     * releases what it holds (bounded by [FLUSH_TIMEOUT_MILLIS], API 31+); nothing observed later
+     * can extend the run. A repeated Finish finds no recording and does nothing, and the store
+     * saves a session exactly once.
+     */
+    private suspend fun finishRecording(timeOnly: Boolean = false) {
+        val active = recording ?: return
+        check(timeOnly || active.engine.pointCount() >= 2) { "Waiting for usable GPS" }
+        active.engine.finishAt(SystemClock.elapsedRealtime())
+        diagnosticEvent("finish_boundary")
+        diagnosticEvent(
+            if (location.flush(FLUSH_TIMEOUT_MILLIS)) "location_flush_complete"
+            else "location_flush_unavailable"
+        )
+        stopRecordingResources()
         execution?.finishEarly()
         publish()
         engine?.event("FINISH", SystemClock.elapsedRealtime(), Instant.now())
         flush()
-        val saved = recording?.finish() ?: error("No staged recording")
+        val saved =
+            if (timeOnly && active.engine.pointCount() < 2) active.finishTimeOnly()
+            else active.finish()
         diagnosticEvent("session_saved")
         diagnosticEvent("service_stopping")
         checkpointDiagnostics("saved", force = true)
@@ -566,7 +714,15 @@ class RunRecordingService : Service() {
         // pause and resume, so an unchanged notification is not rebuilt or posted again on every
         // tick and fix.
         val content =
-            shown(if (status.value?.paused() == true) "Run paused" else "Recording your run")
+            shown(
+                when {
+                    status.value?.paused() == true -> "Run paused"
+                    // Sustained loss only (no usable fix for over 15 s); posted once per change.
+                    status.value?.gps()?.contains("temporarily lost") == true ->
+                        "Recording · no GPS signal"
+                    else -> "Recording your run"
+                }
+            )
         if (!notificationGate.shouldPost(content)) return
         if (
             Build.VERSION.SDK_INT < 33 ||
@@ -623,6 +779,7 @@ class RunRecordingService : Service() {
     private fun notification(text: String): Notification {
         val paused = status.value?.paused() == true
         return Notification.Builder(this, "recording")
+            .setOnlyAlertOnce(true)
             .setContentTitle(text)
             .setContentText(
                 "Location is used only during this run. Open the app to review or finish."
@@ -653,12 +810,9 @@ class RunRecordingService : Service() {
         workoutState.value = null
         raceContext.value = null
         running.value = false
-        if (wake?.isHeld == true) wake?.release()
         heartRate.value = null
         status.value = null
-        sensors.stop()
-        location.stop()
-        ticker?.cancel()
+        stopRecordingResources()
         scope.cancel()
         super.onDestroy()
     }

@@ -26,6 +26,9 @@
     <uses-permission android:name="android.permission.health.WRITE_EXERCISE" />
     <uses-permission android:name="android.permission.health.WRITE_DISTANCE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Part 1B: lets a runner choose, once, to exempt the app from battery optimisation
+         (GPSLogger practice). Never requested automatically; declining is remembered. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Only to check the official GitHub release for updates and download one you choose. -->
     <uses-permission android:name="android.permission.INTERNET" />

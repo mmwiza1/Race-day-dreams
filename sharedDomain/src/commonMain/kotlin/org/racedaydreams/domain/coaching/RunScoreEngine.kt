@@ -36,8 +36,11 @@ object RunScoreEngine {
         val plannedKm = planned.distanceKm()
         val actualMetres = record.distanceMetres()
         val plannedDuration = planned.duration()
+        // GPS gaps make recorded distance a lower bound, not what was run: judge completion by
+        // time instead, never "less than prescribed" from missing evidence (Part 1B safeguard).
+        val partial = RecordingEvidence.limited(record)
         val ratio =
-            if (plannedKm != null && plannedKm > 0 && actualMetres != null)
+            if (plannedKm != null && plannedKm > 0 && actualMetres != null && !partial)
                 actualMetres / (plannedKm * 1000)
             else if (plannedDuration != null && !plannedDuration.isZero())
                 record.elapsedTime().toMillis() / plannedDuration.toMillis().toDouble()
@@ -47,7 +50,9 @@ object RunScoreEngine {
             RunFeedback.Component(
                 "Completion",
                 completion,
-                if (ratio == null) "Comparable distance or duration is unavailable."
+                if (ratio == null && partial)
+                    "GPS was interrupted, so recorded distance cannot show how much was completed."
+                else if (ratio == null) "Comparable distance or duration is unavailable."
                 else
                     "Completed ${roundedNanos(ratio * 100)}% of the prescription; extra distance earns no extra credit.",
             )
@@ -97,7 +102,8 @@ object RunScoreEngine {
             else differed.add("Your reported effort differed from the intended intensity.")
         }
         var paceMatch: Double? = null
-        if (planned.segments().size == 1 && actualMetres != null && actualMetres > 0) {
+        // A run with GPS gaps has no meaningful whole-run pace to score (Part 1B safeguard).
+        if (planned.segments().size == 1 && actualMetres != null && actualMetres > 0 && !partial) {
             val segment = planned.segments().first()
             val fast = segment.minimumSecondsPerKm()
             val slow = segment.maximumSecondsPerKm()

@@ -27,7 +27,14 @@ class SqliteRecordingStageRepository(
 
     fun saveRecovery(expected: SqliteRecordingStaging.Session): String {
         require(expected.state == "RECOVERABLE")
-        return finalisation.finish(expected, movingMillis = null, recovered = true)
+        // Saving a recovered run is the runner's explicit choice, so a run that never got a usable
+        // route is kept as time only rather than refused (Part 1C).
+        return finalisation.finish(
+            expected,
+            movingMillis = null,
+            recovered = true,
+            allowTimeOnly = true,
+        )
     }
 
     override fun unfinished(): RecordingStageSession? =
@@ -47,6 +54,24 @@ class SqliteRecordingStageRepository(
             batch.executionContextPayload,
         )
     }
+
+    override fun finishTimeOnly(
+        session: RecordingStageSession,
+        movingMillis: Long?,
+        recovered: Boolean,
+    ): String =
+        finalisation.finish(
+            SqliteRecordingStaging.Session(
+                session.id,
+                session.state,
+                session.start,
+                session.mono,
+                session.last,
+            ),
+            movingMillis,
+            recovered,
+            allowTimeOnly = true,
+        )
 
     override fun finish(
         session: RecordingStageSession,

@@ -60,15 +60,20 @@ internal object BlockReassessment {
         val weeklyKm = MutableList(4) { 0.0 }
         val weeklyRuns = MutableList(4) { 0 }
         var longest = 0.0
+        // Part 1C: a week holding an incomplete recording has unknown distance, not less.
+        val incomplete = BooleanArray(4)
         for (run in counted) {
             val date = coachingDate(run)
             if (coachingBefore(date, window) || !coachingBefore(date, end)) continue
             val week = ((date.toEpochDay() - window.toEpochDay()) / 7).toInt()
             weeklyRuns[week]++
+            if (org.racedaydreams.domain.activity.RecordingEvidence.limited(run))
+                incomplete[week] = true
             val km = (run.distanceMetres() ?: 0.0) / 1000
             weeklyKm[week] += km
             longest = max(longest, km)
         }
+        for (week in 0 until 4) if (incomplete[week]) weeklyKm[week] = 0.0
         var planned = 0
         var completed = 0
         var plannedKm = 0.0
