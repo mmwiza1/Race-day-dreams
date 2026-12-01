@@ -163,5 +163,67 @@ CI on pull request #56:
 
 ## Merge and release verification
 
-Recorded after the merge in the follow-up handoff commit on `feature/rdd-ui-v2` and in the
-closing comment on pull request #56.
+**Programme closed: 0.18.0-test1 / 31 published and verified on 1 December 2026.**
+
+### Merges
+
+| PR | Merge commit | Tested head | Checks on the tested head |
+|---|---|---|---|
+| [#56](https://github.com/mmwiza1/Race-day-dreams/pull/56) redesign A–G.1 | `f3360449` | `9d351ee1` + CI gallery `69b4e610` | Android 28/35/36 (885 tests each, 0 failures), iOS UI 5/5, iOS device, formatting, guidance, screenshots |
+| [#57](https://github.com/mmwiza1/Race-day-dreams/pull/57) test-only follow-up | `59c71874` | `ff375286` | the same set, all green |
+
+Each squash merge was pinned to its tested head. Main's tree after #56 was byte-identical to the
+tested commit plus the CI gallery.
+
+### Main workflow
+
+Main run on `f3360449` ([46529809938](https://github.com/mmwiza1/Race-day-dreams/actions/runs/46529809938)) did not publish:
+- **Treadmill test fixture (fixed in #57).** The fixture logged a 31-minute run from a fixed
+  00:01. Just after midnight UTC that run ended in the future, which the app rightly refuses. It
+  now starts one hour before the current time.
+- **Gym Now `explicitPausedRecovery…` (unresolved intermittent, API 35 only).** In CI it failed
+  3 times and passed 4. The diagnostics added in #57 showed that, when it fails, the model is idle
+  with no error or pending write, the 20 s duration has been entered, and no set is saved: the
+  test's tap did not reach "Save actual set". Saving sets passes in every other test on all API
+  levels. This is recorded as a test-environment tap-delivery flake, not an app defect, and the
+  diagnostics stay in the test so any recurrence explains itself.
+- **iOS UI step timeouts.** All five tests passed, but the 16-minute step limit was hit during
+  teardown (suite 898 s). The suite is slower since the G.1 isolation: each test starts fresh and
+  resets location permission. See the risk below.
+
+Main run on `59c71874` ([46594662099](https://github.com/mmwiza1/Race-day-dreams/actions/runs/46594662099)):
+- Attempt 1: Android 28/35/36, iOS device build, formatting and guidance passed. The iOS UI
+  tests passed 5/5 (792 s), but the step timed out during teardown.
+- Attempt 2 (re-ran the failed iOS job only): the iOS UI step passed in about 11 minutes, and
+  `publish-test-release` succeeded.
+
+**Remaining risk:** the iOS UI step now runs close to its 16-minute limit on slower runners. If
+it times out again, the choice is to raise only that step's limit (recommended: 25 minutes) or to
+reset location permission only in the two tests that need it.
+
+### Published release
+
+The [Latest Development Build](https://github.com/mmwiza1/Race-day-dreams/releases/tag/development)
+is a pre-release. Its tag `development` points at `59c71874`, and no stable tag was created.
+
+| Download | SHA-256 |
+|---|---|
+| [Android APK](https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-0.18.0-test1.apk) (also `Race-Day-Dreams-latest-test.apk`, byte-identical) | `94f1cd2d25b606eed4f89753159e20f3805906d11becc1d4cf407405c06aa13b` |
+| [iOS Simulator app](https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-0.18.0-test1-ios-simulator.zip) (universal, unsigned) | `0f52377a0412b98db47568a9ae832f8c04939c02aee151fa9b0f7734af0a7ac6` |
+| [iPhone app zip](https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-0.18.0-test1-iphoneos-unsigned.zip) (unsigned) | `e8563757b41d8960b7401c3c5d445c81335f04e9d33f30cf757e0bd4b2e05b41` |
+| [iPhone .ipa](https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-0.18.0-test1-unsigned.ipa) (unsigned) | `7f71d2ec667f5cf860da42cb1fd813bb4ba531aa417e5a19f16033c4cb9b34f2` |
+
+Verified independently after publication:
+- **Downloads:** every file matches its published checksum.
+- **Signing:** `apksigner` reports APK Signature Scheme v3 with one signer, whose certificate
+  SHA-256 is `e7af758a…929d`. That equals the pinned `config/android-signing-certificate.sha256`
+  and the certificate of the previous release, 0.17.0-test1.
+- **APK identity:** `aapt2` reports package `org.racedaydreams`, versionCode 31 and versionName
+  0.18.0-test1.
+- **Update manifest:** versionCode 31 (up from 30 for 0.17.0-test1), the same certificate, commit
+  `59c71874`, the APK SHA-256 above, and minSdk 28. Existing installations are offered the update.
+- **Existing users keep their data.** On API 35, CI's `verify-android-upgrade.sh` updated in place
+  "with identical data", refused a differently signed build and an older build, and left data
+  unchanged. Database and backup formats are unchanged.
+- **Release notes:** they render from `docs/RELEASE_0_18_0.md`, with the download links and
+  signing details.

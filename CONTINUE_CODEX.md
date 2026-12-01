@@ -15,22 +15,18 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Active task — UI Redesign v2, checkpoint G.1 (final polish, merge and release)
+## Active task — none (UI Redesign v2 closed)
 
-- The owner approved checkpoints A–G and authorised G.1: the six remaining screen refinements,
-  iOS test hardening, version 0.18.0-test1 / 31, full CI, squash merge of
-  [PR #56](https://github.com/mmwiza1/Race-day-dreams/pull/56) and publication of the development
-  release, with no further approval gate unless a release blocker appears. No stable tag.
-- Implementation and evidence: the handoff's "Claude checkpoint G.1" section, the
-  [final report](docs/UI_REDESIGN_V2_FINAL_REPORT.md), the
-  [Phase 8 matrix](docs/UI_REDESIGN_V2_PHASE8.md) and the
-  [G.1 review](docs/design-review/claude-g1-final/README.md).
-- If resumed before the merge: check the PR head's CI. If it is green, confirm that the merge
-  tree differs from the tested commit only in `docs/`, then squash-merge.
-- If resumed after the merge: verify the main workflow and the `development` release (APK and
-  iOS downloads, checksums, signing certificate, update manifest version code 31). Record the
-  results, then close the programme.
-- Earlier checkpoint history is in the handoff (Phase 5A, Claude A–F, G).
+- UI Redesign v2 (checkpoints A–G.1) is complete. It merged as #56 `f3360449` and the test-only
+  follow-up #57 `59c71874`. Development build **0.18.0-test1 / 31** was published from
+  `59c71874` and verified: checksums, signing certificate, versionCode 31, upgrade in place.
+  The record is in the [final report](docs/UI_REDESIGN_V2_FINAL_REPORT.md) and the
+  [handoff](docs/UI_REDESIGN_V2_HANDOFF.md).
+- Wait for a new owner instruction. Known carry-overs:
+  - the iOS UI step runs near its 16-minute limit (owner decision if it times out again);
+  - the intermittent API 35 Gym Now tap flake (its timeout message reports the cause);
+  - GPS reliability (issue #54);
+  - physical-device and manual screen-reader checks.
 
 ## Previous task — Parts 1–4 integration and 0.17.0-test1 publication
 
