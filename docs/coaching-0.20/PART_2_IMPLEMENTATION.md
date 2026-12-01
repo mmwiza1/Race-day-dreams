@@ -156,8 +156,10 @@ Historical ability is kept: the peak is unchanged.
   returning weeks, taper and the 20-week window are all unchanged except the break fix.
 - **Readiness card (`PlanFeasibility`):** it reads the generated plan's volumes, so it reflects the
   lower restart automatically. Not otherwise changed.
-- **Programmes kept:** NHS Couch to 5K, Zone 2 and general fitness are unchanged and tested to stay
-  easy-only.
+- **Programmes kept:** Zone 2 and general fitness are unchanged and tested to stay easy-only.
+  - **Correction (Part 3):** an earlier version of this line also listed NHS Couch to 5K. The app has
+    no NHS programme. Its beginner run/walk progression is original; see
+    `LICENCES_AND_ATTRIBUTION.md`.
 
 ## 6. Tests and results
 

@@ -15,9 +15,38 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Active task — 0.20 coaching correctness, Part 2 · MAJOR
+## Active task — 0.20 coaching correctness, Part 3 · MAJOR
 
-- **Branch:** `feature/0.20-coaching-correctness`, from main `b3c13c32`.
+- **Branch:** `feature/0.20-coaching-correctness` (Part 2 ended at `bf96ed31`).
+- **Part 3 (coaching intelligence and programme quality) is done.** It covers:
+  - research-based coaching policy;
+  - returning-runner tolerance from representative weeks;
+  - two-day sessions;
+  - long-run distribution;
+  - periodisation;
+  - beginner lighter weeks;
+  - gym patterns from logs;
+  - adaptation fixes found by three permanent six-month simulations;
+  - readiness time limits;
+  - confirming a manual baseline.
+- **Records:** read [docs/coaching-0.20/HANDOVER.md](docs/coaching-0.20/HANDOVER.md), then
+  [PART_3_IMPLEMENTATION.md](docs/coaching-0.20/PART_3_IMPLEMENTATION.md),
+  [COACHING_POLICY.md](docs/coaching-0.20/COACHING_POLICY.md) and
+  [ADAPTIVE_SIMULATION_RESULTS.md](docs/coaching-0.20/ADAPTIVE_SIMULATION_RESULTS.md).
+- **Stop:** wait for owner review before Part 3A. Part 3A is the gym logging and layout checkpoint
+  from GitHub issue #53, plus the Android `GymNowScreenTest` timeout.
+- **Release order:** after Part 3A:
+  1. the existing release verification;
+  2. 0.20.0-test1 / 33;
+  3. merge into main;
+  4. the normal signed development release.
+- **The iOS UI-step investigation** (section 10 of the Part 3 record) must be acted on before the
+  final release verification.
+- **NHS Couch to 5K is not implemented.** The beginner plan is original; see
+  `LICENCES_AND_ATTRIBUTION.md`.
+
+### Part 2 (done, accepted for continuation)
+
 - **Part 2 is done:**
   - cross-week quality scheduling (the Monday/Sunday defect);
   - returning-runner restart;
@@ -25,8 +54,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   - accurate explanations.
 - **Records:** read [docs/coaching-0.20/HANDOVER.md](docs/coaching-0.20/HANDOVER.md) and
   [PART_2_IMPLEMENTATION.md](docs/coaching-0.20/PART_2_IMPLEMENTATION.md).
-- **Stop:** wait for owner review before Part 3. No version bump, merge or publication until both
-  parts are approved; the next published build is 0.20.0-test1 / 33.
+- **Owner decision:** accepted for continuation into Part 3.
 - **0.19.0-test1 / 32:** published from `b3c13c32`, and its APK, certificate and upgrade from 0.18
   are verified. The publication record is in `docs/reliability-0.19/HANDOVER.md` on
   `feature/0.19-running-reliability`. Physical GPS acceptance continues during the owner's normal
