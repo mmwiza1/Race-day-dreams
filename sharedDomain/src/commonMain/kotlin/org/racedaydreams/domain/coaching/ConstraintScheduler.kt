@@ -34,8 +34,8 @@ object ConstraintScheduler {
      * [previousDemanding] is the last long run or quality session before [from], usually in the
      * previous week (Part 2). A quality day must be at least two days after it, as the generator
      * requires; otherwise a Monday quality day after a Sunday long run was chosen here, then
-     * cancelled by the generator with no other day considered. Long-run placement is unchanged:
-     * the generator moves a long run that follows it too closely, and explains the move.
+     * cancelled by the generator with no other day considered. Long-run placement is unchanged: the
+     * generator moves a long run that follows it too closely, and explains the move.
      */
     @JvmStatic
     @JvmOverloads
@@ -92,6 +92,20 @@ object ConstraintScheduler {
                     )
                         cost += 20
                     if (wantQuality && quality == null) cost += 80
+                    // A long run too soon after the previous demanding run is moved by the
+                    // generator to another day of the week. If no such day exists, the week
+                    // would lose its long run, which matters more than a session (cost above
+                    // the 80 for a missing session).
+                    if (!recovered(longDay)) {
+                        val movable =
+                            days.any {
+                                it != quality &&
+                                    recovered(it) &&
+                                    (quality == null ||
+                                        abs(it.toEpochDay() - quality.toEpochDay()) >= 2)
+                            }
+                        if (!movable) cost += 100
+                    }
                     for (i in 1 until days.size) if (days[i - 1].plusDays(1) == days[i]) cost += 2
                     for (d in days) {
                         val demanding = d == longDay || d == quality
