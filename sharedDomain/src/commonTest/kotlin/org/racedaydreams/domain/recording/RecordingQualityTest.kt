@@ -287,7 +287,7 @@ class RecordingQualityTest {
         val shoe = Shoe("shoe-1", "Trainer", "Daily", null, null, false, null, false)
         assertEquals(
             11140.0,
-            ShoeMileage.calculate(shoe, listOf(partial, health), LocalDate.of(2027, 1, 1))
+            ShoeMileage.calculate(shoe, listOf(partial, health), CalendarDates.of(2027, 1, 1))
                 .recordedDistanceMetres(),
             1e-6,
         )
