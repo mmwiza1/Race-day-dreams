@@ -26,3 +26,25 @@
 - Physical work is outstanding across locked S24 API 37 A–D, another Android family and native non-GMS where feasible, iPhone background and Low Power Mode, 2–4 hour energy, denied/changed permissions, ordinary termination and interrupted-prefix recovery. Owner-supplied redacted event timelines, if available, can narrow the incident cause before hardware reruns.
 - **After explicit Part 1B approval:** fetch the existing integration branch and main. Check status, current source and whether requirements or baseline changed. Begin with shared replay tests for the Issue #54 batch failure and hard-boundary safety, then a fake platform provider and recording-time diagnostics at start/transition. Preserve native API 28 and existing service, make callback clocks and provider generations explicit, and prove transaction/recovery safety before exposing changed official totals. Keep early implementation behind an internal-only replay boundary if the quality gate is unfinished. Add targeted platform checks after source tests pass. Commit coherent checkpoints on this same branch. Resume with `Read CONTINUE_CODEX.md and continue from the current repo state`.
 - Work in a single session under [AGENTS.md](../../AGENTS.md) and the [development workflow](../DEVELOPMENT_WORKFLOW.md). The Part 1A commit changes documentation only. Main, version, release assets and workflows remain as at the verified baseline.
+
+## Independent review (Part 1A-R)
+
+- [Independent review by Claude](PART_1A_INDEPENDENT_REVIEW_CLAUDE.md), 1 December 2026, of checkpoint
+  `e48bcb43176c345786ab54cf9e7597feb1b20ddd`. Codex's Part 1A documents above are unchanged and remain
+  the original record.
+- **Decision: HOLD FOR EXPERIMENTAL EVIDENCE** on the Android provider architecture and the
+  silence-triggered rebind. The upstream research was verified at the pinned revisions, with two
+  amendments:
+  - GPSLogger uses the direct battery-exemption request;
+  - none of the reviewed recorders replays late batches.
+- **Next recommended checkpoint (owner approval required):**
+  - **E0:** obtain the full 30 November diagnostic JSON and the S24's Battery Saver location mode.
+  - **E1:** run a short Battery Saver on/off locked-pocket matrix with the published 0.18 build.
+  - **1B-0:** a small test-channel diagnostics build with a hidden native or platform-fused provider
+    switch (no new dependency).
+- **May proceed in parallel once approved (provider-independent):**
+  - a pace plausibility guard;
+  - wake-lock renewal before expiry;
+  - ordering-based late admission with live-only freshness;
+  - a minimal durable quality state with its eligibility gate.
+- **Do not begin Part 1B provider policy until E1 and the E2 provider comparison are reviewed.**
