@@ -48,3 +48,30 @@
   - ordering-based late admission with live-only freshness;
   - a minimal durable quality state with its eligibility gate.
 - **Do not begin Part 1B provider policy until E1 and the E2 provider comparison are reviewed.**
+
+## Part 1B implementation (Claude, 1 December 2026)
+
+- The owner authorised Part 1B directly; the E0, E1 and E2 standalone experiments were superseded.
+  Full record: [PART_1B_IMPLEMENTATION.md](PART_1B_IMPLEMENTATION.md).
+- **Commits on this branch:** `3f3bab6c` (engine), `360d6106` (Android recording, readiness,
+  diagnostics, safeguards), then the documentation commit.
+- **Engine:**
+  - observation-time evidence, with ordered late admission and no age limit;
+  - late fixes never drive live state or auto-pause;
+  - gaps are dated where evidence ended; the 15 s no-bridging rule is kept.
+- **Android:**
+  - GPS by default; a hidden platform fused provider for comparison (API 31+, no library);
+  - a per-registration fence and provider events;
+  - wake lock renewed before expiry;
+  - an optional one-time battery-exemption request (a decline is remembered) and a Battery Saver
+    warning;
+  - device-state events, a bounded heartbeat and process-exit reasons.
+- **Minimum safeguards:** partial runs (derived from samples) show no average pace, explain why, and
+  are excluded from whole-run scoring and comparisons.
+- **Correction to Part 1A-R:** the old exports have no checkpoint heartbeat; corrected in the review.
+- **Not verified:**
+  - physical GPS: run the S24 plan in section 9 first;
+  - instrumented Android tests;
+  - the iOS compile (macOS CI only).
+- **Stop:** wait for owner review and explicit approval before Part 1C. Do not merge, bump the
+  version or publish.

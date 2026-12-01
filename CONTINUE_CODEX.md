@@ -15,7 +15,17 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Active task — 0.19 running reliability programme, Part 1A · MAJOR
+## Active task — 0.19 running reliability programme, Part 1B · MAJOR
+
+- Part 1B (GPS reliability implementation) is committed on `feature/0.19-running-reliability`
+  from `c7b2e9cc`: commits `3f3bab6c`, `360d6106` and the documentation commit. Read
+  [PART_1B_IMPLEMENTATION.md](docs/reliability-0.19/PART_1B_IMPLEMENTATION.md) first.
+- The candidate is tested in code only. Next comes the owner's physical S24 locked-screen run
+  against Samsung Health (section 9 of that document). Do not claim GPS is fixed without it.
+- Stop for owner review. Part 1C (persisted quality model and eligibility) needs explicit
+  approval. No version bump, release or main merge is authorised.
+
+## Previous task — 0.19 running reliability programme, Part 1A · MAJOR
 
 - Part 1A is a documentation-only investigation and design on
   `feature/0.19-running-reliability`, based on `59c71874d92765ad922c49c3c8121490e22606d8`.
@@ -25,8 +35,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   known late-batch rejection mechanism. The 30 November recording instead
   strongly supports callback starvation at the recorder boundary. Its cause
   remains open.
-- Stop at owner review before any Part 1B implementation. No version bump,
-  release, or main merge is authorised at this checkpoint.
+- Part 1A was reviewed (Part 1A-R) and Part 1B was then authorised (above).
 
 ## Completed task — UI Redesign v2, checkpoint G.1
 

@@ -41,6 +41,15 @@ justified now and may proceed when you approve it.
   - **The app itself being asleep or suspended:** checkpoints stop during the gap.
 
   Obtain that file before any new build.
+
+  > **Correction (Part 1B, 1 December 2026).** This claim is wrong. Checking `RecordingDiagnostics`
+  > and `RunRecordingService.checkpointDiagnostics` showed that the 15-second checkpoints overwrite a
+  > single file per recording attempt: only the newest snapshot survives. They add nothing to the
+  > event timeline, which keeps the first 32 and the last 224 events: status changes, sampled
+  > callbacks and service events. The 30 November export therefore cannot show whether the app was
+  > awake during the gap, unless sampled events happen to fall inside it. Part 1B adds a bounded
+  > heartbeat (every minute, the whole run, at most 180 samples) with the screen, Battery Saver,
+  > location power-save, Doze, wake-lock and exemption state, so future exports can answer this.
 - **Thresholds.** Several of Codex's thresholds are engineering judgement presented with more
   confidence than the evidence supports:
   - the 120-second late window;
@@ -130,7 +139,8 @@ Severity is the impact on the 0.19 decision if the claim were wrong.
   silently is not shown by any evidence, but it can't be excluded until provider callbacks are logged.
 - **Wake lock.** On its own this does not stop GNSS delivery, because `system_server` delivers the
   locations and wakes the app. It could matter only together with a provider that is not producing
-  fixes. Investigate with the checkpoint cadence.
+  fixes. Investigate with the checkpoint cadence (corrected in Part 1B: the old exports keep no
+  checkpoint cadence; the new heartbeat records it).
 
 ## 5. Architecture: Options A–D
 
