@@ -52,7 +52,12 @@ class LateEvidenceReplayTest {
             }
         }
 
-        fun live(from: Long, to: Long, metresAt: (Long) -> Double, fix: (Long, Double) -> RunMetricsEngine.Fix) {
+        fun live(
+            from: Long,
+            to: Long,
+            metresAt: (Long) -> Double,
+            fix: (Long, Double) -> RunMetricsEngine.Fix,
+        ) {
             var t = from
             while (t <= to) {
                 deliver(t, listOf(fix(t, metresAt(t))))
@@ -119,10 +124,15 @@ class LateEvidenceReplayTest {
     fun aGapInsideALateBatchIsNotBridged() {
         val r = Replay()
         r.live(0, 10_000, { it * 0.003 }) { t, m -> fix(t, m) }
-        val batch = (11..30).map { fix(it * 1000L, it * 3.0) } + (60..70).map { fix(it * 1000L, 500.0 + it) }
+        val batch =
+            (11..30).map { fix(it * 1000L, it * 3.0) } +
+                (60..70).map { fix(it * 1000L, 500.0 + it) }
         r.deliver(71_000, batch)
         assertEquals(30 * 3.0 + 10, r.engine.status(71_000).metres(), 1e-6)
-        assertEquals(30_000L, r.engine.events().single { it.type() == "GPS_LOST" }.monotonicMillis())
+        assertEquals(
+            30_000L,
+            r.engine.events().single { it.type() == "GPS_LOST" }.monotonicMillis(),
+        )
     }
 
     @Test

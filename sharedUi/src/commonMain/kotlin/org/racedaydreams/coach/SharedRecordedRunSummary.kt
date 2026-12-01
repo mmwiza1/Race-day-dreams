@@ -9,6 +9,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.domain.PaceCalculator
 import org.racedaydreams.domain.activity.ActivityRecord
+import org.racedaydreams.domain.activity.RecordingCoverage
 
 /**
  * Presentation only: source summaries retain their original distance and timing semantics. The
@@ -36,6 +37,13 @@ fun SharedRecordedRunSummary(
             activity.distanceMetres()?.let(formatDistance) ?: "Distance unavailable",
             paused = false,
         )
+        sharedRecordedCoverageNotice(activity)?.let {
+            Text(
+                it,
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.testTag("run-summary-coverage"),
+            )
+        }
         RunSplitFigures(
             LiveFigure(
                 Glyph.TIMER,
@@ -98,15 +106,31 @@ fun SharedRecordedHeartRateSummary(activity: ActivityRecord, decimal: (Double) -
     }
 }
 
+/**
+ * Whole-run average pace, or null when it would mislead: a run whose GPS evidence is partial
+ * (RecordingCoverage), or a pace slower than [SLOWEST_SUMMARY_SECONDS_PER_KM] (the 30 Nov run
+ * showed 459:15/km from 0.2 km over 70 minutes).
+ */
 fun sharedRecordedElapsedPace(
     activity: ActivityRecord,
     imperial: Boolean,
     formatPaceSeconds: (Double) -> String,
-): String? =
-    activity
-        .distanceMetres()
-        ?.takeIf { it > 0 }
-        ?.let { metres ->
-            val unitMetres = if (imperial) 1609.344 else 1000.0
-            "${formatPaceSeconds(activity.elapsedTime().toMillis() / 1000.0 / (metres / unitMetres))}/${if (imperial) "mi" else "km"}"
-        }
+): String? {
+    val metres = activity.distanceMetres()?.takeIf { it > 0 } ?: return null
+    val secondsPerKm = activity.elapsedTime().toMillis() / metres
+    if (secondsPerKm > SLOWEST_SUMMARY_SECONDS_PER_KM) return null
+    if (activity.samples().isNotEmpty() && RecordingCoverage.isPartial(activity)) return null
+    val unitMetres = if (imperial) 1609.344 else 1000.0
+    return "${formatPaceSeconds(activity.elapsedTime().toMillis() / 1000.0 / (metres / unitMetres))}/${if (imperial) "mi" else "km"}"
+}
+
+/** Slower than a 30 minute kilometre is not a running average pace. */
+const val SLOWEST_SUMMARY_SECONDS_PER_KM = 1800.0
+
+/** Explains a recorded run whose GPS evidence has gaps, or null when it is covered. */
+fun sharedRecordedCoverageNotice(activity: ActivityRecord): String? {
+    if (activity.samples().isEmpty() || !RecordingCoverage.isPartial(activity)) return null
+    val minutes = ((RecordingCoverage.uncoveredMillis(activity) ?: 0L) + 30_000L) / 60_000L
+    return "GPS was interrupted for about $minutes min. Distance includes only the parts with " +
+        "GPS, so average pace is not shown and this run is not used for pace comparisons."
+}

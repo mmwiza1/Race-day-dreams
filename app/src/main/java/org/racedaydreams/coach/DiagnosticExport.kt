@@ -99,6 +99,7 @@ fun DiagnosticExport(state: CoachUiState) {
                 }
             } }
         }
+        if (sessions != null && android.os.Build.VERSION.SDK_INT >= 31) LocationProviderTest()
         message?.let { Text(it) }
     }
     preview?.let { json ->
@@ -107,5 +108,42 @@ fun DiagnosticExport(state: CoachUiState) {
             preview = null
             export.launch("race-day-dreams-diagnostic.json")
         }
+    }
+}
+
+/**
+ * Comparison testing only (Part 1B): chooses the location provider for the next recording.
+ * Satellite GPS stays the default; the platform fused provider needs no Play services library.
+ */
+@Composable
+private fun LocationProviderTest() {
+    val context = LocalContext.current
+    val preferences =
+        remember { context.getSharedPreferences("run-sensors", android.content.Context.MODE_PRIVATE) }
+    var provider by remember {
+        mutableStateOf(
+            preferences.getString(
+                org.racedaydreams.recording.RunRecordingService.LOCATION_PROVIDER,
+                "gps",
+            ) ?: "gps"
+        )
+    }
+    val fused = provider == "fused"
+    Text(
+        "Location provider for testing: " +
+            if (fused) "Android fused provider" else "Satellite GPS (default)",
+        style = MaterialTheme.typography.bodyMedium,
+    )
+    OutlinedButton(
+        onClick = {
+            provider = if (fused) "gps" else "fused"
+            preferences
+                .edit()
+                .putString(org.racedaydreams.recording.RunRecordingService.LOCATION_PROVIDER, provider)
+                .apply()
+        },
+        modifier = Modifier.fillMaxWidth().heightIn(min = CoachSpace.Touch),
+    ) {
+        Text(if (fused) "Use satellite GPS next run" else "Use Android fused provider next run")
     }
 }

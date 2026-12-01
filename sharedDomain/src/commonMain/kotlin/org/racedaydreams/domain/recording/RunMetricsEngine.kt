@@ -276,8 +276,8 @@ class RunMetricsEngine(monotonicMillis: Long, wall: Instant?) {
      * Live receipt qualification; historical GPX imports still deliberately call accept directly.
      *
      * Observation time, not delivery time, decides what a fix is evidence of. An ordered fix
-     * observed inside the session but delivered late (a batch released after the screen was off)
-     * is accepted as route evidence with no age limit; it is marked late, so it never drives live
+     * observed inside the session but delivered late (a batch released after the screen was off) is
+     * accepted as route evidence with no age limit; it is marked late, so it never drives live
      * freshness, automatic pause or pace cues. Fixes from before the start or the current pause
      * boundary, duplicates and fixes from the future are still rejected.
      */
@@ -305,8 +305,8 @@ class RunMetricsEngine(monotonicMillis: Long, wall: Instant?) {
     }
 
     /**
-     * Whether the fix just qualified was observed more than [LIVE_FIX_MILLIS] before delivery.
-     * Late evidence belongs in the route but must not drive live decisions such as auto-pause.
+     * Whether the fix just qualified was observed more than [LIVE_FIX_MILLIS] before delivery. Late
+     * evidence belongs in the route but must not drive live decisions such as auto-pause.
      */
     fun lastDeliveryWasLate(): Boolean = lastDeliveryLate
 
@@ -439,8 +439,8 @@ class RunMetricsEngine(monotonicMillis: Long, wall: Instant?) {
     /**
      * Live freshness only. Missing delivery is not evidence that the runner stopped or that the
      * route broke: a late batch may still deliver fixes observed during this silence, so the
-     * evidence anchor and barrier are left untouched. The route breaks only when the next
-     * accepted fix is more than 15 s after the last one (see [accept]).
+     * evidence anchor and barrier are left untouched. The route breaks only when the next accepted
+     * fix is more than 15 s after the last one (see [accept]).
      */
     fun missingFix(time: Long, wall: Instant?) {
         tick(time)
@@ -454,7 +454,9 @@ class RunMetricsEngine(monotonicMillis: Long, wall: Instant?) {
     private fun active(time: Long): Long =
         max(
             0L,
-            time - started - pausedTotal -
+            time -
+                started -
+                pausedTotal -
                 if (pausedSince >= 0 && time > pausedSince) time - pausedSince else 0,
         )
 

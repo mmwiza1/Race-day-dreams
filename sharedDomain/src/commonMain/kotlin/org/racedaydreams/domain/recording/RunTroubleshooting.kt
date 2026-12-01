@@ -26,6 +26,19 @@ class RunTroubleshooting(private val startMillis: Long) {
         val longestAcceptedGapMillis: Long,
         val maximumReceiptDelayMillis: Long,
         val flushFailures: Int,
+        val heartbeats: List<Heartbeat> = emptyList(),
+    )
+
+    /**
+     * One bounded sample of the recording's condition. [state] holds short coordinate-free
+     * key=value pairs supplied by the platform (screen, power saving, wake lock and so on).
+     */
+    data class Heartbeat(
+        val elapsedMillis: Long,
+        val callbacks: Int,
+        val acceptedFixes: Int,
+        val sinceCallbackMillis: Long,
+        val state: String,
     )
 
     private val first = mutableListOf<Event>()
@@ -45,6 +58,26 @@ class RunTroubleshooting(private val startMillis: Long) {
     private var failures = 0
     private var gps: String? = null
     private val rejected = mutableMapOf<String, Int>()
+    private val heartbeats = mutableListOf<Heartbeat>()
+    private var heartbeatEvery = HEARTBEAT_MILLIS
+    private var nextHeartbeat = startMillis
+
+    /**
+     * Records a heartbeat when one is due: every minute, and the whole run always stays covered.
+     * When [HEARTBEAT_LIMIT] samples are held, every second one is dropped and the interval
+     * doubles, so a long run keeps an even, bounded timeline from start to finish.
+     */
+    fun heartbeat(now: Long, state: String) {
+        if (now < nextHeartbeat) return
+        heartbeats += Heartbeat(now - startMillis, callbacks, accepted, now - lastCallback, state)
+        if (heartbeats.size > HEARTBEAT_LIMIT) {
+            val kept = heartbeats.filterIndexed { index, _ -> index % 2 == 0 }
+            heartbeats.clear()
+            heartbeats += kept
+            heartbeatEvery *= 2
+        }
+        nextHeartbeat = now + heartbeatEvery
+    }
 
     fun event(kind: String, received: Long, observation: Long? = null, count: Int? = null) {
         val row = Event(received - startMillis, kind, observation?.minus(startMillis), count)
@@ -127,5 +160,11 @@ class RunTroubleshooting(private val startMillis: Long) {
             maxOf(acceptedGap, now - lastAccepted),
             maxAge,
             failures,
+            heartbeats.toList(),
         )
+
+    companion object {
+        const val HEARTBEAT_MILLIS = 60_000L
+        const val HEARTBEAT_LIMIT = 180
+    }
 }

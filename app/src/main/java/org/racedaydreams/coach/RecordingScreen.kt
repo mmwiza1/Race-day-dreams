@@ -54,6 +54,7 @@ import org.racedaydreams.data.RecordingStore
         ) {
             if(context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED)send(RunRecordingService.START)else permission.launch((listOf(Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION)+if(android.os.Build.VERSION.SDK_INT>=33)listOf(Manifest.permission.POST_NOTIFICATIONS)else emptyList()).toTypedArray())
         }
+    if(!running&&status==null&&unfinished==null)RecordingReadiness()
     if(workoutId!=null&&status==null)Text("This uses the preserved workout version. Starting does not change your race goal or recurring availability. Finish early or skip a step whenever needed.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
     if(status==null)WhyDetails("Phone GPS stays active with the screen locked. No route leaves your device. Elapsed time includes pauses; moving time excludes manual pauses. Poor fixes and gaps are excluded from distance.","Recording and privacy")
     if (checked && !running && unfinished == null) {

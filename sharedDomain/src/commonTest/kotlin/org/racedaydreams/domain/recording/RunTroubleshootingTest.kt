@@ -66,4 +66,27 @@ class RunTroubleshootingTest {
         assertEquals(500L, snapshot.checkpoints.last().elapsedMillis)
         assertFalse(snapshot.checkpoints.any { it.elapsedMillis == 100L })
     }
+
+    @Test
+    fun heartbeatCoversTheWholeOfALongRunWithinItsBound() {
+        val trace = RunTroubleshooting(0)
+        // A ten-hour run, ticked every second as the service does.
+        var t = 0L
+        while (t <= 36_000_000L) {
+            if (t == 5_000L) trace.callback(t, 1, t)
+            trace.heartbeat(t, if (t < 600_000L) "screen=on" else "screen=off")
+            t += 1000
+        }
+        val beats = trace.snapshot(t, 0, 0).heartbeats
+        assertTrue(beats.size <= RunTroubleshooting.HEARTBEAT_LIMIT)
+        assertTrue(beats.size >= RunTroubleshooting.HEARTBEAT_LIMIT / 2)
+        assertEquals(0L, beats.first().elapsedMillis)
+        assertTrue(36_000_000L - beats.last().elapsedMillis <= 16 * 60_000L)
+        val spacing = beats.zipWithNext { a, b -> b.elapsedMillis - a.elapsedMillis }
+        assertTrue(spacing.all { it > 0 && it <= 16 * 60_000L }, "$spacing")
+        // Starvation is visible in the heartbeat itself (30 Nov shape).
+        assertTrue(beats.last().sinceCallbackMillis > 35_000_000L)
+        assertEquals("screen=off", beats.last().state)
+        assertEquals(1, beats.last().callbacks)
+    }
 }
