@@ -52,12 +52,7 @@ fun SharedManualBaselineScreen(
         Text(
             "We only ask for gaps by default. You can correct recorded values if they do not represent your current running. These entries are marked manual, rather than measured."
         )
-        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Checkbox(correct, { correct = it })
-            TextButton(onClick = { correct = !correct }) {
-                Text("Correct values already available")
-            }
-        }
+        CheckRow("Correct values already available", correct) { correct = it }
         if (correct || baseline.weeklyDistanceKm() == null || saved.weeklyDistanceKm() != null)
             BaselineField(
                 "Current weekly distance ($unit)",

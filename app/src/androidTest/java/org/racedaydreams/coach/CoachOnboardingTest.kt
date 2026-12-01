@@ -6,6 +6,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -105,6 +106,14 @@ class CoachOnboardingTest {
 
         scenario!!.recreate()
         waitForText("Review running baseline")
+        // C-R02: "5K" is Home's "Current goal" panel after recreation. The node can exist before
+        // the asynchronous refresh has settled its layout, so let layout go idle and scroll it
+        // into view until it is actually displayed, then assert exactly as before.
+        compose.waitForIdle()
+        awaitCondition("the current goal '5K' to be scrolled into view and displayed") {
+            runCatching { compose.onNodeWithText("5K").performScrollTo().assertIsDisplayed() }
+                .isSuccess
+        }
         compose.onNodeWithText("5K").performScrollTo().assertIsDisplayed()
         assertEquals(profile, SqliteUserPreferencesRepository(context).load().get())
     }
@@ -239,11 +248,21 @@ class CoachOnboardingTest {
             .onNodeWithText("Result date: ${friendlyDate(LocalDate.now())}")
             .performScrollTo()
             .performClick()
+        // The date picker opens in its own dialog window, which a slow emulator can register
+        // after the tap returns (API 28 run on a7eadfdd); wait for it before confirming, as
+        // CoachingInteractionTest does.
+        waitForText("Choose date")
         compose.onNodeWithText("Choose date").performClick()
         field("Race or event name (optional)")
             .performScrollTo()
             .performTextInput("Synthetic fixture 5K")
-        compose.onNodeWithText("This is my official chip time").performScrollTo().performClick()
+        // The keyboard from the event name must not cover the row being tapped.
+        androidx.test.espresso.Espresso.closeSoftKeyboard()
+        compose
+            .onNodeWithText("This is my official chip time")
+            .performScrollTo()
+            .performClick()
+            .assertIsOn()
         compose.onNodeWithText("Save result").performScrollTo().performClick()
 
         compose.waitUntil(15_000) { FeatureStore(context).results().size == 1 }
@@ -272,7 +291,7 @@ class CoachOnboardingTest {
         compose.onNodeWithText("Progress").performClick()
         waitForText("Training trends")
         compose.onNodeWithText("Training trends").performScrollTo().performClick()
-        waitForText("Progress from your recorded running")
+        waitForText("About these measures")
         compose.onNodeWithText("View and manage shoes").performScrollTo().performClick()
         waitForText("Your shoes")
         compose.onNodeWithText("Add shoes").performScrollTo().performClick()

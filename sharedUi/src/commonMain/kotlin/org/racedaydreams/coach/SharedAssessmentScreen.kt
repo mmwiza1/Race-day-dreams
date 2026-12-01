@@ -1,6 +1,7 @@
 package org.racedaydreams.coach
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -47,16 +48,23 @@ fun SharedAssessmentScreen(
         )
         Text("Assessment distance", style = MaterialTheme.typography.titleMedium)
         (1..5).forEach { value ->
-            Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                RadioButton(selected = distance == value, onClick = { distance = value })
-                TextButton(onClick = { distance = value }) { Text("${value}K") }
+            // One selectable row announced as a single radio button.
+            Row(
+                Modifier.fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .selectable(
+                        selected = distance == value,
+                        role = androidx.compose.ui.semantics.Role.RadioButton,
+                        onClick = { distance = value },
+                    ),
+                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+            ) {
+                RadioButton(selected = distance == value, onClick = null)
+                Text("${value}K", style = MaterialTheme.typography.bodyLarge)
             }
         }
-        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Checkbox(bestEffort, { bestEffort = it })
-            TextButton(onClick = { bestEffort = !bestEffort }, modifier = Modifier.weight(1f)) {
-                Text("Best effort (optional; controlled effort is the default)")
-            }
+        CheckRow("Best effort (optional; controlled effort is the default)", bestEffort) {
+            bestEffort = it
         }
         Text(
             if (bestEffort)

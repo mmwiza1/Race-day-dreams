@@ -1,43 +1,48 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package org.racedaydreams.coach.strength
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import org.racedaydreams.coach.CoachHeading
+import androidx.compose.ui.unit.sp
+import org.racedaydreams.coach.CoachFilterChip
 import org.racedaydreams.coach.CoachPage
+import org.racedaydreams.coach.CoachSpace
+import org.racedaydreams.coach.Glyph
+import org.racedaydreams.coach.GlyphIcon
 import org.racedaydreams.coach.SemanticCard
 import org.racedaydreams.coach.Tile
+import org.racedaydreams.coach.WhyDetails
 import org.racedaydreams.domain.strength.ExerciseSearch
 import org.racedaydreams.domain.strength.ExerciseSubstitutionEngine
 import org.racedaydreams.domain.strength.GymExecution
+import org.racedaydreams.domain.strength.GymRestTimer
 import org.racedaydreams.domain.strength.StrengthExercise
 import org.racedaydreams.domain.strength.StrengthSession
 
@@ -69,6 +74,7 @@ fun SharedGymWorkoutScreen(
         execution?.status() == GymExecution.Status.FINISHED ||
             execution?.status() == GymExecution.Status.DISCARDED
     val slot = execution?.slots()?.firstOrNull { it.id() == execution.selectedSlotId() }
+    var effortDetails by rememberSaveable(execution?.id(), slot?.id()) { mutableStateOf(false) }
     val currentSets =
         remember(execution?.actualSets(), slot) {
             execution?.actualSets()?.filter {
@@ -84,15 +90,11 @@ fun SharedGymWorkoutScreen(
 
     CoachPage {
         TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text(if (terminal) "Back to Strength" else "Back to Gym Now")
+            Text(
+                if (terminal) "Back to Strength" else "Back to Gym Now",
+                style = MaterialTheme.typography.labelLarge,
+            )
         }
-        CoachHeading(
-            when (execution?.status()) {
-                GymExecution.Status.FINISHED -> "Workout saved"
-                GymExecution.Status.DISCARDED -> "Workout discarded"
-                else -> execution?.prescription()?.title() ?: "Gym workout"
-            }
-        )
         if (state.loading || state.busy) CircularProgressIndicator()
         state.error?.let { SemanticCard(Tile.Warning) { Text(it) } }
         state.notice?.let { SemanticCard(Tile.Insight) { Text(it) } }
@@ -108,176 +110,82 @@ fun SharedGymWorkoutScreen(
                 }
             }
         } else if (terminal) {
-            SemanticCard(
-                if (execution.status() == GymExecution.Status.FINISHED) Tile.Progress
-                else Tile.Neutral
-            ) {
-                Text(
-                    execution.prescription()?.title() ?: "Your workout",
-                    style = MaterialTheme.typography.headlineSmall,
-                )
-                if (execution.status() == GymExecution.Status.FINISHED) {
-                    Text(
-                        "${execution.actualSets().count { !it.actual().warmUp() }} working sets recorded"
-                    )
-                    Text("Active time ${formatElapsed(execution.activeMillis())}")
-                    if (execution.partial())
-                        Text(
-                            "Finished early · actual sets and the original prescription are preserved."
-                        )
-                    if (execution.origin() != GymExecution.Origin.PLANNED)
-                        Text(
-                            if (
-                                state.association?.current()?.choice() ==
-                                    org.racedaydreams.domain.strength.GymWorkoutAssociation.Choice
-                                        .COUNT_TOWARD_SESSION
-                            )
-                                "Associated with your explicitly reviewed programme session. Actual performance is retained separately."
-                            else
-                                "Saved as an extra workout. It has not completed a programme session."
-                        )
-                } else Text("This stage does not count as completed training or PB evidence.")
-            }
-            if (execution.status() == GymExecution.Status.FINISHED) {
-                if (execution.origin() != GymExecution.Origin.PLANNED)
-                    SharedGymAssociationCard(
-                        formatDate = formatAssociationDate,
-                        formatTarget = formatTarget,
-                        view = state.association,
-                        enabled = enabled,
-                        onChoose = model::reviewAssociation,
-                        onRefresh = model::refreshAssociation,
-                    )
-                Text(
-                    "Execution as recorded · later actual edits remain in workout history.",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-                execution
-                    .actualSets()
-                    .groupBy { it.exercise() }
-                    .forEach { (exercise, rows) ->
-                        SemanticCard(Tile.Strength) {
-                            Text(exercise.name(), style = MaterialTheme.typography.titleMedium)
-                            rows.forEach { Text(formatActual(it.actual(), exercise)) }
-                        }
-                    }
-            }
-            Button(onClick = onBack, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                Text("Done")
-            }
+            GymCompletion(
+                execution = execution,
+                state = state,
+                model = model,
+                enabled = enabled,
+                formatElapsed = formatElapsed,
+                formatActual = formatActual,
+                formatTarget = formatTarget,
+                formatAssociationDate = formatAssociationDate,
+                onBack = onBack,
+            )
         } else {
-            SemanticCard(Tile.Strength) {
-                Text(
-                    gymStatusLabel(execution.status()),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                Text(
-                    formatElapsed(execution.activeMillis()),
-                    style = MaterialTheme.typography.headlineLarge,
-                    modifier =
-                        Modifier.semantics {
-                            contentDescription =
-                                "Active workout time ${formatElapsed(execution.activeMillis())}"
-                        },
-                )
-                Text("Recorded elapsed ${formatElapsed(execution.recordedElapsedMillis())}")
-                if (execution.status() == GymExecution.Status.RECOVERY_REQUIRED) {
+            val activeTime = formatElapsed(execution.activeMillis())
+            StrengthWorkoutTitle(
+                execution.prescription()?.title() ?: "Gym workout",
+                caption = {
+                    StrengthStatusPill(gymStatusLabel(execution.status()), active)
                     Text(
-                        "Saved sets are intact. The interruption is retained as a gap; unobserved time has not been added to active training."
+                        gymOriginLabel(execution.origin()),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                },
+                trailing = {
+                    // One clock: active training time. Recorded elapsed time lives in the summary.
+                    Text(
+                        activeTime,
+                        style =
+                            MaterialTheme.typography.headlineMedium.copy(
+                                fontWeight = FontWeight.Bold,
+                                fontFeatureSettings = "tnum",
+                            ),
+                        modifier =
+                            Modifier.semantics {
+                                contentDescription = "Active workout time $activeTime"
+                            },
+                    )
+                },
+            )
+            if (execution.status() == GymExecution.Status.RECOVERY_REQUIRED)
+                SemanticCard(Tile.Warning) {
+                    Text(
+                        "Your saved sets are safe. Time while the workout was interrupted isn't counted. Resume when you're ready."
                     )
                 }
-                if (execution.origin() == GymExecution.Origin.PLANNED)
-                    Text(
-                        "Planned workout · preserved programme version ${execution.source()?.revision()}"
-                    )
-                else Text("${gymOriginLabel(execution.origin())} · separate from your programme")
-            }
+
+            // Exercise navigation once there is more than one exercise; Add exercise ends the
+            // strip.
+            if (execution.slots().size > 1)
+                Row(
+                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (execution.slots().size > 1)
+                        for (exerciseSlot in execution.slots()) {
+                            val current = exerciseSlot.id() == execution.selectedSlotId()
+                            CoachFilterChip(
+                                selected = current,
+                                // The current exercise stays visibly selected rather than greyed
+                                // out.
+                                enabled = enabled && active,
+                                onClick = { if (!current) model.select(exerciseSlot.id()) },
+                                label = { Text(exerciseSlot.exercise().name(), maxLines = 1) },
+                            )
+                        }
+                    if (active)
+                        StrengthChipAction(
+                            "Add exercise",
+                            Glyph.PLUS,
+                            onClick = { chooseExercise = true },
+                            enabled = enabled && execution.slots().size < 100,
+                        )
+                }
 
             if (slot != null) {
-                SemanticCard(Tile.Planned) {
-                    Text(slot.exercise().name(), style = MaterialTheme.typography.headlineSmall)
-                    Text(formatExercise(slot.exercise()))
-                    SharedPlainWorkoutTarget(slot, formatTarget)
-                    val working = currentSets.count { !it.actual().warmUp() }
-                    val target = slot.target()
-                    Text(
-                        if (target == null) "$working working sets saved"
-                        else "$working of ${target.sets()} target working sets saved"
-                    )
-                    Text(
-                        "Targets and references are guidance. Record the load and repetitions, time or distance you actually perform.",
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                    if (active) {
-                        OutlinedButton(
-                            onClick = {
-                                model.openSubstitutions(
-                                    ExerciseSubstitutionEngine.Reason.EQUIPMENT_BUSY
-                                )
-                            },
-                            enabled = enabled,
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                        ) {
-                            Text("Equipment busy?")
-                        }
-                        TextButton(
-                            onClick = {
-                                model.openSubstitutions(
-                                    ExerciseSubstitutionEngine.Reason.ALTERNATIVES
-                                )
-                            },
-                            enabled = enabled,
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                        ) {
-                            Text("Swap exercise")
-                        }
-                    }
-                }
-
-                if (active) {
-                    restControls(slot, enabled)
-                    warmupGuidance(slot, enabled)
-                    if (slot.supersetGroup() != null)
-                        SemanticCard(Tile.Strength) {
-                            Text("Superset", style = MaterialTheme.typography.titleLarge)
-                            Text(
-                                "Work through these exercises in order, then repeat the round. You can rest or skip a movement when needed."
-                            )
-                            val next =
-                                org.racedaydreams.domain.strength.GymSupersets.next(execution)
-                            Text(
-                                execution
-                                    .slots()
-                                    .filter { it.supersetGroup() == slot.supersetGroup() }
-                                    .mapIndexed { index, movement ->
-                                        "${index+1}. ${movement.exercise().name()}"
-                                    }
-                                    .joinToString("\n")
-                            )
-                            Text(
-                                next?.instruction()
-                                    ?: "No further movement is suggested in this group. Skips are not recorded as completed sets."
-                            )
-                            Text(
-                                "Keep each exercise's actual sets separate. Rest targets are optional; you may rest between movements or rounds."
-                            )
-                            if (next != null && next.slotId() != slot.id())
-                                Button(onClick = model::nextSuperset, enabled = enabled) {
-                                    Text("Continue to next movement · round ${next.round()}")
-                                }
-                            else if (next != null)
-                                Text(
-                                    "Record this movement's actual set below. Then we'll suggest the next movement."
-                                )
-                            TextButton(onClick = model::skipMovement, enabled = enabled) {
-                                Text("Skip this movement today")
-                            }
-                            TextButton(onClick = model::breakSuperset, enabled = enabled) {
-                                Text("Use ordinary exercises today")
-                            }
-                        }
-                }
-
                 val previous =
                     remember(state.recent, slot.exercise(), execution.id()) {
                         state.recent
@@ -294,217 +202,414 @@ fun SharedGymWorkoutScreen(
                             }
                             .firstOrNull()
                     }
-                if (previous != null) {
-                    SemanticCard(Tile.Neutral) {
-                        Text(
-                            "Previous comparable performance",
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                        previous.take(6).forEach { Text(formatActual(it, slot.exercise())) }
-                        if (previous.size > 6)
-                            Text("${previous.size - 6} more working sets in that workout")
-                        Text(
-                            "Exact exercise and measurement. These values are not entered as your current actual sets.",
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                    }
-                }
-
-                SemanticCard(Tile.Strength) {
-                    Text("Current set", style = MaterialTheme.typography.titleLarge)
-                    Text(
-                        org.racedaydreams.domain.presentation.AthleteLanguage.measurement(
-                            slot.exercise()
-                        )
-                    )
-                    val profile = slot.exercise().measurement()
-                    if (
-                        profile.usesLoad() &&
-                            slot.exercise().mode() != StrengthExercise.Mode.BODYWEIGHT
-                    )
-                        GymActualField(
-                            state.form.kilograms,
-                            { value -> model.updateForm { it.copy(kilograms = value) } },
-                            "Actual load · kg",
-                            KeyboardType.Decimal,
-                            enabled && active,
-                        )
-                    if (profile.usesReps())
-                        GymActualField(
-                            state.form.repetitions,
-                            { value -> model.updateForm { it.copy(repetitions = value) } },
-                            "Actual repetitions",
-                            KeyboardType.Number,
-                            enabled && active,
-                        )
-                    if (profile.usesDuration())
-                        GymActualField(
-                            state.form.seconds,
-                            { value -> model.updateForm { it.copy(seconds = value) } },
-                            "Actual duration · seconds",
-                            KeyboardType.Number,
-                            enabled && active,
-                        )
-                    if (profile.usesDistance())
-                        GymActualField(
-                            state.form.metres,
-                            { value -> model.updateForm { it.copy(metres = value) } },
-                            "Actual distance · metres",
-                            KeyboardType.Decimal,
-                            enabled && active,
-                        )
-                    if (profile.usesReps()) {
-                        Row(
-                            Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                val working = currentSets.count { !it.actual().warmUp() }
+                val target = slot.target()
+                val progress =
+                    if (target == null)
+                        "$working working ${if (working == 1) "set" else "sets"} saved"
+                    else "$working of ${target.sets()} working sets"
+                val position =
+                    if (execution.slots().size > 1)
+                        "Exercise ${execution.slots().indexOf(slot) + 1} of ${execution.slots().size} · "
+                    else ""
+                StrengthExerciseHeader(
+                    slot.exercise().name(),
+                    previous?.lastOrNull()?.let { formatActual(it, slot.exercise()) },
+                    progress = position + progress,
+                    target =
+                        target?.let {
+                            org.racedaydreams.domain.presentation.StrengthPrescriptionText
+                                .compactTarget(it)
+                        },
+                ) {
+                    if (active)
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+                            verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
                         ) {
-                            OutlinedButton(
-                                onClick = { model.updateForm { it.copy(rir = false) } },
-                                enabled = enabled && active && state.form.rir,
-                                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                            StrengthChipAction(
+                                "Swap exercise",
+                                Glyph.SWAP,
+                                onClick = {
+                                    model.openSubstitutions(
+                                        ExerciseSubstitutionEngine.Reason.ALTERNATIVES
+                                    )
+                                },
+                                enabled = enabled,
+                            )
+                            TextButton(
+                                onClick = {
+                                    model.openSubstitutions(
+                                        ExerciseSubstitutionEngine.Reason.EQUIPMENT_BUSY
+                                    )
+                                },
+                                enabled = enabled,
+                                modifier = Modifier.heightIn(min = CoachSpace.Touch),
                             ) {
-                                Text(if (state.form.rir) "Use RPE" else "RPE selected")
-                            }
-                            OutlinedButton(
-                                onClick = { model.updateForm { it.copy(rir = true) } },
-                                enabled = enabled && active && !state.form.rir,
-                                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                            ) {
-                                Text(if (state.form.rir) "RIR selected" else "Use RIR")
+                                Text("Equipment busy?")
                             }
                         }
-                    }
-                    Text(
-                        if (state.form.rir && profile.usesReps())
-                            "RIR counts how many more repetitions you could have completed. Leave it blank if you do not know."
-                        else
-                            "RPE is how hard the set felt, from 1 to 10. Leave it blank if you do not know."
-                    )
-                    GymActualField(
-                        state.form.effort,
-                        { value -> model.updateForm { it.copy(effort = value) } },
-                        if (state.form.rir && profile.usesReps()) "RIR · optional"
-                        else "RPE · optional",
-                        KeyboardType.Decimal,
-                        enabled && active,
-                    )
-                    Row(Modifier.fillMaxWidth()) {
-                        Checkbox(
-                            checked = state.form.warmUp,
-                            onCheckedChange = { value ->
-                                model.updateForm { it.copy(warmUp = value) }
-                            },
-                            enabled = enabled && active,
-                            modifier =
-                                Modifier.semantics {
-                                    contentDescription = "Mark this set as a warm-up"
-                                },
+                }
+
+                if (active && slot.supersetGroup() != null)
+                    SemanticCard(Tile.Strength) {
+                        Text("Superset", style = MaterialTheme.typography.titleMedium)
+                        val next = org.racedaydreams.domain.strength.GymSupersets.next(execution)
+                        Text(
+                            execution
+                                .slots()
+                                .filter { it.supersetGroup() == slot.supersetGroup() }
+                                .mapIndexed { index, movement ->
+                                    "${index+1}. ${movement.exercise().name()}"
+                                }
+                                .joinToString("\n")
                         )
-                        Column(Modifier.weight(1f).padding(top = 12.dp)) {
-                            Text("Warm-up set")
+                        Text(
+                            next?.instruction()
+                                ?: "No further movement is suggested in this group. Skips are not recorded as completed sets.",
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        if (next != null && next.slotId() != slot.id())
+                            Button(onClick = model::nextSuperset, enabled = enabled) {
+                                Text("Continue to next movement · round ${next.round()}")
+                            }
+                        else if (next != null)
                             Text(
-                                "Excluded from working-set totals and PBs.",
+                                "Log this movement's set below, then continue to the next.",
                                 style = MaterialTheme.typography.bodySmall,
                             )
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related)) {
+                            TextButton(onClick = model::skipMovement, enabled = enabled) {
+                                Text("Skip this movement today")
+                            }
+                            TextButton(onClick = model::breakSuperset, enabled = enabled) {
+                                Text("Use ordinary exercises today")
+                            }
                         }
                     }
-                    Button(
-                        onClick = model::saveSet,
-                        enabled = enabled && active,
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-                    ) {
-                        Text("Save actual set")
+
+                val timerVisible =
+                    state.restTimer?.phase() in
+                        setOf(GymRestTimer.Phase.RUNNING, GymRestTimer.Phase.PAUSED)
+                if (active && timerVisible) restControls(slot, enabled)
+
+                // The set workspace: saved sets and the set being entered share one table.
+                val profile = slot.exercise().measurement()
+                val hasLoad =
+                    profile.usesLoad() && slot.exercise().mode() != StrengthExercise.Mode.BODYWEIGHT
+                val symbol = org.racedaydreams.domain.presentation.MassText.symbol(state.massUnit)
+                val canEdit = enabled && active
+                val nextPrevious =
+                    previous?.getOrNull(working)
+                        ?: previous?.lastOrNull().takeIf { working >= (previous?.size ?: 0) }
+                StrengthSetTable(
+                    slot.exercise(),
+                    state.massUnit,
+                    currentSets.map { it.actual() },
+                    StrengthRowState.SAVED,
+                    modifier =
+                        Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+                            .testTag("gym-set-workspace"),
+                    previous = previous.orEmpty(),
+                    entry =
+                        StrengthSetEntry(
+                            number = currentSets.size + 1,
+                            previous =
+                                nextPrevious?.let {
+                                    strengthCompactPrevious(slot.exercise(), state.massUnit, it)
+                                },
+                            load =
+                                if (hasLoad)
+                                    StrengthEntryCell(
+                                        "Actual load · $symbol",
+                                        state.form.kilograms,
+                                        { value ->
+                                            model.updateForm { it.copy(kilograms = value) }
+                                        },
+                                        KeyboardType.Decimal,
+                                    )
+                                else null,
+                            amounts =
+                                listOfNotNull(
+                                    StrengthEntryCell(
+                                            "Actual repetitions",
+                                            state.form.repetitions,
+                                            { value ->
+                                                model.updateForm { it.copy(repetitions = value) }
+                                            },
+                                            KeyboardType.Number,
+                                        )
+                                        .takeIf { profile.usesReps() },
+                                    StrengthEntryCell(
+                                            "Actual duration · seconds",
+                                            state.form.seconds,
+                                            { value ->
+                                                model.updateForm { it.copy(seconds = value) }
+                                            },
+                                            KeyboardType.Number,
+                                        )
+                                        .takeIf { profile.usesDuration() },
+                                    StrengthEntryCell(
+                                            "Actual distance · metres",
+                                            state.form.metres,
+                                            { value ->
+                                                model.updateForm { it.copy(metres = value) }
+                                            },
+                                            KeyboardType.Decimal,
+                                        )
+                                        .takeIf { profile.usesDistance() },
+                                ),
+                            commitLabel = "Save actual set",
+                            onCommit = model::saveSet,
+                            enabled = canEdit,
+                        ),
+                )
+                // Repeat the last saved set, or last time's matching set, with one tap.
+                val repeat = currentSets.lastOrNull()?.actual() ?: nextPrevious
+                val formEmpty =
+                    state.form.kilograms.isBlank() &&
+                        state.form.repetitions.isBlank() &&
+                        state.form.seconds.isBlank() &&
+                        state.form.metres.isBlank()
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+                    verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
+                ) {
+                    if (canEdit && formEmpty && repeat != null) {
+                        val compact =
+                            strengthCompactPrevious(slot.exercise(), state.massUnit, repeat)
+                        StrengthChipAction(
+                            if (currentSets.isEmpty()) "Use last time · $compact"
+                            else "Repeat · $compact",
+                            Glyph.PLUS,
+                            onClick = {
+                                model.updateForm {
+                                    it.copy(
+                                        kilograms =
+                                            if (hasLoad)
+                                                org.racedaydreams.domain.presentation.MassText
+                                                    .number(repeat.kilograms(), state.massUnit)
+                                            else it.kilograms,
+                                        repetitions =
+                                            if (profile.usesReps()) repeat.reps().toString()
+                                            else it.repetitions,
+                                        seconds =
+                                            repeat.durationSeconds()?.toString() ?: it.seconds,
+                                        metres =
+                                            repeat.distanceMetres()?.let {
+                                                org.racedaydreams.domain.presentation
+                                                    .StrengthPrescriptionText
+                                                    .number(it)
+                                            } ?: it.metres,
+                                    )
+                                }
+                            },
+                        )
                     }
-                    if (!active) Text("Resume the workout before recording another set.")
+                    // With one exercise, the next one is added after its sets, where the athlete
+                    // is.
+                    if (active && execution.slots().size <= 1)
+                        StrengthChipAction(
+                            "Add exercise",
+                            Glyph.PLUS,
+                            onClick = { chooseExercise = true },
+                            enabled = enabled && execution.slots().size < 100,
+                        )
+                }
+                if (!active)
+                    Text(
+                        "Resume the workout to log another set.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+
+                StrengthDetailsToggle(
+                    if (state.form.warmUp) "Warm-up set · effort options"
+                    else "Warm-up and effort (optional)",
+                    effortDetails,
+                ) {
+                    effortDetails = !effortDetails
+                }
+                if (effortDetails)
+                    Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Related)) {
+                        if (profile.usesReps()) {
+                            FlowRow(
+                                Modifier.selectableGroup(),
+                                horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                                verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                            ) {
+                                listOf(false, true).forEach { useRir ->
+                                    val selected = state.form.rir == useRir
+                                    val scale = if (useRir) "RIR" else "RPE"
+                                    CoachFilterChip(
+                                        selected = selected,
+                                        onClick = {
+                                            if (!selected)
+                                                model.updateForm { it.copy(rir = useRir) }
+                                        },
+                                        label = { Text(if (selected) scale else "Use $scale") },
+                                        enabled = canEdit,
+                                    )
+                                }
+                            }
+                        }
+                        GymActualField(
+                            state.form.effort,
+                            { value -> model.updateForm { it.copy(effort = value) } },
+                            if (state.form.rir && profile.usesReps()) "RIR · optional"
+                            else "RPE · optional",
+                            KeyboardType.Decimal,
+                            canEdit,
+                        )
+                        Text(
+                            if (state.form.rir && profile.usesReps())
+                                "Reps you could still have done. Leave blank if unsure."
+                            else "How hard the set felt, 1–10. Leave blank if unsure.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        // The whole row toggles, announced as one checkbox with its explanation.
+                        Row(
+                            Modifier.fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .toggleable(
+                                    value = state.form.warmUp,
+                                    enabled = canEdit,
+                                    role = Role.Checkbox,
+                                    onValueChange = { value ->
+                                        model.updateForm { it.copy(warmUp = value) }
+                                    },
+                                ),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Checkbox(
+                                checked = state.form.warmUp,
+                                onCheckedChange = null,
+                                enabled = canEdit,
+                            )
+                            Column(Modifier.weight(1f)) {
+                                Text("Warm-up set")
+                                Text(
+                                    "Not counted in working sets or personal bests.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                    }
+
+                if (active && !timerVisible) restControls(slot, enabled)
+                if (active) warmupGuidance(slot, enabled)
+
+                // Prescription, technique cues, last workout and plan provenance: on request.
+                WhyDetails("Exercise details") {
+                    SharedPlainWorkoutTarget(slot, formatTarget)
+                    Text(
+                        formatExercise(slot.exercise()),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    if (previous != null && previous.size > 1) {
+                        Text("Last time", style = MaterialTheme.typography.titleSmall)
+                        StrengthSetTable(
+                            slot.exercise(),
+                            state.massUnit,
+                            previous.take(6),
+                            StrengthRowState.PREVIOUS,
+                        )
+                        if (previous.size > 6)
+                            Text("${previous.size - 6} more working sets in that workout")
+                    }
+                    if (execution.origin() == GymExecution.Origin.PLANNED)
+                        Text(
+                            "From your programme (version ${execution.source()?.revision()}). Your programme isn't changed by what you log here.",
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    else
+                        Text(
+                            "This workout is separate from your programme.",
+                            style = MaterialTheme.typography.bodySmall,
+                        )
                 }
 
-                if (currentSets.isNotEmpty()) {
-                    SemanticCard(Tile.Progress) {
-                        Text(
-                            "Saved sets",
-                            style = MaterialTheme.typography.titleMedium,
-                            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                        )
-                        currentSets.forEachIndexed { index, set ->
-                            Text("${index + 1}. ${formatActual(set.actual(), set.exercise())}")
-                        }
-                    }
-                }
                 if (beforeSwap.isNotEmpty()) {
                     SemanticCard(Tile.Neutral) {
                         Text("Before this swap", style = MaterialTheme.typography.titleMedium)
                         Text(
-                            "These saved sets retain their original exercise. They do not count toward the replacement's target."
+                            "These sets keep their original exercise and don't count toward the replacement.",
+                            style = MaterialTheme.typography.bodySmall,
                         )
                         beforeSwap
                             .groupBy { it.exercise() }
                             .forEach { (exercise, sets) ->
                                 Text(exercise.name(), style = MaterialTheme.typography.titleSmall)
-                                sets.forEach { Text(formatActual(it.actual(), exercise)) }
+                                StrengthSetTable(
+                                    exercise,
+                                    state.massUnit,
+                                    sets.map { it.actual() },
+                                    StrengthRowState.SAVED,
+                                )
                             }
                     }
                 }
             } else {
                 SemanticCard(Tile.Insight) {
                     Text("Choose your first exercise", style = MaterialTheme.typography.titleLarge)
-                    Text(
-                        "Build your workout as you go. No exercise or set is logged until you enter it."
-                    )
+                    Text("Add exercises as you go. Nothing is logged until you enter a set.")
+                    if (active && execution.slots().size <= 1)
+                        Button(
+                            onClick = { chooseExercise = true },
+                            enabled = enabled,
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                        ) {
+                            Text("Add exercise")
+                        }
                 }
             }
 
-            if (active) {
-                OutlinedButton(
-                    onClick = { chooseExercise = true },
-                    enabled = enabled && execution.slots().size < 100,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                ) {
-                    Text("Add exercise")
-                }
-            }
-            if (execution.slots().size > 1) {
-                Text("Exercises in this workout", style = MaterialTheme.typography.titleMedium)
-                execution.slots().forEach { exerciseSlot ->
-                    OutlinedButton(
-                        onClick = { model.select(exerciseSlot.id()) },
-                        enabled =
-                            enabled && active && exerciseSlot.id() != execution.selectedSlotId(),
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                    ) {
-                        Text(
-                            (if (exerciseSlot.id() == execution.selectedSlotId()) "Current · "
-                            else "") + exerciseSlot.exercise().name()
-                        )
-                    }
-                }
-            }
-            if (active) {
-                OutlinedButton(
-                    onClick = model::pause,
-                    enabled = enabled,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-                ) {
-                    Text("Pause workout")
-                }
-            } else {
-                Button(
-                    onClick = model::resume,
-                    enabled = enabled,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-                ) {
-                    Text("Resume workout")
-                }
-            }
-            Button(
-                onClick = { model.finish() },
-                enabled = enabled && execution.actualSets().isNotEmpty(),
-                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+            // Workout controls: pause or resume beside a distinct finish; discard stays quiet.
+            Row(
+                Modifier.fillMaxWidth().padding(top = CoachSpace.Related),
+                horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
             ) {
-                Text("Finish and save workout")
+                if (active)
+                    OutlinedButton(
+                        onClick = model::pause,
+                        enabled = enabled,
+                        modifier = Modifier.heightIn(min = 56.dp),
+                    ) {
+                        Text("Pause workout")
+                    }
+                else
+                    Button(
+                        onClick = model::resume,
+                        enabled = enabled,
+                        modifier = Modifier.heightIn(min = 56.dp),
+                    ) {
+                        Text("Resume workout")
+                    }
+                val finish = enabled && execution.actualSets().isNotEmpty()
+                if (active)
+                    Button(
+                        onClick = { model.finish() },
+                        enabled = finish,
+                        modifier = Modifier.weight(1f).heightIn(min = 56.dp),
+                    ) {
+                        Text("Finish and save workout")
+                    }
+                else
+                    FilledTonalButton(
+                        onClick = { model.finish() },
+                        enabled = finish,
+                        modifier = Modifier.weight(1f).heightIn(min = 56.dp),
+                    ) {
+                        Text("Finish and save workout")
+                    }
             }
             TextButton(
                 onClick = { discardConfirmation = true },
                 enabled = enabled,
+                colors =
+                    ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
             ) {
                 Text("Discard unfinished workout")
@@ -702,34 +807,158 @@ private fun GymActualField(
     label: String,
     keyboard: KeyboardType,
     enabled: Boolean,
+    modifier: Modifier = Modifier.fillMaxWidth(),
 ) {
-    OutlinedTextField(
-        value,
-        change,
-        label = { Text(label) },
-        enabled = enabled,
-        singleLine = true,
-        keyboardOptions = KeyboardOptions(keyboardType = keyboard),
-        modifier = Modifier.fillMaxWidth(),
-    )
+    StrengthEntryField(label, value, change, keyboard, modifier, enabled)
 }
 
 private fun gymOriginLabel(origin: GymExecution.Origin): String =
     when (origin) {
-        GymExecution.Origin.PLANNED -> "Planned workout"
+        GymExecution.Origin.PLANNED -> "From your programme"
         GymExecution.Origin.QUICK -> "Quick workout"
         GymExecution.Origin.CUSTOM -> "Custom workout"
-        GymExecution.Origin.REPEATED -> "Repeated workout"
+        GymExecution.Origin.REPEATED -> "Repeat workout"
         GymExecution.Origin.FAVOURITE -> "Favourite workout"
-        GymExecution.Origin.GENERATED -> "Generated one-off workout"
-        GymExecution.Origin.FREE -> "Spontaneous workout"
+        GymExecution.Origin.GENERATED -> "Suggested workout"
+        GymExecution.Origin.FREE -> "Free workout"
     }
 
 private fun gymStatusLabel(status: GymExecution.Status): String =
     when (status) {
-        GymExecution.Status.ACTIVE -> "Workout in progress"
-        GymExecution.Status.PAUSED -> "Workout paused"
-        GymExecution.Status.RECOVERY_REQUIRED -> "Saved workout recovered · resume when ready"
+        GymExecution.Status.ACTIVE -> "In progress"
+        GymExecution.Status.PAUSED -> "Paused"
+        GymExecution.Status.RECOVERY_REQUIRED -> "Recovered"
         GymExecution.Status.FINISHED -> "Workout saved"
         GymExecution.Status.DISCARDED -> "Workout discarded"
     }
+
+/**
+ * The finished (or discarded) workout: a clear saved state, the headline figures, programme
+ * association where it applies, and each exercise's sets with its best set of the day.
+ */
+@Composable
+private fun GymCompletion(
+    execution: GymExecution,
+    state: GymNowState,
+    model: SharedGymNowCoordinator,
+    enabled: Boolean,
+    formatElapsed: (Long) -> String,
+    formatActual: (StrengthSession.SetEntry, StrengthExercise) -> String,
+    formatTarget: (org.racedaydreams.domain.strength.GymWorkoutDefinition.Slot) -> String,
+    formatAssociationDate: (org.racedaydreams.domain.time.LocalDate) -> String,
+    onBack: () -> Unit,
+) {
+    val colours = MaterialTheme.colorScheme
+    val finished = execution.status() == GymExecution.Status.FINISHED
+    Column(
+        Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+    ) {
+        Surface(
+            shape = CircleShape,
+            color = if (finished) colours.primary else colours.surfaceContainerHighest,
+            modifier = Modifier.size(72.dp).clearAndSetSemantics {},
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                GlyphIcon(
+                    if (finished) Glyph.CHECK else Glyph.DUMBBELL,
+                    if (finished) colours.onPrimary else colours.onSurfaceVariant,
+                    36.dp,
+                )
+            }
+        }
+        Text(
+            if (finished) "Workout saved" else "Workout discarded",
+            style =
+                MaterialTheme.typography.headlineMedium.copy(
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = (-0.5).sp,
+                ),
+            textAlign = TextAlign.Center,
+            modifier = Modifier.semantics { heading() },
+        )
+        Text(
+            execution.prescription()?.title() ?: "Your workout",
+            style = MaterialTheme.typography.titleMedium,
+            color = colours.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+    }
+    if (!finished) {
+        Text(
+            "It doesn't count as training or toward personal bests.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = colours.onSurfaceVariant,
+        )
+    } else {
+        val sets = execution.actualSets()
+        val working = sets.count { !it.actual().warmUp() }
+        val exercises = sets.map { it.exercise() }.distinct().size
+        StrengthStatRow(
+            listOf(
+                exercises.toString() to if (exercises == 1) "Exercise" else "Exercises",
+                working.toString() to if (working == 1) "Working set" else "Working sets",
+                formatElapsed(execution.activeMillis()) to "Active time",
+            )
+        )
+        if (execution.partial())
+            SemanticCard(Tile.Insight) {
+                Text(
+                    "Finished early. Your sets are saved and your plan is unchanged.",
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+        if (execution.origin() != GymExecution.Origin.PLANNED)
+            SharedGymAssociationCard(
+                formatDate = formatAssociationDate,
+                formatTarget = formatTarget,
+                view = state.association,
+                enabled = enabled,
+                onChoose = model::reviewAssociation,
+                onRefresh = model::refreshAssociation,
+            )
+        sets
+            .groupBy { it.exercise() }
+            .forEach { (exercise, rows) ->
+                val actual = rows.map { it.actual() }
+                val best =
+                    actual
+                        .filterNot { it.warmUp() }
+                        .maxWithOrNull(
+                            compareBy<StrengthSession.SetEntry> { it.kilograms() }
+                                .thenBy { it.reps() }
+                                .thenBy { it.durationSeconds() ?: 0 }
+                                .thenBy { it.distanceMetres() ?: 0.0 }
+                        )
+                Row(
+                    Modifier.fillMaxWidth().padding(top = CoachSpace.Related),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+                ) {
+                    Text(
+                        exercise.name(),
+                        Modifier.weight(1f),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    best?.let {
+                        Text(
+                            "Best ${formatActual(it, exercise)}",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = colours.primary,
+                        )
+                    }
+                }
+                StrengthSetTable(exercise, state.massUnit, actual, StrengthRowState.SAVED)
+            }
+        Text(
+            "You can edit this workout later from your history.",
+            style = MaterialTheme.typography.bodySmall,
+            color = colours.onSurfaceVariant,
+        )
+    }
+    Button(onClick = onBack, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+        Text("Done")
+    }
+}

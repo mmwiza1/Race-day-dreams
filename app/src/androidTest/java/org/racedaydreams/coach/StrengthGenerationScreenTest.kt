@@ -163,6 +163,41 @@ class StrengthGenerationScreenTest {
     }
 
     @Test
+    fun reviewProgrammePreviewAndDatedWorkout() {
+        val arguments = androidx.test.platform.app.InstrumentationRegistry.getArguments()
+        val large = arguments.getString("largeText") == "true"
+        install(largeDark = large, dark = arguments.getString("part2Evidence") == "dark" || large)
+        // The preview straight after generation, then a dated workout from the saved programme.
+        prepareSwapProgramme {
+            compose.waitForIdle()
+            compose.reviewRootCapture(app, "programme-preview")
+        }
+        val workout = model.state.value.draft!!.programme().workouts().first()
+        click(
+            "${friendlyDate(workout.date())} · ${workout.definition().title()} · about ${workout.expectedMinutes()} min"
+        )
+        compose
+            .onNodeWithText(workout.definition().slots().first().exercise().name())
+            .performScrollTo()
+        compose.reviewRootCapture(app, "programme-dated-workout")
+    }
+
+    @Test
+    fun reviewGroupedEquipmentSelector() {
+        val arguments = androidx.test.platform.app.InstrumentationRegistry.getArguments()
+        val large = arguments.getString("largeText") == "true"
+        install(largeDark = large, dark = arguments.getString("part2Evidence") == "dark" || large)
+        click("Configure 4-day Upper / Lower")
+        click("Available equipment · 0 capabilities")
+        compose.onNodeWithText("Barbells · 0 of 3").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Dumbbells", substring = false).performScrollTo()
+        compose.reviewRootCapture(app, "programme-equipment")
+        compose.onNodeWithText("Machines", substring = true).performScrollTo()
+        compose.reviewRootCapture(app, "programme-equipment-machines")
+        assertNull(io { programmes.currentReference() })
+    }
+
+    @Test
     fun darkLargeTextLibraryAndRecoveryRemainScrollableAndDoNotActivate() {
         install(largeDark = true)
         compose.onNodeWithText("Templates & generation").assertIsDisplayed()
@@ -948,8 +983,11 @@ class StrengthGenerationScreenTest {
         }
     }
 
-    private fun prepareSwapProgramme(): ConcreteStrengthProgrammeDraft {
+    private fun prepareSwapProgramme(
+        afterGenerate: () -> Unit = {}
+    ): ConcreteStrengthProgrammeDraft {
         generate()
+        afterGenerate()
         val initial = model.state.value.draft!!
         val workout = initial.programme().workouts().first()
         val slot = workout.definition().slots().first()
@@ -1018,7 +1056,7 @@ class StrengthGenerationScreenTest {
         await { model.state.value.draft != null }
     }
 
-    private fun install(largeDark: Boolean = false) {
+    private fun install(largeDark: Boolean = false, dark: Boolean = largeDark) {
         compose.runOnIdle { model = create(SavedStateHandle()) }
         compose.setContent {
             val density = LocalDensity.current
@@ -1026,9 +1064,12 @@ class StrengthGenerationScreenTest {
                 LocalDensity provides Density(density.density, if (largeDark) 2f else 1f)
             ) {
                 MaterialTheme(
-                    colorScheme = if (largeDark) darkColorScheme() else MaterialTheme.colorScheme
+                    colorScheme = if (dark) darkColorScheme() else MaterialTheme.colorScheme
                 ) {
-                    StrengthGenerationScreen(model, {}, { activations++ })
+                    // A themed page behind the screen, as the app shell provides.
+                    androidx.compose.material3.Surface {
+                        StrengthGenerationScreen(model, {}, { activations++ })
+                    }
                 }
             }
         }
@@ -1051,7 +1092,8 @@ class StrengthGenerationScreenTest {
     private fun click(text: String) = compose.onNodeWithText(text).performScrollTo().performClick()
 
     private fun await(condition: () -> Boolean) {
-        compose.waitUntil(20_000) {
+        // Generating a 16-week programme can exceed 20 s on the software-rendered emulator.
+        compose.waitUntil(60_000) {
             !model.state.value.loading && !model.state.value.busy && condition()
         }
         assertNull("Generation failed: ${model.state.value.error}", model.state.value.error)

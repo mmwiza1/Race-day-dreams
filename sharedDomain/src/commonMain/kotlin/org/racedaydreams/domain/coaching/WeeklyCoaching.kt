@@ -200,8 +200,11 @@ object WeeklyCoaching {
         val linked = HashMap<String, String>()
         for (l in links) l.plannedWorkoutId()?.let { linked[l.activityId()] = it }
         val actual = HashMap<String, ActivityRecord>()
-        val tomorrow = Instants.ofEpochSecond(today.plusDays(1).toEpochDay() * 86400)
-        for (a in runs) {
+        // Local midnight, so a run finished late today west of UTC still counts (audit B-R5).
+        val tomorrow =
+            org.racedaydreams.domain.activity.ActivityDates.startOfDeviceDay(today.plusDays(1))
+        val physicalRuns = org.racedaydreams.domain.activity.PhysicalRunSessions.counted(runs)
+        for (a in physicalRuns) {
             val key = if (linked.containsKey(a.id())) linked[a.id()] else a.plannedWorkoutId()
             if (key != null && !a.end().isAfter(tomorrow)) actual[key] = a
         }
@@ -220,7 +223,9 @@ object WeeklyCoaching {
         var faded = 0
         var durable = 0
         val countedRuns = mutableSetOf<String>()
-        for (a in runs) {
+        // One physical run reported by two sources (a native recording and a watch import, say)
+        // counts once towards volume, as on Progress (audit B-02).
+        for (a in physicalRuns) {
             val date = coachingDate(a)
             val metres = a.distanceMetres()
             if (
@@ -426,9 +431,13 @@ object WeeklyCoaching {
         if (strain) {
             recommendation =
                 "Hold the next two weeks rather than increasing workload; reducing remains an option."
-            choices.add(Choice("hold", "Hold volume for two weeks", scaled(version, end, 2, km)))
+            // Without recorded distance there is no ceiling: hold keeps the planned volume and
+            // only reduce cuts it (audit B-R4).
             choices.add(
-                Choice("reduce", "Reduce the next two weeks", scaled(version, end, 2, km * .8))
+                Choice("hold", "Hold volume for two weeks", scaled(version, end, 2, km, 1.0))
+            )
+            choices.add(
+                Choice("reduce", "Reduce the next two weeks", scaled(version, end, 2, km * .8, .8))
             )
         }
         val last =
@@ -449,6 +458,27 @@ object WeeklyCoaching {
             choices.add(
                 Choice("return", "Use a three-week return bridge", bridge(version, today, gap))
             )
+        }
+        // Piece 5A: reassess the coming block from actual recorded running. Holding, reducing and
+        // the return bridge above take priority; otherwise one rebuild or cautious progression
+        // may be offered, and nothing changes unless the runner accepts it.
+        val block =
+            BlockReassessment.assess(
+                version,
+                BlockReassessment.evidence(
+                    reviewedWorkouts,
+                    actual,
+                    org.racedaydreams.domain.activity.PhysicalRunSessions.counted(runs),
+                    end,
+                ),
+                end,
+                strain || rising || hard >= 3 || faded >= 2 || gap >= 14,
+                difficult.values.any { it.size >= 3 },
+            )
+        observations.addAll(block.observations)
+        if (block.choice != null) {
+            recommendation = requireNotNull(block.recommendation)
+            choices.add(block.choice)
         }
         if (major) {
             observations.add(
@@ -486,6 +516,7 @@ object WeeklyCoaching {
         start: LocalDate,
         weeks: Int,
         ceiling: Double,
+        noEvidenceFactor: Double,
     ): List<PlannedWorkout> {
         val out = mutableListOf<PlannedWorkout>()
         for (i in 0 until weeks) {
@@ -502,13 +533,14 @@ object WeeklyCoaching {
                         }
                         .mapNotNull { it.distanceKm() }
                 )
-            val factor = if (total > 0 && ceiling > 0) min(1.0, ceiling / total) else .8
+            val factor =
+                if (total > 0 && ceiling > 0) min(1.0, ceiling / total) else noEvidenceFactor
             for (w in v.plan().workouts()) if (
                 !coachingBefore(w.date(), from) &&
                     coachingBefore(w.date(), to) &&
                     w.category() != WorkoutCategory.RACE
             )
-                out.add(resize(w, factor, false))
+                out.add(BlockReassessment.scale(w, factor, "Runner-selected reduced workload."))
         }
         return out
     }

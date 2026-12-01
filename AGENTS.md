@@ -41,6 +41,41 @@ When `CONTINUE_CODEX.md` is present, treat its generic continuation rules as per
 - **Never trade away safety or source integrity:** exact-head required CI, schema/backup checks where applicable, real screenshot/source validation for modified UI, and green post-merge release validation remain mandatory for owner-authorised releases. The existing CI workflow may still run on every PR push until its separate optimization is safely implemented; wording alone does not change GitHub Actions.
 - **Do not bundle unrelated tasks** simply to fill out a release. An ordinary small change is not automatically a new test APK release. Group small fixes into an explicitly requested patch when practical. Preserve the established owner-authorised PR merge/publish policy when a release is requested.
 
+## Mandatory UI design and visual acceptance
+
+Follow [docs/UI_DESIGN_STANDARDS.md](docs/UI_DESIGN_STANDARDS.md) and consult the
+[owner-approved visual benchmark](docs/RACE_DAY_DREAMS_DESIGN_BENCHMARK.md) for every new
+screen or meaningful UI change. Answer all eight mandatory acceptance questions using actual
+renders of the relevant interaction states. Record the evidence, defects and verification limits.
+
+## AI development sessions — permanent owner rules (24 November 2026)
+
+These rules apply to every Claude (and other AI assistant) development session on Race Day Dreams,
+now and in future. Normal GitHub Actions CI execution is not affected.
+
+- Work in **one** development session only. Never start, spawn or launch another development
+  session, parallel agent, sub-agent or background development worker.
+- Work on **one** implementation piece at a time, and actively develop **one** implementation PR at a
+  time. Parked PRs (for example documentation PR #50) are not being actively developed.
+- Never start overlapping monitoring sessions. One session may schedule its own CI check-ins.
+- When work is split into approved pieces, stop after each piece, report, and wait for the owner's
+  explicit approval before starting the next.
+- Never merge a PR without the owner's explicit approval for that merge.
+- Never interfere with a branch actively being developed by Codex or another developer.
+- Keep pushes to a minimum, and do not manually trigger expensive workflows unless necessary.
+
+## Progress updates — standing owner preference
+
+Keep the owner informed throughout implementation, including when resuming work.
+
+- Start with a brief implementation plan. After each major task or checkpoint, say what is
+  complete and what remains.
+- Before a longer build or test suite, say what it will validate. When it finishes, summarise
+  the results and any failures.
+- Report blockers and changes of approach promptly, including how they affect the work.
+- During lengthy work, give a short update about every 10–15 minutes where supported.
+  Focus on what has changed so the owner can follow progress without reading tool output.
+
 ## Release notes
 
 All GitHub releases — the rolling `development` release and permanent version tags —
@@ -60,6 +95,18 @@ When changing `versionName` or preparing release-worthy changes:
    privacy properties or fixes that the shipped code does not support.
 6. Run `python3 scripts/test-release-notes.py` before committing release-note or
    release-workflow changes.
+
+**Every release-worthy merge to `main` needs a version bump.** Any merge that changes the
+published Android APK must raise `versionCode` and `versionName` in `app/build.gradle`, keep
+`iosApp/Info.plist` (`CFBundleShortVersionString` / `CFBundleVersion`) consistent, rename the
+versioned CI artifact names in `.github/workflows/android.yml`, and add the matching
+`docs/RELEASE_<major>_<minor>_<patch>.md`. The in-app updater never offers an equal versionCode,
+and the publish job (`scripts/development-assets.py --update-manifest`) refuses to publish
+different APK contents under the versionCode that is already live (audit D-1).
+
+**Only the non-debuggable `release` build type is published** (audit D-3). The debug build exists
+for instrumentation only; the publish job re-signs the release APK and
+`scripts/assert-not-debuggable.sh` refuses a debuggable APK before and after signing.
 
 The intended published order is:
 

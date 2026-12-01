@@ -29,6 +29,7 @@ internal fun appleHomePresentation(state: CoachUiState): HomePresentation {
         distance = { distanceLabel(it, miles) },
         // These route strings are dispatched directly in Compose, with no URL parsing.
         encodeRouteComponent = { it },
+        dateOf = { KotlinxReminderCalendar.at(it, TimeZone.currentSystemDefault().id).date },
     )
 }
 
@@ -38,7 +39,7 @@ internal fun AppleWeeklyReview(
     state: CoachUiState,
     plan: () -> Unit,
 ) = CoachPage {
-    CoachHeading("Weekly review")
+    ScreenHeader(Discipline.RUNNING, Glyph.CALENDAR, "Coaching", "Weekly review")
     val review = state.weeklyReview
     if (review == null)
         Text("A weekly review appears with a running programme and available training evidence.")
@@ -61,6 +62,7 @@ internal fun AppleWeeklyReview(
                 listOfNotNull(presentation.workoutName(workout.category()), task)
                     .joinToString(" · ")
             },
+            DisplayUnits.imperial(state),
         )
     }
     state.error?.let { Text(it) }

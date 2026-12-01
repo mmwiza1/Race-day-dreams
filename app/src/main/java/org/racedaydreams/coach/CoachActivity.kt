@@ -23,6 +23,8 @@ import androidx.navigation.compose.rememberNavController
 import org.racedaydreams.coach.navigation.*
 import org.racedaydreams.coach.strength.GymNowViewModel
 import org.racedaydreams.coach.strength.StrengthProgrammeViewModel
+import org.racedaydreams.coach.theme.DisciplineAppearance
+import org.racedaydreams.domain.settings.ColourDiscipline
 import org.racedaydreams.domain.settings.PrimaryFocus
 import org.racedaydreams.health.HealthConnectGateway
 
@@ -195,24 +197,17 @@ private fun CoachApp(
         }
     }
 
+    val backDispatcher =
+        androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     val configuration = androidx.compose.ui.platform.LocalConfiguration.current
     val useRail = configuration.screenWidthDp >= 840 && configuration.screenHeightDp >= 480
     CoachShell(
         route = route,
         useRail = useRail,
         snackbars = snackbars,
-        selectTab = { destination ->
-            nav.navigate(destination) {
-                popUpTo("home")
-                launchSingleTop = true
-            }
-        },
-        onBack = {
-            if (route == "gym-workout") {
-                model.refresh()
-                if (!nav.popBackStack("gym-now", false)) nav.navigate("gym-now")
-            } else if (!nav.popBackStack()) nav.navigate("home")
-        },
+        selectTab = { destination -> nav.selectTab(destination) },
+        // Same as the system Back (C-03): screens step out of their sub-sections first.
+        onBack = { appBarBack(backDispatcher, nav) },
         onSettings = { nav.navigate("settings") },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
@@ -224,51 +219,62 @@ private fun CoachApp(
                     TextButton(onClick = { resetDialog = true }) { Text("Delete local data") }
                 }
             }
-            NavHost(
-                navController = nav,
-                startDestination = startDestination,
-                modifier = Modifier.weight(1f),
+            DisciplineAppearance(
+                state.disciplineColours,
+                routeDiscipline(route),
+                Modifier.weight(1f),
             ) {
-                homeGraph({ state }, model, nav)
-                runningGraph(
-                    { state },
-                    model,
-                    nav,
-                    { runSnapshot },
-                    startSpontaneous = { snapshot ->
-                        runSnapshot = snapshot
-                        nav.navigate("spontaneous-run")
-                    },
-                    connect = connect,
-                    providerUpdate = providerUpdate,
-                )
-                strengthGraph({ state }, model, nav, gymModel, programmeModel, boulderingModel)
-                progressGraph(
-                    { state },
-                    model,
-                    nav,
-                    requestBodyPermissions = {
-                        permissions.launch(HealthConnectGateway.BODY_PERMISSIONS)
-                    },
-                )
-                settingsGraph(
-                    { state },
-                    model,
-                    nav,
-                    connect,
-                    providerUpdate,
-                    providerSettings,
-                    exportBackup = { export.launch("race-day-dreams-backup.json") },
-                    restoreBackup = {
-                        restore.launch(
-                            arrayOf("application/json", "text/plain", "application/octet-stream")
-                        )
-                    },
-                    requestReset = { resetDialog = true },
-                    requestWeightPermission = {
-                        permissions.launch(setOf(HealthConnectGateway.WEIGHT_PERMISSION))
-                    },
-                )
+                NavHost(
+                    navController = nav,
+                    startDestination = startDestination,
+                    modifier = Modifier.fillMaxSize(),
+                ) {
+                    homeGraph({ state }, model, nav)
+                    runningGraph(
+                        { state },
+                        model,
+                        nav,
+                        { runSnapshot },
+                        startSpontaneous = { snapshot ->
+                            runSnapshot = snapshot
+                            nav.navigate("spontaneous-run")
+                        },
+                        connect = connect,
+                        providerUpdate = providerUpdate,
+                    )
+                    strengthGraph({ state }, model, nav, gymModel, programmeModel, boulderingModel)
+                    progressGraph(
+                        { state },
+                        model,
+                        nav,
+                        requestBodyPermissions = {
+                            permissions.launch(HealthConnectGateway.BODY_PERMISSIONS)
+                        },
+                        boulderingModel = boulderingModel,
+                    )
+                    settingsGraph(
+                        { state },
+                        model,
+                        nav,
+                        connect,
+                        providerUpdate,
+                        providerSettings,
+                        exportBackup = { export.launch("race-day-dreams-backup.json") },
+                        restoreBackup = {
+                            restore.launch(
+                                arrayOf(
+                                    "application/json",
+                                    "text/plain",
+                                    "application/octet-stream",
+                                )
+                            )
+                        },
+                        requestReset = { resetDialog = true },
+                        requestWeightPermission = {
+                            permissions.launch(setOf(HealthConnectGateway.WEIGHT_PERMISSION))
+                        },
+                    )
+                }
             }
         }
     }
@@ -323,4 +329,36 @@ private fun android.content.Intent?.consumeOpenUpdates(): Boolean {
     if (this == null || !getBooleanExtra(key, false)) return false
     removeExtra(key)
     return true
+}
+
+private fun routeDiscipline(route: String?): ColourDiscipline? {
+    val root = route?.substringBefore('/')?.substringBefore('?')
+    return when {
+        root == "progress" -> ColourDiscipline.PROGRESS
+        root == "settings" -> ColourDiscipline.SETTINGS
+        root == "bouldering" -> ColourDiscipline.BOULDERING
+        root?.startsWith("gym") == true ||
+            root?.startsWith("strength") == true ||
+            root == "exercise" ||
+            root == "exercises" -> ColourDiscipline.STRENGTH
+        root in
+            setOf(
+                "plan",
+                "running-plan",
+                "weekly",
+                "workout",
+                "activity",
+                "record-run",
+                "execute",
+                "spontaneous-run",
+                "run-now",
+                "race",
+                "race-run",
+                "baseline",
+                "assessment",
+                "manual",
+                "goals",
+            ) -> ColourDiscipline.RUNNING
+        else -> null
+    }
 }

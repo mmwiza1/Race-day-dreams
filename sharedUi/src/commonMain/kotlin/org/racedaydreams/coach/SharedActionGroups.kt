@@ -2,12 +2,15 @@
 
 package org.racedaydreams.coach
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -16,38 +19,35 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
 /**
- * Low-emphasis navigation: one outlined card holding plain rows instead of a stack of buttons, so
- * secondary destinations stay one tap away without competing with the screen's primary action.
+ * Low-emphasis navigation: plain rows on one borderless tonal panel instead of a stack of buttons,
+ * so secondary destinations stay one tap away without competing with the screen's primary action.
+ * With a glyph, the title becomes an expressive section label in that hue.
  */
 @Composable
 fun ActionGroup(
     title: String?,
     emphasised: Boolean = false,
+    glyph: Glyph? = null,
+    hue: ChartHue = ChartHue.BLUE,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Related)) {
-        if (title != null)
+        if (title != null && glyph != null) SectionLabel(title, glyph, hue)
+        else if (title != null)
             Text(
                 title,
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.semantics { heading() },
             )
-        // Emphasised groups (Coming up) sit on a filled container; the rest stay outlined.
-        if (emphasised)
-            Card(
-                Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.large,
-                colors =
-                    CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
-                    ),
-            ) {
-                Column(Modifier.padding(vertical = 4.dp), content = content)
-            }
-        else
-            OutlinedCard(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(vertical = 4.dp), content = content)
-            }
+        Surface(
+            shape = RoundedCornerShape(28.dp),
+            color =
+                if (emphasised) MaterialTheme.colorScheme.surfaceContainerHigh
+                else MaterialTheme.colorScheme.surfaceContainerLow,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(Modifier.padding(vertical = 8.dp), content = content)
+        }
     }
 }
 
@@ -60,6 +60,7 @@ fun ActionRow(
     tag: String? = null,
     onClick: () -> Unit,
 ) {
+    val largeText = LocalDensity.current.fontScale >= 1.5f
     Surface(
         onClick = onClick,
         color = Color.Transparent,
@@ -80,11 +81,14 @@ fun ActionRow(
                         supporting,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 2,
+                        maxLines = if (largeText) Int.MAX_VALUE else 2,
                         overflow = TextOverflow.Ellipsis,
                     )
+                if (largeText && value != null)
+                    Text(value, style = MaterialTheme.typography.titleMedium)
             }
-            if (value != null) Text(value, style = MaterialTheme.typography.titleMedium)
+            if (!largeText && value != null)
+                Text(value, style = MaterialTheme.typography.titleMedium)
             Text(
                 "›",
                 style = MaterialTheme.typography.titleLarge,
@@ -130,6 +134,8 @@ fun ExpandableSection(
     tag: String,
     initiallyExpanded: Boolean = false,
     lastOpened: MutableState<String?>? = null,
+    /** An optional leading mark, tinted with the screen's own colour, for scannable groups. */
+    glyph: Glyph? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     // [lastOpened] is held by the host for the current app session only (never saved to disk),
@@ -158,11 +164,21 @@ fun ExpandableSection(
         ) {
             Row(
                 Modifier.fillMaxWidth()
-                    .heightIn(min = 64.dp)
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                    .heightIn(min = 56.dp)
+                    .padding(horizontal = CoachSpace.Inset, vertical = CoachSpace.Related),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                if (glyph != null)
+                    Box(
+                        Modifier.size(40.dp)
+                            .clip(androidx.compose.foundation.shape.CircleShape)
+                            .background(MaterialTheme.colorScheme.primaryContainer)
+                            .clearAndSetSemantics {},
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        GlyphIcon(glyph, MaterialTheme.colorScheme.onPrimaryContainer, 22.dp)
+                    }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
                         title,
@@ -180,7 +196,7 @@ fun ExpandableSection(
         }
         if (expanded)
             Column(
-                Modifier.fillMaxWidth().padding(start = 8.dp),
+                Modifier.fillMaxWidth().padding(start = CoachSpace.Related),
                 verticalArrangement = Arrangement.spacedBy(CoachSpace.Card),
                 content = content,
             )

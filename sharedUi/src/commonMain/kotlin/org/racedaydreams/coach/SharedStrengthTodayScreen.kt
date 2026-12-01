@@ -1,11 +1,16 @@
 package org.racedaydreams.coach
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.domain.presentation.StrengthTodaySummary
 import org.racedaydreams.domain.strength.ExerciseCatalog
@@ -22,45 +27,52 @@ fun SharedStrengthTodayScreen(
     open: (String) -> Unit,
     openSession: (String) -> Unit,
     gymNow: (() -> Unit)? = null,
+    week: List<WeekDay> = emptyList(),
 ) {
     CoachPage {
         TodayHeader(dateLabel)
-        // One card answers what, how long and how to start; logging after the fact is secondary.
-        SemanticCard(Tile.Strength) {
-            Text("Your strength training", style = MaterialTheme.typography.labelLarge)
+        // One hero answers what, how long and how to start; logging after the fact is secondary.
+        HeroSurface(
+            Discipline.STRENGTH,
+            Glyph.DUMBBELL,
+            "Your strength training",
+            Modifier.testTag("today-hero"),
+        ) {
             val session = summary.today()
             val authored = summary.authoredToday()
             if (authored != null) {
-                Text(authored.definition().title(), style = MaterialTheme.typography.headlineMedium)
-                Text(
-                    "${authored.definition().slots().size} exercises · about ${authored.expectedMinutes()} min"
+                HeroTitle(authored.definition().title())
+                StatRow(
+                    listOf(
+                        Stat("Exercises", "${authored.definition().slots().size}"),
+                        Stat("About", "${authored.expectedMinutes()}", "min"),
+                    )
                 )
                 ExercisePreview(authored.definition().slots().map { it.exercise().name() })
                 if (summary.todayCompleted())
                     Text("Actual workout recorded and explicitly linked to this session.")
-                else if (gymNow != null) CoachButton("Start planned workout", gymNow)
-                TextButton(onClick = { openSession(authored.id()) }) {
-                    Text("View workout details")
-                }
+                else if (gymNow != null)
+                    HeroPrimaryAction(Discipline.STRENGTH, "Start planned workout", gymNow)
+                HeroSecondaryActions(
+                    listOf("View workout details" to { openSession(authored.id()) })
+                )
             } else if (session == null) {
-                Text("Your day, your choice", style = MaterialTheme.typography.headlineMedium)
+                HeroTitle("Your day, your choice")
                 Text(
                     if (!hasProgramme)
                         "Build a programme or log a workout independently. No race goal is needed."
                     else "No gym session is planned today. Rest or train independently."
                 )
-                if (!hasProgramme) CoachButton("Create a gym programme") { open("gym") }
-                else
-                    OutlinedButton(
-                        onClick = { open("gym") },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                    ) {
-                        Text("View gym programme")
-                    }
+                if (!hasProgramme)
+                    HeroPrimaryAction(Discipline.STRENGTH, "Create a gym programme") { open("gym") }
+                else HeroSecondaryActions(listOf("View gym programme" to { open("gym") }))
             } else {
-                Text(session.title(), style = MaterialTheme.typography.headlineMedium)
-                Text(
-                    "${session.exercises().size} exercises · up to ${requireNotNull(legacyMinutes)} min"
+                HeroTitle(session.title())
+                StatRow(
+                    listOf(
+                        Stat("Exercises", "${session.exercises().size}"),
+                        Stat("Up to", "${requireNotNull(legacyMinutes)}", "min"),
+                    )
                 )
                 ExercisePreview(
                     session.exercises().map {
@@ -71,28 +83,48 @@ fun SharedStrengthTodayScreen(
                 if (summary.todayCompleted()) {
                     Text("Actual workout recorded and explicitly linked to this session.")
                 } else {
-                    if (gymNow != null) CoachButton("Start planned workout", gymNow)
-                    OutlinedButton(
-                        onClick = { open("strength?date=$today") },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                    ) {
-                        Text("Log today's workout")
-                    }
+                    if (gymNow != null)
+                        HeroPrimaryAction(Discipline.STRENGTH, "Start planned workout", gymNow)
                 }
-                TextButton(onClick = { openSession(session.id()) }) { Text("View workout details") }
+                HeroSecondaryActions(
+                    buildList {
+                        if (!summary.todayCompleted())
+                            add("Log today's workout" to { open("strength?date=$today") })
+                        add("View workout details" to { openSession(session.id()) })
+                    }
+                )
             }
         }
 
-        // Unplanned training is named as such, so it cannot be mistaken for today's session.
+        if (week.any { it.sessions.isNotEmpty() }) {
+            SectionLabel(
+                "Your next 7 days",
+                Glyph.CALENDAR,
+                ChartHue.PLUM,
+                WeekAtAGlance.summary(week),
+            )
+            WeekStrip(week, today)
+        }
+
         Text(
             "Unplanned training",
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.semantics { heading() },
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(top = 8.dp).semantics { heading() },
         )
-        QuickStartRow(
+        QuickStartTiles(
             listOf(
-                if (gymNow != null) "Start unplanned workout" to gymNow
-                else "Log a spontaneous workout" to { open("strength/log") }
+                if (gymNow != null)
+                    QuickStart(
+                        "Start unplanned workout",
+                        Glyph.DUMBBELL,
+                        Discipline.STRENGTH,
+                        gymNow,
+                    )
+                else
+                    QuickStart("Log a spontaneous workout", Glyph.LIST, Discipline.STRENGTH) {
+                        open("strength/log")
+                    }
             )
         )
         Text(
@@ -114,24 +146,31 @@ fun SharedStrengthTodayScreen(
             }
         }
 
-        SemanticCard(Tile.Progress) {
-            Text("This week", style = MaterialTheme.typography.titleMedium)
-            if (summary.plannedThisWeek() > 0) {
-                Text(
-                    "${summary.completedThisWeek()} / ${summary.plannedThisWeek()} programmed sessions completed",
-                    style = MaterialTheme.typography.titleLarge,
-                )
-            }
-            Text(
-                "${summary.actualWorkoutsThisWeek()} actual strength ${if (summary.actualWorkoutsThisWeek() == 1) "workout" else "workouts"} recorded"
+        // This week as figures rather than sentences; each label names exactly what is counted.
+        SectionLabel("Your week so far", Glyph.VOLUME, ChartHue.PLUM)
+        Surface(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            modifier = Modifier.fillMaxWidth().testTag("strength-week-figures"),
+        ) {
+            StatRow(
+                buildList {
+                    if (summary.plannedThisWeek() > 0)
+                        add(
+                            Stat(
+                                "Programmed sessions done",
+                                "${summary.completedThisWeek()} / ${summary.plannedThisWeek()}",
+                            )
+                        )
+                    add(Stat("Workouts recorded", "${summary.actualWorkoutsThisWeek()}"))
+                    if (summary.recentPbExercises() > 0)
+                        add(Stat("Exercises with a PB, 28 days", "${summary.recentPbExercises()}"))
+                },
+                Modifier.padding(16.dp),
             )
-            if (summary.recentPbExercises() > 0)
-                Text(
-                    "PB evidence in ${summary.recentPbExercises()} ${if (summary.recentPbExercises() == 1) "exercise" else "exercises"} in the past 28 days"
-                )
         }
 
-        ActionGroup("More") {
+        ActionGroup("More", glyph = Glyph.LIST, hue = ChartHue.PLUM) {
             ActionRow("PBs & progression", "Recorded bests and history") { open("strength/pbs") }
             ActionRow("Exercises & technique", "Search, favourite and learn") { open("exercises") }
             ActionRow("Strength workout history") { open("history?kind=STRENGTH") }
@@ -139,17 +178,34 @@ fun SharedStrengthTodayScreen(
     }
 }
 
-/** The first three exercises on one line keep the card short; the count states the rest. */
+/** The first three exercises as a numbered list; the count states the rest. */
 @Composable
 private fun ExercisePreview(names: List<String>) {
     if (names.isEmpty()) return
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        names.take(3).forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        names.take(3).forEachIndexed { index, name ->
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Surface(
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.tertiary,
+                    contentColor = MaterialTheme.colorScheme.onTertiary,
+                    modifier = Modifier.size(24.dp).clearAndSetSemantics {},
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Text("${index + 1}", style = MaterialTheme.typography.labelMedium)
+                    }
+                }
+                Text(name, style = MaterialTheme.typography.bodyLarge)
+            }
+        }
         if (names.size > 3)
             Text(
                 "+ ${names.size - 3} more",
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 36.dp),
             )
     }
 }

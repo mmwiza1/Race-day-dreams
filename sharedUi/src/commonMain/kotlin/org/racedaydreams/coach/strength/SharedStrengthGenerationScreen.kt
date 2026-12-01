@@ -2,14 +2,20 @@
 
 package org.racedaydreams.coach.strength
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.*
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.*
@@ -265,14 +271,16 @@ fun SharedStrengthGenerationScreen(
                         }
                         WhyDetails(programme.tradeoffs().joinToString("\n"), "Why this programme?")
                         programme.blocks().forEach { block ->
-                            SemanticCard(Tile.Strength) {
-                                Text(
-                                    block.name().replaceFirstChar { it.uppercase() },
-                                    style = MaterialTheme.typography.titleLarge,
-                                )
-                                Text(
-                                    "${block.weeks()} weeks · ${presentation.formatDate(block.start())} – ${presentation.formatDate(block.end())}"
-                                )
+                            SectionLabel(
+                                block.name().replaceFirstChar { it.uppercase() },
+                                Glyph.FLAG,
+                                ChartHue.PLUM,
+                                caption =
+                                    "${block.weeks()} weeks · ${presentation.formatDate(block.start())} – ${presentation.formatDate(block.end())}",
+                            )
+                            Panel(
+                                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp)
+                            ) {
                                 WhyDetails(block.explanation(), "Block emphasis")
                                 var limit by remember(block.id()) { mutableIntStateOf(6) }
                                 block
@@ -280,13 +288,12 @@ fun SharedStrengthGenerationScreen(
                                     .sortedBy { it.date().toEpochDay() }
                                     .take(limit)
                                     .forEach { row ->
-                                        TextButton(
-                                            onClick = { workoutId = row.id() },
-                                            enabled = enabled,
+                                        HorizontalDivider()
+                                        GymTextLink(
+                                            "${presentation.formatDate(row.date())} · ${row.definition().title()} · about ${row.expectedMinutes()} min",
+                                            enabled,
                                         ) {
-                                            Text(
-                                                "${presentation.formatDate(row.date())} · ${row.definition().title()} · about ${row.expectedMinutes()} min"
-                                            )
+                                            workoutId = row.id()
                                         }
                                     }
                                 if (limit < block.workouts().size)
@@ -316,77 +323,111 @@ fun SharedStrengthGenerationScreen(
                             )
                         workout.notes()?.let { WhyDetails(it, "Workout guidance") }
                         workout.definition().slots().forEachIndexed { index, slot ->
-                            SemanticCard(Tile.Strength) {
-                                Text(
-                                    "${index + 1}. ${slot.exercise().name()}",
-                                    style = MaterialTheme.typography.titleLarge,
-                                )
-                                SharedPlainWorkoutTarget(slot, presentation.formatTarget)
-                                if (editable) {
-                                    val retained =
-                                        state.baseProgramme?.let {
-                                            ConcreteStrengthProgrammeEditor.retainedIntent(
-                                                draft,
-                                                it,
-                                                workout.id(),
-                                                slot.id(),
-                                            )
-                                        } == true
-                                    if (programme.parentRevision() > 0 && retained)
-                                        OutlinedButton(
-                                            onClick = {
-                                                model.openProgrammeSwap(workout.id(), slot.id())
-                                            },
-                                            enabled = enabled,
-                                        ) {
-                                            Text("Swap ${slot.exercise().name()} in programme")
-                                        }
-                                    TextButton(
-                                        onClick = {
-                                            model.reviewProgression(workout.id(), slot.id())
-                                        },
-                                        enabled = enabled,
-                                    ) {
-                                        Text("Review progression for ${slot.exercise().name()}")
-                                    }
-                                    OutlinedButton(
-                                        onClick = { slotEdit = workout.id() to slot },
-                                        enabled = enabled,
-                                    ) {
-                                        Text("Edit ${slot.exercise().name()}")
-                                    }
-                                    FlowRow(
+                            val name = slot.exercise().name()
+                            // One card per exercise, as in the workout builder: number, name and
+                            // prescription badge, the instructions, then compact named actions.
+                            Surface(
+                                shape = RoundedCornerShape(20.dp),
+                                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Column(
+                                    Modifier.padding(CoachSpace.Card),
+                                    verticalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+                                ) {
+                                    Row(
                                         horizontalArrangement =
-                                            Arrangement.spacedBy(CoachSpace.Chip),
-                                        verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                                            Arrangement.spacedBy(CoachSpace.Card),
+                                        verticalAlignment = Alignment.CenterVertically,
                                     ) {
-                                        if (index > 0)
-                                            TextButton(
-                                                onClick = {
-                                                    model.reorder(workout.id(), slot.id(), -1)
-                                                },
-                                                enabled = enabled,
+                                        Box(
+                                            Modifier.size(40.dp)
+                                                .clip(RoundedCornerShape(12.dp))
+                                                .background(Discipline.STRENGTH.container())
+                                                .clearAndSetSemantics {},
+                                            contentAlignment = Alignment.Center,
+                                        ) {
+                                            Text(
+                                                "${index + 1}",
+                                                style = MaterialTheme.typography.titleMedium,
+                                                fontWeight = FontWeight.Bold,
+                                                color = Discipline.STRENGTH.onContainer(),
+                                            )
+                                        }
+                                        Text(
+                                            name,
+                                            Modifier.weight(1f),
+                                            style = MaterialTheme.typography.titleMedium,
+                                            fontWeight = FontWeight.Bold,
+                                        )
+                                        prescriptionBadge(slot.target())?.let { (value, caption) ->
+                                            PrescriptionBadge(
+                                                value,
+                                                caption,
+                                                org.racedaydreams.domain.presentation
+                                                    .StrengthPrescriptionText
+                                                    .instructions(slot)
+                                                    .first(),
+                                            )
+                                        }
+                                    }
+                                    SharedCompactWorkoutTarget(slot, presentation.formatTarget)
+                                    if (editable) {
+                                        val retained =
+                                            state.baseProgramme?.let {
+                                                ConcreteStrengthProgrammeEditor.retainedIntent(
+                                                    draft,
+                                                    it,
+                                                    workout.id(),
+                                                    slot.id(),
+                                                )
+                                            } == true
+                                        val last = workout.definition().slots().lastIndex
+                                        FlowRow(
+                                            horizontalArrangement =
+                                                Arrangement.spacedBy(CoachSpace.Chip),
+                                            verticalArrangement =
+                                                Arrangement.spacedBy(CoachSpace.Chip),
+                                        ) {
+                                            NamedChipAction(
+                                                "Edit",
+                                                "Edit $name",
+                                                Glyph.TUNE,
+                                                enabled,
                                             ) {
-                                                Text("Move ${slot.exercise().name()} up")
+                                                slotEdit = workout.id() to slot
                                             }
-                                        if (index < workout.definition().slots().lastIndex)
-                                            TextButton(
-                                                onClick = {
-                                                    model.reorder(workout.id(), slot.id(), 1)
-                                                },
-                                                enabled = enabled,
+                                            NamedChipAction(
+                                                "Progression",
+                                                "Review progression for $name",
+                                                Glyph.TREND,
+                                                enabled,
                                             ) {
-                                                Text("Move ${slot.exercise().name()} down")
+                                                model.reviewProgression(workout.id(), slot.id())
                                             }
-                                        if (workout.definition().slots().size > 1)
-                                            TextButton(
-                                                onClick = {
-                                                    model.removeSlot(workout.id(), slot.id())
-                                                },
-                                                enabled = enabled,
-                                            ) {
-                                                Text("Remove ${slot.exercise().name()}")
-                                            }
+                                            if (programme.parentRevision() > 0 && retained)
+                                                NamedChipAction(
+                                                    "Swap",
+                                                    "Swap $name in programme",
+                                                    Glyph.SWAP,
+                                                    enabled,
+                                                ) {
+                                                    model.openProgrammeSwap(workout.id(), slot.id())
+                                                }
+                                            ArrangeActions(
+                                                name,
+                                                enabled,
+                                                if (index > 0) {
+                                                    { model.reorder(workout.id(), slot.id(), -1) }
+                                                } else null,
+                                                if (index < last) {
+                                                    { model.reorder(workout.id(), slot.id(), 1) }
+                                                } else null,
+                                                if (workout.definition().slots().size > 1) {
+                                                    { model.removeSlot(workout.id(), slot.id()) }
+                                                } else null,
+                                            )
+                                        }
                                     }
                                 }
                             }

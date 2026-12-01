@@ -15,6 +15,268 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
+## Active task — UI Redesign v2, checkpoint G.1 (final polish, merge and release)
+
+- The owner approved checkpoints A–G and authorised G.1: the six remaining screen refinements,
+  iOS test hardening, version 0.18.0-test1 / 31, full CI, squash merge of
+  [PR #56](https://github.com/mmwiza1/Race-day-dreams/pull/56) and publication of the development
+  release, with no further approval gate unless a release blocker appears. No stable tag.
+- Implementation and evidence: the handoff's "Claude checkpoint G.1" section, the
+  [final report](docs/UI_REDESIGN_V2_FINAL_REPORT.md), the
+  [Phase 8 matrix](docs/UI_REDESIGN_V2_PHASE8.md) and the
+  [G.1 review](docs/design-review/claude-g1-final/README.md).
+- If resumed before the merge: check the PR head's CI. If it is green, confirm that the merge
+  tree differs from the tested commit only in `docs/`, then squash-merge.
+- If resumed after the merge: verify the main workflow and the `development` release (APK and
+  iOS downloads, checksums, signing certificate, update manifest version code 31). Record the
+  results, then close the programme.
+- Earlier checkpoint history is in the handoff (Phase 5A, Claude A–F, G).
+
+## Previous task — Parts 1–4 integration and 0.17.0-test1 publication
+
+- Completed. [PR #55](https://github.com/mmwiza1/Race-day-dreams/pull/55) was merged as
+  `ce2efe6806caca0eeb26530f1edc20e1b31944ac`. The
+  [merged-main workflow](https://github.com/mmwiza1/Race-day-dreams/actions/runs/45959066129)
+  passed after a focused retry for an iOS UI-test build timeout. The signed APK, update
+  manifest and iOS developer downloads were verified on the
+  [rolling release](https://github.com/mmwiza1/Race-day-dreams/releases/tag/development).
+  The following entries are historical. Physical checks and independent audits remain separate.
+
+- On 26 November the owner authorised pushing the existing reliability branch, opening
+  one integration PR against `main`, merging after all mandatory exact-head checks and
+  screenshot review, and verifying the rolling development publication. Stop after
+  publication verification. The independent audit is a separate task.
+- The local Parts 1–4 checkpoint is `b1e9439a51567018d6a20dd02a0c906349f947b2`.
+  Live main was `7823372c81d3fe09c9485ed6de5ee461d546f593` and an ancestor; the previous
+  published build is 0.16.0-test1 / 29. This candidate prepares 0.17.0-test1 / 30.
+- Use the pre-existing branch `ccr-60f602a7-tfmok3-reliability` and
+  [integration PR #55](https://github.com/mmwiza1/Race-day-dreams/pull/55).
+  [Draft Android formatting](https://github.com/mmwiza1/Race-day-dreams/actions/runs/45889671296)
+  passed. The first [draft shared run](https://github.com/mmwiza1/Race-day-dreams/actions/runs/45889671295)
+  exposed legacy substitution fixtures that expected the pre-expansion catalogue. Retained
+  exact beginner expectations and added exact experienced rankings for the expanded catalogue,
+  keeping a separate no-evidence case. The corrected local shared domain, health, storage and
+  retained domain suite passed; visual guidance passed for 246 exercises and 14 routines.
+  The next ready run's formatting failure was corrected with the repository formatter.
+  Local Android lint and the non-debuggable release APK check passed. The
+  [unsigned iPhone compile](https://github.com/mmwiza1/Race-day-dreams/actions/runs/45891449399/job/140155027188)
+  exposed a Core Location enum reference that Android cannot compile-check; the candidate now
+  uses the value scoped under its Kotlin/Native enum type.
+- Ready candidate `013585be` passed [Apple shared, simulator UI and unsigned device](https://github.com/mmwiza1/Race-day-dreams/actions/runs/45892236357).
+  The [Android matrix](https://github.com/mmwiza1/Race-day-dreams/actions/runs/45892236302)
+  reported three common fixture failures in workout capture, artwork dimensions and exercise
+  ranking. API 35 also timed out saving the bouldering fixture and API 28 timed out saving
+  manual weight. The test corrections cover the updated form and reviewed assets, preserve the
+  substitution lifecycle assertions, and close the keyboard before save taps. The first local
+  focused run passed artwork and substitution before an Android system crash. Run the full
+  Android and Apple checks on the corrected head.
+- PR #55 is ready. When
+  API 35 publishes canonical screenshots, fetch the resulting commit and validate the
+  actual source fingerprint, screenshot evidence and checks on the final PR head.
+- Squash merge only when the full Android and Apple gates pass on the final head.
+  Verify post-merge CI and release asset provenance, Android package, version, signing
+  identity and SHA-256, update manifest, and all three unsigned iOS artifacts.
+  Do not create a production tag or start audit work here.
+
+## Development history — Parts 1–4 reliability work (owner request, 25 November 2026)
+
+- Use one integration branch, `ccr-60f602a7-tfmok3-reliability`. The active worktree
+  is `/workspace/scratch/rdd-reliability`. Part 1 was fetched at
+  `58cf94c4e6749cf2df97a55f7d487a0b1624e1ea`; `a8d17a5a` and `c77d5d15`
+  were verified as ancestors. The branch has no integration PR at this checkpoint.
+- Part 1 remains intact: R-01 readiness wording, R-02 effective-frequency intensity,
+  and the [GPS #54 investigation](docs/GPS_ISSUE_54_INVESTIGATION.md). The owner's
+  available diagnostic and ordinary backup cannot establish the fix-delivery cause.
+  Recording behaviour remains unchanged.
+- Part 2 work: exercise-first historical gym entry, compact set editing and optional
+  details, date-only scheduling and a distinct missing-duration value in the existing
+  backup contract. Gym Now's early start retains the selected original prescription
+  and records actual times. Calendar displays completion on the scheduled date.
+  Shared persistence rejects duplicate completed sessions across programme revisions.
+  Running adds a today shortcut to its existing reviewed one-off move.
+- Part 2 verification: debug app and instrumentation APKs built. Formatting and diff checks
+  passed. 53 focused JVM tests passed (21 gym execution, 19 association, 13 strength evidence/JSON).
+  13 distinct focused API 28 cases passed across the development checks: historical entry in light
+  and dark, earlier date and set/PB persistence, source editing, earlier running moves, truthful
+  date-only history, and eight gym execution/storage cases covering direct duplicate rejection,
+  recovery, original links, rollback and complete backup. The initial emulator aborted in Android's
+  window-manager watchdog. The calendar path, affected assertions and exact duplicate checks were
+  subsequently verified. No iOS simulator, API 35/36 or physical-device runs were requested or run.
+- Local screenshots and test logs are under `/workspace/scratch/rdd-part2-evidence`. Reviewed
+  `historical-entry-light-review.png`, `historical-entry-dark.png`, and `gym-early-final-light.png`.
+  The Android historical form was updated. The shared scheduling/storage changes build on Android;
+  iOS runtime verification is outside this checkpoint.
+- Part 3 is authorised on this same branch, starting from local `dcde902c` and remote
+  `58cf94c4`. Complete A (diagnostics), B (Gym Now), C (catalogue), D (duplicate runs), then
+  E (treadmill). Stop for explicit Part 4 approval. Keep the GPS acceptance/distance rules pending
+  a fresh real-world trace. No push, additional PR, version change, release or full matrix.
+- A: Android records parallel coordinate-free delivery, loss, pause and staging evidence. Each
+  report is a bounded snapshot, local to the installation, reviewed in Settings before manual
+  export. Apple captures into the same report format. Report counts reflect the last written
+  checkpoint, and a killed process may leave no final interruption event. App backup formats
+  exclude these diagnostics. See [GPS investigation](docs/GPS_ISSUE_54_INVESTIGATION.md).
+- A verification: two common JVM cases passed for delayed batches, rejection,
+  missing acknowledgement and bounded timelines. Debug app and test APKs built. API 28 passed all
+  seven focused diagnostic export/store and staging checks. See
+  `/workspace/scratch/rdd-part3-diagnostic-instrument.log`. Apple simulator execution needs macOS.
+  Task A is committed locally as `0ab53804` and `0f2899a1`. The live Android emulator service also saved a
+  coordinate-free report with 36 callbacks, 35 accepted and disk-acknowledged points, and
+  manual pause/resume events. This used injected emulator locations. The physical S24 trace is
+  pending. Recording and persistence failures are covered; broader non-recording incident reporting
+  was left out of this checkpoint.
+- B implements a shared multi-group review and equipment-aware alternatives using the original
+  planner's target and substitution rules. Local commit `1b13704c`. Two JVM and two API 28
+  Compose cases passed, including actual replacement before Start with an empty set log.
+  Preview capture is `/workspace/scratch/rdd-part3-evidence/gym-multi-group-preview-light.png`.
+- C adds 26 catalogue entries (246 total), refreshed search aliases, and resistance bands
+  plus secure anchors as separate equipment capabilities. Provenance passed for 247 assets,
+  strict visual guide coverage passed 246/246 exercises and 14/14 routines, and the legacy
+  catalogue suite passed 240 checks. The first JVM batch required updating the frozen catalogue
+  boundary assertion to retain the original boundary at index 219 and verify the new appended
+  entries. The revised focused JVM batch passed all 24 cases. Local commit `c6e99cb4`. Soldier
+  get-up awaits a confirmed definition.
+- D adds reversible duplicate-run comparison, including close same-source candidates. The exact
+  1.5/5.1 km fixture selects Fitbit for counted evidence while retaining native plan provenance.
+  Owned-record choices survive app backup and take effect again when the matching provider record
+  is reimported. App backup still excludes provider histories and therefore provider-only pair
+  choices. The first JVM domain batch passed 46 cases. Storage and Android comparison checks then
+  passed, including reimport after core backup. Local commits `963e539d` and `ace37c53`.
+- E reuses the actual-run form for explicit indoor treadmill entry, with optional planned-workout
+  association and optional historical start time. App-owned treadmill classifications are retained
+  in activity JSON. Health Connect's treadmill type and HealthKit's broader indoor flag are kept
+  separately from source identity. Matching imported records reuse the physical-session grouping.
+- Part 3 debug and instrumentation APKs built. Final focused JVM batch passed 55 cases (12 run
+  grouping, 10 HealthKit mapping, 33 SQLite/activity/backup). Formatting passed for 1040 Kotlin and
+  95 Java files. No database or backup version bump. API 28 passed 17 distinct focused cases:
+  seven diagnostics, two Gym Now, three run comparison and treadmill, and five catalogue/run
+  evidence regressions. See the logs and captures under `/workspace/scratch/rdd-part3-evidence`.
+  Native iOS, the full device matrix and a physical S24 run are separate checks.
+- Part 3 was pushed for preservation at `b6dcfa4d5ebc06ea48164411c61935dd04e98888`.
+  The branch is unmerged. Keep GPS calculation changes deferred until a new outdoor
+  diagnostic trace is available.
+- The owner authorised the 26 November visual-hardening checkpoint on the same branch.
+  [UI design standards](docs/UI_DESIGN_STANDARDS.md) are mandatory through `AGENTS.md`.
+  The shared duplicate comparison uses selectable recording summaries, a saved-choice
+  indicator and a separate confirmed local-copy action. Treadmill entry has a clearer
+  heading and shorter timing guidance. The existing recording, grouping, storage and
+  ownership rules still apply. Keep the checkpoint local and wait for explicit Part 4 approval.
+- The focused UI review also covered the existing Gym Now setup/preview and historical
+  logging captures. On API 28 the diagnostic session list, JSON review and Android save picker
+  were opened with the Part 3 emulator recording fixture. Broader optional UI backlog:
+  make the Gym Now generated result easier to reach from the long setup; review action
+  hierarchy in historical set entry; give diagnostics a scannable session summary with raw JSON
+  available for review and export. The long treadmill duration label sits close to the preceding
+  field at 200% with the keyboard open. Consider a shorter label with the format as help text.
+- Visual-hardening verification: final debug and test APKs built and formatting passed. API 28
+  passed duplicate selection, cancellation and provider ownership, and unplanned treadmill entry
+  in light and dark at approximately 360dp with 200% text. The planned treadmill association
+  also passed in light. Actual captures exposed a clipped removal warning at 200%. The final
+  review confirmed the shorter scrollable warning and both dialog actions were readable.
+  Evidence and focused logs are in `/workspace/scratch/rdd-ui-hardening`. Native iOS,
+  physical-device, manual TalkBack and full integration gates remain outside this checkpoint.
+- The follow-up Part 3 correctness checkpoint builds on local UI commit `ed0bc4e8`.
+  The 1.5 km RDD / 5.1 km Fitbit fixture reproduced inconsistent baseline and shoe counts.
+  Baseline, adaptive and weekly coaching now use the shared counted-run projection.
+  The history snapshot retains both sources and their underlying PB links, and the
+  athlete can still count both separately. Shoe mileage uses the counted recording's
+  distance and its assignment, or an unambiguous assignment from another copy.
+  Gym Now maps Machines and Cables to their typed setups for generation and substitutions.
+  One-off templates can select machine alternatives. Bands and anchors remain independent.
+  Four regression assertions failed before the fixes. The final focused run passed 83
+  shared-domain tests and 33 SQLite activity and backup/restore tests. Shared Android UI
+  compilation passed. Device tests and native iOS compilation were outside this checkpoint.
+  Logs are in `/workspace/scratch/rdd-part3-correctness`. Stop for review before Part 4.
+  Preserve the local commits and the existing remote branch.
+- Part 4 was explicitly authorised after `e7753f68` on the same branch. Independent
+  Running, Gym / Strength, Bouldering and Settings accents use existing portable settings,
+  without a schema or backup format change. Settings defaults to green and the other defaults
+  follow their existing theme roles. The targeted UX changes cover treadmill duration entry,
+  a readable diagnostic summary with full JSON, a separate Gym Now preview and clearer
+  historical set and save actions. The 360 dp, 200% manual treadmill check exposed a
+  shared scroll viewport extending behind the Android keyboard. Keyboard insets now
+  shrink the viewport before scrolling is measured. Rechecked on the final Android build:
+  the real keyboard was visible while the focused duration, typed value and format example
+  stayed readable. Android debug and instrumentation APKs built. All eight focused
+  SQLite backup/restore tests and the repository formatting check passed. API 28
+  passed the accent, contrast, relaunch, Gym Now, historical logging and treadmill flows
+  in light theme, and the colour, Gym Now, historical logging, treadmill and diagnostic
+  review/export flows at 200% text in dark theme. Visually inspected diagnostic summaries
+  in both themes. Android aborted the light diagnostic test after the capture with
+  `INSTRUMENTATION_ABORTED: System has crashed`. The API 35 image could not provision
+  its partition in this workspace. Native iOS,
+  hardware and the full Android/iOS matrix are reserved for integration. Logs and source
+  captures are in `/workspace/scratch/rdd-part4`. The visual review archive is in
+  `/workspace/shared/downloads/Race-Day-Dreams-Part4-UI.zip`. Stop for owner review and
+  independent audit. After approval, reopen the light diagnostic JSON and export on a stable
+  Android emulator during final integration. Keep this branch local and leave the version,
+  PR and release state alone.
+- Part 4 Gym Now amendment: the designed workout form puts effort scale and training priority
+  under a collapsed Advanced training preferences section with plain-English RPE and RIR
+  explanations. Defaults remain RPE and Strength first. Switching to RIR and Balanced still
+  affects generation after the section is collapsed. Android debug and test APKs built.
+  Two focused API 28 tests passed in light theme and the advanced-options test passed in dark
+  theme at 200% text. Inspected the collapsed, effort and priority states at 360 dp in both
+  themes. Logs are in `/workspace/scratch/rdd-part4-advanced` and captures are in
+  `/workspace/shared/downloads/Race-Day-Dreams-Gym-Advanced-Preferences.zip`.
+
+## Previous task — Piece 5B (training programme, PR #51; merged as `7823372c`)
+
+- Continue [PR #51](https://github.com/mmwiza1/Race-day-dreams/pull/51) on
+  `ccr-60f602a7-tfmok3-training` in `/workspace/scratch/rdd-piece5b`. The primary
+  checkout contains unrelated experimental history. Do not change it or parked PR #50.
+- Owner authorised squash merge only after every software release gate and visual review.
+  Base inspected at `60b5201b`; initial head `0bc2a4a0` passed its
+  [draft shared run](https://github.com/mmwiza1/Race-day-dreams/actions/runs/45473777369).
+  The draft skips the unfiltered Android matrix and unsigned iPhone build.
+- Piece 5B release candidate is `0.16.0-test1` / 29 (iOS `0.16.0` / 29).
+  Database and backup formats are unchanged; keep the published signing identity.
+- Changes: runner-approved rebuilds cap later weeks and individual sessions at the
+  rebuilt workload until further review; timed recoveries keep active-time targets,
+  with estimated distance budgeted separately. Workout details display recovery seconds.
+  Added multi-runner review, Android recording/backup/upgrade, iOS live and five
+  canonical capture scenarios. See [handover](docs/HANDOFF_5A_TO_5B.md).
+- PR #51 is ready for review. API 28 local checks passed the in-place upgrade
+  from the published 0.15.5 source with a temporary test key (identical database
+  fingerprint), timed recovery link and complete backup, and dark 200% readiness.
+  Both capture tests passed after correcting their navigation selector to Home
+  and all five captures were reviewed. The replacement Android full gate is
+  required on the new head; the earlier Android run was cancelled for the
+  reproduced test defect. See the PR body for the active CI links.
+- The first full gate on `813e6c15` passed API 35/36 and the unsigned iPhone
+  build. API 35 verified 524 original captures and the signing/upgrade guard.
+  API 28 stopped at a process crash without a stack in the existing Gym Now
+  capture; that test and three preceding captures passed in a focused API 28
+  reproduction. Only the failed API 28 job was retried on that head.
+- [Android on `6340e671`](https://github.com/mmwiza1/Race-day-dreams/actions/runs/45498117903)
+  passed 857 tests and 524 valid captures on each API 28/35/36. Canonical screenshots
+  have source fingerprint `e200244d13df7e525375a78dc4dc3680c17af4b9500e3057fc844dcf7baaba0f`.
+- [Apple on `6340e671`](https://github.com/mmwiza1/Race-day-dreams/actions/runs/45498117924)
+  passed shared Native, simulator startup, unsigned device and four existing
+  UI cases. The new case failed before recording. Focusing the Compose label
+  opened the native keypad, as shown in the failed test's accessibility tree,
+  while XCTest's `typeText` could not find native text-field focus. The next
+  candidate taps digits on the actual keypad and retains all playback assertions.
+- Exact head `eb1bb928` passed [Android](https://github.com/mmwiza1/Race-day-dreams/actions/runs/45508070892)
+  with 857 tests and 524 valid captures per API and no skipped tests. Rechecked the
+  five new exact-head captures against the canonical images; only status bar
+  pixels differ. [Apple](https://github.com/mmwiza1/Race-day-dreams/actions/runs/45508070662)
+  passed Native/shared, startup, unsigned builds and four existing UI cases. The
+  new case entered 30 seconds, saved the workout and displayed Step 1 of 3,
+  then failed to find Complete open step while the workout control disclosure
+  was closed. Open it in XCTest before completing the step. All runtime,
+  pause and interruption assertions still apply.
+- The additional 13-profile probe passed 65 generated reviews and 324 assertions,
+  including duplicate watch evidence, a missed recurring day, incomplete sync
+  and actual heavy lower-body training. The PR body records the evidence.
+- Extra API 28 probes passed actual foreground interval execution with a timed
+  pause and retained run linkage, and a real old weekly review was actionable
+  after upgrade. The rebuild proposal survived complete export and restore.
+- Exact next steps: obtain green unfiltered API 28/35/36 and Apple shared/UI/device
+  jobs, verify the canonical screenshot commit and source fingerprint, then
+  merge if all required gates pass. Verify development publication before
+  claiming release completion. Create the separate audit documentation PR only
+  after the confirmed merge. Physical-device checks remain separate.
+
 ## Current verified baseline (20 November 2026)
 
 - **Latest: `main` = `e46d884d` (0.15.2-test1 / 25, iOS 0.15.2 / 25), PR #30 merged (checkpoint
@@ -110,6 +372,109 @@ installations that cannot support them (all existing debug-signed installs).
   `Race-Day-Dreams-latest-unsigned.ipa`), clearly labelled unsigned / re-sign before installing.
 - Every progress update to the owner states an ETA (UTC) for the next result. Poll CI no more often
   than every 15 minutes (a background until-loop that stops on the first failed job).
+
+## Active work — 2026 product experience redesign (owner request, 21 November 2026)
+
+- **Plan:** a phased presentation-layer redesign, described in [docs/DESIGN_2026.md](docs/DESIGN_2026.md): benchmark, inventory, design system and roadmap C1–C8.
+- **Phase B:** a PR on branch `ccr-60f602a7-tfmok3` (from `main` `9cf6774c`) demonstrates the design system on running Today, strength Today and Progress.
+  - The new components are in `sharedUi/.../RddDesignSystem.kt` and `WeekAtAGlance.kt`.
+  - Before images are in `docs/design-2026/before/`.
+- **Status (22 November 2026):**
+  - The owner approved Phase B and authorised merging PR #36 after one correction: the distance-only "Same days last week" comparison now shows in Distance mode only.
+  - No version bump. The `main` workflow republishes the rolling `development` build as usual.
+  - Next phases (V1 Running trends, V3 Strength progression, then C1–C8) each need separate owner authorisation. See `docs/DESIGN_2026.md` §3c, §5 and §6.
+- **Phase B post-merge verification (22 November 2026):** PR #36 was squash-merged as `main` `730fd97d`, with a tree identical to the verified PR head.
+  - The `main` run [45032992162](https://github.com/mmwiza1/Race-day-dreams/actions/runs/45032992162) passed. It covered Android API 28/35/36, Apple shared and device, formatting and guidance, and republished the rolling `development` release. The version is unchanged at 0.15.4-test1 / 27.
+  - Verified by download:
+    - the build info names `730fd97d` and run 45032992162;
+    - the APK SHA-256 `01e89594…5ed2` matches its `.sha256` and the `latest-test.apk` alias;
+    - apksigner reports certificate `e7af758a…929d`;
+    - aapt reports `org.racedaydreams` / 27 / `0.15.4-test1`;
+    - `latest-update.json` has versionCode 27, commit `730fd97d` and the same APK SHA and certificate;
+    - the unsigned .ipa SHA-256 `e4a40636…00be` matches its `.sha256`.
+  - On `main`: `RddDesignSystem.kt`, `WeekAtAGlance.kt`, `RunningTrendExplorer.kt` and `docs/DESIGN_2026.md`, with V1 and V3 marked as major priorities.
+- **V1 Running trends (owner-authorised 22 November 2026):**
+  - A draft PR from `ccr-60f602a7-tfmok3`, which merges `main` 730fd97d.
+  - It moves the Training trends screen onto the shared explorer (§3d), adds heart rate as a fourth measure, and adds long-range month labels, steppers and a missing-data key.
+  - Do not merge or release without explicit owner approval.
+  - Do not start V2, V3, V4 or C1–C8.
+- **V1 merged:** PR #37 was squash-merged as `main` `dbdfac0a`.
+  - The post-merge run 45083875183 passed. API 35 needed one rerun after an onboarding "5K" visibility timing flake.
+  - It republished 0.15.4-test1 / 27 with APK SHA-256 `44f59e31…3f2d` (matching its `.sha256` and the alias), certificate `e7af758a…929d`, manifest commit `dbdfac0a`, and .ipa SHA-256 `ca123db2…d3ee`.
+- **Expressive tab composition:** see `docs/DESIGN_2026.md` §3f.
+  - Applied to Strength and Progress → Strength training in PR #38.
+  - The owner approved the direction app-wide on 23 November 2026, applied per screen purpose rather than copied: V3 final refinements are in PR #38, and each later screen group gets its own draft PR (see `docs/DESIGN_2026.md` §3g). No merge without explicit approval.
+  - Workstream branches are stacked on V3 (`ccr-60f602a7-tfmok3`) while PR #38 is unmerged. The Home PR targets the V3 branch, so its diff holds only Home changes. Retarget it to `main` once V3 merges. Draft checks for a stacked PR are started by `workflow_dispatch` of "Shared Android and iOS checks" on its branch, because that workflow's `pull_request` trigger only covers PRs into `main`.
+  - Planned order: W1 Home → W2 Plan and Calendar → W3 Progress Running/Overview → W4 activity, live, Gym Now and race/recovery screens → W5 onboarding (with the Galaxy S24 goal-selection retest), library, settings, bouldering and empty states.
+- **V3 merged and published (23 November 2026):** PR #38 was squash-merged as `main` `2e2345a7`, with a tree identical to the verified head `2c796b06`.
+  - Post-merge run 45149065398 passed. API 35 needed one rerun after the known onboarding "5K" timing flake.
+  - It published 0.15.4-test1 / 27 from commit 2e2345a7.
+    - APK SHA-256 `db552154…71b5f`, matching its `.sha256` and the `latest` alias.
+    - `apksigner` certificate `e7af758a…929d`.
+    - Unsigned .ipa SHA-256 `d80f6217…3efee`.
+- **W1 Home merged (23 November 2026):** PR #39 was squash-merged as `main` `95305f41`, with a tree identical to the verified head `f7d4ff29` (source `8926dc51`: Android API 28/35/36, canonical screenshots, iOS shared and device all green).
+  - Post-merge run 45175748454 passed. iOS apple-shared needed one rerun after a simulated GPS fix did not arrive in time.
+  - It published 0.15.4-test1 / 27 from commit 95305f41.
+    - APK SHA-256 `19fe06d6…18e8`, matching its `.sha256`, the `latest` alias and the update manifest.
+    - `apksigner` certificate `e7af758a…929d`.
+    - Unsigned .ipa SHA-256 `07616f5c…7080`.
+- **Visual modernisation W2–W4d merged (23 November 2026):** integration PR #47 was squash-merged as `main` `471d5290`. The tree is identical to its verified head `8b3e7cb8`: source `eadf2de3` passed Android API 28/35/36, iOS shared and device, and one canonical screenshot regeneration of 524 captures.
+  - It supersedes #42 (W2), #40 (W3), #41 (W4a), #43 (W4b), #45 (W4d) and #46 (docs). The owner chose one integrated validation over six separate runs. Those PRs are closed with comments naming their final heads, which went in unchanged.
+- **W4c merged (23 November 2026, owner's conditional approval):** PR #44 was squash-merged as `main` `aa6fa233`. The tree is identical to its verified head `58cbe2f0` (source `b3812f81` = `main` `471d5290` + W4c). It includes the three owner-required fixes:
+  - Android bouldering has a single app-bar Back, and iOS keeps its in-content Back.
+  - The race-date countdown reads "Today".
+  - Milestone titles have no ✓ and are announced with "Recognised <date>".
+- **Final `main` verified:** run 45243713104 on `aa6fa233` was green on attempt 1.
+  - It published 0.15.4-test1 / 27 from `aa6fa233`.
+    - APK SHA-256 `5bbf7ed9…`, matching its `.sha256`, the `latest` alias and the manifest.
+    - `apksigner` certificate `e7af758a…929d`.
+    - Unsigned .ipa SHA-256 `a44de976…`.
+  - The earlier `471d5290` run was cancelled by the next push to `main` before its API 28 and 35 infra reruns finished; `aa6fa233` covers that tree.
+- **Whole-application audit (report only, 23 November 2026):** `docs/AUDIT_2026-11.md`, with area reports in `docs/audit-2026-11/`.
+  - 24 confirmed bugs (P1 4, P2 16, P3 4) and 35 risks; no P0.
+  - Top items:
+    - D-3: the published APK is debuggable;
+    - D-1 and D-2: version not bumped and stale release notes;
+    - B-01: HealthKit runs dated in UTC in Calendar and review;
+    - A-B1 and A-B2: Android recording edge cases.
+  - Nothing is implemented. Fix-forward priorities wait for owner approval.
+  - **Correction:** the API 35 "5K not displayed" flake is Home's "Current goal" text after recreation (a test-timing issue), not the onboarding goal control. It is not evidence for the Galaxy S24 issue.
+- **Recurring CI flakes, for the reliability review (not visual work):**
+  - **iOS `RunningWorkoutPersistenceTests.testFavouriteSurvivesRelaunchWithoutLocationPermission`:** three failures on loaded macOS runners on 23 November 2026, at "Could not reach Pause" and at the `gpsReady` wait on line 159. It also caused a job timeout. The simulated location fix is unreliable under load.
+  - **Android API 35 onboarding "5K" not displayed:** seen after the V1 and V3 merges.
+  - **Android Compose test-thread errors:** "multithreaded access to SnapshotStateObserver" and "performMeasureAndLayout called during measure layout", in tests unrelated to the change under test.
+  - **Infrastructure:** `adb: device offline` and HTTP 429 download limits.
+- **Remaining visual modernisation, owner-authorised 23 November 2026:** develop it concurrently, one draft PR per workstream into `main`.
+  - **Workstreams:**
+    - W2: Plan and Calendar, plus the hybrid same-day Home evidence.
+    - W3: Progress Running and Overview.
+    - W4: supporting screens, split into W4a (history and activity details), W4b (gym, exercise library and records) and W4c (recovery, race day, bouldering and dream routes).
+    - W5: onboarding, settings and empty states; see `docs/design-2026/W5-plan.md`.
+  - **Coordination rules:**
+    - The shared design-system files are edited only by the coordinator.
+    - Each workstream writes its notes to `docs/design-2026/<W>.md`.
+    - There is one screenshot cycle per PR, run serially because canonical screenshot commits conflict between branches. After a merge, the other branches merge `main` and keep their own source.
+  - **Approval:** no later workstream is merged without owner approval.
+- **Outstanding issue to retest (owner-reported):** the running-goal selection buttons were unresponsive on the owner's physical Galaxy S24.
+  - The agreed fix is in `docs/design-2026/W5-plan.md`: reuse the working selectable cards from `SharedStartingPath`, remove the goal checkboxes, and highlight the selection in gold. It is deferred to the final hardening stage.
+  - Retest it on that device after the UI modernisation.
+  - Do not mark it resolved on emulator evidence alone.
+  - Not in V3 scope unless authorised.
+- **V3 Strength progression (owner-authorised 22 November 2026):** see `docs/DESIGN_2026.md` §3e.
+  - Draft PR only: no merge or release without explicit approval.
+  - No further roadmap phase after V3.
+- **Proportional testing (standing owner rule, 22 November 2026):**
+  - **SMALL:** focused tests and targeted validation (for example `:sharedUi:testDebugUnitTest --tests …` locally).
+  - **MEDIUM:** the relevant module and integration tests.
+  - **MAJOR:** progressive testing with broader verification.
+  - **RELEASE:** full mandatory release and signing verification.
+  - Run a full Android/iOS cycle only when the repository requires it (ready-PR canonical screenshots, merge gates), once, after all changes. Never repeat it for small visual tweaks.
+- **CI monitoring (standing owner rule):** check running CI every 15 minutes and also at each job's estimated completion time. Schedule both whenever a run starts.
+- **CI note:** API 35's "persistence and draft tests" step now runs close to its 30-minute limit (27 min before Phase B's added captures). A timeout with 0 failures is a time-limit issue; rerun once. Raising the limit needs owner agreement.
+- **Rules:**
+  - **Do not merge, auto-merge or release without explicit owner approval.**
+  - Do not start the C1–C8 phases before approval.
+  - No algorithm, schema, integration, recording, signing or update change.
 
 ## Release 0.15.4-test1 — UX redesign (owner-authorised, 21 November 2026)
 

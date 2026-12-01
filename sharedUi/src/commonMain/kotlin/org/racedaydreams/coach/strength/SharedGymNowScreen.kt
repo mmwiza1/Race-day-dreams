@@ -2,34 +2,73 @@
 
 package org.racedaydreams.coach.strength
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import org.racedaydreams.coach.ChartHue
 import org.racedaydreams.coach.CoachFilterChip
 import org.racedaydreams.coach.CoachHeading
+import org.racedaydreams.coach.CoachLoading
 import org.racedaydreams.coach.CoachPage
 import org.racedaydreams.coach.CoachSpace
+import org.racedaydreams.coach.Discipline
+import org.racedaydreams.coach.ExpandableSection
+import org.racedaydreams.coach.Glyph
+import org.racedaydreams.coach.HeroSurface
+import org.racedaydreams.coach.HeroTitle
+import org.racedaydreams.coach.Panel
+import org.racedaydreams.coach.ScreenHeader
+import org.racedaydreams.coach.SectionLabel
 import org.racedaydreams.coach.SemanticCard
 import org.racedaydreams.coach.Tile
+import org.racedaydreams.coach.WhyDetails
+import org.racedaydreams.coach.chartAccent
+import org.racedaydreams.domain.strength.ExerciseCatalog
+import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
 import org.racedaydreams.domain.strength.GymNowWorkouts
 import org.racedaydreams.domain.strength.GymProgramme
 import org.racedaydreams.domain.time.Instant
@@ -49,6 +88,9 @@ fun SharedGymNowScreen(
     formatTarget: (org.racedaydreams.domain.strength.GymWorkoutDefinition.Slot) -> String,
     plannedDate: LocalDate? = null,
     backHandler: @Composable (Boolean, () -> Unit) -> Unit,
+    appBarBack: Boolean = false,
+    /** Exercise artwork where the platform has it; a numbered tile otherwise. */
+    exerciseThumbnail: (@Composable (String) -> Unit)? = null,
 ) {
     LaunchedEffect(model) { model.refresh() }
     var section by
@@ -58,6 +100,7 @@ fun SharedGymNowScreen(
     var discardId by rememberSaveable { mutableStateOf<String?>(null) }
     var confirmReload by rememberSaveable { mutableStateOf(false) }
     var plannedLimit by rememberSaveable { mutableStateOf(7) }
+    var earlySessionId by rememberSaveable { mutableStateOf<String?>(null) }
     val mutable =
         !state.loading &&
             !state.busy &&
@@ -67,14 +110,23 @@ fun SharedGymNowScreen(
     backHandler(section != "Overview") { section = "Overview" }
 
     CoachPage {
-        TextButton(
-            onClick = { if (section == "Overview") onBack() else section = "Overview" },
-            modifier = Modifier.heightIn(min = 48.dp),
-        ) {
-            Text(if (section == "Overview") "Back" else "Back to Gym Now")
+        // Where the host's app bar already has a Back that leaves Gym Now (Android), the overview
+        // does not repeat it. iOS has no app bar Back, so it keeps this in-content control.
+        // Sub-sections always keep "Back to Gym Now", which returns to the overview.
+        if (section != "Overview" || !appBarBack)
+            TextButton(
+                onClick = { if (section == "Overview") onBack() else section = "Overview" },
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
+                Text(if (section == "Overview") "Back" else "Back to Gym Now")
+            }
+        when (section) {
+            "Quick workout",
+            "Design a workout for me" -> CoachHeading(section)
+            "Overview" -> Unit
+            else -> ScreenHeader(Discipline.STRENGTH, sectionGlyph(section), "Gym Now", section)
         }
-        CoachHeading(if (section == "Overview") "Gym Now" else section)
-        if (state.loading) CircularProgressIndicator()
+        if (state.loading) CoachLoading("Loading workout…")
         if (state.busy && !state.loading)
             LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
         state.error?.let { message ->
@@ -127,61 +179,80 @@ fun SharedGymNowScreen(
         }
         when (section) {
             "Overview" -> {
-                SemanticCard(Tile.Strength) {
-                    Text("Train your way", style = MaterialTheme.typography.titleLarge)
-                    Text(
-                        "Follow a programme or choose a one-off workout. Spontaneous training stays separate from planned sessions."
-                    )
-                    Button(
-                        onClick = { model.startFree(onWorkout) },
-                        enabled = mayStart,
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-                    ) {
-                        Text("Start open workout")
+                HeroSurface(Discipline.STRENGTH, Glyph.DUMBBELL, "Gym Now") {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        HeroTitle("Train your way")
+                        Text(
+                            "Follow a programme or choose a one-off workout. Spontaneous training stays separate from planned sessions.",
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = LocalContentColor.current.copy(alpha = 0.85f),
+                        )
                     }
+                    GymStartAction("Start open workout", mayStart) { model.startFree(onWorkout) }
                     Text(
                         "Choose exercises as you go. You choose the sets and weights.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 }
-                EntryButton(
-                    "Start planned workout",
-                    "Follow the session saved in your programme",
-                    mutable,
-                ) {
-                    section = "Planned workouts"
+                SectionLabel(
+                    "Choose a workout",
+                    Glyph.LIST,
+                    ChartHue.PLUM,
+                    caption = "From your programme, a one-off session or your own plan",
+                )
+                GymOptionTiles {
+                    GymOptionTile(
+                        "Start planned workout",
+                        "Follow the session saved in your programme",
+                        Glyph.CALENDAR,
+                        mutable,
+                    ) {
+                        section = "Planned workouts"
+                    }
+                    GymOptionTile(
+                        "Design a workout for me",
+                        "Choose your focus and review a suggested workout",
+                        Glyph.SPARK,
+                        mutable,
+                    ) {
+                        section = "Design a workout for me"
+                    }
+                    GymOptionTile(
+                        "Quick workout",
+                        "A simple one-off session for the time and equipment you have",
+                        Glyph.DUMBBELL,
+                        mutable,
+                    ) {
+                        section = "Quick workout"
+                    }
+                    GymOptionTile(
+                        "Build a workout",
+                        "Choose exercises, sets and targets",
+                        Glyph.LIST,
+                        mutable,
+                    ) {
+                        model.newBuilder()
+                        onBuild()
+                    }
                 }
-                EntryButton(
-                    "Quick workout",
-                    "A simple one-off session for the time and equipment you have",
-                    mutable,
-                ) {
-                    section = "Quick workout"
-                }
-                EntryButton("Build a workout", "Choose exercises, sets and targets", mutable) {
-                    model.newBuilder()
-                    onBuild()
-                }
-                EntryButton(
-                    "Generate one for me",
-                    "Choose your focus and review a suggested workout",
-                    mutable,
-                ) {
-                    section = "Generate one for me"
-                }
-                TextButton(
-                    onClick = { section = "Favourite workouts" },
-                    enabled = mutable,
-                    modifier = Modifier.heightIn(min = 48.dp),
-                ) {
-                    Text("Favourite workouts")
-                }
-                TextButton(
-                    onClick = { section = "Repeat previous workout" },
-                    enabled = mutable,
-                    modifier = Modifier.heightIn(min = 48.dp),
-                ) {
-                    Text("Repeat previous workout")
+                SectionLabel("Saved and recent", Glyph.FLAG, ChartHue.PLUM)
+                GymOptionTiles {
+                    GymOptionTile(
+                        "Favourite workouts",
+                        "Start or edit a workout you saved",
+                        Glyph.FLAG,
+                        mutable,
+                    ) {
+                        section = "Favourite workouts"
+                    }
+                    GymOptionTile(
+                        "Repeat previous workout",
+                        "Use the structure of a recent workout with empty sets",
+                        Glyph.TREND,
+                        mutable,
+                    ) {
+                        section = "Repeat previous workout"
+                    }
                 }
             }
             "Planned workouts" -> {
@@ -195,11 +266,13 @@ fun SharedGymNowScreen(
                         Text("Choose a quick workout")
                     }
                 } else {
-                    Text(
-                        "Programme version ${authored?.revision() ?: programme!!.version()}. Starting a session preserves this exact prescription."
+                    SectionLabel(
+                        authored?.name() ?: "Your gym programme",
+                        Glyph.CALENDAR,
+                        ChartHue.PLUM,
+                        caption =
+                            "Version ${authored?.revision() ?: programme!!.version()} · each session starts exactly as planned",
                     )
-                    if (authored != null)
-                        Text(authored.name(), style = MaterialTheme.typography.titleLarge)
                     val sessions =
                         remember(programme, authored, state.exercises) {
                             authored?.workouts()?.map { w ->
@@ -211,6 +284,7 @@ fun SharedGymNowScreen(
                                         it.exercise().name()
                                     },
                                     w.expectedMinutes(),
+                                    w.definition().slots().size,
                                 )
                             }
                                 ?: programme!!.sessions().map { w ->
@@ -224,6 +298,7 @@ fun SharedGymNowScreen(
                                                 ?.name() ?: p.exerciseId()
                                         },
                                         null,
+                                        w.exercises().size,
                                     )
                                 }
                         }
@@ -238,32 +313,111 @@ fun SharedGymNowScreen(
                                         .asReversed()
                             }
                         }
+                    val caption = MaterialTheme.colorScheme.onSurfaceVariant
                     if (plannedDate != null) {
                         Text("Programme sessions for ${formatDate(plannedDate)}")
                         if (ordered.isEmpty()) Text("No strength session is planned for this date.")
                     } else {
                         Text(
-                            "Today and upcoming sessions first. Earlier prescriptions remain available; there is no catch-up requirement."
+                            "Today and upcoming sessions first. Earlier prescriptions remain available; there is no catch-up requirement.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = caption,
                         )
                     }
-                    ordered.take(plannedLimit).forEach { session ->
-                        SemanticCard(Tile.Planned) {
-                            Text(
-                                formatDate(session.date),
-                                style = MaterialTheme.typography.labelLarge,
-                            )
-                            Text(session.title, style = MaterialTheme.typography.titleLarge)
-                            Text(session.exercises)
-                            session.minutes?.let { Text("About $it min · planned, not recorded") }
-                            Button(
-                                onClick = { model.startPlanned(session.id, onWorkout) },
-                                enabled = mayStart,
-                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                            ) {
-                                Text("Start this session")
+                    if (ordered.isNotEmpty())
+                        Panel {
+                            ordered.take(plannedLimit).forEachIndexed { index, session ->
+                                if (index > 0) HorizontalDivider()
+                                GymSessionRow(
+                                    formatDate(session.date),
+                                    session.title,
+                                    exerciseCount(session.exerciseCount),
+                                ) {
+                                    Text(
+                                        session.exercises,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                    )
+                                    session.minutes?.let {
+                                        Text(
+                                            "About $it min · planned, not recorded",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = caption,
+                                        )
+                                    }
+                                    Spacer(Modifier.height(4.dp))
+                                    when {
+                                        session.id in state.completedProgrammeSessions -> {
+                                            Text(
+                                                "Completed",
+                                                style = MaterialTheme.typography.labelLarge,
+                                            )
+                                        }
+                                        session.date.toEpochDay() > today.toEpochDay() -> {
+                                            GymRowAction("Start early", mayStart) {
+                                                earlySessionId = session.id
+                                            }
+                                        }
+                                        else ->
+                                            GymRowAction("Start this session", mayStart) {
+                                                model.startPlanned(session.id, onWorkout)
+                                            }
+                                    }
+                                }
                             }
                         }
-                    }
+                    ordered
+                        .firstOrNull {
+                            it.id == earlySessionId && it.id !in state.completedProgrammeSessions
+                        }
+                        ?.let { session ->
+                            AlertDialog(
+                                onDismissRequest = { earlySessionId = null },
+                                title = { Text("Start this session early?") },
+                                text = {
+                                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Text(
+                                            "${session.title} is planned for ${formatDate(session.date)}. Finishing today will complete that programme session."
+                                        )
+                                        if (
+                                            sessions.any {
+                                                it.date == today &&
+                                                    it.id !in state.completedProgrammeSessions
+                                            }
+                                        )
+                                            Text(
+                                                "Another strength session is planned for today. Consider leaving recovery time between sessions."
+                                            )
+                                        if (state.nearbyDemandingRunDates.isNotEmpty())
+                                            Text(
+                                                "A demanding run is planned near today. Consider keeping leg work lighter or waiting for the original day."
+                                            )
+                                        val hardDays =
+                                            org.racedaydreams.domain.strength.StrengthAnalytics
+                                                .hardLowerBodyDates(state.recent)
+                                        if (today in hardDays || today.minusDays(1) in hardDays)
+                                            Text(
+                                                "You logged hard lower-body work recently. Consider leaving more recovery time."
+                                            )
+                                    }
+                                },
+                                confirmButton = {
+                                    Button(
+                                        onClick = {
+                                            earlySessionId = null
+                                            model.startPlanned(session.id, onWorkout)
+                                        },
+                                        enabled = mayStart,
+                                    ) {
+                                        Text("Start today's workout")
+                                    }
+                                },
+                                dismissButton = {
+                                    TextButton(onClick = { earlySessionId = null }) {
+                                        Text("Keep scheduled day")
+                                    }
+                                },
+                            )
+                        }
                     if (plannedLimit < ordered.size)
                         TextButton(
                             onClick = { plannedLimit += 7 },
@@ -275,7 +429,7 @@ fun SharedGymNowScreen(
                 }
             }
             "Quick workout",
-            "Generate one for me" ->
+            "Design a workout for me" ->
                 OneOffWorkoutPicker(
                     state = state,
                     model = model,
@@ -284,6 +438,7 @@ fun SharedGymNowScreen(
                     mayStart = mayStart,
                     enabled = mutable,
                     onWorkout = onWorkout,
+                    exerciseThumbnail = exerciseThumbnail,
                 )
             "Favourite workouts" -> {
                 Text("Start a saved prescription with empty actual sets, or edit a new revision.")
@@ -300,17 +455,20 @@ fun SharedGymNowScreen(
                     }
                 }
                 state.favourites.forEach { definition ->
-                    SemanticCard(Tile.Progress) {
-                        Text(definition.title(), style = MaterialTheme.typography.titleLarge)
+                    Panel {
                         Text(
-                            "${definition.slots().size} exercises · revision ${definition.revision()}"
+                            definition.title(),
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                        Text(
+                            "${definition.slots().size} exercises · revision ${definition.revision()}",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = chartAccent(ChartHue.PLUM).strong,
                         )
                         Text(definition.slots().joinToString(" · ") { it.exercise().name() })
-                        Button(
-                            onClick = { model.startFavourite(definition, onWorkout) },
-                            enabled = mayStart,
-                        ) {
-                            Text("Start favourite")
+                        GymRowAction("Start favourite", mayStart) {
+                            model.startFavourite(definition, onWorkout)
                         }
                         TextButton(
                             onClick = {
@@ -350,20 +508,14 @@ fun SharedGymNowScreen(
                 if (state.recent.isEmpty())
                     Text("No completed strength workouts yet. Start an open workout or build one.")
                 state.recent.forEach { actual ->
-                    SemanticCard(Tile.Strength) {
-                        Text(
+                    Panel {
+                        GymSessionRow(
                             formatRecordedDate(actual.startedAt()),
-                            style = MaterialTheme.typography.titleMedium,
+                            actual.exercises().joinToString(" · ") { it.exercise().name() },
+                            "${actual.exercises().sumOf { it.sets().size }} recorded sets in the original workout",
                         )
-                        Text(actual.exercises().joinToString(" · ") { it.exercise().name() })
-                        Text(
-                            "${actual.exercises().sumOf { it.sets().size }} recorded sets in the original workout"
-                        )
-                        Button(
-                            onClick = { model.repeatPrevious(actual.id(), onWorkout) },
-                            enabled = mayStart,
-                        ) {
-                            Text("Repeat workout")
+                        GymRowAction("Repeat workout", mayStart) {
+                            model.repeatPrevious(actual.id(), onWorkout)
                         }
                         if (actual.id() in state.nativeRecentIds)
                             TextButton(
@@ -428,20 +580,6 @@ fun SharedGymNowScreen(
 }
 
 @Composable
-private fun EntryButton(title: String, detail: String, enabled: Boolean, action: () -> Unit) {
-    OutlinedButton(
-        onClick = action,
-        enabled = enabled,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
-    ) {
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(detail, style = MaterialTheme.typography.bodyMedium)
-        }
-    }
-}
-
-@Composable
 private fun OneOffWorkoutPicker(
     state: GymNowState,
     model: SharedGymNowCoordinator,
@@ -450,10 +588,13 @@ private fun OneOffWorkoutPicker(
     mayStart: Boolean,
     enabled: Boolean,
     onWorkout: () -> Unit,
+    exerciseThumbnail: (@Composable (String) -> Unit)? = null,
 ) {
     var minutes by rememberSaveable(quick) { mutableStateOf(30) }
     var equipment by rememberSaveable(quick) { mutableStateOf(listOf("bodyweight")) }
     var focus by rememberSaveable(quick) { mutableStateOf(GymNowWorkouts.Focus.FULL_BODY.name) }
+    var groups by rememberSaveable(quick) { mutableStateOf(emptyList<String>()) }
+    var variant by rememberSaveable(quick) { mutableIntStateOf(0) }
     var goal by rememberSaveable(quick) { mutableStateOf(GymProgramme.Goal.GENERAL.name) }
     var experience by
         rememberSaveable(quick) { mutableStateOf(GymProgramme.Experience.BEGINNER.name) }
@@ -463,182 +604,407 @@ private fun OneOffWorkoutPicker(
     var showPreview by rememberSaveable(quick) { mutableStateOf(false) }
     var error by rememberSaveable(quick) { mutableStateOf<String?>(null) }
 
-    Text(
-        "A one-off prescription for today. It will not change your programme or complete a planned session."
-    )
-    Text("Available time", style = MaterialTheme.typography.titleMedium)
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-        verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-    ) {
-        listOf(30, 45, 60, 75).forEach { value ->
-            CoachFilterChip(
-                selected = minutes == value,
-                onClick = {
-                    minutes = value
-                    showPreview = false
-                },
-                enabled = enabled,
-                label = { Text("$value min") },
-            )
+    val generate: () -> Unit = {
+        try {
+            val request =
+                GymNowWorkouts.Request(
+                    minutes,
+                    equipment.toSet(),
+                    GymNowWorkouts.Focus.valueOf(focus),
+                    GymProgramme.Goal.valueOf(goal),
+                    GymProgramme.Experience.valueOf(experience),
+                    GymProgramme.Priority.valueOf(priority),
+                    GymProgramme.Effort.valueOf(effort),
+                    groups.map(GymNowWorkouts.MuscleGroup::valueOf).toSet(),
+                    variant,
+                )
+            variant++
+            error = null
+            showPreview = true
+            model.generate(request)
+        } catch (invalid: IllegalArgumentException) {
+            error = invalid.message ?: "Review the workout choices."
+            showPreview = false
         }
     }
-    Text("Equipment available", style = MaterialTheme.typography.titleMedium)
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-        verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-    ) {
-        GYM_EQUIPMENT.forEach { value ->
-            CoachFilterChip(
-                selected = value in equipment,
-                onClick = {
-                    equipment = if (value in equipment) equipment - value else equipment + value
-                    showPreview = false
-                },
-                enabled = enabled,
-                label = { Text(value.replaceFirstChar { it.titlecase() }) },
-            )
-        }
-    }
-    Text("Focus", style = MaterialTheme.typography.titleMedium)
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-        verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-    ) {
-        GymNowWorkouts.Focus.values().forEach { value ->
-            CoachFilterChip(
-                selected = focus == value.name,
-                onClick = {
-                    focus = value.name
-                    showPreview = false
-                },
-                enabled = enabled,
-                label = { Text(value.title().removeSuffix(" workout")) },
-            )
-        }
-    }
-    if (!quick) {
-        Text("Goal", style = MaterialTheme.typography.titleMedium)
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-            verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-        ) {
-            GymProgramme.Goal.values().forEach { value ->
-                CoachFilterChip(
-                    selected = goal == value.name,
-                    onClick = {
-                        goal = value.name
-                        showPreview = false
-                    },
-                    enabled = enabled,
-                    label = { Text(gymGoalLabel(value)) },
-                )
-            }
-        }
-        Text("Experience", style = MaterialTheme.typography.titleMedium)
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-            verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-        ) {
-            GymProgramme.Experience.values().forEach { value ->
-                CoachFilterChip(
-                    selected = experience == value.name,
-                    onClick = {
-                        experience = value.name
-                        showPreview = false
-                    },
-                    enabled = enabled,
-                    label = { Text(gymEnumLabel(value.name)) },
-                )
-            }
-        }
-        Text("Training priority", style = MaterialTheme.typography.titleMedium)
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-            verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-        ) {
-            GymProgramme.Priority.values().forEach { value ->
-                CoachFilterChip(
-                    selected = priority == value.name,
-                    onClick = {
-                        priority = value.name
-                        showPreview = false
-                    },
-                    enabled = enabled,
-                    label = { Text(gymEnumLabel(value.name)) },
-                )
-            }
-        }
-        Text("Effort guidance", style = MaterialTheme.typography.titleMedium)
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-            verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-        ) {
-            GymProgramme.Effort.values().forEach { value ->
-                CoachFilterChip(
-                    selected = effort == value.name,
-                    onClick = {
-                        effort = value.name
-                        showPreview = false
-                    },
-                    enabled = enabled,
-                    label = { Text(value.name) },
-                )
-            }
-        }
-    } else
-        Text(
-            "Quick workouts use general fitness, beginner experience and conservative RPE guidance. Use Generate one for me to choose a different goal or experience."
-        )
+    val suggestion = state.generated?.takeIf { showPreview }
     error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-    Button(
-        onClick = {
-            try {
-                val request =
-                    GymNowWorkouts.Request(
-                        minutes,
-                        equipment.toSet(),
-                        GymNowWorkouts.Focus.valueOf(focus),
-                        GymProgramme.Goal.valueOf(goal),
-                        GymProgramme.Experience.valueOf(experience),
-                        GymProgramme.Priority.valueOf(priority),
-                        GymProgramme.Effort.valueOf(effort),
-                    )
-                error = null
-                showPreview = true
-                model.generate(request)
-            } catch (invalid: IllegalArgumentException) {
-                error = invalid.message ?: "Review the workout choices."
-                showPreview = false
-            }
-        },
-        enabled = enabled,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-    ) {
-        Text("Review suggested workout")
-    }
-    if (showPreview && !state.busy)
-        state.generated?.let { suggestion ->
-            SemanticCard(Tile.Strength) {
-                Text(suggestion.definition().title(), style = MaterialTheme.typography.titleLarge)
-                Text(suggestion.explanation())
-                suggestion.definition().slots().forEach { slot ->
-                    Text(slot.exercise().name(), style = MaterialTheme.typography.titleMedium)
-                    SharedPlainWorkoutTarget(slot, formatTarget)
-                }
-                suggestion.limitations().forEach { limitation -> Text(limitation) }
-                Text(
-                    "These are targets, not completed sets. You choose and record your actual loads."
+    if (showPreview && state.busy && suggestion == null) {
+        Text("Preparing your workout…", style = MaterialTheme.typography.bodyMedium)
+    } else if (suggestion == null) {
+        Text(
+            "A one-off prescription for today. It will not change your programme or complete a planned session."
+        )
+        Text("Available time", style = MaterialTheme.typography.titleMedium)
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+            verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+        ) {
+            listOf(30, 45, 60, 75).forEach { value ->
+                CoachFilterChip(
+                    selected = minutes == value,
+                    onClick = {
+                        minutes = value
+                        showPreview = false
+                    },
+                    enabled = enabled,
+                    label = { Text("$value min") },
                 )
-                Button(
-                    onClick = { model.startGenerated(quick, onWorkout) },
-                    enabled = mayStart,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                ) {
-                    Text(if (quick) "Start quick workout" else "Start generated workout")
-                }
             }
         }
+        Text("Equipment available", style = MaterialTheme.typography.titleMedium)
+        OutlinedButton(
+            onClick = {
+                equipment = listOf("bodyweight")
+                showPreview = false
+            },
+            enabled = enabled,
+        ) {
+            Text(
+                if (equipment == listOf("bodyweight")) "Bodyweight only selected"
+                else "No equipment / Bodyweight only"
+            )
+        }
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+            verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+        ) {
+            GYM_EQUIPMENT.forEach { value ->
+                CoachFilterChip(
+                    selected = value in equipment,
+                    onClick = {
+                        equipment = if (value in equipment) equipment - value else equipment + value
+                        showPreview = false
+                    },
+                    enabled = enabled,
+                    label = { Text(value.replaceFirstChar { it.titlecase() }) },
+                )
+            }
+        }
+        Text("Focus", style = MaterialTheme.typography.titleMedium)
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+            verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+        ) {
+            GymNowWorkouts.Focus.values().forEach { value ->
+                CoachFilterChip(
+                    selected = groups.isEmpty() && focus == value.name,
+                    onClick = {
+                        focus = value.name
+                        groups = emptyList()
+                        showPreview = false
+                    },
+                    enabled = enabled,
+                    label = { Text(value.title().removeSuffix(" workout")) },
+                )
+            }
+        }
+        if (!quick) {
+            Text(
+                "Or choose one or more muscle groups",
+                style = MaterialTheme.typography.titleMedium,
+            )
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+            ) {
+                GymNowWorkouts.MuscleGroup.entries.forEach { group ->
+                    CoachFilterChip(
+                        selected = group.name in groups,
+                        onClick = {
+                            groups =
+                                if (group.name in groups) groups - group.name
+                                else groups + group.name
+                            showPreview = false
+                        },
+                        enabled = enabled,
+                        label = { Text(group.label) },
+                    )
+                }
+            }
+            Text("Goal", style = MaterialTheme.typography.titleMedium)
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+            ) {
+                GymProgramme.Goal.values().forEach { value ->
+                    CoachFilterChip(
+                        selected = goal == value.name,
+                        onClick = {
+                            goal = value.name
+                            showPreview = false
+                        },
+                        enabled = enabled,
+                        label = { Text(gymGoalLabel(value)) },
+                    )
+                }
+            }
+            Text("Experience", style = MaterialTheme.typography.titleMedium)
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+            ) {
+                GymProgramme.Experience.values().forEach { value ->
+                    CoachFilterChip(
+                        selected = experience == value.name,
+                        onClick = {
+                            experience = value.name
+                            showPreview = false
+                        },
+                        enabled = enabled,
+                        label = { Text(gymEnumLabel(value.name)) },
+                    )
+                }
+            }
+            ExpandableSection(
+                title = "Advanced training preferences",
+                summary = "Optional · Effort guidance and training priority",
+                tag = "gym-now-advanced-training-preferences",
+            ) {
+                Text("Effort guidance", style = MaterialTheme.typography.titleMedium)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                    verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                ) {
+                    GymProgramme.Effort.values().forEach { value ->
+                        CoachFilterChip(
+                            selected = effort == value.name,
+                            onClick = {
+                                effort = value.name
+                                showPreview = false
+                            },
+                            enabled = enabled,
+                            label = { Text(value.name) },
+                        )
+                    }
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Related)) {
+                    Text("RPE: Rate how demanding each set feels, on a 1–10 scale.")
+                    Text(
+                        "RIR: Estimate how many more repetitions you could complete before stopping."
+                    )
+                }
+                Text("Training priority", style = MaterialTheme.typography.titleMedium)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                    verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                ) {
+                    GymProgramme.Priority.values().forEach { value ->
+                        CoachFilterChip(
+                            selected = priority == value.name,
+                            onClick = {
+                                priority = value.name
+                                showPreview = false
+                            },
+                            enabled = enabled,
+                            label = { Text(gymEnumLabel(value.name)) },
+                        )
+                    }
+                }
+            }
+        } else
+            Text(
+                "Quick workouts use general fitness, beginner experience and conservative effort targets. Use Design a workout for me to choose a different goal or experience."
+            )
+
+        Button(
+            onClick = generate,
+            enabled = enabled,
+            modifier = Modifier.fillMaxWidth().heightIn(min = CoachSpace.Touch),
+        ) {
+            Text("Review suggested workout")
+        }
+    } else {
+        val previewTop = remember { BringIntoViewRequester() }
+        LaunchedEffect(Unit) {
+            withFrameNanos {}
+            previewTop.bringIntoView()
+        }
+        // The suggestion as a workout: a header with its size and length, one card per exercise
+        // with its prescription badge, then the start action.
+        Box(Modifier.bringIntoViewRequester(previewTop)) {
+            SectionLabel(
+                suggestion.definition().title(),
+                Glyph.SPARK,
+                ChartHue.PLUM,
+                caption =
+                    "Your workout · " +
+                        exerciseCount(suggestion.definition().slots().size) +
+                        " · about $minutes min",
+            )
+        }
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+            verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
+        ) {
+            // A start within reach at the top of a long workout; the full start action stays
+            // after the cards, once the person has reviewed them.
+            NamedChipAction("Start", "Start this workout now", Glyph.PLAY, mayStart) {
+                model.startGenerated(quick, onWorkout)
+            }
+            StrengthChipAction("Edit workout choices", Glyph.TUNE, { showPreview = false }, enabled)
+            if (groups.isNotEmpty())
+                StrengthChipAction("Regenerate suggested workout", Glyph.SPARK, generate, enabled)
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Related)) {
+            suggestion.definition().slots().forEachIndexed { index, slot ->
+                val requirements = ExerciseMetadataCatalog.find(slot.exercise().id())?.equipment()
+                val capabilities = GymNowWorkouts.capabilities(equipment.toSet())
+                val setup =
+                    requirements?.alternatives()?.firstOrNull { capabilities.containsAll(it) }
+                val equipmentText =
+                    setup?.joinToString { gymEnumLabel(it.name) }?.ifEmpty { "Bodyweight" }
+                        ?: ExerciseCatalog.definition(slot.exercise().id())?.equipment()
+                GeneratedExerciseCard(
+                    index + 1,
+                    slot,
+                    equipmentText,
+                    formatTarget,
+                    exerciseThumbnail,
+                    enabled,
+                ) {
+                    model.openGeneratedAlternatives(slot.id())
+                }
+                state.generatedSwap
+                    ?.takeIf { it.slotId == slot.id() }
+                    ?.let { review ->
+                        Panel {
+                            Text(
+                                "Alternatives for ${slot.exercise().name()}",
+                                style = MaterialTheme.typography.titleSmall,
+                            )
+                            if (review.choices.isEmpty())
+                                Text(
+                                    "No compatible alternative fits the chosen equipment and target."
+                                )
+                            review.choices.forEach { alternative ->
+                                TextButton(
+                                    onClick = {
+                                        model.replaceGenerated(slot.id(), alternative.exercise())
+                                    },
+                                    enabled = enabled,
+                                ) {
+                                    Text("Use ${alternative.exercise().name()}")
+                                }
+                                Text(
+                                    alternative.explanation(),
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                            }
+                            TextButton(onClick = model::closeGeneratedAlternatives) {
+                                Text("Keep original exercise")
+                            }
+                        }
+                    }
+            }
+        }
+        suggestion.limitations().forEach { limitation ->
+            Text(limitation, style = MaterialTheme.typography.bodySmall)
+        }
+        GymStartAction(if (quick) "Start quick workout" else "Start generated workout", mayStart) {
+            model.startGenerated(quick, onWorkout)
+        }
+        WhyDetails(suggestion.explanation(), title = "How this workout was chosen")
+    }
+}
+
+/** One suggested exercise: artwork or number, name and equipment, the prescription badge, swap. */
+@Composable
+private fun GeneratedExerciseCard(
+    number: Int,
+    slot: org.racedaydreams.domain.strength.GymWorkoutDefinition.Slot,
+    equipment: String?,
+    formatTarget: (org.racedaydreams.domain.strength.GymWorkoutDefinition.Slot) -> String,
+    thumbnail: (@Composable (String) -> Unit)?,
+    enabled: Boolean,
+    findAlternative: () -> Unit,
+) {
+    val colours = MaterialTheme.colorScheme
+    val large = LocalDensity.current.fontScale >= 1.5f
+    val name = slot.exercise().name()
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = colours.surfaceContainerLow,
+        modifier = Modifier.fillMaxWidth().testTag("generated-exercise-$number"),
+    ) {
+        Column(
+            Modifier.padding(CoachSpace.Card),
+            verticalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+        ) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(CoachSpace.Card),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    Modifier.size(56.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(colours.surfaceContainerHighest)
+                        .clearAndSetSemantics {},
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (thumbnail != null) thumbnail(slot.exercise().id())
+                    else
+                        Text(
+                            "$number",
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold,
+                        )
+                }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        name,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    equipment?.let {
+                        Text(
+                            "Equipment: $it",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colours.onSurfaceVariant,
+                        )
+                    }
+                }
+                if (!large)
+                    prescriptionBadge(slot.target())?.let { (value, caption) ->
+                        PrescriptionBadge(
+                            value,
+                            caption,
+                            org.racedaydreams.domain.presentation.StrengthPrescriptionText
+                                .instructions(slot)
+                                .first(),
+                        )
+                    }
+            }
+            if (large)
+                prescriptionBadge(slot.target())?.let { (value, caption) ->
+                    PrescriptionBadge(
+                        value,
+                        caption,
+                        org.racedaydreams.domain.presentation.StrengthPrescriptionText.instructions(
+                                slot
+                            )
+                            .first(),
+                    )
+                }
+            SharedCompactWorkoutTarget(slot, formatTarget)
+            // Compact on screen; read in full so the exercise it replaces is clear.
+            StrengthChipAction(
+                "Replace",
+                Glyph.SWAP,
+                findAlternative,
+                enabled,
+                Modifier.clearAndSetSemantics {
+                    text = androidx.compose.ui.text.AnnotatedString("Find alternative to $name")
+                    role = Role.Button
+                    onClick {
+                        findAlternative()
+                        true
+                    }
+                    if (!enabled) disabled()
+                },
+            )
+        }
+    }
 }
 
 private val GYM_EQUIPMENT =
@@ -654,6 +1020,9 @@ private val GYM_EQUIPMENT =
         "pull-up bar",
         "trap bar",
         "sled",
+        "resistance bands",
+        "band anchor",
+        "stable step",
         "full gym",
     )
 
@@ -675,4 +1044,14 @@ private data class PlannedSessionDisplay(
     val title: String,
     val exercises: String,
     val minutes: Int?,
+    val exerciseCount: Int,
 )
+
+private fun sectionGlyph(section: String) =
+    when (section) {
+        "Planned workouts" -> Glyph.CALENDAR
+        "Design a workout for me" -> Glyph.SPARK
+        "Favourite workouts" -> Glyph.FLAG
+        "Repeat previous workout" -> Glyph.TREND
+        else -> Glyph.DUMBBELL
+    }

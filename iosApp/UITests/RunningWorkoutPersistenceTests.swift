@@ -20,12 +20,33 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         }
     }
 
-    func testAppleHealthRequiresAnExplicitReadChoice() {
+    /// Each test runs against its own empty database (named through the launch environment, see
+    /// `RaceDayRoot`), so no test depends on data or an interrupted recording left by another, and
+    /// tests can run alone or in any order. Tests that ask for location reset that permission
+    /// first so the app's own permission action and the system prompt always appear.
+    private func freshApp(resettingLocation: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
+        app.launchEnvironment["RDD_UI_TEST_DATABASE"] = "uitest-\(UUID().uuidString).sqlite"
+        if resettingLocation { app.resetAuthorizationStatus(for: .location) }
         app.launch()
+        // A fresh database opens on the first-run choice once startup has finished loading;
+        // wait for it so the first tap does not land while the app is still starting.
+        XCTAssertTrue(
+            control("Make today yours", in: app).waitForExistence(timeout: 30),
+            "The fresh app did not reach the first-run choice."
+        )
+        return app
+    }
+
+    func testAppleHealthRequiresAnExplicitReadChoice() {
+        let app = freshApp()
         // A fresh install opens on the first-run choice, which has no Settings action; any tab
         // leaves it, after which Settings is in the top bar.
         tap("Progress", in: app)
+        XCTAssertTrue(
+            control("No runs yet", in: app).waitForExistence(timeout: 15),
+            "Tapping Progress did not open Progress: \(app.debugDescription)"
+        )
         tap("Settings", in: app)
         // Settings groups its controls; Apple Health lives under Health and connected data.
         tap("Health and connected data", in: app)
@@ -42,8 +63,7 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
     }
 
     func testGymNowExposesSharedRestAndWarmupControls() {
-        let app = XCUIApplication()
-        app.launch()
+        let app = freshApp()
         let strengthTab = app.buttons["Strength"].firstMatch
         XCTAssertTrue(strengthTab.waitForExistence(timeout: 15))
         strengthTab.tap()
@@ -74,28 +94,25 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
     }
 
     func testSharedNavigationOpensTrainingProgress() {
-        let app = XCUIApplication()
-        app.launch()
+        let app = freshApp()
         tap("Progress", in: app)
 
-        XCTAssertTrue(control("Distance this week", in: app).waitForExistence(timeout: 15))
-        XCTAssertTrue(control("Weekly distance", in: app).exists)
-        attachScreenshot("ios-progress-dashboard", app)
-        app.swipeUp()
-        settle()
-        attachScreenshot("ios-progress-dashboard-scrolled", app)
+        // A fresh install has no runs: Progress says what will appear instead of an empty chart.
+        // The populated chart is checked after a real recording in the favourite-workout test.
+        XCTAssertTrue(control("No runs yet", in: app).waitForExistence(timeout: 15))
+        attachScreenshot("ios-progress-empty", app)
+        XCTAssertTrue(reveal("Running PBs", in: app))
         tap("Running PBs", in: app)
         XCTAssertTrue(control("Record a result", in: app).waitForExistence(timeout: 15))
 
         tap("Progress", in: app)
-        XCTAssertTrue(control("Distance this week", in: app).waitForExistence(timeout: 15))
+        XCTAssertTrue(control("No runs yet", in: app).waitForExistence(timeout: 15))
         XCTAssertTrue(control("Record", in: app).isHittable)
         XCTAssertTrue(control("Settings", in: app).isHittable)
     }
 
     func testFavouriteSurvivesRelaunchWithoutLocationPermission() {
-        let app = XCUIApplication()
-        app.launch()
+        let app = freshApp(resettingLocation: true)
         tap("Record my runs", in: app)
         tap("Create custom workout", in: app)
         XCTAssertFalse(control("Start custom workout", in: app).exists)
@@ -137,6 +154,68 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         XCTAssertTrue(control("Create custom workout", in: app).waitForExistence(timeout: 15))
 
         verifySavedRoute(in: app)
+
+        // The saved run now fills the chart-first Progress dashboard.
+        tap("Progress", in: app)
+        XCTAssertTrue(control("Distance this week", in: app).waitForExistence(timeout: 15))
+        // Chart-first Progress: the selected week's runs follow the chart.
+        XCTAssertTrue(reveal("Runs this week", in: app))
+        attachScreenshot("ios-progress-dashboard", app)
+        app.swipeUp()
+        settle()
+        attachScreenshot("ios-progress-dashboard-scrolled", app)
+        XCTAssertTrue(control("Record", in: app).isHittable)
+    }
+
+    func testLiveCoachAdvancesATimedRecoveryWithoutGPSDistance() {
+        let app = freshApp(resettingLocation: true)
+        tap("Record my runs", in: app)
+
+        tap("Allow location access", in: app)
+        let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+            .buttons["Allow While Using App"]
+        XCTAssertTrue(allow.waitForExistence(timeout: 60))
+        allow.tap()
+        tap("Create custom workout", in: app)
+        tap("Add new group", in: app)
+        tap("Save step", in: app)
+        tap("Add step to group", in: app)
+        tap("Recovery", in: app)
+        // Compose opens the decimal keypad but does not expose native text-field focus to XCTest.
+        tap("Time (seconds)", in: app)
+        let keypad = app.keyboards.firstMatch
+        let three = keypad.keys["3"]
+        let zero = keypad.keys["0"]
+        guard three.waitForExistence(timeout: 15), zero.exists else {
+            XCTFail("The recovery time field did not open the numeric keypad.")
+            return
+        }
+        three.tap()
+        zero.tap()
+        tap("Save step", in: app)
+        tap("Add step to group", in: app)
+        tap("Save step", in: app)
+        tap("Start custom workout", in: app)
+        XCTAssertTrue(control("Step 1 of 3", in: app).waitForExistence(timeout: 20))
+        tap("Workout details / controls", in: app)
+        tap("Complete open step", in: app)
+        let recoveryStep = control("Step 2 of 3", in: app)
+        // The step heading is at the top of the scrollable panel, above the expanded controls.
+        for _ in 0..<4 where !recoveryStep.exists {
+            app.swipeDown()
+        }
+        XCTAssertTrue(recoveryStep.waitForExistence(timeout: 15), app.debugDescription)
+        // With no simulated movement, advancing to the third step requires the active-time target.
+        XCTAssertTrue(control("Step 3 of 3", in: app).waitForExistence(timeout: 60), app.debugDescription)
+        tap("Pause", in: app)
+        XCTAssertTrue(control("Resume", in: app).waitForExistence(timeout: 15))
+        app.terminate()
+        app.launch()
+        tap("Record", in: app)
+        XCTAssertTrue(control("Interrupted recording", in: app).waitForExistence(timeout: 20))
+        tap("Discard interrupted recording", in: app)
+        tap("Discard", in: app)
+        XCTAssertTrue(control("Create custom workout", in: app).waitForExistence(timeout: 15))
     }
 
     private func verifySavedRoute(in app: XCUIApplication) {
@@ -147,14 +226,26 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
 
         addTeardownBlock { XCUIDevice.shared.location = nil }
         // A loaded CI simulator can drop or delay the first simulated fix, for example when it is
-        // set before location updates have started. Repeat the same starting fix (up to 10 times)
-        // until the app reports a real GPS fix; the recording still needs one to become ready.
+        // set before location updates have started. "GPS ready" is also transient: the shared
+        // RunMetricsEngine shows "GPS signal weak" once no usable fix has arrived for 5 seconds,
+        // and a fix stamped before recording started is rejected as stale, so a fix cannot be
+        // primed before Start. Main job 137696416489 saw "GPS ready" after one fix, then
+        // re-waited 4 seconds later with no new fix and timed out on "GPS signal weak". Keep
+        // fresh fixes arriving well inside that window (at most 45 fixes, about 2 minutes) while
+        // waiting, and give one more fresh fix right before the unchanged readiness assertion.
+        //
+        // Each waiting fix is a distinct position about 0.1 m north of the last: setting the
+        // simulator to the position it already reports is not guaranteed to deliver a new update,
+        // which leaves the run without fresh fixes until it reports "GPS temporarily lost"
+        // (main job 137696416489 and PR run 46434004534). 45 such steps total about 5 m, far below the
+        // 0.1 km the walk below must reach, so no distance is invented.
         let gpsReady = control("GPS ready", in: app)
         var fixes = 0
         repeat {
-            setSimulatedLocation(latitude: 51.5000)
+            setSimulatedLocation(latitude: 51.5000 + Double(fixes) * 0.000001)
             fixes += 1
-        } while !gpsReady.waitForExistence(timeout: 6) && fixes < 10
+        } while !gpsReady.waitForExistence(timeout: 2) && fixes < 45
+        setSimulatedLocation(latitude: 51.5000 + Double(fixes) * 0.000001)
         XCTAssertTrue(gpsReady.waitForExistence(timeout: 20))
         let measuredDistance = app.descendants(matching: .any)
             .matching(NSPredicate(format: "label CONTAINS %@", "0.1 km")).firstMatch
@@ -170,6 +261,8 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         XCTAssertTrue(measuredDistance.waitForExistence(timeout: 20))
         tap("Finish & save", in: app)
         tap("Save recorded run", in: app)
+        // D-4: the shared run analysis card is on the iOS run detail (an unplanned run).
+        XCTAssertTrue(reveal("Run Analysis", in: app))
         tap("View recorded route", in: app)
         XCTAssertTrue(control("Your recorded route", in: app).waitForExistence(timeout: 20))
         tap("Export recorded route (GPX)", in: app)

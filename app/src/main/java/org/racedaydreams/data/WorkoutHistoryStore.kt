@@ -5,6 +5,7 @@ import android.os.Looper
 import org.json.JSONObject
 import org.racedaydreams.domain.PlannedWorkout
 import org.racedaydreams.domain.WorkoutCategory
+import org.racedaydreams.domain.activity.ActivityDates
 import org.racedaydreams.domain.activity.WorkoutHistoryQuery.Kind
 import org.racedaydreams.domain.strength.ExerciseSearch
 import java.time.*
@@ -42,7 +43,8 @@ class WorkoutHistoryStore(context:Context) {
                     count++;val cursor=Cursor(c.getLong(2),c.getString(0),c.getInt(1));scanned=cursor
                     val j=JSONObject(c.getString(3));val run=cursor.kind==0
                     val start=Instant.parse(j.getString(if(run)"start"else"startedAt"))
-                    val offset=if(run)j.optString("startOffset").takeIf{it.isNotBlank()&&it!="null"}?.let(ZoneOffset::of)?:ZoneOffset.UTC else ZoneOffset.of(j.getString("offset"))
+                    // Runs share one dating rule (audit B-01): source offset, else the device zone.
+                    val offset=if(run)ActivityDates.offsetAt(start,ActivityDates.recordedOffset(j.getJSONObject("source").getString("provider"),j.optString("startOffset").takeIf{it.isNotBlank()&&it!="null"}?.let(ZoneOffset::of))) else ZoneOffset.of(j.getString("offset"))
                     val date=start.atOffset(offset).toLocalDate()
                     if(from!=null&&date<from||through!=null&&date>through)continue
                     val workoutId=if(c.isNull(4))j.optString("plannedWorkoutId")else c.getString(4)
@@ -54,7 +56,7 @@ class WorkoutHistoryStore(context:Context) {
                     rows.add(Row(cursor.id,if(run)Kind.RUNNING else Kind.STRENGTH,date,
                         if(!run)"Strength"else category?.name?.lowercase()?.replace('_',' ')?:"Run",
                         if(run&&!j.isNull("distanceMetres"))j.getDouble("distanceMetres")else null,
-                        if(run)null else Duration.parse(j.getString("duration")).toMinutes(),exercises?.length()))
+                        if(run)null else Duration.parse(j.getString("duration")).takeUnless{it==org.racedaydreams.domain.strength.StrengthSession.UNRECORDED_DURATION}?.toMinutes(),exercises?.length()))
                     lastIncluded=cursor
                 }
             }

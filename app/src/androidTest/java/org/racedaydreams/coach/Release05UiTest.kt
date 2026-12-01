@@ -43,19 +43,68 @@ class Release05UiTest {
         val duration=Duration.ofSeconds(3017)
         val e=requireNotNull(ExerciseCatalog.definition("back-squat")).exercise()
         CoachingStore(context).saveStrength(StrengthSession("precise",at,ZoneOffset.UTC,duration,7.0,"Keep this note",listOf(StrengthSession.ExerciseSets(e,listOf(StrengthSession.SetEntry("kept-set-id",5,80.0,7.0,false))))))
-        launch();compose.onNodeWithText("View activity history").performScrollTo().performClick();await("Workout history")
-        compose.waitUntil(20000){compose.onAllNodes(hasText(friendlyDate(date)) and hasClickAction()).fetchSemanticsNodes().isNotEmpty()}
-        compose.onNode(hasText(friendlyDate(date)) and hasClickAction()).performClick();await("Edit source workout")
-        compose.onNodeWithText("Edit exercise").performScrollTo().performClick()
-        compose.onNodeWithText("Edit").performScrollTo().performClick()
-        compose.onNodeWithText("Weight (kg)").performScrollTo().performTextReplacement("85")
-        compose.onNodeWithText("Update set").performScrollTo().performClick()
-        compose.onNodeWithText("Add exercise and sets").performScrollTo().performClick()
+        fun openSavedWorkout() {
+            compose.onNodeWithText("View activity history").performScrollTo().performClick()
+            await("Workout history")
+            val history = compose.onNode(hasScrollToIndexAction())
+            history.performScrollToNode(hasText("workouts loaded", substring = true))
+            await("1 workouts loaded")
+            val source = hasText(friendlyDate(date)) and hasClickAction()
+            history.performScrollToNode(source)
+            compose.onNode(source).assertIsDisplayed().performClick()
+            await("Edit source workout")
+        }
+        launch()
+        openSavedWorkout()
+        compose.onNodeWithTag("strength-set-draft-1").performScrollTo().assertIsDisplayed()
+            .assert(hasContentDescription("Load (kg) 80") and hasContentDescription("Reps 5"))
+        compose.onNodeWithContentDescription("Edit set 1").performScrollTo().performClick()
+        val loadField = compose.onNodeWithText("Weight (kg)").performScrollTo()
+        loadField.performTouchInput { click() }.performTextReplacement("85")
+        val instrumentation = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
+        val evidence = androidx.test.platform.app.InstrumentationRegistry.getArguments().getString("part2Evidence")
+        if (evidence in setOf("light", "dark")) {
+            compose.waitUntil(10_000) {
+                var visible = false
+                scenario?.onActivity { activity ->
+                    val decor = activity.window.decorView
+                    visible = androidx.core.view.ViewCompat.getRootWindowInsets(decor)
+                        ?.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime()) == true
+                }
+                visible
+            }
+            loadField.performScrollTo().assertIsDisplayed()
+            instrumentation.uiAutomation.waitForIdle(300, 6_000)
+            capturePart2(context, "strength-keyboard")
+        }
+        androidx.test.espresso.Espresso.closeSoftKeyboard()
+        compose.onNodeWithText("Update set").performScrollTo().assertIsDisplayed()
+        capturePart2(context, "historical-edit")
+        compose.onNodeWithText("Update set").performClick()
+        compose.onNodeWithTag("strength-set-draft-1").performScrollTo().assertIsDisplayed()
+            .assert(hasContentDescription("Load (kg) 85") and hasContentDescription("Reps 5"))
+        compose.onNodeWithText("Duplicate previous set").performScrollTo().performClick()
+        compose.onNodeWithContentDescription("Set 2 options").performScrollTo().performClick()
+        compose.onNodeWithText("Remove set 2").performClick()
         compose.onNodeWithText("Save strength workout").performScrollTo().performClick()
         compose.waitUntil(20000){CoachingStore(context).strength().single().exercises()[0].sets()[0].kilograms()==85.0}
         val saved=CoachingStore(context).strength().single()
         Assert.assertEquals(at,saved.startedAt());Assert.assertEquals(duration,saved.duration())
         Assert.assertEquals("kept-set-id",saved.exercises()[0].sets()[0].id());Assert.assertEquals("Keep this note",saved.notes())
+        Assert.assertEquals(1, saved.exercises()[0].sets().size)
+        await("Workout saved")
+        compose.onNodeWithText("Workout saved").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("strength-set-saved-1").performScrollTo().assertIsDisplayed()
+            .assert(hasContentDescription("Load (kg) 85") and hasContentDescription("Reps 5"))
+        capturePart2(context, "strength-recorded-table")
+        scenario?.close()
+        launch()
+        openSavedWorkout()
+        compose.onNodeWithText("Recorded sets").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("strength-set-draft-1").performScrollTo().assertIsDisplayed()
+            .assert(hasContentDescription("Load (kg) 85") and hasContentDescription("Reps 5"))
+        capturePart2(context, "historical-reopened")
+        Assert.assertEquals(saved, CoachingStore(context).strength().single())
     }
 
 }

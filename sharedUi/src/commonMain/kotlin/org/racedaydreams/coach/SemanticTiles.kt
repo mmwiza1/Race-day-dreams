@@ -23,7 +23,9 @@ fun tileColour(tile: Tile): Color {
     return when (tile) {
         Tile.Planned,
         Tile.Race -> scheme.primaryContainer
-        Tile.Strength,
+        // Strength cards take the Strength discipline colour (and any colour the person chose),
+        // not the theme's tertiary teal, so builders and editors match the rest of Strength.
+        Tile.Strength -> Discipline.STRENGTH.container()
         Tile.Achievement -> scheme.tertiaryContainer
         Tile.Progress -> scheme.secondaryContainer
         Tile.Insight,
@@ -36,6 +38,7 @@ fun tileColour(tile: Tile): Color {
 fun SemanticCard(tile: Tile, content: @Composable ColumnScope.() -> Unit) {
     Card(
         Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
         colors =
             CardDefaults.cardColors(
                 containerColor = tileColour(tile),
@@ -43,7 +46,7 @@ fun SemanticCard(tile: Tile, content: @Composable ColumnScope.() -> Unit) {
                     when (tile) {
                         Tile.Planned,
                         Tile.Race -> MaterialTheme.colorScheme.onPrimaryContainer
-                        Tile.Strength,
+                        Tile.Strength -> Discipline.STRENGTH.onContainer()
                         Tile.Achievement -> MaterialTheme.colorScheme.onTertiaryContainer
                         Tile.Progress -> MaterialTheme.colorScheme.onSecondaryContainer
                         Tile.Warning -> MaterialTheme.colorScheme.onErrorContainer

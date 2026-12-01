@@ -58,6 +58,68 @@ class RunSummaryPresentationTest {
     }
 
     @Test
+    fun reviewTenKilometreRunSummary() {
+        val arguments = androidx.test.platform.app.InstrumentationRegistry.getArguments()
+        val large = arguments.getString("largeText") == "true"
+        val dark = arguments.getString("part2Evidence") == "dark" || large
+        val start = Instant.parse("2026-11-29T07:30:00Z")
+        val run =
+            ActivityRecord(
+                "review-summary",
+                SourceIdentity("rdd", "review-summary", null),
+                start,
+                start.plusSeconds(3161),
+                ZoneOffset.UTC,
+                ZoneOffset.UTC,
+                10240.0,
+                Duration.ofSeconds(3118),
+                148.0,
+                171.0,
+                null,
+                null,
+                null,
+                null,
+                emptyList(),
+                emptyList(),
+                null,
+                null,
+            )
+        compose.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(density.density, if (large) 2f else 1f)
+            ) {
+                RaceDayTheme(darkTheme = dark, dynamicColour = false) {
+                    org.racedaydreams.coach.theme.DisciplineAppearance(
+                        emptyMap(),
+                        org.racedaydreams.domain.settings.ColourDiscipline.RUNNING,
+                    ) {
+                        androidx.compose.material3.Surface(
+                            color = androidx.compose.material3.MaterialTheme.colorScheme.background
+                        ) {
+                            CoachPage {
+                                RecordedRunSummary(run, CoachUiState())
+                                RecordedHeartRateSummary(run)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        compose.onNodeWithText("10.2 km").assertExists()
+        compose.onNodeWithText("0:52:41").assertExists()
+        compose.reviewRootCapture(
+            androidx.test.core.app.ApplicationProvider.getApplicationContext(),
+            "run-summary",
+        )
+        compose.onNodeWithText("Maximum recorded heart rate").performScrollTo()
+        compose.reviewRootCapture(
+            androidx.test.core.app.ApplicationProvider.getApplicationContext(),
+            "run-summary-heart-rate",
+        )
+    }
+
+    @Test
     fun missingMeasurementsHaveHonestEmptyStates() {
         compose.setContent {
             RaceDayTheme(dynamicColour = false) {

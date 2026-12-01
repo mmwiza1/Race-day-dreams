@@ -452,11 +452,259 @@ class CoachingScreenshotTest {
         SqliteUserPreferencesRepository(context).clear()
     }
 
+    /** Real repositories and routes with a controlled four-week history for the review choices. */
+    private fun seedTrainingReview(distance: RaceDistance, completedShare: Double): LocalDate {
+        SqliteUserPreferencesRepository(context).clear()
+        val monday =
+            LocalDate.now()
+                .with(java.time.temporal.TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+        val race = monday.plusWeeks(12).minusDays(1)
+        val goal = RaceGoal(distance, "Review fixture", race, GoalMode.FINISH, null)
+        val profile =
+            UserProfile(
+                goal,
+                TrainingPreferences(
+                    TrainingStrategy.BALANCED,
+                    setOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.SATURDAY),
+                    3,
+                    DayOfWeek.SATURDAY,
+                    emptySet(),
+                    ScheduleType.FIXED,
+                    UnitSystem.METRIC,
+                ),
+                false,
+            )
+        SqliteUserPreferencesRepository(context).save(profile)
+        val feature = FeatureStore(context)
+        feature.putSetting("baseline.reviewed", "true")
+        val start = monday.minusWeeks(4)
+        val workouts =
+            (-4..6).flatMap { offset ->
+                val week = monday.plusWeeks(offset.toLong())
+                listOf(0L, 2L, 5L).map { day ->
+                    val date = week.plusDays(day)
+                    val quality = offset >= 0 && day == 0L
+                    val category =
+                        when {
+                            quality -> WorkoutCategory.INTERVALS
+                            day == 5L -> WorkoutCategory.LONG_RUN
+                            else -> WorkoutCategory.EASY_RUN
+                        }
+                    val km = if (quality) 7.7 else if (day == 5L) 12.0 else 6.0
+                    val segments =
+                        if (quality)
+                            listOf(
+                                WorkoutSegment(
+                                    WorkoutSegment.Kind.WARM_UP,
+                                    2.0,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    3.0,
+                                    "Easy warm-up",
+                                ),
+                                WorkoutSegment(
+                                    WorkoutSegment.Kind.RUN,
+                                    2.0,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    6.0,
+                                    "Repetition 1 of 2",
+                                ),
+                                WorkoutSegment(
+                                    WorkoutSegment.Kind.RECOVERY,
+                                    null,
+                                    Duration.ofSeconds(90),
+                                    null,
+                                    null,
+                                    null,
+                                    2.0,
+                                    "Jog or walk gently",
+                                ),
+                                WorkoutSegment(
+                                    WorkoutSegment.Kind.RUN,
+                                    2.0,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    6.0,
+                                    "Repetition 2 of 2",
+                                ),
+                                WorkoutSegment(
+                                    WorkoutSegment.Kind.COOL_DOWN,
+                                    1.4,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    2.0,
+                                    "Easy cool-down",
+                                ),
+                            )
+                        else
+                            listOf(
+                                WorkoutSegment(
+                                    WorkoutSegment.Kind.RUN,
+                                    km,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    3.0,
+                                    "Easy running",
+                                )
+                            )
+                    PlannedWorkout(
+                        "piece5b-workout-$date",
+                        date,
+                        category,
+                        km,
+                        null,
+                        segments,
+                        "Screenshot fixture",
+                    )
+                }
+            }
+        val plan = TrainingPlan("piece5b-plan", start, race, emptyList(), workouts)
+        val version =
+            PlanVersion(
+                "piece5b-v1",
+                plan.id(),
+                1,
+                start.atStartOfDay().toInstant(ZoneOffset.UTC),
+                "Test fixture",
+                profile,
+                "Synthetic recorded history",
+                plan,
+            )
+        val coaching = CoachingStore(context)
+        coaching.saveCurrent(version)
+        workouts
+            .filter { it.date() < monday }
+            .forEach { workout ->
+                val date = workout.date().atTime(10, 0).toInstant(ZoneOffset.UTC)
+                val id = "piece5b-run-${workout.date()}"
+                val record =
+                    ActivityRecord(
+                        id,
+                        SourceIdentity("manual", id, null),
+                        date,
+                        date.plusSeconds(2400),
+                        ZoneOffset.UTC,
+                        ZoneOffset.UTC,
+                        workout.distanceKm()!! * completedShare * 1000,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        3.0,
+                        "Test-only running history",
+                        emptyList(),
+                        emptyList(),
+                        workout.id(),
+                        null,
+                    )
+                feature.upsertManualActivity(record)
+                coaching.saveResponse(
+                    RunExecution(id, workout.id(), version.id(), null, null, "Test fixture")
+                )
+            }
+        return monday
+    }
+
+    @Test
+    fun capturesLimitedReadinessTimedRecoveryAndRebuildPreview() {
+        val monday = seedTrainingReview(RaceDistance.HALF_MARATHON, .5)
+        scenario = ActivityScenario.launch(CoachActivity::class.java)
+        await("Today")
+        click("Plan")
+        await("This week")
+        val readiness = "Your plan gives limited preparation for a Half marathon."
+        compose.onNodeWithTag("plan-feasibility").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(readiness, ignoreCase = true).assertExists()
+        capture("plan-readiness-limited")
+        compose.onNodeWithText("Why and your options").performScrollTo().performClick()
+        compose.onNodeWithText("Review goal and routine").performScrollTo().assertIsDisplayed()
+        compose
+            .onNode(
+                hasContentDescription("View workout and purpose") and
+                    hasAnyAncestor(hasTestTag("plan-day-$monday"))
+            )
+            .performScrollTo()
+            .performClick()
+        await("Workout structure")
+        compose
+            .onNodeWithText("The total includes an estimate for timed recoveries. Recover by time.")
+            .assertExists()
+        compose.onNodeWithText("1 min 30 sec").performScrollTo().assertIsDisplayed()
+        alignHeading("3. Recovery")
+        compose.onNodeWithText("1 min 30 sec").assertIsDisplayed()
+        capture("planned-workout-timed-recovery")
+        back()
+        clickOriginalNavigationTab("Home")
+        await("Today")
+        captureAdaptivePreview("Rebuild from my recent running", "weekly-review-rebuild-preview")
+    }
+
+    @Test
+    fun capturesUnsupportedReadinessAndProgressPreview() {
+        seedTrainingReview(RaceDistance.MARATHON, 1.3)
+        scenario = ActivityScenario.launch(CoachActivity::class.java)
+        await("Today")
+        click("Plan")
+        await("This week")
+        compose.onNodeWithTag("plan-feasibility").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Race readiness").assertIsDisplayed()
+        capture("plan-readiness-not-supported")
+        clickOriginalNavigationTab("Home")
+        await("Today")
+        captureAdaptivePreview(
+            "Progress cautiously for two weeks",
+            "weekly-review-progress-preview",
+        )
+    }
+
+    private fun captureAdaptivePreview(choice: String, name: String) {
+        compose.onNodeWithText("Weekly coaching review").performScrollTo().performClick()
+        await("Recommendation")
+        compose.onNodeWithText(choice).performScrollTo().performClick()
+        compose.onNodeWithText("Preview plan change").assertIsDisplayed()
+        compose
+            .onAllNodes(hasText("Proposed:", substring = true))[0]
+            .performScrollTo()
+            .assertIsDisplayed()
+        capture(name)
+        compose.onNode(hasText("Keep original plan") and hasAnyAncestor(isDialog())).performClick()
+        compose.onNodeWithText("Preview plan change").assertDoesNotExist()
+        Assert.assertEquals("piece5b-v1", CoachingStore(context).current()!!.id())
+    }
+
     @Test
     fun capturesCurrentBuildScreensAndVerifiesCoachingNavigation() {
         scenario = ActivityScenario.launch(CoachActivity::class.java)
         await("Today")
         capture("home")
+        // The rolling seven-day preview: open a later day's sessions, then close it again.
+        await("Your next 7 days")
+        val laterDay =
+            hasAnyAncestor(hasTestTag("week-strip")) and
+                hasContentDescription(":", substring = true) and
+                !hasContentDescription("today", substring = true)
+        val laterPlanned = laterDay and hasContentDescription("planned", substring = true)
+        // Prefer a later day with a planned session; any later day still shows its detail.
+        val choice =
+            if (compose.onAllNodes(laterPlanned).fetchSemanticsNodes().isNotEmpty()) laterPlanned
+            else laterDay
+        compose.onAllNodes(choice)[0].performClick()
+        compose.onNodeWithTag("week-day-detail").assertExists()
+        capture("home-next-7-days-selected")
+        compose.onAllNodes(choice)[0].performClick()
+        compose.onNodeWithTag("week-day-detail").assertDoesNotExist()
         alignHeading("Start something else")
         capture("today-scrolled")
         alignHeadingOrPageEnd("Your training")
@@ -546,9 +794,38 @@ class CoachingScreenshotTest {
         click("Progress")
         await("Running PBs")
         capture("progress")
-        compose.onNodeWithText("Recent runs").performScrollTo()
+        // Chart-first Progress: the selected week's runs are the chart's drill-down.
+        compose.onNodeWithTag("week-runs").performScrollTo()
         compose.waitForIdle()
         capture("progress-dashboard-trends")
+        // Owner review: each measure of the same chart, then an earlier week and its runs.
+        compose.onNodeWithTag("trend-metric-TIME").performScrollTo().performClick()
+        await("Training time this week")
+        capture("progress-trend-time")
+        compose.onNodeWithTag("trend-metric-PACE").performClick()
+        await("Pace this week")
+        capture("progress-trend-pace")
+        compose.onNodeWithTag("trend-metric-DISTANCE").performClick()
+        await("Distance this week")
+        val earlierWeeks =
+            hasContentDescription("Week of ", substring = true) and
+                !hasContentDescription("no recorded runs", substring = true) and
+                isNotSelected()
+        val weeksWithRuns = compose.onAllNodes(earlierWeeks).fetchSemanticsNodes()
+        Assert.assertTrue(weeksWithRuns.isNotEmpty())
+        compose.onAllNodes(earlierWeeks)[weeksWithRuns.lastIndex].performClick()
+        await("Runs that week")
+        Assert.assertTrue(
+            compose.onAllNodesWithText("Distance this week").fetchSemanticsNodes().isEmpty()
+        )
+        capture("progress-trend-selected-week")
+        compose.onNodeWithTag("week-runs").performScrollTo()
+        compose.waitForIdle()
+        capture("progress-trend-selected-week-runs")
+        // Return to the current week so later Progress captures start from the default view.
+        val allWeeks = compose.onAllNodes(hasContentDescription("Week of ", substring = true))
+        allWeeks[allWeeks.fetchSemanticsNodes().lastIndex].performScrollTo().performClick()
+        await("Distance this week")
         compose.onNodeWithText("Body weight").performScrollTo().performClick()
         compose.waitForIdle()
         await("Record a measurement")
@@ -561,7 +838,7 @@ class CoachingScreenshotTest {
         back()
         compose.onNodeWithText("Training trends").performScrollTo().performClick()
         compose.waitForIdle()
-        await("Weekly recorded distance")
+        awaitTrainingTrends()
         capture("training-trends")
         back()
         click("Strength")
@@ -676,9 +953,11 @@ class CoachingScreenshotTest {
         compose.waitForIdle()
         await("Log strength workout")
         click("Log strength workout")
-        alignHeading("Last time")
+        compose.onNodeWithText("Use previous sets").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Last time").assertIsDisplayed()
+        compose.onNode(hasText("Log strength workout") and isHeading()).assertIsDisplayed()
         capture("strength-log-previous")
-        compose.onNodeWithText("Back Squat").performScrollTo().performClick()
+        compose.onNodeWithText("Change exercise").performScrollTo().performClick()
         compose.onNodeWithTag("exercise-search").performTextReplacement("Plank")
         compose.onNode(hasText("Plank") and hasClickAction() and !hasSetTextAction()).performClick()
         compose
@@ -687,10 +966,9 @@ class CoachingScreenshotTest {
             .performTextReplacement("1:30")
         compose.waitForIdle()
         capture("strength-log-timed")
-        compose
-            .onNode(hasText("Plank") and hasClickAction() and !hasSetTextAction())
-            .performScrollTo()
-            .performClick()
+        compose.onNodeWithText("Clear set entry").performScrollTo().performClick()
+        // Checkpoint B: the exercise hero opens the picker with "Change exercise".
+        compose.onNodeWithText("Change exercise").performScrollTo().performClick()
         compose.onNodeWithTag("exercise-search").performTextReplacement("Farmer")
         compose.onNodeWithText("Farmer’s Carry").performClick()
         compose.onNodeWithText("Distance (metres)").performScrollTo().performTextReplacement("60")
@@ -880,6 +1158,11 @@ class CoachingScreenshotTest {
             compose.onNodeWithContentDescription("Progress").performClick()
             await("Distance this week")
             capture("progress-dashboard-large-font")
+            // At 200% the measure choices wrap as full-size chips; show them with the readout.
+            compose.onNodeWithTag("trend-metric-chips").performScrollTo()
+            compose.onNodeWithText("Distance this week").performScrollTo()
+            compose.waitForIdle()
+            capture("progress-controls-large-font")
             compose.onNodeWithContentDescription("Strength").performClick()
             await("Muscle-group workload")
             capture("strength-dashboard-large-font")
@@ -935,9 +1218,16 @@ class CoachingScreenshotTest {
             scenario = ActivityScenario.launch(CoachActivity::class.java)
             await("Progress")
             click("Progress")
-            await("Distance this week")
+            // Strength focus opens Progress on its strength tab; this is its empty state.
+            await("Exercise progression")
             capture("progress-dashboard-empty")
-            click("Strength")
+            // The bottom-navigation Strength tab; since checkpoint E, Progress also has a
+            // "Strength" tab of its own.
+            compose
+                .onAllNodes(hasText("Strength") and hasClickAction())
+                .filterToOne(hasTestTag("progress-tab-STRENGTH").not())
+                .performClick()
+            compose.waitForIdle()
             await("Muscle-group workload")
             compose.onAllNodesWithText("No strength workouts recorded yet.").assertCountEquals(1)
             capture("strength-dashboard-empty")
@@ -981,9 +1271,10 @@ class CoachingScreenshotTest {
             alignHeading("Unplanned training")
             capture("today-strength-scrolled")
             click("Progress")
-            await("Distance this week")
-            // Strength focus: the lifting figures lead the page.
-            compose.onNodeWithTag("kpi-Working sets").assertIsDisplayed()
+            await("Exercise progression")
+            // Strength focus, chart first: the progression chart leads, figures follow.
+            compose.onNodeWithText("Exercise progression").assertIsDisplayed()
+            compose.onNodeWithTag("kpi-Working sets").assertExists()
             capture("progress-strength-focus")
             closeScenario()
             scenario = null
@@ -1132,7 +1423,7 @@ class CoachingScreenshotTest {
             compose.onNodeWithTag("strength-bouldering-card").performScrollTo().performClick()
             await("Resume session")
             compose.onNodeWithText("Resume session").performClick()
-            await("4 problems · 3 sent · 1 flashed")
+            await("4 problems")
             capture("bouldering-session")
             climbs.clearDraft()
             closeScenario()
@@ -1245,7 +1536,7 @@ class CoachingScreenshotTest {
                 capture("strength-records-history$suffix")
                 back()
                 compose.onNodeWithText("Recorded milestones").performScrollTo().performClick()
-                await("✓ First recorded strength workout")
+                await("First recorded strength workout")
                 alignHeading("Recorded milestones")
                 capture("training-milestones$suffix")
                 compose
@@ -1526,6 +1817,9 @@ class CoachingScreenshotTest {
                 shell("cmd uimode night $night")
                 scenario = ActivityScenario.launch(CoachActivity::class.java)
                 awaitHomeReady(false)
+                // Hybrid Home: today's run and any strength session in one hero.
+                compose.onNodeWithTag("today-hero").assertExists()
+                capture("home-hybrid$suffix")
                 compose
                     .onNode(
                         (hasText("Progress") or hasContentDescription("Progress")) and
@@ -1554,6 +1848,88 @@ class CoachingScreenshotTest {
                 closeScenario()
                 scenario = null
             }
+        } finally {
+            closeScenario()
+            scenario = null
+            restoreFontScale(originalFont)
+            shell("cmd uimode night $originalNight")
+        }
+    }
+
+    @Test
+    fun capturesHybridHomeWithRunAndGymSessionOnTheSameDay() {
+        // The seeded running plan puts its long run on today's weekday. Replace the seeded
+        // gym programme with its next version holding a session today, so today's hero shows
+        // the run with the strength session nested inside it. The database is cleared after
+        // each test, so no fixture state outlives this capture.
+        val today = LocalDate.now()
+        val gym = GymProgrammeStore(context)
+        val seeded = requireNotNull(gym.current())
+        gym.save(
+            GymProgramme(
+                seeded.id(),
+                seeded.version() + 1,
+                Instant.now(),
+                "Test-only hybrid same-day programme",
+                GymProgramme.Settings(
+                    GymProgramme.Goal.SUPPORT_RUNNING,
+                    GymProgramme.Priority.RUNNING_FIRST,
+                    GymProgramme.Experience.INTERMEDIATE,
+                    setOf(today.dayOfWeek),
+                    1,
+                    setOf("full gym"),
+                    45,
+                    GymProgramme.Effort.RPE,
+                ),
+                today,
+                today.plusDays(41),
+                listOf(
+                    GymProgramme.Session(
+                        "hybrid-same-day",
+                        today,
+                        "Lower body strength",
+                        listOf(
+                            GymProgramme.Prescription(
+                                "back-squat",
+                                3,
+                                5,
+                                8,
+                                null,
+                                null,
+                                6,
+                                7,
+                                120,
+                                "Controlled working sets",
+                            )
+                        ),
+                        "Test-only session on the same day as the planned run",
+                    )
+                ),
+                emptyList(),
+            )
+        )
+        SqlitePrimaryFocusRepository(context)
+            .save(org.racedaydreams.domain.settings.PrimaryFocus.HYBRID)
+        val originalFont = shell("settings get system font_scale").trim()
+        val originalNight =
+            shell("cmd uimode night").let {
+                if (it.contains("yes")) "yes" else if (it.contains("auto")) "auto" else "no"
+            }
+        try {
+            shell("settings put system font_scale 1.0")
+            shell("cmd uimode night no")
+            scenario = ActivityScenario.launch(CoachActivity::class.java)
+            awaitHomeReady(false)
+            val inHero = hasAnyAncestor(hasTestTag("today-hero"))
+            compose.onNode(hasText("Start with Live Coach") and inHero).assertExists()
+            compose
+                .onNode(
+                    hasText("Lower body strength") and
+                        hasAnyAncestor(hasTestTag("companion-session"))
+                )
+                .assertExists()
+            compose.onNode(hasTestTag("companion-session") and inHero).assertExists()
+            capture("home-hybrid-same-day")
         } finally {
             closeScenario()
             scenario = null
@@ -1655,7 +2031,7 @@ class CoachingScreenshotTest {
                 await("An optional lighter week is available for review")
                 alignHeading("Recovery & training balance")
                 capture("training-recovery$suffix")
-                compose.onNodeWithText("Supporting evidence ▾").performScrollTo().performClick()
+                compose.onNodeWithText("Supporting evidence").performScrollTo().performClick()
                 alignHeading("Why this guidance?")
                 capture("training-recovery-evidence$suffix")
                 compose.onNodeWithText("Keep my current programme").performScrollTo().performClick()
@@ -1847,7 +2223,7 @@ class CoachingScreenshotTest {
             awaitGymReady {
                 it.view?.accepted()?.execution()?.origin() == GymExecution.Origin.CUSTOM
             }
-            await("Current set")
+            await("Save actual set")
             val executionId = gymNowModel().state.value.view!!.accepted()!!.execution().id()
             Assert.assertEquals("", gymNowModel().state.value.form.kilograms)
             Assert.assertEquals("", gymNowModel().state.value.form.repetitions)
@@ -1873,14 +2249,14 @@ class CoachingScreenshotTest {
                 context.resources.configuration.uiMode and
                     android.content.res.Configuration.UI_MODE_NIGHT_MASK,
             )
-            alignHeading("Current set")
+            alignHeading("Bench Press")
             capture("gym-workout-dark")
             pauseGymForRelaunch()
 
             shell("settings put system font_scale 2.0")
             reopenAndRecoverGym(executionId, 2)
             Assert.assertTrue(context.resources.configuration.fontScale >= 1.99f)
-            alignHeading("Current set")
+            alignHeading("Bench Press")
             capture("gym-workout-large-font")
             pauseGymForRelaunch()
 
@@ -3009,7 +3385,12 @@ class CoachingScreenshotTest {
                 compose.onNodeWithTag("live-elapsed").performScrollTo().assertIsDisplayed()
                 compose.onNodeWithText("Pause").assertIsDisplayed()
                 compose.onNodeWithText("Finish & save").assertIsDisplayed()
+                compose.onNodeWithText("Live run").performScrollTo().assertIsDisplayed()
                 capture("live-refined-statistics$suffix")
+                compose.onNodeWithText("Finish & save").performClick()
+                compose.onNodeWithText("Keep recording").assertIsDisplayed()
+                capturePart2(context, "piece4-live-finish$suffix")
+                compose.onNodeWithText("Keep recording").performClick()
 
                 compose.onNodeWithTag("live-route-tab").performScrollTo().performClick()
                 compose.waitUntil(20000) {
@@ -3045,7 +3426,7 @@ class CoachingScreenshotTest {
                 await("PAUSED")
                 compose.onNodeWithText("Resume").assertIsDisplayed()
                 compose.onNodeWithText("Finish & save").assertIsDisplayed()
-                compose.onNodeWithTag("live-elapsed").performScrollTo()
+                compose.onNodeWithText("PAUSED").performScrollTo().assertIsDisplayed()
                 capture("live-refined-paused$suffix")
                 Assert.assertEquals(originalPoints, store.points(sessionId))
             } finally {
@@ -3114,38 +3495,45 @@ class CoachingScreenshotTest {
             back()
             compose.onNodeWithText("Training trends").performScrollTo().performClick()
             compose.waitForIdle()
-            await("Weekly recorded distance")
-            compose.onNodeWithText("4 weeks").performScrollTo().performClick().assertIsSelected()
-            alignHeading("Weekly recorded distance")
+            awaitTrainingTrends()
+            compose.onNodeWithTag("period-FOUR_WEEKS").performScrollTo().performClick()
+            compose.onNodeWithTag("period-FOUR_WEEKS").assertIsSelected()
+            alignHeading("Training trends")
             capture("running-trends-distance$suffix")
-            compose.onNodeWithText("Pace").performScrollTo().performClick().assertIsSelected()
-            await("Weekly elapsed average pace")
-            alignHeading("Weekly elapsed average pace")
+            compose.onNodeWithTag("trend-metric-PACE").performScrollTo().performClick()
+            await("Pace this week")
+            alignHeading("Training trends")
             capture("running-trends-pace$suffix")
-            compose
-                .onNodeWithText("Training time")
-                .performScrollTo()
-                .performClick()
-                .assertIsSelected()
-            await("Weekly recorded running time")
-            alignHeading("Weekly recorded running time")
+            compose.onNodeWithTag("trend-metric-TIME").performScrollTo().performClick()
+            await("Training time this week")
+            alignHeading("Training trends")
             capture("running-trends-time$suffix")
-            compose.onNodeWithText("Heart rate").performScrollTo().performClick()
-            await("Recorded heart rate")
-            alignHeading("Recorded heart rate")
-            compose.onNodeWithText("Average heart rate").assertExists()
-            compose.onNodeWithText("Maximum heart rate").assertExists()
+            compose.onNodeWithTag("trend-metric-HEART_RATE").performScrollTo().performClick()
+            await("Heart rate this week")
+            alignHeading("Training trends")
             capture("running-heart-rate$suffix")
             if (suffix == "-large-font") {
-                val chart = compose.onNodeWithTag("running-heart-rate-chart")
+                val chart = compose.onNodeWithTag("running-trend-chart")
                 chart.performScrollTo()
-                alignHeading("Recent recorded readings")
-                assertFullyVisibleInScroll(chart, "running-heart-rate-chart")
+                assertFullyVisibleInScroll(chart, "running-trend-chart")
                 capture("running-heart-rate-chart-large-font")
             }
-            compose.onNodeWithText("View earlier run").performScrollTo().performClick()
-            await("No heart-rate measurements recorded for this run.")
-            alignHeading("Recorded heart rate")
+            // An incomplete or empty week: step back until a week without heart rate is shown.
+            var steps = 0
+            while (
+                steps < 4 &&
+                    compose
+                        .onAllNodes(
+                            hasTestTag("trend-readout-value") and
+                                (hasText("Not recorded") or hasText("No runs"))
+                        )
+                        .fetchSemanticsNodes()
+                        .isEmpty()
+            ) {
+                compose.onNodeWithTag("trend-earlier").performScrollTo().performClick()
+                steps++
+            }
+            alignHeading("Training trends")
             capture("running-heart-rate-empty$suffix")
             back()
             clickOriginalNavigationTab("Calendar")
@@ -3253,7 +3641,7 @@ class CoachingScreenshotTest {
             val paragraph = paragraphs.single()
             Assert.assertEquals("10:28:14", paragraph.layoutInput.text.text)
             Assert.assertFalse(
-                "Long elapsed time must not overflow horizontally",
+                "Long elapsed time must not overflow horizontally: ${paragraph.size}, ${paragraph.layoutInput.constraints}",
                 paragraph.didOverflowWidth,
             )
             Assert.assertFalse(
@@ -3888,6 +4276,295 @@ class CoachingScreenshotTest {
     }
 
     @Test
+    fun capturesV1TrainingTrendsAcrossPeriodsMeasuresAndModes() {
+        // Synthetic year: two to four runs most weeks, some weeks without runs, heart rate on most
+        // runs but not all, so long ranges, missing data and qualifying counts are all visible.
+        val store = FeatureStore(context)
+        val zone = java.time.ZoneId.systemDefault()
+        val today = LocalDate.now()
+        for (week in 0L until 52L) {
+            if (week % 9L == 5L) continue
+            val monday = today.minusDays((today.dayOfWeek.value - 1).toLong()).minusWeeks(week)
+            val runs = 2 + ((week * 7) % 3).toInt()
+            for (n in 0 until runs) {
+                val day = monday.plusDays((n * 2).toLong())
+                if (day.isAfter(today)) continue
+                val metres = 4_000.0 + ((week * 13 + n * 5) % 9) * 1_000.0 + (51 - week) * 40.0
+                val secondsPerKm = 345 - (51 - week) + ((week + n) % 4) * 6
+                val elapsed = (metres / 1000.0 * secondsPerKm).toLong()
+                val start = day.atTime(7 + n * 3, 15).atZone(zone).toInstant()
+                val heart = (week + n) % 4L != 3L
+                store.upsertManualActivity(
+                    ActivityRecord(
+                        "v1-trends-$week-$n",
+                        SourceIdentity("manual", "v1-trends-$week-$n", null),
+                        start,
+                        start.plusSeconds(elapsed),
+                        null,
+                        null,
+                        metres,
+                        Duration.ofSeconds(elapsed),
+                        if (heart) 138.0 + ((week * 5 + n * 3) % 17) else null,
+                        if (heart) 166.0 + ((week * 3 + n) % 15) else null,
+                        null,
+                        null,
+                        null,
+                        "Synthetic V1 trends fixture",
+                        emptyList(),
+                        emptyList(),
+                        null,
+                        null,
+                    )
+                )
+            }
+        }
+        val originalFont = shell("settings get system font_scale").trim()
+        val originalNight =
+            shell("cmd uimode night").let {
+                if (it.contains("yes")) "yes" else if (it.contains("auto")) "auto" else "no"
+            }
+        fun openTrends() {
+            scenario = ActivityScenario.launch(CoachActivity::class.java)
+            awaitHomeReady(false)
+            // New synthetic history can surface a milestone dialog; it must not cover navigation.
+            dismissCaptureDialogs()
+            clickOriginalNavigationTab("Progress")
+            await("Distance this week")
+            compose.onNodeWithText("Training trends").performScrollTo().performClick()
+            awaitTrainingTrends()
+        }
+        try {
+            shell("settings put system font_scale 1.0")
+            shell("cmd uimode night no")
+            openTrends()
+            // 12 weeks is the default; then the long ranges with month labels.
+            compose.onNodeWithTag("period-TWELVE_WEEKS").assertIsSelected()
+            alignHeading("Training trends")
+            capture("trends-distance-12-weeks")
+            compose.onNodeWithTag("period-SIX_MONTHS").performScrollTo().performClick()
+            compose.onNodeWithTag("trend-month-labels").assertExists()
+            alignHeading("Training trends")
+            capture("trends-distance-6-months")
+            compose.onNodeWithTag("period-ONE_YEAR").performScrollTo().performClick()
+            compose.onNodeWithTag("trend-month-labels").assertExists()
+            alignHeading("Training trends")
+            capture("trends-distance-1-year")
+            compose.onNodeWithTag("trend-metric-PACE").performScrollTo().performClick()
+            await("Pace this week")
+            alignHeading("Training trends")
+            capture("trends-pace-1-year")
+            compose.onNodeWithTag("trend-metric-HEART_RATE").performScrollTo().performClick()
+            await("Heart rate this week")
+            alignHeading("Training trends")
+            capture("trends-heart-rate-1-year")
+            // A historical week, chosen with the accessible stepper, and the runs behind it.
+            compose.onNodeWithTag("trend-metric-DISTANCE").performScrollTo().performClick()
+            compose.onNodeWithTag("period-TWELVE_WEEKS").performScrollTo().performClick()
+            repeat(3) { compose.onNodeWithTag("trend-earlier").performScrollTo().performClick() }
+            await("Runs that week")
+            alignHeading("Training trends")
+            capture("trends-selected-week")
+            compose.onNodeWithTag("week-runs").performScrollTo()
+            alignHeading("Runs that week")
+            capture("trends-selected-week-runs")
+            closeScenario()
+            scenario = null
+
+            shell("cmd uimode night yes")
+            openTrends()
+            compose.onNodeWithTag("period-ONE_YEAR").performScrollTo().performClick()
+            alignHeading("Training trends")
+            capture("trends-distance-1-year-dark")
+            closeScenario()
+            scenario = null
+
+            shell("cmd uimode night no")
+            shell("settings put system font_scale 2.0")
+            openTrends()
+            compose.onNodeWithTag("trend-metric-chips").performScrollTo()
+            alignHeading("Training trends")
+            capture("trends-large-font")
+            compose.onNodeWithTag("running-trend-chart").performScrollTo()
+            compose.waitForIdle()
+            capture("trends-chart-large-font")
+        } finally {
+            closeScenario()
+            scenario = null
+            restoreFontScale(originalFont)
+            shell("cmd uimode night $originalNight")
+        }
+    }
+
+    @Test
+    fun capturesV3StrengthProgressionVolumeAndWorkload() {
+        // Synthetic year of lifting: two sessions most weeks with gradual progression, a few
+        // missed weeks, and warm-ups that never count. Loads are realistic, not a single point.
+        val store = CoachingStore(context)
+        val zone = java.time.ZoneId.systemDefault()
+        val today = LocalDate.now()
+        fun lift(id: String) = requireNotNull(ExerciseCatalog.definition(id)).exercise()
+        val bench = lift("bench-press")
+        val squat = lift("back-squat")
+        val deadlift = lift("deadlift")
+        val press = lift("overhead-press")
+        val row = lift("barbell-row")
+        // Sessions are completed in the past: 18:00 today has not happened yet before 18:00, and
+        // storage rightly rejects a completed session in the future.
+        val latest = java.time.Instant.now().minusSeconds(60)
+        fun at18(day: LocalDate) = minOf(day.atTime(18, 0).atZone(zone).toInstant(), latest)
+        fun sets(id: String, reps: Int, kg: Double, count: Int) =
+            listOf(StrengthSession.SetEntry("$id-w", 8, kg * 0.5, null, true)) +
+                (1..count).map { StrengthSession.SetEntry("$id-$it", reps, kg, 7.5, false) }
+        for (week in 0L until 52L) {
+            if (week % 11L == 4L) continue
+            val progress = (51 - week).toDouble()
+            val monday = today.minusDays((today.dayOfWeek.value - 1).toLong()).minusWeeks(week)
+            val dayA = monday.plusDays(1)
+            val dayB = monday.plusDays(4)
+            if (!dayA.isAfter(today)) {
+                val id = "v3-a-$week"
+                store.saveStrength(
+                    StrengthSession(
+                        id,
+                        at18(dayA),
+                        ZoneOffset.UTC,
+                        Duration.ofMinutes(55),
+                        7.5,
+                        "Synthetic V3 fixture",
+                        listOf(
+                            StrengthSession.ExerciseSets(
+                                bench,
+                                sets("$id-b", 5, 60.0 + progress * 0.5, 3),
+                            ),
+                            StrengthSession.ExerciseSets(
+                                row,
+                                sets("$id-r", 8, 50.0 + progress * 0.4, 3),
+                            ),
+                            StrengthSession.ExerciseSets(
+                                press,
+                                sets("$id-p", 6, 35.0 + progress * 0.25, 3),
+                            ),
+                        ),
+                    )
+                )
+            }
+            if (!dayB.isAfter(today)) {
+                val id = "v3-b-$week"
+                store.saveStrength(
+                    StrengthSession(
+                        id,
+                        at18(dayB),
+                        ZoneOffset.UTC,
+                        Duration.ofMinutes(60),
+                        8.0,
+                        "Synthetic V3 fixture",
+                        listOf(
+                            StrengthSession.ExerciseSets(
+                                squat,
+                                sets("$id-s", 5, 80.0 + progress * 0.8, 4),
+                            ),
+                            StrengthSession.ExerciseSets(
+                                deadlift,
+                                sets("$id-d", 3, 100.0 + progress * 1.0, 2),
+                            ),
+                        ),
+                    )
+                )
+            }
+        }
+        val originalFont = shell("settings get system font_scale").trim()
+        val originalNight =
+            shell("cmd uimode night").let {
+                if (it.contains("yes")) "yes" else if (it.contains("auto")) "auto" else "no"
+            }
+        fun openStrength() {
+            scenario = ActivityScenario.launch(CoachActivity::class.java)
+            awaitHomeReady(false)
+            dismissCaptureDialogs()
+            clickOriginalNavigationTab("Progress")
+            await("Distance this week")
+            compose.onNodeWithTag("progress-tab-STRENGTH").performScrollTo().performClick()
+            await("Exercise progression")
+        }
+        try {
+            shell("settings put system font_scale 1.0")
+            shell("cmd uimode night no")
+            openStrength()
+            compose.onNodeWithTag("period-TWELVE_WEEKS").performScrollTo().performClick()
+            compose.onNodeWithTag("one-rep-max-chart").assertExists()
+            alignHeading("Exercise progression")
+            capture("strength-progression-12-weeks")
+            repeat(4) {
+                compose.onNodeWithTag("progression-earlier").performScrollTo().performClick()
+            }
+            alignHeading("Exercise progression")
+            capture("strength-progression-selected-week")
+            compose.onNodeWithTag("period-ONE_YEAR").performScrollTo().performClick()
+            alignHeading("Exercise progression")
+            capture("strength-progression-1-year")
+            // Piece 2: the training-volume chart is no longer on the dashboard.
+            compose.onNodeWithTag("muscle-LEGS").performScrollTo().performClick()
+            alignHeading("Muscle-group workload")
+            capture("strength-muscle-workload")
+            closeScenario()
+            scenario = null
+
+            shell("cmd uimode night yes")
+            openStrength()
+            compose.onNodeWithTag("period-TWELVE_WEEKS").performScrollTo().performClick()
+            alignHeading("Exercise progression")
+            capture("strength-progression-dark")
+            closeScenario()
+            scenario = null
+
+            shell("cmd uimode night no")
+            shell("settings put system font_scale 2.0")
+            openStrength()
+            alignHeading("Exercise progression")
+            capture("strength-progression-large-font")
+            compose.onNodeWithTag("one-rep-max-chart").performScrollTo()
+            compose.waitForIdle()
+            capture("strength-chart-large-font")
+        } finally {
+            closeScenario()
+            scenario = null
+            restoreFontScale(originalFont)
+            shell("cmd uimode night $originalNight")
+        }
+    }
+
+    @Test
+    fun capturesStrengthProgressWithASingleQualifyingWeek() {
+        // One recorded workout: one estimate, which must not be drawn as a trend.
+        val exercise = requireNotNull(ExerciseCatalog.definition("bench-press")).exercise()
+        val id = "single-week"
+        val sets = (1..3).map { StrengthSession.SetEntry("$id-$it", 8, 60.0, 7.0, false) }
+        CoachingStore(context)
+            .saveStrength(
+                StrengthSession(
+                    id,
+                    Instant.now().minus(Duration.ofMinutes(90)),
+                    ZoneOffset.UTC,
+                    Duration.ofMinutes(40),
+                    7.0,
+                    "Recorded working sets",
+                    listOf(StrengthSession.ExerciseSets(exercise, sets)),
+                )
+            )
+        // This class's fixture is running-focused, so open Progress's Strength training tab.
+        scenario = ActivityScenario.launch(CoachActivity::class.java)
+        awaitHomeReady(false)
+        click("Progress")
+        await("Distance this week")
+        compose.onNodeWithTag("progress-tab-STRENGTH").performScrollTo().performClick()
+        await("Exercise progression")
+        compose.onNodeWithTag("one-rep-max-single-week").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("one-rep-max-chart").assertDoesNotExist()
+        alignHeadingOrPageEnd("Exercise progression")
+        capture("progress-strength-single-week")
+    }
+
+    @Test
     fun capturesWeeklyRunSourcesAndTheOnboardingReviewForTheReportedCases() {
         // The reported cases: one run imported from Samsung Health and again from another app,
         // another run imported and also entered manually, and a 10K goal named "Hackney Half"
@@ -3938,18 +4615,15 @@ class CoachingScreenshotTest {
         scenario = ActivityScenario.launch(CoachActivity::class.java)
         awaitHomeReady(false)
         click("Progress")
-        await("Weekly distance")
-        alignHeading("Weekly distance")
-        val sources = compose.onAllNodesWithText("Show the runs in this week").fetchSemanticsNodes()
-        if (sources.isNotEmpty()) {
-            compose.onNodeWithText("Show the runs in this week").performScrollTo().performClick()
-            compose.waitForIdle()
+        // The week's runs list each physical run once, noting copies from other sources.
+        await("Runs this week")
+        alignHeading("Runs this week")
+        Assert.assertTrue(
             compose
-                .onNodeWithText("Show the runs in this week", substring = true)
-                .assertDoesNotExist()
-            compose.onNodeWithTag("week-run-sources").performScrollTo()
-            compose.waitForIdle()
-        }
+                .onAllNodes(hasText("also from", substring = true))
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        )
         capture("progress-weekly-run-sources")
 
         click("Settings")
@@ -4410,7 +5084,10 @@ class CoachingScreenshotTest {
             .performScrollTo()
             .performTextReplacement(kilograms)
         compose.onNodeWithText("Actual repetitions").performScrollTo().performTextReplacement(reps)
-        compose.onNodeWithText("RPE · optional").performScrollTo().performTextReplacement("7")
+        val effort = compose.onNodeWithText("RPE · optional")
+        if (compose.onAllNodesWithText("RPE · optional").fetchSemanticsNodes().isEmpty())
+            compose.onNodeWithText("Warm-up and effort (optional)").performScrollTo().performClick()
+        effort.performScrollTo().performTextReplacement("7")
         androidx.test.espresso.Espresso.closeSoftKeyboard()
         compose.onNodeWithText("Save actual set").performScrollTo().performClick()
         awaitGymReady { it.view?.accepted()?.execution()?.actualSets()?.size == expectedSets }
@@ -4544,6 +5221,14 @@ class CoachingScreenshotTest {
         compose.waitForIdle()
     }
 
+    /** The shared Training trends screen is ready once its period range and chart are laid out. */
+    private fun awaitTrainingTrends() {
+        compose.waitUntil(20000) {
+            compose.onAllNodesWithTag("trends-range").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.waitForIdle()
+    }
+
     private fun await(text: String) {
         compose.waitUntil(20000) {
             compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
@@ -4557,9 +5242,17 @@ class CoachingScreenshotTest {
     }
 
     private fun alignHeading(text: String) {
-        val heading = compose.onNodeWithText(text)
+        // The strength logger also names the current exercise in its exercise switcher (a
+        // selected chip), so when a heading with this text exists, align that heading.
+        val headingMatch = hasText(text) and isHeading()
+        val target =
+            if (compose.onAllNodes(headingMatch).fetchSemanticsNodes().size == 1) headingMatch
+            else hasText(text)
+        val heading = compose.onNode(target)
         heading.performScrollTo()
-        val container = compose.onNode(hasScrollAction() and hasAnyDescendant(hasText(text)))
+        // The page's vertical scroll, not the switcher's horizontal row of exercise chips.
+        val container = compose.onNode(hasScrollAction() and hasAnyDescendant(target))
+        var previousTop: Float? = null
         repeat(8) {
             compose.waitForIdle()
             // boundsInRoot is CLIPPED: an offscreen node can report an empty Rect
@@ -4571,6 +5264,13 @@ class CoachingScreenshotTest {
                 heading.assertIsDisplayed()
                 return
             }
+            // A heading near the end of a page cannot rise further once the page is fully
+            // scrolled; it is then aligned as far as the content allows and must be on screen.
+            if (shift > 0 && previousTop != null && kotlin.math.abs(previousTop!! - top) < 1f) {
+                heading.assertIsDisplayed()
+                return
+            }
+            previousTop = top
             container.performSemanticsAction(
                 androidx.compose.ui.semantics.SemanticsActions.ScrollBy
             ) {
@@ -4686,6 +5386,7 @@ class CoachingScreenshotTest {
             if (
                 name == "gym-equipment-alternatives" ||
                     name.startsWith("live-material-finish-") ||
+                    name.startsWith("weekly-review-") ||
                     name.startsWith("storage-confirmation") ||
                     name.startsWith("strength-programme-alternatives") ||
                     name.startsWith("strength-programme-progression") ||

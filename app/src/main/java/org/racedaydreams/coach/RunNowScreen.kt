@@ -11,6 +11,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import kotlinx.coroutines.*
 import org.racedaydreams.data.*
 import org.racedaydreams.domain.polish.CustomWorkout
@@ -32,15 +35,23 @@ import org.json.*
     fun begin(w:CustomWorkout,mode:String){start(Release08Store.snapshot(w,mode).toString())}
     LaunchedEffect(Unit){saved=withContext(Dispatchers.IO){Release08Store(context).workouts()};previous=withContext(Dispatchers.IO){Release08Store(context).previous()}}
     CoachPage{
-        CoachHeading(if(section=="Overview")"Run now"else section)
-        if(section!="Overview")TextButton(onClick={section="Overview"}){Text("Back to Run Now")}
+        // The run-now hub shares the running identity of Record a run; each option is one row.
+        ScreenHeader(Discipline.RUNNING, if(section=="Overview")Glyph.PLAY else Glyph.RUN, if(section=="Overview")"Running" else "Run now", if(section=="Overview")"Run now" else section)
+        if(section!="Overview")TextButton(onClick={section="Overview"},modifier=Modifier.heightIn(min=48.dp)){Text("Back to Run Now")}
         if(section=="Overview"){
-        GuidanceCard{Text("Your run, your way",style=MaterialTheme.typography.titleLarge);Text("No programme or target required. Spontaneous runs stay separate from planned training.");Button(onClick={start(null)},modifier=Modifier.fillMaxWidth().heightIn(min=64.dp)){Text("Free run",style=MaterialTheme.typography.titleMedium)}}
-        OutlinedButton(onClick={section="Quick run"},modifier=Modifier.fillMaxWidth().heightIn(min=64.dp)){Column(Modifier.fillMaxWidth().padding(6.dp)){Text("Quick run",style=MaterialTheme.typography.titleMedium);Text("Choose a distance or time",style=MaterialTheme.typography.bodySmall)}}
-        OutlinedButton(onClick={section="Custom workout"},modifier=Modifier.fillMaxWidth().heightIn(min=64.dp)){Column(Modifier.fillMaxWidth().padding(6.dp)){Text("Custom workout",style=MaterialTheme.typography.titleMedium);Text("Build steps, recoveries and repeats",style=MaterialTheme.typography.bodySmall)}}
-        TextButton(onClick={section="Favourite workouts"},modifier=Modifier.heightIn(min=48.dp)){Text("Favourite workouts")}
-        TextButton(onClick={section="Repeat previous workout"},modifier=Modifier.heightIn(min=48.dp)){Text("Repeat previous workout")}
-
+        HeroSurface(Discipline.RUNNING, Glyph.PLAY, "No plan needed"){
+            Text("Your run, your way",style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Bold,modifier=Modifier.semantics{heading()})
+            Text("No programme or target required. Spontaneous runs stay separate from planned training.",style=MaterialTheme.typography.bodyLarge)
+            HeroPrimaryAction(Discipline.RUNNING,"Free run"){start(null)}
+        }
+        ActionGroup("Run with a target",glyph=Glyph.FLAG,hue=ChartHue.BLUE){
+            ActionRow("Quick run","Choose a distance or time"){section="Quick run"}
+            ActionRow("Custom workout","Build steps, recoveries and repeats"){section="Custom workout"}
+        }
+        ActionGroup("Saved structures",glyph=Glyph.LIST,hue=ChartHue.BLUE){
+            ActionRow("Favourite workouts","Repeat a saved custom workout"){section="Favourite workouts"}
+            ActionRow("Repeat previous workout","Run a recent structured workout again"){section="Repeat previous workout"}
+        }
         }
         if(section=="Quick run"){
         CoachHeading("Choose a target")

@@ -195,6 +195,35 @@ class DashboardAnalyticsContractTest {
     }
 
     @Test
+    fun skippedWorkoutsRemovedFromTheCurrentPlanStillCountAsSkipped() {
+        // B-06: production removes a skipped workout from the new plan version, so the current
+        // plan no longer contains it. Only its decision remains, with the original date.
+        val planned =
+            listOf(
+                plan("done", today.minusDays(2)),
+                plan("missed", today.minusDays(3)),
+                plan("today", today),
+            )
+        val activities = listOf(run("linked", today.minusDays(2), 5_000.0, 1_800, planned = "done"))
+        val window = DashboardAnalytics.window(Period.FOUR_WEEKS, today)
+        val withoutSkips =
+            DashboardAnalytics.planCompletion(planned, activities, emptyList(), window, today)
+        val decisions =
+            listOf(
+                decision("skipped", today.minusDays(5), WorkoutDecision.Kind.SKIPPED),
+                decision("skipped-too-old", today.minusDays(60), WorkoutDecision.Kind.SKIPPED),
+            )
+        val completion =
+            DashboardAnalytics.planCompletion(planned, activities, decisions, window, today)
+        assertEquals(DashboardAnalytics.PlanCompletion(2, 1, 1, 1), completion)
+        // Other completion figures are unchanged by counting skips.
+        assertEquals(withoutSkips.due, completion.due)
+        assertEquals(withoutSkips.completed, completion.completed)
+        assertEquals(withoutSkips.missed, completion.missed)
+        assertEquals(0, withoutSkips.skipped)
+    }
+
+    @Test
     fun programmeCompletionCountsLinkedScheduledSessionsOnly() {
         val window = DashboardAnalytics.window(Period.FOUR_WEEKS, today)
         val completion =
@@ -300,6 +329,54 @@ class DashboardAnalyticsContractTest {
 
         assertEquals(listOf("mixed", "now", "last"), overview.recentWorkouts.map { it.sessionId })
         assertEquals(375.0, overview.recentWorkouts[2].loadVolumeKg)
+        // Piece 2: each recent workout carries its heaviest actual working set (warm-ups
+        // excluded) — a real weight and repetitions, not an aggregate.
+        assertEquals(
+            listOf(100.0 to 5, 82.5 to 3, 75.0 to 5),
+            overview.recentWorkouts.map { it.topSet!!.kilograms to it.topSet!!.reps },
+        )
+    }
+
+    @Test
+    fun v3GroupingsReuseTheRecordedSetsVolumeRuleAndAttribution() {
+        val bench4 =
+            DashboardAnalytics.strength(sessions, today, asOf, Period.FOUR_WEEKS, "bench-press")
+        // Heaviest actual working set per week (warm-ups excluded), separate from the estimate.
+        assertEquals(
+            listOf(
+                null,
+                null,
+                DashboardAnalytics.RecordedSet("last", today.minusDays(8), 75.0, 5),
+                DashboardAnalytics.RecordedSet("now", today.minusDays(1), 82.5, 3),
+            ),
+            bench4.heaviestByWeek,
+        )
+        // Both "now" sets qualify for the existing estimate; the warm-up in "last" does not.
+        assertEquals(2, bench4.oneRepMaxTrend[3].qualifyingSets)
+        assertEquals(1, bench4.oneRepMaxTrend[2].qualifyingSets)
+
+        // Weekly volume uses the per-workout load × repetitions rule; empty weeks stay null.
+        val workouts = bench4.workoutsByWeek
+        assertEquals(listOf("mixed", "now"), workouts[3].map { it.sessionId })
+        assertEquals(listOf(null, null), bench4.volumeByWeek.take(2))
+        assertEquals(375.0, bench4.volumeByWeek[2])
+        assertEquals(workouts[3].mapNotNull { it.loadVolumeKg }.sum(), bench4.volumeByWeek[3])
+        // The earlier period (history covers it) had one 5 × 70 kg set.
+        assertEquals(350.0, bench4.previousVolume)
+        // Back squat: 3 × 5 × 100 kg, the largest exercise volume.
+        val top = bench4.volumeByExercise.first()
+        assertEquals("back-squat", top.exerciseId)
+        assertEquals(1500.0, top.loadVolumeKg)
+        assertEquals(3, top.workingSets)
+        // Earlier-period group shares come from the same attribution; names list contributors.
+        assertTrue(bench4.previousGroupSets.values.sum() > 0.0)
+        assertTrue(bench4.groupExercises.values.flatten().contains(bench.name()))
+
+        // Without earlier history nothing is compared.
+        val recentOnly = sessions.filter { it.id() != "old" }
+        val fresh = DashboardAnalytics.strength(recentOnly, today, asOf, Period.FOUR_WEEKS)
+        assertNull(fresh.previousVolume)
+        assertTrue(fresh.previousGroupSets.isEmpty())
     }
 
     @Test

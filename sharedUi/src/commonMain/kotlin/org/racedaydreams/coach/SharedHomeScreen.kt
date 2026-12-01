@@ -3,11 +3,12 @@ package org.racedaydreams.coach
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.domain.WorkoutCategory
 import org.racedaydreams.domain.activity.ActivityRecord
@@ -25,7 +26,21 @@ class HomePresentation(
     val activityDate: (ActivityRecord) -> String,
     val distance: (Double) -> String,
     val encodeRouteComponent: (String) -> String,
+    /** The local calendar date of an instant; lets the week strip place unplanned sessions. */
+    val dateOf: ((org.racedaydreams.domain.time.Instant) -> LocalDate)? = null,
 )
+
+/**
+ * The eyebrow above the race name on Home's countdown card (audit B-03). Before the race it is
+ * preparation, on the day it is the race itself, and afterwards it invites the result instead of
+ * counting down.
+ */
+internal fun homeRaceCountdownLabel(days: Long): String =
+    when {
+        days > 0 -> "Race preparation"
+        days == 0L -> "Race day"
+        else -> "Race complete · add your result"
+    }
 
 /**
  * Actual existing Home hierarchy, routes and evidence; platform effects stay required callbacks.
@@ -97,88 +112,136 @@ private fun RunningTodayScreen(
             .sortedBy { it.date().toEpochDay() }
             .take(2)
     val hybrid = state.primaryFocus == org.racedaydreams.domain.settings.PrimaryFocus.HYBRID
-
-    // 1. What am I doing today, and how do I start? One card, one primary action.
-    SemanticCard(Tile.Planned) {
-        Text(
-            when {
-                today == null -> "Nothing planned"
-                completed -> "Done today"
-                else -> "Today's run"
-            },
-            style = MaterialTheme.typography.labelLarge,
-        )
-        if (today != null) {
-            Text(
-                presentation.workoutName(today.category()),
-                style = MaterialTheme.typography.headlineMedium,
+    // Forward-looking: today and the next six days. Weekly Monday–Sunday figures live elsewhere.
+    val week =
+        remember(state, currentDate) {
+            WeekAtAGlance.nextSevenDays(
+                state,
+                currentDate,
+                presentation.dateOf,
+                presentation.workoutName,
             )
+        }
+    val gymToday = state.gymProgramme?.sessions()?.firstOrNull { it.date() == currentDate }
+    val authoredToday =
+        state.authoredGymProgramme?.workouts()?.firstOrNull { it.date() == currentDate }
+
+    // 1. Today: one hero with the day's training, its one primary action and, on hybrid days,
+    // today's strength nested inside so both disciplines read as one day.
+    HeroSurface(
+        Discipline.RUNNING,
+        Glyph.RUN,
+        when {
+            today == null -> "No run planned"
+            completed -> "Done today"
+            else -> "Today's run"
+        },
+        Modifier.testTag("today-hero"),
+    ) {
+        if (today != null) {
+            HeroTitle(presentation.workoutName(today.category()))
             val run =
                 today.segments().firstOrNull {
                     it.kind() == org.racedaydreams.domain.WorkoutSegment.Kind.RUN
                 }
             val minimumPace = run?.minimumSecondsPerKm()
             val maximumPace = run?.maximumSecondsPerKm()
-            MetaLine(
+            // Stored in km and s/km; shown in the user's distance unit (B-04).
+            val imperial = DisplayUnits.imperial(state)
+            val unit = DisplayUnits.distanceUnit(imperial)
+            StatRow(
                 listOfNotNull(
-                    today.distanceKm()?.let { "${presentation.decimal(it)} km" }
-                        ?: today.duration()?.let { "${it.getSeconds() / 60} min" }
-                        ?: "Run by effort",
+                    today.distanceKm()?.let {
+                        Stat(
+                            "Distance",
+                            presentation.decimal(DisplayUnits.distance(it, imperial)),
+                            unit,
+                        )
+                    }
+                        ?: today.duration()?.let {
+                            Stat("Duration", "${it.getSeconds() / 60}", "min")
+                        }
+                        ?: Stat("Target", "By effort"),
                     run?.rpe()
                         ?.takeIf { it.isFinite() && it >= 1.0 && it <= 10.0 }
                         ?.let {
-                            org.racedaydreams.domain.presentation.StrengthPrescriptionText
-                                .effortDescription(it)
-                                .replaceFirstChar { c -> c.uppercaseChar() } + " effort"
+                            Stat(
+                                "Effort",
+                                org.racedaydreams.domain.presentation.StrengthPrescriptionText
+                                    .effortDescription(it)
+                                    .replaceFirstChar { c -> c.uppercaseChar() },
+                            )
                         },
                     if (minimumPace != null && maximumPace != null)
-                        "${presentation.paceSeconds(minimumPace)}–${presentation.paceSeconds(maximumPace)}/km"
+                        Stat(
+                            "Pace",
+                            "${presentation.paceSeconds(DisplayUnits.pace(minimumPace, imperial))}–${presentation.paceSeconds(DisplayUnits.pace(maximumPace, imperial))}",
+                            "/$unit",
+                            unitGap = false,
+                        )
                     else null,
                 )
             )
-            if (completed) Text("Completed training is retained. No catch-up mileage.")
+            if (completed)
+                Text(
+                    "Completed training is retained. No catch-up mileage.",
+                    style = MaterialTheme.typography.bodyMedium,
+                )
             if (!completed && hasRoute("execute"))
-                CoachButton("Start with Live Coach") {
+                HeroPrimaryAction(Discipline.RUNNING, "Start with Live Coach") {
                     quick(
                         "execute/${presentation.encodeRouteComponent(state.currentPlan!!.id())}/${presentation.encodeRouteComponent(today.id())}"
                     )
                 }
-            TextButton(onClick = { workout(today.id()) }) {
-                Text(if (completed) "View completed workout" else "View workout details")
-            }
+            HeroSecondaryActions(
+                listOf(
+                    (if (completed) "View completed workout" else "View workout details") to
+                        {
+                            workout(today.id())
+                        }
+                )
+            )
         } else {
-            Text("Your day, your choice", style = MaterialTheme.typography.headlineMedium)
-            Text("Rest, or start a run or workout below.")
+            HeroTitle("Your day, your choice")
+            Text(
+                "Rest, or start a run or workout below.",
+                style = MaterialTheme.typography.bodyLarge,
+            )
             upcoming.firstOrNull()?.let { next ->
-                Text(
-                    "Next: ${presentation.workoutName(next.category())} · ${presentation.shortDate(next.date())}",
-                    style = MaterialTheme.typography.bodyMedium,
+                HeroSecondaryActions(
+                    listOf(
+                        "Next run · ${presentation.workoutName(next.category())} · ${presentation.shortDate(next.date())}" to
+                            {
+                                workout(next.id())
+                            }
+                    )
                 )
             }
-            state.gymProgramme
-                ?.sessions()
-                ?.firstOrNull { it.date() == currentDate }
-                ?.let { gym ->
-                    Text(gym.title(), style = MaterialTheme.typography.titleMedium)
+            gymToday?.let { gym ->
+                CompanionSession(
+                    Discipline.STRENGTH,
+                    Glyph.DUMBBELL,
+                    "Today's strength",
+                    gym.title(),
+                    null,
+                ) {
                     CoachButton("View strength session") {
                         quick("gym/session/${presentation.encodeRouteComponent(gym.id())}")
                     }
                 }
+            }
         }
-    }
 
-    // Hybrid days: today's strength session is secondary to the run, so its actions are tonal.
-    if (today != null && hybrid) {
-        state.gymProgramme
-            ?.sessions()
-            ?.firstOrNull { it.date() == currentDate }
-            ?.let { gym ->
-                SemanticCard(Tile.Strength) {
-                    Text("Today's strength", style = MaterialTheme.typography.labelLarge)
-                    Text(gym.title(), style = MaterialTheme.typography.titleLarge)
-                    Text(
-                        "${gym.exercises().size} exercises · up to ${state.gymProgramme!!.settings().minutes()} min"
-                    )
+        // Hybrid days: today's strength sits inside the day, secondary to the run.
+        if (today != null && hybrid)
+            gymToday?.let { gym ->
+                CompanionSession(
+                    Discipline.STRENGTH,
+                    Glyph.DUMBBELL,
+                    "Today's strength",
+                    gym.title(),
+                    "${gym.exercises().size.let { if (it == 1) "1 exercise" else "$it exercises" }} · up to ${state.gymProgramme!!.settings().minutes()} min",
+                ) {
                     OutlinedButton(
                         onClick = { quick("strength?date=${gym.date()}") },
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
@@ -188,24 +251,22 @@ private fun RunningTodayScreen(
                     TextButton(
                         onClick = {
                             quick("gym/session/${presentation.encodeRouteComponent(gym.id())}")
-                        }
+                        },
+                        modifier = Modifier.heightIn(min = 48.dp),
                     ) {
                         Text("View strength session")
                     }
                 }
             }
-    }
-    if (today == null || hybrid) {
-        state.authoredGymProgramme
-            ?.workouts()
-            ?.firstOrNull { it.date() == currentDate }
-            ?.let { gym ->
-                SemanticCard(Tile.Strength) {
-                    Text("Today's strength", style = MaterialTheme.typography.labelLarge)
-                    Text(gym.definition().title(), style = MaterialTheme.typography.titleLarge)
-                    Text(
-                        "${gym.definition().slots().size} exercises · about ${gym.expectedMinutes()} min"
-                    )
+        if (today == null || hybrid)
+            authoredToday?.let { gym ->
+                CompanionSession(
+                    Discipline.STRENGTH,
+                    Glyph.DUMBBELL,
+                    "Today's strength",
+                    gym.definition().title(),
+                    "${gym.definition().slots().size.let { if (it == 1) "1 exercise" else "$it exercises" }} · about ${gym.expectedMinutes()} min",
+                ) {
                     if (today == null) CoachButton("Start strength workout") { quick("gym-now") }
                     else
                         OutlinedButton(
@@ -217,7 +278,8 @@ private fun RunningTodayScreen(
                     TextButton(
                         onClick = {
                             quick("gym/session/${presentation.encodeRouteComponent(gym.id())}")
-                        }
+                        },
+                        modifier = Modifier.heightIn(min = 48.dp),
                     ) {
                         Text("View strength session")
                     }
@@ -225,14 +287,27 @@ private fun RunningTodayScreen(
             }
     }
 
-    // The next sessions follow today's directly, so the week ahead is visible without scrolling.
+    // 2. The days ahead: the rolling strip, then the next sessions in detail.
+    if (week.any { it.sessions.isNotEmpty() }) {
+        SectionLabel("Your next 7 days", Glyph.CALENDAR, ChartHue.BLUE, WeekAtAGlance.summary(week))
+        WeekStrip(week, currentDate)
+    }
     if (upcoming.isNotEmpty())
-        ActionGroup("Coming up", emphasised = true) {
+        ExpressiveSection(
+            "Coming up",
+            Glyph.RUN,
+            ChartHue.BLUE,
+            contentPadding = PaddingValues(vertical = 8.dp),
+        ) {
             upcoming.forEach { next ->
-                ActionRow(
+                ScheduleRow(
+                    WeekAtAGlance.weekdays[next.date().getDayOfWeek().getValue() - 1],
+                    next.date().getDayOfMonth(),
+                    Discipline.RUNNING,
                     presentation.workoutName(next.category()),
                     presentation.shortDate(next.date()),
-                    next.distanceKm()?.let { "${presentation.decimal(it)} km" }
+                    // The platform distance formatter honours the user's km/mi setting (B-04).
+                    next.distanceKm()?.let { presentation.distance(it * 1000) }
                         ?: next.duration()?.let { "${it.getSeconds() / 60} min" },
                 ) {
                     workout(next.id())
@@ -240,20 +315,42 @@ private fun RunningTodayScreen(
             }
         }
 
-    // 2. Start something unplanned: always one row away, never another primary button.
+    // 3. The race the plan builds towards: a milestone, high enough to motivate.
+    state.profile?.raceGoal()?.let { goal ->
+        val raceDate = goal.raceDate()
+        if (raceDate != null) {
+            val days = raceDate.toEpochDay() - currentDate.toEpochDay()
+            CountdownCard(
+                days,
+                homeRaceCountdownLabel(days),
+                goal.raceName().ifBlank { goal.distance().label() },
+                presentation.friendlyDate(raceDate),
+                race,
+            )
+        } else
+            Panel {
+                Text("Current goal", style = MaterialTheme.typography.labelLarge)
+                Text(goal.distance().label(), style = MaterialTheme.typography.titleLarge)
+                Text(goal.mode().label(), style = MaterialTheme.typography.bodyMedium)
+            }
+    }
+
+    // 4. Start something unplanned: always one tap away, never another primary button.
     Text(
         "Start something else",
-        style = MaterialTheme.typography.titleMedium,
-        modifier = Modifier.semantics { heading() },
+        style = MaterialTheme.typography.titleLarge,
+        fontWeight = FontWeight.Bold,
+        modifier = Modifier.padding(top = 8.dp).semantics { heading() },
     )
-    QuickStartRow(
+    QuickStartTiles(
         buildList {
-            add("Run now" to record)
-            if (hasRoute("gym-now")) add("Gym now" to { quick("gym-now") })
+            add(QuickStart("Run now", Glyph.RUN, Discipline.RUNNING, record))
+            if (hasRoute("gym-now"))
+                add(QuickStart("Gym now", Glyph.DUMBBELL, Discipline.STRENGTH) { quick("gym-now") })
         }
     )
 
-    // 3. What do I need to know? Only shown when there is something to know.
+    // 5. What do I need to know? Only shown when there is something to know.
     val hard =
         org.racedaydreams.domain.strength.StrengthAnalytics.hardLowerBodyDates(
                 state.strengthSessions
@@ -279,64 +376,12 @@ private fun RunningTodayScreen(
             )
         }
 
-    state.profile?.raceGoal()?.let { goal ->
-        val raceDate = goal.raceDate()
-        val colors =
-            CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
-        val content: @Composable ColumnScope.() -> Unit = {
-            Row(
-                Modifier.fillMaxWidth().padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(
-                        if (raceDate != null) "Race preparation" else "Current goal",
-                        style = MaterialTheme.typography.labelLarge,
-                    )
-                    Text(
-                        if (raceDate != null) goal.raceName().ifBlank { goal.distance().label() }
-                        else goal.distance().label(),
-                        style = MaterialTheme.typography.titleLarge,
-                    )
-                    Text(
-                        if (raceDate != null)
-                            "${raceDate.toEpochDay() - currentDate.toEpochDay()} days · ${presentation.friendlyDate(raceDate)}"
-                        else goal.mode().label(),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
-                if (raceDate != null)
-                    Text(
-                        "›",
-                        style = MaterialTheme.typography.titleLarge,
-                        modifier = Modifier.clearAndSetSemantics {},
-                    )
-            }
-        }
-        if (raceDate != null)
-            Card(
-                onClick = race,
-                modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.large,
-                colors = colors,
-                content = content,
-            )
-        else
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.large,
-                colors = colors,
-                content = content,
-            )
-    }
-
     val summary = org.racedaydreams.domain.presentation.HomeCoachingSummary.from(state.weeklyReview)
     SharedHomeCoachingCard(summary, weekly)
 
     val recent = state.activities.maxByOrNull { it.start() }
     // Secondary destinations in two purpose groups instead of one long list; still one tap each.
-    ActionGroup("Your training") {
+    ActionGroup("Your training", glyph = Glyph.TREND, hue = ChartHue.BLUE) {
         recent?.let {
             ActionRow(
                 "Last run",
@@ -354,7 +399,7 @@ private fun RunningTodayScreen(
             ActionRow("Recorded milestones") { quick("achievements") }
         ActionRow("View activity history", null, null, onClick = history)
     }
-    ActionGroup("Log and adjust") {
+    ActionGroup("Log and adjust", glyph = Glyph.LIST, hue = ChartHue.TEAL) {
         ActionRow("Log strength", "Record a gym session you did") { quick("strength/log") }
         if (hasRoute("progress/weight")) ActionRow("Add weight") { quick("progress/weight") }
         ActionRow("Not feeling 100%?", "Adjust this week safely", null, onClick = weekly)
@@ -364,12 +409,21 @@ private fun RunningTodayScreen(
 
 @Composable
 internal fun TodayHeader(dateLabel: String) {
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        CoachHeading("Today")
+    // The date leads as a quiet eyebrow; "Today" is the large, bold page title.
+    Column(
+        Modifier.padding(top = 4.dp, bottom = 4.dp),
+        verticalArrangement = Arrangement.spacedBy(0.dp),
+    ) {
         Text(
             dateLabel,
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary,
+        )
+        Text(
+            "Today",
+            style = MaterialTheme.typography.displaySmall,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.semantics { heading() },
         )
     }
 }

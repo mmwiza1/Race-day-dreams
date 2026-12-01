@@ -46,29 +46,24 @@ Screenshots below are genuine Android emulator captures of the current app using
 **synthetic demonstration records**, not real athlete results or promotional mock-ups. Tap any
 image for its full-resolution original. Device colours, light/dark themes and large text are supported.
 
+| Start your journey | Train your way | Keep moving forward |
+| --- | --- | --- |
+| <a href="docs/screenshots/starting-path-light.png"><img src="docs/screenshots/starting-path-light.png" width="180" alt="First-run choice between training for a race, recording runs, strength, or running plus strength"></a><br>Choose running, strength or both. | <a href="docs/screenshots/home.png"><img src="docs/screenshots/home.png" width="180" alt="Running Today with the planned long run, Start with Live Coach and the sessions coming up"></a><br>See your next session at a glance. | <a href="docs/screenshots/training-plan.png"><img src="docs/screenshots/training-plan.png" width="180" alt="Weekly running plan with planned and completed workouts"></a><br>Follow your weekly running plan. |
+| <a href="docs/screenshots/live-refined-statistics.png"><img src="docs/screenshots/live-refined-statistics.png" width="180" alt="Live run recording with elapsed time, distance, pace and pause controls"></a><br>Track a run with Live Coach. | <a href="docs/screenshots/dream-route-london.png"><img src="docs/screenshots/dream-route-london.png" width="180" alt="London Dream Route with a marathon course map, route progress and landmarks"></a><br>Explore London’s marathon route. | <a href="docs/screenshots/strength-home.png"><img src="docs/screenshots/strength-home.png" width="180" alt="Strength-focused Today with the planned workout and a separate unplanned-workout start"></a><br>Start your next strength session. |
+| <a href="docs/screenshots/gym-now.png"><img src="docs/screenshots/gym-now.png" width="180" alt="Gym Now choices for planned, quick, built or generated workouts"></a><br>Choose how you want to train today. | <a href="docs/screenshots/strength-programme-builder.png"><img src="docs/screenshots/strength-programme-builder.png" width="180" alt="Strength programme builder with blocks, sessions and editing controls"></a><br>Build your own strength programme. | <a href="docs/screenshots/exercise-library-refined.png"><img src="docs/screenshots/exercise-library-refined.png" width="180" alt="Illustrated exercise library with search, filters and muscle groups"></a><br>Find exercises with illustrated guidance. |
+| <a href="docs/screenshots/bouldering-home.png"><img src="docs/screenshots/bouldering-home.png" width="180" alt="Bouldering overview with sessions, sends, highest grade and grade distribution"></a><br>Keep track of climbs and sends. | <a href="docs/screenshots/progress.png"><img src="docs/screenshots/progress.png" width="180" alt="Running progress with distance this week, period choice and running statistics"></a><br>See your running progress. | <a href="docs/screenshots/progress-strength-focus.png"><img src="docs/screenshots/progress-strength-focus.png" width="180" alt="Strength-focused progress with working sets, workouts, recent training volume and the 1RM trend"></a><br>Follow your strength training trends. |
+| <a href="docs/screenshots/training-recovery.png"><img src="docs/screenshots/training-recovery.png" width="180" alt="Optional lighter-week suggestion with supporting evidence"></a><br>Understand optional recovery suggestions. | <a href="docs/screenshots/settings.png"><img src="docs/screenshots/settings.png" width="180" alt="Settings grouped into Training, Health, Reminders, Appearance, Data and Privacy sections"></a><br>Find your training and privacy settings. | <a href="docs/screenshots/storage-management.png"><img src="docs/screenshots/storage-management.png" width="180" alt="Storage management explaining retained history and detail cleanup"></a><br>Choose which detailed records to keep. |
+
 ### Get Started
 
 Choose what you want to train for. Running, strength and hybrid users each get a Today screen
 built around their next session, with one clear way to start and spontaneous training one tap away.
 
-<table>
-  <tr>
-    <td width="280"><a href="docs/screenshots/starting-path-light.png"><img src="docs/screenshots/starting-path-light.png" alt="First-run choice between training for a race, recording runs, strength, or running plus strength" width="100%"></a></td>
-    <td width="280"><a href="docs/screenshots/home.png"><img src="docs/screenshots/home.png" alt="Running Today with the planned long run, Start with Live Coach and the sessions coming up" width="100%"></a></td>
-  </tr>
-</table>
-
 ### Running Coach
 
 Follow a weekly plan towards a 5K, 10K, half marathon or marathon, then record your run with clear
-distance, time, pace and GPS status. Guidance leaves every decision to you.
-
-<table>
-  <tr>
-    <td width="280"><a href="docs/screenshots/training-plan.png"><img src="docs/screenshots/training-plan.png" alt="Weekly running plan with planned and completed workouts" width="100%"></a></td>
-    <td width="280"><a href="docs/screenshots/live-refined-statistics.png"><img src="docs/screenshots/live-refined-statistics.png" alt="Live run recording with elapsed time, distance, pace and pause controls" width="100%"></a></td>
-  </tr>
-</table>
+distance, time, pace and GPS status. Race preparation checks explain what your plan can support,
+and weekly reviews let you preview changes based on recent runs before deciding.
 
 ### Strength and Gym
 
@@ -76,56 +71,22 @@ Use Strength on its own or alongside running. Start a planned or unplanned worko
 review programmes, and browse an illustrated exercise library. Bouldering is there for climbers
 and stays out of the way for everyone else.
 
-<table>
-  <tr>
-    <td width="280"><a href="docs/screenshots/strength-home.png"><img src="docs/screenshots/strength-home.png" alt="Strength-focused Today with the planned workout and a separate unplanned-workout start" width="100%"></a></td>
-    <td width="280"><a href="docs/screenshots/gym-now.png"><img src="docs/screenshots/gym-now.png" alt="Gym Now choices for planned, quick, built or generated workouts" width="100%"></a></td>
-  </tr>
-  <tr>
-    <td width="280"><a href="docs/screenshots/strength-programme-builder.png"><img src="docs/screenshots/strength-programme-builder.png" alt="Strength programme builder with blocks, sessions and editing controls" width="100%"></a></td>
-    <td width="280"><a href="docs/screenshots/exercise-library-refined.png"><img src="docs/screenshots/exercise-library-refined.png" alt="Illustrated exercise library with search, filters and muscle groups" width="100%"></a></td>
-  </tr>
-  <tr>
-    <td width="280"><a href="docs/screenshots/bouldering-home.png"><img src="docs/screenshots/bouldering-home.png" alt="Bouldering overview with sessions, sends, highest grade and grade distribution" width="100%"></a></td>
-  </tr>
-</table>
-
 ### Progress and Performance
 
 Progress follows your focus: running trends for runners, lifting first for strength athletes and
 both side by side for hybrid training. Recorded results stay distinct from estimates, and averages
 say how many sessions they are based on.
 
-<table>
-  <tr>
-    <td width="280"><a href="docs/screenshots/progress.png"><img src="docs/screenshots/progress.png" alt="Running progress with distance this week, period choice and running statistics" width="100%"></a></td>
-    <td width="280"><a href="docs/screenshots/progress-strength-focus.png"><img src="docs/screenshots/progress-strength-focus.png" alt="Strength-focused progress with working sets, workouts, recent training volume and the 1RM trend" width="100%"></a></td>
-  </tr>
-</table>
-
 ### Health and Recovery
 
 Understand optional recovery suggestions and choose whether to change your training.
 Health Connect is optional; the app works without a connected provider.
-
-<table>
-  <tr>
-    <td width="280"><a href="docs/screenshots/training-recovery.png"><img src="docs/screenshots/training-recovery.png" alt="Optional lighter-week suggestion with supporting evidence" width="100%"></a></td>
-  </tr>
-</table>
 
 ### Privacy and Data Ownership
 
 Your training records stay on your device. No account, advertising, analytics, subscriptions
 or backend. Settings are grouped into clear sections, including backup and restore and how much
 detailed GPS/sensor data to keep. Cleanup requires review and confirmation.
-
-<table>
-  <tr>
-    <td width="280"><a href="docs/screenshots/settings.png"><img src="docs/screenshots/settings.png" alt="Settings grouped into Training, Health, Reminders, Appearance, Data and Privacy sections" width="100%"></a></td>
-    <td width="280"><a href="docs/screenshots/storage-management.png"><img src="docs/screenshots/storage-management.png" alt="Storage management explaining retained history and detail cleanup" width="100%"></a></td>
-  </tr>
-</table>
 
 **[Download the latest verified Android test build](https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-latest-test.apk)** · [Installation](#installation) · [Explore every screenshot](#screenshots)
 

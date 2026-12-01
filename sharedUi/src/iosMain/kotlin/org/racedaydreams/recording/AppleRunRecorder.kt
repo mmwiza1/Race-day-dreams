@@ -17,6 +17,7 @@ import kotlinx.coroutines.withContext
 import org.racedaydreams.domain.execution.RecordingCueCoordinator
 import org.racedaydreams.domain.execution.WorkoutExecutionEngine
 import org.racedaydreams.domain.recording.RunMetricsEngine
+import org.racedaydreams.domain.recording.RunTroubleshooting
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.storage.SqliteRecordingStaging
 import platform.Foundation.NSThread
@@ -45,10 +46,13 @@ class AppleRunRecorder(
         val source =
             monitor
                 ?: AppleHeartRateSource { bpm ->
-                        val time = AppleRecordingClock.monotonicMillis()
-                        session?.engine?.heartRate(bpm, time)
-                        lastHeartRateTime = time
-                        mutableHeartRate.value = bpm
+                        // A Core Bluetooth delegate callback: guarded like Core Location (A-R2).
+                        guarded("Heart-rate reading rejected.") {
+                            val time = AppleRecordingClock.monotonicMillis()
+                            session?.engine?.heartRate(bpm, time)
+                            lastHeartRateTime = time
+                            mutableHeartRate.value = bpm
+                        }
                     }
                     .also { monitor = it }
         if (scanTimeout?.isActive == true) return
@@ -78,6 +82,8 @@ class AppleRunRecorder(
     val workout = mutableWorkout.asStateFlow()
     private var session: SharedRecordingSessionCoordinator? = null
     private var ticker: Job? = null
+    private var troubleshooting: RunTroubleshooting? = null
+    private var lastDiagnosticCheckpoint: Long? = null
     private var finishing = false
     private var pendingFinish: RecordingStageSession? = null
     private var finalMovingMillis = 0L
@@ -98,18 +104,38 @@ class AppleRunRecorder(
 
     private val location =
         AppleRecordingLocation(
+            // Core Location delegate callbacks: guarded as on Android, because an uncaught
+            // exception in Kotlin/Native ends the app mid-run (audit A-R2).
             onFix = { fix, received, wall ->
-                val engine = session?.engine
-                if (engine != null && engine.qualifyDelivery(fix, received, wall))
-                    engine.accept(fix)
-                // Multiple fixes in a Core Location batch share one receipt time.
-                publish(received)
+                guarded("GPS observation rejected.") {
+                    val engine = session?.engine
+                    if (engine != null) {
+                        val qualified = engine.qualifyDelivery(fix, received, wall)
+                        val accepted = qualified && engine.accept(fix)
+                        troubleshooting?.fix(
+                            received,
+                            fix.monotonicMillis(),
+                            accepted,
+                            if (!qualified) engine.deliveryRejection()
+                            else if (!accepted && engine.status(received).paused()) "paused"
+                            else null,
+                        )
+                    }
+                    // Multiple fixes in a Core Location batch share one receipt time.
+                    publish(received)
+                }
             },
             onUnavailable = { time, wall ->
-                session?.engine?.missingFix(time, wall)
-                publish(time)
+                guarded("GPS observation rejected.") {
+                    troubleshooting?.event("location_unavailable", time)
+                    session?.engine?.missingFix(time, wall)
+                    publish(time)
+                }
             },
             onAuthorizationChanged = { granted -> mutablePermission.value = granted },
+            onBatch = { received, count, oldest ->
+                troubleshooting?.callback(received, count, oldest)
+            },
         )
 
     init {
@@ -117,6 +143,8 @@ class AppleRunRecorder(
     }
 
     fun requestLocationPermission() = location.requestPermission()
+
+    fun preciseLocationGranted(): Boolean? = location.preciseLocationGranted()
 
     private var hillyCourse = false
 
@@ -152,8 +180,13 @@ class AppleRunRecorder(
         speech = if (spokenCues) AppleCoachSpeech() else null
         execution = planned
         session = active
+        troubleshooting = RunTroubleshooting(mono)
+        lastDiagnosticCheckpoint = null
+        troubleshooting?.event("recording_started", mono)
         mutableError.value = null
         location.start()
+        troubleshooting?.event("location_requested", AppleRecordingClock.monotonicMillis())
+        checkpointDiagnostics(active, "recording", force = true)
         stopHeartRateScan()
         if (monitorId != null) monitor?.connect(monitorId)
         publish()
@@ -169,7 +202,7 @@ class AppleRunRecorder(
                             publish()
                             speech?.settle()
                             try {
-                                active.flush()
+                                flushWithDiagnostics(active)
                                 mutableError.value = null
                             } catch (error: CancellationException) {
                                 throw error
@@ -218,16 +251,18 @@ class AppleRunRecorder(
         check(!finishing)
         speech?.stop()
         active.engine.pause(AppleRecordingClock.monotonicMillis(), AppleRecordingClock.now())
+        troubleshooting?.event("manual_pause", AppleRecordingClock.monotonicMillis())
         publish()
-        active.flush()
+        flushWithDiagnostics(active)
     }
 
     suspend fun resume() = command {
         val active = checkNotNull(session)
         check(!finishing)
         active.engine.resume(AppleRecordingClock.monotonicMillis(), AppleRecordingClock.now())
+        troubleshooting?.event("manual_resume", AppleRecordingClock.monotonicMillis())
         publish()
-        active.flush()
+        flushWithDiagnostics(active)
     }
 
     suspend fun changeWorkoutStep(skip: Boolean) = command {
@@ -236,7 +271,7 @@ class AppleRunRecorder(
         check(!finishing)
         if (skip) planned.coordinator.skip() else planned.coordinator.completeOpen()
         publish()
-        active.flush()
+        flushWithDiagnostics(active)
     }
 
     suspend fun finish(): String = command {
@@ -261,7 +296,7 @@ class AppleRunRecorder(
         val retained =
             pendingFinish
                 ?: run {
-                    active.flush()
+                    flushWithDiagnostics(active)
                     withContext(io) { checkNotNull(repository.unfinished()) }
                         .also {
                             check(it.id == active.session.id)
@@ -269,6 +304,9 @@ class AppleRunRecorder(
                         }
                 }
         val id = withContext(io) { repository.finish(retained, finalMovingMillis, false) }
+        troubleshooting?.event("session_saved", AppleRecordingClock.monotonicMillis())
+        checkpointDiagnostics(active, "saved", force = true)
+        troubleshooting = null
         pendingFinish = null
         finalTime = null
         session = null
@@ -283,10 +321,42 @@ class AppleRunRecorder(
         id
     }
 
+    private suspend fun flushWithDiagnostics(active: SharedRecordingSessionCoordinator) {
+        try {
+            active.flush()
+        } catch (failure: Exception) {
+            if (failure is CancellationException) throw failure
+            troubleshooting?.flushFailed(AppleRecordingClock.monotonicMillis())
+            checkpointDiagnostics(active, "staging_failed", force = true)
+            throw failure
+        }
+        checkpointDiagnostics(active, "recording")
+    }
+
+    private suspend fun checkpointDiagnostics(
+        active: SharedRecordingSessionCoordinator,
+        state: String,
+        force: Boolean = false,
+    ) {
+        val now = AppleRecordingClock.monotonicMillis()
+        if (!force && lastDiagnosticCheckpoint?.let { now - it < 15_000 } == true) return
+        val snapshot =
+            troubleshooting?.snapshot(
+                now,
+                active.engine.pointCount(),
+                active.acknowledgedPointCount,
+            ) ?: return
+        lastDiagnosticCheckpoint = now
+        withContext(io) {
+            runCatching { AppleRecordingDiagnostics.write(active.session, state, snapshot) }
+        }
+    }
+
     private fun publish(time: Long = AppleRecordingClock.monotonicMillis()) {
         val engine = session?.engine ?: return
         if (time - lastHeartRateTime > 10_000) mutableHeartRate.value = null
         val status = engine.status(time)
+        troubleshooting?.status(status.gps(), time)
         mutableStatus.value = status
         val planned = execution
         val workoutUpdate = planned?.coordinator?.update(status)
@@ -319,6 +389,15 @@ class AppleRunRecorder(
             if (!status.paused()) speech?.deliver(it.text(), it.haptic())
         }
         result.paceEvent()?.let { engine.event(it, time, AppleRecordingClock.now()) }
+    }
+
+    /** Runs a platform delegate callback; a failure is reported, never thrown into the OS. */
+    private inline fun guarded(message: String, action: () -> Unit) {
+        try {
+            action()
+        } catch (_: Exception) {
+            mutableError.value = message
+        }
     }
 
     private suspend fun <T> command(action: suspend () -> T): T {

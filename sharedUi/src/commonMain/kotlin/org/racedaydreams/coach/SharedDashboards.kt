@@ -2,8 +2,7 @@
 
 package org.racedaydreams.coach
 
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
@@ -11,27 +10,20 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlin.math.abs
-import kotlin.math.roundToInt
 import org.racedaydreams.domain.UnitSystem
-import org.racedaydreams.domain.activity.ActivitySources
 import org.racedaydreams.domain.presentation.DashboardAnalytics
 import org.racedaydreams.domain.presentation.DashboardAnalytics.Period
-import org.racedaydreams.domain.strength.StrengthRecords
-import org.racedaydreams.domain.strength.StrengthVolume
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.LocalDate
 
@@ -70,6 +62,10 @@ fun SharedProgressDashboard(
     openRun: (String) -> Unit,
     asOf: Instant? = null,
     openWorkout: ((String) -> Unit)? = null,
+    climbing: List<org.racedaydreams.domain.climbing.ClimbingSession> = emptyList(),
+    climbingGradeSystem: org.racedaydreams.domain.climbing.GradeSystem =
+        org.racedaydreams.domain.climbing.GradeSystem.V_SCALE,
+    openBouldering: (() -> Unit)? = null,
     open: (ProgressLink) -> Unit,
 ) = CoachPage {
     val today = presentation.currentDate()
@@ -91,82 +87,99 @@ fun SharedProgressDashboard(
             )
         }
     val distance = presentation.distance
+    val imperial = DisplayUnits.imperial(state)
     val focus = state.primaryFocus
-    val strengthFocus =
-        asOf != null && focus == org.racedaydreams.domain.settings.PrimaryFocus.STRENGTH
-    val hybridFocus = asOf != null && focus == org.racedaydreams.domain.settings.PrimaryFocus.HYBRID
     var exerciseId by rememberSaveable { mutableStateOf<String?>(null) }
     val unit = state.massUnit
     fun mass(kilograms: Double) =
         "${presentation.decimal(unit.fromKilograms(kilograms))} ${unit.name.lowercase()}"
-    fun volume(kilograms: Double) =
-        "${groupedWhole(unit.fromKilograms(kilograms))} ${unit.name.lowercase()}"
 
-    val runningWeek: @Composable () -> Unit = {
-        SemanticCard(Tile.Progress) {
-            Text("Distance this week", style = MaterialTheme.typography.titleMedium)
-            val week = overview.weekToDate
-            val days = weekdaySpan(overview.weekDays)
-            if (week.runs == 0) {
-                Text("No runs recorded yet this week", style = MaterialTheme.typography.titleLarge)
-            } else {
-                Text(
-                    week.distanceMetres?.let(distance) ?: "Distance unavailable",
-                    style = MaterialTheme.typography.displaySmall,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.testTag("dashboard-week-distance"),
-                )
-                Text(
-                    "${plural(week.runs, "run")} · ${plural(week.runningDays, "running day")}" +
-                        if (overview.weekDays == 7) " · full week" else " · $days so far"
-                )
+    val sameDays = overview.sameDaysLastWeek
+    val sameDaysDistance = sameDays.distanceMetres
+    val comparison =
+        "Same days last week: " +
+            when {
+                sameDays.runs == 0 -> "no runs"
+                sameDaysDistance == null -> "distance unavailable"
+                else ->
+                    distance(sameDaysDistance) +
+                        (overview.weekToDate.distanceMetres?.let {
+                            " (${change(it - sameDaysDistance, distance)})"
+                        } ?: "")
             }
-            val last = overview.sameDaysLastWeek
-            val lastDistance = last.distanceMetres
-            Text(
-                "Same days last week: " +
-                    when {
-                        last.runs == 0 -> "no runs"
-                        lastDistance == null -> "distance unavailable"
-                        else ->
-                            distance(lastDistance) +
-                                (week.distanceMetres?.let {
-                                    " (${change(it - lastDistance, distance)})"
-                                } ?: "")
-                    },
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.testTag("dashboard-week-comparison"),
+    val explorer: @Composable () -> Unit = {
+        // Nothing to chart yet: say what will appear rather than drawing an empty chart.
+        if (!overview.hasAnyRun())
+            ProgressEmptyState(
+                Glyph.RUN,
+                "No runs yet",
+                "Record or import runs to see your trend.",
+                "Distance, pace, consistency and your longest run will appear here, week by week, compared with the previous period.",
             )
-            if (week.missingDistance > 0)
-                Text(
-                    "${plural(week.missingDistance, "run")} without distance not added.",
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-        }
+        else
+            RunningTrendExplorer(
+                overview.weeklyTrend,
+                state.activities,
+                today,
+                dateAt,
+                state.profile?.preferences()?.units() == UnitSystem.IMPERIAL,
+                distance,
+                presentation.decimal,
+                presentation.paceSeconds,
+                presentation.shortDate,
+                presentation.friendlyDate,
+                comparison,
+                openRun,
+                if (ProgressLink.HISTORY in links) ({ open(ProgressLink.HISTORY) }) else null,
+                if (ProgressLink.TRENDS in links) ({ open(ProgressLink.TRENDS) }) else null,
+            )
     }
-    val runningKpis: @Composable () -> Unit = {
+    // The period's distance leads, with its change against the equivalent previous period.
+    val runningHeadline: @Composable () -> Unit = {
         val current = overview.current
         val currentDistance = current.distanceMetres
         val previousDistance = overview.previous.distanceMetres
         val previousNote =
             when {
                 !overview.comparable -> "no earlier ${period.label} to compare"
-                currentDistance != null && previousDistance != null ->
-                    "${change(currentDistance - previousDistance, distance)} vs previous"
+                currentDistance != null && previousDistance != null -> null
                 else -> "previous ${period.label}: ${plural(overview.previous.runs, "run")}"
             }
+        PeriodHeadline(
+            "Distance · ${period.label}",
+            if (current.runs == 0) "No runs" else currentDistance?.let(distance) ?: "Unavailable",
+            listOfNotNull(
+                    plural(current.runs, "run"),
+                    plural(current.runningDays, "running day"),
+                    previousNote,
+                )
+                .joinToString(" · "),
+            if (overview.comparable && currentDistance != null && previousDistance != null)
+                percentComparison(currentDistance, previousDistance, period)
+            else null,
+            periodRange(
+                overview.window,
+                if (overview.comparable) overview.previousWindow else null,
+                presentation.shortDate,
+            ),
+            "kpi-Distance",
+        )
+    }
+    val runningKpis: @Composable () -> Unit = {
+        val current = overview.current
+        val previous = overview.previous
+        val currentPace = current.movingSecondsPerKm
+        val previousPace = previous.movingSecondsPerKm
+        // Consistency from the existing weekly series: weeks of the period with a recorded run.
+        val weeks = overview.weeklyTrend
+        val activeWeeks = weeks.count { it.activityCount() > 0 }
         KpiGrid(
             listOf(
                 Kpi(
-                    "Distance",
-                    if (current.runs == 0) "No runs"
-                    else currentDistance?.let(distance) ?: "Unavailable",
-                    "${plural(current.runs, "run")} · $previousNote",
-                ),
-                Kpi(
                     "Average pace",
-                    current.movingSecondsPerKm?.let { presentation.paceSeconds(it) }
-                        ?: "Not enough data",
+                    currentPace?.let {
+                        "${presentation.paceSeconds(DisplayUnits.pace(it, imperial))} /${DisplayUnits.distanceUnit(imperial)}"
+                    } ?: "Not enough data",
                     // An average from part of the period says how many runs qualified.
                     when {
                         current.pacedRuns == 0 -> "Needs distance and moving time"
@@ -174,12 +187,47 @@ fun SharedProgressDashboard(
                             "Moving pace · based on ${current.pacedRuns} of ${plural(current.runs, "run")}"
                         else -> "Moving pace · ${plural(current.runs, "run")}"
                     },
+                    comparison =
+                        if (overview.comparable && currentPace != null && previousPace != null) {
+                            // Shown in the person's unit; a faster or slower average is a change,
+                            // not a verdict, because run mix and intent vary between periods.
+                            val unit = DisplayUnits.distanceUnit(imperial)
+                            val change =
+                                kotlin.math
+                                    .round(
+                                        DisplayUnits.pace(currentPace, imperial) -
+                                            DisplayUnits.pace(previousPace, imperial)
+                                    )
+                                    .toInt()
+                            val direction = change.compareTo(0)
+                            val amount =
+                                "${if (change > 0) "+" else "−"}${presentation.paceSeconds(kotlin.math.abs(change).toDouble())}"
+                            Comparison(
+                                if (change == 0) "Level with previous ${period.label}"
+                                else
+                                    "$amount per ${if (imperial) "mile" else "kilometre"} vs previous ${period.label}",
+                                direction,
+                                null,
+                                if (change == 0) "Level" else "$amount /$unit",
+                            )
+                        } else null,
                 ),
                 Kpi(
                     "Longest run",
                     current.longestMetres?.let(distance) ?: "No runs",
                     current.longestDate?.let { presentation.shortDate(it) } ?: period.label,
                     current.longestActivityId?.let { id -> { openRun(id) } },
+                    comparison =
+                        current.longestMetres?.let { now ->
+                            previous.longestMetres
+                                ?.takeIf { overview.comparable }
+                                ?.let { percentComparison(now, it, period) }
+                        },
+                ),
+                Kpi(
+                    "Consistency",
+                    if (weeks.isEmpty()) "No weeks" else "$activeWeeks / ${weeks.size}",
+                    "Weeks with at least one run",
                 ),
                 Kpi(
                     "Plan completion",
@@ -197,97 +245,67 @@ fun SharedProgressDashboard(
             )
         )
     }
-    val weeklyDistance: @Composable () -> Unit = {
-        CoachCard {
-            Text("Weekly distance", style = MaterialTheme.typography.titleLarge)
-            Text(
-                "${period.label} · from ${presentation.shortDate(overview.window.start)}",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            if (!overview.hasAnyRun()) {
-                Text("Record or import runs to see your trend.")
-            } else {
-                val points =
-                    remember(overview.weeklyTrend, state.activities) {
-                        sharedRunningTrendPoints(
-                            overview.weeklyTrend,
-                            state.activities,
-                            RunningTrendMetric.DISTANCE,
-                            today,
-                            dateAt,
-                        )
-                    }
-                SharedWeeklyRunningChart(
-                    overview.weeklyTrend,
-                    points,
-                    RunningTrendMetric.DISTANCE,
-                    state.profile?.preferences()?.units() == UnitSystem.IMPERIAL,
-                    distance,
-                    presentation.decimal,
-                    presentation.paceSeconds,
-                    presentation.shortDate,
-                    presentation.friendlyDate,
-                    remember(state.activities) { sharedWeekRuns(state.activities, dateAt) },
-                )
-            }
-            if (ProgressLink.TRENDS in links)
-                TextButton(onClick = { open(ProgressLink.TRENDS) }) {
-                    Text("Distance, pace and time trends")
-                }
-        }
-    }
-    val recentRuns: @Composable () -> Unit = {
-        CoachCard {
-            SectionHeader(
-                "Recent runs",
-                if (ProgressLink.HISTORY in links) ({ open(ProgressLink.HISTORY) }) else null,
-            )
-            if (overview.recentRuns.isEmpty()) Text("No runs recorded yet.")
-            for (run in overview.recentRuns) {
-                val record = state.activities.firstOrNull { it.id() == run.activityId }
-                DashboardRow(
-                    title = if (run.planned) "Planned run" else "Run",
-                    detail =
-                        presentation.friendlyDate(run.date) +
-                            (record?.let { " · ${ActivitySources.friendly(it.source())}" } ?: ""),
-                    value = run.distanceMetres?.let(distance) ?: "No distance",
-                    secondary =
-                        run.movingSecondsPerKm?.let { "${presentation.paceSeconds(it)} moving" }
-                            ?: "Pace unavailable",
-                    onClick = { openRun(run.activityId) },
-                )
-            }
-        }
-    }
-    @Composable
-    fun sectionTitle(title: String) =
-        Text(
-            title,
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.semantics { heading() },
-        )
     val runningLinks = listOf(ProgressLink.TRENDS, ProgressLink.PBS, ProgressLink.WEEKLY_REVIEW)
     val bodyLinks =
         listOf(ProgressLink.MILESTONES, ProgressLink.BODY_WEIGHT, ProgressLink.BODY_GUIDANCE)
     val strengthLinks = listOf(ProgressLink.STRENGTH_ANALYTICS)
 
-    CoachHeading("Progress")
-    when {
-        // Strength focus: the Strength tab's own figures and trends lead; running is a short,
-        // secondary summary with every running analytic one tap away.
-        strengthFocus -> {
+    // Tabs per discipline (Strava/Garmin-style). The person's focus opens first; every analytic
+    // stays one tab away. Without strength data (no asOf), Progress is running-only, as before.
+    val tabs =
+        when {
+            asOf == null -> emptyList()
+            focus == org.racedaydreams.domain.settings.PrimaryFocus.HYBRID ->
+                listOf(ProgressTab.OVERVIEW, ProgressTab.RUNNING, ProgressTab.STRENGTH)
+            focus == org.racedaydreams.domain.settings.PrimaryFocus.STRENGTH ->
+                listOf(ProgressTab.STRENGTH, ProgressTab.RUNNING)
+            else -> listOf(ProgressTab.RUNNING, ProgressTab.STRENGTH)
+        } +
+            if (asOf != null && climbing.isNotEmpty()) listOf(ProgressTab.BOULDERING)
+            else emptyList()
+    var tabName by rememberSaveable(tabs) { mutableStateOf(tabs.firstOrNull()?.name) }
+    val tab = tabName?.let { ProgressTab.valueOf(it) } ?: ProgressTab.RUNNING
+    // The page accent identifies Progress. The charts retain their own metric colours.
+    CompactScreenHeader(
+        Discipline.PROGRESS,
+        when (tab) {
+            ProgressTab.STRENGTH -> Glyph.DUMBBELL
+            ProgressTab.BOULDERING -> Glyph.PEAK
+            else -> Glyph.TREND
+        },
+        eyebrow = if (tabs.size > 1) tab.label else "Running",
+        title = "Progress",
+    )
+    if (tabs.size > 1) ProgressTabs(tabs, tab) { tabName = it.name }
+    val moreLinks =
+        when (tab) {
+            ProgressTab.STRENGTH ->
+                listOf(
+                    ProgressLinkGroup.STRENGTH to strengthLinks,
+                    ProgressLinkGroup.RUNNING to listOf(ProgressLink.HISTORY) + runningLinks,
+                    ProgressLinkGroup.BODY to bodyLinks,
+                )
+            else ->
+                listOf(
+                    ProgressLinkGroup.RUNNING to runningLinks,
+                    ProgressLinkGroup.BODY to bodyLinks,
+                    ProgressLinkGroup.STRENGTH to strengthLinks,
+                )
+        }
+    val strengthRecords: (() -> Unit)? =
+        if (ProgressLink.STRENGTH_ANALYTICS in links) ({ open(ProgressLink.STRENGTH_ANALYTICS) })
+        else null
+    val periodSelector: @Composable () -> Unit = {
+        PeriodSelector(period, Discipline.PROGRESS) { periodName = it.name }
+    }
+    when (tab) {
+        // Strength (V3): exercise progression with actual lifts first, then volume, workload,
+        // supporting figures and recent workouts.
+        ProgressTab.STRENGTH -> {
             val strength =
                 rememberStrengthPeriod(state, today, requireNotNull(asOf), period, exerciseId)
-            PeriodSelector(period) { periodName = it.name }
-            StrengthKpis(
-                strength,
-                if (ProgressLink.STRENGTH_ANALYTICS in links)
-                    ({ open(ProgressLink.STRENGTH_ANALYTICS) })
-                else null,
-            )
-            RecentWorkoutsCard(strength, presentation.friendlyDate, ::volume, null, openWorkout)
-            OneRepMaxCard(
+            periodSelector()
+            ExerciseProgressionCard(
                 strength,
                 ::mass,
                 presentation.shortDate,
@@ -295,73 +313,286 @@ fun SharedProgressDashboard(
                 { exerciseId = it },
                 openWorkout ?: {},
             )
+            // Piece 2: accomplishments and progress first; no tonnage headline or volume chart.
+            SectionLabel(
+                "At a glance",
+                Glyph.DUMBBELL,
+                ChartHue.PLUM,
+                "${period.label} · changes compare with the previous ${period.label}",
+            )
+            StrengthKpis(strength, strengthRecords)
+            RecentWorkoutsCard(strength, presentation.friendlyDate, ::mass, null, openWorkout)
             MuscleWorkloadCard(strength, presentation.decimal)
-            sectionTitle("Running")
-            runningWeek()
-            MoreDetail(
-                listOf(
-                        "Strength training" to strengthLinks,
-                        "Running" to listOf(ProgressLink.HISTORY) + runningLinks,
-                        "Milestones & body" to bodyLinks,
-                    )
-                    .map { (name, group) -> name to group.filter { it in links } },
-                { it.title },
-                { it.summary },
-                open,
-            )
         }
-        // Hybrid focus: both disciplines side by side at the same depth, then the details.
-        hybridFocus -> {
+        // Hybrid: one split summary, then the running chart, then both sets of figures.
+        ProgressTab.OVERVIEW -> {
             val strength = rememberStrengthPeriod(state, today, requireNotNull(asOf), period, null)
-            PeriodSelector(period) { periodName = it.name }
-            sectionTitle("Running")
-            runningWeek()
-            runningKpis()
-            sectionTitle("Strength")
-            StrengthKpis(
-                strength,
-                if (ProgressLink.STRENGTH_ANALYTICS in links)
-                    ({ open(ProgressLink.STRENGTH_ANALYTICS) })
-                else null,
+            SplitSummary(state, overview, today, dateAt, presentation, climbing)
+            periodSelector()
+            // Each discipline at the same depth: a headline or figures and its main evidence.
+            // Running's detailed figures stay on its own tab so it does not dominate.
+            SectionLabel("Running", Glyph.RUN, ChartHue.BLUE, "${period.label} · recorded")
+            runningHeadline()
+            explorer()
+            SectionLabel("Strength", Glyph.DUMBBELL, ChartHue.PLUM, "${period.label} · recorded")
+            StrengthKpis(strength, strengthRecords)
+            RecentWorkoutsCard(strength, presentation.friendlyDate, ::mass, null, openWorkout)
+            if (climbing.isNotEmpty()) {
+                SectionLabel("Bouldering", Glyph.PEAK, ChartHue.PLUM, "${period.label} · recorded")
+                BoulderingProgress(
+                    climbing,
+                    today,
+                    period,
+                    climbingGradeSystem,
+                    presentation.shortDate,
+                    presentation.friendlyDate,
+                    openBouldering,
+                    charts = false,
+                )
+            }
+        }
+        // Running: the period's distance and its change, the weekly chart with the week's runs as
+        // its drill-down, then the supporting figures.
+        ProgressTab.RUNNING -> {
+            periodSelector()
+            runningHeadline()
+            explorer()
+            SectionLabel(
+                "At a glance",
+                Glyph.RUN,
+                ChartHue.BLUE,
+                "${period.label} · changes compare with the previous ${period.label}",
             )
-            weeklyDistance()
-            recentRuns()
-            RecentWorkoutsCard(strength, presentation.friendlyDate, ::volume, null, openWorkout)
-            MoreDetail(
-                listOf(
-                        "Running" to runningLinks,
-                        "Strength training" to strengthLinks,
-                        "Milestones & body" to bodyLinks,
-                    )
-                    .map { (name, group) -> name to group.filter { it in links } },
-                { it.title },
-                { it.summary },
-                open,
+            runningKpis()
+        }
+        ProgressTab.BOULDERING -> {
+            periodSelector()
+            BoulderingProgress(
+                climbing,
+                today,
+                period,
+                climbingGradeSystem,
+                presentation.shortDate,
+                presentation.friendlyDate,
+                openBouldering,
             )
         }
-        else -> {
-            runningWeek()
-            PeriodSelector(period) { periodName = it.name }
-            runningKpis()
-            weeklyDistance()
-            recentRuns()
-            MoreDetail(
-                listOf(
-                        "Running" to runningLinks,
-                        "Milestones & body" to bodyLinks,
-                        "Strength training" to strengthLinks,
+    }
+    ProgressDrillDowns(
+        moreLinks
+            .map { (group, items) -> group to items.filter { it in links } }
+            .filter { it.second.isNotEmpty() },
+        open,
+    )
+}
+
+internal enum class ProgressTab(val label: String) {
+    OVERVIEW("Overview"),
+    RUNNING("Running"),
+    // Not "Strength": that exact label belongs to the bottom navigation destination.
+    STRENGTH("Strength"),
+    BOULDERING("Bouldering"),
+}
+
+@Composable
+private fun ProgressTabs(
+    tabs: List<ProgressTab>,
+    selected: ProgressTab,
+    choose: (ProgressTab) -> Unit,
+) {
+    val scrolling = tabs.size > 3
+    val content: @Composable () -> Unit = {
+        tabs.forEach { tab ->
+            Tab(
+                selected = tab == selected,
+                onClick = { choose(tab) },
+                modifier = Modifier.heightIn(min = 48.dp).testTag("progress-tab-${tab.name}"),
+                text = {
+                    Text(
+                        tab.label,
+                        maxLines = if (scrolling) 1 else 2,
+                        // Read as "Strength training" so it is distinct from the Strength
+                        // destination in the bottom navigation.
+                        modifier =
+                            if (tab == ProgressTab.STRENGTH)
+                                Modifier.clearAndSetSemantics {
+                                    text = AnnotatedString("Strength training")
+                                }
+                            else Modifier,
                     )
-                    .map { (name, group) -> name to group.filter { it in links } },
-                { it.title },
-                { it.summary },
-                open,
+                },
             )
         }
+    }
+    // Four disciplines do not fit side by side with full labels, so they scroll.
+    if (scrolling)
+        ScrollableTabRow(
+            selectedTabIndex = tabs.indexOf(selected).coerceAtLeast(0),
+            containerColor = MaterialTheme.colorScheme.surface,
+            edgePadding = 0.dp,
+        ) {
+            content()
+        }
+    else
+        TabRow(
+            selectedTabIndex = tabs.indexOf(selected).coerceAtLeast(0),
+            containerColor = MaterialTheme.colorScheme.surface,
+        ) {
+            content()
+        }
+}
+
+/**
+ * Hybrid summary without stacked cards: running and strength this week side by side on one
+ * borderless panel, from the existing week-to-date running summary and recorded strength sessions.
+ */
+@Composable
+private fun SplitSummary(
+    state: CoachUiState,
+    overview: DashboardAnalytics.Running,
+    today: LocalDate,
+    dateAt: (Instant) -> LocalDate,
+    presentation: HomePresentation,
+    climbing: List<org.racedaydreams.domain.climbing.ClimbingSession> = emptyList(),
+) {
+    val start = WeekAtAGlance.weekStart(today)
+    val dates =
+        remember(state.strengthSessions) { state.strengthSessions.map { dateAt(it.startedAt()) } }
+    val workouts =
+        dates.count {
+            it.toEpochDay() >= start.toEpochDay() && it.toEpochDay() <= today.toEpochDay()
+        }
+    val week = overview.weekToDate
+    val running: @Composable (Modifier) -> Unit = { modifier ->
+        SummaryColumn(
+            Discipline.RUNNING,
+            Glyph.RUN,
+            "Running this week",
+            // A compact count only: the chart directly below owns the large weekly figure.
+            if (week.runs == 0) "No runs" else plural(week.runs, "run"),
+            state.activities
+                .map { dateAt(it.start()) }
+                .filter { it.toEpochDay() <= today.toEpochDay() }
+                .maxByOrNull { it.toEpochDay() }
+                ?.let { "Last: ${presentation.shortDate(it)}" } ?: "No runs recorded",
+            modifier.testTag("progress-running-summary"),
+            compact = climbing.isNotEmpty(),
+        )
+    }
+    val strength: @Composable (Modifier) -> Unit = { modifier ->
+        SummaryColumn(
+            Discipline.STRENGTH,
+            Glyph.DUMBBELL,
+            "Strength this week",
+            if (workouts == 0) "None yet" else plural(workouts, "workout"),
+            dates
+                .filter { it.toEpochDay() <= today.toEpochDay() }
+                .maxByOrNull { it.toEpochDay() }
+                ?.let { "Last: ${presentation.shortDate(it)}" } ?: "No workouts recorded",
+            modifier.testTag("progress-strength-hero"),
+            compact = climbing.isNotEmpty(),
+        )
+    }
+    // Climbers see bouldering alongside, with the same count and last date.
+    val climbs = climbing.map { it.date() }.filter { it.toEpochDay() <= today.toEpochDay() }
+    val climbedThisWeek = climbs.count { it.toEpochDay() >= start.toEpochDay() }
+    val bouldering: (@Composable (Modifier) -> Unit)? =
+        if (climbing.isEmpty()) null
+        else
+            { modifier ->
+                SummaryColumn(
+                    Discipline.BOULDERING,
+                    Glyph.PEAK,
+                    "Climbing this week",
+                    if (climbedThisWeek == 0) "None yet" else plural(climbedThisWeek, "session"),
+                    climbs
+                        .maxByOrNull { it.toEpochDay() }
+                        ?.let { "Last: ${presentation.shortDate(it)}" } ?: "No sessions recorded",
+                    modifier.testTag("progress-bouldering-summary"),
+                    compact = true,
+                )
+            }
+    // One borderless panel holds both disciplines at the same depth, as Home's hybrid day does:
+    // the same glyph disc, label, figure and last date for each, in its discipline colour.
+    // Side by side on phones; stacked at very large text so neither figure is squeezed.
+    val stacked = LocalDensity.current.fontScale >= 1.5f
+    Panel(
+        Modifier.testTag("progress-hybrid-summary"),
+        contentPadding = PaddingValues(vertical = 20.dp),
+    ) {
+        if (stacked) {
+            running(Modifier.fillMaxWidth())
+            HorizontalDivider(
+                Modifier.padding(horizontal = 20.dp),
+                color = MaterialTheme.colorScheme.outlineVariant,
+            )
+            strength(Modifier.fillMaxWidth())
+            if (bouldering != null) {
+                HorizontalDivider(
+                    Modifier.padding(horizontal = 20.dp),
+                    color = MaterialTheme.colorScheme.outlineVariant,
+                )
+                bouldering(Modifier.fillMaxWidth())
+            }
+        } else
+            Row(Modifier.height(IntrinsicSize.Min)) {
+                running(Modifier.weight(1f))
+                VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                strength(Modifier.weight(1f))
+                if (bouldering != null) {
+                    VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    bouldering(Modifier.weight(1f))
+                }
+            }
+    }
+}
+
+@Composable
+private fun SummaryColumn(
+    discipline: Discipline,
+    glyph: Glyph,
+    label: String,
+    value: String,
+    detail: String,
+    modifier: Modifier,
+    compact: Boolean = false,
+) {
+    Column(
+        modifier.padding(horizontal = if (compact) 12.dp else 20.dp).semantics(
+            mergeDescendants = true
+        ) {},
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        // Decorative: the label names the discipline.
+        Box(
+            Modifier.size(36.dp)
+                .background(discipline.accent(), CircleShape)
+                .clearAndSetSemantics {},
+            contentAlignment = Alignment.Center,
+        ) {
+            GlyphIcon(glyph, discipline.onAccent(), 20.dp)
+        }
+        Text(
+            label,
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            value,
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold,
+            color = discipline.accent(),
+        )
+        Text(
+            detail,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
 /** Scheduled programme sessions and those completed, using the calendar's gym link rules. */
-private fun programmeSchedule(s: CoachUiState): Pair<List<Pair<String, LocalDate>>, Set<String>>? {
+internal fun programmeSchedule(s: CoachUiState): Pair<List<Pair<String, LocalDate>>, Set<String>>? {
     val authored = s.authoredGymProgramme
     if (authored != null) {
         val actualIds = s.strengthSessions.map { it.id() }.toSet()
@@ -428,16 +659,27 @@ internal fun StrengthKpis(data: StrengthPeriod, openRecords: (() -> Unit)?) {
     val overview = data.overview
     val period = data.period
     val programme = data.programme
+    // Piece 2: plain answers first — what was done, what improved — then the programme.
     KpiGrid(
         listOf(
+            Kpi("Workouts", overview.workouts.toString(), "Recorded · ${period.label}"),
             Kpi(
                 "Working sets",
                 overview.workingSets.toString(),
                 overview.previousWorkingSets?.let {
                     "${signed(overview.workingSets - it)} vs previous ${period.label}"
                 } ?: "No earlier ${period.label} to compare",
+                comparison =
+                    overview.previousWorkingSets?.let {
+                        percentComparison(overview.workingSets.toDouble(), it.toDouble(), period)
+                    },
             ),
-            Kpi("Workouts", overview.workouts.toString(), "Recorded · ${period.label}"),
+            Kpi(
+                "New records",
+                overview.recordImprovements.toString(),
+                "Recorded bests improved",
+                openRecords,
+            ),
             Kpi(
                 "Programme",
                 when {
@@ -448,12 +690,6 @@ internal fun StrengthKpis(data: StrengthPeriod, openRecords: (() -> Unit)?) {
                 if (programme == null) "No gym programme scheduled"
                 else "Scheduled sessions completed",
             ),
-            Kpi(
-                "New records",
-                overview.recordImprovements.toString(),
-                "Recorded bests improved",
-                openRecords,
-            ),
         )
     )
 }
@@ -462,79 +698,35 @@ internal fun StrengthKpis(data: StrengthPeriod, openRecords: (() -> Unit)?) {
 internal fun RecentWorkoutsCard(
     data: StrengthPeriod,
     friendlyDate: (LocalDate) -> String,
-    volume: (Double) -> String,
+    mass: (Double) -> String,
     seeAll: (() -> Unit)?,
     openWorkout: ((String) -> Unit)?,
-) = CoachCard {
-    SectionHeader("Recent workouts", seeAll)
-    if (data.overview.recentWorkouts.isEmpty()) Text("No strength workouts recorded yet.")
-    for (workout in data.overview.recentWorkouts) {
-        DashboardRow(
-            title =
-                workout.exerciseNames.take(3).joinToString(", ") +
-                    if (workout.exerciseNames.size > 3) " +${workout.exerciseNames.size - 3}"
-                    else "",
-            detail =
-                "${friendlyDate(workout.date)} · ${plural(workout.workingSets, "working set")}",
-            // Accumulated load × repetitions, labelled so it is never read as a weight lifted,
-            // a personal best or an estimated one-rep maximum.
-            value = workout.loadVolumeKg?.let(volume) ?: "",
-            secondary = if (workout.loadVolumeKg != null) "Training volume (load × reps)" else null,
-            onClick = openWorkout?.let { open -> { open(workout.sessionId) } },
-        )
-    }
-}
-
-@Composable
-internal fun OneRepMaxCard(
-    data: StrengthPeriod,
-    mass: (Double) -> String,
-    shortDate: (LocalDate) -> String,
-    friendlyDate: (LocalDate) -> String,
-    selectExercise: (String) -> Unit,
-    openWorkout: (String) -> Unit,
-) = CoachCard {
-    val overview = data.overview
-    Text("Estimated 1RM trend", style = MaterialTheme.typography.titleLarge)
-    val exercise = overview.trendExercise
-    if (exercise == null) {
-        Text("Record weighted working sets of 2–10 repetitions in this period to see an estimate.")
-    } else {
-        ExerciseSelector(overview.eligibleExercises.map { it.id() to it.name() }, exercise.id()) {
-            selectExercise(it)
-        }
-        OneRepMaxChart(overview.oneRepMaxTrend, mass, shortDate, friendlyDate, openWorkout)
-        overview.heaviestSet?.let { set ->
+) =
+    ExpressiveSection(
+        "Recent workouts",
+        Glyph.LIST,
+        ChartHue.PLUM,
+        trailing = seeAll?.let { { TextButton(onClick = it) { Text("See all") } } },
+    ) {
+        if (data.overview.recentWorkouts.isEmpty()) Text("No strength workouts recorded yet.")
+        for (workout in data.overview.recentWorkouts) {
             DashboardRow(
-                title = "Heaviest recorded set",
-                detail = "Actual, not estimated · ${friendlyDate(set.date)}",
-                value = "${mass(set.kilograms)} × ${set.reps}",
-                secondary = null,
-                onClick = { openWorkout(set.sessionId) },
+                title =
+                    workout.exerciseNames.take(3).joinToString(", ") +
+                        if (workout.exerciseNames.size > 3) " +${workout.exerciseNames.size - 3}"
+                        else "",
+                detail =
+                    "${friendlyDate(workout.date)} · ${plural(workout.workingSets, "working set")}",
+                // Piece 2: an actual set lifted (weight × reps), never a load × repetitions total.
+                value = "",
+                secondary =
+                    workout.topSet?.let {
+                        "Top set: ${it.exerciseName} · ${mass(it.kilograms)} × ${it.reps}"
+                    },
+                onClick = openWorkout?.let { open -> { open(workout.sessionId) } },
             )
         }
-        Explainer("How the estimate works", StrengthRecords.estimateExplanation())
     }
-}
-
-@Composable
-internal fun MuscleWorkloadCard(data: StrengthPeriod, decimal: (Double) -> String) = CoachCard {
-    Text("Muscle-group workload", style = MaterialTheme.typography.titleLarge)
-    Text(
-        "Recorded working sets · ${data.period.label}",
-        style = MaterialTheme.typography.bodyMedium,
-    )
-    if (data.overview.workingSets == 0) {
-        Text("Record working sets to see how your training is spread.")
-    } else {
-        MuscleGroupBreakdown(data.overview, decimal)
-    }
-    Text(
-        "Recorded workload only — not a measure of muscle growth or recovery.",
-        style = MaterialTheme.typography.bodySmall,
-    )
-    Explainer("How sets are counted", StrengthVolume.attribution())
-}
 
 @Composable
 fun SharedStrengthDashboard(
@@ -559,26 +751,43 @@ fun SharedStrengthDashboard(
     val unit = state.massUnit
     fun mass(kilograms: Double) =
         "${decimal(unit.fromKilograms(kilograms))} ${unit.name.lowercase()}"
-    fun volume(kilograms: Double) =
-        "${groupedWhole(unit.fromKilograms(kilograms))} ${unit.name.lowercase()}"
-    CoachHeading("Strength")
-    if (StrengthLink.GYM_NOW in links)
-        Button(
-            onClick = { open(StrengthLink.GYM_NOW) },
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-        ) {
-            Text(StrengthLink.GYM_NOW.title)
-        }
-    // The two other frequent jobs sit directly under Gym now as secondary actions.
-    QuickStartRow(
-        listOf(StrengthLink.LOG, StrengthLink.PROGRAMME)
-            .filter { it in links }
-            .map { link -> link.title to { open(link) } }
+    // Hero: the tab's identity, one line of context from recorded workouts, Gym now as the
+    // primary action and the two other frequent jobs as quieter secondary actions.
+    ScreenHero(
+        Discipline.STRENGTH,
+        Glyph.DUMBBELL,
+        eyebrow = "Strength training",
+        title = "Strength",
+        supporting =
+            data.overview.recentWorkouts.firstOrNull()?.let {
+                "Last workout ${friendlyDate(it.date)}"
+            } ?: "Start a workout or log one you've done.",
+        primary =
+            if (StrengthLink.GYM_NOW in links)
+                StrengthLink.GYM_NOW.title to { open(StrengthLink.GYM_NOW) }
+            else null,
+        secondary =
+            listOf(StrengthLink.LOG, StrengthLink.PROGRAMME)
+                .filter { it in links }
+                .map { link -> link.title to { open(link) } },
     )
 
-    PeriodSelector(period) { periodName = it.name }
+    PeriodSelector(period, Discipline.STRENGTH) { periodName = it.name }
 
+    // Piece 2 hierarchy: am I improving (exercise progression with actual lifts), what did I
+    // do (figures and recent workouts), then where the work went (sets by muscle group). Total
+    // load × repetitions tonnage is no longer shown by default; it is not a measure of strength.
+    ExerciseProgressionCard(data, ::mass, shortDate, friendlyDate, { exerciseId = it }, openWorkout)
+    SectionLabel("At a glance", Glyph.DUMBBELL, ChartHue.PLUM, "${data.period.label} · recorded")
     StrengthKpis(data, if (StrengthLink.PBS in links) ({ open(StrengthLink.PBS) }) else null)
+    RecentWorkoutsCard(
+        data,
+        friendlyDate,
+        ::mass,
+        if (StrengthLink.HISTORY in links) ({ open(StrengthLink.HISTORY) }) else null,
+        openWorkout,
+    )
+    MuscleWorkloadCard(data, decimal)
 
     // Bouldering stays separate from lifting metrics; shown only to people who climb.
     if (StrengthLink.BOULDERING in links && (climbing.isNotEmpty() || climbingDraft)) {
@@ -600,28 +809,42 @@ fun SharedStrengthDashboard(
                 ),
             modifier = Modifier.fillMaxWidth().testTag("strength-bouldering-card"),
         ) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text("Bouldering", style = MaterialTheme.typography.titleMedium)
-                Text(
-                    if (climbingDraft) "Unsaved session · tap to resume"
-                    else
-                        "${plural(climbs.sessions, "session")} · ${plural(climbs.sends, "send")}" +
-                            (hardest?.let { " · hardest ${it.label}" } ?: "") +
-                            " · ${period.label}"
-                )
+            Row(
+                Modifier.padding(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(CoachSpace.Card),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                androidx.compose.foundation.layout.Box(
+                    Modifier.size(44.dp)
+                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(14.dp))
+                        .background(Discipline.BOULDERING.container())
+                        .clearAndSetSemantics {},
+                    contentAlignment = Alignment.Center,
+                ) {
+                    GlyphIcon(Glyph.PEAK, Discipline.BOULDERING.onContainer(), 24.dp)
+                }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        "Bouldering",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                    )
+                    Text(
+                        if (climbingDraft) "Unsaved session · tap to resume"
+                        else
+                            "${plural(climbs.sessions, "session")} · ${plural(climbs.sends, "send")}" +
+                                (hardest?.let { " · hardest ${it.label}" } ?: "") +
+                                " · ${period.label}",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                androidx.compose.foundation.layout.Box(Modifier.clearAndSetSemantics {}) {
+                    GlyphIcon(Glyph.CHEVRON, MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
         }
     }
-
-    RecentWorkoutsCard(
-        data,
-        friendlyDate,
-        ::volume,
-        if (StrengthLink.HISTORY in links) ({ open(StrengthLink.HISTORY) }) else null,
-        openWorkout,
-    )
-    OneRepMaxCard(data, ::mass, shortDate, friendlyDate, { exerciseId = it }, openWorkout)
-    MuscleWorkloadCard(data, decimal)
 
     MoreDetail(
         listOf(
@@ -635,13 +858,6 @@ fun SharedStrengthDashboard(
         { it.summary },
         open,
     )
-}
-
-/** A whole number with thousands separators, e.g. 2100.0 → "2,100". */
-internal fun groupedWhole(value: Double): String {
-    val digits = kotlin.math.abs(kotlin.math.round(value)).toLong().toString()
-    val grouped = digits.reversed().chunked(3).joinToString(",").reversed()
-    return if (value < -0.5) "−$grouped" else grouped
 }
 
 internal fun plural(count: Int, noun: String) = "$count $noun${if (count == 1) "" else "s"}"
@@ -659,20 +875,28 @@ private val weekdays = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 
 private fun weekdaySpan(days: Int) = if (days <= 1) "Mon" else "Mon–${weekdays[days - 1]}"
 
+/**
+ * The reporting period. With a [discipline] (Progress and Training trends), the choices are
+ * borderless tonal capsules and the selected one takes the discipline's container colour with a
+ * checkmark, so the selection never relies on colour alone. Wraps at large text and on narrow
+ * screens; every choice stays at least 48 dp tall.
+ */
 @Composable
-internal fun PeriodSelector(selected: Period, select: (Period) -> Unit) {
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+internal fun PeriodSelector(selected: Period, discipline: Discipline, select: (Period) -> Unit) {
+    // Every screen passes its discipline, so the selected period always carries the checkmark,
+    // never colour alone (audit C-09: Strength and Bouldering used a plain chip fallback).
+    // One row at normal text on phones; wraps at 150%+ text or on narrow screens.
+    TonalPills(
+        Period.values().map { it to it.label },
+        selected,
+        select,
+        selectedContainer = discipline.container(),
+        selectedContent = discipline.onContainer(),
+        unselectedContainer = MaterialTheme.colorScheme.surfaceContainerLow,
+        unselectedContent = MaterialTheme.colorScheme.onSurfaceVariant,
+        tag = { "period-${it.name}" },
         modifier = Modifier.semantics { contentDescription = "Reporting period" },
-    ) {
-        for (period in Period.values()) FilterChip(
-            selected = period == selected,
-            onClick = { select(period) },
-            label = { Text(period.label) },
-            modifier = Modifier.heightIn(min = 48.dp).testTag("period-${period.name}"),
-        )
-    }
+    )
 }
 
 internal class Kpi(
@@ -680,6 +904,7 @@ internal class Kpi(
     val value: String,
     val detail: String,
     val onClick: (() -> Unit)? = null,
+    val comparison: Comparison? = null,
 )
 
 /** Four tiles: two per row on phones, one per row with very large text, four on wide screens. */
@@ -707,23 +932,47 @@ internal fun KpiGrid(tiles: List<Kpi>) {
 
 @Composable
 private fun KpiTile(tile: Kpi, modifier: Modifier) {
-    val colors =
-        CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
-    val content: @Composable ColumnScope.() -> Unit = {
-        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(tile.title, style = MaterialTheme.typography.labelLarge)
+    // Flat figures, not cards: a divider above, the figure leading, label and context receding.
+    val content: @Composable () -> Unit = {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            Spacer(Modifier.height(6.dp))
+            Text(
+                tile.title,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             Text(
                 tile.value,
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.SemiBold,
+                style = MaterialTheme.typography.headlineMedium.copy(fontFeatureSettings = "tnum"),
+                fontWeight = FontWeight.Bold,
             )
-            Text(tile.detail, style = MaterialTheme.typography.bodySmall)
+            Text(
+                tile.detail,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            tile.comparison?.let { ComparisonPill(it, compact = true) }
+            if (tile.onClick != null)
+                Text(
+                    "Details ›",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.clearAndSetSemantics {},
+                )
         }
     }
     val tagged = modifier.semantics(mergeDescendants = true) {}.testTag("kpi-${tile.title}")
     val click = tile.onClick
-    if (click != null) Card(onClick = click, modifier = tagged, colors = colors, content = content)
-    else Card(modifier = tagged, colors = colors, content = content)
+    if (click != null)
+        Surface(
+            onClick = click,
+            modifier = tagged.heightIn(min = 48.dp),
+            color = Color.Transparent,
+        ) {
+            content()
+        }
+    else Box(tagged) { content() }
 }
 
 @Composable
@@ -837,7 +1086,7 @@ private fun <T> MoreDetail(
 }
 
 @Composable
-private fun ExerciseSelector(
+internal fun ExerciseSelector(
     options: List<Pair<String, String>>,
     selected: String,
     select: (String) -> Unit,
@@ -865,290 +1114,4 @@ private fun ExerciseSelector(
             )
         }
     }
-}
-
-@Composable
-private fun OneRepMaxChart(
-    points: List<DashboardAnalytics.OneRepMaxPoint>,
-    mass: (Double) -> String,
-    shortDate: (LocalDate) -> String,
-    friendlyDate: (LocalDate) -> String,
-    openWorkout: (String) -> Unit,
-) {
-    val known = points.withIndex().filter { it.value.kilograms != null }
-    if (known.isEmpty()) {
-        Text("No estimate for this exercise in this period.")
-        return
-    }
-    var selectedWeek by
-        rememberSaveable(points.first().weekStart.toString(), known.size) {
-            mutableStateOf(known.last().value.weekStart.toString())
-        }
-    val selectedIndex =
-        known.indexOfFirst { it.value.weekStart.toString() == selectedWeek }.takeIf { it >= 0 }
-            ?: known.lastIndex
-    val selected = known[selectedIndex].value
-    val line = MaterialTheme.colorScheme.primary
-    val fill = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
-    val grid = MaterialTheme.colorScheme.outlineVariant
-    val dot = MaterialTheme.colorScheme.surface
-    fun describe(point: DashboardAnalytics.OneRepMaxPoint) =
-        "Week of ${shortDate(point.weekStart)}: ${mass(requireNotNull(point.kilograms))} estimated"
-    val low = known.minOf { requireNotNull(it.value.kilograms) }
-    val high = known.maxOf { requireNotNull(it.value.kilograms) }
-
-    Surface(
-        color = MaterialTheme.colorScheme.primaryContainer,
-        shape = MaterialTheme.shapes.large,
-    ) {
-        Column(
-            Modifier.fillMaxWidth().padding(16.dp).testTag("selected-one-rep-max").semantics(
-                mergeDescendants = true
-            ) {},
-            verticalArrangement = Arrangement.spacedBy(2.dp),
-        ) {
-            Text(
-                "Week of ${friendlyDate(selected.weekStart)}",
-                style = MaterialTheme.typography.labelLarge,
-            )
-            Text(
-                "${mass(requireNotNull(selected.kilograms))} estimated",
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.SemiBold,
-            )
-            val setKilograms = selected.setKilograms
-            val reps = selected.reps
-            val date = selected.date
-            if (setKilograms != null && reps != null && date != null)
-                Text("From ${mass(setKilograms)} × $reps on ${friendlyDate(date)}")
-        }
-    }
-    FlowRow(verticalArrangement = Arrangement.Center) {
-        TextButton(
-            onClick = { selectedWeek = known[selectedIndex - 1].value.weekStart.toString() },
-            enabled = selectedIndex > 0,
-        ) {
-            Text("‹ Earlier")
-        }
-        TextButton(
-            onClick = { selectedWeek = known[selectedIndex + 1].value.weekStart.toString() },
-            enabled = selectedIndex < known.lastIndex,
-        ) {
-            Text("Later ›")
-        }
-        selected.sessionId?.let { id ->
-            TextButton(onClick = { openWorkout(id) }) { Text("Open workout") }
-        }
-    }
-    Canvas(
-        Modifier.fillMaxWidth()
-            .height(160.dp)
-            .testTag("one-rep-max-chart")
-            .clearAndSetSemantics {
-                contentDescription =
-                    "Estimated one-rep max by week. " +
-                        known.joinToString("; ") { describe(it.value) }
-                stateDescription = describe(selected)
-                customActions =
-                    known.map { (_, point) ->
-                        CustomAccessibilityAction("Select week of ${shortDate(point.weekStart)}") {
-                            selectedWeek = point.weekStart.toString()
-                            true
-                        }
-                    }
-            }
-            .pointerInput(points) {
-                detectTapGestures { position ->
-                    val step =
-                        if (points.size <= 1) 1f else size.width.toFloat() / (points.size - 1)
-                    val nearest = known.minByOrNull { abs(it.index * step - position.x) }
-                    nearest?.let { selectedWeek = it.value.weekStart.toString() }
-                }
-            }
-    ) {
-        val span = (high - low).takeIf { it > 0 } ?: 1.0
-        val bottom = size.height - 10.dp.toPx()
-        val top = 10.dp.toPx()
-        fun x(index: Int) =
-            if (points.size <= 1) size.width / 2 else size.width * index / (points.size - 1)
-        fun y(value: Double) =
-            (bottom - (value - low) / span * (bottom - top) * 0.85 - (bottom - top) * 0.05)
-                .toFloat()
-        for (fraction in listOf(0f, .5f, 1f)) {
-            val gy = top + (bottom - top) * fraction
-            drawLine(grid, Offset(0f, gy), Offset(size.width, gy), 1.dp.toPx())
-        }
-        if (known.size >= 2) {
-            val path = Path()
-            val area = Path()
-            known.forEachIndexed { n, (i, point) ->
-                val px = x(i)
-                val py = y(requireNotNull(point.kilograms))
-                if (n == 0) {
-                    path.moveTo(px, py)
-                    area.moveTo(px, bottom)
-                    area.lineTo(px, py)
-                } else {
-                    path.lineTo(px, py)
-                    area.lineTo(px, py)
-                }
-            }
-            area.lineTo(x(known.last().index), bottom)
-            area.close()
-            drawPath(area, fill)
-            drawPath(path, line, style = Stroke(3.dp.toPx(), cap = StrokeCap.Round))
-        }
-        known.forEachIndexed { n, (i, point) ->
-            val centre = Offset(x(i), y(requireNotNull(point.kilograms)))
-            val radius = if (n == selectedIndex) 7.dp.toPx() else 5.dp.toPx()
-            drawCircle(if (n == selectedIndex) line else dot, radius, centre)
-            drawCircle(line, radius, centre, style = Stroke(2.dp.toPx()))
-        }
-    }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(shortDate(points.first().weekStart), style = MaterialTheme.typography.bodySmall)
-        Text("Range ${mass(low)} – ${mass(high)}", style = MaterialTheme.typography.bodySmall)
-        Text(shortDate(points.last().weekStart), style = MaterialTheme.typography.bodySmall)
-    }
-    Text("Tap a point to inspect that week.", style = MaterialTheme.typography.bodySmall)
-}
-
-@Composable
-private fun LegendRow(
-    colour: Color,
-    label: String,
-    sets: Double,
-    total: Double,
-    decimal: (Double) -> String,
-) {
-    val share = (sets / total * 100).roundToInt()
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier =
-            Modifier.semantics(mergeDescendants = true) {
-                contentDescription = "$label: $share percent, ${decimal(sets)} working sets"
-            },
-    ) {
-        Surface(shape = CircleShape, color = colour, modifier = Modifier.size(12.dp)) {}
-        Spacer(Modifier.width(8.dp))
-        Text(label, modifier = Modifier.weight(1f))
-        Text("$share%", modifier = Modifier.widthIn(min = 44.dp))
-        Text("${decimal(sets)} sets", style = MaterialTheme.typography.bodySmall)
-    }
-}
-
-@Composable
-private fun MuscleGroupBreakdown(
-    overview: DashboardAnalytics.Strength,
-    decimal: (Double) -> String,
-) {
-    val scheme = MaterialTheme.colorScheme
-    val palette =
-        listOf(
-            scheme.primary,
-            scheme.tertiary,
-            scheme.secondary,
-            scheme.inversePrimary,
-            scheme.tertiaryContainer,
-            scheme.secondaryContainer,
-            scheme.primaryContainer,
-        )
-    val unclassifiedColour = scheme.outline
-    val primary = overview.muscleGroups.filter { it.primarySets > 0.0 }
-    val total = overview.workingSets.toDouble()
-    val track = scheme.surfaceContainerHighest
-    val stacked = LocalDensity.current.fontScale >= 1.5f
-    val donut: @Composable () -> Unit = {
-        Box(Modifier.size(140.dp), contentAlignment = Alignment.Center) {
-            Canvas(Modifier.fillMaxSize().clearAndSetSemantics {}) {
-                val stroke = 22.dp.toPx()
-                val inset = stroke / 2
-                val arcSize = Size(size.width - stroke, size.height - stroke)
-                drawArc(
-                    track,
-                    0f,
-                    360f,
-                    false,
-                    Offset(inset, inset),
-                    arcSize,
-                    style = Stroke(stroke),
-                )
-                var start = -90f
-                val segments =
-                    primary.mapIndexed { i, g -> palette[i % palette.size] to g.primarySets } +
-                        listOf(unclassifiedColour to overview.unclassifiedSets.toDouble())
-                for ((colour, sets) in segments) {
-                    if (sets <= 0.0) continue
-                    val sweep = (sets / total * 360f).toFloat()
-                    drawArc(
-                        colour,
-                        start,
-                        (sweep - 1.5f).coerceAtLeast(0.5f),
-                        false,
-                        Offset(inset, inset),
-                        arcSize,
-                        style = Stroke(stroke),
-                    )
-                    start += sweep
-                }
-            }
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    overview.workingSets.toString(),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                )
-                Text("sets", style = MaterialTheme.typography.bodySmall)
-            }
-        }
-    }
-    val legend: @Composable (Modifier) -> Unit = { modifier ->
-        Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            primary.forEachIndexed { i, group ->
-                LegendRow(
-                    palette[i % palette.size],
-                    group.group.label,
-                    group.primarySets,
-                    total,
-                    decimal,
-                )
-            }
-            if (overview.unclassifiedSets > 0)
-                LegendRow(
-                    unclassifiedColour,
-                    "Unclassified",
-                    overview.unclassifiedSets.toDouble(),
-                    total,
-                    decimal,
-                )
-        }
-    }
-    if (stacked) {
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            donut()
-            legend(Modifier.fillMaxWidth())
-        }
-    } else {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            donut()
-            legend(Modifier.weight(1f))
-        }
-    }
-    val secondary = overview.muscleGroups.filter { it.secondarySets > 0 }
-    if (secondary.isNotEmpty())
-        Text(
-            "Also involved secondarily (not added to the total): " +
-                secondary.joinToString(", ") {
-                    "${it.group.label} ${plural(it.secondarySets, "set")}"
-                },
-            style = MaterialTheme.typography.bodyMedium,
-        )
-    if (overview.unclassifiedSets > 0)
-        Text(
-            "Unclassified sets come from custom or changed exercises without catalogue muscle data.",
-            style = MaterialTheme.typography.bodySmall,
-        )
 }

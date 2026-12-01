@@ -1,6 +1,8 @@
 package org.racedaydreams.domain.presentation
 
+import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
+import org.racedaydreams.domain.body.MassUnit
 import org.racedaydreams.domain.coaching.Immutable
 import org.racedaydreams.domain.strength.GymWorkoutDefinition
 import org.racedaydreams.domain.strength.StrengthExercise
@@ -48,6 +50,45 @@ object StrengthPrescriptionText {
         return Immutable.copyList(lines)
     }
 
+    /**
+     * The short supporting facts shown beside a sets × reps badge ("Rest 1 min 30 s", "Moderate to
+     * hard effort", "Body weight"). The full sentences from [instructions] stay available behind
+     * the card's training details; this only shortens what is always visible.
+     */
+    @JvmStatic
+    fun supportingFacts(slot: GymWorkoutDefinition.Slot): List<String> {
+        val target = slot.target() ?: return Immutable.list()
+        val facts = mutableListOf<String>()
+        target.restSeconds()?.let {
+            facts.add(if (it == 0) "No rest" else "Rest ${shortDuration(it.toLong())}")
+        }
+        target.effort()?.let { effort ->
+            facts.add(
+                if (effort.scale() == GymWorkoutDefinition.EffortScale.RIR)
+                    "${range(effort.minimum(), effort.maximum())} reps in reserve"
+                else {
+                    val low = effortWord(effort.minimum())
+                    val high = effortWord(effort.maximum())
+                    (if (low == high) low else "$low to $high").replaceFirstChar {
+                        it.uppercase()
+                    } + " effort"
+                }
+            )
+        }
+        if (slot.exercise().mode() == StrengthExercise.Mode.BODYWEIGHT) facts.add("Body weight")
+        return Immutable.copyList(facts)
+    }
+
+    private fun shortDuration(seconds: Long): String {
+        val minutes = seconds / 60
+        val remainder = seconds % 60
+        return when {
+            minutes == 0L -> "$remainder s"
+            remainder == 0L -> "$minutes min"
+            else -> "$minutes min $remainder s"
+        }
+    }
+
     @JvmStatic
     fun effortDetails(effort: GymWorkoutDefinition.EffortRange?): String {
         if (effort == null) return "No effort target is specified."
@@ -57,10 +98,13 @@ object StrengthPrescriptionText {
             "RIR (repetitions in reserve): ${range(effort.minimum(),effort.maximum())} repetitions left before failure. This counts repetitions, not perceived effort."
     }
 
+    /** Weight reference text; loads are stored in kg and shown in [unit] (audit B-05). */
     @JvmStatic
+    @JvmOverloads
     fun weight(
         slot: GymWorkoutDefinition.Slot,
         proposed: GymWorkoutDefinition.Target?,
+        unit: MassUnit = MassUnit.KG,
     ): List<String> {
         if (
             !slot.exercise().measurement().usesLoad() ||
@@ -76,15 +120,15 @@ object StrengthPrescriptionText {
             else "weight reference"
         lines.add(
             if (current == null) "Your current target has no $label."
-            else "Your current $label is ${number(current)} kg."
+            else "Your current $label is ${mass(current, unit)}."
         )
         if (next != null && current != null && number(next) == number(current))
             lines.add("Your $label is unchanged in this suggestion.")
         else if (next != null)
             lines.add(
-                "The suggested new $label is ${number(next)} kg." +
+                "The suggested new $label is ${mass(next, unit)}." +
                     if (current != null)
-                        " That is ${prescriptionDifference(next,current)} kg ${if(next>=current) "more" else "less"} than your current reference."
+                        " That is ${difference(next, current, unit)} ${if(next>=current) "more" else "less"} than your current reference."
                     else ""
             )
         lines.add(
@@ -116,9 +160,11 @@ object StrengthPrescriptionText {
     }
 
     @JvmStatic
+    @JvmOverloads
     fun comparisons(
         slot: GymWorkoutDefinition.Slot,
         proposed: GymWorkoutDefinition.Target?,
+        unit: MassUnit = MassUnit.KG,
     ): List<TargetComparison> {
         val current = slot.target()
         val next = proposed ?: current
@@ -170,8 +216,8 @@ object StrengthPrescriptionText {
                 if (slot.exercise().mode() == StrengthExercise.Mode.WEIGHTED_BODYWEIGHT)
                     "Added weight reference"
                 else "Weight reference",
-                current?.referenceLoadKg()?.let { "${number(it)} kg" },
-                next?.referenceLoadKg()?.let { "${number(it)} kg" },
+                current?.referenceLoadKg()?.let { mass(it, unit) },
+                next?.referenceLoadKg()?.let { mass(it, unit) },
             )
         return Immutable.copyList(rows)
     }
@@ -188,8 +234,27 @@ object StrengthPrescriptionText {
         rows.add(TargetComparison(key, label, before, after, before != after))
     }
 
+    /** Kilograms keep their exact decimal text; other units are rounded to 0.01. */
+    private fun mass(kilograms: Double, unit: MassUnit): String =
+        if (unit == MassUnit.KG) "${number(kilograms)} kg" else MassText.label(kilograms, unit)
+
+    private fun difference(next: Double, current: Double, unit: MassUnit): String =
+        if (unit == MassUnit.KG) "${prescriptionDifference(next, current)} kg"
+        else MassText.label(kotlin.math.abs(next - current), unit)
+
     private fun reps(target: GymWorkoutDefinition.Target?): String? =
         target?.minimumReps()?.let { range(it.toDouble(), target.maximumReps()!!.toDouble()) }
+
+    /** One short line for the exercise in focus, such as "Target 3 × 6–8 reps · RIR 2–3". */
+    @JvmStatic
+    fun compactTarget(target: GymWorkoutDefinition.Target): String {
+        val task =
+            if (target.minimumReps() != null) "${reps(target)} reps"
+            else if (target.seconds() != null) duration(target.seconds()!!)
+            else number(target.metres()!!) + " m"
+        return "Target ${target.sets()} × $task" +
+            (compactEffort(target.effort())?.let { " · $it" } ?: "")
+    }
 
     @JvmStatic
     fun compactEffort(effort: GymWorkoutDefinition.EffortRange?): String? =

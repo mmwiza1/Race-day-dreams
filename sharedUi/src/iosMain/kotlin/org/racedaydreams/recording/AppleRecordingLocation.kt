@@ -4,6 +4,7 @@ package org.racedaydreams.recording
 
 import kotlin.math.floor
 import kotlin.math.roundToLong
+import kotlinx.cinterop.convert
 import kotlinx.cinterop.useContents
 import org.racedaydreams.domain.recording.RunMetricsEngine
 import org.racedaydreams.domain.time.Instant
@@ -11,14 +12,22 @@ import org.racedaydreams.domain.time.Instants
 import platform.CoreLocation.*
 import platform.Foundation.NSDate
 import platform.Foundation.NSError
-import platform.Foundation.NSProcessInfo
 import platform.Foundation.NSThread
 import platform.Foundation.timeIntervalSince1970
 import platform.darwin.NSObject
+import platform.posix.CLOCK_MONOTONIC_RAW
+import platform.posix.clock_gettime_nsec_np
 
 /** Device clocks for live recording. Recovery uses the stored times from the former process. */
 object AppleRecordingClock {
-    fun monotonicMillis(): Long = (NSProcessInfo.processInfo.systemUptime * 1_000).toLong()
+    /**
+     * Continuous monotonic time that keeps advancing while the device sleeps (Darwin's
+     * CLOCK_MONOTONIC_RAW, as mach_continuous_time), like Android's elapsedRealtime. The former
+     * systemUptime base stops during sleep, which could under-report a locked-screen run (audit
+     * A-R1). Values are only compared within one process; recovery uses stored times.
+     */
+    fun monotonicMillis(): Long =
+        (clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW.convert()) / 1_000_000u).toLong()
 
     fun now(): Instant = instant(NSDate().timeIntervalSince1970)
 
@@ -36,6 +45,7 @@ class AppleRecordingLocation(
     private val onFix: (RunMetricsEngine.Fix, Long, Instant) -> Unit,
     private val onUnavailable: (Long, Instant) -> Unit,
     private val onAuthorizationChanged: (Boolean) -> Unit,
+    private val onBatch: (Long, Int, Long?) -> Unit = { _, _, _ -> },
 ) {
     init {
         check(NSThread.isMainThread)
@@ -54,7 +64,14 @@ class AppleRecordingLocation(
                 val receivedMillis = AppleRecordingClock.monotonicMillis()
                 val receivedSeconds = NSDate().timeIntervalSince1970
                 val receivedWall = AppleRecordingClock.instant(receivedSeconds)
-                for (location in didUpdateLocations.filterIsInstance<CLLocation>()) {
+                val locations = didUpdateLocations.filterIsInstance<CLLocation>()
+                val oldest =
+                    locations
+                        .minOfOrNull { it.timestamp.timeIntervalSince1970 }
+                        ?.takeIf { it.isFinite() }
+                        ?.let { receivedMillis - ((receivedSeconds - it) * 1_000).roundToLong() }
+                onBatch(receivedMillis, locations.size, oldest)
+                for (location in locations) {
                     if (!listening) break
                     val timestamp = location.timestamp.timeIntervalSince1970
                     if (!timestamp.isFinite()) continue
@@ -101,6 +118,12 @@ class AppleRecordingLocation(
         check(NSThread.isMainThread)
         return authorized(manager)
     }
+
+    fun preciseLocationGranted(): Boolean? =
+        if (canStart())
+            manager.accuracyAuthorization ==
+                CLAccuracyAuthorization.CLAccuracyAuthorizationFullAccuracy
+        else null
 
     fun start() {
         check(canStart()) { "Location permission is required to record a run." }

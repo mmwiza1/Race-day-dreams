@@ -25,7 +25,11 @@ fun RunFeedbackSection(state: CoachUiState, model: CoachViewModel, activity: Act
                     RunScoreEngine.analyse(planned, activity, response)
                 }
         }
-    CoachHeading(if (planned == null) "Run Analysis" else "Run Score and feedback")
+    SectionLabel(
+        if (planned == null) "Run Analysis" else "Run Score and feedback",
+        Glyph.SPARK,
+        ChartHue.VIOLET,
+    )
     feedback?.let { SharedRunFeedbackCard(it) }
     if (planned != null) {
         if (state.proposals.isEmpty())
@@ -42,7 +46,7 @@ fun RunFeedbackSection(state: CoachUiState, model: CoachViewModel, activity: Act
         }
     }
     if (planned != null) {
-        CoachCard {
+        Panel {
             Text(
                 "Preserved planned workout · version ${version.version()}",
                 style = MaterialTheme.typography.titleMedium,
@@ -60,11 +64,13 @@ fun RunFeedbackSection(state: CoachUiState, model: CoachViewModel, activity: Act
     } else {
         var showLink by rememberSaveable { mutableStateOf(false) }
         if (currentPlan != null) {
-            TextButton(
-                onClick = { showLink = !showLink },
-                modifier = Modifier.heightIn(min = 48.dp),
-            ) {
-                Text("Link to a planned workout…")
+            ActionGroup(null) {
+                ActionRow(
+                    if (showLink) "Hide planned workouts" else "Link to a planned workout…",
+                    "Count this run as one of your recent planned sessions",
+                ) {
+                    showLink = !showLink
+                }
             }
             if (showLink)
                 currentPlan
