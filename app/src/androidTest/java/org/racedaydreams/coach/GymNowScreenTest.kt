@@ -19,10 +19,12 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -954,7 +956,24 @@ class GymNowScreenTest {
                 "Gym condition not met in 20 s: loading=${state.loading} busy=${state.busy} " +
                     "error=${state.error} notice=${state.notice} " +
                     "pending=${state.view?.pending() != null} form=${state.form} " +
-                    "sets=${execution()?.actualSets()?.size} status=${execution()?.status()}",
+                    "sets=${execution()?.actualSets()?.size} status=${execution()?.status()}" +
+                    "\nroot=${runCatching { compose.onRoot().fetchSemanticsNode().boundsInRoot }.getOrNull()}" +
+                    "\nsave=" +
+                    runCatching {
+                            compose
+                                .onAllNodesWithText("Save actual set")
+                                .fetchSemanticsNodes()
+                                .joinToString { "${it.boundsInRoot} ${it.config}" }
+                        }
+                        .getOrNull() +
+                    "\nfields=" +
+                    runCatching {
+                            compose
+                                .onAllNodes(hasSetTextAction())
+                                .fetchSemanticsNodes()
+                                .joinToString { "${it.boundsInRoot} ${it.config}" }
+                        }
+                        .getOrNull(),
                 timeout,
             )
         }
