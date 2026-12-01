@@ -240,7 +240,19 @@ confirm.
   - the simulator app build and iOS UI tests;
   - the focused Android shared job with lint.
 - **What was not run:** no PR, no full Android matrix and no screenshot regeneration.
-- The result is recorded in HANDOVER.md when known.
+- **Result.** The first run (46674568745, on `4ca50bf2`) failed on two test-only issues:
+  - `RecordingQualityTest` used the JVM-only `LocalDate.of`, which does not compile on Kotlin/Native;
+  - the new Android test class was missing from `RDD_FOCUSED_CLASSES`.
+- **Fix.** Both were fixed in
+  [`4c31465e`](https://github.com/mmwiza1/Race-day-dreams/commit/4c31465e). The re-run,
+  [46678548517](https://github.com/mmwiza1/Race-day-dreams/actions/runs/46678548517), **passed**:
+  - **android-shared:** the JVM and domain suites, the schema and backup protections, the app and
+    instrumentation build, lint and the focused emulator gate. The gate includes
+    `RecordingQualityAndroidTest`, and `RecordingAvailabilityTest` passed there, which confirms its
+    local failure is specific to this emulator;
+  - **apple-shared:** the shared Kotlin/Native tests (including `AppleRecordingQualityStorageTest`),
+    the framework link, the shared UI iOS tests, the simulator app build and the iOS UI suite;
+  - **apple-device:** skipped, because it was not requested.
 
 ## 10. Known limitations
 

@@ -97,9 +97,11 @@
   - Android API 28 emulator: the targeted recording, storage, backup and live-run classes.
 - **Pre-existing:** `RecordingAvailabilityTest` fails identically on the Part 1A baseline in this
   emulator (first-run page shown).
-- **iOS:** verified only in CI —
-  [run 46674568745](https://github.com/mmwiza1/Race-day-dreams/actions/runs/46674568745)
-  (`workflow_dispatch`, one run).
+- **iOS and the focused Android gate:** verified in CI.
+  - The first run (46674568745) exposed two test-only issues, fixed in `4c31465e`.
+  - The re-run, [run 46678548517](https://github.com/mmwiza1/Race-day-dreams/actions/runs/46678548517),
+    passed: Android shared and the emulator gate (including `RecordingAvailabilityTest`), and Apple
+    shared Native tests, framework, simulator build and UI suite.
 - **Test build:** no safe branch-signed delivery exists. The proposal (an owner-approved manual
   signing job producing a private artifact, version code 32) is in section 12 of the record. It
   needs owner approval.

@@ -20,9 +20,8 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 - Part 1C (recording quality, data integrity, final GPS hardening) is committed on
   `feature/0.19-running-reliability` from `52b21729`: `9736e2f6`, `4ca50bf2` and the documentation
   commit. Read [PART_1C_IMPLEMENTATION.md](docs/reliability-0.19/PART_1C_IMPLEMENTATION.md) first.
-- iOS is verified only in CI. Check
-  [run 46674568745](https://github.com/mmwiza1/Race-day-dreams/actions/runs/46674568745) and record
-  the result in the handover.
+- CI [run 46678548517](https://github.com/mmwiza1/Race-day-dreams/actions/runs/46678548517) on
+  `4c31465e` passed: the iOS and focused Android checks.
 - An owner test build needs the signing proposal in section 12 approved. Then comes the staged
   physical run in section 11. Do not claim GPS is fixed without it.
 - Stop for owner review. Part 1D or Part 2 needs explicit approval. No version bump, release or
