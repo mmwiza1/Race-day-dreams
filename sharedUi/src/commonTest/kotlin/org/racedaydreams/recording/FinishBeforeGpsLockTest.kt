@@ -2,6 +2,7 @@ package org.racedaydreams.recording
 
 import kotlin.test.*
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import org.racedaydreams.domain.recording.RunMetricsEngine
 import org.racedaydreams.domain.time.Instants
 
@@ -106,5 +107,42 @@ class FinishBeforeGpsLockTest {
         // Within the window, but a real run is never discarded by a second tap.
         assertEquals(SharedRecordingSessionCoordinator.FinishRequest.SAVE, c.requestFinish(3_500))
         assertEquals(SharedRecordingSessionCoordinator.FinishRequest.SAVE, c.requestFinish(3_600))
+    }
+
+    @Test
+    fun withoutARouteTheRunnerCanKeepTheRunAsTimeOnly() {
+        var timeOnly: Long? = null
+        val c =
+            SharedRecordingSessionCoordinator(
+                RecordingStageSession("s", "ACTIVE", Instants.ofEpochSecond(0), 0, 0),
+                object : RecordingStageRepository by repository {
+                    override fun unfinished() =
+                        RecordingStageSession("s", "ACTIVE", Instants.ofEpochSecond(0), 0, 0)
+
+                    override fun finishTimeOnly(
+                        session: RecordingStageSession,
+                        movingMillis: Long?,
+                        recovered: Boolean,
+                    ): String {
+                        timeOnly = movingMillis
+                        return "time-only"
+                    }
+                },
+                Dispatchers.Unconfined,
+                { 600_000L },
+                { null },
+            )
+        assertEquals(
+            SharedRecordingSessionCoordinator.FinishRequest.NEEDS_GPS,
+            c.requestFinish(1_000),
+        )
+        assertTrue(SharedRecordingSessionCoordinator.NEEDS_GPS_MESSAGE.contains("time-only"))
+        // Unconfined and non-suspending: the save completes synchronously.
+        var saved: String? = null
+        kotlinx.coroutines.CoroutineScope(Dispatchers.Unconfined).launch {
+            saved = c.finishTimeOnly()
+        }
+        assertEquals("time-only", saved)
+        assertEquals(600_000L, timeOnly)
     }
 }

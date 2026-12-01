@@ -152,7 +152,8 @@ fun sharedRecordingQualityNotice(
                 "moving time (longest ${minutesText(quality.longestGapMillis)})." +
                 observed +
                 " Distance and pace are not counted, so this run adds time but no distance to " +
-                "your totals, PBs or comparisons." +
+                "your totals, PBs or comparisons. If a watch or another app also recorded it, " +
+                "choose which record counts under Possible duplicate runs." +
                 acquisition
         }
         RecordingQualityLevel.TIME_ONLY ->

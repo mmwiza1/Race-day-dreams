@@ -68,10 +68,14 @@ class RunRecordingStoreTest : AndroidTestCase() {
         for (i in 61..70) assertTrue(deliver(fix(i * 1000L, 2.0 + (i - 60) * 3.0)))
         val qualifiedDistance = engine.status(70000).metres()
         engine.missingFix(100000, Instant.EPOCH.plusSeconds(100))
-        assertFalse(deliver(fix(71000, 35.0), 100000))
+        // Part 1B/1C: an ordered fix observed 1 s after the last one is kept however late it
+        // arrives (the 25 November mechanism); it was rejected before.
+        assertTrue(deliver(fix(71000, 35.0), 100000))
         assertTrue(deliver(fix(101000, 1000.0)))
+        // The 30 s silence is never bridged; a fix from the future is rejected with its reason.
+        assertFalse(deliver(fix(105000, 1012.0), 101500))
         assertTrue(deliver(fix(102000, 1003.0)))
-        assertEquals(qualifiedDistance + 3, engine.status(102000).metres(), 0.001)
+        assertEquals(qualifiedDistance + 6, engine.status(102000).metres(), 0.001)
         val expected = engine.points()
         val store = RecordingStore(context)
         store.start("qualified", Instant.EPOCH, 0)
@@ -81,7 +85,7 @@ class RunRecordingStoreTest : AndroidTestCase() {
         assertEquals(expected, RecordingStore(context).points("qualified"))
         val activityId = RecordingStore(context).finish(recovered, null)
         val activity = FeatureStore(context).activities().first { it.id() == activityId }
-        assertEquals(qualifiedDistance + 3, activity.distanceMetres()!!, 0.001)
+        assertEquals(qualifiedDistance + 6, activity.distanceMetres()!!, 0.001)
         assertEquals(
             expected.map { it.cumulativeMetres() },
             activity.samples().map { it.distanceMetres() },
@@ -110,12 +114,12 @@ class RunRecordingStoreTest : AndroidTestCase() {
             )
             .use { cursor ->
                 var found = false
-                while (cursor.moveToNext()) if (cursor.getString(0).contains("GPS_FIX_STALE"))
+                while (cursor.moveToNext()) if (cursor.getString(0).contains("GPS_FIX_FUTURE"))
                     found = true
                 assertTrue("Coordinate-free rejection reason lost during backup", found)
             }
         assertEquals(
-            qualifiedDistance + 3,
+            qualifiedDistance + 6,
             FeatureStore(context).activities().first { it.id() == activityId }.distanceMetres()!!,
             0.001,
         )
