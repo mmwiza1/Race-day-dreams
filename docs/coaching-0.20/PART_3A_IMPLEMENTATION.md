@@ -142,3 +142,34 @@ The local canonical journey got past week selection once the viewport matched CI
 The software emulator stopped producing screenshots after the timed strength form;
 no local pass is claimed for the complete capture journey. Use the accelerated
 CI results to verify the discard correction and canonical screenshot set.
+
+## Exact-head checks and iOS suite isolation
+
+The Android API 28/35/36 suite passed on `32a7dbf1`. The formatting-only retry
+resolved a Maven Central HTTP 429. GitHub committed 524 verified canonical
+screenshots as `82ba1161`, with source commit `32a7dbf1`. The capture commit
+contains only the screenshots and source metadata. The recorded fingerprint
+matches the tree and the affected canonical strength screens were visually
+reviewed. The [exact-head Android gate](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47072815554)
+passed every job after a single API 35 retry for the official result date-picker
+test. Its upgrade fixture preserved data across the in-place update and rejected
+a downgrade and a differently signed APK.
+
+The [exact-head Apple gate](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47072815457)
+passed Native tests, the unsigned iPhone build and the universal simulator build.
+The first simulator run was cancelled during startup. In the job-only retry,
+the favourite workout and location-permission test passed after 324 seconds;
+XCTest then reported process termination and launch failures in two other
+tests. Both tests subsequently passed after XCTest relaunched, but the overall
+command failed. The job ended at its outer timeout. The logs establish automation
+failures; they do not establish why the simulator failed to terminate or launch.
+
+The revised Apple workflow runs the long permission-and-relaunch case last in
+its own XCTest invocation. A skip filter on the first invocation and the matching
+only filter on the second retain the complete suite. Both invocations contribute
+to the exit status and retain individual logs and result bundles. The isolated
+case's seven-minute allowance covers the observed 324 seconds. The step budget
+accounts for starting XCTest twice and the job budget leaves time to upload
+evidence after a slow compile or boot. No test source or application source changed.
+Bash syntax and mocked success/failure propagation passed locally. Confirm the
+real unfiltered combined coverage and exact-head gates on GitHub before merge.
