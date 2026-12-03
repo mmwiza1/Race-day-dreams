@@ -705,6 +705,43 @@ class GymNowScreenTest {
     }
 
     @Test
+    fun manualBaselineConfirmationSavesExistingValues() {
+        val baseline =
+            org.racedaydreams.domain.baseline.ManualBaselineInput(
+                24.0,
+                3.0,
+                10.0,
+                null,
+                null,
+                null,
+                null,
+                8,
+            )
+        var submitted: org.racedaydreams.domain.baseline.ManualBaselineInput? = null
+        val dark =
+            androidx.test.platform.app.InstrumentationRegistry.getArguments()
+                .getString("part2Evidence") == "dark"
+        compose.setContent {
+            RaceDayTheme(darkTheme = dark, dynamicColour = false) {
+                Surface(Modifier.fillMaxSize()) {
+                    SharedManualBaselineScreen(
+                        CoachUiState(manualBaseline = baseline),
+                        decimal = { it.toString() },
+                        formatPaceSeconds = { it.toString() },
+                        save = { submitted = it },
+                        onDone = {},
+                    )
+                }
+            }
+        }
+        val confirm = compose.onNodeWithText("Still accurate: confirm my details")
+        confirm.performScrollTo().assertIsDisplayed().assertIsEnabled()
+        compose.reviewRootCapture(application, "manual-baseline-confirmation")
+        confirm.performClick()
+        compose.runOnIdle { assertEquals(baseline, submitted) }
+    }
+
+    @Test
     fun explicitPausedRecoveryRetainsTimedActualsAndUnsubmittedFormAtLargeTextInDarkMode() {
         val retained = SavedStateHandle()
         install(retained, largeDark = true)

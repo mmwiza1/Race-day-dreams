@@ -40,6 +40,7 @@ internal fun StrengthForm(
     plannedDate: LocalDate?,
     editing: StrengthSession? = null,
     onLeave: (() -> Unit)? = null,
+    onDraftChanged: (Boolean) -> Unit = {},
     done: () -> Unit,
 ) {
     val today = LocalDate.now()
@@ -284,6 +285,7 @@ internal fun StrengthForm(
                     ?.toMinutes()
                     ?.toString()
                     .orEmpty()
+    SideEffect { onDraftChanged(draftChanged) }
     BackHandler(enabled = onLeave != null && (draftChanged || saving)) {
         if (!saving) confirmLeave = true
     }
@@ -519,6 +521,8 @@ internal fun StrengthForm(
                                                 .copy(id = UUID.randomUUID().toString())
                                         )
                                 )
+                            exerciseSaved = false
+                            exerciseNotice = null
                             error = null
                         },
                     )
@@ -598,7 +602,28 @@ internal fun StrengthForm(
             savedBlocks.forEach { (index, block) ->
                 val id = block.substringBefore('\t')
                 val name = s.exercises.firstOrNull { it.id() == id }?.name() ?: id
-                val count = block.substringAfter('\t').count { it == ';' } + 1
+                val savedSets = block.substringAfter('\t').split(';').map(::decodeSet)
+                val count = savedSets.size
+                val summary =
+                    savedSets
+                        .lastOrNull { !it.warmUp() }
+                        ?.let {
+                            StrengthMeasurements.display(
+                                it,
+                                unit,
+                                if (imperial) UnitSystem.IMPERIAL else UnitSystem.METRIC,
+                            )
+                        }
+                val remove: () -> Unit = {
+                    blocks = ArrayList(blocks.filterIndexed { i, _ -> i != index })
+                    if (activeIndex == index) {
+                        activeIndex = -1
+                        sets = arrayListOf()
+                        exerciseSaved = false
+                        exerciseNotice = null
+                        clearEntry()
+                    } else if (activeIndex > index) activeIndex--
+                }
                 Surface(
                     shape = MaterialTheme.shapes.large,
                     color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -614,7 +639,11 @@ internal fun StrengthForm(
                             Column(Modifier.weight(1f)) {
                                 Text(name, style = MaterialTheme.typography.titleSmall)
                                 Text(
-                                    "$count ${if (count == 1) "set" else "sets"}",
+                                    listOfNotNull(
+                                            "$count ${if (count == 1) "set" else "sets"}",
+                                            summary,
+                                        )
+                                        .joinToString(" · "),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -623,31 +652,14 @@ internal fun StrengthForm(
                                 SavedExerciseActions(
                                     name,
                                     edit = { switchExercise(id, index) },
-                                    remove = {
-                                        blocks =
-                                            ArrayList(blocks.filterIndexed { i, _ -> i != index })
-                                        if (activeIndex == index) {
-                                            activeIndex = -1
-                                            sets = arrayListOf()
-                                            exerciseSaved = false
-                                            clearEntry()
-                                        } else if (activeIndex > index) activeIndex--
-                                    },
+                                    remove = remove,
                                 )
                         }
                         if (enlarged)
                             SavedExerciseActions(
                                 name,
                                 edit = { switchExercise(id, index) },
-                                remove = {
-                                    blocks = ArrayList(blocks.filterIndexed { i, _ -> i != index })
-                                    if (activeIndex == index) {
-                                        activeIndex = -1
-                                        sets = arrayListOf()
-                                        exerciseSaved = false
-                                        clearEntry()
-                                    } else if (activeIndex > index) activeIndex--
-                                },
+                                remove = remove,
                             )
                     }
                 }

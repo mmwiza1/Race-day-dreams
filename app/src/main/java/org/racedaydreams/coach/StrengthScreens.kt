@@ -1,5 +1,6 @@
 package org.racedaydreams.coach
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -22,6 +23,8 @@ import org.racedaydreams.domain.strength.*
     var logging by rememberSaveable(planned){mutableStateOf(plannedDate!=null)};var historical by rememberSaveable{mutableStateOf(false)}
 
     val draftState = rememberSaveableStateHolder()
+    var draftPending by rememberSaveable { mutableStateOf(false) }
+    BackHandler(enabled = section == "log" && !logging && draftPending) { logging = true }
     var savedWorkout by rememberSaveable { mutableStateOf(false) }
     val progression=remember(state.strengthSessions){StrengthAnalytics.progression(state.strengthSessions)}
     val timeline=remember(state.strengthSessions,state.historicalStrength){StrengthProgression.timeline(state.strengthSessions,state.historicalStrength)}
@@ -40,20 +43,21 @@ import org.racedaydreams.domain.strength.*
         if (logging) {
             val draftKey = "log:${plannedDate ?: "free"}"
             draftState.SaveableStateProvider(draftKey) {
-                StrengthForm(state, model, plannedDate, onLeave = onLeave) {
+                StrengthForm(state, model, plannedDate, onLeave = onLeave, onDraftChanged = { draftPending = it }) {
                     draftState.removeState(draftKey)
+                    draftPending = false
                     logging = false
                     routineDate = null
                     savedWorkout = true
                 }
             }
-            TextButton(onClick = { logging = false }, modifier = Modifier.heightIn(min = CoachSpace.Touch)) {
+            TextButton(onClick = { logging = false }, enabled = !state.busy, modifier = Modifier.heightIn(min = CoachSpace.Touch)) {
                 Text("Hide workout form")
             }
         } else {
             if (savedWorkout) StrengthSavedNotice()
             CoachButton("Log strength workout") {
-                routineDate = null
+                if (!draftPending) routineDate = null
                 savedWorkout = false
                 logging = true
             }
