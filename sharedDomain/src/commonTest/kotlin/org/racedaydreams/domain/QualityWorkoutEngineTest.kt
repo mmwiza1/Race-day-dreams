@@ -433,15 +433,22 @@ class QualityWorkoutEngineTest {
             // Both really are two-day schedules.
             assertEquals(2, runsPerWeek(reduced), strategy.name)
             assertEquals(2, runsPerWeek(direct), strategy.name)
-            // The same intensity: no structured sessions, weekly strides on the easy run, and an
-            // explanation that says why two days don't unlock sessions.
+            // The same intensity. Part 3 (owner decision): an established, consistent runner on two
+            // days gets a controlled session every other week, never the Performance dose, with
+            // strides on the easy run in the other weeks.
             assertEquals(quality(direct).size, quality(reduced).size, strategy.name)
-            assertTrue(quality(reduced).isEmpty(), strategy.name)
             for (p in listOf(reduced, direct)) {
+                val sessions = quality(p)
+                assertTrue(sessions.isNotEmpty(), strategy.name)
+                val weeks = sessions.map { (it.date().toEpochDay() - start.toEpochDay()) / 7 }
+                assertEquals(weeks.size, weeks.distinct().size)
+                for (i in 1 until weeks.size) assertTrue(weeks[i] - weeks[i - 1] >= 2, "$weeks")
+                assertTrue(
+                    sessions.all { it.note()!!.contains("every other week on two running days") }
+                )
                 val strides = p.workouts().filter(::hasStrides)
-                assertTrue(strides.size >= 20, "${strategy.name} strides ${strides.size}")
+                assertTrue(strides.size >= 8, "${strategy.name} strides ${strides.size}")
                 assertTrue(strides.none { it.category() == WorkoutCategory.LONG_RUN })
-                assertTrue(strides.first().note()!!.contains("need at least three running days"))
             }
         }
         // The same runner on three effective days still gets one structured session a week.

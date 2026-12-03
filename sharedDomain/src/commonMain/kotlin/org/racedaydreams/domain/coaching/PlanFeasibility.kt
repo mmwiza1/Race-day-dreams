@@ -158,6 +158,22 @@ object PlanFeasibility {
                 Level.LIMITED,
                 "There ${if (weeks == 1) "is 1 week" else "are $weeks weeks"} until race day. Plans for a $label usually allow at least ${ref.usualWeeks} weeks to build up gradually.",
             )
+        // Part 3: limited training time is not concealed. Weeks whose everyday runs were cut to
+        // the runner's usual session time say so in their notes; several such weeks lower the
+        // rating and are explained.
+        val budgetWeeks =
+            training
+                .filter {
+                    it.note()?.contains("session budget; the difference is not added") == true
+                }
+                .map { (it.date().toEpochDay() - plan.startDate().toEpochDay()) / 7 }
+                .distinct()
+                .size
+        if (budgetWeeks >= 3)
+            lower(
+                Level.LIMITED,
+                "Your usual session time keeps everyday runs shorter than planned in $budgetWeeks weeks, so those weeks are below their planned distance.",
+            )
         if (runs != null && runs <= 2 && longer)
             lower(
                 Level.LIMITED,
@@ -211,6 +227,8 @@ object PlanFeasibility {
             }
         if (preparationShort && runs != null && runs < 4)
             alternatives += "Add a running day if your week allows."
+        if (budgetWeeks >= 3)
+            alternatives += "Allow more time on some days, or choose a later race."
         if (targetUnsupported)
             alternatives +=
                 "Run a shorter race first to see where your fitness is, or switch to a completion goal."

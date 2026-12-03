@@ -41,13 +41,31 @@ internal object BlockReassessment {
         val completed: Int,
         val plannedKm: Double,
         val longestKm: Double,
+        /** Part 3: the longest recorded run in the last two weeks, in minutes (0 if none). */
+        val recentLongestMinutes: Long = 0,
+        /** Part 3: runs recorded in each of the four weeks. */
+        val weeklyRuns: List<Int> = List(4) { 0 },
+        /** Part 3: planned distance in each of the four weeks (0 before the plan started). */
+        val plannedWeeklyKm: List<Double> = List(4) { 0.0 },
     ) {
-        /** Weeks with recorded distance; weeks without are unknown, not zero. */
-        fun distanceWeeks(): Int = weeklyKm.count { it > 0 }
+        /**
+         * Part 3: weeks that represent training: a known distance from at least two runs. A week
+         * holding only one run (for example one short comeback run) is observed, not
+         * representative, and is left out of averages like a week without records.
+         */
+        private fun representative(i: Int) = weeklyKm[i] > 0 && (weeklyRuns.getOrNull(i) ?: 2) >= 2
 
-        /** Average over weeks with recorded distance only. */
+        /** Representative weeks with recorded distance; others are unknown, not zero. */
+        fun distanceWeeks(): Int = weeklyKm.indices.count(::representative)
+
+        /** Average over representative weeks only. */
         fun recordedAverage(): Double =
-            if (distanceWeeks() == 0) 0.0 else weeklyKm.filter { it > 0 }.sum() / distanceWeeks()
+            if (distanceWeeks() == 0) 0.0
+            else weeklyKm.indices.filter(::representative).sumOf { weeklyKm[it] } / distanceWeeks()
+
+        /** The highest representative week, or 0. */
+        fun toleratedWeek(): Double =
+            weeklyKm.indices.filter(::representative).maxOfOrNull { weeklyKm[it] } ?: 0.0
     }
 
     fun evidence(
@@ -60,6 +78,7 @@ internal object BlockReassessment {
         val weeklyKm = MutableList(4) { 0.0 }
         val weeklyRuns = MutableList(4) { 0 }
         var longest = 0.0
+        var recentMinutes = 0L
         // Part 1C: a week holding an incomplete recording has unknown distance, not less.
         val incomplete = BooleanArray(4)
         for (run in counted) {
@@ -72,16 +91,25 @@ internal object BlockReassessment {
             val km = (run.distanceMetres() ?: 0.0) / 1000
             weeklyKm[week] += km
             longest = max(longest, km)
+            if (!coachingBefore(date, end.minusDays(14)))
+                recentMinutes =
+                    max(
+                        recentMinutes,
+                        (run.end().getEpochSecond() - run.start().getEpochSecond()) / 60,
+                    )
         }
         for (week in 0 until 4) if (incomplete[week]) weeklyKm[week] = 0.0
         var planned = 0
         var completed = 0
         var plannedKm = 0.0
+        val plannedWeekly = MutableList(4) { 0.0 }
         for (w in reviewed) {
             if (w.category() == WorkoutCategory.RACE) continue
             if (coachingBefore(w.date(), window) || !coachingBefore(w.date(), end)) continue
             planned++
             plannedKm += w.distanceKm() ?: 0.0
+            plannedWeekly[((w.date().toEpochDay() - window.toEpochDay()) / 7).toInt()] +=
+                w.distanceKm() ?: 0.0
             val a = actual[w.id()]
             if (a != null && coachingBefore(coachingDate(a), end)) completed++
         }
@@ -92,6 +120,9 @@ internal object BlockReassessment {
             completed,
             plannedKm,
             longest,
+            recentMinutes,
+            weeklyRuns,
+            plannedWeekly,
         )
     }
 
@@ -101,6 +132,8 @@ internal object BlockReassessment {
         end: LocalDate,
         concerns: Boolean,
         recurringMisses: Boolean,
+        /** Part 3: each workout's first prescription, to resume towards after a hold or rebuild. */
+        original: Map<String, PlannedWorkout> = emptyMap(),
     ): Result {
         val observations = mutableListOf<String>()
         val goal = version.goalSnapshot().raceGoal()
@@ -117,9 +150,24 @@ internal object BlockReassessment {
                     "No runs were recorded in the last four weeks. If you have been running, check that your watch or health app is syncing; if you have not, record a break so your plan can offer a return bridge. Your plan is not changed on missing data."
             return Result(observations, null, null)
         }
-        if (evidence.recordedWeeks < 4)
+        // Part 3: weeks before the plan started are not counted as missing.
+        val planWeeks =
+            (0 until 4).count {
+                end.minusDays(28L - 7 * it).plusDays(6).toEpochDay() >=
+                    version.plan().startDate().toEpochDay()
+            }
+        val missingWeeks =
+            (0 until 4).count {
+                evidence.weeklyRuns.getOrNull(it) == 0 &&
+                    end.minusDays(28L - 7 * it).plusDays(6).toEpochDay() >=
+                        version.plan().startDate().toEpochDay()
+            }
+        if (planWeeks > 0 && missingWeeks > 0)
             observations +=
-                "${4 - evidence.recordedWeeks} of the last four weeks have no recorded runs. They are treated as unknown, not as rest, so no increase is suggested from them."
+                (if (planWeeks == 1) "Last week has no recorded runs. It is"
+                else
+                    "$missingWeeks of the last $planWeeks weeks ${if (missingWeeks == 1) "has" else "have"} no recorded runs. ${if (missingWeeks == 1) "It is" else "They are"}") +
+                    " treated as unknown, not as rest, so no increase is suggested from ${if (missingWeeks == 1) "it" else "them"}."
         // Realism: much of the planned training was missed close to the race.
         if (
             daysToRace != null &&
@@ -129,7 +177,13 @@ internal object BlockReassessment {
         )
             observations +=
                 "Only ${evidence.completed} of ${evidence.planned} planned runs were recorded in the last four weeks, with ${daysToRace / 7} weeks to race day. Your current training may no longer fully support this race${if (goal.mode() == GoalMode.TARGET_TIME) " or your target time" else ""}. You could keep it as a completion or run/walk goal, or choose a later race. Missed runs are not made up."
-        if (concerns || nextAverage <= 0) return Result(observations, null, null)
+        if (concerns) return Result(observations, null, null)
+        // Part 3: time-based (run/walk) plans progress by the calendar, so check the coming
+        // sessions against what the runner has actually completed recently.
+        repeatLevel(version, evidence, end, upcoming, daysToRace)?.let {
+            return Result(observations + it.first, it.second, it.third)
+        }
+        if (nextAverage <= 0) return Result(observations, null, null)
 
         // Rebuild: recent running is well below the coming weeks.
         if (
@@ -198,6 +252,61 @@ internal object BlockReassessment {
             }
         }
 
+        // Part 3, hold: the coming weeks rise above anything recently recorded while planned runs
+        // were being missed. Calendar weeks passing are not evidence that the progression was
+        // tolerated, so the runner may hold near their recent level for two weeks instead.
+        val tolerated = evidence.toleratedWeek()
+        if (
+            evidence.distanceWeeks() >= 2 &&
+                tolerated > 0 &&
+                nextAverage > tolerated * 1.10 &&
+                evidence.planned >= 4 &&
+                evidence.completed < evidence.planned * .8 &&
+                (daysToRace == null || daysToRace >= 14)
+        ) {
+            if (recurringMisses) {
+                observations +=
+                    "The coming weeks rise above your recent running (up to about ${rounded(tolerated)} km a week) while the same day keeps being missed. Editing your regular days rebuilds the plan around the days you actually run; no catch-up mileage is added."
+                return Result(observations, null, null)
+            }
+            val ceiling = tolerated * 1.05
+            val replacements = mutableListOf<PlannedWorkout>()
+            for (i in 0 until 2) {
+                val workouts = week(version, end.plusWeeks(i.toLong()))
+                val total = workouts.sumOf { it.distanceKm() ?: 0.0 }
+                if (total <= ceiling) continue
+                for (w in workouts) {
+                    val km = w.distanceKm() ?: continue
+                    val held =
+                        scale(
+                            w,
+                            ceiling / total,
+                            "Held near your recent running while planned runs were being missed; missed sessions are not made up.",
+                            roundDistanceDown = true,
+                        )
+                    if (held.distanceKm() != km) replacements += held
+                }
+            }
+            if (replacements.isNotEmpty())
+                return Result(
+                    observations,
+                    "The next two weeks rise to about ${rounded(nextAverage)} km, but your recorded weeks reached about ${rounded(tolerated)} km and ${evidence.planned - evidence.completed} of ${evidence.planned} planned runs were not recorded. Consider holding near your recent level for two weeks before building again. Missed sessions are not made up, and keeping the plan is also fine.",
+                    WeeklyCoaching.Choice(
+                        "hold-progression",
+                        "Hold near my recent running for two weeks",
+                        replacements,
+                    ),
+                )
+        }
+
+        // Part 3, resume: the coming weeks are held below their original prescription (after a
+        // rebuild, hold or reduction) and the runner has completed what was planned recently. The
+        // next two weeks may grow by up to about 10% a week from the recent level, never beyond
+        // the original prescription, so a held plan does not stay held for the rest of the build.
+        resume(version, evidence, end, original, daysToRace)?.let {
+            return Result(observations, it.first, it.second)
+        }
+
         // Progress: everything planned was done and the runner consistently ran more.
         val maintains =
             goal.distance() == RaceDistance.GENERAL_FITNESS &&
@@ -208,7 +317,12 @@ internal object BlockReassessment {
                 evidence.planned >= 4 &&
                 evidence.completed == evidence.planned &&
                 evidence.plannedKm > 0 &&
-                evidence.weeklyKm.all { it >= evidence.plannedKm / 4 * 1.15 } &&
+                // Part 3: every one of the four weeks was planned and exceeded (pre-plan weeks
+                // no longer dilute the planned average).
+                evidence.plannedWeeklyKm.all { it > 0 } &&
+                evidence.weeklyKm.indices.all {
+                    evidence.weeklyKm[it] >= evidence.plannedWeeklyKm[it] * 1.15
+                } &&
                 (daysToRace == null || daysToRace >= 35)
         ) {
             val replacements = mutableListOf<PlannedWorkout>()
@@ -257,6 +371,106 @@ internal object BlockReassessment {
         return Result(observations, null, null)
     }
 
+    private fun resume(
+        version: PlanVersion,
+        evidence: Evidence,
+        end: LocalDate,
+        original: Map<String, PlannedWorkout>,
+        daysToRace: Long?,
+    ): Pair<String, WeeklyCoaching.Choice>? {
+        if (original.isEmpty() || daysToRace != null && daysToRace < 21) return null
+        // Recent tolerance: the last two weeks were planned, representative and completed.
+        val recentPlanned = evidence.plannedWeeklyKm.takeLast(2)
+        val recentDone = evidence.weeklyKm.takeLast(2)
+        if (recentPlanned.any { it <= 0 } || recentDone.any { it <= 0 }) return null
+        if (recentDone.indices.any { recentDone[it] < recentPlanned[it] * .9 }) return null
+        if (evidence.planned < 4 || evidence.completed < evidence.planned * .9) return null
+        // The level resumed from: the recent planned level, or the recent average actually run if
+        // lower, so one unusually large week (a race, say) cannot restore the plan by itself.
+        val level = min(recentPlanned.maxOrNull()!!, recentDone.average())
+        val replacements = mutableListOf<PlannedWorkout>()
+        var below = false
+        for (i in 0 until 2) {
+            val monday = end.plusWeeks(i.toLong())
+            // Never lift a taper week: the taper starts from what the runner is doing now.
+            if (
+                OriginalTrainingPlanGenerator.phaseAt(version.plan().phases(), monday) ==
+                    TrainingPhase.Kind.TAPER
+            )
+                continue
+            val workouts = week(version, monday)
+            val total = workouts.sumOf { it.distanceKm() ?: 0.0 }
+            val originalTotal = workouts.sumOf { (original[it.id()] ?: it).distanceKm() ?: 0.0 }
+            if (total <= 0 || originalTotal <= total * 1.1) continue
+            below = true
+            val target = minOf(originalTotal, level * (if (i == 0) 1.1 else 1.2))
+            if (target <= total + .1) continue
+            val factor = target / total
+            for (w in workouts) {
+                val km = w.distanceKm() ?: continue
+                val first = original[w.id()] ?: continue
+                val firstKm = first.distanceKm() ?: continue
+                if (firstKm <= km + .05) continue
+                replacements +=
+                    if (km * factor >= firstKm - .05) first
+                    else
+                        scale(
+                            w,
+                            km * factor / km,
+                            "Resuming gradually towards your original plan after completing your recent weeks; missed sessions are not made up.",
+                            roundDistanceDown = true,
+                        )
+            }
+        }
+        if (!below || replacements.isEmpty()) return null
+        return "You completed your planned running for the last two weeks (about ${rounded(level)} km a week), while the coming weeks are held below your original plan. If that felt manageable, you could resume building gradually: the next two weeks grow by up to about 10% a week towards your original plan. Missed sessions are not made up, and keeping the current plan is also fine." to
+            WeeklyCoaching.Choice("resume", "Resume building towards my plan", replacements)
+    }
+
+    /**
+     * Part 3: for a time-based (run/walk) plan, when the coming sessions are much longer than any
+     * run recorded in the last two weeks and planned sessions were missed, offer to repeat a level
+     * the runner has completed for two weeks. Durations are capped at about 10% beyond the longest
+     * recent run (at least 15 minutes); nothing is added to make up missed sessions.
+     */
+    private fun repeatLevel(
+        version: PlanVersion,
+        evidence: Evidence,
+        end: LocalDate,
+        upcoming: List<PlannedWorkout>,
+        daysToRace: Long?,
+    ): Triple<List<String>, String, WeeklyCoaching.Choice>? {
+        if (upcoming.isEmpty() || upcoming.any { it.distanceKm() != null || it.duration() == null })
+            return null
+        if (daysToRace != null && daysToRace < 14) return null
+        val nextLongest = upcoming.maxOf { it.duration()!!.getSeconds() / 60 }
+        val recent = evidence.recentLongestMinutes
+        if (recent <= 0 || recent >= nextLongest * .7 || evidence.completed >= evidence.planned)
+            return null
+        val ceiling = max(15L, (recent * 1.1).toLong())
+        val replacements =
+            upcoming.mapNotNull { w ->
+                val minutes = w.duration()!!.getSeconds() / 60
+                if (minutes <= ceiling) null
+                else
+                    scale(
+                        w,
+                        ceiling.toDouble() / minutes,
+                        "Repeating a level you have completed; missed sessions are not made up.",
+                    )
+            }
+        if (replacements.isEmpty()) return null
+        return Triple(
+            emptyList(),
+            "Your recent runs lasted up to about $recent minutes, while the coming sessions go up to $nextLongest minutes and some planned sessions were missed. Consider repeating a shorter level for two weeks (up to about $ceiling minutes) before moving on. Missed sessions are not made up, and keeping the plan is also fine.",
+            WeeklyCoaching.Choice(
+                "repeat-level",
+                "Repeat a shorter level for two weeks",
+                replacements,
+            ),
+        )
+    }
+
     /** Planned training (not the race) in the week starting [from]. */
     private fun week(version: PlanVersion, from: LocalDate): List<PlannedWorkout> =
         version.plan().workouts().filter {
@@ -266,7 +480,7 @@ internal object BlockReassessment {
         }
 
     /** Whether the rebuilt plan lowers the race-readiness rating; judged as a finish goal. */
-    private fun realism(version: PlanVersion, replacements: List<PlannedWorkout>): String? {
+    internal fun realism(version: PlanVersion, replacements: List<PlannedWorkout>): String? {
         val goal = version.goalSnapshot().raceGoal()
         if (goal.raceDate() == null) return null
         val finish =

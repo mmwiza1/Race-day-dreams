@@ -9,6 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
@@ -32,6 +33,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -703,6 +705,43 @@ class GymNowScreenTest {
     }
 
     @Test
+    fun manualBaselineConfirmationSavesExistingValues() {
+        val baseline =
+            org.racedaydreams.domain.baseline.ManualBaselineInput(
+                24.0,
+                3.0,
+                10.0,
+                null,
+                null,
+                null,
+                null,
+                8,
+            )
+        var submitted: org.racedaydreams.domain.baseline.ManualBaselineInput? = null
+        val dark =
+            androidx.test.platform.app.InstrumentationRegistry.getArguments()
+                .getString("part2Evidence") == "dark"
+        compose.setContent {
+            RaceDayTheme(darkTheme = dark, dynamicColour = false) {
+                Surface(Modifier.fillMaxSize()) {
+                    SharedManualBaselineScreen(
+                        CoachUiState(manualBaseline = baseline),
+                        decimal = { it.toString() },
+                        formatPaceSeconds = { it.toString() },
+                        save = { submitted = it },
+                        onDone = {},
+                    )
+                }
+            }
+        }
+        val confirm = compose.onNodeWithText("Still accurate: confirm my details")
+        confirm.performScrollTo().assertIsDisplayed().assertIsEnabled()
+        compose.reviewRootCapture(application, "manual-baseline-confirmation")
+        confirm.performClick()
+        compose.runOnIdle { assertEquals(baseline, submitted) }
+    }
+
+    @Test
     fun explicitPausedRecoveryRetainsTimedActualsAndUnsubmittedFormAtLargeTextInDarkMode() {
         val retained = SavedStateHandle()
         install(retained, largeDark = true)
@@ -713,9 +752,16 @@ class GymNowScreenTest {
         }
         await { execution()?.slots()?.size == 1 }
         enter("Actual duration · seconds", "20")
-        click("Save actual set")
+        androidx.test.espresso.Espresso.closeSoftKeyboard()
+        compose
+            .onNodeWithText("Save actual set")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .assertIsEnabled()
+            .performSemanticsAction(SemanticsActions.OnClick)
         await { execution()?.actualSets()?.size == 1 }
         enter("Actual duration · seconds", "25")
+        androidx.test.espresso.Espresso.closeSoftKeyboard()
         val unsubmittedId = model.state.value.form.id
         click("Pause workout")
         await { execution()?.status() == GymExecution.Status.PAUSED }
@@ -750,7 +796,12 @@ class GymNowScreenTest {
         compose.onNodeWithText("Actual duration · seconds").performScrollTo().assertIsNotEnabled()
         click("Resume workout")
         await { execution()?.status() == GymExecution.Status.ACTIVE }
-        click("Save actual set")
+        compose
+            .onNodeWithText("Save actual set")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .assertIsEnabled()
+            .performSemanticsAction(SemanticsActions.OnClick)
         await { execution()?.actualSets()?.size == 2 }
         assertEquals(
             listOf(20L, 25L),

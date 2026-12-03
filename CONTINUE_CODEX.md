@@ -15,7 +15,76 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Active task — 0.19 running reliability programme, Part 1C · MAJOR
+## Active task — Part 3A and authorised 0.20 integration/publication
+
+- Continue `feature/0.20-coaching-correctness` from preserved Claude head `fa886a8b`.
+- Owner authorised completing Part 3A, final release gates, squash merge and publication.
+  Earlier Part 3 owner-review stops are superseded.
+- Read [Part 3A partial checkpoint](docs/coaching-0.20/PART_3A_IMPLEMENTATION.md).
+  Worktree `/tmp/rdd-020` uses temporary storage because /workspace is full.
+- Integration [draft PR #59](https://github.com/mmwiza1/Race-day-dreams/pull/59)
+  includes `0d32a0e4` and the 0.20.0-test1 / 33 release preparation. Follow the
+  latest Part 3A continuation entry for candidate commits, CI and visual evidence.
+- The focused Android journeys and light/200% dark capture review passed on API 28.
+  Check the live PR for full API 28/35/36, Apple and canonical screenshot status.
+  Merge and verify signed publication only after the required checks pass on the
+  source being merged. Main and publication remain at 0.19 at this checkpoint.
+- Those Android journeys now pass. Commit `82ba1161` contains the 524 validated
+  canonical screenshots. The pending gate is the latest Apple simulator workflow:
+  a prior run failed in XCTest app termination and launch, then passed those cases
+  after an internal relaunch. The new workflow isolates the long location-permission
+  test in its own invocation. See Part 3A's latest entry and PR checks for exact results.
+
+## Previous checkpoint — 0.20 coaching correctness, Part 3 · MAJOR
+
+- **Branch:** `feature/0.20-coaching-correctness` (Part 2 ended at `bf96ed31`).
+- **Part 3 (coaching intelligence and programme quality) is done.** It covers:
+  - research-based coaching policy;
+  - returning-runner tolerance from representative weeks;
+  - two-day sessions;
+  - long-run distribution;
+  - periodisation;
+  - beginner lighter weeks;
+  - gym patterns from logs;
+  - adaptation fixes found by three permanent six-month simulations;
+  - readiness time limits;
+  - confirming a manual baseline.
+- **Records:** read [docs/coaching-0.20/HANDOVER.md](docs/coaching-0.20/HANDOVER.md), then
+  [PART_3_IMPLEMENTATION.md](docs/coaching-0.20/PART_3_IMPLEMENTATION.md),
+  [COACHING_POLICY.md](docs/coaching-0.20/COACHING_POLICY.md) and
+  [ADAPTIVE_SIMULATION_RESULTS.md](docs/coaching-0.20/ADAPTIVE_SIMULATION_RESULTS.md).
+- **Stop:** wait for owner review before Part 3A. Part 3A is the gym logging and layout checkpoint
+  from GitHub issue #53, plus the Android `GymNowScreenTest` timeout.
+- **Release order:** after Part 3A:
+  1. the existing release verification;
+  2. 0.20.0-test1 / 33;
+  3. merge into main;
+  4. the normal signed development release.
+- **The iOS UI-step investigation** (section 10 of the Part 3 record) must be acted on before the
+  final release verification.
+- **Owner amendments after review** are implemented (section 8 of the Part 3 record).
+- **First CI step of Part 3A:** compile the shared tests on Kotlin/Native. Part 3's first run
+  failed on a JVM-only `minusWeeks` in tests, since fixed but not yet re-verified on CI. Shared test
+  code must use only the `expect` `LocalDate` API.
+- **NHS Couch to 5K is not implemented.** The beginner plan is original; see
+  `LICENCES_AND_ATTRIBUTION.md`.
+
+### Part 2 (done, accepted for continuation)
+
+- **Part 2 is done:**
+  - cross-week quality scheduling (the Monday/Sunday defect);
+  - returning-runner restart;
+  - readiness across short breaks;
+  - accurate explanations.
+- **Records:** read [docs/coaching-0.20/HANDOVER.md](docs/coaching-0.20/HANDOVER.md) and
+  [PART_2_IMPLEMENTATION.md](docs/coaching-0.20/PART_2_IMPLEMENTATION.md).
+- **Owner decision:** accepted for continuation into Part 3.
+- **0.19.0-test1 / 32:** published from `b3c13c32`, and its APK, certificate and upgrade from 0.18
+  are verified. The publication record is in `docs/reliability-0.19/HANDOVER.md` on
+  `feature/0.19-running-reliability`. Physical GPS acceptance continues during the owner's normal
+  running.
+
+## Previous task — 0.19 running reliability programme, Part 1C · MAJOR
 
 - Part 1C (recording quality, data integrity, final GPS hardening) is committed on
   `feature/0.19-running-reliability` from `52b21729`: `9736e2f6`, `4ca50bf2` and the documentation

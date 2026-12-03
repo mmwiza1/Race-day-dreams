@@ -64,6 +64,48 @@ class CoachingInteractionTest {
         Assert.assertEquals("TEAL", FeatureStore(context).getSetting("appearance.accent.running"))
     }
 
+    @Test fun historicalDraftKeepsMultipleExercisesUntilWorkoutFinishes() {
+        launch()
+        compose.onNodeWithText("Strength").performClick()
+        compose.onNodeWithText("Log workout").performScrollTo().performClick()
+        compose.onNodeWithText("Log strength workout").performScrollTo().performClick()
+        fun press(text: String) = compose.onNodeWithText(text).performScrollTo().performClick()
+        fun choose(action: String, name: String) {
+            press(action)
+            compose.onNodeWithTag("exercise-search").performTextReplacement(name)
+            compose.onNode(hasText(name) and hasClickAction() and !hasSetTextAction())
+                .performScrollTo().performClick()
+        }
+        choose("Change exercise", "Rope Pressdown")
+        enter("Weight (kg)", "20")
+        enter("Reps", "8")
+        press("Add set")
+        press("Save exercise")
+        compose.onNodeWithText("Save exercise").assertIsNotEnabled()
+        Assert.assertTrue(CoachingStore(context).strength().isEmpty())
+        androidx.test.espresso.Espresso.closeSoftKeyboard()
+        compose.onNodeWithText("Back").assertIsDisplayed().performClick()
+        compose.onNodeWithText("Discard this workout draft?").assertIsDisplayed()
+        compose.onNodeWithText("Keep editing").performClick()
+        press("Hide workout form")
+        press("Log strength workout")
+        compose.onNodeWithContentDescription("Actions for Rope Pressdown").performScrollTo().assertIsDisplayed()
+        choose("Add another exercise", "Ski Ergometer")
+        enter("Duration (seconds or m:ss)", "30")
+        press("Add set")
+        press("Finish workout")
+        compose.onNodeWithText("Include exercise").assertIsDisplayed().performClick()
+        compose.onNodeWithText("2 exercises · 2 sets").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Saved exercises").performScrollTo().assertIsDisplayed()
+        compose.reviewRootCapture(context, "historical-multi-exercise")
+        press("Finish workout")
+        compose.waitUntil(20_000) { CoachingStore(context).strength().size == 1 }
+        val exercises = CoachingStore(context).strength().single().exercises()
+        Assert.assertEquals(listOf("Rope Pressdown", "Ski Ergometer"), exercises.map { it.exercise().name() })
+        Assert.assertEquals(8, exercises[0].sets().single().reps())
+        Assert.assertEquals(30L, exercises[1].sets().single().durationSeconds())
+    }
+
     @Test fun runnerCanGenerateOneCurrentProgrammeWithoutHealthData(){
         launch();compose.onNodeWithText("Plan").performClick();await("Generate my programme")
         compose.onNodeWithText("Generate my programme").performScrollTo().performClick()
@@ -164,7 +206,8 @@ class CoachingInteractionTest {
         compose.onNodeWithText("Add set").performScrollTo().performClick()
         enter("Weight (kg)","90");enter("Set RPE 0–10 (optional)","8")
         compose.onNodeWithText("Add set").performScrollTo().performClick()
-        compose.onNodeWithText("Save strength workout").performScrollTo().performClick()
+        compose.onNodeWithText("Save exercise").performScrollTo().performClick()
+        compose.onNodeWithText("Finish workout").performScrollTo().performClick()
         compose.waitUntil(20000){CoachingStore(context).strength().size==1}
         val session=CoachingStore(context).strength().single()
         Assert.assertEquals(LocalDate.now().minusDays(1), session.startedAt().atOffset(session.offset()).toLocalDate())
@@ -220,9 +263,10 @@ class CoachingInteractionTest {
         compose.onNodeWithText("Duplicate previous set").performScrollTo().performClick()
         val setsBeforeSave = CoachingStore(context).strength().single()
         Assert.assertEquals(original, setsBeforeSave)
-        compose.onNodeWithText("Save strength workout").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Save exercise").performScrollTo().performClick()
+        compose.onNodeWithText("Finish workout").performScrollTo().assertIsDisplayed()
         compose.reviewRootCapture(context, "historical-save")
-        compose.onNodeWithText("Save strength workout").performClick()
+        compose.onNodeWithText("Finish workout").performClick()
         compose.waitUntil(20_000) { CoachingStore(context).strength().size == 2 }
         await("Workout saved")
         compose.onNodeWithText("Workout saved").performScrollTo().assertIsDisplayed()

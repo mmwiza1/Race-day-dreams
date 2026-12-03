@@ -52,6 +52,20 @@ fun SharedManualBaselineScreen(
         Text(
             "We only ask for gaps by default. You can correct recorded values if they do not represent your current running. These entries are marked manual, rather than measured."
         )
+        // Part 3: a manual entry stays current for 21 days. If it still describes the runner's
+        // running, they can confirm it unchanged instead of re-entering it.
+        if (saved != ManualBaselineInput.empty()) {
+            Text(
+                "Your saved details count as current running for 21 days after you save or confirm them. If they still describe your running, confirm them unchanged; otherwise correct them below."
+            )
+            OutlinedButton(
+                onClick = { save(saved) },
+                enabled = !state.busy,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) {
+                Text("Still accurate: confirm my details")
+            }
+        }
         CheckRow("Correct values already available", correct) { correct = it }
         if (correct || baseline.weeklyDistanceKm() == null || saved.weeklyDistanceKm() != null)
             BaselineField(

@@ -120,13 +120,15 @@ fun NavGraphBuilder.strengthGraph(
             ),
     ) { destination ->
         val date = destination.arguments?.getString("date")
-        if (date != null) StrengthScreen(readState(), model, date)
+        if (date != null) StrengthScreen(readState(), model, date, onLeave = { nav.popBackStack() })
         else StrengthDashboard(readState(), boulderingModel?.invoke()) { nav.navigate(it) }
     }
 
     boulderingModel?.let { owner -> boulderingGraph(nav) { owner().coordinator } }
 
-    composable("strength/log") { StrengthScreen(readState(), model) }
+    composable("strength/log") {
+        StrengthScreen(readState(), model, onLeave = { nav.popBackStack() })
+    }
 
     composable("strength/analytics") {
         StrengthAnalyticsScreen(
@@ -154,10 +156,13 @@ fun NavGraphBuilder.strengthGraph(
             model,
             section = "history",
             sourceId = d.arguments?.getString("id"),
+            onLeave = { nav.popBackStack() },
         )
     }
 
-    composable("strength/history") { StrengthScreen(readState(), model, section = "history") }
+    composable("strength/history") {
+        StrengthScreen(readState(), model, section = "history", onLeave = { nav.popBackStack() })
+    }
 
     composable("gym") {
         GymProgrammeScreen(readState(), model, author = { nav.navigate("gym-programme-builder") }) {

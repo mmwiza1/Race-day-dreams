@@ -162,7 +162,9 @@ class TrainingPlanSafetyTest {
         assertTrue(plan.workouts().none { it.note()!!.contains("below the") })
         val week23 =
             plan.workouts().filter { weekOf(it.date()) == 22L }.sortedBy { it.date().toEpochDay() }
-        assertEquals(listOf(17.0, 8.5, 8.5), week23.map { it.distanceKm() })
+        // Part 3: on three days the long run guides towards 45% of the week, or a useful 16 km
+        // for a half marathon within half of the week.
+        assertEquals(listOf(16.0, 9.0, 9.0), week23.map { it.distanceKm() })
         // An experienced runner's 5K plan is no longer cut by a 7 km single-run limit.
         val experienced =
             generate(

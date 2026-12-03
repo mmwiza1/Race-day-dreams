@@ -222,6 +222,9 @@ object WeeklyCoaching {
         val channels = mutableListOf<Channel>()
         var faded = 0
         var durable = 0
+        // Part 3: strain signals from the reviewed week itself. Holding or reducing is offered
+        // only while strain is still being reported, not again for weeks after it resolved.
+        var freshSignals = 0
         val countedRuns = mutableSetOf<String>()
         // One physical run reported by two sources (a native recording and a watch import, say)
         // counts once towards volume, as on Progress (audit B-02).
@@ -274,7 +277,10 @@ object WeeklyCoaching {
             }
             if (a == null || !coachingBefore(coachingDate(a), end)) continue
             val rpe = a.rpe()
+            val inReviewedWeek = !coachingBefore(w.date(), from)
             if (rpe != null) {
+                if (inReviewedWeek && rpe > if (AdaptiveCoaching.isQuality(w.category())) 8 else 5)
+                    freshSignals++
                 if (coachingBefore(w.date(), end.minusDays(14))) {
                     priorEffort += rpe
                     priorCount++
@@ -288,6 +294,7 @@ object WeeklyCoaching {
             val metres = a.distanceMetres()
             if (distance != null && metres != null && metres < distance * 800) {
                 shortened++
+                if (inReviewedWeek) freshSignals++
                 if (w.category() == WorkoutCategory.LONG_RUN) longShortened++
             }
             if (w.category() == WorkoutCategory.LONG_RUN) {
@@ -337,6 +344,18 @@ object WeeklyCoaching {
                 "$explicitSkips sessions were explicitly skipped; this is distinct from an unrecorded workout."
             )
         observations.add("$completed / $planned planned runs completed in the reviewed week.")
+        // Part 3: after the race, recovery comes before any new build.
+        version.goalSnapshot().raceGoal().raceDate()?.let { race ->
+            val since = today.toEpochDay() - race.toEpochDay()
+            if (since in 1..21)
+                observations.add(
+                    "Your race was ${if (since == 1L) "yesterday" else "$since days ago"}. " +
+                        OriginalTrainingPlanGenerator.postRace(
+                            version.goalSnapshot().raceGoal().distance()
+                        ) +
+                        " Nothing in your plan has been changed."
+                )
+        }
         if (shortened >= 2)
             observations.add("$shortened recent sessions were below 80% of their planned distance.")
         if (rising)
@@ -428,17 +447,72 @@ object WeeklyCoaching {
         )
         val choices = mutableListOf(Choice("keep", "Keep original plan", Immutable.list()))
         var recommendation = "No adjustment required. Continue the planned progression."
-        if (strain) {
+        // Part 3: minutes actually recorded in the reviewed week, for time-based (run/walk) plans.
+        val minutesRecorded =
+            physicalRuns
+                .filter {
+                    !coachingBefore(coachingDate(it), from) && coachingBefore(coachingDate(it), end)
+                }
+                .sumOf { (it.end().getEpochSecond() - it.start().getEpochSecond()) / 60.0 }
+        // Part 3 (owner decision): has the runner already held, reduced or eased in the last three
+        // weeks? Strain that continues after that is a reason to reduce further or rest, not to
+        // stop at a floor.
+        val earlierAdjustments =
+            history.count {
+                (it.reason().endsWith(HOLD_LABEL) ||
+                    it.reason().endsWith(REDUCE_LABEL) ||
+                    it.reason().endsWith(EASY_WEEK_LABEL)) &&
+                    it.createdAt().getEpochSecond() >= (today.toEpochDay() - 21) * 86400
+            }
+        if (strain && freshSignals > 0) {
+            val continued = earlierAdjustments > 0
+            // Part 3: offered only while strain is still being reported in the reviewed week, so
+            // accepting it does not repeat for weeks after the strain resolved, and the weeks after
+            // it rebuild gradually (see ramp).
             recommendation =
                 "Hold the next two weeks rather than increasing workload; reducing remains an option."
             // Without recorded distance there is no ceiling: hold keeps the planned volume and
             // only reduce cuts it (audit B-R4).
+            // Part 3 (owner decision): on a time-based plan, hold keeps the coming minutes at what
+            // was
+            // recorded in the reviewed week, so it has an effect.
             choices.add(
-                Choice("hold", "Hold volume for two weeks", scaled(version, end, 2, km, 1.0))
+                Choice("hold", HOLD_LABEL, scaled(version, end, 2, km, 1.0, minutesRecorded))
             )
-            choices.add(
-                Choice("reduce", "Reduce the next two weeks", scaled(version, end, 2, km * .8, .8))
-            )
+            // Part 3: a one-off reduction does not go below about 60% of the reviewed week's
+            // original prescription (never above what was recorded). When strain continues after an
+            // earlier hold or reduction, that floor no longer applies (owner decision): a further
+            // 80% reduction and an easy week are offered.
+            val originalReviewed =
+                coachingSum(
+                    reviewedWorkouts
+                        .filter {
+                            !coachingBefore(it.date(), from) &&
+                                coachingBefore(it.date(), end) &&
+                                it.category() != WorkoutCategory.RACE
+                        }
+                        .mapNotNull { (original[it.id()] ?: it).distanceKm() }
+                )
+            val reduceTo =
+                if (km <= 0) 0.0
+                else if (continued) km * .8 else min(km, max(km * .8, originalReviewed * .6))
+            val reduce = scaled(version, end, 2, reduceTo, .8, minutesRecorded * .8)
+            choices.add(Choice("reduce", REDUCE_LABEL, reduce))
+            if (continued) {
+                val easy = easyWeek(version, end)
+                if (easy.isNotEmpty()) choices.add(Choice("easy-week", EASY_WEEK_LABEL, easy))
+                recommendation =
+                    "Strain is still being reported after an earlier adjustment. Consider an easy week or rest, then rebuild gradually; reducing further is also an option. If you have pain or illness, rest and seek advice from a qualified health professional."
+                // Part 3 (owner decision): repeated reductions close to race day affect readiness.
+                val race = version.goalSnapshot().raceGoal().raceDate()
+                val toRace = race?.let { it.toEpochDay() - today.toEpochDay() }
+                if (toRace != null && toRace in 0..56) {
+                    observations.add(
+                        "Your training has been reduced more than once with ${toRace / 7} weeks to race day. Missed training is not made up, so you may be less prepared than the plan intended. You could keep the race as a completion or run/walk goal, or choose a later race."
+                    )
+                    BlockReassessment.realism(version, reduce)?.let { observations.add(it) }
+                }
+            }
         }
         val last =
             runs
@@ -452,12 +526,18 @@ object WeeklyCoaching {
                 !coachingBefore(interruption.returned(), today.minusDays(21))
         )
             gap = max(gap, interruption.returned().toEpochDay() - interruption.from().toEpochDay())
-        if (gap >= 14) {
+        // Part 3: one return bridge per interruption. It is not offered again while one accepted
+        // in the last three weeks still applies, nor when no planned runs remain.
+        val bridged =
+            history.any {
+                it.reason().endsWith(RETURN_LABEL) &&
+                    it.createdAt().getEpochSecond() >= (today.toEpochDay() - 21) * 86400
+            }
+        val returnBridge = if (gap >= 14 && !bridged) bridge(version, today, gap) else emptyList()
+        if (returnBridge.isNotEmpty()) {
             recommendation =
                 "Consider a three-week return bridge: reduced easy running, rebuild frequency, then reassess quality. Previous fitness still matters; this is not medical clearance."
-            choices.add(
-                Choice("return", "Use a three-week return bridge", bridge(version, today, gap))
-            )
+            choices.add(Choice("return", RETURN_LABEL, returnBridge))
         }
         // Piece 5A: reassess the coming block from actual recorded running. Holding, reducing and
         // the return bridge above take priority; otherwise one rebuild or cautious progression
@@ -474,6 +554,7 @@ object WeeklyCoaching {
                 end,
                 strain || rising || hard >= 3 || faded >= 2 || gap >= 14,
                 difficult.values.any { it.size >= 3 },
+                original,
             )
         observations.addAll(block.observations)
         if (block.choice != null) {
@@ -493,6 +574,11 @@ object WeeklyCoaching {
                 )
             if (pace.isNotEmpty())
                 choices.add(Choice("paces", "Review proposed quality paces", pace))
+            // Part 3: effort-guided sessions have no paces to review; say how to use the result.
+            else
+                observations.add(
+                    "Your coming sessions are guided by effort. If you would like pace guides from your recent result, rebuild your plan; your race target is not used to set paces."
+                )
         }
         val signature = version.id() + from + observations + channels + choices
         return Review(
@@ -511,38 +597,132 @@ object WeeklyCoaching {
         )
     }
 
+    /** Part 3: the label of the return-bridge choice, also used to recognise it in history. */
+    const val RETURN_LABEL = "Use a three-week return bridge"
+
+    private fun weekOf(v: PlanVersion, from: LocalDate): List<PlannedWorkout> =
+        v.plan().workouts().filter {
+            !coachingBefore(it.date(), from) &&
+                coachingBefore(it.date(), from.plusWeeks(1)) &&
+                it.category() != WorkoutCategory.RACE
+        }
+
+    /** A week's planned distance, or its planned minutes for a time-based week. */
+    private fun total(workouts: List<PlannedWorkout>, minutes: Boolean): Double =
+        coachingSum(
+            workouts.mapNotNull {
+                if (minutes) it.duration()?.getSeconds()?.div(60.0) else it.distanceKm()
+            }
+        )
+
+    private fun timeBased(workouts: List<PlannedWorkout>) =
+        workouts.isNotEmpty() && workouts.all { it.distanceKm() == null && it.duration() != null }
+
+    /** Part 3: weekly-review labels, also used to recognise earlier choices in plan history. */
+    const val HOLD_LABEL = "Hold volume for two weeks"
+
+    const val REDUCE_LABEL = "Reduce the next two weeks"
+
+    const val EASY_WEEK_LABEL = "Take an easy week"
+
+    /**
+     * Part 3: next week at about half its planned volume, all easy, then the gradual rebuild. For
+     * continued strain after an earlier adjustment.
+     */
+    private fun easyWeek(v: PlanVersion, start: LocalDate): List<PlannedWorkout> {
+        val week = weekOf(v, start)
+        if (week.isEmpty()) return emptyList()
+        val out = week.map { resize(it, .5, true) }.toMutableList()
+        val minutes = timeBased(week)
+        ramp(v, start.plusWeeks(1), total(week, minutes) * .5, minutes, out)
+        return out
+    }
+
     private fun scaled(
         v: PlanVersion,
         start: LocalDate,
         weeks: Int,
         ceiling: Double,
         noEvidenceFactor: Double,
+        minutesCeiling: Double = 0.0,
     ): List<PlannedWorkout> {
         val out = mutableListOf<PlannedWorkout>()
+        var level = 0.0
+        var minutes = false
+        var changed = false
         for (i in 0 until weeks) {
             val from = start.plusWeeks(i.toLong())
-            val to = from.plusWeeks(1)
-            val total =
-                coachingSum(
-                    v.plan()
-                        .workouts()
-                        .filter {
-                            !coachingBefore(it.date(), from) &&
-                                coachingBefore(it.date(), to) &&
-                                it.category() != WorkoutCategory.RACE
-                        }
-                        .mapNotNull { it.distanceKm() }
-                )
+            val week = weekOf(v, from)
+            minutes = timeBased(week)
+            val total = total(week, false)
+            val totalMinutes = total(week, true)
             val factor =
-                if (total > 0 && ceiling > 0) min(1.0, ceiling / total) else noEvidenceFactor
-            for (w in v.plan().workouts()) if (
-                !coachingBefore(w.date(), from) &&
-                    coachingBefore(w.date(), to) &&
-                    w.category() != WorkoutCategory.RACE
+                if (total > 0 && ceiling > 0) min(1.0, ceiling / total)
+                else if (minutes && totalMinutes > 0 && minutesCeiling > 0)
+                    min(1.0, minutesCeiling / totalMinutes)
+                else noEvidenceFactor
+            level = total(week, minutes) * min(1.0, factor)
+            if (factor < .999) changed = true
+            for (w in week) out.add(
+                BlockReassessment.scale(w, factor, "Runner-selected reduced workload.")
             )
-                out.add(BlockReassessment.scale(w, factor, "Runner-selected reduced workload."))
         }
+        // Part 3: after a reduction, the following weeks rebuild gradually rather than jumping.
+        if (changed) ramp(v, start.plusWeeks(weeks.toLong()), level, minutes, out)
         return out
+    }
+
+    /**
+     * Part 3: after a hold, reduction, ease-back week or return bridge, the following weeks rebuild
+     * from that level by at most about 10% a week until they meet the plan, rather than jumping
+     * back to where the calendar progression had reached in the meantime. Only reduces; the taper
+     * and cutback weeks, already lower, are unchanged.
+     */
+    private fun ramp(
+        v: PlanVersion,
+        from: LocalDate,
+        level: Double,
+        minutes: Boolean,
+        out: MutableList<PlannedWorkout>,
+    ) {
+        if (level <= 0) return
+        // The ceiling grows from the larger of the last two resulting weeks, so a lighter week
+        // does not become the base for a jump; in the taper it steps down instead of growing.
+        val recent = mutableListOf(level)
+        var taperLevel = 0.0
+        for (k in 0 until 6) {
+            val monday = from.plusWeeks(k.toLong())
+            val week = weekOf(v, monday)
+            val total = total(week, minutes)
+            val taper =
+                OriginalTrainingPlanGenerator.phaseAt(v.plan().phases(), monday) ==
+                    TrainingPhase.Kind.TAPER ||
+                    v.plan().workouts().any {
+                        it.category() == WorkoutCategory.RACE &&
+                            !coachingBefore(it.date(), monday) &&
+                            coachingBefore(it.date(), monday.plusWeeks(1))
+                    }
+            val ceiling =
+                if (taper) {
+                    taperLevel =
+                        (if (taperLevel == 0.0) recent.takeLast(2).max() else taperLevel) * .8
+                    taperLevel
+                } else recent.takeLast(2).max() * 1.1
+            if (total <= ceiling) {
+                recent += total
+                continue
+            }
+            recent += ceiling
+            val factor = ceiling / total
+            for (w in week) out.add(
+                BlockReassessment.scale(
+                    w,
+                    factor,
+                    "Rebuilding gradually after your recent adjustment; missed sessions are not made up.",
+                    roundDistanceDown = true,
+                )
+            )
+        }
     }
 
     private fun bridge(v: PlanVersion, start: LocalDate, gap: Long): List<PlannedWorkout> {
@@ -558,6 +738,27 @@ object WeeklyCoaching {
                     if (gap >= 28) .5 else .65
                 } else if (week == 1L) .75 else .85
             out.add(resize(w, factor, true))
+        }
+        if (out.isNotEmpty()) {
+            // Part 3: no week of the bridge exceeds the one before it by more than about 10%
+            // (the plan's own lighter weeks would otherwise make its later weeks a jump), and
+            // the weeks after it rebuild gradually.
+            val minutes = timeBased(weekOf(v, start))
+            var previous = 0.0
+            val byId = out.associateBy { it.id() }.toMutableMap()
+            for (week in 0 until 3) {
+                val monday = start.plusWeeks(week.toLong())
+                val bridged = weekOf(v, monday).mapNotNull { byId[it.id()] }
+                val total = total(bridged, minutes)
+                if (previous > 0 && total > previous * 1.1) {
+                    val factor = previous * 1.1 / total
+                    for (w in bridged) byId[w.id()] = resize(w, factor, true)
+                    previous *= 1.1
+                } else if (total > 0) previous = total
+            }
+            out.clear()
+            out += byId.values.sortedBy { it.date().toEpochDay() }
+            ramp(v, start.plusWeeks(3), previous, minutes, out)
         }
         return out
     }

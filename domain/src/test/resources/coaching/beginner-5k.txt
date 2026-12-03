@@ -40,17 +40,17 @@ PHASE RACE 2027-01-17..2027-01-17
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null
   RUN|null km|PT8M|RPE 3.0|pace null..null
   COOL_DOWN|null km|PT5M|RPE 2.0|pace null..null
-2026-11-17|EASY_RUN|null km|PT17M
+2026-11-17|EASY_RUN|null km|PT15M
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null
-  RUN|null km|PT7M|RPE 3.0|pace null..null
+  RUN|null km|PT5M|RPE 3.0|pace null..null
   COOL_DOWN|null km|PT5M|RPE 2.0|pace null..null
-2026-11-19|EASY_RUN|null km|PT17M
+2026-11-19|EASY_RUN|null km|PT15M
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null
-  RUN|null km|PT7M|RPE 3.0|pace null..null
+  RUN|null km|PT5M|RPE 3.0|pace null..null
   COOL_DOWN|null km|PT5M|RPE 2.0|pace null..null
-2026-11-22|LONG_RUN|null km|PT18M
+2026-11-22|LONG_RUN|null km|PT15M
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null
-  RUN|null km|PT8M|RPE 3.0|pace null..null
+  RUN|null km|PT5M|RPE 3.0|pace null..null
   COOL_DOWN|null km|PT5M|RPE 2.0|pace null..null
 2026-11-24|EASY_RUN|null km|PT19M
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null
@@ -88,17 +88,17 @@ PHASE RACE 2027-01-17..2027-01-17
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null
   RUN|null km|PT14M|RPE 3.0|pace null..null
   COOL_DOWN|null km|PT5M|RPE 2.0|pace null..null
-2026-12-15|EASY_RUN|null km|PT21M
+2026-12-15|EASY_RUN|null km|PT16M
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null
-  RUN|null km|PT11M|RPE 3.0|pace null..null
+  RUN|null km|PT6M|RPE 3.0|pace null..null
   COOL_DOWN|null km|PT5M|RPE 2.0|pace null..null
-2026-12-17|EASY_RUN|null km|PT21M
+2026-12-17|EASY_RUN|null km|PT16M
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null
-  RUN|null km|PT11M|RPE 3.0|pace null..null
+  RUN|null km|PT6M|RPE 3.0|pace null..null
   COOL_DOWN|null km|PT5M|RPE 2.0|pace null..null
-2026-12-20|LONG_RUN|null km|PT24M
+2026-12-20|LONG_RUN|null km|PT19M
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null
-  RUN|null km|PT14M|RPE 3.0|pace null..null
+  RUN|null km|PT9M|RPE 3.0|pace null..null
   COOL_DOWN|null km|PT5M|RPE 2.0|pace null..null
 2026-12-22|EASY_RUN|null km|PT23M
   WARM_UP|null km|PT5M|RPE 2.0|pace null..null

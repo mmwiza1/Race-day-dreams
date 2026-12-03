@@ -49,6 +49,7 @@ class RunningPlanCoordinator(
                             coaching.strength(),
                             schedule?.maximumMinutes,
                             schedule?.distribution ?: "BALANCED",
+                            PlanRequest.recentLongestKm(activities.activities(), today()),
                         )
                     )
             val versions = coaching.versions()

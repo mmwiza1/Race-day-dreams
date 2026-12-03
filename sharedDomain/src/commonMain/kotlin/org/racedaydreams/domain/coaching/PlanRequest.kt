@@ -19,6 +19,11 @@ constructor(
     private var strengthSessions: List<StrengthSession>?,
     private val maximumMinutes: Int? = null,
     private val distribution: String? = "BALANCED",
+    /**
+     * Part 3: the longest recorded run (known distance) in the 30 days before the plan starts, or
+     * null when none is known. Long runs grow from this rather than an older longest run.
+     */
+    private val recentLongestKm: Double? = null,
 ) {
 
     init {
@@ -47,6 +52,36 @@ constructor(
 
     fun distribution(): String = distribution!!
 
+    fun recentLongestKm(): Double? = recentLongestKm
+
+    companion object {
+        /**
+         * The longest counted run with a known distance in the 30 days before [start] (reconciled
+         * duplicates once; partial and time-only recordings have no distance), or null.
+         */
+        @kotlin.jvm.JvmStatic
+        fun recentLongestKm(
+            activities: List<org.racedaydreams.domain.activity.ActivityRecord>,
+            start: LocalDate,
+        ): Double? {
+            val from = start.minusDays(30).toEpochDay()
+            return org.racedaydreams.domain.activity.PhysicalRunSessions.counted(activities)
+                .filter {
+                    val day =
+                        CalendarDates.atOffset(
+                                it.start(),
+                                it.startOffset() ?: Offsets.ofTotalSeconds(0),
+                            )
+                            .toEpochDay()
+                    day >= from &&
+                        day < start.toEpochDay() &&
+                        org.racedaydreams.domain.activity.RecordingEvidence.countsDistance(it)
+                }
+                .mapNotNull { it.distanceMetres()?.div(1000) }
+                .maxOrNull()
+        }
+    }
+
     override fun toString(): String =
-        "PlanRequest[profile=$profile, baseline=$baseline, startDate=$startDate, unavailableDates=$unavailableDates, strengthSessions=$strengthSessions, maximumMinutes=$maximumMinutes, distribution=$distribution]"
+        "PlanRequest[profile=$profile, baseline=$baseline, startDate=$startDate, unavailableDates=$unavailableDates, strengthSessions=$strengthSessions, maximumMinutes=$maximumMinutes, distribution=$distribution, recentLongestKm=$recentLongestKm]"
 }

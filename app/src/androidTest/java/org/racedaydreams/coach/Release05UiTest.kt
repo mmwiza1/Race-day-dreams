@@ -86,7 +86,8 @@ class Release05UiTest {
         compose.onNodeWithText("Duplicate previous set").performScrollTo().performClick()
         compose.onNodeWithContentDescription("Set 2 options").performScrollTo().performClick()
         compose.onNodeWithText("Remove set 2").performClick()
-        compose.onNodeWithText("Save strength workout").performScrollTo().performClick()
+        compose.onNodeWithText("Save exercise").performScrollTo().performClick()
+        compose.onNodeWithText("Finish workout").performScrollTo().performClick()
         compose.waitUntil(20000){CoachingStore(context).strength().single().exercises()[0].sets()[0].kilograms()==85.0}
         val saved=CoachingStore(context).strength().single()
         Assert.assertEquals(at,saved.startedAt());Assert.assertEquals(duration,saved.duration())
