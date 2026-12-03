@@ -120,7 +120,7 @@ regression and final Apple gates are still required on the candidate.
 
 On `a07adbdb`, the [API 35 full gate](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47058095876/job/144086450776)
 passed the timed Gym Now recovery and the multi-exercise historical tests. The
-canonical capture journey failed on API 35 and API 36 after entering an unsaved
+canonical capture journey failed on API 28, 35 and 36 after entering an unsaved
 distance and pressing Back. The new draft guard remained on the logger, so the
 next Strength destination was absent. The capture test now explicitly exercises
 the discard confirmation before continuing. The API 35 custom-exercise
@@ -134,5 +134,11 @@ the original start time and duration. All 46 focused strength-draft, planned-gym
 association and backup/restore tests passed on the JVM. In the
 [Apple gate](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47058096016),
 Kotlin/Native shared tests and the unsigned iPhone and universal simulator build
-job passed on `a07adbdb`. Confirm the pending iOS UI result before switching the
-running checks to a new head.
+job passed on `a07adbdb`. The full Apple gate passed, including all five XCTest
+persistence tests (565.624 seconds, zero failures). The Android instrumentation
+APK rebuilt, pinned formatting and screenshot-source checks passed, and the
+updated custom-exercise validation passed on local API 28.
+The local canonical journey got past week selection once the viewport matched CI.
+The software emulator stopped producing screenshots after the timed strength form;
+no local pass is claimed for the complete capture journey. Use the accelerated
+CI results to verify the discard correction and canonical screenshot set.
