@@ -3,6 +3,7 @@ package org.racedaydreams.health
 import android.test.AndroidTestCase
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.PermissionController
+import androidx.health.connect.client.aggregate.AggregateMetric
 import androidx.health.connect.client.aggregate.AggregationResult
 import androidx.health.connect.client.changes.Change
 import androidx.health.connect.client.changes.DeletionChange
@@ -18,6 +19,7 @@ import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.response.ChangesResponse
 import androidx.health.connect.client.response.ReadRecordResponse
 import androidx.health.connect.client.response.ReadRecordsResponse
+import androidx.health.connect.client.time.TimeRangeFilter
 import androidx.health.connect.client.units.Length
 import java.lang.reflect.Proxy
 import java.time.Clock
@@ -175,13 +177,15 @@ class HealthConnectGatewayTest : AndroidTestCase() {
                 assertEquals(run.startTime, request.timeRangeFilter.startTime)
                 assertEquals(run.endTime, request.timeRangeFilter.endTime)
                 assertEquals(setOf(run.metadata.dataOrigin), request.dataOriginFilter)
-                assertEquals(5100.0, store.rows.getValue(run.metadata.id).distanceMetres()!!)
+                assertEquals(5100.0, store.rows.getValue(run.metadata.id).distanceMetres()!!, 0.0)
             }
 
+            provider.aggregations.clear()
             provider.changes["after-new"] =
                 feed("after-replay", changes = newRuns.map(::UpsertionChange))
             assertEquals(HealthSyncStatus.SUCCESS, provider.gateway().sync(store).status)
             assertEquals(count + 1, store.upsertCount)
+            assertTrue(provider.aggregations.isEmpty())
         }
     }
 
@@ -192,7 +196,7 @@ class HealthConnectGatewayTest : AndroidTestCase() {
             val old = provider.run("walk-or-run", 5)
             provider.pages[null] = ReadRecordsResponse(listOf(old), null)
             assertEquals(HealthSyncStatus.SUCCESS, provider.gateway().sync(store).status)
-            assertEquals(140.0, store.rows.getValue("walk-or-run").averageHeartRate()!!)
+            assertEquals(140.0, store.rows.getValue("walk-or-run").averageHeartRate()!!, 0.0)
 
             provider.permissions -= HealthConnectGateway.HEART_RATE_PERMISSION
             provider.pages[null] = ReadRecordsResponse(listOf(old), null)
@@ -210,8 +214,8 @@ class HealthConnectGatewayTest : AndroidTestCase() {
             assertEquals(moved.endTime, request.timeRangeFilter.endTime)
             assertEquals(setOf(DistanceRecord.DISTANCE_TOTAL), request.metrics)
             assertEquals(moved.startTime, store.rows.getValue("walk-or-run").start())
-            assertEquals(6000.0, store.rows.getValue("walk-or-run").distanceMetres()!!)
-            assertEquals(140.0, store.rows.getValue("walk-or-run").averageHeartRate()!!)
+            assertEquals(6000.0, store.rows.getValue("walk-or-run").distanceMetres()!!, 0.0)
+            assertEquals(140.0, store.rows.getValue("walk-or-run").averageHeartRate()!!, 0.0)
         }
 
     fun testFutureSessionIsFetchedByIdAfterEndWithoutAnotherWindowRead() = runBlocking {
@@ -263,10 +267,10 @@ class HealthConnectGatewayTest : AndroidTestCase() {
             provider.aggregations.all { it.dataOriginFilter == setOf(DataOrigin("watch.writer")) }
         )
         assertTrue(provider.aggregations.all { it.metrics == setOf(DistanceRecord.DISTANCE_TOTAL) })
-        assertEquals(5100.0, store.rows.getValue("other").distanceMetres()!!)
-        assertEquals(4300.0, store.rows.getValue("old").distanceMetres()!!)
-        assertEquals(140.0, store.rows.getValue("old").averageHeartRate()!!)
-        assertEquals(173.0, store.rows.getValue("old").maxHeartRate()!!)
+        assertEquals(5100.0, store.rows.getValue("other").distanceMetres()!!, 0.0)
+        assertEquals(4300.0, store.rows.getValue("old").distanceMetres()!!, 0.0)
+        assertEquals(140.0, store.rows.getValue("old").averageHeartRate()!!, 0.0)
+        assertEquals(173.0, store.rows.getValue("old").maxHeartRate()!!, 0.0)
 
         provider.aggregations.clear()
         provider.distance = null
@@ -277,7 +281,7 @@ class HealthConnectGatewayTest : AndroidTestCase() {
             provider.aggregations.map { it.timeRangeFilter.startTime },
         )
         assertNull(store.rows.getValue("newer").distanceMetres())
-        assertEquals(4300.0, store.rows.getValue("old").distanceMetres()!!)
+        assertEquals(4300.0, store.rows.getValue("old").distanceMetres()!!, 0.0)
     }
 
     fun testUnknownDeletePersistsUnrepairableOlderEvidenceAcrossRestartUntilPermissionReturns() =
@@ -302,7 +306,7 @@ class HealthConnectGatewayTest : AndroidTestCase() {
                 setOf(recent.startTime),
                 provider.aggregations.map { it.timeRangeFilter.startTime }.toSet(),
             )
-            assertEquals(5100.0, store.rows.getValue("old").distanceMetres()!!)
+            assertEquals(5100.0, store.rows.getValue("old").distanceMetres()!!, 0.0)
             val pending = HealthConnectRunCheckpoint.decode(store.token)!!
             assertEquals("later", pending.token)
             assertTrue(RunMetric.DISTANCE in pending.pendingMetrics)
@@ -322,10 +326,27 @@ class HealthConnectGatewayTest : AndroidTestCase() {
             provider.calls.clear()
             assertEquals(HealthSyncStatus.SUCCESS, provider.gateway().sync(store).status)
             assertEquals(listOf("anchor", "window", "aggregate", "aggregate"), provider.calls)
-            assertEquals(2000.0, store.rows.getValue("old").distanceMetres()!!)
+            assertEquals(2000.0, store.rows.getValue("old").distanceMetres()!!, 0.0)
             assertTrue(HealthConnectRunCheckpoint.decode(store.token)!!.pendingMetrics.isEmpty())
             assertEquals(0, store.deleteCount)
         }
+
+    fun testPublishedCheckpointRescopesWithoutDeletingOmittedObservations() = runBlocking {
+        val provider = Provider()
+        val store = ImportStore()
+        provider.pages[null] = ReadRecordsResponse(listOf(provider.run("retained", 3)), null)
+        assertEquals(HealthSyncStatus.SUCCESS, provider.gateway().sync(store).status)
+        store.token = HealthConnectRunCheckpoint.decode(store.token)!!.copy(version = 1).encode()
+        provider.calls.clear()
+        provider.pages.clear()
+        provider.newToken = "v2"
+        assertEquals(HealthSyncStatus.SUCCESS, provider.gateway().sync(store).status)
+        assertEquals(listOf("anchor", "window", "aggregate"), provider.calls)
+        assertEquals(setOf("retained"), store.rows.keys)
+        assertEquals(0, store.deleteCount)
+        assertEquals(1, store.upsertCount)
+        assertEquals(2, HealthConnectRunCheckpoint.decode(store.token)?.version)
+    }
 
     fun testExpiryAndRescopeRetainOmittedRowsThenReplayConfirmedDeletion() = runBlocking {
         val provider = Provider()
@@ -400,6 +421,23 @@ class HealthConnectGatewayTest : AndroidTestCase() {
     private fun feed(next: String, changes: List<Change> = emptyList(), more: Boolean = false) =
         ChangesResponse(changes, next, more, false)
 
+    // The pinned SDK exposes these members only to its client implementation. The provider
+    // double examines the actual request without weakening the writer and boundary assertions.
+    private class ObservedAggregate(request: AggregateRequest) {
+        private fun readField(request: AggregateRequest, name: String): Any =
+            AggregateRequest::class
+                .java
+                .getDeclaredField(name)
+                .apply { isAccessible = true }
+                .get(request)
+
+        val timeRangeFilter = readField(request, "timeRangeFilter") as TimeRangeFilter
+        val dataOriginFilter =
+            (readField(request, "dataOriginFilter") as Set<*>).map { it as DataOrigin }.toSet()
+        val metrics =
+            (readField(request, "metrics") as Set<*>).map { it as AggregateMetric<*> }.toSet()
+    }
+
     private inner class Provider {
         var now = Instant.parse("2026-12-03T12:00:00Z")
         var permissions =
@@ -408,7 +446,7 @@ class HealthConnectGatewayTest : AndroidTestCase() {
         var distance: Double? = 5100.0
         var onAggregate: () -> Unit = {}
         val calls = mutableListOf<String>()
-        val aggregations = mutableListOf<AggregateRequest>()
+        val aggregations = mutableListOf<ObservedAggregate>()
         val changes = mutableMapOf<String, ChangesResponse>()
         val singleRuns = mutableMapOf<String, ExerciseSessionRecord>()
         val pages = mutableMapOf<String?, ReadRecordsResponse<ExerciseSessionRecord>>()
@@ -456,7 +494,7 @@ class HealthConnectGatewayTest : AndroidTestCase() {
                     }
                     "aggregate" -> {
                         calls.add("aggregate")
-                        val request = arguments[0] as AggregateRequest
+                        val request = ObservedAggregate(arguments[0] as AggregateRequest)
                         aggregations.add(request)
                         onAggregate()
                         AggregationResult(

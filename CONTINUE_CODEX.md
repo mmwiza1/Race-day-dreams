@@ -22,9 +22,11 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   `41507408e368645332d399c9e410a863698b76e9`.
 - Read the [performance handover](docs/performance-0.21/HANDOVER.md) and
   [implementation](docs/performance-0.21/PART_4B_IMPLEMENTATION.md).
-- Part 4B implementation and tests are in the existing worktree. Finish focused
-  Android checks, the matched JVM benchmark and draft verification. Check free
-  space on both /workspace and /tmp before building.
+- Part 4B implementation is preserved in `f25a57d29ab5e058731575ba547bee4768d6fed6`
+  and the follow-up verification commit. The matched benchmark, JVM suites, schema
+  checks and 46 focused API 28 tests passed locally. For GitHub verification, check
+  the [single 0.21 draft integration PR](https://github.com/mmwiza1/Race-day-dreams/pulls?q=is%3Apr+head%3Afeature%2F0.21-performance)
+  and its exact head. Check workspace and temporary capacity before building.
 - Stop for owner review after Part 4B. Part 4C foreground discovery is approved
   in principle and requires a new start instruction. Version and release remain
   at 0.20.0-test1 / 33.

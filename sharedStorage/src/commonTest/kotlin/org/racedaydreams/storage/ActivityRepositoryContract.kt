@@ -18,7 +18,28 @@ abstract class ActivityRepositoryContract {
     fun confirmedProviderDeletionLeavesNativeEvidenceAndRestoresLocalAnnotationsOnReappearance() =
         storage { db, activities, results ->
             val native = activity("native", "rdd", sampled = false).copy(distanceMetres = 1500.0)
-            val imported = activity("watch", "health-connect").copy(distanceMetres = 5100.0)
+            val importedBase = activity("watch", "health-connect", sampled = false)
+            val imported =
+                importedBase.copy(
+                    end =
+                        Instants.ofEpochSecond(
+                            importedBase.start().getEpochSecond() + 2010,
+                            importedBase.start().getNano().toLong(),
+                        ),
+                    movingTime = Durations.ofSeconds(2010),
+                    distanceMetres = 5100.0,
+                    samples =
+                        (0..201).map {
+                            DistanceSample(
+                                Durations.ofSeconds(it * 10L),
+                                5100.0 * it / 201,
+                                null,
+                                null,
+                                null,
+                                false,
+                            )
+                        },
+                )
             val unrelated =
                 activity("unrelated", "manual")
                     .copy(

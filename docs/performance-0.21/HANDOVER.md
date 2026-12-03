@@ -18,7 +18,10 @@
   and coalesce manual/foreground requests. Publish committed running data even if
   optional measurement sync fails. No new background service, polling or grant
   is needed. Continue to use the existing integration branch and PR.
-- Native Apple verification belongs to draft CI. Physical Samsung Health writer
+- The implementation commit is `f25a57d29ab5e058731575ba547bee4768d6fed6`.
+  The follow-up records the final local verification. Use the
+  [0.21 integration PR](https://github.com/mmwiza1/Race-day-dreams/pulls?q=is%3Apr+head%3Afeature%2F0.21-performance)
+  and its checks for the verified GitHub head. Physical Samsung Health writer
   visibility, real provider latency and the approved provisional budgets remain
   acceptance measurements for 4C–4E. Keep physical GPS checks separate.
 
