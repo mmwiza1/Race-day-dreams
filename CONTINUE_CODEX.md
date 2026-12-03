@@ -15,25 +15,19 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Active task — Part 3A and authorised 0.20 integration/publication
+## Completed checkpoint — 0.20.0-test1 published
 
-- Continue `feature/0.20-coaching-correctness` from preserved Claude head `fa886a8b`.
-- Owner authorised completing Part 3A, final release gates, squash merge and publication.
-  Earlier Part 3 owner-review stops are superseded.
-- Read [Part 3A partial checkpoint](docs/coaching-0.20/PART_3A_IMPLEMENTATION.md).
-  Worktree `/tmp/rdd-020` uses temporary storage because /workspace is full.
-- Integration [draft PR #59](https://github.com/mmwiza1/Race-day-dreams/pull/59)
-  includes `0d32a0e4` and the 0.20.0-test1 / 33 release preparation. Follow the
-  latest Part 3A continuation entry for candidate commits, CI and visual evidence.
-- The focused Android journeys and light/200% dark capture review passed on API 28.
-  Check the live PR for full API 28/35/36, Apple and canonical screenshot status.
-  Merge and verify signed publication only after the required checks pass on the
-  source being merged. Main and publication remain at 0.19 at this checkpoint.
-- Those Android journeys now pass. Commit `82ba1161` contains the 524 validated
-  canonical screenshots. The pending gate is the latest Apple simulator workflow:
-  a prior run failed in XCTest app termination and launch, then passed those cases
-  after an internal relaunch. The new workflow isolates the long location-permission
-  test in its own invocation. See Part 3A's latest entry and PR checks for exact results.
+- [PR #59](https://github.com/mmwiza1/Race-day-dreams/pull/59) passed the release gates at
+  `e51fbebef657e55e1aa3a20df36e8112d0978b15` and was squash-merged as
+  `e1f8a020b4a35f1ab7935ed9cbbc6cfcfd362406`. The published tree matches the tested tree.
+- [Post-merge CI and signing](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47104780158)
+  passed Android API 28/35/36, Kotlin/Native, five iOS UI tests, and both iOS builds.
+  The [rolling development release](https://github.com/mmwiza1/Race-day-dreams/releases/tag/development)
+  contains verified 0.20.0-test1 / 33 assets.
+- Read the delivery section of [Part 3A](docs/coaching-0.20/PART_3A_IMPLEMENTATION.md)
+  for release identity, tests, screenshots and remaining physical acceptance checks.
+- Stop at the 0.20 release boundary. Wait for the next explicit owner instruction before
+  starting 0.21 or reopening any of the earlier checkpoints.
 
 ## Previous checkpoint — 0.20 coaching correctness, Part 3 · MAJOR
 

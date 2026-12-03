@@ -173,3 +173,37 @@ accounts for starting XCTest twice and the job budget leaves time to upload
 evidence after a slow compile or boot. No test source or application source changed.
 Bash syntax and mocked success/failure propagation passed locally. Confirm the
 real unfiltered combined coverage and exact-head gates on GitHub before merge.
+
+## Published release · 3 December 2026
+
+- [PR #59](https://github.com/mmwiza1/Race-day-dreams/pull/59) passed
+  [Android](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47094309414) and
+  [Apple](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47094309434) release
+  gates on `e51fbebef657e55e1aa3a20df36e8112d0978b15`. The squash merge
+  `e1f8a020b4a35f1ab7935ed9cbbc6cfcfd362406` has the same source tree.
+- The [post-merge release gate](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47104780158)
+  passed 891 instrumentation tests per API 28/35/36, schema and upgrade checks,
+  all five iOS UI tests and unsigned iPhone and universal iOS simulator builds.
+  The production coaching generator and weekly coaching suites passed 29,763
+  and 96 checks respectively. The earlier six-month simulation results are in
+  [ADAPTIVE_SIMULATION_RESULTS.md](ADAPTIVE_SIMULATION_RESULTS.md).
+- The [rolling development release](https://github.com/mmwiza1/Race-day-dreams/releases/tag/development)
+  contains the non-debuggable `org.racedaydreams` APK for 0.20.0-test1 / 33.
+  Downloaded versioned and latest assets matched their checksums and each other.
+  The downloaded APK verifies with the pinned signing certificate
+  `e7af758a8ff6732ee5fd2e19ab34a85bad1d283ec8b277d83813d7c66afd929d`.
+  The APK SHA-256 is
+  `16bb386d225383d8424b35db0e7fb0cc6a62658ce88ce268c7902aed29140d04`.
+  The update manifest and build info match the release source, APK bytes and
+  version code. Downloaded iOS archives match their aliases and published
+  checksums and contain bundle version 0.20.0 / 33.
+- The API 35 upgrade fixture preserved representative historical data and
+  rejected both a downgrade and a differently signed update. It uses throwaway
+  keys. On an isolated API 28 emulator, the downloaded signed 0.19 APK installed
+  and the downloaded signed 0.20 APK updated it in place. Android reported the
+  expected version codes 32 and 33 and preserved the first installation time.
+- [Compact historical gym rows](review/historical-multi-exercise-large.png) and
+  [baseline confirmation](review/manual-baseline-confirmation-large.png) were
+  visually reviewed at 200% text. All 524 required canonical captures passed
+  source and file validation. Physical Galaxy S24 GPS acceptance and physical
+  iPhone verification remain outstanding.

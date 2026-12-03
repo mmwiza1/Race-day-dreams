@@ -1,13 +1,12 @@
 # 0.20 coaching correctness · Handover
 
-## Active continuation
+## Release checkpoint
 
-The owner has authorised Part 3A through final 0.20 publication. Continue on
-[`feature/0.20-coaching-correctness`, draft PR #59](https://github.com/mmwiza1/Race-day-dreams/pull/59).
-The candidate already has Android and iOS version 0.20.0-test1 / 33. Read the latest
-entry in [PART_3A_IMPLEMENTATION.md](PART_3A_IMPLEMENTATION.md) for the focused test
-results, screenshot evidence and remaining verification. After the focused checks,
-mark the PR ready for the full release gates. Earlier stop instructions below are historical.
+0.20.0-test1 / 33 is published. [PR #59](https://github.com/mmwiza1/Race-day-dreams/pull/59)
+was squash-merged as `e1f8a020b4a35f1ab7935ed9cbbc6cfcfd362406`. Read the delivery
+section in [PART_3A_IMPLEMENTATION.md](PART_3A_IMPLEMENTATION.md) for release evidence
+and remaining physical checks. Earlier release preparation instructions below are
+historical. The next development checkpoint requires an explicit owner instruction.
 
 ## State
 
