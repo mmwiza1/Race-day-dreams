@@ -103,5 +103,15 @@ draft without creating a history record, rejected a repeated Save exercise actio
 kept the draft through Back and Hide workout form, and included a separate timed
 Ski Ergometer entry at finish. The final history record retained both sets and
 their measurement types. The inspected [saved exercise rows](review/historical-multi-exercise-light.png)
-show readable exercise names and distinct performance summaries. The full pinned
-formatting check and the latest Android instrumentation APK build also passed.
+show readable exercise names and distinct performance summaries. The same journey
+passed in dark mode at 200% text on a 320 dp-wide API 28 viewport. The
+[large-text capture](review/historical-multi-exercise-large.png) shows the exercise
+actions reflow below each summary while both names stay readable. One normal-size
+dark run aborted with a local software emulator ART trap. The large-text test
+completed on the same build. The full pinned formatting check and the latest
+Android instrumentation APK build also passed.
+
+The updated timed Gym Now pause/recovery test passed in the same focused API 28
+run as the 200% history test (2 tests). It retained both timed actuals and the
+unsubmitted fields across pause, fresh model attachment and recovery. The API 35
+regression and final Apple gates are still required on the candidate.

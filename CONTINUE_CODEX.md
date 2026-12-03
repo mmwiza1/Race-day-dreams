@@ -25,9 +25,10 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 - Integration [draft PR #59](https://github.com/mmwiza1/Race-day-dreams/pull/59)
   includes `0d32a0e4` and the 0.20.0-test1 / 33 release preparation. Follow the
   latest Part 3A continuation entry for candidate commits, CI and visual evidence.
-- Complete focused Android journey and render verification, then ready the PR for
-  API 28/35/36, Apple and screenshots. Merge and verify signed publication only
-  after the required checks pass on the source being merged.
+- The focused Android journeys and light/200% dark capture review passed on API 28.
+  Check the live PR for full API 28/35/36, Apple and canonical screenshot status.
+  Merge and verify signed publication only after the required checks pass on the
+  source being merged. Main and publication remain at 0.19 at this checkpoint.
 
 ## Previous checkpoint — 0.20 coaching correctness, Part 3 · MAJOR
 
