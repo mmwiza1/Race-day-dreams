@@ -2,10 +2,12 @@
 
 ## Active continuation
 
-The owner has authorised Part 3A through final 0.20 publication. Continue without another
-approval checkpoint. Read [PART_3A_IMPLEMENTATION.md](PART_3A_IMPLEMENTATION.md) for the
-partial logging implementation and outstanding verification. Earlier stop instructions below
-are historical.
+The owner has authorised Part 3A through final 0.20 publication. Continue on
+[`feature/0.20-coaching-correctness`, draft PR #59](https://github.com/mmwiza1/Race-day-dreams/pull/59).
+The candidate already has Android and iOS version 0.20.0-test1 / 33. Read the latest
+entry in [PART_3A_IMPLEMENTATION.md](PART_3A_IMPLEMENTATION.md) for the focused test
+results, screenshot evidence and remaining verification. After the focused checks,
+mark the PR ready for the full release gates. Earlier stop instructions below are historical.
 
 ## State
 

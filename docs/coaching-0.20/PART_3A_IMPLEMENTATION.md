@@ -54,3 +54,54 @@ using /tmp build outputs. It completed successfully in 3m 29s (44 tasks), record
 Implementation checkpoint is b84b771665128a1b575f5857b4178e9b86fcc8b0.
 No focused test, renderer or CI pass is claimed. No app version or workflow was changed.
 Physical GPS acceptance from 0.19 remains outstanding.
+
+
+## Integration continuation · 3 December
+
+[Draft PR #59](https://github.com/mmwiza1/Race-day-dreams/pull/59) represents Part 2,
+Part 3 and Part 3A on the existing branch. Commit `0d32a0e4` adds explicit
+switch choices, saved-state counts, a discard confirmation, version 0.20.0-test1 / 33,
+release notes and focused verification changes. Commit `9e16bc67` preserves the
+hidden draft and its planned date, shows the last working set in the saved exercise
+rows, marks duplicated sets as unsaved, and adds check coverage for cancelling
+discard and confirming an unchanged baseline.
+
+- The original Android log shows that the first timed set remained in the form
+  with zero saved actuals, no error, and an active workout. The targeted test now
+  checks that Save is visible and enabled and invokes its accessibility action
+  before asserting persistence. The original physical tap failure's cause
+  remains uncertain.
+- [Draft CI](https://github.com/mmwiza1/Race-day-dreams/actions/runs/46771343788)
+  compiled and tested the shared code on Kotlin/Native at `0d32a0e4`. All five
+  iOS persistence tests passed in approximately 560 seconds, and the result
+  bundle uploaded. The workflow retained its test coverage and the longer step
+  allows result export. Android's first attempt stopped before tests on a
+  Maven Central HTTP 429 for Kotlin standard-library metadata. A job-only
+  retry passed dependency resolution and the shared regression step.
+- Local release-note and Android gate script checks passed. All 78 schema
+  tests passed and the 20 shared migration boundaries match Android.
+- Final application and instrumentation builds, focused runs and visual
+  review are underway in `/tmp/rdd-020`. The worktree and temporary output
+  can disappear between environments. Check their existence and free space
+  before recreating them. Keep the repository's release gates in place.
+
+The local 0.20 candidate assembled both Android APKs. On API 28, the manual baseline
+confirmation submitted the existing values in light mode and dark mode at 200%.
+The inspected captures show the full confirmation label and its outline in both modes.
+[Light capture](review/manual-baseline-confirmation-light.png) ·
+[Dark capture at 200%](review/manual-baseline-confirmation-large.png)
+
+The API 35 draft retry failed on two interaction steps. The exercise query and
+its result shared the same text, so the historical test now selects the clickable
+result. The timed Gym Now Save assertion failed on visibility after text input.
+The test now closes the keyboard before the Save and Pause steps. The preceding
+test revision passed the timed recovery checks locally on API 28. Verify the
+updated revision before relying on this correction, especially on API 35.
+
+The API 28 light-mode historical journey passed. It saved Rope Pressdown to the
+draft without creating a history record, rejected a repeated Save exercise action,
+kept the draft through Back and Hide workout form, and included a separate timed
+Ski Ergometer entry at finish. The final history record retained both sets and
+their measurement types. The inspected [saved exercise rows](review/historical-multi-exercise-light.png)
+show readable exercise names and distinct performance summaries. The full pinned
+formatting check and the latest Android instrumentation APK build also passed.

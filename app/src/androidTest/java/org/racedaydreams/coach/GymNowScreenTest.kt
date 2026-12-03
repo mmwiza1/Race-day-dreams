@@ -752,6 +752,7 @@ class GymNowScreenTest {
         }
         await { execution()?.slots()?.size == 1 }
         enter("Actual duration · seconds", "20")
+        androidx.test.espresso.Espresso.closeSoftKeyboard()
         compose
             .onNodeWithText("Save actual set")
             .performScrollTo()
@@ -760,6 +761,7 @@ class GymNowScreenTest {
             .performSemanticsAction(SemanticsActions.OnClick)
         await { execution()?.actualSets()?.size == 1 }
         enter("Actual duration · seconds", "25")
+        androidx.test.espresso.Espresso.closeSoftKeyboard()
         val unsubmittedId = model.state.value.form.id
         click("Pause workout")
         await { execution()?.status() == GymExecution.Status.PAUSED }

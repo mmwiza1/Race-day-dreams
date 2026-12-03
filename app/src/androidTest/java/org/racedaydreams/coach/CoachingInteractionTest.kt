@@ -73,7 +73,8 @@ class CoachingInteractionTest {
         fun choose(action: String, name: String) {
             press(action)
             compose.onNodeWithTag("exercise-search").performTextReplacement(name)
-            press(name)
+            compose.onNode(hasText(name) and hasClickAction() and !hasSetTextAction())
+                .performScrollTo().performClick()
         }
         choose("Change exercise", "Rope Pressdown")
         enter("Weight (kg)", "20")
@@ -82,7 +83,8 @@ class CoachingInteractionTest {
         press("Save exercise")
         compose.onNodeWithText("Save exercise").assertIsNotEnabled()
         Assert.assertTrue(CoachingStore(context).strength().isEmpty())
-        androidx.test.espresso.Espresso.pressBack()
+        androidx.test.espresso.Espresso.closeSoftKeyboard()
+        compose.onNodeWithText("Back").assertIsDisplayed().performClick()
         compose.onNodeWithText("Discard this workout draft?").assertIsDisplayed()
         compose.onNodeWithText("Keep editing").performClick()
         press("Hide workout form")

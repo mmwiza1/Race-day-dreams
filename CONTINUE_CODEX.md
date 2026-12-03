@@ -22,10 +22,12 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   Earlier Part 3 owner-review stops are superseded.
 - Read [Part 3A partial checkpoint](docs/coaching-0.20/PART_3A_IMPLEMENTATION.md).
   Worktree `/tmp/rdd-020` uses temporary storage because /workspace is full.
-- Initial logging changes require compilation, focused UI/storage tests and completion of
-  draft/navigation safety. Android recovery and iOS CI failures remain unresolved.
-- No merge until all mandatory exact-source gates pass. Target 0.20.0-test1 / 33,
-  subject to verifying live version allocation.
+- Integration [draft PR #59](https://github.com/mmwiza1/Race-day-dreams/pull/59)
+  includes `0d32a0e4` and the 0.20.0-test1 / 33 release preparation. Follow the
+  latest Part 3A continuation entry for candidate commits, CI and visual evidence.
+- Complete focused Android journey and render verification, then ready the PR for
+  API 28/35/36, Apple and screenshots. Merge and verify signed publication only
+  after the required checks pass on the source being merged.
 
 ## Previous checkpoint — 0.20 coaching correctness, Part 3 · MAJOR
 
