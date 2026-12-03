@@ -115,3 +115,24 @@ The updated timed Gym Now pause/recovery test passed in the same focused API 28
 run as the 200% history test (2 tests). It retained both timed actuals and the
 unsubmitted fields across pause, fresh model attachment and recovery. The API 35
 regression and final Apple gates are still required on the candidate.
+
+## Full release gate · first ready run
+
+On `a07adbdb`, the [API 35 full gate](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47058095876/job/144086450776)
+passed the timed Gym Now recovery and the multi-exercise historical tests. The
+canonical capture journey failed on API 35 and API 36 after entering an unsaved
+distance and pressing Back. The new draft guard remained on the logger, so the
+next Strength destination was absent. The capture test now explicitly exercises
+the discard confirmation before continuing. The API 35 custom-exercise
+large-text test failed to display the next validation message after name entry.
+It now closes the keyboard and verifies the Save button is displayed and enabled
+before submitting again. Both assertions and both production flows are retained.
+
+The separate normal dark-mode API 28 batch passed all three history interaction
+tests, including recorded set ordering, PB evidence and editing while retaining
+the original start time and duration. All 46 focused strength-draft, planned-gym
+association and backup/restore tests passed on the JVM. In the
+[Apple gate](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47058096016),
+Kotlin/Native shared tests and the unsigned iPhone and universal simulator build
+job passed on `a07adbdb`. Confirm the pending iOS UI result before switching the
+running checks to a new head.

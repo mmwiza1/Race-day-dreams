@@ -82,7 +82,13 @@ class CustomStrengthExerciseScreenTest {
         click("Save custom exercise")
         compose.onNodeWithText("Enter an exercise name.").performScrollTo().assertIsDisplayed()
         field("Exercise name", "My hold")
-        click("Save custom exercise")
+        androidx.test.espresso.Espresso.closeSoftKeyboard()
+        compose
+            .onNodeWithText("Save custom exercise")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .assertIsEnabled()
+            .performClick()
         compose
             .onNodeWithText("Choose body area, movement role and measurement.")
             .performScrollTo()

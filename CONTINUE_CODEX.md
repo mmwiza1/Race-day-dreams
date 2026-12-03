@@ -29,6 +29,10 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   Check the live PR for full API 28/35/36, Apple and canonical screenshot status.
   Merge and verify signed publication only after the required checks pass on the
   source being merged. Main and publication remain at 0.19 at this checkpoint.
+- The first ready gate exposed a missing discard step in the canonical capture
+  test and a keyboard-obscured submission in the large-text custom exercise test.
+  See the latest Part 3A entry for the narrow test corrections. Verify both
+  journeys, preserve the existing Apple results, and run the gates on the new head.
 
 ## Previous checkpoint — 0.20 coaching correctness, Part 3 · MAJOR
 
