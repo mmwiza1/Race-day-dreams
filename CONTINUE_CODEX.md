@@ -15,25 +15,16 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Active task — Part 3A and authorised 0.20 integration/publication
+## Current checkpoint — 0.21 Part 4A investigation
 
-- Continue `feature/0.20-coaching-correctness` from preserved Claude head `fa886a8b`.
-- Owner authorised completing Part 3A, final release gates, squash merge and publication.
-  Earlier Part 3 owner-review stops are superseded.
-- Read [Part 3A partial checkpoint](docs/coaching-0.20/PART_3A_IMPLEMENTATION.md).
-  Worktree `/tmp/rdd-020` uses temporary storage because /workspace is full.
-- Integration [draft PR #59](https://github.com/mmwiza1/Race-day-dreams/pull/59)
-  includes `0d32a0e4` and the 0.20.0-test1 / 33 release preparation. Follow the
-  latest Part 3A continuation entry for candidate commits, CI and visual evidence.
-- The focused Android journeys and light/200% dark capture review passed on API 28.
-  Check the live PR for full API 28/35/36, Apple and canonical screenshot status.
-  Merge and verify signed publication only after the required checks pass on the
-  source being merged. Main and publication remain at 0.19 at this checkpoint.
-- Those Android journeys now pass. Commit `82ba1161` contains the 524 validated
-  canonical screenshots. The pending gate is the latest Apple simulator workflow:
-  a prior run failed in XCTest app termination and launch, then passed those cases
-  after an internal relaunch. The new workflow isolates the long location-permission
-  test in its own invocation. See Part 3A's latest entry and PR checks for exact results.
+- Branch `feature/0.21-performance` starts at published 0.20.0-test1 / 33,
+  `e1f8a020b4a35f1ab7935ed9cbbc6cfcfd362406`. The published 0.20 handover
+  remains available on [the previous integration branch](https://github.com/mmwiza1/Race-day-dreams/blob/2cacef5427a7eef6b9c710820282eccf44439389/CONTINUE_CODEX.md).
+- Read [Part 4A handover](docs/performance-0.21/HANDOVER.md) for the investigation,
+  reproducible baseline, design decisions and required physical measurements.
+- This is an owner-review checkpoint. Wait for explicit approval before Part 4B.
+  The task leaves the running/coaching behaviour, storage schema, versions and
+  release unchanged. Keep historical stop instructions below in their original context.
 
 ## Previous checkpoint — 0.20 coaching correctness, Part 3 · MAJOR
 

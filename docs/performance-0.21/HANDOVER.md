@@ -1,0 +1,10 @@
+# 0.21 Part 4A handover
+
+- Repository `mmwiza1/Race-day-dreams`. Continue on `feature/0.21-performance`, based on published `e1f8a020b4a35f1ab7935ed9cbbc6cfcfd362406` (0.20.0-test1 / 33). Target 0.21.0-test1 / 34 is provisional.
+- The release baseline, owner issue, prior audits and Health Connect/HealthKit paths were inspected. The investigation found an unconditional recent-window scan and aggregate fanout, two route-hydrating local reads, and onboarding-only automatic provider refresh.
+- Read [findings](PART_4A_INVESTIGATION.md), [baseline and fixture commands](PERFORMANCE_BASELINE.md), [synchronisation proposal](SYNC_TECHNICAL_DESIGN.md) and [acceptance plan](ACCEPTANCE_TEST_PLAN.md). Exact upstream revisions and licences are in the proposal.
+- The benchmark is opt-in and uses synthesized data and existing production codecs/repositories. Neither Galaxy S24 latency, Samsung Health publication timing nor iOS timing was measured.
+- Local verification passed both benchmark suites, 38 focused activity/coaching/HealthKit storage tests, 78 schema tests, the shared migration boundary check and formatter validation of the benchmark. A signed API 28 software-emulator run supplied launch diagnostics, not hardware acceptance.
+- Next action after explicit owner approval is Part 4B's summary-only identity/reconciliation boundary and the stable-cursor empty-feed path. Add a provider test seam then compare baseline and incremental cases, and keep the existing full authoritative repair for ambiguity until tested. Preserve route/metric evidence and backup compatibility. Do not begin 4C–4E early.
+- Owner review is needed for deleted-canonical-import handling, recovery evidence for a metric deletion with unknown bounds, foreground refresh using existing granted permissions, and the proposed performance budgets. Keep 0.20 physical GPS acceptance separate.
+- Working copies can encounter a full workspace overlay. Check both workspace and temporary storage before creating a worktree or compiling. The checkout and generated SQLite fixtures used temporary storage. GitHub is the durable handover.
