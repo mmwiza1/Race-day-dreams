@@ -15,16 +15,19 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.21 Part 4A investigation
+## Current checkpoint — 0.21 Part 4B incremental Health Connect sync
 
-- Branch `feature/0.21-performance` starts at published 0.20.0-test1 / 33,
-  `e1f8a020b4a35f1ab7935ed9cbbc6cfcfd362406`. The published 0.20 handover
-  remains available on [the previous integration branch](https://github.com/mmwiza1/Race-day-dreams/blob/2cacef5427a7eef6b9c710820282eccf44439389/CONTINUE_CODEX.md).
-- Read [Part 4A handover](docs/performance-0.21/HANDOVER.md) for the investigation,
-  reproducible baseline, design decisions and required physical measurements.
-- This is an owner-review checkpoint. Wait for explicit approval before Part 4B.
-  The task leaves the running/coaching behaviour, storage schema, versions and
-  release unchanged. Keep historical stop instructions below in their original context.
+- Continue on `feature/0.21-performance`, based on published 0.20.0-test1 / 33
+  (`e1f8a020b4a35f1ab7935ed9cbbc6cfcfd362406`). The approved investigation is
+  `41507408e368645332d399c9e410a863698b76e9`.
+- Read the [performance handover](docs/performance-0.21/HANDOVER.md) and
+  [implementation](docs/performance-0.21/PART_4B_IMPLEMENTATION.md).
+- Part 4B implementation and tests are in the existing worktree. Finish focused
+  Android checks, the matched JVM benchmark and draft verification. Check free
+  space on both /workspace and /tmp before building.
+- Stop for owner review after Part 4B. Part 4C foreground discovery is approved
+  in principle and requires a new start instruction. Version and release remain
+  at 0.20.0-test1 / 33.
 
 ## Previous checkpoint — 0.20 coaching correctness, Part 3 · MAJOR
 

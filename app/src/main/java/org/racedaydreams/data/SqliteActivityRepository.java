@@ -33,6 +33,12 @@ public final class SqliteActivityRepository extends SqliteStoreAccess
         return activitySnapshot(true);
     }
 
+    @Override
+    public List<ActivityRecord> providerActivities(String provider) {
+        return new SqliteActivities(new AndroidSqlConnection(this::read), Instant::now)
+                .providerActivities(provider);
+    }
+
     public List<ActivityRecord> activitySummaries() {
         return activitySnapshot(false);
     }

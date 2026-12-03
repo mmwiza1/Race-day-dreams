@@ -79,10 +79,23 @@ object PhysicalRunSessions {
                                     decision(candidate, it) == DuplicateRunChoice.COUNT_THIS
                             }
                     }
+                // A withdrawn provider observation may reappear with its old choice
+                // surviving only on its peer. A later active, reciprocal choice takes priority.
+                val confirmedVotes =
+                    members.associate { candidate ->
+                        candidate.id() to
+                            members.count {
+                                candidate.duplicateChoices()[it.id()] ==
+                                    DuplicateRunChoice.COUNT_THIS &&
+                                    it.duplicateChoices()[candidate.id()] ==
+                                        DuplicateRunChoice.COUNT_OTHER
+                            }
+                    }
                 val chosen =
                     members
                         .sortedWith(
-                            compareByDescending<ActivityRecord> { votes.getValue(it.id()) }
+                            compareByDescending<ActivityRecord> { confirmedVotes.getValue(it.id()) }
+                                .thenByDescending { votes.getValue(it.id()) }
                                 .then(PREFERENCE)
                         )
                         .first()

@@ -19,7 +19,7 @@ animation or an empty shell. [Android launch timing](https://developer.android.c
 
 Use first-page content as the history landmark. Use a recognizable enabled action for Today, Running, Plan, Calendar, Progress, Strength, Gym Now and Settings. Include list paging and retained-route details separately. Time historical editor open, previous-set evidence, Save exercise, adding another, Finish workout and editing. Save reports both storage commit and updated history/PB evidence. Keep offline cold and warm startup separate from manual sync, location-permission results, update checks and background/foreground-only transitions.
 
-## Proposed targets for owner review
+## Approved provisional targets
 
 | Metric | Conditions | Target / interpretation |
 | --- | --- | --- |
@@ -45,6 +45,15 @@ These are prospective budgets. The JVM storage times suggest the local path is o
 | Concurrency / UI | Resume while manual sync is running, rapid navigation, return twice, end recording or finish a gym workout during a slow fetch. Exactly one active fetch per scope. No stale snapshot can overwrite a newer commit. Local cached first page and saves remain usable. A body-read failure after a successful run import must still publish the committed run. |
 | Upgrade and restore | 0.20 fixture upgrade, current backup round trip, older supported backup restore, repeated import after restore with stale/missing cursor. If schema changes become necessary, require additive migration and failure rollback probes. |
 | iOS | Existing explicit HealthKit selections and visible-only semantics remain intact. Validate shared summary-only reads and snapshot invariants on iOS and verify with device/simulator profiles before making latency claims. |
+
+## Part 4B deterministic boundary
+
+Run `HealthConnectGatewayTest` with the local provider double and the shared SQLite
+activity and backup contracts. Include initial pagination, empty and replayed
+feeds, one/ten/fifty new workout events, old/new metric intervals, writer isolation,
+unknown deletion, repair after history restoration and transaction/cancellation
+recovery. Keep the user's observed 20–40 s separate from all simulated results.
+See the [implementation record](PART_4B_IMPLEMENTATION.md) and [benchmark evidence](PART_4B_BENCHMARK_RESULTS.md).
 
 ## Physical verification
 

@@ -110,15 +110,25 @@ class SharedAppleHealthGateway(
                 database.transaction {
                     val batch =
                         runs?.let {
+                            val provider = HealthKitRunningImport.PROVIDER
+                            val existing = activities.providerActivities(provider)
+                            val checkpoint = activities.importToken(provider)
                             HealthKitRunningImport.batch(
-                                window,
-                                bundleIdentifier,
-                                it,
-                                activities.activities(),
-                                activities.importToken("health-kit"),
-                            )
+                                    window,
+                                    bundleIdentifier,
+                                    it,
+                                    existing,
+                                    checkpoint,
+                                )
+                                .also { batch ->
+                                    HealthImportPolicy.commitIncremental(
+                                        activities,
+                                        batch,
+                                        existing.associateBy { it.source().recordId() },
+                                        checkpoint,
+                                    )
+                                }
                         }
-                    if (batch != null) HealthImportPolicy.commit(activities, batch)
                     bodyImport.merge(heights, weights)
                     batch?.upserts()?.size ?: 0
                 }

@@ -84,6 +84,11 @@ public final class FeatureStore extends SqliteStoreAccess
     }
 
     @Override
+    public List<ActivityRecord> providerActivities(String provider) {
+        return activities.providerActivities(provider);
+    }
+
+    @Override
     public List<ActivityRecord> activitySummaries() {
         return activities.activitySummaries();
     }

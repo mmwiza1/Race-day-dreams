@@ -1,10 +1,33 @@
-# 0.21 Part 4A handover
+# 0.21 performance handover
+
+## Part 4B — incremental Health Connect sync
+
+- Continue on `feature/0.21-performance`. Part 4A was approved at
+  `41507408e368645332d399c9e410a863698b76e9`. The current published
+  build remains 0.20.0-test1 / 33 at `e1f8a020b4a35f1ab7935ed9cbbc6cfcfd362406`.
+- The core implementation is in the Android gateway and existing repository
+  transaction. It uses a single provider-only projection, changes-feed paging
+  with exact-window aggregations, positive deletion authority and durable repair
+  state. The shared projection also serves explicitly selected HealthKit reads.
+- Read the [implementation and limitations](PART_4B_IMPLEMENTATION.md),
+  [matched benchmarks](PART_4B_BENCHMARK_RESULTS.md) and
+  [acceptance plan](ACCEPTANCE_TEST_PLAN.md). The long fixture's unchanged
+  refresh reads 201 rows in two queries and writes only the checkpoint.
+- Wait for owner review before implementing Part 4C. Its first step is to add a
+  foreground trigger behind existing grants, show cached activities immediately,
+  and coalesce manual/foreground requests. Publish committed running data even if
+  optional measurement sync fails. No new background service, polling or grant
+  is needed. Continue to use the existing integration branch and PR.
+- Native Apple verification belongs to draft CI. Physical Samsung Health writer
+  visibility, real provider latency and the approved provisional budgets remain
+  acceptance measurements for 4C–4E. Keep physical GPS checks separate.
+
+## Part 4A investigation record
 
 - Repository `mmwiza1/Race-day-dreams`. Continue on `feature/0.21-performance`, based on published `e1f8a020b4a35f1ab7935ed9cbbc6cfcfd362406` (0.20.0-test1 / 33). Target 0.21.0-test1 / 34 is provisional.
 - The release baseline, owner issue, prior audits and Health Connect/HealthKit paths were inspected. The investigation found an unconditional recent-window scan and aggregate fanout, two route-hydrating local reads, and onboarding-only automatic provider refresh.
 - Read [findings](PART_4A_INVESTIGATION.md), [baseline and fixture commands](PERFORMANCE_BASELINE.md), [synchronisation proposal](SYNC_TECHNICAL_DESIGN.md) and [acceptance plan](ACCEPTANCE_TEST_PLAN.md). Exact upstream revisions and licences are in the proposal.
 - The benchmark is opt-in and uses synthesized data and existing production codecs/repositories. Neither Galaxy S24 latency, Samsung Health publication timing nor iOS timing was measured.
 - Local verification passed both benchmark suites, 38 focused activity/coaching/HealthKit storage tests, 78 schema tests, the shared migration boundary check and formatter validation of the benchmark. A signed API 28 software-emulator run supplied launch diagnostics, not hardware acceptance.
-- Next action after explicit owner approval is Part 4B's summary-only identity/reconciliation boundary and the stable-cursor empty-feed path. Add a provider test seam then compare baseline and incremental cases, and keep the existing full authoritative repair for ambiguity until tested. Preserve route/metric evidence and backup compatibility. Do not begin 4C–4E early.
-- Owner review is needed for deleted-canonical-import handling, recovery evidence for a metric deletion with unknown bounds, foreground refresh using existing granted permissions, and the proposed performance budgets. Keep 0.20 physical GPS acceptance separate.
+- The owner approved positive-only deletion, durable conservative repairs, the 4C foreground design and provisional budgets. Keep 0.20 physical GPS acceptance separate.
 - Working copies can encounter a full workspace overlay. Check both workspace and temporary storage before creating a worktree or compiling. The checkout and generated SQLite fixtures used temporary storage. GitHub is the durable handover.

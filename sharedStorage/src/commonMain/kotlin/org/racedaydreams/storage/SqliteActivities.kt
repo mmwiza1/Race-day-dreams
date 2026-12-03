@@ -16,6 +16,14 @@ class SqliteActivities(private val database: SqlDatabase, private val now: () ->
     override fun activitySummaries(): List<ActivityRecord> =
         database.transaction { snapshot(false) }
 
+    override fun providerActivities(provider: String): List<ActivityRecord> =
+        database
+            .query(
+                "SELECT payload FROM activities WHERE provider=?",
+                listOf(SqlValue.Text(provider)),
+            )
+            .map { ActivityJson.decode(it.single().sqlText()).copy(samples = emptyList()) }
+
     override fun activityDetail(id: String): ActivityRecord? =
         database.transaction {
             snapshot(false, onlyId = id)

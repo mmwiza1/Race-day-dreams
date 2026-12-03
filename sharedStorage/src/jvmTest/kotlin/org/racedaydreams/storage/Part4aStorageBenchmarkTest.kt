@@ -174,6 +174,29 @@ class Part4aStorageBenchmarkTest {
             assertEquals(runs - inWindow.size, activities.activities().size)
             HealthImportPolicy.commit(activities, initialBatch)
         }
+        measure(
+            db,
+            "part4b_initial_window",
+            prepare = {
+                activities.applyImport(
+                    provider,
+                    emptyList(),
+                    inWindow.map { it.source().recordId() },
+                    null,
+                )
+            },
+        ) {
+            val previous = activities.importToken(provider)
+            val projection =
+                activities.providerActivities(provider).associateBy { it.source().recordId() }
+            HealthImportPolicy.commitIncremental(
+                activities,
+                initialBatch.copy(completeSnapshot = false),
+                projection,
+                previous,
+            )
+            assertEquals(0, db.routeReads)
+        }
         for (newCount in listOf(0, 1, 10, 50)) {
             val newRuns =
                 (1..newCount).map { i -> activity("new-$i", provider, before(i * 7200L), null) }
@@ -193,6 +216,34 @@ class Part4aStorageBenchmarkTest {
                 // syncLocked reads once before staging; policy reads again for reconciliation.
                 assertEquals(runs, activities.activities().size)
                 HealthImportPolicy.commit(activities, batch)
+            }
+            measure(
+                db,
+                "part4b_reconcile_${newCount}_new",
+                prepare = {
+                    activities.applyImport(
+                        provider,
+                        emptyList(),
+                        newRuns.map { it.source().recordId() },
+                        "before-fixture",
+                    )
+                },
+            ) {
+                val previous = activities.importToken(provider)
+                val projection =
+                    activities.providerActivities(provider).associateBy { it.source().recordId() }
+                HealthImportPolicy.commitIncremental(
+                    activities,
+                    importBatch(newRuns).copy(completeSnapshot = false),
+                    projection,
+                    previous,
+                )
+                assertEquals(0, db.routeReads)
+                if (newCount == 0) {
+                    assertEquals(2, db.reads)
+                    assertEquals(1, db.writes) // Checkpoint only.
+                    assertEquals(retained.size + 1, db.rows)
+                }
             }
             assertEquals(runs + newCount, activities.activitySummaries().size)
         }
@@ -277,6 +328,7 @@ class Part4aStorageBenchmarkTest {
     ) {
         repeat(3) {
             prepare()
+            db.reset()
             work()
         }
         val duration = mutableListOf<Double>()
@@ -293,7 +345,7 @@ class Part4aStorageBenchmarkTest {
         val median = duration[7]
         val p90 = duration[ceil(duration.size * .9).toInt() - 1]
         println(
-            "part4a | $label | n=15 | median=%.3f ms | p90=%.3f ms | reads=%d | writes=%d | rows=%d | query median=%.3f ms"
+            "part4a | $label | n=15 | median=%.3f ms | p90=%.3f ms | reads=%d | writes=%d | rows=%d | route reads=%d | query median=%.3f ms"
                 .format(
                     java.util.Locale.ROOT,
                     median,
@@ -301,6 +353,7 @@ class Part4aStorageBenchmarkTest {
                     db.reads,
                     db.writes,
                     db.rows,
+                    db.routeReads,
                     queryDuration.sorted()[7],
                 )
         )
@@ -310,17 +363,20 @@ class Part4aStorageBenchmarkTest {
         var reads = 0
         var writes = 0
         var rows = 0
+        var routeReads = 0
         var queryNanos = 0L
 
         fun reset() {
             reads = 0
             writes = 0
             rows = 0
+            routeReads = 0
             queryNanos = 0
         }
 
         override fun query(sql: String, arguments: List<SqlValue>): List<List<SqlValue>> {
             reads++
+            if ("FROM recording_points" in sql && "payload" in sql) routeReads++
             val start = System.nanoTime()
             return database.query(sql, arguments).also {
                 queryNanos += System.nanoTime() - start

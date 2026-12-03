@@ -1,6 +1,6 @@
 # 0.21 synchronisation design proposal
 
-**Status:** proposed for owner review. This checkpoint makes no runtime changes.
+**Status:** Part 4A proposal approved. See the [Part 4B implementation record](PART_4B_IMPLEMENTATION.md) for the actual sync protocol and [measured results](PART_4B_BENCHMARK_RESULTS.md). Parts 4C–4E remain future work.
 
 ## Use the supported provider interfaces
 
@@ -19,6 +19,8 @@
 Race Day Dreams has an existing repository boundary, mutex and transactional checkpoint. Implement the proposed behaviour within those components. None of the inspected code was copied. Samsung Health's writer behaviour is a physical acceptance question. No proprietary source was inspected.
 
 ## Part 4B — Narrow the stable-token path
+
+The original design below motivated the implementation. The withdrawal rule is now positive-only for Health Connect, including during expiry/re-scope. The bounded metric dependency map and unresolved granted-scope repairs are stored atomically in the checkpoint. No schema migration was needed.
 
 1. **Gather only identity and retained metric metadata.** Add a summary-only provider query excluding route hydration, and pass the same verified projection into reconciliation. Scope by provider, record ID and writer where needed. Use a typed import result that says what changed and which embedded metrics were unavailable. Keep the standalone provider transaction and existing derived-effort rules.
 2. **Read all changes pages and record a repair set.** On a valid scoped token, map changed/new exercise records, confirmed deleted runs and the old/new spans of changed distance/heart-rate records. Aggregate only affected ended runs. Session moves, metric moves, type changes, out-of-window updates and overlapping workouts from the same writer require targeted tests. Treat absent writer or ambiguous bounds as missing evidence until the current behaviour can be reproduced safely. Do not substitute another writer's data.

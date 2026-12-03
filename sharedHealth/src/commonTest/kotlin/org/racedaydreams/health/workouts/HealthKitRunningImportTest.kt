@@ -76,6 +76,9 @@ class HealthKitRunningImportTest {
             object : HealthImportRepository {
                 override fun activities() = existing
 
+                override fun providerActivities(provider: String) =
+                    existing.filter { it.source().provider() == provider }
+
                 override fun importToken(provider: String) = "retained-anchor"
 
                 override fun applyImport(

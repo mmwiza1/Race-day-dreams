@@ -2,6 +2,7 @@ package org.racedaydreams.storage
 
 import kotlin.test.*
 import org.racedaydreams.domain.activity.*
+import org.racedaydreams.domain.baseline.BaselineEngine
 import org.racedaydreams.domain.recording.RunMetricsEngine.Fix
 import org.racedaydreams.domain.recording.RunMetricsEngine.Point
 import org.racedaydreams.domain.time.*
@@ -12,6 +13,116 @@ abstract class ActivityRepositoryContract {
 
     private val today = CalendarDates.of(2026, 11, 15)
     private val clock = StoredInstant.parse("2026-11-15T12:00:00Z")
+
+    @Test
+    fun confirmedProviderDeletionLeavesNativeEvidenceAndRestoresLocalAnnotationsOnReappearance() =
+        storage { db, activities, results ->
+            val native = activity("native", "rdd", sampled = false).copy(distanceMetres = 1500.0)
+            val imported = activity("watch", "health-connect").copy(distanceMetres = 5100.0)
+            val unrelated =
+                activity("unrelated", "manual")
+                    .copy(
+                        source = SourceIdentity("manual", imported.source().recordId(), "local"),
+                        start = StoredInstant.parse("2026-11-14T09:00:00Z"),
+                        end = StoredInstant.parse("2026-11-14T09:10:00Z"),
+                    )
+            activities.upsertManualActivity(native)
+            activities.upsertManualActivity(unrelated)
+            activities.applyImport("health-connect", listOf(imported), emptyList(), "one")
+            activities.saveActivityNotes(imported.id(), "My race notes", 7.0)
+            SqliteShoes(db).saveShoe(shoe())
+            activities.assignShoe(imported.id(), "trainer")
+            activities.assignShoe(native.id(), "trainer")
+            fun baselineKm(): Double? =
+                BaselineEngine.derive(
+                        activities.activitySummaries(),
+                        StoredInstant.parse("2026-11-15T00:00:00Z"),
+                        StoredInstant.parse("2026-11-16T00:00:00Z"),
+                    )
+                    .longestRunKm()
+            fun shoeMetres(): Double =
+                ShoeMileage.calculate(shoe(), activities.activitySummaries(), today)
+                    .recordedDistanceMetres()
+            val plans = SqliteRunningCoaching(db, { clock }, { "test-plan" })
+            plans.saveCurrent(CoachingArchiveFixtures.version())
+            plans.saveResponse(
+                org.racedaydreams.domain.coaching.RunExecution(
+                    imported.id(),
+                    "done",
+                    "v1",
+                    null,
+                    null,
+                    "Matched imported run",
+                )
+            )
+            activities.reviewDuplicateRun(imported.id(), native.id(), DuplicateRunChoice.COUNT_THIS)
+            assertEquals(setOf(imported.id(), unrelated.id()), countedIds(activities))
+            assertEquals(5.1, baselineKm())
+            assertEquals(5100.0, shoeMetres())
+            assertTrue(results.results().any { it.activityId() == imported.id() })
+
+            activities.applyImport(
+                "health-connect",
+                emptyList(),
+                listOf(imported.source().recordId()),
+                "two",
+            )
+            assertEquals(setOf(native.id(), unrelated.id()), countedIds(activities))
+            assertEquals(1.5, baselineKm())
+            assertEquals(1500.0, shoeMetres())
+            assertEquals("two", activities.importToken("health-connect"))
+            assertTrue(results.results().none { it.activityId() == imported.id() })
+            assertTrue(db.query("PRAGMA foreign_key_check").isEmpty())
+
+            activities.applyImport("health-connect", listOf(imported), emptyList(), "three")
+            val returned = activities.activityDetail(imported.id())!!
+            assertEquals("My race notes", returned.notes())
+            assertEquals(7.0, returned.rpe())
+            assertEquals("trainer", returned.shoeId())
+            assertEquals("done", returned.plannedWorkoutId())
+            assertEquals(setOf(imported.id(), unrelated.id()), countedIds(activities))
+
+            activities.reviewDuplicateRun(native.id(), imported.id(), DuplicateRunChoice.COUNT_THIS)
+            activities.applyImport(
+                "health-connect",
+                emptyList(),
+                listOf(imported.source().recordId()),
+                "four",
+            )
+            activities.applyImport("health-connect", listOf(imported), emptyList(), "five")
+            assertEquals(setOf(native.id(), unrelated.id()), countedIds(activities))
+        }
+
+    @Test
+    fun reappearingCanonicalImportDoesNotOverrideTheNewerChoiceBetweenSurvivors() =
+        storage { _, activities, _ ->
+            val native = activity("a-native", "rdd", sampled = false).copy(distanceMetres = 1500.0)
+            val watch = activity("b-watch", "health-connect").copy(distanceMetres = 5100.0)
+            val file = activity("c-file", "gpx", sampled = false).copy(distanceMetres = 5000.0)
+            activities.upsertManualActivity(native)
+            activities.upsertManualActivity(file)
+            activities.applyImport("health-connect", listOf(watch), emptyList(), "one")
+            activities.reviewDuplicateRun(native.id(), watch.id(), DuplicateRunChoice.COUNT_OTHER)
+            assertEquals(setOf(watch.id()), countedIds(activities))
+
+            activities.applyImport(
+                "health-connect",
+                emptyList(),
+                listOf(watch.source().recordId()),
+                "two",
+            )
+            activities.reviewDuplicateRun(native.id(), file.id(), DuplicateRunChoice.COUNT_OTHER)
+            activities.applyImport("health-connect", listOf(watch), emptyList(), "three")
+
+            assertEquals(setOf(file.id()), countedIds(activities))
+            assertEquals(
+                DuplicateRunChoice.COUNT_OTHER,
+                activities.activityDetail(native.id())?.duplicateChoices()?.get(watch.id()),
+            )
+        }
+
+    private fun countedIds(activities: SqliteActivities): Set<String> =
+        PhysicalRunSessions.counted(activities.activitySummaries()).map { it.id() }.toSet()
 
     @Test
     fun retentionMetadataSnapshotPreservesConsentProofsAndActualHistoryWithoutWriting() =
