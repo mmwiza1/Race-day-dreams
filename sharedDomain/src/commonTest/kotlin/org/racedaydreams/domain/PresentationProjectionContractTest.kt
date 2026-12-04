@@ -142,6 +142,40 @@ class PresentationProjectionContractTest {
     }
 
     @Test
+    fun reusingProgressionPreservesItsTimeCutoffAndWeekRollover() {
+        fun offset(seconds: Long) =
+            Instants.ofEpochSecond(now.getEpochSecond() + seconds, now.getNano().toLong())
+        val atCutoff = actual(at = offset(-28 * 86400L))
+        val future = actual("future", offset(5))
+        val history = listOf(atCutoff, future)
+        val records = StrengthAnalytics.progression(listOf(atCutoff))
+        val atBoundary =
+            StrengthTodaySummary.from(null, history, emptyList(), today, now) {
+                assertEquals(listOf(atCutoff), it)
+                records
+            }
+        val afterBoundary =
+            StrengthTodaySummary.from(null, history, emptyList(), today, offset(1)) {
+                assertEquals(listOf(atCutoff), it)
+                records
+            }
+        assertEquals(1, atBoundary.recentPbExercises())
+        assertEquals(0, afterBoundary.recentPbExercises())
+        val monday = today.plusDays(1)
+        val afterFuture = offset(86400)
+        val nextWeek =
+            StrengthTodaySummary.from(null, history, emptyList(), monday, afterFuture) {
+                assertEquals(history, it)
+                StrengthAnalytics.progression(it)
+            }
+        assertEquals(
+            StrengthTodaySummary.from(null, history, emptyList(), monday, afterFuture),
+            nextWeek,
+        )
+        assertEquals(monday, nextWeek.weekStart())
+    }
+
+    @Test
     fun recordedOffsetDeterminesWeekNotUtcOrTheDisplayZone() {
         val monday = CalendarDates.of(2026, 11, 9)
         val at = Instants.ofEpochSecond(monday.toEpochDay() * 86400 - 1800)

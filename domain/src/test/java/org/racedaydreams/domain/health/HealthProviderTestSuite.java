@@ -104,6 +104,9 @@ public final class HealthProviderTestSuite {
         private String token = "old-token";
         boolean fail;
         public List<ActivityRecord> activities() { return new ArrayList<>(records); }
+        public List<ActivityRecord> providerActivities(String provider) {
+            return records.stream().filter(a -> provider.equals(a.source().provider())).toList();
+        }
         public String importToken(String provider) { return token; }
         public void applyImport(String provider, List<ActivityRecord> upserts, List<String> deleted, String next) {
             if (fail) throw new IllegalStateException("Simulated transaction failure");

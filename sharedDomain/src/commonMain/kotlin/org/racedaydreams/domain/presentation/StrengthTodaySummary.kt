@@ -74,12 +74,15 @@ constructor(
 
     companion object {
         @JvmStatic
+        @JvmOverloads
         fun from(
             programme: GymProgramme?,
             history: List<StrengthSession>,
             associations: List<Association>,
             today: LocalDate,
             asOf: Instant,
+            progression: (List<StrengthSession>) -> List<StrengthAnalytics.Record> =
+                StrengthAnalytics::progression,
         ): StrengthTodaySummary {
             val actual = history.filter { !it.startedAt().isAfter(asOf) }
             val actualIds = actual.map { it.id() }.toSet()
@@ -101,7 +104,7 @@ constructor(
                     inWeek(CalendarDates.atOffset(it.startedAt(), it.offset()), weekStart)
                 }
             val recentPbs =
-                StrengthAnalytics.progression(actual)
+                progression(actual)
                     .filter {
                         it.category() != "Estimated 1RM" &&
                             Durations.between(it.at()!!, asOf) <= Durations.ofSeconds(28 * 86400L)
@@ -122,14 +125,17 @@ constructor(
         }
 
         @JvmStatic
+        @JvmOverloads
         fun fromAuthored(
             programme: StrengthProgramme,
             history: List<StrengthSession>,
             associations: List<Association>,
             today: LocalDate,
             asOf: Instant,
+            progression: (List<StrengthSession>) -> List<StrengthAnalytics.Record> =
+                StrengthAnalytics::progression,
         ): StrengthTodaySummary {
-            val actualSummary = from(null, history, emptyList(), today, asOf)
+            val actualSummary = from(null, history, emptyList(), today, asOf, progression)
             val actualIds = history.filter { !it.startedAt().isAfter(asOf) }.map { it.id() }.toSet()
             val completed =
                 associations

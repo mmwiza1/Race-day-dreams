@@ -182,6 +182,9 @@ class HistoryPoliciesTest {
             object : org.racedaydreams.domain.health.HealthImportRepository {
                 override fun activities() = imported
 
+                override fun providerActivities(provider: String) =
+                    imported.filter { it.source().provider() == provider }
+
                 override fun importToken(provider: String) = checkpoint
 
                 override fun applyImport(

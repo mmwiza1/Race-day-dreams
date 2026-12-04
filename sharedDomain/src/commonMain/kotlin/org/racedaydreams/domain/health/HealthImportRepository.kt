@@ -6,6 +6,9 @@ import org.racedaydreams.domain.activity.ActivityRecord
 interface HealthImportRepository {
     fun activities(): List<ActivityRecord>
 
+    /** Provider observations without local annotations or hydrated recording detail. */
+    fun providerActivities(provider: String): List<ActivityRecord>
+
     fun importToken(provider: String): String?
 
     /** Upserts, source-record deletions and nullable checkpoint must commit atomically. */

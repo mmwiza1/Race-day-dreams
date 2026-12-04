@@ -7,8 +7,7 @@ import androidx.activity.result.contract.ActivityResultContract
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.HealthConnectFeatures
 import androidx.health.connect.client.PermissionController
-import androidx.health.connect.client.changes.DeletionChange
-import androidx.health.connect.client.changes.UpsertionChange
+import androidx.health.connect.client.changes.Change
 import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.records.DistanceRecord
 import androidx.health.connect.client.records.ExerciseSessionRecord
@@ -28,12 +27,12 @@ import java.time.ZoneOffset
 import kotlin.reflect.KClass
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.toKotlinInstant
-import org.json.JSONArray
-import org.json.JSONObject
 import org.racedaydreams.data.DevelopmentStore
 import org.racedaydreams.data.SqliteBodyMeasurementsRepository
 import org.racedaydreams.domain.activity.ActivityLap
@@ -55,14 +54,30 @@ import org.racedaydreams.health.body.ReadCompleteness
  * all mapping/synchronization logic here is original. It never writes to Health Connect or sends
  * records off-device. A complete read is staged before its transaction/checkpoint is committed.
  */
-class HealthConnectGateway(context: Context, private val clock: Clock = Clock.systemUTC()) :
-    HealthGateway {
-    private val context = context.applicationContext
-    private val client: HealthConnectClient by lazy {
-        HealthConnectClient.getOrCreate(this.context)
-    }
+class HealthConnectGateway
+internal constructor(
+    context: Context,
+    private val clock: Clock,
+    clientFactory: () -> HealthConnectClient,
+    private val availabilityOverride: HealthAvailability?,
+) : ForegroundHealthGateway {
+    constructor(
+        context: Context,
+        clock: Clock = Clock.systemUTC(),
+    ) : this(context, clock, { HealthConnectClient.getOrCreate(context.applicationContext) }, null)
 
-    override fun availability(): HealthAvailability =
+    private val context = context.applicationContext
+    private val client: HealthConnectClient by lazy(clientFactory)
+
+    override val exercisePermission: String
+        get() = EXERCISE_PERMISSION
+
+    override fun lastCompletedRunCheck(store: HealthImportRepository): Instant? =
+        HealthConnectRunCheckpoint.decode(store.importToken(PROVIDER))?.checkedAt
+
+    override fun availability(): HealthAvailability = availabilityOverride ?: sdkAvailability()
+
+    private fun sdkAvailability(): HealthAvailability =
         try {
             when (HealthConnectClient.getSdkStatus(context)) {
                 HealthConnectClient.SDK_AVAILABLE -> HealthAvailability.AVAILABLE
@@ -88,7 +103,7 @@ class HealthConnectGateway(context: Context, private val clock: Clock = Clock.sy
     fun permissionContract(): ActivityResultContract<Set<String>, Set<String>> =
         PermissionController.createRequestPermissionResultContract()
 
-    fun historyPermissionAvailable(): Boolean =
+    override fun extendedHistoryAvailable(): Boolean =
         availability() == HealthAvailability.AVAILABLE &&
             runCatching {
                     client.features.getFeatureStatus(
@@ -151,14 +166,20 @@ class HealthConnectGateway(context: Context, private val clock: Clock = Clock.sy
 
     /** Body permissions are independent of exercise access. Stage every authorized page first. */
     suspend fun syncBodyMeasurements(store: SqliteBodyMeasurementsRepository): String =
+        syncBodyMeasurements(store, ::writeValidated)
+
+    suspend fun syncBodyMeasurements(
+        store: SqliteBodyMeasurementsRepository,
+        commit: suspend (suspend () -> Unit, () -> Unit) -> Unit,
+    ): String =
         withContext(Dispatchers.IO) {
             SYNC_LOCK.withLock {
-                if (availability() != HealthAvailability.AVAILABLE)
-                    return@withLock "Health Connect is unavailable. Manual body measurements remain available."
+                check(availability() == HealthAvailability.AVAILABLE) {
+                    "Health Connect is unavailable. Manual body measurements remain available."
+                }
                 val granted = grantedPermissions()
                 val authorized = granted.intersect(BODY_PERMISSIONS)
-                if (authorized.isEmpty())
-                    return@withLock "Height and weight access were not granted. Retained measurements are unchanged; manual entry remains available."
+                check(authorized.isNotEmpty()) { "Body measurement access is unavailable." }
                 val until = clock.instant()
                 val from =
                     until.minus(Duration.ofDays(if (HISTORY_PERMISSION in granted) 84 else 29))
@@ -190,18 +211,45 @@ class HealthConnectGateway(context: Context, private val clock: Clock = Clock.sy
                 val requiredAtCommit =
                     authorized +
                         if (HISTORY_PERMISSION in granted) setOf(HISTORY_PERMISSION) else emptySet()
-                check(grantedPermissions().containsAll(requiredAtCommit)) {
-                    "Body or history permissions changed during import. Retained measurements are unchanged."
-                }
-                store.replaceImportedWindow(PROVIDER, from, until, heights, weights)
+                commit(
+                    {
+                        check(grantedPermissions().containsAll(requiredAtCommit)) {
+                            "Body or history permissions changed during import."
+                        }
+                        currentCoroutineContext().ensureActive()
+                    },
+                    { store.replaceImportedWindow(PROVIDER, from, until, heights, weights) },
+                )
                 "Body measurements refreshed from the authorized ${if(HISTORY_PERMISSION in granted)84 else 29}-day window. Choose a weight explicitly before using protein guidance."
             }
         }
 
     override suspend fun sync(store: HealthImportRepository): HealthSyncResult =
-        withContext(Dispatchers.IO) { SYNC_LOCK.withLock { syncLocked(store) } }
+        withContext(Dispatchers.IO) {
+            SYNC_LOCK.withLock { syncLocked(store, grantedPermissions(), {}, ::writeValidated) }
+        }
 
-    private suspend fun syncLocked(store: HealthImportRepository): HealthSyncResult {
+    private suspend fun <T> writeValidated(validate: suspend () -> Unit, write: () -> T): T {
+        validate()
+        return write()
+    }
+
+    override suspend fun syncRuns(
+        store: HealthImportRepository,
+        permissions: Set<String>,
+        onRecovery: () -> Unit,
+        commit: suspend (suspend () -> Unit, () -> RunningImportChanges) -> RunningImportChanges,
+    ): HealthSyncResult =
+        withContext(Dispatchers.IO) {
+            SYNC_LOCK.withLock { syncLocked(store, permissions, onRecovery, commit) }
+        }
+
+    private suspend fun syncLocked(
+        store: HealthImportRepository,
+        granted: Set<String>,
+        onRecovery: () -> Unit,
+        commit: suspend (suspend () -> Unit, () -> RunningImportChanges) -> RunningImportChanges,
+    ): HealthSyncResult {
         when (availability()) {
             HealthAvailability.UNAVAILABLE ->
                 return result(
@@ -215,7 +263,6 @@ class HealthConnectGateway(context: Context, private val clock: Clock = Clock.sy
                 )
             HealthAvailability.AVAILABLE -> Unit
         }
-        val granted = grantedPermissions()
         if (EXERCISE_PERMISSION !in granted)
             return result(
                 HealthSyncStatus.PERMISSION_REQUIRED,
@@ -223,163 +270,179 @@ class HealthConnectGateway(context: Context, private val clock: Clock = Clock.sy
             )
 
         return try {
-            val hasDistance = DISTANCE_PERMISSION in granted
-            val hasHeartRate = HEART_RATE_PERMISSION in granted
-            val hasHistory = HISTORY_PERMISSION in granted
+            val scope = granted.intersect(ALL_PERMISSIONS + HISTORY_PERMISSION)
+            val metrics = retainedMetricScope(scope)
+            val hasHistory = HISTORY_PERMISSION in scope
             val now = clock.instant()
-            // ReadRecords silently excludes inaccessible history. Use an honest, fully authorized
-            // window rather than claiming twelve complete weeks when only recent access exists.
             val start = HealthReadPolicy.windowStart(now, hasHistory)
-            val relevantPermissions = granted.intersect(ALL_PERMISSIONS + HISTORY_PERMISSION)
-            val existing = store.activities().filter { it.source().provider() == PROVIDER }
-            val oldCheckpoint =
-                Checkpoint.decode(store.importToken(PROVIDER))?.takeIf {
-                    it.permissions == relevantPermissions
+            val savedToken = store.importToken(PROVIDER)
+            val previous = HealthConnectRunCheckpoint.decode(savedToken)
+            val reusable =
+                previous?.takeIf {
+                    it.version == HealthConnectRunCheckpoint.CURRENT_VERSION &&
+                        it.permissions == scope
                 }
-            var token: String
-            var resync = oldCheckpoint == null
-            val explicitDeletions = linkedSetOf<String>()
-            val changedSessions = linkedMapOf<String, ExerciseSessionRecord>()
-            var refreshOlderMetrics = false
-            if (oldCheckpoint != null) {
-                var next = oldCheckpoint.token
-                var expired = false
-                var pages = 0
-                do {
-                    if (++pages > MAX_PAGES)
-                        throw IllegalStateException("Too many Health Connect change pages.")
-                    val changes = client.getChanges(next)
-                    if (changes.changesTokenExpired) {
-                        expired = true
-                        break
-                    }
-                    for (change in changes.changes) when (change) {
-                        is DeletionChange -> {
-                            explicitDeletions.add(change.recordId)
-                            changedSessions.remove(change.recordId)
-                            // Deleted changes do not include record type/time. Current-window
-                            // sessions are refreshed below; older retained sessions need refresh
-                            // too when an unknown (possibly distance/HR) source record disappeared.
-                            if (existing.none { it.source().recordId() == change.recordId })
-                                refreshOlderMetrics = true
-                        }
-                        is UpsertionChange ->
-                            when (val record = change.record) {
-                                is ExerciseSessionRecord ->
-                                    if (isRunning(record) && record.endTime <= now) {
-                                        changedSessions[record.metadata.id] = record
-                                        explicitDeletions.remove(record.metadata.id)
-                                    } else explicitDeletions.add(record.metadata.id)
-                                is DistanceRecord,
-                                is HeartRateRecord -> refreshOlderMetrics = true
-                            }
-                    }
-                    next = changes.nextChangesToken
-                } while (changes.hasMore)
-                token =
-                    if (expired) {
-                        // Acquire before the fresh snapshot: concurrent changes are replayed next
-                        // time.
-                        changedSessions.clear()
-                        explicitDeletions.clear()
-                        refreshOlderMetrics = hasHistory
-                        resync = true
-                        client.getChangesToken(ChangesTokenRequest(recordTypes(granted)))
-                    } else next
-            } else {
-                token = client.getChangesToken(ChangesTokenRequest(recordTypes(granted)))
+            val existing = store.providerActivities(PROVIDER).associateBy { it.source().recordId() }
+            var delta = RunChanges(reusable, existing)
+            val changedToken =
+                reusable?.let { readChanges(it.token) { change -> delta.apply(change, now) } }
+            val repair = changedToken == null
+            if (repair) onRecovery()
+            val queryStart =
+                if (repair && hasHistory)
+                    minOf(start, existing.values.minOfOrNull { it.start() } ?: start)
+                else start
+            val nextToken =
+                if (changedToken == null) {
+                    // Discard an expired feed's staged pages, then hold the pre-read cursor
+                    // so changes racing this snapshot can be replayed.
+                    val anchor = client.getChangesToken(ChangesTokenRequest(recordTypes(scope)))
+                    delta = RunChanges(null, existing)
+                    delta.resetForSnapshot(
+                        metrics +
+                            previous?.pendingMetrics.orEmpty() +
+                            retainedMetricScope(previous?.permissions.orEmpty())
+                    )
+                    readSessions(queryStart, now).forEach { delta.session(it, now) }
+                    anchor
+                } else changedToken
+            for ((id, _) in delta.deferred.filterValues { it <= now }) {
+                val response = client.readRecord(ExerciseSessionRecord::class, id)
+                check(response.record.metadata.id == id)
+                delta.session(response.record, now)
             }
 
-            // With extended access, an expired/re-scoped checkpoint reconciles every record this
-            // app retained, including records now older than the baseline window. Without that
-            // access older records are kept and the limitation is explicitly reported.
-            val queryStart =
-                if (resync && hasHistory) {
-                    existing.minOfOrNull { it.start() }?.let { minOf(it, start) } ?: start
-                } else start
-            val sessions =
-                readSessions(queryStart, now)
-                    .filter { isRunning(it) && it.endTime <= now }
-                    .associateBy { it.metadata.id }
-                    .toMutableMap()
-            // The valid changes feed can surface updated sessions outside the initial window.
-            // Never add a future session or silently turn a non-running session into a run.
-            for ((id, session) in changedSessions) if (session.endTime <= now)
-                sessions[id] = session
-            val previous = existing.associateBy { it.source().recordId() }
             val staged = mutableListOf<ActivityRecord>()
-            for (session in sessions.values) {
-                staged.add(
-                    mapSession(session, hasDistance, hasHeartRate, previous[session.metadata.id])
-                )
+            val pending = mutableSetOf<RunMetric>()
+            for ((id, session) in delta.sessions) {
+                val old = existing[id]
+                val activity = mapSession(session, old)
+                val sameWindow =
+                    old != null &&
+                        old.start() == activity.start() &&
+                        old.end() == activity.end() &&
+                        old.source() == activity.source()
+                val affected = if (sameWindow) delta.affectedMetrics(activity) else metrics
+                val allowed = if (activity.start() >= start || hasHistory) metrics else emptySet()
+                pending.addAll(affected - allowed)
+                staged.add(refreshMetrics(activity, affected.intersect(allowed)))
             }
-            var olderUnavailable =
-                resync && !hasHistory && existing.any { it.start().isBefore(start) }
-            if (refreshOlderMetrics) {
-                for (old in existing) {
+            for ((id, old) in existing) {
+                if (id in delta.sessions || id in delta.deleted) continue
+                val affected = delta.affectedMetrics(old)
+                if (affected.isEmpty()) continue
+                // With only ordinary access, never interpret unavailable old measurements as
+                // empty. A later rescope with a history grant can apply these obligations.
+                val allowed =
                     if (
-                        old.source().recordId() in sessions ||
-                            old.source().recordId() in explicitDeletions
+                        old.source().originPackage().isNullOrBlank() ||
+                            old.start() < start && !hasHistory
                     )
-                        continue
-                    if (!old.start().isBefore(start)) continue
-                    if (!hasHistory) {
-                        olderUnavailable = true
-                        continue
-                    }
-                    try {
-                        staged.add(refreshMetrics(old, hasDistance, hasHeartRate))
-                    } catch (_: SecurityException) {
-                        olderUnavailable = true
-                    }
-                }
+                        emptySet()
+                    else metrics
+                pending.addAll(affected - allowed)
+                val repairable = affected.intersect(allowed)
+                if (repairable.isNotEmpty()) staged.add(refreshMetrics(old, repairable))
             }
-            // Revocation during the read must not write a partial snapshot or advance its token.
-            val stillGranted = grantedPermissions()
-            if (!stillGranted.containsAll(relevantPermissions))
-                return result(
-                    HealthSyncStatus.PERMISSION_REQUIRED,
-                    "Health permissions changed during import. Nothing was committed; you can retry or continue manually.",
-                )
-            val checkpoint = Checkpoint(token, relevantPermissions, start, now).encode()
-            val batch =
-                HealthImportPolicy.Batch(
-                    PROVIDER,
-                    HealthImportPolicy.unique(staged),
-                    explicitDeletions.toList(),
-                    checkpoint,
-                    queryStart,
-                    now,
-                    true,
-                )
-            HealthImportPolicy.commit(store, batch)
-            val partial = !hasDistance || olderUnavailable
+            // An old pending obligation may still be outside the same unchanged permission scope.
+            if (!repair) pending.addAll(reusable!!.pendingMetrics)
+
+            var checkedAt: Instant? = null
+            val changes =
+                commit({
+                    if (
+                        grantedPermissions().intersect(ALL_PERMISSIONS + HISTORY_PERMISSION) !=
+                            scope
+                    )
+                        throw SecurityException("Health Connect run scope changed.")
+                    currentCoroutineContext().ensureActive()
+                }) {
+                    check(store.importToken(PROVIDER) == savedToken) {
+                        "The Health Connect cursor changed while fetching activity data."
+                    }
+                    if (staged.isNotEmpty() || delta.deleted.isNotEmpty()) {
+                        val retained =
+                            store.providerActivities(PROVIDER).associate {
+                                it.source().recordId() to it.withDuplicateChoices(emptyMap())
+                            }
+                        check(
+                            retained ==
+                                existing.mapValues { it.value.withDuplicateChoices(emptyMap()) }
+                        ) {
+                            "The Health Connect observations changed while fetching activity data."
+                        }
+                    }
+                    val completed = clock.instant()
+                    val checkpoint =
+                        HealthConnectRunCheckpoint(
+                                nextToken,
+                                scope,
+                                start,
+                                now,
+                                delta.observations,
+                                pending,
+                                delta.deferred,
+                                checkedAt = completed,
+                            )
+                            .encode()
+                    val applied =
+                        HealthImportPolicy.commitIncremental(
+                            store,
+                            HealthImportPolicy.Batch(
+                                PROVIDER,
+                                staged,
+                                delta.deleted.toList(),
+                                checkpoint,
+                                queryStart,
+                                now,
+                                false, // Absence never supplies deletion authority.
+                            ),
+                            existing,
+                            savedToken,
+                        )
+                    checkedAt = completed
+                    RunningImportChanges(applied.added, applied.edited, applied.removed)
+                }
+
+            val updated = staged.associateBy { it.source().recordId() }
+            val recentCount =
+                ((existing - delta.deleted) + updated).values.count { it.start() >= start }
+            val hasDistance = RunMetric.DISTANCE in metrics
+            val olderUnavailable =
+                pending.isNotEmpty() || !hasHistory && existing.values.any { it.start() < start }
             val windowText =
                 if (hasHistory) "up to 12 weeks"
                 else "the last 29 days (extended history is not enabled)"
-            val recentCount = sessions.values.count { it.startTime >= start }
             val parts =
                 mutableListOf(
-                    "Found $recentCount running sessions from $windowText. Review the recorded baseline before using it."
+                    "Your history includes $recentCount Health Connect runs from $windowText. Review the recorded baseline before using it."
                 )
             if (!hasDistance)
                 parts.add(
                     "Distance permission is missing; unavailable distances remain blank. Previously imported distance is retained."
                 )
-            if (!hasHeartRate) parts.add("Heart rate is optional and was not refreshed.")
+            if (RunMetric.HEART_RATE !in metrics)
+                parts.add("Heart rate is optional and was not refreshed.")
             if (olderUnavailable)
                 parts.add(
-                    "Some older associated metrics could not be refreshed with the current history access and were retained."
+                    "Some associated metrics could not be refreshed with the current permissions and were retained."
+                )
+            if (delta.deleted.isNotEmpty())
+                parts.add(
+                    "Health Connect removed or changed ${delta.deleted.size} previously imported running sessions. Other recordings are retained."
                 )
             parts.add(
                 "Session totals do not provide continuous samples for kilometre splits or rolling personal bests."
             )
             HealthSyncResult(
-                if (partial) HealthSyncStatus.PARTIAL else HealthSyncStatus.SUCCESS,
+                if (!hasDistance || olderUnavailable) HealthSyncStatus.PARTIAL
+                else HealthSyncStatus.SUCCESS,
                 recentCount,
                 start,
                 now,
                 parts.joinToString(" "),
+                changes,
+                checkedAt,
             )
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -408,6 +471,7 @@ class HealthConnectGateway(context: Context, private val clock: Clock = Clock.sy
                 client.readRecords(
                     ReadRecordsRequest(
                         recordType = ExerciseSessionRecord::class,
+                        ascendingOrder = false,
                         timeRangeFilter = TimeRangeFilter.between(start, end),
                         pageSize = 500,
                         pageToken = page,
@@ -421,67 +485,56 @@ class HealthConnectGateway(context: Context, private val clock: Clock = Clock.sy
         return sessions
     }
 
-    private suspend fun mapSession(
+    private fun mapSession(
         session: ExerciseSessionRecord,
-        distanceAllowed: Boolean,
-        heartRateAllowed: Boolean,
         previous: ActivityRecord?,
     ): ActivityRecord {
-        val skeleton =
-            ActivityRecord(
-                "$PROVIDER:${session.metadata.id}",
-                SourceIdentity(
-                    PROVIDER,
-                    session.metadata.id,
-                    session.metadata.dataOrigin.packageName,
-                ),
-                session.startTime,
-                session.endTime,
-                session.startZoneOffset,
-                session.endZoneOffset,
-                previous?.distanceMetres(),
-                null,
-                previous?.averageHeartRate(),
-                previous?.maxHeartRate(),
-                null,
-                null,
-                null,
-                session.notes,
-                emptyList(),
-                session.laps.mapIndexed { index, lap ->
-                    ActivityLap(
-                        "${session.metadata.id}:lap:$index",
-                        lap.startTime,
-                        lap.endTime,
-                        lap.length?.inMeters,
-                        "Lap ${index + 1}",
-                        null,
-                    )
+        val writer = session.metadata.dataOrigin.packageName
+        val prior = previous?.takeIf { it.source().originPackage() == writer }
+        return ActivityRecord(
+            "$PROVIDER:${session.metadata.id}",
+            SourceIdentity(PROVIDER, session.metadata.id, session.metadata.dataOrigin.packageName),
+            session.startTime,
+            session.endTime,
+            session.startZoneOffset,
+            session.endZoneOffset,
+            prior?.distanceMetres(),
+            null,
+            prior?.averageHeartRate(),
+            prior?.maxHeartRate(),
+            null,
+            null,
+            null,
+            session.notes,
+            emptyList(),
+            session.laps.mapIndexed { index, lap ->
+                ActivityLap(
+                    "${session.metadata.id}:lap:$index",
+                    lap.startTime,
+                    lap.endTime,
+                    lap.length?.inMeters,
+                    "Lap ${index + 1}",
+                    null,
+                )
+            },
+            null,
+            null,
+            environment =
+                RunEnvironment.TREADMILL.takeIf {
+                    session.exerciseType == ExerciseSessionRecord.EXERCISE_TYPE_RUNNING_TREADMILL
                 },
-                null,
-                null,
-                environment =
-                    RunEnvironment.TREADMILL.takeIf {
-                        session.exerciseType ==
-                            ExerciseSessionRecord.EXERCISE_TYPE_RUNNING_TREADMILL
-                    },
-            )
-        return refreshMetrics(skeleton, distanceAllowed, heartRateAllowed)
+        )
     }
 
     private suspend fun refreshMetrics(
         activity: ActivityRecord,
-        distanceAllowed: Boolean,
-        heartRateAllowed: Boolean,
+        metrics: Set<RunMetric>,
     ): ActivityRecord {
-        // Restrict related measurements to the session's declared writer. Combining every source
-        // can double count mirrored/synchronized distance, and missing same-source data is unknown.
-        val origins =
-            activity
-                .source()
-                .originPackage()
-                ?.takeIf { it.isNotBlank() }
-                ?.let { setOf(DataOrigin(it)) } ?: emptySet()
+        if (metrics.isEmpty()) return activity
+        val writer = activity.source().originPackage()
+        check(!writer.isNullOrBlank()) { "Health Connect workout writer is unavailable." }
+        val distanceAllowed = RunMetric.DISTANCE in metrics
+        val heartRateAllowed = RunMetric.HEART_RATE in metrics
         val request =
             AggregateRequest(
                 metrics =
@@ -493,9 +546,8 @@ class HealthConnectGateway(context: Context, private val clock: Clock = Clock.sy
                         }
                     },
                 timeRangeFilter = TimeRangeFilter.between(activity.start(), activity.end()),
-                dataOriginFilter = origins,
+                dataOriginFilter = setOf(DataOrigin(writer)),
             )
-        if (!distanceAllowed && !heartRateAllowed) return activity
         val aggregate = client.aggregate(request)
         val distance =
             if (distanceAllowed) aggregate[DistanceRecord.DISTANCE_TOTAL]?.inMeters
@@ -506,28 +558,39 @@ class HealthConnectGateway(context: Context, private val clock: Clock = Clock.sy
         val maximum =
             if (heartRateAllowed) aggregate[HeartRateRecord.BPM_MAX]?.toDouble()
             else activity.maxHeartRate()
-        return ActivityRecord(
-            activity.id(),
-            activity.source(),
-            activity.start(),
-            activity.end(),
-            activity.startOffset(),
-            activity.endOffset(),
-            distance,
-            null,
-            average,
-            maximum,
-            null,
-            null,
-            null,
-            activity.notes(),
-            emptyList(),
-            activity.laps(),
-            activity.plannedWorkoutId(),
-            activity.shoeId(),
-            activity.duplicateChoices(),
-            activity.environment(),
+        return activity.copy(
+            distanceMetres = distance,
+            averageHeartRate = average,
+            maxHeartRate = maximum,
         )
+    }
+
+    private suspend fun readChanges(token: String, consume: (Change) -> Unit): String? {
+        var next = token
+        var pages = 0
+        var records = 0
+        do {
+            check(++pages <= MAX_PAGES) { "Too many Health Connect change pages." }
+            val changes =
+                try {
+                    client.getChanges(next)
+                } catch (_: IllegalArgumentException) {
+                    // A provider can reject an obsolete opaque cursor after a reinstall/reset.
+                    return null
+                }
+            if (changes.changesTokenExpired) return null
+            records += changes.changes.size
+            check(records <= MAX_CHANGES) { "Too many Health Connect changes for one import." }
+            changes.changes.forEach(consume)
+            next = changes.nextChangesToken
+            check(next.isNotBlank()) { "Health Connect returned an empty changes cursor." }
+        } while (changes.hasMore)
+        return next
+    }
+
+    private fun retainedMetricScope(permissions: Set<String>): Set<RunMetric> = buildSet {
+        if (DISTANCE_PERMISSION in permissions) add(RunMetric.DISTANCE)
+        if (HEART_RATE_PERMISSION in permissions) add(RunMetric.HEART_RATE)
     }
 
     private fun recordTypes(granted: Set<String>): Set<KClass<out Record>> = buildSet {
@@ -536,58 +599,13 @@ class HealthConnectGateway(context: Context, private val clock: Clock = Clock.sy
         if (HEART_RATE_PERMISSION in granted) add(HeartRateRecord::class)
     }
 
-    private data class Checkpoint(
-        val token: String,
-        val permissions: Set<String>,
-        val windowStart: Instant?,
-        val windowEnd: Instant?,
-    ) {
-        fun encode(): String =
-            JSONObject()
-                .put("version", 1)
-                .put("token", token)
-                .put("permissions", JSONArray(permissions.sorted()))
-                .put("windowStart", windowStart?.toString())
-                .put("windowEnd", windowEnd?.toString())
-                .toString()
-
-        companion object {
-            fun decode(value: String?): Checkpoint? =
-                try {
-                    if (value == null) null
-                    else
-                        JSONObject(value).let { json ->
-                            if (json.get("version") != 1) null
-                            else {
-                                val token = json.getString("token")
-                                val from = Instant.parse(json.getString("windowStart"))
-                                val to = Instant.parse(json.getString("windowEnd"))
-                                if (token.isBlank() || !to.isAfter(from)) null
-                                else
-                                    Checkpoint(
-                                        token,
-                                        json.getJSONArray("permissions").let { list ->
-                                            (0 until list.length())
-                                                .map { list.getString(it) }
-                                                .toSet()
-                                        },
-                                        from,
-                                        to,
-                                    )
-                            }
-                        }
-                } catch (_: Exception) {
-                    null
-                }
-        }
-    }
-
     companion object {
         const val PROVIDER = "health-connect"
         // Multiple Activity/ViewModel instances must not race provider checkpoints.
         private val SYNC_LOCK = Mutex()
         private const val MAX_PAGES = 1000
         private const val MAX_SESSIONS = 10000
+        private const val MAX_CHANGES = 50000
         val HEIGHT_PERMISSION: String = HealthPermission.getReadPermission(HeightRecord::class)
         val BODY_PERMISSIONS: Set<String>
             get() = setOf(HEIGHT_PERMISSION, WEIGHT_PERMISSION)
@@ -605,15 +623,7 @@ class HealthConnectGateway(context: Context, private val clock: Clock = Clock.sy
 
         /** Covered baseline window is committed atomically with the opaque provider checkpoint. */
         fun importWindow(checkpoint: String?): Pair<Instant, Instant>? =
-            Checkpoint.decode(checkpoint)?.let {
-                if (it.windowStart == null || it.windowEnd == null) null
-                else it.windowStart to it.windowEnd
-            }
-
-        private fun isRunning(session: ExerciseSessionRecord): Boolean =
-            session.metadata.dataOrigin.packageName != "org.racedaydreams" &&
-                (session.exerciseType == ExerciseSessionRecord.EXERCISE_TYPE_RUNNING ||
-                    session.exerciseType == ExerciseSessionRecord.EXERCISE_TYPE_RUNNING_TREADMILL)
+            HealthConnectRunCheckpoint.decode(checkpoint)?.let { it.windowStart to it.windowEnd }
 
         private fun result(status: HealthSyncStatus, message: String) =
             HealthSyncResult(status, message = message)

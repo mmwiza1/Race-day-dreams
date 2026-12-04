@@ -60,6 +60,7 @@ fun HealthConnectionCard(state: CoachUiState, model: CoachViewModel, historyAvai
     var history by rememberSaveable { mutableStateOf(false) }
     Panel {
         Text("Optional Health Connect", style = MaterialTheme.typography.titleMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, modifier = Modifier.semantics { heading() })
+        HealthActivityStatus(state)
         when (state.healthAvailability) {
             HealthAvailability.UNAVAILABLE -> Text("Health Connect is unavailable on this device. Optional manual details and assessment results remain available; an account is never required.")
             HealthAvailability.UPDATE_REQUIRED -> {

@@ -12,7 +12,7 @@ class SqliteRunningCoaching(
     private val nextId: () -> String,
 ) {
     fun versions(): List<PlanVersion> =
-        database.query("SELECT payload FROM coach_plan_versions ORDER BY rowid DESC").map {
+        readRunningPlanRows(database).map {
             RunningCoachingJson.decodeVersion(it.single().sqlText())
         }
 
@@ -230,3 +230,6 @@ class SqliteRunningCoaching(
             )
         }
 }
+
+internal fun readRunningPlanRows(database: SqlDatabase): List<List<SqlValue>> =
+    database.query("SELECT payload FROM coach_plan_versions ORDER BY rowid DESC")

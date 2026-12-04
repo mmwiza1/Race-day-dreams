@@ -15,25 +15,18 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Active task — Part 3A and authorised 0.20 integration/publication
+## Current checkpoint — 0.21 Part 4E release
 
-- Continue `feature/0.20-coaching-correctness` from preserved Claude head `fa886a8b`.
-- Owner authorised completing Part 3A, final release gates, squash merge and publication.
-  Earlier Part 3 owner-review stops are superseded.
-- Read [Part 3A partial checkpoint](docs/coaching-0.20/PART_3A_IMPLEMENTATION.md).
-  Worktree `/tmp/rdd-020` uses temporary storage because /workspace is full.
-- Integration [draft PR #59](https://github.com/mmwiza1/Race-day-dreams/pull/59)
-  includes `0d32a0e4` and the 0.20.0-test1 / 33 release preparation. Follow the
-  latest Part 3A continuation entry for candidate commits, CI and visual evidence.
-- The focused Android journeys and light/200% dark capture review passed on API 28.
-  Check the live PR for full API 28/35/36, Apple and canonical screenshot status.
-  Merge and verify signed publication only after the required checks pass on the
-  source being merged. Main and publication remain at 0.19 at this checkpoint.
-- Those Android journeys now pass. Commit `82ba1161` contains the 524 validated
-  canonical screenshots. The pending gate is the latest Apple simulator workflow:
-  a prior run failed in XCTest app termination and launch, then passed those cases
-  after an internal relaunch. The new workflow isolates the long location-permission
-  test in its own invocation. See Part 3A's latest entry and PR checks for exact results.
+- Continue on `feature/0.21-performance`, [PR #60](https://github.com/mmwiza1/Race-day-dreams/pull/60). Part 4D at `670a841689e0e3c60aea61b2e951220336381180` is approved. The owner authorized squash merge and normal signed development publication after all mandatory checks.
+- The release candidate targets `0.21.0-test1 / 34`. The prior signed release is `0.20.0-test1 / 33`. Read [release verification](docs/performance-0.21/PART_4E_VERIFICATION.md), [consolidated results](docs/performance-0.21/CONSOLIDATED_PERFORMANCE_RESULTS.md) and [handover](docs/performance-0.21/HANDOVER.md).
+- Before merging check the exact PR head, canonical source fingerprint, Android API 28/35/36, Apple workflows and upgrade proof. After merging verify the exact `main` tree, full post-merge workflow, signed APK, iOS artifacts and matching update manifest. Stop after the release handover.
+
+## Previous checkpoint — 0.21 Part 4D local performance
+
+- Continue on `feature/0.21-performance` and [draft PR #60](https://github.com/mmwiza1/Race-day-dreams/pull/60). The owner accepted Part 4C at `647f5e2c420dd13ac7b631484efa0f40d5e1113e` and approved Part 4D.
+- Read the [implementation](docs/performance-0.21/PART_4D_IMPLEMENTATION.md), [benchmark evidence](docs/performance-0.21/PART_4D_BENCHMARK_RESULTS.md) and [handover](docs/performance-0.21/HANDOVER.md). The existing Part 4C Health Connect verification remains recorded separately.
+- Focused verification passed, including 54 API 28 instrumentation cases and all 1,424 shared JVM tests. The benchmark report has the matched storage results and full Android SQLite snapshot samples.
+- Verify the [draft checks](https://github.com/mmwiza1/Race-day-dreams/pull/60/checks) for the pushed Part 4D head. Stop for owner review before Part 4E. The published build remains 0.20.0-test1 / 33. The full release matrix and physical timing are later verification.
 
 ## Previous checkpoint — 0.20 coaching correctness, Part 3 · MAJOR
 

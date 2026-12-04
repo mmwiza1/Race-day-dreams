@@ -58,9 +58,9 @@ class SqliteCoachingRepository(
 
     override fun strength(): List<StrengthSession> =
         Immutable.copyList(
-            database
-                .query("SELECT payload FROM strength_sessions ORDER BY started_at DESC,id")
-                .map { StrengthEvidenceJson.decodeSession(it.single().sqlText()) }
+            readActualStrengthRows(database).map {
+                StrengthEvidenceJson.decodeSession(it.single().sqlText())
+            }
         )
 
     override fun saveExercise(exercise: StrengthExercise) =
@@ -85,3 +85,6 @@ class SqliteCoachingRepository(
 
     override fun deleteStrength(id: String) = executions.deleteActual(id)
 }
+
+internal fun readActualStrengthRows(database: SqlDatabase): List<List<SqlValue>> =
+    database.query("SELECT payload FROM strength_sessions ORDER BY started_at DESC,id")

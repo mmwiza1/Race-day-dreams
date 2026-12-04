@@ -29,7 +29,7 @@ fun NavGraphBuilder.settingsGraph(
         SettingsScreen(
             readState(),
             model,
-            model.health.historyPermissionAvailable(),
+            readState().healthHistoryAvailable,
             connect,
             providerUpdate,
             providerSettings,

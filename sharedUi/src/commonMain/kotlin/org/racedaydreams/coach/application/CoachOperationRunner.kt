@@ -3,6 +3,8 @@ package org.racedaydreams.coach.application
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -24,8 +26,13 @@ class CoachOperationRunner(
     private val scope: CoroutineScope,
     private val readSnapshot: suspend () -> CoachUiState,
     private val ioDispatcher: CoroutineDispatcher = applicationIoDispatcher(),
+    private val preserveHealthAccess: Boolean = false,
 ) {
     private val mutex = Mutex()
+    private val externalGeneration = MutableStateFlow(0L)
+    internal val externalUpdateGeneration: Long
+        get() = externalGeneration.value
+
     private val mutableState = MutableStateFlow(CoachUiState())
     val state: StateFlow<CoachUiState> = mutableState.asStateFlow()
     val current: CoachUiState
@@ -81,6 +88,7 @@ class CoachOperationRunner(
         onSuccess: () -> Unit = {},
         /** Receives the same message shown to the runner, after state is left unchanged. */
         onFailure: (String) -> Unit = {},
+        invalidatesExternalReads: Boolean = false,
         operation: suspend () -> Unit,
     ) {
         scope.launch {
@@ -88,6 +96,12 @@ class CoachOperationRunner(
             try {
                 mutex.withLock {
                     withContext(ioDispatcher) { operation() }
+                    if (invalidatesExternalReads) {
+                        externalGeneration.update { it + 1 }
+                        update {
+                            it.copy(activitySync = org.racedaydreams.coach.ActivitySyncState())
+                        }
+                    }
                     publishSnapshot()
                     // Publish and deliver this command as one serial boundary. A queued
                     // feature must not replace its read model before its callback observes it.
@@ -108,10 +122,56 @@ class CoachOperationRunner(
         mutex.withLock { withContext(ioDispatcher) { operation() } }
     }
 
+    /** Recheck permissions outside the lock if a local command was ahead of the staged write. */
+    suspend fun <T> commitExternalUpdate(
+        generation: Long,
+        validate: suspend () -> Unit,
+        writes: () -> T,
+        refresh: (T) -> Boolean,
+    ): T {
+        while (true) {
+            check(generation == externalUpdateGeneration) {
+                "Local history was replaced during sync."
+            }
+            validate()
+            currentCoroutineContext().ensureActive()
+            if (mutex.tryLock()) break
+            mutex.withLock {}
+        }
+        try {
+            check(generation == externalUpdateGeneration) {
+                "Local history was replaced during sync."
+            }
+            val result = withContext(ioDispatcher) { writes() }
+            if (refresh(result)) {
+                try {
+                    publishSnapshot()
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (failure: Exception) {
+                    // SQL already succeeded. Report a snapshot failure independently.
+                    showFailure(failure)
+                }
+            }
+            return result
+        } finally {
+            mutex.unlock()
+        }
+    }
+
     private suspend fun publishSnapshot() {
         val snapshot = readSnapshot()
         update {
-            snapshot.copy(message = it.message, savedProfileRevision = it.savedProfileRevision)
+            snapshot.copy(
+                message = it.message,
+                savedProfileRevision = it.savedProfileRevision,
+                activitySync = it.activitySync,
+                healthHistoryAvailable = it.healthHistoryAvailable,
+                healthPermissions =
+                    if (preserveHealthAccess) it.healthPermissions else snapshot.healthPermissions,
+                healthAvailability =
+                    if (preserveHealthAccess) it.healthAvailability else snapshot.healthAvailability,
+            )
         }
     }
 

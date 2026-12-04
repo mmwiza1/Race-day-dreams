@@ -224,6 +224,8 @@ public final class FeatureStoreTest extends AndroidTestCase {
         store.applyImport(
                 "health-connect", Collections.singletonList(run), Collections.emptyList(), "five");
         assertEquals("My own note", find(run.id()).notes());
+        assertEquals(Collections.singletonList(run), store.providerActivities("health-connect"));
+        assertTrue(store.providerActivities("health-kit").isEmpty());
         // Editing annotations must not rewrite the separately retained provider payload.
         try (SQLiteDatabase db = getContext().openOrCreateDatabase(ProfileDatabase.NAME, 0, null);
                 Cursor c =

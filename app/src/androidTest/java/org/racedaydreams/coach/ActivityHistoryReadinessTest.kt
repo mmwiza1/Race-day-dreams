@@ -3,6 +3,7 @@ package org.racedaydreams.coach
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.*
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.*
@@ -143,6 +144,73 @@ class ActivityHistoryReadinessTest {
         compose.onAllNodes(recordedCard)[0].performClick()
         compose.runOnIdle { assertEquals(records.first().id(), opened) }
         compose.onNodeWithText("Load more recorded runs").assertDoesNotExist()
+    }
+
+    @Test fun checkingStatusKeepsCachedHistoryUsable() = healthPresentation(false, 1f)
+
+    @Test fun checkingStatusWorksInDarkThemeAtTwoHundredPercent() = healthPresentation(true, 2f)
+
+    private fun healthPresentation(dark: Boolean, fontScale: Float) {
+        val cached = activity("cached", "rdd", 0)
+        val added = activity("added", org.racedaydreams.health.HealthConnectGateway.PROVIDER, 1)
+        val state = mutableStateOf(CoachUiState(
+            loading = false, activities = listOf(cached),
+            healthAvailability = org.racedaydreams.health.HealthAvailability.AVAILABLE,
+            healthPermissions = org.racedaydreams.health.HealthConnectGateway.BASELINE_PERMISSIONS,
+            activitySync = ActivitySyncState(checking = true),
+        ))
+        val reads = AtomicInteger()
+        var requested = false
+        var opened: String? = null
+        compose.setContent {
+            val density = androidx.compose.ui.platform.LocalDensity.current
+            androidx.compose.runtime.CompositionLocalProvider(
+                androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(density.density, fontScale),
+            ) {
+                org.racedaydreams.coach.theme.RaceDayTheme(darkTheme = dark, dynamicColour = false) {
+                    androidx.compose.material3.Surface {
+                        ActivityHistoryScreen(state.value, { opened = it },
+                            loadSummaryPage = { _, _, _ -> reads.incrementAndGet(); state.value.activities },
+                            refreshHealth = { requested = true })
+                    }
+                }
+            }
+        }
+        waitForReady()
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Checking for new activities"))
+        compose.onNodeWithText("Checking for new activities").assertIsDisplayed()
+        captureHealthState("checking", dark)
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Check for new runs"))
+        compose.onNodeWithText("Check for new runs").performClick()
+        val source = hasText("Source: Recorded by Race Day Dreams")
+        val native = hasClickAction() and (source or hasAnyDescendant(source))
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(native)
+        compose.onNode(native).performClick()
+        compose.runOnIdle {
+            assertTrue(requested)
+            assertEquals(cached.id(), opened)
+            assertEquals(1, reads.get())
+            state.value = state.value.copy(activities = listOf(added, cached), activitySync = ActivitySyncState(
+                result = org.racedaydreams.health.HealthSyncStatus.SUCCESS,
+                lastChecked = Instant.parse("2026-11-22T09:00:00Z"),
+                changes = org.racedaydreams.health.RunningImportChanges(added = 1),
+                bodyFailed = true,
+            ))
+        }
+        waitForReady()
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("1 new run imported"))
+        compose.onNodeWithText("1 new run imported").assertIsDisplayed()
+        captureHealthState("published", dark)
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Body measurements could not be refreshed."))
+        compose.onNodeWithText("Body measurements could not be refreshed.").assertIsDisplayed()
+    }
+
+    private fun captureHealthState(name: String, dark: Boolean) {
+        val instrument = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
+        if (androidx.test.platform.app.InstrumentationRegistry.getArguments().getString("healthVisualEvidence") != "true") return
+        val file = java.io.File(instrument.targetContext.filesDir, "health-$name-${if (dark) "dark-200" else "light"}.png")
+        val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
+        file.outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
     }
 
     private fun waitForReady() = compose.waitUntil(20000) {

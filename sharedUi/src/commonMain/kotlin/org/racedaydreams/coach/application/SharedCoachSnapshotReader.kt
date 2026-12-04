@@ -15,8 +15,11 @@ import org.racedaydreams.domain.coaching.AdaptiveCoaching
 import org.racedaydreams.domain.coaching.CoachingRepository
 import org.racedaydreams.domain.coaching.PlannedWorkoutRepository
 import org.racedaydreams.domain.coaching.WeeklyCoaching
+import org.racedaydreams.domain.strength.StrengthAnalytics
+import org.racedaydreams.domain.strength.StrengthSession
 import org.racedaydreams.domain.time.*
 import org.racedaydreams.health.HealthAvailability
+import org.racedaydreams.storage.SqliteCoachSnapshotReads
 
 /** Coherent cross-feature projection. Reads/derived proposals never accept a plan change. */
 class SharedCoachSnapshotReader(
@@ -34,12 +37,33 @@ class SharedCoachSnapshotReader(
     private val now: () -> Instant,
     private val today: () -> LocalDate,
     private val ioDispatcher: CoroutineDispatcher = applicationIoDispatcher(),
+    private val snapshotReads: SqliteCoachSnapshotReads? = null,
 ) {
-    suspend fun read(): CoachUiState {
+    private var progressionHistory = emptyList<StrengthSession>()
+    private var progressionRecords = emptyList<StrengthAnalytics.Record>()
+
+    /** The time-sensitive cutoffs stay in StrengthTodaySummary. This memo only covers actuals. */
+    private fun strengthProgression(actual: List<StrengthSession>): List<StrengthAnalytics.Record> {
+        if (snapshotReads == null) return StrengthAnalytics.progression(actual)
+        if (actual == progressionHistory) return progressionRecords
+        val records = StrengthAnalytics.progression(actual)
+        if (actual.size <= 4096 && records.size <= 4096) {
+            progressionHistory = actual
+            progressionRecords = records
+        } else {
+            progressionHistory = emptyList()
+            progressionRecords = emptyList()
+        }
+        return records
+    }
+
+    suspend fun read(readHealthAccess: Boolean = true): CoachUiState {
         val permissions =
-            if (sources.healthAvailability() == HealthAvailability.AVAILABLE) {
+            if (readHealthAccess && sources.healthAvailability() == HealthAvailability.AVAILABLE) {
                 try {
                     sources.grantedHealthPermissions()
+                } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                    throw cancelled
                 } catch (_: Exception) {
                     emptySet()
                 }
@@ -47,13 +71,19 @@ class SharedCoachSnapshotReader(
         val snapshot =
             withContext(ioDispatcher) {
                 val profile = sources.profile()
-                val activities = activitiesRepository.coachingActivities(today())
+                val today = today()
+                val activities =
+                    snapshotReads?.activities(today)
+                        ?: activitiesRepository.coachingActivities(today)
                 val reviewed = PhysicalRunSessions.reviewedEvidence(activities)
                 val retainedIds = reviewed.map { it.id() }.toSet()
                 val ignoredIds = activities.map { it.id() }.toSet() - retainedIds
                 val retainedResults = resultsRepository.results()
                 val results = retainedResults.filter { it.activityId() !in ignoredIds }
                 val manual = baselineRepository.savedManualBaseline()
+                val manualRecordedAt = baselineRepository.manualBaselineRecordedAt()
+                val assessments = baselineRepository.assessments()
+                val decisions = sources.sessionDecisions()
                 val now = now()
                 val healthWindow = sources.importWindow()
                 val lookback =
@@ -63,20 +93,12 @@ class SharedCoachSnapshotReader(
                     )
                 val from = maxOf(healthWindow?.first ?: lookback, lookback)
                 val derived = BaselineEngine.derive(activities, retainedResults, from, now)
-                val baseline =
-                    BaselineEngine.applyManualOverlay(
-                        derived,
-                        manual,
-                        baselineRepository.manualBaselineRecordedAt(),
-                    )
+                val baseline = BaselineEngine.applyManualOverlay(derived, manual, manualRecordedAt)
                 val eligibility =
-                    PerformanceEligibilityEvaluator.evaluate(
-                        baseline,
-                        now,
-                        baselineRepository.manualBaselineRecordedAt(),
-                    )
-                val currentPlan = coaching.current()
-                val strength = coaching.strength()
+                    PerformanceEligibilityEvaluator.evaluate(baseline, now, manualRecordedAt)
+                val plans = snapshotReads?.plans()
+                val currentPlan = if (plans == null) coaching.current() else plans.current
+                val strength = snapshotReads?.strength() ?: coaching.strength()
                 val responses = coaching.responses()
                 if (currentPlan != null) {
                     AdaptiveCoaching.review(
@@ -84,7 +106,7 @@ class SharedCoachSnapshotReader(
                             activities,
                             responses,
                             strength,
-                            today(),
+                            today,
                             now,
                         )
                         ?.let { proposal ->
@@ -92,7 +114,7 @@ class SharedCoachSnapshotReader(
                                 coaching.saveProposal(proposal)
                         }
                 }
-                val history = coaching.versions()
+                val history = plans?.versions ?: coaching.versions()
                 val review =
                     currentPlan?.let {
                         WeeklyCoaching.review(
@@ -102,11 +124,11 @@ class SharedCoachSnapshotReader(
                             responses,
                             strength,
                             results,
-                            today(),
+                            today,
                             sources.interruption(),
-                            sources.sessionDecisions(),
+                            decisions,
                             baseline.confidence(),
-                            baselineRepository.assessments(),
+                            assessments,
                         )
                     }
                 if (review != null && !sources.reviewKnown(requireNotNull(review.id())))
@@ -134,16 +156,18 @@ class SharedCoachSnapshotReader(
                             authoredGymProgramme,
                             strength,
                             associations,
-                            today(),
+                            today,
                             now,
+                            ::strengthProgression,
                         )
                     else
                         org.racedaydreams.domain.presentation.StrengthTodaySummary.from(
                             gymProgramme,
                             strength,
                             associations,
-                            today(),
+                            today,
                             now,
+                            ::strengthProgression,
                         )
                 CoachUiState(
                     loading = false,
@@ -156,7 +180,7 @@ class SharedCoachSnapshotReader(
                     activities = activities,
                     results = results,
                     shoes = shoesRepository.shoes(),
-                    assessments = baselineRepository.assessments(),
+                    assessments = assessments,
                     baseline = baseline,
                     manualBaseline = manual,
                     currentPlan = currentPlan,
@@ -176,7 +200,7 @@ class SharedCoachSnapshotReader(
                     exerciseExclusions = sources.exerciseExclusions(),
                     acknowledgedPbs = sources.acknowledgedPbs(),
                     calendarView = settings.getSetting("calendar.view") ?: "List",
-                    workoutDecisions = sources.sessionDecisions(),
+                    workoutDecisions = decisions,
                     weeklyReview = review,
                     weeklyDecision = review?.let { sources.decisionForReview(it) },
                     proposals =
@@ -192,7 +216,9 @@ class SharedCoachSnapshotReader(
                     eligibilityReasons = eligibility.reasons(),
                     baselineReviewed = settings.getSetting("baseline.reviewed") == "true",
                     draft = savedDraft() ?: sources.profileDraft(),
-                    healthAvailability = sources.healthAvailability(),
+                    healthAvailability =
+                        if (readHealthAccess) sources.healthAvailability()
+                        else HealthAvailability.UNAVAILABLE,
                     healthPermissions = permissions,
                 )
             }
