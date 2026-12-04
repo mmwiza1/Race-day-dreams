@@ -79,6 +79,8 @@ data class CoachUiState(
     val draft: String? = null,
     val healthAvailability: HealthAvailability = HealthAvailability.UNAVAILABLE,
     val healthPermissions: Set<String> = emptySet(),
+    val activitySync: ActivitySyncState = ActivitySyncState(),
+    val healthHistoryAvailable: Boolean = false,
     val message: String? = null,
     val error: String? = null,
     val savedProfileRevision: Int = 0,

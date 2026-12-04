@@ -58,3 +58,12 @@ See the [implementation record](PART_4B_IMPLEMENTATION.md) and [benchmark eviden
 ## Physical verification
 
 Use the Galaxy S24 / Android 17 with a test profile and synthetic or consenting test activities. Record Samsung Health and Health Connect versions, exercise/distance/HR/history grants, battery setting, foreground transitions, and evidence timestamps without exporting activity contents. Check newly saved, edited and deleted runs from Samsung Health, and a second writer if available. Repeat with no provider data, a delayed writer and partial grants. Compare the time from Health Connect visibility with the time from activity save. At least one Pixel or equivalent Android 14+ run and one legacy supported API exercise the compatibility layer. Physical iPhone performance and GPS reliability are separate checks.
+
+## Owner foreground-discovery procedure for the eventual 0.21 build
+
+1. Open Activity calendar → List with the existing grant and note the visible cached history.
+2. Record and save a normal run in Samsung Health. Note when it becomes visible through Health Connect where observable. Record only synthetic or summary-level timings.
+3. Open Race Day Dreams. Open a cached run while the check is active and verify the external run appears on its own once available.
+4. Repeat with Race Day Dreams already open. Switch out to record and save, then return after Health Connect has received the activity. Verify source attribution and a single counted run if native evidence overlaps.
+5. Repeat a foreground return with no new evidence. Verify the last check time and absence of a false import announcement. Use manual Check for new runs to exercise explicit refresh.
+6. Keep writer publication, provider wait, local commit and visible updates separate. Record app, OS and provider versions. Physical GPS acceptance remains a separate procedure.

@@ -79,6 +79,12 @@ class CoachApplicationServices(app: Application, scope: CoroutineScope, savedDra
                 },
                 ::shortDate,
                 { RunRecordingService.running.value },
+                stageBodyMeasurements = { commit ->
+                    healthGateway.syncBodyMeasurements(
+                        org.racedaydreams.data.SqliteBodyMeasurementsRepository(app),
+                        commit,
+                    )
+                },
             ),
             Instant::now,
             LocalDate::now,

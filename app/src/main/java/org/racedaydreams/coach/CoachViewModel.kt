@@ -52,14 +52,10 @@ class CoachViewModel(application: Application, private val savedState: SavedStat
     private var draftWritesSuspended = false
 
     init {
-        refresh(autoImport = true)
+        refresh()
     }
 
-    fun refresh(autoImport: Boolean = false) =
-        if (autoImport) operations.refresh(beforeRead = { healthOperations.beforeRefresh(true) })
-        // Without an import nothing runs before the read, so overlapping requests (resume,
-        // permission results, screen entry) share one queued read.
-        else operations.refresh(merge = true)
+    fun refresh() = operations.refresh(merge = true)
 
     fun saveProfile(
         profile: UserProfile,

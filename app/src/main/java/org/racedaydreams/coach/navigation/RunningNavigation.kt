@@ -74,7 +74,7 @@ fun NavGraphBuilder.runningGraph(
         BaselineScreen(
             readState(),
             model,
-            model.health.historyPermissionAvailable(),
+            readState().healthHistoryAvailable,
             connect,
             providerUpdate,
             onManual = { nav.navigate("manual") },

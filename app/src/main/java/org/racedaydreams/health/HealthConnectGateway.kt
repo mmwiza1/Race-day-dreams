@@ -60,7 +60,7 @@ internal constructor(
     private val clock: Clock,
     clientFactory: () -> HealthConnectClient,
     private val availabilityOverride: HealthAvailability?,
-) : HealthGateway {
+) : ForegroundHealthGateway {
     constructor(
         context: Context,
         clock: Clock = Clock.systemUTC(),
@@ -68,6 +68,12 @@ internal constructor(
 
     private val context = context.applicationContext
     private val client: HealthConnectClient by lazy(clientFactory)
+
+    override val exercisePermission: String
+        get() = EXERCISE_PERMISSION
+
+    override fun lastCompletedRunCheck(store: HealthImportRepository): Instant? =
+        HealthConnectRunCheckpoint.decode(store.importToken(PROVIDER))?.checkedAt
 
     override fun availability(): HealthAvailability = availabilityOverride ?: sdkAvailability()
 
@@ -97,7 +103,7 @@ internal constructor(
     fun permissionContract(): ActivityResultContract<Set<String>, Set<String>> =
         PermissionController.createRequestPermissionResultContract()
 
-    fun historyPermissionAvailable(): Boolean =
+    override fun extendedHistoryAvailable(): Boolean =
         availability() == HealthAvailability.AVAILABLE &&
             runCatching {
                     client.features.getFeatureStatus(
@@ -160,14 +166,20 @@ internal constructor(
 
     /** Body permissions are independent of exercise access. Stage every authorized page first. */
     suspend fun syncBodyMeasurements(store: SqliteBodyMeasurementsRepository): String =
+        syncBodyMeasurements(store, ::writeValidated)
+
+    suspend fun syncBodyMeasurements(
+        store: SqliteBodyMeasurementsRepository,
+        commit: suspend (suspend () -> Unit, () -> Unit) -> Unit,
+    ): String =
         withContext(Dispatchers.IO) {
             SYNC_LOCK.withLock {
-                if (availability() != HealthAvailability.AVAILABLE)
-                    return@withLock "Health Connect is unavailable. Manual body measurements remain available."
+                check(availability() == HealthAvailability.AVAILABLE) {
+                    "Health Connect is unavailable. Manual body measurements remain available."
+                }
                 val granted = grantedPermissions()
                 val authorized = granted.intersect(BODY_PERMISSIONS)
-                if (authorized.isEmpty())
-                    return@withLock "Height and weight access were not granted. Retained measurements are unchanged; manual entry remains available."
+                check(authorized.isNotEmpty()) { "Body measurement access is unavailable." }
                 val until = clock.instant()
                 val from =
                     until.minus(Duration.ofDays(if (HISTORY_PERMISSION in granted) 84 else 29))
@@ -199,18 +211,45 @@ internal constructor(
                 val requiredAtCommit =
                     authorized +
                         if (HISTORY_PERMISSION in granted) setOf(HISTORY_PERMISSION) else emptySet()
-                check(grantedPermissions().containsAll(requiredAtCommit)) {
-                    "Body or history permissions changed during import. Retained measurements are unchanged."
-                }
-                store.replaceImportedWindow(PROVIDER, from, until, heights, weights)
+                commit(
+                    {
+                        check(grantedPermissions().containsAll(requiredAtCommit)) {
+                            "Body or history permissions changed during import."
+                        }
+                        currentCoroutineContext().ensureActive()
+                    },
+                    { store.replaceImportedWindow(PROVIDER, from, until, heights, weights) },
+                )
                 "Body measurements refreshed from the authorized ${if(HISTORY_PERMISSION in granted)84 else 29}-day window. Choose a weight explicitly before using protein guidance."
             }
         }
 
     override suspend fun sync(store: HealthImportRepository): HealthSyncResult =
-        withContext(Dispatchers.IO) { SYNC_LOCK.withLock { syncLocked(store) } }
+        withContext(Dispatchers.IO) {
+            SYNC_LOCK.withLock { syncLocked(store, grantedPermissions(), {}, ::writeValidated) }
+        }
 
-    private suspend fun syncLocked(store: HealthImportRepository): HealthSyncResult {
+    private suspend fun <T> writeValidated(validate: suspend () -> Unit, write: () -> T): T {
+        validate()
+        return write()
+    }
+
+    override suspend fun syncRuns(
+        store: HealthImportRepository,
+        permissions: Set<String>,
+        onRecovery: () -> Unit,
+        commit: suspend (suspend () -> Unit, () -> RunningImportChanges) -> RunningImportChanges,
+    ): HealthSyncResult =
+        withContext(Dispatchers.IO) {
+            SYNC_LOCK.withLock { syncLocked(store, permissions, onRecovery, commit) }
+        }
+
+    private suspend fun syncLocked(
+        store: HealthImportRepository,
+        granted: Set<String>,
+        onRecovery: () -> Unit,
+        commit: suspend (suspend () -> Unit, () -> RunningImportChanges) -> RunningImportChanges,
+    ): HealthSyncResult {
         when (availability()) {
             HealthAvailability.UNAVAILABLE ->
                 return result(
@@ -224,7 +263,6 @@ internal constructor(
                 )
             HealthAvailability.AVAILABLE -> Unit
         }
-        val granted = grantedPermissions()
         if (EXERCISE_PERMISSION !in granted)
             return result(
                 HealthSyncStatus.PERMISSION_REQUIRED,
@@ -249,6 +287,7 @@ internal constructor(
             val changedToken =
                 reusable?.let { readChanges(it.token) { change -> delta.apply(change, now) } }
             val repair = changedToken == null
+            if (repair) onRecovery()
             val queryStart =
                 if (repair && hasHistory)
                     minOf(start, existing.values.minOfOrNull { it.start() } ?: start)
@@ -308,39 +347,62 @@ internal constructor(
             // An old pending obligation may still be outside the same unchanged permission scope.
             if (!repair) pending.addAll(reusable!!.pendingMetrics)
 
-            if (grantedPermissions().intersect(ALL_PERMISSIONS + HISTORY_PERMISSION) != scope)
-                return result(
-                    HealthSyncStatus.PERMISSION_REQUIRED,
-                    "Health permissions changed during import. Nothing was committed; you can retry or continue manually.",
-                )
-            currentCoroutineContext().ensureActive()
-            val checkpoint =
-                HealthConnectRunCheckpoint(
-                        nextToken,
-                        scope,
-                        start,
-                        now,
-                        delta.observations,
-                        pending,
-                        delta.deferred,
+            var checkedAt: Instant? = null
+            val changes =
+                commit({
+                    if (
+                        grantedPermissions().intersect(ALL_PERMISSIONS + HISTORY_PERMISSION) !=
+                            scope
                     )
-                    .encode()
-            HealthImportPolicy.commitIncremental(
-                store,
-                HealthImportPolicy.Batch(
-                    PROVIDER,
-                    staged,
-                    delta.deleted.toList(),
-                    checkpoint,
-                    queryStart,
-                    now,
-                    // A read may silently omit inaccessible data. Only a typed upsert or an
-                    // exercise ID identified in a deletion event can withdraw that observation.
-                    false,
-                ),
-                existing,
-                savedToken,
-            )
+                        throw SecurityException("Health Connect run scope changed.")
+                    currentCoroutineContext().ensureActive()
+                }) {
+                    check(store.importToken(PROVIDER) == savedToken) {
+                        "The Health Connect cursor changed while fetching activity data."
+                    }
+                    if (staged.isNotEmpty() || delta.deleted.isNotEmpty()) {
+                        val retained =
+                            store.providerActivities(PROVIDER).associate {
+                                it.source().recordId() to it.withDuplicateChoices(emptyMap())
+                            }
+                        check(
+                            retained ==
+                                existing.mapValues { it.value.withDuplicateChoices(emptyMap()) }
+                        ) {
+                            "The Health Connect observations changed while fetching activity data."
+                        }
+                    }
+                    val completed = clock.instant()
+                    val checkpoint =
+                        HealthConnectRunCheckpoint(
+                                nextToken,
+                                scope,
+                                start,
+                                now,
+                                delta.observations,
+                                pending,
+                                delta.deferred,
+                                checkedAt = completed,
+                            )
+                            .encode()
+                    val applied =
+                        HealthImportPolicy.commitIncremental(
+                            store,
+                            HealthImportPolicy.Batch(
+                                PROVIDER,
+                                staged,
+                                delta.deleted.toList(),
+                                checkpoint,
+                                queryStart,
+                                now,
+                                false, // Absence never supplies deletion authority.
+                            ),
+                            existing,
+                            savedToken,
+                        )
+                    checkedAt = completed
+                    RunningImportChanges(applied.added, applied.edited, applied.removed)
+                }
 
             val updated = staged.associateBy { it.source().recordId() }
             val recentCount =
@@ -379,6 +441,8 @@ internal constructor(
                 start,
                 now,
                 parts.joinToString(" "),
+                changes,
+                checkedAt,
             )
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -407,6 +471,7 @@ internal constructor(
                 client.readRecords(
                     ReadRecordsRequest(
                         recordType = ExerciseSessionRecord::class,
+                        ascendingOrder = false,
                         timeRangeFilter = TimeRangeFilter.between(start, end),
                         pageSize = 500,
                         pageToken = page,

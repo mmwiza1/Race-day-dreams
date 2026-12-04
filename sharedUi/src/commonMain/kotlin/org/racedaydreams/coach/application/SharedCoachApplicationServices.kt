@@ -7,6 +7,7 @@ import org.racedaydreams.domain.coaching.*
 import org.racedaydreams.domain.settings.SettingsRepository
 import org.racedaydreams.domain.strength.StrengthProgrammingRepository
 import org.racedaydreams.domain.time.*
+import org.racedaydreams.health.ForegroundHealthGateway
 import org.racedaydreams.health.HealthGateway
 import org.racedaydreams.storage.*
 
@@ -34,6 +35,7 @@ class CoachPlatformBindings<File>(
     val runTiming: (LocalDate, String, Duration) -> RunningEvidenceCoordinator.Timing,
     val shortDate: (LocalDate) -> String,
     val recordingActive: () -> Boolean,
+    val stageBodyMeasurements: (suspend (suspend () -> Unit, () -> Unit) -> String)? = null,
 )
 
 /**
@@ -69,7 +71,13 @@ class SharedCoachApplicationServices<File>(
             now,
             today,
         )
-    val operations = CoachOperationRunner(scope, snapshot::read)
+    private val deferredHealthAccess = platform.healthGateway is ForegroundHealthGateway
+    val operations =
+        CoachOperationRunner(
+            scope,
+            { snapshot.read(readHealthAccess = !deferredHealthAccess) },
+            preserveHealthAccess = deferredHealthAccess,
+        )
     val profile = ProfileOperations(profiles, repositories.settings)
     val baseline =
         SharedBaselineCoordinator(
@@ -123,9 +131,11 @@ class SharedCoachApplicationServices<File>(
             operations,
             platform.healthGateway,
             repositories.activities,
-            repositories.settings,
             platform.bodyPermissions,
             platform.syncBodyMeasurements,
+            scope,
+            now,
+            platform.stageBodyMeasurements,
         )
     val settings =
         SettingsCoordinator(

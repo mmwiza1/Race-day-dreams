@@ -35,11 +35,13 @@ class SharedCoachSnapshotReader(
     private val today: () -> LocalDate,
     private val ioDispatcher: CoroutineDispatcher = applicationIoDispatcher(),
 ) {
-    suspend fun read(): CoachUiState {
+    suspend fun read(readHealthAccess: Boolean = true): CoachUiState {
         val permissions =
-            if (sources.healthAvailability() == HealthAvailability.AVAILABLE) {
+            if (readHealthAccess && sources.healthAvailability() == HealthAvailability.AVAILABLE) {
                 try {
                     sources.grantedHealthPermissions()
+                } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                    throw cancelled
                 } catch (_: Exception) {
                     emptySet()
                 }
@@ -192,7 +194,9 @@ class SharedCoachSnapshotReader(
                     eligibilityReasons = eligibility.reasons(),
                     baselineReviewed = settings.getSetting("baseline.reviewed") == "true",
                     draft = savedDraft() ?: sources.profileDraft(),
-                    healthAvailability = sources.healthAvailability(),
+                    healthAvailability =
+                        if (readHealthAccess) sources.healthAvailability()
+                        else HealthAvailability.UNAVAILABLE,
                     healthPermissions = permissions,
                 )
             }

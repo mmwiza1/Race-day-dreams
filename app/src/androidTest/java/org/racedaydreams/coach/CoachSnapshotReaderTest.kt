@@ -196,6 +196,18 @@ class CoachSnapshotReaderTest {
         }
 
     @Test
+    fun localOnlySnapshotPublishesWithoutReadingProviderPermissions() =
+        database { db, sources, coaching ->
+            sources.availability = HealthAvailability.AVAILABLE
+            sources.permissionFailure =
+                IllegalStateException("This permission call must be deferred")
+            val state = runBlocking { reader(db, sources, coaching).read(readHealthAccess = false) }
+            assertFalse(state.loading)
+            assertNull(state.error)
+            assertEquals(0, sources.permissionReads)
+        }
+
+    @Test
     fun grantedPermissionsAreCopiedWithoutInferringActivityOrEligibility() =
         database { db, sources, coaching ->
             sources.availability = HealthAvailability.AVAILABLE

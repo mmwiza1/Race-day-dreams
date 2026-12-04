@@ -37,7 +37,7 @@ class HealthConnectGatewayTest : AndroidTestCase() {
         val gateway = HealthConnectGateway(context)
         assertNotNull(gateway.availability())
         if (gateway.availability() != HealthAvailability.AVAILABLE) {
-            assertFalse(gateway.historyPermissionAvailable())
+            assertFalse(gateway.extendedHistoryAvailable())
             assertTrue(runBlocking { gateway.grantedPermissions() }.isEmpty())
         }
     }
@@ -142,7 +142,11 @@ class HealthConnectGatewayTest : AndroidTestCase() {
         assertEquals(HealthSyncStatus.SUCCESS, provider.gateway().sync(store).status)
         assertEquals(listOf("anchor", "window", "window", "aggregate", "aggregate"), provider.calls)
         assertEquals(2, store.upsertCount)
-        assertEquals(1, store.projections)
+        assertEquals(2, store.projections)
+        assertEquals(
+            initial.first().startTime.plusSeconds(86400),
+            provider.gateway().lastCompletedRunCheck(store),
+        )
         val before = store.rows.toMap()
         val cursor = store.token
         provider.calls.clear()
@@ -152,7 +156,7 @@ class HealthConnectGatewayTest : AndroidTestCase() {
         assertEquals(listOf("changes:anchor", "changes:next-page"), provider.calls)
         assertEquals(before, store.rows)
         assertEquals(2, store.upsertCount)
-        assertEquals(2, store.projections)
+        assertEquals(3, store.projections)
         assertFalse(cursor == store.token)
     }
 
@@ -372,6 +376,19 @@ class HealthConnectGatewayTest : AndroidTestCase() {
         assertEquals(setOf("kept"), store.rows.keys)
         assertEquals(1, store.deleteCount)
         assertTrue(result.message.contains("Other recordings are retained"))
+    }
+
+    fun testNewerCheckpointCannotBeOverwrittenByStagedFeed() = runBlocking {
+        val provider = Provider()
+        val store = ImportStore()
+        assertEquals(HealthSyncStatus.SUCCESS, provider.gateway().sync(store).status)
+        provider.changes["anchor"] =
+            feed("stale", changes = listOf(UpsertionChange(provider.run("new-run", 1))))
+        provider.onAggregate = { store.token = "newer-local-cursor" }
+        assertEquals(HealthSyncStatus.FAILED, provider.gateway().sync(store).status)
+        assertEquals("newer-local-cursor", store.token)
+        assertTrue(store.rows.isEmpty())
+        assertEquals(0, store.upsertCount)
     }
 
     fun testPageFailurePermissionChangeCancellationAndTransactionFailureKeepLastGoodCursor() =

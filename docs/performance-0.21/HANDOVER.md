@@ -1,5 +1,11 @@
 # 0.21 performance handover
 
+## Part 4C — cached startup and foreground discovery
+
+- The owner approved Part 4B at `aa9fdb0af0cd276a3d1597568a26a6c100febd2c`. Use the same branch and [draft PR #60](https://github.com/mmwiza1/Race-day-dreams/pull/60).
+- [Implementation](PART_4C_IMPLEMENTATION.md) records the local snapshot and permission/commit separation. [Verification](PART_4C_VERIFICATION.md) distinguishes historical observations and the recovered source.
+- Part 4D needs explicit owner approval. Its first work is profiling remaining local snapshot, navigation and save costs. Galaxy S24 writer availability and hardware p90 remain separate acceptance measurements.
+
 ## Part 4B — incremental Health Connect sync
 
 - Continue on `feature/0.21-performance`. Part 4A was approved at
@@ -13,11 +19,7 @@
   [matched benchmarks](PART_4B_BENCHMARK_RESULTS.md) and
   [acceptance plan](ACCEPTANCE_TEST_PLAN.md). The long fixture's unchanged
   refresh reads 201 rows in two queries and writes only the checkpoint.
-- Wait for owner review before implementing Part 4C. Its first step is to add a
-  foreground trigger behind existing grants, show cached activities immediately,
-  and coalesce manual/foreground requests. Publish committed running data even if
-  optional measurement sync fails. No new background service, polling or grant
-  is needed. Continue to use the existing integration branch and PR.
+- Part 4B was approved for continuation into Part 4C.
 - The implementation commit is `f25a57d29ab5e058731575ba547bee4768d6fed6`.
   The follow-up records the final local verification. Use the
   [0.21 integration PR](https://github.com/mmwiza1/Race-day-dreams/pulls?q=is%3Apr+head%3Afeature%2F0.21-performance)

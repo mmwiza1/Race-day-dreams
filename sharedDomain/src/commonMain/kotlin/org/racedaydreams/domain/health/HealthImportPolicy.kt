@@ -85,22 +85,25 @@ object HealthImportPolicy {
         return coachingReadOnlyList(unique.values.toList())
     }
 
-    /** Compare provider payloads only. The repository preserves separate athlete annotations. */
+    data class Changes(val added: Int, val edited: Int, val removed: Int)
+
+    /** Source writes never replace choices the athlete made while a provider read was in flight. */
     fun commitIncremental(
         repository: HealthImportRepository,
         batch: Batch,
         existing: Map<String, ActivityRecord>,
         previousToken: String?,
-    ) {
+    ): Changes {
         val upserts =
-            batch.upserts().filter { candidate ->
-                val prior = existing[candidate.source().recordId()]
-                prior?.withDuplicateChoices(emptyMap()) !=
-                    candidate.withDuplicateChoices(emptyMap())
-            }
+            batch
+                .upserts()
+                .map { it.withDuplicateChoices(emptyMap()) }
+                .filter { existing[it.source().recordId()]?.withDuplicateChoices(emptyMap()) != it }
         val removed = deletions(existing.values.toList(), batch)
         if (upserts.isNotEmpty() || removed.isNotEmpty() || batch.nextToken() != previousToken)
             repository.applyImport(batch.provider(), upserts, removed, batch.nextToken())
+        val added = upserts.count { it.source().recordId() !in existing }
+        return Changes(added, upserts.size - added, removed.size)
     }
 
     @JvmStatic

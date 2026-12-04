@@ -15,21 +15,11 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.21 Part 4B incremental Health Connect sync
+## Current checkpoint — 0.21 Part 4C foreground discovery
 
-- Continue on `feature/0.21-performance`, based on published 0.20.0-test1 / 33
-  (`e1f8a020b4a35f1ab7935ed9cbbc6cfcfd362406`). The approved investigation is
-  `41507408e368645332d399c9e410a863698b76e9`.
-- Read the [performance handover](docs/performance-0.21/HANDOVER.md) and
-  [implementation](docs/performance-0.21/PART_4B_IMPLEMENTATION.md).
-- Part 4B implementation is preserved in `f25a57d29ab5e058731575ba547bee4768d6fed6`
-  and the follow-up verification commit. The matched benchmark, JVM suites, schema
-  checks and 46 focused API 28 tests passed locally. For GitHub verification, check
-  the [single 0.21 draft integration PR](https://github.com/mmwiza1/Race-day-dreams/pulls?q=is%3Apr+head%3Afeature%2F0.21-performance)
-  and its exact head. Check workspace and temporary capacity before building.
-- Stop for owner review after Part 4B. Part 4C foreground discovery is approved
-  in principle and requires a new start instruction. Version and release remain
-  at 0.20.0-test1 / 33.
+- Continue on `feature/0.21-performance` and [draft PR #60](https://github.com/mmwiza1/Race-day-dreams/pull/60), from approved 4B head `aa9fdb0af0cd276a3d1597568a26a6c100febd2c`.
+- The temporary worktree vanished during Part 4C verification. The recovered implementation is checkpointed in Git. Consult the [implementation](docs/performance-0.21/PART_4C_IMPLEMENTATION.md), [verification](docs/performance-0.21/PART_4C_VERIFICATION.md) and [handover](docs/performance-0.21/HANDOVER.md).
+- Complete focused local verification and verify the current draft head. The final publication gates belong to Part 4E. Stop for owner review before Part 4D. Published version remains 0.20.0-test1 / 33.
 
 ## Previous checkpoint — 0.20 coaching correctness, Part 3 · MAJOR
 

@@ -42,7 +42,12 @@ class SettingsCoordinator<File>(
         }
 
     fun restoreBackup(file: File, onSuccess: () -> Unit, onFailure: () -> Unit) =
-        operations.submit(platform.restoredMessage, onSuccess, { onFailure() }) {
+        operations.submit(
+            platform.restoredMessage,
+            onSuccess,
+            { onFailure() },
+            invalidatesExternalReads = true,
+        ) {
             platform.restoreBackup(file)
         }
 
@@ -55,7 +60,12 @@ class SettingsCoordinator<File>(
     }
 
     fun reset(onSuccess: () -> Unit, onFailure: () -> Unit) =
-        operations.submit("Local app data deleted.", onSuccess, { onFailure() }) {
+        operations.submit(
+            "Local app data deleted.",
+            onSuccess,
+            { onFailure() },
+            invalidatesExternalReads = true,
+        ) {
             platform.reset()
         }
 

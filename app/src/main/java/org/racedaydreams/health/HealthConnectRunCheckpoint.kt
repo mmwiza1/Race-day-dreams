@@ -32,6 +32,7 @@ internal data class HealthConnectRunCheckpoint(
     val pendingMetrics: Set<RunMetric> = emptySet(),
     val deferredSessions: Map<String, Instant> = emptyMap(),
     val version: Int = CURRENT_VERSION,
+    val checkedAt: Instant? = null,
 ) {
     fun encode(): String =
         JSONObject()
@@ -40,6 +41,7 @@ internal data class HealthConnectRunCheckpoint(
             .put("permissions", JSONArray(permissions.sorted()))
             .put("windowStart", windowStart.toString())
             .put("windowEnd", windowEnd.toString())
+            .put("checkedAt", checkedAt?.toString())
             .put(
                 "observations",
                 JSONObject().apply {
@@ -118,6 +120,8 @@ internal data class HealthConnectRunCheckpoint(
                     deferred.keys().asSequence().associateWith { id ->
                         Instant.parse(deferred.getString(id))
                     },
+                    checkedAt =
+                        json.optString("checkedAt").takeIf { it.isNotBlank() }?.let(Instant::parse),
                 )
             } catch (_: Exception) {
                 null

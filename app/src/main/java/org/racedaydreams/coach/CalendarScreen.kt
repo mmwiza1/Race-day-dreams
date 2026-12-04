@@ -50,5 +50,7 @@ fun ActivityCalendarScreen(
         activity = activity,
         dates = AndroidCoachCalendarDates,
         distanceLabel = { formatDistance(it, state) },
-        history = { ActivityHistoryScreen(state, activity, allStrength) },
+        history = {
+            ActivityHistoryScreen(state, activity, allStrength, refreshHealth = model::syncHealth)
+        },
     )

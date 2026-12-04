@@ -34,6 +34,7 @@ fun ActivityHistoryScreen(
     open: (String) -> Unit,
     allStrength: () -> Unit = {},
     loadSummaryPage: (suspend (java.time.Instant?, String?, Int) -> List<ActivityRecord>)? = null,
+    refreshHealth: (() -> Unit)? = null,
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     SharedActivityHistoryScreen(
@@ -53,6 +54,7 @@ fun ActivityHistoryScreen(
         { formatDistance(it, state) },
         ::recordedElapsedPace,
         "No completed runs have been added. Connect Health Connect or enter an optional completed assessment to begin your history.",
+        syncStatus = refreshHealth?.let { refresh -> { HealthActivityStatus(state, refresh) } },
     )
 }
 

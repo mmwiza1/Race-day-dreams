@@ -34,6 +34,7 @@ fun SharedActivityHistoryScreen(
     distance: (Double) -> String,
     elapsedPace: (ActivityRecord, Boolean) -> String?,
     emptyMessage: String,
+    syncStatus: (@Composable () -> Unit)? = null,
 ) {
     var page by remember { mutableIntStateOf(0) }
     var visible by remember { mutableStateOf<List<ActivityRecord>>(emptyList()) }
@@ -44,7 +45,6 @@ fun SharedActivityHistoryScreen(
     LaunchedEffect(state.activities, page) {
         val requestedSource = state.activities
         val append = loadedSource == requestedSource
-        if (!append) visible = emptyList()
         loading = true
         error = false
         try {
@@ -94,6 +94,7 @@ fun SharedActivityHistoryScreen(
                     modifier = Modifier.padding(top = 8.dp),
                 )
             }
+            if (syncStatus != null) item { syncStatus() }
             if (state.strengthSessions.isNotEmpty())
                 item { SectionLabel("Strength history", Glyph.DUMBBELL, ChartHue.PLUM) }
             items(

@@ -15,6 +15,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
@@ -40,6 +43,14 @@ class CoachActivity : ComponentActivity() {
         ViewModelProvider(this)[StrengthProgrammeViewModel::class.java]
     }
     private var hasResumed = false
+    private val processForeground =
+        object : DefaultLifecycleObserver {
+            override fun onStart(owner: LifecycleOwner) =
+                model.healthOperations.foregroundChanged(true)
+
+            override fun onStop(owner: LifecycleOwner) =
+                model.healthOperations.foregroundChanged(false)
+        }
     /** Set when the "update available" notification opened the app. */
     private val openUpdatesRequest = mutableStateOf(false)
 
@@ -47,6 +58,7 @@ class CoachActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         model = ViewModelProvider(this)[CoachViewModel::class.java]
+        ProcessLifecycleOwner.get().lifecycle.addObserver(processForeground)
         openUpdatesRequest.value = intent.consumeOpenUpdates()
         setContent {
             org.racedaydreams.coach.theme.RaceDayTheme {
@@ -79,6 +91,11 @@ class CoachActivity : ComponentActivity() {
     override fun onStop() {
         model.flushDraft()
         super.onStop()
+    }
+
+    override fun onDestroy() {
+        ProcessLifecycleOwner.get().lifecycle.removeObserver(processForeground)
+        super.onDestroy()
     }
 
     override fun onResume() {
@@ -131,7 +148,7 @@ private fun CoachApp(
     val connect: (Boolean, Boolean) -> Unit = { heartRate, history ->
         val requested = HealthConnectGateway.BASELINE_PERMISSIONS.toMutableSet()
         if (heartRate) requested.addAll(HealthConnectGateway.OPTIONAL_PERMISSIONS)
-        if (history && model.health.historyPermissionAvailable())
+        if (history && state.healthHistoryAvailable)
             requested.add(HealthConnectGateway.HISTORY_PERMISSION)
         permissions.launch(requested)
     }

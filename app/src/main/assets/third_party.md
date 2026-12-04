@@ -25,7 +25,7 @@ Apache-2.0. Review that graph and this inventory when versions change.
 | Compose UI, Foundation, Material 3, previews/tooling | BOM-managed | Apache-2.0 | Accessible declarative UI; AndroidX copyright/licence notices below. Tooling is debug-only. |
 | AndroidX Activity Compose | 1.9.3 | Apache-2.0 | Activity and result/permission integration; AndroidX. |
 | AndroidX Navigation Compose | 2.8.5 | Apache-2.0 | Local navigation; AndroidX. |
-| AndroidX Lifecycle runtime/viewmodel Compose | 2.8.7 | Apache-2.0 | Lifecycle-aware presentation; AndroidX. |
+| AndroidX Lifecycle runtime/viewmodel Compose and process | 2.8.7 | Apache-2.0 | Lifecycle-aware presentation and foreground activity checks. [AndroidX](https://developer.android.com/jetpack/androidx/releases/lifecycle) |
 | AndroidX Health Connect client | 1.1.0 | Apache-2.0 | Optional local health-provider reads; [source](https://android.googlesource.com/platform/frameworks/support/+/androidx-main/health/connect/). |
 | AndroidX transitive Core, Collection, SavedState, Annotation, ProfileInstaller and related modules | Resolved by pinned graph | Apache-2.0 | Support libraries from AndroidX; no analytics or network service. |
 | Protocol Buffers code used by Health Connect client | Resolved/relocated upstream component | BSD-3-Clause | Serialization in AndroidX Health Connect. [Source](https://github.com/protocolbuffers/protobuf); BSD licence retained in assets. |

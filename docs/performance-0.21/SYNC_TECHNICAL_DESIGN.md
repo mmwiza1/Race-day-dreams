@@ -1,6 +1,6 @@
 # 0.21 synchronisation design proposal
 
-**Status:** Part 4A proposal approved. See the [Part 4B implementation record](PART_4B_IMPLEMENTATION.md) for the actual sync protocol and [measured results](PART_4B_BENCHMARK_RESULTS.md). Parts 4C–4E remain future work.
+**Status:** Part 4A proposal approved. See the [Part 4B implementation record](PART_4B_IMPLEMENTATION.md) for the actual sync protocol and [measured results](PART_4B_BENCHMARK_RESULTS.md). The [Part 4C record](PART_4C_IMPLEMENTATION.md) covers the foreground implementation. Parts 4D–4E remain separate.
 
 ## Use the supported provider interfaces
 
