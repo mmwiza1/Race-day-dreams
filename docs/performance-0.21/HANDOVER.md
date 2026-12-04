@@ -1,9 +1,10 @@
 # 0.21 performance handover
 
-## Part 4E — release integration
+## Part 4E — released and verified
 
-- Owner approved the four checkpoints and authorized verification, squash merge and signed publication on [PR #60](https://github.com/mmwiza1/Race-day-dreams/pull/60). The release candidate targets `0.21.0-test1 / 34`.
-- Consult the [release verification](PART_4E_VERIFICATION.md), [consolidated results](CONSOLIDATED_PERFORMANCE_RESULTS.md) and [owner procedure](ACCEPTANCE_TEST_PLAN.md#021-galaxy-s24-upgrade-and-discovery). Use the existing complete checks, source-bound screenshots, pinned signing identity and rolling development release.
+- `0.21.0-test1 / 34` was signed and published on the [rolling development channel](https://github.com/mmwiza1/Race-day-dreams/releases/tag/development). [PR #60](https://github.com/mmwiza1/Race-day-dreams/pull/60) exact verified head `f085fd63f197a23c86545df84c7599566259a2c1` was squash-merged as `28a75779f7be9ee67a305a52d5e372171216d79a`. The trees are identical. Android API 28/35/36 and Apple checks passed before and after the merge. [Main verification and publication](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47378463201)
+- The [release verification](PART_4E_VERIFICATION.md) records public artifact checksums, signing, the update manifest and the focused visual checks. See [consolidated results](CONSOLIDATED_PERFORMANCE_RESULTS.md) for measurement boundaries and [the owner procedure](ACCEPTANCE_TEST_PLAN.md#021-galaxy-s24-upgrade-and-discovery) for remaining hardware measurements. This publication record is on the retained `feature/0.21-performance` branch to keep the released main revision unchanged.
+- Stop after Part 4E. Physical Galaxy S24 discovery and latency, physical iPhone, accessibility and GPS acceptance remain open. No 0.22 changes are authorised.
 
 ## Part 4D — local application performance
 

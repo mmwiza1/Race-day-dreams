@@ -15,11 +15,11 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.21 Part 4E release
+## Current checkpoint — 0.21 Part 4E completed
 
-- Continue on `feature/0.21-performance`, [PR #60](https://github.com/mmwiza1/Race-day-dreams/pull/60). Part 4D at `670a841689e0e3c60aea61b2e951220336381180` is approved. The owner authorized squash merge and normal signed development publication after all mandatory checks.
-- The release candidate targets `0.21.0-test1 / 34`. The prior signed release is `0.20.0-test1 / 33`. Read [release verification](docs/performance-0.21/PART_4E_VERIFICATION.md), [consolidated results](docs/performance-0.21/CONSOLIDATED_PERFORMANCE_RESULTS.md) and [handover](docs/performance-0.21/HANDOVER.md).
-- Before merging check the exact PR head, canonical source fingerprint, Android API 28/35/36, Apple workflows and upgrade proof. After merging verify the exact `main` tree, full post-merge workflow, signed APK, iOS artifacts and matching update manifest. Stop after the release handover.
+- `0.21.0-test1 / 34` was published through the existing signed [development release](https://github.com/mmwiza1/Race-day-dreams/releases/tag/development). [PR #60](https://github.com/mmwiza1/Race-day-dreams/pull/60) verified head `f085fd63f197a23c86545df84c7599566259a2c1` was squash-merged to `main` as `28a75779f7be9ee67a305a52d5e372171216d79a`. The trees match and the [merged-main workflow](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47378463201) passed.
+- Read [release verification](docs/performance-0.21/PART_4E_VERIFICATION.md), [consolidated results](docs/performance-0.21/CONSOLIDATED_PERFORMANCE_RESULTS.md) and [handover](docs/performance-0.21/HANDOVER.md) on the retained `feature/0.21-performance` branch. The documentation-only record was added there after release to preserve the published main commit.
+- Physical Galaxy S24 discovery and performance, physical iPhone, accessibility and separate GPS acceptance remain open. Use the [owner procedure](docs/performance-0.21/ACCEPTANCE_TEST_PLAN.md#021-galaxy-s24-upgrade-and-discovery). Stop after 0.21. Await explicit authorisation for 0.22 or unrelated work.
 
 ## Previous checkpoint — 0.21 Part 4D local performance
 

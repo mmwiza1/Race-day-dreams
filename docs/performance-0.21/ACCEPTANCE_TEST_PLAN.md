@@ -74,6 +74,8 @@ Compare with Part 4C using the same Part 4A fixture sizes. Collect one warm and 
 
 ## 0.21 Galaxy S24 upgrade and discovery
 
+The signed 0.21 development build is published. The software verification and its limitations are recorded separately. [Download](https://github.com/mmwiza1/Race-day-dreams/releases/tag/development) · [Release verification](PART_4E_VERIFICATION.md)
+
 1. Install the normal signed development update over 0.20. Keep the existing installation and note the app, Android, Samsung Health and Health Connect versions.
 2. Open the app and check that running history, strength history and settings remain available. Record when a populated history and usable actions first appear.
 3. Save a run in Samsung Health and note when Health Connect exposes it, where observable. Open or return to Race Day Dreams without manually refreshing. Note the first successful check and when the run appears. Verify the source and that overlapping observations count once where appropriate.
