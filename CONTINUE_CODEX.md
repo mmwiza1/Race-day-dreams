@@ -19,6 +19,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 
 - Continue on `feature/0.21-performance` and [draft PR #60](https://github.com/mmwiza1/Race-day-dreams/pull/60). The owner accepted Part 4C at `647f5e2c420dd13ac7b631484efa0f40d5e1113e` and approved Part 4D.
 - Read the [implementation](docs/performance-0.21/PART_4D_IMPLEMENTATION.md), [benchmark evidence](docs/performance-0.21/PART_4D_BENCHMARK_RESULTS.md) and [handover](docs/performance-0.21/HANDOVER.md). The existing Part 4C Health Connect verification remains recorded separately.
+- Focused verification passed, including 54 API 28 instrumentation cases and all 1,424 shared JVM tests. The benchmark report has the matched storage results and full Android SQLite snapshot samples.
 - Verify the [draft checks](https://github.com/mmwiza1/Race-day-dreams/pull/60/checks) for the pushed Part 4D head. Stop for owner review before Part 4E. The published build remains 0.20.0-test1 / 33. The full release matrix and physical timing are later verification.
 
 ## Previous checkpoint — 0.20 coaching correctness, Part 3 · MAJOR

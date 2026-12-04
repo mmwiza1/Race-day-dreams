@@ -29,6 +29,20 @@ RDD_PART4A_BENCHMARK=1 RDD_PART4D_BENCHMARK=1 \
 
 Omit `RDD_PART4D_BENCHMARK` on the approved Part 4C checkout for the original reference. The optional `RDD_PART4A_FIXTURES` variable exports the same three SQLite fixtures to a new directory. For the Android snapshot comparison, copy the files into a test app-owned directory on a disposable debuggable install and pass `snapshotFixtureDirectory` to `CoachSnapshotReaderTest#measureSnapshotOnExportedSyntheticFixture`. The Android test measures the shared snapshot returned on real Android SQLite. Its reference and retained paths both use the new bounded count query. Equality of the complete snapshot is checked outside each timed sample.
 
+## Full shared snapshot on Android SQLite
+
+API 28 x86-64 software emulator, debug builds, app-owned copies of the three exported fixtures. This compares the uncached and retained paths in the same Part 4D binary. Both use the corrected bounded count query and the same coaching calculations. After three warm-ups each, the test recorded 15 wall-clock samples per path, timed until the snapshot returned. The uncached series ran first. Every measured state matched the reference outside the timed interval. The test did not mount Compose, measure a frame, or contact a provider.
+
+| Runs / strength records | Uncached median / p90 | Retained median / p90 | Queries per snapshot | Rows per snapshot |
+| --- | ---: | ---: | ---: | ---: |
+| 30 / 30 | 1,009 / 1,167 ms | 670 / 717 ms | 61 | 767 |
+| 250 / 150 | 1,746 / 1,983 ms | 823 / 949 ms | 63 | 1,229 |
+| 1,000 / 500 | 4,379 / 4,878 ms | 1,429 / 1,551 ms | 63 | 2,329 |
+
+This comparison measures reuse within a constructed reader. The raw rows and bounded point reads remain necessary to verify the current evidence. Sequential JIT, allocation and CPU contention can affect the timings. The course of a physical dashboard or startup cannot be inferred from these simulator values.
+
+In separate delayed-provider integration checks on API 28, cached state was published at 129 and 110 ms while the injected provider waits took 5,046 and 30,023 ms. Local reads and the tested batch of durable changes completed at 849 and 691 ms. Activity transaction times were 81 and 64 ms, and commit through state publication was 182 and 141 ms. These are single observations. As in Part 4C, the imported run was published independently of the optional body failure.
+
 ## Release acceptance still open
 
 Measure first drawn and first usable Today separately, and collect matched measurements for startup, foreground return, dashboard readiness, navigation and gym save on supported hardware. Exercise the physical Health Connect discovery procedure separately. The complete device matrix, canonical screenshots, real-device p90 and distribution remain for Part 4E. [Acceptance plan](ACCEPTANCE_TEST_PLAN.md)

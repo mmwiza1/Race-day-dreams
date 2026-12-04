@@ -17,4 +17,14 @@ The existing 28-day, 12-activity and 60,000-point limits for coaching detail sti
 - Keep existing drafts and historical gym entry. The final save benefits from reading unchanged running and plan rows without decoding them again. Part 4D does not claim that a draft save, a Compose redraw or a physical Android or iOS frame is faster without evidence.
 - Retain explicit HealthKit import, existing recording and permission behaviour, and the published package and version. The stored schema, backup formats and provider change protocol are unchanged.
 
-[Benchmark results and verification](PART_4D_BENCHMARK_RESULTS.md) · [Acceptance plan](ACCEPTANCE_TEST_PLAN.md)
+## Focused regression results
+
+- Passed 700 shared domain, 26 shared health and 698 shared storage JVM tests. The retained Java coaching and strength suites, 78 SQL schema tests, all 20 shared migration boundaries and 24 draft-coverage checks passed.
+- Both Android APKs built. The API 28 suite passed 54 targeted tests with the opt-in Android snapshot fixtures and delayed-provider cases enabled. It exercised the activity and strength evidence paths, state equality with and without reuse, app-root storage off the main dispatcher, retention of optional proposals, stale replacement, Health Connect work counts and shared explicit Apple imports with test data.
+- The complete Android and Apple gates for release, physical-device health timing, measured navigation budgets and physical accessibility remain for later verification. [Draft CI](https://github.com/mmwiza1/Race-day-dreams/pull/60/checks)
+
+## Source and verification
+
+- [Shared reader and projection lifetime](../../sharedUi/src/commonMain/kotlin/org/racedaydreams/coach/application/SharedCoachSnapshotReader.kt) · [SQLite snapshot projection](../../sharedStorage/src/commonMain/kotlin/org/racedaydreams/storage/SqliteCoachSnapshotReads.kt) · [Recent detail bounds](../../sharedStorage/src/commonMain/kotlin/org/racedaydreams/storage/SqliteActivities.kt)
+- [Exact-row, ownership and date regression tests](../../sharedStorage/src/jvmTest/kotlin/org/racedaydreams/storage/SqliteCoachSnapshotReadsTest.kt) · [Android snapshot equality tests](../../app/src/androidTest/java/org/racedaydreams/coach/CoachSnapshotReaderTest.kt) · [Strength cutoff tests](../../sharedDomain/src/commonTest/kotlin/org/racedaydreams/domain/PresentationProjectionContractTest.kt)
+- [Benchmark results and verification](PART_4D_BENCHMARK_RESULTS.md) · [Acceptance plan](ACCEPTANCE_TEST_PLAN.md)
