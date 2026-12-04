@@ -43,6 +43,20 @@ This comparison measures reuse within a constructed reader. The raw rows and bou
 
 In separate delayed-provider integration checks on API 28, cached state was published at 129 and 110 ms while the injected provider waits took 5,046 and 30,023 ms. Local reads and the tested batch of durable changes completed at 849 and 691 ms. Activity transaction times were 81 and 64 ms, and commit through state publication was 182 and 141 ms. These are single observations. As in Part 4C, the imported run was published independently of the optional body failure.
 
+## Startup, navigation and memory diagnostic
+
+The API 28 software emulator opened the 1,000-run fixture with the exact Part 4C and Part 4D debug APKs. Each mode had one sample, taken after a synthetic database replacement on the disposable device. Warm recreation and return retained each APK's process ID. Activity Manager reported the following window wait results.
+
+| Mode | Part 4C | Part 4D |
+| --- | ---: | ---: |
+| Process cold | Timed out at 11,860 ms | Timed out at 10,990 ms |
+| Warm recreation `TotalTime` | 2,165 ms | 2,120 ms |
+| Existing task foreground `TotalTime` | 261 ms | 142 ms |
+
+The cold attempts did not produce first-drawn times. The probe later reached the populated Today screen in both builds, but `uiautomator` missed usable landmarks during launch, sometimes returned no accessibility root and took around eight seconds for successful navigation samples. These measurements cannot establish first usable, first-entry or warm-navigation budgets. The local instrumentation and draft regression suite exercise the relevant navigation and data presentation separately.
+
+After foreground sampling, `dumpsys meminfo` reported a single application PSS of 88,483 KiB on Part 4C and 94,851 KiB on Part 4D, roughly 6.2 MiB higher in this observation. The warm decoder intentionally retains a bounded generation of raw input rows and decoded objects. These measurements do not identify how much of the difference belongs to that cache or distinguish its allocations from heap, JIT or rendering. Use matched steady-state device samples before drawing a memory trend.
+
 ## Release acceptance still open
 
 Measure first drawn and first usable Today separately, and collect matched measurements for startup, foreground return, dashboard readiness, navigation and gym save on supported hardware. Exercise the physical Health Connect discovery procedure separately. The complete device matrix, canonical screenshots, real-device p90 and distribution remain for Part 4E. [Acceptance plan](ACCEPTANCE_TEST_PLAN.md)

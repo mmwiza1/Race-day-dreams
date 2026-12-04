@@ -21,6 +21,7 @@ The existing 28-day, 12-activity and 60,000-point limits for coaching detail sti
 
 - Passed 700 shared domain, 26 shared health and 698 shared storage JVM tests. The retained Java coaching and strength suites, 78 SQL schema tests, all 20 shared migration boundaries and 24 draft-coverage checks passed.
 - Both Android APKs built. The API 28 suite passed 54 targeted tests with the opt-in Android snapshot fixtures and delayed-provider cases enabled. It exercised the activity and strength evidence paths, state equality with and without reuse, app-root storage off the main dispatcher, retention of optional proposals, stale replacement, Health Connect work counts and shared explicit Apple imports with test data.
+- The first draft Apple compile exposed JVM-specific date arithmetic in the new shared rollover test. The test now creates the same instants through the shared time API. The assertions and production source are unchanged by that correction.
 - The complete Android and Apple gates for release, physical-device health timing, measured navigation budgets and physical accessibility remain for later verification. [Draft CI](https://github.com/mmwiza1/Race-day-dreams/pull/60/checks)
 
 ## Source and verification
