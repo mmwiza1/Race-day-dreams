@@ -19,7 +19,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 
 - Continue on `feature/0.21-performance` and [draft PR #60](https://github.com/mmwiza1/Race-day-dreams/pull/60), from approved 4B head `aa9fdb0af0cd276a3d1597568a26a6c100febd2c`.
 - The temporary worktree vanished during Part 4C verification. The recovered implementation is checkpointed in Git. Consult the [implementation](docs/performance-0.21/PART_4C_IMPLEMENTATION.md), [verification](docs/performance-0.21/PART_4C_VERIFICATION.md) and [handover](docs/performance-0.21/HANDOVER.md).
-- Complete focused local verification and verify the current draft head. The final publication gates belong to Part 4E. Stop for owner review before Part 4D. Published version remains 0.20.0-test1 / 33.
+- Focused local verification passed on implementation `fcfb7c68a7ba049955aff0653e29e2b0ea5bb5dc`. The report includes 44 API 28 tests, 54 JVM tests, and observed delayed-provider timing and visual evidence. Verify the [draft checks](https://github.com/mmwiza1/Race-day-dreams/pull/60/checks) for the documentation-and-evidence head without repeating completed local testing. The final publication gates belong to Part 4E. Stop for owner review before Part 4D. Published version remains 0.20.0-test1 / 33.
 
 ## Previous checkpoint — 0.20 coaching correctness, Part 3 · MAJOR
 

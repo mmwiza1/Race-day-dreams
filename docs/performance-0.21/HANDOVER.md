@@ -3,7 +3,7 @@
 ## Part 4C — cached startup and foreground discovery
 
 - The owner approved Part 4B at `aa9fdb0af0cd276a3d1597568a26a6c100febd2c`. Use the same branch and [draft PR #60](https://github.com/mmwiza1/Race-day-dreams/pull/60).
-- [Implementation](PART_4C_IMPLEMENTATION.md) records the local snapshot and permission/commit separation. [Verification](PART_4C_VERIFICATION.md) distinguishes historical observations and the recovered source.
+- [Implementation](PART_4C_IMPLEMENTATION.md) records the local snapshot and permission/commit separation. [Verification](PART_4C_VERIFICATION.md) records 44 passing API 28 tests, the controlled 5-second and 30-second samples, and four inspected calendar captures. The tested implementation ends at `fcfb7c68a7ba049955aff0653e29e2b0ea5bb5dc`. Verify the draft Android and Apple results for the current PR head in [PR checks](https://github.com/mmwiza1/Race-day-dreams/pull/60/checks).
 - Part 4D needs explicit owner approval. Its first work is profiling remaining local snapshot, navigation and save costs. Galaxy S24 writer availability and hardware p90 remain separate acceptance measurements.
 
 ## Part 4B — incremental Health Connect sync
