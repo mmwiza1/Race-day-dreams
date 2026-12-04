@@ -1,5 +1,10 @@
 # 0.21 performance handover
 
+## Part 4E — release integration
+
+- Owner approved the four checkpoints and authorized verification, squash merge and signed publication on [PR #60](https://github.com/mmwiza1/Race-day-dreams/pull/60). The release candidate targets `0.21.0-test1 / 34`.
+- Consult the [release verification](PART_4E_VERIFICATION.md), [consolidated results](CONSOLIDATED_PERFORMANCE_RESULTS.md) and [owner procedure](ACCEPTANCE_TEST_PLAN.md#021-galaxy-s24-upgrade-and-discovery). Use the existing complete checks, source-bound screenshots, pinned signing identity and rolling development release.
+
 ## Part 4D — local application performance
 
 - Continue on `feature/0.21-performance` and [draft PR #60](https://github.com/mmwiza1/Race-day-dreams/pull/60) from accepted Part 4C `647f5e2c420dd13ac7b631484efa0f40d5e1113e`. Read the [implementation](PART_4D_IMPLEMENTATION.md) and [benchmarks](PART_4D_BENCHMARK_RESULTS.md).

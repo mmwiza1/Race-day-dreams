@@ -15,7 +15,13 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.21 Part 4D local performance
+## Current checkpoint — 0.21 Part 4E release
+
+- Continue on `feature/0.21-performance`, [PR #60](https://github.com/mmwiza1/Race-day-dreams/pull/60). Part 4D at `670a841689e0e3c60aea61b2e951220336381180` is approved. The owner authorized squash merge and normal signed development publication after all mandatory checks.
+- The release candidate targets `0.21.0-test1 / 34`. The prior signed release is `0.20.0-test1 / 33`. Read [release verification](docs/performance-0.21/PART_4E_VERIFICATION.md), [consolidated results](docs/performance-0.21/CONSOLIDATED_PERFORMANCE_RESULTS.md) and [handover](docs/performance-0.21/HANDOVER.md).
+- Before merging check the exact PR head, canonical source fingerprint, Android API 28/35/36, Apple workflows and upgrade proof. After merging verify the exact `main` tree, full post-merge workflow, signed APK, iOS artifacts and matching update manifest. Stop after the release handover.
+
+## Previous checkpoint — 0.21 Part 4D local performance
 
 - Continue on `feature/0.21-performance` and [draft PR #60](https://github.com/mmwiza1/Race-day-dreams/pull/60). The owner accepted Part 4C at `647f5e2c420dd13ac7b631484efa0f40d5e1113e` and approved Part 4D.
 - Read the [implementation](docs/performance-0.21/PART_4D_IMPLEMENTATION.md), [benchmark evidence](docs/performance-0.21/PART_4D_BENCHMARK_RESULTS.md) and [handover](docs/performance-0.21/HANDOVER.md). The existing Part 4C Health Connect verification remains recorded separately.

@@ -71,3 +71,11 @@ Use the Galaxy S24 / Android 17 with a test profile and synthetic or consenting 
 ## Part 4D local verification
 
 Compare with Part 4C using the same Part 4A fixture sizes. Collect one warm and one process-cold series with equivalent device configuration and independent first-window and first-usable milestones. Keep the synthetic storage and full snapshot probes separate from real rendered frames. Check cross-feature refreshes after edits, deletions, restored backups and date rollover, including identical history and date-sensitive coaching and strength outputs. Confirm unchanged provider checks still skip publication. The eventual release should repeat measured navigation, workout save and dashboard readiness with stable populations and use the provisional one-second dashboard budget. See the [matched local results](PART_4D_BENCHMARK_RESULTS.md).
+
+## 0.21 Galaxy S24 upgrade and discovery
+
+1. Install the normal signed development update over 0.20. Keep the existing installation and note the app, Android, Samsung Health and Health Connect versions.
+2. Open the app and check that running history, strength history and settings remain available. Record when a populated history and usable actions first appear.
+3. Save a run in Samsung Health and note when Health Connect exposes it, where observable. Open or return to Race Day Dreams without manually refreshing. Note the first successful check and when the run appears. Verify the source and that overlapping observations count once where appropriate.
+4. Return again with no new activity. Check the last activity-check time and absence of an import announcement. Navigate Today, Running, Progress, Strength and Calendar, and finish a representative gym workout.
+5. Report screen landmarks, durations, provider availability and timestamps without attaching private health records. Separate writer publication delay, provider waiting and local presentation when observable. Keep physical GPS acceptance separate. Repeat on iPhone where appropriate for existing Apple import and review physical accessibility separately.
