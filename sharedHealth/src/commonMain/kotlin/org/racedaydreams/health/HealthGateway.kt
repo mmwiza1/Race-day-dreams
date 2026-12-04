@@ -51,3 +51,6 @@ data class RunningImportChanges(val added: Int = 0, val edited: Int = 0, val rem
     val any: Boolean
         get() = added + edited + removed > 0
 }
+
+/** Validated local write for an explicitly staged measurement import. */
+typealias BodyImportCommit = suspend (suspend () -> Unit, () -> Unit) -> Unit

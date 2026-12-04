@@ -22,7 +22,7 @@ class HealthCoordinator(
     private val syncBodyMeasurements: suspend () -> String,
     private val scope: CoroutineScope,
     private val now: () -> Instant,
-    private val stageBodyMeasurements: (suspend (suspend () -> Unit, () -> Unit) -> String)? = null,
+    private val stageBodyMeasurements: (suspend (BodyImportCommit) -> String)? = null,
     private val elapsedMillis: () -> Long =
         TimeSource.Monotonic.markNow().let { start -> { start.elapsedNow().inWholeMilliseconds } },
 ) {

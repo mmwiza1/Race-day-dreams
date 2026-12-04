@@ -7,6 +7,7 @@ import org.racedaydreams.domain.coaching.*
 import org.racedaydreams.domain.settings.SettingsRepository
 import org.racedaydreams.domain.strength.StrengthProgrammingRepository
 import org.racedaydreams.domain.time.*
+import org.racedaydreams.health.BodyImportCommit
 import org.racedaydreams.health.ForegroundHealthGateway
 import org.racedaydreams.health.HealthGateway
 import org.racedaydreams.storage.*
@@ -35,7 +36,7 @@ class CoachPlatformBindings<File>(
     val runTiming: (LocalDate, String, Duration) -> RunningEvidenceCoordinator.Timing,
     val shortDate: (LocalDate) -> String,
     val recordingActive: () -> Boolean,
-    val stageBodyMeasurements: (suspend (suspend () -> Unit, () -> Unit) -> String)? = null,
+    val stageBodyMeasurements: (suspend (BodyImportCommit) -> String)? = null,
 )
 
 /**
