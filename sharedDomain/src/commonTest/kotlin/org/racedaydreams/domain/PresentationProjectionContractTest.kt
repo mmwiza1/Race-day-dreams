@@ -143,8 +143,10 @@ class PresentationProjectionContractTest {
 
     @Test
     fun reusingProgressionPreservesItsTimeCutoffAndWeekRollover() {
-        val atCutoff = actual(at = now.minusSeconds(28 * 86400L))
-        val future = actual("future", now.plusSeconds(5))
+        fun offset(seconds: Long) =
+            Instants.ofEpochSecond(now.getEpochSecond() + seconds, now.getNano().toLong())
+        val atCutoff = actual(at = offset(-28 * 86400L))
+        val future = actual("future", offset(5))
         val history = listOf(atCutoff, future)
         val records = StrengthAnalytics.progression(listOf(atCutoff))
         val atBoundary =
@@ -153,14 +155,14 @@ class PresentationProjectionContractTest {
                 records
             }
         val afterBoundary =
-            StrengthTodaySummary.from(null, history, emptyList(), today, now.plusSeconds(1)) {
+            StrengthTodaySummary.from(null, history, emptyList(), today, offset(1)) {
                 assertEquals(listOf(atCutoff), it)
                 records
             }
         assertEquals(1, atBoundary.recentPbExercises())
         assertEquals(0, afterBoundary.recentPbExercises())
         val monday = today.plusDays(1)
-        val afterFuture = now.plusSeconds(86400)
+        val afterFuture = offset(86400)
         val nextWeek =
             StrengthTodaySummary.from(null, history, emptyList(), monday, afterFuture) {
                 assertEquals(history, it)
