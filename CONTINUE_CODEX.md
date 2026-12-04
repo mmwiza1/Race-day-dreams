@@ -15,11 +15,11 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.21 Part 4C foreground discovery
+## Current checkpoint — 0.21 Part 4D local performance
 
-- Continue on `feature/0.21-performance` and [draft PR #60](https://github.com/mmwiza1/Race-day-dreams/pull/60), from approved 4B head `aa9fdb0af0cd276a3d1597568a26a6c100febd2c`.
-- The temporary worktree vanished during Part 4C verification. The recovered implementation is checkpointed in Git. Consult the [implementation](docs/performance-0.21/PART_4C_IMPLEMENTATION.md), [verification](docs/performance-0.21/PART_4C_VERIFICATION.md) and [handover](docs/performance-0.21/HANDOVER.md).
-- Focused local verification passed on implementation `fcfb7c68a7ba049955aff0653e29e2b0ea5bb5dc`. The report includes 44 API 28 tests, 54 JVM tests, and observed delayed-provider timing and visual evidence. Verify the [draft checks](https://github.com/mmwiza1/Race-day-dreams/pull/60/checks) for the documentation-and-evidence head without repeating completed local testing. The final publication gates belong to Part 4E. Stop for owner review before Part 4D. Published version remains 0.20.0-test1 / 33.
+- Continue on `feature/0.21-performance` and [draft PR #60](https://github.com/mmwiza1/Race-day-dreams/pull/60). The owner accepted Part 4C at `647f5e2c420dd13ac7b631484efa0f40d5e1113e` and approved Part 4D.
+- Read the [implementation](docs/performance-0.21/PART_4D_IMPLEMENTATION.md), [benchmark evidence](docs/performance-0.21/PART_4D_BENCHMARK_RESULTS.md) and [handover](docs/performance-0.21/HANDOVER.md). The existing Part 4C Health Connect verification remains recorded separately.
+- Verify the [draft checks](https://github.com/mmwiza1/Race-day-dreams/pull/60/checks) for the pushed Part 4D head. Stop for owner review before Part 4E. The published build remains 0.20.0-test1 / 33. The full release matrix and physical timing are later verification.
 
 ## Previous checkpoint — 0.20 coaching correctness, Part 3 · MAJOR
 

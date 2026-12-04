@@ -45,3 +45,7 @@ Start with query and invalidation changes that retain one authoritative state an
 ## Part 4E — Verify and release
 
 Repeat equivalent fixture measurements, verify physical Samsung Health publication and foreground discovery, and run normal Android/iOS release gates when authorized. Ship only after the app-controlled and end-to-end results are reported separately and data-integrity tests hold. [Acceptance plan](ACCEPTANCE_TEST_PLAN.md)
+
+## Part 4D snapshot integration
+
+The application still serialises local command writes and publication. A committed running mutation selects current activity summaries, and an unchanged provider checkpoint skips the snapshot. The snapshot's bounded decode reuse compares complete current SQL rows. Date-sensitive coaching, source ownership, duplicate selection and provider permission rules retain their existing sources. See the [implementation and invalidation boundaries](PART_4D_IMPLEMENTATION.md).

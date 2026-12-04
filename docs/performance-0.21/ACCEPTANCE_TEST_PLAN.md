@@ -67,3 +67,7 @@ Use the Galaxy S24 / Android 17 with a test profile and synthetic or consenting 
 4. Repeat with Race Day Dreams already open. Switch out to record and save, then return after Health Connect has received the activity. Verify source attribution and a single counted run if native evidence overlaps.
 5. Repeat a foreground return with no new evidence. Verify the last check time and absence of a false import announcement. Use manual Check for new runs to exercise explicit refresh.
 6. Keep writer publication, provider wait, local commit and visible updates separate. Record app, OS and provider versions. Physical GPS acceptance remains a separate procedure.
+
+## Part 4D local verification
+
+Compare with Part 4C using the same Part 4A fixture sizes. Collect one warm and one process-cold series with equivalent device configuration and independent first-window and first-usable milestones. Keep the synthetic storage and full snapshot probes separate from real rendered frames. Check cross-feature refreshes after edits, deletions, restored backups and date rollover, including identical history and date-sensitive coaching and strength outputs. Confirm unchanged provider checks still skip publication. The eventual release should repeat measured navigation, workout save and dashboard readiness with stable populations and use the provisional one-second dashboard budget. See the [matched local results](PART_4D_BENCHMARK_RESULTS.md).

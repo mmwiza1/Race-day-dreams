@@ -1,10 +1,16 @@
 # 0.21 performance handover
 
+## Part 4D — local application performance
+
+- Continue on `feature/0.21-performance` and [draft PR #60](https://github.com/mmwiza1/Race-day-dreams/pull/60) from accepted Part 4C `647f5e2c420dd13ac7b631484efa0f40d5e1113e`. Read the [implementation](PART_4D_IMPLEMENTATION.md) and [benchmarks](PART_4D_BENCHMARK_RESULTS.md).
+- Implementation checkpoint `ef715a1540ff3d5f45fedf741e0c070f0c73de65`. The snapshot uses bounded exact-row decode reuse and an indexed count query for recent coaching detail. The representative long final-save storage subset fell from 21.144 to 7.673 ms median, while retaining the same writes and recent route-page reads.
+- Check the current [draft workflow results](https://github.com/mmwiza1/Race-day-dreams/pull/60/checks). Physical latency and the full release matrix remain open. Part 4E requires owner approval.
+
 ## Part 4C — cached startup and foreground discovery
 
 - The owner approved Part 4B at `aa9fdb0af0cd276a3d1597568a26a6c100febd2c`. Use the same branch and [draft PR #60](https://github.com/mmwiza1/Race-day-dreams/pull/60).
 - [Implementation](PART_4C_IMPLEMENTATION.md) records the local snapshot and permission/commit separation. [Verification](PART_4C_VERIFICATION.md) records 44 passing API 28 tests, the controlled 5-second and 30-second samples, and four inspected calendar captures. The tested implementation ends at `fcfb7c68a7ba049955aff0653e29e2b0ea5bb5dc`. Verify the draft Android and Apple results for the current PR head in [PR checks](https://github.com/mmwiza1/Race-day-dreams/pull/60/checks).
-- Part 4D needs explicit owner approval. Its first work is profiling remaining local snapshot, navigation and save costs. Galaxy S24 writer availability and hardware p90 remain separate acceptance measurements.
+- The owner accepted this checkpoint and approved Part 4D. Galaxy S24 writer availability and hardware p90 remain separate acceptance measurements.
 
 ## Part 4B — incremental Health Connect sync
 
