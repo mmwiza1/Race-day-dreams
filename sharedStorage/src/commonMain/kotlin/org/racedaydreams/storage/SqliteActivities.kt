@@ -45,8 +45,14 @@ class SqliteActivities(private val database: SqlDatabase, private val now: () ->
     }
 
     override fun coachingActivities(today: LocalDate): List<ActivityRecord> =
+        coachingActivities(today) { rows -> rows.map(::readAnnotatedActivity) }
+
+    internal fun coachingActivities(
+        today: LocalDate,
+        decodeSummary: (List<List<SqlValue>>) -> List<ActivityRecord>,
+    ): List<ActivityRecord> =
         database.transaction {
-            val summary = snapshot(false)
+            val summary = decodeSummary(summaryRows())
             val cutoff = Instants.ofEpochSecond(today.minusDays(28).toEpochDay() * 86400)
             val detailed =
                 summary
@@ -55,20 +61,21 @@ class SqliteActivities(private val database: SqlDatabase, private val now: () ->
                     .take(12)
                     .map { it.id() }
                     .toSet()
+            if (detailed.isEmpty()) return@transaction summary
+            val placeholders = detailed.joinToString(",") { "?" }
+            // SQLite must visit the selected sessions before looking up their indexed points.
+            // An ordinary JOIN can scan the entire recording-point history before filtering.
+            val counts =
+                database
+                    .query(
+                        "SELECT s.activity_id,COUNT(*) FROM recording_sessions s CROSS JOIN recording_points p ON p.session_id=s.id WHERE s.activity_id IN ($placeholders) GROUP BY s.activity_id",
+                        detailed.map { SqlValue.Text(it) },
+                    )
+                    .associate { it[0].sqlText() to it[1].sqlLong() }
             var remaining = 60000L
             summary.map { activity ->
-                val count =
-                    if (activity.id() in detailed)
-                        database
-                            .query(
-                                "SELECT COUNT(*) FROM recording_points p JOIN recording_sessions s ON s.id=p.session_id WHERE s.activity_id=?",
-                                listOf(SqlValue.Text(activity.id())),
-                            )
-                            .single()
-                            .single()
-                            .sqlLong()
-                    else 0L
-                if (count <= remaining && activity.id() in detailed) {
+                val count = counts[activity.id()] ?: 0L
+                if (activity.id() in detailed && count <= remaining) {
                     remaining -= count
                     withRetainedSamples(activity)
                 } else activity
@@ -81,7 +88,18 @@ class SqliteActivities(private val database: SqlDatabase, private val now: () ->
         before: Instant? = null,
         afterId: String? = null,
         limit: Int = 0,
-    ): List<ActivityRecord> {
+    ): List<ActivityRecord> =
+        summaryRows(onlyId, before, afterId, limit).map { row ->
+            val activity = readAnnotatedActivity(row)
+            if (includeSamples) withRetainedSamples(activity) else activity
+        }
+
+    private fun summaryRows(
+        onlyId: String? = null,
+        before: Instant? = null,
+        afterId: String? = null,
+        limit: Int = 0,
+    ): List<List<SqlValue>> {
         val where =
             when {
                 onlyId != null -> " WHERE a.id=?"
@@ -99,17 +117,11 @@ class SqliteActivities(private val database: SqlDatabase, private val now: () ->
                     )
                 else -> emptyList()
             }
-        val rows =
-            database.query(
-                "SELECT a.payload,n.provider,n.notes,n.rpe,n.shoe_id,r.planned_workout_id FROM activities a LEFT JOIN activity_annotations n ON a.provider=n.provider AND a.record_id=n.record_id LEFT JOIN run_responses r ON r.activity_id=a.id$where ORDER BY a.start_millis DESC,a.id" +
-                    if (limit == 0) "" else " LIMIT $limit",
-                arguments,
-            )
-        return rows.map { row ->
-            var activity = readAnnotatedActivity(row)
-            if (includeSamples) activity = withRetainedSamples(activity)
-            activity
-        }
+        return database.query(
+            "SELECT a.payload,n.provider,n.notes,n.rpe,n.shoe_id,r.planned_workout_id FROM activities a LEFT JOIN activity_annotations n ON a.provider=n.provider AND a.record_id=n.record_id LEFT JOIN run_responses r ON r.activity_id=a.id$where ORDER BY a.start_millis DESC,a.id" +
+                if (limit == 0) "" else " LIMIT $limit",
+            arguments,
+        )
     }
 
     /** Hydrate normalized evidence in bounded SQL pages; stored totals/laps remain unchanged. */

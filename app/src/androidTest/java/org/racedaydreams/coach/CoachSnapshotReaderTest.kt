@@ -147,6 +147,7 @@ class CoachSnapshotReaderTest {
         db: SqlDatabase,
         sources: CoachSnapshotSources,
         coaching: CoachingRepository,
+        snapshotReads: SqliteCoachSnapshotReads? = null,
         savedDraft: () -> String? = { null },
     ): SharedCoachSnapshotReader =
         SharedCoachSnapshotReader(
@@ -162,6 +163,7 @@ class CoachSnapshotReaderTest {
             null,
             { now },
             { day },
+            snapshotReads = snapshotReads,
         )
 
     @Test
@@ -402,10 +404,13 @@ class CoachSnapshotReaderTest {
                     { error("Refresh cannot accept a revision.") },
                     platform,
                 )
-            val reader = reader(db, sources, coaching)
+            val reader = reader(db, sources, coaching, SqliteCoachSnapshotReads(db) { now })
             val first = runBlocking { reader.read() }
             val saved = db.query("SELECT payload FROM coach_evidence WHERE kind='WEEKLY_REVIEW'")
             val second = runBlocking { reader.read() }
+            val reference = runBlocking { reader(db, sources, coaching).read() }
+            assertEquals(reference, second)
+            assertSame(first.currentPlan, second.currentPlan)
             assertEquals(1, saved.size)
             assertEquals(
                 saved,
@@ -419,8 +424,106 @@ class CoachSnapshotReaderTest {
             )
             assertEquals(original, second.currentPlan)
             assertEquals(listOf(original), coaching.versions())
-            assertEquals(listOf("reminders", "reminders"), platform.events)
+            assertEquals(listOf("reminders", "reminders", "reminders"), platform.events)
             assertEquals(0, platform.permissionReads)
             assertTrue(db.query("PRAGMA foreign_key_check").isEmpty())
         }
+
+    /**
+     * Optional full snapshot timing on an exported synthetic fixture from
+     * Part4aStorageBenchmarkTest.
+     */
+    @Test
+    fun measureSnapshotOnExportedSyntheticFixture() {
+        val instrumentation =
+            androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
+        val directory =
+            androidx.test.platform.app.InstrumentationRegistry.getArguments()
+                .getString("snapshotFixtureDirectory")
+        org.junit.Assume.assumeTrue(
+            "Set snapshotFixtureDirectory to run the diagnostic",
+            directory != null,
+        )
+        val at = Instant.parse("2026-12-03T12:00:00Z")
+        val date = LocalDate.of(2026, 12, 3)
+        for (size in listOf(30, 250, 1000)) {
+            val file =
+                java.io.File.createTempFile(
+                    "snapshot-benchmark-",
+                    ".sqlite",
+                    instrumentation.targetContext.cacheDir,
+                )
+            try {
+                java.io
+                    .File(requireNotNull(directory), "part4a-$size.sqlite")
+                    .copyTo(file, overwrite = true)
+                val raw =
+                    SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READWRITE)
+                try {
+                    var queries = 0
+                    var rows = 0
+                    val adapter = AndroidSqlConnection { raw }
+                    val db =
+                        object : SqlDatabase by adapter {
+                            override fun query(
+                                sql: String,
+                                arguments: List<SqlValue>,
+                            ): List<List<SqlValue>> =
+                                adapter.query(sql, arguments).also {
+                                    queries++
+                                    rows += it.size
+                                }
+                        }
+                    val ids = { error("Snapshot may not accept a new plan version.") }
+                    val coach =
+                        SqliteCoachingRepository(db, { at }, ids, PortableLegacyStrengthFingerprint)
+                    fun fixture(reuse: SqliteCoachSnapshotReads?) =
+                        SharedCoachSnapshotReader(
+                            SqliteActivities(db) { at },
+                            SqliteResults(db),
+                            SqliteShoes(db),
+                            SqliteBaselines(db) { at },
+                            SqliteSettings(db),
+                            SqlitePlannedWorkouts(db),
+                            SqliteCoachSnapshotSources(db, { at }, ids, Sources()),
+                            coach,
+                            { null },
+                            now = { at },
+                            today = { date },
+                            snapshotReads = reuse,
+                        )
+                    runBlocking {
+                        val reference = fixture(null)
+                        val optimised = fixture(SqliteCoachSnapshotReads(db) { at })
+                        val expected = reference.read(readHealthAccess = false)
+                        assertEquals(size, expected.activities.size)
+                        assertEquals(expected, optimised.read(readHealthAccess = false))
+                        for ((label, reader) in
+                            listOf("uncached" to reference, "retained" to optimised)) {
+                            repeat(3) { reader.read(readHealthAccess = false) }
+                            val timings =
+                                List(15) {
+                                        queries = 0
+                                        rows = 0
+                                        val start = System.nanoTime()
+                                        val result = reader.read(readHealthAccess = false)
+                                        val elapsed = (System.nanoTime() - start) / 1e6
+                                        assertEquals(expected, result)
+                                        elapsed
+                                    }
+                                    .sorted()
+                            android.util.Log.i(
+                                "RDD4D",
+                                "runs=$size $label n=15 median=${timings[7]} p90=${timings[13]} queries=$queries rows=$rows",
+                            )
+                        }
+                    }
+                } finally {
+                    raw.close()
+                }
+            } finally {
+                file.delete()
+            }
+        }
+    }
 }

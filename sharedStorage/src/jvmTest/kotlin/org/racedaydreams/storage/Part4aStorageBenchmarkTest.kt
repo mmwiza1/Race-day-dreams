@@ -158,6 +158,44 @@ class Part4aStorageBenchmarkTest {
             assertEquals(runs, activities.coachingActivities(today).size)
             assertEquals(1, coaching.versions().size)
         }
+        if (System.getenv("RDD_PART4D_BENCHMARK") == "1") {
+            val snapshot = SqliteCoachSnapshotReads(db) { now }
+            val history = coaching.strength()
+            measure(db, "part4d_strength_today_domain_only") {
+                org.racedaydreams.domain.presentation.StrengthTodaySummary.from(
+                    null,
+                    history,
+                    emptyList(),
+                    today,
+                    now,
+                )
+            }
+            measure(db, "part4d_unprimed_storage_subset") {
+                val cold = SqliteCoachSnapshotReads(db) { now }
+                assertEquals(runs, cold.activities(today).size)
+                assertEquals(sessions + 1, cold.strength().size)
+                assertEquals("v1", cold.plans().current?.id())
+            }
+            measure(db, "part4d_retained_storage_subset") {
+                assertEquals(runs, snapshot.activities(today).size)
+                assertEquals(sessions + 1, snapshot.strength().size)
+                assertEquals("v1", snapshot.plans().current?.id())
+            }
+            measure(
+                db,
+                "part4d_strength_insert_plus_snapshot_storage_subset",
+                prepare = {
+                    coaching.deleteStrength(newWorkout.id())
+                    snapshot.strength()
+                },
+            ) {
+                coaching.saveStrength(newWorkout)
+                assertEquals(sessions + 1, snapshot.strength().size)
+                assertEquals(runs, snapshot.activities(today).size)
+                assertEquals("v1", snapshot.plans().current?.id())
+            }
+            return
+        }
         val initialBatch = importBatch(inWindow)
         measure(
             db,

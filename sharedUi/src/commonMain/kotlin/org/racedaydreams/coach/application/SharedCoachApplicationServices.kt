@@ -71,6 +71,7 @@ class SharedCoachApplicationServices<File>(
             repositories.programming,
             now,
             today,
+            snapshotReads = SqliteCoachSnapshotReads(database, now),
         )
     private val deferredHealthAccess = platform.healthGateway is ForegroundHealthGateway
     val operations =
