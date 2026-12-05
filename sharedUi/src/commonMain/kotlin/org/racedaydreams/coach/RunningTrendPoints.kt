@@ -1,5 +1,6 @@
 package org.racedaydreams.coach
 
+import org.racedaydreams.domain.activity.ActivityDates
 import org.racedaydreams.domain.activity.ActivityRecord
 import org.racedaydreams.domain.activity.PhysicalRunSessions
 import org.racedaydreams.domain.activity.RecordedWeek
@@ -36,7 +37,7 @@ fun sharedRunningTrendPoints(
     PhysicalRunSessions.counted(activities).let { counted ->
         // Each run's display date is computed once and grouped by week, rather than scanning the
         // whole history for every week shown (52 times for a year). Order within a week is kept.
-        val byWeek = RecordedWeekAggregation.byWeek(counted, dateAt)
+        val byWeek = RecordedWeekAggregation.byWeek(counted) { ActivityDates.localDate(it, dateAt) }
         weeks.map { week ->
             val weekStart =
                 requireNotNull(week.weekStart()) {
@@ -97,7 +98,10 @@ fun sharedWeekRuns(
     activities: List<ActivityRecord>,
     dateAt: (Instant) -> LocalDate,
 ): (LocalDate) -> List<Pair<LocalDate, PhysicalRunSessions.Session>> {
-    val dated = PhysicalRunSessions.sessions(activities).map { dateAt(it.counted.start()) to it }
+    val dated =
+        PhysicalRunSessions.sessions(activities).map {
+            ActivityDates.localDate(it.counted, dateAt) to it
+        }
     return { weekStart ->
         dated.filter {
             it.first.toEpochDay() >= weekStart.toEpochDay() &&

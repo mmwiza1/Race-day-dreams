@@ -155,6 +155,26 @@ class WeekAtAGlanceTest {
     }
 
     @Test
+    fun aRunRecordedAcrossTheDateLineAppearsOnItsRecordedDay() {
+        val start = at(today, 15)
+        val traveller =
+            run("travel", today, "health-connect")
+                .copy(
+                    start = start,
+                    end = at(today, 16),
+                    startOffset = Offsets.ofTotalSeconds(10 * 3600),
+                )
+        val state = CoachUiState(activities = listOf(traveller))
+        assertEquals(emptyList(), marks(state, today))
+        assertEquals(
+            listOf(Discipline.RUNNING to SessionMark.DONE),
+            marks(state, today.plusDays(1)),
+        )
+        val unknown = state.copy(activities = listOf(traveller.copy(startOffset = null)))
+        assertEquals(listOf(Discipline.RUNNING to SessionMark.DONE), marks(unknown, today))
+    }
+
+    @Test
     fun aCopyOfAPlannedRunAddsNoExtraChip() {
         val state =
             CoachUiState(

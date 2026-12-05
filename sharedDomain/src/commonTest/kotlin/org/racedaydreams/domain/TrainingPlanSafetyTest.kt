@@ -269,7 +269,7 @@ class TrainingPlanSafetyTest {
         assertEquals(PlanFeasibility.Level.LIMITED, short.level(), short.reasons().toString())
         assertTrue(
             short.reasons().any {
-                it.contains("8 weeks until race day") && it.contains("at least 12 weeks")
+                it.contains("Your original plan allows 8 weeks") && it.contains("at least 12 weeks")
             }
         )
         // Twenty weeks to a half, but only two running days.

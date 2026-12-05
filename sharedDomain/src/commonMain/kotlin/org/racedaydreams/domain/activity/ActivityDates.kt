@@ -44,9 +44,12 @@ object ActivityDates {
         offsetAt(record.start(), recordedOffset(record))
 
     /** The calendar day a run belongs to, wherever it is shown or counted. */
-    @JvmStatic
-    fun localDate(record: ActivityRecord): LocalDate =
-        CalendarDates.atOffset(record.start(), offsetOf(record))
+    @JvmStatic fun localDate(record: ActivityRecord): LocalDate = localDate(record, ::deviceDate)
+
+    /** Apply the same recorded-date rule when a presentation supplies its device-date fallback. */
+    fun localDate(record: ActivityRecord, deviceDate: (Instant) -> LocalDate): LocalDate =
+        recordedOffset(record)?.let { CalendarDates.atOffset(record.start(), it) }
+            ?: deviceDate(record.start())
 
     /** The device-zone calendar day of an instant. */
     @JvmStatic fun deviceDate(instant: Instant): LocalDate = localDate(instant, null)

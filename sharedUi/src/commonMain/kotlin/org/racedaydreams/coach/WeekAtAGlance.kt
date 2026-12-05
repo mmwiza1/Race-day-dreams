@@ -1,6 +1,7 @@
 package org.racedaydreams.coach
 
 import org.racedaydreams.domain.WorkoutCategory
+import org.racedaydreams.domain.activity.ActivityDates
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.LocalDate
 
@@ -94,7 +95,7 @@ object WeekAtAGlance {
                             record.plannedWorkoutId()?.let { it in planIds } == true
                         }
                     }
-                    .map { dateOf(it.counted.start()) }
+                    .map { ActivityDates.localDate(it.counted, dateOf) }
         // A recorded gym workout linked to a scheduled session is shown as that session, done, on
         // its scheduled day; it is not also listed on the day it was recorded (B-07). Links may
         // join sessions up to three days apart.

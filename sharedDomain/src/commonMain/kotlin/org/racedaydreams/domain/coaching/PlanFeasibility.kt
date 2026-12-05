@@ -156,7 +156,7 @@ object PlanFeasibility {
         if (weeks < ref.usualWeeks)
             lower(
                 Level.LIMITED,
-                "There ${if (weeks == 1) "is 1 week" else "are $weeks weeks"} until race day. Plans for a $label usually allow at least ${ref.usualWeeks} weeks to build up gradually.",
+                "Your original plan allows $weeks ${if (weeks == 1) "week" else "weeks"} before race day. Plans for a $label usually allow at least ${ref.usualWeeks} weeks to build up gradually.",
             )
         // Part 3: limited training time is not concealed. Weeks whose everyday runs were cut to
         // the runner's usual session time say so in their notes; several such weeks lower the

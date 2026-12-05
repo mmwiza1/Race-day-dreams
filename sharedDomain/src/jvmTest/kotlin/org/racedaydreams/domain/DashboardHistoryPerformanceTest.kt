@@ -216,7 +216,9 @@ class DashboardHistoryPerformanceTest {
             val groupAfter = millis { PhysicalRunSessions.sessions(activities) }
             val weeklyBefore = millis { referenceWeekly(counted, 52) }
             val weeklyAfter = millis {
-                RecordedWeekAggregation.weeklyCounted(counted, today, 52, ::displayDate)
+                RecordedWeekAggregation.weeklyCounted(counted, today, 52) {
+                    ActivityDates.localDate(it, ::displayDate)
+                }
             }
             val running = millis {
                 DashboardAnalytics.running(activities, today, Period.ONE_YEAR, ::displayDate)
