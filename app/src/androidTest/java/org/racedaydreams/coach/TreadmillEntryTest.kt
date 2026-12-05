@@ -7,13 +7,16 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
+import java.util.concurrent.atomic.AtomicInteger
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Rule
@@ -21,9 +24,11 @@ import org.junit.Test
 import org.racedaydreams.coach.theme.RaceDayTheme
 import org.racedaydreams.data.FeatureStore
 import org.racedaydreams.data.SqliteUserPreferencesRepository
+import org.racedaydreams.domain.activity.BestEffortCalculator
 import org.racedaydreams.domain.activity.PhysicalRunSessions
 import org.racedaydreams.domain.activity.RunEnvironment
 import org.racedaydreams.domain.activity.SourceIdentity
+import org.racedaydreams.domain.baseline.BaselineEngine
 
 class TreadmillEntryTest {
     @get:Rule val compose = createComposeRule()
@@ -35,7 +40,7 @@ class TreadmillEntryTest {
     }
 
     @Test
-    fun unplannedTreadmillNeedsOnlyDistanceAndTimeAndCountsOnceWithProviderCopy() {
+    fun unplannedTreadmillGuardsRepeatSaveAndRecoversTheSameResultAfterRestoration() {
         val app = ApplicationProvider.getApplicationContext<Application>()
         SqliteUserPreferencesRepository(app).clear()
         val model =
@@ -50,9 +55,11 @@ class TreadmillEntryTest {
                     },
                 )[CoachViewModel::class.java]
             }
+        val deliveries = AtomicInteger()
         val store = FeatureStore(app)
         val dark = InstrumentationRegistry.getArguments().getString("part2Evidence") == "dark"
-        compose.setContent {
+        val restoration = StateRestorationTester(compose)
+        restoration.setContent {
             RaceDayTheme(darkTheme = dark, dynamicColour = false) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     CoachPage {
@@ -64,7 +71,10 @@ class TreadmillEntryTest {
                             { it },
                             null,
                             null,
-                            {},
+                            {
+                                if (deliveries.incrementAndGet() == 1)
+                                    error("Test: result delivery failed")
+                            },
                         ) { label, value, change, decimal ->
                             CoachInput(label, value, change, decimal)
                         }
@@ -93,15 +103,41 @@ class TreadmillEntryTest {
         compose.onNodeWithText("Start time (HH:mm, local)").assertDoesNotExist()
         compose.onNodeWithText("Save treadmill run").performScrollTo().assertIsDisplayed()
         capturePart2(app, "treadmill-save")
-        compose.onNodeWithText("Save treadmill run").performClick()
-        compose.waitUntil(20_000) { store.activitySummaries().size == 1 }
+        // Repeat the supported action before the button can recompose with the busy state.
+        compose.onNodeWithText("Save treadmill run").performSemanticsAction(
+            SemanticsActions.OnClick
+        ) { click ->
+            assertTrue(click())
+            assertTrue(click())
+        }
+        compose
+            .onNodeWithText("Your run was saved. Select Save again to open it.")
+            .performScrollTo()
+            .assertIsDisplayed()
+        assertEquals(1, deliveries.get())
+        val first = store.activitySummaries().single()
+
+        restoration.emulateSavedInstanceStateRestore()
+        compose.onNodeWithText("Save treadmill run").performScrollTo().performClick()
+        compose.waitUntil(20_000) { deliveries.get() == 2 }
         val manual = store.activitySummaries().single()
+        assertEquals(first, manual)
         assertEquals(5100.0, manual.distanceMetres()!!, 0.0)
         assertEquals(2010L, manual.elapsedTime().seconds)
         assertEquals(RunEnvironment.TREADMILL, manual.environment())
         assertNull(manual.plannedWorkoutId())
         assertNull(manual.movingTime())
         assertTrue(manual.samples().isEmpty())
+        assertTrue(BestEffortCalculator.calculate(manual).efforts().isEmpty())
+        assertEquals(
+            1,
+            BaselineEngine.derive(
+                    listOf(manual),
+                    manual.start().minusSeconds(1),
+                    manual.end().plusSeconds(1),
+                )
+                .activityCount(),
+        )
         val imported =
             manual.copy(
                 id = "hc:treadmill",

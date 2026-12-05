@@ -149,6 +149,8 @@ class RunningEvidenceCoordinator(
             treadmill = false,
         )
 
+    internal fun newCompletionAttempt(): String = newId()
+
     internal fun completeRun(
         versionId: String?,
         workoutId: String?,
@@ -160,9 +162,29 @@ class RunningEvidenceCoordinator(
         notes: String,
         onSuccess: (String) -> Unit,
         treadmill: Boolean,
+        attemptId: String? = null,
+        onFailure: (String) -> Unit = {},
     ) {
-        val id = newId()
-        operations.submit(onSuccess = { onSuccess(id) }) {
+        val id = attemptId ?: newId()
+        var committed = false
+        operations.submit(
+            onSuccess = { onSuccess(id) },
+            onFailure = {
+                onFailure(
+                    if (committed) "Your run was saved. Select Save again to open it." else it
+                )
+            },
+        ) {
+            // Recover a commit whose snapshot or result did not reach this form. Check the
+            // attempt before regenerating its time or checking for a prior planned completion.
+            if (attemptId != null) {
+                val prior = activities.activityDetail(id)
+                if (prior != null) {
+                    check(prior.source() == SourceIdentity("manual", id, null))
+                    committed = true
+                    return@submit
+                }
+            }
             require(distanceKm.isFinite() && distanceKm > 0 && distanceKm <= 300) {
                 "Enter an actual distance between 0 and 300 km."
             }
@@ -233,6 +255,7 @@ class RunningEvidenceCoordinator(
                 )
             if (workout == null) {
                 activities.upsertManualActivity(activity)
+                committed = true
                 return@submit
             }
             val response =
@@ -258,6 +281,7 @@ class RunningEvidenceCoordinator(
                     }
                 }
             )
+            committed = true
         }
     }
 }

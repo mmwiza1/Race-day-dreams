@@ -379,6 +379,9 @@ private fun SharedCompletionForm(
     var time by rememberSaveable { mutableStateOf("08:00") }
     var notes by rememberSaveable { mutableStateOf("") }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
+    var completionAttempt by
+        rememberSaveable(versionId, workoutId) { mutableStateOf<String?>(null) }
+    var submitting by remember(versionId, workoutId) { mutableStateOf(false) }
     Panel(contentPadding = PaddingValues(CoachSpace.Inset)) {
         Text(
             if (treadmill) "Indoor treadmill run" else "Actual workout — manually entered",
@@ -444,27 +447,47 @@ private fun SharedCompletionForm(
             Discipline.RUNNING,
             if (treadmill) "Save treadmill run" else "Save actual run",
             Glyph.CHECK,
-            enabled = !state.busy,
+            enabled = !state.busy && !submitting,
             onClick = {
-                try {
-                    runningEvidence.completeRun(
-                        versionId,
-                        workoutId,
-                        km.toDouble() *
-                            (if (state.profile?.preferences()?.units() == UnitSystem.IMPERIAL)
-                                1.609344
-                            else 1.0),
-                        PaceCalculator.parseTime(duration),
-                        if (details) dates.parse(date) else null,
-                        if (details) canonicalTime(time) else null,
-                        rpe.takeIf { it.isNotBlank() }?.toDouble(),
-                        notes,
-                        done,
-                        treadmill = treadmill,
-                    )
-                    error = null
-                } catch (e: Exception) {
-                    error = e.message ?: "Check actual values."
+                if (!submitting) {
+                    try {
+                        val distance =
+                            km.toDouble() *
+                                (if (state.profile?.preferences()?.units() == UnitSystem.IMPERIAL)
+                                    1.609344
+                                else 1.0)
+                        val elapsed = PaceCalculator.parseTime(duration)
+                        val startDate = if (details) dates.parse(date) else null
+                        val startTime = if (details) canonicalTime(time) else null
+                        val effort = rpe.takeIf { it.isNotBlank() }?.toDouble()
+                        val attempt =
+                            completionAttempt
+                                ?: runningEvidence.newCompletionAttempt().also {
+                                    completionAttempt = it
+                                }
+                        error = null
+                        submitting = true
+                        runningEvidence.completeRun(
+                            versionId,
+                            workoutId,
+                            distance,
+                            elapsed,
+                            startDate,
+                            startTime,
+                            effort,
+                            notes,
+                            done,
+                            treadmill = treadmill,
+                            attemptId = attempt,
+                            onFailure = {
+                                submitting = false
+                                error = it
+                            },
+                        )
+                    } catch (e: Exception) {
+                        submitting = false
+                        error = e.message ?: "Check actual values."
+                    }
                 }
             },
         )

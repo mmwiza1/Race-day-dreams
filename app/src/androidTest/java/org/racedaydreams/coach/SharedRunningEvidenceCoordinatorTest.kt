@@ -4,6 +4,7 @@ import android.database.sqlite.SQLiteDatabase
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import java.time.*
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
 import org.junit.Assert.*
@@ -33,6 +34,7 @@ class SharedRunningEvidenceCoordinatorTest {
         val coaching: SqliteCoachingRepository,
         val support: SqliteRunningSupportArchives,
         val original: PlanVersion,
+        val failNextSnapshot: AtomicBoolean,
     )
 
     private fun fixture(block: (Fixture) -> Unit) {
@@ -100,11 +102,13 @@ class SharedRunningEvidenceCoordinatorTest {
                 )
             coaching.saveCurrent(original)
             shoes.saveShoe(Shoe("shoe", "Brand", "Daily", null, null, false, "Retained", true))
+            val failNextSnapshot = AtomicBoolean()
             val runner =
                 CoachOperationRunner(
                     scope,
                     {
                         withContext(Dispatchers.IO) {
+                            check(!failNextSnapshot.getAndSet(false)) { "Test: snapshot failed" }
                             CoachUiState(
                                 loading = false,
                                 currentPlan = coaching.current(),
@@ -137,7 +141,18 @@ class SharedRunningEvidenceCoordinatorTest {
                         )
                     },
                 )
-            block(Fixture(db, service, runner, activities, coaching, support, original))
+            block(
+                Fixture(
+                    db,
+                    service,
+                    runner,
+                    activities,
+                    coaching,
+                    support,
+                    original,
+                    failNextSnapshot,
+                )
+            )
         } finally {
             instrumentation.runOnMainSync { scope.cancel() }
             raw.close()
@@ -252,6 +267,56 @@ class SharedRunningEvidenceCoordinatorTest {
             assertTrue(f.support.shoeDiscomfort().isEmpty())
             assertEquals(listOf(linked), f.activities.activities())
             assertEquals(stored, f.db.query("SELECT payload FROM activities WHERE id='imported'"))
+        }
+
+    @Test
+    fun retryAfterCommittedRunSnapshotFailureReopensWithoutRewritingAndNewAttemptIsIndependent() =
+        fixture { f ->
+            val attempt = f.service.newCompletionAttempt()
+            val delivered = mutableListOf<String>()
+            val errors = mutableListOf<String>()
+            fun save(key: String) =
+                execute(f) {
+                    f.service.completeRun(
+                        null,
+                        null,
+                        5.1,
+                        Duration.ofSeconds(2010),
+                        null,
+                        null,
+                        null,
+                        "Original treadmill",
+                        { delivered.add(it) },
+                        treadmill = true,
+                        attemptId = key,
+                        onFailure = { errors.add(it) },
+                    )
+                }
+            f.failNextSnapshot.set(true)
+            save(attempt)
+            assertTrue(delivered.isEmpty())
+            assertEquals(listOf("Your run was saved. Select Save again to open it."), errors)
+            assertEquals(attempt, f.activities.activitySummaries().single().id())
+            f.activities.saveActivityNotes(attempt, "Edited after the commit", 4.0)
+            val edited = f.activities.activitySummaries().single()
+            assertEquals("shoe", edited.shoeId())
+
+            assertNull(save(attempt).error)
+            assertEquals(listOf(attempt), delivered)
+            assertEquals(listOf(edited), f.activities.activitySummaries())
+
+            val independent = f.service.newCompletionAttempt()
+            assertNull(save(independent).error)
+            assertEquals(listOf(attempt, independent), delivered)
+            val retained = f.activities.activitySummaries()
+            assertEquals(2, retained.size)
+            assertTrue(edited in retained)
+            assertEquals(
+                10_200.0,
+                PhysicalRunSessions.counted(retained).sumOf { it.distanceMetres()!! },
+                0.0,
+            )
+            assertEquals(f.original, f.coaching.current())
         }
 
     @Test
