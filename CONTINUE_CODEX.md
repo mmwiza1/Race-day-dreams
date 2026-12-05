@@ -15,11 +15,11 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.22 Part 5A investigation complete
+## Current checkpoint — 0.22 Part 5B draft integration
 
-- Continue on `feature/0.22-hardening`. The exact investigated base was `28a75779f7be9ee67a305a52d5e372171216d79a`, the published signed 0.21.0-test1 / 34 source. Read the [hardening handover](docs/hardening-0.22/HANDOVER.md) and [findings register](docs/hardening-0.22/FINDINGS_REGISTER.md).
-- Part 5A is documentation only. Stop for owner review before 5B. Use the approved sequence and keep a single integration branch and eventual draft PR. No version, production code, workflow or release change was made.
-- Part 4E is complete. [PR #60](https://github.com/mmwiza1/Race-day-dreams/pull/60) merged and the signed APK and iOS artifacts were verified. The [final 0.21 handover](https://github.com/mmwiza1/Race-day-dreams/blob/0d081a1ebf3d422282e75d0c760f344ca4fd9ff2/docs/performance-0.21/HANDOVER.md) is on the retained 0.21 branch. Physical Galaxy S24 discovery/latency, iPhone, accessibility and separate GPS acceptance remain open.
+- Continue on `feature/0.22-hardening`, starting from approved Part 5A `6b4ec8526a0f9d864d0cf820671ad8b694177f7f`. Read the [5B implementation](docs/hardening-0.22/PART_5B_IMPLEMENTATION.md), [findings register](docs/hardening-0.22/FINDINGS_REGISTER.md) and [handover](docs/hardening-0.22/HANDOVER.md).
+- H22-01, H22-03 and H22-04 are corrected on the branch. H22-05 has a Native transaction/return boundary probe; keep actual active-workflow evidence separate. Stop for owner review before 5C. No version, workflow or release change.
+- Main and the published signed build are 0.21.0-test1 / 34, `28a75779f7be9ee67a305a52d5e372171216d79a`. [0.21 release handover](https://github.com/mmwiza1/Race-day-dreams/blob/0d081a1ebf3d422282e75d0c760f344ca4fd9ff2/docs/performance-0.21/HANDOVER.md). Physical Galaxy S24 discovery/latency, iPhone, accessibility and separate GPS acceptance remain open.
 
 ## Previous checkpoint — 0.21 Part 4D local performance
 

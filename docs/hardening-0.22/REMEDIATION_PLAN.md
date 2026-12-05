@@ -1,6 +1,6 @@
 # 0.22 proposed remediation sequence
 
-Part 5A authorizes investigation only. Run one workstream on `feature/0.22-hardening`, open the single eventual draft PR for implementation after approval, then use an exact-head release gate in 5E. Keep the representative current and legacy data fixtures through all parts. [Findings register](FINDINGS_REGISTER.md)
+Part 5A authorized investigation. The owner subsequently approved narrow Part 5B, with recorded offsets taking precedence and unknown offsets using the device zone. H22-07 and H22-09 remain deferred. Run one workstream on `feature/0.22-hardening`, open the single eventual draft PR for implementation after approval, then use an exact-head release gate in 5E. Keep the representative current and legacy data fixtures through all parts. [Findings register](FINDINGS_REGISTER.md)
 
 | Checkpoint | Recommended scope in order | Complexity, dependency and stopping condition |
 | --- | --- | --- |
@@ -11,8 +11,8 @@ Part 5A authorizes investigation only. Run one workstream on `feature/0.22-harde
 
 ## Owner decisions
 
-1. **Approve a deliberately narrow 5B.** The date proposal prefers an explicit recorded offset and uses the existing device-zone fallback for unknown offsets. Confirm that athlete-facing Calendar and running dashboards should agree on the date where the activity was recorded. No existing records would be rewritten.
-2. **Choose whether interrupted time-only recovery is worth adding.** The recommended default is defer H22-07 while verifying finalisation safeguards first. It would keep elapsed evidence already staged without counting measured distance. Any new invalid-external-evidence rule also requires explicit approval after a real counterexample, independently of this checkpoint.
+1. **Date policy approved for 5B.** Athlete-facing views use an explicit recorded offset and fall back to the device zone otherwise. Historical data is not rewritten.
+2. **Interrupted time-only recovery and new external eligibility rules are deferred.** Revisit them only with explicit owner approval.
 3. **Agree the 5D evidence gate when that part starts.** Accept R8 only after an optimized-APK compatibility and upgrade test, including dynamic resources. The current universal signed channel remains the recommendation. Protected signing-environment changes, additional notification features, iOS navigation and broader Strength accessibility are outside the approved investigation.
 
 ## Rollback and change containment

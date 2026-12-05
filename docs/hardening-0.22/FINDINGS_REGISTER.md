@@ -2,6 +2,10 @@
 
 Source baseline `28a75779f7be9ee67a305a52d5e372171216d79a`. Severity describes the app impact. Confidence describes the evidence. See [reconciliation](AUDIT_RECONCILIATION_MATRIX.md) for historical findings and [acceptance](ACCEPTANCE_TEST_PLAN.md) for the corresponding checks.
 
+## Part 5B disposition
+
+H22-01, H22-03 and H22-04 have been corrected in the integration branch. H22-04 was reproduced through two activations of the real UI command on API 28. The historical findings below describe the baseline, and the [implementation record](PART_5B_IMPLEMENTATION.md) records current regression evidence and scoped persistence investigation. H22-07 and H22-09 are deferred by owner decision. H22-02 is reserved for 5C.
+
 ## Confirmed defects
 
 | ID | Platform and severity | Reproduction, expected and actual | Root cause, user impact and evidence | Proposed correction, complexity and tests |

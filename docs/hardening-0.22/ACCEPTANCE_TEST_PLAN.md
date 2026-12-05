@@ -15,6 +15,10 @@ This document proposes future tests. The Part 5A results are in the [investigati
 | **5D · packaging** | Compare exact ZIP-entry bytes and ABI, signed config, app package and minSdk. Repeat runtime tests on the optimized **release** APK as appropriate, including illustrated exercises, offline Dream Routes, permissions/Health Connect, workout history, audio, backup and full upgrade. Run Android API 28/35/36 and verify the actual changed dependency selection before accepting. Tool/OS restrictions, code coverage and debug APK results alone cannot validate a shrunken artifact. |
 | **5E · final integration** | Existing complete JVM/retained/Native/UI and Android platform checks, canonical source SHA, same-key representative in-place upgrade from signed 0.21, published checksums, code/version, pinned signer, manifest and matching iOS artifacts. If provider logic is touched rerun zero scan/aggregate/hydration/write invariants and local saves during delayed fetch. No new stable tag. |
 
+## Part 5B executed evidence
+
+See the [5B implementation record](PART_5B_IMPLEMENTATION.md) for what ran on each platform. The recorded-date tests treat explicit source offsets as authoritative and unknown offsets as device-local. The Apple SQLite cancellation probe covers only the persistence/return boundary, and existing Apple UI coverage does not deterministically cancel the active recorder immediately after commit.
+
 ## Physical checks still open
 
 - Galaxy S24 outdoor GPS and locked-screen continuity, including pre-run readiness, permission change, interruption and battery state. Compare evidence and distance against an independent source. Keep time-only and partial recordings honest.

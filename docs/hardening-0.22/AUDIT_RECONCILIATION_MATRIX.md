@@ -13,6 +13,8 @@ Source `28a75779f7be9ee67a305a52d5e372171216d79a`. Status reflects the particula
 
 **Counts across the 77 ledger and PR #52 entries** · 36 verified resolved, 1 resolved with insufficient evidence for the original scenario, 13 partially resolved, 1 outstanding, 17 no longer applicable as defects, and 9 unconfirmed or physical.
 
+The counts and rows describe the audited 0.21 release. In the 5B integration branch, B-01's H22-01 residual and the original-horizon wording in R-03 / H22-03 are corrected. See the [5B implementation and verification](PART_5B_IMPLEMENTATION.md) before treating them as resolved on a published build.
+
 ## November source audit and remediation ledger
 
 Sources are the [four audit areas](../audit-2026-11/) and [remediation ledger](../AUDIT_2026-11_REMEDIATION.md). Most original corrections shipped in `60b5201b` (#49). GPX/GPS quality came in `b3c13c32`, design parity improvements in `f3360449`, coaching in `e1f8a020`, and sync/cache changes in `28a75779`.
