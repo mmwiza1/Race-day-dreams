@@ -4,7 +4,7 @@ Source baseline `28a75779f7be9ee67a305a52d5e372171216d79a`. Severity describes t
 
 ## Part 5B disposition
 
-H22-01, H22-03 and H22-04 have been corrected in the integration branch. H22-04 was reproduced through two activations of the real UI command on API 28. The historical findings below describe the baseline, and the [implementation record](PART_5B_IMPLEMENTATION.md) records current regression evidence and scoped persistence investigation. H22-07 and H22-09 are deferred by owner decision. H22-02 is reserved for 5C.
+H22-01, H22-03 and H22-04 have been corrected in the integration branch. H22-04 was reproduced through two activations of the real UI command on API 28. The historical findings below describe the baseline, and the [implementation record](PART_5B_IMPLEMENTATION.md) records current regression evidence and scoped persistence investigation. H22-05 reproduced a lost return across the Native persistence boundary, with one recoverable row. Active-screen failure remains unconfirmed. H22-10 passed the affected transaction rollback check. H22-07 and H22-09 are deferred by owner decision. H22-02 is reserved for 5C.
 
 ## Confirmed defects
 

@@ -17,7 +17,7 @@ This document proposes future tests. The Part 5A results are in the [investigati
 
 ## Part 5B executed evidence
 
-See the [5B implementation record](PART_5B_IMPLEMENTATION.md) for what ran on each platform. The recorded-date tests treat explicit source offsets as authoritative and unknown offsets as device-local. The Apple SQLite cancellation probe covers only the persistence/return boundary, and existing Apple UI coverage does not deterministically cancel the active recorder immediately after commit.
+See the [5B implementation record](PART_5B_IMPLEMENTATION.md) for what ran on each platform. The API 35 draft job passed the stable changes-feed work counters, delayed-provider and backup suites. The compact API 28 tests used the corrected form and inspected copy at 200% in the Plan view. The complete release gate stays with 5E. The recorded-date tests treat explicit source offsets as authoritative and unknown offsets as device-local. The Apple SQLite cancellation probe covers only the persistence/return boundary, and existing Apple UI coverage does not deterministically cancel the active recorder immediately after commit.
 
 ## Physical checks still open
 
