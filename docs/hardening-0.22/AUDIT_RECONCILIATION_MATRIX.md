@@ -76,7 +76,7 @@ Sources are the [four audit areas](../audit-2026-11/) and [remediation ledger](.
 | D-R2 | P | Complete 0.21 Android matrix passed and boot retry is bounded. Emulator focus/offline failure cannot be excluded. No new CI policy. |
 | D-R3 | P | Step/job limits and result-bundle handling added. macOS runner failures can still occur. Preserve separate location XCTest budget. |
 | D-R4 | U | Signing workflow and pin verified. Actual repository environment/ruleset permissions were not audited; owner-controlled scope. No key access or distribution change proposed. |
-| D-R5 | N | iOS native navigation is intentionally scheduled for 0.23. Recovery drafts are independent; H22-06 only concerns genuine resource lifetime. |
+| D-R5 | N | iOS native navigation is intentionally scheduled for 0.23. Recovery drafts are independent; H22-06 only concerns genuine resource lifetime and was not reproduced through a supported lifecycle in Part 5C. |
 | D-R6 | U | Physical platform and accessibility acceptance remains open. Signed in-place Android emulator upgrade from 0.20 is independently proven. |
 | D-R7 | V | `UpdateInstaller` hashes the actual copied install bytes before commit. Public release verification passed. |
 | D-R8 | N | Unencrypted user exports are explicitly disclosed. Optional encryption would be a separate backup-format/product decision. |
@@ -113,7 +113,7 @@ These reports were read from `b8e1a9e2385a91c9f1891d2ef157da972384fee7`, not ass
 | Battery A-1, S-1 | V | Android notification publish gate and `IncrementalRoutePoints`; do not reintroduce reposting or hydration. |
 | Battery A-2, I-1, I-3 | U | Paused wake lock, one-second iOS staging and BLE dropout require hardware battery/reliability evidence. Preserve integrity and timely recovery. |
 | Battery A-3–A-6, I-2, I-4, I-6, S-3, S-4, S-6 | N | Previously efficient architecture, not defect findings. 0.19 recorder revisions are the current reference; teardown hypothesis H22-06 is separate. |
-| Battery A-7 | P | Scheduled/permission-safe reminders preserved. Android destination handoff missing, H22-02. |
+| Battery A-7 | V | Scheduled/permission-safe reminders preserved. The Android destination handoff (H22-02) was corrected in Part 5C and verified at the notification boundary on API 28. |
 | Battery A-8, S-2, S-5 | P | 0.21 removes repeated route hydration, provider scans and broad decode work. Inconclusive cold/warm rendering and iOS benchmarks are measurement limits. |
 | Battery A-9 | V | No polling or screen-on requirement. Opt-in update networking is disclosed and allowed. |
 | Battery I-5 | V | `AppleGymScreen` drives workout visibility and closes its observer on disposal. |

@@ -6,6 +6,10 @@ Source baseline `28a75779f7be9ee67a305a52d5e372171216d79a`. Severity describes t
 
 H22-01, H22-03 and H22-04 have been corrected in the integration branch. H22-04 was reproduced through two activations of the real UI command on API 28. The historical findings below describe the baseline, and the [implementation record](PART_5B_IMPLEMENTATION.md) records current regression evidence and scoped persistence investigation. H22-05 reproduced a lost return across the Native persistence boundary, with one recoverable row. Active-screen failure remains unconfirmed. H22-10 passed the affected transaction rollback check. H22-07 and H22-09 are deferred by owner decision. H22-02 is reserved for 5C.
 
+## Part 5C disposition
+
+H22-02 was reproduced at the real notification boundary on API 28 and is corrected: distinct immutable per-workout intents, a single consumed request resolved after load against the current plan, and a Today fallback. A related confirmed defect, the update notification crashing when it arrived before the navigation graph existed, is also corrected. H22-06 was not reproduced through a supported iOS lifecycle (one scene, multiple scenes disabled); production code is unchanged and the finding stays open for owner review. H22-05 remains partially verified. See the [5C record](PART_5C_IMPLEMENTATION.md).
+
 ## Confirmed defects
 
 | ID | Platform and severity | Reproduction, expected and actual | Root cause, user impact and evidence | Proposed correction, complexity and tests |

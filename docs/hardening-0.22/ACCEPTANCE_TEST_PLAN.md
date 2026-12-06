@@ -19,8 +19,13 @@ This document proposes future tests. The Part 5A results are in the [investigati
 
 See the [5B implementation record](PART_5B_IMPLEMENTATION.md) for what ran on each platform. The API 35 draft job passed the stable changes-feed work counters, delayed-provider and backup suites. The compact API 28 tests used the corrected form and inspected copy at 200% in the Plan view. The complete release gate stays with 5E. The recorded-date tests treat explicit source offsets as authoritative and unknown offsets as device-local. The Apple SQLite cancellation probe covers only the persistence/return boundary, and existing Apple UI coverage does not deterministically cancel the active recorder immediately after commit.
 
+## Part 5C executed evidence
+
+See the [5C implementation record](PART_5C_IMPLEMENTATION.md). `ReminderRoutingTest` exercises real deliveries and their own content intents for two workouts, cold and running hosts, repeated taps, recreation, background with a moved workout, completed, replaced and deleted workouts, and a notification posted by the previous build. `UpdateNotificationRoutingTest` covers the update notification from cold, running and previous-build states. Permission, quiet-hour and time-zone rejection remain covered by the existing reminder tests. The Apple host teardown scenario could not be produced through a supported lifecycle; no Apple listener-count evidence was gathered and no Apple fix was made.
+
 ## Physical checks still open
 
 - Galaxy S24 outdoor GPS and locked-screen continuity, including pre-run readiness, permission change, interruption and battery state. Compare evidence and distance against an independent source. Keep time-only and partial recordings honest.
 - Galaxy S24 Samsung Health save followed by foreground open/return when the run is visible through Health Connect. Time writer publication separately from provider and app delivery. Record startup, navigation and battery on comparable workloads without exporting owner health data.
-- Physical iPhone installation with proper signing, device-only HealthKit/BLE, background recording and stopwatch elapsed time, timer and reminder delivery. Confirm TalkBack and VoiceOver and compact enlarged-text flows on physical devices. Keep hardware observations separate from 0.21 emulator timings.
+- Physical iPhone installation with proper signing, device-only HealthKit/BLE, background recording and stopwatch elapsed time, timer and reminder delivery, and long background periods for H22-06. Confirm TalkBack and VoiceOver and compact enlarged-text flows on physical devices. Keep hardware observations separate from 0.21 emulator timings.
+- Galaxy S24 reminder and update notification taps from the shade and lock screen, with the app stopped, backgrounded and open, including after a signed upgrade.
