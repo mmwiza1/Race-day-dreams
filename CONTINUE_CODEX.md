@@ -15,11 +15,19 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.22 Part 5C complete for owner review
+## Current checkpoint — 0.22 Part 5D complete for owner review
+
+- Continue on `feature/0.22-hardening` and [draft PR #62](https://github.com/mmwiza1/Race-day-dreams/pull/62), from approved Part 5C `c1d6952e`. Read the [5D implementation](docs/hardening-0.22/PART_5D_IMPLEMENTATION.md), [APK optimisation results](docs/hardening-0.22/APK_OPTIMISATION_RESULTS.md) and [handover](docs/hardening-0.22/HANDOVER.md).
+- **Release build:** R8 and resource shrinking are on: 22,865,325 bytes, against 50,359,252 for the matched unoptimised build. Guava is 33.7.2-android and preview tooling is debug-only.
+- **Optimised-test variant:** the `optimisedTest` build type (`-PrddOptimisedTests`) runs the instrumented suites against optimised code. The shared checks' manual `optimised_android` and `android_api` inputs run it in CI; the focused classes passed at API 28, 35 and 36.
+- **Fix:** notification routing now waits for the navigation graph.
+- **Next:** stop for owner review before 5E. Version, schema, signing and the release are unchanged.
+- Main and the published signed build are 0.21.0-test1 / 34, `28a75779f7be9ee67a305a52d5e372171216d79a`.
+
+## Previous checkpoint — 0.22 Part 5C complete
 
 - Continue on `feature/0.22-hardening` and [draft PR #62](https://github.com/mmwiza1/Race-day-dreams/pull/62), from approved Part 5B `ea311e33da8e57512df67613018935773930fb20`. Read the [5C implementation](docs/hardening-0.22/PART_5C_IMPLEMENTATION.md) and [handover](docs/hardening-0.22/HANDOVER.md).
 - H22-02 (reminders open their own workout, or Today with a note) and the update-notification crash are corrected. The [focused Android and Apple gates](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47649776028) passed on `b0a1b624437f8c6211cb2a2a8fc475ebd31ee0b1`. H22-06 is not reproduced and has no production change. H22-05 stays partially verified. Stop for owner review before 5D. Version, schema, signing and the release are unchanged.
-- Main and the published signed build are 0.21.0-test1 / 34, `28a75779f7be9ee67a305a52d5e372171216d79a`.
 
 ## Previous checkpoint — 0.22 Part 5B complete
 

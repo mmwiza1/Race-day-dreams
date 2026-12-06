@@ -180,7 +180,7 @@ No job was retried for infrastructure reasons.
 
 - **Passed:** on `c7c27961` and `c70af03f`.
 - **`7d75725c`:** failed one test on the update routing test's absent-hierarchy wait, which `efd364a7` corrects.
-- **`efd364a7`:** _see handover_.
+- **`efd364a7`:** [run 47673776601](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47673776601) passed. `android-shared` and `apple-shared` passed, and the formatting job passed in [run 47673776629](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47673776629). Later commits are docs-only (`[skip ci]`).
 
 ### Local checks
 
