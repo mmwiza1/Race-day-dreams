@@ -89,8 +89,16 @@ class UpdateNotificationRoutingTest {
         return found
     }
 
+    // While one activity hands over to another there is briefly no Compose hierarchy at all, which
+    // the test framework reports by throwing; that means "not yet".
     private fun waitFor(text: String) =
-        compose.waitUntil(WAIT_MS) { compose.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(WAIT_MS) {
+            try {
+                compose.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
+            } catch (absent: IllegalStateException) {
+                false
+            }
+        }
 
     private fun notificationIntent(): PendingIntent =
         PendingIntent.getActivity(
