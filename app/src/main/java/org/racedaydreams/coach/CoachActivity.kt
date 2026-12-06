@@ -23,6 +23,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.racedaydreams.coach.navigation.*
 import org.racedaydreams.coach.strength.GymNowViewModel
@@ -223,8 +224,12 @@ private fun CoachApp(
 
     // The update notification opens Settings once the navigation graph exists. Before Part 5C this
     // effect ran while the app was still loading and navigating crashed (no graph was set yet).
+    // Loading alone is not enough: the NavHost sets its graph when the shell's content is laid
+    // out, which can come after this effect starts (seen on the optimised build, Part 5D). Wait
+    // for the graph's first destination before clearing the request, which restarts this effect.
     LaunchedEffect(openUpdates.value) {
         if (openUpdates.value) {
+            nav.currentBackStackEntryFlow.first()
             openUpdates.value = false
             // Open the section that holds App updates, as the notification text says.
             model.settingsSection.value = "settings-app"
@@ -239,6 +244,7 @@ private fun CoachApp(
     val reminderScope = rememberCoroutineScope()
     LaunchedEffect(reminder.value) {
         val workoutId = reminder.value ?: return@LaunchedEffect
+        nav.currentBackStackEntryFlow.first() // the graph exists, as for the update request above
         reminder.value = null
         val route = ReminderNavigation.route(state.currentPlan, workoutId)
         if (route != null) nav.navigate(route) { launchSingleTop = true }
