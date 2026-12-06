@@ -136,7 +136,7 @@ The focused draft-gate list (the classes named in `RDD_FOCUSED_CLASSES`) ran aga
 | --- | --- | --- |
 | 28 | [47671192157](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47671192157) | 875 tests started, 0 failed, 1 skipped (as in the debug gate) |
 | 35 | [47671201424](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47671201424) | 875 tests started, 0 failed, 1 skipped (as in the debug gate) |
-| 36 | [47671210293](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47671210293) | _see handover_ |
+| 36 | [47671210293](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47671210293) | 875 tests started, 0 failed, 1 skipped |
 
 The suites cover:
 
