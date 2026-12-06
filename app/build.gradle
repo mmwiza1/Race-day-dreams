@@ -112,6 +112,14 @@ dependencies {
     implementation 'androidx.lifecycle:lifecycle-process:2.8.7'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0'
     implementation 'androidx.health.connect:connect-client:1.1.0'
+    constraints {
+        // Health Connect (and kotlinx-coroutines-guava beneath it) brings Guava 31.1-android,
+        // inside the ranges of CVE-2020-8908, CVE-2023-2976 and CVE-2026-102554. 33.7.2-android
+        // is the first Android release patched for all three (0.22 Part 5D, H22-08).
+        implementation('com.google.guava:guava:33.7.2-android') {
+            because 'patched for CVE-2020-8908, CVE-2023-2976 and CVE-2026-102554'
+        }
+    }
     debugImplementation 'androidx.compose.ui:ui-tooling'
     debugImplementation 'androidx.compose.ui:ui-test-manifest'
     androidTestImplementation platform('androidx.compose:compose-bom:2025.07.00')
