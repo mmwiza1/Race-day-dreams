@@ -159,7 +159,15 @@ class ReminderRoutingTest {
     }
 
     private fun waitFor(text: String) {
-        compose.waitUntil(WAIT_MS) { compose.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty() }
+        // Between an activity's recreation and the new content there is briefly no Compose
+        // hierarchy at all, which the test framework reports by throwing; that means "not yet".
+        compose.waitUntil(WAIT_MS) {
+            try {
+                compose.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
+            } catch (absent: IllegalStateException) {
+                false
+            }
+        }
         compose.waitForIdle()
     }
 
