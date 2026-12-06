@@ -426,7 +426,9 @@ class DraftGateCoverageTest(unittest.TestCase):
     def test_draft_gate_timeout_covers_the_added_classes(self):
         workflow = (ROOT / '.github/workflows/multiplatform.yml').read_text(encoding='utf-8')
         step = workflow.split('- name: Exercise migrated UI, health and durable workout flows', 1)[1]
-        self.assertIn('timeout-minutes: 20', step.split('uses: reactivecircus/android-emulator-runner@v2', 1)[0])
+        # 20 minutes for the debug draft gate; a manual optimised run also builds the R8 APK.
+        self.assertIn('timeout-minutes: ${{ inputs.optimised_android && 35 || 20 }}',
+                      step.split('uses: reactivecircus/android-emulator-runner@v2', 1)[0])
 
     def test_contract_parser_reports_an_unlisted_class(self):
         listed, excluded = draft_gate_contract(
