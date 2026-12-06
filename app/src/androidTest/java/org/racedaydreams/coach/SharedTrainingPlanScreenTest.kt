@@ -1,6 +1,7 @@
 package org.racedaydreams.coach
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -20,16 +21,19 @@ import org.racedaydreams.domain.coaching.*
 class SharedTrainingPlanScreenTest {
     @get:Rule val compose = createComposeRule()
     private val day = LocalDate.of(2026, 11, 17)
+    private val displayedDay = mutableStateOf(day)
     private val actions = mutableListOf<String>()
     private val dates =
         object : CoachCalendarDates by AndroidCoachCalendarDates {
-            override fun today() = day
+            override fun today() = displayedDay.value
         }
 
-    private fun state(): CoachUiState {
+    private fun state(
+        goal: RaceGoal = RaceGoal(RaceDistance.GENERAL_FITNESS, "", null, GoalMode.FINISH, null)
+    ): CoachUiState {
         val profile =
             UserProfile(
-                RaceGoal(RaceDistance.GENERAL_FITNESS, "", null, GoalMode.FINISH, null),
+                goal,
                 TrainingPreferences(
                     TrainingStrategy.BALANCED,
                     DayOfWeek.values().toSet(),
@@ -123,6 +127,33 @@ class SharedTrainingPlanScreenTest {
         compose.onNodeWithText("Generate my programme").performScrollTo().performClick()
         compose.onNodeWithText("Edit goal and routine").performScrollTo().performClick()
         compose.runOnIdle { assertEquals(listOf("generate", "goal"), actions) }
+    }
+
+    @Test
+    fun shortRacePlanAlwaysDescribesItsOriginalHorizonAtLargeText() {
+        val goal =
+            RaceGoal(
+                RaceDistance.HALF_MARATHON,
+                "Test race",
+                day.plusDays(20),
+                GoalMode.FINISH,
+                null,
+            )
+        show(state(goal), large = true)
+        compose.onNodeWithText("Why and your options").performScrollTo().performClick()
+        val message =
+            compose.onNodeWithText(
+                "Your original plan allows 3 weeks before race day.",
+                substring = true,
+            )
+        message.performScrollTo().assertIsDisplayed()
+        compose.runOnIdle { displayedDay.value = day.plusWeeks(2) }
+        message.performScrollTo().assertIsDisplayed()
+        capturePart2(
+            androidx.test.core.app.ApplicationProvider.getApplicationContext(),
+            "5b-plan-horizon",
+        )
+        compose.onNodeWithText("weeks until race day", substring = true).assertDoesNotExist()
     }
 
     @Test

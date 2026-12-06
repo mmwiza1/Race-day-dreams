@@ -27,6 +27,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.racedaydreams.R;
+import org.racedaydreams.coach.ReminderNavigation;
 import org.racedaydreams.data.FeatureStore;
 import org.racedaydreams.domain.PlannedWorkout;
 import org.racedaydreams.domain.activity.ActivityRecord;
@@ -208,12 +209,10 @@ public final class EveningReminders implements ReminderScheduleRepository {
                 .setSmallIcon(R.drawable.ic_notification).setContentTitle(scheduled.title())
                 .setContentText(scheduled.message()).setStyle(new Notification.BigTextStyle().bigText(scheduled.message()))
                 .setAutoCancel(true).setOnlyAlertOnce(true).setTimeoutAfter(2 * 60 * 60 * 1000L);
-        Intent launch = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
-        if (launch != null) {
-            launch.putExtra("plannedWorkoutId", scheduled.workoutId());
-            builder.setContentIntent(PendingIntent.getActivity(context, 0, launch,
-                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-        }
+        // H22-02: a distinct, immutable intent per workout. Its identity is in the intent data,
+        // which Android uses to match pending intents (extras are ignored), and the app resolves it
+        // against the current plan when opened.
+        builder.setContentIntent(ReminderNavigation.pendingIntent(context, scheduled.workoutId()));
         // Recheck immediately before posting; permission may be revoked after alarm scheduling.
         if (Build.VERSION.SDK_INT >= 33 && context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
                 != PackageManager.PERMISSION_GRANTED) return;

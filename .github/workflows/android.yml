@@ -102,25 +102,52 @@ jobs:
           # API 35 also proves a real in-place upgrade with throwaway test keys (data kept, other key
           # and downgrade refused); the verified gate APK is restored byte-for-byte afterwards.
           script: sh scripts/run-android-gate.sh && if [ "${{ matrix.api-level }}" = "35" ]; then sh scripts/verify-android-upgrade.sh; fi
+      - name: Run the focused classes against the optimised release code
+        # Owner-approved release gate (0.22 Part 5E): the draft gate's focused instrumentation
+        # classes run against the R8-optimised optimisedTest build (release code and resources,
+        # debug-signed), on API 35 only. It does not replace the full debug suite above, and it is
+        # not the distributed binary itself. A failure fails this job, so publication cannot run.
+        # Including the optimisedTest build, the same work took about 17 minutes on API 35 in the
+        # manual run 47671201424.
+        if: matrix.api-level == 35
+        timeout-minutes: 40
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          emulator-build: 16740729
+          emulator-options: -no-window -gpu software -no-snapshot -noaudio -no-boot-anim
+          profile: pixel_2
+          api-level: ${{ matrix.api-level }}
+          arch: x86_64
+          target: default
+          disable-animations: true
+          script: sh scripts/optimised-android-gate.sh
       - name: Prepare named test APKs
         run: |
           mkdir -p build/distributions
-          cp app/build/outputs/apk/debug/app-debug.apk build/distributions/Race-Day-Dreams-0.21.0-test1-debug.apk
-          cp app/build/outputs/apk/release/app-release-unsigned.apk build/distributions/Race-Day-Dreams-0.21.0-test1-release-unsigned.apk
+          cp app/build/outputs/apk/debug/app-debug.apk build/distributions/Race-Day-Dreams-0.22.0-test1-debug.apk
+          cp app/build/outputs/apk/release/app-release-unsigned.apk build/distributions/Race-Day-Dreams-0.22.0-test1-release-unsigned.apk
           stat --format='APK_BYTES=%s' app/build/outputs/apk/debug/app-debug.apk
           stat --format='RELEASE_APK_BYTES=%s' app/build/outputs/apk/release/app-release-unsigned.apk
       - name: Upload verified debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: Race-Day-Dreams-0.21.0-test1-debug-api-${{ matrix.api-level }}
-          path: build/distributions/Race-Day-Dreams-0.21.0-test1-debug.apk
+          name: Race-Day-Dreams-0.22.0-test1-debug-api-${{ matrix.api-level }}
+          path: build/distributions/Race-Day-Dreams-0.22.0-test1-debug.apk
       - name: Upload non-debuggable distribution APK
         # Built from the same checkout as the gated debug APK in this job; only API 35's is published.
         if: matrix.api-level == 35
         uses: actions/upload-artifact@v4
         with:
-          name: Race-Day-Dreams-0.21.0-test1-release-api-35
-          path: build/distributions/Race-Day-Dreams-0.21.0-test1-release-unsigned.apk
+          name: Race-Day-Dreams-0.22.0-test1-release-api-35
+          path: build/distributions/Race-Day-Dreams-0.22.0-test1-release-unsigned.apk
+          if-no-files-found: error
+      - name: Upload R8 mapping for the distribution APK
+        # Needed to read stack traces from the optimised release build.
+        if: matrix.api-level == 35
+        uses: actions/upload-artifact@v4
+        with:
+          name: Race-Day-Dreams-0.22.0-test1-release-mapping-api-35
+          path: app/build/outputs/mapping/release/mapping.txt
           if-no-files-found: error
       - name: Upload actual-build screenshots
         uses: actions/upload-artifact@v4
@@ -308,7 +335,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           # The non-debuggable release build from the gated API 35 job (audit D-3), never the debug APK.
-          name: Race-Day-Dreams-0.21.0-test1-release-api-35
+          name: Race-Day-Dreams-0.22.0-test1-release-api-35
           path: build/verified-apk
       - uses: actions/download-artifact@v4
         with:

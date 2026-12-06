@@ -10,6 +10,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import kotlinx.datetime.TimeZone
 import org.racedaydreams.domain.activity.ActivityRecord
 import org.racedaydreams.domain.activity.RecordedWeekAggregation
 import org.racedaydreams.domain.presentation.DashboardAnalytics.Period
@@ -39,7 +40,7 @@ fun SharedTrainingTrends(
     var periodName by rememberSaveable { mutableStateOf(Period.TWELVE_WEEKS.name) }
     val period = Period.valueOf(periodName)
     val weeks =
-        remember(activities, today, period) {
+        remember(activities, today, period, dateAt, TimeZone.currentSystemDefault().id) {
             RecordedWeekAggregation.weekly(activities, today, period.weeks, dateAt)
         }
     ScreenHeader(

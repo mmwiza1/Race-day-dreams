@@ -30,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
+import kotlinx.datetime.TimeZone
 import org.racedaydreams.domain.activity.ActivityRecord
 import org.racedaydreams.domain.activity.ActivitySources
 import org.racedaydreams.domain.activity.RecordedWeek
@@ -69,11 +70,12 @@ fun RunningTrendExplorer(
             if (it == RunningTrendMetric.HEART_RATE && !heartRate) RunningTrendMetric.DISTANCE
             else it
         }
+    val zoneId = TimeZone.currentSystemDefault().id
     val points =
-        remember(weeks, activities, metric, today) {
+        remember(weeks, activities, metric, today, dateAt, zoneId) {
             sharedRunningTrendPoints(weeks, activities, metric, today, dateAt)
         }
-    val weekRuns = remember(activities) { sharedWeekRuns(activities, dateAt) }
+    val weekRuns = remember(activities, dateAt, zoneId) { sharedWeekRuns(activities, dateAt) }
     var selectedWeek by rememberSaveable(weeks.size) { mutableStateOf<String?>(null) }
     val selected =
         weeks.indexOfFirst { it.weekStart().toString() == selectedWeek }.takeIf { it >= 0 }

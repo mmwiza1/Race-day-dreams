@@ -401,14 +401,12 @@ class AppUpdateCoordinator(
             NotificationChannel(CHANNEL, "App updates", NotificationManager.IMPORTANCE_LOW)
         )
         val launch =
-            app.packageManager.getLaunchIntentForPackage(app.packageName)?.let {
-                PendingIntent.getActivity(
-                    app,
-                    NOTIFICATION_ID,
-                    it.putExtra(EXTRA_OPEN_UPDATES, true),
-                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-                )
-            }
+            PendingIntent.getActivity(
+                app,
+                NOTIFICATION_ID,
+                openUpdatesIntent(app),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
         val text = "Version ${update.versionName} is ready to download from Settings › App updates."
         manager.notify(
             NOTIFICATION_ID,
@@ -419,7 +417,7 @@ class AppUpdateCoordinator(
                 .setStyle(Notification.BigTextStyle().bigText(text))
                 .setAutoCancel(true)
                 .setOnlyAlertOnce(true)
-                .apply { launch?.let(::setContentIntent) }
+                .setContentIntent(launch)
                 .build(),
         )
         return true
@@ -429,6 +427,23 @@ class AppUpdateCoordinator(
         const val CHANNEL = "app_updates"
         const val NOTIFICATION_ID = 7_001
         const val EXTRA_OPEN_UPDATES = "openAppUpdates"
+        const val ACTION_OPEN_UPDATES = "org.racedaydreams.OPEN_APP_UPDATES"
+
+        /**
+         * The update notification's content intent: explicit, with its own action so it never
+         * shares an identity with a reminder, and single-top so a running app receives it rather
+         * than stacking a second activity.
+         */
+        @JvmStatic
+        fun openUpdatesIntent(context: Context): Intent =
+            Intent(context, org.racedaydreams.coach.CoachActivity::class.java)
+                .setAction(ACTION_OPEN_UPDATES)
+                .putExtra(EXTRA_OPEN_UPDATES, true)
+                .addFlags(
+                    Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                        Intent.FLAG_ACTIVITY_SINGLE_TOP
+                )
 
         @Volatile private var instance: AppUpdateCoordinator? = null
 

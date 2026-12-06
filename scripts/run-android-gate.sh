@@ -108,7 +108,14 @@ rdd_test_log_pid=$!
 # Explicit development-only filter. Mandatory release jobs never set this variable and
 # continue through both the original guards and the complete unfiltered suite below.
 if [ -n "${RDD_FOCUSED_CLASSES:-}" ]; then
-    ./gradlew :app:connectedDebugAndroidTest \
+    # On demand (0.22 Part 5D), drive the same classes against the R8-optimised release code
+    # (optimisedTest build type) instead of the debug build.
+    rdd_focused_task=:app:connectedDebugAndroidTest
+    if [ "${RDD_OPTIMISED_TESTS:-}" = true ]; then
+        rdd_focused_task=':app:connectedOptimisedTestAndroidTest -PrddOptimisedTests'
+    fi
+    # shellcheck disable=SC2086 # the task and its property are deliberately two words
+    ./gradlew $rdd_focused_task \
         -Pandroid.testInstrumentationRunnerArguments.timeout_msec=600000 \
         -Pandroid.testInstrumentationRunnerArguments.listener=org.racedaydreams.coach.GateProgressListener \
         "-Pandroid.testInstrumentationRunnerArguments.class=$RDD_FOCUSED_CLASSES"

@@ -1,6 +1,7 @@
 package org.racedaydreams.domain.presentation
 
 import org.racedaydreams.domain.PlannedWorkout
+import org.racedaydreams.domain.activity.ActivityDates
 import org.racedaydreams.domain.activity.ActivityRecord
 import org.racedaydreams.domain.activity.PhysicalRunSessions
 import org.racedaydreams.domain.activity.RecordedWeek
@@ -243,7 +244,9 @@ object DashboardAnalytics {
         val previous = previousWindow(period, today)
         val counted = PhysicalRunSessions.counted(activities)
         val dated =
-            counted.map { it to displayDate(it.start()) }.filter { !before(today, it.second) }
+            counted
+                .map { it to ActivityDates.localDate(it, displayDate) }
+                .filter { !before(today, it.second) }
         val weekStart = monday(today)
         val weekDays = (today.toEpochDay() - weekStart.toEpochDay() + 1).toInt()
         val earliest = dated.minOfOrNull { it.second.toEpochDay() }
@@ -278,7 +281,9 @@ object DashboardAnalytics {
             previous = totals(dated, previous),
             comparable = earliest != null && earliest <= previous.start.toEpochDay(),
             weeklyTrend =
-                RecordedWeekAggregation.weeklyCounted(counted, today, period.weeks, displayDate),
+                RecordedWeekAggregation.weeklyCounted(counted, today, period.weeks) {
+                    ActivityDates.localDate(it, displayDate)
+                },
             recentRuns = recent,
         )
     }

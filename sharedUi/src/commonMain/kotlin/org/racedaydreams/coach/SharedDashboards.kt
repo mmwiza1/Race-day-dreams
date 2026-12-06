@@ -21,7 +21,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlin.math.abs
+import kotlinx.datetime.TimeZone
 import org.racedaydreams.domain.UnitSystem
+import org.racedaydreams.domain.activity.ActivityDates
 import org.racedaydreams.domain.presentation.DashboardAnalytics
 import org.racedaydreams.domain.presentation.DashboardAnalytics.Period
 import org.racedaydreams.domain.time.Instant
@@ -72,7 +74,7 @@ fun SharedProgressDashboard(
     var periodName by rememberSaveable { mutableStateOf(Period.FOUR_WEEKS.name) }
     val period = Period.valueOf(periodName)
     val overview =
-        remember(state.activities, today, period) {
+        remember(state.activities, today, period, dateAt, TimeZone.currentSystemDefault().id) {
             DashboardAnalytics.running(state.activities, today, period, dateAt)
         }
     val planned = state.currentPlan?.plan()?.workouts() ?: state.plannedWorkouts
@@ -471,7 +473,7 @@ private fun SplitSummary(
             // A compact count only: the chart directly below owns the large weekly figure.
             if (week.runs == 0) "No runs" else plural(week.runs, "run"),
             state.activities
-                .map { dateAt(it.start()) }
+                .map { ActivityDates.localDate(it, dateAt) }
                 .filter { it.toEpochDay() <= today.toEpochDay() }
                 .maxByOrNull { it.toEpochDay() }
                 ?.let { "Last: ${presentation.shortDate(it)}" } ?: "No runs recorded",
