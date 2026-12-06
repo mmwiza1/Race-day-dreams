@@ -63,3 +63,7 @@ The shipped DEX contains the Guava classes. The review matched direct resolved c
 | Dropping Guava/relocated Protobuf wholesale | Cached inputs ~2.79 MB and ~1.05 MB respectively, not APK DEX sizes. Health Connect requires the dependency paths. | Do not remove required transport. Use actual shrinking and narrowly targeted compatibility verification for security. |
 
 No production build/proguard/resource/permission changes, new tooling dependencies, or architecture-specific release proposal were made in Part 5A.
+
+## Part 5D outcome
+
+The R8 and resource-shrinking candidate and the Guava remediation were measured and retained in Part 5D. The optimised release APK is **22,865,325 bytes** against 50,359,252 for the matched unoptimised build of the same source. DEX is 6,450,148 bytes, and Guava is 33.7.2-android. `ui-tooling-preview` is debug-only. The figures in this document describe the published 0.21 artifact and stay as the baseline. See [APK optimisation results](APK_OPTIMISATION_RESULTS.md).

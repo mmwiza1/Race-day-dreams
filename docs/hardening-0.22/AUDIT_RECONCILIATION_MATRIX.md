@@ -23,7 +23,7 @@ Sources are the [four audit areas](../audit-2026-11/) and [remediation ledger](.
 | --- | --- | --- |
 | D-1 | V | `development-assets.py` rejects reused codes with changed bytes. Fresh manifest and APK agree on 34. Development asset suite passed. |
 | D-2 | V | `RELEASE_0_21_0.md` and rendered development page agree. Fresh release-note suite passed. |
-| D-3 | V | `app/build.gradle` release type, android workflow sign/verify; published APK independently non-debuggable and pin verified. |
+| D-3 | V | `app/build.gradle` release type, android workflow sign/verify; published APK independently non-debuggable and pin verified. Since 0.22 Part 5D the release type is also R8-optimised and resource-shrunk; the candidate is non-debuggable and verified through the `optimisedTest` variant. |
 | B-01 | P | `ActivityDates` and `ActivityLocalDatingTest` fix missing-zone/placeholder behaviour; recorded-offset travel dashboard mismatch reproduced, H22-01. |
 | B-02 | V | Weekly review and prediction use `PhysicalRunSessions`; `WeeklyReviewEvidenceTest`, fresh grouping tests and 0.21 gate. |
 | A-B1 | V | Android recorder finish gate and 0.19 time-only options; `FinishBeforeGpsLockTest` and recording-quality storage tests. |

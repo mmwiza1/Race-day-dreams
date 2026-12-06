@@ -10,6 +10,10 @@ H22-01, H22-03 and H22-04 have been corrected in the integration branch. H22-04 
 
 H22-02 was reproduced at the real notification boundary on API 28 and is corrected: distinct immutable per-workout intents, a single consumed request resolved after load against the current plan, and a Today fallback. A related confirmed defect, the update notification crashing when it arrived before the navigation graph existed, is also corrected. H22-06 was not reproduced through a supported iOS lifecycle (one scene, multiple scenes disabled); production code is unchanged and the finding stays open for owner review. H22-05 remains partially verified. See the [5C record](PART_5C_IMPLEMENTATION.md).
 
+## Part 5D disposition
+
+H22-11 is implemented and retained. The release build is R8-optimised with resource shrinking: 50,359,252 → 22,865,325 bytes (−54.60%) against the matched unoptimised build. The instrumented focus suites pass on the optimised code at API 28, 35 and 36. H22-08 is remediated at the dependency level: Guava resolves to 33.7.2-android, outside all three recorded advisory ranges. This is not a claim of prior exploitability or of a complete audit. The optimised runs also exposed a navigation-graph race in the Part 5C notification routing, now corrected. See the [5D record](PART_5D_IMPLEMENTATION.md) and [results](APK_OPTIMISATION_RESULTS.md).
+
 ## Confirmed defects
 
 | ID | Platform and severity | Reproduction, expected and actual | Root cause, user impact and evidence | Proposed correction, complexity and tests |

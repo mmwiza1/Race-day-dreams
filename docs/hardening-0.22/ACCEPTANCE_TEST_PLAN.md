@@ -23,6 +23,10 @@ See the [5B implementation record](PART_5B_IMPLEMENTATION.md) for what ran on ea
 
 See the [5C implementation record](PART_5C_IMPLEMENTATION.md). `ReminderRoutingTest` exercises real deliveries and their own content intents for two workouts, cold and running hosts, repeated taps, recreation, background with a moved workout, completed, replaced and deleted workouts, and a notification posted by the previous build. `UpdateNotificationRoutingTest` covers the update notification from cold, running and previous-build states. Permission, quiet-hour and time-zone rejection remain covered by the existing reminder tests. The Apple host teardown scenario could not be produced through a supported lifecycle; no Apple listener-count evidence was gathered and no Apple fix was made.
 
+## Part 5D executed evidence
+
+See the [5D implementation record](PART_5D_IMPLEMENTATION.md#verification). The draft gate's focused instrumented classes (875 tests) ran against the R8-optimised `optimisedTest` build on CI emulators at API 28, 35 and 36. They cover Health Connect zero-work refresh and aggregate counters, Strength and Gym Now, recording, routing, backup and Dream Routes. The exact release APK was compared for badging and components, then launched in place over seeded 0.21 data. In a test-signed in-place upgrade from the 0.21 source, the optimised code read back an identical data fingerprint. SQLite integrity and foreign-key checks passed. The authentic signed 0.21 → candidate upgrade is deferred to 5E.
+
 ## Physical checks still open
 
 - Galaxy S24 outdoor GPS and locked-screen continuity, including pre-run readiness, permission change, interruption and battery state. Compare evidence and distance against an independent source. Keep time-only and partial recordings honest.
