@@ -87,18 +87,25 @@ class RecordedWeekAggregationContractTest {
     }
 
     @Test
-    fun actualDisplayDateProjectionWinsOverTheRecordedSourceOffset() {
-        val rows = listOf(record("late", 85500, 5000.0, Offsets.ofTotalSeconds(7200)))
+    fun recordedSourceOffsetWinsAndUnknownOffsetUsesDisplayDate() {
+        val explicit = record("late", 85500, 5000.0, Offsets.ofTotalSeconds(7200))
+        val unknown = explicit.copy(startOffset = null)
         val today = CalendarDates.of(1970, 1, 1)
-        val utc = RecordedWeekAggregation.weekly(rows, today, 1, ::utcDate).single()
-        val east =
-            RecordedWeekAggregation.weekly(rows, today, 1) {
+        val utcExplicit =
+            RecordedWeekAggregation.weekly(listOf(explicit), today, 1, ::utcDate).single()
+        val utcUnknown =
+            RecordedWeekAggregation.weekly(listOf(unknown), today, 1, ::utcDate).single()
+        val eastUnknown =
+            RecordedWeekAggregation.weekly(listOf(unknown), today, 1) {
                     CalendarDates.atOffset(it, Offsets.ofTotalSeconds(7200))
                 }
                 .single()
-        assertEquals(1, utc.activityCount())
-        assertEquals(0, east.activityCount())
-        assertEquals(7200, rows.single().startOffset()!!.getTotalSeconds())
+        assertEquals(0, utcExplicit.activityCount())
+        assertEquals(1, utcUnknown.activityCount())
+        assertEquals(5000.0, utcUnknown.distanceMetres())
+        assertEquals(0, eastUnknown.activityCount())
+        assertEquals(7200, explicit.startOffset()!!.getTotalSeconds())
+        assertNull(unknown.startOffset())
     }
 
     @Test

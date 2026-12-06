@@ -14,7 +14,11 @@ object ActivityAnalytics {
         displayZone: ZoneId?,
         weeks: Int,
     ): List<RecordedWeek> =
-        RecordedWeekAggregation.weekly(activities, today, weeks) {
-            it.atZone(displayZone).toLocalDate()
+        RecordedWeekAggregation.weeklyCounted(
+            PhysicalRunSessions.counted(activities),
+            today,
+            weeks,
+        ) {
+            it.start().atZone(displayZone).toLocalDate()
         }
 }

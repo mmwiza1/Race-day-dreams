@@ -10,6 +10,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import kotlinx.datetime.TimeZone
 import org.racedaydreams.domain.WorkoutCategory
 import org.racedaydreams.domain.activity.ActivityRecord
 import org.racedaydreams.domain.time.LocalDate
@@ -114,7 +115,7 @@ private fun RunningTodayScreen(
     val hybrid = state.primaryFocus == org.racedaydreams.domain.settings.PrimaryFocus.HYBRID
     // Forward-looking: today and the next six days. Weekly Monday–Sunday figures live elsewhere.
     val week =
-        remember(state, currentDate) {
+        remember(state, currentDate, TimeZone.currentSystemDefault().id) {
             WeekAtAGlance.nextSevenDays(
                 state,
                 currentDate,

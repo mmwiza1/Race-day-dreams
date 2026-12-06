@@ -4,6 +4,7 @@ import kotlin.test.*
 import org.racedaydreams.domain.activity.*
 import org.racedaydreams.domain.coaching.*
 import org.racedaydreams.domain.presentation.CalendarData
+import org.racedaydreams.domain.presentation.DashboardAnalytics
 import org.racedaydreams.domain.race.RacePredictionEngine
 import org.racedaydreams.domain.time.*
 
@@ -94,6 +95,86 @@ class ActivityLocalDatingTest {
             assertEquals(CalendarDates.of(2026, 11, 16), ActivityDates.localDate(travelled))
             val other = run("other", local(2026, 11, 17, 0, 30, 10), offset = hours(10))
             assertEquals(CalendarDates.of(2026, 11, 17), ActivityDates.localDate(other))
+        }
+    }
+
+    @Test
+    fun travelDatesAgreeBetweenCalendarProgressAndWeeklyTotals() {
+        val monday = CalendarDates.of(2026, 11, 16)
+        val traveller =
+            run(
+                "travel",
+                local(2026, 11, 16, 0, 30, 10),
+                offset = hours(10),
+                provider = "health-connect",
+            )
+        ActivityDates.withZone(LocalZone.fixed(hours(-8))) {
+            assertEquals(monday.minusDays(1), ActivityDates.deviceDate(traveller.start()))
+            val calendar =
+                CalendarData.day(
+                    monday,
+                    monday,
+                    null,
+                    emptyList(),
+                    listOf(traveller),
+                    emptyList(),
+                    emptyMap(),
+                    emptyList(),
+                )
+            assertEquals("travel", calendar.single().activityId())
+            val dashboard =
+                DashboardAnalytics.running(
+                    listOf(traveller),
+                    monday,
+                    DashboardAnalytics.Period.FOUR_WEEKS,
+                    ActivityDates::deviceDate,
+                )
+            assertEquals(monday, dashboard.recentRuns.single().date)
+            assertEquals(10_000.0, dashboard.weekToDate.distanceMetres)
+            val standalone =
+                RecordedWeekAggregation.weekly(
+                    listOf(traveller),
+                    monday,
+                    4,
+                    ActivityDates::deviceDate,
+                )
+            assertEquals(dashboard.weeklyTrend, standalone)
+            assertEquals(1, standalone.last().activityCount())
+        }
+    }
+
+    @Test
+    fun dashboardUsesRecordedMidnightAcrossTheYearAndDeviceDayForUnknownOffsets() {
+        val at = local(2027, 1, 1, 0, 30, 0)
+        val oldDay = CalendarDates.of(2026, 12, 31)
+        val today = oldDay.plusDays(2)
+        val cases =
+            listOf(
+                run("west", at, offset = hours(-2), provider = "health-connect") to oldDay,
+                run("utc", at, offset = hours(0), provider = "health-connect") to
+                    today.minusDays(1),
+                run("gpx", at, offset = hours(0), provider = "gpx") to oldDay,
+                run("native", at, offset = hours(0), provider = "rdd") to oldDay,
+                run("healthkit", at) to oldDay,
+            )
+        for ((activity, expected) in cases) {
+            for (deviceOffset in listOf(-8, 10)) ActivityDates.withZone(
+                LocalZone.fixed(hours(deviceOffset))
+            ) {
+                val expectedDate =
+                    if (ActivityDates.recordedOffset(activity) == null && deviceOffset > 0) {
+                        today.minusDays(1)
+                    } else expected
+                val result =
+                    DashboardAnalytics.running(
+                        listOf(activity),
+                        today,
+                        DashboardAnalytics.Period.FOUR_WEEKS,
+                        ActivityDates::deviceDate,
+                    )
+                assertEquals(expectedDate, result.recentRuns.single().date, activity.id())
+                assertEquals(ActivityDates.localDate(activity), result.recentRuns.single().date)
+            }
         }
     }
 

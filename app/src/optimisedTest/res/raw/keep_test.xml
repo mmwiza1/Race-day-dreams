@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Optimised-test variant only: the legacy navigation drawables are referenced solely by
+     SharedCoachShellTest, which compares them with the shared icons. Release removes them. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_nav_*" />
