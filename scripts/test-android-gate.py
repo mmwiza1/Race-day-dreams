@@ -214,6 +214,45 @@ class AndroidGateTest(unittest.TestCase):
         self.assertNotIn('gradle-full', self.events())
         self.assert_reader_stopped()
 
+    def test_release_optimised_gate_runs_the_draft_gate_classes_against_the_optimised_build(self):
+        # 0.22 Part 5E: the ready-PR/main API 35 job reuses the draft gate's exact focused list.
+        shutil.copyfile(ROOT / 'scripts/run-android-gate.sh', self.root / 'scripts/run-android-gate.sh')
+        shutil.copyfile(ROOT / 'scripts/optimised-android-gate.sh', self.root / 'scripts/optimised.sh')
+        (self.root / '.github/workflows').mkdir(parents=True)
+        shutil.copyfile(ROOT / '.github/workflows/multiplatform.yml', self.root / '.github/workflows/multiplatform.yml')
+        process = subprocess.run(['sh', 'scripts/optimised.sh'], cwd=self.root, env=self.env,
+                                 capture_output=True, text=True, timeout=8)
+        self.assertEqual(0, process.returncode, process.stderr)
+        args = json.loads((self.state / 'guard-args.json').read_text())
+        self.assertEqual([':app:connectedOptimisedTestAndroidTest', '-PrddOptimisedTests'], args[:2])
+        listed, _ = draft_gate_contract((ROOT / '.github/workflows/multiplatform.yml').read_text(encoding='utf-8'))
+        self.assertGreater(len(listed), 150)
+        self.assertIn('-Pandroid.testInstrumentationRunnerArguments.class=' + ','.join(listed), args)
+        self.assertNotIn('gradle-full', self.events())
+
+    def test_release_optimised_gate_refuses_a_missing_class_list(self):
+        shutil.copyfile(ROOT / 'scripts/optimised-android-gate.sh', self.root / 'scripts/optimised.sh')
+        (self.root / '.github/workflows').mkdir(parents=True)
+        (self.root / '.github/workflows/multiplatform.yml').write_text('jobs: {}\n')
+        process = subprocess.run(['sh', 'scripts/optimised.sh'], cwd=self.root, env=self.env,
+                                 capture_output=True, text=True, timeout=8)
+        self.assertNotEqual(0, process.returncode)
+        self.assertFalse((self.state / 'guard-args.json').exists())
+
+    def test_release_job_runs_the_optimised_gate_on_api_35_before_publication(self):
+        workflow = (ROOT / '.github/workflows/android.yml').read_text(encoding='utf-8')
+        build = workflow.split('\n  build:', 1)[1].split('\n  formatting:', 1)[0]
+        step = build.split('- name: Run the focused classes against the optimised release code', 1)[1]
+        step = step.split('\n      - name:', 1)[0]
+        self.assertIn('if: matrix.api-level == 35', step)
+        self.assertIn('script: sh scripts/optimised-android-gate.sh', step)
+        self.assertIn('timeout-minutes: 40', step)
+        # The full debug suite and upgrade check still run first, unchanged.
+        self.assertLess(build.index('script: sh scripts/run-android-gate.sh &&'),
+                        build.index('script: sh scripts/optimised-android-gate.sh'))
+        publish = workflow.split('\n  publish-test-release:', 1)[1]
+        self.assertIn('needs: [build, guidance-completeness, formatting, apple]', publish)
+
     def test_development_filter_failure_preserves_exit_and_cleans_reader(self):
         code, _, _ = self.run_gate(RDD_FOCUSED_CLASSES='org.racedaydreams.coach.MaterialThemeTest', RDD_GATE_TEST_GUARD_EXIT='7')
         self.assertEqual(7, code)
