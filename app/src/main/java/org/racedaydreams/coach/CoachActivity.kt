@@ -23,6 +23,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import kotlinx.coroutines.launch
 import org.racedaydreams.coach.navigation.*
 import org.racedaydreams.coach.strength.GymNowViewModel
 import org.racedaydreams.coach.strength.StrengthProgrammeViewModel
@@ -53,13 +54,21 @@ class CoachActivity : ComponentActivity() {
         }
     /** Set when the "update available" notification opened the app. */
     private val openUpdatesRequest = mutableStateOf(false)
+    /** H22-02: the workout a tapped reminder asked for, until the app has opened it once. */
+    private val reminderRequest = mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         model = ViewModelProvider(this)[CoachViewModel::class.java]
         ProcessLifecycleOwner.get().lifecycle.addObserver(processForeground)
-        openUpdatesRequest.value = intent.consumeOpenUpdates()
+        // A recreated activity restores its own navigation; its original intent is not replayed.
+        val updates = intent.consumeOpenUpdates()
+        val reminder = ReminderNavigation.consume(intent)
+        if (savedInstanceState == null) {
+            openUpdatesRequest.value = updates
+            reminderRequest.value = reminder
+        }
         setContent {
             org.racedaydreams.coach.theme.RaceDayTheme {
                 Surface(Modifier.fillMaxSize()) {
@@ -69,6 +78,7 @@ class CoachActivity : ComponentActivity() {
                         { programmeModel },
                         { boulderingModel },
                         openUpdatesRequest,
+                        reminderRequest,
                     )
                 }
             }
@@ -85,7 +95,9 @@ class CoachActivity : ComponentActivity() {
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        openUpdatesRequest.value = intent.consumeOpenUpdates()
+        // A later unrelated intent never clears a request that has not been handled yet.
+        if (intent.consumeOpenUpdates()) openUpdatesRequest.value = true
+        ReminderNavigation.consume(intent)?.let { reminderRequest.value = it }
     }
 
     override fun onStop() {
@@ -114,15 +126,10 @@ private fun CoachApp(
     programmeModel: () -> StrengthProgrammeViewModel,
     boulderingModel: () -> org.racedaydreams.coach.climbing.BoulderingViewModel,
     openUpdates: MutableState<Boolean> = mutableStateOf(false),
+    reminder: MutableState<String?> = mutableStateOf(null),
 ) {
     val state by model.state.collectAsStateWithLifecycle()
     val nav = rememberNavController()
-    LaunchedEffect(openUpdates.value) {
-        if (openUpdates.value) {
-            openUpdates.value = false
-            nav.navigate("settings") { launchSingleTop = true }
-        }
-    }
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route
     val snackbars = remember { SnackbarHostState() }
@@ -211,6 +218,33 @@ private fun CoachApp(
             state.startingPath == "record" -> "home"
             state.baselineReviewed -> "goals"
             else -> "welcome"
+        }
+    }
+
+    // The update notification opens Settings once the navigation graph exists. Before Part 5C this
+    // effect ran while the app was still loading and navigating crashed (no graph was set yet).
+    LaunchedEffect(openUpdates.value) {
+        if (openUpdates.value) {
+            openUpdates.value = false
+            // Open the section that holds App updates, as the notification text says.
+            model.settingsSection.value = "settings-app"
+            nav.navigate("settings") { launchSingleTop = true }
+        }
+    }
+
+    // H22-02: open a tapped reminder's workout once the local state has loaded. The workout is
+    // resolved against the current plan; if it is no longer there, Today opens with a short note,
+    // never another workout. Nothing is started, completed or changed.
+    // Clearing the request restarts this effect, so the note is shown from the screen's own scope.
+    val reminderScope = rememberCoroutineScope()
+    LaunchedEffect(reminder.value) {
+        val workoutId = reminder.value ?: return@LaunchedEffect
+        reminder.value = null
+        val route = ReminderNavigation.route(state.currentPlan, workoutId)
+        if (route != null) nav.navigate(route) { launchSingleTop = true }
+        else {
+            nav.navigate("home") { launchSingleTop = true }
+            reminderScope.launch { snackbars.showSnackbar(ReminderNavigation.UNAVAILABLE) }
         }
     }
 
