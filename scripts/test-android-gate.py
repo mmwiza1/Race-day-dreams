@@ -199,7 +199,19 @@ class AndroidGateTest(unittest.TestCase):
         self.assertNotIn('gradle-full', self.events())
         self.assertNotIn('pull', self.events())
         args = json.loads((self.state / 'guard-args.json').read_text())
+        self.assertEqual(':app:connectedDebugAndroidTest', args[0])
         self.assertIn('-Pandroid.testInstrumentationRunnerArguments.class=' + classes, args)
+        self.assert_reader_stopped()
+
+    def test_optimised_development_filter_targets_the_optimised_build(self):
+        classes = 'org.racedaydreams.coach.MaterialThemeTest'
+        code, _, stderr = self.run_gate(RDD_FOCUSED_CLASSES=classes, RDD_OPTIMISED_TESTS='true')
+        self.assertEqual(0, code, stderr)
+        args = json.loads((self.state / 'guard-args.json').read_text())
+        self.assertEqual([':app:connectedOptimisedTestAndroidTest', '-PrddOptimisedTests'], args[:2])
+        self.assertNotIn(':app:connectedDebugAndroidTest', args)
+        self.assertIn('-Pandroid.testInstrumentationRunnerArguments.class=' + classes, args)
+        self.assertNotIn('gradle-full', self.events())
         self.assert_reader_stopped()
 
     def test_development_filter_failure_preserves_exit_and_cleans_reader(self):
