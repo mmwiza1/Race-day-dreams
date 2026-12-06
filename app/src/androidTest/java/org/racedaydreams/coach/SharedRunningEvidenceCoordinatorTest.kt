@@ -1,16 +1,24 @@
 package org.racedaydreams.coach
 
 import android.database.sqlite.SQLiteDatabase
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import java.time.*
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
 import org.junit.Assert.*
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.racedaydreams.coach.application.*
+import org.racedaydreams.coach.theme.RaceDayTheme
 import org.racedaydreams.data.AndroidSqlConnection
 import org.racedaydreams.data.createAndroidSchemaFixture
 import org.racedaydreams.domain.*
@@ -21,6 +29,8 @@ import org.racedaydreams.storage.*
 /** Real common command runner and one SQLite transaction for actual/response/receipt/feedback. */
 @RunWith(AndroidJUnit4::class)
 class SharedRunningEvidenceCoordinatorTest {
+    @get:Rule val compose = createComposeRule()
+
     private val now = Instant.parse("2026-11-17T09:00:00Z")
     private val today = LocalDate.of(2026, 11, 17)
     private val instrumentation
@@ -272,42 +282,76 @@ class SharedRunningEvidenceCoordinatorTest {
     @Test
     fun retryAfterCommittedRunSnapshotFailureReopensWithoutRewritingAndNewAttemptIsIndependent() =
         fixture { f ->
-            val attempt = f.service.newCompletionAttempt()
             val delivered = mutableListOf<String>()
-            val errors = mutableListOf<String>()
-            fun save(key: String) =
-                execute(f) {
-                    f.service.completeRun(
-                        null,
-                        null,
-                        5.1,
-                        Duration.ofSeconds(2010),
-                        null,
-                        null,
-                        null,
-                        "Original treadmill",
-                        { delivered.add(it) },
-                        treadmill = true,
-                        attemptId = key,
-                        onFailure = { errors.add(it) },
-                    )
+            val completions = AtomicInteger()
+            val formVisible = mutableStateOf(true)
+            compose.setContent {
+                val state by f.runner.state.collectAsState()
+                RaceDayTheme(darkTheme = false, dynamicColour = false) {
+                    CoachPage {
+                        if (formVisible.value)
+                            SharedTreadmillEntry(
+                                state,
+                                f.service,
+                                AndroidCoachCalendarDates,
+                                { it },
+                                null,
+                                null,
+                                { id ->
+                                    delivered.add(id)
+                                    formVisible.value = false
+                                    completions.incrementAndGet()
+                                },
+                            ) { label, value, change, decimal ->
+                                CoachInput(label, value, change, decimal)
+                            }
+                    }
                 }
+            }
+
+            fun enterRun() {
+                compose
+                    .onNodeWithText("Log an indoor treadmill run")
+                    .performScrollTo()
+                    .performClick()
+                compose
+                    .onNodeWithText("Actual distance (km)")
+                    .performScrollTo()
+                    .performTextReplacement("5.1")
+                compose.onNodeWithText("Duration").performScrollTo().performTextReplacement("33:30")
+            }
+
+            fun save() {
+                compose.onNodeWithText("Save treadmill run").performScrollTo().performClick()
+            }
+
             f.failNextSnapshot.set(true)
-            save(attempt)
-            assertTrue(delivered.isEmpty())
-            assertEquals(listOf("Your run was saved. Select Save again to open it."), errors)
-            assertEquals(attempt, f.activities.activitySummaries().single().id())
+            enterRun()
+            save()
+            val savedNotice = "Your run was saved. Select Save again to open it."
+            compose.waitUntil(20_000) {
+                compose.onAllNodesWithText(savedNotice).fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onNodeWithText(savedNotice).performScrollTo().assertIsDisplayed()
+            compose.runOnIdle { assertTrue(delivered.isEmpty()) }
+            val attempt = f.activities.activitySummaries().single().id()
             f.activities.saveActivityNotes(attempt, "Edited after the commit", 4.0)
             val edited = f.activities.activitySummaries().single()
             assertEquals("shoe", edited.shoeId())
 
-            assertNull(save(attempt).error)
-            assertEquals(listOf(attempt), delivered)
+            save()
+            compose.waitUntil(20_000) { completions.get() == 1 }
+            compose.runOnIdle { assertEquals(listOf(attempt), delivered) }
             assertEquals(listOf(edited), f.activities.activitySummaries())
 
-            val independent = f.service.newCompletionAttempt()
-            assertNull(save(independent).error)
-            assertEquals(listOf(attempt, independent), delivered)
+            compose.runOnIdle { formVisible.value = true }
+            enterRun()
+            save()
+            compose.waitUntil(20_000) { completions.get() == 2 }
+            compose.runOnIdle {
+                assertEquals(2, delivered.size)
+                assertNotEquals(attempt, delivered.last())
+            }
             val retained = f.activities.activitySummaries()
             assertEquals(2, retained.size)
             assertTrue(edited in retained)

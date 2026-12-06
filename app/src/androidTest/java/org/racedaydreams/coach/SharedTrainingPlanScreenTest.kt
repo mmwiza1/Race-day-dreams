@@ -149,6 +149,10 @@ class SharedTrainingPlanScreenTest {
         message.performScrollTo().assertIsDisplayed()
         compose.runOnIdle { displayedDay.value = day.plusWeeks(2) }
         message.performScrollTo().assertIsDisplayed()
+        capturePart2(
+            androidx.test.core.app.ApplicationProvider.getApplicationContext(),
+            "5b-plan-horizon",
+        )
         compose.onNodeWithText("weeks until race day", substring = true).assertDoesNotExist()
     }
 

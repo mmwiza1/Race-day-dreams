@@ -110,10 +110,12 @@ class TreadmillEntryTest {
             assertTrue(click())
             assertTrue(click())
         }
-        compose
-            .onNodeWithText("Your run was saved. Select Save again to open it.")
-            .performScrollTo()
-            .assertIsDisplayed()
+        val savedNotice = "Your run was saved. Select Save again to open it."
+        compose.waitUntil(20_000) {
+            compose.onAllNodesWithText(savedNotice).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithText(savedNotice).performScrollTo().assertIsDisplayed()
+        capturePart2(app, "5b-treadmill-recover")
         assertEquals(1, deliveries.get())
         val first = store.activitySummaries().single()
 
