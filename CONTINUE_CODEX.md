@@ -15,7 +15,13 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.22 Part 5B complete for owner review
+## Current checkpoint — 0.22 Part 5C complete for owner review
+
+- Continue on `feature/0.22-hardening` and [draft PR #62](https://github.com/mmwiza1/Race-day-dreams/pull/62), from approved Part 5B `ea311e33da8e57512df67613018935773930fb20`. Read the [5C implementation](docs/hardening-0.22/PART_5C_IMPLEMENTATION.md) and [handover](docs/hardening-0.22/HANDOVER.md).
+- H22-02 (reminders open their own workout, or Today with a note) and the update-notification crash are corrected. The [focused Android and Apple gates](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47649776028) passed on `b0a1b624437f8c6211cb2a2a8fc475ebd31ee0b1`. H22-06 is not reproduced and has no production change. H22-05 stays partially verified. Stop for owner review before 5D. Version, schema, signing and the release are unchanged.
+- Main and the published signed build are 0.21.0-test1 / 34, `28a75779f7be9ee67a305a52d5e372171216d79a`.
+
+## Previous checkpoint — 0.22 Part 5B complete
 
 - Continue on `feature/0.22-hardening` and [draft PR #62](https://github.com/mmwiza1/Race-day-dreams/pull/62), starting from approved Part 5A `6b4ec8526a0f9d864d0cf820671ad8b694177f7f`. Read the [5B implementation](docs/hardening-0.22/PART_5B_IMPLEMENTATION.md), [findings register](docs/hardening-0.22/FINDINGS_REGISTER.md) and [handover](docs/hardening-0.22/HANDOVER.md).
 - H22-01, H22-03 and H22-04 are corrected on the branch. The H22-05 Native probe confirmed recoverable persistence across cancellation. Active recording screen cancellation remains unconfirmed. The [focused Android and Apple gates](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47630186580) passed on `17858263d2d307d6a7219652ffd887847d72f39d`. Stop for owner review before 5C. Version, workflows and the release are unchanged.

@@ -113,7 +113,11 @@ Android Settings ("Evening-before preparation for planned runs") and `PRIVACY.md
 
 ## Verification
 
-See the handover for commit and CI links. Local results:
+Commits: `87e59413` (routing fix and tests), `ec459b5d` (findings records), `b0a1b624` (adds the two classes to the draft gate's focused list, as its coverage contract requires; no other workflow change).
+
+- **CI on `b0a1b624437f8c6211cb2a2a8fc475ebd31ee0b1`:** the [Shared Android and iOS checks](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47649776028) passed. `android-shared` ran 876 instrumented tests on API 35, including all six `ReminderRoutingTest` and three `UpdateNotificationRoutingTest` cases. `apple-shared` also passed. The [formatting job](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47649776034) passed. There were no retries. The superseded runs on `ec459b5d` were cancelled when the focused list was added. API 36 was not warranted: no API-level-specific behaviour was changed.
+
+Local results:
 
 - **Baseline, API 28 software emulator, unchanged production code:**
   - `ReminderRoutingTest`: 5 of 5 failed as described above.
@@ -121,5 +125,6 @@ See the handover for commit and CI links. Local results:
   - A first attempt failed for a fixture reason only: the notification is posted asynchronously, so the test now waits for the real post. Its nested `runOnMainSync` was also corrected.
 - **Fixed build, API 28:**
   - `ReminderRoutingTest` (6) and `UpdateNotificationRoutingTest` (3) passed.
-  - The existing `EveningRemindersTest`, `NavigationBackStackTest`, `AppUpdateTest` and `AppUpdatesCardTest` were run in the same session. See the handover for the counts.
+  - The combined API 28 run of those two classes with the existing `EveningRemindersTest`, `NavigationBackStackTest`, `AppUpdateTest` and `AppUpdatesCardTest` passed 35 of 35.
+- **Local host checks:** formatting applied and the check passed. `:app:lintDebug` passed. The draft-gate coverage contract (`scripts/test-android-gate.py`) passed 24 of 24 after the two new classes were listed. The app module has no JVM unit tests; shared JVM modules are unchanged.
 - **Wait ceilings:** waits use a 120 s ceiling, because cold starts on the software-emulated API 28 image take up to about 50 s. On the KVM API 35 CI runner the ceiling is never approached.
