@@ -1,0 +1,61 @@
+# 0.23 Part 6A findings register (native iOS)
+
+Source: main `ebd22263`.
+
+**Evidence types:**
+
+- **Confirmed (source):** the behaviour follows directly from code that was inspected.
+- **Confirmed (test):** an existing test shows it.
+- **Risk:** plausible but not observed.
+- **Unverified:** needs a simulator or a physical device.
+
+No iOS simulator was available in Part 6A, so no finding is "confirmed by running". See the [investigation](PART_6A_INVESTIGATION.md#visual-evidence).
+
+## Confirmed design and usability shortcomings
+
+| ID | Finding | Evidence | Impact | Proposed part |
+| --- | --- | --- | --- | --- |
+| N23-01 | **No back stack or system back.** Navigation is one `page` variable. Return targets are hard-coded or remembered once. There is no edge-swipe Back and no Back in a navigation bar. Example: Settings › Body measurements › Back lands on **Home**, not Settings. | Confirmed (source): `AppleAppHost.kt`, `ApplePage` (34 values) and `AppleBodyMeasurements(back = { page = START })`; no `BackHandler` in `iosMain` | Medium: disorientation, and an unexpected destination after Back | 6B |
+| N23-02 | **Tab bar is a Compose-drawn Material 3 `NavigationBar`.** It cannot take Liquid Glass and uses Android's selection indicator and icons. It shows on every page, including Record and Settings, with no tab selected there. | Confirmed (source): `CoachNavigationBar` rendered unconditionally in `AppleAppContent`; `route` is `null` for non-tab pages | Medium: looks non-native, and unclear location on detail pages | 6B |
+| N23-03 | **Tab switches discard per-tab state.** The nested page, scroll position and in-screen selections are lost. Example: Strength › Exercises, then Plan, then Strength returns to Strength home. Reselecting a tab does not pop to root. | Confirmed (source): single `page` state, no `SaveableStateHolder`; `selectTab` assigns root pages | Medium | 6B |
+| N23-04 | **No navigation bar or titles.** A plain row of "Record" and "Settings" text buttons sits above every page. | Confirmed (source): the `Row` in `AppleAppContent` | Low–medium: non-native chrome, and the actions compete with content | 6B |
+| N23-05 | **Dates are typed as `YYYY-MM-DD` text on iOS** in six places. Android substitutes a date picker for the same labels. | Confirmed (source): `AppleRunningPlan.kt:102`, `SharedPlannedWorkoutScreen.kt:440`, `AppleScheduleSettings.kt:82`, `AppleRecordedResults.kt:74`, `AppleAssessmentScreen.kt:30`, `AppleAppHost.kt:336`; Android `CoachInput` and `CoachField` route these labels to `DateInput` | Medium: error-prone entry, and a parity gap | 6C |
+| N23-06 | **Reminder taps do not route (carried from 0.22).** Requests carry no `userInfo`, and no `UNUserNotificationCenterDelegate` exists, so a tap opens the app at its current page or Home. Reminders due in the foreground are not shown. | Confirmed (source): `AppleEveningNotifications.kt` content and identifier `org.racedaydreams.evening.<id>`; no delegate in `iosApp` or `iosMain` | Medium: a parity gap with the Android 0.22 fix | 6D |
+| N23-07 | **Destructive confirmations use Material dialogs.** About 35 Compose `AlertDialog` call sites, including destructive ones. | Confirmed (source) | Low: convention mismatch only | 6C (destructive confirmations only) |
+| N23-08 | **Shared screens draw their own "Back" buttons and headings.** 31 "Back" texts in 21 files. Under a native navigation bar these would duplicate Back. | Confirmed (source) | Blocks a clean native bar unless hidden on iOS | 6B (opt-in `CompositionLocal`) |
+
+## Architectural preconditions and risks
+
+| ID | Item | Evidence | Assessment |
+| --- | --- | --- | --- |
+| N23-09 | The session is owned by the root composition (`remember` in `raceDayViewController`). A shell with several Compose controllers needs process-scoped ownership. | Confirmed (source) | **Precondition** for 6B. It is also the remedy 5C named for H22-06. H22-06 itself stays **not reproduced**. |
+| N23-10 | **Recording finish and save run in the Record screen's composition scope.** Today the tab bar and Settings stay tappable during finish, so leaving mid-finish could cancel the command. | Confirmed (source): `AppleRecordingScreen` `rememberCoroutineScope`, tab bar always rendered | **Risk** (H22-05 class). H22-05 remains **partially verified**. Mitigate with a non-dismissible modal while active or finishing (6B and 6D); session-scope ownership is an owner decision. |
+| N23-11 | **The backup document picker is presented from the root controller.** In a native shell the topmost presenter differs. | Confirmed (source): `AppleBackupDocuments.kt:143,185` | Risk: a presentation failure if not adapted. 6B and 6C. |
+| N23-12 | **Heart-rate scanning stops when the Record page leaves the composition.** A minimisable recording modal would trigger the same disposal. | Confirmed (source): `DisposableEffect(recorder) { onDispose { recorder.stopHeartRateScan() } }` | Behaviour decision in 6D. Recording itself is unaffected. |
+| N23-13 | **Apple CI uses the runner's default Xcode** (26.6 today). Third-party reports say Xcode 27 is released. A default switch could break Kotlin/Native 2.1.21, or change the design SDK, without warning. | Confirmed (source): no `xcode-select` or `DEVELOPER_DIR` in `multiplatform.yml`; Xcode 27 status unverified | Risk. Propose pinning Xcode 26.x (owner approval). |
+| N23-14 | **Memory and rendering cost of several live `ComposeUIViewController`s** (5 tab roots plus pushed screens). | Unverified | Measure in 6B on the simulator; create tab roots lazily on first selection. |
+| N23-15 | **Compose content does not get UIKit's scroll-to-top or scroll edge effects** under glass bars. | Unverified | Accept, or add a coordinator scroll-to-top hook (6B). |
+| N23-16 | **XCUITest helpers match by label (`firstMatch`).** Native tab buttons and content headings can share labels ("Progress"). | Confirmed (source): `control()` in `RunningWorkoutPersistenceTests.swift` | Test adaptation in 6B: query `app.tabBars.buttons[...]`. This must not weaken assertions. |
+
+## Observations (not defects)
+
+- **O-1.** The first tab is labelled "Home" on both platforms; the 0.23 brief calls it "Today". This is an owner decision; see the [proposal](NATIVE_IOS_ARCHITECTURE_PROPOSAL.md#decisions-for-the-owner).
+- **O-2.** `UIDesignRequiresCompatibility` is absent, and CI builds with the iOS 26 SDK. Any native UIKit or SwiftUI component added in 0.23 takes Liquid Glass on iOS 26+ without extra work.
+- **O-3.** iOS navigation is already separate from Android's (`ApplePage` versus Jetpack `NavHost`). Replacing it does not touch Android navigation.
+- **O-4.** iOS's existing strengths:
+  - the same shared coaching, storage, health and recording-evidence semantics as Android;
+  - a session-owned recorder that survives page changes;
+  - a single scene, which keeps the lifecycle simple;
+  - 24+ shared screens;
+  - Dynamic Type capping on chrome;
+  - native HealthKit, CoreLocation, Bluetooth, speech and document-picker integrations;
+  - an XCUITest suite that exercises shared navigation and persistence.
+
+## Carried 0.22 findings
+
+| ID | Status entering 0.23 | 0.23 effect |
+| --- | --- | --- |
+| H22-05 | Partially verified | Presentation mitigation in 6B and 6D; physical verification still needed |
+| H22-06 | Not reproduced | The ownership precondition is removed by the process-scoped runtime (6B); still needs physical iPhone observation |
+| iOS reminder-tap parity | Open (carried from 0.22) | N23-06, 6D |
+| Issue #61 (exercise catalogue) | Planned for 0.24 | Out of scope |

@@ -15,7 +15,20 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.22.0-test1 / 35 published (Part 5E complete)
+## Current checkpoint — 0.23 Part 6A complete for owner review (native iOS investigation)
+
+- **Branch:** continue on `feature/0.23-native-ios`, from main `ebd2226383d1086b8bb7d4b526ca162c90ec3592`, in the single 0.23 draft PR. The final 0.22 handover (`85ead3ff`) is cherry-picked onto this branch.
+- **Read:** the [6A handover](docs/ios-native-0.23/HANDOVER.md) and [architecture proposal](docs/ios-native-0.23/NATIVE_IOS_ARCHITECTURE_PROPOSAL.md).
+- **Recommendation:**
+  - a UIKit `UITabBarController` and per-tab `UINavigationController` shell, coordinated from Kotlin `iosMain`;
+  - one `ComposeUIViewController` per destination;
+  - a process-scoped `AppleCoachSession`;
+  - Liquid Glass from system components on iOS 26+, and a standard native fallback on iOS 16–25;
+  - minimum iOS stays 16.0, with no dependency upgrade.
+- **Findings:** N23-01 to N23-16 in the [register](docs/ios-native-0.23/FINDINGS_REGISTER.md).
+- **Next:** stop for owner review and decisions before 6B. Version, workflows, signing and the release are unchanged; 0.22.0-test1 / 35 remains published.
+
+## Previous checkpoint — 0.22.0-test1 / 35 published (Part 5E complete)
 
 - **Main and published build:** 0.22.0-test1 / 35 at `ebd2226383d1086b8bb7d4b526ca162c90ec3592`. Release run [47721663844](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47721663844). Read the [5E release record](docs/hardening-0.22/PART_5E_RELEASE.md) and [handover](docs/hardening-0.22/HANDOVER.md).
 - **APK:** signed, 22,912,796 bytes, SHA-256 `c1f229158652d5ad7eddf405cf3f3c07ce0eb4337b6b29656038e7b32e61ba89`, pinned certificate `e7af758a…929d`.

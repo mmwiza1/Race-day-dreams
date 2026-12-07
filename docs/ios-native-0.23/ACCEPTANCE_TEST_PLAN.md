@@ -1,0 +1,110 @@
+# 0.23 acceptance test plan (native iOS)
+
+This plan reuses the existing infrastructure:
+
+- the Kotlin `iosTest` source sets;
+- the `apple-shared` job, which builds the framework, runs the Native tests, runs the simulator launch check and runs the XCUITest suite on the newest iPhone simulator. It is triggered for `iosApp/`, `*/src/ios*` and the workflow, and exports review screenshots;
+- the Android instrumented matrix (API 28, 35, 36);
+- the API 35 optimised release gate;
+- the canonical screenshots.
+
+**No new permanent CI job is proposed.** No existing test is removed or weakened.
+
+## Where each check can run
+
+| Check | Local (Linux container) | Existing Apple CI | iOS simulator | Physical iPhone | Owner-provided signing |
+| --- | --- | --- | --- | --- | --- |
+| Shared Kotlin (JVM) tests and Android unit tests | ✓ | — | — | — | — |
+| Kotlin/Native `iosTest`: coordinator, routes, notification router, runtime | ✗ needs macOS | ✓ (`apple-shared`) | — | — | — |
+| Native navigation: tabs, Back, swipe-back, reselect, stack and scroll preservation | ✗ | ✓ XCUITest | ✓ | spot-check | ✓ to install |
+| Liquid Glass appearance | ✗ | ✓ screenshots on the iOS 26.x simulator | ✓ | ✓ | ✓ |
+| Older-iOS fallback (16–25) | ✗ | ~ only if an older runtime can be installed on the runner (unverified) | ✓ with an older runtime | ✓ on an older device | ✓ |
+| Deep link and notification routing | ✗ | ✓ router unit tests, plus XCUITest with an injected response | ✓ | ✓ real taps | ✓ |
+| App recreation, background and foreground | ✗ | ~ XCUITest background and activate | ✓ | ✓ | ✓ |
+| Recording continuity (GPS, lock screen) | ✗ | ~ the existing time-only live-coach test | ~ simulated location | ✓ required | ✓ |
+| Keyboard and sheet interactions | ✗ | ✓ | ✓ | spot-check | ✓ |
+| Light and dark, Dynamic Type, Reduce Motion and Transparency, Increase Contrast | ✗ | ✓ light and dark screenshots; ~ settings through `simctl` | ✓ | ✓ | ✓ |
+| VoiceOver | ✗ | ~ accessibility-element assertions | ~ Accessibility Inspector | ✓ required | ✓ |
+| Android regression | ✓ JVM and lint | ✓ full matrix, optimised gate and canonical screenshots | — | — | — |
+| Android signed upgrade 0.22 → 0.23 | ✓ emulator (6E) | ✓ CI `UPGRADE_CHECK` | — | Galaxy S24 (owner) | production key in CI only |
+
+"Owner-provided signing" means installing on a physical iPhone needs the owner's own Apple ID signing. Race Day Dreams does not introduce Apple signing.
+
+## Scenarios
+
+### Native navigation (6B)
+
+1. **Fresh start.** Five tabs, Home selected. The labels are Home, Plan, Calendar, Progress and Strength, each with its symbol. VoiceOver reads "Home, tab, 1 of 5, selected".
+2. **Nested push, then switch tabs.**
+   - Strength › Exercises › an exercise detail, scrolled halfway.
+   - Switch to Plan, then back to Strength: the same exercise is shown at the same scroll position.
+   - Reselect Strength: it pops to the Strength root.
+3. **Back.** Settings › Body measurements › Back returns to Settings, not Home (N23-01). The edge-swipe gesture does the same. A long press on Back shows the stack history.
+4. **Each former `ApplePage` destination is reachable.** There is a checklist of the 34 values against the routes.
+5. **No duplicate Back buttons or titles** on any pushed shared screen (N23-08).
+6. **Settings** opens as a sheet and Done dismisses it. Restoring a backup reopens the session once and resets every stack to its root.
+7. **Recording.**
+   - The Record bar button presents recording full screen, and the tab bar is hidden.
+   - Swipe-down is blocked while recording is active or finishing.
+   - Minimise shows the accessory (iOS 26) or the banner (older iOS); tapping it returns to recording.
+8. **Startup.** Exactly one session is opened, checked through a test-only counter exposed in the debug build. No placeholder flashes after the app is ready.
+
+### Interactions (6C)
+
+1. **Dates.** Race date, plan start, unavailable date, result date, assessment run date and shoe purchase date all use the native picker. The stored values equal the 0.22 text-entry values for the same date, in UTC± time zones, and across a DST boundary.
+2. **Destructive confirmations.** Destructive styling and Cancel. Cancel leaves the data unchanged.
+3. **Numeric fields.** "Done" dismisses the keyboard, and the focused field stays above it in the gym builder and the historical strength form. This repeats the 0.22 keyboard-race case.
+4. **VoiceOver focus.** Focus lands on the new screen's title after a push. Focus is contained in sheets.
+
+### Notifications and lifecycle (6D)
+
+1. **Router unit tests.**
+   - A new payload parses. A legacy identifier `org.racedaydreams.evening.<id>` parses. Unknown identifiers are ignored.
+   - Resolution covers planned, completed, moved, replaced, deleted and plan-deleted workouts.
+   - Only the latest pending request is kept, and it is consumed once.
+2. **XCUITest with an injected response:**
+   - a cold launch with a pending route;
+   - a warm route while on another tab;
+   - a route while Settings is presented (the sheet is dismissed first);
+   - a repeated activation.
+3. **Foreground delivery** follows the owner's decision (banner or silent).
+4. **Background and foreground** during recording. The elapsed time continues and no second session opens.
+5. **Physical iPhone (owner):** real taps from Notification Centre and the lock screen, with the app terminated, backgrounded and open.
+
+### Older-iOS fallback
+
+- The app is built with `IPHONEOS_DEPLOYMENT_TARGET = 16.0`, unchanged, and must compile without availability warnings.
+- iOS 26-only APIs (the tab accessory and minimise behaviour) are guarded. In Swift this means `#available(iOS 26, *)`; in Kotlin, a runtime OS-version check.
+- **Runtime verification on iOS 16–25 is not available on the current CI image,** which has only the 26.2, 26.4 and 26.5 runtimes. Options for 6E, for owner choice:
+  - a one-off manual run that downloads an older simulator runtime, if the runner permits (unverified);
+  - an owner check on an older iPhone.
+
+  The result is recorded as untested if neither is possible.
+
+### Liquid Glass
+
+- **Screenshots on the newest iOS 26 simulator**, in light and dark: tab roots, a pushed detail with content scrolling under the bars, the Settings sheet, and recording.
+- **Checks:**
+  - the bars are system glass, not a Compose surface;
+  - no custom background is set on the bars;
+  - the content stays legible;
+  - Reduce Transparency and Increase Contrast render opaque or high-contrast bars, captured through `simctl` accessibility settings where supported.
+
+### Android regression
+
+- **Canonical screenshots** (524) are regenerated and must be **identical**.
+- The **instrumented suites** at API 28, 35 and 36 and the **API 35 optimised gate** must pass unchanged.
+- **Release APK size** is compared with 22,912,796 bytes; a difference over a few KB must be explained.
+- **No change** to permissions, minSdk 28, R8 rules, exercise artwork or Dream Routes assets.
+
+## Physical checks (owner, outstanding)
+
+- An iPhone on iOS 26:
+  - Liquid Glass bars;
+  - swipe-back;
+  - recording with the screen locked;
+  - reminder taps from the lock screen;
+  - HealthKit import;
+  - VoiceOver and Dynamic Type at the largest sizes.
+- An iPhone on iOS 16–18 (if available): the fallback appearance and behaviour.
+- The 0.22 physical items remain open: S24 GPS and Samsung Health, Android notification taps, Android signed upgrade on a phone, battery, size and startup, TalkBack, and long iOS background periods (H22-06).
