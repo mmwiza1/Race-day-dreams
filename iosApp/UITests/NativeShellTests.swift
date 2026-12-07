@@ -85,21 +85,26 @@ final class NativeShellTests: XCTestCase {
         let top = control("No runs yet", in: app)
         XCTAssertTrue(top.waitForExistence(timeout: 15))
         XCTAssertTrue(reveal("Running PBs", in: app))
-        for _ in 0..<2 where top.exists {
+        for _ in 0..<3 where isVisible(top, in: app) {
             app.swipeUp()
             settle()
         }
-        XCTAssertFalse(top.exists, "Progress did not scroll away from its top")
+        XCTAssertFalse(isVisible(top, in: app), "Progress did not scroll away from its top")
 
         // Switching tabs keeps Progress where it was.
         selectTab("Calendar", in: app)
         selectTab("Progress", in: app)
         settle()
-        XCTAssertFalse(top.exists, "Switching tabs lost the Progress scroll position")
+        XCTAssertFalse(isVisible(top, in: app), "Switching tabs lost the Progress scroll position")
 
         // Reselecting the tab at its root scrolls back to the top.
         selectTab("Progress", in: app)
-        XCTAssertTrue(top.waitForExistence(timeout: 15))
+        var returned = false
+        for _ in 0..<10 where !returned {
+            settle()
+            returned = isVisible(top, in: app)
+        }
+        XCTAssertTrue(returned, "Reselecting Progress did not scroll it back to the top")
     }
 
     func testSettingsSheetKeepsItsOwnStackAndCloses() {
@@ -111,6 +116,8 @@ final class NativeShellTests: XCTestCase {
         XCTAssertTrue(settingsBar.waitForExistence(timeout: 15))
         XCTAssertTrue(settingsBar.buttons["Done"].isHittable)
         // The tab bar is not offered under the sheet's own stack.
+        // Body measurements lives in the Health and connected data group, as on Android.
+        tap("Health and connected data", in: app)
         tap("Body measurements and protein", in: app)
         let bodyBar = app.navigationBars["Body measurements"]
         XCTAssertTrue(bodyBar.waitForExistence(timeout: 15))
@@ -277,6 +284,8 @@ final class NativeShellTests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 15))
         settle()
         attachScreenshot("ios-shell-settings-\(appearance)", app)
+        // Body measurements lives in the Health and connected data group, as on Android.
+        tap("Health and connected data", in: app)
         tap("Body measurements and protein", in: app)
         XCTAssertTrue(app.navigationBars["Body measurements"].waitForExistence(timeout: 15))
         settle()
@@ -383,6 +392,16 @@ final class NativeShellTests: XCTestCase {
         return false
     }
 
+    /// On screen between the bars. Compose keeps off-screen rows of a plain scrolling column in the
+    /// accessibility tree, so `exists` alone does not show whether a row was scrolled away.
+    private func isVisible(_ element: XCUIElement, in app: XCUIApplication) -> Bool {
+        guard element.exists else { return false }
+        let frame = element.frame
+        let top = app.navigationBars.firstMatch.frame.maxY
+        let bottom = app.tabBars.firstMatch.exists ? app.tabBars.firstMatch.frame.minY : app.frame.maxY
+        return !frame.isEmpty && frame.midY > top && frame.midY < bottom
+    }
+
     private func settle() {
         Thread.sleep(forTimeInterval: 1.0)
     }
@@ -406,6 +425,8 @@ final class NativeShellTests: XCTestCase {
             app.swipeUp()
             settle()
         }
+        // Evidence for the job log: what the screen offered instead.
+        print("RDD-UNREACHED \(label)\n\(app.debugDescription.prefix(20000))")
         XCTFail("Could not reach \(label)", file: file, line: line)
     }
 }

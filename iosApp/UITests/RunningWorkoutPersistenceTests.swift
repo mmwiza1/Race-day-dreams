@@ -392,6 +392,8 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
             app.swipeUp()
             settle()
         }
+        // Evidence for the job log: what the screen offered instead.
+        print("RDD-UNREACHED \(label)\n\(app.debugDescription.prefix(20000))")
         XCTFail("Could not reach \(label)", file: file, line: line)
     }
 }
