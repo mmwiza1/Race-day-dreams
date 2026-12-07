@@ -1,5 +1,14 @@
 # 0.22 hardening handover
 
+- **0.22.0-test1 / 35 is published (Part 5E).** Read the [5E release record](PART_5E_RELEASE.md).
+  - **Main:** `ebd2226383d1086b8bb7d4b526ca162c90ec3592`. PR #62 was merged as `5f00d6ab`, then PR #63, a test-only fix, merged as `ebd22263`.
+  - **Release run:** [47721663844](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47721663844), attempt 3.
+  - **APK:** signed, 22,912,796 bytes, SHA-256 `c1f229158652d5ad7eddf405cf3f3c07ce0eb4337b6b29656038e7b32e61ba89`, certificate pin unchanged. This is 54.53% smaller than 0.21.
+  - **Signed upgrade:** published 0.21 → published 0.22 preserved all data on the API 28 emulator.
+  - **Open:** physical-device acceptance (owner tasks in the record).
+  - **Next:** 0.23 (iOS reminder-tap routing) is not started and needs owner approval. Issue #61 is planned for 0.24.
+- Everything below is the history of Parts 5A–5D.
+
 - Repository `mmwiza1/Race-day-dreams`. Integration branch `feature/0.22-hardening`, based on verified main `28a75779f7be9ee67a305a52d5e372171216d79a`. Published build is 0.21.0-test1 / 34. Proposed 0.22.0-test1 / 35 stays provisional until 5E. The Part 5A checkpoint was `6b4ec8526a0f9d864d0cf820671ad8b694177f7f`.
 - Part 5B is on [draft PR #62](https://github.com/mmwiza1/Race-day-dreams/pull/62). Read the [implementation record](PART_5B_IMPLEMENTATION.md) for reproduction and exact verification. H22-01, H22-03 and H22-04 are implemented. The Apple SQLite cancellation probe is test-only and does not by itself establish an active-recorder defect.
 - Part 5B is complete for owner review. The [focused Android and Apple gates](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47630186580) passed on `17858263d2d307d6a7219652ffd887847d72f39d`. The [formatting retry](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47630186480/job/146023336667) passed on the same head. The follow-up handover commit changes only documentation and review images.

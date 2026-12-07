@@ -15,7 +15,16 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.22 Part 5D complete for owner review
+## Current checkpoint — 0.22.0-test1 / 35 published (Part 5E complete)
+
+- **Main and published build:** 0.22.0-test1 / 35 at `ebd2226383d1086b8bb7d4b526ca162c90ec3592`. Release run [47721663844](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47721663844). Read the [5E release record](docs/hardening-0.22/PART_5E_RELEASE.md) and [handover](docs/hardening-0.22/HANDOVER.md).
+- **APK:** signed, 22,912,796 bytes, SHA-256 `c1f229158652d5ad7eddf405cf3f3c07ce0eb4337b6b29656038e7b32e61ba89`, pinned certificate `e7af758a…929d`.
+- **Upgrade:** the authentic signed 0.21 → 0.22 upgrade preserved all data on the API 28 emulator.
+- **Release gate:** the API 35 optimised gate runs before publication.
+- **Open:** physical-device acceptance (S24 GPS and locked screen, Samsung Health and Health Connect latency, notification taps, physical signed upgrade, battery, size and startup, TalkBack, iPhone and VoiceOver, long iOS background periods). H22-05 is partial, H22-06 not reproduced, H22-07 and H22-09 deferred.
+- **Next:** 0.23 (iOS reminder-tap routing) needs explicit owner approval and has not started. Issue #61 is planned for 0.24.
+
+## Previous checkpoint — 0.22 Part 5D complete for owner review
 
 - Continue on `feature/0.22-hardening` and [draft PR #62](https://github.com/mmwiza1/Race-day-dreams/pull/62), from approved Part 5C `c1d6952e`. Read the [5D implementation](docs/hardening-0.22/PART_5D_IMPLEMENTATION.md), [APK optimisation results](docs/hardening-0.22/APK_OPTIMISATION_RESULTS.md) and [handover](docs/hardening-0.22/HANDOVER.md).
 - **Release build:** R8 and resource shrinking are on: 22,865,325 bytes, against 50,359,252 for the matched unoptimised build. Guava is 33.7.2-android and preview tooling is debug-only.
