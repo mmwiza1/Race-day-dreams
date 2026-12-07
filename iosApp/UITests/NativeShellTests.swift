@@ -312,8 +312,9 @@ final class NativeShellTests: XCTestCase {
     private func diagnosticsText(_ app: XCUIApplication) -> String {
         let label = app.descendants(matching: .any)["rdd-shell-diagnostics"]
         guard label.waitForExistence(timeout: 10) else { return "unavailable" }
-        // Refreshed every two seconds and after each navigation.
-        Thread.sleep(forTimeInterval: 2.5)
+        // Refreshed every three seconds and after each navigation; released screens are counted
+        // after a garbage collection the app requests every twelve seconds.
+        Thread.sleep(forTimeInterval: 3.5)
         return label.label
     }
 
@@ -329,7 +330,7 @@ final class NativeShellTests: XCTestCase {
     }
 
     private func waitForHosts(atMost limit: Int, in app: XCUIApplication) -> Bool {
-        for _ in 0..<8 {
+        for _ in 0..<12 {
             if let hosts = diagnostics(app)["hosts"], hosts <= limit { return true }
         }
         return false

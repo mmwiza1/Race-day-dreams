@@ -166,6 +166,7 @@ internal class IosShell(
     private var recordingStack: UIKitStack? = null
     private var minimised = false
     private var diagnosticsTimer: NSTimer? = null
+    private var diagnosticsTicks = 0
 
     init {
         for ((tab, nav) in navs) {
@@ -188,10 +189,15 @@ internal class IosShell(
         }
         if (uiTest) {
             root.showDiagnostics = true
+            // Cheap reads only. A forced full collection on the main thread every tick kept the
+            // app from ever idling on the loaded CI simulator (apple-shared run 47807227440), so
+            // collection is only requested, off the main thread, every fourth tick.
             diagnosticsTimer =
-                NSTimer.scheduledTimerWithTimeInterval(2.0, repeats = true) { _ ->
+                NSTimer.scheduledTimerWithTimeInterval(3.0, repeats = true) { _ ->
+                    if (++diagnosticsTicks % 4 == 0) kotlin.native.runtime.GC.schedule()
                     refreshDiagnostics()
                 }
+            diagnosticsTimer?.tolerance = 1.0
         }
     }
 
@@ -393,7 +399,6 @@ internal class IosShell(
 
     internal fun refreshDiagnostics() {
         if (!uiTest) return
-        kotlin.native.runtime.GC.collect()
         val created = IosShellDiagnostics.hostsCreated.value
         val released = IosShellDiagnostics.hostsReleased.value
         val onStacks =
@@ -653,6 +658,7 @@ internal class IosShellRootController : UIViewController(nibName = null, bundle 
     }
 
     fun setDiagnostics(text: String) {
+        if (diagnostics.text == text) return
         diagnostics.text = text
         diagnostics.accessibilityLabel = text
     }
