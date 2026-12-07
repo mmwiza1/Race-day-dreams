@@ -27,6 +27,20 @@ See the [5C implementation record](PART_5C_IMPLEMENTATION.md). `ReminderRoutingT
 
 See the [5D implementation record](PART_5D_IMPLEMENTATION.md#verification). The draft gate's focused instrumented classes (875 tests) ran against the R8-optimised `optimisedTest` build on CI emulators at API 28, 35 and 36. They cover Health Connect zero-work refresh and aggregate counters, Strength and Gym Now, recording, routing, backup and Dream Routes. The exact release APK was compared for badging and components, then launched in place over seeded 0.21 data. In a test-signed in-place upgrade from the 0.21 source, the optimised code read back an identical data fingerprint. SQLite integrity and foreign-key checks passed. The authentic signed 0.21 → candidate upgrade is deferred to 5E.
 
+## Part 5E executed evidence
+
+See the [5E release record](PART_5E_RELEASE.md).
+
+- **Main CI on `ebd22263`:**
+  - 919 debug instrumented tests at each of API 28, 35 and 36;
+  - the API 35 optimised gate, 876 tests across 166 classes;
+  - the test-signed upgrade gate;
+  - Apple shared and device jobs.
+- **Published artifacts, downloaded and verified:** checksums, the versioned and `latest` copies are byte-identical, the pinned v3 signer, versionCode 35, the APK is not debuggable, and the manifest and build info match.
+- **Authentic signed upgrade (API 28 emulator):** published signed 0.21 → published signed 0.22 installed in place. Every row was preserved, integrity was `ok` with 0 foreign-key violations, and the app launched with no crash.
+
+The optimised gate covers code compiled from the same source; it is not a complete test of the distributed binary. Physical-device checks below remain open.
+
 ## Physical checks still open
 
 - Galaxy S24 outdoor GPS and locked-screen continuity, including pre-run readiness, permission change, interruption and battery state. Compare evidence and distance against an independent source. Keep time-only and partial recordings honest.

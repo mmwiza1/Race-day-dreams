@@ -14,6 +14,18 @@ H22-02 was reproduced at the real notification boundary on API 28 and is correct
 
 H22-11 is implemented and retained. The release build is R8-optimised with resource shrinking: 50,359,252 → 22,865,325 bytes (−54.60%) against the matched unoptimised build. The instrumented focus suites pass on the optimised code at API 28, 35 and 36. H22-08 is remediated at the dependency level: Guava resolves to 33.7.2-android, outside all three recorded advisory ranges. This is not a claim of prior exploitability or of a complete audit. The optimised runs also exposed a navigation-graph race in the Part 5C notification routing, now corrected. See the [5D record](PART_5D_IMPLEMENTATION.md) and [results](APK_OPTIMISATION_RESULTS.md).
 
+## Part 5E disposition (released in 0.22.0-test1 / 35)
+
+0.22.0-test1 / 35 is published from main `ebd22263`. See the [5E release record](PART_5E_RELEASE.md).
+
+- **Fixed and verified:** H22-01, H22-02 (with both notification crash corrections: the update notification arriving before the navigation graph, and routing waiting for the graph), H22-03, H22-04, H22-10 and H22-11.
+- **Fixed at the dependency level:** H22-08. This is not an independent advisory verification.
+- **Partially verified:** H22-05.
+- **Not reproduced:** H22-06.
+- **Deferred:** H22-07 and H22-09.
+- **Physical-device acceptance:** remains open.
+- **Carried forward:** iOS reminder-tap routing to 0.23, and issue #61 to 0.24.
+
 ## Confirmed defects
 
 | ID | Platform and severity | Reproduction, expected and actual | Root cause, user impact and evidence | Proposed correction, complexity and tests |
