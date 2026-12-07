@@ -37,6 +37,7 @@ import org.racedaydreams.domain.settings.ColourDiscipline
 import platform.CoreGraphics.CGRectMake
 import platform.Foundation.NSProcessInfo
 import platform.Foundation.NSTimer
+import platform.Foundation.setValue
 import platform.UIKit.*
 import platform.darwin.*
 
@@ -189,9 +190,8 @@ internal class IosShell(
         }
         if (uiTest) {
             root.showDiagnostics = true
-            // Cheap reads only. A forced full collection on the main thread every tick kept the
-            // app from ever idling on the loaded CI simulator (apple-shared run 47807227440), so
-            // collection is only requested, off the main thread, every fourth tick.
+            // Cheap reads only; a collection is requested (not forced on the main thread) every
+            // fourth tick so released hosts are counted without stalling the UI tests.
             diagnosticsTimer =
                 NSTimer.scheduledTimerWithTimeInterval(3.0, repeats = true) { _ ->
                     if (++diagnosticsTicks % 4 == 0) kotlin.native.runtime.GC.schedule()
@@ -617,8 +617,9 @@ internal class IosShellRootController : UIViewController(nibName = null, bundle 
         if (showDiagnostics) {
             diagnostics.alpha = 0.02
             diagnostics.setFrame(CGRectMake(0.0, 0.0, 2.0, 2.0))
-            (diagnostics as UIAccessibilityIdentificationProtocol).accessibilityIdentifier =
-                "rdd-shell-diagnostics"
+            // UIView adopts the identification protocol in an Objective-C category, which the
+            // Kotlin cast does not see (the cast threw at launch): set it by key-value coding.
+            diagnostics.setValue("rdd-shell-diagnostics", forKey = "accessibilityIdentifier")
             diagnostics.isAccessibilityElement = true
             view.addSubview(diagnostics)
         }
