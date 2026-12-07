@@ -93,10 +93,13 @@ class CoachingInteractionTest {
         choose("Add another exercise", "Ski Ergometer")
         enter("Duration (seconds or m:ss)", "30")
         press("Add set")
+        // The Duration field still holds the keyboard; close it so the dialog and the resized form
+        // settle before the summary is checked (the optimised build raced the keyboard here).
+        androidx.test.espresso.Espresso.closeSoftKeyboard()
         press("Finish workout")
         compose.onNodeWithText("Include exercise").assertIsDisplayed().performClick()
-        compose.onNodeWithText("2 exercises · 2 sets").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Saved exercises").performScrollTo().assertIsDisplayed()
+        scrolledIntoView("2 exercises · 2 sets")
+        scrolledIntoView("Saved exercises")
         compose.reviewRootCapture(context, "historical-multi-exercise")
         press("Finish workout")
         compose.waitUntil(20_000) { CoachingStore(context).strength().size == 1 }
@@ -313,6 +316,13 @@ class CoachingInteractionTest {
             TrainingPlan("test-plan",today,today.plusWeeks(8),emptyList(),listOf(workout))))
     }
     private fun launch(){scenario=ActivityScenario.launch(CoachActivity::class.java);await("Today")}
+    /** Scrolls to [text] and requires it on screen, retrying while a dialog or keyboard transition settles. */
+    private fun scrolledIntoView(text:String){
+        compose.waitUntil(10_000){
+            compose.onNodeWithText(text).performScrollTo()
+            runCatching{compose.onNodeWithText(text).assertIsDisplayed()}.isSuccess
+        }
+    }
     private fun await(text:String){compose.waitUntil(20000){compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()};compose.waitForIdle()}
     private fun choosePastDate(label:String){
         compose.onNodeWithText("$label: ${friendlyDate(LocalDate.now())}").performScrollTo().performClick()
