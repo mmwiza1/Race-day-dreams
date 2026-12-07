@@ -483,6 +483,27 @@ jobs:
           xcrun xcresulttool export attachments --path "$RUNNER_TEMP/rdd-ios-shell.xcresult" --output-path "$out/shell"
           ls -la "$out" "$out/shell"
           test -s "$out/manifest.json" && test -s "$out/favourite/manifest.json" && test -s "$out/shell/manifest.json"
+          # Reviewable native-shell screenshot bytes, as the Android workflow logs its canonical
+          # renders: text-only repository connectors can reconstruct them. UI-test fixtures only
+          # (a separate empty database); downscaled JPEG copies keep the log small.
+          review="$RUNNER_TEMP/rdd-ios-shell-review"
+          rm -rf "$review"; mkdir -p "$review"
+          python3 - "$out/shell" "$review" <<'PYSHELL'
+          import base64, json, subprocess, sys
+          from pathlib import Path
+          source, review = Path(sys.argv[1]), Path(sys.argv[2])
+          for test in json.loads((source / 'manifest.json').read_text()):
+              for item in test.get('attachments', []):
+                  name = item.get('suggestedHumanReadableName', '')
+                  exported = source / item.get('exportedFileName', '')
+                  if not name.startswith('ios-shell-') or exported.suffix != '.png':
+                      continue
+                  label = name.split('_')[0]
+                  small = review / f'{label}.jpg'
+                  subprocess.run(['sips', '-Z', '900', '-s', 'format', 'jpeg', '-s', 'formatOptions', '70',
+                                  str(exported), '--out', str(small)], check=True, capture_output=True)
+                  print('IOS_SHELL_SCREENSHOT ' + json.dumps({'name': label, 'base64': base64.b64encode(small.read_bytes()).decode()}))
+          PYSHELL
       - uses: actions/upload-artifact@v4
         if: ${{ steps.ios_review_screenshots.outcome == 'success' }}
         with:
