@@ -24,7 +24,8 @@ No new jobs were added.
 | 47855775830 | 53a352e8 | Apple failed | All 9 shell tests passed. The workout test's "Save step" was behind the number pad: the keyboard was handled twice (N23-21). |
 | 47871688594 | 211ba590 | Apple failed | The keyboard fix works: all 5 workout and Health tests passed. 8 of 9 shell tests passed; the cancelled swipe-back was released as a flick by the test. |
 | 47892629860 | 6ffe174b | Apple failed (time limit only) | All 5 workout, the favourite and all 9 shell tests passed. The lifecycle test took 382 s against the shell invocation's 300 s allowance, so xcodebuild reported it as failing; it now runs in its own invocation with 600 s (as the favourite test has 420 s). `apple-device` (unsigned iPhone build) passed. |
-| FINAL_RUN | FINAL_HEAD | FINAL_RESULT | Final verification run. |
+| 47904167922 | 603cf69e | **Passed** | All 5 workout tests, the favourite test and all 9 shell tests (lifecycle in its own invocation: 497 s within 600 s). Light and dark review screenshots exported and inspected. |
+| BANNER_RUN | BANNER_HEAD | BANNER_RESULT | Re-run after the banner contrast fix (red #D70015). |
 | 47891816461 | 6ffe174b | Passed | Dispatch with `optimised_android` (API 35): the focused Android classes against the R8-optimised build. |
 | 47892630088 | 6ffe174b | Passed | Full Android matrix (PR marked ready with owner approval): API 28, 35 and 36, formatting, guidance completeness and canonical screenshots. |
 
@@ -48,7 +49,7 @@ reach tabs through `app.tabBars.buttons[...]` and Settings/Record through
 
 ## Memory and lifecycle
 
-From `testLifecycleCheckpoints` in run 47871688594 (the label only exists in UI-test launches):
+From `testLifecycleCheckpoints` in run 47871688594 (run 47904167922 repeated it: 52 / 67 / 68 / 72 / 74 / 74 MB, hosts back to 5 at every checkpoint) (the label only exists in UI-test launches):
 
 | Checkpoint | Sessions | Closed | Live hosts | On stacks | Compositions | Footprint |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -73,7 +74,21 @@ From `testLifecycleCheckpoints` in run 47871688594 (the label only exists in UI-
 
 ## Screenshots
 
-SCREENSHOT_REVIEW
+22 screenshots from run 47904167922 (iPhone simulator, iOS 26, light and dark), each inspected:
+
+| Screen | Light and dark review |
+| --- | --- |
+| Home, Plan, Calendar, Progress, Strength | Native Liquid Glass tab bar with SF Symbols and labels; the selected tab is tinted. Native navigation bar with the title, a Record glass button and a Settings gear on every root; no Back button on roots. Content starts below the bar and ends above the tab bar; nothing is clipped. Progress keeps green and Strength purple; both are legible in dark mode. |
+| Pushed detail (Progress › Race results) | Native glass Back button and title; the shared screen's own Back is hidden; the tab bar stays visible. |
+| Settings sheet | Page sheet over a dimmed app, title "Settings" and a native Done (rendered as the iOS 26 checkmark); the tab bar is hidden underneath. The shared screen also shows its own "Settings" heading (N23-23). |
+| Settings › Body measurements | Pushed inside the sheet's own stack with a native Back; Back returns to Settings (UI test). |
+| Recording, idle | Full screen with a Close (×) button; no tab bar. |
+| Recording, active | Full screen with a Minimise (chevron) button; Pause and Finish & save stay above the home indicator. |
+| Minimised recording | Plan tab with a "Recording in progress · Return" banner above the tab bar. White on `systemRed` measured 3.55:1 (light) and 3.41:1 (dark), below 4.5:1 for 17 pt text. Fixed to #D70015 (5.38:1); the re-run screenshots confirm it (N23-22). |
+
+Observations, not defects:
+- Calendar, Progress and Strength titles sit at the leading edge and Home and Plan are centred: UIKit moves a centred title that would collide with the trailing Record and Settings buttons.
+- The simulator status bar shows real times (8:59–9:05); no status-bar override was used.
 
 ## Where the evidence is
 

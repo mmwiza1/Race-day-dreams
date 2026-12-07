@@ -41,6 +41,8 @@ Build a native UIKit shell: one `UITabBarController` with a `UINavigationControl
 
 Each part stops for owner review.
 
+The Android canonical-screenshot digest includes `sharedUi/src/iosMain`, so every iOS change after the 6B capture (`a0dd59da`) makes it stale. The ready-PR run before merging re-captures and commits it automatically, as in 6B; main requires it to match.
+
 ## Constraints to preserve
 
 Keep these unchanged:

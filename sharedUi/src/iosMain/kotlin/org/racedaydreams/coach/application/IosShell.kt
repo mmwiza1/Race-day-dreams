@@ -611,7 +611,10 @@ internal class IosShellRootController : UIViewController(nibName = null, bundle 
         banner.titleLabel?.font = UIFont.preferredFontForTextStyle(UIFontTextStyleHeadline)
         banner.titleLabel?.adjustsFontForContentSizeCategory = true
         banner.setTitleColor(UIColor.whiteColor, forState = UIControlStateNormal)
-        banner.backgroundColor = UIColor.systemRedColor
+        // White headline text on systemRed is about 3.5:1. Apple's increased-contrast red
+        // (#D70015) gives 5.4:1 in light and dark, above the 4.5:1 that 17 pt text needs.
+        banner.backgroundColor =
+            UIColor.colorWithRed(red = 0xD7 / 255.0, green = 0.0, blue = 0x15 / 255.0, alpha = 1.0)
         banner.layer.cornerRadius = 14.0
         banner.accessibilityLabel = "Return to recording"
         banner.accessibilityHint = "A run is being recorded."

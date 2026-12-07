@@ -90,3 +90,5 @@ New in 6B:
 | N23-19 | Memory comparison with the 0.22 single-controller host was not feasible in one run. | Accepted; in-run release checks instead. |
 | N23-20 | Kotlin/Native casts to protocols that UIKit adopts in Objective-C categories throw at run time (the diagnostics label stalled UI-test launches). | **Fixed in 6B** (key-value coding). Avoid such casts. |
 | N23-21 | `ComposeUIViewController`'s default `FocusableAboveKeyboard` slid content up on top of the keyboard insets, leaving the end of long forms behind the keyboard. | **Fixed in 6B** (`OnFocusBehavior.DoNothing`); 6C should still check keyboard layouts on device. |
+| N23-22 | The interim "Return to recording" banner used white headline text on `systemRed` (3.4–3.55:1). | **Fixed in 6B**: #D70015, 5.38:1 in light and dark. The 6D accessory replaces it. |
+| N23-23 | The Settings sheet shows the native title "Settings" and the shared screen's own "Settings" heading. | Minor; left for 6C with other in-screen headings (N23-08 kept section controls by design). |
