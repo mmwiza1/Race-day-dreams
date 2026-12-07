@@ -6,6 +6,8 @@ This is a proposed sequence for owner approval. Each part is developed on `featu
 
 ## Part 6B: native iOS application shell
 
+**Status: implemented for owner review** — see [PART_6B_IMPLEMENTATION.md](PART_6B_IMPLEMENTATION.md) and [NATIVE_SHELL_VERIFICATION.md](NATIVE_SHELL_VERIFICATION.md). The app-delegate adaptor (scope item 8) moves to 6D with the notification delegate that needs it.
+
 - **Classification:** MAJOR (iOS host architecture). There is no shared-domain or Android navigation change.
 - **Scope.**
   1. **Runtime.** `IosAppRuntime` is a process-scoped owner of `AppleCoachSession`, with a readiness state. Restore keeps its close-and-reopen and resets the stacks.

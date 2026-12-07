@@ -1,5 +1,7 @@
 # Native iOS architecture proposal (0.23)
 
+> **Approved and implemented (Part 6B).** The owner approved Option C with targeted D controls and decisions 1–9. Differences from this proposal, as built: the first tab stays **Home**; the minimised-recording affordance is an interim banner (the iOS 26 tab accessory is deferred to 6D); content does not scroll under the bars; the app-delegate adaptor is left to 6D. See [PART_6B_IMPLEMENTATION.md](PART_6B_IMPLEMENTATION.md).
+
 **Governing rule:** one application, one coaching engine, one shared data architecture, two native platform experiences. This is a proposal for owner review. Nothing here is implemented.
 
 ## Summary

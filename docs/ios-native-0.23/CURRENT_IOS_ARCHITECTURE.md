@@ -1,5 +1,7 @@
 # Current iOS architecture (0.22.0-test1 / 35)
 
+> **Superseded on `feature/0.23-native-ios` by Part 6B.** This page records the 0.22 host as inspected in 6A. The 6B native shell (UIKit tab bar and navigation stacks coordinated from Kotlin, process-scoped session, Xcode 26.6 pinned) is described in [PART_6B_IMPLEMENTATION.md](PART_6B_IMPLEMENTATION.md).
+
 Source: main `ebd2226383d1086b8bb7d4b526ca162c90ec3592`, inspected in Part 6A. Each statement below names the file it comes from.
 
 ## Toolchain and versions

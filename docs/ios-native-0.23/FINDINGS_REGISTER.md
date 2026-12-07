@@ -1,6 +1,6 @@
-# 0.23 Part 6A findings register (native iOS)
+# 0.23 findings register (native iOS)
 
-Source: main `ebd22263`.
+Source: main `ebd22263` (Part 6A). Part 6B status is in the table [below](#part-6b-status); its evidence is in [NATIVE_SHELL_VERIFICATION.md](NATIVE_SHELL_VERIFICATION.md).
 
 **Evidence types:**
 
@@ -59,3 +59,32 @@ No iOS simulator was available in Part 6A, so no finding is "confirmed by runnin
 | H22-06 | Not reproduced | The ownership precondition is removed by the process-scoped runtime (6B); still needs physical iPhone observation |
 | iOS reminder-tap parity | Open (carried from 0.22) | N23-06, 6D |
 | Issue #61 (exercise catalogue) | Planned for 0.24 | Out of scope |
+
+## Part 6B status
+
+| ID | 6B outcome |
+| --- | --- |
+| N23-01 | **Resolved in 6B.** Native stacks with Back and swipe-back; Settings › Body measurements › Back returns to Settings (coordinator test and `NativeShellTests`). |
+| N23-02 | **Resolved in 6B.** Native `UITabBarController`; hidden only under the Settings sheet and full-screen recording. |
+| N23-03 | **Resolved in 6B.** Independent stacks kept across tab switches; reselect pops to root or scrolls to top. |
+| N23-04 | **Resolved in 6B.** Native navigation bars with titles; Settings and Record are bar buttons on tab roots. |
+| N23-05 | Open, 6C. |
+| N23-06 | Open, 6D. |
+| N23-07 | Open, 6C. |
+| N23-08 | **Resolved in 6B** for stack Backs (hidden on iOS through `LocalHostProvidesNavigation`; Android default unchanged). In-screen section controls are kept by design. |
+| N23-09 | **Resolved in 6B.** `IosAppRuntime` owns the one session; UI tests assert `sessions=1`. H22-06 stays **not reproduced**. |
+| N23-10 | **Mitigated in 6B.** Full-screen recording cannot be swiped away; Minimise/Close is disabled while finishing; a minimised recording stays composed. Session-owned finish remains 6D. H22-05 stays partially verified. |
+| N23-11 | **Resolved in 6B.** Pickers present from the hosting screen controller, including inside the Settings sheet. |
+| N23-12 | Unchanged: the minimised recording stays composed, so heart-rate scanning continues; the ownership decision is 6D. |
+| N23-13 | **Resolved in 6B.** Xcode 26.6 (17F113) pinned and verified in `apple-shared` and `apple-device`. |
+| N23-14 | **Measured in 6B** (see verification). In-run deltas only; no baseline against the old host. |
+| N23-15 | **Partly addressed.** Coordinator scroll-to-top for CoachPage roots. Content does not scroll under the bars (`safeDrawingPadding`): no scroll-edge effect. |
+| N23-16 | **Resolved in 6B.** UI tests use `app.tabBars.buttons[...]` and `app.navigationBars.buttons[...]`; no assertion removed. |
+
+New in 6B:
+
+| ID | Finding | Status |
+| --- | --- | --- |
+| N23-17 | Scroll-to-top on reselection works only for roots built on `CoachPage` (shared `verticalScroll`). Screens with their own `LazyColumn` do not scroll to top. | Known limitation; extend if the owner wants it. |
+| N23-18 | iPad is verified at build level only (no iPad simulator run in CI). | Owner or later part. |
+| N23-19 | Memory comparison with the 0.22 single-controller host was not feasible in one run. | Accepted; in-run release checks instead. |
