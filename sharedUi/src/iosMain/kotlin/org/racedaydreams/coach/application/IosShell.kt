@@ -16,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.uikit.OnFocusBehavior
 import androidx.compose.ui.window.ComposeUIViewController
 import kotlin.concurrent.AtomicInt
 import kotlin.native.ref.WeakReference
@@ -324,7 +325,15 @@ internal class IosShell(
         val bound = (runtime.state.value as? IosAppRuntime.State.Ready)?.generation
         configureBar(host, entry, context)
         host.attach(
-            ComposeUIViewController(configure = { enableBackGesture = false }) {
+            ComposeUIViewController(
+                configure = {
+                    enableBackGesture = false
+                    // The content already keeps clear of the keyboard through its safe-drawing
+                    // insets. The default also slid the whole view up, which under a native bar
+                    // left the end of a form (such as Save step) unreachable behind the keyboard.
+                    onFocusBehavior = OnFocusBehavior.DoNothing
+                }
+            ) {
                 IosHostedRoute(runtime, entry, nav, bound, services, chrome, weakHost)
             }
         )
