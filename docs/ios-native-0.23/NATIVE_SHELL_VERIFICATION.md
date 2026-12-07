@@ -23,9 +23,9 @@ No new jobs were added.
 | 47838946362 | a74aa2e9 | Apple failed | Launch fixed. Four shell-test mistakes: a collapsed Settings group, and `exists` staying true for off-screen Compose rows. |
 | 47855775830 | 53a352e8 | Apple failed | All 9 shell tests passed. The workout test's "Save step" was behind the number pad: the keyboard was handled twice (N23-21). |
 | 47871688594 | 211ba590 | Apple failed | The keyboard fix works: all 5 workout and Health tests passed. 8 of 9 shell tests passed; the cancelled swipe-back was released as a flick by the test. |
-| 47892629860 | 6ffe174b | Apple failed (time limit only) | All 5 workout, the favourite and all 9 shell tests passed. The lifecycle test took 382 s against the shell invocation's 300 s allowance, so xcodebuild reported it as failing; it now runs in its own invocation with 600 s (as the favourite test has 420 s). `apple-device` (unsigned iPhone build) passed. |
-| 47904167922 | 603cf69e | **Passed** | All 5 workout tests, the favourite test and all 9 shell tests (lifecycle in its own invocation: 497 s within 600 s). Light and dark review screenshots exported and inspected. |
-| BANNER_RUN | BANNER_HEAD | BANNER_RESULT | Re-run after the banner contrast fix (red #D70015). |
+| 47892629860 | 6ffe174b | Apple failed (time limit only) | All 4 workout tests, the favourite test and all 9 shell tests passed. The lifecycle test took 382 s against the shell invocation's 300 s allowance, so xcodebuild reported it as failing; it now runs in its own invocation with 600 s (as the favourite test has 420 s). `apple-device` (unsigned iPhone build) passed. |
+| 47904167922 | 603cf69e | **Passed** | All 4 workout tests, the favourite test and all 9 shell tests (lifecycle in its own invocation: 497 s within 600 s). Light and dark review screenshots exported and inspected. |
+| 47922342332 | 293fe0e7 | **Passed (final)** | Re-run after the banner contrast fix. All 14 UI tests passed (5 `RunningWorkoutPersistenceTests` including the favourite relaunch, 9 `NativeShellTests`); `android-shared` passed. The minimised-recording screenshots show the banner at (216, 0, 21) ≈ #D70015 in light and dark. |
 | 47891816461 | 6ffe174b | Passed | Dispatch with `optimised_android` (API 35): the focused Android classes against the R8-optimised build. |
 | 47892630088 | 6ffe174b | Passed | Full Android matrix (PR marked ready with owner approval): API 28, 35 and 36, formatting, guidance completeness and canonical screenshots. |
 
@@ -43,7 +43,7 @@ No new jobs were added.
 | `testScreenshotTour{Light,Dark}` | Captures the review screenshots below. |
 | `testLifecycleCheckpoints` | The memory and release checkpoints below. |
 
-`RunningWorkoutPersistenceTests` (5) and the favourite-relaunch test keep every assertion. They now
+`RunningWorkoutPersistenceTests` (5, including the favourite-relaunch test, which runs in its own invocation) keep every assertion. They now
 reach tabs through `app.tabBars.buttons[...]` and Settings/Record through
 `app.navigationBars.buttons[...]`.
 
@@ -92,7 +92,9 @@ Observations, not defects:
 
 ## Where the evidence is
 
-- **Artifact `ios-review-screenshots`** of run FINAL_RUN, folder `shell/`: the full-resolution
+Use run **47922342332** (the final head before this document's commit).
+
+- **Artifact `ios-review-screenshots`** of run 47922342332, folder `shell/`: the full-resolution
   `ios-shell-*-light.png` and `-dark.png` attachments plus `manifest.json`, and the
   `ios-shell-lifecycle` text attachment.
 - **`apple-shared` job log** of the same run, step "Export named iOS review screenshots": one
