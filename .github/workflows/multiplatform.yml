@@ -356,6 +356,28 @@ jobs:
             sleep 1
           done
           test -s iosApp/build/startup.png
+          # TEMPORARY 0.23 Part 6B diagnosis (remove before the piece is handed over): UI tests
+          # report the app's main thread as never idle. Sample the main thread of a normal launch
+          # and of a UI-test-environment launch so the busy work is named in this log.
+          sample_main_thread() {
+            local label="$1" pid="$2"
+            set +e
+            sleep 20
+            echo "::group::Main-thread sample: $label (pid $pid)"
+            ps -o pid,%cpu,rss,command -p "$pid"
+            sample "$pid" 6 -file "$diagnostics/sample-$label.txt" >/dev/null 2>&1
+            awk '/^Call graph:/{on=1} on && /^ +[0-9]+ Thread_[0-9]+/{n++} on && n<=2' \
+              "$diagnostics/sample-$label.txt" | grep -v '^ *$' | cut -c1-220 | head -160
+            echo "::endgroup::"
+            set -e
+          }
+          sample_main_thread normal "$app_pid"
+          xcrun simctl terminate "$device" org.racedaydreams.ios
+          ui_launch="$(SIMCTL_CHILD_RDD_UI_TEST_DATABASE=uitest-sample.sqlite \
+            xcrun simctl launch "$device" org.racedaydreams.ios 2>&1)" || true
+          echo "$ui_launch"
+          ui_pid="$(printf '%s\n' "$ui_launch" | sed -n 's/^org[.]racedaydreams[.]ios: \([0-9][0-9]*\)$/\1/p')"
+          if [[ "$ui_pid" =~ ^[0-9]+$ ]]; then sample_main_thread uitest "$ui_pid"; fi
           # Release the standalone instance before XCTest launches its own build.
           xcrun simctl terminate "$device" org.racedaydreams.ios
           echo "RDD_IOS_SIMULATOR=$device" >> "$GITHUB_ENV"
