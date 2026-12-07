@@ -449,10 +449,14 @@ jobs:
           # Part 6B native shell (tabs, stacks, Settings sheet, minimised recording, lifecycle
           # checkpoints and light/dark review screenshots): its own invocation and result bundle.
           shell='RaceDayDreamsUITests/NativeShellTests'
+          # The lifecycle checkpoints deliberately repeat tab switches, push/pop, Settings and
+          # recording cycles in one launch and took 382 s in run 47892629860: own invocation.
+          lifecycle="$shell/testLifecycleCheckpoints"
           result=0
           run_suite workout 300 "-skip-testing:$favourite" -skip-testing:"$shell" || result=$?
           run_suite favourite 420 "-only-testing:$favourite" || result=$?
-          run_suite shell 300 "-only-testing:$shell" || result=$?
+          run_suite shell 300 "-only-testing:$shell" "-skip-testing:$lifecycle" || result=$?
+          run_suite lifecycle 600 "-only-testing:$lifecycle" || result=$?
           exit "$result"
       - uses: actions/upload-artifact@v4
         if: ${{ steps.ios_scope.outputs.ui == 'true' && (always()) }}
@@ -465,6 +469,8 @@ jobs:
             ${{ runner.temp }}/rdd-ios-favourite.log
             ${{ runner.temp }}/rdd-ios-shell.xcresult
             ${{ runner.temp }}/rdd-ios-shell.log
+            ${{ runner.temp }}/rdd-ios-lifecycle.xcresult
+            ${{ runner.temp }}/rdd-ios-lifecycle.log
           if-no-files-found: ignore
       - name: Export named iOS review screenshots
         # Evidence for visual review (e.g. the shared dashboards); not a pass/fail gate.
@@ -481,8 +487,10 @@ jobs:
           xcrun xcresulttool export attachments --path "$RUNNER_TEMP/rdd-ios-favourite.xcresult" --output-path "$out/favourite"
           mkdir -p "$out/shell"
           xcrun xcresulttool export attachments --path "$RUNNER_TEMP/rdd-ios-shell.xcresult" --output-path "$out/shell"
-          ls -la "$out" "$out/shell"
-          test -s "$out/manifest.json" && test -s "$out/favourite/manifest.json" && test -s "$out/shell/manifest.json"
+          mkdir -p "$out/lifecycle"
+          xcrun xcresulttool export attachments --path "$RUNNER_TEMP/rdd-ios-lifecycle.xcresult" --output-path "$out/lifecycle"
+          ls -la "$out" "$out/shell" "$out/lifecycle"
+          test -s "$out/manifest.json" && test -s "$out/favourite/manifest.json" && test -s "$out/shell/manifest.json" && test -s "$out/lifecycle/manifest.json"
           # Reviewable native-shell screenshot bytes, as the Android workflow logs its canonical
           # renders: text-only repository connectors can reconstruct them. UI-test fixtures only
           # (a separate empty database); downscaled JPEG copies keep the log small.
@@ -517,7 +525,7 @@ jobs:
         run: |
           set -euo pipefail
           evidence="$RUNNER_TEMP/rdd-ios-workout-failures"
-          for name in workout favourite shell; do
+          for name in workout favourite shell lifecycle; do
             result="$RUNNER_TEMP/rdd-ios-$name.xcresult"
             [ -d "$result" ] || continue
             mkdir -p "$evidence/$name"

@@ -23,8 +23,10 @@ No new jobs were added.
 | 47838946362 | a74aa2e9 | Apple failed | Launch fixed. Four shell-test mistakes: a collapsed Settings group, and `exists` staying true for off-screen Compose rows. |
 | 47855775830 | 53a352e8 | Apple failed | All 9 shell tests passed. The workout test's "Save step" was behind the number pad: the keyboard was handled twice (N23-21). |
 | 47871688594 | 211ba590 | Apple failed | The keyboard fix works: all 5 workout and Health tests passed. 8 of 9 shell tests passed; the cancelled swipe-back was released as a flick by the test. |
+| 47892629860 | 6ffe174b | Apple failed (time limit only) | All 5 workout, the favourite and all 9 shell tests passed. The lifecycle test took 382 s against the shell invocation's 300 s allowance, so xcodebuild reported it as failing; it now runs in its own invocation with 600 s (as the favourite test has 420 s). `apple-device` (unsigned iPhone build) passed. |
 | FINAL_RUN | FINAL_HEAD | FINAL_RESULT | Final verification run. |
-| OPT_RUN | OPT_HEAD | OPT_RESULT | Focused Android classes against the R8-optimised build, API 35. |
+| 47891816461 | 6ffe174b | Passed | Dispatch with `optimised_android` (API 35): the focused Android classes against the R8-optimised build. |
+| 47892630088 | 6ffe174b | Passed | Full Android matrix (PR marked ready with owner approval): API 28, 35 and 36, formatting, guidance completeness and canonical screenshots. |
 
 ## UI tests
 
@@ -85,4 +87,10 @@ SCREENSHOT_REVIEW
 
 ## Android
 
-ANDROID_SECTION
+Android is unchanged in behaviour and appearance:
+
+- **Full matrix** (run 47892630088 on `6ffe174b`): API 28, 35 and 36 each passed 919 instrumentation tests (plus the 25 persistence and draft tests); formatting and guidance completeness passed.
+- **Canonical screenshots:** 524 of 524 verified on every API level. Because shared UI source changed, the `canonical-screenshots` job re-captured them and committed `a0dd59da`. Every one of the 524 PNGs is **pixel-identical** to main (`ebd22263`); only the PNG encoding bytes differ.
+- **Optimised gate** (run 47891816461, API 35, R8-optimised build): passed.
+- **APK size:** the unsigned release APK is **22,865,321 bytes**, the same as main's build (run 47721663844). That build, signed, was the published 22,912,796-byte 0.22.0-test1 APK. The debug APK grew by 16,384 bytes (62,563,084 → 62,579,468), from `HostNavigation.kt` in shared code.
+- Shared-code change seen by Android: the `LocalHostProvidesNavigation` default (`false`) keeps every Back button. No Android source, icon or resource changed.
