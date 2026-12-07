@@ -42,12 +42,12 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         let app = freshApp()
         // A fresh install opens on the first-run choice, which has no Settings action; any tab
         // leaves it, after which Settings is in the top bar.
-        tap("Progress", in: app)
+        selectTab("Progress", in: app)
         XCTAssertTrue(
             control("No runs yet", in: app).waitForExistence(timeout: 15),
             "Tapping Progress did not open Progress: \(app.debugDescription)"
         )
-        tap("Settings", in: app)
+        tapBarButton("Settings", in: app)
         // Settings groups its controls; Apple Health lives under Health and connected data.
         tap("Health and connected data", in: app)
         tap("Weight", in: app)
@@ -64,9 +64,7 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
 
     func testGymNowExposesSharedRestAndWarmupControls() {
         let app = freshApp()
-        let strengthTab = app.buttons["Strength"].firstMatch
-        XCTAssertTrue(strengthTab.waitForExistence(timeout: 15))
-        strengthTab.tap()
+        selectTab("Strength", in: app)
         // The Strength tab opens the shared dashboard; Gym Now is its primary action at the top.
         // iOS exposes only on-screen Compose elements, so wait for the first visible control.
         XCTAssertTrue(control("Gym now", in: app).waitForExistence(timeout: 15))
@@ -95,7 +93,7 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
 
     func testSharedNavigationOpensTrainingProgress() {
         let app = freshApp()
-        tap("Progress", in: app)
+        selectTab("Progress", in: app)
 
         // A fresh install has no runs: Progress says what will appear instead of an empty chart.
         // The populated chart is checked after a real recording in the favourite-workout test.
@@ -105,10 +103,11 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         tap("Running PBs", in: app)
         XCTAssertTrue(control("Record a result", in: app).waitForExistence(timeout: 15))
 
-        tap("Progress", in: app)
+        selectTab("Progress", in: app)
         XCTAssertTrue(control("No runs yet", in: app).waitForExistence(timeout: 15))
-        XCTAssertTrue(control("Record", in: app).isHittable)
-        XCTAssertTrue(control("Settings", in: app).isHittable)
+        // The tab root keeps the native Record and Settings bar buttons.
+        XCTAssertTrue(app.navigationBars.buttons["Record"].isHittable)
+        XCTAssertTrue(app.navigationBars.buttons["Settings"].isHittable)
     }
 
     func testFavouriteSurvivesRelaunchWithoutLocationPermission() {
@@ -124,7 +123,7 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         app.terminate()
         app.launch()
 
-        tap("Record", in: app)
+        tapBarButton("Record", in: app)
         tap("Favourite workouts", in: app)
         tap("Edit My workout", in: app)
         XCTAssertTrue(control("Edit step 1 · run", in: app).waitForExistence(timeout: 15))
@@ -147,7 +146,7 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         // Do not fabricate a route just to make an interrupted run saveable.
         app.terminate()
         app.launch()
-        tap("Record", in: app)
+        tapBarButton("Record", in: app)
         XCTAssertTrue(control("Interrupted recording", in: app).waitForExistence(timeout: 20))
         tap("Discard interrupted recording", in: app)
         tap("Discard", in: app)
@@ -156,7 +155,7 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         verifySavedRoute(in: app)
 
         // The saved run now fills the chart-first Progress dashboard.
-        tap("Progress", in: app)
+        selectTab("Progress", in: app)
         XCTAssertTrue(control("Distance this week", in: app).waitForExistence(timeout: 15))
         // Chart-first Progress: the selected week's runs follow the chart.
         XCTAssertTrue(reveal("Runs this week", in: app))
@@ -164,7 +163,7 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         app.swipeUp()
         settle()
         attachScreenshot("ios-progress-dashboard-scrolled", app)
-        XCTAssertTrue(control("Record", in: app).isHittable)
+        XCTAssertTrue(app.navigationBars.buttons["Record"].isHittable)
     }
 
     func testLiveCoachAdvancesATimedRecoveryWithoutGPSDistance() {
@@ -211,7 +210,7 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         XCTAssertTrue(control("Resume", in: app).waitForExistence(timeout: 15))
         app.terminate()
         app.launch()
-        tap("Record", in: app)
+        tapBarButton("Record", in: app)
         XCTAssertTrue(control("Interrupted recording", in: app).waitForExistence(timeout: 20))
         tap("Discard interrupted recording", in: app)
         tap("Discard", in: app)
@@ -345,6 +344,30 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
     /// A tap during a Compose scroll fling only stops the fling, so let a swipe finish first.
     private func settle() {
         Thread.sleep(forTimeInterval: 1.0)
+    }
+
+    /// The native tab bar (Part 6B): select a tab by its button, never by matching content text.
+    private func selectTab(
+        _ label: String,
+        in app: XCUIApplication,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        let button = app.tabBars.buttons[label]
+        XCTAssertTrue(button.waitForExistence(timeout: 15), "No \(label) tab", file: file, line: line)
+        button.tap()
+    }
+
+    /// A native navigation-bar button (Settings, Record, Done, Back, Minimise recording).
+    private func tapBarButton(
+        _ label: String,
+        in app: XCUIApplication,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        let button = app.navigationBars.buttons[label].firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 15), "No \(label) bar button", file: file, line: line)
+        button.tap()
     }
 
     private func control(_ label: String, in app: XCUIApplication) -> XCUIElement {

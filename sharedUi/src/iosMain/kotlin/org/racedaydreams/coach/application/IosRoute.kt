@@ -1,0 +1,265 @@
+package org.racedaydreams.coach.application
+
+import org.racedaydreams.domain.settings.ColourDiscipline
+import org.racedaydreams.domain.time.LocalDate
+
+/**
+ * The five primary iOS tabs. Labels match Android ("Home", not "Today"). Symbols are SF Symbols
+ * available from iOS 16, the deployment target; [fallbackSymbol] (iOS 13) is used only if the
+ * system cannot supply [symbol].
+ */
+enum class IosTab(val title: String, val symbol: String, val fallbackSymbol: String) {
+    HOME("Home", "house", "house"),
+    PLAN("Plan", "list.bullet.rectangle", "list.bullet"),
+    CALENDAR("Calendar", "calendar", "calendar"),
+    PROGRESS("Progress", "chart.line.uptrend.xyaxis", "chart.bar"),
+    STRENGTH("Strength", "dumbbell", "bolt");
+
+    /** The first screen of this tab's navigation stack. */
+    val root: IosRoute
+        get() =
+            when (this) {
+                HOME -> IosRoute.Home
+                PLAN -> IosRoute.Plan
+                CALENDAR -> IosRoute.Calendar()
+                PROGRESS -> IosRoute.Progress
+                STRENGTH -> IosRoute.StrengthHome
+            }
+
+    /** The discipline whose accent tints this tab's navigation bar actions (owner decision 5). */
+    val barDiscipline: ColourDiscipline?
+        get() = if (this == PROGRESS) ColourDiscipline.PROGRESS else null
+}
+
+/** How the native shell shows a route. */
+enum class IosPresentation {
+    /** The first screen of a tab: selecting the tab shows it. */
+    TAB_ROOT,
+    /** Pushed onto the current navigation stack, with native Back and swipe-back. */
+    PUSH,
+    /** The Settings page sheet, with Done and its own navigation stack. */
+    SETTINGS_SHEET,
+    /** Recording, presented full screen and minimisable while a run is active. */
+    FULL_SCREEN,
+}
+
+/**
+ * One typed destination for every screen the iOS app can show. It replaces the former `ApplePage`
+ * enum and its separate argument variables (workout, activity, exercise, date and session IDs), so
+ * each screen's arguments travel with its route and stay correct on Back.
+ */
+sealed class IosRoute(
+    val title: String,
+    /** The content accent, exactly as the former page used (null keeps the base colours). */
+    val discipline: ColourDiscipline?,
+    /** The former `ApplePage` value this route replaces, for the route-coverage check. */
+    val legacyPage: String,
+) {
+    open val presentation: IosPresentation
+        get() = IosPresentation.PUSH
+
+    // Tab roots.
+    data object Home : IosRoute("Home", null, "START") {
+        override val presentation = IosPresentation.TAB_ROOT
+    }
+
+    data object Plan : IosRoute("Plan", ColourDiscipline.RUNNING, "PLAN") {
+        override val presentation = IosPresentation.TAB_ROOT
+    }
+
+    /**
+     * The calendar. With no arguments it is the Calendar tab's root. With a planned workout or a
+     * strength date it is a detail pushed from the screen that opened it (Plan, Home or Strength),
+     * so Back returns there instead of leaving the person on another tab.
+     */
+    data class Calendar(val workoutId: String? = null, val strengthDate: String? = null) :
+        IosRoute(
+            if (workoutId == null && strengthDate == null) "Calendar"
+            else if (workoutId != null) "Planned workout" else "Strength session",
+            null,
+            "HISTORY",
+        ) {
+        override val presentation: IosPresentation
+            get() =
+                if (workoutId == null && strengthDate == null) IosPresentation.TAB_ROOT
+                else IosPresentation.PUSH
+    }
+
+    data object Progress : IosRoute("Progress", ColourDiscipline.PROGRESS, "PROGRESS") {
+        override val presentation = IosPresentation.TAB_ROOT
+    }
+
+    data object StrengthHome : IosRoute("Strength", ColourDiscipline.STRENGTH, "STRENGTH_HOME") {
+        override val presentation = IosPresentation.TAB_ROOT
+    }
+
+    // Modal destinations.
+    data object Settings : IosRoute("Settings", ColourDiscipline.SETTINGS, "SETTINGS") {
+        override val presentation = IosPresentation.SETTINGS_SHEET
+    }
+
+    data class Recording(
+        val workoutId: String? = null,
+        val raceVersion: String? = null,
+        val hilly: Boolean = false,
+    ) : IosRoute("Record", ColourDiscipline.RUNNING, "RECORD") {
+        override val presentation = IosPresentation.FULL_SCREEN
+    }
+
+    // Running.
+    data object Weekly : IosRoute("Weekly review", ColourDiscipline.RUNNING, "WEEKLY")
+
+    data object Baseline : IosRoute("Baseline", ColourDiscipline.RUNNING, "BASELINE")
+
+    data object ManualBaseline :
+        IosRoute("Enter a baseline", ColourDiscipline.RUNNING, "MANUAL_BASELINE")
+
+    data object Assessment : IosRoute("Assessment run", ColourDiscipline.RUNNING, "ASSESSMENT")
+
+    data object Race : IosRoute("Race day", ColourDiscipline.RUNNING, "RACE")
+
+    data object RunningTrends :
+        IosRoute("Training trends", ColourDiscipline.PROGRESS, "RUNNING_TRENDS")
+
+    data object Results : IosRoute("Race results", ColourDiscipline.PROGRESS, "RESULTS")
+
+    data object Routines : IosRoute("Warm-ups and mobility", null, "ROUTINES")
+
+    data class Routine(val routineId: String?) : IosRoute("Routine", null, "ROUTINE")
+
+    data class Activity(val activityId: String) :
+        IosRoute("Activity", ColourDiscipline.RUNNING, "ACTIVITY")
+
+    // Strength.
+    /** Gym Now; with a [date], the dated (planned or historical) strength session. */
+    data class Gym(val date: LocalDate? = null) :
+        IosRoute(
+            if (date == null) "Gym now" else "Strength session",
+            ColourDiscipline.STRENGTH,
+            if (date == null) "GYM" else "DATED_GYM",
+        )
+
+    data object TrainingRecovery : IosRoute("Recovery and balance", null, "TRAINING_RECOVERY")
+
+    data class RecoveryPreview(val draftId: String) :
+        IosRoute("Programme preview", null, "RECOVERY_PREVIEW")
+
+    data object Programmes :
+        IosRoute("Strength programmes", ColourDiscipline.STRENGTH, "PROGRAMMES")
+
+    data object Exercises : IosRoute("Exercises", ColourDiscipline.STRENGTH, "EXERCISES")
+
+    data object StrengthHistory :
+        IosRoute("Strength history", ColourDiscipline.STRENGTH, "STRENGTH_HISTORY")
+
+    data object StrengthAnalytics :
+        IosRoute("Strength trends", ColourDiscipline.STRENGTH, "STRENGTH_ANALYTICS")
+
+    data class StrengthRecord(val activityId: String) :
+        IosRoute("Strength workout", ColourDiscipline.STRENGTH, "STRENGTH_RECORD")
+
+    data object Achievements : IosRoute("Milestones", null, "ACHIEVEMENTS")
+
+    // Bouldering.
+    data object Bouldering : IosRoute("Bouldering", ColourDiscipline.BOULDERING, "BOULDERING")
+
+    data object BoulderingSession :
+        IosRoute("Bouldering session", ColourDiscipline.BOULDERING, "BOULDERING_SESSION")
+
+    data object BoulderingReview :
+        IosRoute("Review session", ColourDiscipline.BOULDERING, "BOULDERING_REVIEW")
+
+    data class BoulderingDetail(val sessionId: String) :
+        IosRoute("Bouldering session", ColourDiscipline.BOULDERING, "BOULDERING_DETAIL")
+
+    data object BoulderingHistory :
+        IosRoute("Bouldering history", ColourDiscipline.BOULDERING, "BOULDERING_HISTORY")
+
+    // Settings pages, pushed inside the Settings sheet.
+    data object Body : IosRoute("Body measurements", null, "BODY")
+
+    data object Shoes : IosRoute("Your shoes", null, "SHOES")
+
+    companion object {
+        /**
+         * Every former `ApplePage` value, so a test can prove each still has a route. Kept as text
+         * because the enum itself no longer exists.
+         */
+        val legacyPages =
+            listOf(
+                "START",
+                "RECORD",
+                "HISTORY",
+                "PLAN",
+                "WEEKLY",
+                "BASELINE",
+                "MANUAL_BASELINE",
+                "ASSESSMENT",
+                "BODY",
+                "GYM",
+                "DATED_GYM",
+                "TRAINING_RECOVERY",
+                "RECOVERY_PREVIEW",
+                "PROGRAMMES",
+                "EXERCISES",
+                "STRENGTH_HISTORY",
+                "STRENGTH_ANALYTICS",
+                "ACHIEVEMENTS",
+                "PROGRESS",
+                "STRENGTH_HOME",
+                "BOULDERING",
+                "BOULDERING_SESSION",
+                "BOULDERING_REVIEW",
+                "BOULDERING_DETAIL",
+                "BOULDERING_HISTORY",
+                "RUNNING_TRENDS",
+                "RACE",
+                "ROUTINE",
+                "ROUTINES",
+                "RESULTS",
+                "STRENGTH_RECORD",
+                "ACTIVITY",
+                "SETTINGS",
+                "SHOES",
+            )
+
+        /** One representative route per former page (arguments are sample values). */
+        fun samples(date: LocalDate): List<IosRoute> =
+            listOf(
+                Home,
+                Recording(),
+                Calendar(),
+                Plan,
+                Weekly,
+                Baseline,
+                ManualBaseline,
+                Assessment,
+                Body,
+                Gym(),
+                Gym(date),
+                TrainingRecovery,
+                RecoveryPreview("draft"),
+                Programmes,
+                Exercises,
+                StrengthHistory,
+                StrengthAnalytics,
+                Achievements,
+                Progress,
+                StrengthHome,
+                Bouldering,
+                BoulderingSession,
+                BoulderingReview,
+                BoulderingDetail("session"),
+                BoulderingHistory,
+                RunningTrends,
+                Race,
+                Routine("routine"),
+                Routines,
+                Results,
+                StrengthRecord("workout"),
+                Activity("run"),
+                Settings,
+                Shoes,
+            )
+    }
+}

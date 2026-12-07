@@ -36,6 +36,8 @@ fun AppleRecordingScreen(
     plannedId: String? = null,
     raceVersion: String? = null,
     hilly: Boolean = false,
+    /** Reports whether a recording command (such as Finish & save) is running. */
+    onBusyChanged: (Boolean) -> Unit = {},
     openSaved: (String) -> Unit,
 ) {
     val recorder = session.recording
@@ -65,6 +67,7 @@ fun AppleRecordingScreen(
     var working by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var confirmDiscard by remember { mutableStateOf(false) }
+    LaunchedEffect(working) { onBusyChanged(working) }
 
     fun command(action: suspend () -> Unit) {
         if (working) return

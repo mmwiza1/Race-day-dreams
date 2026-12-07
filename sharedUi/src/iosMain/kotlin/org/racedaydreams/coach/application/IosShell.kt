@@ -1,0 +1,671 @@
+@file:OptIn(
+    kotlinx.cinterop.ExperimentalForeignApi::class,
+    kotlin.experimental.ExperimentalNativeApi::class,
+    kotlin.native.runtime.NativeRuntimeApi::class,
+    androidx.compose.ui.ExperimentalComposeUiApi::class,
+    kotlinx.cinterop.BetaInteropApi::class,
+)
+
+package org.racedaydreams.coach.application
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.window.ComposeUIViewController
+import kotlin.concurrent.AtomicInt
+import kotlin.native.ref.WeakReference
+import kotlin.native.ref.createCleaner
+import kotlinx.cinterop.alloc
+import kotlinx.cinterop.memScoped
+import kotlinx.cinterop.ptr
+import kotlinx.cinterop.reinterpret
+import kotlinx.cinterop.sizeOf
+import kotlinx.cinterop.useContents
+import kotlinx.cinterop.value
+import kotlinx.coroutines.flow.MutableSharedFlow
+import org.racedaydreams.coach.*
+import org.racedaydreams.coach.theme.DisciplineAppearance
+import org.racedaydreams.coach.theme.SharedRaceDayTheme
+import org.racedaydreams.coach.theme.roles
+import org.racedaydreams.domain.settings.AccentColour
+import org.racedaydreams.domain.settings.ColourDiscipline
+import platform.CoreGraphics.CGRectMake
+import platform.Foundation.NSProcessInfo
+import platform.Foundation.NSTimer
+import platform.UIKit.*
+import platform.darwin.*
+
+/**
+ * One screen on a native stack: a plain UIKit controller that owns the navigation item (title, bar
+ * buttons) and hosts the route's shared Compose content in one child `ComposeUIViewController`.
+ *
+ * Compose Multiplatform keeps a hosted composition alive while its controller is still attached to
+ * the window through its parents (screens under a pushed screen, other tabs' stacks) and disposes
+ * it shortly after the controller leaves (popped, or a dismissed sheet). Popped screens are
+ * therefore released; covered screens and other tabs keep their state and scroll position.
+ */
+internal class IosRouteHost(val entry: IosEntry, val context: IosContext) :
+    UIViewController(nibName = null, bundle = null) {
+    private var content: UIViewController? = null
+    internal val scrollRequests = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
+    @Suppress("unused")
+    private val releaseCounter =
+        createCleaner(IosShellDiagnostics.hostsReleased) { it.incrementAndGet() }
+
+    init {
+        IosShellDiagnostics.hostsCreated.incrementAndGet()
+        title = entry.route.title
+        navigationItem.largeTitleDisplayMode =
+            UINavigationItemLargeTitleDisplayMode.UINavigationItemLargeTitleDisplayModeNever
+    }
+
+    fun attach(child: UIViewController) {
+        content = child
+    }
+
+    /** Tab roots: Settings (hidden during the first-run choice) and Record bar buttons. */
+    var settingsItem: UIBarButtonItem? = null
+    var recordItem: UIBarButtonItem? = null
+
+    fun showSettings(visible: Boolean) {
+        // The first item is the trailing one: Settings at the edge, Record beside it.
+        navigationItem.rightBarButtonItems =
+            listOfNotNull(settingsItem?.takeIf { visible }, recordItem)
+    }
+
+    override fun viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = UIColor.systemBackgroundColor
+        val child = content ?: return
+        addChildViewController(child)
+        child.view.setFrame(view.bounds)
+        child.view.autoresizingMask =
+            UIViewAutoresizingFlexibleWidth or UIViewAutoresizingFlexibleHeight
+        view.addSubview(child.view)
+        child.didMoveToParentViewController(this)
+    }
+}
+
+/** A native navigation stack. Its entries are always read back from UIKit. */
+internal class UIKitStack(
+    val nav: UINavigationController,
+    private val make: (IosEntry) -> UIViewController,
+) : IosStackPort {
+    override val entries: List<IosEntry>
+        get() = nav.viewControllers.mapNotNull { (it as? IosRouteHost)?.entry }
+
+    override fun push(entry: IosEntry) = whenIdle {
+        nav.pushViewController(make(entry), animated = true)
+    }
+
+    override fun popTo(entry: IosEntry) = whenIdle {
+        val target =
+            nav.viewControllers.firstOrNull { (it as? IosRouteHost)?.entry?.id == entry.id }
+        if (target != null && nav.topViewController != target)
+            nav.popToViewController(target as UIViewController, animated = true)
+    }
+
+    override fun reset(entry: IosEntry) {
+        nav.setViewControllers(listOf(make(entry)), animated = false)
+    }
+
+    fun host(entry: IosEntry): IosRouteHost? =
+        nav.viewControllers.firstOrNull { (it as? IosRouteHost)?.entry?.id == entry.id }
+            as? IosRouteHost
+
+    /** Never change a stack mid-transition (for example during a swipe-back): wait for it. */
+    private fun whenIdle(action: () -> Unit) {
+        val transition = nav.transitionCoordinator
+        if (transition == null) action()
+        else transition.animateAlongsideTransition(null) { _ -> action() }
+    }
+}
+
+/** UI-test-only lifecycle evidence (N23-14). Never shown or exposed in ordinary launches. */
+object IosShellDiagnostics {
+    val hostsCreated = AtomicInt(0)
+    val hostsReleased = AtomicInt(0)
+    val compositionsActive = AtomicInt(0)
+
+    /** The process memory footprint in MB (`phys_footprint`, as Xcode's memory gauge), or -1. */
+    fun footprintMegabytes(): Long = memScoped {
+        val info = alloc<task_vm_info_data_t>()
+        val count = alloc<mach_msg_type_number_tVar>()
+        count.value = (sizeOf<task_vm_info_data_t>() / sizeOf<natural_tVar>()).toUInt()
+        val result =
+            task_info(mach_task_self_, TASK_VM_INFO.toUInt(), info.ptr.reinterpret(), count.ptr)
+        if (result == KERN_SUCCESS) info.phys_footprint.toLong() / (1024 * 1024) else -1
+    }
+}
+
+/**
+ * The native iOS shell (Part 6B): one `UITabBarController` with five `UINavigationController`s,
+ * created once, plus the Settings page sheet and the full-screen recording screen. Liquid Glass
+ * comes from these system bars on iOS 26 and later; earlier versions show the standard bars.
+ */
+internal class IosShell(
+    private val runtime: IosAppRuntime<AppleCoachSession<Unit>>,
+    private val services: IosShellServices,
+    private val uiTest: Boolean,
+) : IosShellPort {
+    lateinit var coordinator: IosNavigationCoordinator
+    val root = IosShellRootController()
+    private val tabs = UITabBarController()
+    private val navs = IosTab.entries.associateWith { UINavigationController() }
+    private val stacks =
+        navs.mapValues { (tab, nav) -> UIKitStack(nav) { host(it, IosContext.Tab(tab)) } }
+    private val tabDelegate = TabDelegate(this)
+    private val navigationDelegate = NavigationDelegate(this)
+    private var settingsStack: UIKitStack? = null
+    private var recordingStack: UIKitStack? = null
+    private var minimised = false
+    private var diagnosticsTimer: NSTimer? = null
+
+    init {
+        for ((tab, nav) in navs) {
+            nav.tabBarItem =
+                UITabBarItem(
+                    tab.title,
+                    symbol(tab.symbol, tab.fallbackSymbol),
+                    tab.ordinal.toLong(),
+                )
+            nav.tabBarItem.accessibilityLabel = tab.title
+            nav.navigationBar.prefersLargeTitles = false
+            nav.delegate = navigationDelegate
+            tab.barDiscipline?.let { nav.navigationBar.tintColor = accentColour(it, null) }
+        }
+        tabs.setViewControllers(IosTab.entries.map { navs.getValue(it) }, animated = false)
+        tabs.delegate = tabDelegate
+        root.tabs = tabs
+        root.onReturnToRecording = {
+            coordinator.open(IosContext.Tab(selectedTab), IosRoute.Recording())
+        }
+        if (uiTest) {
+            root.showDiagnostics = true
+            diagnosticsTimer =
+                NSTimer.scheduledTimerWithTimeInterval(2.0, repeats = true) { _ ->
+                    refreshDiagnostics()
+                }
+        }
+    }
+
+    /** Creates the first tab's root; the other tabs build theirs when first selected. */
+    fun start() {
+        stack(IosTab.HOME)
+        selectedTab = IosTab.HOME
+    }
+
+    // IosShellPort.
+
+    override fun stack(tab: IosTab): IosStackPort {
+        val stack = stacks.getValue(tab)
+        if (stack.nav.viewControllers.isEmpty()) stack.reset(coordinator.entry(tab.root))
+        return stack
+    }
+
+    override val createdTabs: Set<IosTab>
+        get() = stacks.filterValues { it.nav.viewControllers.isNotEmpty() }.keys
+
+    override var selectedTab: IosTab
+        get() = IosTab.entries[tabs.selectedIndex.toInt().coerceIn(0, IosTab.entries.lastIndex)]
+        set(value) {
+            tabs.selectedIndex = value.ordinal.toULong()
+        }
+
+    override fun scrollToTop(entry: IosEntry) {
+        stacks.values.firstNotNullOfOrNull { it.host(entry) }?.scrollRequests?.tryEmit(Unit)
+    }
+
+    override val settings: IosStackPort?
+        get() = settingsStack
+
+    override fun presentSettings(root: IosEntry) {
+        val nav = UINavigationController()
+        val stack = UIKitStack(nav) { host(it, IosContext.Settings) }
+        stack.reset(root)
+        nav.navigationBar.prefersLargeTitles = false
+        nav.navigationBar.tintColor = accentColour(ColourDiscipline.SETTINGS, null)
+        nav.modalPresentationStyle = UIModalPresentationPageSheet
+        // Done is the way out. A swipe-down on scrolling Compose content must never close
+        // Settings by accident (for example during a backup restore).
+        nav.modalInPresentation = true
+        settingsStack = stack
+        presenter().presentViewController(nav, animated = true, completion = null)
+    }
+
+    override fun dismissSettings(then: () -> Unit) {
+        val stack = settingsStack ?: return then()
+        settingsStack = null
+        stack.nav.presentingViewController?.dismissViewControllerAnimated(true) { then() } ?: then()
+    }
+
+    override val recording: IosStackPort?
+        get() = recordingStack
+
+    override val recordingMinimised: Boolean
+        get() = minimised
+
+    override fun presentRecording(root: IosEntry) {
+        val nav = UINavigationController()
+        val stack = UIKitStack(nav) { host(it, IosContext.Recording) }
+        stack.reset(root)
+        nav.navigationBar.prefersLargeTitles = false
+        nav.modalPresentationStyle = UIModalPresentationFullScreen
+        nav.modalInPresentation = true
+        recordingStack = stack
+        minimised = false
+        presenter().presentViewController(nav, animated = true, completion = null)
+    }
+
+    override fun minimiseRecording() {
+        val nav = recordingStack?.nav ?: return
+        if (minimised) return
+        minimised = true
+        nav.presentingViewController?.dismissViewControllerAnimated(true) {
+            // Keep the recording screen attached to the app (not on screen) so its composition,
+            // including any command it is running, stays alive until the person returns to it.
+            if (recordingStack?.nav == nav && minimised) {
+                root.addChildViewController(nav)
+                nav.didMoveToParentViewController(root)
+                setBannerVisible(true)
+            }
+        }
+    }
+
+    override fun restoreRecording() {
+        val nav = recordingStack?.nav ?: return
+        if (!minimised) return
+        nav.willMoveToParentViewController(null)
+        nav.removeFromParentViewController()
+        minimised = false
+        setBannerVisible(false)
+        presenter().presentViewController(nav, animated = true, completion = null)
+    }
+
+    override fun closeRecording(then: () -> Unit) {
+        val nav = recordingStack?.nav ?: return then()
+        recordingStack = null
+        if (minimised) {
+            minimised = false
+            nav.willMoveToParentViewController(null)
+            nav.removeFromParentViewController()
+            setBannerVisible(false)
+            then()
+        } else {
+            nav.presentingViewController?.dismissViewControllerAnimated(true) { then() } ?: then()
+        }
+    }
+
+    // Hosting.
+
+    /** The controller that presents sheets: the topmost presented controller above the shell. */
+    private fun presenter(): UIViewController {
+        var top: UIViewController = root
+        while (true) top = top.presentedViewController ?: return top
+    }
+
+    private fun host(entry: IosEntry, context: IosContext): UIViewController {
+        val host = IosRouteHost(entry, context)
+        val weakHost = WeakReference(host)
+        val chrome = HostChrome(weakHost, context)
+        val nav = IosScreenNavigator(coordinator, context, entry)
+        val bound = (runtime.state.value as? IosAppRuntime.State.Ready)?.generation
+        configureBar(host, entry, context)
+        host.attach(
+            ComposeUIViewController(configure = { enableBackGesture = false }) {
+                IosHostedRoute(runtime, entry, nav, bound, services, chrome, weakHost)
+            }
+        )
+        return host
+    }
+
+    private fun configureBar(host: IosRouteHost, entry: IosEntry, context: IosContext) {
+        val item = host.navigationItem
+        when {
+            context is IosContext.Settings && entry.route == IosRoute.Settings ->
+                item.rightBarButtonItem =
+                    UIBarButtonItem(
+                        UIBarButtonSystemItem.UIBarButtonSystemItemDone,
+                        primaryAction =
+                            UIAction.actionWithHandler { _ -> coordinator.back(context, entry) },
+                    )
+            context is IosContext.Recording && entry.route is IosRoute.Recording ->
+                item.leftBarButtonItem = recordingItem(active = false, busy = false, entry)
+            entry.route.presentation == IosPresentation.TAB_ROOT && context is IosContext.Tab -> {
+                host.settingsItem =
+                    UIBarButtonItem(
+                            primaryAction =
+                                UIAction.actionWithTitle(
+                                    "Settings",
+                                    image = UIImage.systemImageNamed("gearshape"),
+                                    identifier = null,
+                                ) { _ ->
+                                    coordinator.open(context, IosRoute.Settings)
+                                }
+                        )
+                        .also { it.accessibilityLabel = "Settings" }
+                host.recordItem =
+                    UIBarButtonItem(
+                            primaryAction =
+                                UIAction.actionWithTitle(
+                                    "Record",
+                                    image = null,
+                                    identifier = null,
+                                ) { _ ->
+                                    coordinator.open(context, IosRoute.Recording())
+                                }
+                        )
+                        .also { it.accessibilityLabel = "Record" }
+                host.showSettings(true)
+            }
+        }
+    }
+
+    internal fun recordingItem(active: Boolean, busy: Boolean, entry: IosEntry): UIBarButtonItem {
+        val title = if (active) "Minimise" else "Close"
+        val action =
+            UIAction.actionWithTitle(title, image = null, identifier = null) { _ ->
+                coordinator.back(IosContext.Recording, entry)
+            }
+        return UIBarButtonItem(primaryAction = action).also {
+            it.image = UIImage.systemImageNamed(if (active) "chevron.down" else "xmark")
+            it.accessibilityLabel = if (active) "Minimise recording" else "Close"
+            // Finishing or saving runs in this screen: it cannot be minimised or closed meanwhile.
+            it.enabled = !busy
+        }
+    }
+
+    private fun setBannerVisible(visible: Boolean) {
+        root.setRecordingBannerVisible(visible)
+        val extra = if (visible) BANNER_SPACE else 0.0
+        for (nav in navs.values) nav.additionalSafeAreaInsets =
+            UIEdgeInsetsMake(0.0, 0.0, extra, 0.0)
+    }
+
+    internal fun tabOf(controller: UIViewController): IosTab? =
+        navs.entries.firstOrNull { it.value == controller }?.key
+
+    internal fun refreshDiagnostics() {
+        if (!uiTest) return
+        kotlin.native.runtime.GC.collect()
+        val created = IosShellDiagnostics.hostsCreated.value
+        val released = IosShellDiagnostics.hostsReleased.value
+        val onStacks =
+            (stacks.values + listOfNotNull(settingsStack, recordingStack)).sumOf {
+                it.nav.viewControllers.size
+            }
+        root.setDiagnostics(
+            "rdd sessions=${runtime.opened} closed=${runtime.closed} hosts=${created - released} " +
+                "onStacks=$onStacks compositions=${IosShellDiagnostics.compositionsActive.value} " +
+                "footprintMB=${IosShellDiagnostics.footprintMegabytes()} minimised=$minimised"
+        )
+    }
+
+    private class TabDelegate(private val shell: IosShell) :
+        NSObject(), UITabBarControllerDelegateProtocol {
+        override fun tabBarController(
+            tabBarController: UITabBarController,
+            shouldSelectViewController: UIViewController,
+        ): Boolean {
+            val tab = shell.tabOf(shouldSelectViewController) ?: return true
+            if (shouldSelectViewController == tabBarController.selectedViewController) {
+                // Reselecting: pop to the tab's first screen, or scroll it to the top there.
+                shell.coordinator.reselect(tab)
+                return false
+            }
+            shell.stack(tab)
+            return true
+        }
+    }
+
+    private class NavigationDelegate(private val shell: IosShell) :
+        NSObject(), UINavigationControllerDelegateProtocol {
+        override fun navigationController(
+            navigationController: UINavigationController,
+            didShowViewController: UIViewController,
+            animated: Boolean,
+        ) {
+            shell.refreshDiagnostics()
+        }
+    }
+
+    companion object {
+        fun symbol(name: String, fallback: String): UIImage? =
+            UIImage.systemImageNamed(name) ?: UIImage.systemImageNamed(fallback)
+    }
+}
+
+/** Bar changes requested by a screen. Holds its host weakly so content never keeps it alive. */
+private class HostChrome(
+    private val host: WeakReference<IosRouteHost>,
+    private val context: IosContext,
+) : IosChrome {
+    override fun setSettingsAvailable(available: Boolean) {
+        host.get()?.showSettings(available)
+    }
+
+    override fun setRecordingState(active: Boolean, busy: Boolean) {
+        val target = host.get() ?: return
+        val shell = IosShellHolder.shell ?: return
+        if (context is IosContext.Recording)
+            target.navigationItem.leftBarButtonItem =
+                shell.recordingItem(active, busy, target.entry)
+    }
+
+    fun applyAccents(colours: Map<ColourDiscipline, AccentColour>) {
+        val target = host.get() ?: return
+        val discipline =
+            when (context) {
+                IosContext.Settings -> ColourDiscipline.SETTINGS
+                is IosContext.Tab -> context.tab.barDiscipline
+                IosContext.Recording -> null
+            } ?: return
+        target.navigationController?.navigationBar?.tintColor =
+            accentColour(discipline, colours[discipline])
+    }
+}
+
+/** The shell, for the few UIKit callbacks that need it (one shell per process). */
+internal object IosShellHolder {
+    var shell: IosShell? = null
+}
+
+/** Bar tint for [discipline]: the person's chosen accent, else its default, in light and dark. */
+internal fun accentColour(discipline: ColourDiscipline, chosen: AccentColour?): UIColor {
+    val colour =
+        chosen
+            ?: when (discipline) {
+                ColourDiscipline.PROGRESS -> AccentColour.GREEN
+                ColourDiscipline.SETTINGS -> AccentColour.AMBER
+                ColourDiscipline.STRENGTH -> AccentColour.VIOLET
+                ColourDiscipline.BOULDERING -> AccentColour.PLUM
+                ColourDiscipline.RUNNING -> AccentColour.BLUE
+            }
+    val light = colour.roles(dark = false).primary.toUIColor()
+    val dark = colour.roles(dark = true).primary.toUIColor()
+    return UIColor.colorWithDynamicProvider { traits ->
+        if (traits?.userInterfaceStyle == UIUserInterfaceStyle.UIUserInterfaceStyleDark) dark
+        else light
+    }
+}
+
+private fun Color.toUIColor(): UIColor =
+    UIColor.colorWithRed(red.toDouble(), green.toDouble(), blue.toDouble(), alpha.toDouble())
+
+/** The Compose content of one hosted route, bound to the runtime's session. */
+@Composable
+private fun IosHostedRoute(
+    runtime: IosAppRuntime<AppleCoachSession<Unit>>,
+    entry: IosEntry,
+    nav: IosScreenNavigator,
+    bound: Int?,
+    services: IosShellServices,
+    chrome: HostChrome,
+    host: WeakReference<IosRouteHost>,
+) {
+    DisposableEffect(Unit) {
+        IosShellDiagnostics.compositionsActive.incrementAndGet()
+        onDispose { IosShellDiagnostics.compositionsActive.decrementAndGet() }
+    }
+    SharedRaceDayTheme {
+        val runtimeState by runtime.state.collectAsState()
+        Surface(Modifier.fillMaxSize()) {
+            // The native bars are outside Compose: keep content clear of them, the status bar,
+            // the home indicator and the keyboard, as the 0.22 root did for its own chrome.
+            Box(Modifier.fillMaxSize().safeDrawingPadding()) {
+                when (val current = runtimeState) {
+                    is IosAppRuntime.State.Ready -> {
+                        val presenter = host.get()
+                        if ((bound != null && current.generation != bound) || presenter == null) {
+                            // A screen from before a restore never touches the replaced session.
+                            CoachPage { Text("Opening restored data…") }
+                        } else {
+                            val session = current.session
+                            val state by session.services.operations.state.collectAsState()
+                            LaunchedEffect(state.disciplineColours) {
+                                chrome.applyAccents(state.disciplineColours)
+                            }
+                            DisciplineAppearance(
+                                state.disciplineColours,
+                                entry.route.discipline,
+                                Modifier.fillMaxSize(),
+                            ) {
+                                CompositionLocalProvider(
+                                    LocalHostProvidesNavigation provides true,
+                                    LocalHostScrollToTopRequests provides presenter.scrollRequests,
+                                ) {
+                                    IosRouteScreen(
+                                        entry.route,
+                                        session,
+                                        nav,
+                                        presenter,
+                                        services,
+                                        chrome,
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    IosAppRuntime.State.Opening ->
+                        CoachPage {
+                            CoachHeading("Race Day Dreams")
+                            Text("Opening local training data…")
+                        }
+                    is IosAppRuntime.State.Failed ->
+                        CoachPage {
+                            CoachHeading("Race Day Dreams")
+                            Text(current.message)
+                            CoachButton("Try again") { runtime.retry() }
+                        }
+                    IosAppRuntime.State.Restoring -> CoachPage { Text("Restoring app data…") }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * The window's root: holds the tab bar controller and, while a recording is minimised, keeps the
+ * recording screen attached (off screen) and shows the "Return to recording" banner.
+ */
+internal class IosShellRootController : UIViewController(nibName = null, bundle = null) {
+    var tabs: UITabBarController? = null
+    var onReturnToRecording: () -> Unit = {}
+    var showDiagnostics = false
+    private val banner = UIButton.buttonWithType(UIButtonTypeSystem)
+    private val diagnostics = UILabel()
+    private val bannerTarget = BannerTarget { onReturnToRecording() }
+
+    override fun viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = UIColor.systemBackgroundColor
+        val tabs = checkNotNull(tabs)
+        addChildViewController(tabs)
+        tabs.view.setFrame(view.bounds)
+        tabs.view.autoresizingMask =
+            UIViewAutoresizingFlexibleWidth or UIViewAutoresizingFlexibleHeight
+        view.addSubview(tabs.view)
+        tabs.didMoveToParentViewController(this)
+
+        banner.setTitle("Recording in progress · Return", forState = UIControlStateNormal)
+        banner.titleLabel?.font = UIFont.preferredFontForTextStyle(UIFontTextStyleHeadline)
+        banner.titleLabel?.adjustsFontForContentSizeCategory = true
+        banner.setTitleColor(UIColor.whiteColor, forState = UIControlStateNormal)
+        banner.backgroundColor = UIColor.systemRedColor
+        banner.layer.cornerRadius = 14.0
+        banner.accessibilityLabel = "Return to recording"
+        banner.accessibilityHint = "A run is being recorded."
+        banner.hidden = true
+        banner.addTarget(
+            bannerTarget,
+            platform.objc.sel_registerName("tap"),
+            UIControlEventTouchUpInside,
+        )
+        view.addSubview(banner)
+
+        if (showDiagnostics) {
+            diagnostics.alpha = 0.02
+            diagnostics.setFrame(CGRectMake(0.0, 0.0, 2.0, 2.0))
+            (diagnostics as UIAccessibilityIdentificationProtocol).accessibilityIdentifier =
+                "rdd-shell-diagnostics"
+            diagnostics.isAccessibilityElement = true
+            view.addSubview(diagnostics)
+        }
+    }
+
+    override fun viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        val tabBar = tabs?.tabBar ?: return
+        val bounds = view.bounds.useContents { size.width to size.height }
+        val barTop = tabBar.convertRect(tabBar.bounds, toView = view).useContents { origin.y }
+        val bottomInset = view.safeAreaInsets.useContents { bottom }
+        // iPhone: just above the tab bar. iPad (tab bar at the top): above the home indicator.
+        val bottom = if (barTop > bounds.second / 2) barTop else bounds.second - bottomInset
+        val height = 48.0
+        banner.setFrame(CGRectMake(16.0, bottom - height - 8.0, bounds.first - 32.0, height))
+    }
+
+    override fun viewDidAppear(animated: Boolean) {
+        super.viewDidAppear(animated)
+        // UI tests only: capture review screenshots in dark mode. A home-screen launch never has
+        // this environment, so the person's own appearance setting is always followed.
+        if (
+            showDiagnostics &&
+                NSProcessInfo.processInfo.environment["RDD_UI_TEST_APPEARANCE"] == "dark"
+        ) {
+            view.window?.overrideUserInterfaceStyle = UIUserInterfaceStyle.UIUserInterfaceStyleDark
+        }
+    }
+
+    fun setRecordingBannerVisible(visible: Boolean) {
+        banner.hidden = !visible
+        view.setNeedsLayout()
+        UIAccessibilityPostNotification(
+            UIAccessibilityLayoutChangedNotification,
+            if (visible) banner else null,
+        )
+    }
+
+    fun setDiagnostics(text: String) {
+        diagnostics.text = text
+        diagnostics.accessibilityLabel = text
+    }
+}
+
+/** Content space kept clear for the recording banner while it shows. */
+internal const val BANNER_SPACE = 56.0
+
+/** Target-action receiver for the banner (UIControl needs an Objective-C selector). */
+private class BannerTarget(private val action: () -> Unit) : NSObject() {
+    @kotlinx.cinterop.ObjCAction fun tap() = action()
+}
+
+/** True in UI-test launches only (the test names a separate database through the environment). */
+internal fun isUiTestLaunch(): Boolean =
+    NSProcessInfo.processInfo.environment["RDD_UI_TEST_DATABASE"] != null

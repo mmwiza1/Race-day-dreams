@@ -60,7 +60,7 @@ internal fun AppleRecordedResults(
     val imperial = units == UnitSystem.IMPERIAL
     val history = remember(state.results) { PersonalBestCalculator.history(state.results) }
     CoachPage {
-        CoachButton("Back", back)
+        if (!org.racedaydreams.coach.LocalHostProvidesNavigation.current) CoachButton("Back", back)
         CoachHeading("Recorded race results")
         TextButton(onClick = { editing = !editing }, enabled = !state.busy) {
             Text(if (editing) "Cancel result entry" else "Record a result")

@@ -17,13 +17,15 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun CoachPage(content: @Composable ColumnScope.() -> Unit) {
+    val scroll = rememberScrollState()
+    HostScrollToTop(scroll)
     Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.TopCenter) {
         Column(
             Modifier.fillMaxHeight()
                 .widthIn(max = 840.dp)
                 .fillMaxWidth()
                 .imePadding()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scroll)
                 .padding(CoachSpace.Screen),
             verticalArrangement = Arrangement.spacedBy(CoachSpace.Card),
             content = content,

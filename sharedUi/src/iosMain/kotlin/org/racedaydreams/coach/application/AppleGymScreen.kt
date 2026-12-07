@@ -55,8 +55,10 @@ internal fun AppleGymScreen(
                     )
                 },
                 { slot -> appleGymTarget(slot, state.massUnit) },
-                // The shared entry screen provides explicit Back controls on iOS.
+                // Native navigation (iOS 0.23) supplies Back from the overview; sub-sections keep
+                // their in-content "Back to Gym Now".
                 plannedDate = plannedDate,
+                appBarBack = org.racedaydreams.coach.LocalHostProvidesNavigation.current,
                 backHandler = { _, _ -> },
             )
         GymPage.BUILDER ->

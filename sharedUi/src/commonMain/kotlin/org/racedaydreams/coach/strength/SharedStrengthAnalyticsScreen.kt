@@ -44,10 +44,13 @@ fun SharedStrengthAnalyticsScreen(
                     )
                 }
         }
+    val hostBack = org.racedaydreams.coach.LocalHostProvidesNavigation.current
     CoachPage {
-        TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text("Back to Strength")
-        }
+        // A host with native navigation (iOS) already has Back to the previous screen.
+        if (!hostBack)
+            TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text("Back to Strength")
+            }
         CoachHeading("Strength trends")
         Text("See what you recorded, rather than what your programme planned.")
         val rows = weeks

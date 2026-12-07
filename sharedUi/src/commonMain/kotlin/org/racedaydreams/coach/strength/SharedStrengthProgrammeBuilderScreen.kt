@@ -75,14 +75,18 @@ fun SharedStrengthProgrammeBuilderScreen(
         if (!state.loading && section == "edit" && state.draft == null) section = "drafts"
     }
     backHandler { back() }
+    val hostBack = org.racedaydreams.coach.LocalHostProvidesNavigation.current
     key(section) {
         CoachPage {
-            TextButton(onClick = ::back, enabled = !state.busy) {
-                Text(
-                    if (section == "preview") "Edit draft"
-                    else if (section == "edit") "Saved drafts" else "Back"
-                )
-            }
+            // The drafts list's "Back" only leaves this screen; a host with native navigation (iOS)
+            // already has that. "Edit draft" and "Saved drafts" move within it and always stay.
+            if (section == "preview" || section == "edit" || !hostBack)
+                TextButton(onClick = ::back, enabled = !state.busy) {
+                    Text(
+                        if (section == "preview") "Edit draft"
+                        else if (section == "edit") "Saved drafts" else "Back"
+                    )
+                }
             CoachHeading(
                 if (section == "drafts") "Strength programmes"
                 else if (section == "preview") "Review programme" else "Programme builder"

@@ -1,0 +1,616 @@
+package org.racedaydreams.coach.application
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.datetime.Instant
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+import org.racedaydreams.coach.*
+import org.racedaydreams.coach.activity.SharedShoesScreen
+import org.racedaydreams.coach.strength.SharedStrengthAnalyticsScreen
+import org.racedaydreams.coach.strength.SharedTrainingRecoveryContent
+import org.racedaydreams.domain.UnitSystem
+import org.racedaydreams.domain.presentation.AthleteLanguage
+import org.racedaydreams.domain.presentation.CalendarData
+import org.racedaydreams.domain.settings.PrimaryFocus
+import org.racedaydreams.domain.strength.StrengthMeasurementPolicy
+import org.racedaydreams.health.body.BodyMetric
+import org.racedaydreams.recording.AppleRecordingClock
+import org.racedaydreams.reminders.KotlinxReminderCalendar
+import org.racedaydreams.storage.LocalBackupOperations.ReviewedBackup
+import platform.Foundation.NSUUID
+import platform.Foundation.NSUserDefaults
+import platform.UIKit.UIViewController
+
+/** What a hosted screen may ask of the shell. Every change goes through the coordinator. */
+class IosScreenNavigator
+internal constructor(
+    private val coordinator: IosNavigationCoordinator,
+    val context: IosContext,
+    val entry: IosEntry,
+) {
+    fun open(route: IosRoute) = coordinator.open(context, route)
+
+    /** Back from this screen. Repeated or late calls are ignored. */
+    fun back() = coordinator.back(context, entry)
+
+    /** Finishes this screen on [route], with Back to the nearest [returnTo] below it. */
+    fun replace(returnTo: IosRoute, route: IosRoute) =
+        coordinator.replace(context, entry, returnTo, route)
+}
+
+/** Process-wide screen state that outlives any one screen. */
+internal class IosShellServices(
+    val preferences: NSUserDefaults,
+    /** The last opened Settings section, for this app session only (as in 0.22). */
+    val settingsSection: MutableState<String?>,
+    /** The last failed restore's message, shown in Settings. */
+    val restoreError: MutableState<String?>,
+) {
+    /** Restores a reviewed backup (set by the app host once the runtime exists). */
+    var restore: (ReviewedBackup) -> Unit = { runCatching { it.close() } }
+
+    val workoutKey = "healthkit.workouts"
+    val weightKey = "healthkit.weight"
+    val heightKey = "healthkit.height"
+    val metrics: () -> Set<BodyMetric> = {
+        buildSet {
+            if (preferences.boolForKey(weightKey)) add(BodyMetric.WEIGHT_KILOGRAMS)
+            if (preferences.boolForKey(heightKey)) add(BodyMetric.HEIGHT_METRES)
+        }
+    }
+}
+
+/** Native bar controls a screen can change. */
+internal interface IosChrome {
+    /** Settings is hidden while the first-run focus choice is shown, as on Android. */
+    fun setSettingsAvailable(available: Boolean)
+
+    /**
+     * Recording: whether a run is in progress and whether a command (such as Finish) is running.
+     */
+    fun setRecordingState(active: Boolean, busy: Boolean)
+}
+
+/** The content of one route. The former `ApplePage` branches, with their arguments in the route. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun IosRouteScreen(
+    route: IosRoute,
+    session: AppleCoachSession<Unit>,
+    nav: IosScreenNavigator,
+    presenter: UIViewController,
+    services: IosShellServices,
+    chrome: IosChrome,
+) {
+    val state by session.services.operations.state.collectAsState()
+    val climbingState by session.bouldering.state.collectAsState()
+    val openDatedGym: (org.racedaydreams.domain.time.LocalDate) -> Unit = {
+        nav.open(IosRoute.Gym(it))
+    }
+    val openActivity: (String) -> Unit = { nav.open(IosRoute.Activity(it)) }
+    when (route) {
+        IosRoute.Settings -> {
+            services.restoreError.value?.let { Text(it, Modifier.padding(horizontal = 12.dp)) }
+            AppleSettingsScreen(
+                session,
+                presenter,
+                services.restore,
+                lastOpened = services.settingsSection,
+            ) {
+                CoachButton("Body measurements and protein") { nav.open(IosRoute.Body) }
+                CoachButton("Your shoes") { nav.open(IosRoute.Shoes) }
+                IosHealthControls(session, services, bodyOnly = false)
+            }
+        }
+        IosRoute.Shoes ->
+            SharedShoesScreen(
+                state = state,
+                today = AppleCalendarDates.today(),
+                now = AppleRecordingClock::now,
+                newId = { NSUUID().UUIDString },
+                parseDate = AppleCalendarDates::parse,
+                formatDecimal = { it.toString().removeSuffix(".0") },
+                formatDistance = {
+                    distanceLabel(it, state.profile?.preferences()?.units() == UnitSystem.IMPERIAL)
+                },
+                firstRunDate = {
+                    val date =
+                        Instant.fromEpochSeconds(it.getEpochSecond(), it.getNano())
+                            .toLocalDateTime(TimeZone.currentSystemDefault())
+                            .date
+                    AppleCalendarDates.label(AppleCalendarDates.parse(date.toString()))
+                },
+                purchaseDateField = { value, change ->
+                    CoachTextInput("Purchase date (YYYY-MM-DD, optional)", value, change)
+                },
+                saveShoe = session.services.runningEvidence::saveShoe,
+            )
+        IosRoute.Body ->
+            AppleBodyMeasurements(
+                session,
+                back = {
+                    session.services.operations.refresh()
+                    nav.back()
+                },
+                healthControls = { IosHealthControls(session, services, bodyOnly = true) },
+            )
+        is IosRoute.Recording -> {
+            val status by session.recording.status.collectAsState()
+            var busy by remember { mutableStateOf(false) }
+            LaunchedEffect(status != null, busy) { chrome.setRecordingState(status != null, busy) }
+            AppleRecordingScreen(
+                session,
+                route.workoutId,
+                route.raceVersion,
+                route.hilly,
+                onBusyChanged = { busy = it },
+                openSaved = openActivity,
+            )
+        }
+        is IosRoute.Calendar ->
+            AppleCalendar(
+                session,
+                route.workoutId,
+                route.strengthDate,
+                startPlanned = { nav.open(IosRoute.Recording(workoutId = it)) },
+                logPlannedStrength = openDatedGym,
+                activity = openActivity,
+            )
+        IosRoute.Plan ->
+            AppleRunningPlan(
+                session,
+                openWorkout = { nav.open(IosRoute.Calendar(workoutId = it)) },
+                openStrength = { nav.open(IosRoute.Calendar(strengthDate = it.toString())) },
+            )
+        IosRoute.Weekly -> AppleWeeklyReview(session, state) { nav.open(IosRoute.Plan) }
+        IosRoute.Baseline ->
+            AppleBaselineSummary(
+                state,
+                manual = { nav.open(IosRoute.ManualBaseline) },
+                assessment = { nav.open(IosRoute.Assessment) },
+            )
+        // As in 0.22, finishing an assessment or a manual baseline shows the baseline summary.
+        IosRoute.Assessment ->
+            AppleAssessmentScreen(session, state) {
+                nav.replace(IosRoute.Baseline, IosRoute.Baseline)
+            }
+        IosRoute.ManualBaseline ->
+            SharedManualBaselineScreen(
+                state,
+                appleHomePresentation(state).decimal,
+                { seconds ->
+                    val rounded = kotlin.math.round(seconds).toLong()
+                    "${rounded / 60}:${(rounded % 60).toString().padStart(2, '0')}"
+                },
+                save = {
+                    session.services.baseline.saveManualBaseline(it) {
+                        nav.replace(IosRoute.Baseline, IosRoute.Baseline)
+                    }
+                },
+                onDone = { nav.replace(IosRoute.Baseline, IosRoute.Baseline) },
+            )
+        is IosRoute.Gym ->
+            Column {
+                // Gym Now's related pages. Each is pushed, so Back returns here.
+                TextButton(onClick = { nav.open(IosRoute.Programmes) }) {
+                    Text("Strength programmes")
+                }
+                FlowRow {
+                    TextButton(onClick = { nav.open(IosRoute.Exercises) }) {
+                        Text("Exercises & technique")
+                    }
+                    TextButton(onClick = { nav.open(IosRoute.StrengthAnalytics) }) {
+                        Text("Strength trends")
+                    }
+                    TextButton(onClick = { nav.open(IosRoute.Achievements) }) {
+                        Text("Recorded milestones")
+                    }
+                    TextButton(onClick = { nav.open(IosRoute.TrainingRecovery) }) {
+                        Text("Recovery & training balance")
+                    }
+                }
+                Box(Modifier.weight(1f)) {
+                    key(route.date) { AppleGymScreen(session, route.date) { nav.back() } }
+                }
+            }
+        IosRoute.TrainingRecovery -> {
+            val recovery = session.trainingRecovery
+            val review by recovery.state.collectAsState()
+            LaunchedEffect(recovery) { recovery.refresh() }
+            val openDraft: (String) -> Unit = { nav.open(IosRoute.RecoveryPreview(it)) }
+            SharedTrainingRecoveryContent(
+                review,
+                onBack = { nav.back() },
+                onRefresh = recovery::refresh,
+                onKeep = recovery::keep,
+                onLighterWeek = { recovery.prepareLighterWeek(openDraft) },
+                onMove = { id, date -> recovery.prepareMove(id, date, openDraft) },
+                dateLabel = AppleCalendarDates::label,
+                instantLabel = {
+                    AppleCalendarDates.label(
+                        KotlinxReminderCalendar.at(it, TimeZone.currentSystemDefault().id).date
+                    )
+                },
+                appBarBack = true,
+            )
+        }
+        is IosRoute.RecoveryPreview ->
+            AppleStrengthProgrammes(session, route.draftId) { nav.back() }
+        IosRoute.Programmes -> AppleStrengthProgrammes(session) { nav.back() }
+        IosRoute.Exercises -> AppleExerciseLibrary(session) { nav.back() }
+        IosRoute.StrengthHistory ->
+            AppleHistoryScreen(session, strengthOnly = true, open = openActivity)
+        IosRoute.StrengthAnalytics ->
+            SharedStrengthAnalyticsScreen(
+                state.strengthSessions,
+                { nav.back() },
+                AppleRecordingClock.now(),
+                AppleCalendarDates.today(),
+                AppleCalendarDates::label,
+                { it.toString().removeSuffix(".0") },
+                StrengthMeasurementPolicy::duration,
+                AthleteLanguage.WORKING_SETS,
+                state.massUnit,
+            )
+        IosRoute.Progress -> {
+            LaunchedEffect(session.bouldering) { session.bouldering.refresh() }
+            val zone = TimeZone.currentSystemDefault().id
+            SharedProgressDashboard(
+                state,
+                appleHomePresentation(state),
+                { KotlinxReminderCalendar.at(it, zone).date },
+                listOf(
+                    ProgressLink.TRENDS,
+                    ProgressLink.PBS,
+                    ProgressLink.WEEKLY_REVIEW,
+                    ProgressLink.MILESTONES,
+                    ProgressLink.BODY_GUIDANCE,
+                    ProgressLink.STRENGTH_ANALYTICS,
+                ),
+                openRun = openActivity,
+                asOf = AppleRecordingClock.now(),
+                openWorkout = { nav.open(IosRoute.StrengthRecord(it)) },
+                climbing = climbingState.sessions,
+                climbingGradeSystem = climbingState.gradeSystem,
+                openBouldering = { nav.open(IosRoute.Bouldering) },
+            ) { link ->
+                nav.open(
+                    when (link) {
+                        ProgressLink.TRENDS -> IosRoute.RunningTrends
+                        ProgressLink.PBS -> IosRoute.Results
+                        ProgressLink.WEEKLY_REVIEW -> IosRoute.Weekly
+                        ProgressLink.MILESTONES -> IosRoute.Achievements
+                        ProgressLink.STRENGTH_ANALYTICS -> IosRoute.StrengthAnalytics
+                        ProgressLink.HISTORY -> IosRoute.Calendar()
+                        ProgressLink.BODY_WEIGHT,
+                        ProgressLink.BODY_GUIDANCE -> IosRoute.Body
+                    }
+                )
+            }
+        }
+        IosRoute.StrengthHome -> {
+            LaunchedEffect(session.bouldering) { session.bouldering.refresh() }
+            SharedStrengthDashboard(
+                state,
+                AppleCalendarDates.today(),
+                AppleRecordingClock.now(),
+                AppleCalendarDates::label,
+                AppleCalendarDates::label,
+                { it.toString().removeSuffix(".0") },
+                listOf(
+                    StrengthLink.GYM_NOW,
+                    StrengthLink.PROGRAMME,
+                    StrengthLink.ANALYTICS,
+                    StrengthLink.MILESTONES,
+                    StrengthLink.HISTORY,
+                    StrengthLink.EXERCISES,
+                    StrengthLink.RECOVERY,
+                    StrengthLink.BOULDERING,
+                ),
+                open = { link ->
+                    nav.open(
+                        when (link) {
+                            StrengthLink.PROGRAMME -> IosRoute.Programmes
+                            StrengthLink.ANALYTICS -> IosRoute.StrengthAnalytics
+                            StrengthLink.MILESTONES -> IosRoute.Achievements
+                            StrengthLink.HISTORY -> IosRoute.StrengthHistory
+                            StrengthLink.EXERCISES -> IosRoute.Exercises
+                            StrengthLink.RECOVERY -> IosRoute.TrainingRecovery
+                            StrengthLink.BOULDERING -> IosRoute.Bouldering
+                            StrengthLink.GYM_NOW,
+                            StrengthLink.LOG,
+                            StrengthLink.PBS -> IosRoute.Gym()
+                        }
+                    )
+                },
+                openWorkout = { nav.open(IosRoute.StrengthRecord(it)) },
+                climbing = climbingState.sessions,
+                climbingDraft = climbingState.draft != null,
+                gradeSystem = climbingState.gradeSystem,
+            )
+        }
+        IosRoute.Bouldering ->
+            org.racedaydreams.coach.climbing.SharedBoulderingHome(
+                session.bouldering,
+                AppleCalendarDates.today(),
+                AppleCalendarDates::label,
+                onBack = { nav.back() },
+                openSession = { nav.open(IosRoute.BoulderingSession) },
+                openDetail = { nav.open(IosRoute.BoulderingDetail(it)) },
+                openHistory = { nav.open(IosRoute.BoulderingHistory) },
+                appBarBack = true,
+            )
+        IosRoute.BoulderingSession ->
+            org.racedaydreams.coach.climbing.SharedBoulderingSession(
+                session.bouldering,
+                AppleRecordingClock::now,
+                AppleCalendarDates::label,
+                onBack = { nav.back() },
+                openReview = { nav.open(IosRoute.BoulderingReview) },
+                appBarBack = true,
+            )
+        IosRoute.BoulderingReview ->
+            org.racedaydreams.coach.climbing.SharedBoulderingReview(
+                session.bouldering,
+                AppleRecordingClock::now,
+                AppleCalendarDates::label,
+                onBack = { nav.back() },
+                onSaved = { nav.replace(IosRoute.Bouldering, IosRoute.BoulderingDetail(it)) },
+                appBarBack = true,
+            )
+        is IosRoute.BoulderingDetail ->
+            org.racedaydreams.coach.climbing.SharedBoulderingDetail(
+                session.bouldering,
+                route.sessionId,
+                AppleCalendarDates::label,
+                onBack = { nav.back() },
+                openCorrection = { nav.open(IosRoute.BoulderingSession) },
+                appBarBack = true,
+            )
+        IosRoute.BoulderingHistory ->
+            org.racedaydreams.coach.climbing.SharedBoulderingHistory(
+                session.bouldering,
+                AppleCalendarDates::label,
+                onBack = { nav.back() },
+                openDetail = { nav.open(IosRoute.BoulderingDetail(it)) },
+                appBarBack = true,
+            )
+        IosRoute.RunningTrends ->
+            AppleRunningTrends(
+                state,
+                results = { nav.open(IosRoute.Results) },
+                routines = { nav.open(IosRoute.Routines) },
+                back = { nav.back() },
+                openRun = openActivity,
+            )
+        IosRoute.Race ->
+            SharedRaceDay(
+                state,
+                AppleCalendarDates.today(),
+                AppleCalendarDates::label,
+                { it.toString().removeSuffix(".0") },
+                { seconds ->
+                    val rounded = kotlin.math.round(seconds).toLong()
+                    "${rounded / 60}:${(rounded % 60).toString().padStart(2, '0')}"
+                },
+                start = { version, workout, hilly ->
+                    nav.open(IosRoute.Recording(workout, version, hilly))
+                },
+                results = { nav.open(IosRoute.Results) },
+                routine = { nav.open(IosRoute.Routine(it)) },
+                checklist = { goal ->
+                    SharedRaceChecklist(
+                        goal,
+                        load = {
+                            withContext(applicationIoDispatcher()) {
+                                session.raceChecklist.checked(it)
+                            }
+                        },
+                        save = { id, label, checked ->
+                            withContext(applicationIoDispatcher()) {
+                                session.raceChecklist.save(id, label, checked)
+                            }
+                        },
+                    )
+                },
+            )
+        IosRoute.Routines -> SharedRoutineLibrary { nav.open(IosRoute.Routine(it)) }
+        is IosRoute.Routine -> AppleSupportingRoutine(session, route.routineId) { nav.back() }
+        IosRoute.Results -> AppleRecordedResults(session, { nav.back() }, openActivity)
+        IosRoute.Achievements ->
+            AppleAchievements(
+                session,
+                back = { nav.back() },
+                openRun = openActivity,
+                openGym = { nav.open(IosRoute.StrengthRecord(it)) },
+            )
+        is IosRoute.StrengthRecord -> AppleStrengthRecord(state, route.activityId) { nav.back() }
+        is IosRoute.Activity -> AppleRunDetails(session, route.activityId, presenter)
+        IosRoute.Home -> IosHome(session, state, nav, chrome)
+    }
+}
+
+@Composable
+private fun IosHome(
+    session: AppleCoachSession<Unit>,
+    state: CoachUiState,
+    nav: IosScreenNavigator,
+    chrome: IosChrome,
+) {
+    // No Settings while choosing a first focus (as on Android).
+    val firstRun = !state.loading && !state.busy && state.primaryFocus == null
+    LaunchedEffect(firstRun) { chrome.setSettingsAvailable(!firstRun) }
+    val record = { nav.open(IosRoute.Recording()) }
+    if (state.loading) {
+        CoachPage { Text("Loading local training…") }
+    } else if (firstRun) {
+        SharedStartingPath(
+            record = { session.services.settings.startingPath("record") { record() } },
+            race = { session.services.settings.startingPath("race") { nav.open(IosRoute.Plan) } },
+            strength = {
+                session.services.settings.primaryFocus(PrimaryFocus.STRENGTH) {
+                    nav.open(IosRoute.Gym())
+                }
+            },
+            hybrid = {
+                session.services.settings.startingPath("hybrid") { nav.open(IosRoute.Plan) }
+            },
+        )
+    } else if (state.primaryFocus == PrimaryFocus.STRENGTH && state.strengthToday != null) {
+        val today = AppleCalendarDates.today()
+        SharedStrengthTodayScreen(
+            requireNotNull(state.strengthToday),
+            today,
+            AppleCalendarDates.label(today),
+            state.authoredGymProgramme != null || state.gymProgramme != null,
+            state.gymProgramme?.settings()?.minutes(),
+            open = { route ->
+                nav.open(
+                    when {
+                        route == "gym" -> IosRoute.Programmes
+                        route == "exercises" || route == "strength/pbs" -> IosRoute.Exercises
+                        route.startsWith("history") -> IosRoute.StrengthHistory
+                        route == "strength/recovery" -> IosRoute.TrainingRecovery
+                        else -> IosRoute.Gym()
+                    }
+                )
+            },
+            openSession = { nav.open(IosRoute.Calendar(strengthDate = today.toString())) },
+            gymNow = { nav.open(IosRoute.Gym()) },
+            week =
+                WeekAtAGlance.nextSevenDays(
+                    state,
+                    today,
+                    { KotlinxReminderCalendar.at(it, TimeZone.currentSystemDefault().id).date },
+                    CalendarData::label,
+                ),
+        )
+    } else if (state.primaryFocus == PrimaryFocus.STRENGTH) {
+        CoachPage { Text(state.error ?: "Loading strength training…") }
+    } else {
+        SharedHomeScreen(
+            state = state,
+            presentation = appleHomePresentation(state),
+            strengthContent = { Text("Loading strength training…") },
+            weekly = { nav.open(IosRoute.Weekly) },
+            baseline = { nav.open(IosRoute.Baseline) },
+            assessment = { nav.open(IosRoute.Assessment) },
+            history = { nav.open(IosRoute.Calendar()) },
+            plan = { nav.open(IosRoute.Plan) },
+            workout = { nav.open(IosRoute.Calendar(workoutId = it)) },
+            record = record,
+            quick = { route -> iosQuickRoute(state, route)?.let(nav::open) },
+            race = { nav.open(IosRoute.Race) },
+        )
+    }
+}
+
+/** Home's quick links, as 0.22 mapped them. Null when the link no longer applies. */
+internal fun iosQuickRoute(state: CoachUiState, route: String): IosRoute? =
+    when {
+        route.startsWith("execute/") -> {
+            val version = state.currentPlan
+            val prefix = "execute/${version?.id()}/"
+            if (version != null && route.startsWith(prefix))
+                IosRoute.Recording(workoutId = route.removePrefix(prefix))
+            else null
+        }
+        route.startsWith("activity/") -> IosRoute.Activity(route.removePrefix("activity/"))
+        route.startsWith("gym/session/") -> {
+            val id = route.removePrefix("gym/session/")
+            val date =
+                state.authoredGymProgramme?.workouts()?.firstOrNull { it.id() == id }?.date()
+                    ?: state.gymProgramme?.sessions()?.firstOrNull { it.id() == id }?.date()
+            IosRoute.Calendar(strengthDate = date?.toString())
+        }
+        route.startsWith("strength?date=") ->
+            IosRoute.Gym(AppleCalendarDates.parse(route.removePrefix("strength?date=")))
+        route == "progress/trends" -> IosRoute.RunningTrends
+        route == "achievements" -> IosRoute.Achievements
+        route == "progress/weight" -> IosRoute.Body
+        route == "strength/recovery" -> IosRoute.TrainingRecovery
+        route == "gym-now" || route.startsWith("strength") -> IosRoute.Gym()
+        else -> null
+    }
+
+@Composable
+private fun IosHealthControls(
+    session: AppleCoachSession<Unit>,
+    services: IosShellServices,
+    bodyOnly: Boolean,
+) {
+    val preferences = services.preferences
+    val scope = rememberCoroutineScope()
+    var workouts by remember { mutableStateOf(preferences.boolForKey(services.workoutKey)) }
+    var weight by remember { mutableStateOf(preferences.boolForKey(services.weightKey)) }
+    var height by remember { mutableStateOf(preferences.boolForKey(services.heightKey)) }
+    var pending by remember { mutableStateOf(false) }
+    var message by remember { mutableStateOf<String?>(null) }
+    CoachCard {
+        Text("Apple Health", style = MaterialTheme.typography.titleLarge)
+        Text("Choose what to read. Training and manual entry work without Apple Health.")
+        if (!bodyOnly) {
+            IosHealthChoice("Running workouts", workouts) {
+                workouts = it
+                preferences.setBool(it, services.workoutKey)
+            }
+        }
+        IosHealthChoice("Weight", weight) {
+            weight = it
+            preferences.setBool(it, services.weightKey)
+        }
+        IosHealthChoice("Height", height) {
+            height = it
+            preferences.setBool(it, services.heightKey)
+        }
+        Button(
+            enabled = !pending && ((!bodyOnly && workouts) || weight || height),
+            onClick = {
+                pending = true
+                scope.launch {
+                    try {
+                        if (!bodyOnly && workouts) session.health.requestWorkoutReadAccess()
+                        val selected = services.metrics()
+                        if (selected.isNotEmpty()) session.health.requestBodyReadAccess(selected)
+                        if (bodyOnly) session.body.sync() else session.services.health.syncHealth()
+                        message =
+                            "Apple Health shares only records you allow. A finished permission request does not confirm access."
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (failure: Exception) {
+                        message = failure.message ?: "Could not request Apple Health access."
+                    } finally {
+                        pending = false
+                    }
+                }
+            },
+        ) {
+            Text("Request access and import")
+        }
+        message?.let { Text(it) }
+    }
+}
+
+@Composable
+private fun IosHealthChoice(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .toggleable(value = checked, role = Role.Checkbox, onValueChange = onChange),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Checkbox(checked = checked, onCheckedChange = null)
+        Text(label)
+    }
+}

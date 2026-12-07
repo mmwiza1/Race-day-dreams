@@ -4,7 +4,8 @@ import SwiftUI
 @main
 struct RaceDayDreamsApp: App {
     var body: some Scene {
-        WindowGroup { RaceDayRoot() }
+        // The native shell (a UIKit tab bar controller) lays out its own bars and safe areas.
+        WindowGroup { RaceDayRoot().ignoresSafeArea() }
     }
 }
 
