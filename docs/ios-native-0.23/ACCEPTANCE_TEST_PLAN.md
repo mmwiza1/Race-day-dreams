@@ -49,6 +49,19 @@ This plan reuses the existing infrastructure:
    - Minimise shows the accessory (iOS 26) or the banner (older iOS); tapping it returns to recording.
 8. **Startup.** Exactly one session is opened, checked through a test-only counter exposed in the debug build. No placeholder flashes after the app is ready.
 
+**6B status** (evidence: [NATIVE_SHELL_VERIFICATION.md](NATIVE_SHELL_VERIFICATION.md)):
+
+| Scenario | Automated in CI | Still needs |
+| --- | --- | --- |
+| 1 Fresh start | `testTabsAreNativeAndKeepTheirOwnStacks`: five native tab buttons with their labels | VoiceOver wording on a device |
+| 2 Push, switch, reselect | `testTabsAreNativeAndKeepTheirOwnStacks`, `testReselectScrollsTheRootToTopAndSwitchingKeepsTheScrollPosition`, coordinator tests | Strength › exercise detail path on a device |
+| 3 Back and swipe-back | `testSettingsSheetKeepsItsOwnStackAndCloses`, `testSwipeBackAndACancelledSwipeBack`, coordinator tests | Long-press Back history on a device |
+| 4 Every `ApplePage` reachable | `IosNavigationCoordinatorTest` maps all 34 values with their arguments | — |
+| 5 No duplicate Back or titles | Screenshot review (light and dark) | Pushed screens not in the tour |
+| 6 Settings and restore | Settings UI test; restore by `IosAppRuntimeTest` and `IosNavigationCoordinatorTest` | A real backup restore on a device |
+| 7 Recording | `testRecordingMinimisesAndReturnsToTheSameRun{Light,Dark}` | The iOS 26 accessory (6D); lock screen and GPS on a device |
+| 8 Startup, one session | `sessions=1` asserted in every shell test and at each lifecycle checkpoint | — |
+
 ### Interactions (6C)
 
 1. **Dates.** Race date, plan start, unavailable date, result date, assessment run date and shoe purchase date all use the native picker. The stored values equal the 0.22 text-entry values for the same date, in UTC± time zones, and across a DST boundary.

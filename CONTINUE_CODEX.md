@@ -15,18 +15,19 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.23 Part 6A complete for owner review (native iOS investigation)
+## Current checkpoint — 0.23 Part 6B complete for owner review (native iOS shell)
 
-- **Branch:** continue on `feature/0.23-native-ios`, from main `ebd2226383d1086b8bb7d4b526ca162c90ec3592`, in the single 0.23 draft PR. The final 0.22 handover (`85ead3ff`) is cherry-picked onto this branch.
-- **Read:** the [6A handover](docs/ios-native-0.23/HANDOVER.md) and [architecture proposal](docs/ios-native-0.23/NATIVE_IOS_ARCHITECTURE_PROPOSAL.md).
-- **Recommendation:**
-  - a UIKit `UITabBarController` and per-tab `UINavigationController` shell, coordinated from Kotlin `iosMain`;
-  - one `ComposeUIViewController` per destination;
-  - a process-scoped `AppleCoachSession`;
-  - Liquid Glass from system components on iOS 26+, and a standard native fallback on iOS 16–25;
-  - minimum iOS stays 16.0, with no dependency upgrade.
-- **Findings:** N23-01 to N23-16 in the [register](docs/ios-native-0.23/FINDINGS_REGISTER.md).
-- **Next:** stop for owner review and decisions before 6B. Version, workflows, signing and the release are unchanged; 0.22.0-test1 / 35 remains published.
+- **Branch:** `feature/0.23-native-ios` in PR #64, from main `ebd2226383d1086b8bb7d4b526ca162c90ec3592`. 6A was approved at `c7df2219`. PR #64 was marked ready only to run the full Android matrix, with the owner's approval, and returned to draft afterwards.
+- **Read:** the [handover](docs/ios-native-0.23/HANDOVER.md), [6B implementation](docs/ios-native-0.23/PART_6B_IMPLEMENTATION.md) and [verification](docs/ios-native-0.23/NATIVE_SHELL_VERIFICATION.md).
+- **Built:**
+  - `IosAppRuntime` owns the one `AppleCoachSession` (readiness state, safe failed start, restore close-and-reopen, then stack reset);
+  - `IosRoute`, `IosNavigationCoordinator` and `IosScreens` in `sharedUi/src/iosMain`: one `UITabBarController` with five `UINavigationController`s, one `ComposeUIViewController` per destination;
+  - Settings as a page sheet with Done; recording full screen, minimisable, with a "Return to recording" banner until the 6D accessory;
+  - `LocalHostProvidesNavigation` hides redundant Back buttons on iOS only; Android's default is unchanged;
+  - Xcode 26.6 (17F113) pinned in `apple-shared` and `apple-device`.
+- **Lessons:** do not cast Kotlin/Native objects to protocols adopted in Objective-C categories (use key-value coding); hosts use `OnFocusBehavior.DoNothing` because the content already pads for the keyboard.
+- **Findings:** N23-01 to N23-21 in the [register](docs/ios-native-0.23/FINDINGS_REGISTER.md).
+- **Next:** stop for owner review before 6C. Version, signing and the release are unchanged; 0.22.0-test1 / 35 remains published.
 
 ## Previous checkpoint — 0.22.0-test1 / 35 published (Part 5E complete)
 

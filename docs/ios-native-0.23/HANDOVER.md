@@ -2,7 +2,11 @@
 
 ## Current state
 
-- **Part 6A (investigation and architecture) is complete** for owner review. No production code changed.
+- **Part 6B (native iOS shell) is complete** for owner review. See [PART_6B_IMPLEMENTATION.md](PART_6B_IMPLEMENTATION.md) and [NATIVE_SHELL_VERIFICATION.md](NATIVE_SHELL_VERIFICATION.md).
+  - A UIKit `UITabBarController` with five `UINavigationController`s, coordinated from Kotlin (`IosAppRuntime`, `IosRoute`, `IosNavigationCoordinator`, `IosScreens`), hosting the shared Compose screens.
+  - One session owned by the runtime; Settings is a page sheet; recording is full screen and minimisable with a "Return to recording" banner.
+  - Xcode 26.6 (17F113) pinned in the existing Apple jobs. Android unchanged.
+- Part 6A (investigation and architecture) was approved at `c7df2219`.
 - **Branch:** `feature/0.23-native-ios`, from main `ebd2226383d1086b8bb7d4b526ca162c90ec3592`. It also carries the final 0.22 handover, cherry-picked from `85ead3ff`.
 - **One draft PR** covers the whole 0.23 programme.
 - **Published build:** 0.22.0-test1 / 35 (APK 22,912,796 bytes). **Target:** 0.23.0-test1 / 36, not bumped.
@@ -13,9 +17,10 @@
 2. [Current iOS architecture](CURRENT_IOS_ARCHITECTURE.md).
 3. [Apple design standards](APPLE_DESIGN_STANDARDS.md): sources with dates.
 4. [Architecture proposal](NATIVE_IOS_ARCHITECTURE_PROPOSAL.md): options A–D, the recommendation, tabs, notifications, lifecycle, compatibility, Android protection, and decisions.
-5. [Findings register](FINDINGS_REGISTER.md): N23-01 to N23-16.
+5. [Findings register](FINDINGS_REGISTER.md): N23-01 to N23-21, with the 6B status of each.
 6. [Implementation plan](IMPLEMENTATION_PLAN.md): 6B–6E.
 7. [Acceptance test plan](ACCEPTANCE_TEST_PLAN.md).
+8. [Part 6B implementation](PART_6B_IMPLEMENTATION.md) and [verification](NATIVE_SHELL_VERIFICATION.md).
 
 ## Recommendation in one paragraph
 
@@ -29,9 +34,9 @@ Build a native UIKit shell: one `UITabBarController` with a `UINavigationControl
 
 ## Next steps (after owner approval only)
 
-- **Part 6B:** the shell, runtime, routes, coordinator, and native tab and navigation bars.
-- **6C:** native date pickers, destructive alerts, keyboard and accessibility foundations.
-- **6D:** reminder routing, recording continuity and the lifecycle decisions.
+- ~~Part 6B~~: done, awaiting owner review.
+- **6C:** native date pickers, destructive alerts, keyboard and accessibility foundations. Also check keyboard layouts on a device after the `OnFocusBehavior` change (N23-21).
+- **6D:** reminder routing, foreground banners, session-owned finish and save, heart-rate ownership while minimised, and the iOS 26 recording accessory in place of the interim banner.
 - **6E:** release gates and publication.
 
 Each part stops for owner review.
@@ -54,6 +59,7 @@ Also:
 
 ## Physical checks outstanding
 
-- iPhone on iOS 26: Liquid Glass, swipe-back, locked-screen recording, reminder taps, HealthKit, VoiceOver and Dynamic Type.
+- iPhone on iOS 26: Liquid Glass, swipe-back, long-press Back history, the Settings sheet, minimise and return during a real GPS run, locked-screen recording, reminder taps, HealthKit, VoiceOver and Dynamic Type.
+- iPad: the shell is only build-checked (N23-18).
 - An older iPhone, for the fallback appearance.
 - All 0.22 physical items, listed in the [0.22 release record](../hardening-0.22/PART_5E_RELEASE.md#physical-acceptance-still-open-owner-tasks).

@@ -155,7 +155,8 @@ shell:
 
 Measurement: UI-test launches (`RDD_UI_TEST_DATABASE` set) show a hidden diagnostics label
 (`rdd-shell-diagnostics`): sessions opened/closed, live `IosRouteHost` objects (created minus those
-freed, counted by a Kotlin `Cleaner` after a forced GC), hosts on stacks, active compositions,
+freed, counted by a Kotlin `Cleaner`; the label refreshes every 3 s and requests, without forcing
+on the main thread, a collection every fourth refresh), hosts on stacks, active compositions,
 `phys_footprint` in MB, and the minimised flag. `NativeShellTests.testLifecycleCheckpoints` records
 it after creation, after visiting every tab, after 20 tab switches, after 10 push/pop cycles,
 after 5 Settings open/close cycles and after 3 recording open/close cycles, and fails if released
@@ -184,6 +185,25 @@ default and the version every previous Apple run used. `apple-shared` and `apple
   Run as a third XCTest invocation with its own result bundle.
 - `RunningWorkoutPersistenceTests.swift`: tabs are selected through `app.tabBars.buttons[...]` and
   Record/Settings through `app.navigationBars.buttons[...]`; every assertion is kept.
+
+## Defects found and fixed in CI
+
+- **Launch stall in UI-test launches.** Kotlin/Native does not see protocols that UIKit adopts in
+  Objective-C categories, so casting the diagnostics `UIView` to
+  `UIAccessibilityIdentificationProtocol` threw `ClassCastException` on every launch with the
+  diagnostics label. A main-thread `sample` taken in CI showed the time in
+  `ThrowTypeCastException`. The identifier is now set by key-value coding. Normal launches never
+  created the label.
+- **Keyboard handled twice.** `ComposeUIViewController` defaults to `OnFocusBehavior.FocusableAboveKeyboard`,
+  which slides the whole view up while the hosted content already pads by the keyboard inset
+  (`safeDrawingPadding`). Under a native navigation bar, the end of a long form ("Save step" in the
+  workout builder) stayed behind the number pad. Each host now sets `OnFocusBehavior.DoNothing`; the
+  insets alone keep focused fields clear.
+- **Test-only corrections.** Body measurements sits inside the collapsed "Health and connected data"
+  group (as on Android). Compose keeps off-screen rows of a scrolling column in the accessibility
+  tree, so scroll assertions check the frame lies between the bars. The cancelled swipe-back is
+  released slowly with a hold, because a release at the default drag speed is a flick that UIKit
+  completes. No assertion was removed or loosened.
 
 ## Out of scope (unchanged)
 

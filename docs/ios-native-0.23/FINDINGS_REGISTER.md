@@ -77,7 +77,7 @@ No iOS simulator was available in Part 6A, so no finding is "confirmed by runnin
 | N23-11 | **Resolved in 6B.** Pickers present from the hosting screen controller, including inside the Settings sheet. |
 | N23-12 | Unchanged: the minimised recording stays composed, so heart-rate scanning continues; the ownership decision is 6D. |
 | N23-13 | **Resolved in 6B.** Xcode 26.6 (17F113) pinned and verified in `apple-shared` and `apple-device`. |
-| N23-14 | **Measured in 6B** (see verification). In-run deltas only; no baseline against the old host. |
+| N23-14 | **Measured in 6B** ([NATIVE_SHELL_VERIFICATION.md](NATIVE_SHELL_VERIFICATION.md)). Hosts return to 5 after push/pop, Settings and recording cycles; footprint 52 → 73 MB over the whole lifecycle test. In-run deltas only; no baseline against the old host. |
 | N23-15 | **Partly addressed.** Coordinator scroll-to-top for CoachPage roots. Content does not scroll under the bars (`safeDrawingPadding`): no scroll-edge effect. |
 | N23-16 | **Resolved in 6B.** UI tests use `app.tabBars.buttons[...]` and `app.navigationBars.buttons[...]`; no assertion removed. |
 
@@ -88,3 +88,5 @@ New in 6B:
 | N23-17 | Scroll-to-top on reselection works only for roots built on `CoachPage` (shared `verticalScroll`). Screens with their own `LazyColumn` do not scroll to top. | Known limitation; extend if the owner wants it. |
 | N23-18 | iPad is verified at build level only (no iPad simulator run in CI). | Owner or later part. |
 | N23-19 | Memory comparison with the 0.22 single-controller host was not feasible in one run. | Accepted; in-run release checks instead. |
+| N23-20 | Kotlin/Native casts to protocols that UIKit adopts in Objective-C categories throw at run time (the diagnostics label stalled UI-test launches). | **Fixed in 6B** (key-value coding). Avoid such casts. |
+| N23-21 | `ComposeUIViewController`'s default `FocusableAboveKeyboard` slid content up on top of the keyboard insets, leaving the end of long forms behind the keyboard. | **Fixed in 6B** (`OnFocusBehavior.DoNothing`); 6C should still check keyboard layouts on device. |
