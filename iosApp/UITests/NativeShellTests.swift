@@ -68,7 +68,7 @@ final class NativeShellTests: XCTestCase {
         let before = diagnostics(app)
 
         // A short edge drag that is released early cancels: the detail stays, nothing is popped.
-        edgeSwipe(in: app, to: 0.15)
+        edgeSwipe(in: app, to: 0.15, releaseSlowly: true)
         settle()
         XCTAssertTrue(detail.waitForExistence(timeout: 10))
         XCTAssertEqual(diagnostics(app)["onStacks"], before["onStacks"])
@@ -348,10 +348,16 @@ final class NativeShellTests: XCTestCase {
         return false
     }
 
-    private func edgeSwipe(in app: XCUIApplication, to end: CGFloat) {
+    private func edgeSwipe(in app: XCUIApplication, to end: CGFloat, releaseSlowly: Bool = false) {
         let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.005, dy: 0.5))
         let finish = app.coordinate(withNormalizedOffset: CGVector(dx: end, dy: 0.5))
-        start.press(forDuration: 0.05, thenDragTo: finish)
+        if releaseSlowly {
+            // A release at the default drag speed is a flick, which UIKit completes however short
+            // the drag. A user who changes their mind slows down and holds before letting go.
+            start.press(forDuration: 0.05, thenDragTo: finish, withVelocity: 80, thenHoldForDuration: 0.6)
+        } else {
+            start.press(forDuration: 0.05, thenDragTo: finish)
+        }
     }
 
     private func selectTab(
