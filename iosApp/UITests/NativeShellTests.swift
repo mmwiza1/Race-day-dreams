@@ -191,6 +191,7 @@ final class NativeShellTests: XCTestCase {
         }
         let popped = waitForHosts(atMost: (visited["hosts"] ?? 0) + 1, in: app)
         log.append("after-10-push-pop: \(diagnosticsText(app))")
+        print("RDD-LIFECYCLE after-10-push-pop: \(diagnosticsText(app))")
         XCTAssertTrue(popped, "Popped screens were not released: \(diagnosticsText(app))")
 
         for _ in 0..<5 {
@@ -202,6 +203,7 @@ final class NativeShellTests: XCTestCase {
         }
         let dismissed = waitForHosts(atMost: (visited["hosts"] ?? 0) + 1, in: app)
         log.append("after-5-settings: \(diagnosticsText(app))")
+        print("RDD-LIFECYCLE after-5-settings: \(diagnosticsText(app))")
         XCTAssertTrue(dismissed, "Dismissed Settings screens were not released: \(diagnosticsText(app))")
 
         for _ in 0..<3 {
@@ -211,6 +213,7 @@ final class NativeShellTests: XCTestCase {
         }
         let closed = waitForHosts(atMost: (visited["hosts"] ?? 0) + 1, in: app)
         log.append("after-3-recording-close: \(diagnosticsText(app))")
+        print("RDD-LIFECYCLE after-3-recording-close: \(diagnosticsText(app))")
         XCTAssertTrue(closed, "Closed recording screens were not released: \(diagnosticsText(app))")
         _ = checkpoint("end")
 
