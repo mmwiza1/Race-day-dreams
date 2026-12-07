@@ -4,6 +4,8 @@ import XCTest
 /// page sheet and a full-screen recording that can be minimised, all coordinated from Kotlin.
 /// These tests drive only the native controls (tab bar, navigation bars, the return banner) and
 /// read the shell's UI-test diagnostics (sessions opened, live screen hosts, memory footprint).
+/// Part 6C adds the native interactions: UIDatePicker sheets for date fields, UIAlertController
+/// destructive confirmations and the keyboard's Done control.
 final class NativeShellTests: XCTestCase {
     private static let tabs = ["Home", "Plan", "Calendar", "Progress", "Strength"]
 
@@ -115,6 +117,17 @@ final class NativeShellTests: XCTestCase {
         let settingsBar = app.navigationBars["Settings"]
         XCTAssertTrue(settingsBar.waitForExistence(timeout: 15))
         XCTAssertTrue(settingsBar.buttons["Done"].isHittable)
+        // The native bar is the only "Settings" title: the screen no longer repeats it (N23-23).
+        XCTAssertTrue(control("Grouped by what you are changing. Open a section to edit it.", in: app)
+            .waitForExistence(timeout: 15))
+        let titles = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Settings"))
+        for index in 0..<titles.count {
+            let title = titles.element(boundBy: index)
+            XCTAssertLessThanOrEqual(
+                title.frame.minY, settingsBar.frame.maxY,
+                "A second Settings heading is shown below the native bar: \(title.debugDescription)"
+            )
+        }
         // The tab bar is not offered under the sheet's own stack.
         // Body measurements lives in the Health and connected data group, as on Android.
         tap("Health and connected data", in: app)
@@ -144,6 +157,167 @@ final class NativeShellTests: XCTestCase {
 
     func testRecordingMinimisesAndReturnsToTheSameRunDark() {
         minimiseAndReturn(appearance: "dark")
+    }
+
+    func testCalendarReselectScrollsTheWeekToTop() {
+        let app = freshApp()
+        selectTab("Calendar", in: app)
+        tap("Week", in: app)
+        let top = control("Week at a glance", in: app)
+        XCTAssertTrue(top.waitForExistence(timeout: 15))
+        for _ in 0..<4 where isVisible(top, in: app) {
+            app.swipeUp()
+            settle()
+        }
+        XCTAssertFalse(isVisible(top, in: app), "The Calendar week did not scroll away from its top")
+        selectTab("Calendar", in: app)
+        var returned = false
+        for _ in 0..<10 where !returned {
+            settle()
+            returned = isVisible(top, in: app)
+        }
+        XCTAssertTrue(returned, "Reselecting Calendar did not scroll the week back to the top")
+    }
+
+    // MARK: - Part 6C: native interactions
+
+    /// The race date (optional) opens a native date picker sheet. Cancel keeps the value; Done
+    /// sets exactly the chosen calendar day; Clear date removes it.
+    func testRaceDateUsesTheNativePickerAndCancelKeepsTheValue() {
+        let app = freshApp()
+        openRaceGoal(in: app)
+        let unset = control("Race date (optional), Not set", in: app)
+        XCTAssertTrue(reveal("Race date (optional), Not set", in: app))
+        unset.tap()
+        let picker = app.datePickers.firstMatch
+        XCTAssertTrue(picker.waitForExistence(timeout: 15), "No native date picker")
+        let sheet = app.navigationBars["Race date (optional)"]
+        XCTAssertTrue(sheet.buttons["Cancel"].isHittable)
+        XCTAssertTrue(sheet.buttons["Done"].isHittable)
+        // Changing the day and then cancelling leaves the field unchanged.
+        chooseDay(15, monthsAhead: 1, in: picker)
+        sheet.buttons["Cancel"].tap()
+        XCTAssertTrue(waitForAbsence(picker), "Cancel did not close the date picker")
+        XCTAssertTrue(unset.waitForExistence(timeout: 10), "Cancel changed the race date")
+
+        unset.tap()
+        XCTAssertTrue(picker.waitForExistence(timeout: 15))
+        let chosen = chooseDay(15, monthsAhead: 1, in: picker)
+        sheet.buttons["Done"].tap()
+        XCTAssertTrue(waitForAbsence(picker))
+        XCTAssertTrue(
+            control("Race date (optional), \(chosen)", in: app).waitForExistence(timeout: 10),
+            "Done did not set the chosen day \(chosen)"
+        )
+        tap("Clear date", in: app)
+        XCTAssertTrue(unset.waitForExistence(timeout: 10), "Clear date did not remove the race date")
+        let values = diagnostics(app)
+        XCTAssertEqual(values["datePickers"], 2, "Each tap presents exactly one picker")
+        XCTAssertEqual(values["sessions"], 1)
+    }
+
+    /// The result date on a pushed screen defaults to today; cancelling keeps it and Done
+    /// changes it to exactly the chosen day.
+    func testResultDateUsesTheNativePickerOnAPushedScreen() {
+        let app = freshApp()
+        selectTab("Progress", in: app)
+        XCTAssertTrue(reveal("Running PBs", in: app))
+        tap("Running PBs", in: app)
+        tap("Record a result", in: app)
+        let today = Self.dayLabel(Calendar.current.dateComponents([.year, .month, .day], from: Date()))
+        let field = control("Result date, \(today)", in: app)
+        XCTAssertTrue(reveal("Result date, \(today)", in: app), "The result date does not default to today")
+        field.tap()
+        let picker = app.datePickers.firstMatch
+        XCTAssertTrue(picker.waitForExistence(timeout: 15))
+        let sheet = app.navigationBars["Result date"]
+        chooseDay(Calendar.current.component(.day, from: Date()) == 1 ? 2 : 1, monthsAhead: 0, in: picker)
+        sheet.buttons["Cancel"].tap()
+        XCTAssertTrue(waitForAbsence(picker))
+        XCTAssertTrue(field.waitForExistence(timeout: 10), "Cancel changed the result date")
+
+        field.tap()
+        XCTAssertTrue(picker.waitForExistence(timeout: 15))
+        let chosen = chooseDay(Calendar.current.component(.day, from: Date()) == 1 ? 2 : 1, monthsAhead: 0, in: picker)
+        sheet.buttons["Done"].tap()
+        XCTAssertTrue(waitForAbsence(picker))
+        XCTAssertTrue(control("Result date, \(chosen)", in: app).waitForExistence(timeout: 10))
+        // Back still leaves the pushed screen normally after the sheet.
+        app.navigationBars.firstMatch.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(control("Running PBs", in: app).waitForExistence(timeout: 15))
+        XCTAssertEqual(diagnostics(app)["sessions"], 1)
+    }
+
+    /// The number pad has no Return key: the Done control hides it, keeps the typed value and
+    /// never saves on its own. A destructive "New workout" is confirmed by a native alert whose
+    /// Cancel keeps the draft; confirming clears it, once.
+    func testKeyboardDoneAndNativeConfirmationInTheWorkoutBuilder() {
+        let app = freshApp()
+        openWorkoutBuilderExercise(in: app)
+        tap("Minimum repetitions", in: app)
+        let keypad = app.keyboards.firstMatch
+        XCTAssertTrue(keypad.waitForExistence(timeout: 15), "The repetitions field did not open the number pad")
+        keypad.keys["8"].tap()
+        let hide = control("Hide keyboard", in: app)
+        XCTAssertTrue(hide.waitForExistence(timeout: 10) && hide.isHittable, "No keyboard Done control")
+        hide.tap()
+        XCTAssertTrue(waitForAbsence(keypad), "Done did not hide the keyboard")
+        // The value is kept and nothing was submitted: the editor is still open.
+        XCTAssertTrue(hasValue("8", in: app), "The typed repetitions were lost")
+        tap("Save exercise", in: app)
+        let preview = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label BEGINSWITH %@", "Bench Press ·")).firstMatch
+        XCTAssertTrue(preview.waitForExistence(timeout: 15), "The exercise was not added")
+
+        tap("New workout", in: app)
+        let alert = app.alerts["Start a new workout draft?"]
+        XCTAssertTrue(alert.waitForExistence(timeout: 10), "No native confirmation")
+        XCTAssertTrue(alert.buttons["Keep editing"].exists)
+        alert.buttons["Keep editing"].tap()
+        XCTAssertTrue(waitForAbsence(alert))
+        XCTAssertTrue(preview.waitForExistence(timeout: 10), "Cancel changed the draft")
+        XCTAssertEqual(diagnostics(app)["alerts"], 1)
+
+        tap("New workout", in: app)
+        XCTAssertTrue(alert.waitForExistence(timeout: 10))
+        alert.buttons["New draft"].tap()
+        XCTAssertTrue(waitForAbsence(alert))
+        XCTAssertTrue(control("Add at least one exercise to preview and save.", in: app).waitForExistence(timeout: 15))
+        XCTAssertFalse(alert.exists, "The confirmation was presented again")
+        let values = diagnostics(app)
+        XCTAssertEqual(values["alerts"], 2, "Each tap presents exactly one confirmation")
+        XCTAssertEqual(values["sessions"], 1)
+    }
+
+    /// The running step editor: Done hides the decimal keypad, keeps the time and leaves Save
+    /// step reachable above where the keyboard was.
+    func testKeyboardDoneKeepsTheStepAndSaveStepReachable() {
+        let app = freshApp()
+        tap("Record my runs", in: app)
+        tap("Create custom workout", in: app)
+        tap("Add new group", in: app)
+        tap("Save step", in: app)
+        tap("Add step to group", in: app)
+        tap("Recovery", in: app)
+        tap("Time (seconds)", in: app)
+        let keypad = app.keyboards.firstMatch
+        XCTAssertTrue(keypad.waitForExistence(timeout: 15))
+        keypad.keys["4"].tap()
+        keypad.keys["5"].tap()
+        tap("Hide keyboard", in: app)
+        XCTAssertTrue(waitForAbsence(keypad), "Done did not hide the keyboard")
+        XCTAssertTrue(hasValue("45", in: app), "The typed time was lost")
+        XCTAssertTrue(control("Save step", in: app).exists, "Done saved or closed the step")
+        tap("Save step", in: app)
+        XCTAssertTrue(control("Add step to group", in: app).waitForExistence(timeout: 15))
+    }
+
+    func testInteractionTourLight() {
+        interactionTour(appearance: "light")
+    }
+
+    func testInteractionTourDark() {
+        interactionTour(appearance: "dark")
     }
 
     func testScreenshotTourLight() {
@@ -302,6 +476,136 @@ final class NativeShellTests: XCTestCase {
         attachScreenshot("ios-shell-recording-idle-\(appearance)", app)
         tapBarButton("Close", in: app)
         XCTAssertEqual(diagnostics(app)["sessions"], 1)
+    }
+
+    /// Review screenshots for Part 6C: native date pickers, the keyboard Done control, the
+    /// workout builder, a destructive alert and strength logging.
+    private func interactionTour(appearance: String) {
+        let app = freshApp(appearance: appearance)
+        openRaceGoal(in: app)
+        XCTAssertTrue(reveal("Race date (optional), Not set", in: app))
+        tap("Race date (optional), Not set", in: app)
+        let picker = app.datePickers.firstMatch
+        XCTAssertTrue(picker.waitForExistence(timeout: 15))
+        settle()
+        attachScreenshot("ios-shell-date-race-\(appearance)", app)
+        app.navigationBars["Race date (optional)"].buttons["Cancel"].tap()
+        XCTAssertTrue(waitForAbsence(picker))
+
+        selectTab("Progress", in: app)
+        XCTAssertTrue(reveal("Running PBs", in: app))
+        tap("Running PBs", in: app)
+        tap("Record a result", in: app)
+        let result = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label BEGINSWITH %@", "Result date, ")).firstMatch
+        for _ in 0..<4 where !(result.exists && result.isHittable) {
+            app.swipeUp()
+            settle()
+        }
+        result.tap()
+        XCTAssertTrue(picker.waitForExistence(timeout: 15))
+        settle()
+        attachScreenshot("ios-shell-date-result-\(appearance)", app)
+        app.navigationBars["Result date"].buttons["Cancel"].tap()
+        XCTAssertTrue(waitForAbsence(picker))
+
+        openWorkoutBuilderExercise(in: app)
+        settle()
+        attachScreenshot("ios-shell-workout-builder-\(appearance)", app)
+        tap("Minimum repetitions", in: app)
+        let keypad = app.keyboards.firstMatch
+        XCTAssertTrue(keypad.waitForExistence(timeout: 15))
+        keypad.keys["8"].tap()
+        settle()
+        attachScreenshot("ios-shell-keyboard-done-\(appearance)", app)
+        tap("Hide keyboard", in: app)
+        XCTAssertTrue(waitForAbsence(keypad))
+        tap("Save exercise", in: app)
+        tap("New workout", in: app)
+        let alert = app.alerts["Start a new workout draft?"]
+        XCTAssertTrue(alert.waitForExistence(timeout: 10))
+        settle()
+        attachScreenshot("ios-shell-alert-\(appearance)", app)
+        alert.buttons["Keep editing"].tap()
+        XCTAssertTrue(waitForAbsence(alert))
+
+        // Strength logging (the iOS equivalent of Android's historical strength form).
+        selectTab("Strength", in: app)
+        selectTab("Strength", in: app)
+        tap("Gym now", in: app)
+        tap("Start open workout", in: app)
+        tap("Add exercise", in: app)
+        tap("Bench Press", in: app)
+        settle()
+        attachScreenshot("ios-shell-strength-logging-\(appearance)", app)
+        tap("Discard unfinished workout", in: app)
+        let discard = app.alerts["Discard this unfinished workout?"]
+        XCTAssertTrue(discard.waitForExistence(timeout: 10))
+        discard.buttons["Discard workout"].tap()
+        XCTAssertTrue(control("Workout discarded", in: app).waitForExistence(timeout: 15))
+        XCTAssertEqual(diagnostics(app)["sessions"], 1)
+    }
+
+    private func openRaceGoal(in app: XCUIApplication) {
+        tap("Train for a race", in: app)
+        tap("Generate my programme", in: app)
+        tap("5K", in: app)
+    }
+
+    /// Strength › Gym now › Build a favourite workout › Add exercise › Bench Press.
+    private func openWorkoutBuilderExercise(in app: XCUIApplication) {
+        selectTab("Strength", in: app)
+        XCTAssertTrue(control("Gym now", in: app).waitForExistence(timeout: 15))
+        tap("Gym now", in: app)
+        tap("Build a favourite workout", in: app)
+        tap("Add exercise", in: app)
+        tap("Bench Press", in: app)
+    }
+
+    /// Picks [day] in the inline calendar, [monthsAhead] months after the one it opened on, and
+    /// returns the day as the app shows it (medium style, device locale).
+    @discardableResult
+    private func chooseDay(_ day: Int, monthsAhead: Int, in picker: XCUIElement) -> String {
+        for _ in 0..<monthsAhead {
+            let next = picker.buttons["Next Month"]
+            XCTAssertTrue(next.waitForExistence(timeout: 10), picker.debugDescription)
+            next.tap()
+            settle()
+        }
+        let button = picker.buttons
+            .matching(NSPredicate(format: "label MATCHES %@", ".*[^0-9]\(day)([^0-9].*)?")).firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 10), "No day \(day): \(picker.debugDescription)")
+        button.tap()
+        let month = Calendar.current.date(byAdding: .month, value: monthsAhead, to: Date())!
+        var parts = Calendar.current.dateComponents([.year, .month], from: month)
+        parts.day = day
+        return Self.dayLabel(parts)
+    }
+
+    /// A calendar day as the app's date fields show it: medium style in the device locale, with
+    /// no time-zone conversion.
+    private static func dayLabel(_ parts: DateComponents) -> String {
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC")!
+        var noon = parts
+        noon.hour = 12
+        let formatter = DateFormatter()
+        formatter.calendar = utc
+        formatter.timeZone = utc.timeZone
+        formatter.locale = Locale.current
+        formatter.dateStyle = .medium
+        formatter.timeStyle = .none
+        return formatter.string(from: utc.date(from: noon)!)
+    }
+
+    private func waitForAbsence(_ element: XCUIElement, timeout: TimeInterval = 10) -> Bool {
+        let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: element)
+        return XCTWaiter.wait(for: [gone], timeout: timeout) == .completed
+    }
+
+    private func hasValue(_ value: String, in app: XCUIApplication) -> Bool {
+        app.descendants(matching: .any).matching(NSPredicate(format: "value == %@", value)).firstMatch
+            .waitForExistence(timeout: 10)
     }
 
     // MARK: - Helpers

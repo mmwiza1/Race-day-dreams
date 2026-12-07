@@ -17,6 +17,7 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.*
+import org.racedaydreams.coach.DestructiveConfirmation
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.*
 
@@ -519,29 +520,40 @@ fun SharedStrengthGenerationScreen(
         )
     }
     deletion?.let { row ->
-        AlertDialog(
-            onDismissRequest = { if (enabled) deletion = null },
-            title = { Text("Delete this preview?") },
-            text = {
-                Text(
-                    "${row.name()} will be removed from saved previews. Accepted programming, history and actual sets remain."
-                )
+        val message =
+            "${row.name()} will be removed from saved previews. Accepted programming, history and actual sets remain."
+        DestructiveConfirmation(
+            "Delete this preview?",
+            message,
+            "Delete preview",
+            "Cancel",
+            {
+                // A native alert closes on any tap: while busy it deletes nothing.
+                if (enabled) model.delete(requireNotNull(row.id()), row.revision())
+                deletion = null
             },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        model.delete(requireNotNull(row.id()), row.revision())
-                        deletion = null
-                    },
-                    enabled = enabled,
-                ) {
-                    Text("Delete preview")
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { deletion = null }, enabled = enabled) { Text("Cancel") }
-            },
-        )
+            { deletion = null },
+        ) {
+            AlertDialog(
+                onDismissRequest = { if (enabled) deletion = null },
+                title = { Text("Delete this preview?") },
+                text = { Text(message) },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            model.delete(requireNotNull(row.id()), row.revision())
+                            deletion = null
+                        },
+                        enabled = enabled,
+                    ) {
+                        Text("Delete preview")
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { deletion = null }, enabled = enabled) { Text("Cancel") }
+                },
+            )
+        }
     }
 }
 

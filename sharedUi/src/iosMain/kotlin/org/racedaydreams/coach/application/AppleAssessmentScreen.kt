@@ -3,7 +3,6 @@ package org.racedaydreams.coach.application
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import kotlinx.datetime.*
-import org.racedaydreams.coach.CoachTextInput
 import org.racedaydreams.coach.CoachUiState
 import org.racedaydreams.coach.SharedAssessmentScreen
 import org.racedaydreams.domain.time.Instants
@@ -27,7 +26,7 @@ internal fun AppleAssessmentScreen(
         defaultStart.date.toString(),
         defaultStart.time.toString().take(5),
         dateField = { value, change ->
-            CoachTextInput("Completed run date (YYYY-MM-DD)", value, change)
+            AppleDateField("Completed run date", "Completed run date (YYYY-MM-DD)", value, change)
         },
         save = { input ->
             val time = LocalDateTime(LocalDate.parse(input.date), LocalTime.parse(input.time))

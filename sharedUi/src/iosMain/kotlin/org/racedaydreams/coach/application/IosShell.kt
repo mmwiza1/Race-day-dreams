@@ -9,7 +9,9 @@
 package org.racedaydreams.coach.application
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -134,6 +136,10 @@ object IosShellDiagnostics {
     val hostsCreated = AtomicInt(0)
     val hostsReleased = AtomicInt(0)
     val compositionsActive = AtomicInt(0)
+
+    /** Native destructive alerts and date-picker sheets presented (Part 6C). */
+    val confirmationsPresented = AtomicInt(0)
+    val datePickersPresented = AtomicInt(0)
 
     /** The process memory footprint in MB (`phys_footprint`, as Xcode's memory gauge), or -1. */
     fun footprintMegabytes(): Long = memScoped {
@@ -417,7 +423,9 @@ internal class IosShell(
         root.setDiagnostics(
             "rdd sessions=${runtime.opened} closed=${runtime.closed} hosts=${created - released} " +
                 "onStacks=$onStacks compositions=${IosShellDiagnostics.compositionsActive.value} " +
-                "footprintMB=${IosShellDiagnostics.footprintMegabytes()} minimised=$minimised"
+                "footprintMB=${IosShellDiagnostics.footprintMegabytes()} minimised=$minimised " +
+                "alerts=${IosShellDiagnostics.confirmationsPresented.value} " +
+                "datePickers=${IosShellDiagnostics.datePickersPresented.value}"
         )
     }
 
@@ -550,18 +558,34 @@ private fun IosHostedRoute(
                                 entry.route.discipline,
                                 Modifier.fillMaxSize(),
                             ) {
+                                val presentation =
+                                    remember(presenter) {
+                                        val weak = WeakReference<UIViewController>(presenter)
+                                        IosConfirmations(weak) to IosDateInput(weak)
+                                    }
                                 CompositionLocalProvider(
                                     LocalHostProvidesNavigation provides true,
                                     LocalHostScrollToTopRequests provides presenter.scrollRequests,
+                                    LocalHostConfirmations provides presentation.first,
+                                    LocalHostDateInput provides presentation.second,
+                                    LocalHostKeyboardDone provides iosKeyboardDone,
                                 ) {
-                                    IosRouteScreen(
-                                        entry.route,
-                                        session,
-                                        nav,
-                                        presenter,
-                                        services,
-                                        chrome,
-                                    )
+                                    // The keyboard's Done bar sits on top of the keyboard; the
+                                    // route above it keeps clear of both (one inset, no double
+                                    // avoidance: the safe-drawing padding above consumes the ime).
+                                    Column(Modifier.fillMaxSize()) {
+                                        Box(Modifier.weight(1f).fillMaxWidth()) {
+                                            IosRouteScreen(
+                                                entry.route,
+                                                session,
+                                                nav,
+                                                presenter,
+                                                services,
+                                                chrome,
+                                            )
+                                        }
+                                        IosKeyboardDoneBar()
+                                    }
                                 }
                             }
                         }

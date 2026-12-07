@@ -19,6 +19,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.racedaydreams.coach.*
+import org.racedaydreams.coach.DestructiveConfirmation
 import org.racedaydreams.domain.PaceCalculator
 import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.polish.CustomWorkout
@@ -212,31 +213,49 @@ fun AppleRecordingScreen(
                 }
             }
             if (confirmDiscard) {
-                AlertDialog(
-                    onDismissRequest = { confirmDiscard = false },
-                    title = { Text("Discard interrupted recording?") },
-                    text = { Text("The saved details of this unfinished run will be removed.") },
-                    confirmButton = {
-                        TextButton(
-                            onClick = {
-                                confirmDiscard = false
-                                command {
-                                    if (!recorder.discardInterrupted(recovery.session)) {
-                                        error =
-                                            "The interrupted recording changed. Review it again."
+                DestructiveConfirmation(
+                    "Discard interrupted recording?",
+                    "The saved details of this unfinished run will be removed.",
+                    "Discard",
+                    "Keep recording details",
+                    {
+                        confirmDiscard = false
+                        command {
+                            if (!recorder.discardInterrupted(recovery.session)) {
+                                error = "The interrupted recording changed. Review it again."
+                            }
+                        }
+                    },
+                    { confirmDiscard = false },
+                ) {
+                    AlertDialog(
+                        onDismissRequest = { confirmDiscard = false },
+                        title = { Text("Discard interrupted recording?") },
+                        text = {
+                            Text("The saved details of this unfinished run will be removed.")
+                        },
+                        confirmButton = {
+                            TextButton(
+                                onClick = {
+                                    confirmDiscard = false
+                                    command {
+                                        if (!recorder.discardInterrupted(recovery.session)) {
+                                            error =
+                                                "The interrupted recording changed. Review it again."
+                                        }
                                     }
                                 }
+                            ) {
+                                Text("Discard")
                             }
-                        ) {
-                            Text("Discard")
-                        }
-                    },
-                    dismissButton = {
-                        TextButton(onClick = { confirmDiscard = false }) {
-                            Text("Keep recording details")
-                        }
-                    },
-                )
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { confirmDiscard = false }) {
+                                Text("Keep recording details")
+                            }
+                        },
+                    )
+                }
             }
         } else if (!working) {
             val plannedVersion = plannedId?.let { state.currentPlan?.id() }
@@ -254,7 +273,10 @@ fun AppleRecordingScreen(
                     plannedId,
                     openSaved,
                 ) { label, value, change, decimal ->
-                    CoachTextInput(label, value, change, decimal)
+                    // The shared entry's one date-only field gets the native date picker.
+                    if (label.contains("YYYY-MM-DD"))
+                        AppleDateField(label.replace(" (YYYY-MM-DD)", ""), label, value, change)
+                    else CoachTextInput(label, value, change, decimal)
                 }
             }
 

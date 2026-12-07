@@ -55,6 +55,7 @@ import org.racedaydreams.coach.CoachHeading
 import org.racedaydreams.coach.CoachLoading
 import org.racedaydreams.coach.CoachPage
 import org.racedaydreams.coach.CoachSpace
+import org.racedaydreams.coach.DestructiveConfirmation
 import org.racedaydreams.coach.Discipline
 import org.racedaydreams.coach.ExpandableSection
 import org.racedaydreams.coach.Glyph
@@ -531,27 +532,40 @@ fun SharedGymNowScreen(
         }
     }
     discardId?.let { id ->
-        AlertDialog(
-            onDismissRequest = { discardId = null },
-            title = { Text("Discard this unfinished workout?") },
-            text = {
-                Text(
-                    "It will remain marked as discarded and will not count as completed training or PB evidence."
-                )
+        val message =
+            "It will remain marked as discarded and will not count as completed training or PB evidence."
+        DestructiveConfirmation(
+            "Discard this unfinished workout?",
+            message,
+            "Discard workout",
+            "Keep workout",
+            {
+                // A native alert closes on any tap: while busy it discards nothing.
+                if (mutable) model.discardUnfinished(id)
+                discardId = null
             },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        model.discardUnfinished(id)
-                        discardId = null
-                    },
-                    enabled = mutable,
-                ) {
-                    Text("Discard workout")
-                }
-            },
-            dismissButton = { TextButton(onClick = { discardId = null }) { Text("Keep workout") } },
-        )
+            { discardId = null },
+        ) {
+            AlertDialog(
+                onDismissRequest = { discardId = null },
+                title = { Text("Discard this unfinished workout?") },
+                text = { Text(message) },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            model.discardUnfinished(id)
+                            discardId = null
+                        },
+                        enabled = mutable,
+                    ) {
+                        Text("Discard workout")
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { discardId = null }) { Text("Keep workout") }
+                },
+            )
+        }
     }
     if (confirmReload)
         AlertDialog(

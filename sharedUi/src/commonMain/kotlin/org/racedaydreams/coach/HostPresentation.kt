@@ -1,0 +1,144 @@
+package org.racedaydreams.coach
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.staticCompositionLocalOf
+import org.racedaydreams.domain.time.CalendarDates
+import org.racedaydreams.domain.time.LocalDate
+
+/**
+ * Native presentation a host may offer to shared screens. Every hook defaults to null, so Android
+ * (and any host that does not opt in) keeps its existing Material dialogs and text fields exactly.
+ */
+
+/** A destructive confirmation: what will happen, the destructive action and a safe Cancel. */
+class HostConfirmationRequest(
+    val title: String,
+    val message: String,
+    val confirm: String,
+    val cancel: String,
+)
+
+/** Presents destructive confirmations natively (UIAlertController on iOS). */
+interface HostConfirmations {
+    /**
+     * Shows [request]. Calls at most one of [onConfirm] or [onCancel], at most once. The returned
+     * function withdraws a confirmation that is still showing without calling either.
+     */
+    fun present(
+        request: HostConfirmationRequest,
+        onConfirm: () -> Unit,
+        onCancel: () -> Unit,
+    ): () -> Unit
+}
+
+val LocalHostConfirmations = staticCompositionLocalOf<HostConfirmations?> { null }
+
+/**
+ * A destructive confirmation shown while this is in the composition. With a host it is presented
+ * natively, once, for as long as the caller keeps it composed; without one it is [material], the
+ * screen's existing dialog, unchanged.
+ */
+@Composable
+fun DestructiveConfirmation(
+    title: String,
+    message: String,
+    confirm: String,
+    cancel: String,
+    onConfirm: () -> Unit,
+    onCancel: () -> Unit,
+    material: @Composable () -> Unit,
+) {
+    val host = LocalHostConfirmations.current
+    if (host == null) {
+        material()
+        return
+    }
+    val confirmed by rememberUpdatedState(onConfirm)
+    val cancelled by rememberUpdatedState(onCancel)
+    // Keyed on the host only: recompositions while it is showing never present it a second time.
+    DisposableEffect(host) {
+        val withdraw =
+            host.present(
+                HostConfirmationRequest(title, message, confirm, cancel),
+                { confirmed() },
+                { cancelled() },
+            )
+        onDispose(withdraw)
+    }
+}
+
+/**
+ * A date-only field the host may present natively. [value] is ISO `YYYY-MM-DD` text, or blank when
+ * no date is chosen; [onChange] receives the same form. Cancelling never calls [onChange].
+ */
+fun interface HostDateInput {
+    @Composable
+    fun Field(
+        label: String,
+        value: String,
+        onChange: (String) -> Unit,
+        optional: Boolean,
+        enabled: Boolean,
+    )
+}
+
+/** Null (the default, and always on Android) keeps each screen's existing date entry. */
+val LocalHostDateInput = staticCompositionLocalOf<HostDateInput?> { null }
+
+/** ISO `YYYY-MM-DD` text for a date-only value; no time zone is involved. */
+fun LocalDate.isoDateText(): String =
+    "${getYear().toString().padStart(4, '0')}-" +
+        "${getMonthValue().toString().padStart(2, '0')}-" +
+        getDayOfMonth().toString().padStart(2, '0')
+
+/** The date in ISO `YYYY-MM-DD` [text], or null when it is not exactly one valid calendar date. */
+fun isoDateOrNull(text: String): LocalDate? {
+    val match = Regex("""(\d{4})-(\d{2})-(\d{2})""").matchEntire(text.trim()) ?: return null
+    val (year, month, day) = match.destructured
+    return runCatching { CalendarDates.of(year.toInt(), month.toInt(), day.toInt()) }.getOrNull()
+}
+
+/**
+ * A date field whose screen keeps its own text format (such as DD/MM/YYYY). With a host date input
+ * it is presented natively, converting through [parse] and [format]; otherwise [typed], the
+ * screen's existing field, is shown unchanged.
+ */
+@Composable
+fun HostFormattedDateField(
+    label: String,
+    text: String,
+    onText: (String) -> Unit,
+    enabled: Boolean,
+    parse: (String) -> LocalDate,
+    format: (LocalDate) -> String,
+    typed: @Composable () -> Unit,
+) {
+    val host = LocalHostDateInput.current
+    if (host == null) {
+        typed()
+        return
+    }
+    val iso = runCatching { parse(text).isoDateText() }.getOrDefault("")
+    host.Field(
+        label,
+        iso,
+        { chosen -> isoDateOrNull(chosen)?.let { onText(format(it)) } },
+        false,
+        enabled,
+    )
+}
+
+/**
+ * A host control that hides the keyboard (iOS has no Return key on the number pad). Null, the
+ * default and always on Android, adds nothing. Full-screen dialogs call [HostKeyboardDone] at the
+ * bottom of their own layout because they draw above the route's host control.
+ */
+val LocalHostKeyboardDone = staticCompositionLocalOf<(@Composable () -> Unit)?> { null }
+
+@Composable
+fun HostKeyboardDone() {
+    LocalHostKeyboardDone.current?.invoke()
+}

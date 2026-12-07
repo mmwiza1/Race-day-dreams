@@ -1,6 +1,7 @@
 package org.racedaydreams.coach
 
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -28,4 +29,11 @@ val LocalHostScrollToTopRequests = staticCompositionLocalOf<Flow<Unit>?> { null 
 internal fun HostScrollToTop(state: ScrollState) {
     val requests = LocalHostScrollToTopRequests.current ?: return
     LaunchedEffect(requests, state) { requests.collect { state.animateScrollTo(0) } }
+}
+
+/** [HostScrollToTop] for a lazy list. */
+@Composable
+internal fun HostScrollToTop(state: LazyListState) {
+    val requests = LocalHostScrollToTopRequests.current ?: return
+    LaunchedEffect(requests, state) { requests.collect { state.animateScrollToItem(0) } }
 }

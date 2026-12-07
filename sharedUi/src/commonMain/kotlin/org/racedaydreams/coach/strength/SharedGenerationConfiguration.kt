@@ -118,13 +118,23 @@ fun ColumnScope.SharedGenerationConfiguration(
         )
     }
     GenerationField(name, { name = it }, "Programme name", enabled)
-    GenerationField(
+    HostFormattedDateField(
+        "Start date",
         date,
         { date = it },
-        "Start date · dd/mm/yyyy",
-        enabled,
-        readOnly = (initial?.parentRevision() ?: 0) > 0,
-    )
+        // A regeneration keeps the original start: shown, never changed.
+        enabled && (initial?.parentRevision() ?: 0) == 0,
+        parseDate,
+        formatDate,
+    ) {
+        GenerationField(
+            date,
+            { date = it },
+            "Start date · dd/mm/yyyy",
+            enabled,
+            readOnly = (initial?.parentRevision() ?: 0) > 0,
+        )
+    }
     if ((initial?.parentRevision() ?: 0) > 0)
         Text(
             "Original start retained. This regeneration proposes future changes only; earlier and completed workouts keep their exact prescriptions."

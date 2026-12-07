@@ -428,7 +428,8 @@ jobs:
       - name: Exercise workout persistence through the iOS app
         id: ios_workout_ui
         if: ${{ steps.ios_scope.outputs.ui == 'true' && (!cancelled() && steps.ios_workout_build.outcome == 'success') }}
-        timeout-minutes: 55
+        # 33 min in run 47922342332 before Part 6C added eight NativeShellTests cases.
+        timeout-minutes: 75
         shell: bash
         run: |
           set -euo pipefail
@@ -447,7 +448,8 @@ jobs:
           # (except NativeShellTests, below), including future additions, run in the first.
           favourite='RaceDayDreamsUITests/RunningWorkoutPersistenceTests/testFavouriteSurvivesRelaunchWithoutLocationPermission'
           # Part 6B native shell (tabs, stacks, Settings sheet, minimised recording, lifecycle
-          # checkpoints and light/dark review screenshots): its own invocation and result bundle.
+          # checkpoints and light/dark review screenshots) and the Part 6C native interactions
+          # (date pickers, alerts, keyboard Done): their own invocation and result bundle.
           shell='RaceDayDreamsUITests/NativeShellTests'
           # The lifecycle checkpoints deliberately repeat tab switches, push/pop, Settings and
           # recording cycles in one launch and took 382 s in run 47892629860: own invocation.

@@ -5,6 +5,7 @@ package org.racedaydreams.coach
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -69,13 +70,17 @@ fun SharedActivityHistoryScreen(
     // A parent refresh can replace the source before LaunchedEffect starts its new
     // query. Do not advertise the old page as ready during that transition.
     val historyPending = loading || state.busy || (!error && loadedSource != state.activities)
+    val listState = rememberLazyListState()
+    HostScrollToTop(listState)
     Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.TopCenter) {
         LazyColumn(
-            Modifier.fillMaxHeight().widthIn(max = 840.dp).fillMaxWidth().semantics {
-                stateDescription =
-                    if (historyPending) "Loading recorded history"
-                    else if (error) "History unavailable" else "Recorded history ready"
-            },
+            state = listState,
+            modifier =
+                Modifier.fillMaxHeight().widthIn(max = 840.dp).fillMaxWidth().semantics {
+                    stateDescription =
+                        if (historyPending) "Loading recorded history"
+                        else if (error) "History unavailable" else "Recorded history ready"
+                },
             contentPadding = PaddingValues(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {

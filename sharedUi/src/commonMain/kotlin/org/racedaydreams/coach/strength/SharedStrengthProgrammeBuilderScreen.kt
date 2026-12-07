@@ -669,7 +669,16 @@ private fun ProgrammeSettingsDialog(
     ) {
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         ProgrammeField(name, { name = it }, "Programme name")
-        ProgrammeField(date, { date = it }, "Start date · dd/mm/yyyy")
+        HostFormattedDateField(
+            "Start date",
+            date,
+            { date = it },
+            true,
+            presentation.parseInputDate,
+            presentation.formatInputDate,
+        ) {
+            ProgrammeField(date, { date = it }, "Start date · dd/mm/yyyy")
+        }
         Text("Goal")
         ProgrammeChips(GymProgramme.Goal.values().map { it.name }, goal) { goal = it }
         Text("Priority")

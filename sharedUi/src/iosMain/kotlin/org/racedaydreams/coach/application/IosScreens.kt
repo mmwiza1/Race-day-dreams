@@ -131,7 +131,13 @@ internal fun IosRouteScreen(
                     AppleCalendarDates.label(AppleCalendarDates.parse(date.toString()))
                 },
                 purchaseDateField = { value, change ->
-                    CoachTextInput("Purchase date (YYYY-MM-DD, optional)", value, change)
+                    AppleDateField(
+                        "Purchase date (optional)",
+                        "Purchase date (YYYY-MM-DD, optional)",
+                        value,
+                        change,
+                        optional = true,
+                    )
                 },
                 saveShoe = session.services.runningEvidence::saveShoe,
             )

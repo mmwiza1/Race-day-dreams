@@ -169,37 +169,51 @@ fun SharedRunComparison(
             }
         }
         removeId?.let { discard ->
-            AlertDialog(
-                onDismissRequest = { removeId = null },
-                title = { Text("Remove local recording?") },
-                text = {
-                    Text(
-                        "Permanently removes this local copy and any route. Your counted run stays.",
-                        modifier = Modifier.verticalScroll(rememberScrollState()),
-                    )
+            val keep = if (discard == current.id()) other.id() else current.id()
+            DestructiveConfirmation(
+                "Remove local recording?",
+                "Permanently removes this local copy and any route. Your counted run stays.",
+                "Remove copy",
+                "Keep both copies",
+                {
+                    removeId = null
+                    // A native alert closes on any tap: while busy it removes nothing.
+                    if (!busy) remove(discard, keep)
                 },
-                confirmButton = {
-                    TextButton(
-                        onClick = {
-                            removeId = null
-                            remove(
-                                discard,
-                                if (discard == current.id()) other.id() else current.id(),
-                            )
-                        },
-                        enabled = !busy,
-                        colors =
-                            ButtonDefaults.textButtonColors(
-                                contentColor = MaterialTheme.colorScheme.error
-                            ),
-                    ) {
-                        Text("Remove copy")
-                    }
-                },
-                dismissButton = {
-                    TextButton(onClick = { removeId = null }) { Text("Keep both copies") }
-                },
-            )
+                { removeId = null },
+            ) {
+                AlertDialog(
+                    onDismissRequest = { removeId = null },
+                    title = { Text("Remove local recording?") },
+                    text = {
+                        Text(
+                            "Permanently removes this local copy and any route. Your counted run stays.",
+                            modifier = Modifier.verticalScroll(rememberScrollState()),
+                        )
+                    },
+                    confirmButton = {
+                        TextButton(
+                            onClick = {
+                                removeId = null
+                                remove(
+                                    discard,
+                                    if (discard == current.id()) other.id() else current.id(),
+                                )
+                            },
+                            enabled = !busy,
+                            colors =
+                                ButtonDefaults.textButtonColors(
+                                    contentColor = MaterialTheme.colorScheme.error
+                                ),
+                        ) {
+                            Text("Remove copy")
+                        }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { removeId = null }) { Text("Keep both copies") }
+                    },
+                )
+            }
         }
     }
 }

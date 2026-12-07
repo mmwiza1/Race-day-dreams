@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.sp
 import org.racedaydreams.coach.CoachFilterChip
 import org.racedaydreams.coach.CoachPage
 import org.racedaydreams.coach.CoachSpace
+import org.racedaydreams.coach.DestructiveConfirmation
 import org.racedaydreams.coach.Glyph
 import org.racedaydreams.coach.GlyphIcon
 import org.racedaydreams.coach.SemanticCard
@@ -652,29 +653,40 @@ fun SharedGymWorkoutScreen(
         )
     }
     if (discardConfirmation) {
-        AlertDialog(
-            onDismissRequest = { discardConfirmation = false },
-            title = { Text("Discard this unfinished workout?") },
-            text = {
-                Text(
-                    "It will not count as completed training or PB evidence. Your other workouts and programme remain unchanged."
-                )
+        val message =
+            "It will not count as completed training or PB evidence. Your other workouts and programme remain unchanged."
+        DestructiveConfirmation(
+            "Discard this unfinished workout?",
+            message,
+            "Discard workout",
+            "Keep workout",
+            {
+                discardConfirmation = false
+                // A native alert closes on any tap: while saving it discards nothing.
+                if (enabled) model.discard()
             },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        discardConfirmation = false
-                        model.discard()
-                    },
-                    enabled = enabled,
-                ) {
-                    Text("Discard workout")
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { discardConfirmation = false }) { Text("Keep workout") }
-            },
-        )
+            { discardConfirmation = false },
+        ) {
+            AlertDialog(
+                onDismissRequest = { discardConfirmation = false },
+                title = { Text("Discard this unfinished workout?") },
+                text = { Text(message) },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            discardConfirmation = false
+                            model.discard()
+                        },
+                        enabled = enabled,
+                    ) {
+                        Text("Discard workout")
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { discardConfirmation = false }) { Text("Keep workout") }
+                },
+            )
+        }
     }
     if (chooseExercise) {
         GymExercisePicker(
