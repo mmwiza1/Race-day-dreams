@@ -264,6 +264,7 @@ final class NativeShellTests: XCTestCase {
         XCTAssertTrue(waitForAbsence(keypad), "Done did not hide the keyboard")
         // The value is kept and nothing was submitted: the editor is still open.
         XCTAssertTrue(hasValue("8", in: app), "The typed repetitions were lost")
+        enterMaximumRepetitions("10", in: app)
         tap("Save exercise", in: app)
         let preview = app.descendants(matching: .any)
             .matching(NSPredicate(format: "label BEGINSWITH %@", "Bench Press ·")).firstMatch
@@ -523,6 +524,7 @@ final class NativeShellTests: XCTestCase {
         attachScreenshot("ios-shell-keyboard-done-\(appearance)", app)
         tap("Hide keyboard", in: app)
         XCTAssertTrue(waitForAbsence(keypad))
+        enterMaximumRepetitions("10", in: app)
         tap("Save exercise", in: app)
         tap("New workout", in: app)
         let alert = app.alerts["Start a new workout draft?"]
@@ -746,5 +748,16 @@ final class NativeShellTests: XCTestCase {
         // Evidence for the job log: what the screen offered instead.
         print("RDD-UNREACHED \(label)\n\(app.debugDescription.prefix(20000))")
         XCTFail("Could not reach \(label)", file: file, line: line)
+    }
+
+    /// A repetition target needs both bounds, so the builder tests also type a maximum after the
+    /// minimum they exercise, using the same dialog Done control.
+    private func enterMaximumRepetitions(_ digits: String, in app: XCUIApplication) {
+        tap("Maximum repetitions", in: app)
+        let keypad = app.keyboards.firstMatch
+        XCTAssertTrue(keypad.waitForExistence(timeout: 15), "The maximum field did not open the number pad")
+        for digit in digits { keypad.keys[String(digit)].tap() }
+        tap("Hide keyboard", in: app)
+        XCTAssertTrue(waitForAbsence(keypad), "Done did not hide the keyboard")
     }
 }
