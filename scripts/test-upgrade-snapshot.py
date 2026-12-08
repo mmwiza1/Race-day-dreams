@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Offline tests for scripts/upgrade-snapshot.py (the signed upgrade check's data comparison)."""
+import importlib.util
+import sqlite3
+import tempfile
+import unittest
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location(
+    'snapshot', Path(__file__).with_name('upgrade-snapshot.py')
+)
+snapshot = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(snapshot)
+
+PREFS = """<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="units">{units}</string>
+    <boolean name="reminders" value="true" />
+    {extra}
+</map>
+"""
+
+
+class UpgradeSnapshotTest(unittest.TestCase):
+    def setUp(self):
+        self.work = tempfile.TemporaryDirectory()
+        self.root = Path(self.work.name)
+
+    def tearDown(self):
+        self.work.cleanup()
+
+    def device(self, name, rows, units='metric', extra='', violate=False):
+        directory = self.root / name
+        (directory / 'databases').mkdir(parents=True)
+        (directory / 'shared_prefs').mkdir()
+        db = sqlite3.connect(directory / 'databases' / 'coach.db')
+        db.execute('PRAGMA foreign_keys = OFF')
+        db.execute('CREATE TABLE plans (id TEXT PRIMARY KEY, name TEXT)')
+        db.execute('CREATE TABLE runs (id TEXT PRIMARY KEY, plan TEXT REFERENCES plans(id), km REAL)')
+        db.execute("INSERT INTO plans VALUES ('p1', 'Upgrade Half')")
+        for row in rows:
+            db.execute('INSERT INTO runs VALUES (?, ?, ?)', row)
+        if violate:
+            db.execute("INSERT INTO runs VALUES ('orphan', 'missing', 1.0)")
+        db.commit()
+        db.close()
+        (directory / 'shared_prefs' / 'settings.xml').write_text(
+            PREFS.format(units=units, extra=extra)
+        )
+        output = self.root / f'{name}.json'
+        snapshot.snapshot(directory, output)
+        return output
+
+    def test_identical_data_passes_both_modes(self):
+        before = self.device('before', [('r1', 'p1', 5.0)])
+        after = self.device('after', [('r1', 'p1', 5.0)])
+        snapshot.compare(before, after, 'identical')
+        snapshot.compare(before, after, 'preserved')
+
+    def test_added_rows_are_preserved_but_not_identical(self):
+        before = self.device('before', [('r1', 'p1', 5.0)])
+        after = self.device('after', [('r1', 'p1', 5.0), ('r2', 'p1', 8.0)])
+        snapshot.compare(before, after, 'preserved')
+        with self.assertRaises(SystemExit):
+            snapshot.compare(before, after, 'identical')
+
+    def test_a_changed_or_removed_row_fails(self):
+        before = self.device('before', [('r1', 'p1', 5.0), ('r2', 'p1', 8.0)])
+        changed = self.device('changed', [('r1', 'p1', 5.5), ('r2', 'p1', 8.0)])
+        removed = self.device('removed', [('r1', 'p1', 5.0)])
+        for after in (changed, removed):
+            with self.assertRaises(SystemExit):
+                snapshot.compare(before, after, 'preserved')
+
+    def test_a_changed_or_removed_preference_fails(self):
+        before = self.device('before', [], extra='<int name="week" value="3" />')
+        changed = self.device('changed', [], units='imperial', extra='<int name="week" value="3" />')
+        removed = self.device('removed', [])
+        for after in (changed, removed):
+            with self.assertRaises(SystemExit):
+                snapshot.compare(before, after, 'preserved')
+
+    def test_a_foreign_key_violation_fails_the_snapshot(self):
+        with self.assertRaises(SystemExit):
+            self.device('broken', [], violate=True)
+
+
+if __name__ == '__main__':
+    unittest.main()

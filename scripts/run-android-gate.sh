@@ -46,6 +46,12 @@ adb shell svc power stayon true
 adb shell settings put system screen_off_timeout 1800000
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
+# N23-29: freeze only the status-bar clock (SystemUI demo mode) so repeated canonical captures do
+# not differ in the clock alone. The app's own content, including times it renders, is untouched.
+# Best effort: a platform that refuses demo mode keeps the live clock and the gate continues.
+adb shell settings put global sysui_demo_allowed 1 >/dev/null 2>&1 || true
+adb shell am broadcast -a com.android.systemui.demo -e command enter >/dev/null 2>&1 || true
+adb shell am broadcast -a com.android.systemui.demo -e command clock -e hhmm 1200 >/dev/null 2>&1 || true
 
 rdd_wait_for_platform_focus() {
     # Activity launch/broadcast completion does not prove an actual input window exists.

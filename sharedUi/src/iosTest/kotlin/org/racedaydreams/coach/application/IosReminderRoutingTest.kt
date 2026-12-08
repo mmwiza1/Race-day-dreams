@@ -73,6 +73,34 @@ class IosReminderRoutingTest {
         assertEquals(0u, AppleNotificationDelegate.foregroundPresentation("org.racedaydreams.gym"))
     }
 
+    @Test
+    fun gymRestAlertsKeepTheir022BehaviourWhileTheAppIsOpen() {
+        // 0.22 installed no notification delegate, so iOS presented nothing in the foreground. The
+        // 6D delegate must keep that for the rest alert (6E check) and never route its tap.
+        assertEquals(0u, AppleNotificationDelegate.foregroundPresentation(APPLE_GYM_REST_ALERT_ID))
+        assertFalse(AppleReminderIdentity.isReminder(APPLE_GYM_REST_ALERT_ID))
+        assertNull(AppleReminderIdentity.workoutId(APPLE_GYM_REST_ALERT_ID, null))
+    }
+
+    @Test
+    fun aCalendarDetailOpenedAsItsOwnPageReliesOnTheNativeBack() {
+        // N23-28: opened from Home, Plan, Strength or a reminder, the page has the native Back.
+        assertFalse(
+            calendarDetailNeedsInPageBack(hostProvidesNavigation = true, openedAsPage = true)
+        )
+        // Chosen inside the Calendar tab's own calendar: the in-page control returns to it.
+        assertTrue(
+            calendarDetailNeedsInPageBack(hostProvidesNavigation = true, openedAsPage = false)
+        )
+        // Without host navigation (the default) the in-page control is always kept.
+        assertTrue(
+            calendarDetailNeedsInPageBack(hostProvidesNavigation = false, openedAsPage = true)
+        )
+        assertTrue(
+            calendarDetailNeedsInPageBack(hostProvidesNavigation = false, openedAsPage = false)
+        )
+    }
+
     // Router ---------------------------------------------------------------------------------
 
     @Test

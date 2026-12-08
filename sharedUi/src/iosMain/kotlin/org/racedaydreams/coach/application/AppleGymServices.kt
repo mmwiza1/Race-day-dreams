@@ -80,9 +80,12 @@ internal fun appleGymCoordinator(
     )
 }
 
+/** The gym rest alert's request identifier (unchanged since 0.22). */
+internal const val APPLE_GYM_REST_ALERT_ID = "org.racedaydreams.gym.rest"
+
 private class AppleGymRestAlerts {
     private val center = UNUserNotificationCenter.currentNotificationCenter()
-    private val identifier = "org.racedaydreams.gym.rest"
+    private val identifier = APPLE_GYM_REST_ALERT_ID
 
     fun sync(timer: GymRestTimer?, preferences: GymRestTimer.Preferences) {
         center.removePendingNotificationRequestsWithIdentifiers(listOf(identifier))

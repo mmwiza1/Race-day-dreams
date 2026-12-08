@@ -193,6 +193,8 @@ final class NativeShellTests: XCTestCase {
         settle()
         attachScreenshot("ios-reminder-workout-light", app)
         XCTAssertFalse(control("Pause", in: app).exists, "A reminder tap started a recording")
+        // N23-28: the page has the native Back, so no in-page "Back to calendar" control.
+        XCTAssertFalse(control("Back to calendar", in: app).exists, "The workout page offered Back to calendar")
         // Back returns to Home; the tap is consumed and does not reopen the workout.
         workout.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(waitForAbsence(workout))

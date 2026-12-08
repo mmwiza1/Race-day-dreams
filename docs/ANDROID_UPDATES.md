@@ -44,6 +44,19 @@ older test build. The iOS app is unaffected: iOS builds remain unsigned develope
    - the signed APK's files are identical to the verified APK's (only signature entries differ).
    Any mismatch stops publication. (Before the fingerprint is committed, the same checks run as an
    identity check only; see "One-time signing setup and activation".)
+   **Authentic upgrade before publication (from 0.23.0-test1).** Before anything is uploaded, the
+   job downloads the APK that the live manifest announces (checked against that manifest and the
+   pinned certificate) and runs `scripts/verify-signed-upgrade.sh` on an API 35 emulator. It
+   installs the published APK, seeds it with the user data written by this run's API 35
+   upgrade-path seeding test, launches it, then updates in place (`adb install -r`, no uninstall)
+   to the exact signed file about to be published. Both must be the same package and pinned
+   certificate with a higher versionCode. The uid and first-install time must be kept, and every
+   database row and preference must be unchanged before launch and still present afterwards, with
+   `integrity_check` ok and no foreign-key violation. The new version must launch without a crash.
+   Root on the emulator is used only to seed and read app-private data; the APK is never modified.
+   A failure stops the job before the publish step, so the live release and manifest stay as they
+   were. Every ready PR runs the same script on same-key test builds inside the existing API 35
+   upgrade check.
 3. **An update manifest** `Race-Day-Dreams-latest-update.json` is published with the APK (schema 1:
    package, version name and code, minimum Android version, versioned APK URL, size, SHA-256,
    certificate SHA-256, source commit and the release note's "What's new"). It is uploaded last,
