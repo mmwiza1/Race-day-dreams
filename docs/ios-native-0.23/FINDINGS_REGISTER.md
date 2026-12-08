@@ -142,3 +142,4 @@ New in 6D:
 | ID | Finding | Status |
 | --- | --- | --- |
 | N23-27 | The Settings sheet's Compose host is released asynchronously after dismissal, so a host count read straight after Done can still include it (first 6D UI run, `testRecordingMinimisesAndReturnsToTheSameRunLight`: 7 then 6). | Observation, not a leak. The minimise-cycle test takes its baseline after one cycle and requires that cycles add no hosts. |
+| N23-28 | A planned workout opened from a reminder sits on the Home stack, but the shared screen's own section control still reads "Back to calendar" (screenshot `ios-reminder-workout-light`). The native Back returns to Home correctly. | Observation; in-screen section controls were kept by design (N23-08). Relabel or hide on iOS only if the owner wants it. |
