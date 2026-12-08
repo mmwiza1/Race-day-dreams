@@ -278,12 +278,44 @@ class AppleRunRecorder(
     }
 
     /**
+     * The session-owned Finish & save (6D, H22-05): its state outlives the recording screen, which
+     * only requests a finish and shows the result.
+     */
+    val finalisation = RecordingFinalisation(scope)
+
+    /** The recording being recorded or finished, if any. */
+    val recordingId: String?
+        get() = session?.session?.id
+
+    /**
+     * Asks the session to finish and save the current run (see [finish]). Accepted at most once
+     * while a finish is running; returns false when nothing is recording, a finish is already
+     * running or (unless [timeOnly]) the run has no usable route yet.
+     */
+    fun requestFinish(timeOnly: Boolean = false): Boolean {
+        check(NSThread.isMainThread)
+        val active = session ?: return false
+        if (!timeOnly && active.engine.pointCount() < 2) return false
+        return finalisation.request(
+            active.session.id,
+            commit = { commitFinish(timeOnly) },
+            afterCommit = { recordSavedDiagnostics() },
+        )
+    }
+
+    /** Diagnostics of the last saved run, written after its commit. */
+    private var savedDiagnostics: Pair<SharedRecordingSessionCoordinator, RunTroubleshooting>? =
+        null
+
+    /**
      * [timeOnly] keeps a run without a usable route as time only, after the runner chose it (Part
      * 1C). Core Location has no equivalent of Android's flush, so the finish boundary is set and
-     * updates stop; fixes already delivered are kept, later ones cannot extend the run.
+     * updates stop; fixes already delivered are kept, later ones cannot extend the run. A retry
+     * after a failure reuses the retained staging snapshot, and the repository's finish returns the
+     * same activity if the earlier attempt had committed.
      */
-    suspend fun finish(timeOnly: Boolean = false): String = command {
-        val active = checkNotNull(session)
+    private suspend fun commitFinish(timeOnly: Boolean): String = command {
+        val active = checkNotNull(session) { "No run is being recorded." }
         check(timeOnly || active.engine.pointCount() >= 2) { "Waiting for usable GPS" }
         if (!finishing) {
             finishing = true
@@ -318,8 +350,8 @@ class AppleRunRecorder(
                     repository.finishTimeOnly(retained, finalMovingMillis, false)
                 else repository.finish(retained, finalMovingMillis, false)
             }
-        troubleshooting?.event("session_saved", AppleRecordingClock.monotonicMillis())
-        checkpointDiagnostics(active, "saved", force = true)
+        // Durable from here: nothing below may throw or suspend.
+        savedDiagnostics = troubleshooting?.let { active to it }
         troubleshooting = null
         pendingFinish = null
         finalTime = null
@@ -332,7 +364,15 @@ class AppleRunRecorder(
         finishing = false
         mutableStatus.value = null
         mutableError.value = null
+        mutableHeartRate.value = null
         id
+    }
+
+    private suspend fun recordSavedDiagnostics() {
+        val (active, diagnostics) = savedDiagnostics ?: return
+        savedDiagnostics = null
+        diagnostics.event("session_saved", AppleRecordingClock.monotonicMillis())
+        checkpointDiagnostics(active, "saved", force = true, diagnostics = diagnostics)
     }
 
     private suspend fun flushWithDiagnostics(active: SharedRecordingSessionCoordinator) {
@@ -351,15 +391,13 @@ class AppleRunRecorder(
         active: SharedRecordingSessionCoordinator,
         state: String,
         force: Boolean = false,
+        diagnostics: RunTroubleshooting? = troubleshooting,
     ) {
         val now = AppleRecordingClock.monotonicMillis()
         if (!force && lastDiagnosticCheckpoint?.let { now - it < 15_000 } == true) return
         val snapshot =
-            troubleshooting?.snapshot(
-                now,
-                active.engine.pointCount(),
-                active.acknowledgedPointCount,
-            ) ?: return
+            diagnostics?.snapshot(now, active.engine.pointCount(), active.acknowledgedPointCount)
+                ?: return
         lastDiagnosticCheckpoint = now
         withContext(io) {
             runCatching { AppleRecordingDiagnostics.write(active.session, state, snapshot) }

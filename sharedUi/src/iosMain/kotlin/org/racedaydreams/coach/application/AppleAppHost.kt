@@ -43,22 +43,29 @@ fun raceDayViewController(databasePath: String, bundleIdentifier: String): UIVie
     IosShellHolder.shell = shell
     services.restore = { reviewed ->
         services.restoreError.value = null
+        val recorder = runtime.session?.recording
+        // A restore replaces the database under a run being recorded or saved (6D): refused until
+        // the run is saved or discarded, so it can never race the finish commit.
+        val recordingInProgress =
+            recorder != null && (recorder.recordingId != null || recorder.finalisation.finishing)
         val started =
-            runtime.restore(
-                restoreInto = { session ->
-                    try {
-                        session.services.operations.serialiseDraftWrite {
-                            session.backupDocuments.restoreReviewed(reviewed)
+            !recordingInProgress &&
+                runtime.restore(
+                    restoreInto = { session ->
+                        try {
+                            session.services.operations.serialiseDraftWrite {
+                                session.backupDocuments.restoreReviewed(reviewed)
+                            }
+                        } finally {
+                            // Closed whatever the outcome, as in 0.22.
+                            runCatching { reviewed.close() }
                         }
-                    } finally {
-                        // Closed whatever the outcome, as in 0.22.
-                        runCatching { reviewed.close() }
-                    }
-                },
-                onError = { services.restoreError.value = it },
-                // Every screen is rebuilt on the new session; no screen keeps the closed one.
-                onReplaced = coordinator::resetAfterRestore,
-            )
+                    },
+                    onError = { services.restoreError.value = it },
+                    // Every screen is rebuilt on the new session; no screen keeps the closed one.
+                    onReplaced = coordinator::resetAfterRestore,
+                )
+        if (recordingInProgress) services.restoreError.value = RESTORE_DURING_RECORDING
         if (!started) runCatching { reviewed.close() }
     }
     IosReminderDelivery(
@@ -82,6 +89,9 @@ fun raceDayViewController(databasePath: String, bundleIdentifier: String): UIVie
  * reminder tap that launches the app reaches the delegate (Apple requires the delegate to be set
  * before launch finishes).
  */
+internal const val RESTORE_DURING_RECORDING =
+    "A run is being recorded or saved. Finish or discard it, then restore the backup."
+
 fun installAppleNotificationRouting() = AppleNotificationRouting.install()
 
 /** The current plan's workout IDs, once the session's first load has finished. */
