@@ -136,10 +136,16 @@ reliable native alternative is the standard iOS editing pattern: a **system Done
 route's own navigation bar while a text field has focus.
 
 - **When it shows.** It is state-based: `Modifier.hostKeyboardDone()` reports focus inside a region
-  (`onFocusChanged`, no timers). `IosHostedRoute` covers every route. The workout builder's
-  full-screen exercise editor and the three AlertDialog forms with fields (programme forms, custom
-  exercise, add exercise) have their own focus owner, so each adds the modifier to its root. The
-  native bar stays above Compose dialogs and their scrim, so one control serves all of them.
+  (`onFocusChanged`, no timers). `IosHostedRoute` covers every route.
+- **Dialogs.** Compose dialogs are drawn above the navigation bar, so the bar item is present but
+  not hittable behind them (run 47961297126: three builder tests failed with "No keyboard Done
+  control"). The four dialogs with fields therefore draw their own Done, labelled "Hide keyboard",
+  while one of their fields has focus (`rememberHostDialogKeyboard`, `hostDialogKeyboard`):
+  - the three AlertDialog forms (programme forms, custom exercise, add exercise) show it at the end
+    of the title row (`HostDialogTitle`);
+  - the workout builder's full-screen exercise editor overlays it at the top end.
+  It is the same action: clear focus, hide the keyboard, never save. The layout below it is
+  unchanged. On Android all four helpers are no-ops and the title is the old `Text`.
 - **What Done does.** It clears focus and hides the keyboard. It never saves or submits, and typed
   values stay in their fields. The route's own trailing items (Record and Settings on tab roots,
   Done on the Settings root) are hidden while editing and come back when focus clears.
@@ -153,7 +159,7 @@ route's own navigation bar while a text field has focus.
   `testLiveCoachAdvancesATimedRecoveryWithoutGPSDistance`. The native bar item removes that layout
   change completely.
 - **Memory.** No retained controllers: `IosKeyboardEditing` holds the host weakly, the bar action
-  captures a weak reference, and `DisposableEffect` withdraws a region's entry on disposal.
+  captures a weak reference, the dialog control is plain composition state, and `DisposableEffect` withdraws a region's entry on disposal.
 
 ## Shell presentation (§6)
 
@@ -186,7 +192,7 @@ What the new controls provide:
 | Date field | One button with label and value. |
 | Picker | Labelled with the field name. |
 | Alerts | System `UIAlertController` with the destructive role. |
-| Keyboard Done | System Done bar item, labelled "Hide keyboard". |
+| Keyboard Done | System Done bar item on routes, a Done button in dialogs; both labelled "Hide keyboard". |
 
 Focus moves into the alert and the picker sheet and returns on dismissal, as UIKit modal
 presentation does. Contrast, Dynamic Type, Reduce Motion and Reduce Transparency follow the system
