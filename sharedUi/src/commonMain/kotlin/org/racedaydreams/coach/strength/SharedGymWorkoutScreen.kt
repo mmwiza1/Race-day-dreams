@@ -40,6 +40,7 @@ import org.racedaydreams.coach.GlyphIcon
 import org.racedaydreams.coach.SemanticCard
 import org.racedaydreams.coach.Tile
 import org.racedaydreams.coach.WhyDetails
+import org.racedaydreams.coach.hostKeyboardDone
 import org.racedaydreams.domain.strength.ExerciseSearch
 import org.racedaydreams.domain.strength.ExerciseSubstitutionEngine
 import org.racedaydreams.domain.strength.GymExecution
@@ -784,7 +785,7 @@ private fun GymExercisePicker(
         title = { Text("Add an exercise") },
         text = {
             Column(
-                Modifier.verticalScroll(rememberScrollState()),
+                Modifier.verticalScroll(rememberScrollState()).hostKeyboardDone(),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 OutlinedTextField(

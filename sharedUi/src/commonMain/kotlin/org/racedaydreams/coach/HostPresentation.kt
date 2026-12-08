@@ -3,8 +3,13 @@ package org.racedaydreams.coach
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import org.racedaydreams.domain.time.CalendarDates
 import org.racedaydreams.domain.time.LocalDate
 
@@ -132,13 +137,38 @@ fun HostFormattedDateField(
 }
 
 /**
- * A host control that hides the keyboard (iOS has no Return key on the number pad). Null, the
- * default and always on Android, adds nothing. Full-screen dialogs call [HostKeyboardDone] at the
- * bottom of their own layout because they draw above the route's host control.
+ * A host control that hides the keyboard (the iOS number pad has no Return key). The host is told
+ * while a text field inside a [hostKeyboardDone] region has focus, and [hide] then clears that
+ * focus. Null, the default and always on Android, adds nothing. The control never saves or submits
+ * anything, and it never changes the Compose layout.
  */
-val LocalHostKeyboardDone = staticCompositionLocalOf<(@Composable () -> Unit)?> { null }
+fun interface HostKeyboardEditing {
+    /** [hide] is non-null while a field in the region identified by [owner] has focus. */
+    fun editing(owner: Any, hide: (() -> Unit)?)
+}
 
+val LocalHostKeyboardEditing = staticCompositionLocalOf<HostKeyboardEditing?> { null }
+
+/**
+ * Reports focus inside this region to the host's keyboard control. Routes are covered by the host;
+ * full-screen dialogs, which have their own focus, add this to their root.
+ */
 @Composable
-fun HostKeyboardDone() {
-    LocalHostKeyboardDone.current?.invoke()
+fun Modifier.hostKeyboardDone(): Modifier {
+    val host = LocalHostKeyboardEditing.current ?: return this
+    val focus = LocalFocusManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
+    val owner = remember { Any() }
+    DisposableEffect(host, owner) { onDispose { host.editing(owner, null) } }
+    return onFocusChanged { state ->
+        host.editing(
+            owner,
+            if (state.hasFocus) {
+                {
+                    focus.clearFocus()
+                    keyboard?.hide()
+                }
+            } else null,
+        )
+    }
 }

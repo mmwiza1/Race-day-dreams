@@ -845,7 +845,7 @@ private fun ProgrammeFormDialog(
         title = { Text(title) },
         text = {
             Column(
-                Modifier.verticalScroll(rememberScrollState()).imePadding(),
+                Modifier.verticalScroll(rememberScrollState()).imePadding().hostKeyboardDone(),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }

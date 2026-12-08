@@ -290,7 +290,7 @@ final class NativeShellTests: XCTestCase {
     }
 
     /// The running step editor: Done hides the decimal keypad, keeps the time and leaves Save
-    /// step reachable above where the keyboard was.
+    /// step reachable. The Done control is a native bar item that exists only while editing.
     func testKeyboardDoneKeepsTheStepAndSaveStepReachable() {
         let app = freshApp()
         tap("Record my runs", in: app)
@@ -304,8 +304,11 @@ final class NativeShellTests: XCTestCase {
         XCTAssertTrue(keypad.waitForExistence(timeout: 15))
         keypad.keys["4"].tap()
         keypad.keys["5"].tap()
-        tap("Hide keyboard", in: app)
+        let done = app.navigationBars.buttons["Hide keyboard"]
+        XCTAssertTrue(done.waitForExistence(timeout: 10), "No native Done bar item while editing")
+        done.tap()
         XCTAssertTrue(waitForAbsence(keypad), "Done did not hide the keyboard")
+        XCTAssertTrue(waitForAbsence(done), "The Done bar item outlived the editing")
         XCTAssertTrue(hasValue("45", in: app), "The typed time was lost")
         XCTAssertTrue(control("Save step", in: app).exists, "Done saved or closed the step")
         tap("Save step", in: app)
@@ -552,12 +555,12 @@ final class NativeShellTests: XCTestCase {
         tap("5K", in: app)
     }
 
-    /// Strength › Gym now › Build a favourite workout › Add exercise › Bench Press.
+    /// Strength › Gym now › Build a workout › Add exercise › Bench Press.
     private func openWorkoutBuilderExercise(in app: XCUIApplication) {
         selectTab("Strength", in: app)
         XCTAssertTrue(control("Gym now", in: app).waitForExistence(timeout: 15))
         tap("Gym now", in: app)
-        tap("Build a favourite workout", in: app)
+        tap("Build a workout", in: app)
         tap("Add exercise", in: app)
         tap("Bench Press", in: app)
     }
@@ -604,7 +607,9 @@ final class NativeShellTests: XCTestCase {
     }
 
     private func hasValue(_ value: String, in app: XCUIApplication) -> Bool {
-        app.descendants(matching: .any).matching(NSPredicate(format: "value == %@", value)).firstMatch
+        // Compose exposes a text field's text as its accessibility label.
+        app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@ OR value == %@", value, value)).firstMatch
             .waitForExistence(timeout: 10)
     }
 

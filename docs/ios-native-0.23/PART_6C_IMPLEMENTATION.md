@@ -15,9 +15,9 @@ exactly what it showed before.
 
 | File | Role |
 | --- | --- |
-| `commonMain/.../coach/HostPresentation.kt` (new) | `LocalHostConfirmations` + `DestructiveConfirmation`, `LocalHostDateInput` + `HostFormattedDateField`, `LocalHostKeyboardDone` + `HostKeyboardDone`, and the ISO helpers `isoDateText()` / `isoDateOrNull()`. Every local defaults to `null`. |
-| `iosMain/.../application/IosHostPresentation.kt` (new) | `IosConfirmations` (UIAlertController), `IosDateInput` and its picker sheet (UIDatePicker), `IosDateOnly` (date-only conversion), `IosOnce`, `topmostPresenter`, `AppleDateField`, `IosKeyboardDoneBar`. |
-| `IosShell.kt` | `IosHostedRoute` provides the three hooks to every hosted screen. It places the keyboard Done bar under the route. Diagnostics add `alerts=` and `datePickers=`. |
+| `commonMain/.../coach/HostPresentation.kt` (new) | `LocalHostConfirmations` + `DestructiveConfirmation`, `LocalHostDateInput` + `HostFormattedDateField`, `LocalHostKeyboardEditing` + `Modifier.hostKeyboardDone()`, and the ISO helpers `isoDateText()` / `isoDateOrNull()`. Every local defaults to `null`. |
+| `iosMain/.../application/IosHostPresentation.kt` (new) | `IosConfirmations` (UIAlertController), `IosDateInput` and its picker sheet (UIDatePicker), `IosDateOnly` (date-only conversion), `IosOnce`, `topmostPresenter`, `AppleDateField`, `IosKeyboardEditing`. |
+| `IosShell.kt` | `IosHostedRoute` provides the three hooks to every hosted screen and reports focus in the route. `IosRouteHost` owns its trailing bar items and swaps in the keyboard Done item while editing. Diagnostics add `alerts=` and `datePickers=`. |
 | `HostNavigation.kt` | `HostScrollToTop(LazyListState)`, next to the existing `ScrollState` form. |
 
 Unchanged: the single `IosAppRuntime` and session, the tab bar and five stacks, typed routes, Back
@@ -131,26 +131,29 @@ On iOS, `IosConfirmations` presents a `UIAlertController`:
 ## Keyboard (§5, N23-21 follow-up)
 
 Compose Multiplatform 1.8 gives no way to attach a UIKit `inputAccessoryView` to its text fields, so
-a native accessory is not possible without replacing the fields. The smallest reliable equivalent is
-a **Done bar** that sits directly on top of the keyboard while it is showing:
+an accessory on the keyboard itself is not possible without replacing the fields. The smallest
+reliable native alternative is the standard iOS editing pattern: a **system Done bar item** in the
+route's own navigation bar while a text field has focus.
 
-- **When it shows.** It is state-based: it is composed while `WindowInsets.ime` has a bottom inset.
-  There are no timers.
+- **When it shows.** It is state-based: `Modifier.hostKeyboardDone()` reports focus inside a region
+  (`onFocusChanged`, no timers). `IosHostedRoute` covers every route. The workout builder's
+  full-screen exercise editor and the three AlertDialog forms with fields (programme forms, custom
+  exercise, add exercise) have their own focus owner, so each adds the modifier to its root. The
+  native bar stays above Compose dialogs and their scrim, so one control serves all of them.
 - **What Done does.** It clears focus and hides the keyboard. It never saves or submits, and typed
-  values stay in their fields.
-- **VoiceOver.** It reads "Hide keyboard", is 44 pt tall and uses the surface-container colour
-  with a divider.
-- **Where it sits.** `IosHostedRoute` lays out the route above the bar in one column inside the
-  existing `safeDrawingPadding`. The keyboard inset is applied once, so there is no double
-  avoidance. `OnFocusBehavior.DoNothing` (6B) is kept, and Save buttons stay reachable by
-  scrolling.
-- **Full-screen dialogs.** These draw above the route, so they call `HostKeyboardDone()` at their
-  own bottom. The workout builder's exercise editor does this, and on iOS only moves its keyboard
-  padding from the inner scroll to the outer column so the bar sits on the keyboard. With no host,
-  the outer column has no modifiers and the layout is the old single column.
-- **Smaller alert dialogs** with fields (the programme form dialogs) do not get the bar: it would
-  sit under the scrim. Their text fields have a Return key, except number fields, which can be left
-  by tapping another field or Save. This is noted as a remaining finding (N23-24).
+  values stay in their fields. The route's own trailing items (Record and Settings on tab roots,
+  Done on the Settings root) are hidden while editing and come back when focus clears.
+- **VoiceOver.** The item is a system `UIBarButtonSystemItemDone` labelled "Hide keyboard", which
+  keeps it distinct from the Settings sheet's own Done.
+- **Layout.** None: the Compose layout is exactly 6B's. The keyboard inset is still applied once, by
+  the hosted route's `safeDrawingPadding`, and `OnFocusBehavior.DoNothing` (6B) is kept.
+- **Why not an in-Compose bar.** The first 6C attempt drew a Done bar above the keyboard inside the
+  route. On CI (run 47938855767, attempt 2) pages stopped scrolling while the keyboard was up and the
+  focused field stayed pinned to the bottom edge, so "Save step" became unreachable in the existing
+  `testLiveCoachAdvancesATimedRecoveryWithoutGPSDistance`. The native bar item removes that layout
+  change completely.
+- **Memory.** No retained controllers: `IosKeyboardEditing` holds the host weakly, the bar action
+  captures a weak reference, and `DisposableEffect` withdraws a region's entry on disposal.
 
 ## Shell presentation (§6)
 
@@ -183,11 +186,11 @@ What the new controls provide:
 | Date field | One button with label and value. |
 | Picker | Labelled with the field name. |
 | Alerts | System `UIAlertController` with the destructive role. |
-| Done bar | Reads "Hide keyboard". |
+| Keyboard Done | System Done bar item, labelled "Hide keyboard". |
 
 Focus moves into the alert and the picker sheet and returns on dismissal, as UIKit modal
 presentation does. Contrast, Dynamic Type, Reduce Motion and Reduce Transparency follow the system
-controls; the Done bar uses theme roles. The shared semantics were not removed.
+controls, including the keyboard Done item. The shared semantics were not removed.
 
 This is not a full VoiceOver acceptance: the broad audit is 0.24.
 

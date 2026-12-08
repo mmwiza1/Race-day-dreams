@@ -56,6 +56,7 @@ import org.racedaydreams.coach.ScreenHeader
 import org.racedaydreams.coach.SectionLabel
 import org.racedaydreams.coach.accent
 import org.racedaydreams.coach.container
+import org.racedaydreams.coach.hostKeyboardDone
 import org.racedaydreams.coach.onContainer
 import org.racedaydreams.domain.strength.CustomStrengthExercise
 import org.racedaydreams.domain.strength.ExerciseMetadata
@@ -742,7 +743,7 @@ private fun CustomExerciseDialog(
         title = { Text("Custom exercise") },
         text = {
             Column(
-                Modifier.verticalScroll(rememberScrollState()),
+                Modifier.verticalScroll(rememberScrollState()).hostKeyboardDone(),
                 verticalArrangement = Arrangement.spacedBy(CoachSpace.Card),
             ) {
                 OutlinedTextField(

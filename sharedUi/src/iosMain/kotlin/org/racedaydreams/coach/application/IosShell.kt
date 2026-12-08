@@ -9,9 +9,7 @@
 package org.racedaydreams.coach.application
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -79,8 +77,48 @@ internal class IosRouteHost(val entry: IosEntry, val context: IosContext) :
 
     fun showSettings(visible: Boolean) {
         // The first item is the trailing one: Settings at the edge, Record beside it.
-        navigationItem.rightBarButtonItems =
-            listOfNotNull(settingsItem?.takeIf { visible }, recordItem)
+        setRightItems(listOfNotNull(settingsItem?.takeIf { visible }, recordItem))
+    }
+
+    /** The route's own trailing bar items; a Done item stands in for them while editing. */
+    private var rightItems: List<UIBarButtonItem> = emptyList()
+    private val editors = LinkedHashMap<Any, () -> Unit>()
+    private var keyboardDoneItem: UIBarButtonItem? = null
+
+    fun setRightItems(items: List<UIBarButtonItem>) {
+        rightItems = items
+        showRightItems()
+    }
+
+    /**
+     * Part 6C keyboard control: while a text field in this route (or a full-screen dialog over it)
+     * has focus, the trailing bar items become a system Done item that hides the keyboard. It keeps
+     * every typed value and never saves; the route's own items return with focus.
+     */
+    fun editing(owner: Any, hide: (() -> Unit)?) {
+        if (hide == null) editors.remove(owner) else editors[owner] = hide
+        showRightItems()
+    }
+
+    private fun showRightItems() {
+        val items =
+            if (editors.isEmpty()) rightItems
+            else listOf(keyboardDoneItem ?: newKeyboardDoneItem().also { keyboardDoneItem = it })
+        if (navigationItem.rightBarButtonItems != items)
+            navigationItem.setRightBarButtonItems(items, animated = false)
+    }
+
+    private fun newKeyboardDoneItem(): UIBarButtonItem {
+        // Weak: the bar item must not keep its controller alive.
+        val weak = WeakReference(this)
+        return UIBarButtonItem(
+                UIBarButtonSystemItem.UIBarButtonSystemItemDone,
+                primaryAction =
+                    UIAction.actionWithHandler { _ ->
+                        weak.get()?.editors?.values?.toList()?.forEach { it() }
+                    },
+            )
+            .also { it.accessibilityLabel = "Hide keyboard" }
     }
 
     override fun viewDidLoad() {
@@ -350,12 +388,15 @@ internal class IosShell(
         val item = host.navigationItem
         when {
             context is IosContext.Settings && entry.route == IosRoute.Settings ->
-                item.rightBarButtonItem =
-                    UIBarButtonItem(
-                        UIBarButtonSystemItem.UIBarButtonSystemItemDone,
-                        primaryAction =
-                            UIAction.actionWithHandler { _ -> coordinator.back(context, entry) },
+                host.setRightItems(
+                    listOf(
+                        UIBarButtonItem(
+                            UIBarButtonSystemItem.UIBarButtonSystemItemDone,
+                            primaryAction =
+                                UIAction.actionWithHandler { _ -> coordinator.back(context, entry) },
+                        )
                     )
+                )
             context is IosContext.Recording && entry.route is IosRoute.Recording ->
                 item.leftBarButtonItem = recordingItem(active = false, busy = false, entry)
             entry.route.presentation == IosPresentation.TAB_ROOT && context is IosContext.Tab -> {
@@ -561,30 +602,30 @@ private fun IosHostedRoute(
                                 val presentation =
                                     remember(presenter) {
                                         val weak = WeakReference<UIViewController>(presenter)
-                                        IosConfirmations(weak) to IosDateInput(weak)
+                                        Triple(
+                                            IosConfirmations(weak),
+                                            IosDateInput(weak),
+                                            IosKeyboardEditing(WeakReference(presenter)),
+                                        )
                                     }
                                 CompositionLocalProvider(
                                     LocalHostProvidesNavigation provides true,
                                     LocalHostScrollToTopRequests provides presenter.scrollRequests,
                                     LocalHostConfirmations provides presentation.first,
                                     LocalHostDateInput provides presentation.second,
-                                    LocalHostKeyboardDone provides iosKeyboardDone,
+                                    LocalHostKeyboardEditing provides presentation.third,
                                 ) {
-                                    // The keyboard's Done bar sits on top of the keyboard; the
-                                    // route above it keeps clear of both (one inset, no double
-                                    // avoidance: the safe-drawing padding above consumes the ime).
-                                    Column(Modifier.fillMaxSize()) {
-                                        Box(Modifier.weight(1f).fillMaxWidth()) {
-                                            IosRouteScreen(
-                                                entry.route,
-                                                session,
-                                                nav,
-                                                presenter,
-                                                services,
-                                                chrome,
-                                            )
-                                        }
-                                        IosKeyboardDoneBar()
+                                    // Focus in the route turns on the native Done bar item;
+                                    // the layout is exactly the route's own.
+                                    Box(Modifier.fillMaxSize().hostKeyboardDone()) {
+                                        IosRouteScreen(
+                                            entry.route,
+                                            session,
+                                            nav,
+                                            presenter,
+                                            services,
+                                            chrome,
+                                        )
                                     }
                                 }
                             }

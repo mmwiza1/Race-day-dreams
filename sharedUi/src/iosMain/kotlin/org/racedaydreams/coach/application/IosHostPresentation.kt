@@ -4,16 +4,9 @@ package org.racedaydreams.coach.application
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.ime
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -21,9 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -33,6 +24,7 @@ import org.racedaydreams.coach.CoachTextInput
 import org.racedaydreams.coach.HostConfirmationRequest
 import org.racedaydreams.coach.HostConfirmations
 import org.racedaydreams.coach.HostDateInput
+import org.racedaydreams.coach.HostKeyboardEditing
 import org.racedaydreams.coach.LocalHostDateInput
 import org.racedaydreams.coach.isoDateOrNull
 import org.racedaydreams.coach.isoDateText
@@ -327,8 +319,13 @@ private class IosDateSheetSlot {
     }
 }
 
-/** Provided to full-screen dialogs (one stable instance, so providing it never recomposes). */
-internal val iosKeyboardDone: @Composable () -> Unit = { IosKeyboardDoneBar() }
+/** The route host's keyboard control, held weakly so the composition never keeps it alive. */
+internal class IosKeyboardEditing(private val host: WeakReference<IosRouteHost>) :
+    HostKeyboardEditing {
+    override fun editing(owner: Any, hide: (() -> Unit)?) {
+        host.get()?.editing(owner, hide)
+    }
+}
 
 /**
  * A date-only field on an iOS screen: the native picker inside a hosted route, or the typed
@@ -346,36 +343,4 @@ internal fun AppleDateField(
     val host = LocalHostDateInput.current
     if (host == null) CoachTextInput(typedLabel, value, onChange)
     else host.Field(label, value, onChange, optional, enabled)
-}
-
-/**
- * The keyboard's Done control: a bar right above the keyboard while it is showing. Compose
- * Multiplatform 1.8 cannot attach a UIKit input accessory view to its text fields, so this is the
- * smallest reliable equivalent. It hides the keyboard and keeps every typed value; it never saves.
- */
-@Composable
-internal fun IosKeyboardDoneBar() {
-    // State, not timing: the bar exists exactly while the keyboard occupies the window.
-    if (WindowInsets.ime.getBottom(LocalDensity.current) == 0) return
-    val focus = LocalFocusManager.current
-    val keyboard = LocalSoftwareKeyboardController.current
-    Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
-        Column {
-            HorizontalDivider()
-            Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), Arrangement.End) {
-                TextButton(
-                    onClick = {
-                        focus.clearFocus()
-                        keyboard?.hide()
-                    },
-                    modifier =
-                        Modifier.heightIn(min = 44.dp).semantics {
-                            contentDescription = "Hide keyboard"
-                        },
-                ) {
-                    Text("Done")
-                }
-            }
-        }
-    }
 }
