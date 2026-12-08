@@ -49,6 +49,7 @@ import org.racedaydreams.coach.CoachSpace
 import org.racedaydreams.coach.CoachUiState
 import org.racedaydreams.coach.Discipline
 import org.racedaydreams.coach.Glyph
+import org.racedaydreams.coach.HostDialogTitle
 import org.racedaydreams.coach.LibraryChipScrollRow
 import org.racedaydreams.coach.LibraryOpenIcon
 import org.racedaydreams.coach.Panel
@@ -56,8 +57,9 @@ import org.racedaydreams.coach.ScreenHeader
 import org.racedaydreams.coach.SectionLabel
 import org.racedaydreams.coach.accent
 import org.racedaydreams.coach.container
-import org.racedaydreams.coach.hostKeyboardDone
+import org.racedaydreams.coach.hostDialogKeyboard
 import org.racedaydreams.coach.onContainer
+import org.racedaydreams.coach.rememberHostDialogKeyboard
 import org.racedaydreams.domain.strength.CustomStrengthExercise
 import org.racedaydreams.domain.strength.ExerciseMetadata
 import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
@@ -738,12 +740,13 @@ private fun CustomExerciseDialog(
     }
     var region by rememberSaveable { mutableStateOf(StrengthExercise.Region.FULL.name) }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
+    val keyboard = rememberHostDialogKeyboard()
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Custom exercise") },
+        title = { HostDialogTitle("Custom exercise", keyboard) },
         text = {
             Column(
-                Modifier.verticalScroll(rememberScrollState()).hostKeyboardDone(),
+                Modifier.verticalScroll(rememberScrollState()).hostDialogKeyboard(keyboard),
                 verticalArrangement = Arrangement.spacedBy(CoachSpace.Card),
             ) {
                 OutlinedTextField(

@@ -37,10 +37,12 @@ import org.racedaydreams.coach.CoachSpace
 import org.racedaydreams.coach.DestructiveConfirmation
 import org.racedaydreams.coach.Glyph
 import org.racedaydreams.coach.GlyphIcon
+import org.racedaydreams.coach.HostDialogTitle
 import org.racedaydreams.coach.SemanticCard
 import org.racedaydreams.coach.Tile
 import org.racedaydreams.coach.WhyDetails
-import org.racedaydreams.coach.hostKeyboardDone
+import org.racedaydreams.coach.hostDialogKeyboard
+import org.racedaydreams.coach.rememberHostDialogKeyboard
 import org.racedaydreams.domain.strength.ExerciseSearch
 import org.racedaydreams.domain.strength.ExerciseSubstitutionEngine
 import org.racedaydreams.domain.strength.GymExecution
@@ -780,12 +782,13 @@ private fun GymExercisePicker(
                 .filter { query.isNotBlank() || it.id() !in state.excludedExerciseIds }
                 .take(8)
         }
+    val keyboard = rememberHostDialogKeyboard()
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add an exercise") },
+        title = { HostDialogTitle("Add an exercise", keyboard) },
         text = {
             Column(
-                Modifier.verticalScroll(rememberScrollState()).hostKeyboardDone(),
+                Modifier.verticalScroll(rememberScrollState()).hostDialogKeyboard(keyboard),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 OutlinedTextField(

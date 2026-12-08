@@ -14,6 +14,9 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.*
+import org.racedaydreams.coach.HostDialogTitle
+import org.racedaydreams.coach.hostDialogKeyboard
+import org.racedaydreams.coach.rememberHostDialogKeyboard
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.*
 
@@ -840,12 +843,15 @@ private fun ProgrammeFormDialog(
     save: () -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val keyboard = rememberHostDialogKeyboard()
     AlertDialog(
         onDismissRequest = { if (!state.busy) close() },
-        title = { Text(title) },
+        title = { HostDialogTitle(title, keyboard) },
         text = {
             Column(
-                Modifier.verticalScroll(rememberScrollState()).imePadding().hostKeyboardDone(),
+                Modifier.verticalScroll(rememberScrollState())
+                    .imePadding()
+                    .hostDialogKeyboard(keyboard),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }

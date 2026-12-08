@@ -1,15 +1,28 @@
 package org.racedaydreams.coach
 
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import org.racedaydreams.domain.time.CalendarDates
 import org.racedaydreams.domain.time.LocalDate
 
@@ -150,8 +163,8 @@ fun interface HostKeyboardEditing {
 val LocalHostKeyboardEditing = staticCompositionLocalOf<HostKeyboardEditing?> { null }
 
 /**
- * Reports focus inside this region to the host's keyboard control. Routes are covered by the host;
- * full-screen dialogs, which have their own focus, add this to their root.
+ * Reports focus inside this region to the host's keyboard control. Routes are covered by the host.
+ * Dialogs cover the host's navigation bar and use [rememberHostDialogKeyboard] instead.
  */
 @Composable
 fun Modifier.hostKeyboardDone(): Modifier {
@@ -170,5 +183,60 @@ fun Modifier.hostKeyboardDone(): Modifier {
                 }
             } else null,
         )
+    }
+}
+
+/**
+ * The keyboard control drawn inside a dialog, which covers the host's navigation bar on iOS. Null,
+ * always on Android, draws nothing. Done only clears focus: it never saves or submits.
+ */
+@Stable
+class HostDialogKeyboard internal constructor(internal val hide: () -> Unit) {
+    var editing by mutableStateOf(false)
+        internal set
+}
+
+@Composable
+fun rememberHostDialogKeyboard(): HostDialogKeyboard? {
+    LocalHostKeyboardEditing.current ?: return null
+    val focus = LocalFocusManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
+    return remember(focus, keyboard) {
+        HostDialogKeyboard {
+            focus.clearFocus()
+            keyboard?.hide()
+        }
+    }
+}
+
+/** Tracks focus inside the dialog's fields for [keyboard]; adds nothing when it is null. */
+fun Modifier.hostDialogKeyboard(keyboard: HostDialogKeyboard?): Modifier =
+    if (keyboard == null) this else onFocusChanged { keyboard.editing = it.hasFocus }
+
+/** The dialog's Done control, shown only while one of its fields has focus. */
+@Composable
+fun HostDialogKeyboardDone(keyboard: HostDialogKeyboard?, modifier: Modifier = Modifier) {
+    if (keyboard?.editing != true) return
+    Surface(modifier, shape = MaterialTheme.shapes.small, tonalElevation = 3.dp) {
+        TextButton(
+            onClick = keyboard.hide,
+            modifier =
+                Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Hide keyboard" },
+        ) {
+            Text("Done")
+        }
+    }
+}
+
+/** An alert dialog title; on iOS it carries the Done control while a field has focus. */
+@Composable
+fun HostDialogTitle(title: String, keyboard: HostDialogKeyboard?) {
+    if (keyboard == null) {
+        Text(title)
+        return
+    }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(title, Modifier.weight(1f))
+        HostDialogKeyboardDone(keyboard)
     }
 }
