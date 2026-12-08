@@ -181,6 +181,10 @@ final class NativeShellTests: XCTestCase {
     func testReminderOpensThePlannedWorkoutOnHome() {
         let app = freshApp(reminder: "@first")
         openRaceGoal(in: app)
+        // Three runs a week (the default) need at least three available days.
+        for day in ["Monday", "Wednesday", "Friday"] {
+            tap(day, in: app)
+        }
         tap("Save goal", in: app)
         tap("Generate my programme", in: app)
         let workout = app.navigationBars["Planned workout"]
@@ -490,8 +494,14 @@ final class NativeShellTests: XCTestCase {
         XCTAssertTrue(banner.waitForExistence(timeout: 15))
         XCTAssertEqual(diagnostics(app)["sessions"], 1)
 
-        // Repeated minimise and return reuse the one recording screen: nothing accumulates.
-        let hostsWhileMinimised = diagnostics(app)["hosts"]
+        // Repeated minimise and return reuse the one recording screen: nothing accumulates. The
+        // baseline is taken after one cycle so the dismissed Settings sheet's host, which is
+        // released asynchronously, is not counted in it.
+        banner.tap()
+        XCTAssertTrue(pause.waitForExistence(timeout: 15))
+        tapBarButton("Minimise recording", in: app)
+        XCTAssertTrue(banner.waitForExistence(timeout: 15))
+        let hostsWhileMinimised = diagnostics(app)["hosts"] ?? 0
         for _ in 0..<5 {
             banner.tap()
             XCTAssertTrue(pause.waitForExistence(timeout: 15))
@@ -499,7 +509,7 @@ final class NativeShellTests: XCTestCase {
             XCTAssertTrue(banner.waitForExistence(timeout: 15))
         }
         let cycled = diagnostics(app)
-        XCTAssertEqual(cycled["hosts"], hostsWhileMinimised, diagnosticsText(app))
+        XCTAssertLessThanOrEqual(cycled["hosts"] ?? Int.max, hostsWhileMinimised, diagnosticsText(app))
         XCTAssertEqual(cycled["sessions"], 1)
         print("RDD-LIFECYCLE recording-minimise-cycles: \(diagnosticsText(app))")
 
