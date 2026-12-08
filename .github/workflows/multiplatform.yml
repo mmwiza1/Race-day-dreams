@@ -152,7 +152,9 @@ jobs:
               echo "Changed files unavailable; running the iOS UI suite to stay safe."
               changed=iosApp/
             fi
-            if printf '%s\n' "$changed" | grep -Eq '^(iosApp/|scripts/check-ios-startup|\.github/workflows/multiplatform\.yml$|[^/]+/src/(ios|apple|native)[A-Za-z]*/)'; then
+            # A here-string, not a pipe: with pipefail, grep -q closing early made printf fail with
+            # a broken pipe on large file lists, which skipped the suite.
+            if grep -Eq '^(iosApp/|scripts/check-ios-startup|\.github/workflows/multiplatform\.yml$|[^/]+/src/(ios|apple|native)[A-Za-z]*/)' <<<"$changed"; then
               ui=true
             fi
           fi
