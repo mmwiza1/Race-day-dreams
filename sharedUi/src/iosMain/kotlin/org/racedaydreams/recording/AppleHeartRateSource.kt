@@ -19,6 +19,10 @@ import platform.darwin.dispatch_get_main_queue
  */
 internal class AppleHeartRateSource(private val onValue: (Double?) -> Unit) :
     NSObject(), CBCentralManagerDelegateProtocol, CBPeripheralDelegateProtocol {
+    init {
+        AppleHeartRateSources.created.incrementAndGet()
+    }
+
     private val service = CBUUID.UUIDWithString("180D")
     private val measurement = CBUUID.UUIDWithString("2A37")
     private val peripherals = mutableMapOf<String, CBPeripheral>()
@@ -164,4 +168,11 @@ internal class AppleHeartRateSource(private val onValue: (Double?) -> Unit) :
             else if (size == 3) low or ((bytes[2].toInt() and 255) shl 8) else return
         if (bpm in 25..250) onValue(bpm.toDouble())
     }
+}
+
+/**
+ * Heart-rate sources constructed in this process (UI-test diagnostics: at most one per session).
+ */
+object AppleHeartRateSources {
+    val created = kotlin.concurrent.AtomicInt(0)
 }

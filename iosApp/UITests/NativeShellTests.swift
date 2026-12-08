@@ -490,6 +490,19 @@ final class NativeShellTests: XCTestCase {
         XCTAssertTrue(banner.waitForExistence(timeout: 15))
         XCTAssertEqual(diagnostics(app)["sessions"], 1)
 
+        // Repeated minimise and return reuse the one recording screen: nothing accumulates.
+        let hostsWhileMinimised = diagnostics(app)["hosts"]
+        for _ in 0..<5 {
+            banner.tap()
+            XCTAssertTrue(pause.waitForExistence(timeout: 15))
+            tapBarButton("Minimise recording", in: app)
+            XCTAssertTrue(banner.waitForExistence(timeout: 15))
+        }
+        let cycled = diagnostics(app)
+        XCTAssertEqual(cycled["hosts"], hostsWhileMinimised, diagnosticsText(app))
+        XCTAssertEqual(cycled["sessions"], 1)
+        print("RDD-LIFECYCLE recording-minimise-cycles: \(diagnosticsText(app))")
+
         banner.tap()
         // The same run, still recording: no new start screen.
         XCTAssertTrue(pause.waitForExistence(timeout: 15))
@@ -519,7 +532,11 @@ final class NativeShellTests: XCTestCase {
         settle()
         attachScreenshot("ios-shell-recording-saved-\(suffix)", app)
         let values = diagnosticsText(app)
+        print("RDD-LIFECYCLE recording-saved: \(values)")
         XCTAssertTrue(values.contains("returnControl=none"), values)
+        // The session's finish job ended and its result was consumed by the saved-run screen.
+        XCTAssertTrue(values.contains("finalisation=idle"), values)
+        XCTAssertTrue(values.contains("hrSources=0"), "No monitor was chosen, so none was created")
         XCTAssertTrue(values.contains("minimised=false"), values)
         XCTAssertEqual(diagnostics(app)["sessions"], 1)
     }

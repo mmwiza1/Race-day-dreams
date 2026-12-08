@@ -548,6 +548,14 @@ internal class IosShell(
             }
     }
 
+    private fun finalisationLabel(): String =
+        when (runtime.session?.recording?.finalisation?.state?.value) {
+            is RecordingFinalisation.State.Finishing -> "finishing"
+            is RecordingFinalisation.State.Saved -> "saved"
+            is RecordingFinalisation.State.Failed -> "failed"
+            else -> "idle"
+        }
+
     internal fun tabOf(controller: UIViewController): IosTab? =
         navs.entries.firstOrNull { it.value == controller }?.key
 
@@ -564,6 +572,8 @@ internal class IosShell(
                 "onStacks=$onStacks compositions=${IosShellDiagnostics.compositionsActive.value} " +
                 "footprintMB=${IosShellDiagnostics.footprintMegabytes()} minimised=$minimised " +
                 "returnControl=$returnControl " +
+                "finalisation=${finalisationLabel()} " +
+                "hrSources=${org.racedaydreams.recording.AppleHeartRateSources.created.value} " +
                 "alerts=${IosShellDiagnostics.confirmationsPresented.value} " +
                 "datePickers=${IosShellDiagnostics.datePickersPresented.value} " +
                 "notices=${IosShellDiagnostics.noticesPresented.value}"
