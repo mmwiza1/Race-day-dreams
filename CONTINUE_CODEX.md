@@ -25,7 +25,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   - heart rate: `HeartRateLink` keeps the chosen sensor while minimised and releases it on finish or close;
   - iOS 26 bottom accessory (`IosRecordingAccessory.kt`, Swift `NativeRecordingAccessory`), banner below iOS 26;
   - `scripts/ios-ui-scope.sh` and its regression test (N23-25).
-- **Verified:** iOS unit tests and all 24 UI tests (run 48054004649); checkpoint at 98b5ab74: Android matrix 48073268261, optimised gate 48073757177, unsigned iPhone build 48073268214; final head FINAL_HEAD_RUN. Release APK 22,865,321 bytes (local build).
+- **Verified:** iOS unit tests and all 24 UI tests (run 48054004649); checkpoint at 98b5ab74: Android matrix 48073268261, optimised gate 48073757177, unsigned iPhone build 48073268214; final head 1861c8b5: Apple 48112388981 (all 24 UI tests passed) and Android 48112388930 passed. Release APK 22,865,321 bytes (local build).
 - **Lessons:**
   - Read host counts after an asynchronous dismissal settles (N23-27).
   - Canonical screenshots carry the capture time; compare at pixel level outside it (N23-29).

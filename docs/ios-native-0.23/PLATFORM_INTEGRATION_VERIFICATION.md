@@ -23,7 +23,7 @@ Screen.
 | 48073757177 | 98b5ab74 | **Passed** | Dispatch with `optimised_android` (API 35): the focused Android classes against the R8-optimised build. |
 | 48073268214 (attempt 1) | 98b5ab74 | Infrastructure | `apple-device` (unsigned iPhone build) passed. `apple-shared`: the simulator's first-boot data migration failed after 10 minutes ("Data Migration Failed"), so the launch check and the UI-test build timed out. |
 | 48073268214 (attempt 2) | 98b5ab74 | Infrastructure | Launch check passed; 22 UI tests passed, none failed; the job reached its 110-minute limit on a slow runner (shared compile 36 minutes instead of about 26) before the last two tests, which passed in 48054004649. |
-| FINAL_HEAD_RUN | | | |
+| **48112388981** + 48112388930 | **1861c8b5** (final head) | **Passed** | Final-head full suite: iOS unit tests, all 24 UI tests (none failed; UI step 62 minutes), unsigned iPhone build; Android API 28/35/36, formatting, guidance and canonical screenshots (no new canonical commit). |
 
 ## Unit tests (new in 6D, `sharedUi` `iosTest`)
 
