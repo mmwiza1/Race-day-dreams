@@ -161,6 +161,27 @@ class IosNavigationCoordinator(
 
     fun closeOrMinimiseRecording() = minimiseRecording()
 
+    /**
+     * Whether a reminder can be shown now without covering or closing what the person is using: the
+     * Settings sheet (which may hold unsaved edits) is closed and a recording, if any, is
+     * minimised. Otherwise the reminder waits until they close Settings or minimise the run.
+     */
+    fun canOpenReminder(): Boolean =
+        shell.settings == null && (shell.recording == null || shell.recordingMinimised)
+
+    /**
+     * Opens a reminder's workout on Home, above whatever Home already shows (nothing is popped, so
+     * an editor underneath keeps its draft and Back returns to it), or only selects Home when the
+     * workout is [available] no longer. Opening never starts, completes or changes the workout.
+     * Returns false, doing nothing, when [canOpenReminder] is false.
+     */
+    fun openReminder(workoutId: String, available: Boolean): Boolean {
+        if (!canOpenReminder()) return false
+        select(IosTab.HOME)
+        if (available) pushOnce(shell.stack(IosTab.HOME), IosRoute.Calendar(workoutId = workoutId))
+        return true
+    }
+
     /** After a restore replaced the session: every screen is rebuilt on the new session. */
     fun resetAfterRestore() {
         val reset = {

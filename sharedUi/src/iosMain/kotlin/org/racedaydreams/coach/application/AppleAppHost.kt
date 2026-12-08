@@ -1,10 +1,14 @@
 package org.racedaydreams.coach.application
 
 import androidx.compose.runtime.mutableStateOf
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.datetime.Instant
+import org.racedaydreams.coach.reminders.AppleNotificationRouting
 import org.racedaydreams.domain.reminders.ReminderSettings
 import org.racedaydreams.health.body.BodyReadWindow
 import org.racedaydreams.recording.AppleRecordingClock
+import platform.Foundation.NSProcessInfo
 import platform.Foundation.NSUserDefaults
 import platform.UIKit.UIViewController
 
@@ -17,6 +21,8 @@ private var processRuntime: IosAppRuntime<AppleCoachSession<Unit>>? = null
  * process-scoped [IosAppRuntime], not by any screen or composition.
  */
 fun raceDayViewController(databasePath: String, bundleIdentifier: String): UIViewController {
+    // Normally installed by the app delegate before launch finished; installing is idempotent.
+    AppleNotificationRouting.install()
     val services =
         IosShellServices(
             preferences = NSUserDefaults.standardUserDefaults,
@@ -55,9 +61,64 @@ fun raceDayViewController(databasePath: String, bundleIdentifier: String): UIVie
             )
         if (!started) runCatching { reviewed.close() }
     }
+    IosReminderDelivery(
+            router = AppleNotificationRouting.router,
+            runtime = runtime.state,
+            shellChanges = shell.changes,
+            inCurrentPlan = { session, workoutId -> workoutId in session.plannedWorkoutIds() },
+            coordinator = { coordinator },
+            showUnavailable = { shell.presentNotice("Workout unavailable", it) },
+            scope = IosAppRuntime.mainScope(),
+        )
+        .start()
     shell.start()
     runtime.start()
+    if (isUiTestLaunch()) simulateUiTestReminder(runtime)
     return shell.root
+}
+
+/**
+ * Swift's app delegate calls this from `application(_:willFinishLaunchingWithOptions:)`, so a
+ * reminder tap that launches the app reaches the delegate (Apple requires the delegate to be set
+ * before launch finishes).
+ */
+fun installAppleNotificationRouting() = AppleNotificationRouting.install()
+
+/** The current plan's workout IDs, once the session's first load has finished. */
+private suspend fun AppleCoachSession<Unit>.plannedWorkoutIds(): List<String> =
+    services.operations.state
+        .first { !it.loading }
+        .currentPlan
+        ?.plan()
+        ?.workouts()
+        ?.map { it.id() }
+        .orEmpty()
+
+/**
+ * UI tests only (simulated activation, not operating-system delivery): `RDD_UI_TEST_REMINDER` set
+ * to a workout ID queues a tap at launch exactly as the delegate would, before the session is open;
+ * `@first` waits until a plan exists and taps its first workout.
+ */
+private fun simulateUiTestReminder(runtime: IosAppRuntime<AppleCoachSession<Unit>>) {
+    val requested =
+        NSProcessInfo.processInfo.environment["RDD_UI_TEST_REMINDER"] as? String ?: return
+    if (requested != "@first") {
+        AppleNotificationRouting.router.activate(requested)
+        return
+    }
+    IosAppRuntime.mainScope().launch {
+        val ready =
+            runtime.state.first { it is IosAppRuntime.State.Ready }
+                as IosAppRuntime.State.Ready<AppleCoachSession<Unit>>
+        // Waits until the test has created a plan, then taps its first workout.
+        ready.session.services.operations.state
+            .first { it.currentPlan?.plan()?.workouts()?.isNotEmpty() == true }
+            .currentPlan
+            ?.plan()
+            ?.workouts()
+            ?.firstOrNull()
+            ?.let { AppleNotificationRouting.router.activate(it.id()) }
+    }
 }
 
 private suspend fun openAppleSession(

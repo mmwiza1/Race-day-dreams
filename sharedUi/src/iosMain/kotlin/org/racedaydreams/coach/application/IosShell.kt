@@ -29,6 +29,7 @@ import kotlinx.cinterop.sizeOf
 import kotlinx.cinterop.useContents
 import kotlinx.cinterop.value
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import org.racedaydreams.coach.*
 import org.racedaydreams.coach.theme.DisciplineAppearance
 import org.racedaydreams.coach.theme.SharedRaceDayTheme
@@ -179,6 +180,9 @@ object IosShellDiagnostics {
     val confirmationsPresented = AtomicInt(0)
     val datePickersPresented = AtomicInt(0)
 
+    /** Short native notices presented, such as an unavailable reminder workout (Part 6D). */
+    val noticesPresented = AtomicInt(0)
+
     /** The process memory footprint in MB (`phys_footprint`, as Xcode's memory gauge), or -1. */
     fun footprintMegabytes(): Long = memScoped {
         val info = alloc<task_vm_info_data_t>()
@@ -213,6 +217,16 @@ internal class IosShell(
     private var minimised = false
     private var diagnosticsTimer: NSTimer? = null
     private var diagnosticsTicks = 0
+
+    /**
+     * Bumped after Settings or the recording is presented, minimised or closed (once the animation
+     * has finished), so waiting work such as a reminder tap can check again.
+     */
+    val changes = MutableStateFlow(0)
+
+    private fun changed() {
+        changes.value++
+    }
 
     init {
         for ((tab, nav) in navs) {
@@ -287,13 +301,17 @@ internal class IosShell(
         // Settings by accident (for example during a backup restore).
         nav.modalInPresentation = true
         settingsStack = stack
-        presenter().presentViewController(nav, animated = true, completion = null)
+        presenter().presentViewController(nav, animated = true) { changed() }
     }
 
     override fun dismissSettings(then: () -> Unit) {
         val stack = settingsStack ?: return then()
         settingsStack = null
-        stack.nav.presentingViewController?.dismissViewControllerAnimated(true) { then() } ?: then()
+        val done = {
+            then()
+            changed()
+        }
+        stack.nav.presentingViewController?.dismissViewControllerAnimated(true) { done() } ?: done()
     }
 
     override val recording: IosStackPort?
@@ -311,7 +329,7 @@ internal class IosShell(
         nav.modalInPresentation = true
         recordingStack = stack
         minimised = false
-        presenter().presentViewController(nav, animated = true, completion = null)
+        presenter().presentViewController(nav, animated = true) { changed() }
     }
 
     override fun minimiseRecording() {
@@ -326,6 +344,7 @@ internal class IosShell(
                 nav.didMoveToParentViewController(root)
                 setBannerVisible(true)
             }
+            changed()
         }
     }
 
@@ -336,7 +355,7 @@ internal class IosShell(
         nav.removeFromParentViewController()
         minimised = false
         setBannerVisible(false)
-        presenter().presentViewController(nav, animated = true, completion = null)
+        presenter().presentViewController(nav, animated = true) { changed() }
     }
 
     override fun closeRecording(then: () -> Unit) {
@@ -348,8 +367,26 @@ internal class IosShell(
             nav.removeFromParentViewController()
             setBannerVisible(false)
             then()
+            changed()
         } else {
-            nav.presentingViewController?.dismissViewControllerAnimated(true) { then() } ?: then()
+            val done = {
+                then()
+                changed()
+            }
+            nav.presentingViewController?.dismissViewControllerAnimated(true) { done() } ?: done()
+        }
+    }
+
+    /** An informational alert with OK, from the topmost controller (it never closes anything). */
+    fun presentNotice(title: String, message: String) {
+        val alert =
+            UIAlertController.alertControllerWithTitle(title, message, UIAlertControllerStyleAlert)
+        alert.addAction(UIAlertAction.actionWithTitle("OK", UIAlertActionStyleDefault, null))
+        // A reminder that launched the app can be shown before the shell is in its window; UIKit
+        // would then drop the alert, so it waits for the shell to appear.
+        root.whenVisible {
+            IosShellDiagnostics.noticesPresented.incrementAndGet()
+            presenter().presentViewController(alert, animated = true, completion = null)
         }
     }
 
@@ -466,7 +503,8 @@ internal class IosShell(
                 "onStacks=$onStacks compositions=${IosShellDiagnostics.compositionsActive.value} " +
                 "footprintMB=${IosShellDiagnostics.footprintMegabytes()} minimised=$minimised " +
                 "alerts=${IosShellDiagnostics.confirmationsPresented.value} " +
-                "datePickers=${IosShellDiagnostics.datePickersPresented.value}"
+                "datePickers=${IosShellDiagnostics.datePickersPresented.value} " +
+                "notices=${IosShellDiagnostics.noticesPresented.value}"
         )
     }
 
@@ -660,6 +698,12 @@ internal class IosShellRootController : UIViewController(nibName = null, bundle 
     private val banner = UIButton.buttonWithType(UIButtonTypeSystem)
     private val diagnostics = UILabel()
     private val bannerTarget = BannerTarget { onReturnToRecording() }
+    private val untilVisible = mutableListOf<() -> Unit>()
+
+    /** Runs [action] now if the shell is in a window, otherwise once it first appears. */
+    fun whenVisible(action: () -> Unit) {
+        if (isViewLoaded() && view.window != null) action() else untilVisible += action
+    }
 
     override fun viewDidLoad() {
         super.viewDidLoad()
@@ -716,6 +760,9 @@ internal class IosShellRootController : UIViewController(nibName = null, bundle 
 
     override fun viewDidAppear(animated: Boolean) {
         super.viewDidAppear(animated)
+        val waiting = untilVisible.toList()
+        untilVisible.clear()
+        waiting.forEach { it() }
         // UI tests only: capture review screenshots in dark mode. A home-screen launch never has
         // this environment, so the person's own appearance setting is always followed.
         if (

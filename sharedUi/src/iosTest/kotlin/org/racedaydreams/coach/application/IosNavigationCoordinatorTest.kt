@@ -8,7 +8,7 @@ import kotlin.test.assertTrue
 import org.racedaydreams.domain.time.CalendarDates
 
 /** In-memory stand-ins for the UIKit stacks, so navigation decisions are tested without UIKit. */
-private class FakeStack : IosStackPort {
+internal class FakeStack : IosStackPort {
     val list = mutableListOf<IosEntry>()
     override val entries: List<IosEntry>
         get() = list.toList()
@@ -31,7 +31,7 @@ private class FakeStack : IosStackPort {
         get() = list.map { it.route }
 }
 
-private class FakeShell : IosShellPort {
+internal class FakeShell : IosShellPort {
     lateinit var coordinator: IosNavigationCoordinator
     val tabStacks = mutableMapOf<IosTab, FakeStack>()
     val scrolled = mutableListOf<IosEntry>()

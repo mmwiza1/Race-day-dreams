@@ -3,9 +3,24 @@ import SwiftUI
 
 @main
 struct RaceDayDreamsApp: App {
+    @UIApplicationDelegateAdaptor(RaceDayAppDelegate.self) private var appDelegate
+
     var body: some Scene {
         // The native shell (a UIKit tab bar controller) lays out its own bars and safe areas.
         WindowGroup { RaceDayRoot().ignoresSafeArea() }
+    }
+}
+
+/// Installs the notification delegate before launch finishes, as Apple requires, so a reminder tap
+/// that launches the app is delivered. The delegate itself lives in shared Kotlin for the whole
+/// process; routing waits there until the app is ready.
+final class RaceDayAppDelegate: NSObject, UIApplicationDelegate {
+    func application(
+        _ application: UIApplication,
+        willFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
+    ) -> Bool {
+        AppleAppHostKt.installAppleNotificationRouting()
+        return true
     }
 }
 

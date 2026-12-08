@@ -159,6 +159,45 @@ final class NativeShellTests: XCTestCase {
         minimiseAndReturn(appearance: "dark")
     }
 
+    /// 6D: a reminder tap delivered while the app is still launching (simulated activation through
+    /// the same router the notification delegate uses, not operating-system delivery) for a
+    /// workout that is not in the plan opens Home with a short explanation and nothing else.
+    func testColdStartReminderForAMissingWorkoutOpensHomeWithANotice() {
+        let app = freshApp(reminder: "workout-that-is-gone")
+        let alert = app.alerts["Workout unavailable"]
+        XCTAssertTrue(alert.waitForExistence(timeout: 30), "No unavailable notice")
+        attachScreenshot("ios-reminder-unavailable-light", app)
+        alert.buttons["OK"].tap()
+        XCTAssertTrue(waitForAbsence(alert))
+        XCTAssertTrue(app.tabBars.buttons["Home"].isSelected)
+        XCTAssertFalse(app.navigationBars["Planned workout"].exists)
+        let values = diagnostics(app)
+        XCTAssertEqual(values["sessions"], 1)
+        XCTAssertEqual(values["notices"], 1, "The notice was shown more than once")
+    }
+
+    /// 6D: a tap for a workout in the current plan opens that workout on Home, above what Home
+    /// showed, once; it starts nothing.
+    func testReminderOpensThePlannedWorkoutOnHome() {
+        let app = freshApp(reminder: "@first")
+        openRaceGoal(in: app)
+        tap("Save goal", in: app)
+        tap("Generate my programme", in: app)
+        let workout = app.navigationBars["Planned workout"]
+        XCTAssertTrue(workout.waitForExistence(timeout: 30), "The reminder did not open the workout")
+        XCTAssertTrue(app.tabBars.buttons["Home"].isSelected)
+        settle()
+        attachScreenshot("ios-reminder-workout-light", app)
+        XCTAssertFalse(control("Pause", in: app).exists, "A reminder tap started a recording")
+        // Back returns to Home; the tap is consumed and does not reopen the workout.
+        workout.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(waitForAbsence(workout))
+        selectTab("Plan", in: app)
+        selectTab("Home", in: app)
+        XCTAssertFalse(app.navigationBars["Planned workout"].exists)
+        XCTAssertEqual(diagnostics(app)["sessions"], 1)
+    }
+
     func testCalendarReselectScrollsTheWeekToTop() {
         let app = freshApp()
         selectTab("Calendar", in: app)
@@ -617,10 +656,15 @@ final class NativeShellTests: XCTestCase {
 
     // MARK: - Helpers
 
-    private func freshApp(resettingLocation: Bool = false, appearance: String = "light") -> XCUIApplication {
+    private func freshApp(
+        resettingLocation: Bool = false,
+        appearance: String = "light",
+        reminder: String? = nil
+    ) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchEnvironment["RDD_UI_TEST_DATABASE"] = "uitest-\(UUID().uuidString).sqlite"
         app.launchEnvironment["RDD_UI_TEST_APPEARANCE"] = appearance
+        if let reminder { app.launchEnvironment["RDD_UI_TEST_REMINDER"] = reminder }
         if resettingLocation { app.resetAuthorizationStatus(for: .location) }
         app.launch()
         XCTAssertTrue(
