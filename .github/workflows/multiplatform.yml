@@ -58,6 +58,7 @@ jobs:
           cmp THIRD_PARTY.md app/src/main/assets/third_party.md
           java -cp domain/build/offline-tests scripts/ExerciseGuidanceAudit.java
           python3 scripts/test-screenshot-source.py
+          python3 scripts/test-ios-ui-scope.py
       - name: Compile the existing Android app and instrumentation APK
         run: ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
       - name: Enable emulator acceleration
@@ -152,9 +153,8 @@ jobs:
               echo "Changed files unavailable; running the iOS UI suite to stay safe."
               changed=iosApp/
             fi
-            # A here-string, not a pipe: with pipefail, grep -q closing early made printf fail with
-            # a broken pipe on large file lists, which skipped the suite.
-            if grep -Eq '^(iosApp/|scripts/check-ios-startup|\.github/workflows/multiplatform\.yml$|[^/]+/src/(ios|apple|native)[A-Za-z]*/)' <<<"$changed"; then
+            # N23-25: the decision lives in a script with its own large-list regression test.
+            if [ "$(scripts/ios-ui-scope.sh <<<"$changed")" = true ]; then
               ui=true
             fi
           fi
