@@ -191,7 +191,7 @@ fun Modifier.hostKeyboardDone(): Modifier {
  * always on Android, draws nothing. Done only clears focus: it never saves or submits.
  */
 @Stable
-class HostDialogKeyboard internal constructor(internal val hide: () -> Unit) {
+class HostDialogKeyboard internal constructor() {
     var editing by mutableStateOf(false)
         internal set
 }
@@ -199,14 +199,7 @@ class HostDialogKeyboard internal constructor(internal val hide: () -> Unit) {
 @Composable
 fun rememberHostDialogKeyboard(): HostDialogKeyboard? {
     LocalHostKeyboardEditing.current ?: return null
-    val focus = LocalFocusManager.current
-    val keyboard = LocalSoftwareKeyboardController.current
-    return remember(focus, keyboard) {
-        HostDialogKeyboard {
-            focus.clearFocus()
-            keyboard?.hide()
-        }
-    }
+    return remember { HostDialogKeyboard() }
 }
 
 /** Tracks focus inside the dialog's fields for [keyboard]; adds nothing when it is null. */
@@ -217,9 +210,15 @@ fun Modifier.hostDialogKeyboard(keyboard: HostDialogKeyboard?): Modifier =
 @Composable
 fun HostDialogKeyboardDone(keyboard: HostDialogKeyboard?, modifier: Modifier = Modifier) {
     if (keyboard?.editing != true) return
+    // Read inside the dialog: a dialog has its own focus owner, separate from the route's.
+    val focus = LocalFocusManager.current
+    val softKeyboard = LocalSoftwareKeyboardController.current
     Surface(modifier, shape = MaterialTheme.shapes.small, tonalElevation = 3.dp) {
         TextButton(
-            onClick = keyboard.hide,
+            onClick = {
+                focus.clearFocus()
+                softKeyboard?.hide()
+            },
             modifier =
                 Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Hide keyboard" },
         ) {
