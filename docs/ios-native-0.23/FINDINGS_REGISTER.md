@@ -114,3 +114,31 @@ New in 6C:
 | N23-25 | The draft-PR iOS UI scope check failed silently on large PRs: `printf … \| grep -q` under `pipefail` gave a broken pipe, so the suite was skipped (run 47972452521). | **Fixed in 6C** (`multiplatform.yml`, here-string). |
 | N23-26 | API 28 can register Android's date dialog later than the 15 s wait in `CoachOnboardingTest.officialResultIsStored…` (run 48009465653 attempt 1). Re-run passed; 6C did not touch the dialog. | Known flake, also noted in the test. Raise the wait or wait on the dialog window if it recurs. |
 
+
+## Part 6D status
+
+| ID | 6D outcome |
+| --- | --- |
+| N23-06 | **Resolved in 6D.** A `UNUserNotificationCenterDelegate` installed in `willFinishLaunching` routes reminder taps (cold, warm, foreground) to the planned workout on Home, once, after the session and shell are ready; 0.22 reminders without `userInfo` resolve from their identifier. Foreground reminders are shown as banners. Tested with simulated activation through the delegate's router; operating-system delivery is not exercised by CI. |
+| N23-10 | **Resolved in 6D (architecture).** Finish and save run in the session-owned `RecordingFinalisation`, not the screen's scope; at most one finish per recording; navigation and screen disposal cannot cancel it; restore is refused while a finish is active. |
+| N23-12 | **Resolved in 6D.** The heart-rate connection belongs to the recording session: minimising keeps it, finishing or closing releases it, and it reconnects only to the chosen sensor (no scan after start). |
+| N23-18 | Unchanged: iPad at build level only (the accessory's iPad placement is UIKit's). |
+| N23-19 | Unchanged and accepted. 6D lifecycle measurements are in [PLATFORM_INTEGRATION_VERIFICATION.md](PLATFORM_INTEGRATION_VERIFICATION.md). |
+| N23-22 | **Superseded on iOS 26** by the native bottom accessory; the #D70015 banner remains below iOS 26. |
+| N23-25 | **Regression check added in 6D** (`scripts/test-ios-ui-scope.py`, run in the existing schema step; no new job). |
+| N23-26 | Not recurred in 6D runs so far; no change made. |
+
+Carried 0.22 findings after 6D:
+
+| ID | Status after 6D |
+| --- | --- |
+| H22-05 | **Partially verified (architecture fixed).** Session-owned finalisation; real-SQLite tests demonstrate screen disposal, repeated requests, cancellation before and after commit, failure then retry, diagnostics failure after commit, planned-workout association, recovery and database integrity. Not demonstrated: the operating system ending the process during a save on a physical iPhone, and storage-full or I/O errors on device. |
+| H22-06 | **Not reproduced.** No new evidence. |
+| iOS reminder-tap parity | **Resolved** (N23-06). |
+| Issue #61 | Planned for 0.24. |
+
+New in 6D:
+
+| ID | Finding | Status |
+| --- | --- | --- |
+| N23-27 | The Settings sheet's Compose host is released asynchronously after dismissal, so a host count read straight after Done can still include it (first 6D UI run, `testRecordingMinimisesAndReturnsToTheSameRunLight`: 7 then 6). | Observation, not a leak. The minimise-cycle test takes its baseline after one cycle and requires that cycles add no hosts. |
