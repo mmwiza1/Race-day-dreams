@@ -442,8 +442,14 @@ final class NativeShellTests: XCTestCase {
 
     // MARK: - Flows
 
-    private func minimiseAndReturn(appearance: String) {
-        let app = freshApp(resettingLocation: true, appearance: appearance)
+    /// 6D: below iOS 26 (or when a test asks for it) the shared banner is the return control.
+    func testRecordingReturnBannerFallback() {
+        minimiseAndReturn(appearance: "light", returnControl: "banner")
+    }
+
+    private func minimiseAndReturn(appearance: String, returnControl: String? = nil) {
+        let suffix = returnControl.map { "\($0)-\(appearance)" } ?? appearance
+        let app = freshApp(resettingLocation: true, appearance: appearance, returnControl: returnControl)
         tap("Record my runs", in: app)
         tap("Allow location access", in: app)
         let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard")
@@ -455,17 +461,33 @@ final class NativeShellTests: XCTestCase {
         XCTAssertTrue(pause.waitForExistence(timeout: 20))
         // Full screen: no tab bar while recording.
         XCTAssertFalse(app.tabBars.firstMatch.isHittable)
-        attachScreenshot("ios-shell-recording-\(appearance)", app)
+        attachScreenshot("ios-shell-recording-\(suffix)", app)
 
         tapBarButton("Minimise recording", in: app)
+        // iOS 26: the tab bar's native bottom accessory; earlier systems: the 6B banner.
         let banner = app.buttons["Return to recording"]
         XCTAssertTrue(banner.waitForExistence(timeout: 15))
         XCTAssertTrue(banner.isHittable)
         XCTAssertEqual(diagnostics(app)["minimised"], 1)
-        // The rest of the app is usable while the run keeps recording.
+        let expected = returnControl ?? (ProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 26
+            ? "native" : "banner")
+        XCTAssertTrue(diagnosticsText(app).contains("returnControl=\(expected)"), diagnosticsText(app))
+        if expected == "native" {
+            // The recorder's published elapsed time (H:MM:SS); no distance before any is recorded.
+            let value = banner.value as? String ?? ""
+            XCTAssertTrue(value.hasPrefix("Recording, 0:0"), "Accessory value: \(value)")
+        }
+        // The rest of the app is usable while the run keeps recording: all five tabs and Settings.
+        for tab in Self.tabs {
+            selectTab(tab, in: app)
+            XCTAssertTrue(banner.isHittable, "Return control hidden on \(tab)")
+        }
         selectTab("Plan", in: app)
-        XCTAssertTrue(banner.isHittable)
-        attachScreenshot("ios-shell-recording-minimised-\(appearance)", app)
+        attachScreenshot("ios-shell-recording-minimised-\(suffix)", app)
+        tapBarButton("Settings", in: app)
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 15))
+        app.navigationBars["Settings"].buttons["Done"].tap()
+        XCTAssertTrue(banner.waitForExistence(timeout: 15))
         XCTAssertEqual(diagnostics(app)["sessions"], 1)
 
         banner.tap()
@@ -474,8 +496,32 @@ final class NativeShellTests: XCTestCase {
         XCTAssertFalse(control("Start recording", in: app).exists)
         tap("Pause", in: app)
         XCTAssertTrue(control("Resume", in: app).waitForExistence(timeout: 15))
+        // Minimised while paused: the return control says so.
+        tapBarButton("Minimise recording", in: app)
+        XCTAssertTrue(banner.waitForExistence(timeout: 15))
+        if expected == "native" {
+            let value = banner.value as? String ?? ""
+            XCTAssertTrue(value.hasPrefix("Recording paused"), "Accessory value: \(value)")
+        }
+        attachScreenshot("ios-shell-recording-paused-minimised-\(suffix)", app)
+        banner.tap()
         tap("Resume", in: app)
         XCTAssertTrue(pause.waitForExistence(timeout: 15))
+
+        // Finish: no simulated GPS here, so the run is kept as time only. The session saves it
+        // and the saved run opens; the recording and its return control are gone.
+        tap("Finish & save", in: app)
+        tap("Save recorded run", in: app)
+        tap("Save as time-only run", in: app)
+        XCTAssertTrue(waitForAbsence(pause, timeout: 30), "The recording did not close after saving")
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 15))
+        XCTAssertFalse(banner.exists, "The return control outlived the recording")
+        settle()
+        attachScreenshot("ios-shell-recording-saved-\(suffix)", app)
+        let values = diagnosticsText(app)
+        XCTAssertTrue(values.contains("returnControl=none"), values)
+        XCTAssertTrue(values.contains("minimised=false"), values)
+        XCTAssertEqual(diagnostics(app)["sessions"], 1)
     }
 
     private func screenshotTour(appearance: String) {
@@ -659,12 +705,14 @@ final class NativeShellTests: XCTestCase {
     private func freshApp(
         resettingLocation: Bool = false,
         appearance: String = "light",
-        reminder: String? = nil
+        reminder: String? = nil,
+        returnControl: String? = nil
     ) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchEnvironment["RDD_UI_TEST_DATABASE"] = "uitest-\(UUID().uuidString).sqlite"
         app.launchEnvironment["RDD_UI_TEST_APPEARANCE"] = appearance
         if let reminder { app.launchEnvironment["RDD_UI_TEST_REMINDER"] = reminder }
+        if let returnControl { app.launchEnvironment["RDD_UI_TEST_RETURN_CONTROL"] = returnControl }
         if resettingLocation { app.resetAuthorizationStatus(for: .location) }
         app.launch()
         XCTAssertTrue(

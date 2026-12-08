@@ -28,14 +28,20 @@ import kotlinx.cinterop.reinterpret
 import kotlinx.cinterop.sizeOf
 import kotlinx.cinterop.useContents
 import kotlinx.cinterop.value
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.launch
 import org.racedaydreams.coach.*
 import org.racedaydreams.coach.theme.DisciplineAppearance
 import org.racedaydreams.coach.theme.SharedRaceDayTheme
 import org.racedaydreams.coach.theme.roles
+import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.settings.AccentColour
 import org.racedaydreams.domain.settings.ColourDiscipline
+import org.racedaydreams.recording.RecordingFinalisation
 import platform.CoreGraphics.CGRectMake
 import platform.Foundation.NSProcessInfo
 import platform.Foundation.NSTimer
@@ -480,11 +486,66 @@ internal class IosShell(
         }
     }
 
+    private var accessoryUpdates: Job? = null
+
+    /** Which return control is showing: "native" (iOS 26 accessory), "banner" or "none". */
+    internal var returnControl = "none"
+        private set
+
     private fun setBannerVisible(visible: Boolean) {
+        val native = IosRecordingAccessories.native
+        if (native != null) {
+            setAccessoryVisible(native, visible)
+            return
+        }
+        returnControl = if (visible) "banner" else "none"
         root.setRecordingBannerVisible(visible)
         val extra = if (visible) BANNER_SPACE else 0.0
         for (nav in navs.values) nav.additionalSafeAreaInsets =
             UIEdgeInsetsMake(0.0, 0.0, extra, 0.0)
+    }
+
+    /**
+     * The iOS 26 accessory replaces the banner. Its content follows the recorder's published status
+     * (updated by the recorder's own once-a-second tick): no timer or location request of its own.
+     * The tab bar controller lays out the accessory and the tabs' safe areas itself.
+     */
+    private fun setAccessoryVisible(native: IosRecordingAccessory, visible: Boolean) {
+        accessoryUpdates?.cancel()
+        accessoryUpdates = null
+        if (!visible) {
+            if (returnControl == "native") native.hide(tabs)
+            returnControl = "none"
+            return
+        }
+        val session = runtime.session
+        val recorder = session?.recording
+        native.show(tabs) { root.onReturnToRecording() }
+        returnControl = "native"
+        if (recorder == null) return
+        accessoryUpdates =
+            IosAppRuntime.mainScope().launch {
+                combine(
+                        recorder.status,
+                        recorder.finalisation.state,
+                        session.services.operations.state,
+                    ) { status, finalisation, state ->
+                        RecordingAccessoryContent.of(
+                            status,
+                            finalisation is RecordingFinalisation.State.Finishing,
+                            state.profile?.preferences()?.units() == UnitSystem.IMPERIAL,
+                        )
+                    }
+                    .distinctUntilChanged()
+                    .collect {
+                        native.update(
+                            it.title,
+                            it.detail,
+                            it.accessibilityLabel,
+                            it.accessibilityValue,
+                        )
+                    }
+            }
     }
 
     internal fun tabOf(controller: UIViewController): IosTab? =
@@ -502,6 +563,7 @@ internal class IosShell(
             "rdd sessions=${runtime.opened} closed=${runtime.closed} hosts=${created - released} " +
                 "onStacks=$onStacks compositions=${IosShellDiagnostics.compositionsActive.value} " +
                 "footprintMB=${IosShellDiagnostics.footprintMegabytes()} minimised=$minimised " +
+                "returnControl=$returnControl " +
                 "alerts=${IosShellDiagnostics.confirmationsPresented.value} " +
                 "datePickers=${IosShellDiagnostics.datePickersPresented.value} " +
                 "notices=${IosShellDiagnostics.noticesPresented.value}"

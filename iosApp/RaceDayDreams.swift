@@ -20,7 +20,78 @@ final class RaceDayAppDelegate: NSObject, UIApplicationDelegate {
         willFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
         AppleAppHostKt.installAppleNotificationRouting()
+        // iOS 26: the minimised recording returns through the tab bar's native bottom accessory.
+        // Earlier systems (and UI tests that ask for it) keep the shared "Return to recording"
+        // banner. Registered before the shell is created.
+        let banner = ProcessInfo.processInfo.environment["RDD_UI_TEST_RETURN_CONTROL"] == "banner"
+        if #available(iOS 26.0, *), !banner {
+            IosRecordingAccessoryKt.registerNativeRecordingAccessory(accessory: NativeRecordingAccessory())
+        }
         return true
+    }
+}
+
+/// The recording accessory: a `UITabAccessory` (iOS 26) whose system glass, placement, inline
+/// minimised form and safe areas all come from UIKit. Its text is set from the recorder's
+/// published status by the shared shell; it has no timer or location request of its own.
+@available(iOS 26.0, *)
+final class NativeRecordingAccessory: NSObject, IosRecordingAccessory {
+    private var button: UIButton?
+    private var onTap: (() -> Void)?
+
+    func show(tabs: UITabBarController, onTap: @escaping () -> Void) {
+        self.onTap = onTap
+        guard tabs.bottomAccessory == nil else { return }
+        var configuration = UIButton.Configuration.plain()
+        configuration.image = UIImage(systemName: "figure.run")
+        configuration.imagePadding = 10
+        configuration.titleAlignment = .leading
+        configuration.baseForegroundColor = .label
+        configuration.title = "Recording"
+        configuration.subtitle = "Return"
+        configuration.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer {
+            var attributes = $0
+            attributes.font = UIFont.preferredFont(forTextStyle: .subheadline).withBold()
+            return attributes
+        }
+        configuration.subtitleTextAttributesTransformer = UIConfigurationTextAttributesTransformer {
+            var attributes = $0
+            attributes.font = UIFont.monospacedDigitSystemFont(
+                ofSize: UIFont.preferredFont(forTextStyle: .footnote).pointSize, weight: .regular
+            )
+            attributes.foregroundColor = UIColor.secondaryLabel
+            return attributes
+        }
+        let button = UIButton(configuration: configuration)
+        button.contentHorizontalAlignment = .leading
+        button.accessibilityLabel = "Return to recording"
+        button.accessibilityHint = "Opens the run being recorded."
+        button.addAction(UIAction { [weak self] _ in self?.onTap?() }, for: .primaryActionTriggered)
+        self.button = button
+        tabs.bottomAccessory = UITabAccessory(contentView: button)
+    }
+
+    func update(title: String, detail: String, accessibilityLabel: String, accessibilityValue: String) {
+        guard let button, var configuration = button.configuration else { return }
+        configuration.title = title
+        configuration.subtitle = detail
+        button.configuration = configuration
+        // Updated quietly: VoiceOver reads the value when focused, without repeated announcements.
+        button.accessibilityLabel = accessibilityLabel
+        button.accessibilityValue = accessibilityValue
+    }
+
+    func hide(tabs: UITabBarController) {
+        tabs.bottomAccessory = nil
+        button = nil
+        onTap = nil
+    }
+}
+
+private extension UIFont {
+    func withBold() -> UIFont {
+        guard let descriptor = fontDescriptor.withSymbolicTraits(.traitBold) else { return self }
+        return UIFont(descriptor: descriptor, size: 0)
     }
 }
 

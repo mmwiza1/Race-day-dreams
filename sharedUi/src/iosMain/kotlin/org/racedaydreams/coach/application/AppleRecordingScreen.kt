@@ -545,10 +545,10 @@ fun AppleRecordingScreen(
     }
 }
 
-private fun recordingTime(millis: Long): String =
+internal fun recordingTime(millis: Long): String =
     PaceCalculator.formatTime(Durations.ofMillis(millis))
 
-private fun recordingDecimal(value: Double): String {
+internal fun recordingDecimal(value: Double): String {
     val tenths = (value * 10).roundToInt()
     return "${tenths / 10}.${tenths % 10}"
 }
