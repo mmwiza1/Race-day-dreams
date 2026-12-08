@@ -73,6 +73,17 @@ This is a proposed sequence for owner approval. Each part is developed on `featu
   - Time-zone and date conversion.
   - The double-inset keyboard race seen in 0.22.
 - **Rollback.** Providers fall back to the Compose implementations.
+- **Outcome (6C, for owner review).** Implemented as planned, with these differences:
+  - **Dates.** Eight date-only fields, including two strength start dates typed as DD/MM/YYYY.
+    The picker is a page sheet, not an inline `UIKitView`, which avoids the sizing risk.
+  - **Keyboard.** A native Done bar item on routes. Dialogs, which cover the bar, draw their own
+    Done (N23-24).
+  - **`UIMenu`.** Not adopted: the dropdowns stay Compose.
+  - **VoiceOver.** Only the new controls' labels and roles were verified. Full VoiceOver focus
+    acceptance moves to the 0.24 audit.
+  - **CI.** Six Apple iterations (two test mistakes, one dialog layering issue, one focus-owner
+    bug, one CI scope bug), one full Android matrix with one failed-job re-run, and one optimised
+    gate. See [NATIVE_INTERACTION_VERIFICATION.md](NATIVE_INTERACTION_VERIFICATION.md).
 - **CI.** One full Apple run and one full Android matrix.
 
 ## Part 6D: platform integration and lifecycle

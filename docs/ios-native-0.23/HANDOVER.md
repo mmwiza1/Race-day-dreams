@@ -2,7 +2,12 @@
 
 ## Current state
 
-- **Part 6B (native iOS shell) is complete** for owner review. See [PART_6B_IMPLEMENTATION.md](PART_6B_IMPLEMENTATION.md) and [NATIVE_SHELL_VERIFICATION.md](NATIVE_SHELL_VERIFICATION.md).
+- **Part 6C (native interactions and presentation) is complete** for owner review. See [PART_6C_IMPLEMENTATION.md](PART_6C_IMPLEMENTATION.md) and [NATIVE_INTERACTION_VERIFICATION.md](NATIVE_INTERACTION_VERIFICATION.md).
+  - Native `UIDatePicker` sheets for the date-only fields; `UIAlertController` for destructive confirmations; a native keyboard Done (a navigation-bar item on routes, an in-dialog Done in dialogs that cover the bar).
+  - No duplicate Settings heading (N23-23); Calendar scrolls to top on reselect (N23-17).
+  - All host hooks default to `null`, so Android is unchanged: 524 canonical images pixel-identical to main, unsigned release APK still 22,865,321 bytes.
+  - Started from the approved 6B head `48804743`. Final 6C code head `0830e9ba`, then the canonical re-capture `8b57cd4f` and the 6C docs.
+- **Part 6B (native iOS shell) is complete** and approved at `48804743`. See [PART_6B_IMPLEMENTATION.md](PART_6B_IMPLEMENTATION.md) and [NATIVE_SHELL_VERIFICATION.md](NATIVE_SHELL_VERIFICATION.md).
   - A UIKit `UITabBarController` with five `UINavigationController`s, coordinated from Kotlin (`IosAppRuntime`, `IosRoute`, `IosNavigationCoordinator`, `IosScreens`), hosting the shared Compose screens.
   - One session owned by the runtime; Settings is a page sheet; recording is full screen and minimisable with a "Return to recording" banner.
   - Xcode 26.6 (17F113) pinned in the existing Apple jobs. Android unchanged.
@@ -17,10 +22,11 @@
 2. [Current iOS architecture](CURRENT_IOS_ARCHITECTURE.md).
 3. [Apple design standards](APPLE_DESIGN_STANDARDS.md): sources with dates.
 4. [Architecture proposal](NATIVE_IOS_ARCHITECTURE_PROPOSAL.md): options A–D, the recommendation, tabs, notifications, lifecycle, compatibility, Android protection, and decisions.
-5. [Findings register](FINDINGS_REGISTER.md): N23-01 to N23-21, with the 6B status of each.
+5. [Findings register](FINDINGS_REGISTER.md): N23-01 to N23-26, with the 6B and 6C status of each.
 6. [Implementation plan](IMPLEMENTATION_PLAN.md): 6B–6E.
 7. [Acceptance test plan](ACCEPTANCE_TEST_PLAN.md).
 8. [Part 6B implementation](PART_6B_IMPLEMENTATION.md) and [verification](NATIVE_SHELL_VERIFICATION.md).
+9. [Part 6C implementation](PART_6C_IMPLEMENTATION.md) and [verification](NATIVE_INTERACTION_VERIFICATION.md).
 
 ## Recommendation in one paragraph
 
@@ -34,14 +40,14 @@ Build a native UIKit shell: one `UITabBarController` with a `UINavigationControl
 
 ## Next steps (after owner approval only)
 
-- ~~Part 6B~~: done, awaiting owner review.
-- **6C:** native date pickers, destructive alerts, keyboard and accessibility foundations. Also check keyboard layouts on a device after the `OnFocusBehavior` change (N23-21).
+- ~~Part 6B~~: approved.
+- ~~6C~~: done, awaiting owner review. The broad VoiceOver audit stays in 0.24.
 - **6D:** reminder routing, foreground banners, session-owned finish and save, heart-rate ownership while minimised, and the iOS 26 recording accessory in place of the interim banner.
 - **6E:** release gates and publication.
 
 Each part stops for owner review.
 
-The Android canonical-screenshot digest includes `sharedUi/src/iosMain`, so every iOS change after the 6B capture (`a0dd59da`) makes it stale. The ready-PR run before merging re-captures and commits it automatically, as in 6B; main requires it to match.
+The Android canonical-screenshot digest includes `sharedUi/src/iosMain`, so every iOS or shared UI change after the 6C capture (`8b57cd4f`) makes it stale. The ready-PR run before merging re-captures and commits it automatically, as in 6B; main requires it to match.
 
 ## Constraints to preserve
 

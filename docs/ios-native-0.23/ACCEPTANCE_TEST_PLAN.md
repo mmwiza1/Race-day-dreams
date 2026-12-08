@@ -69,6 +69,16 @@ This plan reuses the existing infrastructure:
 3. **Numeric fields.** "Done" dismisses the keyboard, and the focused field stays above it in the gym builder and the historical strength form. This repeats the 0.22 keyboard-race case.
 4. **VoiceOver focus.** Focus lands on the new screen's title after a push. Focus is contained in sheets.
 
+**6C results** ([verification](NATIVE_INTERACTION_VERIFICATION.md)):
+
+| Check | Result |
+| --- | --- |
+| 1 Dates | Race and result dates by XCUITest (Cancel keeps, Done sets, Clear removes). Date-only conversion by `IosHostPresentationTest` in six zones, including DST days. Other fields by code review and screenshots. |
+| 2 Destructive | Native alert: Cancel keeps the draft, confirm clears it once (`testKeyboardDoneAndNativeConfirmationInTheWorkoutBuilder`). |
+| 3 Numeric fields | Done hides the keyboard and keeps the value, in the running step editor (route bar item) and the gym builder (dialog Done). The historical strength form is Android-only; on iOS the equivalent is gym workout logging. |
+| 4 VoiceOver focus | Not verified beyond labels and roles; the broad audit is 0.24. |
+| Android | 524 canonical images pixel-identical; API 28/35/36 and the optimised gate pass; unsigned release APK 22,865,321 bytes (unchanged). |
+
 ### Notifications and lifecycle (6D)
 
 1. **Router unit tests.**

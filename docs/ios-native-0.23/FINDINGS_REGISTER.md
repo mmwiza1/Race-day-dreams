@@ -92,3 +92,25 @@ New in 6B:
 | N23-21 | `ComposeUIViewController`'s default `FocusableAboveKeyboard` slid content up on top of the keyboard insets, leaving the end of long forms behind the keyboard. | **Fixed in 6B** (`OnFocusBehavior.DoNothing`); 6C should still check keyboard layouts on device. |
 | N23-22 | The interim "Return to recording" banner used white headline text on `systemRed` (3.4–3.55:1). | **Fixed in 6B**: #D70015, 5.38:1 in light and dark. The 6D accessory replaces it. |
 | N23-23 | The Settings sheet shows the native title "Settings" and the shared screen's own "Settings" heading. | Minor; left for 6C with other in-screen headings (N23-08 kept section controls by design). |
+
+## Part 6C status
+
+| ID | 6C outcome |
+| --- | --- |
+| N23-05 | **Resolved in 6C.** Native `UIDatePicker` sheets for all date-only fields on hosted iOS screens (eight fields, including two strength start dates). Cancel never changes the value; dates are date-only in every zone and across DST. Android unchanged. |
+| N23-07 | **Resolved in 6C for destructive confirmations.** `UIAlertController` with a destructive action and a safe Cancel, presented from the topmost controller, at most once. Informational, choice and form dialogs stay Compose, deliberately. |
+| N23-15 | **Accepted.** No scroll-edge effect: content stays inside the safe area. No custom glass. |
+| N23-17 | **Resolved in 6C.** Calendar (list, week and month) scrolls to top on reselect; the other four roots already did. |
+| N23-18 | Unchanged: iPad at build level only. |
+| N23-19 | Unchanged and accepted. 6C lifecycle: 52 → 74 MB (6B 52 → 73 MB), `alerts=0`, `datePickers=0` at every checkpoint. |
+| N23-21 | **Follow-up done in 6C.** `OnFocusBehavior.DoNothing` kept. Numeric keyboards get a native Done; the timed-recovery "Save step" test still passes. A physical-device check is still worthwhile. |
+| N23-23 | **Resolved in 6C.** The Settings sheet shows only the native title. |
+
+New in 6C:
+
+| ID | Finding | Status |
+| --- | --- | --- |
+| N23-24 | Compose dialogs are drawn above the route's navigation bar on iOS, so a bar item is present but not hittable while a dialog is up. An in-Compose Done bar above the keyboard on a route froze scrolling (run 47938855767). | **Resolved in 6C.** Routes use a native bar item; the four dialogs with fields draw their own Done, which reads the dialog's own focus manager. |
+| N23-25 | The draft-PR iOS UI scope check failed silently on large PRs: `printf … \| grep -q` under `pipefail` gave a broken pipe, so the suite was skipped (run 47972452521). | **Fixed in 6C** (`multiplatform.yml`, here-string). |
+| N23-26 | API 28 can register Android's date dialog later than the 15 s wait in `CoachOnboardingTest.officialResultIsStored…` (run 48009465653 attempt 1). Re-run passed; 6C did not touch the dialog. | Known flake, also noted in the test. Raise the wait or wait on the dialog window if it recurs. |
+

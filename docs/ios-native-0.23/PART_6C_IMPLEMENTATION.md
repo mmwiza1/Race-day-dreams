@@ -15,7 +15,7 @@ exactly what it showed before.
 
 | File | Role |
 | --- | --- |
-| `commonMain/.../coach/HostPresentation.kt` (new) | `LocalHostConfirmations` + `DestructiveConfirmation`, `LocalHostDateInput` + `HostFormattedDateField`, `LocalHostKeyboardEditing` + `Modifier.hostKeyboardDone()`, and the ISO helpers `isoDateText()` / `isoDateOrNull()`. Every local defaults to `null`. |
+| `commonMain/.../coach/HostPresentation.kt` (new) | `LocalHostConfirmations` + `DestructiveConfirmation`, `LocalHostDateInput` + `HostFormattedDateField`, `LocalHostKeyboardEditing` + `Modifier.hostKeyboardDone()`, the dialog Done (`rememberHostDialogKeyboard`, `Modifier.hostDialogKeyboard`, `HostDialogKeyboardDone`, `HostDialogTitle`), and the ISO helpers `isoDateText()` / `isoDateOrNull()`. Every local defaults to `null`. |
 | `iosMain/.../application/IosHostPresentation.kt` (new) | `IosConfirmations` (UIAlertController), `IosDateInput` and its picker sheet (UIDatePicker), `IosDateOnly` (date-only conversion), `IosOnce`, `topmostPresenter`, `AppleDateField`, `IosKeyboardEditing`. |
 | `IosShell.kt` | `IosHostedRoute` provides the three hooks to every hosted screen and reports focus in the route. `IosRouteHost` owns its trailing bar items and swaps in the keyboard Done item while editing. Diagnostics add `alerts=` and `datePickers=`. |
 | `HostNavigation.kt` | `HostScrollToTop(LazyListState)`, next to the existing `ScrollState` form. |
@@ -144,7 +144,9 @@ route's own navigation bar while a text field has focus.
   - the three AlertDialog forms (programme forms, custom exercise, add exercise) show it at the end
     of the title row (`HostDialogTitle`);
   - the workout builder's full-screen exercise editor overlays it at the top end.
-  It is the same action: clear focus, hide the keyboard, never save. The layout below it is
+  It is the same action: clear focus, hide the keyboard, never save. The button reads the focus
+  manager where it is drawn, inside the dialog: a dialog has its own focus owner (run 47977957084
+  showed that the route's focus manager cannot clear it). The layout below it is
   unchanged. On Android all four helpers are no-ops and the title is the old `Text`.
 - **What Done does.** It clears focus and hides the keyboard. It never saves or submits, and typed
   values stay in their fields. The route's own trailing items (Record and Settings on tab roots,
@@ -202,12 +204,22 @@ This is not a full VoiceOver acceptance: the broad audit is 0.24.
 
 ## Android (§13)
 
-- **What changed in shared code.** Shared code gained hooks that are never provided on Android, a
-  hoisted `LazyListState` and `ScrollState` in Calendar (the same states Compose created
-  internally), and the builder editor's outer `Column(fillMaxSize)` with a `weight(1f)` inner column.
-- **Expected result.** No Android behaviour or appearance change is expected; the canonical
-  screenshot comparison verifies it.
-- **APK size.** Results are in the verification document.
+- **What changed in shared code.**
+  - Hooks that are never provided on Android.
+  - Calendar hoists its `LazyListState` and `ScrollState`: the same states Compose created internally.
+  - The builder's exercise editor wraps its unchanged scrolling column in a `Box`, so the iOS-only
+    Done can overlay it.
+  - The three alert forms call `HostDialogTitle`, which on Android is the old `Text(title)`.
+- **Result.** No Android behaviour or appearance change. The canonical re-capture (8b57cd4f) is
+  pixel-identical to main in all 524 images. The unsigned release APK is unchanged at 22,865,321
+  bytes. The details are in the verification document.
+
+## CI fix found during 6C
+
+Draft runs decide whether the iOS UI suite is needed from the PR's changed files. With `pipefail`,
+`printf … | grep -q` failed with a broken pipe once the list was long (587 files), so run
+47972452521 skipped the suite. `multiplatform.yml` now matches a here-string (24d93a68). Ready PRs,
+main and manual runs always ran the suite and are unaffected.
 
 ## Not in 6C
 

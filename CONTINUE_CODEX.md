@@ -15,7 +15,26 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.23 Part 6B complete for owner review (native iOS shell)
+## Current checkpoint — 0.23 Part 6C complete for owner review (native interactions)
+
+- **Branch:** `feature/0.23-native-ios` in draft PR #64. 6C started from the approved 6B head `48804743`. Final code head `0830e9ba`, then the canonical re-capture `8b57cd4f` and the 6C docs. PR #64 was marked ready once for the full Android matrix (authorised in the 6C brief) and returned to draft.
+- **Read:** the [handover](docs/ios-native-0.23/HANDOVER.md), [6C implementation](docs/ios-native-0.23/PART_6C_IMPLEMENTATION.md) and [verification](docs/ios-native-0.23/NATIVE_INTERACTION_VERIFICATION.md).
+- **Built:** host hooks in `sharedUi/.../coach/HostPresentation.kt`, all `null` on Android:
+  - `LocalHostDateInput`: native `UIDatePicker` sheets, date-only in UTC;
+  - `LocalHostConfirmations`: `UIAlertController` for destructive confirmations;
+  - `LocalHostKeyboardEditing`: a native Done bar item on routes, plus the in-dialog Done (`rememberHostDialogKeyboard`, `HostDialogTitle`, `HostDialogKeyboardDone`).
+  - Also: no duplicate Settings heading; Calendar scroll-to-top on reselect.
+- **Verified:** all 21 iOS UI tests (run 47997734589, and again ready-PR 48009465508); full Android matrix (48009465653, API 28 passed on a failed-job re-run); optimised API 35 gate (48009623860); 524 canonical images pixel-identical to main; unsigned release APK 22,865,321 bytes (unchanged).
+- **Lessons:**
+  - Compose dialogs on iOS cover the navigation bar, so give them their own controls.
+  - Read `LocalFocusManager` inside a dialog, not outside it.
+  - An in-Compose bar above the keyboard on a route froze scrolling; do not reintroduce one.
+  - Compose exposes a field's text as its XCUI `label`.
+  - Avoid `printf | grep -q` under `pipefail`.
+- **Findings:** N23-01 to N23-26 in the [register](docs/ios-native-0.23/FINDINGS_REGISTER.md).
+- **Next:** stop for owner review. Do not start 6D without approval. Version, signing and the release are unchanged; 0.22.0-test1 / 35 remains published.
+
+## Previous checkpoint — 0.23 Part 6B complete, approved at `48804743` (native iOS shell)
 
 - **Branch:** `feature/0.23-native-ios` in PR #64, from main `ebd2226383d1086b8bb7d4b526ca162c90ec3592`. 6A was approved at `c7df2219`. PR #64 was marked ready only to run the full Android matrix, with the owner's approval, and returned to draft afterwards.
 - **Read:** the [handover](docs/ios-native-0.23/HANDOVER.md), [6B implementation](docs/ios-native-0.23/PART_6B_IMPLEMENTATION.md) and [verification](docs/ios-native-0.23/NATIVE_SHELL_VERIFICATION.md).
@@ -27,7 +46,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   - Xcode 26.6 (17F113) pinned in `apple-shared` and `apple-device`.
 - **Lessons:** do not cast Kotlin/Native objects to protocols adopted in Objective-C categories (use key-value coding); hosts use `OnFocusBehavior.DoNothing` because the content already pads for the keyboard.
 - **Findings:** N23-01 to N23-21 in the [register](docs/ios-native-0.23/FINDINGS_REGISTER.md).
-- **Next:** stop for owner review before 6C. Version, signing and the release are unchanged; 0.22.0-test1 / 35 remains published.
+- **Next:** 6C (done above).
 
 ## Previous checkpoint — 0.22.0-test1 / 35 published (Part 5E complete)
 
