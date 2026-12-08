@@ -19,7 +19,11 @@ Screen.
 | --- | --- | --- | --- |
 | 48041843313 | 9c861e1e | Apple failed (2) | All new iOS unit tests and the Swift accessory build passed; 22 of 24 UI tests passed. `testRecordingMinimisesAndReturnsToTheSameRunLight`: the host count read straight after closing Settings still included the sheet's host (7, then 6 after the cycles: N23-27, not a leak). `testReminderOpensThePlannedWorkoutOnHome`: the test saved a three-runs goal with no available days, which the domain correctly rejects. |
 | **48054004649** | **8947f1ed** | **Passed** | All 24 UI tests (5 workout persistence and favourite, 18 `NativeShellTests`, the lifecycle test), all iOS unit tests, `android-shared`. 49 review screenshots exported. |
-| CHECKPOINT_MATRIX | | | |
+| 48073268261 | 98b5ab74 | **Passed** | PR ready: full Android matrix (API 28, 35 and 36), formatting, guidance completeness, canonical screenshots (pushed f435a053). N23-26 did not recur on API 28. |
+| 48073757177 | 98b5ab74 | **Passed** | Dispatch with `optimised_android` (API 35): the focused Android classes against the R8-optimised build. |
+| 48073268214 (attempt 1) | 98b5ab74 | Infrastructure | `apple-device` (unsigned iPhone build) passed. `apple-shared`: the simulator's first-boot data migration failed after 10 minutes ("Data Migration Failed"), so the launch check and the UI-test build timed out. |
+| 48073268214 (attempt 2) | 98b5ab74 | Infrastructure | Launch check passed; 22 UI tests passed, none failed; the job reached its 110-minute limit on a slow runner (shared compile 36 minutes instead of about 26) before the last two tests, which passed in 48054004649. |
+| FINAL_HEAD_RUN | | | |
 
 ## Unit tests (new in 6D, `sharedUi` `iosTest`)
 
@@ -110,4 +114,6 @@ fallback is the 6B #D70015 banner.
   value in the UI tests. VoiceOver, Dynamic Type at accessibility sizes, Reduce Motion and Reduce
   Transparency were not exercised (the broad audit is 0.24).
 - **N23-25:** `scripts/test-ios-ui-scope.py` passed in the schema step of every 6D run.
-- **N23-26:** see the matrix row above.
+- **N23-26:** did not recur (API 28 passed in 48073268261). No timeout or Android code changed.
+- **Canonical screenshots:** f435a053 re-captured all 524 images. No Android-compiled file changed since the 6C capture, and the pixel comparison with it shows only capture-environment differences: 409 differ only in the status-bar clock, 85 by at most 2 of 255 per channel (antialiasing), and 30 in capture time or date text, emulator navigation-bar state, or a 5-pixel scroll offset under the top bar on two live-run captures (N23-29).
+- **APK size:** the unsigned release APK built from this head is **22,865,321 bytes**, equal to the reference. Measured from a local `:app:assembleRelease` in the session container, because the CI artifact's storage host is not reachable from it. The CI release artifact zip is 19,166,689 bytes (6C: 19,166,688).

@@ -2,6 +2,12 @@
 
 ## Current state
 
+- **Part 6D (platform integration and recording lifecycle) is complete** for owner review. See [PART_6D_IMPLEMENTATION.md](PART_6D_IMPLEMENTATION.md) and [PLATFORM_INTEGRATION_VERIFICATION.md](PLATFORM_INTEGRATION_VERIFICATION.md).
+  - Reminder taps open the planned workout on Home once (cold, warm, foreground), or Home with a notice; 0.22 reminders still route; foreground banners.
+  - Finish & save is owned by the session: navigation cannot cancel it, at most one save, failures keep the run for retry.
+  - The heart-rate connection belongs to the recording; the iOS 26 native bottom accessory returns to a minimised run (banner below iOS 26).
+  - Android unchanged (no Android-compiled file changed); release APK 22,865,321 bytes.
+  - Started from the approved 6C head `f2f88954`. Final code head `8947f1ed`.
 - **Part 6C (native interactions and presentation) is complete** for owner review. See [PART_6C_IMPLEMENTATION.md](PART_6C_IMPLEMENTATION.md) and [NATIVE_INTERACTION_VERIFICATION.md](NATIVE_INTERACTION_VERIFICATION.md).
   - Native `UIDatePicker` sheets for the date-only fields; `UIAlertController` for destructive confirmations; a native keyboard Done (a navigation-bar item on routes, an in-dialog Done in dialogs that cover the bar).
   - No duplicate Settings heading (N23-23); Calendar scrolls to top on reselect (N23-17).
@@ -22,11 +28,12 @@
 2. [Current iOS architecture](CURRENT_IOS_ARCHITECTURE.md).
 3. [Apple design standards](APPLE_DESIGN_STANDARDS.md): sources with dates.
 4. [Architecture proposal](NATIVE_IOS_ARCHITECTURE_PROPOSAL.md): options A–D, the recommendation, tabs, notifications, lifecycle, compatibility, Android protection, and decisions.
-5. [Findings register](FINDINGS_REGISTER.md): N23-01 to N23-26, with the 6B and 6C status of each.
+5. [Findings register](FINDINGS_REGISTER.md): N23-01 to N23-29, with the 6B, 6C and 6D status of each.
 6. [Implementation plan](IMPLEMENTATION_PLAN.md): 6B–6E.
 7. [Acceptance test plan](ACCEPTANCE_TEST_PLAN.md).
 8. [Part 6B implementation](PART_6B_IMPLEMENTATION.md) and [verification](NATIVE_SHELL_VERIFICATION.md).
 9. [Part 6C implementation](PART_6C_IMPLEMENTATION.md) and [verification](NATIVE_INTERACTION_VERIFICATION.md).
+10. [Part 6D implementation](PART_6D_IMPLEMENTATION.md) and [verification](PLATFORM_INTEGRATION_VERIFICATION.md).
 
 ## Recommendation in one paragraph
 
@@ -42,12 +49,12 @@ Build a native UIKit shell: one `UITabBarController` with a `UINavigationControl
 
 - ~~Part 6B~~: approved.
 - ~~6C~~: done, awaiting owner review. The broad VoiceOver audit stays in 0.24.
-- **6D:** reminder routing, foreground banners, session-owned finish and save, heart-rate ownership while minimised, and the iOS 26 recording accessory in place of the interim banner.
+- ~~6D~~: done, awaiting owner review.
 - **6E:** release gates and publication.
 
 Each part stops for owner review.
 
-The Android canonical-screenshot digest includes `sharedUi/src/iosMain`, so every iOS or shared UI change after the 6C capture (`8b57cd4f`) makes it stale. The ready-PR run before merging re-captures and commits it automatically, as in 6B; main requires it to match.
+The Android canonical-screenshot digest includes `sharedUi/src/iosMain`, so every iOS or shared UI change after the 6D capture (`f435a053`) makes it stale. The ready-PR run before merging re-captures and commits it automatically, as in 6B; main requires it to match.
 
 ## Constraints to preserve
 
@@ -63,11 +70,11 @@ Also:
 
 - add no Apple signing requirement, no new schema, and no dependency upgrades without approval;
 - leave issue #61 for 0.24;
-- leave H22-05 partially verified and H22-06 not reproduced until physical evidence exists.
+- leave H22-05 partially verified (architecture fixed in 6D) and H22-06 not reproduced until physical evidence exists.
 
 ## Physical checks outstanding
 
-- iPhone on iOS 26: Liquid Glass, swipe-back, long-press Back history, the Settings sheet, minimise and return during a real GPS run, locked-screen recording, reminder taps, HealthKit, VoiceOver and Dynamic Type.
+- iPhone on iOS 26: Liquid Glass, swipe-back, long-press Back history, the Settings sheet, minimise and return through the bottom accessory during a real GPS run, locked-screen recording and heart rate, real reminder taps from Notification Centre and the Lock Screen (cold, warm, foreground), foreground banners under Focus, finish and save when iOS suspends or ends the app, HealthKit, VoiceOver and Dynamic Type.
 - iPad: the shell is only build-checked (N23-18).
 - An older iPhone, for the fallback appearance.
 - All 0.22 physical items, listed in the [0.22 release record](../hardening-0.22/PART_5E_RELEASE.md#physical-acceptance-still-open-owner-tasks).

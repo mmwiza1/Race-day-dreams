@@ -94,6 +94,19 @@ This plan reuses the existing infrastructure:
 4. **Background and foreground** during recording. The elapsed time continues and no second session opens.
 5. **Physical iPhone (owner):** real taps from Notification Centre and the lock screen, with the app terminated, backgrounded and open.
 
+**6D results** ([verification](PLATFORM_INTEGRATION_VERIFICATION.md)):
+
+| Check | Result |
+| --- | --- |
+| 1 Router unit tests | `IosReminderRoutingTest`: new and legacy payloads, foreign identifiers, consume-once, cold start, warm taps, unavailable workout, Settings and full-screen recording waits, restore. The lookup is by ID in the plan at activation, so moved and completed workouts (still in the plan) open and replaced or deleted ones fall back to Home with a notice; only the missing-workout case has its own test. |
+| 2 XCUITest (simulated activation) | Cold start with a missing workout (notice once); a planned workout opens on Home and is consumed once. Settings and recording waits are covered by unit tests only. |
+| 3 Foreground delivery | Banner, list and sound for workout reminders (unit test); not capturable in UI tests. |
+| 4 Background and foreground during recording | Minimise, all tabs, Settings, five minimise/return cycles, pause, Finish & save: one session, no host growth, `finalisation=idle` and `hrSources=0` afterwards. App background/foreground on the simulator not separately exercised. |
+| 5 Physical iPhone | Outstanding (owner). |
+| Recording finalisation (H22-05) | `RecordingFinalisationTest` on real SQLite; see the verification record for what is demonstrated and what is protected by design only. |
+| Accessory | iOS 26 native accessory and banner fallback, light and dark screenshots; accessibility label, hint and value asserted. |
+| Android | Full matrix, optimised gate and canonical screenshots pass; no Android-compiled change; release APK 22,865,321 bytes. |
+
 ### Older-iOS fallback
 
 - The app is built with `IPHONEOS_DEPLOYMENT_TARGET = 16.0`, unchanged, and must compile without availability warnings.

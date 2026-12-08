@@ -15,7 +15,26 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.23 Part 6C complete for owner review (native interactions)
+## Current checkpoint — 0.23 Part 6D complete for owner review (platform integration and recording lifecycle)
+
+- **Branch:** `feature/0.23-native-ios` in draft PR #64. 6D started from the approved 6C head `f2f88954`. Final code head `8947f1ed`; then docs, the canonical re-capture `f435a053` and its merge. PR #64 was marked ready once for the checkpoint matrix (authorised in the 6D brief) and returned to draft.
+- **Read:** the [handover](docs/ios-native-0.23/HANDOVER.md), [6D implementation](docs/ios-native-0.23/PART_6D_IMPLEMENTATION.md) and [verification](docs/ios-native-0.23/PLATFORM_INTEGRATION_VERIFICATION.md).
+- **Built (iOS only):**
+  - reminder routing: `AppleReminderRouting.kt` (identity, consume-once router, `UNUserNotificationCenterDelegate` installed in `willFinishLaunching`, foreground banners) and `IosReminderDelivery.kt` (waits for Ready, plan, closed Settings and minimised recording; Home plus a notice when unavailable);
+  - session-owned finish: `RecordingFinalisation.kt` and `AppleRunRecorder.requestFinish`; restore refused while recording or saving;
+  - heart rate: `HeartRateLink` keeps the chosen sensor while minimised and releases it on finish or close;
+  - iOS 26 bottom accessory (`IosRecordingAccessory.kt`, Swift `NativeRecordingAccessory`), banner below iOS 26;
+  - `scripts/ios-ui-scope.sh` and its regression test (N23-25).
+- **Verified:** iOS unit tests and all 24 UI tests (run 48054004649); checkpoint at 98b5ab74: Android matrix 48073268261, optimised gate 48073757177, unsigned iPhone build 48073268214; final head FINAL_HEAD_RUN. Release APK 22,865,321 bytes (local build).
+- **Lessons:**
+  - Read host counts after an asynchronous dismissal settles (N23-27).
+  - Canonical screenshots carry the capture time; compare at pixel level outside it (N23-29).
+  - A ready-for-review event that races a push is cancelled; toggle draft/ready after the push lands.
+  - The Apple job can hit its 110-minute limit on a slow runner; a simulator data-migration failure is infrastructure.
+- **Findings:** N23-01 to N23-29 in the [register](docs/ios-native-0.23/FINDINGS_REGISTER.md). H22-05 partially verified (architecture fixed); H22-06 not reproduced.
+- **Next:** stop for owner review. Do not start 6E without approval. Version, signing and the release are unchanged; 0.22.0-test1 / 35 remains published.
+
+## Previous checkpoint — 0.23 Part 6C complete for owner review (native interactions)
 
 - **Branch:** `feature/0.23-native-ios` in draft PR #64. 6C started from the approved 6B head `48804743`. Final code head `0830e9ba`, then the canonical re-capture `8b57cd4f` and the 6C docs. PR #64 was marked ready once for the full Android matrix (authorised in the 6C brief) and returned to draft.
 - **Read:** the [handover](docs/ios-native-0.23/HANDOVER.md), [6C implementation](docs/ios-native-0.23/PART_6C_IMPLEMENTATION.md) and [verification](docs/ios-native-0.23/NATIVE_INTERACTION_VERIFICATION.md).
@@ -32,7 +51,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   - Compose exposes a field's text as its XCUI `label`.
   - Avoid `printf | grep -q` under `pipefail`.
 - **Findings:** N23-01 to N23-26 in the [register](docs/ios-native-0.23/FINDINGS_REGISTER.md).
-- **Next:** stop for owner review. Do not start 6D without approval. Version, signing and the release are unchanged; 0.22.0-test1 / 35 remains published.
+- **Next:** 6D (done above).
 
 ## Previous checkpoint — 0.23 Part 6B complete, approved at `48804743` (native iOS shell)
 

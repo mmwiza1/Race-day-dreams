@@ -1,6 +1,6 @@
 # 0.23 Part 6D: platform integration and recording lifecycle
 
-**Status:** implemented on `feature/0.23-native-ios` (draft PR #64), for owner review. Starting
+**Status:** implemented and verified in CI on `feature/0.23-native-ios` (draft PR #64), for owner review. Final code head `8947f1ed`; the later commits are docs and the canonical re-capture. Starting
 checkpoint: the approved 6C head `f2f88954` (tested 6C source `0830e9ba`). The verification
 evidence is in [PLATFORM_INTEGRATION_VERIFICATION.md](PLATFORM_INTEGRATION_VERIFICATION.md).
 
@@ -15,6 +15,8 @@ Android, the shared screens, the database schema and the backup format are uncha
 | `a2e6f145` | Native iOS 26 recording accessory with banner fallback |
 | `45980e01` | N23-25 regression check for long changed-file lists |
 | `d047373d` | Lifecycle diagnostics for finalisation and heart-rate sources |
+| `8947f1ed` | UI-test stabilisation (minimise-cycle baseline, reminder goal days) |
+| `f435a053` | Canonical Android screenshot re-capture (CI) |
 
 ## 1. Workout reminders
 
@@ -177,3 +179,10 @@ connection. 6D closes the remaining gap:
   20,000-path lists. The 6C pipe form answers `false` on the early-match list; the script answers
   `true`.
 - Xcode 26.6 pin and deployment targets unchanged. No timeout changed.
+
+## Deviations from the 6A plan
+
+- **Settings open:** the plan said the sheet would be dismissed for a reminder tap. 6D instead
+  waits for Settings to close, so a draft there is never discarded by a notification.
+- **Workout completed:** the plan said a completed workout would open its record. 6D opens the
+  planned workout (still in the plan), as Android does; it does not jump to the recorded run.

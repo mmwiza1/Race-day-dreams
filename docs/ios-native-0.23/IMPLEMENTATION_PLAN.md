@@ -88,6 +88,8 @@ This is a proposed sequence for owner approval. Each part is developed on `featu
 
 ## Part 6D: platform integration and lifecycle
 
+**Status: implemented for owner review** — see [PART_6D_IMPLEMENTATION.md](PART_6D_IMPLEMENTATION.md) and [PLATFORM_INTEGRATION_VERIFICATION.md](PLATFORM_INTEGRATION_VERIFICATION.md). Finish ownership moved to the session (not a modal); heart-rate stays connected while minimised; the iOS 26 accessory replaces the banner on iOS 26 only. Two deviations are listed in the 6D record.
+
 - **Classification:** MEDIUM–MAJOR (notification behaviour and recording presentation).
 - **Scope.**
   1. Reminder routing (N23-06):
