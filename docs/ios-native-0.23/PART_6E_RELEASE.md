@@ -140,9 +140,80 @@ Investigate the reliability of the Apple CI job. Hosted `macos-26-intel` runners
 - **Signed APK.** It is compared after publication with the published signed 0.22 APK (22,912,796 bytes): see [publication](#publication).
 - **Canonical screenshots:** the residual time-dependent differences are described under N23-29.
 
+## Merge and post-merge verification
+
+- **Merge.** PR #64 was squash-merged into main as `524a33576a62c7adabc64097e25db8f1f9a8de6d`, with the merge message set explicitly so that no `[skip ci]` was inherited. The merged tree (`54c34202`) is identical to the branch head `e70b3195`. Its production source is identical to the tested `20b740a9`: the only later differences are in `docs/` and `CONTINUE_CODEX.md`.
+- **Main run 48244776209: fully passed, with every job green.**
+  - Android API 28, 35 and 36 (including the test-signed upgrade, the signed-upgrade script and the seed export);
+  - formatting and guidance completeness;
+  - the Apple shared job, which ran **fully green**, all 24 UI tests in one attempt on a fast runner, so the 0.23 exception was not needed after the merge;
+  - the unsigned iPhone and simulator builds;
+  - `publish-test-release`.
+
 ## Publication
 
-Recorded after the post-merge main run in the [0.23.0 release record](../RELEASE_0_23_0.md) and in [HANDOVER.md](HANDOVER.md).
+Published to the rolling `development` prerelease on 2026-12-09 at 07:58 UTC. The `development` tag points to `524a3357`.
+
+**Authentic signed upgrade (before the upload step):**
+
+```
+c1f229158652d5ad7eddf405cf3f3c07ce0eb4337b6b29656038e7b32e61ba89  build/upgrade-baseline/published.apk   (published 0.22.0-test1)
+SIGNED_UPGRADE both APKs are org.racedaydreams, signed by e7af758a8ff6732ee5fd2e19ab34a85bad1d283ec8b277d83813d7c66afd929d; versionCode 35 -> 36
+SIGNED_UPGRADE baseline 35 launched, showed its window and did not crash
+UPGRADE_SNAPSHOT 1 databases, 70 tables, 43 rows, 1 preference files; integrity ok and 0 foreign-key violations
+SIGNED_UPGRADE updated in place: uid 10148 and first install 2026-12-09 07:57:49 kept
+UPGRADE_COMPARE identical: all 43 existing rows and every preference kept
+SIGNED_UPGRADE candidate 36 launched, showed its window and did not crash
+UPGRADE_COMPARE preserved: all 43 existing rows and every preference kept
+SIGNED_UPGRADE PASSED 35 -> 36
+```
+
+The step ran from 07:56:31 to 07:57:56. Publication followed, from 07:57:56 to 07:58:19.
+
+**Published Android APK** (downloaded through the API and checked independently):
+
+| Check | Result |
+| --- | --- |
+| File | `Race-Day-Dreams-0.23.0-test1.apk`, 22,912,796 bytes. That is the same as the published signed 0.22 APK; see the size comparison below. |
+| SHA-256 | `4893dbf752a55af11e385e2cb946229e613c8e5390d580fb535e89751ffbc91f`. Byte-identical to `Race-Day-Dreams-latest-test.apk`; both `.sha256` files match. |
+| Signature | APK Signature Scheme v3, one signer, certificate SHA-256 `e7af758a8ff6732ee5fd2e19ab34a85bad1d283ec8b277d83813d7c66afd929d` (the pinned certificate). The scheme is the same as 0.22. |
+| Package | `org.racedaydreams`, versionCode 36, versionName `0.23.0-test1`, minSdk 28, targetSdk 35, compileSdk 36 |
+| ABIs | arm64-v8a, armeabi-v7a, x86, x86_64 |
+| Debuggable | No: there is no `android:debuggable` attribute, and the CI `assert-not-debuggable` reported `debuggable=false` |
+| Permissions | 30, identical to 0.22 |
+| Components | Activities, services, receivers and providers identical to 0.22 |
+| Contents | 430 entries with the same names as 0.22. `assets/dream-art` (20) and `assets/dream-basemaps` (6) are present, as are `assets/licences` (8) and the library notices. Only `classes.dex` (6,458,872 bytes uncompressed, 8,472 more than 0.22) and the baseline profile differ. The dex growth comes from the shared host hooks added in 6B–6D, which are `null` on Android. Every resource and asset is the same size as in 0.22. |
+| Illustrations and guidance | Instructional coverage was verified by `guidance-completeness` and by the publish job's step that requires complete coverage before publication |
+| R8 mapping | Kept as the CI artifact `Race-Day-Dreams-0.23.0-test1-release-mapping-api-35` (5,499,512 bytes) |
+
+**APK size, compared like for like:**
+
+| Build | 0.22 | 0.23 |
+| --- | --- | --- |
+| Unsigned release (local build) | 22,865,321 | 22,865,321 |
+| Signed, published | 22,912,796 | 22,912,796 |
+
+**Update manifest** (`Race-Day-Dreams-latest-update.json`):
+
+- It records apkName `Race-Day-Dreams-0.23.0-test1.apk`, apkBytes 22,912,796, the SHA-256 above, the pinned certificate, versionCode 36, minSdk 28, commit `524a3357` and the release notes.
+- `development-assets.py verify_update_manifest` accepts it against the downloaded APK and the pin.
+- For an installed 0.22.0-test1 (versionCode 35, the same certificate, on Android 9 or later), `AppUpdates.evaluate` returns **Available** for 36, unless the user skipped or snoozed that version.
+
+**Apple archives** (unsigned; no Apple signing):
+
+| File | SHA-256 | Bytes |
+| --- | --- | --- |
+| `Race-Day-Dreams-0.23.0-test1-ios-simulator.zip` (universal arm64 + x86_64) | `14fcd55983d66a4f755fb16dbb253fd46f6f080b2569ff4988f00b3c1e4b56d3` | 72,554,387 |
+| `Race-Day-Dreams-0.23.0-test1-iphoneos-unsigned.zip` | `8c8320fbcd74d10ce375831308e7fc80d509302b8a4a96c56e589afde3fbe3a2` | 44,478,608 |
+| `Race-Day-Dreams-0.23.0-test1-unsigned.ipa` | `e8e757f856f6a1de166e5e5bb99324fecfe6466225c850486c3b41e3d0ad390e` | 44,483,512 |
+
+For all three archives:
+
+- each `.sha256` file and its `latest` alias matches;
+- `Info.plist` reads 0.23.0 / 36, `MinimumOSVersion` 16.0 and `UIDeviceFamily` [1, 2];
+- there is no `_CodeSignature` or provisioning profile.
+
+`Race-Day-Dreams-0.23.0-test1-build-info.txt` (identical to the `latest` build info) names commit `524a3357`, run 48244776209 and all four SHA-256 values. The earlier versioned assets, including 0.22.0-test1, remain in the release.
 
 ## Physical acceptance (outstanding; does not block publication)
 

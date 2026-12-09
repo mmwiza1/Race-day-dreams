@@ -2,14 +2,15 @@
 
 ## Current state
 
-- **Part 6E (final verification and publication) is in progress under the owner's release authorisation.** See [PART_6E_RELEASE.md](PART_6E_RELEASE.md).
-  - Final production source: `20b740a9`. After it come only the canonical bot commit `8acd80b3` and documentation commits.
-  - Version 0.23.0-test1 / 36; release notes in [RELEASE_0_23_0.md](../RELEASE_0_23_0.md).
-  - N23-28 resolved. Gym rest alerts keep their 0.22 behaviour. N23-29 reviewed and partly addressed.
-  - The authentic signed upgrade from the published 0.22 APK now runs **before** publication, in the publish job.
-  - The Android gates passed (run 48146644434). The Apple shared job was **not fully green**: it is accepted under an **owner-approved exception for 0.23 only**, on combined evidence from three attempts (N23-30). All 24 UI tests passed at least once on `20b740a9`.
-  - Publication results are recorded below once the post-merge run finishes.
-- **Part 6D (platform integration and recording lifecycle) is complete** for owner review. See [PART_6D_IMPLEMENTATION.md](PART_6D_IMPLEMENTATION.md) and [PLATFORM_INTEGRATION_VERIFICATION.md](PLATFORM_INTEGRATION_VERIFICATION.md).
+- **0.23.0-test1 / 36 is published** (Part 6E complete). See [PART_6E_RELEASE.md](PART_6E_RELEASE.md).
+  - PR #64 was squash-merged as `524a3357`, with production source identical to the tested `20b740a9`.
+  - Main run 48244776209 passed every job, including the Apple shared job (fully green after the merge).
+  - The authentic signed upgrade from the published 0.22 APK passed **before** publication: `SIGNED_UPGRADE PASSED 35 -> 36`, same certificate, in place, all data kept, integrity ok.
+  - Published APK: 22,912,796 bytes, SHA-256 `4893dbf7…c91f`, certificate `e7af758a…929d`. The versioned file and `latest` are identical, and the manifest verifies.
+  - Unsigned Apple archives are published with their checksums.
+  - Before the merge, the Apple shared job was accepted under an **owner-approved exception for 0.23 only** (N23-30).
+  - Physical acceptance is **outstanding** for both Android and Apple.
+- **Part 6D (platform integration and recording lifecycle)** was accepted at `aa39b4e4`. See [PART_6D_IMPLEMENTATION.md](PART_6D_IMPLEMENTATION.md) and [PLATFORM_INTEGRATION_VERIFICATION.md](PLATFORM_INTEGRATION_VERIFICATION.md).
   - Reminder taps open the planned workout on Home once (cold, warm, foreground), or Home with a notice; 0.22 reminders still route; foreground banners.
   - Finish & save is owned by the session: navigation cannot cancel it, at most one save, failures keep the run for retry.
   - The heart-rate connection belongs to the recording; the iOS 26 native bottom accessory returns to a minimised run (banner below iOS 26).
@@ -27,7 +28,7 @@
 - Part 6A (investigation and architecture) was approved at `c7df2219`.
 - **Branch:** `feature/0.23-native-ios`, from main `ebd2226383d1086b8bb7d4b526ca162c90ec3592`. It also carries the final 0.22 handover, cherry-picked from `85ead3ff`.
 - **One PR (#64)** covers the whole 0.23 programme.
-- **Published build before 6E:** 0.22.0-test1 / 35 (APK 22,912,796 bytes). **Target:** 0.23.0-test1 / 36.
+- **Published build:** 0.23.0-test1 / 36 (APK 22,912,796 bytes), replacing 0.22.0-test1 / 35.
 
 ## Read first
 
@@ -58,7 +59,7 @@ Build a native UIKit shell: one `UITabBarController` with a `UINavigationControl
 - ~~Part 6B~~: approved.
 - ~~6C~~: done, awaiting owner review. The broad VoiceOver audit stays in 0.24.
 - ~~6D~~: accepted.
-- **6E:** release gates and publication, authorised by the owner.
+- ~~6E~~: published 0.23.0-test1 / 36.
 - **0.24 (not started):**
   - issue #61;
   - lunge variants;

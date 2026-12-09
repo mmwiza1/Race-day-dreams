@@ -15,11 +15,13 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.23 Part 6E: release of 0.23.0-test1 / 36
+## Current checkpoint — 0.23.0-test1 / 36 published (Part 6E complete)
 
-- **Branch:** `feature/0.23-native-ios`, PR #64 (ready). 6D was accepted at `aa39b4e4`.
-  - Final production source: `20b740a9`.
-  - The canonical bot commit `8acd80b3` and the [skip ci] documentation commits change only `docs/`.
+- **Released:** PR #64 was squash-merged as `524a33576a62c7adabc64097e25db8f1f9a8de6d` (production source identical to the tested `20b740a9`).
+  - Main run 48244776209 passed every job; the Apple shared job was fully green after the merge.
+  - The pre-publication signed upgrade passed (`SIGNED_UPGRADE PASSED 35 -> 36`).
+  - Published at 07:58 UTC on 2026-12-09 to the `development` prerelease: APK 22,912,796 bytes, SHA-256 `4893dbf752a55af11e385e2cb946229e613c8e5390d580fb535e89751ffbc91f`.
+- **Branch:** `feature/0.23-native-ios` carries the post-publication handover commits with `[skip ci]`, as 0.22 did. 6D was accepted at `aa39b4e4`.
 - **Read:** the [handover](docs/ios-native-0.23/HANDOVER.md), the [6E release record](docs/ios-native-0.23/PART_6E_RELEASE.md) and the [release notes](docs/RELEASE_0_23_0.md).
 - **Built in 6E:**
   - N23-28: `calendarDetailNeedsInPageBack`;
@@ -35,7 +37,9 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   - A docs commit with [skip ci] on the PR branch must not leak "[skip ci]" into the squash-merge message: set `commit_message` explicitly, or main's release run is skipped.
   - SystemUI demo mode breaks the API 28 permission-rationale capture.
   - The emulator cannot run in this container (no KVM); exercise emulator scripts through CI.
-- **Next:** merge (squash), the post-merge main run, the pre-publication signed upgrade, publication, artifact verification, then the final handover. Do not begin 0.24.
+- **Next:** stop. 0.23 is complete; do not begin 0.24 without the owner's brief.
+  - Physical acceptance (Android and Apple) is outstanding.
+  - 0.24 scope: issue #61, lunge variants, gym sessions, iOS strength-history parity, the accessibility audit, strength usability, and Apple CI reliability (N23-30).
 
 ## Previous checkpoint — 0.23 Part 6D complete for owner review (platform integration and recording lifecycle)
 
