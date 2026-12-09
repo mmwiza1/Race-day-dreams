@@ -41,6 +41,18 @@ When `CONTINUE_CODEX.md` is present, treat its generic continuation rules as per
 - **Never trade away safety or source integrity:** exact-head required CI, schema/backup checks where applicable, real screenshot/source validation for modified UI, and green post-merge release validation remain mandatory for owner-authorised releases. The existing CI workflow may still run on every PR push until its separate optimization is safely implemented; wording alone does not change GitHub Actions.
 - **Do not bundle unrelated tasks** simply to fill out a release. An ordinary small change is not automatically a new test APK release. Group small fixes into an explicitly requested patch when practical. Preserve the established owner-authorised PR merge/publish policy when a release is requested.
 
+## Mandatory CI batching — permanent owner policy (9 December 2026)
+
+Applies to all AI development agents, all release plans and resumed sessions. This supersedes any earlier default requiring full CI at every checkpoint.
+
+- During implementation checkpoints, run focused local tests and relevant regression checks only. Major scope does not by itself justify a full matrix at each checkpoint.
+- Save coherent checkpoint commits and handover documentation to the existing draft PR using the established CI-skip mechanism where applicable. Do not change workflows to bypass checks.
+- Consolidate the full Android API 28/35/36 matrix, optimised Android, Apple shared and iOS UI/device builds, canonical screenshots and other mandatory release checks into one final integration batch on the completed release source before merge.
+- If earlier remote CI is genuinely necessary because targeted validation cannot be performed locally, explain the reason and obtain explicit owner approval first.
+- Fix failures with targeted reproduction before rerunning affected required gates. Never weaken tests, bypass required checks or merge red/pending CI.
+- Preserve exact-head pre-merge verification, required post-merge CI, production-signed pre-publication upgrade verification and artifact checks. These are release gates, not intermediate checkpoint tests.
+- Every implementation plan and handover must reflect this policy. A checkpoint is not a release. Only an explicit owner instruction may override this batching rule.
+
 ## Mandatory UI design and visual acceptance
 
 Follow [docs/UI_DESIGN_STANDARDS.md](docs/UI_DESIGN_STANDARDS.md) and consult the
