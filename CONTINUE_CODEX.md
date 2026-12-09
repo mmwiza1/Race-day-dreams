@@ -60,9 +60,12 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 - **Wall-supported curls (owner approval in issue #61, 9 December):** three entries staged (54 staged
   entries in total), CSV rows 157–159, specs batch 6 (56 images in total). No existing wall or strict
   curl in the catalogue; aliases are collision-free.
-- **Next authorised action:** owner review of the third (asset-based) proof of concept and a decision on
-  the recommended route (ARTWORK_PRODUCTION_POC.md §15). Do not produce further
-  images, integrate art or begin 7C without approval.
+- **OpenAI athlete reference sheet (owner request, 9 December):** one development-only
+  [reference sheet and reuse manifest](docs/exercise-artwork/reference-library/README.md), using
+  `guide_bulgarian_split_squat.webp` as the image benchmark. Claude can reuse the view, pose,
+  grip and equipment studies alongside the 7B.2 illustration specs. No app artwork was integrated.
+- **Next authorised action:** owner review of the reference sheet and the 7B.2 artwork direction.
+  Wait for approval before generating more guides, integrating artwork or beginning 7C.
 
 ## Previous checkpoint — 0.24 Part 7B.1 complete for owner review (catalogue corrections)
 
