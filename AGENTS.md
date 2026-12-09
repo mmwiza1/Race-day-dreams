@@ -60,6 +60,10 @@ Follow [docs/UI_DESIGN_STANDARDS.md](docs/UI_DESIGN_STANDARDS.md) and consult th
 screen or meaningful UI change. Answer all eight mandatory acceptance questions using actual
 renders of the relevant interaction states. Record the evidence, defects and verification limits.
 
+## Exercise artwork
+
+Before creating or modifying exercise artwork, consult the [development kit](docs/exercise-artwork/reference-library/README.md) and its [workflow](docs/exercise-artwork/reference-library/WORKFLOW.md). Use the linked Bulgarian split squat benchmark and the relevant exercise specification. Review anatomy, technique and visual consistency before integrating accepted guides.
+
 ## AI development sessions — permanent owner rules (24 November 2026)
 
 These rules apply to every Claude (and other AI assistant) development session on Race Day Dreams,

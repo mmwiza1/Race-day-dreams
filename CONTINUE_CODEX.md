@@ -60,12 +60,15 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 - **Wall-supported curls (owner approval in issue #61, 9 December):** three entries staged (54 staged
   entries in total), CSV rows 157–159, specs batch 6 (56 images in total). No existing wall or strict
   curl in the catalogue; aliases are collision-free.
-- **OpenAI athlete reference sheet (owner request, 9 December):** one development-only
-  [reference sheet and reuse manifest](docs/exercise-artwork/reference-library/README.md), using
-  `guide_bulgarian_split_squat.webp` as the image benchmark. Claude can reuse the view, pose,
-  grip and equipment studies alongside the 7B.2 illustration specs. No app artwork was integrated.
-- **Next authorised action:** owner review of the reference sheet and the 7B.2 artwork direction.
-  Wait for approval before generating more guides, integrating artwork or beginning 7C.
+- **Exercise artwork development kit (9 December):** the owner accepted the first athlete
+  sheet as the visual foundation. The [kit](docs/exercise-artwork/reference-library/README.md)
+  includes the unchanged foundation sheet, a complementary movement sheet, native-resolution
+  crops, transparent equipment, a searchable manifest and a provider-independent workflow.
+  Use the benchmark, manifest and 7B.2 specs to select references. Three dry runs document
+  where a fresh pose is still needed. The kit is development-only and is linked from AGENTS.md.
+- **Next authorised action:** use the kit when the owner approves the next guide work.
+  Review each candidate against the existing spec and benchmark before integration.
+  The staged 7B.2 guides and 7C remain at their existing checkpoints.
 
 ## Previous checkpoint — 0.24 Part 7B.1 complete for owner review (catalogue corrections)
 
