@@ -321,6 +321,7 @@ internal object AdditionalTechniqueGuides {
                         "Keep the load secure",
                         "Breathe throughout",
                         "Use a bodyweight hold if alone or unsure",
+                        "A snug weighted vest can replace the plate",
                     ),
                     Immutable.list(
                         "Balancing an unstable stack",

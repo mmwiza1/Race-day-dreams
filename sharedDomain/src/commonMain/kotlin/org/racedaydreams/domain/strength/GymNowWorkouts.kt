@@ -256,6 +256,7 @@ object GymNowWorkouts {
                 val metadata = ExerciseMetadataCatalog.find(id) ?: return@mapNotNull null
                 metadata.takeIf {
                     id !in excluded &&
+                        ExerciseCatalog.legacyDuplicateOf(id) == null &&
                         metadata.equipment().availableWith(equipment) &&
                         metadata.suitability().appropriateFor(request.experience()) &&
                         Role.CONDITIONING !in metadata.roles() &&

@@ -81,7 +81,7 @@ internal object LowerBodyTechniqueGuides {
                     "Stand with space to the side, holding manageable dumbbells beside the body.",
                     "Step sideways and sit hips back over the bending leg while the other stays long; push through the working foot to return.",
                     "Quadriceps, glutes and inner thighs",
-                    "Keep the working foot flat|Let knee follow toes|Use a comfortable width",
+                    "Keep the working foot flat|Let knee follow toes|Use a comfortable width|Kettlebells, or one weight held at the chest, also work",
                     "Collapsing the knee inward|Stepping beyond control|Rushing the return",
                     "Cossack Squat|Reverse Lunge",
                 )

@@ -111,7 +111,7 @@ object StrengthVolume {
             val totals = exercises.getOrPut(exercise) { Totals() }
             val canonical = ExerciseCatalog.definition(exercise.id())
             val metadata =
-                if (canonical != null && canonical.exercise() == exercise)
+                if (canonical != null && ExerciseCatalog.recognises(exercise))
                     ExerciseMetadataCatalog.find(exercise.id())
                 else null
             for (set in block.sets()) {

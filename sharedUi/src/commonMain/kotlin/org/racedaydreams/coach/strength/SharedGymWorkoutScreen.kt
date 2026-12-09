@@ -43,6 +43,7 @@ import org.racedaydreams.coach.Tile
 import org.racedaydreams.coach.WhyDetails
 import org.racedaydreams.coach.hostDialogKeyboard
 import org.racedaydreams.coach.rememberHostDialogKeyboard
+import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseSearch
 import org.racedaydreams.domain.strength.ExerciseSubstitutionEngine
 import org.racedaydreams.domain.strength.GymExecution
@@ -199,7 +200,12 @@ fun SharedGymWorkoutScreen(
                                 val sets =
                                     session
                                         .exercises()
-                                        .filter { it.exercise() == slot.exercise() }
+                                        .filter {
+                                            ExerciseCatalog.sameDefinition(
+                                                it.exercise(),
+                                                slot.exercise(),
+                                            )
+                                        }
                                         .flatMap { it.sets() }
                                         .filterNot { it.warmUp() }
                                 if (sets.isEmpty()) null else sets
@@ -773,7 +779,10 @@ private fun GymExercisePicker(
             state.excludedExerciseIds,
         ) {
             ExerciseSearch.search(
-                    state.exercises,
+                    ExerciseCatalog.selectable(
+                        state.exercises,
+                        state.favouriteExerciseIds + recent,
+                    ),
                     query,
                     state.favouriteExerciseIds,
                     recent,

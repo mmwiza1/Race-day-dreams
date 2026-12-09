@@ -158,7 +158,12 @@ internal object FocusedCatalogueAdditions {
             Entry(
                 "band-pull-apart",
                 "Band Pull-Apart",
-                listOf("Band Pull Apart", "Resistance Band Pull-Apart"),
+                listOf(
+                    "Band Pull Apart",
+                    "Resistance Band Pull-Apart",
+                    "Band Reverse Fly",
+                    "Band Rear Delt Fly",
+                ),
                 "Shoulder-blade control",
                 Region.UPPER,
                 MeasurementProfile.REPS_ONLY,
@@ -178,7 +183,13 @@ internal object FocusedCatalogueAdditions {
             Entry(
                 "lateral-band-walk",
                 "Lateral Band Walk",
-                listOf("Mini Band Walk", "Crab Walk with Band", "Side Steps with Band"),
+                listOf(
+                    "Mini Band Walk",
+                    "Crab Walk with Band",
+                    "Side Steps with Band",
+                    "Banded Crab Walk",
+                    "Banded Lateral Squat Walk",
+                ),
                 "Hip stability",
                 Region.LOWER,
                 MeasurementProfile.REPS_ONLY,

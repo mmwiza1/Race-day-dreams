@@ -140,7 +140,11 @@ data class ExerciseMetadata(
         PLYOMETRIC_BOX(EquipmentGroup.OTHER),
         SLAM_BALL(EquipmentGroup.OTHER),
         AIR_BIKE(EquipmentGroup.MACHINES),
-        SKI_ERG(EquipmentGroup.MACHINES);
+        SKI_ERG(EquipmentGroup.MACHINES),
+        // 0.24: appended so existing ordinals and stored names never move.
+        SUSPENSION_TRAINER(EquipmentGroup.OTHER),
+        ENDLESS_ROPE_MACHINE(EquipmentGroup.MACHINES),
+        INCLINE_CHEST_PRESS_MACHINE(EquipmentGroup.MACHINES);
 
         fun group(): EquipmentGroup = equipmentGroup
     }

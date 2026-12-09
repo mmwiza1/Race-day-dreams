@@ -27,6 +27,7 @@ import org.racedaydreams.coach.strength.StrengthRowState
 import org.racedaydreams.coach.strength.StrengthSetTable
 import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.body.MassUnit
+import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.StrengthMeasurements
 import org.racedaydreams.domain.strength.StrengthSession
 
@@ -123,7 +124,9 @@ internal fun StrengthForm(
                 }
                 .sortedByDescending { it.startedAt() }
                 .mapNotNull { session ->
-                    session.exercises().firstOrNull { it.exercise() == exercise }
+                    session.exercises().firstOrNull {
+                        ExerciseCatalog.sameDefinition(it.exercise(), exercise)
+                    }
                 }
                 .firstOrNull()
         }

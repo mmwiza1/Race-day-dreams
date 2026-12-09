@@ -313,7 +313,7 @@ object TrainingRecovery {
         for (slot in workout.definition().slots()) {
             val canonical = ExerciseCatalog.definition(slot.exercise().id())
             val metadata =
-                if (canonical != null && canonical.exercise() == slot.exercise())
+                if (canonical != null && ExerciseCatalog.recognises(slot.exercise()))
                     ExerciseMetadataCatalog.find(slot.exercise().id())
                 else null
             val lower =

@@ -71,7 +71,7 @@ internal object UpperBodyTechniqueGuides {
                     "Hinge at the hips with softly bent knees, holding light dumbbells below the chest.",
                     "Open the arms out to the sides with a small elbow bend, then lower while keeping the trunk steady.",
                     "Rear shoulders and upper back",
-                    "Keep the hinge steady|Use a comfortable range|Lower smoothly",
+                    "Keep the hinge steady|Use a comfortable range|Lower smoothly|For the seated version, sit on a bench end with your chest over your knees",
                     "Standing up to lift|Turning the fly into a row|Shrugging heavily",
                     "Reverse Pec Deck|Face Pull",
                 )

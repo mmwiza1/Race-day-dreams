@@ -43,7 +43,7 @@ internal object FunctionalTechniqueGuides {
                     "Legs, hips, shoulders and trunk",
                     "Use a manageable ball|Check the wall and landing space|Receive with control",
                     "Standing too close|Catching stiffly near the face|Rushing an unstable squat",
-                    "Goblet Squat|Thruster",
+                    "Goblet Squat|Dumbbell Thruster",
                 )
             "devil-press" ->
                 g(

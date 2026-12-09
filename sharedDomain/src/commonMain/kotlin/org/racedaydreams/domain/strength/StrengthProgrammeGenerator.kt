@@ -403,7 +403,7 @@ class StrengthProgrammeGenerator {
         tradeoffs: MutableSet<String>,
     ): StrengthExercise? {
         val options =
-            ExerciseCatalog.exercises()
+            ExerciseCatalog.selectable(ExerciseCatalog.exercises())
                 .filter { e ->
                     val m = ExerciseMetadataCatalog.require(e.id())
                     m.primaryRole() == role &&

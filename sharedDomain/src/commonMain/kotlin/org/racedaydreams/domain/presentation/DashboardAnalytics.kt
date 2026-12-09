@@ -432,7 +432,7 @@ object DashboardAnalytics {
     /** Metadata only for unchanged catalogue exercises, exactly as [StrengthVolume] classifies. */
     private fun metadata(exercise: StrengthExercise): ExerciseMetadata? {
         val canonical = ExerciseCatalog.definition(exercise.id())
-        return if (canonical != null && canonical.exercise() == exercise)
+        return if (canonical != null && ExerciseCatalog.recognises(exercise))
             ExerciseMetadataCatalog.find(exercise.id())
         else null
     }

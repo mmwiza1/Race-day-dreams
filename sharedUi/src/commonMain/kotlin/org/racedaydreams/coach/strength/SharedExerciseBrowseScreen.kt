@@ -61,6 +61,7 @@ import org.racedaydreams.coach.hostDialogKeyboard
 import org.racedaydreams.coach.onContainer
 import org.racedaydreams.coach.rememberHostDialogKeyboard
 import org.racedaydreams.domain.strength.CustomStrengthExercise
+import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseMetadata
 import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
 import org.racedaydreams.domain.strength.ExerciseSearch
@@ -194,7 +195,7 @@ fun SharedExerciseBrowseScreen(
             customMetadata,
         ) {
             ExerciseSearch.search(
-                    state.exercises,
+                    ExerciseCatalog.selectable(state.exercises, favourites + recent + programmed),
                     query,
                     favourites,
                     recent,

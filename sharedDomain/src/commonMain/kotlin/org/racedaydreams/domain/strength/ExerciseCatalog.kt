@@ -33,6 +33,82 @@ object ExerciseCatalog {
     @JvmStatic
     fun definition(id: String?): Definition? = definitions.firstOrNull { it.exercise().id() == id }
 
+    /**
+     * Verified duplicates kept only so history, records, programmes and drafts still resolve. Each
+     * maps to the identity offered for new work. Identities are never deleted or merged: records
+     * stay with the identity they were recorded under.
+     */
+    private val legacyDuplicates =
+        mapOf(
+            "lunge" to "barbell-lunge",
+            "forward-lunge" to "barbell-lunge",
+            "dumbbell-lunge" to "reverse-lunge",
+            "row" to "barbell-row",
+            "calf-raise" to "standing-calf-raise",
+        )
+
+    /** The identity offered for new work instead of [id], or null when [id] is not hidden. */
+    @JvmStatic fun legacyDuplicateOf(id: String?): String? = legacyDuplicates[id]
+
+    /**
+     * Exercises offered for new selection. Hidden duplicates stay available when the person already
+     * uses them (history, favourites or programme), so their own continuity is kept.
+     */
+    @JvmStatic
+    fun selectable(
+        exercises: List<StrengthExercise>,
+        inUse: Collection<String> = emptySet(),
+    ): List<StrengthExercise> =
+        Immutable.copyList(
+            exercises.filter { legacyDuplicateOf(it.id()) == null || it.id() in inUse }
+        )
+
+    /**
+     * Earlier catalogue definitions still found in stored sessions, programmes and drafts. Only the
+     * display name may differ from the current definition; measurement never does.
+     */
+    private val priorDefinitions =
+        mapOf(
+            "thruster" to
+                listOf(
+                    StrengthExercise(
+                        "thruster",
+                        "Thruster",
+                        StrengthExercise.Region.FULL,
+                        StrengthExercise.Mode.WEIGHTED,
+                        false,
+                        StrengthExercise.MeasurementProfile.LOAD_REPS,
+                    )
+                )
+        )
+
+    /** True when [exercise] is the current or an earlier definition of a catalogue identity. */
+    @JvmStatic
+    fun recognises(exercise: StrengthExercise?): Boolean {
+        if (exercise == null) return false
+        val current = definition(exercise.id()) ?: return false
+        return current.exercise() == exercise ||
+            priorDefinitions[exercise.id()].orEmpty().any { it == exercise }
+    }
+
+    /**
+     * Whether two stored definitions describe the same logged exercise. A catalogue rename keeps
+     * the identity, so the earlier and current names compare equal; anything else must match
+     * exactly, as before.
+     */
+    @JvmStatic
+    fun sameDefinition(first: StrengthExercise?, second: StrengthExercise?): Boolean {
+        if (first == null || second == null) return false
+        if (first == second) return true
+        return first.id() == second.id() &&
+            recognises(first) &&
+            recognises(second) &&
+            first.region() == second.region() &&
+            first.mode() == second.mode() &&
+            first.estimateOneRepMax() == second.estimateOneRepMax() &&
+            first.measurement() == second.measurement()
+    }
+
     private fun add(
         out: MutableList<Definition>,
         id: String,
@@ -434,12 +510,12 @@ object ExerciseCatalog {
             "reverse-lunge",
             "Reverse Lunge",
             "Unilateral",
-            "dumbbells",
+            "dumbbells or kettlebells",
             StrengthExercise.Region.LOWER,
             StrengthExercise.Mode.WEIGHTED,
             StrengthExercise.MeasurementProfile.LOAD_REPS,
             false,
-            listOf(),
+            listOf("Dumbbell Reverse Lunge", "Kettlebell Reverse Lunge", "Goblet Reverse Lunge"),
         )
         add(
             out,
@@ -463,7 +539,7 @@ object ExerciseCatalog {
             StrengthExercise.Mode.WEIGHTED,
             StrengthExercise.MeasurementProfile.LOAD_REPS,
             false,
-            listOf(),
+            listOf("Barbell Forward Lunge"),
         )
         add(
             out,
@@ -482,12 +558,17 @@ object ExerciseCatalog {
             "lateral-lunge",
             "Lateral Lunge",
             "Unilateral",
-            "dumbbells",
+            "dumbbells or kettlebells",
             StrengthExercise.Region.LOWER,
             StrengthExercise.Mode.WEIGHTED,
             StrengthExercise.MeasurementProfile.LOAD_REPS,
             false,
-            listOf(),
+            listOf(
+                "Dumbbell Lateral Lunge",
+                "Kettlebell Lateral Lunge",
+                "Goblet Lateral Lunge",
+                "Side Lunge",
+            ),
         )
         add(
             out,
@@ -499,7 +580,7 @@ object ExerciseCatalog {
             StrengthExercise.Mode.WEIGHTED,
             StrengthExercise.MeasurementProfile.LOAD_REPS,
             false,
-            listOf(),
+            listOf("Dumbbell Curtsy Lunge"),
         )
         add(
             out,
@@ -518,12 +599,18 @@ object ExerciseCatalog {
             "split-squat",
             "Bulgarian Split Squat",
             "Unilateral",
-            "barbell or dumbbells / bench",
+            "barbell, dumbbells or kettlebells / bench",
             StrengthExercise.Region.LOWER,
             StrengthExercise.Mode.WEIGHTED,
             StrengthExercise.MeasurementProfile.LOAD_REPS,
             true,
-            listOf("BSS", "Bulgarian", "RFESS", "Rear-Foot Elevated Split Squat"),
+            listOf(
+                "BSS",
+                "Bulgarian",
+                "RFESS",
+                "Rear-Foot Elevated Split Squat",
+                "Kettlebell Bulgarian Split Squat",
+            ),
         )
         add(
             out,
@@ -859,7 +946,7 @@ object ExerciseCatalog {
             StrengthExercise.Mode.WEIGHTED,
             StrengthExercise.MeasurementProfile.LOAD_REPS,
             false,
-            listOf(),
+            listOf("Incline DB Press"),
         )
         add(
             out,
@@ -1339,7 +1426,13 @@ object ExerciseCatalog {
             StrengthExercise.Mode.WEIGHTED,
             StrengthExercise.MeasurementProfile.LOAD_REPS,
             false,
-            listOf(),
+            listOf(
+                "Bent-Over Rear Delt Fly",
+                "Reverse Fly",
+                "Rear Delt Raise",
+                "Seated Rear Delt Fly",
+                "Seated Reverse Fly",
+            ),
         )
         add(
             out,
@@ -1351,7 +1444,7 @@ object ExerciseCatalog {
             StrengthExercise.Mode.WEIGHTED,
             StrengthExercise.MeasurementProfile.LOAD_REPS,
             false,
-            listOf(),
+            listOf("Rear Delt Machine Fly", "Reverse Fly Machine"),
         )
         add(
             out,
@@ -1740,14 +1833,14 @@ object ExerciseCatalog {
         add(
             out,
             "thruster",
-            "Thruster",
+            "Dumbbell Thruster",
             "Functional",
             "dumbbells",
             StrengthExercise.Region.FULL,
             StrengthExercise.Mode.WEIGHTED,
             StrengthExercise.MeasurementProfile.LOAD_REPS,
             false,
-            listOf(),
+            listOf("Thruster", "DB Thruster"),
         )
         add(
             out,
@@ -1898,12 +1991,12 @@ object ExerciseCatalog {
             "weighted-plank",
             "Weighted Plank",
             "Core",
-            "weight plate",
+            "weight plate or weighted vest",
             StrengthExercise.Region.FULL,
             StrengthExercise.Mode.WEIGHTED,
             StrengthExercise.MeasurementProfile.LOAD_DURATION,
             false,
-            listOf(),
+            listOf("Weighted Vest Plank", "Plate-Loaded Plank"),
         )
         add(
             out,
@@ -2090,12 +2183,12 @@ object ExerciseCatalog {
             "weighted-wall-sit",
             "Weighted Wall Sit",
             "Core",
-            "weight plate",
+            "weight plate, weighted vest or dumbbells",
             StrengthExercise.Region.FULL,
             StrengthExercise.Mode.WEIGHTED,
             StrengthExercise.MeasurementProfile.LOAD_DURATION,
             false,
-            listOf(),
+            listOf("Plate Wall Sit", "Weighted Vest Wall Sit"),
         )
         add(
             out,
@@ -2107,7 +2200,7 @@ object ExerciseCatalog {
             StrengthExercise.Mode.BODYWEIGHT,
             StrengthExercise.MeasurementProfile.REPS_ONLY,
             false,
-            listOf("Air Squat", "Air Squat", "Free Squat", "Unweighted Squat"),
+            listOf("Air Squat", "Free Squat", "Unweighted Squat"),
         )
         add(
             out,
@@ -2582,12 +2675,17 @@ object ExerciseCatalog {
             "supported-single-leg-squat",
             "Supported Single-Leg Squat",
             "Squat / quad",
-            "squat rack",
+            "squat rack or suspension trainer",
             StrengthExercise.Region.LOWER,
             StrengthExercise.Mode.BODYWEIGHT,
             StrengthExercise.MeasurementProfile.REPS_ONLY,
             false,
-            listOf("Supported Pistol Squat"),
+            listOf(
+                "Supported Pistol Squat",
+                "Assisted Pistol Squat",
+                "Suspension-Assisted Pistol Squat",
+                "TRX Pistol Squat",
+            ),
         )
         add(
             out,

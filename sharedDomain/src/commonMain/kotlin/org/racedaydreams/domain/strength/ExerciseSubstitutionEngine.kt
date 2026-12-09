@@ -134,7 +134,7 @@ object ExerciseSubstitutionEngine {
         )
             return Immutable.list()
         val candidates = mutableListOf<Candidate>()
-        for (exercise in ExerciseCatalog.exercises()) {
+        for (exercise in ExerciseCatalog.selectable(ExerciseCatalog.exercises())) {
             if (exercise.id() == context.original().id() || exercise.id() in context.excludedIds())
                 continue
             val metadata = ExerciseMetadataCatalog.require(exercise.id())

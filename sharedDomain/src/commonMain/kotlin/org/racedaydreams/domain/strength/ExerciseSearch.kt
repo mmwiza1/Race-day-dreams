@@ -14,7 +14,7 @@ object ExerciseSearch {
         archived: Set<String>,
     ): List<StrengthExercise> {
         val q = normal(query)
-        val found = exercises.filter { it.id() !in archived && rank(it, q) < 6 }
+        val found = exercises.filter { it.id() !in archived && rank(it, q) < 7 }
         return Immutable.copyList(
             found.sortedWith(
                 compareBy<StrengthExercise> { rank(it, q) }
@@ -42,9 +42,11 @@ object ExerciseSearch {
         if (name.contains(query)) return 3
         val definition = ExerciseCatalog.definition(exercise.id())
         if (definition != null) {
-            if (definition.aliases().any { normal(it).contains(query) }) return 4
-            if (normal(definition.category()).contains(query)) return 5
+            // An exact alias outranks one that merely contains the query (0.24).
+            if (definition.aliases().any { normal(it) == query }) return 4
+            if (definition.aliases().any { normal(it).contains(query) }) return 5
+            if (normal(definition.category()).contains(query)) return 6
         }
-        return 6
+        return 7
     }
 }

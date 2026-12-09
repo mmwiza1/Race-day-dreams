@@ -1768,6 +1768,86 @@ class CoachingScreenshotTest {
         }
     }
 
+    /**
+     * 0.24 Part 7B.1: an exact alias ranks its exercise first, the corrected Thruster name is
+     * shown, and verified legacy duplicates are not offered for new selection.
+     */
+    @Test
+    fun capturesCatalogueCorrectionsInAllDisplayModes() {
+        val originalFont = shell("settings get system font_scale").trim()
+        val originalNight =
+            shell("cmd uimode night").let {
+                if (it.contains("yes")) "yes" else if (it.contains("auto")) "auto" else "no"
+            }
+        try {
+            for ((suffix, night, scale) in
+                listOf(
+                    Triple("", "no", "1.0"),
+                    Triple("-dark", "yes", "1.0"),
+                    Triple("-large-font", "no", "2.0"),
+                )) {
+                shell("settings put system font_scale $scale")
+                shell("cmd uimode night $night")
+                scenario = ActivityScenario.launch(CoachActivity::class.java)
+                awaitHomeReady(false)
+                compose
+                    .onNode(
+                        (hasText("Strength") or hasContentDescription("Strength")) and
+                            hasClickAction()
+                    )
+                    .performClick()
+                await("Log workout")
+                compose.onNodeWithText("Exercises").performScrollTo().performClick()
+                awaitExerciseSearch()
+                val search = compose.onNodeWithTag("exercise-search")
+                search.performScrollTo().performTextReplacement("Reverse Fly")
+                androidx.test.espresso.Espresso.closeSoftKeyboard()
+                compose.waitForIdle()
+                val rows =
+                    compose
+                        .onAllNodes(hasTestTagPrefix("exercise-row-"))
+                        .fetchSemanticsNodes()
+                        .map { it.config[SemanticsProperties.TestTag] }
+                Assert.assertEquals("exercise-row-rear-delt-fly", rows.first())
+                compose.onNodeWithTag("exercise-row-rear-delt-fly").performScrollTo()
+                capture("exercise-alias-search$suffix")
+                search.performScrollTo().performTextReplacement("Forward Lunge")
+                androidx.test.espresso.Espresso.closeSoftKeyboard()
+                compose.waitForIdle()
+                compose.onNodeWithTag("exercise-row-barbell-lunge").assertExists()
+                Assert.assertTrue(
+                    compose
+                        .onAllNodesWithTag("exercise-row-forward-lunge")
+                        .fetchSemanticsNodes()
+                        .isEmpty()
+                )
+                search.performScrollTo().performTextReplacement("Thruster")
+                androidx.test.espresso.Espresso.closeSoftKeyboard()
+                compose.waitForIdle()
+                compose
+                    .onNode(
+                        hasTestTag("exercise-row-thruster") and
+                            hasText("Dumbbell Thruster", substring = true)
+                    )
+                    .performScrollTo()
+                    .assertIsDisplayed()
+                capture("exercise-thruster-renamed$suffix")
+                closeScenario()
+                scenario = null
+            }
+        } finally {
+            closeScenario()
+            scenario = null
+            restoreFontScale(originalFont)
+            shell("cmd uimode night $originalNight")
+        }
+    }
+
+    private fun hasTestTagPrefix(prefix: String) =
+        androidx.compose.ui.test.SemanticsMatcher("test tag starts with $prefix") {
+            it.config.getOrNull(SemanticsProperties.TestTag)?.startsWith(prefix) == true
+        }
+
     @Test
     fun capturesOptionalBodyGuidanceAndSourceHistory() {
         val body = org.racedaydreams.data.SqliteBodyMeasurementsRepository(context)
