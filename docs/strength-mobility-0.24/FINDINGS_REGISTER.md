@@ -33,6 +33,31 @@ Severity:
 | F24-11 | Neck has no body area (D-10) | Low | S | Plan | 7C |
 | F24-12 | The owner's 5 December session: only 3 of 13 items log cleanly, and the plank finisher only partly (no vest alternative). 9 items need new entries. | Medium | C | [Matrix](EXERCISE_REQUIREMENTS_MATRIX.md) | 7B.2, 7D |
 
+## Status after 7B.1 (code head `43905a0f`)
+
+| ID | Status |
+|---|---|
+| F24-01 | **Deferred to 7B.2** with new art. Changing only the metadata would contradict the existing image. |
+| F24-02 | **Done:** vest (plank, wall sit) and kettlebell (split squat, reverse and lateral lunge) alternatives. `cossack-squat` is deferred to 7B.2 with art. |
+| F24-03 | **Deferred to 7B.2** with art. D-13: the loaded tibialis raise is kept; a bodyweight entry is added in 7C. |
+| F24-04 | **Done:** 31 aliases added, duplicate "Air Squat" removed, exact-alias ranking fixed. Equipment words in search stay with 7D (E-4). |
+| F24-05 | **Deferred to 7B.2.** A display-only label change, batched with the 7B.2 guide changes to avoid a second CI cycle. |
+| F24-06 | **Documented** in [PART_7B_1_IMPLEMENTATION.md](PART_7B_1_IMPLEMENTATION.md) §5. `ExerciseConventions.load()` returns NONE for every non-load profile, whatever the mode. |
+| F24-07 / F24-08 | **Data done** (`ExerciseConventions`). Display in 7D, with a per-set marker so old sets stay "as recorded". |
+| F24-09 / A24-08 | **Done (D-4):** hidden from new selection; IDs, history, PBs, programmes and drafts preserved. |
+| F24-10 | **Policy proposed** for 7C (implementation doc §11). Not implemented. |
+
+## New in 7B.1
+
+| ID | Finding | Severity | Evidence | Checkpoint |
+|---|---|---|---|---|
+| F24-13 | Stored snapshots were compared by exact equality, name included, in 9 places. Any catalogue rename would silently drop volume, recovery, last-time reuse and programme validation for existing data. | Medium | S, T | **Fixed in 7B.1** (`recognises` / `sameDefinition` plus prior-definition record) |
+| F24-14 | Three hidden legacy IDs (`lunge`, `row`, `calf-raise`) estimate e1RM, but their visible twins do not. Users moving to the twin lose e1RM continuity. | Low | S, T | 7D, owner decision: enable e1RM on the twins, or leave as is |
+| F24-15 | Gym Now's "machines" equipment group will include `ENDLESS_ROPE_MACHINE` once 7B.2 adds rope entries | Low | S | 7B.2 |
+| F24-16 | Historical count and load conventions cannot be determined (they were never shown). No migration is possible. | Medium | S | 7D: per-set or per-session convention marker in the D-2/D-11 codec change |
+| F24-17 | Pushing and marking the PR ready within seconds produced one run with the draft payload, so the full matrix did not start. Fixed by re-sending the ready event. | Process | CI runs 48271657012 / 48272143415 | Handover note: wait for the push runs to register before marking ready |
+| F24-18 | Kettlebell-only users now receive split squat and reverse/lateral lunge in generated programmes (new alternatives) | Info | T | Intended effect of the kettlebell alternatives |
+
 ## Logging capability (L)
 
 | ID | Capability | Model change | Checkpoint |
@@ -42,7 +67,7 @@ Severity:
 | L-3 | Band resistance level | Optional set field (D-2), codec and backup | 7D |
 | L-4 | Rope machine setting | Same field as L-3 | 7D |
 | L-5 | Drop sets / weight reduction | Already loggable as sets. Marker optional (D-11). | 7D (optional) |
-| L-6 | Assisted or counterbalance load | Not modelled. Reps only, by design (D-7). | — |
+| L-6 | Assisted or counterbalance load | D-7 (amended): counterweight goes in the optional D-2 setting field, never read as kg or as a PB. Reps only until then. | 7D |
 
 ## Usability enhancements (E)
 

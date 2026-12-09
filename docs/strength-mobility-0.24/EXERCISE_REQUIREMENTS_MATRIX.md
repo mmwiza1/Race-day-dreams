@@ -94,6 +94,55 @@ D-4 legacy duplicates, D-5 thruster display name, D-6 elevated vs deficit pistol
 logging, D-8 deep squat hold entry, D-9 kneeling-press stance, D-10 new body areas (neck, feet),
 D-11 drop-set marker.
 
+## Owner decisions (9 December) and 7B.1 revisions
+
+The owner approved 7A with the decisions below. **This section overrides the 7A rows where they
+differ.** The CSV's `status_7b1` column gives every row's current status. Details are in
+[PART_7B_1_IMPLEMENTATION.md](PART_7B_1_IMPLEMENTATION.md).
+
+| Decision | Ruling | Effect on the matrix |
+|---|---|---|
+| D-1 | Approved | Art produced by the owner or an approved tool from Claude's specs; the first batch is in the implementation doc §13 |
+| D-2 | Approved (7D) | Optional band or machine setting; never kilograms, never a PB |
+| D-3 | **Amended** | Rope pulls: `REPS_ONLY` total pulls for every variant, plus `DURATION` entries for the standing and seated setups (+2 entries) |
+| D-4 | Approved | **Done in 7B.1** |
+| D-5 | Approved | **Done in 7B.1** |
+| D-6 | Conditional | Mechanics judged equivalent, so row 88 becomes an alias of `elevated-pistol-squat` (provisional until the art confirms the stance) |
+| D-7 | **Amended** | Counterbalance pistol: reps, with the counterweight in the D-2 setting field (never progressive load) |
+| D-8 | Conditional | **Condition not met:** the deep squat hold is a distinct mobility position, so row 120 becomes NEW in 7C |
+| D-9 | Both stances | 7B.2 adds tall-kneeling and half-kneeling overhead presses |
+| D-10 | Approved | Neck body area in 7C |
+| D-11 | Approved (7D) | Drop-set marker, persisted |
+| D-12 | Approved | 7B.1 / 7B.2 split |
+| D-13 | Keep the loaded entry | `tibialis-raise` stays loaded (new art in 7B.2). Row 131 becomes a NEW bodyweight wall tibialis raise in 7C. |
+
+**Row status after 7B.1** (156 rows):
+
+| Status | Rows |
+|---|---|
+| Done in 7B.1 | 11: aliases on rows 4, 5, 7, 8, 46, 80 and 84; alternatives and aliases on rows 33, 55, 63 and 85 |
+| 7B.2 | 62 (new strength entries, the aliases that ship with them, and the row 48 guide cue) |
+| 7C | 59 (mobility, including rows 96, 120, 126 and 131) |
+| Supported, unchanged | 21 |
+| Not recommended | 2 |
+| Deferred | 1 (row 10, kneeling adductor slide, C-1) |
+
+**Revised classifications:**
+- row 88: Clarify → Alias;
+- row 96: Clarify → New;
+- row 120: Alias → New;
+- row 131: Clarify → New.
+
+**Revised net new estimate:**
+- 7A estimated 106 new entries;
+- +2 (rows 96 and 131);
+- +1 (row 120);
+- +2 rope-pull duration entries (D-3);
+- −1 (row 88, now an alias);
+- row 10 still deferred.
+
+That gives about **110** before the 7B.2 and 7C reviews, so the projected catalogue is about 356 IDs. The final count is set entry by entry in each batch.
+
 ## Matrix
 
 ### Zottman curl

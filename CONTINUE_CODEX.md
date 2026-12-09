@@ -15,7 +15,36 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.24 Part 7A complete for owner review (investigation only)
+## Current checkpoint — 0.24 Part 7B.1 complete for owner review (catalogue corrections)
+
+- **Branch and PR:**
+  - `feature/0.24-strength-mobility`, draft PR #66. 7B.1 started from the accepted 7A head `e3da6735`.
+  - **Tested production code head: `43905a0f`.** Later commits are the canonical screenshot bot commit and `[skip ci]` documentation, which change only `docs/` and this file.
+- **Read:**
+  - [PART_7B_1_IMPLEMENTATION.md](docs/strength-mobility-0.24/PART_7B_1_IMPLEMENTATION.md), which holds the changes, evidence, deferrals, the 7C eligibility policy and the first illustration specs;
+  - the updated [requirements matrix](docs/strength-mobility-0.24/EXERCISE_REQUIREMENTS_MATRIX.md) (owner decisions section, and the CSV `status_7b1` column);
+  - the [findings register](docs/strength-mobility-0.24/FINDINGS_REGISTER.md) (7B.1 status, F24-13 to F24-18).
+- **Done:**
+  - 31 aliases added, one duplicate removed, exact-alias ranking fixed;
+  - Thruster renamed to Dumbbell Thruster (same ID), with snapshot continuity through `ExerciseCatalog.recognises()` / `sameDefinition()`;
+  - three equipment values appended, plus vest, kettlebell and suspension alternatives;
+  - `ExerciseConventions` metadata, not used by any calculation;
+  - five legacy duplicates hidden through `ExerciseCatalog.selectable()`.
+  - Catalogue: 246 IDs before and after; 241 offered for new selection.
+- **Tests:**
+  - `CatalogueCorrectionsContractTest` (10 tests);
+  - `CatalogueContinuityRepositoryContract` (JVM and Apple, 3 tests);
+  - `CoachingScreenshotTest.capturesCatalogueCorrectionsInAllDisplayModes`, which produces six required captures (`exercise-alias-search*`, `exercise-thruster-renamed*`).
+- **CI:** the full matrix ran once at `43905a0f`, in runs 48272143415 (Android) and 48272143413 (shared Android and iOS); results are in the PR body. PR #66 was marked ready only for that run (authorised in the 7B.1 brief) and is returned to draft afterwards.
+  - Note F24-17: after pushing, wait for the push-event runs to register before marking the PR ready, otherwise the ready event is merged into a draft-payload run.
+- **Deferred:**
+  - to 7B.2 (need art): walking-lunge, pistol-squat, cossack-squat, loaded tibialis-raise, the lateral band walk placement cue, and the Trunk/Core label (F24-05);
+  - to 7C: deep squat hold (a new entry, D-8 condition not met), ankle rocks, toe raises / bodyweight tibialis (C-6), hip circles (C-5);
+  - C-1 (kneeling adductor slide) and C-2 (upward rope pull) wait for owner input.
+- **State:** version still 0.23.0-test1 / 36; main and the published release unchanged; no new art.
+- **Next authorised action:** none. Wait for owner approval of 7B.2, together with the art for the first illustration batch (D-1).
+
+## Previous checkpoint — 0.24 Part 7A complete for owner review (investigation only)
 
 - **Branch and PR:**
   - Branch `feature/0.24-strength-mobility`, from `main` at `524a3357` (published 0.23.0-test1 /

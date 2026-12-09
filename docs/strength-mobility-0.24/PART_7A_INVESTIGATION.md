@@ -19,6 +19,7 @@
 | [ACCESSIBILITY_AUDIT.md](ACCESSIBILITY_AUDIT.md) | App-wide accessibility audit by severity and evidence level |
 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) | Data model assessment, art strategy, size estimate, plans for 7B.1, 7B.2 and 7C–7F, decisions |
 | [FINDINGS_REGISTER.md](FINDINGS_REGISTER.md) | Every finding with evidence and checkpoint |
+| [PART_7B_1_IMPLEMENTATION.md](PART_7B_1_IMPLEMENTATION.md) | **7B.1 (added later):** catalogue corrections, aliases, conventions, legacy hiding, evidence, the 7C eligibility policy and illustration batch 1 |
 
 ## Method
 
