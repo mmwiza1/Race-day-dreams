@@ -220,3 +220,125 @@ is not.
 | **G. Keep the 3D renders as pose references only** | n/a | None | Useful alongside A or F to fix mechanics |
 
 No production artwork has been integrated, and the existing catalogue and images are unchanged.
+
+---
+
+# Third proof of concept: asset-based artwork from the existing catalogue (9 December 2026)
+
+The owner asked whether the existing 247 original illustrations can be the foundation instead of
+a new athlete. Same three exercises; no paid services; the source artwork is read only (the
+`app/` tree is unchanged).
+
+## 11. What the catalogue offers as source material
+
+- **Licence:** every existing image is an original project image recorded as an MIT project
+  contribution in `docs/exercise-artwork/asset-provenance.json`, so derived images are allowed.
+  Derived images must list their source assets in provenance.
+- **Style:** all images share the painted look, lighting and pale-blue background. They are
+  **not** one consistent model: outfits vary (blue tank or navy sports bra, white or navy
+  trainers), as do the athlete's face, hair colour and build, and some images use framed panels.
+  Parts can only be mixed within a matching outfit family. The closest family to the benchmark
+  (blue tank, navy leggings, white trainers) includes `dumbbell_curl`, `bodyweight_squat`,
+  `dumbbell_shoulder_press`, `hammer_curl` and `cable_crunch` (trainers only).
+- **Backgrounds** are smooth gradients, so figures can be cut out reliably.
+
+## 12. Techniques built and tried (`scripts/exercise_art_assets/`)
+
+| Technique | Result |
+|---|---|
+| Background model (polynomial fit) + GrabCut figure masks (`artlib.figure_mask`) | **Works well.** Clean cut-outs from every source tried |
+| Colour-class part labels (skin, tank, leggings, shoe, hair, metal) | Too coarse alone; useful inside hand-placed part polygons |
+| Object removal on the gradient background (rack upright, bench backrest) | **Works** where the object is behind the figure. Where it touches a dark part of the figure (rack behind black outsole, backrest behind dark hair) it needs hand-drawn masks and leaves small traces |
+| **Rigid limb rotation** (re-posing an arm about the shoulder) | **Failed.** Two attempts on the pistol arms: visible seams at the shoulder, an arm that looks thin and detached, and a hand facing the wrong way. Discarded |
+| **Hybrid of compatible halves** (upper body from one image, lower body from another, joined under the tank hem) | **Works well** when both halves are in the same view and outfit. The tank hem hides the join |
+| Part transplant (overhand forearm + fist from `front_raise` onto the curl figure) | **Works, with visible joints on close inspection.** A 90° elbow cannot be borrowed when no source shows it |
+| Re-using a clean region from another phase of the same image (curl top-position legs replacing the start-position legs behind the hanging forearms) | **Works very well** (template-matched, alignment score 0.997) |
+| Inpainting (OpenCV Telea) | Only for tiny areas; larger areas smear (leggings into background) |
+| Hybrid with the 3D renderer | Not worthwhile for pixels: its CG look doesn't blend with the painted parts. Useful only as a pose and mechanics reference |
+
+Tools: OpenCV, SciPy, NumPy and Pillow from PyPI in a development-only venv. Nothing is added to
+the app.
+
+## 13. The three images (`artwork-poc/third/`)
+
+| Image | Built from | Bytes | SHA-256 |
+|---|---|---|---|
+| `guide_pistol_squat.webp` | `pistol_squat` lower bodies (rack removed) + `bodyweight_squat` upper bodies, arms forward | 30,042 | `4ee3c2386b61b32ea5ccd834ee6b92e1e8c45a64f27c833614d242295e3d02a6` |
+| `guide_zottman_curl.webp` | `dumbbell_curl` phases 1 and 2 unchanged; phase 3 = phase-1 upper body + phase-2 legs + overhand forearms from `front_raise` | 34,834 | `93a04569be87f5eb33ece878f8e548b40d8cb382863efb2590f75badfae5ba6a` |
+| `guide_tall_kneeling_overhead_press.webp` | `dumbbell_shoulder_press` upper bodies (bench removed) + `dumbbell_curl` thighs + `cable_crunch` knees, tucked shins and trainers, drawn mat | 29,106 | `a76567d6b4f83d075323b73a10ff645243ac601d006c4e85fd9464c77756c128` |
+
+Comparison sheets: `third/comparison-equal-scale.webp` and `third/comparison-app-size.webp`
+(benchmark, 3D renderer, asset-based).
+
+**Scores** (same weighted criteria; target at least 90 with every criterion at least 80%):
+
+| Criterion (weight) | Pistol squat | Zottman curl | Tall-kneeling press |
+|---|---|---|---|
+| Anatomical realism (25) | 22 | **19** | **18** |
+| Rendering, shading and depth (20) | 19 | 18 | 17 |
+| Consistency with existing art (20) | 18 | 18 | 17 |
+| Mechanics and equipment (20) | 18 | 16 | 17 |
+| Face, hair and clothing (10) | 9 | 10 | 9 |
+| Composition (5) | 4 | 4 | 4 |
+| **Total** | **90** | **85** | **82** |
+
+Bold scores are below the 80% floor. For comparison, the 3D renderer scored 70, 64 and 70.
+
+- **Pistol squat (meets the internal target; owner approval still needed):** original painted
+  anatomy, face and blue tank. The movement is unsupported: arms forward, raised leg clear of
+  the floor, heel down at the bottom. Weaknesses: navy trainers (the benchmark has white); the
+  torso is slightly narrow over the hips in the start position; a small step at the back of the
+  hem in the bottom position.
+- **Zottman curl (fails on anatomy):** phases 1 and 2 are original art. Phase 3 shows the right
+  mechanics (upper arms at the sides, forearms forward, overhand grip), and the knuckles-up versus
+  palms-up difference reads at app size. But the transplanted forearms meet the upper arms at a
+  borrowed, straight-arm elbow, and on close inspection the joint and a slight skin-tone change
+  show.
+- **Tall-kneeling press (fails on anatomy):** both dumbbells, both knees, tucked toes and the
+  benchmark trainers are visible. But the knees come from a side-view image and look blocky under
+  three-quarter thighs. The mat is drawn, not painted, and faint backrest traces remain behind the
+  left dumbbell and the ponytail.
+
+## 14. Feasibility and scalability
+
+**Where the approach works:** an existing image already shows the pose and only an object, a
+support or the equipment changes; or two existing images in the same view and outfit can be
+joined at the waist. Quality then stays close to the original art.
+
+**Where it fails:** a joint angle that no source shows (the Zottman elbow, a bent clamshell knee,
+torso rotation), parts from different camera views (the kneeling knees), equipment that exists
+nowhere in the catalogue, and dark objects overlapping dark parts of the figure.
+
+**Cost:** each image needs hand-placed polygons and several review iterations: roughly one to
+two hours of my work per image, and it does not automate. The scripts are reusable helpers, not
+a pipeline that produces images by itself.
+
+Provisional classification of the 54 staged entries (by family, not yet verified image by image):
+
+| Class | Count | Entries |
+|---|---|---|
+| Built in this proof of concept | 3 | Zottman curl, tall-kneeling press, unsupported pistol (a replacement image) |
+| **A. Small edit of an existing image** (equipment, support or background change) | about 17 | wall-supported curls ×3, bodyweight forward/lateral/curtsy/deficit-reverse lunges, dumbbell walking and forward lunges, barbell reverse lunge, stationary and bodyweight split squats, high plank, box pistol, lateral squat walk, slider reverse and lateral lunges |
+| **B. Hybrid of compatible halves** (expect low 80s unless good matching sources exist) | about 18 | overhead dumbbell/plate/barbell lunges, half-kneeling single-arm press, elevated/counterbalance/weighted/eccentric pistols, plate squat to press, kettlebell and barbell thrusters, incline machine chest press, cable rear delt fly, jumping lunge, clock lunge, single-leg plank, single-leg wall sit, band flutter kick and straight-leg hold |
+| **C. Not feasible from the catalogue** | about 16 | nine endless-rope-machine entries (no rope machine in any image), clamshell ×3 (bent-knee side-lying pose not in the catalogue), kettlebell tandem around-the-body pass, shrimp squat, skater squat, lunge with rotation, medicine-ball rotational lunge |
+
+The four existing-image corrections (walking lunge, pistol, cossack, tibialis) are class A or
+already built.
+
+## 15. Conclusion and recommendation
+
+The asset-based approach gives **clearly better results than the 3D renderer**: it keeps the
+original painted anatomy, faces, clothing and lighting, and at app size it is hard to tell from
+the existing art when the edit is small. But it is **not a general production method**: it
+reaches the 90 target only when the pose already exists (pistol). It falls short whenever a new
+joint angle or view has to be invented (Zottman, kneeling press). It also cannot produce the
+roughly 16 class-C images at all.
+
+Recommended route, for the owner to decide:
+1. Use the asset-based method for class A images (about 17 plus the 4 corrections). I review
+   each against the spec and the benchmark, and present them in batches.
+2. Try class B images one at a time, and submit only those that reach the 90 target.
+3. For class C images, and any B image that misses the target, a different source is still
+   needed: owner-supplied art from the specs, or a later approval for image generation. The 3D
+   renderer can supply exact pose references for either.
+4. Record every derived image in `asset-provenance.json` with its source assets.

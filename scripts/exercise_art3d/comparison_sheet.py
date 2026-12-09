@@ -30,8 +30,11 @@ def rounded(img, r):
     return out
 
 
+COLS = ["Benchmark (existing art)", "First proof of concept (rejected)", "Second proof of concept"]
+
+
 def sheet(bench, poc1, poc2, out, w, h, radius, name):
-    cols = ["Benchmark (existing art)", "First proof of concept (rejected)", "Second proof of concept"]
+    cols = COLS
     pad, head, label = 16, 44, 26
     rows = len(SCENES)
     W = pad + 3 * (w + pad)
@@ -58,5 +61,7 @@ def sheet(bench, poc1, poc2, out, w, h, radius, name):
 
 if __name__ == "__main__":
     bench, poc1, poc2, out = sys.argv[1:5]
+    if len(sys.argv) > 6:  # optional column labels for the 2nd and 3rd columns
+        COLS[1], COLS[2] = sys.argv[5], sys.argv[6]
     sheet(bench, poc1, poc2, out, 560, 373, 0, "comparison-equal-scale.webp")
     sheet(bench, poc1, poc2, out, 328, 219, 22, "comparison-app-size.webp")

@@ -50,11 +50,18 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   look, not the painted benchmark style (consistency 11/20); the Zottman curl also fails on mechanics.
   §10 lists the limitations and options (A image API, E re-render the catalogue in 3D, F owner-supplied
   art, G 3D as pose references). Nothing integrated; the app, catalogue and provenance file are unchanged.
+- **Artwork proof of concept 3 (asset-based, `scripts/exercise_art_assets/`, owner request 9 December):**
+  reuses the existing original images (read only) by cutting out figures, removing objects and joining
+  compatible halves. Scores 90 (pistol), 85 (Zottman) and 82 (tall-kneeling press); only the pistol meets the
+  internal target. Rigid limb rotation failed and was dropped. Works for small edits and same-view halves, not
+  for new joint angles, mixed views or equipment absent from the catalogue (rope machine). Provisional split of
+  the 54 staged entries: about 17 small edits, about 18 hybrids, about 16 not feasible. See
+  ARTWORK_PRODUCTION_POC.md §11–§15 and `artwork-poc/third/`. Nothing integrated.
 - **Wall-supported curls (owner approval in issue #61, 9 December):** three entries staged (54 staged
   entries in total), CSV rows 157–159, specs batch 6 (56 images in total). No existing wall or strict
   curl in the catalogue; aliases are collision-free.
-- **Next authorised action:** owner review of the second proof of concept and a choice of artwork
-  option (ARTWORK_PRODUCTION_POC.md §10). Do not produce further
+- **Next authorised action:** owner review of the third (asset-based) proof of concept and a decision on
+  the recommended route (ARTWORK_PRODUCTION_POC.md §15). Do not produce further
   images, integrate art or begin 7C without approval.
 
 ## Previous checkpoint — 0.24 Part 7B.1 complete for owner review (catalogue corrections)
