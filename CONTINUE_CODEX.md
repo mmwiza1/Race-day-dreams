@@ -32,10 +32,13 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   record §2.1). Never ship placeholders or weaken `ExerciseGuidanceAudit`.
 - **Local tests:** sharedDomain 719, sharedStorage 701, sharedHealth 26, all domain suites, guidance
   audit 248/248 and 14/14, asset provenance, formatting: all passed.
-- **Blocked on:** artwork for batches 1–5 (53 images: 49 new, 4 replacements; none received). Also
-  owner input on the incline rope set-up, D-6 confirmation, C-1 and C-2.
+- **Owner accepted the non-artwork portion (9 December).** Decisions recorded in the implementation
+  record §9: generic incline rope art (mechanics verified), elevated/deficit pistol consolidated where
+  equivalent, barbell cossack spec, C-1/C-2/suitcase lunge deferred; Gym Now rope option (F24-20) and
+  equipment-dependent load conventions (F24-19) scheduled for 7D.
+- **Blocked on:** artwork for batches 1–5 (53 images: 49 new, 4 replacements; none received).
 - **State:** version 0.23.0-test1 / 36; main and the published release unchanged.
-- **Next authorised action:** when the owner supplies artwork, review each image, integrate the
+- **Next authorised action:** await the first artwork batch; then review each image, integrate the
   accepted batch with focused local tests, push with `[skip ci]`. Do not begin 7C without approval.
 
 ## Previous checkpoint — 0.24 Part 7B.1 complete for owner review (catalogue corrections)

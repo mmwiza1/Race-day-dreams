@@ -1059,7 +1059,7 @@
         40
       ],
       "illustration_batch": 3,
-      "notes": "Specialist equipment: offered only when the endless rope machine is selected explicitly. Machine resistance is never kilograms; the setting is recorded in 7D (D-2). C-3: separate from the standing incline pull because the legs and trunk are not involved. Confirm the incline setup against the owner's machine at art review."
+      "notes": "Specialist equipment: offered only when the endless rope machine is selected explicitly. Machine resistance is never kilograms; the setting is recorded in 7D (D-2). C-3: separate from the standing incline pull because the legs and trunk are not involved. Confirm the incline setup against the owner's machine at art review. Owner approved generic machine art, mechanics verified at review (9 December)."
     },
     {
       "id": "standing-incline-rope-pull",
@@ -1112,7 +1112,7 @@
         40
       ],
       "illustration_batch": 3,
-      "notes": "Specialist equipment: offered only when the endless rope machine is selected explicitly. Machine resistance is never kilograms; the setting is recorded in 7D (D-2). C-3: standing version uses legs and trunk; confirm the setup against the owner's machine at art review."
+      "notes": "Specialist equipment: offered only when the endless rope machine is selected explicitly. Machine resistance is never kilograms; the setting is recorded in 7D (D-2). C-3: standing version uses legs and trunk; confirm the setup against the owner's machine at art review. Owner approved generic machine art, mechanics verified at review (9 December)."
     },
     {
       "id": "standing-horizontal-rope-pull",
@@ -2443,7 +2443,7 @@
         88
       ],
       "illustration_batch": 5,
-      "notes": "D-6: elevated and deficit pistols share the same setup (standing on a raised surface so the free leg can drop below it), so they are proposed as one ID with \"Deficit Pistol Squat\" as an alias. Confirm at art review; if the owner's deficit version differs, split before integration."
+      "notes": "D-6: elevated and deficit pistols share the same setup (standing on a raised surface so the free leg can drop below it), so they are proposed as one ID with \"Deficit Pistol Squat\" as an alias. Confirm at art review; if the owner's deficit version differs, split before integration. Owner approved consolidation where equivalent (9 December)."
     },
     {
       "id": "counterbalance-pistol-squat",
@@ -2737,5 +2737,10 @@
       "current": "WEIGHTED LOAD_REPS; guide shows a bodyweight wall raise",
       "change": "Kept as the loaded variation (plate or tib bar over the feet). The bodyweight wall/toe raise is added in 7C (C-6). Profile and history unchanged."
     }
+  ],
+  "deferred": [
+    "kneeling adductor slide (C-1)",
+    "upward rope pull (C-2)",
+    "suitcase lunge (row 82)"
   ]
 }

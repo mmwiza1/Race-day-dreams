@@ -47,10 +47,17 @@ unsupported), `guide_cossack_squat` (replaced, barbell), `guide_tibialis_raise` 
 Replacing `guide_walking_lunge` must keep the bodyweight image for `bodyweight-walking-lunge`: the
 current file is renamed to `guide_bodyweight_walking_lunge` in the same commit, with provenance updated.
 
+## Owner decisions (9 December)
+
+- Generic incline rope machine illustrations approved, provided the mechanics are verified at review.
+- Elevated/deficit pistol consolidation approved where set-up and mechanics are equivalent.
+- Revised barbell cossack spec (batch 1 #3) approved.
+- Kneeling adductor slide, upward rope pull and suitcase lunge deferred; no specs.
+
 ## Images needing research or owner input before drawing
 
-- `seated-incline-rope-pull`, `standing-incline-rope-pull`: the incline set-up varies by machine. Send a
-  photo or model name of the machine used, or accept the generic description in the table.
+- `seated-incline-rope-pull`, `standing-incline-rope-pull`: the incline set-up varies by machine. Generic
+  machine approved (9 December); verify the rope line and pull direction at review.
 - `elevated-pistol-squat`: confirms D-6 (elevated and deficit share one set-up). If the owner's deficit
   pistol differs, it is split before integration.
 - Deferred, no spec: kneeling adductor slide (C-1) and upward rope pull (C-2).

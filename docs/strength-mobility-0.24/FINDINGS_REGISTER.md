@@ -72,8 +72,8 @@ Severity:
 
 | ID | Finding | Severity | Source | Target |
 |---|---|---|---|---|
-| F24-19 | `ExerciseConventions.load()` is per exercise: any dumbbell or kettlebell alternative makes the whole ID EACH_IMPLEMENT. Mixed entries such as `split-squat` and `reverse-lunge` (barbell plus the 7B.1 kettlebell alternatives) therefore derive EACH_IMPLEMENT even for barbell sets. Nothing displays or calculates with it yet. | Medium (for 7D) | S | 7D: resolve per set from the recorded set-up (with F24-16); no 7B.2 entry mixes barbell and hand-held loads |
-| F24-20 | Gym Now has no equipment label for a rope machine, so rope exercises are never offered there (only explicit-checkbox paths can select them). Adding a label changes the stored Settings list. | Low | S | 7D or issue #65 |
+| F24-19 | `ExerciseConventions.load()` is per exercise: any dumbbell or kettlebell alternative makes the whole ID EACH_IMPLEMENT. Mixed entries such as `split-squat` and `reverse-lunge` (barbell plus the 7B.1 kettlebell alternatives) therefore derive EACH_IMPLEMENT even for barbell sets. Nothing displays or calculates with it yet. | Medium (for 7D) | S | **Scheduled for 7D (owner, 9 Dec):** smallest safe per-set equipment-specific load convention; never label barbell weight as per-dumbbell; preserve history, PBs and backups (with F24-16). No 7B.2 entry mixes barbell and hand-held loads |
+| F24-20 | Gym Now has no equipment label for a rope machine, so rope exercises are never offered there (only explicit-checkbox paths can select them). Adding a label changes the stored Settings list. | Low | S | **Scheduled for 7D (owner, 9 Dec):** explicit opt-in rope machine option in Gym Now |
 | F24-21 | Batch 1 used two provisional IDs; reconciled to the matrix (`half-kneeling-single-arm-press`, `kettlebell-tandem-around-the-body-pass`) | Info | Docs | Done |
 | F24-22 | `FocusedCatalogueAdditions.Entry` supports bodyweight, single-setup, single-role entries only; loaded staged entries need the general catalogue path or an extended `Entry` at integration | Info | S | 7B.2 integration |
 

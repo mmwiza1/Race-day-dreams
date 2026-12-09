@@ -322,6 +322,8 @@ workout.
 
 ## 7D: strength usability and iOS strength-history parity
 
+> **Added by owner decision (9 December):** (1) an explicit Gym Now opt-in equipment option for the endless rope machine (F24-20), never implied by "full gym" or "machines"; (2) equipment-dependent load conventions (F24-19): a mixed-equipment exercise must never label barbell weight as per-dumbbell weight. Investigate the smallest safe per-set representation (with F24-16 and the D-2/D-11 codec change) and preserve historical values, PBs and backup compatibility.
+
 **Scope**
 1. **Shared form.** Move `HistoricalStrengthWorkoutForm` to `sharedUi/commonMain` (shared
    date/time, IDs and back handling). Android keeps the same route, appearance and every 0.20

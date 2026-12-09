@@ -161,3 +161,20 @@ and Apple archive; replacements are size-neutral.
 | Integrated now | **248** (243 offered for new selection; 5 legacy hidden) |
 | After all 7B.2 art | 299 |
 | Projected after 7C (about 60 mobility identities) | **about 359** (revised from about 356) |
+
+## 9. Owner decisions after the 7B.2 report (9 December)
+
+The non-artwork portion is **accepted**; the checkpoint remains **awaiting artwork**.
+
+| Item | Decision |
+|---|---|
+| Incline rope pulls | Generic machine illustrations approved, provided the mechanics are verified at review (rope follows its incline; seated pulls towards the lower chest, standing towards the hips). |
+| Elevated / deficit pistol | One ID approved where set-up and mechanics are equivalent (standing on a raised surface, free leg drops below it). Split before integration if the supplied art shows a different movement. |
+| C-1 kneeling adductor slide, C-2 upward rope pull | Deferred until reliable movement references are available. |
+| Suitcase lunge (row 82) | Deferred. |
+| Cossack squat | Revised barbell illustration spec approved; the stored barbell meaning (TOTAL load) is preserved. |
+| Gym Now rope machine option (F24-20) | Scheduled for 7D: an explicit opt-in equipment option, never implied by broad labels. |
+| Equipment-dependent load conventions (F24-19) | Scheduled for 7D: a mixed-equipment exercise must never label barbell weight as per-dumbbell weight. 7D investigates the smallest safe per-set, equipment-specific representation and preserves historical values, PBs and backup compatibility. |
+
+No full CI, merge, publication or version change is authorised. Next action: review the first artwork
+batch when supplied.
