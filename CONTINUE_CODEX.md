@@ -45,12 +45,16 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   free pipeline: CC0 MakeHuman body, rig and eyes (fetched by `fetch_assets.sh` at a pinned commit with
   SHA-256 checks; never committed), NumPy skinning and posing, Blender `bpy` wheel (development venv
   only) with Cycles CPU rendering, procedural strand hair, parametric trainers, Freestyle contour,
-  Pillow composition in the house layout. Three candidates in `artwork-poc/second/`. Nothing
-  integrated; the app, catalogue and provenance file are unchanged.
+  Pillow composition in the house layout. Three candidates in `artwork-poc/second/` with comparison
+  sheets. **Self-review: 70, 64 and 70 out of 100; none passes the 90 target.** Main gap: a rendered-3D
+  look, not the painted benchmark style (consistency 11/20); the Zottman curl also fails on mechanics.
+  §10 lists the limitations and options (A image API, E re-render the catalogue in 3D, F owner-supplied
+  art, G 3D as pose references). Nothing integrated; the app, catalogue and provenance file are unchanged.
 - **Wall-supported curls (owner approval in issue #61, 9 December):** three entries staged (54 staged
   entries in total), CSV rows 157–159, specs batch 6 (56 images in total). No existing wall or strict
   curl in the catalogue; aliases are collision-free.
-- **Next authorised action:** owner review of the second proof of concept. Do not produce further
+- **Next authorised action:** owner review of the second proof of concept and a choice of artwork
+  option (ARTWORK_PRODUCTION_POC.md §10). Do not produce further
   images, integrate art or begin 7C without approval.
 
 ## Previous checkpoint — 0.24 Part 7B.1 complete for owner review (catalogue corrections)

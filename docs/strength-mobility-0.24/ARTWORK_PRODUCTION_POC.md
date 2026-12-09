@@ -94,3 +94,129 @@ reference.
 
 Choose an option. For A or B: approve the API provider, a spending limit, and the network
 credential. No API call has been made.
+
+---
+
+# Second proof of concept: artwork quality remediation (9 December 2026)
+
+The owner rejected the first proof of concept ("cartoon-like, inexpensive and overly simplified")
+and asked for a bounded second iteration using only tools already available here: no paid
+services, API costs or external credentials. The benchmark is
+`app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp`.
+
+## 6. Benchmark compared with the first proof of concept (documented before any changes)
+
+| Aspect | Benchmark | First proof of concept |
+|---|---|---|
+| Rendering | Painted illustration: soft gradients, warm highlights, thin dark contour lines, visible muscle definition (deltoids, triceps, quads, calves) | Flat fills, one shade per part, thick uniform outlines |
+| Anatomy | Natural proportions; shoulders, elbows and knees have real contours; muscles taper into joints | Capsule limbs joined at visible pivots, mannequin look |
+| Face and hair | Semi-realistic adult face with expression; brown ponytail with strand detail and highlights | Dot eyes, line mouth, solid hair shape |
+| Clothing | Seams on the leggings, fabric tension at the knee and hip, racer-back tank with binding | Solid colour blocks |
+| Trainers | White trainers with blue swoosh, laces, sole | Simple white wedges |
+| Equipment | Shaded bench with feet and end caps | Flat grey shapes |
+| Composition | Pale blue gradient background, soft floor shadows, curved blue gradient arrow, two phases at equal scale | Same layout, but flat |
+
+## 7. Techniques investigated
+
+| Technique | Result |
+|---|---|
+| Advanced SVG (gradients, masks, filters) | Rejected after the first proof of concept: shading on 2D shapes cannot produce credible anatomy or 3D form |
+| Python raster painting (Pillow, procedural texture) | Rejected: no way to get correct anatomy and foreshortening without a 3D body |
+| **Software 3D rendering** | **Chosen.** Blender is available as the `bpy` 5.3.1 Python wheel from PyPI (download.blender.org is blocked, PyPI is allowed). Cycles CPU path tracing with denoising, Freestyle contour lines |
+| Reusable anatomical body | **MakeHuman base mesh, rig and targets, CC0** (licence file verified; pinned commit `a8bc2d54`, SHA-256 checked by `scripts/exercise_art3d/fetch_assets.sh`). Licence compatible with MIT distribution |
+| SMPL / SMPL-X style bodies | Rejected: non-commercial licences |
+| Local diffusion image model | Not possible: no GPU (4 CPUs, 15 GB RAM) and huggingface.co is blocked by the network policy |
+| Hybrid vector and raster | Used for composition only: Pillow draws the background, floor shadows and arrows in the house style |
+
+Nothing is added to the app at runtime: the pipeline is a build-time script and outputs WebP files.
+
+## 8. The reusable pipeline (`scripts/exercise_art3d/`)
+
+| File | Role |
+|---|---|
+| `fetch_assets.sh` | Fetches the pinned CC0 MakeHuman assets and verifies their checksums and licence |
+| `mhbody.py` | Loads and shapes the body, the skeleton, pose solver (aim, twist, curl), skinning, finger grip |
+| `scene3d.py` | Athlete build: skin, tank and legging fields, eyes, groomed hair strands, brows and lashes, parametric trainers, dumbbells, lighting, camera, render settings |
+| `poses3d.py` | Reusable pose helpers (`leg`, `arm` with forearm twist, `spine`) and named poses |
+| `scenes3d.py` | One short entry per exercise: phases, camera, alt text |
+| `render3d.py` | Renders the figures and writes contact and hand positions for the compositor |
+| `compose.py` | House background, floor shadows, curved arrows, rotation arrow; WebP q84 output with bytes and SHA-256 |
+| `comparison_sheet.py` | Review sheets at equal scale and at app display size |
+
+A new exercise needs only a pose and scene entry; the athlete, equipment, lighting and layout are
+shared. Render time on this container: about 2–4 minutes per image at final quality (2× scale,
+96 samples).
+
+## 9. Results and honest scoring
+
+Files are in `artwork-poc/second/`:
+
+| Image | Bytes | SHA-256 |
+|---|---|---|
+| `guide_pistol_squat.webp` | 19,326 | `2e3a352f4f6546e151556aefbc2bf0e77c90b80aa822bd227435c5c7660d9793` |
+| `guide_zottman_curl.webp` | 26,840 | `db09478102e258a5d0776c142d5a26a79a90056001dbf763868f79e3f2d93a1b` |
+| `guide_tall_kneeling_overhead_press.webp` | 21,570 | `9db7dc62d8c9b941fba46b83f375207b56391f0744d761712895070364fb0e93` |
+
+Comparison sheets: `comparison-equal-scale.webp` and `comparison-app-size.webp` (328×219 dp
+cards, as in the app).
+
+**Improvements over the first proof of concept:** a real 3D anatomical body with natural joint
+contours and no segment seams; correct foreshortening; path-traced shading, soft shadows and
+depth; strand-groomed hair with a ponytail; real eyes; trainers with soles, laces and accent
+stripes; shaded dumbbells; the house background, floor shadows and arrows.
+
+**Scores** (target at least 90, and every criterion at least 80% of its weight):
+
+| Criterion (weight) | Pistol squat | Zottman curl | Tall-kneeling press |
+|---|---|---|---|
+| Anatomical realism (25) | 19 | 18 | 19 |
+| Rendering, shading and depth (20) | 15 | 15 | 15 |
+| Consistency with existing art (20) | **11** | **11** | **11** |
+| Mechanics and equipment (20) | 16 | **10** | 16 |
+| Face, hair and clothing (10) | **6** | **6** | **5** |
+| Composition (5) | **3** | 4 | 4 |
+| **Total** | **70** | **64** | **70** |
+
+Criteria in bold are below the 80% floor. **None of the three images passes.**
+
+Per-image problems:
+- **Pistol squat:** balance, depth, heel contact and the free leg are credible. The far hand and
+  the free foot touch the right edge of the frame.
+- **Zottman curl:** fails on mechanics. Both curl phases stop at about 90° of elbow flexion
+  instead of the top of the curl, and at app size the palms-up and palms-down phases look almost
+  identical. The rotation is not unmistakable, which the brief requires.
+- **Tall-kneeling press:** tall kneeling, stacked hips and both dumbbells read correctly. The far
+  knee is mostly hidden behind the near leg, and the face looks sleepy with heavy brows.
+
+## 10. Conclusion and limitations
+
+The second proof of concept is a clear step up from the first, and the movement accuracy is
+mostly good, but it **does not reach the benchmark**. Side by side, it reads as clean 3D
+computer graphics, not as the painted illustration style of the existing 247 images. Per the
+brief, I am stopping rather than making superficial adjustments.
+
+Specific limitations of the tools available here:
+1. **Style mismatch.** The existing art is painted by an image-generation model. A path tracer
+   produces a rendered-3D look; Freestyle outlines and colour tweaks don't make it painterly.
+   This is the main reason consistency scores 11/20, and it cannot be fixed by more tuning.
+2. **Face.** The MakeHuman head is generic and anatomically plain. Reaching the benchmark's
+   expressive, attractive face would need hand sculpting, which isn't practical to do in code.
+3. **Muscle definition and fabric.** The base mesh has no sculpted muscle detail at this
+   resolution, and there is no cloth simulation, so leggings have no seams or folds.
+4. **No local generative model.** No GPU, and the model host is blocked.
+5. **Time.** Each final image takes several minutes on 4 CPUs; about 100 images is feasible,
+   but repeated iteration on quality is slow.
+
+The Zottman and kneeling-press mechanics problems are fixable within this pipeline; the style gap
+is not.
+
+### Options for the owner
+
+| Option | Consistency | Cost | Notes |
+|---|---|---|---|
+| **A. Image-generation API** (as in §3) | Matches the existing art | API charges; owner declined for now | The renderer can supply exact pose references (option B) |
+| **E. Accept a new 3D house style and re-render the whole catalogue** (about 300 images) | Consistent within itself, but a different look from today | None | Several days of render time; every existing image changes |
+| **F. Owner-supplied artwork** from the specs | Matches if made with the same tool | Owner's time | Previous process |
+| **G. Keep the 3D renders as pose references only** | n/a | None | Useful alongside A or F to fix mechanics |
+
+No production artwork has been integrated, and the existing catalogue and images are unchanged.
