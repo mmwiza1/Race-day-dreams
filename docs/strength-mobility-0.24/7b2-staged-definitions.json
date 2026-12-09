@@ -2706,6 +2706,163 @@
       ],
       "illustration_batch": 5,
       "notes": "The rear foot is free (not held), unlike the shrimp squat."
+    },
+    {
+      "category": "Biceps",
+      "region": "UPPER",
+      "mode": "WEIGHTED",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "ISOLATION"
+      ],
+      "primary": [
+        "BICEPS"
+      ],
+      "secondary": [
+        "FOREARMS"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        [
+          "DUMBBELLS",
+          "WALL"
+        ]
+      ],
+      "equipment_label": "dumbbells + wall",
+      "load": "EACH_IMPLEMENT",
+      "pattern": "curl",
+      "illustration_batch": 6,
+      "id": "wall-supported-dumbbell-curl",
+      "name": "Wall-Supported Dumbbell Curl",
+      "aliases": [
+        "Wall Curl",
+        "Dumbbell Wall Curl",
+        "Back-to-Wall Curl",
+        "Strict Curl",
+        "Strict Dumbbell Curl"
+      ],
+      "count": "STANDARD",
+      "setup": "Stand with your upper back and the back of your head against a wall and your feet a small step forward, holding a dumbbell in each hand at your sides with your palms facing forwards.",
+      "movement": "Keeping your upper back on the wall, curl both dumbbells up by bending only at the elbows, then lower them slowly until your arms are straight.",
+      "cue": "Keep your elbows by your sides and your upper back touching the wall throughout.",
+      "mistake": "Avoid swinging, leaning away from the wall or letting your elbows drift forward.",
+      "alternatives": [
+        "Dumbbell Curl",
+        "Wall-Supported Hammer Curl"
+      ],
+      "asset": "guide_wall_supported_dumbbell_curl",
+      "phases": [
+        "Upper back on the wall, palms forward",
+        "Curl up without leaving the wall"
+      ],
+      "matrix_rows": [
+        157
+      ],
+      "notes": "Owner approved 9 December 2026. Both arms curl together; load is one dumbbell of the pair.",
+      "accessible_description": "Wall-Supported Dumbbell Curl. Stand with your upper back and the back of your head against a wall and your feet a small step forward, holding a dumbbell in each hand at your sides with your palms facing forwards. Keeping your upper back on the wall, curl both dumbbells up by bending only at the elbows, then lower them slowly until your arms are straight."
+    },
+    {
+      "category": "Biceps",
+      "region": "UPPER",
+      "mode": "WEIGHTED",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "ISOLATION"
+      ],
+      "primary": [
+        "BICEPS"
+      ],
+      "secondary": [
+        "FOREARMS"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        [
+          "DUMBBELLS",
+          "WALL"
+        ]
+      ],
+      "equipment_label": "dumbbells + wall",
+      "load": "EACH_IMPLEMENT",
+      "pattern": "curl",
+      "illustration_batch": 6,
+      "id": "wall-supported-hammer-curl",
+      "name": "Wall-Supported Hammer Curl",
+      "aliases": [
+        "Wall Hammer Curl",
+        "Strict Hammer Curl"
+      ],
+      "count": "STANDARD",
+      "setup": "Stand with your upper back and the back of your head against a wall and your feet a small step forward, holding a dumbbell in each hand at your sides with your palms facing your thighs.",
+      "movement": "Keeping your upper back on the wall and your palms facing each other, curl both dumbbells up by bending only at the elbows, then lower them slowly.",
+      "cue": "Thumbs stay on top and the wrists stay straight; the elbows stay by your sides.",
+      "mistake": "Avoid swinging, leaning away from the wall or turning the palms up.",
+      "alternatives": [
+        "Hammer Curl",
+        "Wall-Supported Dumbbell Curl"
+      ],
+      "asset": "guide_wall_supported_hammer_curl",
+      "phases": [
+        "Upper back on the wall, palms in",
+        "Curl up with a neutral grip"
+      ],
+      "matrix_rows": [
+        158
+      ],
+      "notes": "Owner approved 9 December 2026. Neutral grip; both arms curl together; load is one dumbbell of the pair.",
+      "accessible_description": "Wall-Supported Hammer Curl. Stand with your upper back and the back of your head against a wall and your feet a small step forward, holding a dumbbell in each hand at your sides with your palms facing your thighs. Keeping your upper back on the wall and your palms facing each other, curl both dumbbells up by bending only at the elbows, then lower them slowly."
+    },
+    {
+      "category": "Biceps",
+      "region": "UPPER",
+      "mode": "WEIGHTED",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "ISOLATION"
+      ],
+      "primary": [
+        "BICEPS"
+      ],
+      "secondary": [
+        "FOREARMS"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        [
+          "DUMBBELLS",
+          "WALL"
+        ]
+      ],
+      "equipment_label": "dumbbells + wall",
+      "load": "EACH_IMPLEMENT",
+      "pattern": "curl",
+      "illustration_batch": 6,
+      "id": "wall-supported-alternating-dumbbell-curl",
+      "name": "Wall-Supported Alternating Dumbbell Curl",
+      "aliases": [
+        "Alternating Wall Curl",
+        "Strict Alternating Curl",
+        "Strict Alternating Dumbbell Curl"
+      ],
+      "count": "EACH_SIDE",
+      "setup": "Stand with your upper back and the back of your head against a wall and your feet a small step forward, holding a dumbbell in each hand at your sides with your palms facing forwards.",
+      "movement": "Keeping your upper back on the wall, curl one dumbbell up by bending only at the elbow and lower it slowly, then curl the other arm. Count repetitions for each arm.",
+      "cue": "The working elbow stays by your side and your upper back stays on the wall; the resting arm stays still.",
+      "mistake": "Avoid twisting your torso or rocking off the wall as you switch arms.",
+      "alternatives": [
+        "Dumbbell Curl",
+        "Wall-Supported Dumbbell Curl"
+      ],
+      "asset": "guide_wall_supported_alternating_dumbbell_curl",
+      "phases": [
+        "Upper back on the wall, palms forward",
+        "One arm curls while the other stays long"
+      ],
+      "matrix_rows": [
+        159
+      ],
+      "notes": "Owner approved 9 December 2026. Repetitions are counted per arm (EACH_SIDE): a set of 10 means 10 curls with each arm. Load is one dumbbell of the pair.",
+      "accessible_description": "Wall-Supported Alternating Dumbbell Curl. Stand with your upper back and the back of your head against a wall and your feet a small step forward, holding a dumbbell in each hand at your sides with your palms facing forwards. Keeping your upper back on the wall, curl one dumbbell up by bending only at the elbow and lower it slowly, then curl the other arm. Count repetitions for each arm."
     }
   ],
   "corrections": [

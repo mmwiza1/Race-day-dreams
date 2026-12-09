@@ -127,6 +127,19 @@ current file is renamed to `guide_bodyweight_walking_lunge` in the same commit, 
 | `shrimp-squat` (`guide_shrimp_squat.webp`) | 2: 1. Stand on one leg holding the rear foot → 2. Lower until the rear knee touches | none (bodyweight) | Side | Lower until the rear knee touches | The same-side hand holds the rear foot behind; rear knee touches the floor. | Shrimp Squat. Stand on one leg, bend the other knee and hold that foot behind you with the hand on the same side. Lower on the standing leg until the knee of the held leg lightly touches the floor, then stand back up. | 1200×800 WebP |
 | `skater-squat` (`guide_skater_squat.webp`) | 2: 1. Stand on one leg, rear foot lifted → 2. Lower until the rear knee touches | none (bodyweight) | Side | Lower until the rear knee touches | Rear foot free (not held); arms forward; slight forward hinge; optional folded mat under the knee. | Skater Squat. Stand on one leg with the other knee bent so that foot is lifted behind you, arms forward. Place a folded mat behind you if you like. Lower on the standing leg, hinging forwards slightly, until the knee of the free leg lightly touches the floor or mat. Stand back up without holding the rear foot. | 1200×800 WebP |
 
+## Batch 6 (owner addition, 9 December)
+
+Wall-supported curls approved in issue #61 on 9 December 2026. The catalogue has no existing wall or
+strict curl (audited); each gets its own ID and PB history. Common accuracy checks: upper back and back
+of the head on the wall, heels a small step forward of the wall, elbows pinned by the sides, no torso
+swing, wall drawn as a plain light surface behind the athlete.
+
+| ID | Panels and positions | Equipment | View | Movement direction | Accuracy checks | Accessible description | Format |
+|---|---|---|---|---|---|---|---|
+| `wall-supported-dumbbell-curl` (`guide_wall_supported_dumbbell_curl.webp`) | 2: 1. Back on the wall, arms long, palms forward → 2. Both dumbbells curled up | dumbbells + wall | Front three-quarter | Both forearms rise together | Supinated grip in both panels; upper back stays on the wall at the top; elbows do not drift forward. | Wall-Supported Dumbbell Curl. Stand with your upper back and the back of your head against a wall and your feet a small step forward, holding a dumbbell in each hand at your sides with your palms facing forwards. Keeping your upper back on the wall, curl both dumbbells up by bending only at the elbows, then lower them slowly until your arms are straight. | 1200×800 WebP |
+| `wall-supported-hammer-curl` (`guide_wall_supported_hammer_curl.webp`) | 2: 1. Back on the wall, arms long, palms in → 2. Both dumbbells curled up | dumbbells + wall | Front three-quarter | Both forearms rise together | Neutral grip (thumbs up, dumbbells vertical) in both panels; wrists straight; back on the wall. | Wall-Supported Hammer Curl. Stand with your upper back and the back of your head against a wall and your feet a small step forward, holding a dumbbell in each hand at your sides with your palms facing your thighs. Keeping your upper back on the wall and your palms facing each other, curl both dumbbells up by bending only at the elbows, then lower them slowly. | 1200×800 WebP |
+| `wall-supported-alternating-dumbbell-curl` (`guide_wall_supported_alternating_dumbbell_curl.webp`) | 2: 1. Back on the wall, arms long → 2. One arm curled, the other long | dumbbells + wall | Front three-quarter | One forearm rises; the other stays down | Supinated grip; only one arm bent in panel 2; no torso twist; back on the wall. | Wall-Supported Alternating Dumbbell Curl. Stand with your upper back and the back of your head against a wall and your feet a small step forward, holding a dumbbell in each hand at your sides with your palms facing forwards. Keeping your upper back on the wall, curl one dumbbell up by bending only at the elbow and lower it slowly, then curl the other arm. Count repetitions for each arm. | 1200×800 WebP |
+
 ## Totals
 
 | Batch | Content | New images |
@@ -136,4 +149,5 @@ current file is renamed to `guide_bodyweight_walking_lunge` in the same commit, 
 | 3 | Endless rope machine | 6 (the two timed entries reuse images) |
 | 4 | Lunges and split squats | 19 |
 | 5 | Pistol progressions | 7 |
-| **Total** | | **53 images** (49 new staged-entry images, 4 replacements) |
+| 6 | Wall-supported curls (owner addition, 9 December) | 3 |
+| **Total** | | **56 images** (52 new staged-entry images, 4 replacements) |

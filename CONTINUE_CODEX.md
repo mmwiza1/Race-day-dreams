@@ -36,15 +36,22 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   record §9: generic incline rope art (mechanics verified), elevated/deficit pistol consolidated where
   equivalent, barbell cossack spec, C-1/C-2/suitcase lunge deferred; Gym Now rope option (F24-20) and
   equipment-dependent load conventions (F24-19) scheduled for 7D.
-- **Blocked on:** artwork for batches 1–5 (53 images: 49 new, 4 replacements; none received).
+- **Blocked on:** artwork for batches 1–6 (56 images: 52 new, 4 replacements; none accepted).
 - **State:** version 0.23.0-test1 / 36; main and the published release unchanged.
-- **Artwork proof of concept (owner request):** [ARTWORK_PRODUCTION_POC.md](docs/strength-mobility-0.24/ARTWORK_PRODUCTION_POC.md).
-  No image-generation tool exists in this environment; `scripts/exercise_art/` renders original
-  vector art (Python → SVG → local Chromium → WebP). The three POC images are technically accurate
-  but visibly flatter than the painted benchmark. Owner decision pending: image API (recommended,
-  needs approval for key, host and cost), hybrid, or vector style. Nothing integrated.
-- **Next authorised action:** await the owner's artwork-production decision or the first artwork batch; then review each image, integrate the
-  accepted batch with focused local tests, push with `[skip ci]`. Do not begin 7C without approval.
+- **Artwork proof of concept 1 (vector, `scripts/exercise_art/`):** rejected by the owner (9 December)
+  as cartoon-like. No API spend, paid service or credential is approved.
+- **Artwork remediation, proof of concept 2 (3D, `scripts/exercise_art3d/`):** see
+  [ARTWORK_PRODUCTION_POC.md](docs/strength-mobility-0.24/ARTWORK_PRODUCTION_POC.md) §6–§10. Local,
+  free pipeline: CC0 MakeHuman body, rig and eyes (fetched by `fetch_assets.sh` at a pinned commit with
+  SHA-256 checks; never committed), NumPy skinning and posing, Blender `bpy` wheel (development venv
+  only) with Cycles CPU rendering, procedural strand hair, parametric trainers, Freestyle contour,
+  Pillow composition in the house layout. Three candidates in `artwork-poc/second/`. Nothing
+  integrated; the app, catalogue and provenance file are unchanged.
+- **Wall-supported curls (owner approval in issue #61, 9 December):** three entries staged (54 staged
+  entries in total), CSV rows 157–159, specs batch 6 (56 images in total). No existing wall or strict
+  curl in the catalogue; aliases are collision-free.
+- **Next authorised action:** owner review of the second proof of concept. Do not produce further
+  images, integrate art or begin 7C without approval.
 
 ## Previous checkpoint — 0.24 Part 7B.1 complete for owner review (catalogue corrections)
 
