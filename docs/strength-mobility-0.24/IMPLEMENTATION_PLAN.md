@@ -26,6 +26,9 @@ The plan builds on:
     lesson).
   - CI, deployment targets and the release gate stay as they are, including the pre-publication
     signed upgrade.
+  - **Testing follows the owner-amended strategy** (9 December, during 7B.1). Checkpoints 7B.1 to
+    7E use focused local tests and push with `[skip ci]`; full CI runs once, in 7F. See
+    [Testing and CI strategy](#testing-and-ci-strategy-owner-amended-9-december).
 
 ## Data model assessment
 
@@ -188,7 +191,7 @@ files for corrected entries, `ExerciseSearch.kt` (legacy filtering), `SharedExer
 
 **Screenshots:** library search results for aliases (light, dark, 200%), and the corrected guides.
 
-**CI:** one push of the checkpoint head; the Android matrix and Apple shared run as usual.
+**CI:** none for the checkpoint (owner-amended strategy). Focused local tests; push with `[skip ci]`. The alias and rename captures are taken in the 7F canonical run.
 
 **Risks**
 
@@ -252,7 +255,7 @@ Plus the corrected `pistol-squat` and `walking-lunge` art.
 - a sample at dark and 200%;
 - the set table with the longest new name (45 characters) at 200%.
 
-**CI:** one push per art batch at most (about two pushes).
+**CI:** none for the checkpoint. Focused local tests, the guidance audit and asset verification; push with `[skip ci]`. Guide captures are taken in 7F.
 
 **Risks**
 
@@ -367,7 +370,7 @@ workout.
 **Screenshots:** the form on both platforms (light, dark, 200% / AX sizes); PB screens on iOS; set
 table labels.
 
-**CI:** the full Android matrix plus Apple shared.
+**CI:** none by default. Focused local tests (shared domain, storage codec and backup fixtures). The Android form move and iOS parity are verified in 7F. If a change genuinely needs earlier device or simulator verification that cannot be done locally, explain why and **ask the owner first**.
 
 **Risks**
 
@@ -375,7 +378,7 @@ table labels.
 |---|---|
 | Moving a 920-line form regresses Android | Move first with no behaviour change and its tests green, then add iOS, then the labels |
 | Codec change breaks old backups | Legacy fixtures from 0.23 backups; the change is optional and additive |
-| Apple CI flakiness (N23-30) | The 0.23 exception does **not** carry over. Report any infrastructure failure to the owner. |
+| Apple CI flakiness (N23-30) | Apple verification runs only in 7F. The 0.23 exception does **not** carry over. Report any infrastructure failure to the owner. |
 
 **Excluded:** generator changes; set-level side tag (E-3) unless approved; hold timer (E-1) unless
 approved.
@@ -415,7 +418,14 @@ approved.
 **Scope**
 - Version 0.24.0-test1 / 37; `Info.plist` kept in step; artifact names; `docs/RELEASE_0_24_0.md`
   via the template, with `scripts/test-release-notes.py`.
-- The full release matrix on the exact final head.
+- **The consolidated verification for all of 0.24**, run on the exact final head:
+  - full Android API 28/35/36;
+  - optimised (R8) Android;
+  - Apple shared;
+  - iOS UI tests;
+  - the unsigned iPhone device build;
+  - canonical screenshots, including every 7B.1–7E capture registered in
+    `scripts/verify-dream-screenshots.py`.
 - Size measured against the estimate.
 - The **authentic production-signed pre-publication upgrade from the published 0.23 APK** (35 → 36
   last time, 36 → 37 now), including data preservation (rows, preferences, integrity, foreign
@@ -436,8 +446,7 @@ exception.
 - **Domain first.** Catalogue invariants, search, PB and volume exclusions, and codec fixtures run
   in seconds on the JVM (`:sharedDomain:jvmTest`, `:sharedStorage` tests). These catch most
   catalogue errors before CI.
-- **Targeted instrumented tests.** Only the affected Android classes during development. The full
-  API 28/35/36 matrix and Apple shared run once per checkpoint head.
+- **No checkpoint-wide CI.** See [Testing and CI strategy](#testing-and-ci-strategy-owner-amended-9-december).
 - **Visual acceptance.** Real renders for every new guide and changed screen, per
   `UI_DESIGN_STANDARDS.md`.
 - **Scenario acceptance.** The owner's 5 December session (all 13 items) is the end-to-end
@@ -474,3 +483,46 @@ Clarifications needed before the related entries are built:
 | C-6 | Toe raises: tibialis (toes up) or calf (heels up)? |
 | C-7 | Kneeling thoracic extension: static hold or reps? |
 | C-8 | Wall slides vs wall angels: treat as aliases? |
+
+## Testing and CI strategy (owner-amended, 9 December)
+
+This replaces any earlier per-checkpoint CI instruction in this plan or in the 7B.1 brief. **Later
+agents must not reintroduce checkpoint-wide CI runs.**
+
+**Checkpoints 7B.1, 7B.2, 7C, 7D and 7E**
+
+1. Run focused local tests for the files changed. Normally that means:
+   - `:sharedDomain:jvmTest`, filtered to the relevant tests where possible;
+   - `:sharedStorage:jvmTest` when storage, codecs or backups change;
+   - the `:domain` offline suites only where shared strength logic changes;
+   - `scripts/ExerciseGuidanceAudit.java` and `scripts/verify-guidance-assets.py` when catalogue,
+     guides or art change;
+   - `scripts/format-code.py --check`;
+   - `scripts/test-dream-screenshots.py` when capture registrations change;
+   - `:sharedUi:compileCommonMainKotlinMetadata` when shared UI changes.
+2. Add targeted regression tests where shared behaviour is affected: PBs, volume, history,
+   programmes, backups and generators.
+3. Do not run the whole application test suite repeatedly.
+4. Push checkpoint commits and handover documents to draft PR #66 with `[skip ci]` in the head
+   commit message. Do not mark the PR ready, because that starts the full matrix.
+5. Do not change CI workflows, and do not weaken or skip tests to get a result.
+6. Android instrumentation tests, iOS and device builds cannot run in this container (no Android
+   SDK, KVM or Xcode). New instrumentation or screenshot tests written in a checkpoint are first
+   compiled and run in 7F. Write them carefully against existing patterns in the same file; the
+   7B.1 `getOrNull` compile error shows the risk.
+7. If a change genuinely needs earlier CI that cannot be done locally, explain why and **ask the
+   owner before running it**.
+
+**Part 7F** runs everything once on the final head:
+- full Android API 28/35/36;
+- optimised Android;
+- Apple shared;
+- iOS UI tests;
+- the device build;
+- canonical screenshots;
+- formatting and guidance.
+
+It then runs the mandatory pre-merge and publication gates, including the **authentic
+production-signed pre-publication upgrade** with data-preservation checks, the owner-approved
+merge, post-merge main CI and verification of the published files.
+

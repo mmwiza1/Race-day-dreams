@@ -19,7 +19,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 
 - **Branch and PR:**
   - `feature/0.24-strength-mobility`, draft PR #66. 7B.1 started from the accepted 7A head `e3da6735`.
-  - **Production code head: `43905a0f`. Tested head: `5653c491`**, a test-only fix to the new capture test's semantics lookup. Later commits are the canonical screenshot bot commit and `[skip ci]` documentation, which change only `docs/` and this file.
+  - **Production code head: `43905a0f`. Tested head: `5653c491`**, a test-only fix to the new capture test's semantics lookup. Later commits are `[skip ci]` documentation only (`docs/` and this file). There is no canonical screenshot commit; captures are taken in 7F.
 - **Read:**
   - [PART_7B_1_IMPLEMENTATION.md](docs/strength-mobility-0.24/PART_7B_1_IMPLEMENTATION.md), which holds the changes, evidence, deferrals, the 7C eligibility policy and the first illustration specs;
   - the updated [requirements matrix](docs/strength-mobility-0.24/EXERCISE_REQUIREMENTS_MATRIX.md) (owner decisions section, and the CSV `status_7b1` column);
@@ -35,8 +35,19 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   - `CatalogueCorrectionsContractTest` (10 tests);
   - `CatalogueContinuityRepositoryContract` (JVM and Apple, 3 tests);
   - `CoachingScreenshotTest.capturesCatalogueCorrectionsInAllDisplayModes`, which produces six required captures (`exercise-alias-search*`, `exercise-thruster-renamed*`).
-- **CI:** the full matrix at `43905a0f` (run 48272143415) failed to compile the new instrumentation test (`getOrNull`, an extension function the file does not import). The matrix was rerun once at `5653c491`; results are in the PR body. PR #66 was marked ready only for that run (authorised in the 7B.1 brief) and is returned to draft afterwards.
-  - Note F24-17: after pushing, wait for the push-event runs to register before marking the PR ready, otherwise the ready event is merged into a draft-payload run.
+- **CI:**
+  - The first full matrix at `43905a0f` (run 48272143415) failed to compile the new instrumentation test (`getOrNull` is not imported).
+  - The rerun at `5653c491` (runs 48273865739 and 48273865730): API 28 and API 36 passed (920 instrumentation tests each, including the new capture test), as did formatting, guidance completeness and the Apple device build.
+  - API 35 and Apple shared were **cancelled** at 10:33 UTC when the owner amended the testing strategy. They are first verified in 7F.
+  - PR #66 is back in draft.
+- **TESTING STRATEGY (owner-amended, 9 December). Mandatory for 7B.1 to 7F; do not reintroduce checkpoint-wide CI:**
+  - Run focused local tests for each checkpoint's changes, plus targeted regression tests where shared behaviour changes. Do not run the whole suite repeatedly.
+  - Push checkpoint and handover commits to draft PR #66 with `[skip ci]`. Never mark the PR ready before 7F.
+  - Do not modify CI workflows and do not weaken tests.
+  - Full Android API 28/35/36, optimised Android, Apple shared, iOS UI, the device build and canonical screenshots run **once in 7F**, together with every mandatory pre-merge and publication gate, including the authentic production-signed pre-publication upgrade.
+  - If a change genuinely needs earlier CI that cannot be run locally, explain why and ask the owner first.
+  - Details: [implementation plan](docs/strength-mobility-0.24/IMPLEMENTATION_PLAN.md#testing-and-ci-strategy-owner-amended-9-december).
+- **Process note F24-17 (for 7F):** after pushing, wait for the push-event runs to register before marking the PR ready, otherwise the ready event is merged into a draft-payload run.
 - **Deferred:**
   - to 7B.2 (need art): walking-lunge, pistol-squat, cossack-squat, loaded tibialis-raise, the lateral band walk placement cue, and the Trunk/Core label (F24-05);
   - to 7C: deep squat hold (a new entry, D-8 condition not met), ankle rocks, toe raises / bodyweight tibialis (C-6), hip circles (C-5);

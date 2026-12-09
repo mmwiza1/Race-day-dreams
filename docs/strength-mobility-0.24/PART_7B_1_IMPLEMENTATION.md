@@ -4,7 +4,8 @@ Checkpoint: **7B.1 (MEDIUM)**. Branch `feature/0.24-strength-mobility`, draft PR
 Started from the accepted 7A head `e3da6735`. Production code head: **`43905a0f`**. Tested head:
 **`5653c491`**, which changes only an Android test file (see §12).
 CI results, screenshot references and the final handover head are recorded in
-[§12](#12-verification-results) and in `CONTINUE_CODEX.md`.
+[§12](#12-verification-results) and in `CONTINUE_CODEX.md`. Full CI for 0.24 is consolidated into 7F
+(owner-amended strategy).
 
 No version change (still 0.23.0-test1 / 36). Nothing merged, nothing published.
 
@@ -320,23 +321,41 @@ implemented in 7B.1.
 The Android app, its instrumentation tests and iOS cannot be built in this container (no Android SDK,
 no KVM, no Xcode). CI covers them.
 
-**CI.** The first ready-PR run at `43905a0f` (Android run 48272143415) failed while compiling the
-instrumentation tests. The new capture test called `getOrNull`, an extension function the file does not import.
-`5653c491` uses the member `getOrElseNullable`, as the file already does elsewhere. Production
-source is identical. The full matrix then ran once at `5653c491`: Android API 28/35/36, formatting, guidance
-completeness, canonical screenshots, and the Apple shared and device jobs. Run IDs and results are
-recorded in `CONTINUE_CODEX.md` and the PR body once complete. The 0.23 Apple exception does not apply.
+**CI.** This was run under the original 7B.1 brief, before the owner amended the strategy.
+- Android run 48272143415 at `43905a0f` failed while compiling the instrumentation tests. The new
+  capture test called `getOrNull`, an extension function the file does not import. `5653c491` uses
+  the member `getOrElseNullable`, as the file already does elsewhere. Production source is identical.
+- The matrix restarted at `5653c491`, in Android run 48273865739 and shared run 48273865730. Before
+  the amendment arrived:
 
-**Screenshots:** `docs/screenshots/`, captured from the verified API 35 test build:
-- `exercise-alias-search.png`, `-dark.png`, `-large-font.png`: searching "Reverse Fly" puts Rear
-  Delt Fly first;
-- `exercise-thruster-renamed.png`, `-dark.png`, `-large-font.png`: the Thruster entry is shown as
-  "Dumbbell Thruster";
-- the same test asserts that "Forward Lunge" now shows `barbell-lunge` and not the hidden
-  `forward-lunge`.
+| Job | Result |
+|---|---|
+| Android API 28 (build, lint, 920 instrumentation tests) | **passed** |
+| Android API 36 (build, lint, 920 instrumentation tests) | **passed** |
+| Formatting | passed |
+| Guidance completeness | passed |
+| Apple device build | passed |
+| Android API 35 (instrumentation, captures, upgrade check) | cancelled at 10:33 UTC under the amended strategy, still running |
+| Apple shared | cancelled at 10:33 UTC under the amended strategy, still running |
 
-**APK size.** No art, resources or dependencies were added; the code change is small. The debug APK
-size from the CI artefact is recorded with the CI results. Release size is measured in 7F.
+**Owner-amended strategy (9 December).** Full CI is consolidated into 7F; see the
+[implementation plan](IMPLEMENTATION_PLAN.md#testing-and-ci-strategy-owner-amended-9-december).
+The two in-flight jobs were cancelled and PR #66 returned to draft. 7B.1 is therefore **not fully
+CI-verified**:
+- The API 35 run of the new capture test, the canonical screenshots and the Apple shared tests
+  (including `AppleCatalogueContinuityTest`) are first verified in 7F.
+- API 28 and 36 have already compiled and run the full instrumentation suite, including
+  `capturesCatalogueCorrectionsInAllDisplayModes`. **It passed on both.**
+
+**Screenshots.** Six captures are registered as required in `scripts/verify-dream-screenshots.py`:
+- `exercise-alias-search`, `-dark` and `-large-font`: "Reverse Fly" puts Rear Delt Fly first;
+- `exercise-thruster-renamed`, `-dark` and `-large-font`.
+
+The same test asserts that "Forward Lunge" shows `barbell-lunge`, not the hidden `forward-lunge`. The
+captures go into `docs/screenshots/` in the 7F canonical run. The 7B.1 brief's screenshot evidence
+is deferred to 7F by the amended strategy.
+
+**APK size.** No art, resources or dependencies were added; the code change is small. No APK size was measured in 7B.1; release size is measured in 7F.
 
 ## 13. First illustration batch: specifications for 7B.2
 
