@@ -15,7 +15,35 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.23 Part 6E: release of 0.23.0-test1 / 36
+## Current checkpoint — 0.24 Part 7A complete for owner review (investigation only)
+
+- **Branch and PR:**
+  - Branch `feature/0.24-strength-mobility`, from `main` at `524a3357` (published 0.23.0-test1 /
+    36), in the single 0.24 draft integration PR.
+  - 7A is documentation only, and was committed with `[skip ci]`.
+- **Read:**
+  - [PART_7A_INVESTIGATION.md](docs/strength-mobility-0.24/PART_7A_INVESTIGATION.md), which is
+    the index;
+  - the [implementation plan](docs/strength-mobility-0.24/IMPLEMENTATION_PLAN.md);
+  - the [findings register](docs/strength-mobility-0.24/FINDINGS_REGISTER.md).
+- **State:**
+  - No production code, version (still 36 / `0.23.0-test1`), CI or asset change.
+  - Main and the published release are unchanged.
+- **Key figures:**
+  - 246 exercise IDs today;
+  - issue #61 has 156 requirement rows, giving 106 new IDs and a projected 352 (347 displayed);
+  - 60 mobility identities;
+  - 96 new images, about +3.4 MB.
+- **Outstanding owner decisions:**
+  - D-1 to D-13 (D-1 is illustration production: this Claude session has no image-generation
+    tool);
+  - clarifications C-1 to C-8.
+- **Next authorised action:** none. Wait for owner approval of 7B, or 7B.1 under D-12.
+  - The plan's order is 7B.1 → 7B.2, then 7C and 7D, then 7E, then 7F.
+  - Issue #65 (programme intelligence and warm-ups) stays out of scope.
+  - The 0.23 Apple CI exception (N23-30) does not carry over.
+
+## Previous checkpoint — 0.23 Part 6E: release of 0.23.0-test1 / 36 (published)
 
 - **Branch:** `feature/0.23-native-ios`, PR #64 (ready). 6D was accepted at `aa39b4e4`.
   - Final production source: `20b740a9`.
