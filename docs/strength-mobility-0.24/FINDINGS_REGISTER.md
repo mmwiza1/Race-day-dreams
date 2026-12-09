@@ -33,7 +33,7 @@ Severity:
 | F24-11 | Neck has no body area (D-10) | Low | S | Plan | 7C |
 | F24-12 | The owner's 5 December session: only 3 of 13 items log cleanly, and the plank finisher only partly (no vest alternative). 9 items need new entries. | Medium | C | [Matrix](EXERCISE_REQUIREMENTS_MATRIX.md) | 7B.2, 7D |
 
-## Status after 7B.1 (code head `43905a0f`)
+## Status after 7B.1 (code head `43905a0f`, tested head `5653c491`)
 
 | ID | Status |
 |---|---|

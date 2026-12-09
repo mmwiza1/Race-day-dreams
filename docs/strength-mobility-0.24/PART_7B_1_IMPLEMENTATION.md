@@ -1,7 +1,8 @@
 # 0.24 Part 7B.1 — Catalogue corrections, aliases and logging conventions
 
 Checkpoint: **7B.1 (MEDIUM)**. Branch `feature/0.24-strength-mobility`, draft PR #66.
-Started from the accepted 7A head `e3da6735`. Production code head: **`43905a0f`**.
+Started from the accepted 7A head `e3da6735`. Production code head: **`43905a0f`**. Tested head:
+**`5653c491`**, which changes only an Android test file (see §12).
 CI results, screenshot references and the final handover head are recorded in
 [§12](#12-verification-results) and in `CONTINUE_CODEX.md`.
 
@@ -319,7 +320,10 @@ implemented in 7B.1.
 The Android app, its instrumentation tests and iOS cannot be built in this container (no Android SDK,
 no KVM, no Xcode). CI covers them.
 
-**CI.** One ready-PR run of the full matrix at `43905a0f`: Android API 28/35/36, formatting, guidance
+**CI.** The first ready-PR run at `43905a0f` (Android run 48272143415) failed while compiling the
+instrumentation tests. The new capture test called `getOrNull`, an extension function the file does not import.
+`5653c491` uses the member `getOrElseNullable`, as the file already does elsewhere. Production
+source is identical. The full matrix then ran once at `5653c491`: Android API 28/35/36, formatting, guidance
 completeness, canonical screenshots, and the Apple shared and device jobs. Run IDs and results are
 recorded in `CONTINUE_CODEX.md` and the PR body once complete. The 0.23 Apple exception does not apply.
 
