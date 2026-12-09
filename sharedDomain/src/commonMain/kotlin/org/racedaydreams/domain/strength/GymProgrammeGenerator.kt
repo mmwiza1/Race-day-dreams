@@ -269,7 +269,11 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
 
         @JvmStatic
         fun available(id: String?, equipment: Set<String>): Boolean {
-            if ("full gym" in equipment) return ExerciseCatalog.definition(id) != null
+            if ("full gym" in equipment)
+                return ExerciseCatalog.definition(id) != null &&
+                    ExerciseMetadataCatalog.find(id)
+                        ?.equipment()
+                        ?.availableWith(GymNowWorkouts.capabilities(equipment)) != false
             val definition = ExerciseCatalog.definition(id) ?: return false
             val known = id!!
             if (definition.equipment() in setOf("resistance bands", "stable step"))

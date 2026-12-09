@@ -11,6 +11,8 @@ class CatalogueCorrectionsContractTest {
     private val monday = CalendarDates.of(2026, 11, 9)
     private val legacy = setOf("lunge", "forward-lunge", "dumbbell-lunge", "row", "calf-raise")
 
+    private val added7b2 = setOf("bodyweight-bulgarian-split-squat", "bodyweight-walking-lunge")
+
     /** Every identity published in 0.23.0-test1. None may ever be removed. */
     private val publishedIds =
         listOf(
@@ -292,9 +294,12 @@ class CatalogueCorrectionsContractTest {
     fun noPublishedIdentityIsRemovedAndEveryEntryKeepsMetadataGuideAndArtwork() {
         val ids = ExerciseCatalog.definitions().map { it.exercise().id() }
         assertEquals(publishedIds.size, publishedIds.toSet().size)
-        assertEquals(246, ids.size)
+        assertEquals(248, ids.size)
         assertEquals(ids.size, ids.toSet().size)
-        assertEquals(publishedIds.toSet(), ids.toSet())
+        assertTrue(ids.containsAll(publishedIds))
+        // 0.24 Part 7B.2 appends new identities only; it never renames or removes one.
+        assertEquals(added7b2, ids.toSet() - publishedIds.toSet())
+        assertEquals(publishedIds, ids.take(publishedIds.size))
         for (id in ids) {
             assertNotNull(ExerciseMetadataCatalog.find(id), id)
             assertNotNull(TechniqueGuide.forExercise(id), id)
@@ -308,7 +313,7 @@ class CatalogueCorrectionsContractTest {
             ExerciseCatalog.definitions().associate {
                 it.exercise().name().lowercase() to it.exercise().id()
             }
-        assertEquals(246, names.size, "Display names stay unique.")
+        assertEquals(248, names.size, "Display names stay unique.")
         val owner = mutableMapOf<String, String>()
         for (definition in ExerciseCatalog.definitions()) {
             val id = definition.exercise().id()
@@ -439,7 +444,7 @@ class CatalogueCorrectionsContractTest {
             canonical,
         )
         val offered = ExerciseCatalog.selectable(ExerciseCatalog.exercises()).map { it.id() }
-        assertEquals(241, offered.size)
+        assertEquals(243, offered.size)
         assertTrue(offered.none { it in legacy })
         assertTrue(search("lunge").none { it.id() in legacy })
         assertTrue(search("row").none { it.id() in legacy })
@@ -447,7 +452,7 @@ class CatalogueCorrectionsContractTest {
         // Someone who already uses a hidden identity keeps seeing it.
         assertTrue(search("lunge", setOf("lunge")).any { it.id() == "lunge" })
         assertEquals(
-            242,
+            244,
             ExerciseCatalog.selectable(ExerciseCatalog.exercises(), setOf("row")).size,
         )
         // History search is unfiltered: it must still find old workouts.

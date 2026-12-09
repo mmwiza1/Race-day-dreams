@@ -104,7 +104,9 @@ class FocusedOneOffWorkoutTest {
             val label = group.name.lowercase()
             val available = GymNowWorkouts.capabilities(setOf(label))
             assertEquals(
-                ExerciseMetadata.Equipment.entries.filter { it.group() == group }.toSet(),
+                ExerciseMetadata.Equipment.entries
+                    .filter { it.group() == group && !it.specialist() }
+                    .toSet(),
                 available,
             )
             val request = request(setOf(label), setOf(muscle))
@@ -164,7 +166,8 @@ class FocusedOneOffWorkoutTest {
             GymNowWorkouts.capabilities(setOf("resistance bands", "band anchor")),
         )
         assertEquals(
-            ExerciseMetadata.Equipment.entries.toSet(),
+            // Specialist equipment needs explicit selection (0.24 Part 7B.2).
+            ExerciseMetadata.Equipment.entries.filterNot { it.specialist() }.toSet(),
             GymNowWorkouts.capabilities(setOf("full gym")),
         )
     }

@@ -74,7 +74,14 @@ data class ExerciseMetadata(
         OTHER,
     }
 
-    enum class Equipment(private val equipmentGroup: EquipmentGroup) {
+    /**
+     * [specialist] equipment is never implied by a broad label such as "full gym" or "machines"; it
+     * is available only when chosen explicitly (0.24 Part 7B.2).
+     */
+    enum class Equipment(
+        private val equipmentGroup: EquipmentGroup,
+        private val specialistOnly: Boolean = false,
+    ) {
         BARBELL(EquipmentGroup.BARBELL),
         EZ_BAR(EquipmentGroup.BARBELL),
         DUMBBELLS(EquipmentGroup.DUMBBELLS),
@@ -143,10 +150,12 @@ data class ExerciseMetadata(
         SKI_ERG(EquipmentGroup.MACHINES),
         // 0.24: appended so existing ordinals and stored names never move.
         SUSPENSION_TRAINER(EquipmentGroup.OTHER),
-        ENDLESS_ROPE_MACHINE(EquipmentGroup.MACHINES),
+        ENDLESS_ROPE_MACHINE(EquipmentGroup.MACHINES, specialistOnly = true),
         INCLINE_CHEST_PRESS_MACHINE(EquipmentGroup.MACHINES);
 
         fun group(): EquipmentGroup = equipmentGroup
+
+        fun specialist(): Boolean = specialistOnly
     }
 
     enum class Suitability {

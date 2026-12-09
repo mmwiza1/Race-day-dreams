@@ -52,8 +52,8 @@ class ExerciseSearchPolicyTest {
         assertTrue(search(null, excluded).none { it.id() in excluded })
         assertTrue(search("bench", excluded).none { it.id() in excluded })
         assertTrue(search("bench").any { it.id() == "bench-press" })
-        assertEquals(246, search(null).size)
-        assertEquals(246, catalogue.size)
+        assertEquals(248, search(null).size)
+        assertEquals(248, catalogue.size)
     }
 
     @Test

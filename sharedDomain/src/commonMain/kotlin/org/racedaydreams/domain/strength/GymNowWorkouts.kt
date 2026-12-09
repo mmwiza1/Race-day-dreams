@@ -342,9 +342,12 @@ object GymNowWorkouts {
         )
     }
 
-    /** Uses the same explicit equipment capabilities as live substitution. */
+    /**
+     * Uses the same explicit equipment capabilities as live substitution. Broad labels ("full gym",
+     * "machines") never imply specialist equipment such as an endless rope machine.
+     */
     fun capabilities(labels: Set<String>): Set<Equipment> {
-        if ("full gym" in labels) return Equipment.entries.toSet()
+        if ("full gym" in labels) return Equipment.entries.filterNot { it.specialist() }.toSet()
         return buildSet {
             for (label in labels) {
                 when (label) {
@@ -358,7 +361,7 @@ object GymNowWorkouts {
                         val group =
                             if (label == "machines") ExerciseMetadata.EquipmentGroup.MACHINES
                             else ExerciseMetadata.EquipmentGroup.CABLES
-                        Equipment.entries.filterTo(this) { it.group() == group }
+                        Equipment.entries.filterTo(this) { it.group() == group && !it.specialist() }
                     }
                     "pull-up bar" -> add(Equipment.PULL_UP_BAR)
                     "trap bar" -> add(Equipment.TRAP_BAR)
