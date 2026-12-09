@@ -15,7 +15,30 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.24 Part 7B.1 complete for owner review (catalogue corrections)
+## Current checkpoint — 0.24 Part 7B.2 awaiting artwork (strength catalogue expansion)
+
+- **Branch and PR:** `feature/0.24-strength-mobility`, draft PR #66, started from `217694ac`.
+  Production code commit **`3f44e68e`**; later commits are `[skip ci]` documentation. No CI was run
+  (AGENTS.md CI batching policy); PR #66 stays draft until 7F.
+- **Read:** [PART_7B_2_IMPLEMENTATION.md](docs/strength-mobility-0.24/PART_7B_2_IMPLEMENTATION.md),
+  [7b2-staged-definitions.json](docs/strength-mobility-0.24/7b2-staged-definitions.json),
+  [ILLUSTRATION_SPECS_7B2.md](docs/strength-mobility-0.24/ILLUSTRATION_SPECS_7B2.md), the findings
+  register (F24-19 to F24-22) and the CSV `status_7b2` column.
+- **Done in code:** specialist-equipment safeguard (`ENDLESS_ROPE_MACHINE` never implied by "full gym",
+  "machines" or "cables"); `bodyweight-bulgarian-split-squat` and `bodyweight-walking-lunge` (existing
+  art); F24-05 Core label; lateral band walk placement cue. Catalogue 248 IDs, 243 offered.
+- **Staged, not registered:** 51 new entries and 4 corrections, all fields ready. Integrate batch by
+  batch only after each image is reviewed against its spec and accepted (procedure: implementation
+  record §2.1). Never ship placeholders or weaken `ExerciseGuidanceAudit`.
+- **Local tests:** sharedDomain 719, sharedStorage 701, sharedHealth 26, all domain suites, guidance
+  audit 248/248 and 14/14, asset provenance, formatting: all passed.
+- **Blocked on:** artwork for batches 1–5 (53 images: 49 new, 4 replacements; none received). Also
+  owner input on the incline rope set-up, D-6 confirmation, C-1 and C-2.
+- **State:** version 0.23.0-test1 / 36; main and the published release unchanged.
+- **Next authorised action:** when the owner supplies artwork, review each image, integrate the
+  accepted batch with focused local tests, push with `[skip ci]`. Do not begin 7C without approval.
+
+## Previous checkpoint — 0.24 Part 7B.1 complete for owner review (catalogue corrections)
 
 - **Branch and PR:**
   - `feature/0.24-strength-mobility`, draft PR #66. 7B.1 started from the accepted 7A head `e3da6735`.

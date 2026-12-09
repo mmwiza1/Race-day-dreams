@@ -58,6 +58,25 @@ Severity:
 | F24-17 | Pushing and marking the PR ready within seconds produced one run with the draft payload, so the full matrix did not start. Fixed by re-sending the ready event. | Process | CI runs 48271657012 / 48272143415 | Handover note: wait for the push runs to register before marking ready |
 | F24-18 | Kettlebell-only users now receive split squat and reverse/lateral lunge in generated programmes (new alternatives) | Info | T | Intended effect of the kettlebell alternatives |
 
+## Status after 7B.2 (code `3f44e68e`; awaiting artwork)
+
+| ID | 7B.2 status |
+|---|---|
+| F24-01 | Still open until batch 1 #1 (loaded walking-lunge art). A bodyweight user now has `bodyweight-walking-lunge`, which correctly uses the existing unloaded image. |
+| F24-02 (cossack) / F24-03 | Staged with art-dependent corrections; batch 1 spec #3 revised to a barbell cossack (see F24-19). |
+| F24-05 | **Done:** Banded Pallof Press category is "Core". |
+| F24-15 | **Done:** `ENDLESS_ROPE_MACHINE` is specialist; broad labels ("full gym", "machines", "cables") and the legacy full-gym shortcut never imply it (`SpecialistEquipmentContractTest`). |
+| Row 48 | **Done:** lateral band walk placement cue. |
+
+## New in 7B.2
+
+| ID | Finding | Severity | Source | Target |
+|---|---|---|---|---|
+| F24-19 | `ExerciseConventions.load()` is per exercise: any dumbbell or kettlebell alternative makes the whole ID EACH_IMPLEMENT. Mixed entries such as `split-squat` and `reverse-lunge` (barbell plus the 7B.1 kettlebell alternatives) therefore derive EACH_IMPLEMENT even for barbell sets. Nothing displays or calculates with it yet. | Medium (for 7D) | S | 7D: resolve per set from the recorded set-up (with F24-16); no 7B.2 entry mixes barbell and hand-held loads |
+| F24-20 | Gym Now has no equipment label for a rope machine, so rope exercises are never offered there (only explicit-checkbox paths can select them). Adding a label changes the stored Settings list. | Low | S | 7D or issue #65 |
+| F24-21 | Batch 1 used two provisional IDs; reconciled to the matrix (`half-kneeling-single-arm-press`, `kettlebell-tandem-around-the-body-pass`) | Info | Docs | Done |
+| F24-22 | `FocusedCatalogueAdditions.Entry` supports bodyweight, single-setup, single-role entries only; loaded staged entries need the general catalogue path or an extended `Entry` at integration | Info | S | 7B.2 integration |
+
 ## Logging capability (L)
 
 | ID | Capability | Model change | Checkpoint |

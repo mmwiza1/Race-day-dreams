@@ -205,6 +205,8 @@ changes.
 
 ## 7B.2: strength and functional catalogue expansion
 
+> **Status (7B.2 checkpoint): awaiting artwork.** Safeguard, two art-ready entries and small fixes are in code (`3f44e68e`). The other 51 entries (the incline rope pull is split into seated and standing, and two timed rope entries were added; the upward rope pull and kneeling adductor slide are deferred) and 4 corrections are staged in [7b2-staged-definitions.json](7b2-staged-definitions.json), with specs in [ILLUSTRATION_SPECS_7B2.md](ILLUSTRATION_SPECS_7B2.md). Record: [PART_7B_2_IMPLEMENTATION.md](PART_7B_2_IMPLEMENTATION.md). Integration follows §2.1 of that record, batch by batch, with local tests only.
+
 **Scope:** the 51 new strength and functional IDs in the matrix (about 48 new images, 3 reused).
 That covers:
 - Zottman curl, cable rear-delt fly;

@@ -19,6 +19,19 @@ Machine-readable source: [`exercise-requirements-matrix.csv`](exercise-requireme
 It has one row per requested item, with the same columns as below. Generate the tables from the
 CSV rather than editing both.
 
+## 7B.2 status
+
+The CSV now has a `status_7b2` column for every 7B.2 row:
+- rows 31 and 57: **integrated** (`bodyweight-bulgarian-split-squat`, `bodyweight-walking-lunge`), reusing existing art;
+- row 40: split into `seated-incline-rope-pull` and `standing-incline-rope-pull` (C-3);
+- rows 38 and 39 also gain timed entries (`timed-seated-rope-pull`, `timed-standing-rope-pull`, D-3);
+- row 48: placement cue done;
+- rows 10 (C-1) and 42 (C-2): deferred; row 82 (suitcase lunge): not recommended now;
+- every other 7B.2 row: **staged, awaiting art**, with its batch and IDs.
+
+Full staged fields: [7b2-staged-definitions.json](7b2-staged-definitions.json). Record:
+[PART_7B_2_IMPLEMENTATION.md](PART_7B_2_IMPLEMENTATION.md).
+
 ## Classification key
 
 | Class | Meaning |
