@@ -342,3 +342,11 @@ Recommended route, for the owner to decide:
    needed: owner-supplied art from the specs, or a later approval for image generation. The 3D
    renderer can supply exact pose references for either.
 4. Record every derived image in `asset-provenance.json` with its source assets.
+
+## 16. Reference-library validation (9 December)
+
+After Codex added the exercise artwork kit (`a1f133db`), the Zottman curl and tall-kneeling press
+were rebuilt from kit frames and one bird dog was attempted; the pistol from §11–§15 was kept as
+the comparison. Results, scores and the library maintenance proposal are in
+[LIBRARY_VALIDATION.md](LIBRARY_VALIDATION.md). In short: 85, 88 and 61; none production-ready;
+the kit removes compositing and identity problems where frames exist, but cannot supply missing poses.

@@ -66,7 +66,15 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   crops, transparent equipment, a searchable manifest and a provider-independent workflow.
   Use the benchmark, manifest and 7B.2 specs to select references. Three dry runs document
   where a fresh pose is still needed. The kit is development-only and is linked from AGENTS.md.
-- **Next authorised action:** use the kit when the owner approves the next guide work.
+- **Kit validation (9 December, owner request):** see
+  [LIBRARY_VALIDATION.md](docs/strength-mobility-0.24/LIBRARY_VALIDATION.md) and
+  `artwork-poc/library/` (script `scripts/exercise_art_assets/kit_validation.py`). Zottman 85 (kit curl
+  frames are mid-range; no start or top frames), tall-kneeling press 88 (no pad asset; soft at 100%),
+  bird dog 61 (rejected: no contralateral pose; cut-outs fail). Pistol kept from `third/`. None
+  production-ready. Smallest library fixes: pad/mat cutout, Zottman frame set, quadruped reach,
+  larger crops. Awaiting owner review.
+- **Next authorised action:** none until the owner reviews the kit validation.
+  Previously: use the kit when the owner approves the next guide work.
   Review each candidate against the existing spec and benchmark before integration.
   The staged 7B.2 guides and 7C remain at their existing checkpoints.
 

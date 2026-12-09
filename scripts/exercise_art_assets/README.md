@@ -17,3 +17,9 @@ Run from the repository root (WORK is any scratch directory):
 `artlib.py` holds the reusable helpers (figure masks, background model, object removal, part
 placement, house background, shadows and arrows). Findings: 
 `docs/strength-mobility-0.24/ARTWORK_PRODUCTION_POC.md` §11–§15.
+
+## Reference-library validation
+
+`kit_validation.py OUT_DIR [zottman|kneeling|bird]` builds candidates from
+`docs/exercise-artwork/reference-library/` only; `library_comparison.py OUT_DIR` writes the review
+sheets. See `docs/strength-mobility-0.24/LIBRARY_VALIDATION.md`.
