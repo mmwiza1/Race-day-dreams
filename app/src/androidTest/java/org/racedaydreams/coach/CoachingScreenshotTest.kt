@@ -1845,7 +1845,8 @@ class CoachingScreenshotTest {
 
     private fun hasTestTagPrefix(prefix: String) =
         androidx.compose.ui.test.SemanticsMatcher("test tag starts with $prefix") {
-            it.config.getOrNull(SemanticsProperties.TestTag)?.startsWith(prefix) == true
+            it.config.getOrElseNullable(SemanticsProperties.TestTag) { null }?.startsWith(prefix) ==
+                true
         }
 
     @Test
