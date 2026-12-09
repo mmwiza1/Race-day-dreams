@@ -486,8 +486,9 @@ Clarifications needed before the related entries are built:
 
 ## Testing and CI strategy (owner-amended, 9 December)
 
-This replaces any earlier per-checkpoint CI instruction in this plan or in the 7B.1 brief. **Later
-agents must not reintroduce checkpoint-wide CI runs.**
+This replaces any earlier per-checkpoint CI instruction in this plan or in the 7B.1 brief. It applies
+the permanent owner policy in `AGENTS.md`, "Mandatory CI batching". **Later agents must not
+reintroduce checkpoint-wide CI runs.**
 
 **Checkpoints 7B.1, 7B.2, 7C, 7D and 7E**
 

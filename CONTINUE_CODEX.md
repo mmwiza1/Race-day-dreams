@@ -46,7 +46,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   - Do not modify CI workflows and do not weaken tests.
   - Full Android API 28/35/36, optimised Android, Apple shared, iOS UI, the device build and canonical screenshots run **once in 7F**, together with every mandatory pre-merge and publication gate, including the authentic production-signed pre-publication upgrade.
   - If a change genuinely needs earlier CI that cannot be run locally, explain why and ask the owner first.
-  - Details: [implementation plan](docs/strength-mobility-0.24/IMPLEMENTATION_PLAN.md#testing-and-ci-strategy-owner-amended-9-december).
+  - This is also permanent owner policy in [AGENTS.md](AGENTS.md#mandatory-ci-batching--permanent-owner-policy-9-december-2026) (commit `c7820d1b`). Details: [implementation plan](docs/strength-mobility-0.24/IMPLEMENTATION_PLAN.md#testing-and-ci-strategy-owner-amended-9-december).
 - **Process note F24-17 (for 7F):** after pushing, wait for the push-event runs to register before marking the PR ready, otherwise the ready event is merged into a draft-payload run.
 - **Deferred:**
   - to 7B.2 (need art): walking-lunge, pistol-squat, cossack-squat, loaded tibialis-raise, the lateral band walk placement cue, and the Trunk/Core label (F24-05);
