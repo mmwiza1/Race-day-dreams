@@ -38,7 +38,12 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   equipment-dependent load conventions (F24-19) scheduled for 7D.
 - **Blocked on:** artwork for batches 1–5 (53 images: 49 new, 4 replacements; none received).
 - **State:** version 0.23.0-test1 / 36; main and the published release unchanged.
-- **Next authorised action:** await the first artwork batch; then review each image, integrate the
+- **Artwork proof of concept (owner request):** [ARTWORK_PRODUCTION_POC.md](docs/strength-mobility-0.24/ARTWORK_PRODUCTION_POC.md).
+  No image-generation tool exists in this environment; `scripts/exercise_art/` renders original
+  vector art (Python → SVG → local Chromium → WebP). The three POC images are technically accurate
+  but visibly flatter than the painted benchmark. Owner decision pending: image API (recommended,
+  needs approval for key, host and cost), hybrid, or vector style. Nothing integrated.
+- **Next authorised action:** await the owner's artwork-production decision or the first artwork batch; then review each image, integrate the
   accepted batch with focused local tests, push with `[skip ci]`. Do not begin 7C without approval.
 
 ## Previous checkpoint — 0.24 Part 7B.1 complete for owner review (catalogue corrections)

@@ -178,3 +178,7 @@ The non-artwork portion is **accepted**; the checkpoint remains **awaiting artwo
 
 No full CI, merge, publication or version change is authorised. Next action: review the first artwork
 batch when supplied.
+
+## 10. Artwork production proof of concept
+
+See [ARTWORK_PRODUCTION_POC.md](ARTWORK_PRODUCTION_POC.md): three original programmatic images (pistol squat, Zottman curl, tall-kneeling press), reviewed against their specs, with options for autonomous production. Not integrated.
