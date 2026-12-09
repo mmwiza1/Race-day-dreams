@@ -95,6 +95,26 @@ fingerprint=$(sed -n 's/^INSTRUMENTATION_STATUS: fingerprint=\([0-9a-f]\{64\}\).
 test -n "$fingerprint"
 echo "UPGRADE_CHECK seeded 9000 with data fingerprint $fingerprint"
 
+# 0.23 6E: keep the seeded data directory for the signed upgrade check (this run, then the publish
+# job's authentic check against the published APK). Root is needed only to read app-private data.
+seed_out=${RDD_UPGRADE_SEED_OUT:-}
+if [ -n "$seed_out" ]; then
+    adb root >/dev/null
+    adb wait-for-device
+    test "$(adb shell id -u | tr -d '\r')" = 0
+    adb shell am force-stop "$pkg"
+    rm -rf "$work/seed"
+    mkdir -p "$work/seed" "$(dirname "$seed_out")"
+    for part in databases shared_prefs files; do
+        if adb shell "[ -d /data/data/$pkg/$part ]"; then
+            adb pull "/data/data/$pkg/$part" "$work/seed/" >/dev/null
+        fi
+    done
+    tar -czf "$seed_out" -C "$work/seed" .
+    python3 scripts/upgrade-snapshot.py snapshot "$work/seed" "$work/seed.json"
+    echo "UPGRADE_CHECK kept the seeded data for the signed upgrade check"
+fi
+
 adb install -r "$work/new.apk" | grep -q Success
 test "$(installed_code)" = 9001
 adb push "$work/next.apk" /data/local/tmp/rdd-next.apk >/dev/null
@@ -111,3 +131,10 @@ test "$(installed_code)" = 9001
 instrument verify -e class org.racedaydreams.data.UpgradePathTest#userDataSurvivesTheUpdate \
     -e expectedFingerprint "$fingerprint" -e installedVersionCode 9001
 echo "UPGRADE_CHECK Android refused the differently signed and the older build; data unchanged"
+
+if [ -n "$seed_out" ]; then
+    # Exercise the publication's signed upgrade check on the same-key test builds, so the exact
+    # script is proven on every ready PR before main ever relies on it.
+    printf '%s\n' "$fingerprint_a" > "$work/pin-a.sha256"
+    sh scripts/verify-signed-upgrade.sh "$work/old.apk" "$work/new.apk" "$seed_out" "$work/pin-a.sha256"
+fi

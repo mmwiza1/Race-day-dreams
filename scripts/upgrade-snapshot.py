@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Snapshots and compares an app's on-device data for the signed upgrade check.
+
+`snapshot DIR OUT` reads every SQLite database in DIR/databases (with its WAL, if any) and the
+preference files in DIR/shared_prefs. It records each table's rows, PRAGMA integrity_check and
+PRAGMA foreign_key_check, and fails if a database is damaged or has a foreign-key violation.
+
+`compare BEFORE AFTER --mode identical|preserved` compares two snapshots:
+  identical  every table and preference file is exactly the same (before the new version runs);
+  preserved  every row and preference key that existed before still exists unchanged (after the
+             new version has run, which may add rows, for example its weekly review).
+"""
+import argparse
+import json
+import shutil
+import sqlite3
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+
+def _rows(connection, table):
+    columns = [row[1] for row in connection.execute(f'PRAGMA table_info("{table}")')]
+    values = connection.execute(f'SELECT * FROM "{table}"').fetchall()
+    rows = sorted(json.dumps([_cell(v) for v in row], ensure_ascii=False) for row in values)
+    return {'columns': columns, 'rows': rows}
+
+
+def _cell(value):
+    if isinstance(value, bytes):
+        return {'blob': value.hex()}
+    if isinstance(value, float):
+        return {'real': repr(value)}
+    return value
+
+
+def _database(path):
+    with tempfile.TemporaryDirectory() as work:
+        # Read a copy (with its WAL and shared memory) so the device files are never changed.
+        copy = Path(work) / path.name
+        for suffix in ('', '-wal', '-shm'):
+            source = path.with_name(path.name + suffix)
+            if source.exists():
+                shutil.copyfile(source, copy.with_name(copy.name + suffix))
+        connection = sqlite3.connect(copy)
+        try:
+            integrity = [row[0] for row in connection.execute('PRAGMA integrity_check')]
+            violations = connection.execute('PRAGMA foreign_key_check').fetchall()
+            tables = [
+                row[0]
+                for row in connection.execute(
+                    "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name"
+                )
+            ]
+            return {
+                'integrity': integrity,
+                'foreign_key_violations': len(violations),
+                'user_version': connection.execute('PRAGMA user_version').fetchone()[0],
+                'tables': {table: _rows(connection, table) for table in tables},
+            }
+        finally:
+            connection.close()
+
+
+def _preferences(path):
+    entries = {}
+    for element in ET.parse(path).getroot():
+        name = element.get('name')
+        if element.tag == 'set':
+            value = sorted(child.text or '' for child in element)
+        elif element.tag == 'string':
+            value = element.text or ''
+        else:
+            value = element.get('value')
+        entries[name] = [element.tag, value]
+    return entries
+
+
+def snapshot(directory, output):
+    directory = Path(directory)
+    databases = {}
+    for path in sorted((directory / 'databases').glob('*')):
+        if path.is_file() and not path.name.endswith(('-wal', '-shm', '-journal')):
+            databases[path.name] = _database(path)
+    preferences = {
+        path.name: _preferences(path) for path in sorted((directory / 'shared_prefs').glob('*.xml'))
+    }
+    if not databases:
+        raise SystemExit(f'UPGRADE_SNAPSHOT no database in {directory}')
+    problems = [
+        f'{name}: integrity {db["integrity"]}, {db["foreign_key_violations"]} foreign-key violations'
+        for name, db in databases.items()
+        if db['integrity'] != ['ok'] or db['foreign_key_violations']
+    ]
+    Path(output).write_text(json.dumps({'databases': databases, 'preferences': preferences}))
+    rows = sum(len(t['rows']) for db in databases.values() for t in db['tables'].values())
+    tables = sum(len(db['tables']) for db in databases.values())
+    print(
+        f'UPGRADE_SNAPSHOT {len(databases)} databases, {tables} tables, {rows} rows, '
+        f'{len(preferences)} preference files; integrity ok and 0 foreign-key violations'
+        if not problems
+        else 'UPGRADE_SNAPSHOT ' + '; '.join(problems)
+    )
+    if problems:
+        raise SystemExit(1)
+
+
+def compare(before, after, mode):
+    before = json.loads(Path(before).read_text())
+    after = json.loads(Path(after).read_text())
+    problems, added = [], []
+    for name, old in before['databases'].items():
+        new = after['databases'].get(name)
+        if new is None:
+            problems.append(f'database {name} is missing')
+            continue
+        if new['user_version'] != old['user_version'] and mode == 'identical':
+            problems.append(f'{name} user_version {old["user_version"]} -> {new["user_version"]}')
+        for table, rows in old['tables'].items():
+            current = new['tables'].get(table)
+            if current is None:
+                problems.append(f'{name}.{table} is missing')
+                continue
+            if current['columns'] != rows['columns']:
+                problems.append(f'{name}.{table} columns changed')
+                continue
+            remaining = list(current['rows'])
+            missing = 0
+            for row in rows['rows']:
+                try:
+                    remaining.remove(row)
+                except ValueError:
+                    missing += 1
+            if missing:
+                problems.append(f'{name}.{table}: {missing} existing rows changed or removed')
+            if remaining:
+                if mode == 'identical':
+                    problems.append(f'{name}.{table}: {len(remaining)} rows added before launch')
+                else:
+                    added.append(f'{name}.{table} +{len(remaining)}')
+    for name, entries in before['preferences'].items():
+        current = after['preferences'].get(name)
+        if current is None:
+            problems.append(f'preferences {name} are missing')
+            continue
+        for key, value in entries.items():
+            if current.get(key) != value:
+                problems.append(f'preference {name}:{key} changed or removed')
+        if mode == 'identical' and set(current) != set(entries):
+            problems.append(f'preferences {name} gained keys before launch')
+    if problems:
+        print('UPGRADE_COMPARE ' + mode + ' FAILED: ' + '; '.join(problems))
+        raise SystemExit(1)
+    rows = sum(len(t['rows']) for db in before['databases'].values() for t in db['tables'].values())
+    detail = f'; added: {", ".join(added)}' if added else ''
+    print(f'UPGRADE_COMPARE {mode}: all {rows} existing rows and every preference kept{detail}')
+
+
+def main(argv):
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest='command', required=True)
+    take = commands.add_parser('snapshot')
+    take.add_argument('directory')
+    take.add_argument('output')
+    check = commands.add_parser('compare')
+    check.add_argument('before')
+    check.add_argument('after')
+    check.add_argument('--mode', choices=('identical', 'preserved'), required=True)
+    args = parser.parse_args(argv)
+    if args.command == 'snapshot':
+        snapshot(args.directory, args.output)
+    else:
+        compare(args.before, args.after, args.mode)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

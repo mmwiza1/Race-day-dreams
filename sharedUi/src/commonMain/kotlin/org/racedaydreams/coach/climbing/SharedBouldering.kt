@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import org.racedaydreams.coach.*
+import org.racedaydreams.coach.DestructiveConfirmation
 import org.racedaydreams.domain.climbing.*
 import org.racedaydreams.domain.presentation.DashboardAnalytics.Period
 import org.racedaydreams.domain.time.Instant
@@ -756,24 +757,33 @@ fun SharedBoulderingSession(
         TextButton(onClick = { confirmDiscard = true }, modifier = Modifier.heightIn(min = 48.dp)) {
             Text("Discard session")
         }
-    if (confirmDiscard)
-        AlertDialog(
-            onDismissRequest = { confirmDiscard = false },
-            title = { Text("Discard this session?") },
-            text = { Text("Its ${plural(target.problems.size, "problem")} will not be saved.") },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        confirmDiscard = false
-                        model.discardDraft()
-                        onBack()
-                    }
-                ) {
-                    Text("Discard")
-                }
-            },
-            dismissButton = { TextButton(onClick = { confirmDiscard = false }) { Text("Keep") } },
-        )
+    if (confirmDiscard) {
+        val discard = {
+            confirmDiscard = false
+            model.discardDraft()
+            onBack()
+        }
+        DestructiveConfirmation(
+            "Discard this session?",
+            "Its ${plural(target.problems.size, "problem")} will not be saved.",
+            "Discard",
+            "Keep",
+            discard,
+            { confirmDiscard = false },
+        ) {
+            AlertDialog(
+                onDismissRequest = { confirmDiscard = false },
+                title = { Text("Discard this session?") },
+                text = {
+                    Text("Its ${plural(target.problems.size, "problem")} will not be saved.")
+                },
+                confirmButton = { TextButton(onClick = discard) { Text("Discard") } },
+                dismissButton = {
+                    TextButton(onClick = { confirmDiscard = false }) { Text("Keep") }
+                },
+            )
+        }
+    }
     val shown = editingProblem
     if (adding || shown != null)
         ProblemEditor(
@@ -1136,24 +1146,29 @@ fun SharedBoulderingDetail(
     TextButton(onClick = { confirm = true }, modifier = Modifier.heightIn(min = 48.dp)) {
         Text("Delete session")
     }
-    if (confirm)
-        AlertDialog(
-            onDismissRequest = { confirm = false },
-            title = { Text("Delete this session?") },
-            text = { Text("This removes the session and its problems from this device.") },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        confirm = false
-                        model.delete(session.id)
-                        onBack()
-                    }
-                ) {
-                    Text("Delete")
-                }
-            },
-            dismissButton = { TextButton(onClick = { confirm = false }) { Text("Keep") } },
-        )
+    if (confirm) {
+        val delete = {
+            confirm = false
+            model.delete(session.id)
+            onBack()
+        }
+        DestructiveConfirmation(
+            "Delete this session?",
+            "This removes the session and its problems from this device.",
+            "Delete",
+            "Keep",
+            delete,
+            { confirm = false },
+        ) {
+            AlertDialog(
+                onDismissRequest = { confirm = false },
+                title = { Text("Delete this session?") },
+                text = { Text("This removes the session and its problems from this device.") },
+                confirmButton = { TextButton(onClick = delete) { Text("Delete") } },
+                dismissButton = { TextButton(onClick = { confirm = false }) { Text("Keep") } },
+            )
+        }
+    }
 }
 
 /** Every saved session, newest first. */

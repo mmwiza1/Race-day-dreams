@@ -19,7 +19,7 @@ internal fun AppleRunningTrends(
     val zone = TimeZone.currentSystemDefault().id
     val presentation = appleHomePresentation(state)
     CoachPage {
-        CoachButton("Back", back)
+        if (!org.racedaydreams.coach.LocalHostProvidesNavigation.current) CoachButton("Back", back)
         SharedTrainingTrends(
             state.activities,
             today,

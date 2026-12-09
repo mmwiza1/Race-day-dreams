@@ -79,7 +79,7 @@ private fun AppleScheduleEditor(support: SqliteRunningSupportArchives) {
                 )
             }
     }
-    CoachTextInput("Unavailable date (YYYY-MM-DD)", date, { date = it })
+    AppleDateField("Unavailable date", "Unavailable date (YYYY-MM-DD)", date, { date = it })
     TextButton(
         onClick = {
             try {

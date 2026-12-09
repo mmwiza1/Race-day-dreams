@@ -14,6 +14,9 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.*
+import org.racedaydreams.coach.HostDialogTitle
+import org.racedaydreams.coach.hostDialogKeyboard
+import org.racedaydreams.coach.rememberHostDialogKeyboard
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.*
 
@@ -75,14 +78,18 @@ fun SharedStrengthProgrammeBuilderScreen(
         if (!state.loading && section == "edit" && state.draft == null) section = "drafts"
     }
     backHandler { back() }
+    val hostBack = org.racedaydreams.coach.LocalHostProvidesNavigation.current
     key(section) {
         CoachPage {
-            TextButton(onClick = ::back, enabled = !state.busy) {
-                Text(
-                    if (section == "preview") "Edit draft"
-                    else if (section == "edit") "Saved drafts" else "Back"
-                )
-            }
+            // The drafts list's "Back" only leaves this screen; a host with native navigation (iOS)
+            // already has that. "Edit draft" and "Saved drafts" move within it and always stay.
+            if (section == "preview" || section == "edit" || !hostBack)
+                TextButton(onClick = ::back, enabled = !state.busy) {
+                    Text(
+                        if (section == "preview") "Edit draft"
+                        else if (section == "edit") "Saved drafts" else "Back"
+                    )
+                }
             CoachHeading(
                 if (section == "drafts") "Strength programmes"
                 else if (section == "preview") "Review programme" else "Programme builder"
@@ -665,7 +672,16 @@ private fun ProgrammeSettingsDialog(
     ) {
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         ProgrammeField(name, { name = it }, "Programme name")
-        ProgrammeField(date, { date = it }, "Start date · dd/mm/yyyy")
+        HostFormattedDateField(
+            "Start date",
+            date,
+            { date = it },
+            true,
+            presentation.parseInputDate,
+            presentation.formatInputDate,
+        ) {
+            ProgrammeField(date, { date = it }, "Start date · dd/mm/yyyy")
+        }
         Text("Goal")
         ProgrammeChips(GymProgramme.Goal.values().map { it.name }, goal) { goal = it }
         Text("Priority")
@@ -827,12 +843,15 @@ private fun ProgrammeFormDialog(
     save: () -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val keyboard = rememberHostDialogKeyboard()
     AlertDialog(
         onDismissRequest = { if (!state.busy) close() },
-        title = { Text(title) },
+        title = { HostDialogTitle(title, keyboard) },
         text = {
             Column(
-                Modifier.verticalScroll(rememberScrollState()).imePadding(),
+                Modifier.verticalScroll(rememberScrollState())
+                    .imePadding()
+                    .hostDialogKeyboard(keyboard),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }

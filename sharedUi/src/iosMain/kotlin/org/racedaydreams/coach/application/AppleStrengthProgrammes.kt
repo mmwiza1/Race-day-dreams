@@ -48,7 +48,8 @@ internal fun AppleStrengthProgrammes(
     }
     if (reviewDraftId != null && generated.draft?.id() != reviewDraftId) {
         CoachPage {
-            CoachButton("Back", onBack)
+            if (!org.racedaydreams.coach.LocalHostProvidesNavigation.current)
+                CoachButton("Back", onBack)
             Text(
                 if (generated.busy) "Loading saved preview…"
                 else generated.error ?: "Loading saved preview…"

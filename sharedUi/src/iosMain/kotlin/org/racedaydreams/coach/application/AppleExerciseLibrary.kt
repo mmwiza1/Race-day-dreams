@@ -94,7 +94,8 @@ internal fun AppleExerciseLibrary(session: AppleCoachSession<*>, back: () -> Uni
         }
         else ->
             androidx.compose.foundation.layout.Column {
-                androidx.compose.material3.TextButton(onClick = back) { Text("Back to Gym") }
+                if (!org.racedaydreams.coach.LocalHostProvidesNavigation.current)
+                    androidx.compose.material3.TextButton(onClick = back) { Text("Back to Gym") }
                 Box(Modifier.weight(1f)) {
                     SharedExerciseBrowseScreen(
                         state,
@@ -157,7 +158,7 @@ private fun number(value: Double): String {
 @Composable
 internal fun AppleStrengthRecord(state: CoachUiState, source: String, back: () -> Unit) =
     CoachPage {
-        CoachButton("Back", back)
+        if (!org.racedaydreams.coach.LocalHostProvidesNavigation.current) CoachButton("Back", back)
         CoachHeading("Recorded strength workout")
         val workout = state.strengthSessions.firstOrNull { it.id() == source }
         if (workout == null) Text("This source workout is unavailable.")

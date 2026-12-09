@@ -11,6 +11,8 @@ Part 5A authorized investigation. The owner subsequently approved narrow Part 5B
 
 Part 5B corrected H22-01, H22-03 and the reproduced repeated treadmill submission H22-04. The Apple Native probe confirmed recoverable persistence across H22-05 cancellation boundaries. Active-recorder navigation remains a reproduction candidate. See the [5B result](PART_5B_IMPLEMENTATION.md). Part 5C corrected H22-02 and the update-notification crash, and recorded H22-06 as not reproduced with no production change. See the [5C result](PART_5C_IMPLEMENTATION.md). Part 5D remains owner-gated. Part 5D retained R8 and resource shrinking (−54.6% APK bytes against the matched build) and resolved Guava 33.7.2-android, with optimised-build verification at API 28/35/36. It also corrected a navigation-graph race in the 5C routing. See the [5D record](PART_5D_IMPLEMENTATION.md).
 
+Part 5E published 0.22.0-test1 / 35 from main `ebd22263`, after a test-only correction (PR #63) to a timing race found by the new optimised release gate. The authentic signed 0.21 → 0.22 upgrade preserved all data. See the [5E release record](PART_5E_RELEASE.md). The 0.22 remediation sequence is complete. Next: iOS reminder-tap routing in 0.23 and issue #61 in 0.24, each subject to owner approval.
+
 ## Owner decisions
 
 1. **Date policy approved for 5B.** Athlete-facing views use an explicit recorded offset and fall back to the device zone otherwise. Historical data is not rewritten.

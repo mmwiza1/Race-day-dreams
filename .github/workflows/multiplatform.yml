@@ -58,6 +58,7 @@ jobs:
           cmp THIRD_PARTY.md app/src/main/assets/third_party.md
           java -cp domain/build/offline-tests scripts/ExerciseGuidanceAudit.java
           python3 scripts/test-screenshot-source.py
+          python3 scripts/test-ios-ui-scope.py
       - name: Compile the existing Android app and instrumentation APK
         run: ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
       - name: Enable emulator acceleration
@@ -115,7 +116,11 @@ jobs:
       pull-requests: read
     runs-on: macos-26-intel
     # Allow the simulator verification steps to finish and upload evidence on slower hosts.
-    timeout-minutes: 85
+    timeout-minutes: 110
+    # Part 6B: pin Xcode 26.6 (build 17F113), the runner image's verified default (image
+    # macos-26 20260824.0517 installs 26.0.1–26.6). The first step fails clearly if it disappears.
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -148,7 +153,8 @@ jobs:
               echo "Changed files unavailable; running the iOS UI suite to stay safe."
               changed=iosApp/
             fi
-            if printf '%s\n' "$changed" | grep -Eq '^(iosApp/|scripts/check-ios-startup|\.github/workflows/multiplatform\.yml$|[^/]+/src/(ios|apple|native)[A-Za-z]*/)'; then
+            # N23-25: the decision lives in a script with its own large-list regression test.
+            if [ "$(scripts/ios-ui-scope.sh <<<"$changed")" = true ]; then
               ui=true
             fi
           fi
@@ -156,7 +162,10 @@ jobs:
           echo "iOS launch and UI suite: $ui"
       - name: Inspect actual Apple toolchain and simulator availability
         run: |
-          xcodebuild -version
+          set -euo pipefail
+          ls -d /Applications/Xcode*.app
+          xcodebuild -version | tee "$RUNNER_TEMP/xcode-version.txt"
+          grep -qx 'Build version 17F113' "$RUNNER_TEMP/xcode-version.txt"
           xcrun simctl list devices available
       # Keep Native tests and Compose framework code generation separately observable and
       # avoid overlapping heavy Native work on cold runners; no test is omitted.
@@ -421,26 +430,37 @@ jobs:
       - name: Exercise workout persistence through the iOS app
         id: ios_workout_ui
         if: ${{ steps.ios_scope.outputs.ui == 'true' && (!cancelled() && steps.ios_workout_build.outcome == 'success') }}
-        timeout-minutes: 32
+        # 33 min in run 47922342332 before Part 6C added eight NativeShellTests cases.
+        timeout-minutes: 75
         shell: bash
         run: |
           set -euo pipefail
           run_suite() {
-            local name="$1" allowance="$2" filter="$3"
+            local name="$1" allowance="$2"
+            shift 2
             xcodebuild test-without-building -project iosApp/RaceDayDreams.xcodeproj \
               -scheme RaceDayDreams -destination "platform=iOS Simulator,id=$RDD_IOS_UI_SIMULATOR" \
               -parallel-testing-enabled NO -derivedDataPath "$RUNNER_TEMP/rdd-ios-ui" \
               -test-timeouts-enabled YES -maximum-test-execution-time-allowance "$allowance" \
-              "$filter" -resultBundlePath "$RUNNER_TEMP/rdd-ios-$name.xcresult" \
+              "$@" -resultBundlePath "$RUNNER_TEMP/rdd-ios-$name.xcresult" \
               2>&1 | tee "$RUNNER_TEMP/rdd-ios-$name.log"
           }
           # This case changes location authorisation, relaunches several times and took 324 s
-          # in run 47072815457. Run it last in a separate XCTest invocation. All other cases,
-          # including future additions, still run in the first invocation.
+          # in run 47072815457. Run it in a separate XCTest invocation. All other cases
+          # (except NativeShellTests, below), including future additions, run in the first.
           favourite='RaceDayDreamsUITests/RunningWorkoutPersistenceTests/testFavouriteSurvivesRelaunchWithoutLocationPermission'
+          # Part 6B native shell (tabs, stacks, Settings sheet, minimised recording, lifecycle
+          # checkpoints and light/dark review screenshots) and the Part 6C native interactions
+          # (date pickers, alerts, keyboard Done): their own invocation and result bundle.
+          shell='RaceDayDreamsUITests/NativeShellTests'
+          # The lifecycle checkpoints deliberately repeat tab switches, push/pop, Settings and
+          # recording cycles in one launch and took 382 s in run 47892629860: own invocation.
+          lifecycle="$shell/testLifecycleCheckpoints"
           result=0
-          run_suite workout 300 "-skip-testing:$favourite" || result=$?
+          run_suite workout 300 "-skip-testing:$favourite" -skip-testing:"$shell" || result=$?
           run_suite favourite 420 "-only-testing:$favourite" || result=$?
+          run_suite shell 300 "-only-testing:$shell" "-skip-testing:$lifecycle" || result=$?
+          run_suite lifecycle 600 "-only-testing:$lifecycle" || result=$?
           exit "$result"
       - uses: actions/upload-artifact@v4
         if: ${{ steps.ios_scope.outputs.ui == 'true' && (always()) }}
@@ -451,6 +471,10 @@ jobs:
             ${{ runner.temp }}/rdd-ios-workout.log
             ${{ runner.temp }}/rdd-ios-favourite.xcresult
             ${{ runner.temp }}/rdd-ios-favourite.log
+            ${{ runner.temp }}/rdd-ios-shell.xcresult
+            ${{ runner.temp }}/rdd-ios-shell.log
+            ${{ runner.temp }}/rdd-ios-lifecycle.xcresult
+            ${{ runner.temp }}/rdd-ios-lifecycle.log
           if-no-files-found: ignore
       - name: Export named iOS review screenshots
         # Evidence for visual review (e.g. the shared dashboards); not a pass/fail gate.
@@ -465,8 +489,33 @@ jobs:
           xcrun xcresulttool export attachments --path "$RUNNER_TEMP/rdd-ios-workout.xcresult" --output-path "$out"
           mkdir -p "$out/favourite"
           xcrun xcresulttool export attachments --path "$RUNNER_TEMP/rdd-ios-favourite.xcresult" --output-path "$out/favourite"
-          ls -la "$out"
-          test -s "$out/manifest.json" && test -s "$out/favourite/manifest.json"
+          mkdir -p "$out/shell"
+          xcrun xcresulttool export attachments --path "$RUNNER_TEMP/rdd-ios-shell.xcresult" --output-path "$out/shell"
+          mkdir -p "$out/lifecycle"
+          xcrun xcresulttool export attachments --path "$RUNNER_TEMP/rdd-ios-lifecycle.xcresult" --output-path "$out/lifecycle"
+          ls -la "$out" "$out/shell" "$out/lifecycle"
+          test -s "$out/manifest.json" && test -s "$out/favourite/manifest.json" && test -s "$out/shell/manifest.json" && test -s "$out/lifecycle/manifest.json"
+          # Reviewable native-shell screenshot bytes, as the Android workflow logs its canonical
+          # renders: text-only repository connectors can reconstruct them. UI-test fixtures only
+          # (a separate empty database); downscaled JPEG copies keep the log small.
+          review="$RUNNER_TEMP/rdd-ios-shell-review"
+          rm -rf "$review"; mkdir -p "$review"
+          python3 - "$out/shell" "$review" <<'PYSHELL'
+          import base64, json, subprocess, sys
+          from pathlib import Path
+          source, review = Path(sys.argv[1]), Path(sys.argv[2])
+          for test in json.loads((source / 'manifest.json').read_text()):
+              for item in test.get('attachments', []):
+                  name = item.get('suggestedHumanReadableName', '')
+                  exported = source / item.get('exportedFileName', '')
+                  if not name.startswith('ios-shell-') or exported.suffix != '.png':
+                      continue
+                  label = name.split('_')[0]
+                  small = review / f'{label}.jpg'
+                  subprocess.run(['sips', '-Z', '900', '-s', 'format', 'jpeg', '-s', 'formatOptions', '70',
+                                  str(exported), '--out', str(small)], check=True, capture_output=True)
+                  print('IOS_SHELL_SCREENSHOT ' + json.dumps({'name': label, 'base64': base64.b64encode(small.read_bytes()).decode()}))
+          PYSHELL
       - uses: actions/upload-artifact@v4
         if: ${{ steps.ios_review_screenshots.outcome == 'success' }}
         with:
@@ -480,7 +529,7 @@ jobs:
         run: |
           set -euo pipefail
           evidence="$RUNNER_TEMP/rdd-ios-workout-failures"
-          for name in workout favourite; do
+          for name in workout favourite shell lifecycle; do
             result="$RUNNER_TEMP/rdd-ios-$name.xcresult"
             [ -d "$result" ] || continue
             mkdir -p "$evidence/$name"
@@ -503,7 +552,13 @@ jobs:
       (github.event_name == 'pull_request' && github.event.pull_request.draft == false)
     runs-on: macos-26-intel
     timeout-minutes: 85
+    # Part 6B: pin Xcode 26.6 (build 17F113), the runner image's verified default (image
+    # macos-26 20260824.0517 installs 26.0.1–26.6). The first step fails clearly if it disappears.
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
     steps:
+      - name: Verify the pinned Xcode
+        run: xcodebuild -version | tee /dev/stderr | grep -qx 'Build version 17F113'
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with:

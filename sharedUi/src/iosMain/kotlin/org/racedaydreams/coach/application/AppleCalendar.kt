@@ -63,6 +63,14 @@ internal object AppleCalendarDates : CoachCalendarDates {
         )
 }
 
+/**
+ * Whether a calendar detail shows its own "Back to calendar" control. Not when the host provides
+ * navigation and the detail is the page's own destination: there the native Back already returns to
+ * the preceding destination, and the in-page control would show a calendar inside that page.
+ */
+internal fun calendarDetailNeedsInPageBack(hostProvidesNavigation: Boolean, openedAsPage: Boolean) =
+    !(hostProvidesNavigation && openedAsPage)
+
 @Composable
 internal fun AppleCalendar(
     session: AppleCoachSession<*>,
@@ -78,10 +86,18 @@ internal fun AppleCalendar(
     var strengthDate by remember(initialStrength) { mutableStateOf(initialStrength) }
     val runId = plannedId
     val gymDate = strengthDate
+    // N23-28: a workout opened as its own native page (from Home, Plan, Strength or a reminder) has
+    // the native Back, which returns to where it was opened from. Only a workout chosen inside the
+    // calendar itself needs the in-page control to return to the calendar.
+    val inPageBack =
+        calendarDetailNeedsInPageBack(
+            LocalHostProvidesNavigation.current,
+            openedAsPage = initialWorkout != null || initialStrength != null,
+        )
     when {
         runId != null ->
             CoachPage {
-                CoachButton("Back to calendar") { plannedId = null }
+                if (inPageBack) CoachButton("Back to calendar") { plannedId = null }
                 val workout =
                     (state.currentPlan?.plan()?.workouts() ?: state.plannedWorkouts).firstOrNull {
                         it.id() == runId
@@ -118,7 +134,7 @@ internal fun AppleCalendar(
             }
         gymDate != null ->
             CoachPage {
-                CoachButton("Back to calendar") { strengthDate = null }
+                if (inPageBack) CoachButton("Back to calendar") { strengthDate = null }
                 val date = AppleCalendarDates.parse(gymDate)
                 CoachHeading("Planned strength")
                 Text(AppleCalendarDates.label(date))

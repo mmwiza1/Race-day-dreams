@@ -15,7 +15,90 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.22 Part 5D complete for owner review
+## Current checkpoint — 0.23 Part 6E: release of 0.23.0-test1 / 36
+
+- **Branch:** `feature/0.23-native-ios`, PR #64 (ready). 6D was accepted at `aa39b4e4`.
+  - Final production source: `20b740a9`.
+  - The canonical bot commit `8acd80b3` and the [skip ci] documentation commits change only `docs/`.
+- **Read:** the [handover](docs/ios-native-0.23/HANDOVER.md), the [6E release record](docs/ios-native-0.23/PART_6E_RELEASE.md) and the [release notes](docs/RELEASE_0_23_0.md).
+- **Built in 6E:**
+  - N23-28: `calendarDetailNeedsInPageBack`;
+  - a gym-rest 0.22-parity test;
+  - version 36;
+  - release notes;
+  - the authentic signed upgrade **before publication** in `android.yml publish-test-release`, using `scripts/verify-signed-upgrade.sh`, `scripts/upgrade-snapshot.py` and its test, and the API 35 `upgrade-seed-api-35` export.
+- **Verified:**
+  - Android run 48146644434 (API 28, 35 and 36, including `SIGNED_UPGRADE PASSED 9000 -> 9001`, canonical, formatting and guidance);
+  - the unsigned iPhone build.
+  - The Apple shared job (run 48146644415, three attempts) was **not fully green**. It was accepted under an **owner-approved exception for 0.23 only**: all 24 UI tests passed at least once, and every failure was a simulator stall or a time limit (N23-30).
+- **Lessons:**
+  - A docs commit with [skip ci] on the PR branch must not leak "[skip ci]" into the squash-merge message: set `commit_message` explicitly, or main's release run is skipped.
+  - SystemUI demo mode breaks the API 28 permission-rationale capture.
+  - The emulator cannot run in this container (no KVM); exercise emulator scripts through CI.
+- **Next:** merge (squash), the post-merge main run, the pre-publication signed upgrade, publication, artifact verification, then the final handover. Do not begin 0.24.
+
+## Previous checkpoint — 0.23 Part 6D complete for owner review (platform integration and recording lifecycle)
+
+- **Branch:** `feature/0.23-native-ios` in draft PR #64. 6D started from the approved 6C head `f2f88954`. Final code head `8947f1ed`; then docs, the canonical re-capture `f435a053` and its merge. PR #64 was marked ready once for the checkpoint matrix (authorised in the 6D brief) and returned to draft.
+- **Read:** the [handover](docs/ios-native-0.23/HANDOVER.md), [6D implementation](docs/ios-native-0.23/PART_6D_IMPLEMENTATION.md) and [verification](docs/ios-native-0.23/PLATFORM_INTEGRATION_VERIFICATION.md).
+- **Built (iOS only):**
+  - reminder routing: `AppleReminderRouting.kt` (identity, consume-once router, `UNUserNotificationCenterDelegate` installed in `willFinishLaunching`, foreground banners) and `IosReminderDelivery.kt` (waits for Ready, plan, closed Settings and minimised recording; Home plus a notice when unavailable);
+  - session-owned finish: `RecordingFinalisation.kt` and `AppleRunRecorder.requestFinish`; restore refused while recording or saving;
+  - heart rate: `HeartRateLink` keeps the chosen sensor while minimised and releases it on finish or close;
+  - iOS 26 bottom accessory (`IosRecordingAccessory.kt`, Swift `NativeRecordingAccessory`), banner below iOS 26;
+  - `scripts/ios-ui-scope.sh` and its regression test (N23-25).
+- **Verified:** iOS unit tests and all 24 UI tests (run 48054004649); checkpoint at 98b5ab74: Android matrix 48073268261, optimised gate 48073757177, unsigned iPhone build 48073268214; final head 1861c8b5: Apple 48112388981 (all 24 UI tests passed) and Android 48112388930 passed. Release APK 22,865,321 bytes (local build).
+- **Lessons:**
+  - Read host counts after an asynchronous dismissal settles (N23-27).
+  - Canonical screenshots carry the capture time; compare at pixel level outside it (N23-29).
+  - A ready-for-review event that races a push is cancelled; toggle draft/ready after the push lands.
+  - The Apple job can hit its 110-minute limit on a slow runner; a simulator data-migration failure is infrastructure.
+- **Findings:** N23-01 to N23-29 in the [register](docs/ios-native-0.23/FINDINGS_REGISTER.md). H22-05 partially verified (architecture fixed); H22-06 not reproduced.
+- **Next:** 6E (above). Accepted by the owner.
+
+## Previous checkpoint — 0.23 Part 6C complete for owner review (native interactions)
+
+- **Branch:** `feature/0.23-native-ios` in draft PR #64. 6C started from the approved 6B head `48804743`. Final code head `0830e9ba`, then the canonical re-capture `8b57cd4f` and the 6C docs. PR #64 was marked ready once for the full Android matrix (authorised in the 6C brief) and returned to draft.
+- **Read:** the [handover](docs/ios-native-0.23/HANDOVER.md), [6C implementation](docs/ios-native-0.23/PART_6C_IMPLEMENTATION.md) and [verification](docs/ios-native-0.23/NATIVE_INTERACTION_VERIFICATION.md).
+- **Built:** host hooks in `sharedUi/.../coach/HostPresentation.kt`, all `null` on Android:
+  - `LocalHostDateInput`: native `UIDatePicker` sheets, date-only in UTC;
+  - `LocalHostConfirmations`: `UIAlertController` for destructive confirmations;
+  - `LocalHostKeyboardEditing`: a native Done bar item on routes, plus the in-dialog Done (`rememberHostDialogKeyboard`, `HostDialogTitle`, `HostDialogKeyboardDone`).
+  - Also: no duplicate Settings heading; Calendar scroll-to-top on reselect.
+- **Verified:** all 21 iOS UI tests (run 47997734589, and again ready-PR 48009465508); full Android matrix (48009465653, API 28 passed on a failed-job re-run); optimised API 35 gate (48009623860); 524 canonical images pixel-identical to main; unsigned release APK 22,865,321 bytes (unchanged).
+- **Lessons:**
+  - Compose dialogs on iOS cover the navigation bar, so give them their own controls.
+  - Read `LocalFocusManager` inside a dialog, not outside it.
+  - An in-Compose bar above the keyboard on a route froze scrolling; do not reintroduce one.
+  - Compose exposes a field's text as its XCUI `label`.
+  - Avoid `printf | grep -q` under `pipefail`.
+- **Findings:** N23-01 to N23-26 in the [register](docs/ios-native-0.23/FINDINGS_REGISTER.md).
+- **Next:** 6D (done above).
+
+## Previous checkpoint — 0.23 Part 6B complete, approved at `48804743` (native iOS shell)
+
+- **Branch:** `feature/0.23-native-ios` in PR #64, from main `ebd2226383d1086b8bb7d4b526ca162c90ec3592`. 6A was approved at `c7df2219`. PR #64 was marked ready only to run the full Android matrix, with the owner's approval, and returned to draft afterwards.
+- **Read:** the [handover](docs/ios-native-0.23/HANDOVER.md), [6B implementation](docs/ios-native-0.23/PART_6B_IMPLEMENTATION.md) and [verification](docs/ios-native-0.23/NATIVE_SHELL_VERIFICATION.md).
+- **Built:**
+  - `IosAppRuntime` owns the one `AppleCoachSession` (readiness state, safe failed start, restore close-and-reopen, then stack reset);
+  - `IosRoute`, `IosNavigationCoordinator` and `IosScreens` in `sharedUi/src/iosMain`: one `UITabBarController` with five `UINavigationController`s, one `ComposeUIViewController` per destination;
+  - Settings as a page sheet with Done; recording full screen, minimisable, with a "Return to recording" banner until the 6D accessory;
+  - `LocalHostProvidesNavigation` hides redundant Back buttons on iOS only; Android's default is unchanged;
+  - Xcode 26.6 (17F113) pinned in `apple-shared` and `apple-device`.
+- **Lessons:** do not cast Kotlin/Native objects to protocols adopted in Objective-C categories (use key-value coding); hosts use `OnFocusBehavior.DoNothing` because the content already pads for the keyboard.
+- **Findings:** N23-01 to N23-21 in the [register](docs/ios-native-0.23/FINDINGS_REGISTER.md).
+- **Next:** 6C (done above).
+
+## Previous checkpoint — 0.22.0-test1 / 35 published (Part 5E complete)
+
+- **Main and published build:** 0.22.0-test1 / 35 at `ebd2226383d1086b8bb7d4b526ca162c90ec3592`. Release run [47721663844](https://github.com/mmwiza1/Race-day-dreams/actions/runs/47721663844). Read the [5E release record](docs/hardening-0.22/PART_5E_RELEASE.md) and [handover](docs/hardening-0.22/HANDOVER.md).
+- **APK:** signed, 22,912,796 bytes, SHA-256 `c1f229158652d5ad7eddf405cf3f3c07ce0eb4337b6b29656038e7b32e61ba89`, pinned certificate `e7af758a…929d`.
+- **Upgrade:** the authentic signed 0.21 → 0.22 upgrade preserved all data on the API 28 emulator.
+- **Release gate:** the API 35 optimised gate runs before publication.
+- **Open:** physical-device acceptance (S24 GPS and locked screen, Samsung Health and Health Connect latency, notification taps, physical signed upgrade, battery, size and startup, TalkBack, iPhone and VoiceOver, long iOS background periods). H22-05 is partial, H22-06 not reproduced, H22-07 and H22-09 deferred.
+- **Next:** 0.23 (iOS reminder-tap routing) needs explicit owner approval and has not started. Issue #61 is planned for 0.24.
+
+## Previous checkpoint — 0.22 Part 5D complete for owner review
 
 - Continue on `feature/0.22-hardening` and [draft PR #62](https://github.com/mmwiza1/Race-day-dreams/pull/62), from approved Part 5C `c1d6952e`. Read the [5D implementation](docs/hardening-0.22/PART_5D_IMPLEMENTATION.md), [APK optimisation results](docs/hardening-0.22/APK_OPTIMISATION_RESULTS.md) and [handover](docs/hardening-0.22/HANDOVER.md).
 - **Release build:** R8 and resource shrinking are on: 22,865,325 bytes, against 50,359,252 for the matched unoptimised build. Guava is 33.7.2-android and preview tooling is debug-only.

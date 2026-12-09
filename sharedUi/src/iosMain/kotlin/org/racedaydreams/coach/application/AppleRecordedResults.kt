@@ -8,6 +8,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import org.racedaydreams.coach.*
+import org.racedaydreams.coach.DestructiveConfirmation
 import org.racedaydreams.coach.activity.SharedResultEditor
 import org.racedaydreams.domain.PaceCalculator
 import org.racedaydreams.domain.UnitSystem
@@ -34,33 +35,46 @@ internal fun AppleRecordedResults(
         }
     val pendingRemoval = entered.firstOrNull { it.id() == removingId }
     if (pendingRemoval != null) {
-        AlertDialog(
-            onDismissRequest = { removingId = null },
-            title = { Text("Remove entered result?") },
-            text = {
-                Text(
-                    "Remove the ${pendingRemoval.distance().label()} result from ${AppleCalendarDates.label(pendingRemoval.date())}? Any linked run stays in your history."
-                )
+        DestructiveConfirmation(
+            "Remove entered result?",
+            "Remove the ${pendingRemoval.distance().label()} result from ${AppleCalendarDates.label(pendingRemoval.date())}? Any linked run stays in your history.",
+            "Remove result",
+            "Cancel",
+            {
+                removingId = null
+                // A native alert closes on any tap: while busy it removes nothing.
+                if (!state.busy) session.services.runningEvidence.deleteResult(pendingRemoval.id())
             },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        removingId = null
-                        session.services.runningEvidence.deleteResult(pendingRemoval.id())
-                    },
-                    enabled = !state.busy,
-                ) {
-                    Text("Remove result")
-                }
-            },
-            dismissButton = { TextButton(onClick = { removingId = null }) { Text("Cancel") } },
-        )
+            { removingId = null },
+        ) {
+            AlertDialog(
+                onDismissRequest = { removingId = null },
+                title = { Text("Remove entered result?") },
+                text = {
+                    Text(
+                        "Remove the ${pendingRemoval.distance().label()} result from ${AppleCalendarDates.label(pendingRemoval.date())}? Any linked run stays in your history."
+                    )
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            removingId = null
+                            session.services.runningEvidence.deleteResult(pendingRemoval.id())
+                        },
+                        enabled = !state.busy,
+                    ) {
+                        Text("Remove result")
+                    }
+                },
+                dismissButton = { TextButton(onClick = { removingId = null }) { Text("Cancel") } },
+            )
+        }
     }
     val units = state.profile?.preferences()?.units() ?: UnitSystem.METRIC
     val imperial = units == UnitSystem.IMPERIAL
     val history = remember(state.results) { PersonalBestCalculator.history(state.results) }
     CoachPage {
-        CoachButton("Back", back)
+        if (!org.racedaydreams.coach.LocalHostProvidesNavigation.current) CoachButton("Back", back)
         CoachHeading("Recorded race results")
         TextButton(onClick = { editing = !editing }, enabled = !state.busy) {
             Text(if (editing) "Cancel result entry" else "Record a result")
@@ -71,7 +85,7 @@ internal fun AppleRecordedResults(
                 today = AppleCalendarDates.today(),
                 parseDate = AppleCalendarDates::parse,
                 resultDateField = { value, change ->
-                    CoachTextInput("Result date (YYYY-MM-DD)", value, change)
+                    AppleDateField("Result date", "Result date (YYYY-MM-DD)", value, change)
                 },
                 describeActivity = {
                     AppleCalendarDates.label(

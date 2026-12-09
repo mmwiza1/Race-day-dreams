@@ -19,6 +19,7 @@ internal fun AppleBodyMeasurements(
     SharedBodyMeasurementsContent(
         state,
         onBack = back,
+        appBarBack = org.racedaydreams.coach.LocalHostProvidesNavigation.current,
         onProtein = model::protein,
         onWeight = model::chooseWeight,
         onHeightSave = model::saveHeight,

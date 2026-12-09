@@ -19,8 +19,8 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import org.racedaydreams.coach.CoachHeading
 import org.racedaydreams.coach.CoachPage
+import org.racedaydreams.coach.DestructiveConfirmation
 import org.racedaydreams.coach.ExpandableSection
 import org.racedaydreams.coach.Glyph
 import org.racedaydreams.coach.SharedBackupSettings
@@ -126,33 +126,35 @@ fun AppleSettingsScreen(
     }
 
     reviewed?.let { backup ->
-        AlertDialog(
-            onDismissRequest = ::dismissReview,
-            title = { Text("Replace app data?") },
-            text = {
-                Text(
-                    "Backup created ${backup.createdAt}. Restoring replaces your current app data with this backup. " +
-                        (if (backup.includesRecordings) "This backup includes detailed recordings. "
-                        else "") +
-                        "Finish any open run or gym workout first."
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        reviewed = null
-                        onRestore(backup)
-                    }
-                ) {
-                    Text("Replace app data")
-                }
-            },
-            dismissButton = { TextButton(onClick = ::dismissReview) { Text("Cancel") } },
-        )
+        val explanation =
+            "Backup created ${backup.createdAt}. Restoring replaces your current app data with this backup. " +
+                (if (backup.includesRecordings) "This backup includes detailed recordings. "
+                else "") +
+                "Finish any open run or gym workout first."
+        val restore = {
+            reviewed = null
+            onRestore(backup)
+        }
+        DestructiveConfirmation(
+            "Replace app data?",
+            explanation,
+            "Replace app data",
+            "Cancel",
+            restore,
+            ::dismissReview,
+        ) {
+            AlertDialog(
+                onDismissRequest = ::dismissReview,
+                title = { Text("Replace app data?") },
+                text = { Text(explanation) },
+                confirmButton = { TextButton(onClick = restore) { Text("Replace app data") } },
+                dismissButton = { TextButton(onClick = ::dismissReview) { Text("Cancel") } },
+            )
+        }
     }
 
     CoachPage {
-        CoachHeading("Settings")
+        // The native navigation bar titles this sheet (N23-23); no second "Settings" heading.
         Text("Grouped by what you are changing. Open a section to edit it.")
         ExpandableSection(
             "Training",
@@ -476,45 +478,50 @@ private fun AppleRetentionPreferences(
     }
     cleanupStatus?.let { Text(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
     cleanupReview?.let { inspected ->
-        AlertDialog(
-            onDismissRequest = { cleanupReview = null },
-            title = { Text("Remove detailed recordings?") },
-            text = {
-                Text(
-                    "Remove GPS routes and sensor detail from ${inspected.recordings().size} finished recordings? Saved summaries, personal bests and training history stay. Removed detail can only be restored from a compatible backup that contains it."
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        cleanupReview = null
-                        preview = null
-                        cleanupStatus = null
-                        operate {
-                            var removed = 0
-                            try {
-                                documents.cleanRetention(inspected) {
-                                    removed = it
-                                    cleanupStatus =
-                                        "Removed detail from $removed recordings so far."
-                                }
-                                cleanupStatus =
-                                    "Removed detail from $removed recordings. Saved summaries and training history remain."
-                            } catch (cancelled: CancellationException) {
-                                throw cancelled
-                            } catch (_: Exception) {
-                                cleanupStatus =
-                                    "Cleanup stopped after $removed recordings. Finish any open run or data operation, then check a fresh preview."
-                            }
-                            onInventory(documents.recordingInventory().usage)
-                        }
+        val explanation =
+            "Remove GPS routes and sensor detail from ${inspected.recordings().size} finished recordings? Saved summaries, personal bests and training history stay. Removed detail can only be restored from a compatible backup that contains it."
+        val removeDetail = {
+            cleanupReview = null
+            preview = null
+            cleanupStatus = null
+            operate {
+                var removed = 0
+                try {
+                    documents.cleanRetention(inspected) {
+                        removed = it
+                        cleanupStatus = "Removed detail from $removed recordings so far."
                     }
-                ) {
-                    Text("Remove recording detail")
+                    cleanupStatus =
+                        "Removed detail from $removed recordings. Saved summaries and training history remain."
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    cleanupStatus =
+                        "Cleanup stopped after $removed recordings. Finish any open run or data operation, then check a fresh preview."
                 }
-            },
-            dismissButton = { TextButton(onClick = { cleanupReview = null }) { Text("Cancel") } },
-        )
+                onInventory(documents.recordingInventory().usage)
+            }
+        }
+        DestructiveConfirmation(
+            "Remove detailed recordings?",
+            explanation,
+            "Remove recording detail",
+            "Cancel",
+            removeDetail,
+            { cleanupReview = null },
+        ) {
+            AlertDialog(
+                onDismissRequest = { cleanupReview = null },
+                title = { Text("Remove detailed recordings?") },
+                text = { Text(explanation) },
+                confirmButton = {
+                    TextButton(onClick = removeDetail) { Text("Remove recording detail") }
+                },
+                dismissButton = {
+                    TextButton(onClick = { cleanupReview = null }) { Text("Cancel") }
+                },
+            )
+        }
     }
     error?.let { Text(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
     if (confirming) {

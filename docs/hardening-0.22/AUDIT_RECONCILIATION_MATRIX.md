@@ -2,6 +2,8 @@
 
 Source `28a75779f7be9ee67a305a52d5e372171216d79a`. Status reflects the particular historical claim, including accepted limitations and evidence still needed. The 59 entries in the November remediation ledger and 18 entries in draft PR #52 are counted separately by original ID, even where reports overlap. Battery findings and issue #53 are supplementary and excluded from that count. Merge SHAs are used for work incorporated by squash merge. Test names are anchors for existing evidence. The 5A checks and limits are listed in the [investigation](PART_5A_INVESTIGATION.md).
 
+**0.22 release note (Part 5E).** 0.22.0-test1 / 35 shipped from `ebd22263`. Statuses below describe the 5A baseline. For the current disposition of the H22 findings, see the [5E release record](PART_5E_RELEASE.md#findings-at-release) and the [register](FINDINGS_REGISTER.md#part-5e-disposition-released-in-0220-test1--35). Physical-device items marked U remain unverified.
+
 | Status | Meaning |
 | --- | --- |
 | V | Resolved and verified by focused tests, current release verification, or direct artifact checks |

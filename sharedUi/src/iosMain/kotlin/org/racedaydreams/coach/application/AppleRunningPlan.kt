@@ -99,7 +99,13 @@ private fun AppleGoalForm(session: AppleCoachSession<*>, state: CoachUiState, ba
         options("Distance", RaceDistance.entries, distance, { it.label() }) { distance = it }
         if (distance != RaceDistance.GENERAL_FITNESS) {
             field("Race name (optional)", name) { name = it }
-            field("Race date (optional, YYYY-MM-DD)", date) { date = it }
+            AppleDateField(
+                "Race date (optional)",
+                "Race date (optional, YYYY-MM-DD)",
+                date,
+                { date = it },
+                optional = true,
+            )
             options("Goal", GoalMode.entries, mode, { it.label() }) { mode = it }
             if (mode == GoalMode.TARGET_TIME)
                 field("Target time (HH:MM:SS)", target) { target = it }

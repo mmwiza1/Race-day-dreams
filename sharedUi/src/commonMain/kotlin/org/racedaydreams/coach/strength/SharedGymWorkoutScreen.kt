@@ -34,11 +34,15 @@ import androidx.compose.ui.unit.sp
 import org.racedaydreams.coach.CoachFilterChip
 import org.racedaydreams.coach.CoachPage
 import org.racedaydreams.coach.CoachSpace
+import org.racedaydreams.coach.DestructiveConfirmation
 import org.racedaydreams.coach.Glyph
 import org.racedaydreams.coach.GlyphIcon
+import org.racedaydreams.coach.HostDialogTitle
 import org.racedaydreams.coach.SemanticCard
 import org.racedaydreams.coach.Tile
 import org.racedaydreams.coach.WhyDetails
+import org.racedaydreams.coach.hostDialogKeyboard
+import org.racedaydreams.coach.rememberHostDialogKeyboard
 import org.racedaydreams.domain.strength.ExerciseSearch
 import org.racedaydreams.domain.strength.ExerciseSubstitutionEngine
 import org.racedaydreams.domain.strength.GymExecution
@@ -652,29 +656,40 @@ fun SharedGymWorkoutScreen(
         )
     }
     if (discardConfirmation) {
-        AlertDialog(
-            onDismissRequest = { discardConfirmation = false },
-            title = { Text("Discard this unfinished workout?") },
-            text = {
-                Text(
-                    "It will not count as completed training or PB evidence. Your other workouts and programme remain unchanged."
-                )
+        val message =
+            "It will not count as completed training or PB evidence. Your other workouts and programme remain unchanged."
+        DestructiveConfirmation(
+            "Discard this unfinished workout?",
+            message,
+            "Discard workout",
+            "Keep workout",
+            {
+                discardConfirmation = false
+                // A native alert closes on any tap: while saving it discards nothing.
+                if (enabled) model.discard()
             },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        discardConfirmation = false
-                        model.discard()
-                    },
-                    enabled = enabled,
-                ) {
-                    Text("Discard workout")
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { discardConfirmation = false }) { Text("Keep workout") }
-            },
-        )
+            { discardConfirmation = false },
+        ) {
+            AlertDialog(
+                onDismissRequest = { discardConfirmation = false },
+                title = { Text("Discard this unfinished workout?") },
+                text = { Text(message) },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            discardConfirmation = false
+                            model.discard()
+                        },
+                        enabled = enabled,
+                    ) {
+                        Text("Discard workout")
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { discardConfirmation = false }) { Text("Keep workout") }
+                },
+            )
+        }
     }
     if (chooseExercise) {
         GymExercisePicker(
@@ -767,12 +782,13 @@ private fun GymExercisePicker(
                 .filter { query.isNotBlank() || it.id() !in state.excludedExerciseIds }
                 .take(8)
         }
+    val keyboard = rememberHostDialogKeyboard()
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add an exercise") },
+        title = { HostDialogTitle("Add an exercise", keyboard) },
         text = {
             Column(
-                Modifier.verticalScroll(rememberScrollState()),
+                Modifier.verticalScroll(rememberScrollState()).hostDialogKeyboard(keyboard),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 OutlinedTextField(

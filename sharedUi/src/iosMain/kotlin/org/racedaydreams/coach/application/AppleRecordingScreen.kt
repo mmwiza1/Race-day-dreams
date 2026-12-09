@@ -19,6 +19,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.racedaydreams.coach.*
+import org.racedaydreams.coach.DestructiveConfirmation
 import org.racedaydreams.domain.PaceCalculator
 import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.polish.CustomWorkout
@@ -26,6 +27,7 @@ import org.racedaydreams.domain.time.Durations
 import org.racedaydreams.recording.CustomRecordingExecution
 import org.racedaydreams.recording.PlannedRecordingExecution
 import org.racedaydreams.recording.QuickRecordingExecution
+import org.racedaydreams.recording.RecordingFinalisation
 import platform.Foundation.NSUUID
 
 /** Native command bindings for the existing active run panel and retained run recovery. */
@@ -36,6 +38,8 @@ fun AppleRecordingScreen(
     plannedId: String? = null,
     raceVersion: String? = null,
     hilly: Boolean = false,
+    /** Reports whether a recording command (such as Finish & save) is running. */
+    onBusyChanged: (Boolean) -> Unit = {},
     openSaved: (String) -> Unit,
 ) {
     val recorder = session.recording
@@ -65,9 +69,14 @@ fun AppleRecordingScreen(
     var working by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var confirmDiscard by remember { mutableStateOf(false) }
+    // Finish & save belongs to the recording session (6D, H22-05): this screen only asks for it
+    // and shows the result, so dismissing or recreating the screen cannot cancel the save.
+    val finalisation by recorder.finalisation.state.collectAsState()
+    val finishing = finalisation is RecordingFinalisation.State.Finishing
+    LaunchedEffect(working, finishing) { onBusyChanged(working || finishing) }
 
     fun command(action: suspend () -> Unit) {
-        if (working) return
+        if (working || finishing) return
         working = true
         error = null
         scope.launch {
@@ -88,6 +97,20 @@ fun AppleRecordingScreen(
         openSaved(id)
     }
 
+    // The saved run opens once, from whichever recording screen is showing when the save ends.
+    LaunchedEffect(finalisation) {
+        val result = finalisation as? RecordingFinalisation.State.Saved ?: return@LaunchedEffect
+        recorder.finalisation.acknowledge(result.activityId)
+        saved(result.activityId)
+    }
+
+    fun finish(timeOnly: Boolean) {
+        if (working || finishing) return
+        error = null
+        if (!recorder.requestFinish(timeOnly) && !timeOnly)
+            error = org.racedaydreams.recording.SharedRecordingSessionCoordinator.NEEDS_GPS_MESSAGE
+    }
+
     val live = status
     val recovery = retained
     if (live != null) {
@@ -97,19 +120,24 @@ fun AppleRecordingScreen(
             hr = heartRate,
             cue = cue,
             race = raceContext,
-            notice = error ?: storageError,
+            notice =
+                if (finishing) "Saving your run…"
+                else
+                    error
+                        ?: (finalisation as? RecordingFinalisation.State.Failed)?.message
+                        ?: storageError,
             imperial = imperial,
             send = { action ->
                 when (action) {
                     "PAUSE" -> command { recorder.pause() }
                     "RESUME" -> command { recorder.resume() }
                     "FINISH" ->
-                        if (recorder.canFinish()) command { saved(recorder.finish()) }
+                        if (recorder.canFinish()) finish(timeOnly = false)
                         else
                             error =
                                 org.racedaydreams.recording.SharedRecordingSessionCoordinator
                                     .NEEDS_GPS_MESSAGE
-                    "SAVE_TIME_ONLY" -> command { saved(recorder.finish(timeOnly = true)) }
+                    "SAVE_TIME_ONLY" -> finish(timeOnly = true)
                     "COMPLETE_OPEN" -> command { recorder.changeWorkoutStep(skip = false) }
                     "SKIP_STEP" -> command { recorder.changeWorkoutStep(skip = true) }
                     else -> Unit
@@ -209,31 +237,49 @@ fun AppleRecordingScreen(
                 }
             }
             if (confirmDiscard) {
-                AlertDialog(
-                    onDismissRequest = { confirmDiscard = false },
-                    title = { Text("Discard interrupted recording?") },
-                    text = { Text("The saved details of this unfinished run will be removed.") },
-                    confirmButton = {
-                        TextButton(
-                            onClick = {
-                                confirmDiscard = false
-                                command {
-                                    if (!recorder.discardInterrupted(recovery.session)) {
-                                        error =
-                                            "The interrupted recording changed. Review it again."
+                DestructiveConfirmation(
+                    "Discard interrupted recording?",
+                    "The saved details of this unfinished run will be removed.",
+                    "Discard",
+                    "Keep recording details",
+                    {
+                        confirmDiscard = false
+                        command {
+                            if (!recorder.discardInterrupted(recovery.session)) {
+                                error = "The interrupted recording changed. Review it again."
+                            }
+                        }
+                    },
+                    { confirmDiscard = false },
+                ) {
+                    AlertDialog(
+                        onDismissRequest = { confirmDiscard = false },
+                        title = { Text("Discard interrupted recording?") },
+                        text = {
+                            Text("The saved details of this unfinished run will be removed.")
+                        },
+                        confirmButton = {
+                            TextButton(
+                                onClick = {
+                                    confirmDiscard = false
+                                    command {
+                                        if (!recorder.discardInterrupted(recovery.session)) {
+                                            error =
+                                                "The interrupted recording changed. Review it again."
+                                        }
                                     }
                                 }
+                            ) {
+                                Text("Discard")
                             }
-                        ) {
-                            Text("Discard")
-                        }
-                    },
-                    dismissButton = {
-                        TextButton(onClick = { confirmDiscard = false }) {
-                            Text("Keep recording details")
-                        }
-                    },
-                )
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { confirmDiscard = false }) {
+                                Text("Keep recording details")
+                            }
+                        },
+                    )
+                }
             }
         } else if (!working) {
             val plannedVersion = plannedId?.let { state.currentPlan?.id() }
@@ -251,7 +297,10 @@ fun AppleRecordingScreen(
                     plannedId,
                     openSaved,
                 ) { label, value, change, decimal ->
-                    CoachTextInput(label, value, change, decimal)
+                    // The shared entry's one date-only field gets the native date picker.
+                    if (label.contains("YYYY-MM-DD"))
+                        AppleDateField(label.replace(" (YYYY-MM-DD)", ""), label, value, change)
+                    else CoachTextInput(label, value, change, decimal)
                 }
             }
 
@@ -496,10 +545,10 @@ fun AppleRecordingScreen(
     }
 }
 
-private fun recordingTime(millis: Long): String =
+internal fun recordingTime(millis: Long): String =
     PaceCalculator.formatTime(Durations.ofMillis(millis))
 
-private fun recordingDecimal(value: Double): String {
+internal fun recordingDecimal(value: Double): String {
     val tenths = (value * 10).roundToInt()
     return "${tenths / 10}.${tenths % 10}"
 }

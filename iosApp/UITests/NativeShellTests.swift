@@ -1,0 +1,884 @@
+import XCTest
+
+/// Part 6B: the native iOS shell. A UIKit tab bar with one navigation stack per tab, a Settings
+/// page sheet and a full-screen recording that can be minimised, all coordinated from Kotlin.
+/// These tests drive only the native controls (tab bar, navigation bars, the return banner) and
+/// read the shell's UI-test diagnostics (sessions opened, live screen hosts, memory footprint).
+/// Part 6C adds the native interactions: UIDatePicker sheets for date fields, UIAlertController
+/// destructive confirmations and the keyboard's Done control.
+final class NativeShellTests: XCTestCase {
+    private static let tabs = ["Home", "Plan", "Calendar", "Progress", "Strength"]
+
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for answer in ["Allow While Using App", "Don't Allow"] {
+            let button = springboard.buttons[answer]
+            if button.waitForExistence(timeout: 1) {
+                button.tap()
+                break
+            }
+        }
+    }
+
+    func testTabsAreNativeAndKeepTheirOwnStacks() {
+        let app = freshApp()
+        // Five native tab buttons with their labels; nothing else in the tab bar.
+        XCTAssertEqual(app.tabBars.buttons.count, Self.tabs.count, app.debugDescription)
+        for tab in Self.tabs {
+            XCTAssertTrue(app.tabBars.buttons[tab].isHittable, "\(tab) tab is not hittable")
+        }
+        XCTAssertTrue(app.tabBars.buttons["Home"].isSelected)
+        XCTAssertEqual(diagnostics(app)["sessions"], 1)
+
+        // Push a detail on Progress, switch away and back: the detail is still there.
+        selectTab("Progress", in: app)
+        XCTAssertTrue(app.tabBars.buttons["Progress"].isSelected)
+        XCTAssertTrue(control("No runs yet", in: app).waitForExistence(timeout: 15))
+        XCTAssertTrue(reveal("Running PBs", in: app))
+        tap("Running PBs", in: app)
+        XCTAssertTrue(control("Record a result", in: app).waitForExistence(timeout: 15))
+        selectTab("Plan", in: app)
+        selectTab("Progress", in: app)
+        XCTAssertTrue(control("Record a result", in: app).waitForExistence(timeout: 15))
+        XCTAssertFalse(control("No runs yet", in: app).exists)
+
+        // Reselecting the tab pops to its first screen.
+        selectTab("Progress", in: app)
+        XCTAssertTrue(control("No runs yet", in: app).waitForExistence(timeout: 15))
+
+        // Native Back returns one level, and the tab root has no Back button.
+        tap("Running PBs", in: app)
+        XCTAssertTrue(control("Record a result", in: app).waitForExistence(timeout: 15))
+        let bar = app.navigationBars.firstMatch
+        let back = bar.buttons.element(boundBy: 0)
+        XCTAssertTrue(back.waitForExistence(timeout: 10))
+        back.tap()
+        XCTAssertTrue(control("No runs yet", in: app).waitForExistence(timeout: 15))
+        XCTAssertTrue(app.navigationBars.buttons["Settings"].isHittable)
+        XCTAssertTrue(app.navigationBars.buttons["Record"].isHittable)
+        XCTAssertEqual(diagnostics(app)["sessions"], 1)
+    }
+
+    func testSwipeBackAndACancelledSwipeBack() {
+        let app = freshApp()
+        selectTab("Progress", in: app)
+        XCTAssertTrue(reveal("Running PBs", in: app))
+        tap("Running PBs", in: app)
+        let detail = control("Record a result", in: app)
+        XCTAssertTrue(detail.waitForExistence(timeout: 15))
+        let before = diagnostics(app)
+
+        // A short edge drag that is released early cancels: the detail stays, nothing is popped.
+        edgeSwipe(in: app, to: 0.15, releaseSlowly: true)
+        settle()
+        XCTAssertTrue(detail.waitForExistence(timeout: 10))
+        XCTAssertEqual(diagnostics(app)["onStacks"], before["onStacks"])
+
+        // A full edge swipe goes back.
+        edgeSwipe(in: app, to: 0.85)
+        XCTAssertTrue(control("No runs yet", in: app).waitForExistence(timeout: 15))
+        XCTAssertEqual(diagnostics(app)["onStacks"], (before["onStacks"] ?? 0) - 1)
+    }
+
+    func testReselectScrollsTheRootToTopAndSwitchingKeepsTheScrollPosition() {
+        let app = freshApp()
+        selectTab("Progress", in: app)
+        let top = control("No runs yet", in: app)
+        XCTAssertTrue(top.waitForExistence(timeout: 15))
+        XCTAssertTrue(reveal("Running PBs", in: app))
+        for _ in 0..<3 where isVisible(top, in: app) {
+            app.swipeUp()
+            settle()
+        }
+        XCTAssertFalse(isVisible(top, in: app), "Progress did not scroll away from its top")
+
+        // Switching tabs keeps Progress where it was.
+        selectTab("Calendar", in: app)
+        selectTab("Progress", in: app)
+        settle()
+        XCTAssertFalse(isVisible(top, in: app), "Switching tabs lost the Progress scroll position")
+
+        // Reselecting the tab at its root scrolls back to the top.
+        selectTab("Progress", in: app)
+        var returned = false
+        for _ in 0..<10 where !returned {
+            settle()
+            returned = isVisible(top, in: app)
+        }
+        XCTAssertTrue(returned, "Reselecting Progress did not scroll it back to the top")
+    }
+
+    func testSettingsSheetKeepsItsOwnStackAndCloses() {
+        let app = freshApp()
+        selectTab("Progress", in: app)
+        XCTAssertTrue(control("No runs yet", in: app).waitForExistence(timeout: 15))
+        tapBarButton("Settings", in: app)
+        let settingsBar = app.navigationBars["Settings"]
+        XCTAssertTrue(settingsBar.waitForExistence(timeout: 15))
+        XCTAssertTrue(settingsBar.buttons["Done"].isHittable)
+        // The native bar is the only "Settings" title: the screen no longer repeats it (N23-23).
+        XCTAssertTrue(control("Grouped by what you are changing. Open a section to edit it.", in: app)
+            .waitForExistence(timeout: 15))
+        let titles = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Settings"))
+        for index in 0..<titles.count {
+            let title = titles.element(boundBy: index)
+            XCTAssertLessThanOrEqual(
+                title.frame.minY, settingsBar.frame.maxY,
+                "A second Settings heading is shown below the native bar: \(title.debugDescription)"
+            )
+        }
+        // The tab bar is not offered under the sheet's own stack.
+        // Body measurements lives in the Health and connected data group, as on Android.
+        tap("Health and connected data", in: app)
+        tap("Body measurements and protein", in: app)
+        let bodyBar = app.navigationBars["Body measurements"]
+        XCTAssertTrue(bodyBar.waitForExistence(timeout: 15))
+
+        // Back from a Settings subpage returns to Settings, not to the tab (N23-01).
+        bodyBar.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(settingsBar.waitForExistence(timeout: 15))
+        XCTAssertTrue(control("Health and connected data", in: app).waitForExistence(timeout: 15))
+
+        // A downward drag inside Settings scrolls; it never dismisses the sheet.
+        app.swipeDown()
+        settle()
+        XCTAssertTrue(settingsBar.exists)
+
+        settingsBar.buttons["Done"].tap()
+        XCTAssertTrue(control("No runs yet", in: app).waitForExistence(timeout: 15))
+        XCTAssertTrue(app.tabBars.buttons["Progress"].isSelected)
+        XCTAssertEqual(diagnostics(app)["sessions"], 1)
+    }
+
+    func testRecordingMinimisesAndReturnsToTheSameRunLight() {
+        minimiseAndReturn(appearance: "light")
+    }
+
+    func testRecordingMinimisesAndReturnsToTheSameRunDark() {
+        minimiseAndReturn(appearance: "dark")
+    }
+
+    /// 6D: a reminder tap delivered while the app is still launching (simulated activation through
+    /// the same router the notification delegate uses, not operating-system delivery) for a
+    /// workout that is not in the plan opens Home with a short explanation and nothing else.
+    func testColdStartReminderForAMissingWorkoutOpensHomeWithANotice() {
+        let app = freshApp(reminder: "workout-that-is-gone")
+        let alert = app.alerts["Workout unavailable"]
+        XCTAssertTrue(alert.waitForExistence(timeout: 30), "No unavailable notice")
+        attachScreenshot("ios-reminder-unavailable-light", app)
+        alert.buttons["OK"].tap()
+        XCTAssertTrue(waitForAbsence(alert))
+        XCTAssertTrue(app.tabBars.buttons["Home"].isSelected)
+        XCTAssertFalse(app.navigationBars["Planned workout"].exists)
+        let values = diagnostics(app)
+        XCTAssertEqual(values["sessions"], 1)
+        XCTAssertEqual(values["notices"], 1, "The notice was shown more than once")
+    }
+
+    /// 6D: a tap for a workout in the current plan opens that workout on Home, above what Home
+    /// showed, once; it starts nothing.
+    func testReminderOpensThePlannedWorkoutOnHome() {
+        let app = freshApp(reminder: "@first")
+        openRaceGoal(in: app)
+        // Three runs a week (the default) need at least three available days.
+        for day in ["Monday", "Wednesday", "Friday"] {
+            tap(day, in: app)
+        }
+        tap("Save goal", in: app)
+        tap("Generate my programme", in: app)
+        let workout = app.navigationBars["Planned workout"]
+        XCTAssertTrue(workout.waitForExistence(timeout: 30), "The reminder did not open the workout")
+        XCTAssertTrue(app.tabBars.buttons["Home"].isSelected)
+        settle()
+        attachScreenshot("ios-reminder-workout-light", app)
+        XCTAssertFalse(control("Pause", in: app).exists, "A reminder tap started a recording")
+        // N23-28: the page has the native Back, so no in-page "Back to calendar" control.
+        XCTAssertFalse(control("Back to calendar", in: app).exists, "The workout page offered Back to calendar")
+        // Back returns to Home; the tap is consumed and does not reopen the workout.
+        workout.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(waitForAbsence(workout))
+        selectTab("Plan", in: app)
+        selectTab("Home", in: app)
+        XCTAssertFalse(app.navigationBars["Planned workout"].exists)
+        XCTAssertEqual(diagnostics(app)["sessions"], 1)
+    }
+
+    func testCalendarReselectScrollsTheWeekToTop() {
+        let app = freshApp()
+        selectTab("Calendar", in: app)
+        tap("Week", in: app)
+        let top = control("Week at a glance", in: app)
+        XCTAssertTrue(top.waitForExistence(timeout: 15))
+        for _ in 0..<4 where isVisible(top, in: app) {
+            app.swipeUp()
+            settle()
+        }
+        XCTAssertFalse(isVisible(top, in: app), "The Calendar week did not scroll away from its top")
+        selectTab("Calendar", in: app)
+        var returned = false
+        for _ in 0..<10 where !returned {
+            settle()
+            returned = isVisible(top, in: app)
+        }
+        XCTAssertTrue(returned, "Reselecting Calendar did not scroll the week back to the top")
+    }
+
+    // MARK: - Part 6C: native interactions
+
+    /// The race date (optional) opens a native date picker sheet. Cancel keeps the value; Done
+    /// sets exactly the chosen calendar day; Clear date removes it.
+    func testRaceDateUsesTheNativePickerAndCancelKeepsTheValue() {
+        let app = freshApp()
+        openRaceGoal(in: app)
+        let unset = control("Race date (optional), Not set", in: app)
+        XCTAssertTrue(reveal("Race date (optional), Not set", in: app))
+        unset.tap()
+        let picker = app.datePickers.firstMatch
+        XCTAssertTrue(picker.waitForExistence(timeout: 15), "No native date picker")
+        let sheet = app.navigationBars["Race date (optional)"]
+        XCTAssertTrue(sheet.buttons["Cancel"].isHittable)
+        XCTAssertTrue(sheet.buttons["Done"].isHittable)
+        // Changing the day and then cancelling leaves the field unchanged.
+        chooseDay(15, monthsAhead: 1, in: picker)
+        sheet.buttons["Cancel"].tap()
+        XCTAssertTrue(waitForAbsence(picker), "Cancel did not close the date picker")
+        XCTAssertTrue(unset.waitForExistence(timeout: 10), "Cancel changed the race date")
+
+        unset.tap()
+        XCTAssertTrue(picker.waitForExistence(timeout: 15))
+        let chosen = chooseDay(15, monthsAhead: 1, in: picker)
+        sheet.buttons["Done"].tap()
+        XCTAssertTrue(waitForAbsence(picker))
+        XCTAssertTrue(
+            control("Race date (optional), \(chosen)", in: app).waitForExistence(timeout: 10),
+            "Done did not set the chosen day \(chosen)"
+        )
+        tap("Clear date", in: app)
+        XCTAssertTrue(unset.waitForExistence(timeout: 10), "Clear date did not remove the race date")
+        let values = diagnostics(app)
+        XCTAssertEqual(values["datePickers"], 2, "Each tap presents exactly one picker")
+        XCTAssertEqual(values["sessions"], 1)
+    }
+
+    /// The result date on a pushed screen defaults to today; cancelling keeps it and Done
+    /// changes it to exactly the chosen day.
+    func testResultDateUsesTheNativePickerOnAPushedScreen() {
+        let app = freshApp()
+        selectTab("Progress", in: app)
+        XCTAssertTrue(reveal("Running PBs", in: app))
+        tap("Running PBs", in: app)
+        tap("Record a result", in: app)
+        let today = Self.dayLabel(Calendar.current.dateComponents([.year, .month, .day], from: Date()))
+        let field = control("Result date, \(today)", in: app)
+        XCTAssertTrue(reveal("Result date, \(today)", in: app), "The result date does not default to today")
+        field.tap()
+        let picker = app.datePickers.firstMatch
+        XCTAssertTrue(picker.waitForExistence(timeout: 15))
+        let sheet = app.navigationBars["Result date"]
+        chooseDay(Calendar.current.component(.day, from: Date()) == 1 ? 2 : 1, monthsAhead: 0, in: picker)
+        sheet.buttons["Cancel"].tap()
+        XCTAssertTrue(waitForAbsence(picker))
+        XCTAssertTrue(field.waitForExistence(timeout: 10), "Cancel changed the result date")
+
+        field.tap()
+        XCTAssertTrue(picker.waitForExistence(timeout: 15))
+        let chosen = chooseDay(Calendar.current.component(.day, from: Date()) == 1 ? 2 : 1, monthsAhead: 0, in: picker)
+        sheet.buttons["Done"].tap()
+        XCTAssertTrue(waitForAbsence(picker))
+        XCTAssertTrue(control("Result date, \(chosen)", in: app).waitForExistence(timeout: 10))
+        // Back still leaves the pushed screen normally after the sheet.
+        app.navigationBars.firstMatch.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(control("Running PBs", in: app).waitForExistence(timeout: 15))
+        XCTAssertEqual(diagnostics(app)["sessions"], 1)
+    }
+
+    /// The number pad has no Return key: the Done control hides it, keeps the typed value and
+    /// never saves on its own. A destructive "New workout" is confirmed by a native alert whose
+    /// Cancel keeps the draft; confirming clears it, once.
+    func testKeyboardDoneAndNativeConfirmationInTheWorkoutBuilder() {
+        let app = freshApp()
+        openWorkoutBuilderExercise(in: app)
+        tap("Minimum repetitions", in: app)
+        let keypad = app.keyboards.firstMatch
+        XCTAssertTrue(keypad.waitForExistence(timeout: 15), "The repetitions field did not open the number pad")
+        keypad.keys["8"].tap()
+        let hide = control("Hide keyboard", in: app)
+        XCTAssertTrue(hide.waitForExistence(timeout: 10) && hide.isHittable, "No keyboard Done control")
+        hide.tap()
+        XCTAssertTrue(waitForAbsence(keypad), "Done did not hide the keyboard")
+        // The value is kept and nothing was submitted: the editor is still open.
+        XCTAssertTrue(hasValue("8", in: app), "The typed repetitions were lost")
+        enterMaximumRepetitions("10", in: app)
+        tap("Save exercise", in: app)
+        let preview = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label BEGINSWITH %@", "Bench Press ·")).firstMatch
+        XCTAssertTrue(preview.waitForExistence(timeout: 15), "The exercise was not added")
+
+        tap("New workout", in: app)
+        let alert = app.alerts["Start a new workout draft?"]
+        XCTAssertTrue(alert.waitForExistence(timeout: 10), "No native confirmation")
+        XCTAssertTrue(alert.buttons["Keep editing"].exists)
+        alert.buttons["Keep editing"].tap()
+        XCTAssertTrue(waitForAbsence(alert))
+        XCTAssertTrue(preview.waitForExistence(timeout: 10), "Cancel changed the draft")
+        XCTAssertEqual(diagnostics(app)["alerts"], 1)
+
+        tap("New workout", in: app)
+        XCTAssertTrue(alert.waitForExistence(timeout: 10))
+        alert.buttons["New draft"].tap()
+        XCTAssertTrue(waitForAbsence(alert))
+        XCTAssertTrue(control("Add at least one exercise to preview and save.", in: app).waitForExistence(timeout: 15))
+        XCTAssertFalse(alert.exists, "The confirmation was presented again")
+        let values = diagnostics(app)
+        XCTAssertEqual(values["alerts"], 2, "Each tap presents exactly one confirmation")
+        XCTAssertEqual(values["sessions"], 1)
+    }
+
+    /// The running step editor: Done hides the decimal keypad, keeps the time and leaves Save
+    /// step reachable. The Done control is a native bar item that exists only while editing.
+    func testKeyboardDoneKeepsTheStepAndSaveStepReachable() {
+        let app = freshApp()
+        tap("Record my runs", in: app)
+        tap("Create custom workout", in: app)
+        tap("Add new group", in: app)
+        tap("Save step", in: app)
+        tap("Add step to group", in: app)
+        tap("Recovery", in: app)
+        tap("Time (seconds)", in: app)
+        let keypad = app.keyboards.firstMatch
+        XCTAssertTrue(keypad.waitForExistence(timeout: 15))
+        keypad.keys["4"].tap()
+        keypad.keys["5"].tap()
+        let done = app.navigationBars.buttons["Hide keyboard"]
+        XCTAssertTrue(done.waitForExistence(timeout: 10), "No native Done bar item while editing")
+        done.tap()
+        XCTAssertTrue(waitForAbsence(keypad), "Done did not hide the keyboard")
+        XCTAssertTrue(waitForAbsence(done), "The Done bar item outlived the editing")
+        XCTAssertTrue(hasValue("45", in: app), "The typed time was lost")
+        XCTAssertTrue(control("Save step", in: app).exists, "Done saved or closed the step")
+        tap("Save step", in: app)
+        XCTAssertTrue(control("Add step to group", in: app).waitForExistence(timeout: 15))
+    }
+
+    func testInteractionTourLight() {
+        interactionTour(appearance: "light")
+    }
+
+    func testInteractionTourDark() {
+        interactionTour(appearance: "dark")
+    }
+
+    func testScreenshotTourLight() {
+        screenshotTour(appearance: "light")
+    }
+
+    func testScreenshotTourDark() {
+        screenshotTour(appearance: "dark")
+    }
+
+    /// Memory and lifecycle checkpoints. Live hosts must come back down after screens are popped
+    /// or dismissed (released controllers), and the session is opened exactly once throughout.
+    /// Footprints are logged for the report; they are evidence, not a leak proof.
+    func testLifecycleCheckpoints() {
+        let app = freshApp()
+        var log: [String] = []
+        func checkpoint(_ name: String) -> [String: Int] {
+            let values = diagnostics(app)
+            log.append("\(name): \(diagnosticsText(app))")
+            print("RDD-LIFECYCLE \(name): \(diagnosticsText(app))")
+            XCTAssertEqual(values["sessions"], 1, "\(name): the session was reopened")
+            return values
+        }
+        _ = checkpoint("created")
+        for tab in Self.tabs.dropFirst() + ["Home"] {
+            selectTab(tab, in: app)
+            settle()
+        }
+        let visited = checkpoint("all-tabs-visited")
+        for round in 0..<20 {
+            selectTab(Self.tabs[round % Self.tabs.count], in: app)
+        }
+        settle()
+        let switched = checkpoint("after-20-tab-switches")
+        // Tab switches create nothing once every root exists.
+        XCTAssertEqual(switched["hosts"], visited["hosts"])
+
+        selectTab("Progress", in: app)
+        XCTAssertTrue(reveal("Running PBs", in: app))
+        for _ in 0..<10 {
+            tap("Running PBs", in: app)
+            XCTAssertTrue(control("Record a result", in: app).waitForExistence(timeout: 15))
+            app.navigationBars.firstMatch.buttons.element(boundBy: 0).tap()
+            XCTAssertTrue(control("Running PBs", in: app).waitForExistence(timeout: 15))
+        }
+        let popped = waitForHosts(atMost: (visited["hosts"] ?? 0) + 1, in: app)
+        log.append("after-10-push-pop: \(diagnosticsText(app))")
+        print("RDD-LIFECYCLE after-10-push-pop: \(diagnosticsText(app))")
+        XCTAssertTrue(popped, "Popped screens were not released: \(diagnosticsText(app))")
+
+        for _ in 0..<5 {
+            tapBarButton("Settings", in: app)
+            let done = app.navigationBars["Settings"].buttons["Done"]
+            XCTAssertTrue(done.waitForExistence(timeout: 15))
+            done.tap()
+            XCTAssertTrue(app.tabBars.buttons["Progress"].waitForExistence(timeout: 15))
+        }
+        let dismissed = waitForHosts(atMost: (visited["hosts"] ?? 0) + 1, in: app)
+        log.append("after-5-settings: \(diagnosticsText(app))")
+        print("RDD-LIFECYCLE after-5-settings: \(diagnosticsText(app))")
+        XCTAssertTrue(dismissed, "Dismissed Settings screens were not released: \(diagnosticsText(app))")
+
+        for _ in 0..<3 {
+            tapBarButton("Record", in: app)
+            tapBarButton("Close", in: app)
+            XCTAssertTrue(app.tabBars.buttons["Progress"].waitForExistence(timeout: 15))
+        }
+        let closed = waitForHosts(atMost: (visited["hosts"] ?? 0) + 1, in: app)
+        log.append("after-3-recording-close: \(diagnosticsText(app))")
+        print("RDD-LIFECYCLE after-3-recording-close: \(diagnosticsText(app))")
+        XCTAssertTrue(closed, "Closed recording screens were not released: \(diagnosticsText(app))")
+        _ = checkpoint("end")
+
+        let attachment = XCTAttachment(string: log.joined(separator: "\n"))
+        attachment.name = "ios-shell-lifecycle"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    // MARK: - Flows
+
+    /// 6D: below iOS 26 (or when a test asks for it) the shared banner is the return control.
+    func testRecordingReturnBannerFallback() {
+        minimiseAndReturn(appearance: "light", returnControl: "banner")
+    }
+
+    private func minimiseAndReturn(appearance: String, returnControl: String? = nil) {
+        let suffix = returnControl.map { "\($0)-\(appearance)" } ?? appearance
+        let app = freshApp(resettingLocation: true, appearance: appearance, returnControl: returnControl)
+        tap("Record my runs", in: app)
+        tap("Allow location access", in: app)
+        let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+            .buttons["Allow While Using App"]
+        XCTAssertTrue(allow.waitForExistence(timeout: 60))
+        allow.tap()
+        tap("Start recording", in: app)
+        let pause = control("Pause", in: app)
+        XCTAssertTrue(pause.waitForExistence(timeout: 20))
+        // Full screen: no tab bar while recording.
+        XCTAssertFalse(app.tabBars.firstMatch.isHittable)
+        attachScreenshot("ios-shell-recording-\(suffix)", app)
+
+        tapBarButton("Minimise recording", in: app)
+        // iOS 26: the tab bar's native bottom accessory; earlier systems: the 6B banner.
+        let banner = app.buttons["Return to recording"]
+        XCTAssertTrue(banner.waitForExistence(timeout: 15))
+        XCTAssertTrue(banner.isHittable)
+        XCTAssertEqual(diagnostics(app)["minimised"], 1)
+        let expected = returnControl ?? (ProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 26
+            ? "native" : "banner")
+        XCTAssertTrue(diagnosticsText(app).contains("returnControl=\(expected)"), diagnosticsText(app))
+        if expected == "native" {
+            // The recorder's published elapsed time (H:MM:SS); no distance before any is recorded.
+            let value = banner.value as? String ?? ""
+            XCTAssertTrue(value.hasPrefix("Recording, 0:0"), "Accessory value: \(value)")
+        }
+        // The rest of the app is usable while the run keeps recording: all five tabs and Settings.
+        for tab in Self.tabs {
+            selectTab(tab, in: app)
+            XCTAssertTrue(banner.isHittable, "Return control hidden on \(tab)")
+        }
+        selectTab("Plan", in: app)
+        attachScreenshot("ios-shell-recording-minimised-\(suffix)", app)
+        tapBarButton("Settings", in: app)
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 15))
+        app.navigationBars["Settings"].buttons["Done"].tap()
+        XCTAssertTrue(banner.waitForExistence(timeout: 15))
+        XCTAssertEqual(diagnostics(app)["sessions"], 1)
+
+        // Repeated minimise and return reuse the one recording screen: nothing accumulates. The
+        // baseline is taken after one cycle so the dismissed Settings sheet's host, which is
+        // released asynchronously, is not counted in it.
+        banner.tap()
+        XCTAssertTrue(pause.waitForExistence(timeout: 15))
+        tapBarButton("Minimise recording", in: app)
+        XCTAssertTrue(banner.waitForExistence(timeout: 15))
+        let hostsWhileMinimised = diagnostics(app)["hosts"] ?? 0
+        for _ in 0..<5 {
+            banner.tap()
+            XCTAssertTrue(pause.waitForExistence(timeout: 15))
+            tapBarButton("Minimise recording", in: app)
+            XCTAssertTrue(banner.waitForExistence(timeout: 15))
+        }
+        let cycled = diagnostics(app)
+        XCTAssertLessThanOrEqual(cycled["hosts"] ?? Int.max, hostsWhileMinimised, diagnosticsText(app))
+        XCTAssertEqual(cycled["sessions"], 1)
+        print("RDD-LIFECYCLE recording-minimise-cycles: \(diagnosticsText(app))")
+
+        banner.tap()
+        // The same run, still recording: no new start screen.
+        XCTAssertTrue(pause.waitForExistence(timeout: 15))
+        XCTAssertFalse(control("Start recording", in: app).exists)
+        tap("Pause", in: app)
+        XCTAssertTrue(control("Resume", in: app).waitForExistence(timeout: 15))
+        // Minimised while paused: the return control says so.
+        tapBarButton("Minimise recording", in: app)
+        XCTAssertTrue(banner.waitForExistence(timeout: 15))
+        if expected == "native" {
+            let value = banner.value as? String ?? ""
+            XCTAssertTrue(value.hasPrefix("Recording paused"), "Accessory value: \(value)")
+        }
+        attachScreenshot("ios-shell-recording-paused-minimised-\(suffix)", app)
+        banner.tap()
+        tap("Resume", in: app)
+        XCTAssertTrue(pause.waitForExistence(timeout: 15))
+
+        // Finish: no simulated GPS here, so the run is kept as time only. The session saves it
+        // and the saved run opens; the recording and its return control are gone.
+        tap("Finish & save", in: app)
+        tap("Save recorded run", in: app)
+        tap("Save as time-only run", in: app)
+        XCTAssertTrue(waitForAbsence(pause, timeout: 30), "The recording did not close after saving")
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 15))
+        XCTAssertFalse(banner.exists, "The return control outlived the recording")
+        settle()
+        attachScreenshot("ios-shell-recording-saved-\(suffix)", app)
+        let values = diagnosticsText(app)
+        print("RDD-LIFECYCLE recording-saved: \(values)")
+        XCTAssertTrue(values.contains("returnControl=none"), values)
+        // The session's finish job ended and its result was consumed by the saved-run screen.
+        XCTAssertTrue(values.contains("finalisation=idle"), values)
+        XCTAssertTrue(values.contains("hrSources=0"), "No monitor was chosen, so none was created")
+        XCTAssertTrue(values.contains("minimised=false"), values)
+        XCTAssertEqual(diagnostics(app)["sessions"], 1)
+    }
+
+    private func screenshotTour(appearance: String) {
+        let app = freshApp(appearance: appearance)
+        // Leave the first-run choice through recording, then close the idle recorder.
+        tap("Record my runs", in: app)
+        XCTAssertTrue(control("Create custom workout", in: app).waitForExistence(timeout: 15))
+        tapBarButton("Close", in: app)
+        XCTAssertTrue(app.tabBars.buttons["Home"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.navigationBars.buttons["Settings"].waitForExistence(timeout: 15))
+        settle()
+        for tab in Self.tabs {
+            selectTab(tab, in: app)
+            settle()
+            attachScreenshot("ios-shell-\(tab.lowercased())-\(appearance)", app)
+        }
+        selectTab("Progress", in: app)
+        XCTAssertTrue(reveal("Running PBs", in: app))
+        tap("Running PBs", in: app)
+        XCTAssertTrue(control("Record a result", in: app).waitForExistence(timeout: 15))
+        settle()
+        attachScreenshot("ios-shell-pushed-detail-\(appearance)", app)
+        selectTab("Progress", in: app)
+
+        tapBarButton("Settings", in: app)
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 15))
+        settle()
+        attachScreenshot("ios-shell-settings-\(appearance)", app)
+        // Body measurements lives in the Health and connected data group, as on Android.
+        tap("Health and connected data", in: app)
+        tap("Body measurements and protein", in: app)
+        XCTAssertTrue(app.navigationBars["Body measurements"].waitForExistence(timeout: 15))
+        settle()
+        attachScreenshot("ios-shell-settings-subpage-\(appearance)", app)
+        app.navigationBars["Body measurements"].buttons.element(boundBy: 0).tap()
+        app.navigationBars["Settings"].buttons["Done"].tap()
+
+        tapBarButton("Record", in: app)
+        XCTAssertTrue(control("Create custom workout", in: app).waitForExistence(timeout: 15))
+        settle()
+        attachScreenshot("ios-shell-recording-idle-\(appearance)", app)
+        tapBarButton("Close", in: app)
+        XCTAssertEqual(diagnostics(app)["sessions"], 1)
+    }
+
+    /// Review screenshots for Part 6C: native date pickers, the keyboard Done control, the
+    /// workout builder, a destructive alert and strength logging.
+    private func interactionTour(appearance: String) {
+        let app = freshApp(appearance: appearance)
+        openRaceGoal(in: app)
+        XCTAssertTrue(reveal("Race date (optional), Not set", in: app))
+        tap("Race date (optional), Not set", in: app)
+        let picker = app.datePickers.firstMatch
+        XCTAssertTrue(picker.waitForExistence(timeout: 15))
+        settle()
+        attachScreenshot("ios-shell-date-race-\(appearance)", app)
+        app.navigationBars["Race date (optional)"].buttons["Cancel"].tap()
+        XCTAssertTrue(waitForAbsence(picker))
+
+        selectTab("Progress", in: app)
+        XCTAssertTrue(reveal("Running PBs", in: app))
+        tap("Running PBs", in: app)
+        tap("Record a result", in: app)
+        let result = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label BEGINSWITH %@", "Result date, ")).firstMatch
+        for _ in 0..<4 where !(result.exists && result.isHittable) {
+            app.swipeUp()
+            settle()
+        }
+        result.tap()
+        XCTAssertTrue(picker.waitForExistence(timeout: 15))
+        settle()
+        attachScreenshot("ios-shell-date-result-\(appearance)", app)
+        app.navigationBars["Result date"].buttons["Cancel"].tap()
+        XCTAssertTrue(waitForAbsence(picker))
+
+        openWorkoutBuilderExercise(in: app)
+        settle()
+        attachScreenshot("ios-shell-workout-builder-\(appearance)", app)
+        tap("Minimum repetitions", in: app)
+        let keypad = app.keyboards.firstMatch
+        XCTAssertTrue(keypad.waitForExistence(timeout: 15))
+        keypad.keys["8"].tap()
+        settle()
+        attachScreenshot("ios-shell-keyboard-done-\(appearance)", app)
+        tap("Hide keyboard", in: app)
+        XCTAssertTrue(waitForAbsence(keypad))
+        enterMaximumRepetitions("10", in: app)
+        tap("Save exercise", in: app)
+        tap("New workout", in: app)
+        let alert = app.alerts["Start a new workout draft?"]
+        XCTAssertTrue(alert.waitForExistence(timeout: 10))
+        settle()
+        attachScreenshot("ios-shell-alert-\(appearance)", app)
+        alert.buttons["Keep editing"].tap()
+        XCTAssertTrue(waitForAbsence(alert))
+
+        // Strength logging (the iOS equivalent of Android's historical strength form).
+        selectTab("Strength", in: app)
+        selectTab("Strength", in: app)
+        tap("Gym now", in: app)
+        tap("Start open workout", in: app)
+        tap("Add exercise", in: app)
+        tap("Bench Press", in: app)
+        settle()
+        attachScreenshot("ios-shell-strength-logging-\(appearance)", app)
+        tap("Discard unfinished workout", in: app)
+        let discard = app.alerts["Discard this unfinished workout?"]
+        XCTAssertTrue(discard.waitForExistence(timeout: 10))
+        discard.buttons["Discard workout"].tap()
+        XCTAssertTrue(control("Workout discarded", in: app).waitForExistence(timeout: 15))
+        XCTAssertEqual(diagnostics(app)["sessions"], 1)
+    }
+
+    private func openRaceGoal(in app: XCUIApplication) {
+        tap("Train for a race", in: app)
+        tap("Generate my programme", in: app)
+        tap("5K", in: app)
+    }
+
+    /// Strength › Gym now › Build a workout › Add exercise › Bench Press.
+    private func openWorkoutBuilderExercise(in app: XCUIApplication) {
+        selectTab("Strength", in: app)
+        XCTAssertTrue(control("Gym now", in: app).waitForExistence(timeout: 15))
+        tap("Gym now", in: app)
+        tap("Build a workout", in: app)
+        tap("Add exercise", in: app)
+        tap("Bench Press", in: app)
+    }
+
+    /// Picks [day] in the inline calendar, [monthsAhead] months after the one it opened on, and
+    /// returns the day as the app shows it (medium style, device locale).
+    @discardableResult
+    private func chooseDay(_ day: Int, monthsAhead: Int, in picker: XCUIElement) -> String {
+        for _ in 0..<monthsAhead {
+            let next = picker.buttons["Next Month"]
+            XCTAssertTrue(next.waitForExistence(timeout: 10), picker.debugDescription)
+            next.tap()
+            settle()
+        }
+        let button = picker.buttons
+            .matching(NSPredicate(format: "label MATCHES %@", ".*[^0-9]\(day)([^0-9].*)?")).firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 10), "No day \(day): \(picker.debugDescription)")
+        button.tap()
+        let month = Calendar.current.date(byAdding: .month, value: monthsAhead, to: Date())!
+        var parts = Calendar.current.dateComponents([.year, .month], from: month)
+        parts.day = day
+        return Self.dayLabel(parts)
+    }
+
+    /// A calendar day as the app's date fields show it: medium style in the device locale, with
+    /// no time-zone conversion.
+    private static func dayLabel(_ parts: DateComponents) -> String {
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC")!
+        var noon = parts
+        noon.hour = 12
+        let formatter = DateFormatter()
+        formatter.calendar = utc
+        formatter.timeZone = utc.timeZone
+        formatter.locale = Locale.current
+        formatter.dateStyle = .medium
+        formatter.timeStyle = .none
+        return formatter.string(from: utc.date(from: noon)!)
+    }
+
+    private func waitForAbsence(_ element: XCUIElement, timeout: TimeInterval = 10) -> Bool {
+        let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: element)
+        return XCTWaiter.wait(for: [gone], timeout: timeout) == .completed
+    }
+
+    private func hasValue(_ value: String, in app: XCUIApplication) -> Bool {
+        // Compose exposes a text field's text as its accessibility label.
+        app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@ OR value == %@", value, value)).firstMatch
+            .waitForExistence(timeout: 10)
+    }
+
+    // MARK: - Helpers
+
+    private func freshApp(
+        resettingLocation: Bool = false,
+        appearance: String = "light",
+        reminder: String? = nil,
+        returnControl: String? = nil
+    ) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchEnvironment["RDD_UI_TEST_DATABASE"] = "uitest-\(UUID().uuidString).sqlite"
+        app.launchEnvironment["RDD_UI_TEST_APPEARANCE"] = appearance
+        if let reminder { app.launchEnvironment["RDD_UI_TEST_REMINDER"] = reminder }
+        if let returnControl { app.launchEnvironment["RDD_UI_TEST_RETURN_CONTROL"] = returnControl }
+        if resettingLocation { app.resetAuthorizationStatus(for: .location) }
+        app.launch()
+        XCTAssertTrue(
+            control("Make today yours", in: app).waitForExistence(timeout: 30),
+            "The fresh app did not reach the first-run choice."
+        )
+        return app
+    }
+
+    /// The shell's UI-test diagnostics label, for example
+    /// `rdd sessions=1 closed=0 hosts=5 onStacks=5 compositions=5 footprintMB=212 minimised=false`.
+    private func diagnosticsText(_ app: XCUIApplication) -> String {
+        let label = app.descendants(matching: .any)["rdd-shell-diagnostics"]
+        guard label.waitForExistence(timeout: 10) else { return "unavailable" }
+        // Refreshed every three seconds and after each navigation; released screens are counted
+        // after a garbage collection the app requests every twelve seconds.
+        Thread.sleep(forTimeInterval: 3.5)
+        return label.label
+    }
+
+    private func diagnostics(_ app: XCUIApplication) -> [String: Int] {
+        var values: [String: Int] = [:]
+        for pair in diagnosticsText(app).split(separator: " ") {
+            let parts = pair.split(separator: "=", maxSplits: 1)
+            guard parts.count == 2 else { continue }
+            let value = String(parts[1])
+            values[String(parts[0])] = Int(value) ?? (value == "true" ? 1 : value == "false" ? 0 : nil)
+        }
+        return values
+    }
+
+    private func waitForHosts(atMost limit: Int, in app: XCUIApplication) -> Bool {
+        for _ in 0..<12 {
+            if let hosts = diagnostics(app)["hosts"], hosts <= limit { return true }
+        }
+        return false
+    }
+
+    private func edgeSwipe(in app: XCUIApplication, to end: CGFloat, releaseSlowly: Bool = false) {
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.005, dy: 0.5))
+        let finish = app.coordinate(withNormalizedOffset: CGVector(dx: end, dy: 0.5))
+        if releaseSlowly {
+            // A release at the default drag speed is a flick, which UIKit completes however short
+            // the drag. A user who changes their mind slows down and holds before letting go.
+            start.press(forDuration: 0.05, thenDragTo: finish, withVelocity: 80, thenHoldForDuration: 0.6)
+        } else {
+            start.press(forDuration: 0.05, thenDragTo: finish)
+        }
+    }
+
+    private func selectTab(
+        _ label: String,
+        in app: XCUIApplication,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        let button = app.tabBars.buttons[label]
+        XCTAssertTrue(button.waitForExistence(timeout: 15), "No \(label) tab", file: file, line: line)
+        button.tap()
+    }
+
+    private func tapBarButton(
+        _ label: String,
+        in app: XCUIApplication,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        let button = app.navigationBars.buttons[label].firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 15), "No \(label) bar button", file: file, line: line)
+        button.tap()
+    }
+
+    /// Review evidence for the native shell; synthetic simulator data only.
+    private func attachScreenshot(_ name: String, _ app: XCUIApplication) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    private func reveal(_ label: String, in app: XCUIApplication) -> Bool {
+        let element = control(label, in: app)
+        if element.waitForExistence(timeout: 15) { return true }
+        for _ in 0..<4 {
+            app.swipeUp()
+            settle()
+            if element.waitForExistence(timeout: 3) { return true }
+        }
+        return false
+    }
+
+    /// On screen between the bars. Compose keeps off-screen rows of a plain scrolling column in the
+    /// accessibility tree, so `exists` alone does not show whether a row was scrolled away.
+    private func isVisible(_ element: XCUIElement, in app: XCUIApplication) -> Bool {
+        guard element.exists else { return false }
+        let frame = element.frame
+        let top = app.navigationBars.firstMatch.frame.maxY
+        let bottom = app.tabBars.firstMatch.exists ? app.tabBars.firstMatch.frame.minY : app.frame.maxY
+        return !frame.isEmpty && frame.midY > top && frame.midY < bottom
+    }
+
+    private func settle() {
+        Thread.sleep(forTimeInterval: 1.0)
+    }
+
+    private func control(_ label: String, in app: XCUIApplication) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
+    }
+
+    private func tap(
+        _ label: String,
+        in app: XCUIApplication,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        let element = control(label, in: app)
+        for attempt in 0..<8 {
+            if element.waitForExistence(timeout: attempt == 0 ? 10 : 2), element.isHittable {
+                element.tap()
+                return
+            }
+            app.swipeUp()
+            settle()
+        }
+        // Evidence for the job log: what the screen offered instead.
+        print("RDD-UNREACHED \(label)\n\(app.debugDescription.prefix(20000))")
+        XCTFail("Could not reach \(label)", file: file, line: line)
+    }
+
+    /// A repetition target needs both bounds, so the builder tests also type a maximum after the
+    /// minimum they exercise, using the same dialog Done control.
+    private func enterMaximumRepetitions(_ digits: String, in app: XCUIApplication) {
+        tap("Maximum repetitions", in: app)
+        let keypad = app.keyboards.firstMatch
+        XCTAssertTrue(keypad.waitForExistence(timeout: 15), "The maximum field did not open the number pad")
+        for digit in digits { keypad.keys[String(digit)].tap() }
+        tap("Hide keyboard", in: app)
+        XCTAssertTrue(waitForAbsence(keypad), "Done did not hide the keyboard")
+    }
+}

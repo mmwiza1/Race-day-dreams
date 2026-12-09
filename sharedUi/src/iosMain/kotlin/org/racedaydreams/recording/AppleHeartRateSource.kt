@@ -11,17 +11,48 @@ import platform.Foundation.NSThread
 import platform.darwin.NSObject
 import platform.darwin.dispatch_get_main_queue
 
-/** Optional Bluetooth SIG Heart Rate Service. Construct only after the athlete chooses to scan. */
+/**
+ * Optional Bluetooth SIG Heart Rate Service. Construct only after the athlete chooses to scan.
+ * Owned by the recording session's recorder, not a screen: minimising or leaving the recording
+ * screen keeps the connection, and [HeartRateLink] keeps the chosen sensor connected until the
+ * recording releases it. Scanning happens only before a recording starts.
+ */
 internal class AppleHeartRateSource(private val onValue: (Double?) -> Unit) :
     NSObject(), CBCentralManagerDelegateProtocol, CBPeripheralDelegateProtocol {
+    init {
+        AppleHeartRateSources.created.incrementAndGet()
+    }
+
     private val service = CBUUID.UUIDWithString("180D")
     private val measurement = CBUUID.UUIDWithString("2A37")
     private val peripherals = mutableMapOf<String, CBPeripheral>()
     private val mutableDevices = MutableStateFlow<Map<String, String>>(emptyMap())
     val devices = mutableDevices.asStateFlow()
     private var scanRequested = false
-    private var selected: CBPeripheral? = null
     private val central = CBCentralManager(this, dispatch_get_main_queue())
+    private val link =
+        HeartRateLink(
+            object : HeartRateLink.Port<CBPeripheral> {
+                override val poweredOn: Boolean
+                    get() = central.state == CBManagerStatePoweredOn
+
+                override fun connect(peripheral: CBPeripheral) {
+                    peripheral.delegate = this@AppleHeartRateSource
+                    central.connectPeripheral(peripheral, options = null)
+                }
+
+                override fun cancel(peripheral: CBPeripheral) {
+                    peripheral.delegate = null
+                    central.cancelPeripheralConnection(peripheral)
+                }
+            }
+        )
+    private val selected: CBPeripheral?
+        get() = link.chosen
+
+    /** Connection requests repeated after a drop or a Bluetooth restart (diagnostics). */
+    val reconnections: Int
+        get() = link.reconnections
 
     fun scan() {
         check(NSThread.isMainThread)
@@ -41,20 +72,13 @@ internal class AppleHeartRateSource(private val onValue: (Double?) -> Unit) :
         check(NSThread.isMainThread)
         val device = peripherals[id] ?: return
         stop()
-        selected = device
-        device.delegate = this
-        central.connectPeripheral(device, options = null)
+        link.choose(device)
     }
 
     fun stop() {
         check(NSThread.isMainThread)
         stopScan()
-        val device = selected
-        selected = null
-        if (device != null) {
-            device.delegate = null
-            central.cancelPeripheralConnection(device)
-        }
+        link.release()
         onValue(null)
     }
 
@@ -65,7 +89,11 @@ internal class AppleHeartRateSource(private val onValue: (Double?) -> Unit) :
     }
 
     override fun centralManagerDidUpdateState(central: CBCentralManager) {
-        if (central.state == CBManagerStatePoweredOn) scanIfReady() else onValue(null)
+        val on = central.state == CBManagerStatePoweredOn
+        // Off, resetting or not authorised: no readings, and recording carries on without them.
+        if (!on) onValue(null)
+        link.powerChanged(on)
+        if (on) scanIfReady()
     }
 
     override fun centralManager(
@@ -82,8 +110,10 @@ internal class AppleHeartRateSource(private val onValue: (Double?) -> Unit) :
     }
 
     override fun centralManager(central: CBCentralManager, didConnectPeripheral: CBPeripheral) {
-        if (selected === didConnectPeripheral)
+        if (selected === didConnectPeripheral) {
+            link.connected(didConnectPeripheral)
             didConnectPeripheral.discoverServices(listOf(service))
+        }
     }
 
     override fun centralManager(
@@ -91,11 +121,8 @@ internal class AppleHeartRateSource(private val onValue: (Double?) -> Unit) :
         didDisconnectPeripheral: CBPeripheral,
         error: NSError?,
     ) {
-        if (selected === didDisconnectPeripheral) {
-            selected = null
-            didDisconnectPeripheral.delegate = null
-            onValue(null)
-        }
+        // The chosen sensor dropped: no value until it reconnects (never a stale or made-up one).
+        if (link.disconnected(didDisconnectPeripheral)) onValue(null)
     }
 
     override fun peripheral(peripheral: CBPeripheral, didDiscoverServices: NSError?) {
@@ -141,4 +168,11 @@ internal class AppleHeartRateSource(private val onValue: (Double?) -> Unit) :
             else if (size == 3) low or ((bytes[2].toInt() and 255) shl 8) else return
         if (bpm in 25..250) onValue(bpm.toDouble())
     }
+}
+
+/**
+ * Heart-rate sources constructed in this process (UI-test diagnostics: at most one per session).
+ */
+object AppleHeartRateSources {
+    val created = kotlin.concurrent.AtomicInt(0)
 }

@@ -45,6 +45,7 @@ internal fun AppleAchievements(
             }
         },
         onBack = back,
+        appBarBack = org.racedaydreams.coach.LocalHostProvidesNavigation.current,
         onDismiss = model::dismiss,
         onRefresh = model::refresh,
     )

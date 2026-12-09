@@ -63,12 +63,15 @@ class AppleEveningNotifications {
                             (at.getEpochSecond() - now.getEpochSecond()).toDouble() +
                                 (at.getNano() - now.getNano()) / 1_000_000_000.0
                         if (seconds < 1) continue
-                        val identifier = PREFIX + reminder.workoutId()
+                        val identifier = AppleReminderIdentity.identifier(reminder.workoutId())
                         val content =
                             UNMutableNotificationContent().apply {
                                 setTitle(reminder.title())
                                 setBody(reminder.message())
                                 setSound(UNNotificationSound.defaultSound())
+                                // 6D: the workout identity travels explicitly; 0.22 reminders
+                                // without it still resolve from the identifier.
+                                setUserInfo(AppleReminderIdentity.userInfo(reminder.workoutId()))
                             }
                         val trigger =
                             UNTimeIntervalNotificationTrigger.triggerWithTimeInterval(
@@ -116,7 +119,7 @@ class AppleEveningNotifications {
         }
 
     private companion object {
-        const val PREFIX = "org.racedaydreams.evening."
+        const val PREFIX = AppleReminderIdentity.PREFIX
         const val MAX_PENDING = 64
     }
 }
