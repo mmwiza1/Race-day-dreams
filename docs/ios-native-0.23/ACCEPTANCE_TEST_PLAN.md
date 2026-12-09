@@ -133,6 +133,19 @@ This plan reuses the existing infrastructure:
 - **Release APK size** is compared with 22,912,796 bytes; a difference over a few KB must be explained.
 - **No change** to permissions, minSdk 28, R8 rules, exercise artwork or Dream Routes assets.
 
+## 6E results
+
+- **Android regression:**
+  - the matrix at API 28, 35 and 36, the optimised API 35 gate and the canonical screenshots passed on `20b740a9` (run 48146644434);
+  - canonical differences are only time-dependent (N23-29);
+  - the unsigned release APK is 22,865,321 bytes, unchanged.
+- **Signed upgrade:** verified before publication from the published 0.22 APK (see [PART_6E_RELEASE.md](PART_6E_RELEASE.md#authentic-signed-upgrade-before-publication)).
+- **Apple:**
+  - the shared tests passed in all three attempts;
+  - all 24 UI tests passed at least once on `20b740a9`;
+  - no single `apple-shared` attempt passed. This was accepted under an owner-approved exception for 0.23 only (N23-30).
+- **Older-iOS fallback and iPad:** build-checked only; no runtime was available.
+
 ## Physical checks (owner, outstanding)
 
 - An iPhone on iOS 26:

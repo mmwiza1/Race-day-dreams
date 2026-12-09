@@ -144,3 +144,19 @@ New in 6D:
 | N23-27 | The Settings sheet's Compose host is released asynchronously after dismissal, so a host count read straight after Done can still include it (first 6D UI run, `testRecordingMinimisesAndReturnsToTheSameRunLight`: 7 then 6). | Observation, not a leak. The minimise-cycle test takes its baseline after one cycle and requires that cycles add no hosts. |
 | N23-28 | A planned workout opened from a reminder sits on the Home stack, but the shared screen's own section control still reads "Back to calendar" (screenshot `ios-reminder-workout-light`). The native Back returns to Home correctly. | **Resolved in 6E.** A calendar detail opened as its own page (from Home, Plan, Strength or a reminder) relies on the native Back and no longer shows "Back to calendar"; a workout chosen inside the Calendar tab keeps it. iOS only (`calendarDetailNeedsInPageBack`); Android unchanged. Unit test and the reminder UI test. |
 | N23-29 | Canonical Android screenshots are not time-invariant: the status-bar clock, capture-time text ("07:42"), relative dates and emulator navigation-bar state change between captures, so a re-capture differs from the last one even with no Android change (f435a053 against 8b57cd4f). | **Partly addressed in 6E.** Each of the 28 images that differed outside the status bar (8b57cd4f against f435a053) was inspected: capture-time text (8), the emulator's three-button navigation bar spacing or keyboard-dismiss animation (13), landscape status bar (2), a running timer second (1), a keyboard text underline (1), one pixel (1) and a 5-pixel scroll offset with the top-bar divider on two live-run captures (2). None is an Android presentation change. Freezing the status-bar clock with SystemUI demo mode was tried in 6E and reverted: on API 28 the permission-rationale capture waits for legible status-bar icons, which demo mode changes (ready-PR run 48137462693). Residual: the status-bar clock (409 images), app-rendered capture times, navigation-bar state, the timer and the live-run scroll offset (future work). |
+
+## Part 6E status
+
+| ID | 6E outcome |
+| --- | --- |
+| N23-18 | **Retained.** iPad stays build-checked only. The hosted runners offer no workflow input for an iPad destination, and CI was not changed. |
+| N23-19 | **Retained.** A memory comparison with the 0.22 host was not practical: the 0.22 host has no diagnostics, and measuring it would need instrumentation in a released build plus a CI change. The 6D measurements (52 → 74 MB) remain the reference. |
+| N23-28 | **Resolved in 6E** (see above). |
+| N23-29 | **Partly addressed in 6E** (see above). |
+| Older iOS | **Not checked at runtime.** The runners provide only iOS 26.x simulators; no large SDK was downloaded. The fallback is guarded by `#available` and build-checked at the iOS 16.0 deployment target. |
+
+New in 6E:
+
+| ID | Finding | Status |
+| --- | --- | --- |
+| N23-30 | The `apple-shared` job is unreliable on hosted `macos-26-intel` runners. Runner speed varies by up to about 2×. On slow runners, XCTest waits 60 s for idle or animations after each interaction, tests pass the 5-minute allowance, the simulator fails to launch or terminate the app, and the job reaches its 110-minute limit. On `20b740a9`, no single attempt of run 48146644415 passed. All 24 UI tests passed at least once across attempts 1 and 3, and no failure was a functional assertion ([PART_6E_RELEASE.md](PART_6E_RELEASE.md#owner-approved-exception-apple-shared-job)). | **Future technical debt.** The owner approved a release-specific exception for 0.23 only; the CI acceptance standard is unchanged. Options to investigate, with approval: an Apple Silicon runner, splitting the UI suite, fewer idle waits, per-test duration trends. |

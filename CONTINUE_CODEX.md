@@ -15,7 +15,29 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.23 Part 6D complete for owner review (platform integration and recording lifecycle)
+## Current checkpoint — 0.23 Part 6E: release of 0.23.0-test1 / 36
+
+- **Branch:** `feature/0.23-native-ios`, PR #64 (ready). 6D was accepted at `aa39b4e4`.
+  - Final production source: `20b740a9`.
+  - The canonical bot commit `8acd80b3` and the [skip ci] documentation commits change only `docs/`.
+- **Read:** the [handover](docs/ios-native-0.23/HANDOVER.md), the [6E release record](docs/ios-native-0.23/PART_6E_RELEASE.md) and the [release notes](docs/RELEASE_0_23_0.md).
+- **Built in 6E:**
+  - N23-28: `calendarDetailNeedsInPageBack`;
+  - a gym-rest 0.22-parity test;
+  - version 36;
+  - release notes;
+  - the authentic signed upgrade **before publication** in `android.yml publish-test-release`, using `scripts/verify-signed-upgrade.sh`, `scripts/upgrade-snapshot.py` and its test, and the API 35 `upgrade-seed-api-35` export.
+- **Verified:**
+  - Android run 48146644434 (API 28, 35 and 36, including `SIGNED_UPGRADE PASSED 9000 -> 9001`, canonical, formatting and guidance);
+  - the unsigned iPhone build.
+  - The Apple shared job (run 48146644415, three attempts) was **not fully green**. It was accepted under an **owner-approved exception for 0.23 only**: all 24 UI tests passed at least once, and every failure was a simulator stall or a time limit (N23-30).
+- **Lessons:**
+  - A docs commit with [skip ci] on the PR branch must not leak "[skip ci]" into the squash-merge message: set `commit_message` explicitly, or main's release run is skipped.
+  - SystemUI demo mode breaks the API 28 permission-rationale capture.
+  - The emulator cannot run in this container (no KVM); exercise emulator scripts through CI.
+- **Next:** merge (squash), the post-merge main run, the pre-publication signed upgrade, publication, artifact verification, then the final handover. Do not begin 0.24.
+
+## Previous checkpoint — 0.23 Part 6D complete for owner review (platform integration and recording lifecycle)
 
 - **Branch:** `feature/0.23-native-ios` in draft PR #64. 6D started from the approved 6C head `f2f88954`. Final code head `8947f1ed`; then docs, the canonical re-capture `f435a053` and its merge. PR #64 was marked ready once for the checkpoint matrix (authorised in the 6D brief) and returned to draft.
 - **Read:** the [handover](docs/ios-native-0.23/HANDOVER.md), [6D implementation](docs/ios-native-0.23/PART_6D_IMPLEMENTATION.md) and [verification](docs/ios-native-0.23/PLATFORM_INTEGRATION_VERIFICATION.md).
@@ -32,7 +54,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   - A ready-for-review event that races a push is cancelled; toggle draft/ready after the push lands.
   - The Apple job can hit its 110-minute limit on a slow runner; a simulator data-migration failure is infrastructure.
 - **Findings:** N23-01 to N23-29 in the [register](docs/ios-native-0.23/FINDINGS_REGISTER.md). H22-05 partially verified (architecture fixed); H22-06 not reproduced.
-- **Next:** stop for owner review. Do not start 6E without approval. Version, signing and the release are unchanged; 0.22.0-test1 / 35 remains published.
+- **Next:** 6E (above). Accepted by the owner.
 
 ## Previous checkpoint — 0.23 Part 6C complete for owner review (native interactions)
 

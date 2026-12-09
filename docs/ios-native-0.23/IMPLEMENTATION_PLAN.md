@@ -136,3 +136,10 @@ This is a proposed sequence for owner approval. Each part is developed on `featu
   - no Android size regression beyond what is explained.
 - **Rollback.** A forward release only, with a higher versionCode.
 - **CI.** The existing post-merge release run.
+
+**Outcome (6E):** see [PART_6E_RELEASE.md](PART_6E_RELEASE.md).
+
+- The signed upgrade 0.22 → 0.23 now runs **before** publication, inside the existing publish job: the published 0.22 APK, the newly signed candidate, and the 0.22-era data exported by the API 35 job. It replaces the earlier post-publication method.
+- The Apple shared job was accepted under an **owner-approved exception for 0.23 only**, on combined evidence from three attempts (N23-30). It is not described as green.
+- Older-iOS and iPad runtime checks were unavailable on the hosted runners (N23-18).
+- The memory comparison with the 0.22 host was not practical (N23-19).
