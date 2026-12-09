@@ -19,7 +19,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 
 - **Branch and PR:**
   - Branch `feature/0.24-strength-mobility`, from `main` at `524a3357` (published 0.23.0-test1 /
-    36), in the single 0.24 draft integration PR.
+    36), in the single 0.24 draft integration PR #66.
   - 7A is documentation only, and was committed with `[skip ci]`.
 - **Read:**
   - [PART_7A_INVESTIGATION.md](docs/strength-mobility-0.24/PART_7A_INVESTIGATION.md), which is

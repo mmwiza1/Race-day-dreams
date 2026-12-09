@@ -4,7 +4,7 @@
 
 | Item | Value |
 |---|---|
-| Branch | `feature/0.24-strength-mobility`, from `main` at `524a3357` (the published 0.23.0-test1 / 36) |
+| Branch and PR | `feature/0.24-strength-mobility` (draft PR #66), from `main` at `524a3357` (the published 0.23.0-test1 / 36) |
 | Production code | **Unchanged.** No source, version, CI or asset change. |
 | Main and published release | Unchanged |
 
