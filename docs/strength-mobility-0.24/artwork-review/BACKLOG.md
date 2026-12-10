@@ -1,19 +1,19 @@
 # 7B.2 candidate artwork tracker
 
-The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) are authoritative for mechanics. Rows cover all 58 entries and corrections. Two timed rows share artwork, leaving 56 unique guides. Of those, eight new author passes and the preserved pistol candidate are available. The 47 others still require work. No production changes. The supplementary bird-dog work is recorded separately in [batch 02](batch-02/README.md).
+The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) define the movements. Rows cover 58 entries and corrections. Two timed rope rows share artwork, leaving 56 unique guides. Current status: 11 new author passes, one earlier preserved pistol squat candidate, and 44 outstanding. The supplementary bird dog is tracked in [batch 02](batch-02/README.md).
 
 | Spec batch | Exercise ID | Review status | Evidence or next action |
 | --- | --- | --- | --- |
 | 1 | barbell-thruster | Outstanding | Generate against the current spec. |
-| 1 | cossack-squat | Outstanding | Generate against the current spec. |
+| 1 | cossack-squat | Author pass, owner review pending | [Batch 03](batch-03/candidates/cossack-squat.webp) |
 | 1 | half-kneeling-single-arm-press | Author pass, owner review pending | [Batch 01](batch-01/candidates/half-kneeling-single-arm-press.webp) |
 | 1 | kettlebell-tandem-around-the-body-pass | Outstanding | Generate against the current spec. |
 | 1 | kettlebell-thruster | Outstanding | Generate against the current spec. |
 | 1 | pistol-squat | Existing candidate preserved | [Previous pistol squat](../artwork-poc/third/guide_pistol_squat.webp) |
 | 1 | tall-kneeling-overhead-press | Author pass, owner review pending | [Batch 01](batch-01/candidates/tall-kneeling-overhead-press.webp) |
-| 1 | tibialis-raise | Below gate | [Batch 02](batch-02/candidates/tibialis-raise.webp). Regenerate with clearance in the bottom position. |
-| 1 | walking-lunge | Outstanding | Generate against the current spec. |
-| 1 | zottman-curl | Author pass, owner review pending | [Batch 01](batch-01/candidates/zottman-curl.webp) |
+| 1 | tibialis-raise | Author pass, owner review pending | [Batch 03](batch-03/candidates/tibialis-raise.webp) |
+| 1 | walking-lunge | Author pass, owner review pending | [Batch 03](batch-03/candidates/walking-lunge.webp) |
+| 1 | zottman-curl | Author pass, owner review pending | [Batch 03](batch-03/candidates/zottman-curl-grip-insets.webp) |
 | 2 | anchored-band-flutter-kick | Outstanding | Generate against the current spec. |
 | 2 | anchored-band-straight-leg-hold | Outstanding | Generate against the current spec. |
 | 2 | banded-clamshell | Outstanding | Generate against the current spec. |

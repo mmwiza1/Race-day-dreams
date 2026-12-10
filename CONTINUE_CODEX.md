@@ -73,15 +73,14 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   bird dog 61 (rejected: no contralateral pose; cut-outs fail). Pistol kept from `third/`. None
   production-ready. Smallest library fixes: pad/mat cutout, Zottman frame set, quadruped reach,
   larger crops. Awaiting owner review.
-- **Direct artwork generation (10 December, owner authorised):** start at the
+- **Direct artwork generation (10 December, owner authorised):** see the
   [artwork review](docs/strength-mobility-0.24/artwork-review/README.md) and
   [per-exercise tracker](docs/strength-mobility-0.24/artwork-review/BACKLOG.md).
-  Batches 01 and 02 preserve eight new 7B.2 author passes, a supplementary bird dog,
-  the earlier pistol squat and 18 new native source and frame index entries. There are
-  47 required guides outstanding. Await owner approval before integrating artwork.
-  When image output storage is available, resume the loaded walking lunge, barbell cossack
-  and loaded tibialis corrections. Push development review batches with [skip ci].
-  All current art and scores are development-only.
+  At batch-03: 11 new required author passes, one preserved pistol squat and
+  44 required guides outstanding. Next: Banded clamshell, reverse clamshell, single-leg forearm plank and single-leg wall sit. Candidate art and references
+  are development-only. Preserve ancestors, record below-gate attempts and push batches with
+  [skip ci]. Reclaim image space only from byte-identical temporary copies verified against
+  the pushed native sources. Owner visual approval is required before changing runtime art.
 
 ## Previous checkpoint — 0.24 Part 7B.1 complete for owner review (catalogue corrections)
 
