@@ -1,6 +1,6 @@
 # 7B.2 candidate artwork tracker
 
-The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) define the movements. Rows cover 58 entries and corrections. Two timed rope rows share artwork, leaving 56 unique guides. Current status: 51 new author passes, one earlier preserved pistol squat candidate, and 4 outstanding. The supplementary bird dog is tracked in [batch 02](batch-02/README.md).
+The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) define the movements. Rows cover 58 entries and corrections. Two timed rope rows share artwork, leaving 56 unique guides. Current status: 52 new author passes, one earlier preserved pistol squat candidate, and 3 outstanding. The supplementary bird dog is tracked in [batch 02](batch-02/README.md).
 
 | Spec batch | Exercise ID | Review status | Evidence or next action |
 | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ The [staged definitions](../7b2-staged-definitions.json) and [illustration specs
 | 2 | cable-rear-delt-fly | Author pass, owner review pending | [Batch 15](batch-15/candidates/cable-rear-delt-fly.webp) |
 | 2 | clamshell | Author pass, owner review pending | [Batch 02](batch-02/candidates/clamshell.webp) |
 | 2 | high-plank | Author pass, owner review pending | [Batch 01](batch-01/candidates/high-plank.webp) |
-| 2 | incline-machine-chest-press | Below gate | [Batch 15](batch-15/candidates/incline-machine-chest-press.webp). Handle has physical attachment now, but machine linkage and pivot still change geometry between frames. Retry with one simpler rigid linkage. |
+| 2 | incline-machine-chest-press | Below gate | [Batch 16](batch-16/candidates/incline-machine-chest-press.webp). Improved handle and fixed axle visibility. The active lever visibly changes length and the plate is occluded in the start. Hold for mechanically matched linkage. |
 | 2 | plate-squat-to-press | Author pass, owner review pending | [Batch 02](batch-02/candidates/plate-squat-to-press.webp) |
 | 2 | reverse-clamshell | Author pass, owner review pending | [Batch 04](batch-04/candidates/reverse-clamshell.webp) |
 | 2 | single-leg-plank | Author pass, owner review pending | [Batch 04](batch-04/candidates/single-leg-plank.webp) |
@@ -42,7 +42,7 @@ The [staged definitions](../7b2-staged-definitions.json) and [illustration specs
 | 4 | clock-lunge | Author pass, owner review pending | [Batch 12](batch-12/candidates/clock-lunge.webp) |
 | 4 | dumbbell-forward-lunge | Author pass, owner review pending | [Batch 05](batch-05/candidates/dumbbell-forward-lunge.webp) |
 | 4 | dumbbell-walking-lunge | Below gate | [Batch 12](batch-12/candidates/dumbbell-walking-lunge.webp). The constrained edit visibly generated a third foot in the step-through. Replace the whole last frame from a fresh, matched walking-pose master. |
-| 4 | jumping-lunge | Below gate | [Batch 12](batch-12/candidates/jumping-lunge.webp). A small revision did not change landing leg layering. Replace the entire landing frame using a deliberately far-leading, fixed-camera split stance. |
+| 4 | jumping-lunge | Author pass, owner review pending | [Batch 16](batch-16/candidates/jumping-lunge.webp) |
 | 4 | lateral-squat-walk | Author pass, owner review pending | [Batch 07](batch-07/candidates/lateral-squat-walk.webp) |
 | 4 | lunge-with-rotation | Author pass, owner review pending | [Batch 12](batch-12/candidates/lunge-with-rotation.webp) |
 | 4 | medicine-ball-rotational-lunge | Author pass, owner review pending | [Batch 12](batch-12/candidates/medicine-ball-rotational-lunge.webp) |

@@ -76,8 +76,8 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 - **Direct artwork generation (10 December, owner authorised):** see the
   [artwork review](docs/strength-mobility-0.24/artwork-review/README.md) and
   [per-exercise tracker](docs/strength-mobility-0.24/artwork-review/BACKLOG.md).
-  At batch-15: 51 new required author passes, one preserved pistol squat and
-  4 required guides outstanding. Next: Address the four remaining guides: incline press linkage, tandem handover, walking step-through and airborne lead-leg switch.. Candidate art and references
+  At batch-16: 52 new required author passes, one preserved pistol squat and
+  3 required guides outstanding. Next: Complete the tandem kettlebell handover, lowered walking-lunge frame and incline press linkage. Candidate art and references
   are development-only. Preserve ancestors, record below-gate attempts and push batches with
   [skip ci]. Reclaim image space only from byte-identical temporary copies verified against
   the pushed native sources. Owner visual approval is required before changing runtime art.
