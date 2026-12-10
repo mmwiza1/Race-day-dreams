@@ -1,6 +1,6 @@
 # 7B.2 candidate artwork tracker
 
-The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) define the movements. Rows cover 58 entries and corrections. Two timed rope rows share artwork, leaving 56 unique guides. Current status: 54 new author passes, one earlier preserved pistol squat candidate, and 1 outstanding. The supplementary bird dog is tracked in [batch 02](batch-02/README.md).
+The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) define the movements. Rows cover 58 entries and corrections. Two timed rope rows share artwork, leaving 56 unique guides. Current status: 55 new author passes, one earlier preserved pistol squat candidate, and 0 outstanding. The supplementary bird dog is tracked in [batch 02](batch-02/README.md).
 
 | Spec batch | Exercise ID | Review status | Evidence or next action |
 | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ The [staged definitions](../7b2-staged-definitions.json) and [illustration specs
 | 4 | bodyweight-split-squat | Author pass, owner review pending | [Batch 02](batch-02/candidates/bodyweight-split-squat.webp) |
 | 4 | clock-lunge | Author pass, owner review pending | [Batch 12](batch-12/candidates/clock-lunge.webp) |
 | 4 | dumbbell-forward-lunge | Author pass, owner review pending | [Batch 05](batch-05/candidates/dumbbell-forward-lunge.webp) |
-| 4 | dumbbell-walking-lunge | Below gate | [Batch 17](batch-17/candidates/dumbbell-walking-lunge-lowered-frame.webp). An isolated valid lowered pose, but unusable for the tested assembly because the intended opposite side is incorrect. Retain as reference. This is not a complete guide. |
+| 4 | dumbbell-walking-lunge | Author pass, owner review pending | [Batch 18](batch-18/candidates/dumbbell-walking-lunge.webp) |
 | 4 | jumping-lunge | Author pass, owner review pending | [Batch 16](batch-16/candidates/jumping-lunge.webp) |
 | 4 | lateral-squat-walk | Author pass, owner review pending | [Batch 07](batch-07/candidates/lateral-squat-walk.webp) |
 | 4 | lunge-with-rotation | Author pass, owner review pending | [Batch 12](batch-12/candidates/lunge-with-rotation.webp) |

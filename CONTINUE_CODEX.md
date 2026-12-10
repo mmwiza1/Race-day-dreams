@@ -76,8 +76,8 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 - **Direct artwork generation (10 December, owner authorised):** see the
   [artwork review](docs/strength-mobility-0.24/artwork-review/README.md) and
   [per-exercise tracker](docs/strength-mobility-0.24/artwork-review/BACKLOG.md).
-  At batch-17: 54 new required author passes, one preserved pistol squat and
-  1 required guides outstanding. Next: Finish the low walking step-through with an independent native pose and match it to the standing and lowered phases. Candidate art and references
+  At batch-18: 55 new required author passes, one preserved pistol squat and
+  0 required guides outstanding. Next: Owner visual review of the preferred development-only candidates before any production integration. Candidate art and references
   are development-only. Preserve ancestors, record below-gate attempts and push batches with
   [skip ci]. Reclaim image space only from byte-identical temporary copies verified against
   the pushed native sources. Owner visual approval is required before changing runtime art.
