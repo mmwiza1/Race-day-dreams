@@ -1,6 +1,6 @@
 # 7B.2 candidate artwork tracker
 
-The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) define the movements. Rows cover 58 entries and corrections. Two timed rope rows share artwork, leaving 56 unique guides. Current status: 41 new author passes, one earlier preserved pistol squat candidate, and 14 outstanding. The supplementary bird dog is tracked in [batch 02](batch-02/README.md).
+The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) define the movements. Rows cover 58 entries and corrections. Two timed rope rows share artwork, leaving 56 unique guides. Current status: 46 new author passes, one earlier preserved pistol squat candidate, and 9 outstanding. The supplementary bird dog is tracked in [batch 02](batch-02/README.md).
 
 | Spec batch | Exercise ID | Review status | Evidence or next action |
 | --- | --- | --- | --- |
@@ -52,13 +52,13 @@ The [staged definitions](../7b2-staged-definitions.json) and [illustration specs
 | 4 | slider-lateral-lunge | Author pass, owner review pending | [Batch 06](batch-06/candidates/slider-lateral-lunge.webp) |
 | 4 | slider-reverse-lunge | Author pass, owner review pending | [Batch 06](batch-06/candidates/slider-reverse-lunge.webp) |
 | 4 | stationary-split-squat | Author pass, owner review pending | [Batch 07](batch-07/candidates/stationary-split-squat.webp) |
-| 5 | box-pistol-squat | Below gate | [Batch 08](batch-08/candidates/box-pistol-squat.webp). The visible supporting leg appears to switch. The bottom reads as sitting on the box. Preserve same limb layering and show a brief touch. |
-| 5 | counterbalance-pistol-squat | Below gate | [Batch 08](batch-08/candidates/counterbalance-pistol-squat.webp). The plate path and contacts are clear, but the near and far legs exchange roles across panels. Repair the standing frame to match the bottom. |
-| 5 | eccentric-pistol-squat | Below gate | [Batch 08](batch-08/candidates/eccentric-pistol-squat.webp). Slow-lowering cue reads at card size. Stance leg changes near/far roles; revise before reuse as a sequence. |
-| 5 | elevated-pistol-squat | Below gate | [Batch 08](batch-08/candidates/elevated-pistol-squat.webp). The stance leg appears to switch foreground/background and its shoe is in the middle of the platform. Show the same support foot at the edge throughout. |
+| 5 | box-pistol-squat | Author pass, owner review pending | [Batch 13](batch-13/candidates/box-pistol-squat.webp) |
+| 5 | counterbalance-pistol-squat | Author pass, owner review pending | [Batch 13](batch-13/candidates/counterbalance-pistol-squat.webp) |
+| 5 | eccentric-pistol-squat | Author pass, owner review pending | [Batch 13](batch-13/candidates/eccentric-pistol-squat.webp) |
+| 5 | elevated-pistol-squat | Below gate | [Batch 13](batch-13/candidates/elevated-pistol-squat-revised.webp). Correct same-side support on a box. The unsupported heel is still above the top plane at the bottom. The spec requires it to finish below the edge. |
 | 5 | shrimp-squat | Author pass, owner review pending | [Batch 08](batch-08/candidates/shrimp-squat.webp) |
-| 5 | skater-squat | Below gate | [Batch 08](batch-08/candidates/skater-squat.webp). No hand contacts the rear foot, but the lowering knee reads as the opposite side across views. A matched-side revision is needed. |
-| 5 | weighted-pistol-squat | Below gate | [Batch 08](batch-08/candidates/weighted-pistol-squat.webp). The load stays close, but the stance side appears to switch between views. Repair the upright frame. |
+| 5 | skater-squat | Author pass, owner review pending | [Batch 13](batch-13/candidates/skater-squat-revised.webp) |
+| 5 | weighted-pistol-squat | Author pass, owner review pending | [Batch 13](batch-13/candidates/weighted-pistol-squat.webp) |
 | 6 | wall-supported-alternating-dumbbell-curl | Author pass, owner review pending | [Batch 09](batch-09/candidates/wall-supported-alternating-dumbbell-curl.webp) |
 | 6 | wall-supported-dumbbell-curl | Author pass, owner review pending | [Batch 09](batch-09/candidates/wall-supported-dumbbell-curl.webp) |
 | 6 | wall-supported-hammer-curl | Author pass, owner review pending | [Batch 09](batch-09/candidates/wall-supported-hammer-curl.webp) |
