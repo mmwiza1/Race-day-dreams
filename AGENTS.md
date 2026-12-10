@@ -64,6 +64,23 @@ renders of the relevant interaction states. Record the evidence, defects and ver
 
 Before creating or modifying exercise artwork, consult the [development kit](docs/exercise-artwork/reference-library/README.md) and its [workflow](docs/exercise-artwork/reference-library/WORKFLOW.md). Use the linked Bulgarian split squat benchmark and the relevant exercise specification. Review anatomy, technique and visual consistency before integrating accepted guides.
 
+## Exercise catalogue, instructions and muscle maps — permanent standard (0.24)
+
+Every built-in exercise must follow [docs/EXERCISE_DEVELOPMENT_STANDARDS.md](docs/EXERCISE_DEVELOPMENT_STANDARDS.md):
+
+- a permanent, never-renamed ID, accurate name, classification and equipment metadata;
+- a complete structured guide (overview, equipment, setup, numbered steps, exercise-specific cues
+  and mistakes, breathing, relevant safety); logging guidance is generated from the counting rules;
+- accurate primary and secondary anatomical targets on the single shared Body Muscles (Apache-2.0)
+  model; no per-exercise muscle images, no activation percentages, deep muscles as notes only;
+- approved movement artwork via the reference library, with provenance;
+- agreement between artwork, written steps and anatomical targets.
+
+Anatomical targets and coaching `BodyArea` groups are separate: never change coaching groups,
+volume or recovery behaviour without an owner decision; record differences in
+`docs/strength-mobility-0.24/legacy-classification-differences.csv`. Custom exercises need no guide
+and must never receive invented targets. `BuiltInGuideCompletenessTest` enforces the standard.
+
 ## AI development sessions — permanent owner rules (24 November 2026)
 
 These rules apply to every Claude (and other AI assistant) development session on Race Day Dreams,

@@ -15,7 +15,34 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.24 Stage I-1 implemented, awaiting owner review of the pilot
+## Current checkpoint — 0.24 Stages I-2, I-3 and I-4 complete, awaiting owner review
+
+- **Authorised (10 December):** I-2, I-3 and I-4 as one workstream (done). Stop here: the next
+  stages (7C, 7D, 7E, 7F) need owner approval.
+- **Read first:** [docs/EXERCISE_DEVELOPMENT_STANDARDS.md](docs/EXERCISE_DEVELOPMENT_STANDARDS.md)
+  (permanent standard), then [CATALOGUE_PROGRESS.md](docs/strength-mobility-0.24/CATALOGUE_PROGRESS.md)
+  (tracker) and the I-2/I-4 section of [FINDINGS_REGISTER.md](docs/strength-mobility-0.24/FINDINGS_REGISTER.md).
+- **Built:**
+  - I-2 (`482c599b`): structured guides and anatomical targets for all 248 earlier exercises in
+    ten family files `sharedDomain/.../strength/Guides*.kt`, registered in `ExerciseGuideLibrary.kt`.
+    Coaching `BodyArea` groups unchanged; differences recorded in
+    `docs/strength-mobility-0.24/legacy-classification-differences.csv` (owner decision F24-23).
+  - I-3 (`3aebb47e`): 54 new exercises (`CatalogueAdditions024.kt`, guides in
+    `GuidesNew024A.kt`/`GuidesNew024B.kt`), 56 approved images integrated (52 new, 4 corrected),
+    provenance updated, earlier bodyweight walking-lunge art kept under a new name. New IDs are
+    excluded from Gym Now and the programme generator until #65 (F24-24).
+  - I-4: `BuiltInGuideCompletenessTest` (strict standard for every built-in ID, custom exercises
+    exempt), `docs/EXERCISE_DEVELOPMENT_STANDARDS.md`, AGENTS.md section, plan and register.
+- **Tests (local):** sharedDomain jvmTest 747/0; formatting; `test-domain.sh`;
+  `ExerciseGuidanceAudit` 302/302 and 14/14; `verify-guidance-assets.py` 300 assets;
+  `:sharedUi:testDebugUnitTest` and `:app:compileDebugKotlin` pass. iOS not compiled here.
+- **Size:** measured packaged image growth +2,375,100 bytes (247 → 300 WebPs). APK impact of guide
+  text and anatomy code is estimated, not measured; 7F measures the signed APK.
+- **Outstanding for 7F:** iOS compile, device TalkBack/VoiceOver, measured APK size, full CI.
+- **Next authorised action:** none. Wait for owner review; the plan's next stage is 7C.
+- **State:** version 0.23.0-test1 / 36; main unchanged at `524a3357`; no CI run; PR #66 draft.
+
+## Previous checkpoint — 0.24 Stage I-1 implemented (accepted 10 December)
 
 - **Authorised (10 December):** Stage I-1 only (owner approved M-1 to M-5 with validation
   conditions). Do **not** start I-2 (catalogue rewrite) until the owner has reviewed the pilot.

@@ -75,7 +75,19 @@ Severity:
 | F24-19 | `ExerciseConventions.load()` is per exercise: any dumbbell or kettlebell alternative makes the whole ID EACH_IMPLEMENT. Mixed entries such as `split-squat` and `reverse-lunge` (barbell plus the 7B.1 kettlebell alternatives) therefore derive EACH_IMPLEMENT even for barbell sets. Nothing displays or calculates with it yet. | Medium (for 7D) | S | **Scheduled for 7D (owner, 9 Dec):** smallest safe per-set equipment-specific load convention; never label barbell weight as per-dumbbell; preserve history, PBs and backups (with F24-16). No 7B.2 entry mixes barbell and hand-held loads |
 | F24-20 | Gym Now has no equipment label for a rope machine, so rope exercises are never offered there (only explicit-checkbox paths can select them). Adding a label changes the stored Settings list. | Low | S | **Scheduled for 7D (owner, 9 Dec):** explicit opt-in rope machine option in Gym Now |
 | F24-21 | Batch 1 used two provisional IDs; reconciled to the matrix (`half-kneeling-single-arm-press`, `kettlebell-tandem-around-the-body-pass`) | Info | Docs | Done |
-| F24-22 | `FocusedCatalogueAdditions.Entry` supports bodyweight, single-setup, single-role entries only; loaded staged entries need the general catalogue path or an extended `Entry` at integration | Info | S | 7B.2 integration |
+| F24-22 | `FocusedCatalogueAdditions.Entry` supports bodyweight, single-setup, single-role entries only; loaded staged entries need the general catalogue path or an extended `Entry` at integration | Info | S | **Done (I-3):** a generated `CatalogueAdditions024` path carries the 54 entries |
+
+## New in Stages I-2 to I-4 (10 December)
+
+| ID | Finding | Severity | Size | Status |
+|---|---|---|---|---|
+| F24-01 / F24-02 / F24-03 | Walking-lunge, pistol, Cossack and tibialis corrections | — | — | **Done (I-3):** corrected art, guides and phases integrated; earlier unloaded walking-lunge art kept as `guide_bodyweight_walking_lunge.webp` |
+| F24-23 | Legacy coaching `BodyArea` groups are incomplete against the anatomical maps for 202 of 302 exercises (e.g. deadlift coaching primary is glutes + quads; the map shows glutes, hamstrings and lower back primary). Coaching, volume, recovery and substitution use the coaching groups. | Medium | M | Recorded in `legacy-classification-differences.csv`. **Owner decision needed** before any coaching group change (it changes volume, recovery and generated programmes) |
+| F24-24 | The 54 new exercises are excluded from Gym Now and the programme generator (`excludedFromAutomaticGeneration`); they remain selectable, searchable, loggable and substitutable | Info | — | Deliberate until issue #65 sets suitability |
+| F24-25 | Searching "Thruster" now lists Barbell, Dumbbell and Kettlebell thrusters together (equal rank, alphabetical). The 7B.1 contract that the alias found the old entry first was updated rather than changing shared search ranking | Low | — | Accepted behaviour; revisit only if the owner prefers exact-alias priority |
+| F24-26 | `chest-supported-row` is catalogued with equipment "barbell" while its guide describes dumbbells on an incline bench (pre-existing). The I-2 guide covers both | Low | S | Proposed metadata fix in 7D (equipment label only; no history impact) |
+| F24-27 | Timed seated and timed standing rope pulls reuse the counted rope-pull images (same movement, different measurement) | Info | — | Intended |
+| F24-28 | iOS compile, device TalkBack/VoiceOver of the muscle map and guides, and measured APK size are not verifiable in this container | — | — | 7F |
 
 ## Logging capability (L)
 

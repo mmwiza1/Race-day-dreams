@@ -135,7 +135,15 @@ The audit, design, proof of concept and stages I-1 to I-4 are in
 
 CI batching is unchanged: local tests only until 7F.
 
-**Status (10 December):** M-1 to M-5 approved. I-1 is implemented and awaiting owner review;
+**Status (10 December, later):** I-1 accepted; I-2, I-3 and I-4 complete (see
+[CATALOGUE_PROGRESS.md](CATALOGUE_PROGRESS.md) and
+[EXERCISE_DEVELOPMENT_STANDARDS.md](../EXERCISE_DEVELOPMENT_STANDARDS.md)). The catalogue has 302
+exercises, all with full guides, anatomical targets and artwork, enforced by
+`BuiltInGuideCompletenessTest`. 7B.2 is therefore complete. Next: 7C (mobility, using the
+`stretched` layer and the neck region; follow the per-exercise eligibility policy approved
+in 7B.2 (PART_7B_1_IMPLEMENTATION.md §11), not the role-wide exclusion described in the original 7C section below), then 7D, 7E, 7F.
+
+**Earlier status (10 December):** M-1 to M-5 approved. I-1 is implemented and awaiting owner review;
 see [STAGE_I1_IMPLEMENTATION.md](STAGE_I1_IMPLEMENTATION.md) for the component, pilot, tests,
 screenshots and the proposed I-2 family batches. 7F additionally needs: iOS compile of the
 one-line caller change, measured APK size of the anatomy code, and device TalkBack/VoiceOver
