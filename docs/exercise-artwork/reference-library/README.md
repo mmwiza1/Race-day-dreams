@@ -13,4 +13,6 @@ Start with the [asset manifest](assets.json) and the [creation workflow](WORKFLO
 
 Manifest reuse tags describe how to use each file. Use **visual-reference** to inspect an asset, **image-conditioning** to supply it to a generator, and **direct-compositing** for the isolated alpha equipment. **Crop-source** identifies the master sheets, and **production-comparison** identifies artwork to compare with the finished guide. Athlete, pose and hand crops preserve native source pixels and their blue backgrounds. Pose scales vary. Enlarging a crop cannot restore detail. The individual poses require movement review before instructional reuse.
 
+[Generated native source batches](source-art/) add matched full-body and floor studies with measured subject extents in the manifest. A native source candidate can support image conditioning and whole-frame extraction. Its review status stays pending until owner approval. Find the weighted reviews and current backlog in the [artwork review](../../strength-mobility-0.24/artwork-review/README.md).
+
 [Three dry runs](WORKFLOW.md#dry-run) show how to retrieve references and identify gaps without generating a guide.

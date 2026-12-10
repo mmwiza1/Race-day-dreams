@@ -73,10 +73,13 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   bird dog 61 (rejected: no contralateral pose; cut-outs fail). Pistol kept from `third/`. None
   production-ready. Smallest library fixes: pad/mat cutout, Zottman frame set, quadruped reach,
   larger crops. Awaiting owner review.
-- **Next authorised action:** none until the owner reviews the kit validation.
-  Previously: use the kit when the owner approves the next guide work.
-  Review each candidate against the existing spec and benchmark before integration.
-  The staged 7B.2 guides and 7C remain at their existing checkpoints.
+- **Direct artwork generation (10 December, owner authorised):** start at the
+  [artwork review and backlog](docs/strength-mobility-0.24/artwork-review/README.md).
+  Batch 01 has five author passes, a pending paired bird-dog guide, and six reusable native
+  sources indexed in the kit. The existing pistol squat candidate is preserved. Nothing new is
+  owner-approved or packaged. Continue from the documented remaining rows on draft PR #66.
+  Push documentation and review sources with [skip ci]. Stop for owner visual acceptance before
+  changing any production resource or starting 7C.
 
 ## Previous checkpoint — 0.24 Part 7B.1 complete for owner review (catalogue corrections)
 
