@@ -409,6 +409,7 @@ fun SharedGymWorkoutScreen(
                                                 org.racedaydreams.domain.presentation.MassText
                                                     .number(repeat.kilograms(), state.massUnit)
                                             else it.kilograms,
+                                        loadBasis = repeat.loadBasis()?.name ?: it.loadBasis,
                                         repetitions =
                                             if (profile.usesReps()) repeat.reps().toString()
                                             else it.repetitions,

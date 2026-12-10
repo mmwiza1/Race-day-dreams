@@ -173,8 +173,13 @@ internal fun StrengthForm(
             else (set.repetitionsInReserve() ?: set.rpe())?.toString().orEmpty()
         if (index != null) rir = set.repetitionsInReserve() != null
         dropSet = index != null && set.dropSet()
-        set.setting()?.let { setting = it }
-        set.loadBasis()?.let { loadBasis = it.name }
+        if (index != null) {
+            setting = set.setting().orEmpty()
+            loadBasis = set.loadBasis()?.name.orEmpty()
+        } else {
+            set.setting()?.let { setting = it }
+            set.loadBasis()?.let { loadBasis = it.name }
+        }
         setDetails = warmUp || effort.isNotEmpty() || dropSet
         editingSet = index
         dirty = index == null

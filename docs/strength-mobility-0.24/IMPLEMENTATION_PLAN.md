@@ -1,7 +1,7 @@
 # 0.24 implementation plan: Parts 7B–7F
 
-Status: **proposal for owner approval**. Only Part 7A is authorised. Nothing here has been
-implemented.
+Status: **7F authorised on 10 December 2026**. Parts 7B–7E are implemented and accepted.
+See the [7F verification record](PART_7F_VERIFICATION.md) for merge and publication evidence.
 
 The plan builds on:
 - [EXERCISE_REQUIREMENTS_MATRIX.md](EXERCISE_REQUIREMENTS_MATRIX.md);

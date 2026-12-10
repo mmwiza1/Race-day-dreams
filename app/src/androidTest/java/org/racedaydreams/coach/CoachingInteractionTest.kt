@@ -209,6 +209,8 @@ class CoachingInteractionTest {
         compose.onNodeWithText("Add set").performScrollTo().performClick()
         enter("Weight (kg)","90");enter("Set RPE 0–10 (optional)","8")
         compose.onNodeWithText("Add set").performScrollTo().performClick()
+        compose.onNodeWithTag("strength-set-draft-2").performScrollTo()
+            .assert(hasContentDescription("Load (kg) 90 total"))
         compose.onNodeWithText("Save exercise").performScrollTo().performClick()
         compose.onNodeWithText("Finish workout").performScrollTo().performClick()
         compose.waitUntil(20000){CoachingStore(context).strength().size==1}

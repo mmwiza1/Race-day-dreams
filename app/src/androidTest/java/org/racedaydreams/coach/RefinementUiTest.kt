@@ -249,11 +249,11 @@ class RefinementUiTest {
         compose
             .onNodeWithTag("strength-set-draft-1")
             .performScrollTo()
-            .assert(hasContentDescription("Load (kg) 85") and hasContentDescription("Reps 5"))
+            .assert(hasContentDescription("Load (kg) 85 total") and hasContentDescription("Reps 5"))
         compose.onNodeWithText("Duplicate previous set").performScrollTo().performClick()
         compose
             .onNodeWithTag("strength-set-draft-2")
             .performScrollTo()
-            .assert(hasContentDescription("Load (kg) 85") and hasContentDescription("Reps 5"))
+            .assert(hasContentDescription("Load (kg) 85 total") and hasContentDescription("Reps 5"))
     }
 }

@@ -1,6 +1,6 @@
-# 0.24 Part 7F — release checklist (not started; needs owner approval)
+# 0.24 Part 7F — release checklist
 
-Head at the end of 7C–7E: see `CONTINUE_CODEX.md`. Version still 0.23.0-test1 / 36.
+Parts 7C–7E accepted at fbc73644. Target 0.24.0-test1 / 37. See the [verification record](PART_7F_VERIFICATION.md) for actual results.
 
 1. **Version** — bump to 0.24.0-test1 / 37 with release notes (catalogue 311, mobility, set
    details, iOS parity, accessibility; F24-33 row label effect).

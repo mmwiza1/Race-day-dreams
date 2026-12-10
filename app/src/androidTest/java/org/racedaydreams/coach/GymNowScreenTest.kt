@@ -180,7 +180,7 @@ class GymNowScreenTest {
             .onNodeWithTag("strength-set-saved-1")
             .assertIsDisplayed()
             .assert(
-                androidx.compose.ui.test.hasContentDescription("Load (kg) 65") and
+                androidx.compose.ui.test.hasContentDescription("Load (kg) 65 total") and
                     androidx.compose.ui.test.hasContentDescription("Reps 7")
             )
         capturePart2(application, "gym-saved-set")
@@ -207,6 +207,58 @@ class GymNowScreenTest {
         assertTrue(io { DevelopmentStore(application).gymLinks().isEmpty() })
         assertFalse(io { SqliteUserPreferencesRepository(application).load().isPresent })
         assertNull(io { GymProgrammeStore(application).current() })
+    }
+
+    @Test
+    fun explicitTotalLoadAndDropSetKeepTheirBasisAndStopRest() {
+        install()
+        click("Start open workout")
+        await { execution()?.origin() == GymExecution.Origin.FREE }
+        val exercise = requireNotNull(ExerciseCatalog.definition("split-squat")).exercise()
+        compose.runOnIdle { model.addExercise(exercise) }
+        await { execution()?.slots()?.size == 1 }
+
+        compose
+            .onNodeWithText("Actual load, each weight · kg")
+            .performScrollTo()
+            .assertIsDisplayed()
+        click("Warm-up and effort (optional)")
+        compose.onNodeWithText("Weight of each dumbbell").performScrollTo().assertIsSelected()
+        click("Total weight (bar or single)")
+        compose.onNodeWithText("Total weight (bar or single)").assertIsSelected()
+        enter("Actual load, total · kg", "40")
+        enter("Actual repetitions per side", "8")
+        click("Save actual set")
+        await { execution()?.actualSets()?.size == 1 }
+        val saved = execution()!!.actualSets().single().actual()
+        assertEquals(40.0, saved.kilograms(), 0.0)
+        assertEquals(
+            org.racedaydreams.domain.strength.ExerciseConventions.Load.TOTAL,
+            saved.loadBasis(),
+        )
+        assertEquals(
+            org.racedaydreams.domain.strength.ExerciseConventions.Count.EACH_SIDE,
+            saved.countBasis(),
+        )
+
+        click("Start rest timer")
+        await {
+            model.state.value.restTimer?.phase() ==
+                org.racedaydreams.domain.strength.GymRestTimer.Phase.RUNNING
+        }
+        click("Drop set")
+        enter("Actual load, total · kg", "30")
+        enter("Actual repetitions per side", "8")
+        androidx.test.espresso.Espresso.closeSoftKeyboard()
+        click("Save actual set")
+        await {
+            execution()?.actualSets()?.size == 2 &&
+                model.state.value.restTimer?.phase() ==
+                    org.racedaydreams.domain.strength.GymRestTimer.Phase.SKIPPED
+        }
+        val drop = execution()!!.actualSets().last().actual()
+        assertTrue(drop.dropSet())
+        assertEquals(30.0, drop.kilograms(), 0.0)
     }
 
     @Test

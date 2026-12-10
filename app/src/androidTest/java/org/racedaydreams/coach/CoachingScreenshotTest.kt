@@ -1681,6 +1681,59 @@ class CoachingScreenshotTest {
     }
 
     @Test
+    fun capturesMobilityMuscleStripesAndSpokenDescription() {
+        val originalFont = shell("settings get system font_scale").trim()
+        val originalNight =
+            shell("cmd uimode night").let {
+                if (it.contains("yes")) "yes" else if (it.contains("auto")) "auto" else "no"
+            }
+        val id = "seated-figure-four-stretch"
+        val exercise = requireNotNull(ExerciseCatalog.definition(id)).exercise()
+        val targets = requireNotNull(org.racedaydreams.domain.strength.MuscleTargetCatalog.find(id))
+        try {
+            for ((suffix, night, scale) in
+                listOf(
+                    Triple("", "no", "1.0"),
+                    Triple("-dark", "yes", "1.0"),
+                    Triple("-large-font", "no", "2.0"),
+                )) {
+                shell("settings put system font_scale $scale")
+                shell("cmd uimode night $night")
+                scenario = ActivityScenario.launch(CoachActivity::class.java)
+                awaitHomeReady(false)
+                compose
+                    .onNode(
+                        (hasText("Strength") or hasContentDescription("Strength")) and
+                            hasClickAction()
+                    )
+                    .performClick()
+                await("Log workout")
+                compose.onNodeWithText("Exercises").performScrollTo().performClick()
+                awaitExerciseSearch()
+                compose
+                    .onNodeWithTag("exercise-search")
+                    .performScrollTo()
+                    .performTextReplacement(exercise.name())
+                androidx.test.espresso.Espresso.closeSoftKeyboard()
+                compose.onNodeWithTag("exercise-row-$id").performScrollTo().performClick()
+                await("Overview")
+                click("How to do it")
+                val map =
+                    compose.onNodeWithContentDescription(
+                        targets.accessibleDescription(exercise.name())
+                    )
+                map.performScrollTo().assertIsDisplayed()
+                capture("exercise-024-stretch-map$suffix")
+                closeScenario()
+            }
+        } finally {
+            closeScenario()
+            restoreFontScale(originalFont)
+            shell("cmd uimode night $originalNight")
+        }
+    }
+
+    @Test
     fun capturesExpandedCatalogueGuidanceInAllDisplayModes() {
         val originalFont = shell("settings get system font_scale").trim()
         val originalNight =

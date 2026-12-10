@@ -49,6 +49,45 @@ class SetDetailsPolicyTest {
     }
 
     @Test
+    fun loadBasisDoesNotRescalePbEvidenceOrRelabelHistoricalSets() {
+        val id = "split-squat"
+        val exercise = ExerciseCatalog.definition(id)!!.exercise()
+        val each = ExerciseConventions.Load.EACH_IMPLEMENT
+        val total = ExerciseConventions.Load.TOTAL
+        fun evidence(entry: StrengthSession.SetEntry): List<Pair<StrengthRecords.Key?, Double>> {
+            val session =
+                StrengthSession(
+                    "load-basis",
+                    at,
+                    Offsets.ofTotalSeconds(0),
+                    Durations.ofMinutes(30),
+                    null,
+                    null,
+                    listOf(StrengthSession.ExerciseSets(exercise, listOf(entry))),
+                )
+            return StrengthRecords.progression(listOf(session), at.plusSeconds(60)).map {
+                it.key() to it.value()
+            }
+        }
+
+        for (kg in listOf(20.0, 40.0)) {
+            val historical = set(kg)
+            val eachSet = SetDetailsPolicy.stamp(id, historical, null, false, each)
+            val totalSet = SetDetailsPolicy.stamp(id, historical, null, false, total)
+            assertEquals(kg, eachSet.kilograms())
+            assertEquals(kg, totalSet.kilograms())
+            assertEquals(each, eachSet.loadBasis())
+            assertEquals(total, totalSet.loadBasis())
+            assertNull(historical.loadBasis())
+            assertEquals(evidence(historical), evidence(eachSet))
+            assertEquals(evidence(historical), evidence(totalSet))
+        }
+        // Mixed equipment still shares a PB history (F24-32). Each 20 and total 40
+        // retain their logged basis and distinct numeric evidence without conversion.
+        assertNotEquals(evidence(set(20.0)), evidence(set(40.0)))
+    }
+
+    @Test
     fun olderSetsShowExactlyAsRecorded() {
         val legacy = set()
         assertEquals("", SetDetailsPolicy.loadSuffix(legacy))

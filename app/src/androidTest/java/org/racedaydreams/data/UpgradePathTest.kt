@@ -212,6 +212,26 @@ class UpgradePathTest {
             development.saveReview(review)
             if (id == "upgrade-legacy-decided") development.decide(review, "keep", coaching, emptySet())
         }
+        val custom = StrengthExercise(
+            "custom-upgrade-press",
+            "Upgrade fixture press",
+            StrengthExercise.Region.UPPER,
+            StrengthExercise.Mode.WEIGHTED,
+            false,
+            StrengthExercise.MeasurementProfile.LOAD_REPS,
+        )
+        SqliteStrengthProgrammingRepository(context).saveCustom(
+            org.racedaydreams.domain.strength.CustomStrengthExercise(
+                custom,
+                org.racedaydreams.domain.strength.ExerciseMetadata.BodyArea.CHEST,
+                org.racedaydreams.domain.strength.ExerciseMetadata.Role.HORIZONTAL_PUSH,
+                org.racedaydreams.domain.strength.ExerciseMetadata.EquipmentRequirement(
+                    listOf(setOf(org.racedaydreams.domain.strength.ExerciseMetadata.Equipment.DUMBBELLS)),
+                ),
+                "Retained custom exercise notes",
+            ),
+            null,
+        )
         val exercise = StrengthExercise.starters().first()
         coaching.saveStrength(StrengthSession("upgrade-strength", at, ZoneOffset.UTC, Duration.ofMinutes(45), 6.0, "Retained gym session",
             listOf(StrengthSession.ExerciseSets(exercise, listOf(StrengthSession.SetEntry("upgrade-set", 5, 40.0, 6.0, false))))))

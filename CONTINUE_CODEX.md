@@ -15,21 +15,23 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.24 Parts 7C–7E complete; stopped for owner review
+## Current checkpoint — 0.24 Part 7F release candidate
 
-- **Done:** 7C ([PART_7C_IMPLEMENTATION.md](docs/strength-mobility-0.24/PART_7C_IMPLEMENTATION.md)),
-  7D ([PART_7D_IMPLEMENTATION.md](docs/strength-mobility-0.24/PART_7D_IMPLEMENTATION.md)) and 7E
-  ([ACCESSIBILITY_RESULTS.md](docs/strength-mobility-0.24/ACCESSIBILITY_RESULTS.md)). Catalogue 311.
-- **Commits** (all `[skip ci]`, no CI run): `c6ab692b` 7C; `64349d65` and `d597370a` 7D; the 7E
-  commit follows `d597370a`.
-- **Not authorised:** 7F (CI, merge, version bump, publication), F24-23 coaching changes (0.25).
-- **Next authorised action:** none. Wait for the owner. If 7F is approved, follow
-  [7F_RELEASE_CHECKLIST.md](docs/strength-mobility-0.24/7F_RELEASE_CHECKLIST.md).
-- **Open:** F24-30 mobility artwork (49 staged), F24-32 mixed-basis PBs (0.25), F24-34 iOS
-  historical PBs, F24-35 iOS form draft in memory, F24-36 iOS compile, A24-R1/R2 device checks.
-- **Tests:** sharedDomain 767/0; sharedStorage 706/0; sharedUi 55/0; test-domain; audit 311/311
-  and 14/14; assets 302; app and androidTest compile; format. iOS not compiled here.
-- **State:** version 0.23.0-test1 / 36; main `524a3357`; PR #66 draft.
+- **Authorised (10 December):** final validation, squash merge of PR #66 and publication of
+  0.24.0-test1 / 37 after the mandatory gates. Parts 7C–7E are accepted. Published baseline:
+  0.23.0-test1 / 36, main at 524a3357 when 7F began.
+- **Read:** [7F checklist](docs/strength-mobility-0.24/7F_RELEASE_CHECKLIST.md),
+  [7F verification](docs/strength-mobility-0.24/PART_7F_VERIFICATION.md), and
+  [release notes](docs/RELEASE_0_24_0.md).
+- **Release preparation:** inspect the three known instrumented suites and the dumbbell substitution
+  test, test stored load basis and existing PB calculation compatibility, and verify 311 built-in
+  exercise guides with no changes to 0.25 coaching policy. Final device and release results belong
+  in the 7F verification record.
+- **Merge conditions:** verify exact production source, complete Android and Apple gates, emulator
+  signed upgrade with representative retained data, packaging and signing identity before merging.
+  Verify the rolling release and downloadable artifacts after merging.
+- **Deferred:** F24-23, F24-30, F24-32, F24-34, F24-35 and issue #65. Carry physical accessibility
+  limitations forward with explicit verification levels.
 
 ## Previous checkpoint — 0.24 Stages I-2, I-3 and I-4 complete (accepted 10 December)
 
