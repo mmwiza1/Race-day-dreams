@@ -1,13 +1,13 @@
 # 7B.2 candidate artwork tracker
 
-The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) define the movements. Rows cover 58 entries and corrections. Two timed rope rows share artwork, leaving 56 unique guides. Current status: 49 new author passes, one earlier preserved pistol squat candidate, and 6 outstanding. The supplementary bird dog is tracked in [batch 02](batch-02/README.md).
+The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) define the movements. Rows cover 58 entries and corrections. Two timed rope rows share artwork, leaving 56 unique guides. Current status: 51 new author passes, one earlier preserved pistol squat candidate, and 4 outstanding. The supplementary bird dog is tracked in [batch 02](batch-02/README.md).
 
 | Spec batch | Exercise ID | Review status | Evidence or next action |
 | --- | --- | --- | --- |
 | 1 | barbell-thruster | Author pass, owner review pending | [Batch 09](batch-09/candidates/barbell-thruster.webp) |
 | 1 | cossack-squat | Author pass, owner review pending | [Batch 03](batch-03/candidates/cossack-squat.webp) |
 | 1 | half-kneeling-single-arm-press | Author pass, owner review pending | [Batch 01](batch-01/candidates/half-kneeling-single-arm-press.webp) |
-| 1 | kettlebell-tandem-around-the-body-pass | Below gate | [Batch 10](batch-10/candidates/kettlebell-tandem-around-the-body-pass.webp). Stance and low carry read. Middle frame hides the intended hand exchange, showing only one hand beside the hip instead of the behind-hips transfer. |
+| 1 | kettlebell-tandem-around-the-body-pass | Below gate | [Batch 15](batch-15/candidates/kettlebell-tandem-around-the-body-pass.webp). Behind-hip transfer is now visible. Centre figure's front-facing shoe conflicts with rear-facing anatomy. Hold for a coherent fixed camera sequence. |
 | 1 | kettlebell-thruster | Author pass, owner review pending | [Batch 09](batch-09/candidates/kettlebell-thruster.webp) |
 | 1 | pistol-squat | Existing candidate preserved | [Previous pistol squat](../artwork-poc/third/guide_pistol_squat.webp) |
 | 1 | tall-kneeling-overhead-press | Author pass, owner review pending | [Batch 01](batch-01/candidates/tall-kneeling-overhead-press.webp) |
@@ -17,10 +17,10 @@ The [staged definitions](../7b2-staged-definitions.json) and [illustration specs
 | 2 | anchored-band-flutter-kick | Author pass, owner review pending | [Batch 10](batch-10/candidates/anchored-band-flutter-kick.webp) |
 | 2 | anchored-band-straight-leg-hold | Author pass, owner review pending | [Batch 10](batch-10/candidates/anchored-band-straight-leg-hold.webp) |
 | 2 | banded-clamshell | Author pass, owner review pending | [Batch 04](batch-04/candidates/banded-clamshell.webp) |
-| 2 | cable-rear-delt-fly | Below gate | [Batch 10](batch-10/candidates/cable-rear-delt-fly.webp). The start shows a broken cable path and an orphan segment emerging below the pulley. Regenerate with one continuous line per handle in both frames. |
+| 2 | cable-rear-delt-fly | Author pass, owner review pending | [Batch 15](batch-15/candidates/cable-rear-delt-fly.webp) |
 | 2 | clamshell | Author pass, owner review pending | [Batch 02](batch-02/candidates/clamshell.webp) |
 | 2 | high-plank | Author pass, owner review pending | [Batch 01](batch-01/candidates/high-plank.webp) |
-| 2 | incline-machine-chest-press | Below gate | [Batch 10](batch-10/candidates/incline-machine-chest-press.webp). Athlete position reads, but the near handle looks detached from its lever at finish. Use a simpler clearly-connected lever machine. |
+| 2 | incline-machine-chest-press | Below gate | [Batch 15](batch-15/candidates/incline-machine-chest-press.webp). Handle has physical attachment now, but machine linkage and pivot still change geometry between frames. Retry with one simpler rigid linkage. |
 | 2 | plate-squat-to-press | Author pass, owner review pending | [Batch 02](batch-02/candidates/plate-squat-to-press.webp) |
 | 2 | reverse-clamshell | Author pass, owner review pending | [Batch 04](batch-04/candidates/reverse-clamshell.webp) |
 | 2 | single-leg-plank | Author pass, owner review pending | [Batch 04](batch-04/candidates/single-leg-plank.webp) |
@@ -55,7 +55,7 @@ The [staged definitions](../7b2-staged-definitions.json) and [illustration specs
 | 5 | box-pistol-squat | Author pass, owner review pending | [Batch 13](batch-13/candidates/box-pistol-squat.webp) |
 | 5 | counterbalance-pistol-squat | Author pass, owner review pending | [Batch 13](batch-13/candidates/counterbalance-pistol-squat.webp) |
 | 5 | eccentric-pistol-squat | Author pass, owner review pending | [Batch 13](batch-13/candidates/eccentric-pistol-squat.webp) |
-| 5 | elevated-pistol-squat | Below gate | [Batch 13](batch-13/candidates/elevated-pistol-squat-revised.webp). Correct same-side support on a box. The unsupported heel is still above the top plane at the bottom. The spec requires it to finish below the edge. |
+| 5 | elevated-pistol-squat | Author pass, owner review pending | [Batch 15](batch-15/candidates/elevated-pistol-squat.webp) |
 | 5 | shrimp-squat | Author pass, owner review pending | [Batch 08](batch-08/candidates/shrimp-squat.webp) |
 | 5 | skater-squat | Author pass, owner review pending | [Batch 13](batch-13/candidates/skater-squat-revised.webp) |
 | 5 | weighted-pistol-squat | Author pass, owner review pending | [Batch 13](batch-13/candidates/weighted-pistol-squat.webp) |
