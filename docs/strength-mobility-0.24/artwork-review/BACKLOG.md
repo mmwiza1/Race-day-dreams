@@ -1,6 +1,6 @@
 # 7B.2 candidate artwork tracker
 
-The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) define the movements. Rows cover 58 entries and corrections. Two timed rope rows share artwork, leaving 56 unique guides. Current status: 19 new author passes, one earlier preserved pistol squat candidate, and 36 outstanding. The supplementary bird dog is tracked in [batch 02](batch-02/README.md).
+The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) define the movements. Rows cover 58 entries and corrections. Two timed rope rows share artwork, leaving 56 unique guides. Current status: 25 new author passes, one earlier preserved pistol squat candidate, and 30 outstanding. The supplementary bird dog is tracked in [batch 02](batch-02/README.md).
 
 | Spec batch | Exercise ID | Review status | Evidence or next action |
 | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ The [staged definitions](../7b2-staged-definitions.json) and [illustration specs
 | 3 | timed-standing-rope-pull | Shares source | Use standing-rope-pull after its review. |
 | 4 | barbell-reverse-lunge | Author pass, owner review pending | [Batch 05](batch-05/candidates/barbell-reverse-lunge.webp) |
 | 4 | bodyweight-curtsy-lunge | Author pass, owner review pending | [Batch 05](batch-05/candidates/bodyweight-curtsy-lunge.webp) |
-| 4 | bodyweight-deficit-reverse-lunge | Outstanding | Generate against the current spec. |
+| 4 | bodyweight-deficit-reverse-lunge | Author pass, owner review pending | [Batch 06](batch-06/candidates/bodyweight-deficit-reverse-lunge.webp) |
 | 4 | bodyweight-forward-lunge | Author pass, owner review pending | [Batch 01](batch-01/candidates/bodyweight-forward-lunge.webp) |
 | 4 | bodyweight-lateral-lunge | Author pass, owner review pending | [Batch 05](batch-05/candidates/bodyweight-lateral-lunge.webp) |
 | 4 | bodyweight-split-squat | Author pass, owner review pending | [Batch 02](batch-02/candidates/bodyweight-split-squat.webp) |
@@ -46,11 +46,11 @@ The [staged definitions](../7b2-staged-definitions.json) and [illustration specs
 | 4 | lateral-squat-walk | Outstanding | Generate against the current spec. |
 | 4 | lunge-with-rotation | Outstanding | Generate against the current spec. |
 | 4 | medicine-ball-rotational-lunge | Outstanding | Generate against the current spec. |
-| 4 | overhead-barbell-lunge | Outstanding | Generate against the current spec. |
-| 4 | overhead-dumbbell-lunge | Outstanding | Generate against the current spec. |
-| 4 | overhead-plate-lunge | Outstanding | Generate against the current spec. |
-| 4 | slider-lateral-lunge | Outstanding | Generate against the current spec. |
-| 4 | slider-reverse-lunge | Outstanding | Generate against the current spec. |
+| 4 | overhead-barbell-lunge | Author pass, owner review pending | [Batch 06](batch-06/candidates/overhead-barbell-lunge.webp) |
+| 4 | overhead-dumbbell-lunge | Author pass, owner review pending | [Batch 06](batch-06/candidates/overhead-dumbbell-lunge.webp) |
+| 4 | overhead-plate-lunge | Author pass, owner review pending | [Batch 06](batch-06/candidates/overhead-plate-lunge.webp) |
+| 4 | slider-lateral-lunge | Author pass, owner review pending | [Batch 06](batch-06/candidates/slider-lateral-lunge.webp) |
+| 4 | slider-reverse-lunge | Author pass, owner review pending | [Batch 06](batch-06/candidates/slider-reverse-lunge.webp) |
 | 4 | stationary-split-squat | Outstanding | Generate against the current spec. |
 | 5 | box-pistol-squat | Outstanding | Generate against the current spec. |
 | 5 | counterbalance-pistol-squat | Outstanding | Generate against the current spec. |
