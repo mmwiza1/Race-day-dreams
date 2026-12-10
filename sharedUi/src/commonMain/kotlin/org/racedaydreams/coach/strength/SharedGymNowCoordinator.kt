@@ -35,6 +35,12 @@ data class GymSetDraft(
     val effort: String = "",
     val rir: Boolean = false,
     val warmUp: Boolean = false,
+    /** 0.24 Part 7D: optional band, machine or counterweight label; never kilograms. */
+    val setting: String = "",
+    /** 0.24 Part 7D: this set follows the previous one immediately at a lower load. */
+    val dropSet: Boolean = false,
+    /** 0.24 Part 7D: "EACH_IMPLEMENT" or "TOTAL" for mixed-equipment exercises; blank = default. */
+    val loadBasis: String = "",
 )
 
 data class GymBuilderDraft(
@@ -681,6 +687,15 @@ class SharedGymNowCoordinator(
         selectedSlot()?.let { saveForm(formKey(it.id()), next) }
     }
 
+    private fun skipRunningRest() {
+        val execution = coordinator.view().accepted()?.execution() ?: return
+        val now = restNow()
+        val running = tools.timer(execution.id())?.observe(now) ?: return
+        if (running.phase() != GymRestTimer.Phase.RUNNING) return
+        val next = tools.change(execution.id()) { old -> requireNotNull(old).skip(now) }
+        syncRestAlert(next, tools.preferences())
+    }
+
     fun restPreferences(value: GymRestTimer.Preferences) = command {
         tools.preferences(value)
         savedRest?.let { syncRestAlert(it.observe(restNow()), value) }
@@ -775,7 +790,8 @@ class SharedGymNowCoordinator(
         val unit = mutable.value.massUnit
         val formKey = formKey(slot.id())
         afterAcknowledgement = {
-            val clean = newForm()
+            // The band or machine setting and the load basis usually carry to the next set.
+            val clean = newForm().copy(setting = draft.setting, loadBasis = draft.loadBasis)
             saveForm(formKey, clean)
             mutable.update { it.copy(form = clean) }
         }
@@ -788,7 +804,7 @@ class SharedGymNowCoordinator(
             val profile = slot.exercise().measurement()
             val effort = optionalNumber(draft.effort, "effort")
             val useRir = profile.usesReps() && draft.rir
-            val actual =
+            val base =
                 StrengthSession.SetEntry(
                     draft.id,
                     if (profile.usesReps()) whole(draft.repetitions, "repetitions") else 0,
@@ -806,7 +822,17 @@ class SharedGymNowCoordinator(
                     else null,
                     if (useRir) effort else null,
                 )
+            val actual =
+                SetDetailsPolicy.stamp(
+                    slot.exercise().id(),
+                    base,
+                    draft.setting,
+                    draft.dropSet,
+                    ExerciseConventions.Load.entries.firstOrNull { it.name == draft.loadBasis },
+                )
             coordinator.saveSet(slot.id(), actual)
+            // A drop set follows the previous set without rest, so a running timer stops.
+            if (actual.dropSet()) skipRunningRest()
         }
     }
 
@@ -1194,12 +1220,16 @@ class SharedGymNowCoordinator(
                 form.effort,
                 form.rir.toString(),
                 form.warmUp.toString(),
+                form.setting,
+                form.dropSet.toString(),
+                form.loadBasis,
             )
     }
 
     private fun readForm(slotId: String): GymSetDraft {
         val values = retained.strings("gym.form.$slotId") ?: return newForm()
-        return if (values.size == 8)
+        // 8 values before 0.24; 11 with the Part 7D set details.
+        return if (values.size == 8 || values.size == 11)
             GymSetDraft(
                 values[0],
                 values[1],
@@ -1209,6 +1239,9 @@ class SharedGymNowCoordinator(
                 values[5],
                 values[6].toBooleanStrictOrNull() ?: false,
                 values[7].toBooleanStrictOrNull() ?: false,
+                values.getOrNull(8).orEmpty(),
+                values.getOrNull(9)?.toBooleanStrictOrNull() ?: false,
+                values.getOrNull(10).orEmpty(),
             )
         else newForm()
     }

@@ -35,6 +35,18 @@ object PortableLegacyStrengthFingerprint : LegacyStrengthFingerprint {
                                     "seconds" to (s.durationSeconds()?.toString() ?: "null"),
                                     "metres" to number(s.distanceMetres()),
                                     "rir" to number(s.repetitionsInReserve()),
+                                    // 0.24 details only when present: older fingerprints unchanged.
+                                    *(if (s.hasDetails())
+                                        arrayOf(
+                                            "setting" to
+                                                (s.setting()?.let { quoted(it) } ?: "null"),
+                                            "dropSet" to s.dropSet().toString(),
+                                            "countBasis" to
+                                                (s.countBasis()?.let { quoted(it.name) } ?: "null"),
+                                            "loadBasis" to
+                                                (s.loadBasis()?.let { quoted(it.name) } ?: "null"),
+                                        )
+                                    else emptyArray()),
                                 )
                             },
                     )

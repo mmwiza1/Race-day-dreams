@@ -44,10 +44,12 @@ import org.racedaydreams.coach.WhyDetails
 import org.racedaydreams.coach.hostDialogKeyboard
 import org.racedaydreams.coach.rememberHostDialogKeyboard
 import org.racedaydreams.domain.strength.ExerciseCatalog
+import org.racedaydreams.domain.strength.ExerciseConventions
 import org.racedaydreams.domain.strength.ExerciseSearch
 import org.racedaydreams.domain.strength.ExerciseSubstitutionEngine
 import org.racedaydreams.domain.strength.GymExecution
 import org.racedaydreams.domain.strength.GymRestTimer
+import org.racedaydreams.domain.strength.SetDetailsPolicy
 import org.racedaydreams.domain.strength.StrengthExercise
 import org.racedaydreams.domain.strength.StrengthSession
 
@@ -342,7 +344,7 @@ fun SharedGymWorkoutScreen(
                             amounts =
                                 listOfNotNull(
                                     StrengthEntryCell(
-                                            "Actual repetitions",
+                                            repetitionsLabel(slot.exercise().id()),
                                             state.form.repetitions,
                                             { value ->
                                                 model.updateForm { it.copy(repetitions = value) }
@@ -426,6 +428,14 @@ fun SharedGymWorkoutScreen(
                             enabled = enabled && execution.slots().size < 100,
                         )
                 }
+                if (active)
+                    GymSetOptions(
+                        exerciseId = slot.exercise().id(),
+                        hasLoad = hasLoad,
+                        form = state.form,
+                        enabled = canEdit,
+                        update = model::updateForm,
+                    )
                 if (!active)
                     Text(
                         "Resume the workout to log another set.",
@@ -823,6 +833,73 @@ private fun GymExercisePicker(
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
     )
+}
+
+/** Entry label for the count, naming the counting rule ("per side", total pulls). */
+internal fun repetitionsLabel(exerciseId: String): String =
+    when {
+        SetDetailsPolicy.countsPulls(exerciseId) -> "Actual pulls (total, both hands)"
+        ExerciseConventions.count(exerciseId) == ExerciseConventions.Count.EACH_SIDE ->
+            "Actual repetitions per side"
+        ExerciseConventions.count(exerciseId) == ExerciseConventions.Count.EACH_DIRECTION ->
+            "Actual repetitions per direction"
+        else -> "Actual repetitions"
+    }
+
+/**
+ * 0.24 Part 7D set options: drop set, the load basis for mixed-equipment exercises and an optional
+ * band, machine or counterweight setting. The setting is a label and never counts as load.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun GymSetOptions(
+    exerciseId: String,
+    hasLoad: Boolean,
+    form: GymSetDraft,
+    enabled: Boolean,
+    update: ((GymSetDraft) -> GymSetDraft) -> Unit,
+) {
+    val basisChoice = hasLoad && SetDetailsPolicy.loadBasisChoice(exerciseId)
+    val settingApplies = SetDetailsPolicy.settingApplies(exerciseId)
+    Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Related)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+            verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+        ) {
+            if (!form.warmUp)
+                CoachFilterChip(
+                    selected = form.dropSet,
+                    onClick = { update { it.copy(dropSet = !it.dropSet) } },
+                    label = { Text("Drop set") },
+                    enabled = enabled,
+                )
+            if (basisChoice) {
+                val current =
+                    ExerciseConventions.Load.entries.firstOrNull { it.name == form.loadBasis }
+                        ?: ExerciseConventions.load(exerciseId)
+                listOf(
+                        ExerciseConventions.Load.EACH_IMPLEMENT to "Weight of each dumbbell",
+                        ExerciseConventions.Load.TOTAL to "Total weight (bar or single)",
+                    )
+                    .forEach { (basis, label) ->
+                        CoachFilterChip(
+                            selected = current == basis,
+                            onClick = { update { it.copy(loadBasis = basis.name) } },
+                            label = { Text(label) },
+                            enabled = enabled,
+                        )
+                    }
+            }
+        }
+        if (settingApplies)
+            GymActualField(
+                form.setting,
+                { value -> update { it.copy(setting = value.take(40)) } },
+                SetDetailsPolicy.settingLabel(exerciseId),
+                KeyboardType.Text,
+                enabled,
+            )
+    }
 }
 
 @Composable

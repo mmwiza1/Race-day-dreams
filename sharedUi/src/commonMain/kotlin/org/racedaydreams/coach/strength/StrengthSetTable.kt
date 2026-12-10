@@ -30,6 +30,7 @@ import org.racedaydreams.coach.activityNumberStyle
 import org.racedaydreams.domain.body.MassUnit
 import org.racedaydreams.domain.presentation.MassText
 import org.racedaydreams.domain.presentation.StrengthPrescriptionText
+import org.racedaydreams.domain.strength.SetDetailsPolicy
 import org.racedaydreams.domain.strength.StrengthExercise
 import org.racedaydreams.domain.strength.StrengthSession
 
@@ -238,9 +239,13 @@ private fun SetRow(
     val effort =
         set.repetitionsInReserve()?.let { "RIR ${StrengthPrescriptionText.number(it)}" }
             ?: set.rpe()?.let { "RPE ${StrengthPrescriptionText.number(it)}" }
-    val note = listOfNotNull("Warm-up".takeIf { set.warmUp() }, effort).joinToString(" · ")
-    val load = columns.loadLabel?.let { columns.load(set) }
-    val amount = columns.amount(set)
+    // 0.24 Part 7D: drop set, setting and basis appear only on sets entered with them.
+    val note =
+        listOfNotNull("Warm-up".takeIf { set.warmUp() }, SetDetailsPolicy.extras(set), effort)
+            .joinToString(" · ")
+    val load = columns.loadLabel?.let { columns.load(set) + SetDetailsPolicy.loadSuffix(set) }
+    val amount =
+        columns.amount(set) + SetDetailsPolicy.countSuffix(set).takeIf { set.reps() > 0 }.orEmpty()
     Surface(
         shape = MaterialTheme.shapes.medium,
         color = if (editing) colours.secondaryContainer else colours.surfaceContainerLow,

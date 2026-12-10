@@ -348,31 +348,39 @@ object GymNowWorkouts {
      * "machines") never imply specialist equipment such as an endless rope machine.
      */
     fun capabilities(labels: Set<String>): Set<Equipment> {
-        if ("full gym" in labels) return Equipment.entries.filterNot { it.specialist() }.toSet()
-        return buildSet {
-            for (label in labels) {
-                when (label) {
-                    "barbell" -> add(Equipment.BARBELL)
-                    "dumbbells" -> add(Equipment.DUMBBELLS)
-                    "kettlebells" -> add(Equipment.KETTLEBELLS)
-                    "squat rack" -> add(Equipment.SQUAT_RACK)
-                    "bench" -> add(Equipment.BENCH)
-                    "machines",
-                    "cables" -> {
-                        val group =
-                            if (label == "machines") ExerciseMetadata.EquipmentGroup.MACHINES
-                            else ExerciseMetadata.EquipmentGroup.CABLES
-                        Equipment.entries.filterTo(this) { it.group() == group && !it.specialist() }
+        // Specialist equipment is added only by its own explicit label (0.24 Part 7D, F24-20).
+        val specialist =
+            if ("endless rope machine" in labels) setOf(Equipment.ENDLESS_ROPE_MACHINE)
+            else emptySet()
+        if ("full gym" in labels)
+            return Equipment.entries.filterNot { it.specialist() }.toSet() + specialist
+        return specialist +
+            buildSet {
+                for (label in labels) {
+                    when (label) {
+                        "barbell" -> add(Equipment.BARBELL)
+                        "dumbbells" -> add(Equipment.DUMBBELLS)
+                        "kettlebells" -> add(Equipment.KETTLEBELLS)
+                        "squat rack" -> add(Equipment.SQUAT_RACK)
+                        "bench" -> add(Equipment.BENCH)
+                        "machines",
+                        "cables" -> {
+                            val group =
+                                if (label == "machines") ExerciseMetadata.EquipmentGroup.MACHINES
+                                else ExerciseMetadata.EquipmentGroup.CABLES
+                            Equipment.entries.filterTo(this) {
+                                it.group() == group && !it.specialist()
+                            }
+                        }
+                        "pull-up bar" -> add(Equipment.PULL_UP_BAR)
+                        "trap bar" -> add(Equipment.TRAP_BAR)
+                        "sled" -> add(Equipment.SLED)
+                        "resistance bands" -> add(Equipment.RESISTANCE_BAND)
+                        "band anchor" -> add(Equipment.SECURE_BAND_ANCHOR)
+                        "stable step" -> add(Equipment.STABLE_STEP)
                     }
-                    "pull-up bar" -> add(Equipment.PULL_UP_BAR)
-                    "trap bar" -> add(Equipment.TRAP_BAR)
-                    "sled" -> add(Equipment.SLED)
-                    "resistance bands" -> add(Equipment.RESISTANCE_BAND)
-                    "band anchor" -> add(Equipment.SECURE_BAND_ANCHOR)
-                    "stable step" -> add(Equipment.STABLE_STEP)
                 }
             }
-        }
     }
 
     fun alternatives(

@@ -1140,7 +1140,8 @@ object ExerciseCatalog {
             "chest-supported-row",
             "Chest-Supported Row",
             "Back",
-            "barbell",
+            // 0.24 Part 7D (F24-26): the guide and artwork show dumbbells on an incline bench.
+            "dumbbells",
             StrengthExercise.Region.UPPER,
             StrengthExercise.Mode.WEIGHTED,
             StrengthExercise.MeasurementProfile.LOAD_REPS,

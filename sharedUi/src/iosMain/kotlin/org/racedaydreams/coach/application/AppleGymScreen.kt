@@ -170,18 +170,23 @@ private fun actual(
         if (
             exercise.measurement().usesLoad() && exercise.mode() != StrengthExercise.Mode.BODYWEIGHT
         )
-            "${org.racedaydreams.domain.presentation.MassText.label(set.kilograms(), unit)} · "
+            "${org.racedaydreams.domain.presentation.MassText.label(set.kilograms(), unit)}" +
+                "${org.racedaydreams.domain.strength.SetDetailsPolicy.loadSuffix(set)} · "
         else ""
     val task =
         when {
-            exercise.measurement().usesReps() -> "${set.reps()} repetitions"
+            exercise.measurement().usesReps() ->
+                "${set.reps()} repetitions" +
+                    org.racedaydreams.domain.strength.SetDetailsPolicy.countSuffix(set)
             set.durationSeconds() != null -> "${set.durationSeconds()} seconds"
             else -> "${number(requireNotNull(set.distanceMetres()))} metres"
         }
     val effort =
         set.rpe()?.let { " · RPE ${number(it)}" }
             ?: set.repetitionsInReserve()?.let { " · RIR ${number(it)}" }.orEmpty()
-    return load + task + effort + if (set.warmUp()) " · warm-up" else ""
+    val extras =
+        org.racedaydreams.domain.strength.SetDetailsPolicy.extras(set)?.let { " · $it" }.orEmpty()
+    return load + task + effort + extras + if (set.warmUp()) " · warm-up" else ""
 }
 
 private fun number(value: Double): String = value.toString().removeSuffix(".0")

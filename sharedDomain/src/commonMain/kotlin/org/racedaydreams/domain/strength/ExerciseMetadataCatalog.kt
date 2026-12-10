@@ -709,7 +709,8 @@ object ExerciseMetadataCatalog {
             areas(UPPER_BACK, LATS),
             areas(BICEPS),
             BEGINNER_FRIENDLY,
-            setup(BARBELL, ADJUSTABLE_BENCH),
+            // 0.24 Part 7D (F24-26): dumbbells as pictured; a barbell below the bench remains.
+            alternatives(set(DUMBBELLS, ADJUSTABLE_BENCH), set(BARBELL, ADJUSTABLE_BENCH)),
         )
         define(
             out,
