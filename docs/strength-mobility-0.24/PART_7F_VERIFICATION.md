@@ -18,6 +18,16 @@ Owner authorised release integration on 10 December 2026. Starting head fbc73644
 - The authentic 0.23 APK is 22,912,796 bytes, SHA-256 `4893dbf752a55af11e385e2cb946229e613c8e5390d580fb535e89751ffbc91f`. APK signature verification matches the repository pin.
 - Linux cannot compile or run Apple targets. The ready-PR Apple workflow provides Kotlin/Native, simulator UI and unsigned iPhone coverage. The historical-log XCTest exercises logging, derived records, edit, deletion cancellation and confirmation.
 
+## First release-gate results
+
+- Android run 48671703661 stopped before emulator testing on APIs 28, 35 and 36. The draft coverage guard correctly detected that the 7D `GymSetDetailsJsonTest` was absent from the draft inventory. The inventory now includes the class and all 28 gate self-tests pass locally. Formatting and guidance passed on the first run.
+- Apple run 48671703784 exposed three JVM-only `Instant.plusSeconds` calls in common Kotlin tests. These now use the existing portable epoch factory. Test values and assertions are preserved. The fresh exact head must pass Apple CI.
+- The API 28 software emulator passed the historical strength form and set-editing tests. Its host QEMU watchdog stopped the earlier emulator during the substitution test, so that attempt provides no result for the substitution. CI remains the source of required platform test outcomes.
+
+## Local signed candidate measurements
+
+The non-debuggable local release-signed APK is 25,770,844 bytes, compared with the published 0.23 APK at 22,912,796 bytes. The local candidate grows by 2,858,048 bytes (12.474%). Packaged illustration bytes grow from 12,000,072 to 14,447,774, measured by matching compiled resource names to APK entries. Compressed DEX grows by 390,436 bytes and native libraries stay at 37,392 bytes. Both APKs contain the same bird dog bytes. The build files add no new dependency for anatomy.
+
 ## Device and accessibility acceptance
 
 Visual evidence should identify the environment, theme and text scale. Automated semantics, emulator screenshots and simulator screenshots do not establish device screen-reader behaviour.

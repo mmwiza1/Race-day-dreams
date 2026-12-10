@@ -91,7 +91,7 @@ class MobilityCatalogue024ContractTest {
         val plain = session(squatSets)
         val mixed = session(squatSets, stretch, swing)
         val day = CalendarDates.atOffset(at, Offsets.ofTotalSeconds(0))
-        val later = at.plusSeconds(86400)
+        val later = Instants.ofEpochSecond(at.getEpochSecond() + 86400)
         assertEquals(
             StrengthVolume.weekly(listOf(plain), day, 1, later).map {
                 it.workingSets() to it.primarySetShares()

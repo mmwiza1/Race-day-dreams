@@ -65,9 +65,11 @@ class SetDetailsPolicyTest {
                     null,
                     listOf(StrengthSession.ExerciseSets(exercise, listOf(entry))),
                 )
-            return StrengthRecords.progression(listOf(session), at.plusSeconds(60)).map {
-                it.key() to it.value()
-            }
+            return StrengthRecords.progression(
+                    listOf(session),
+                    Instants.ofEpochSecond(at.getEpochSecond() + 60),
+                )
+                .map { it.key() to it.value() }
         }
 
         for (kg in listOf(20.0, 40.0)) {
@@ -120,7 +122,7 @@ class SetDetailsPolicyTest {
                 listOf(StrengthSession.ExerciseSets(machine, sets.toList())),
             )
         val undetailed = StrengthSession.SetEntry("d", 8, 40.0, null, false)
-        val later = at.plusSeconds(86400)
+        val later = Instants.ofEpochSecond(at.getEpochSecond() + 86400)
         assertEquals(
             StrengthRecords.progression(listOf(session(plain, undetailed)), later).map {
                 it.key() to it.value()
