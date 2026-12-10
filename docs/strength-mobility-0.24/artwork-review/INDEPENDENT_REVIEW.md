@@ -1,5 +1,7 @@
 # Independent visual QA of the 7B.2 artwork
 
+> **Final status (10 December):** after Codex's nine corrections, **56 of 56 required guides pass** and the recommendation is **GO** for integration. See [§8](#8-final-reassessment-10-december). Sections 1–7 record the first review.
+
 Date: 10 December 2026. Reviewer: Claude (independent of the author pass). Reviewed head: `1dda01a0`
 on `feature/0.24-strength-mobility`, draft PR #66. Review only: no artwork was generated, edited or
 integrated, and no application code, runtime resource, CI or version changed.
@@ -170,3 +172,61 @@ lunge, straight-leg hold, clock lunge, flutter kick, single-leg plank) need only
 existing frames. Four need a new or reselected frame (barbell thruster, jumping lunge, pistol squat,
 kettlebell tandem pass). Integration of any guide still requires the owner's visual approval, the
 guidance audit and provenance records, per the workflow.
+
+## 8. Final reassessment (10 December)
+
+Reviewed head `a1f7f007`. Only the nine corrected guides were re-scored. Each was compared with its
+earlier candidate, its spec and the benchmark at full size and at 328 × 219, and its background was
+contrast-stretched for panel edges. Author scores were not adopted.
+
+**Preserved acceptances.** The other 47 preferred candidates are byte-for-byte identical to the
+files accepted in §2 (Git blob hashes compared against `35688aef`; 47 of 47 match), so they were not
+re-assessed. The production bird dog (`app/src/main/res/drawable-nodpi/guide_bird_dog.webp`) is
+unchanged from main `524a3357`. The supplementary `source-art/batch-01/bird-dog-pair.png` is now
+catalogued as `reference-only` (visual reference and image conditioning).
+
+| Exercise | Corrected candidate | Anat | Rend | Cons | Mech | Ident | Comp | **Total** | Author | Earlier reason resolved? | New issues |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| barbell-thruster | [batch-19](batch-19/candidates/barbell-thruster.webp) | 23 | 19 | 19 | 18 | 9 | 5 | **93** | 93 | **Yes.** Bar rests on the front shoulders with elbows forward and up at depth; bar locked overhead over the mid-foot. | None. |
+| jumping-lunge | [batch-19](batch-19/candidates/jumping-lunge.webp) | 23 | 19 | 19 | 18 | 9 | 5 | **93** | 94 | **Yes.** Landing swaps the lead leg and the arm swing; continuous background. | None. |
+| pistol-squat | [batch-19](batch-19/candidates/pistol-squat.webp) | 24 | 19 | 19 | 17 | 9 | 5 | **93** | 94 | **Yes.** House athlete, matching the six pistol variants; no support, heel down, free leg clear. | Minor: depth just below parallel rather than fully deep (as in the accepted variants); same poses as the eccentric guide, distinguished by the arrow. |
+| kettlebell-tandem-around-the-body-pass | [batch-19](batch-19/candidates/kettlebell-tandem-around-the-body-pass.webp) | 23 | 19 | 18 | 18 | 9 | 4 | **91** | 93 | **Yes.** Both feet visible in a heel-to-toe stance in every frame; no panel join; arms stay low through the behind-the-hips handover. | Minor: the small orbit diagram is flat vector, and the front half of the pass is implied rather than drawn. |
+| dumbbell-walking-lunge | [batch-19](batch-19/candidates/dumbbell-walking-lunge.webp) | 23 | 19 | 19 | 18 | 9 | 5 | **93** | 93 | **Yes.** One continuous background; the stray arrow fragment is gone. | None. |
+| anchored-band-straight-leg-hold | [batch-19](batch-19/candidates/anchored-band-straight-leg-hold.webp) | 23 | 19 | 19 | 18 | 9 | 5 | **93** | 93 | **Yes.** No panel join; near full-width figures, clear at card size. | None. |
+| clock-lunge | [batch-19](batch-19/candidates/clock-lunge.webp) | 23 | 19 | 17 | 18 | 9 | 4 | **90** | 92 | **Yes.** Truncated leg shafts replaced by a numbered footprint map (planted foot, forward, side, back), which the spec allows. | Minor: footprints are flat icons rather than painted, and a small shadow oval sits under the planted footprint. Passes at the gate. |
+| anchored-band-flutter-kick | [batch-19](batch-19/candidates/anchored-band-flutter-kick.webp) | 23 | 19 | 19 | 18 | 9 | 5 | **93** | 93 | **Yes.** Large stacked frames with the alternating lead leg; band and anchor clear. | None. |
+| single-leg-plank | [batch-19](batch-19/candidates/single-leg-plank.webp) | 23 | 19 | 19 | 17 | 9 | 5 | **92** | 93 | **Yes.** Near full-width frames, readable at card size. | Minor: the lifted foot is higher than the spec's "a few centimetres"; hips stay level. |
+
+No new production blockers were introduced; no panel edges are visible even under 5× contrast stretch.
+
+**Final totals: 56 of 56 required guides pass independent review** (47 unchanged, 9 corrected). The
+two timed rope variants share the accepted rope-pull art. The supplementary bird dog remains reference
+only, and the production bird dog stays.
+
+### Storage cleanup
+
+Every one of the 20 proposed PNGs was checked for manifest status, dependencies from kept entries,
+documentation links and visual uniqueness (contact sheet). All 20 are below-gate or uncatalogued
+drafts. No kept manifest entry, preferred candidate or correction depends on them, and the
+review folder keeps their WebP previews and scores.
+
+- **Removed (19 files, 31,589,313 bytes = 31.59 MB)** with an ordinary commit. History is not rewritten,
+  so the files stay retrievable at `a1f7f007`. Their 18 manifest entries were removed (the Zottman first
+  draft had none), and links in [PROPOSED_SOURCE_CLEANUP.md](PROPOSED_SOURCE_CLEANUP.md) now point to
+  that history.
+- **Kept (1): `batch-15/incline-machine-chest-press.png`.** It is the library's only seated
+  weight-stack press machine (the accepted incline press is plate-loaded), which is useful for a future
+  selectorised machine exercise. Its manifest entry now says to use it for seating and stack
+  reference only, never as linkage evidence.
+
+After cleanup the library holds 128 manifest entries; every entry resolves, no file is
+uncatalogued, no kept entry refers to a removed file, and all relative Markdown links in the
+review, kit, AGENTS.md and CONTINUE_CODEX.md resolve. The kit is about 128 MB on disk (was about 149 MB
+plus the batch-19 additions). It remains development-only: nothing under `app/`, iOS or shared
+code changed.
+
+### Recommendation
+
+**GO for application integration of all 56 guides**, subject to the owner's visual approval, the
+guidance-completeness audit and provenance records required by the workflow. The minor notes above
+are cosmetic and need no further artwork work.

@@ -30,7 +30,7 @@ The [independent review](INDEPENDENT_REVIEW.md) covered all 56 candidates. [Batc
 
 ## Owner review
 
-**Independent QA (10 December):** [INDEPENDENT_REVIEW.md](INDEPENDENT_REVIEW.md) — 47 accepted, 2 layout corrections, 7 rejected, with reasons and priorities.
+**Independent QA (10 December):** [INDEPENDENT_REVIEW.md](INDEPENDENT_REVIEW.md). First review: 47 accepted, 9 to correct. Final reassessment ([§8](INDEPENDENT_REVIEW.md#8-final-reassessment-10-december)): all nine corrections pass, **56 of 56 accepted, GO** pending owner approval. 19 superseded PNGs (31.59 MB) were removed from the kit; see the [cleanup record](PROPOSED_SOURCE_CLEANUP.md).
 
 Open the [consolidated visual review](CONSOLIDATED_REVIEW.md) and [per-exercise tracker](BACKLOG.md). The agreed 56-image backlog covers 54 staged entries and four corrections, with two timed variants sharing artwork. Current status: 47 independently accepted illustrations are unchanged and nine corrected versions pass author review. Independent reassessment of the nine and owner visual approval of the set remain pending. The supplementary bird dog is outside the 56.
 

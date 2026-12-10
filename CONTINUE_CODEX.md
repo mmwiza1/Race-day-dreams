@@ -15,7 +15,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.24 Part 7B.2 awaiting owner artwork review
+## Current checkpoint — 0.24 Part 7B.2 artwork passed independent QA; awaiting owner approval
 
 - **Branch and PR:** `feature/0.24-strength-mobility`, draft PR #66, started from `217694ac`.
   Production code commit **`3f44e68e`**; later commits are `[skip ci]` documentation. No CI was run
@@ -36,8 +36,9 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   record §9: generic incline rope art (mechanics verified), elevated/deficit pistol consolidated where
   equivalent, barbell cossack spec, C-1/C-2/suitcase lunge deferred; Gym Now rope option (F24-20) and
   equipment-dependent load conventions (F24-19) scheduled for 7D.
-- **Artwork review checkpoint:** independent QA at 35688aef accepted 47 of 56 guides, which are byte-identical. The nine targeted corrections are in [batch 19](docs/strength-mobility-0.24/artwork-review/batch-19/README.md), with separate full-size and 328 × 219 comparisons. Author scores pass the existing threshold. The nine await independent reassessment, and the complete set awaits owner visual approval.
-- **Source housekeeping:** the bird dog pair is catalogued as a pose reference and production artwork remains unchanged. [Proposed cleanup](docs/strength-mobility-0.24/artwork-review/PROPOSED_SOURCE_CLEANUP.md) lists 20 superseded PNGs including the Zottman first draft, totalling 33,439,391 bytes. Every master is still present.
+- **Artwork review checkpoint (final, 10 December):** the independent reassessment of the nine [batch 19](docs/strength-mobility-0.24/artwork-review/batch-19/README.md) corrections at `a1f7f007` passes all nine; the 47 earlier acceptances are byte-identical. **56 of 56 required guides pass independent QA; recommendation GO** ([INDEPENDENT_REVIEW.md §8](docs/strength-mobility-0.24/artwork-review/INDEPENDENT_REVIEW.md#8-final-reassessment-10-december)). Only cosmetic notes remain. The production bird dog is unchanged and the supplementary bird dog stays reference-only.
+- **Source housekeeping (done):** 19 of the 20 proposed superseded PNGs were removed with an ordinary commit (31,589,313 bytes; history kept at `a1f7f007`) along with their 18 manifest entries. `batch-15/incline-machine-chest-press.png` is kept as the only seated weight-stack press reference. The manifest has 128 entries, all resolving, none uncatalogued; all doc links resolve.
+- **Next authorised action:** none. Wait for the owner's visual approval of the 56 guides before integration (catalogue registration, WebP export, provenance, guidance audit), batch by batch, with local tests only.
 - **State:** version 0.23.0-test1 / 36; main and the published release unchanged.
 - **Artwork proof of concept 1 (vector, `scripts/exercise_art/`):** rejected by the owner (9 December)
   as cartoon-like. No API spend, paid service or credential is approved.
