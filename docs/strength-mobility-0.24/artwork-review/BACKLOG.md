@@ -1,6 +1,6 @@
 # 7B.2 candidate artwork tracker
 
-The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) define the movements. Rows cover 58 entries and corrections. Two timed rope rows share artwork, leaving 56 unique guides. Current status: 35 new author passes, one earlier preserved pistol squat candidate, and 20 outstanding. The supplementary bird dog is tracked in [batch 02](batch-02/README.md).
+The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) define the movements. Rows cover 58 entries and corrections. Two timed rope rows share artwork, leaving 56 unique guides. Current status: 38 new author passes, one earlier preserved pistol squat candidate, and 17 outstanding. The supplementary bird dog is tracked in [batch 02](batch-02/README.md).
 
 | Spec batch | Exercise ID | Review status | Evidence or next action |
 | --- | --- | --- | --- |
@@ -25,12 +25,12 @@ The [staged definitions](../7b2-staged-definitions.json) and [illustration specs
 | 2 | reverse-clamshell | Author pass, owner review pending | [Batch 04](batch-04/candidates/reverse-clamshell.webp) |
 | 2 | single-leg-plank | Author pass, owner review pending | [Batch 04](batch-04/candidates/single-leg-plank.webp) |
 | 2 | single-leg-wall-sit | Author pass, owner review pending | [Batch 04](batch-04/candidates/single-leg-wall-sit.webp) |
-| 3 | seated-incline-rope-pull | Outstanding | Generate against the current spec. |
-| 3 | seated-rope-pull | Outstanding | Generate against the current spec. |
-| 3 | side-on-rope-pull | Outstanding | Generate against the current spec. |
-| 3 | standing-horizontal-rope-pull | Outstanding | Generate against the current spec. |
-| 3 | standing-incline-rope-pull | Outstanding | Generate against the current spec. |
-| 3 | standing-rope-pull | Outstanding | Generate against the current spec. |
+| 3 | seated-incline-rope-pull | Below gate | [Batch 11](batch-11/candidates/seated-incline-rope-pull.webp). The active line ends at the lower fist rather than routing back to the visible wheel. Redraw with a full closed loop and no hand beyond the final pulley. |
+| 3 | seated-rope-pull | Author pass, owner review pending | [Batch 11](batch-11/candidates/seated-rope-pull.webp) |
+| 3 | side-on-rope-pull | Author pass, owner review pending | [Batch 11](batch-11/candidates/side-on-rope-pull.webp) |
+| 3 | standing-horizontal-rope-pull | Below gate | [Batch 11](batch-11/candidates/standing-horizontal-rope-pull.webp). The working section extends past the final wheel and stops at the hand. It is not traceable to the return strand in either frame. |
+| 3 | standing-incline-rope-pull | Below gate | [Batch 11](batch-11/candidates/standing-incline-rope-pull.webp). An extra rope leaves the pulley and disappears at the hip while separate strands run behind the body. Keep exactly one traceable closed loop. |
+| 3 | standing-rope-pull | Author pass, owner review pending | [Batch 11](batch-11/candidates/standing-rope-pull.webp) |
 | 3 | timed-seated-rope-pull | Shares source | Use seated-rope-pull after its review. |
 | 3 | timed-standing-rope-pull | Shares source | Use standing-rope-pull after its review. |
 | 4 | barbell-reverse-lunge | Author pass, owner review pending | [Batch 05](batch-05/candidates/barbell-reverse-lunge.webp) |

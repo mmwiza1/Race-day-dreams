@@ -17,11 +17,12 @@ Development review only. Keep all generated masters and previews in docs. The pr
 - [Batch 08](batch-08/README.md). Shrimp squat passed. Six other single-leg candidates are preserved below gate for inconsistent stance-side continuity. Added 13,837,464 bytes of native and review files.
 - [Batch 09](batch-09/README.md). Five author passes for the wall curl trio and the two thrusters. Added 10,231,776 bytes of native and review files.
 - [Batch 10](batch-10/README.md). Two anchored-band author passes. The tandem transfer and machine linkage defects remain below gate. Added 11,366,823 bytes of native and review files.
+- [Batch 11](batch-11/README.md). Three author passes for the rope machine family. Three variants need closed-loop corrections. Added 13,792,091 bytes of native and review files.
 
 ## Remaining work
 
-Use the [per-exercise tracker](BACKLOG.md). The agreed 56-image backlog covers 54 staged entries and four corrections, with two timed variants sharing artwork. Current status: 35 new required author passes, the preserved pistol squat, and 20 required guides without a pass. The supplementary bird dog already has production artwork and is outside the 56.
+Use the [per-exercise tracker](BACKLOG.md). The agreed 56-image backlog covers 54 staged entries and four corrections, with two timed variants sharing artwork. Current status: 38 new required author passes, the preserved pistol squat, and 17 required guides without a pass. The supplementary bird dog already has production artwork and is outside the 56.
 
-Next: The six endless-rope machine variants, then targeted below-gate repairs. Continue through every outstanding tracker row and keep the owner-deferred C-1, C-2 and suitcase lunge out of scope. Aim for at least 700 native vertical subject pixels in upright masters. For horizontal positions record whole-body span and preserve native pixels. Inspect the source and card-size preview, and do not move a below-gate candidate into runtime.
+Next: Repair the below-gate sequences, beginning with the unweighted and medicine-ball rotation lunge, traveling and jumping lunge continuity, and clock-lunge foot diagrams. Continue through every outstanding tracker row and keep the owner-deferred C-1, C-2 and suitcase lunge out of scope. Aim for at least 700 native vertical subject pixels in upright masters. For horizontal positions record whole-body span and preserve native pixels. Inspect the source and card-size preview, and do not move a below-gate candidate into runtime.
 
 The built-in generator writes temporary PNGs to the Cloud workspace. On 10 December the output volume was recovered by verifying twelve byte-identical committed masters at the live branch head and deleting only their temporary copies. Use this same conditional cleanup after every push. Native masters and comparison evidence are stored in the repository. No version, application, workflow or runtime resource changes are authorised.
