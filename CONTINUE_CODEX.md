@@ -76,8 +76,8 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 - **Direct artwork generation (10 December, owner authorised):** see the
   [artwork review](docs/strength-mobility-0.24/artwork-review/README.md) and
   [per-exercise tracker](docs/strength-mobility-0.24/artwork-review/BACKLOG.md).
-  At batch-07: 27 new required author passes, one preserved pistol squat and
-  28 required guides outstanding. Next: Box, elevated, counterbalance, eccentric and weighted pistol progressions, then shrimp and skater squats. Candidate art and references
+  At batch-08: 28 new required author passes, one preserved pistol squat and
+  27 required guides outstanding. Next: Wall-supported curl trio and the barbell and kettlebell thrusters. Candidate art and references
   are development-only. Preserve ancestors, record below-gate attempts and push batches with
   [skip ci]. Reclaim image space only from byte-identical temporary copies verified against
   the pushed native sources. Owner visual approval is required before changing runtime art.
