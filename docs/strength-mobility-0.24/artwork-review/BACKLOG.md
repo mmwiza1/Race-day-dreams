@@ -1,6 +1,6 @@
 # 7B.2 candidate artwork tracker
 
-The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) define the movements. Rows cover 58 entries and corrections. Two timed rope rows share artwork, leaving 56 unique guides. Current status: 38 new author passes, one earlier preserved pistol squat candidate, and 17 outstanding. The supplementary bird dog is tracked in [batch 02](batch-02/README.md).
+The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) define the movements. Rows cover 58 entries and corrections. Two timed rope rows share artwork, leaving 56 unique guides. Current status: 41 new author passes, one earlier preserved pistol squat candidate, and 14 outstanding. The supplementary bird dog is tracked in [batch 02](batch-02/README.md).
 
 | Spec batch | Exercise ID | Review status | Evidence or next action |
 | --- | --- | --- | --- |
@@ -39,13 +39,13 @@ The [staged definitions](../7b2-staged-definitions.json) and [illustration specs
 | 4 | bodyweight-forward-lunge | Author pass, owner review pending | [Batch 01](batch-01/candidates/bodyweight-forward-lunge.webp) |
 | 4 | bodyweight-lateral-lunge | Author pass, owner review pending | [Batch 05](batch-05/candidates/bodyweight-lateral-lunge.webp) |
 | 4 | bodyweight-split-squat | Author pass, owner review pending | [Batch 02](batch-02/candidates/bodyweight-split-squat.webp) |
-| 4 | clock-lunge | Below gate | [Batch 07](batch-07/candidates/clock-lunge.webp). Arrows show three directions. The forward and backward shoe drawings overlap on one vertical line, obscuring the constant stance foot. Separate the two foot paths across all three panels. |
+| 4 | clock-lunge | Author pass, owner review pending | [Batch 12](batch-12/candidates/clock-lunge.webp) |
 | 4 | dumbbell-forward-lunge | Author pass, owner review pending | [Batch 05](batch-05/candidates/dumbbell-forward-lunge.webp) |
-| 4 | dumbbell-walking-lunge | Below gate | [Batch 05](batch-05/candidates/dumbbell-walking-lunge.webp). Travel arrows read well, but the last frame appears to lift the same near leg that was leading in frame two. Recreate the third frame with the near foot supporting and far leg moving through. |
-| 4 | jumping-lunge | Below gate | [Batch 07](batch-07/candidates/jumping-lunge.webp). Airborne pose is clear, but the final figure repeats the first stance. Needs a readable opposite-leg landing with credible support. |
+| 4 | dumbbell-walking-lunge | Below gate | [Batch 12](batch-12/candidates/dumbbell-walking-lunge.webp). The constrained edit visibly generated a third foot in the step-through. Replace the whole last frame from a fresh, matched walking-pose master. |
+| 4 | jumping-lunge | Below gate | [Batch 12](batch-12/candidates/jumping-lunge.webp). A small revision did not change landing leg layering. Replace the entire landing frame using a deliberately far-leading, fixed-camera split stance. |
 | 4 | lateral-squat-walk | Author pass, owner review pending | [Batch 07](batch-07/candidates/lateral-squat-walk.webp) |
-| 4 | lunge-with-rotation | Below gate | [Batch 07](batch-07/candidates/lunge-with-rotation.webp). Unwanted branding and text. Camera makes the torso turn too small and ambiguous. Regenerate on bare floor using a front view and clearly turned shoulder line. |
-| 4 | medicine-ball-rotational-lunge | Below gate | [Batch 07](batch-07/candidates/medicine-ball-rotational-lunge.webp). Bench elevates rear foot in both views, turning this into a different exercise. Regenerate with both feet on the floor and a clearly rotated torso. |
+| 4 | lunge-with-rotation | Author pass, owner review pending | [Batch 12](batch-12/candidates/lunge-with-rotation.webp) |
+| 4 | medicine-ball-rotational-lunge | Author pass, owner review pending | [Batch 12](batch-12/candidates/medicine-ball-rotational-lunge.webp) |
 | 4 | overhead-barbell-lunge | Author pass, owner review pending | [Batch 06](batch-06/candidates/overhead-barbell-lunge.webp) |
 | 4 | overhead-dumbbell-lunge | Author pass, owner review pending | [Batch 06](batch-06/candidates/overhead-dumbbell-lunge.webp) |
 | 4 | overhead-plate-lunge | Author pass, owner review pending | [Batch 06](batch-06/candidates/overhead-plate-lunge.webp) |

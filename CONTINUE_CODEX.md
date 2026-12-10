@@ -76,8 +76,8 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 - **Direct artwork generation (10 December, owner authorised):** see the
   [artwork review](docs/strength-mobility-0.24/artwork-review/README.md) and
   [per-exercise tracker](docs/strength-mobility-0.24/artwork-review/BACKLOG.md).
-  At batch-11: 38 new required author passes, one preserved pistol squat and
-  17 required guides outstanding. Next: Repair the below-gate sequences, beginning with the unweighted and medicine-ball rotation lunge, traveling and jumping lunge continuity, and clock-lunge foot diagrams. Candidate art and references
+  At batch-12: 41 new required author passes, one preserved pistol squat and
+  14 required guides outstanding. Next: Repair the five pistol starts and the skater squat support side, then close the remaining equipment loops. Candidate art and references
   are development-only. Preserve ancestors, record below-gate attempts and push batches with
   [skip ci]. Reclaim image space only from byte-identical temporary copies verified against
   the pushed native sources. Owner visual approval is required before changing runtime art.
