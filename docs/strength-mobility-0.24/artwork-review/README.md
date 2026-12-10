@@ -4,7 +4,9 @@
 
 Development review only. Keep all generated masters and previews in docs. The production benchmark is the existing Bulgarian split squat. Score every candidate on anatomy (25), rendering (20), consistency (20), mechanics (20), identity (10) and composition (5). The author-review gate is 90 total and at least 80% in each category. It does not confer owner approval.
 
-## Current batches
+The [independent review](INDEPENDENT_REVIEW.md) covered all 56 candidates. [Batch 19](batch-19/README.md) contains the nine targeted corrections and matched full-size and card-size comparisons. See the [proposed source cleanup](PROPOSED_SOURCE_CLEANUP.md).
+
+## Earlier batches
 
 - [01 · Curl, kneeling presses, lunge and floor support](batch-01/README.md). Five author passes. Its original bird-dog layout was held.
 - [02 · Plate press, hip rotation, split squat and loaded ankle movement](batch-02/README.md). Three 7B.2 author passes and a revised supplementary bird-dog pass. The loaded tibialis remains below threshold.
@@ -30,7 +32,7 @@ Development review only. Keep all generated masters and previews in docs. The pr
 
 **Independent QA (10 December):** [INDEPENDENT_REVIEW.md](INDEPENDENT_REVIEW.md) — 47 accepted, 2 layout corrections, 7 rejected, with reasons and priorities.
 
-Open the [consolidated visual review](CONSOLIDATED_REVIEW.md) and [per-exercise tracker](BACKLOG.md). The agreed 56-image backlog covers 54 staged entries and four corrections, with two timed variants sharing artwork. Current status: 55 new required author passes, the preserved pistol squat, and 0 required guides without a pass. The supplementary bird dog already has production artwork and is outside the 56.
+Open the [consolidated visual review](CONSOLIDATED_REVIEW.md) and [per-exercise tracker](BACKLOG.md). The agreed 56-image backlog covers 54 staged entries and four corrections, with two timed variants sharing artwork. Current status: 47 independently accepted illustrations are unchanged and nine corrected versions pass author review. Independent reassessment of the nine and owner visual approval of the set remain pending. The supplementary bird dog is outside the 56.
 
 Review the preferred candidate for each guide before any production integration. The owner-deferred C-1, C-2 and suitcase lunge stay out of this backlog. The historical batch tables retain failed attempts for reference.
 

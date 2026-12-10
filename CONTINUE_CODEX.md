@@ -36,13 +36,8 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   record §9: generic incline rope art (mechanics verified), elevated/deficit pistol consolidated where
   equivalent, barbell cossack spec, C-1/C-2/suitcase lunge deferred; Gym Now rope option (F24-20) and
   equipment-dependent load conventions (F24-19) scheduled for 7D.
-- **Awaiting owner artwork approval:** all 56 required guides have a preferred author-pass candidate or the preserved earlier pistol squat. Review the [consolidated comparisons](docs/strength-mobility-0.24/artwork-review/CONSOLIDATED_REVIEW.md) before any production integration.
-- **Independent artwork QA (10 December):** [INDEPENDENT_REVIEW.md](docs/strength-mobility-0.24/artwork-review/INDEPENDENT_REVIEW.md).
-  47 of 56 accepted; layout correction for anchored-band-flutter-kick and single-leg-plank; rejected:
-  barbell-thruster (no front rack), jumping-lunge (no leg switch), pistol-squat (different athlete),
-  kettlebell-tandem pass (stance cropped), dumbbell-walking-lunge, anchored-band-straight-leg-hold and
-  clock-lunge (visible compositing defects). Supplementary bird dog not recommended. About 45 MB of
-  below-gate masters and two uncatalogued PNGs to resolve before 7F. Awaiting owner decision.
+- **Artwork review checkpoint:** independent QA at 35688aef accepted 47 of 56 guides, which are byte-identical. The nine targeted corrections are in [batch 19](docs/strength-mobility-0.24/artwork-review/batch-19/README.md), with separate full-size and 328 × 219 comparisons. Author scores pass the existing threshold. The nine await independent reassessment, and the complete set awaits owner visual approval.
+- **Source housekeeping:** the bird dog pair is catalogued as a pose reference and production artwork remains unchanged. [Proposed cleanup](docs/strength-mobility-0.24/artwork-review/PROPOSED_SOURCE_CLEANUP.md) lists 20 superseded PNGs including the Zottman first draft, totalling 33,439,391 bytes. Every master is still present.
 - **State:** version 0.23.0-test1 / 36; main and the published release unchanged.
 - **Artwork proof of concept 1 (vector, `scripts/exercise_art/`):** rejected by the owner (9 December)
   as cartoon-like. No API spend, paid service or credential is approved.
@@ -82,11 +77,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 - **Direct artwork generation (10 December, owner authorised):** see the
   [artwork review](docs/strength-mobility-0.24/artwork-review/README.md) and
   [per-exercise tracker](docs/strength-mobility-0.24/artwork-review/BACKLOG.md).
-  At batch 18: 55 new required author passes and one preserved pistol squat.
-  Await owner review of the preferred candidates. Candidate art and references
-  are development-only. Preserve ancestors, record below-gate attempts and push batches with
-  [skip ci]. Reclaim image space only from byte-identical temporary copies verified against
-  the pushed native sources. Owner visual approval is required before changing runtime art.
+  The tracker links the revised preferred guides. Candidate art and masters are development-only. Preserve review history and use [skip ci] for documentation checkpoints. Owner visual approval is required before runtime integration. Do not remove the proposed PNGs until the owner has reviewed the list.
 
 ## Previous checkpoint — 0.24 Part 7B.1 complete for owner review (catalogue corrections)
 
