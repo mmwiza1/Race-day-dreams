@@ -1,6 +1,6 @@
 # 7B.2 candidate artwork tracker
 
-The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) define the movements. Rows cover 58 entries and corrections. Two timed rope rows share artwork, leaving 56 unique guides. Current status: 11 new author passes, one earlier preserved pistol squat candidate, and 44 outstanding. The supplementary bird dog is tracked in [batch 02](batch-02/README.md).
+The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) define the movements. Rows cover 58 entries and corrections. Two timed rope rows share artwork, leaving 56 unique guides. Current status: 15 new author passes, one earlier preserved pistol squat candidate, and 40 outstanding. The supplementary bird dog is tracked in [batch 02](batch-02/README.md).
 
 | Spec batch | Exercise ID | Review status | Evidence or next action |
 | --- | --- | --- | --- |
@@ -16,15 +16,15 @@ The [staged definitions](../7b2-staged-definitions.json) and [illustration specs
 | 1 | zottman-curl | Author pass, owner review pending | [Batch 03](batch-03/candidates/zottman-curl-grip-insets.webp) |
 | 2 | anchored-band-flutter-kick | Outstanding | Generate against the current spec. |
 | 2 | anchored-band-straight-leg-hold | Outstanding | Generate against the current spec. |
-| 2 | banded-clamshell | Outstanding | Generate against the current spec. |
+| 2 | banded-clamshell | Author pass, owner review pending | [Batch 04](batch-04/candidates/banded-clamshell.webp) |
 | 2 | cable-rear-delt-fly | Outstanding | Generate against the current spec. |
 | 2 | clamshell | Author pass, owner review pending | [Batch 02](batch-02/candidates/clamshell.webp) |
 | 2 | high-plank | Author pass, owner review pending | [Batch 01](batch-01/candidates/high-plank.webp) |
 | 2 | incline-machine-chest-press | Outstanding | Generate against the current spec. |
 | 2 | plate-squat-to-press | Author pass, owner review pending | [Batch 02](batch-02/candidates/plate-squat-to-press.webp) |
-| 2 | reverse-clamshell | Outstanding | Generate against the current spec. |
-| 2 | single-leg-plank | Outstanding | Generate against the current spec. |
-| 2 | single-leg-wall-sit | Outstanding | Generate against the current spec. |
+| 2 | reverse-clamshell | Author pass, owner review pending | [Batch 04](batch-04/candidates/reverse-clamshell.webp) |
+| 2 | single-leg-plank | Author pass, owner review pending | [Batch 04](batch-04/candidates/single-leg-plank.webp) |
+| 2 | single-leg-wall-sit | Author pass, owner review pending | [Batch 04](batch-04/candidates/single-leg-wall-sit.webp) |
 | 3 | seated-incline-rope-pull | Outstanding | Generate against the current spec. |
 | 3 | seated-rope-pull | Outstanding | Generate against the current spec. |
 | 3 | side-on-rope-pull | Outstanding | Generate against the current spec. |
