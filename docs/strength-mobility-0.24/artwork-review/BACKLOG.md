@@ -1,14 +1,14 @@
 # 7B.2 candidate artwork tracker
 
-The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) define the movements. Rows cover 58 entries and corrections. Two timed rope rows share artwork, leaving 56 unique guides. Current status: 28 new author passes, one earlier preserved pistol squat candidate, and 27 outstanding. The supplementary bird dog is tracked in [batch 02](batch-02/README.md).
+The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) define the movements. Rows cover 58 entries and corrections. Two timed rope rows share artwork, leaving 56 unique guides. Current status: 33 new author passes, one earlier preserved pistol squat candidate, and 22 outstanding. The supplementary bird dog is tracked in [batch 02](batch-02/README.md).
 
 | Spec batch | Exercise ID | Review status | Evidence or next action |
 | --- | --- | --- | --- |
-| 1 | barbell-thruster | Outstanding | Generate against the current spec. |
+| 1 | barbell-thruster | Author pass, owner review pending | [Batch 09](batch-09/candidates/barbell-thruster.webp) |
 | 1 | cossack-squat | Author pass, owner review pending | [Batch 03](batch-03/candidates/cossack-squat.webp) |
 | 1 | half-kneeling-single-arm-press | Author pass, owner review pending | [Batch 01](batch-01/candidates/half-kneeling-single-arm-press.webp) |
 | 1 | kettlebell-tandem-around-the-body-pass | Outstanding | Generate against the current spec. |
-| 1 | kettlebell-thruster | Outstanding | Generate against the current spec. |
+| 1 | kettlebell-thruster | Author pass, owner review pending | [Batch 09](batch-09/candidates/kettlebell-thruster.webp) |
 | 1 | pistol-squat | Existing candidate preserved | [Previous pistol squat](../artwork-poc/third/guide_pistol_squat.webp) |
 | 1 | tall-kneeling-overhead-press | Author pass, owner review pending | [Batch 01](batch-01/candidates/tall-kneeling-overhead-press.webp) |
 | 1 | tibialis-raise | Author pass, owner review pending | [Batch 03](batch-03/candidates/tibialis-raise.webp) |
@@ -59,6 +59,6 @@ The [staged definitions](../7b2-staged-definitions.json) and [illustration specs
 | 5 | shrimp-squat | Author pass, owner review pending | [Batch 08](batch-08/candidates/shrimp-squat.webp) |
 | 5 | skater-squat | Below gate | [Batch 08](batch-08/candidates/skater-squat.webp). No hand contacts the rear foot, but the lowering knee reads as the opposite side across views. A matched-side revision is needed. |
 | 5 | weighted-pistol-squat | Below gate | [Batch 08](batch-08/candidates/weighted-pistol-squat.webp). The load stays close, but the stance side appears to switch between views. Repair the upright frame. |
-| 6 | wall-supported-alternating-dumbbell-curl | Outstanding | Generate against the current spec. |
-| 6 | wall-supported-dumbbell-curl | Outstanding | Generate against the current spec. |
-| 6 | wall-supported-hammer-curl | Outstanding | Generate against the current spec. |
+| 6 | wall-supported-alternating-dumbbell-curl | Author pass, owner review pending | [Batch 09](batch-09/candidates/wall-supported-alternating-dumbbell-curl.webp) |
+| 6 | wall-supported-dumbbell-curl | Author pass, owner review pending | [Batch 09](batch-09/candidates/wall-supported-dumbbell-curl.webp) |
+| 6 | wall-supported-hammer-curl | Author pass, owner review pending | [Batch 09](batch-09/candidates/wall-supported-hammer-curl.webp) |
