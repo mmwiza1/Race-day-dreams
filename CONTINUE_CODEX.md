@@ -15,7 +15,40 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.24 Part 7B.2 artwork passed independent QA; awaiting owner approval
+## Current checkpoint — 0.24 instruction quality and muscle map: audit and design awaiting owner approval
+
+- **Brief (10 December):** two permanent improvements before integrating the 56 guides:
+  1. full written instructions for every exercise;
+  2. one reusable anatomical muscle map replacing the "Primary muscles" text.
+
+  Stage 1 is audit and design only.
+- **Read first:**
+  - [INSTRUCTION_AND_MUSCLE_MAP_AUDIT.md](docs/strength-mobility-0.24/INSTRUCTION_AND_MUSCLE_MAP_AUDIT.md);
+  - [instruction-audit.csv](docs/strength-mobility-0.24/instruction-audit.csv), one row per
+    exercise, 302 rows;
+  - [muscle-map-poc/](docs/strength-mobility-0.24/muscle-map-poc/README.md).
+- **Findings (confirmed):**
+  - 248 catalogue IDs plus 54 staged = 302 exercises. None meets the new standard: there are no
+    overview, breathing, safety or logging fields.
+  - 184 need minor work and 118 need substantial work (64 catalogue, 54 staged).
+  - The free-text guide `muscles` contradicts the `BodyArea` metadata in places, e.g. deadlift.
+  - `BodyArea` is too coarse to draw (deltoids, trunk, lower back, forearms).
+  - No guide explains rep counting: 69 `EACH_SIDE` and 1 `EACH_DIRECTION` exercises.
+- **Proposal:**
+  - Use the **body-muscles 1.0.0** geometry (Apache-2.0, copyright 2024 Ivan Vulović; licence
+    and NOTICE stored). It is remapped to 23 of our own regions because the upstream labels are
+    wrong in places. Never use upstream IDs.
+  - Draw it with one shared Compose `MuscleMap` (`PathParser`, no new dependency).
+  - Add `MuscleTargets` (primary/secondary/stretched) alongside the unchanged `BodyArea`.
+  - Add new `TechniqueGuide` fields, with logging text generated from `ExerciseConventions`.
+  - Stages I-1 to I-4 (audit §9).
+- **Decisions pending:** M-1 to M-5 (audit §10). The owner's attached benchmark image was not
+  received; the design follows the written description.
+- **Next authorised action:** none. Wait for owner approval of M-1 to M-5, then stage I-1 only.
+- **State:** no app code, production artwork, version (0.23.0-test1 / 36) or CI changed; main is
+  unchanged at `524a3357`.
+
+## Previous checkpoint — 0.24 Part 7B.2 artwork passed independent QA; owner approved integration subject to instruction work
 
 - **Branch and PR:** `feature/0.24-strength-mobility`, draft PR #66, started from `217694ac`.
   Production code commit **`3f44e68e`**; later commits are `[skip ci]` documentation. No CI was run

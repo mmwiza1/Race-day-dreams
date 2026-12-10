@@ -1,0 +1,303 @@
+id,name,source,legacy_hidden,count,measurement,cues,mistakes,setup_words,execution_words,classification,reasons
+back-squat,Back Squat,catalogue,,STANDARD,LOAD_REPS,3,3,24,15,substantial,text shared with another variant
+front-squat,Front Squat,catalogue,,STANDARD,LOAD_REPS,3,3,29,15,substantial,text shared with another variant
+high-bar-squat,High-Bar Squat,catalogue,,STANDARD,LOAD_REPS,3,3,15,13,substantial,execution under 14 words
+low-bar-squat,Low-Bar Squat,catalogue,,STANDARD,LOAD_REPS,3,3,16,16,minor,
+pause-squat,Pause Squat,catalogue,,STANDARD,LOAD_REPS,3,3,14,13,substantial,execution under 14 words
+box-squat,Box Squat,catalogue,,STANDARD,LOAD_REPS,3,3,16,14,minor,
+goblet-squat,Goblet Squat,catalogue,,STANDARD,LOAD_REPS,3,3,16,15,minor,
+hack-squat,Hack Squat,catalogue,,STANDARD,LOAD_REPS,3,3,17,18,minor,
+pendulum-squat,Pendulum Squat,catalogue,,STANDARD,LOAD_REPS,3,3,16,16,minor,
+belt-squat,Belt Squat,catalogue,,STANDARD,LOAD_REPS,3,3,17,17,minor,
+zercher-squat,Zercher Squat,catalogue,,STANDARD,LOAD_REPS,3,3,17,16,minor,
+smith-machine-squat,Smith Machine Squat,catalogue,,STANDARD,LOAD_REPS,3,3,19,15,minor,
+leg-press,Leg Press,catalogue,,STANDARD,LOAD_REPS,3,3,11,11,substantial,text shared with another variant; execution under 14 words
+single-leg-press,Single-Leg Press,catalogue,,EACH_SIDE,LOAD_REPS,3,3,17,18,minor,
+leg-extension,Leg Extension,catalogue,,STANDARD,LOAD_REPS,3,3,19,16,minor,
+sissy-squat,Sissy Squat,catalogue,,STANDARD,REPS_ONLY,3,3,14,18,minor,
+deadlift,Deadlift,catalogue,,STANDARD,LOAD_REPS,4,3,22,14,substantial,text shared with another variant
+sumo-deadlift,Sumo Deadlift,catalogue,,STANDARD,LOAD_REPS,3,3,17,19,minor,
+trap-bar-deadlift,Trap-Bar Deadlift,catalogue,,STANDARD,LOAD_REPS,4,3,12,14,substantial,text shared with another variant
+romanian-deadlift,Romanian Deadlift,catalogue,,STANDARD,LOAD_REPS,4,3,12,19,minor,
+stiff-leg-deadlift,Stiff-Leg Deadlift,catalogue,,STANDARD,LOAD_REPS,3,3,14,19,minor,
+deficit-deadlift,Deficit Deadlift,catalogue,,STANDARD,LOAD_REPS,3,3,19,18,minor,
+rack-pull,Rack Pull,catalogue,,STANDARD,LOAD_REPS,3,3,18,18,minor,
+block-pull,Block Pull,catalogue,,STANDARD,LOAD_REPS,3,3,20,16,minor,
+snatch-grip-deadlift,Snatch-Grip Deadlift,catalogue,,STANDARD,LOAD_REPS,3,3,18,15,minor,
+single-leg-rdl,Single-Leg RDL,catalogue,,EACH_SIDE,LOAD_REPS,3,3,12,17,minor,
+good-morning,Good Morning,catalogue,,STANDARD,LOAD_REPS,3,3,17,19,minor,
+cable-pull-through,Cable Pull-Through,catalogue,,STANDARD,LOAD_REPS,3,3,17,16,minor,
+hip-thrust,Hip Thrust,catalogue,,STANDARD,LOAD_REPS,3,3,18,16,substantial,text shared with another variant
+barbell-glute-bridge,Barbell Glute Bridge,catalogue,,STANDARD,LOAD_REPS,3,3,21,15,minor,
+forward-lunge,Forward Lunge,catalogue,yes,EACH_SIDE,LOAD_REPS,3,3,15,19,substantial,text shared with another variant
+reverse-lunge,Reverse Lunge,catalogue,,EACH_SIDE,LOAD_REPS,3,3,11,13,substantial,text shared with another variant; execution under 14 words
+walking-lunge,Walking Lunge,catalogue,,EACH_SIDE,LOAD_REPS,3,3,11,14,substantial,text shared with another variant
+barbell-lunge,Barbell Lunge,catalogue,,EACH_SIDE,LOAD_REPS,3,3,15,19,substantial,text shared with another variant
+dumbbell-lunge,Dumbbell Lunge,catalogue,yes,EACH_SIDE,LOAD_REPS,3,3,17,17,minor,
+lateral-lunge,Lateral Lunge,catalogue,,EACH_SIDE,LOAD_REPS,4,3,12,22,minor,
+curtsy-lunge,Curtsy Lunge,catalogue,,EACH_SIDE,LOAD_REPS,3,3,12,18,minor,
+deficit-reverse-lunge,Deficit Reverse Lunge,catalogue,,EACH_SIDE,LOAD_REPS,3,3,12,18,minor,
+split-squat,Bulgarian Split Squat,catalogue,,EACH_SIDE,LOAD_REPS,3,3,16,15,substantial,text shared with another variant
+front-foot-elevated-split-squat,Front-Foot Elevated Split Squat,catalogue,,EACH_SIDE,LOAD_REPS,3,3,19,20,minor,
+step-up,Step-Up,catalogue,,EACH_SIDE,LOAD_REPS,3,3,12,14,substantial,text shared with another variant
+high-step-up,High Step-Up,catalogue,,EACH_SIDE,LOAD_REPS,3,3,26,19,minor,
+box-step-up,Box Step-Up,catalogue,,EACH_SIDE,LOAD_REPS,3,3,15,15,minor,
+cossack-squat,Cossack Squat,catalogue,,EACH_SIDE,LOAD_REPS,3,3,13,19,minor,
+pistol-squat,Pistol Squat,catalogue,,EACH_SIDE,REPS_ONLY,3,3,14,19,substantial,describes assisted variant
+lunge,Lunge,catalogue,yes,EACH_SIDE,LOAD_REPS,3,3,15,19,substantial,text shared with another variant
+lying-leg-curl,Lying Leg Curl,catalogue,,STANDARD,LOAD_REPS,3,3,17,17,minor,
+seated-leg-curl,Seated Leg Curl,catalogue,,STANDARD,LOAD_REPS,3,3,16,20,minor,
+standing-leg-curl,Standing Leg Curl,catalogue,,EACH_SIDE,LOAD_REPS,3,3,21,19,minor,
+nordic-hamstring-curl,Nordic Hamstring Curl,catalogue,,STANDARD,REPS_ONLY,3,3,18,25,minor,
+glute-ham-raise,Glute-Ham Raise,catalogue,,STANDARD,REPS_ONLY,3,3,17,20,minor,
+swiss-ball-leg-curl,Swiss-Ball Leg Curl,catalogue,,STANDARD,REPS_ONLY,3,3,20,18,minor,
+sliding-leg-curl,Sliding Leg Curl,catalogue,,STANDARD,REPS_ONLY,3,3,20,17,minor,
+calf-raise,Calf Raise,catalogue,yes,STANDARD,LOAD_REPS,3,3,22,18,substantial,text shared with another variant
+standing-calf-raise,Standing Calf Raise,catalogue,,STANDARD,LOAD_REPS,3,3,22,18,substantial,text shared with another variant
+seated-calf-raise,Seated Calf Raise,catalogue,,STANDARD,LOAD_REPS,3,3,19,17,minor,
+leg-press-calf-raise,Leg Press Calf Raise,catalogue,,STANDARD,LOAD_REPS,3,3,21,16,minor,
+single-leg-calf-raise,Single-Leg Calf Raise,catalogue,,EACH_SIDE,LOAD_REPS,3,3,22,19,minor,
+donkey-calf-raise,Donkey Calf Raise,catalogue,,STANDARD,LOAD_REPS,3,3,18,15,minor,
+tibialis-raise,Tibialis Raise,catalogue,,STANDARD,LOAD_REPS,3,3,17,14,minor,
+bench-press,Bench Press,catalogue,,STANDARD,LOAD_REPS,3,3,24,15,substantial,text shared with another variant
+close-grip-bench-press,Close-Grip Bench Press,catalogue,,STANDARD,LOAD_REPS,3,3,15,16,minor,
+wide-grip-bench-press,Wide-Grip Bench Press,catalogue,,STANDARD,LOAD_REPS,3,3,17,16,minor,
+incline-bench-press,Incline Bench Press,catalogue,,STANDARD,LOAD_REPS,3,3,16,17,minor,
+decline-bench-press,Decline Bench Press,catalogue,,STANDARD,LOAD_REPS,3,3,15,15,minor,
+dumbbell-bench-press,Dumbbell Bench Press,catalogue,,STANDARD,LOAD_REPS,3,3,24,15,substantial,text shared with another variant
+incline-dumbbell-press,Incline Dumbbell Press,catalogue,,STANDARD,LOAD_REPS,3,3,23,15,minor,
+decline-dumbbell-press,Decline Dumbbell Press,catalogue,,STANDARD,LOAD_REPS,3,3,16,18,minor,
+machine-chest-press,Machine Chest Press,catalogue,,STANDARD,LOAD_REPS,3,3,16,15,minor,
+smith-machine-bench-press,Smith Machine Bench Press,catalogue,,STANDARD,LOAD_REPS,3,3,18,15,minor,
+push-up,Push-Up,catalogue,,STANDARD,REPS_ONLY,3,3,21,19,minor,
+weighted-push-up,Weighted Push-Up,catalogue,,STANDARD,LOAD_REPS,3,3,16,18,minor,
+dip,Dip,catalogue,,STANDARD,REPS_ONLY,3,3,14,15,minor,
+weighted-dip,Weighted Dip,catalogue,,STANDARD,LOAD_REPS,3,3,17,14,minor,
+cable-fly,Cable Fly,catalogue,,STANDARD,LOAD_REPS,3,3,17,20,minor,
+pec-deck,Pec Deck,catalogue,,STANDARD,LOAD_REPS,3,3,16,17,minor,
+dumbbell-fly,Dumbbell Fly,catalogue,,STANDARD,LOAD_REPS,3,3,17,18,minor,
+row,Row,catalogue,yes,STANDARD,LOAD_REPS,3,3,13,16,minor,
+barbell-row,Barbell Row,catalogue,,STANDARD,LOAD_REPS,3,3,14,15,substantial,text shared with another variant
+pendlay-row,Pendlay Row,catalogue,,STANDARD,LOAD_REPS,3,3,17,18,minor,
+dumbbell-row,Dumbbell Row,catalogue,,EACH_SIDE,LOAD_REPS,3,3,21,18,minor,
+chest-supported-row,Chest-Supported Row,catalogue,,STANDARD,LOAD_REPS,3,3,16,18,minor,
+t-bar-row,T-Bar Row,catalogue,,STANDARD,LOAD_REPS,3,3,18,15,minor,
+machine-row,Machine Row,catalogue,,STANDARD,LOAD_REPS,3,3,15,15,minor,
+seated-cable-row,Seated Cable Row,catalogue,,STANDARD,LOAD_REPS,3,3,13,15,substantial,text shared with another variant
+meadows-row,Meadows Row,catalogue,,EACH_SIDE,LOAD_REPS,3,3,22,16,minor,
+inverted-row,Inverted Row,catalogue,,STANDARD,REPS_ONLY,3,3,17,16,minor,
+pull-up,Pull-Up,catalogue,,STANDARD,REPS_ONLY,3,3,10,10,substantial,text shared with another variant; execution under 14 words
+weighted-pull-up,Weighted Pull-Up,catalogue,,STANDARD,LOAD_REPS,3,3,18,16,minor,
+chin-up,Chin-Up,catalogue,,STANDARD,REPS_ONLY,3,3,14,13,substantial,execution under 14 words
+weighted-chin-up,Weighted Chin-Up,catalogue,,STANDARD,LOAD_REPS,3,3,14,14,minor,
+neutral-grip-pull-up,Neutral-Grip Pull-Up,catalogue,,STANDARD,REPS_ONLY,3,3,14,13,substantial,execution under 14 words
+lat-pulldown,Lat Pulldown,catalogue,,STANDARD,LOAD_REPS,3,3,12,13,substantial,text shared with another variant; execution under 14 words
+close-grip-pulldown,Close-Grip Pulldown,catalogue,,STANDARD,LOAD_REPS,3,3,14,15,minor,
+straight-arm-pulldown,Straight-Arm Pulldown,catalogue,,STANDARD,LOAD_REPS,3,3,15,15,minor,
+face-pull,Face Pull,catalogue,,STANDARD,LOAD_REPS,3,3,17,16,minor,
+overhead-press,Overhead Press,catalogue,,STANDARD,LOAD_REPS,3,3,13,13,substantial,text shared with another variant; execution under 14 words
+push-press,Push Press,catalogue,,STANDARD,LOAD_REPS,3,3,14,22,minor,
+seated-barbell-press,Seated Barbell Press,catalogue,,STANDARD,LOAD_REPS,3,3,19,15,minor,
+dumbbell-shoulder-press,Dumbbell Shoulder Press,catalogue,,STANDARD,LOAD_REPS,3,3,21,13,substantial,text shared with another variant; execution under 14 words
+arnold-press,Arnold Press,catalogue,,STANDARD,LOAD_REPS,3,3,16,14,minor,
+machine-shoulder-press,Machine Shoulder Press,catalogue,,STANDARD,LOAD_REPS,3,3,17,11,substantial,execution under 14 words
+landmine-press,Landmine Press,catalogue,,STANDARD,LOAD_REPS,3,3,18,16,minor,
+lateral-raise,Lateral Raise,catalogue,,STANDARD,LOAD_REPS,3,3,14,14,minor,
+cable-lateral-raise,Cable Lateral Raise,catalogue,,EACH_SIDE,LOAD_REPS,3,3,18,16,minor,
+front-raise,Front Raise,catalogue,,STANDARD,LOAD_REPS,3,3,14,13,substantial,execution under 14 words
+rear-delt-fly,Rear-Delt Fly,catalogue,,STANDARD,LOAD_REPS,4,3,14,19,minor,
+reverse-pec-deck,Reverse Pec Deck,catalogue,,STANDARD,LOAD_REPS,3,3,15,14,minor,
+upright-row,Upright Row,catalogue,,STANDARD,LOAD_REPS,3,3,13,14,minor,
+barbell-curl,Barbell Curl,catalogue,,STANDARD,LOAD_REPS,3,3,16,16,minor,
+ez-bar-curl,EZ-Bar Curl,catalogue,,STANDARD,LOAD_REPS,3,3,17,15,minor,
+dumbbell-curl,Dumbbell Curl,catalogue,,STANDARD,LOAD_REPS,3,3,16,14,minor,
+hammer-curl,Hammer Curl,catalogue,,STANDARD,LOAD_REPS,3,3,15,14,minor,
+incline-dumbbell-curl,Incline Dumbbell Curl,catalogue,,STANDARD,LOAD_REPS,3,3,15,14,minor,
+preacher-curl,Preacher Curl,catalogue,,STANDARD,LOAD_REPS,3,3,17,15,minor,
+cable-curl,Cable Curl,catalogue,,STANDARD,LOAD_REPS,3,3,16,14,minor,
+concentration-curl,Concentration Curl,catalogue,,EACH_SIDE,LOAD_REPS,3,3,19,16,minor,
+spider-curl,Spider Curl,catalogue,,STANDARD,LOAD_REPS,3,3,16,16,minor,
+triceps-pressdown,Triceps Pressdown,catalogue,,STANDARD,LOAD_REPS,3,3,19,17,minor,
+rope-pressdown,Rope Pressdown,catalogue,,STANDARD,LOAD_REPS,3,3,15,16,minor,
+overhead-cable-extension,Overhead Cable Extension,catalogue,,STANDARD,LOAD_REPS,3,3,20,15,minor,
+skull-crusher,Skull Crusher,catalogue,,STANDARD,LOAD_REPS,3,3,17,19,minor,
+dumbbell-overhead-extension,Dumbbell Overhead Extension,catalogue,,STANDARD,LOAD_REPS,3,3,14,16,minor,
+bench-dip,Bench Dip,catalogue,,STANDARD,REPS_ONLY,3,3,17,18,minor,
+jm-press,JM Press,catalogue,,STANDARD,LOAD_REPS,3,3,22,20,minor,
+power-clean,Power Clean,catalogue,,STANDARD,LOAD_REPS,3,3,17,24,minor,
+clean,Clean,catalogue,,STANDARD,LOAD_REPS,3,3,19,22,minor,
+hang-clean,Hang Clean,catalogue,,STANDARD,LOAD_REPS,3,3,22,21,minor,
+clean-jerk,Clean & Jerk,catalogue,,STANDARD,LOAD_REPS,3,3,22,25,minor,
+power-snatch,Power Snatch,catalogue,,STANDARD,LOAD_REPS,3,3,19,22,minor,
+snatch,Snatch,catalogue,,STANDARD,LOAD_REPS,3,3,22,23,minor,
+hang-snatch,Hang Snatch,catalogue,,STANDARD,LOAD_REPS,3,3,17,21,minor,
+high-pull,High Pull,catalogue,,STANDARD,LOAD_REPS,3,3,18,23,minor,
+push-jerk,Push Jerk,catalogue,,STANDARD,LOAD_REPS,3,3,17,20,minor,
+split-jerk,Split Jerk,catalogue,,STANDARD,LOAD_REPS,3,3,22,20,minor,
+kettlebell-swing,Kettlebell Swing,catalogue,,STANDARD,LOAD_REPS,4,4,14,18,minor,
+american-kettlebell-swing,American Kettlebell Swing,catalogue,,STANDARD,LOAD_REPS,3,3,22,23,minor,
+kettlebell-clean,Kettlebell Clean,catalogue,,EACH_SIDE,LOAD_REPS,3,3,18,22,minor,
+kettlebell-snatch,Kettlebell Snatch,catalogue,,EACH_SIDE,LOAD_REPS,3,3,17,21,minor,
+kettlebell-goblet-squat,Kettlebell Goblet Squat,catalogue,,STANDARD,LOAD_REPS,3,3,17,15,minor,
+thruster,Dumbbell Thruster,catalogue,,STANDARD,LOAD_REPS,3,3,15,21,minor,
+wall-ball,Wall Ball,catalogue,,STANDARD,LOAD_REPS,3,3,18,19,minor,
+devil-press,Devil Press,catalogue,,STANDARD,LOAD_REPS,3,3,18,21,minor,
+dumbbell-snatch,Dumbbell Snatch,catalogue,,EACH_SIDE,LOAD_REPS,3,3,16,21,minor,
+dumbbell-clean-jerk,Dumbbell Clean & Jerk,catalogue,,STANDARD,LOAD_REPS,3,3,15,22,minor,
+farmers-carry,Farmer’s Carry,catalogue,,STANDARD,LOAD_DISTANCE,3,3,20,13,substantial,execution under 14 words
+suitcase-carry,Suitcase Carry,catalogue,,EACH_SIDE,LOAD_DISTANCE,3,3,17,16,minor,
+front-rack-carry,Front Rack Carry,catalogue,,STANDARD,LOAD_DISTANCE,3,3,18,18,minor,
+sled-push,Sled Push,catalogue,,STANDARD,LOAD_DISTANCE,3,3,21,17,minor,
+sled-pull,Sled Pull,catalogue,,STANDARD,LOAD_DISTANCE,3,3,18,16,minor,
+sandbag-carry,Sandbag Carry,catalogue,,STANDARD,LOAD_DISTANCE,3,3,17,18,minor,
+sandbag-clean,Sandbag Clean,catalogue,,STANDARD,LOAD_REPS,3,3,17,23,minor,
+plank,Plank,catalogue,,STANDARD,DURATION,3,3,14,16,substantial,text shared with another variant
+weighted-plank,Weighted Plank,catalogue,,STANDARD,LOAD_DURATION,4,3,30,21,minor,
+side-plank,Side Plank,catalogue,,EACH_SIDE,DURATION,3,3,15,14,substantial,text shared with another variant
+weighted-side-plank,Weighted Side Plank,catalogue,,EACH_SIDE,LOAD_DURATION,3,3,17,16,minor,
+dead-bug,Dead Bug,catalogue,,EACH_SIDE,REPS_ONLY,3,3,17,20,minor,
+bird-dog,Bird Dog,catalogue,,EACH_SIDE,REPS_ONLY,3,3,13,16,minor,
+hanging-knee-raise,Hanging Knee Raise,catalogue,,STANDARD,REPS_ONLY,3,3,16,16,minor,
+hanging-leg-raise,Hanging Leg Raise,catalogue,,STANDARD,REPS_ONLY,3,3,14,13,substantial,execution under 14 words
+toes-to-bar,Toes-to-Bar,catalogue,,STANDARD,REPS_ONLY,3,3,17,18,minor,
+ab-wheel,Ab Wheel,catalogue,,STANDARD,REPS_ONLY,3,3,17,20,minor,
+cable-crunch,Cable Crunch,catalogue,,STANDARD,LOAD_REPS,3,3,17,16,minor,
+pallof-press,Pallof Press,catalogue,,EACH_SIDE,LOAD_REPS,3,3,22,16,minor,
+russian-twist,Russian Twist,catalogue,,EACH_SIDE,LOAD_REPS,3,3,15,17,minor,
+weighted-sit-up,Weighted Sit-Up,catalogue,,STANDARD,LOAD_REPS,3,3,16,16,minor,
+ghd-sit-up,GHD Sit-Up,catalogue,,STANDARD,REPS_ONLY,3,3,16,19,minor,
+dead-hang,Dead Hang,catalogue,,STANDARD,DURATION,3,3,18,19,minor,
+wall-sit,Wall Sit,catalogue,,STANDARD,DURATION,3,3,13,15,minor,
+weighted-wall-sit,Weighted Wall Sit,catalogue,,STANDARD,LOAD_DURATION,4,3,16,13,substantial,execution under 14 words
+bodyweight-squat,Bodyweight Squat,catalogue,,STANDARD,REPS_ONLY,3,3,15,14,minor,
+reverse-lunge-bodyweight,Bodyweight Reverse Lunge,catalogue,,EACH_SIDE,REPS_ONLY,3,3,11,17,minor,
+glute-bridge,Glute Bridge,catalogue,,STANDARD,REPS_ONLY,3,3,17,16,substantial,text shared with another variant
+single-leg-calf-raise-bodyweight,Bodyweight Single-Leg Calf Raise,catalogue,,EACH_SIDE,REPS_ONLY,3,3,18,16,minor,
+hip-abductor-machine,Hip Abductor Machine,catalogue,,STANDARD,LOAD_REPS,3,3,25,29,minor,
+hip-adductor-machine,Hip Adductor Machine,catalogue,,STANDARD,LOAD_REPS,3,3,26,29,minor,
+wall-push-up,Wall Push-Up,catalogue,,STANDARD,REPS_ONLY,3,3,29,30,minor,
+knee-push-up,Knee Push-Up,catalogue,,STANDARD,REPS_ONLY,3,3,28,29,minor,
+side-lying-hip-abduction,Side-Lying Hip Abduction,catalogue,,EACH_SIDE,REPS_ONLY,3,3,23,28,minor,
+chair-sit-to-stand,Chair Sit-to-Stand,catalogue,,STANDARD,REPS_ONLY,3,3,29,32,minor,
+cable-hip-abduction,Cable Hip Abduction,catalogue,,EACH_SIDE,LOAD_REPS,3,3,29,26,minor,
+cable-hip-adduction,Cable Hip Adduction,catalogue,,EACH_SIDE,LOAD_REPS,3,3,34,27,minor,
+cable-glute-kickback,Cable Glute Kickback,catalogue,,EACH_SIDE,LOAD_REPS,3,3,27,29,minor,
+seated-dumbbell-calf-raise,Seated Dumbbell Calf Raise,catalogue,,STANDARD,LOAD_REPS,3,3,32,32,minor,
+bear-plank,Bear Plank,catalogue,,STANDARD,DURATION,3,3,22,33,minor,
+scapular-push-up,Scapular Push-Up,catalogue,,STANDARD,REPS_ONLY,3,3,24,34,minor,
+copenhagen-plank-short-lever,Copenhagen Plank (Short Lever),catalogue,,EACH_SIDE,DURATION,3,3,34,41,minor,
+copenhagen-plank-long-lever,Copenhagen Plank (Long Lever),catalogue,,EACH_SIDE,DURATION,3,3,34,41,minor,
+dead-bug-heel-tap,Dead Bug Heel Tap,catalogue,,EACH_SIDE,REPS_ONLY,3,3,25,33,minor,
+single-leg-glute-bridge,Single-Leg Glute Bridge,catalogue,,EACH_SIDE,REPS_ONLY,3,3,30,33,minor,
+standing-pallof-hold,Standing Pallof Hold,catalogue,,EACH_SIDE,LOAD_DURATION,3,3,28,35,minor,
+overhead-dumbbell-carry,Overhead Dumbbell Carry,catalogue,,STANDARD,LOAD_DISTANCE,3,3,28,38,minor,
+side-lying-hip-adduction,Side-Lying Hip Adduction,catalogue,,EACH_SIDE,REPS_ONLY,3,3,30,28,minor,
+scapular-pull-up,Scapular Pull-Up,catalogue,,STANDARD,REPS_ONLY,3,3,28,32,minor,
+prone-y-raise,Prone Y Raise,catalogue,,STANDARD,REPS_ONLY,3,3,24,28,minor,
+cable-external-rotation,Cable External Rotation,catalogue,,EACH_SIDE,LOAD_REPS,3,3,39,31,minor,
+smith-romanian-deadlift,Smith Romanian Deadlift,catalogue,,STANDARD,LOAD_REPS,3,3,30,41,minor,
+smith-split-squat,Smith Split Squat,catalogue,,EACH_SIDE,LOAD_REPS,3,3,40,33,minor,
+smith-incline-bench-press,Smith Incline Bench Press,catalogue,,STANDARD,LOAD_REPS,3,3,33,35,minor,
+smith-standing-calf-raise,Smith Standing Calf Raise,catalogue,,STANDARD,LOAD_REPS,3,3,35,34,minor,
+dumbbell-floor-press,Dumbbell Floor Press,catalogue,,STANDARD,LOAD_REPS,3,3,28,36,minor,
+kettlebell-floor-press,Kettlebell Floor Press,catalogue,,STANDARD,LOAD_REPS,3,3,34,40,minor,
+single-leg-hip-thrust,Single-Leg Hip Thrust,catalogue,,EACH_SIDE,REPS_ONLY,3,3,33,35,minor,
+lateral-step-down,Lateral Step-Down,catalogue,,EACH_SIDE,REPS_ONLY,3,3,32,40,minor,
+plank-shoulder-tap,Plank Shoulder Tap,catalogue,,EACH_SIDE,REPS_ONLY,3,3,24,32,minor,
+side-plank-hip-lift,Side Plank Hip Lift,catalogue,,EACH_SIDE,REPS_ONLY,3,3,31,33,minor,
+single-arm-overhead-carry,Single-Arm Overhead Carry,catalogue,,EACH_SIDE,LOAD_DISTANCE,3,3,28,34,minor,
+single-leg-seated-leg-curl,Single-Leg Seated Leg Curl,catalogue,,EACH_SIDE,LOAD_REPS,3,3,41,39,minor,
+single-leg-leg-extension,Single-Leg Leg Extension,catalogue,,EACH_SIDE,LOAD_REPS,3,3,34,31,minor,
+reverse-hyperextension,Reverse Hyperextension,catalogue,,STANDARD,LOAD_REPS,3,3,38,39,minor,
+supported-single-leg-squat,Supported Single-Leg Squat,catalogue,,EACH_SIDE,REPS_ONLY,4,3,37,36,minor,
+supported-hip-airplane,Supported Hip Airplane,catalogue,,EACH_SIDE,REPS_ONLY,3,3,30,37,minor,
+reverse-nordic,Reverse Nordic Curl,catalogue,,STANDARD,REPS_ONLY,3,3,27,38,minor,
+bear-crawl,Bear Crawl,catalogue,,STANDARD,DISTANCE,3,3,24,30,minor,
+glute-kickback-machine,Glute Kickback Machine,catalogue,,EACH_SIDE,LOAD_REPS,3,3,34,40,minor,
+back-extension-forty-five-degree,45-Degree Back Extension,catalogue,,STANDARD,REPS_ONLY,3,3,30,45,minor,
+incline-push-up,Incline Push-Up,catalogue,,STANDARD,REPS_ONLY,3,3,28,42,minor,
+cable-y-raise,Cable Y Raise,catalogue,,EACH_SIDE,LOAD_REPS,3,3,31,38,minor,
+side-lying-dumbbell-external-rotation,Side-Lying Dumbbell External Rotation,catalogue,,EACH_SIDE,LOAD_REPS,3,3,35,41,minor,
+cable-internal-rotation,Cable Internal Rotation,catalogue,,EACH_SIDE,LOAD_REPS,3,3,37,42,minor,
+squat-pulse,Squat Pulse,catalogue,,STANDARD,REPS_ONLY,1,1,14,24,substantial,one cue/mistake
+static-squat-hold,Static Squat Hold,catalogue,,STANDARD,DURATION,1,1,14,17,substantial,one cue/mistake
+banded-row,Banded Row,catalogue,,STANDARD,REPS_ONLY,1,1,24,17,substantial,one cue/mistake
+banded-curl,Banded Curl,catalogue,,STANDARD,REPS_ONLY,1,1,23,14,substantial,one cue/mistake
+band-pull-apart,Band Pull-Apart,catalogue,,STANDARD,REPS_ONLY,1,1,20,13,substantial,one cue/mistake; execution under 14 words
+lateral-band-walk,Lateral Band Walk,catalogue,,EACH_DIRECTION,REPS_ONLY,1,1,19,23,substantial,one cue/mistake
+banded-glute-bridge,Banded Glute Bridge,catalogue,,STANDARD,REPS_ONLY,1,1,17,18,substantial,one cue/mistake
+banded-pallof-press,Banded Pallof Press,catalogue,,EACH_SIDE,REPS_ONLY,1,1,21,22,substantial,one cue/mistake
+pop-squat,Pop Squat,catalogue,,STANDARD,REPS_ONLY,1,1,10,25,substantial,one cue/mistake
+squat-jump,Squat Jump,catalogue,,STANDARD,REPS_ONLY,1,1,10,22,substantial,one cue/mistake
+box-jump,Box Jump,catalogue,,STANDARD,REPS_ONLY,1,1,18,21,substantial,one cue/mistake
+reverse-crunch,Reverse Crunch,catalogue,,STANDARD,REPS_ONLY,1,1,13,18,substantial,one cue/mistake
+bicycle-crunch,Bicycle Crunch,catalogue,,EACH_SIDE,REPS_ONLY,1,1,14,20,substantial,one cue/mistake
+heel-touch-crunch,Heel-Touch Crunch,catalogue,,EACH_SIDE,REPS_ONLY,1,1,12,18,substantial,one cue/mistake
+medicine-ball-slam,Medicine-Ball Slam,catalogue,,STANDARD,REPS_ONLY,1,1,22,27,substantial,one cue/mistake
+high-knees,High Knees,catalogue,,STANDARD,DURATION,1,1,12,20,substantial,one cue/mistake
+air-bike,Air Bike,catalogue,,STANDARD,DURATION,1,1,25,18,substantial,one cue/mistake
+spiderman-crunch,Spiderman Crunch,catalogue,,STANDARD,REPS_ONLY,1,1,12,21,substantial,one cue/mistake
+plank-hip-dip,Plank Hip Dip,catalogue,,EACH_SIDE,REPS_ONLY,1,1,11,19,substantial,one cue/mistake
+floor-crunch,Floor Crunch,catalogue,,STANDARD,REPS_ONLY,1,1,15,14,substantial,one cue/mistake
+oblique-crunch,Oblique Crunch,catalogue,,EACH_SIDE,REPS_ONLY,1,1,13,19,substantial,one cue/mistake
+diamond-push-up,Diamond Push-Up,catalogue,,STANDARD,REPS_ONLY,1,1,21,17,substantial,one cue/mistake
+decline-push-up,Decline Push-Up,catalogue,,STANDARD,REPS_ONLY,1,1,19,14,substantial,one cue/mistake
+wide-grip-push-up,Wide-Grip Push-Up,catalogue,,STANDARD,REPS_ONLY,1,1,15,14,substantial,one cue/mistake
+ski-erg,Ski Ergometer,catalogue,,STANDARD,DURATION,1,1,15,20,substantial,one cue/mistake
+forward-step-down,Forward Step-Down,catalogue,,EACH_SIDE,REPS_ONLY,1,1,22,21,substantial,one cue/mistake
+bodyweight-bulgarian-split-squat,Bodyweight Bulgarian Split Squat,catalogue,,EACH_SIDE,REPS_ONLY,1,1,26,29,substantial,one cue/mistake
+bodyweight-walking-lunge,Bodyweight Walking Lunge,catalogue,,EACH_SIDE,REPS_ONLY,1,1,22,27,substantial,one cue/mistake
+zottman-curl,Zottman Curl,7B.2 staged,,STANDARD,LOAD_REPS,1,1,14,30,substantial,one cue/mistake (staged draft)
+tall-kneeling-overhead-press,Tall-Kneeling Overhead Press,7B.2 staged,,STANDARD,LOAD_REPS,1,1,23,21,substantial,one cue/mistake (staged draft)
+half-kneeling-single-arm-press,Half-Kneeling Single-Arm Press,7B.2 staged,,EACH_SIDE,LOAD_REPS,1,1,35,26,substantial,one cue/mistake (staged draft)
+kettlebell-thruster,Kettlebell Thruster,7B.2 staged,,STANDARD,LOAD_REPS,1,1,16,28,substantial,one cue/mistake (staged draft)
+barbell-thruster,Barbell Thruster,7B.2 staged,,STANDARD,LOAD_REPS,1,1,23,35,substantial,one cue/mistake (staged draft)
+kettlebell-tandem-around-the-body-pass,Kettlebell Tandem-Stance Around-the-Body Pass,7B.2 staged,,EACH_DIRECTION,LOAD_REPS,1,1,26,37,substantial,one cue/mistake (staged draft)
+plate-squat-to-press,Plate Squat to Overhead Press,7B.2 staged,,STANDARD,LOAD_REPS,1,1,15,27,substantial,one cue/mistake (staged draft)
+high-plank,High Plank,7B.2 staged,,STANDARD,DURATION,1,1,22,18,substantial,one cue/mistake (staged draft)
+single-leg-plank,Single-Leg Plank,7B.2 staged,,EACH_SIDE,DURATION,1,1,18,27,substantial,one cue/mistake (staged draft)
+single-leg-wall-sit,Single-Leg Wall Sit,7B.2 staged,,EACH_SIDE,DURATION,1,1,24,30,substantial,one cue/mistake (staged draft)
+clamshell,Clamshell,7B.2 staged,,EACH_SIDE,REPS_ONLY,1,1,26,30,substantial,one cue/mistake (staged draft)
+banded-clamshell,Banded Clamshell,7B.2 staged,,EACH_SIDE,REPS_ONLY,1,1,22,29,substantial,one cue/mistake (staged draft)
+reverse-clamshell,Reverse Clamshell,7B.2 staged,,EACH_SIDE,REPS_ONLY,1,1,21,28,substantial,one cue/mistake (staged draft)
+anchored-band-flutter-kick,Anchored Band Flutter Kick,7B.2 staged,,STANDARD,DURATION,1,1,34,34,substantial,one cue/mistake (staged draft)
+anchored-band-straight-leg-hold,Anchored Band Straight-Leg Hold,7B.2 staged,,STANDARD,DURATION,1,1,34,30,substantial,one cue/mistake (staged draft)
+cable-rear-delt-fly,Cable Rear-Delt Fly,7B.2 staged,,STANDARD,LOAD_REPS,1,1,32,28,substantial,one cue/mistake (staged draft)
+incline-machine-chest-press,Incline Machine Chest Press,7B.2 staged,,STANDARD,LOAD_REPS,1,1,23,23,substantial,one cue/mistake (staged draft)
+seated-rope-pull,Seated Rope Pull,7B.2 staged,,STANDARD,REPS_ONLY,1,1,24,23,substantial,one cue/mistake (staged draft)
+standing-rope-pull,Standing Rope Pull,7B.2 staged,,STANDARD,REPS_ONLY,1,1,23,23,substantial,one cue/mistake (staged draft)
+seated-incline-rope-pull,Seated Incline Rope Pull,7B.2 staged,,STANDARD,REPS_ONLY,1,1,28,23,substantial,one cue/mistake (staged draft)
+standing-incline-rope-pull,Standing Incline Rope Pull,7B.2 staged,,STANDARD,REPS_ONLY,1,1,26,29,substantial,one cue/mistake (staged draft)
+standing-horizontal-rope-pull,Standing Horizontal Rope Pull,7B.2 staged,,STANDARD,REPS_ONLY,1,1,27,22,substantial,one cue/mistake (staged draft)
+side-on-rope-pull,Side-On Rope Pull,7B.2 staged,,EACH_SIDE,REPS_ONLY,1,1,22,30,substantial,one cue/mistake (staged draft)
+timed-seated-rope-pull,Timed Seated Rope Pull,7B.2 staged,,STANDARD,DURATION,1,1,24,24,substantial,one cue/mistake (staged draft)
+timed-standing-rope-pull,Timed Standing Rope Pull,7B.2 staged,,STANDARD,DURATION,1,1,23,24,substantial,one cue/mistake (staged draft)
+bodyweight-forward-lunge,Bodyweight Forward Lunge,7B.2 staged,,EACH_SIDE,REPS_ONLY,1,1,13,40,substantial,one cue/mistake (staged draft)
+dumbbell-forward-lunge,Dumbbell Forward Lunge,7B.2 staged,,EACH_SIDE,LOAD_REPS,1,1,13,28,substantial,one cue/mistake (staged draft)
+barbell-reverse-lunge,Barbell Reverse Lunge,7B.2 staged,,EACH_SIDE,LOAD_REPS,1,1,22,26,substantial,one cue/mistake (staged draft)
+dumbbell-walking-lunge,Dumbbell Walking Lunge,7B.2 staged,,EACH_SIDE,LOAD_REPS,1,1,20,27,substantial,one cue/mistake (staged draft)
+bodyweight-lateral-lunge,Bodyweight Lateral Lunge,7B.2 staged,,EACH_SIDE,REPS_ONLY,1,1,13,29,substantial,one cue/mistake (staged draft)
+bodyweight-curtsy-lunge,Bodyweight Curtsy Lunge,7B.2 staged,,EACH_SIDE,REPS_ONLY,1,1,13,24,substantial,one cue/mistake (staged draft)
+bodyweight-deficit-reverse-lunge,Bodyweight Deficit Reverse Lunge,7B.2 staged,,EACH_SIDE,REPS_ONLY,1,1,14,31,substantial,one cue/mistake (staged draft)
+overhead-dumbbell-lunge,Overhead Dumbbell Lunge,7B.2 staged,,EACH_SIDE,LOAD_REPS,1,1,18,23,substantial,one cue/mistake (staged draft)
+overhead-plate-lunge,Overhead Plate Lunge,7B.2 staged,,EACH_SIDE,LOAD_REPS,1,1,21,20,substantial,one cue/mistake (staged draft)
+overhead-barbell-lunge,Overhead Barbell Lunge,7B.2 staged,,EACH_SIDE,LOAD_REPS,1,1,23,25,substantial,one cue/mistake (staged draft)
+jumping-lunge,Jumping Lunge,7B.2 staged,,STANDARD,REPS_ONLY,1,1,18,26,substantial,one cue/mistake (staged draft)
+slider-reverse-lunge,Slider Reverse Lunge,7B.2 staged,,EACH_SIDE,REPS_ONLY,1,1,19,36,substantial,one cue/mistake (staged draft)
+slider-lateral-lunge,Slider Lateral Lunge,7B.2 staged,,EACH_SIDE,REPS_ONLY,1,1,19,36,substantial,one cue/mistake (staged draft)
+lunge-with-rotation,Lunge with Rotation,7B.2 staged,,EACH_SIDE,REPS_ONLY,1,1,14,31,substantial,one cue/mistake (staged draft)
+medicine-ball-rotational-lunge,Medicine Ball Rotational Lunge,7B.2 staged,,EACH_SIDE,LOAD_REPS,1,1,14,35,substantial,one cue/mistake (staged draft)
+stationary-split-squat,Dumbbell Split Squat,7B.2 staged,,EACH_SIDE,LOAD_REPS,1,1,23,31,substantial,one cue/mistake (staged draft)
+bodyweight-split-squat,Bodyweight Split Squat,7B.2 staged,,EACH_SIDE,REPS_ONLY,1,1,18,31,substantial,one cue/mistake (staged draft)
+clock-lunge,Clock Lunge,7B.2 staged,,EACH_SIDE,REPS_ONLY,1,1,16,33,substantial,one cue/mistake (staged draft)
+lateral-squat-walk,Lateral Squat Walk,7B.2 staged,,EACH_DIRECTION,REPS_ONLY,1,1,16,33,substantial,one cue/mistake (staged draft)
+box-pistol-squat,Box Pistol Squat,7B.2 staged,,EACH_SIDE,REPS_ONLY,1,1,24,24,substantial,one cue/mistake (staged draft)
+elevated-pistol-squat,Elevated Pistol Squat,7B.2 staged,,EACH_SIDE,REPS_ONLY,1,1,23,32,substantial,one cue/mistake (staged draft)
+counterbalance-pistol-squat,Counterbalance Pistol Squat,7B.2 staged,,EACH_SIDE,REPS_ONLY,1,1,23,29,substantial,one cue/mistake (staged draft)
+eccentric-pistol-squat,Eccentric Pistol Squat,7B.2 staged,,EACH_SIDE,REPS_ONLY,1,1,16,34,substantial,one cue/mistake (staged draft)
+weighted-pistol-squat,Weighted Pistol Squat,7B.2 staged,,EACH_SIDE,LOAD_REPS,1,1,21,25,substantial,one cue/mistake (staged draft)
+shrimp-squat,Shrimp Squat,7B.2 staged,,EACH_SIDE,REPS_ONLY,1,1,21,20,substantial,one cue/mistake (staged draft)
+skater-squat,Skater Squat,7B.2 staged,,EACH_SIDE,REPS_ONLY,1,1,27,29,substantial,one cue/mistake (staged draft)
+wall-supported-dumbbell-curl,Wall-Supported Dumbbell Curl,7B.2 staged,,STANDARD,LOAD_REPS,1,1,35,26,substantial,one cue/mistake (staged draft)
+wall-supported-hammer-curl,Wall-Supported Hammer Curl,7B.2 staged,,STANDARD,LOAD_REPS,1,1,36,27,substantial,one cue/mistake (staged draft)
+wall-supported-alternating-dumbbell-curl,Wall-Supported Alternating Dumbbell Curl,7B.2 staged,,EACH_SIDE,LOAD_REPS,1,1,35,31,substantial,one cue/mistake (staged draft)

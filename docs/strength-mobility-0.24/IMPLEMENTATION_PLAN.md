@@ -118,6 +118,23 @@ so this matches existing policy. It is recorded so it is not a surprise.
 
 Size must be **measured** in 7B, 7C and 7F against the 0.23 baseline (22,912,796 bytes, signed).
 
+## Instruction standard and muscle map (added 10 December)
+
+Before the 56 accepted guides are integrated, the owner asked for:
+1. a permanent instruction standard across the whole catalogue;
+2. one reusable anatomical muscle map.
+
+The audit, design, proof of concept and stages I-1 to I-4 are in
+[INSTRUCTION_AND_MUSCLE_MAP_AUDIT.md](INSTRUCTION_AND_MUSCLE_MAP_AUDIT.md).
+
+- I-1 (model, composable, pilot content) comes first.
+- I-2 (catalogue rewrites by family) and I-3 (the 7B.2 integration of the 56 images, with full
+  guides) follow.
+- I-4 (docs and stricter audits) comes after I-2 and I-3.
+- 7C then uses the `stretched` targets and the neck region.
+
+CI batching is unchanged: local tests only until 7F.
+
 ## Proposed checkpoint structure
 
 The brief's sequence stays, with **one recommended change (D-12)**:
