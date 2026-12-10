@@ -1,26 +1,26 @@
 # 7B.2 candidate artwork tracker
 
-The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) define the movements. Rows cover 58 entries and corrections. Two timed rope rows share artwork, leaving 56 unique guides. Current status: 33 new author passes, one earlier preserved pistol squat candidate, and 22 outstanding. The supplementary bird dog is tracked in [batch 02](batch-02/README.md).
+The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) define the movements. Rows cover 58 entries and corrections. Two timed rope rows share artwork, leaving 56 unique guides. Current status: 35 new author passes, one earlier preserved pistol squat candidate, and 20 outstanding. The supplementary bird dog is tracked in [batch 02](batch-02/README.md).
 
 | Spec batch | Exercise ID | Review status | Evidence or next action |
 | --- | --- | --- | --- |
 | 1 | barbell-thruster | Author pass, owner review pending | [Batch 09](batch-09/candidates/barbell-thruster.webp) |
 | 1 | cossack-squat | Author pass, owner review pending | [Batch 03](batch-03/candidates/cossack-squat.webp) |
 | 1 | half-kneeling-single-arm-press | Author pass, owner review pending | [Batch 01](batch-01/candidates/half-kneeling-single-arm-press.webp) |
-| 1 | kettlebell-tandem-around-the-body-pass | Outstanding | Generate against the current spec. |
+| 1 | kettlebell-tandem-around-the-body-pass | Below gate | [Batch 10](batch-10/candidates/kettlebell-tandem-around-the-body-pass.webp). Stance and low carry read. Middle frame hides the intended hand exchange, showing only one hand beside the hip instead of the behind-hips transfer. |
 | 1 | kettlebell-thruster | Author pass, owner review pending | [Batch 09](batch-09/candidates/kettlebell-thruster.webp) |
 | 1 | pistol-squat | Existing candidate preserved | [Previous pistol squat](../artwork-poc/third/guide_pistol_squat.webp) |
 | 1 | tall-kneeling-overhead-press | Author pass, owner review pending | [Batch 01](batch-01/candidates/tall-kneeling-overhead-press.webp) |
 | 1 | tibialis-raise | Author pass, owner review pending | [Batch 03](batch-03/candidates/tibialis-raise.webp) |
 | 1 | walking-lunge | Author pass, owner review pending | [Batch 03](batch-03/candidates/walking-lunge.webp) |
 | 1 | zottman-curl | Author pass, owner review pending | [Batch 03](batch-03/candidates/zottman-curl-grip-insets.webp) |
-| 2 | anchored-band-flutter-kick | Outstanding | Generate against the current spec. |
-| 2 | anchored-band-straight-leg-hold | Outstanding | Generate against the current spec. |
+| 2 | anchored-band-flutter-kick | Author pass, owner review pending | [Batch 10](batch-10/candidates/anchored-band-flutter-kick.webp) |
+| 2 | anchored-band-straight-leg-hold | Author pass, owner review pending | [Batch 10](batch-10/candidates/anchored-band-straight-leg-hold.webp) |
 | 2 | banded-clamshell | Author pass, owner review pending | [Batch 04](batch-04/candidates/banded-clamshell.webp) |
-| 2 | cable-rear-delt-fly | Outstanding | Generate against the current spec. |
+| 2 | cable-rear-delt-fly | Below gate | [Batch 10](batch-10/candidates/cable-rear-delt-fly.webp). The start shows a broken cable path and an orphan segment emerging below the pulley. Regenerate with one continuous line per handle in both frames. |
 | 2 | clamshell | Author pass, owner review pending | [Batch 02](batch-02/candidates/clamshell.webp) |
 | 2 | high-plank | Author pass, owner review pending | [Batch 01](batch-01/candidates/high-plank.webp) |
-| 2 | incline-machine-chest-press | Outstanding | Generate against the current spec. |
+| 2 | incline-machine-chest-press | Below gate | [Batch 10](batch-10/candidates/incline-machine-chest-press.webp). Athlete position reads, but the near handle looks detached from its lever at finish. Use a simpler clearly-connected lever machine. |
 | 2 | plate-squat-to-press | Author pass, owner review pending | [Batch 02](batch-02/candidates/plate-squat-to-press.webp) |
 | 2 | reverse-clamshell | Author pass, owner review pending | [Batch 04](batch-04/candidates/reverse-clamshell.webp) |
 | 2 | single-leg-plank | Author pass, owner review pending | [Batch 04](batch-04/candidates/single-leg-plank.webp) |
