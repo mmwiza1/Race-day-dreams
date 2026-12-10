@@ -12,12 +12,18 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.toRect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.luminance
@@ -130,16 +136,35 @@ fun MuscleMapFigure(
             val stroke = Stroke(width = 0.22f, join = StrokeJoin.Round)
             scale(unit, unit, pivot = Offset.Zero) {
                 for ((shape, path) in shapes) {
-                    val fill =
-                        if (shape.region == null) palette.body
-                        else palette.fill(roleOf(shape.region, shape.side))
+                    val role = shape.region?.let { roleOf(it, shape.side) }
+                    val fill = if (shape.region == null) palette.body else palette.fill(role)
                     translate(left = shape.offsetX + 0.5f, top = 0.5f) {
                         drawPath(path, fill, style = Fill)
+                        // 7E: stretched regions are also striped, because the stretch and
+                        // secondary colours are close in brightness.
+                        if (role == MuscleRole.STRETCHED)
+                            clipPath(path) {
+                                stripes(
+                                    palette.outline.copy(alpha = 0.55f),
+                                    0.25f,
+                                    1.4f,
+                                    path.getBounds(),
+                                )
+                            }
                         drawPath(path, palette.outline, style = stroke)
                     }
                 }
             }
         }
+    }
+}
+
+/** Diagonal stripes across [area], [gap] apart, as a non-colour stretch cue. */
+private fun DrawScope.stripes(colour: Color, width: Float, gap: Float, area: Rect) {
+    var x = area.left - area.height
+    while (x < area.right) {
+        drawLine(colour, Offset(x, area.bottom), Offset(x + area.height, area.top), width)
+        x += gap
     }
 }
 
@@ -156,6 +181,20 @@ fun MuscleMapLegend(
                 Box(
                     Modifier.size(14.dp)
                         .background(palette.fill(role), RoundedCornerShape(3.dp))
+                        .then(
+                            if (role == MuscleRole.STRETCHED)
+                                Modifier.drawBehind {
+                                    clipRect {
+                                        stripes(
+                                            palette.outline.copy(alpha = 0.55f),
+                                            1.dp.toPx(),
+                                            4.dp.toPx(),
+                                            size.toRect(),
+                                        )
+                                    }
+                                }
+                            else Modifier
+                        )
                         .border(1.dp, palette.outline, RoundedCornerShape(3.dp))
                 )
                 Spacer(Modifier.width(6.dp))

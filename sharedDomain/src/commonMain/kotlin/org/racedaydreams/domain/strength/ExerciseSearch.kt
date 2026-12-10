@@ -46,6 +46,10 @@ object ExerciseSearch {
             if (definition.aliases().any { normal(it) == query }) return 4
             if (definition.aliases().any { normal(it).contains(query) }) return 5
             if (normal(definition.category()).contains(query)) return 6
+            // A24-07: equipment and main body-area words, below every name and alias match.
+            if (query.length >= 3 && normal(definition.equipment()).contains(query)) return 6
+            val areas = ExerciseMetadataCatalog.find(exercise.id())?.primaryAreas().orEmpty()
+            if (query.length >= 3 && areas.any { normal(it.label()).contains(query) }) return 6
         }
         return 7
     }

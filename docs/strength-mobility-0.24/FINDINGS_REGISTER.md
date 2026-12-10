@@ -147,16 +147,17 @@ Full detail is in [ACCESSIBILITY_AUDIT.md](ACCESSIBILITY_AUDIT.md). No confirmed
 
 | ID | Summary | Severity | Evidence | Checkpoint |
 |---|---|---|---|---|
-| A24-01 | Load and side conventions missing from set entry labels | Medium | S | 7D |
+| A24-01 | Load and side conventions missing from set entry labels | Medium | S | **Fixed 7E** (S, T) |
 | A24-02 | Illustrations or descriptions that do not match the exercise | Medium | S, C | 7B |
-| A24-03 | Disclosure row lacks the button role and expanded state | Low | S | 7E |
-| A24-04 | Single-line truncation at 200% text | Medium | S | 7E |
-| A24-05 | Chart points selectable by tap only | Low | S | 7E |
-| A24-06 | Free-text duration entry | Low | S | 7E (optional) |
-| A24-07 | Search ignores equipment and body-area words | Low | S | 7D (E-4) |
+| A24-03 | Disclosure row lacks the button role and expanded state | Low | S | **Fixed 7E** (S) |
+| A24-04 | Single-line truncation at 200% text | Medium | S | **Fixed 7E** for set cells (S); 200% captures in 7F |
+| A24-05 | Chart points selectable by tap only | Low | S | **Fixed 7E** (point actions) (S) |
+| A24-06 | Free-text duration entry | Low | S | Not changed (optional) |
+| A24-07 | Search ignores equipment and body-area words | Low | S | **Fixed 7E** (T) |
 | A24-08 | Duplicate entries add list noise | Low | C | 7B.1 |
-| A24-R1 | **Risk:** iOS Dynamic Type at accessibility sizes has not been verified | Risk | — | 7E (simulator) |
-| A24-R2 | **Risk:** no end-to-end screen-reader workflow evidence | Risk | — | 7E (V), owner (P) |
+| A24-R1 | **Risk:** iOS Dynamic Type at accessibility sizes has not been verified | Risk | — | Outstanding: 7F simulator (no simulator here) |
+| A24-09 | Muscle-map stretch and secondary colours differ by only 1.06–1.07:1 in luminance | Medium | C | **Fixed 7E:** striped stretch regions and swatch |
+| A24-R2 | **Risk:** no end-to-end screen-reader workflow evidence | Risk | — | Outstanding: 7F (V), owner (P) |
 
 ## Carried forward from 0.23
 

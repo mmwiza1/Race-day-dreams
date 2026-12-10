@@ -333,7 +333,14 @@ fun SharedGymWorkoutScreen(
                             load =
                                 if (hasLoad)
                                     StrengthEntryCell(
-                                        "Actual load · $symbol",
+                                        "Actual load" +
+                                            (SetDetailsPolicy.loadEntryQualifier(
+                                                    slot.exercise().id(),
+                                                    state.form.loadBasis,
+                                                )
+                                                ?.let { ", $it" }
+                                                .orEmpty()) +
+                                            " · $symbol",
                                         state.form.kilograms,
                                         { value ->
                                             model.updateForm { it.copy(kilograms = value) }
@@ -839,11 +846,9 @@ private fun GymExercisePicker(
 internal fun repetitionsLabel(exerciseId: String): String =
     when {
         SetDetailsPolicy.countsPulls(exerciseId) -> "Actual pulls (total, both hands)"
-        ExerciseConventions.count(exerciseId) == ExerciseConventions.Count.EACH_SIDE ->
-            "Actual repetitions per side"
-        ExerciseConventions.count(exerciseId) == ExerciseConventions.Count.EACH_DIRECTION ->
-            "Actual repetitions per direction"
-        else -> "Actual repetitions"
+        else ->
+            "Actual repetitions" +
+                SetDetailsPolicy.repetitionsQualifier(exerciseId)?.let { " $it" }.orEmpty()
     }
 
 /**

@@ -427,10 +427,24 @@ internal fun StrengthForm(
         val editable = editingSet == null && !dirty
         val weightLabel =
             if (selected == "farmers-carry" || selected == "suitcase-carry") "Load per hand"
-            else "Weight"
+            else
+                "Weight" +
+                    (org.racedaydreams.domain.strength.SetDetailsPolicy.loadEntryQualifier(
+                            selected,
+                            loadBasis,
+                        )
+                        ?.let { ", $it" }
+                        .orEmpty())
+        // A24-01: say how repetitions are counted where the exercise defines it.
         val measureLabel =
             when {
-                profile.usesReps() -> "Reps"
+                profile.usesReps() ->
+                    "Reps" +
+                        (org.racedaydreams.domain.strength.SetDetailsPolicy.repetitionsQualifier(
+                                selected
+                            )
+                            ?.let { " $it" }
+                            .orEmpty())
                 profile.usesDuration() -> "Duration (seconds or m:ss)"
                 else -> distanceLabel
             }

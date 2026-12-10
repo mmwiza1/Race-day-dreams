@@ -87,6 +87,35 @@ object SetDetailsPolicy {
         )
     }
 
+    /**
+     * Words added to a load entry label (A24-01): "each weight" when the load is per hand-held
+     * weight, "total" only when the person chose total on a mixed-equipment exercise, otherwise
+     * null so ordinary labels are unchanged. [chosen] is the form's load-basis choice.
+     */
+    @JvmStatic
+    fun loadEntryQualifier(exerciseId: String?, chosen: String): String? {
+        val catalogue = ExerciseConventions.load(exerciseId) ?: return null
+        val choice = loadBasisChoice(exerciseId)
+        val basis =
+            if (choice)
+                ExerciseConventions.Load.entries.firstOrNull { it.name == chosen } ?: catalogue
+            else catalogue
+        return when (basis) {
+            ExerciseConventions.Load.EACH_IMPLEMENT -> "each weight"
+            ExerciseConventions.Load.TOTAL -> if (choice) "total" else null
+            else -> null
+        }
+    }
+
+    /** "per side" or "per direction" for repetition entry labels (A24-01); null otherwise. */
+    @JvmStatic
+    fun repetitionsQualifier(exerciseId: String?): String? =
+        when (ExerciseConventions.count(exerciseId)) {
+            ExerciseConventions.Count.EACH_SIDE -> "per side"
+            ExerciseConventions.Count.EACH_DIRECTION -> "per direction"
+            else -> null
+        }
+
     /** "each" or "total" for a set entered with a known basis; empty for older sets. */
     @JvmStatic
     fun loadSuffix(set: StrengthSession.SetEntry): String =

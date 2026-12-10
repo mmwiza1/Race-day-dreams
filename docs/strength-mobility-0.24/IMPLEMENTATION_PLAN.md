@@ -428,6 +428,8 @@ approved.
 
 ## 7E: application-wide accessibility remediation
 
+> **Status (10 December): implemented** — see [ACCESSIBILITY_RESULTS.md](ACCESSIBILITY_RESULTS.md). Device and simulator checks move to 7F ([7F_RELEASE_CHECKLIST.md](7F_RELEASE_CHECKLIST.md)).
+
 **Scope**
 - **Fix A24-01 to A24-08:** labels from conventions (with 7D), corrected art (7B), roles and state
   wording, chart point semantics, and truncation at 200%.

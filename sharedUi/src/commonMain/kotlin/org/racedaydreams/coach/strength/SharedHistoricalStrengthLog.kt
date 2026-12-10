@@ -154,7 +154,11 @@ fun SharedHistoricalStrengthLog(
                     profile.usesLoad() && exercise.mode() != StrengthExercise.Mode.BODYWEIGHT
                 if (hasLoad)
                     CoachTextInput(
-                        "Load (${unit.name.lowercase()})",
+                        "Load" +
+                            (SetDetailsPolicy.loadEntryQualifier(exercise.id(), form.loadBasis)
+                                ?.let { ", $it" }
+                                .orEmpty()) +
+                            " (${unit.name.lowercase()})",
                         form.kilograms,
                         { v -> form = form.copy(kilograms = v) },
                         decimal = true,

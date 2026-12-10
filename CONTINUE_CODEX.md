@@ -15,23 +15,21 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.24 Parts 7C–7E in progress (authorised 10 December as one workstream)
+## Current checkpoint — 0.24 Parts 7C–7E complete; stopped for owner review
 
-- **Authorised:** 7C, 7D and 7E continuously, no routine stops; stop at the combined 7C–7E
-  checkpoint. Not authorised: F24-23 coaching changes (deferred to 0.25), 7F, CI, merge, publish.
-- **7C done** (see [PART_7C_IMPLEMENTATION.md](docs/strength-mobility-0.24/PART_7C_IMPLEMENTATION.md)):
-  9 mobility entries (catalogue 311), purpose roles, neck area, stretch highlighting, per-ID
-  analytics exclusion, Mobility category, routine-lunge regression fix (F24-29). 49 candidates
-  staged awaiting artwork (`7c-staged-mobility.json`, F24-30).
-- **7D done** (see [PART_7D_IMPLEMENTATION.md](docs/strength-mobility-0.24/PART_7D_IMPLEMENTATION.md)):
-  optional per-set setting, drop set, count and load basis (stored only when present; history
-  unchanged); Gym Now rope option; chest-supported row label; iOS Log workout, Edit/Delete and
-  PBs via shared screens. Deferred: F24-32 (mixed-basis PBs, 0.25), F24-34 (iOS historical PBs),
-  F24-35 (iOS form draft in memory). iOS compile is a 7F gate (F24-36).
-- **Next:** 7E (A24-01..08), then the combined 7C–7E report and stop.
-- **Tests:** sharedDomain 765/0; sharedStorage 706/0; sharedUi 55/0; test-domain; audit 311/311
-  and 14/14; assets 302; app and androidTest compile pass. iOS not compiled here.
-- **State:** version 0.23.0-test1 / 36; main `524a3357`; PR #66 draft; no CI.
+- **Done:** 7C ([PART_7C_IMPLEMENTATION.md](docs/strength-mobility-0.24/PART_7C_IMPLEMENTATION.md)),
+  7D ([PART_7D_IMPLEMENTATION.md](docs/strength-mobility-0.24/PART_7D_IMPLEMENTATION.md)) and 7E
+  ([ACCESSIBILITY_RESULTS.md](docs/strength-mobility-0.24/ACCESSIBILITY_RESULTS.md)). Catalogue 311.
+- **Commits** (all `[skip ci]`, no CI run): `c6ab692b` 7C; `64349d65` and `d597370a` 7D; the 7E
+  commit follows `d597370a`.
+- **Not authorised:** 7F (CI, merge, version bump, publication), F24-23 coaching changes (0.25).
+- **Next authorised action:** none. Wait for the owner. If 7F is approved, follow
+  [7F_RELEASE_CHECKLIST.md](docs/strength-mobility-0.24/7F_RELEASE_CHECKLIST.md).
+- **Open:** F24-30 mobility artwork (49 staged), F24-32 mixed-basis PBs (0.25), F24-34 iOS
+  historical PBs, F24-35 iOS form draft in memory, F24-36 iOS compile, A24-R1/R2 device checks.
+- **Tests:** sharedDomain 767/0; sharedStorage 706/0; sharedUi 55/0; test-domain; audit 311/311
+  and 14/14; assets 302; app and androidTest compile; format. iOS not compiled here.
+- **State:** version 0.23.0-test1 / 36; main `524a3357`; PR #66 draft.
 
 ## Previous checkpoint — 0.24 Stages I-2, I-3 and I-4 complete (accepted 10 December)
 

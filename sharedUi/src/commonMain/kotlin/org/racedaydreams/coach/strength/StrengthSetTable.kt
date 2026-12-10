@@ -281,7 +281,7 @@ private fun SetRow(
                                 prior ?: "—",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = colours.onSurfaceVariant,
-                                maxLines = 1,
+                                maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.clearAndSetSemantics {},
                             )
@@ -290,7 +290,7 @@ private fun SetRow(
                                     note,
                                     style = MaterialTheme.typography.labelSmall,
                                     color = colours.onSurfaceVariant,
-                                    maxLines = 1,
+                                    maxLines = 2,
                                     overflow = TextOverflow.Ellipsis,
                                 )
                         }
@@ -365,7 +365,7 @@ private fun EntryRow(
                         Modifier.weight(1.15f),
                         style = MaterialTheme.typography.bodyMedium,
                         color = colours.onSurfaceVariant,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 entry.load?.let { CellField(it, entry.enabled, Modifier.weight(1f)) }
