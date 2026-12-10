@@ -74,12 +74,14 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   production-ready. Smallest library fixes: pad/mat cutout, Zottman frame set, quadruped reach,
   larger crops. Awaiting owner review.
 - **Direct artwork generation (10 December, owner authorised):** start at the
-  [artwork review and backlog](docs/strength-mobility-0.24/artwork-review/README.md).
-  Batch 01 has five author passes, a pending paired bird-dog guide, and six reusable native
-  sources indexed in the kit. The existing pistol squat candidate is preserved. Nothing new is
-  owner-approved or packaged. Continue from the documented remaining rows on draft PR #66.
-  Push documentation and review sources with [skip ci]. Stop for owner visual acceptance before
-  changing any production resource or starting 7C.
+  [artwork review](docs/strength-mobility-0.24/artwork-review/README.md) and
+  [per-exercise tracker](docs/strength-mobility-0.24/artwork-review/BACKLOG.md).
+  Batches 01 and 02 preserve eight new 7B.2 author passes, a supplementary bird dog,
+  the earlier pistol squat and 18 new native source and frame index entries. There are
+  47 required guides outstanding. Await owner approval before integrating artwork.
+  When image output storage is available, resume the loaded walking lunge, barbell cossack
+  and loaded tibialis corrections. Push development review batches with [skip ci].
+  All current art and scores are development-only.
 
 ## Previous checkpoint — 0.24 Part 7B.1 complete for owner review (catalogue corrections)
 
