@@ -15,7 +15,43 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.24 instruction quality and muscle map: audit and design awaiting owner approval
+## Current checkpoint — 0.24 Stage I-1 implemented, awaiting owner review of the pilot
+
+- **Authorised (10 December):** Stage I-1 only (owner approved M-1 to M-5 with validation
+  conditions). Do **not** start I-2 (catalogue rewrite) until the owner has reviewed the pilot.
+- **Read first:** [STAGE_I1_IMPLEMENTATION.md](docs/strength-mobility-0.24/STAGE_I1_IMPLEMENTATION.md),
+  then [scripts/muscle_map/README.md](scripts/muscle_map/README.md).
+- **Built:**
+  - `sharedDomain/.../strength/MuscleTargets.kt`: 23 `MuscleRegion`s mapped to the unchanged
+    `BodyArea` groups, `MuscleTargets` (primary/secondary/stretched, per-side), the
+    `MuscleTargetPolicy` consistency rules and the pilot `MuscleTargetCatalog`.
+  - `sharedDomain/.../strength/ExerciseInstructions.kt`: structured guide fields, pilot
+    `ExerciseInstructionCatalog`, and `ExerciseLoggingGuidance` generated from the counting and
+    load rules.
+  - `sharedUi/.../coach/anatomy/`: generated `MuscleMapGeometry.kt` and the reusable
+    `MuscleMap.kt` component; `SharedTechniqueContent` shows the new hierarchy only for
+    exercises with structured guides (Android and iOS callers pass the ID). All other exercises
+    keep the old layout.
+  - Pilot (10): back squat, bench press, deadlift, and the curls (dumbbell, barbell, EZ-bar,
+    hammer, incline dumbbell, preacher, concentration).
+  - Attribution for Body Muscles (Apache-2.0, commit `15c8085e`) in `THIRD_PARTY.md` and its
+    bundled copy, plus the Android Settings licence text.
+- **Decisions made:** `BodyArea` metadata kept unchanged; deadlift map follows the metadata
+  (glutes + quads primary); deep muscles named in notes, never drawn on unrelated shapes;
+  custom exercises get no invented targets.
+- **Tests (local):** sharedDomain jvmTest 731/0 failures; sharedUi unit 50/0; sharedUi and app
+  Android compile; formatting; `test-domain.sh`; guidance audit 248/248 and 14/14. iOS not
+  compiled here (one extra argument; checked in 7F).
+- **Screenshots:** `docs/strength-mobility-0.24/stage-i1-screenshots/`, rendered from the real
+  shared composables via a temporary desktop target that was removed (not committed).
+- **Outstanding:** TalkBack/VoiceOver on device; measured APK size (estimate 40–60 KB); owner
+  review points R-1 (barbell guide length), R-2 (metadata enrichment proposals), R-3 (benchmark
+  image not received).
+- **Next authorised action:** none. Wait for owner review; on approval start I-2 batch 1
+  (squats) as listed in STAGE_I1_IMPLEMENTATION.md §10.
+- **State:** version 0.23.0-test1 / 36; main unchanged at `524a3357`; no CI run; PR #66 draft.
+
+## Previous checkpoint — 0.24 instruction quality and muscle map: audit and design approved (M-1 to M-5)
 
 - **Brief (10 December):** two permanent improvements before integrating the 56 guides:
   1. full written instructions for every exercise;
@@ -44,7 +80,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   - Stages I-1 to I-4 (audit §9).
 - **Decisions pending:** M-1 to M-5 (audit §10). The owner's attached benchmark image was not
   received; the design follows the written description.
-- **Next authorised action:** none. Wait for owner approval of M-1 to M-5, then stage I-1 only.
+- **Outcome:** owner approved M-1 to M-5 on 10 December; Stage I-1 followed (above).
 - **State:** no app code, production artwork, version (0.23.0-test1 / 36) or CI changed; main is
   unchanged at `524a3357`.
 

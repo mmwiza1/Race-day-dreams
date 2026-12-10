@@ -304,3 +304,19 @@ commercial guide was used. Artwork is contributed under MIT; exact file hashes, 
 review provenance are maintained in docs/exercise-artwork/asset-provenance.json. Bundled
 illustrations are general instruction, not individual form assessment. No runtime service,
 image download or new library is required.
+
+## Body Muscles anatomical drawing (0.24)
+
+The muscle map on exercise guides is drawn from vector paths derived from Body Muscles
+1.0.0 by Ivan Vulović (https://github.com/vulovix/body-muscles, commit
+15c8085ee97cb94c51f92c75224416b15f955b5c), licensed under the Apache License, Version 2.0
+(bundled as apache-2.0.txt). Upstream NOTICE: "Body Muscles / Copyright 2024 Ivan Vulović /
+This product includes software developed by Ivan Vulović.
+https://github.com/vulovix/body-muscles".
+
+Modifications by Race Day Dreams: the paths were extracted into
+sharedUi/.../anatomy/MuscleMapGeometry.kt, every path was reassigned to the app's own muscle
+regions (several upstream labels did not match the drawn anatomy), and the front shoulder and
+forearm shapes were split into separate regions. Upstream identifiers, styling and code are
+not used. The copied LICENSE and NOTICE and the build scripts are in scripts/muscle_map/. No
+runtime library or download is added.

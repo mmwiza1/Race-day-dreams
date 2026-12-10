@@ -225,7 +225,7 @@ fun SettingsScreen(
             TextButton(onClick = { showLicence = true }) { Text("Read app licence") }
             WhyDetails("Third-party licences and route sources") {
                 Text(
-                    "Kotlin, kotlinx.coroutines, AndroidX Compose / Material 3, Activity, Navigation, Lifecycle and Health Connect are used under Apache License 2.0. Their source, versions and required notices are recorded in THIRD_PARTY.md."
+                    "Kotlin, kotlinx.coroutines, AndroidX Compose / Material 3, Activity, Navigation, Lifecycle and Health Connect are used under Apache License 2.0. The exercise muscle map is adapted from Body Muscles by Ivan Vulović (Apache License 2.0). Their source, versions and required notices are recorded in THIRD_PARTY.md."
                 )
                 Text(
                     "No commercial training schedules or proprietary assets are included. NHS programme structure is not implemented in this version; NHS source and reuse terms must be verified before adding it."

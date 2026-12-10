@@ -16,6 +16,7 @@ fun TechniqueSection(id: String) {
         wideNotes =
             LocalDensity.current.fontScale <= 1.15f &&
                 LocalConfiguration.current.screenWidthDp >= 350,
+        exerciseId = id,
         illustration = { if (art != null) IllustratedMovement(art) },
     )
 }

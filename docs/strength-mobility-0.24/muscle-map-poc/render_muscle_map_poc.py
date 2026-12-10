@@ -14,7 +14,7 @@ import json
 import pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
-MASTER = json.loads((HERE / "muscle-map-geometry.json").read_text())
+MASTER = json.loads((HERE.parents[2] / "scripts/muscle_map/muscle-map-geometry.json").read_text())
 
 LABELS = {
     "neck": "Neck", "trapezius_upper": "Upper trapezius", "upper_back": "Mid back",

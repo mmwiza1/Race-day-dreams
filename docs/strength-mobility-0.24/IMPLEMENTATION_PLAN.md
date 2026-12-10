@@ -135,6 +135,12 @@ The audit, design, proof of concept and stages I-1 to I-4 are in
 
 CI batching is unchanged: local tests only until 7F.
 
+**Status (10 December):** M-1 to M-5 approved. I-1 is implemented and awaiting owner review;
+see [STAGE_I1_IMPLEMENTATION.md](STAGE_I1_IMPLEMENTATION.md) for the component, pilot, tests,
+screenshots and the proposed I-2 family batches. 7F additionally needs: iOS compile of the
+one-line caller change, measured APK size of the anatomy code, and device TalkBack/VoiceOver
+checks of the muscle map.
+
 ## Proposed checkpoint structure
 
 The brief's sequence stays, with **one recommended change (D-12)**:

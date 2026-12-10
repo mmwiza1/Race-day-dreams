@@ -83,6 +83,7 @@ internal fun AppleExerciseLibrary(session: AppleCoachSession<*>, back: () -> Uni
                                     TechniqueGuide.forExercise(exercise),
                                     art?.phases(),
                                     false,
+                                    exercise,
                                 ) {
                                     AppleGuidanceArtwork(art)
                                 }

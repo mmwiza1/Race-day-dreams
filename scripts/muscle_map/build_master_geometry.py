@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the proposed Race Day Dreams muscle-map master from the upstream body-muscles geometry.
 
-Upstream: body-muscles 1.0.0 (https://github.com/vulovix/body-muscles, commit 15c8085e),
+Upstream: body-muscles 1.0.0 (package.json version 1.0.0) (https://github.com/vulovix/body-muscles, commit 15c8085e),
 Apache-2.0, Copyright 2024 Ivan Vulović. See body-muscles-LICENSE.txt / body-muscles-NOTICE.txt.
 
 Modifications made here (Apache-2.0 section 4(b) requires stating them):
@@ -11,6 +11,9 @@ Modifications made here (Apache-2.0 section 4(b) requires stating them):
   "obliques" are rectus abdominis rows, and "abs-upper" is the lateral oblique panel);
 - the upstream front "shoulder-side" path is split into its two subpaths: the outer strip becomes
   the lateral deltoid and the inner cap the anterior deltoid;
+- the upstream front "forearm" path is split into its two subpaths: the inner (medial) band is the
+  forearm flexor group and the outer (lateral, thumb-side) band is the brachioradialis/extensor
+  group, which is anatomically part of the lateral/posterior compartment;
 - the back-view outer shoulder sliver is mapped to the lateral deltoid, the back-view shoulder
   blade wedge to the posterior deltoid;
 - upstream serratus is not offered as a separate region.
@@ -31,7 +34,8 @@ FRONT = {
     "head": None, "face": None, "neck": "neck",
     "shoulder-front": "trapezius_upper",
     "shoulder-side": ("deltoid_lateral", "deltoid_anterior"),  # split into two subpaths
-    "biceps": "biceps", "forearm": "forearm_flexors",
+    "biceps": "biceps",
+    "forearm": ("forearm_flexors", "forearm_extensors"),  # split: medial, lateral
     "chest-upper": "pectorals", "chest-lower": "pectorals",
     "abs-upper": "obliques",
     "serratus-anterior": "rectus_abdominis", "obliques": "rectus_abdominis",
