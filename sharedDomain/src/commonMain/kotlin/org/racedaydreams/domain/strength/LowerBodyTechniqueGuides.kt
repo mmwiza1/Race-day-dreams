@@ -118,8 +118,8 @@ internal object LowerBodyTechniqueGuides {
             "cossack-squat" ->
                 g(
                     "squat",
-                    "Stand in a wide comfortable stance without added load, arms free for balance.",
-                    "Shift hips towards one side into a controlled side squat while the other leg stays long; return and alternate.",
+                    "Take a barbell across your upper back from a rack and step out into a wide stance, toes slightly turned out.",
+                    "Shift your hips towards one side into a deep side squat, working heel down, while the other leg stays straight with its toes up; return through the middle and alternate.",
                     "Quadriceps, glutes and inner thighs",
                     "Keep the working heel down|Use a comfortable depth|Use support if needed",
                     "Forcing hip or ankle range|Collapsing the knee|Dropping quickly into the bottom",
@@ -128,21 +128,21 @@ internal object LowerBodyTechniqueGuides {
             "pistol-squat" ->
                 g(
                     "squat",
-                    "Hold a stable support and balance on one leg with the other reaching forwards.",
-                    "Bend the working hip and knee through a controllable range, keeping the free foot clear; use support to return.",
+                    "Balance on one leg with the other leg held straight out in front and your arms reaching forwards, with no support.",
+                    "Sit down on the standing leg as deep as you can control, keeping the free leg off the floor and the working heel down, then stand back up.",
                     "Quadriceps and glutes",
-                    "Use secure assistance|Keep the working foot supported|Choose a shallower range if needed",
-                    "Forcing full depth|Falling onto the heel|Letting go before balanced",
+                    "Reach your arms forwards to balance|Keep the working heel down|Use the assisted or box version until you control the bottom",
+                    "Letting the free foot touch the floor|Knee collapsing inwards|Dropping into the bottom",
                     "Step-Up|Split Squat",
                 )
             "tibialis-raise" ->
                 g(
                     "calf",
-                    "Lean your back against a wall with feet a comfortable distance forwards and heels on the floor.",
-                    "Lift toes and forefeet towards the shins while heels remain down, then lower slowly.",
+                    "Sit on the edge of a bench, heels on the floor, with a tib bar or a small plate secured over the tops of your feet.",
+                    "Pull your toes up towards your shins against the load while your heels stay down, then lower slowly.",
                     "Front lower-leg muscles",
-                    "Keep heels down|Use a comfortable ankle range|Move slowly",
-                    "Lifting the heels|Rocking the whole body|Forcing ankle discomfort",
+                    "Keep heels down|Keep the knees still|Start light and move slowly",
+                    "Lifting the heels|Swinging the load with the knees|Going too heavy too soon",
                     "Bodyweight Calf Raise|Ankle Rocks",
                 )
             "swiss-ball-leg-curl" ->

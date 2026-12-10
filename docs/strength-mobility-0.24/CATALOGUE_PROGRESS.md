@@ -23,12 +23,46 @@ not complete. Source of truth for guides: `sharedDomain/.../strength/Guides*.kt`
 Mobility and stretching: the existing catalogue has no stretch-only entries (they arrive in 7C), so
 no I-2 guide uses the `stretched` layer yet.
 
+## Stage I-3: new exercises and approved artwork (complete)
+
+| Item | Count | Where |
+|---|---|---|
+| New catalogue identities | 54 | `CatalogueAdditions024.kt` (appended after the 248 earlier IDs) |
+| New structured guides + anatomical targets | 54 | `GuidesNew024A.kt` (27), `GuidesNew024B.kt` (27) |
+| Approved illustrations integrated | 56 files | `app/src/main/res/drawable-nodpi/` |
+| ... new exercises with their own image | 52 | timed seated/standing rope pulls reuse the counted pull images |
+| ... corrected existing images | 4 | walking lunge (barbell), pistol squat (unsupported), Cossack squat (barbell), tibialis raise (loaded, seated) |
+| Earlier bodyweight walking-lunge art | kept | renamed `guide_bodyweight_walking_lunge.webp`, byte-identical |
+
+Relationship 54 to 56: 54 new entries use 52 new images (two timed rope pulls share), plus 4
+corrected images for existing entries = 56 unique files. No exercise was created to match a count.
+
+Decisions applied in I-3:
+
+- The 54 new IDs are selectable, searchable, loggable and offered as substitutions, but are
+  excluded from Gym Now generation and the strength programme generator
+  (`CatalogueAdditions024.excludedFromAutomaticGeneration`) until issue #65 establishes
+  suitability. Existing generator output is therefore unchanged.
+- Rope pulls require the specialist endless rope machine; "full gym" never implies it.
+- Counterbalance pistol is reps-only; its counterweight is never load (7D setting field).
+- "Thruster" search now lists Barbell, Dumbbell and Kettlebell thrusters together (equal rank,
+  alphabetical); the earlier `thruster` identity remains among them.
+- The production bird dog image is byte-identical to main (asserted by a jvmTest). The
+  supplementary bird dog stays reference-only under `docs/`.
+
 ## Legacy classification differences
 
 `legacy-classification-differences.csv` lists every exercise whose anatomical map differs from the
-coaching muscle groups (160 of 248). A jvmTest keeps it in sync. Coaching groups were not changed.
+coaching muscle groups (202 of 302 after I-3). A jvmTest keeps it in sync. Coaching groups were
+not changed. Counts by difference type (an exercise can have several): drawn without a coaching
+group 173; coaching secondary not drawn 62; anatomical primary not coaching primary 38; coaching
+primary not anatomical primary 19.
 
 ## Validation
 
-- `:sharedDomain:jvmTest`: 733 tests, 0 failures (after I-2).
-- Hard contradictions across all 248 built-in targets: none.
+- `:sharedDomain:jvmTest`: 742 tests, 0 failures (after I-3).
+- Hard contradictions across all 302 built-in targets: none.
+- `ExerciseGuidanceAudit`: 302/302 canonical visual guides, 14/14 routines.
+- `verify-guidance-assets.py`: 300 packaged assets with provenance, 14,375,172 bytes.
+- `:sharedUi:testDebugUnitTest` and `:app:compileDebugKotlin`: pass.
+- iOS: not compiled here (no Xcode); scheduled for 7F.

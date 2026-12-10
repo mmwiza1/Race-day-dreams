@@ -2796,6 +2796,7 @@ object ExerciseCatalog {
             listOf("Standing Cable Internal Rotation"),
         )
         out.addAll(FocusedCatalogueAdditions.entries.map { it.definition })
+        out.addAll(CatalogueAdditions024.entries.map { it.definition })
         val ids = mutableSetOf<String>()
         for (definition in out) check(ids.add(definition.exercise().id())) {
             "Duplicate exercise identity"

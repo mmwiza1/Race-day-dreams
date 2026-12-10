@@ -257,6 +257,7 @@ object GymNowWorkouts {
                 metadata.takeIf {
                     id !in excluded &&
                         ExerciseCatalog.legacyDuplicateOf(id) == null &&
+                        !CatalogueAdditions024.excludedFromAutomaticGeneration(id) &&
                         metadata.equipment().availableWith(equipment) &&
                         metadata.suitability().appropriateFor(request.experience()) &&
                         Role.CONDITIONING !in metadata.roles() &&

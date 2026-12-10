@@ -680,7 +680,7 @@ internal object FocusedCatalogueAdditions {
                 "Take a stride long enough for the front heel to stay down.",
                 "Avoid letting the rear knee slam into the floor or the front knee cave inwards.",
                 listOf("Bodyweight Reverse Lunge", "Walking Lunge", "Step-Up"),
-                "guide_walking_lunge",
+                "guide_bodyweight_walking_lunge",
                 listOf("Stand tall", "Step forward and lower"),
             ),
         )

@@ -294,11 +294,11 @@ class CatalogueCorrectionsContractTest {
     fun noPublishedIdentityIsRemovedAndEveryEntryKeepsMetadataGuideAndArtwork() {
         val ids = ExerciseCatalog.definitions().map { it.exercise().id() }
         assertEquals(publishedIds.size, publishedIds.toSet().size)
-        assertEquals(248, ids.size)
+        assertEquals(302, ids.size)
         assertEquals(ids.size, ids.toSet().size)
         assertTrue(ids.containsAll(publishedIds))
         // 0.24 Part 7B.2 appends new identities only; it never renames or removes one.
-        assertEquals(added7b2, ids.toSet() - publishedIds.toSet())
+        assertEquals(added7b2 + CatalogueAdditions024.ids(), ids.toSet() - publishedIds.toSet())
         assertEquals(publishedIds, ids.take(publishedIds.size))
         for (id in ids) {
             assertNotNull(ExerciseMetadataCatalog.find(id), id)
@@ -313,7 +313,7 @@ class CatalogueCorrectionsContractTest {
             ExerciseCatalog.definitions().associate {
                 it.exercise().name().lowercase() to it.exercise().id()
             }
-        assertEquals(248, names.size, "Display names stay unique.")
+        assertEquals(302, names.size, "Display names stay unique.")
         val owner = mutableMapOf<String, String>()
         for (definition in ExerciseCatalog.definitions()) {
             val id = definition.exercise().id()
@@ -343,7 +343,6 @@ class CatalogueCorrectionsContractTest {
                 "Band Rear Delt Fly" to "band-pull-apart",
                 "Rear Delt Machine Fly" to "reverse-pec-deck",
                 "Reverse Fly Machine" to "reverse-pec-deck",
-                "Thruster" to "thruster",
                 "DB Thruster" to "thruster",
                 "Kettlebell Bulgarian Split Squat" to "split-squat",
                 "Banded Crab Walk" to "lateral-band-walk",
@@ -365,6 +364,12 @@ class CatalogueCorrectionsContractTest {
                 assertEquals(expected, search(query).first().id(), query)
             }
         assertEquals("thruster", search("Dumbbell Thruster").first().id())
+        // Stage I-3 adds barbell and kettlebell thrusters. "Thruster" now lists the three genuine
+        // variants together, alphabetically, and the earlier identity stays among them.
+        assertEquals(
+            listOf("barbell-thruster", "thruster", "kettlebell-thruster"),
+            search("Thruster").take(3).map { it.id() },
+        )
     }
 
     @Test
@@ -444,7 +449,7 @@ class CatalogueCorrectionsContractTest {
             canonical,
         )
         val offered = ExerciseCatalog.selectable(ExerciseCatalog.exercises()).map { it.id() }
-        assertEquals(243, offered.size)
+        assertEquals(297, offered.size)
         assertTrue(offered.none { it in legacy })
         assertTrue(search("lunge").none { it.id() in legacy })
         assertTrue(search("row").none { it.id() in legacy })
@@ -452,7 +457,7 @@ class CatalogueCorrectionsContractTest {
         // Someone who already uses a hidden identity keeps seeing it.
         assertTrue(search("lunge", setOf("lunge")).any { it.id() == "lunge" })
         assertEquals(
-            244,
+            298,
             ExerciseCatalog.selectable(ExerciseCatalog.exercises(), setOf("row")).size,
         )
         // History search is unfiltered: it must still find old workouts.

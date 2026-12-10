@@ -407,6 +407,7 @@ class StrengthProgrammeGenerator {
                 .filter { e ->
                     val m = ExerciseMetadataCatalog.require(e.id())
                     m.primaryRole() == role &&
+                        !CatalogueAdditions024.excludedFromAutomaticGeneration(e.id()) &&
                         (role != ISOLATION ||
                             !pushDay ||
                             ExerciseMetadata.BodyArea.TRICEPS in m.primaryAreas()) &&
