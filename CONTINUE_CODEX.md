@@ -15,7 +15,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.24 Part 7B.2 awaiting artwork (strength catalogue expansion)
+## Current checkpoint — 0.24 Part 7B.2 awaiting owner artwork review
 
 - **Branch and PR:** `feature/0.24-strength-mobility`, draft PR #66, started from `217694ac`.
   Production code commit **`3f44e68e`**; later commits are `[skip ci]` documentation. No CI was run
@@ -36,7 +36,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   record §9: generic incline rope art (mechanics verified), elevated/deficit pistol consolidated where
   equivalent, barbell cossack spec, C-1/C-2/suitcase lunge deferred; Gym Now rope option (F24-20) and
   equipment-dependent load conventions (F24-19) scheduled for 7D.
-- **Blocked on:** artwork for batches 1–6 (56 images: 52 new, 4 replacements; none accepted).
+- **Awaiting owner artwork approval:** all 56 required guides have a preferred author-pass candidate or the preserved earlier pistol squat. Review the [consolidated comparisons](docs/strength-mobility-0.24/artwork-review/CONSOLIDATED_REVIEW.md) before any production integration.
 - **State:** version 0.23.0-test1 / 36; main and the published release unchanged.
 - **Artwork proof of concept 1 (vector, `scripts/exercise_art/`):** rejected by the owner (9 December)
   as cartoon-like. No API spend, paid service or credential is approved.
@@ -76,8 +76,8 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 - **Direct artwork generation (10 December, owner authorised):** see the
   [artwork review](docs/strength-mobility-0.24/artwork-review/README.md) and
   [per-exercise tracker](docs/strength-mobility-0.24/artwork-review/BACKLOG.md).
-  At batch-18: 55 new required author passes, one preserved pistol squat and
-  0 required guides outstanding. Next: Owner visual review of the preferred development-only candidates before any production integration. Candidate art and references
+  At batch 18: 55 new required author passes and one preserved pistol squat.
+  Await owner review of the preferred candidates. Candidate art and references
   are development-only. Preserve ancestors, record below-gate attempts and push batches with
   [skip ci]. Reclaim image space only from byte-identical temporary copies verified against
   the pushed native sources. Owner visual approval is required before changing runtime art.

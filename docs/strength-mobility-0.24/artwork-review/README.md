@@ -26,10 +26,10 @@ Development review only. Keep all generated masters and previews in docs. The pr
 - [Batch 17](batch-17/README.md). Matched rigid incline press and kettlebell handover studies pass. One independent walking lunge still requires correct leg continuity. Added 7,144,128 bytes of native and review files.
 - [Batch 18](batch-18/README.md). The dumbbell walking-lunge revision completes the required backlog at the author gate. Matched whole poses show a genuine step-through with two original complete native replacement figures. Added 4,784,663 bytes of native and review files.
 
-## Remaining work
+## Owner review
 
-Use the [per-exercise tracker](BACKLOG.md). The agreed 56-image backlog covers 54 staged entries and four corrections, with two timed variants sharing artwork. Current status: 55 new required author passes, the preserved pistol squat, and 0 required guides without a pass. The supplementary bird dog already has production artwork and is outside the 56.
+Open the [consolidated visual review](CONSOLIDATED_REVIEW.md) and [per-exercise tracker](BACKLOG.md). The agreed 56-image backlog covers 54 staged entries and four corrections, with two timed variants sharing artwork. Current status: 55 new required author passes, the preserved pistol squat, and 0 required guides without a pass. The supplementary bird dog already has production artwork and is outside the 56.
 
-Next: Owner visual review of the preferred development-only candidates before any production integration. Continue through every outstanding tracker row and keep the owner-deferred C-1, C-2 and suitcase lunge out of scope. Aim for at least 700 native vertical subject pixels in upright masters. For horizontal positions record whole-body span and preserve native pixels. Inspect the source and card-size preview, and do not move a below-gate candidate into runtime.
+Review the preferred candidate for each guide before any production integration. The owner-deferred C-1, C-2 and suitcase lunge stay out of this backlog. The historical batch tables retain failed attempts for reference.
 
 The built-in generator writes temporary PNGs to the Cloud workspace. On 10 December the output volume was recovered by verifying twelve byte-identical committed masters at the live branch head and deleting only their temporary copies. Use this same conditional cleanup after every push. Native masters and comparison evidence are stored in the repository. No version, application, workflow or runtime resource changes are authorised.
