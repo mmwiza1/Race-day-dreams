@@ -1,6 +1,6 @@
 # 7B.2 candidate artwork tracker
 
-The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) define the movements. Rows cover 58 entries and corrections. Two timed rope rows share artwork, leaving 56 unique guides. Current status: 15 new author passes, one earlier preserved pistol squat candidate, and 40 outstanding. The supplementary bird dog is tracked in [batch 02](batch-02/README.md).
+The [staged definitions](../7b2-staged-definitions.json) and [illustration specs](../ILLUSTRATION_SPECS_7B2.md) define the movements. Rows cover 58 entries and corrections. Two timed rope rows share artwork, leaving 56 unique guides. Current status: 19 new author passes, one earlier preserved pistol squat candidate, and 36 outstanding. The supplementary bird dog is tracked in [batch 02](batch-02/README.md).
 
 | Spec batch | Exercise ID | Review status | Evidence or next action |
 | --- | --- | --- | --- |
@@ -33,15 +33,15 @@ The [staged definitions](../7b2-staged-definitions.json) and [illustration specs
 | 3 | standing-rope-pull | Outstanding | Generate against the current spec. |
 | 3 | timed-seated-rope-pull | Shares source | Use seated-rope-pull after its review. |
 | 3 | timed-standing-rope-pull | Shares source | Use standing-rope-pull after its review. |
-| 4 | barbell-reverse-lunge | Outstanding | Generate against the current spec. |
-| 4 | bodyweight-curtsy-lunge | Outstanding | Generate against the current spec. |
+| 4 | barbell-reverse-lunge | Author pass, owner review pending | [Batch 05](batch-05/candidates/barbell-reverse-lunge.webp) |
+| 4 | bodyweight-curtsy-lunge | Author pass, owner review pending | [Batch 05](batch-05/candidates/bodyweight-curtsy-lunge.webp) |
 | 4 | bodyweight-deficit-reverse-lunge | Outstanding | Generate against the current spec. |
 | 4 | bodyweight-forward-lunge | Author pass, owner review pending | [Batch 01](batch-01/candidates/bodyweight-forward-lunge.webp) |
-| 4 | bodyweight-lateral-lunge | Outstanding | Generate against the current spec. |
+| 4 | bodyweight-lateral-lunge | Author pass, owner review pending | [Batch 05](batch-05/candidates/bodyweight-lateral-lunge.webp) |
 | 4 | bodyweight-split-squat | Author pass, owner review pending | [Batch 02](batch-02/candidates/bodyweight-split-squat.webp) |
 | 4 | clock-lunge | Outstanding | Generate against the current spec. |
-| 4 | dumbbell-forward-lunge | Outstanding | Generate against the current spec. |
-| 4 | dumbbell-walking-lunge | Outstanding | Generate against the current spec. |
+| 4 | dumbbell-forward-lunge | Author pass, owner review pending | [Batch 05](batch-05/candidates/dumbbell-forward-lunge.webp) |
+| 4 | dumbbell-walking-lunge | Below gate | [Batch 05](batch-05/candidates/dumbbell-walking-lunge.webp). Travel arrows read well, but the last frame appears to lift the same near leg that was leading in frame two. Recreate the third frame with the near foot supporting and far leg moving through. |
 | 4 | jumping-lunge | Outstanding | Generate against the current spec. |
 | 4 | lateral-squat-walk | Outstanding | Generate against the current spec. |
 | 4 | lunge-with-rotation | Outstanding | Generate against the current spec. |

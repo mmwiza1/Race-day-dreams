@@ -76,8 +76,8 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 - **Direct artwork generation (10 December, owner authorised):** see the
   [artwork review](docs/strength-mobility-0.24/artwork-review/README.md) and
   [per-exercise tracker](docs/strength-mobility-0.24/artwork-review/BACKLOG.md).
-  At batch-04: 15 new required author passes, one preserved pistol squat and
-  40 required guides outstanding. Next: Dumbbell forward and walking lunges, barbell reverse lunge, then lateral and curtsy lunges. Candidate art and references
+  At batch-05: 19 new required author passes, one preserved pistol squat and
+  36 required guides outstanding. Next: Deficit reverse lunge, three overhead lunges and slider lunges. Candidate art and references
   are development-only. Preserve ancestors, record below-gate attempts and push batches with
   [skip ci]. Reclaim image space only from byte-identical temporary copies verified against
   the pushed native sources. Owner visual approval is required before changing runtime art.

@@ -11,11 +11,12 @@ Development review only. Keep all generated masters and previews in docs. The pr
 - The [previous pistol squat candidate](../artwork-poc/third/guide_pistol_squat.webp) is preserved. The nine newly generated passes, including the supplementary bird-dog layout, await owner review.
 - [Batch 03](batch-03/README.md). All three corrections passed. Zottman grip insets passed the separate card-size check. Added 6,876,335 bytes of native and review files.
 - [Batch 04](batch-04/README.md). Four author passes for side-lying and supported floor or wall positions. Added 8,480,992 bytes of native and review files.
+- [Batch 05](batch-05/README.md). Four lunge author passes. The dumbbell walking lunge remains below gate because its final leg switch is unclear. Added 10,283,125 bytes of native and review files.
 
 ## Remaining work
 
-Use the [per-exercise tracker](BACKLOG.md). The agreed 56-image backlog covers 54 staged entries and four corrections, with two timed variants sharing artwork. Current status: 15 new required author passes, the preserved pistol squat, and 40 required guides without a pass. The supplementary bird dog already has production artwork and is outside the 56.
+Use the [per-exercise tracker](BACKLOG.md). The agreed 56-image backlog covers 54 staged entries and four corrections, with two timed variants sharing artwork. Current status: 19 new required author passes, the preserved pistol squat, and 36 required guides without a pass. The supplementary bird dog already has production artwork and is outside the 56.
 
-Next: Dumbbell forward and walking lunges, barbell reverse lunge, then lateral and curtsy lunges. Continue through every outstanding tracker row and keep the owner-deferred C-1, C-2 and suitcase lunge out of scope. Aim for at least 700 native vertical subject pixels in upright masters. For horizontal positions record whole-body span and preserve native pixels. Inspect the source and card-size preview, and do not move a below-gate candidate into runtime.
+Next: Deficit reverse lunge, three overhead lunges and slider lunges. Continue through every outstanding tracker row and keep the owner-deferred C-1, C-2 and suitcase lunge out of scope. Aim for at least 700 native vertical subject pixels in upright masters. For horizontal positions record whole-body span and preserve native pixels. Inspect the source and card-size preview, and do not move a below-gate candidate into runtime.
 
 The built-in generator writes temporary PNGs to the Cloud workspace. On 10 December the output volume was recovered by verifying twelve byte-identical committed masters at the live branch head and deleting only their temporary copies. Use this same conditional cleanup after every push. Native masters and comparison evidence are stored in the repository. No version, application, workflow or runtime resource changes are authorised.
