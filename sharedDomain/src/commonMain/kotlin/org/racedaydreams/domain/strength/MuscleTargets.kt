@@ -114,93 +114,80 @@ data class MuscleTargets(
 }
 
 /**
- * Canonical relationship between fine [MuscleTargets] and the coarse [ExerciseMetadata] groups:
- * 1. primary targets map exactly onto the metadata primary groups (every metadata primary group is
- *    drawn as primary, and nothing else is);
- * 2. secondary targets map only onto metadata primary or secondary groups (no unsupported region);
- * 3. every metadata secondary group is drawn (primary or secondary);
- * 4. no region is both primary and secondary, and there is at least one primary.
+ * Relationship between anatomical [MuscleTargets] and the coaching [ExerciseMetadata] groups.
  *
- * Stretched regions are checked separately in 7C. A non-empty result is a contradiction to fix in
- * the data, never something to hide.
+ * The two layers answer different questions. Anatomical targets show which visible muscles take a
+ * meaningful part in the movement. The coarse groups drive programmes, substitution, recovery and
+ * volume attribution, and are deliberately left unchanged (owner decision R-2, 10 December). So the
+ * map may show more than the coaching groups, and the two may rank a muscle differently.
+ *
+ * [contradictions] are genuine errors and must be empty for every built-in exercise:
+ * - no primary (or, for a pure stretch, no stretched) region;
+ * - a region listed in two roles;
+ * - none of the coaching primary groups appears anywhere on the map (the map would describe a
+ *   different exercise).
+ *
+ * [legacyDifferences] are expected, reviewed differences. They are recorded, one line per exercise,
+ * in docs/strength-mobility-0.24/legacy-classification-differences.csv, which a test keeps in step
+ * with the data. Correcting a coaching group is a separate owner decision because it changes
+ * volume, substitution or programme behaviour.
  */
 object MuscleTargetPolicy {
     @JvmStatic
-    fun problems(targets: MuscleTargets, metadata: ExerciseMetadata): List<String> {
+    fun contradictions(targets: MuscleTargets, metadata: ExerciseMetadata): List<String> {
         val out = mutableListOf<String>()
-        if (targets.primary().isEmpty()) out += "no primary region"
+        if (targets.primary().isEmpty() && targets.stretched().isEmpty())
+            out += "no primary or stretched region"
         val both = targets.primary() intersect targets.secondary()
         if (both.isNotEmpty()) out += "both primary and secondary: ${both.joinToString()}"
+        val stretchedTrained =
+            targets.stretched() intersect (targets.primary() + targets.secondary())
+        if (stretchedTrained.isNotEmpty())
+            out += "both trained and stretched: ${stretchedTrained.joinToString()}"
+        val drawn =
+            (targets.primary() + targets.secondary() + targets.stretched())
+                .mapNotNull { it.broadArea() }
+                .toSet()
+        if (
+            metadata.primaryAreas().isNotEmpty() &&
+                (metadata.primaryAreas() intersect drawn).isEmpty()
+        )
+            out += "no coaching primary group is drawn: ${metadata.primaryAreas()}"
+        return out
+    }
+
+    /**
+     * Reviewed differences between the map and the unchanged coaching groups, in a stable order.
+     */
+    @JvmStatic
+    fun legacyDifferences(targets: MuscleTargets, metadata: ExerciseMetadata): List<String> {
+        val out = mutableListOf<String>()
         val drawnPrimary = targets.primary().mapNotNull { it.broadArea() }.toSet()
         val drawnSecondary = targets.secondary().mapNotNull { it.broadArea() }.toSet()
-        val missingPrimary = metadata.primaryAreas() - drawnPrimary
-        if (missingPrimary.isNotEmpty())
-            out += "metadata primary not drawn as primary: $missingPrimary"
-        val extraPrimary = drawnPrimary - metadata.primaryAreas()
-        if (extraPrimary.isNotEmpty()) out += "drawn primary not primary in metadata: $extraPrimary"
-        val unsupported = drawnSecondary - metadata.primaryAreas() - metadata.secondaryAreas()
-        if (unsupported.isNotEmpty())
-            out += "secondary region without a metadata group: $unsupported"
-        val missingSecondary = metadata.secondaryAreas() - drawnPrimary - drawnSecondary
-        if (missingSecondary.isNotEmpty()) out += "metadata secondary not drawn: $missingSecondary"
+        val drawn = drawnPrimary + drawnSecondary
+        fun names(areas: Collection<BodyArea>) =
+            BodyArea.entries.filter { it in areas }.joinToString("+") { it.name }
+        val coachingOnly = metadata.primaryAreas() - drawnPrimary
+        if (coachingOnly.isNotEmpty())
+            out += "coaching primary not anatomical primary: ${names(coachingOnly)}"
+        val anatomyOnly = drawnPrimary - metadata.primaryAreas()
+        if (anatomyOnly.isNotEmpty())
+            out += "anatomical primary not coaching primary: ${names(anatomyOnly)}"
+        val secondaryNotDrawn = metadata.secondaryAreas() - drawn
+        if (secondaryNotDrawn.isNotEmpty())
+            out += "coaching secondary not drawn: ${names(secondaryNotDrawn)}"
+        val ungrouped = drawn - metadata.primaryAreas() - metadata.secondaryAreas()
+        if (ungrouped.isNotEmpty()) out += "drawn without a coaching group: ${names(ungrouped)}"
         return out
     }
 }
 
 /**
- * Reviewed fine targets for catalogue exercises. Exercises without an entry (and every custom
- * exercise) keep their existing text; nothing is derived or invented for them.
+ * Reviewed anatomical targets for every built-in exercise, from [ExerciseGuideLibrary]. Custom
+ * exercises have no entry: nothing is derived or invented for them.
  */
 object MuscleTargetCatalog {
-    private val brachialis =
-        "The brachialis, a deep elbow flexor under the biceps, also works; it is not drawn separately."
+    @JvmStatic fun find(id: String?): MuscleTargets? = ExerciseGuideLibrary.byId(id)?.targets
 
-    private val entries: Map<String, MuscleTargets> =
-        mapOf(
-            "back-squat" to
-                MuscleTargets(
-                    primary = setOf(MuscleRegion.QUADRICEPS, MuscleRegion.GLUTE_MAX),
-                    secondary = setOf(MuscleRegion.LOWER_BACK),
-                ),
-            "bench-press" to
-                MuscleTargets(
-                    primary = setOf(MuscleRegion.PECTORALS),
-                    secondary = setOf(MuscleRegion.DELTOID_ANTERIOR, MuscleRegion.TRICEPS),
-                ),
-            "deadlift" to
-                MuscleTargets(
-                    primary = setOf(MuscleRegion.GLUTE_MAX, MuscleRegion.QUADRICEPS),
-                    secondary =
-                        setOf(
-                            MuscleRegion.HAMSTRINGS,
-                            MuscleRegion.LOWER_BACK,
-                            MuscleRegion.UPPER_BACK,
-                            MuscleRegion.TRAPEZIUS_UPPER,
-                        ),
-                ),
-            "dumbbell-curl" to curl(brachialis),
-            "barbell-curl" to curl(brachialis),
-            "ez-bar-curl" to curl(brachialis),
-            "incline-dumbbell-curl" to curl(brachialis),
-            "preacher-curl" to curl(brachialis),
-            "concentration-curl" to curl(brachialis),
-            "hammer-curl" to
-                MuscleTargets(
-                    primary = setOf(MuscleRegion.BICEPS),
-                    secondary = setOf(MuscleRegion.FOREARM_EXTENSORS),
-                    deepNote =
-                        "The neutral grip shifts more work to the brachioradialis on the thumb side of the forearm and to the deep brachialis.",
-                ),
-        )
-
-    private fun curl(note: String) =
-        MuscleTargets(
-            primary = setOf(MuscleRegion.BICEPS),
-            secondary = setOf(MuscleRegion.FOREARM_FLEXORS),
-            deepNote = note,
-        )
-
-    @JvmStatic fun find(id: String?): MuscleTargets? = if (id == null) null else entries[id]
-
-    @JvmStatic fun ids(): Set<String> = entries.keys
+    @JvmStatic fun ids(): Set<String> = ExerciseGuideLibrary.ids()
 }

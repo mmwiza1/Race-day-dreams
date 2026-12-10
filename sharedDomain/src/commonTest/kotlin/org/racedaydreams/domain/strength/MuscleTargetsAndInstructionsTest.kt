@@ -38,33 +38,57 @@ class MuscleTargetsAndInstructionsTest {
     }
 
     @Test
-    fun pilotCoversExactCatalogueVariantsWithBothLayers() {
-        assertEquals(pilot, MuscleTargetCatalog.ids())
-        assertEquals(pilot, ExerciseInstructionCatalog.ids())
-        pilot.forEach { assertNotNull(ExerciseCatalog.definition(it), it) }
+    fun everyGuideBelongsToABuiltInExerciseAndHasBothLayers() {
+        assertTrue(MuscleTargetCatalog.ids().containsAll(pilot))
+        assertEquals(MuscleTargetCatalog.ids(), ExerciseInstructionCatalog.ids())
+        MuscleTargetCatalog.ids().forEach { assertNotNull(ExerciseCatalog.definition(it), it) }
     }
 
     @Test
-    fun pilotTargetsAgreeWithExistingBroadClassifications() {
-        pilot.forEach { id ->
-            val problems =
-                MuscleTargetPolicy.problems(
-                    MuscleTargetCatalog.find(id)!!,
-                    ExerciseMetadataCatalog.require(id),
-                )
-            assertEquals(emptyList(), problems, id)
-        }
+    fun noBuiltInTargetsContradictThemselvesOrTheCoachingPrimary() {
+        val problems =
+            MuscleTargetCatalog.ids().flatMap { id ->
+                MuscleTargetPolicy.contradictions(
+                        MuscleTargetCatalog.find(id)!!,
+                        ExerciseMetadataCatalog.require(id),
+                    )
+                    .map { "$id: $it" }
+            }
+        assertEquals(emptyList(), problems)
     }
 
     @Test
     fun policyDetectsContradictoryAndUnsupportedTargets() {
         val bench = ExerciseMetadataCatalog.require("bench-press")
         val wrong = MuscleTargets(setOf(MuscleRegion.QUADRICEPS), setOf(MuscleRegion.HAMSTRINGS))
-        val problems = MuscleTargetPolicy.problems(wrong, bench)
-        assertTrue(problems.size >= 3, problems.toString())
+        assertTrue(MuscleTargetPolicy.contradictions(wrong, bench).isNotEmpty())
         val overlap = MuscleTargets(setOf(MuscleRegion.PECTORALS), setOf(MuscleRegion.PECTORALS))
-        assertTrue(MuscleTargetPolicy.problems(overlap, bench).isNotEmpty())
-        assertTrue(MuscleTargetPolicy.problems(MuscleTargets(emptySet()), bench).isNotEmpty())
+        assertTrue(MuscleTargetPolicy.contradictions(overlap, bench).isNotEmpty())
+        assertTrue(MuscleTargetPolicy.contradictions(MuscleTargets(emptySet()), bench).isNotEmpty())
+        val stretchedAndTrained =
+            MuscleTargets(setOf(MuscleRegion.PECTORALS), stretched = setOf(MuscleRegion.PECTORALS))
+        assertTrue(MuscleTargetPolicy.contradictions(stretchedAndTrained, bench).isNotEmpty())
+    }
+
+    @Test
+    fun deadliftMapShowsTheFullPosteriorChainWithoutChangingCoachingGroups() {
+        val deadlift = MuscleTargetCatalog.find("deadlift")!!
+        listOf(MuscleRegion.GLUTE_MAX, MuscleRegion.HAMSTRINGS, MuscleRegion.LOWER_BACK).forEach {
+            assertEquals(MuscleRole.PRIMARY, deadlift.roleOf(it, null), it.name)
+        }
+        assertEquals(MuscleRole.SECONDARY, deadlift.roleOf(MuscleRegion.QUADRICEPS, null))
+        assertEquals(MuscleRole.SECONDARY, deadlift.roleOf(MuscleRegion.LATISSIMUS, null))
+        // Coaching and volume classification is unchanged (R-2: recorded, not silently edited).
+        val metadata = ExerciseMetadataCatalog.require("deadlift")
+        assertEquals(
+            setOf(ExerciseMetadata.BodyArea.GLUTES, ExerciseMetadata.BodyArea.QUADS),
+            metadata.primaryAreas(),
+        )
+        assertTrue(
+            MuscleTargetPolicy.legacyDifferences(deadlift, metadata).any {
+                it.contains("HAMSTRINGS")
+            }
+        )
     }
 
     @Test
@@ -76,7 +100,7 @@ class MuscleTargetsAndInstructionsTest {
         assertNull(squat.roleOf(MuscleRegion.PECTORALS, BodySide.LEFT))
         val hammer = MuscleTargetCatalog.find("hammer-curl")!!
         val curl = MuscleTargetCatalog.find("dumbbell-curl")!!
-        assertEquals(MuscleRole.SECONDARY, hammer.roleOf(MuscleRegion.FOREARM_EXTENSORS, null))
+        assertEquals(MuscleRole.PRIMARY, hammer.roleOf(MuscleRegion.FOREARM_EXTENSORS, null))
         assertEquals(MuscleRole.SECONDARY, curl.roleOf(MuscleRegion.FOREARM_FLEXORS, null))
         assertNull(curl.roleOf(MuscleRegion.FOREARM_EXTENSORS, null))
     }
@@ -102,25 +126,25 @@ class MuscleTargetsAndInstructionsTest {
 
     @Test
     fun customAndUnknownExercisesGetNoInventedTargetsOrText() {
-        listOf("custom-123", "plank", null).forEach {
+        listOf("custom-123", "not-a-catalogue-id", null).forEach {
             assertNull(MuscleTargetCatalog.find(it))
             assertNull(ExerciseInstructionCatalog.find(it))
         }
         assertNull(ExerciseLoggingGuidance.forExercise("custom-123"))
-        // Legacy guides stay available for exercises not yet rewritten.
         assertNotNull(TechniqueGuide.forExercise("plank"))
     }
 
     @Test
-    fun pilotGuidesAreCompleteConciseAndPrescribeNoDose() {
-        pilot.forEach { id ->
+    fun guidesAreCompleteConciseAndPrescribeNoDose() {
+        ExerciseInstructionCatalog.ids().forEach { id ->
             val g = ExerciseInstructionCatalog.find(id)!!
             assertTrue(g.overview().isNotBlank() && g.equipment().isNotBlank(), id)
             assertTrue(g.setup().isNotBlank(), id)
             assertTrue(g.steps().size >= 3, id)
             assertTrue(g.cues().size in 2..5, id)
             assertTrue(g.mistakes().size in 2..5, id)
-            assertTrue(g.wordCount() in 60..260, "$id ${g.wordCount()}")
+            // R-1: complex lifts may run longer; the bounds catch empty or runaway guides only.
+            assertTrue(g.wordCount() in 50..320, "$id ${g.wordCount()}")
             val text = (g.steps() + g.cues() + g.mistakes() + g.setup()).joinToString(" ")
             assertFalse(Regex("\\b\\d+\\s*(reps?|sets?|seconds?)\\b").containsMatchIn(text), id)
         }
