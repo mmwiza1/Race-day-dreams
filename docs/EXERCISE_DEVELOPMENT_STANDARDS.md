@@ -150,6 +150,18 @@ needs a separate owner decision.
   squat) may have trained primaries plus stretched regions, but never the same region in both.
 - New mobility entries stay out of Gym Now and generated programmes until issue #65.
 
+### 4.5b Set details and conventions (0.24 Part 7D)
+
+- `ExerciseConventions` (count and load) describe how a **new** set is entered. They are stamped on
+  the set (`countBasis`, `loadBasis`) by `SetDetailsPolicy.stamp`; never derive them for stored
+  sets, which keep a null basis and their original meaning.
+- A new exercise with both a barbell and a hand-held alternative automatically offers the
+  each/total choice (`SetDetailsPolicy.loadBasisChoice`); check its label reads correctly.
+- Band, machine, cable and counterbalance entries accept a free-text `setting`. It is a label only:
+  never kilograms, volume or a PB.
+- New optional set fields must be written only when present so older backups stay identical, and
+  added to both the Kotlin and Java strict codecs.
+
 ### 4.6 Custom exercises
 
 Custom exercises have no guide, no targets and no generated logging text; the detail screen omits

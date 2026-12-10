@@ -16,7 +16,9 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.racedaydreams.coach.*
 import org.racedaydreams.coach.activity.SharedShoesScreen
+import org.racedaydreams.coach.strength.SharedHistoricalStrengthLog
 import org.racedaydreams.coach.strength.SharedStrengthAnalyticsScreen
+import org.racedaydreams.coach.strength.SharedStrengthRecordsScreen
 import org.racedaydreams.coach.strength.SharedTrainingRecoveryContent
 import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.presentation.AthleteLanguage
@@ -315,8 +317,10 @@ internal fun IosRouteScreen(
                 { it.toString().removeSuffix(".0") },
                 listOf(
                     StrengthLink.GYM_NOW,
+                    StrengthLink.LOG,
                     StrengthLink.PROGRAMME,
                     StrengthLink.ANALYTICS,
+                    StrengthLink.PBS,
                     StrengthLink.MILESTONES,
                     StrengthLink.HISTORY,
                     StrengthLink.EXERCISES,
@@ -333,9 +337,9 @@ internal fun IosRouteScreen(
                             StrengthLink.EXERCISES -> IosRoute.Exercises
                             StrengthLink.RECOVERY -> IosRoute.TrainingRecovery
                             StrengthLink.BOULDERING -> IosRoute.Bouldering
-                            StrengthLink.GYM_NOW,
-                            StrengthLink.LOG,
-                            StrengthLink.PBS -> IosRoute.Gym()
+                            StrengthLink.LOG -> IosRoute.StrengthLog()
+                            StrengthLink.PBS -> IosRoute.StrengthRecords
+                            StrengthLink.GYM_NOW -> IosRoute.Gym()
                         }
                     )
                 },
@@ -440,7 +444,66 @@ internal fun IosRouteScreen(
                 openRun = openActivity,
                 openGym = { nav.open(IosRoute.StrengthRecord(it)) },
             )
-        is IosRoute.StrengthRecord -> AppleStrengthRecord(state, route.activityId) { nav.back() }
+        is IosRoute.StrengthRecord ->
+            AppleStrengthRecord(
+                state,
+                route.activityId,
+                edit = { nav.open(IosRoute.StrengthLog(route.activityId)) },
+            ) {
+                nav.back()
+            }
+        // 0.24 Part 7D: strength history parity with Android.
+        IosRoute.StrengthRecords ->
+            SharedStrengthRecordsScreen(
+                state.strengthSessions,
+                state.massUnit,
+                state.historicalStrength.size,
+                onHistory = { nav.open(IosRoute.StrengthHistory) },
+                onWorkout = { nav.open(IosRoute.StrengthRecord(it)) },
+                onBack = { nav.back() },
+                now = { AppleRecordingClock.now() },
+                friendlyDate = AppleCalendarDates::label,
+                decimal = { it.toString().removeSuffix(".0") },
+            )
+        is IosRoute.StrengthLog -> {
+            val editing =
+                route.activityId?.let { id -> state.strengthSessions.firstOrNull { it.id() == id } }
+            if (route.activityId != null && editing == null) Text("This workout is unavailable.")
+            else
+                key(route.activityId) {
+                    SharedHistoricalStrengthLog(
+                        exercises = state.exercises,
+                        unit = state.massUnit,
+                        editing = editing,
+                        today = AppleCalendarDates.today(),
+                        dateField = { value, change ->
+                            AppleDateField(
+                                "Session date",
+                                "Session date (YYYY-MM-DD)",
+                                value,
+                                change,
+                            )
+                        },
+                        dateLabel = AppleCalendarDates::label,
+                        decimal = { it.toString().removeSuffix(".0") },
+                        newId = { NSUUID().UUIDString },
+                        now = { AppleRecordingClock.now() },
+                        busy = state.busy,
+                        save = { workout ->
+                            session.services.strength.saveStrength(workout, { nav.back() })
+                        },
+                        delete =
+                            editing?.let { workout ->
+                                {
+                                    session.services.strength.deleteStrength(workout.id())
+                                    nav.back()
+                                    nav.back()
+                                }
+                            },
+                        back = { nav.back() },
+                    )
+                }
+        }
         is IosRoute.Activity -> AppleRunDetails(session, route.activityId, presenter)
         IosRoute.Home -> IosHome(session, state, nav, chrome)
     }

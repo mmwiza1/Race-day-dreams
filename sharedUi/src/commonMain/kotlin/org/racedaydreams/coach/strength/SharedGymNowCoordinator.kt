@@ -801,35 +801,7 @@ class SharedGymNowCoordinator(
                 afterAcknowledgement = null
             }
         ) {
-            val profile = slot.exercise().measurement()
-            val effort = optionalNumber(draft.effort, "effort")
-            val useRir = profile.usesReps() && draft.rir
-            val base =
-                StrengthSession.SetEntry(
-                    draft.id,
-                    if (profile.usesReps()) whole(draft.repetitions, "repetitions") else 0,
-                    if (
-                        profile.usesLoad() &&
-                            slot.exercise().mode() != StrengthExercise.Mode.BODYWEIGHT
-                    )
-                        gymLoadKilograms(draft.kilograms, unit)
-                    else 0.0,
-                    if (useRir) null else effort,
-                    draft.warmUp,
-                    if (profile.usesDuration()) wholeLong(draft.seconds, "duration in seconds")
-                    else null,
-                    if (profile.usesDistance()) number(draft.metres, "distance in metres")
-                    else null,
-                    if (useRir) effort else null,
-                )
-            val actual =
-                SetDetailsPolicy.stamp(
-                    slot.exercise().id(),
-                    base,
-                    draft.setting,
-                    draft.dropSet,
-                    ExerciseConventions.Load.entries.firstOrNull { it.name == draft.loadBasis },
-                )
+            val actual = gymDraftSet(slot.exercise(), draft, unit)
             coordinator.saveSet(slot.id(), actual)
             // A drop set follows the previous set without rest, so a running timer stops.
             if (actual.dropSet()) skipRunningRest()
@@ -1247,6 +1219,42 @@ class SharedGymNowCoordinator(
     }
 
     companion object {
+        /**
+         * One entered set from a form draft, stamped with its 0.24 details. Shared by Gym Now and
+         * the shared past-workout log so both read a typed set the same way.
+         */
+        internal fun gymDraftSet(
+            exercise: StrengthExercise,
+            draft: GymSetDraft,
+            unit: MassUnit,
+        ): StrengthSession.SetEntry {
+            val profile = exercise.measurement()
+            val effort = optionalNumber(draft.effort, "effort")
+            val useRir = profile.usesReps() && draft.rir
+            val base =
+                StrengthSession.SetEntry(
+                    draft.id,
+                    if (profile.usesReps()) whole(draft.repetitions, "repetitions") else 0,
+                    if (profile.usesLoad() && exercise.mode() != StrengthExercise.Mode.BODYWEIGHT)
+                        gymLoadKilograms(draft.kilograms, unit)
+                    else 0.0,
+                    if (useRir) null else effort,
+                    draft.warmUp,
+                    if (profile.usesDuration()) wholeLong(draft.seconds, "duration in seconds")
+                    else null,
+                    if (profile.usesDistance()) number(draft.metres, "distance in metres")
+                    else null,
+                    if (useRir) effort else null,
+                )
+            return SetDetailsPolicy.stamp(
+                exercise.id(),
+                base,
+                draft.setting,
+                draft.dropSet,
+                ExerciseConventions.Load.entries.firstOrNull { it.name == draft.loadBasis },
+            )
+        }
+
         private fun unfinished(execution: GymExecution) =
             execution.status() != GymExecution.Status.FINISHED &&
                 execution.status() != GymExecution.Status.DISCARDED

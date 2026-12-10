@@ -98,6 +98,19 @@ Severity:
 | F24-30 | 49 approved mobility candidates need new artwork; only 9 entries with accurate existing images ship | High (scope) | L | Staged in `7c-staged-mobility.json` with artwork specs; owner decision on artwork production |
 | F24-31 | Existing activation entries keep their pre-0.24 roles, because adding purpose roles changes substitution scoring | Info | — | Intended; #65 may opt them in |
 
+## New in 7D (10 December)
+
+| ID | Finding | Severity | Size | Status |
+|---|---|---|---|---|
+| F24-16 / F24-19 | Count and load conventions | — | — | **Done (7D):** optional per-set `countBasis`/`loadBasis`, stamped on new sets only; older sets unchanged; each/total choice for mixed-equipment exercises |
+| F24-20 | Gym Now rope machine | — | — | **Done (7D):** explicit "Endless rope machine" label |
+| F24-26 | Chest-supported row label | — | — | **Done (7D):** "dumbbells" (verified against art and guide) |
+| F24-32 | PBs for mixed-equipment exercises still compare raw stored kilograms, so a total-barbell set and a per-dumbbell set of one exercise share one PB history | Medium | M | Deferred to the 0.25 coaching correctness workstream (with F24-23); display is now unambiguous |
+| F24-33 | The row label change means dumbbell-only programmes may now include `chest-supported-row` (barbell-only may lose it as first choice) | Low | — | Intended consequence of a correct label; listed for 7F release notes |
+| F24-34 | iOS still lacks historical (self-reported) PB entry and the full PB history screen (P-5); iOS "Full PB history" opens strength history | Medium | M | Deferred; not in 7D scope as built |
+| F24-35 | The iOS past-workout form keeps its draft in memory only | Low | S | Deferred; Android draft protection unchanged |
+| F24-36 | iOS sources changed in 7D cannot be compiled here | — | — | 7F gate: iOS compile and `IosNavigationCoordinatorTest` |
+
 ## Logging capability (L)
 
 | ID | Capability | Model change | Checkpoint |
@@ -122,11 +135,11 @@ Severity:
 
 | ID | Gap (iOS lacks) | Checkpoint |
 |---|---|---|
-| P-1 | Historical strength workout creation | 7D |
-| P-2 | Edit and delete of a saved strength workout | 7D |
-| P-3 | Full history detail parity | 7D |
-| P-4 | PB records screen | 7D |
-| P-5 | Historical PB entry and PB history | 7D |
+| P-1 | Historical strength workout creation | **Done 7D** (shared form) |
+| P-2 | Edit and delete of a saved strength workout | **Done 7D** |
+| P-3 | Full history detail parity | Partial 7D (record shows set details) |
+| P-4 | PB records screen | **Done 7D** (shared screen) |
+| P-5 | Historical PB entry and PB history | Deferred (F24-34) |
 
 ## Accessibility (A24)
 

@@ -359,6 +359,8 @@ workout.
 
 ## 7D: strength usability and iOS strength-history parity
 
+> **Status (10 December): implemented** — see [PART_7D_IMPLEMENTATION.md](PART_7D_IMPLEMENTATION.md). Deviation: Android keeps its historical form; iOS uses a new shared form reusing the same set and timing rules (reasons in §4 there). P-5 deferred (F24-34).
+
 > **Added by owner decision (9 December):** (1) an explicit Gym Now opt-in equipment option for the endless rope machine (F24-20), never implied by "full gym" or "machines"; (2) equipment-dependent load conventions (F24-19): a mixed-equipment exercise must never label barbell weight as per-dumbbell weight. Investigate the smallest safe per-set representation (with F24-16 and the D-2/D-11 codec change) and preserve historical values, PBs and backup compatibility.
 
 **Scope**

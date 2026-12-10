@@ -23,10 +23,14 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   9 mobility entries (catalogue 311), purpose roles, neck area, stretch highlighting, per-ID
   analytics exclusion, Mobility category, routine-lunge regression fix (F24-29). 49 candidates
   staged awaiting artwork (`7c-staged-mobility.json`, F24-30).
-- **Next:** 7D (band/machine setting, drop sets, per-set equipment load rule, Gym Now rope option,
-  chest-supported row label, iOS history parity), then 7E (A24-01..08).
-- **Tests:** jvmTest 753/0; test-domain; audit 311/311 and 14/14; assets 302; sharedUi tests and
-  app compile pass. iOS not compiled here.
+- **7D done** (see [PART_7D_IMPLEMENTATION.md](docs/strength-mobility-0.24/PART_7D_IMPLEMENTATION.md)):
+  optional per-set setting, drop set, count and load basis (stored only when present; history
+  unchanged); Gym Now rope option; chest-supported row label; iOS Log workout, Edit/Delete and
+  PBs via shared screens. Deferred: F24-32 (mixed-basis PBs, 0.25), F24-34 (iOS historical PBs),
+  F24-35 (iOS form draft in memory). iOS compile is a 7F gate (F24-36).
+- **Next:** 7E (A24-01..08), then the combined 7C–7E report and stop.
+- **Tests:** sharedDomain 765/0; sharedStorage 706/0; sharedUi 55/0; test-domain; audit 311/311
+  and 14/14; assets 302; app and androidTest compile pass. iOS not compiled here.
 - **State:** version 0.23.0-test1 / 36; main `524a3357`; PR #66 draft; no CI.
 
 ## Previous checkpoint — 0.24 Stages I-2, I-3 and I-4 complete (accepted 10 December)
