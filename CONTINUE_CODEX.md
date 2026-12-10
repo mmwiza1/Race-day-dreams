@@ -37,6 +37,12 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   equivalent, barbell cossack spec, C-1/C-2/suitcase lunge deferred; Gym Now rope option (F24-20) and
   equipment-dependent load conventions (F24-19) scheduled for 7D.
 - **Awaiting owner artwork approval:** all 56 required guides have a preferred author-pass candidate or the preserved earlier pistol squat. Review the [consolidated comparisons](docs/strength-mobility-0.24/artwork-review/CONSOLIDATED_REVIEW.md) before any production integration.
+- **Independent artwork QA (10 December):** [INDEPENDENT_REVIEW.md](docs/strength-mobility-0.24/artwork-review/INDEPENDENT_REVIEW.md).
+  47 of 56 accepted; layout correction for anchored-band-flutter-kick and single-leg-plank; rejected:
+  barbell-thruster (no front rack), jumping-lunge (no leg switch), pistol-squat (different athlete),
+  kettlebell-tandem pass (stance cropped), dumbbell-walking-lunge, anchored-band-straight-leg-hold and
+  clock-lunge (visible compositing defects). Supplementary bird dog not recommended. About 45 MB of
+  below-gate masters and two uncatalogued PNGs to resolve before 7F. Awaiting owner decision.
 - **State:** version 0.23.0-test1 / 36; main and the published release unchanged.
 - **Artwork proof of concept 1 (vector, `scripts/exercise_art/`):** rejected by the owner (9 December)
   as cartoon-like. No API spend, paid service or credential is approved.

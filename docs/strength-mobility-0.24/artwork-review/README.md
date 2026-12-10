@@ -28,6 +28,8 @@ Development review only. Keep all generated masters and previews in docs. The pr
 
 ## Owner review
 
+**Independent QA (10 December):** [INDEPENDENT_REVIEW.md](INDEPENDENT_REVIEW.md) — 47 accepted, 2 layout corrections, 7 rejected, with reasons and priorities.
+
 Open the [consolidated visual review](CONSOLIDATED_REVIEW.md) and [per-exercise tracker](BACKLOG.md). The agreed 56-image backlog covers 54 staged entries and four corrections, with two timed variants sharing artwork. Current status: 55 new required author passes, the preserved pistol squat, and 0 required guides without a pass. The supplementary bird dog already has production artwork and is outside the 56.
 
 Review the preferred candidate for each guide before any production integration. The owner-deferred C-1, C-2 and suitcase lunge stay out of this backlog. The historical batch tables retain failed attempts for reference.
