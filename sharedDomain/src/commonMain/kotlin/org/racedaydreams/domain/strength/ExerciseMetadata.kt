@@ -36,7 +36,13 @@ data class ExerciseMetadata(
         INTERNAL_ROTATION("Shoulder inward rotation"),
         CONDITIONING("Conditioning"),
         POWER("Power"),
-        ISOLATION("Isolation");
+        ISOLATION("Isolation"),
+        // 0.24 Part 7C. Purpose roles for mobility entries; analytics eligibility is decided per
+        // exercise ID (ExerciseCatalog.countsTowardsStrengthAnalytics), never from these roles.
+        DYNAMIC_MOBILITY("Dynamic mobility"),
+        STATIC_STRETCH("Static stretch"),
+        ACTIVATION("Activation"),
+        BALANCE("Balance");
 
         fun label(): String = displayLabel
     }
@@ -56,7 +62,8 @@ data class ExerciseMetadata(
         TRUNK("Trunk"),
         FOREARMS("Forearms / grip"),
         HIP_ADDUCTORS("Inner thigh"),
-        HIP_FLEXORS("Hip flexors");
+        HIP_FLEXORS("Hip flexors"),
+        NECK("Neck");
 
         fun label(): String = displayLabel
     }

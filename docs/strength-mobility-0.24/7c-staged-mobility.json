@@ -1,0 +1,1227 @@
+{
+ "checkpoint": "0.24 Part 7C",
+ "integrated_now": [
+  "half-kneeling-hip-flexor-stretch",
+  "seated-figure-four-stretch",
+  "standing-quad-stretch",
+  "ankle-circles",
+  "half-kneeling-ankle-rock",
+  "straight-knee-calf-stretch",
+  "forward-leg-swing",
+  "bodyweight-cossack-squat",
+  "bodyweight-tibialis-raise"
+ ],
+ "covered_by_existing": {
+  "band-pull-apart": "row 136",
+  "scapular-push-up": "row 140",
+  "scapular-pull-up": "row 141",
+  "static-squat-hold": "row 120 (Deep squat hold is a separate staged entry, D-8)",
+  "half-kneeling-ankle-rock": "rows 125-126 (Knee-to-wall / Ankle rocks are aliases)",
+  "bodyweight-tibialis-raise": "row 131 (Toe raises alias, C-6)"
+ },
+ "staged": [
+  {
+   "matrix_row": "95",
+   "requested": "90/90 hip switches",
+   "id": "ninety-ninety-hip-switch",
+   "name": "90/90 Hip Switch",
+   "aliases": [
+    "90-90 Hip Switch",
+    "Hip Switches"
+   ],
+   "equipment": "bodyweight (mat)",
+   "measurement": "REPS_ONLY",
+   "count": "total",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Seated, both knees bent 90 degrees to the same side (front shin across, back shin out to the side), torso tall",
+    "finish": "Knees rotated over to the other side into the mirrored 90/90 position, hands off the floor if possible",
+    "view": "front three-quarter",
+    "accuracy_checks": "both knees ~90 degrees; feet stay on the floor; rotation comes from the hips, not by sliding",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "102",
+   "requested": "Standing hip CARs",
+   "id": "standing-hip-cars",
+   "name": "Standing Hip CARs",
+   "aliases": [
+    "Hip Controlled Articular Rotations",
+    "Hip CARs"
+   ],
+   "equipment": "bodyweight (+support)",
+   "measurement": "REPS_ONLY",
+   "count": "per side, each direction",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Standing tall on one leg, hand on a wall, working knee lifted to hip height in front",
+    "finish": "Knee opened out to the side and circled behind into extension, pelvis level",
+    "view": "front three-quarter",
+    "accuracy_checks": "stance leg straight; pelvis and trunk do not rotate with the leg; circle drawn as a curved arrow",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": "From the 25-item list; slow, controlled full-range rotations."
+  },
+  {
+   "matrix_row": "98",
+   "requested": "Pigeon stretch",
+   "id": "pigeon-stretch",
+   "name": "Pigeon Stretch",
+   "aliases": [
+    "Pigeon Pose"
+   ],
+   "equipment": "bodyweight (mat)",
+   "measurement": "DURATION",
+   "count": "per side",
+   "role": "STATIC_STRETCH",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Front shin across the mat, back leg extended straight behind, hands either side of the front knee",
+    "finish": "Torso folded forward over the front shin, hips square",
+    "view": "side",
+    "accuracy_checks": "back leg straight with top of foot down; hips level and square; front foot flexed",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": "Offer a figure-four regression for knee comfort."
+  },
+  {
+   "matrix_row": "99",
+   "requested": "Butterfly stretch",
+   "id": "butterfly-stretch",
+   "name": "Butterfly Stretch",
+   "aliases": [
+    "Seated Butterfly",
+    "Bound Angle Stretch"
+   ],
+   "equipment": "bodyweight",
+   "measurement": "DURATION",
+   "count": "total",
+   "role": "STATIC_STRETCH",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Seated tall, soles of the feet together, knees falling out",
+    "finish": "Same position with chest leaning slightly forward from the hips, hands holding the feet",
+    "view": "front",
+    "accuracy_checks": "soles touch; spine long, not rounded; no pressing knees with hands",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "100",
+   "requested": "Figure-four / lying glute stretch",
+   "id": "supine-figure-four-stretch",
+   "name": "Supine Figure-Four Stretch",
+   "aliases": [
+    "Lying Glute Stretch",
+    "Figure-Four Stretch",
+    "Supine Piriformis Stretch"
+   ],
+   "equipment": "bodyweight (mat)",
+   "measurement": "DURATION",
+   "count": "per side",
+   "role": "STATIC_STRETCH",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Lying on the back, one ankle crossed over the opposite bent knee",
+    "finish": "Hands pull the supporting thigh towards the chest",
+    "view": "side",
+    "accuracy_checks": "head and pelvis on the floor; crossed ankle just above the knee; supporting foot lifted off the floor in the finish",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "103",
+   "requested": "Lying windshield wipers",
+   "id": "lying-windshield-wipers",
+   "name": "Lying Windshield Wipers",
+   "aliases": [
+    "Supine Hip Windshield Wipers"
+   ],
+   "equipment": "bodyweight (mat)",
+   "measurement": "REPS_ONLY",
+   "count": "per side",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Lying on the back, knees bent 90 degrees and feet wide on the floor, arms out",
+    "finish": "Both knees lowered to one side, shoulders still on the floor",
+    "view": "overhead / top-down",
+    "accuracy_checks": "shoulders stay down; knees move together; arrows show side-to-side",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": "Knees-bent hip rotation (not the hanging core exercise)."
+  },
+  {
+   "matrix_row": "104",
+   "requested": "Bodyweight good morning",
+   "id": "bodyweight-good-morning",
+   "name": "Bodyweight Good Morning",
+   "aliases": [
+    "Unloaded Good Morning",
+    "Hinge Drill",
+    "Hip Hinge Drill"
+   ],
+   "equipment": "bodyweight",
+   "measurement": "REPS_ONLY",
+   "count": "total",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Standing, feet hip-width, hands lightly behind the head or crossed on the chest, soft knees",
+    "finish": "Hips pushed back, flat back, torso near 45 degrees",
+    "view": "side",
+    "accuracy_checks": "neutral spine; shins near vertical; no external load",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": "Owner-named. Distinct from the loaded barbell good-morning (strength); not an alias of it."
+  },
+  {
+   "matrix_row": "105",
+   "requested": "Standing hamstring stretch",
+   "id": "standing-hamstring-stretch",
+   "name": "Standing Hamstring Stretch",
+   "aliases": [
+    "Elevated Heel Hamstring Stretch"
+   ],
+   "equipment": "low step (optional)",
+   "measurement": "DURATION",
+   "count": "per side",
+   "role": "STATIC_STRETCH",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Standing, one heel forward on the floor with toes up, hands on the hips",
+    "finish": "Hips hinged forward over the straight front leg, back flat",
+    "view": "side",
+    "accuracy_checks": "front knee straight, not locked; back knee soft; spine long",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "106",
+   "requested": "Seated hamstring stretch",
+   "id": "seated-hamstring-stretch",
+   "name": "Seated Hamstring Stretch",
+   "aliases": [
+    "Seated Forward Fold (one leg)"
+   ],
+   "equipment": "bodyweight (mat)",
+   "measurement": "DURATION",
+   "count": "per side",
+   "role": "STATIC_STRETCH",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Seated, one leg straight, other foot against the inner thigh",
+    "finish": "Torso hinged forward over the straight leg, reaching towards the shin",
+    "view": "side",
+    "accuracy_checks": "hinge from the hips; straight-leg toes up",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "107",
+   "requested": "Hamstring sweeps",
+   "id": "hamstring-sweep",
+   "name": "Hamstring Sweep",
+   "aliases": [
+    "Hamstring Scoops",
+    "Walking Hamstring Sweep"
+   ],
+   "equipment": "bodyweight",
+   "measurement": "REPS_ONLY",
+   "count": "per side",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Standing, one heel forward with toes up, arms overhead",
+    "finish": "Hips hinge back as both arms sweep low past the front shin",
+    "view": "side",
+    "accuracy_checks": "front knee straight; motion repeated in a flowing sweep",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "109",
+   "requested": "Couch stretch",
+   "id": "couch-stretch",
+   "name": "Couch Stretch",
+   "aliases": [
+    "Rear-Foot Elevated Hip Flexor Stretch"
+   ],
+   "equipment": "wall or bench + mat",
+   "measurement": "DURATION",
+   "count": "per side",
+   "role": "STATIC_STRETCH",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Back knee on a mat against a wall or couch, shin vertical up the surface, front foot planted in a lunge",
+    "finish": "Torso upright, glute squeezed, hips pushed forward",
+    "view": "side",
+    "accuracy_checks": "back shin vertical against the support; padded knee; torso tall",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": "Use a pad; offer the half-kneeling stretch as regression."
+  },
+  {
+   "matrix_row": "110",
+   "requested": "Adductor rockbacks",
+   "id": "adductor-rockback",
+   "name": "Adductor Rockback",
+   "aliases": [
+    "Quadruped Adductor Rock",
+    "Adductor Rock-Back"
+   ],
+   "equipment": "bodyweight (mat)",
+   "measurement": "REPS_ONLY",
+   "count": "per side",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Quadruped with one leg extended straight out to the side, foot flat",
+    "finish": "Hips rocked back towards the heels while the side leg stays straight",
+    "view": "front three-quarter",
+    "accuracy_checks": "extended foot flat; spine neutral; rock back from the hips",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "111",
+   "requested": "Frog stretch",
+   "id": "frog-stretch",
+   "name": "Frog Stretch",
+   "aliases": [
+    "Frog Pose"
+   ],
+   "equipment": "bodyweight (mat)",
+   "measurement": "DURATION",
+   "count": "total",
+   "role": "STATIC_STRETCH",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "On forearms and knees, knees wide, shins parallel, feet in line with knees",
+    "finish": "Hips eased backwards towards the heels",
+    "view": "rear three-quarter",
+    "accuracy_checks": "knees, ankles and feet aligned; ankles at 90 degrees; padded knees",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": "Gentle range; knees padded."
+  },
+  {
+   "matrix_row": "113",
+   "requested": "Cat-cow",
+   "id": "cat-cow",
+   "name": "Cat-Cow",
+   "aliases": [
+    "Cat Cow",
+    "Cat-Camel",
+    "Quadruped Spinal Flexion-Extension"
+   ],
+   "equipment": "bodyweight (mat)",
+   "measurement": "REPS_ONLY",
+   "count": "total",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Quadruped, hands under shoulders, knees under hips, neutral spine",
+    "finish": "Two phases: spine rounded up (cat) and spine extended with chest forward (cow)",
+    "view": "side",
+    "accuracy_checks": "hands and knees fixed; both phases shown",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": "Owner-named."
+  },
+  {
+   "matrix_row": "114",
+   "requested": "Thoracic rotations",
+   "id": "quadruped-thoracic-rotation",
+   "name": "Quadruped Thoracic Rotation",
+   "aliases": [
+    "Thoracic Rotation",
+    "T-Spine Rotation",
+    "Thread the Needle (open)"
+   ],
+   "equipment": "bodyweight (mat)",
+   "measurement": "REPS_ONLY",
+   "count": "per side",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Quadruped, one hand behind the head",
+    "finish": "Elbow rotated up towards the ceiling, chest opening to that side",
+    "view": "front three-quarter",
+    "accuracy_checks": "hips stay square over the knees; rotation through the upper back",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "115",
+   "requested": "Open book rotations",
+   "id": "open-book-rotation",
+   "name": "Open Book Rotation",
+   "aliases": [
+    "Side-Lying Open Book"
+   ],
+   "equipment": "bodyweight (mat)",
+   "measurement": "REPS_ONLY",
+   "count": "per side",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Side-lying, knees bent and stacked, arms together straight out in front",
+    "finish": "Top arm swept over and open to the other side, eyes following the hand",
+    "view": "top-down",
+    "accuracy_checks": "knees stay together on the floor; top arm moves in an arc",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "116",
+   "requested": "Child's pose",
+   "id": "childs-pose",
+   "name": "Child's Pose",
+   "aliases": [
+    "Child Pose",
+    "Balasana"
+   ],
+   "equipment": "bodyweight (mat)",
+   "measurement": "DURATION",
+   "count": "total",
+   "role": "STATIC_STRETCH",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Kneeling, sitting back on the heels",
+    "finish": "Arms stretched forward on the floor, forehead down",
+    "view": "side",
+    "accuracy_checks": "hips back towards heels; arms long",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "117",
+   "requested": "Supine spinal twist",
+   "id": "supine-spinal-twist",
+   "name": "Supine Spinal Twist",
+   "aliases": [
+    "Lying Spinal Twist",
+    "Supine Twist"
+   ],
+   "equipment": "bodyweight (mat)",
+   "measurement": "DURATION",
+   "count": "per side",
+   "role": "STATIC_STRETCH",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Lying on the back, one knee drawn up and across the body",
+    "finish": "Knee lowered to the opposite side, arm out, shoulders down",
+    "view": "top-down",
+    "accuracy_checks": "both shoulders stay on the floor",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "118",
+   "requested": "Kneeling thoracic extension",
+   "id": "kneeling-thoracic-extension",
+   "name": "Kneeling Thoracic Extension",
+   "aliases": [
+    "Bench T-Spine Extension",
+    "Kneeling Bench Lat Stretch"
+   ],
+   "equipment": "bench + mat",
+   "measurement": "DURATION",
+   "count": "total",
+   "role": "STATIC_STRETCH",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Kneeling facing a bench, elbows on the bench, hands together",
+    "finish": "Hips back, chest sunk towards the floor, arms overhead",
+    "view": "side",
+    "accuracy_checks": "elbows on bench edge; lower back not over-arched; padded knees",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": "Elbows on a bench, hips back; check mechanics against owner intent (could be dynamic reps). C-7: one entry, logged as a held position (duration); controlled reps can be logged as repeated holds. A separate reps entry is not warranted because technique is identical."
+  },
+  {
+   "matrix_row": "119",
+   "requested": "Deep squat rotations",
+   "id": "deep-squat-rotation",
+   "name": "Deep Squat Rotation",
+   "aliases": [
+    "Squat with T-Spine Rotation",
+    "Deep Squat Reach"
+   ],
+   "equipment": "bodyweight",
+   "measurement": "REPS_ONLY",
+   "count": "per side",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Deep bodyweight squat, hands together in front",
+    "finish": "One arm reaching up to the ceiling with the chest rotating, other hand on the inner knee",
+    "view": "front three-quarter",
+    "accuracy_checks": "heels down; knees out; rotation from upper back",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "D-8",
+   "requested": "Deep squat hold",
+   "id": "deep-squat-hold",
+   "name": "Deep Squat Hold",
+   "aliases": [],
+   "equipment": "Bodyweight",
+   "measurement": "DURATION",
+   "count": "total",
+   "role": "STATIC_STRETCH",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Deep relaxed bodyweight squat, heels down, arms inside the knees",
+    "finish": "Same position held",
+    "view": "front three-quarter",
+    "accuracy_checks": "heels down; feet slightly out; relaxed end-range hold",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": "Approved as distinct from Static Squat Hold (relaxed end-range position vs muscular hold)."
+  },
+  {
+   "matrix_row": "121",
+   "requested": "World's greatest stretch",
+   "id": "worlds-greatest-stretch",
+   "name": "World's Greatest Stretch",
+   "aliases": [
+    "Lunge with Rotation and Reach",
+    "WGS"
+   ],
+   "equipment": "bodyweight",
+   "measurement": "REPS_ONLY",
+   "count": "per side",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Long forward lunge, opposite hand on the floor inside the front foot",
+    "finish": "Same-side elbow dropped towards the instep, then the arm rotated up to the ceiling",
+    "view": "front three-quarter",
+    "accuracy_checks": "back knee off the floor; front heel down; two phases shown",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "122",
+   "requested": "Inchworms",
+   "id": "inchworm",
+   "name": "Inchworm",
+   "aliases": [
+    "Inchworms",
+    "Walkout"
+   ],
+   "equipment": "bodyweight",
+   "measurement": "REPS_ONLY",
+   "count": "total",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Standing, hinged forward with hands on the floor",
+    "finish": "Hands walked out to a high plank, then feet walked to the hands",
+    "view": "side",
+    "accuracy_checks": "plank with straight body; three phases",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "123",
+   "requested": "Downward-facing dog",
+   "id": "downward-facing-dog",
+   "name": "Downward-Facing Dog",
+   "aliases": [
+    "Down Dog",
+    "Downward Dog"
+   ],
+   "equipment": "bodyweight (mat)",
+   "measurement": "DURATION",
+   "count": "total",
+   "role": "STATIC_STRETCH",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "High plank",
+    "finish": "Hips pushed up and back into an inverted V, heels towards the floor",
+    "view": "side",
+    "accuracy_checks": "arms and back in one line; knees may soften",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "128",
+   "requested": "Bent-knee calf stretch",
+   "id": "bent-knee-calf-stretch",
+   "name": "Bent-Knee Calf Stretch",
+   "aliases": [
+    "Soleus Stretch"
+   ],
+   "equipment": "wall",
+   "measurement": "DURATION",
+   "count": "per side",
+   "role": "STATIC_STRETCH",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Hands on a wall, lunge stance with back foot flat",
+    "finish": "Back knee bent forward with the heel still down",
+    "view": "side",
+    "accuracy_checks": "back heel stays down; back knee bent (contrasts the straight-knee stretch)",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "129",
+   "requested": "Toe yoga",
+   "id": "toe-yoga",
+   "name": "Toe Yoga",
+   "aliases": [
+    "Toe Lifts (big toe / lesser toes)"
+   ],
+   "equipment": "bodyweight",
+   "measurement": "REPS_ONLY",
+   "count": "per side",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Seated or standing barefoot, foot flat",
+    "finish": "Big toe lifted while small toes stay down, then reversed",
+    "view": "close-up foot side view",
+    "accuracy_checks": "heel stays down; isolated toe movements",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": "Body area: feet. Proposal maps feet to 'Lower leg' to avoid a new BodyArea (D-10)."
+  },
+  {
+   "matrix_row": "130",
+   "requested": "Short foot exercise",
+   "id": "short-foot-exercise",
+   "name": "Short Foot Exercise",
+   "aliases": [
+    "Short Foot",
+    "Foot Doming"
+   ],
+   "equipment": "bodyweight",
+   "measurement": "DURATION",
+   "count": "per side",
+   "role": "STATIC_STRETCH",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Standing barefoot, foot flat",
+    "finish": "Arch lifted by drawing the ball of the foot towards the heel, toes stay relaxed and flat",
+    "view": "close-up foot",
+    "accuracy_checks": "toes do not curl; heel and ball stay on the floor",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": "Hold-based; reps of short holds also common. Duration recommended."
+  },
+  {
+   "matrix_row": "132",
+   "requested": "Plantar fascia stretch",
+   "id": "plantar-fascia-stretch",
+   "name": "Plantar Fascia Stretch",
+   "aliases": [
+    "Toe Extension Stretch",
+    "Foot Arch Stretch"
+   ],
+   "equipment": "bodyweight",
+   "measurement": "DURATION",
+   "count": "per side",
+   "role": "STATIC_STRETCH",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Seated, one ankle over the opposite knee",
+    "finish": "Hand pulls the toes back towards the shin",
+    "view": "close-up side",
+    "accuracy_checks": "toes pulled into extension; other hand may press the arch",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": "Gentle; not treatment advice."
+  },
+  {
+   "matrix_row": "133",
+   "requested": "Ankle inversion / eversion",
+   "id": "ankle-inversion-eversion",
+   "name": "Ankle Inversion and Eversion",
+   "aliases": [
+    "Ankle Tilts",
+    "Ankle In and Out"
+   ],
+   "equipment": "bodyweight (seated)",
+   "measurement": "REPS_ONLY",
+   "count": "per side, each direction",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Seated with the leg extended, foot relaxed",
+    "finish": "Sole turned in (inversion) and then out (eversion)",
+    "view": "front, close-up foot",
+    "accuracy_checks": "movement at the ankle, not the knee; both directions",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": "Banded progression would be a separate entry later if wanted."
+  },
+  {
+   "matrix_row": "134",
+   "requested": "Arm circles",
+   "id": "arm-circles",
+   "name": "Arm Circles",
+   "aliases": [
+    "Shoulder Circles"
+   ],
+   "equipment": "bodyweight",
+   "measurement": "REPS_ONLY",
+   "count": "each direction",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Standing, arms straight out to the sides",
+    "finish": "Arms making circles forward, then backward",
+    "view": "front",
+    "accuracy_checks": "shoulders down; circles drawn as arrows",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "135",
+   "requested": "Wall slides",
+   "id": "wall-slide",
+   "name": "Wall Slide",
+   "aliases": [
+    "Wall Angels",
+    "Scapular Wall Slide"
+   ],
+   "equipment": "wall",
+   "measurement": "REPS_ONLY",
+   "count": "total",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Back, head and arms against a wall, elbows bent 90 degrees in a W",
+    "finish": "Forearms slid up the wall into a Y",
+    "view": "front",
+    "accuracy_checks": "lower back near the wall; forearms stay on the wall",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": "Wall angels treated as an alias; confirm (they differ slightly in arm path). C-8: wall slides (forearms on the wall, W to Y) and wall angels (backs of the hands on the wall) differ in contact point; stage wall angels as a separate entry only if requested; until then \"Wall Angels\" is NOT an alias."
+  },
+  {
+   "matrix_row": "137",
+   "requested": "Shoulder pass-throughs",
+   "id": "shoulder-pass-through",
+   "name": "Shoulder Pass-Through",
+   "aliases": [
+    "Band Dislocates",
+    "Dowel Pass-Through"
+   ],
+   "equipment": "resistance band (or dowel)",
+   "measurement": "REPS_ONLY",
+   "count": "total",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Standing, holding a band or dowel wide in front at hip height",
+    "finish": "Straight arms carried overhead and behind the body",
+    "view": "side",
+    "accuracy_checks": "wide grip; arms straight; ribs down",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": "Wide grip; never forced."
+  },
+  {
+   "matrix_row": "138",
+   "requested": "Doorway chest stretch",
+   "id": "doorway-chest-stretch",
+   "name": "Doorway Chest Stretch",
+   "aliases": [
+    "Doorway Pec Stretch"
+   ],
+   "equipment": "doorway or upright",
+   "measurement": "DURATION",
+   "count": "per side",
+   "role": "STATIC_STRETCH",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Forearm on a door frame, elbow at shoulder height",
+    "finish": "Body turned gently away from the arm",
+    "view": "top-down",
+    "accuracy_checks": "elbow at 90 degrees; shoulder not shrugged",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "139",
+   "requested": "Overhead lat stretch",
+   "id": "overhead-lat-stretch",
+   "name": "Overhead Lat Stretch",
+   "aliases": [
+    "Standing Lat Stretch",
+    "Side Bend Lat Stretch"
+   ],
+   "equipment": "bodyweight (or rack upright)",
+   "measurement": "DURATION",
+   "count": "per side",
+   "role": "STATIC_STRETCH",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Kneeling facing a bench, one forearm on it",
+    "finish": "Hips sat back so the arm and side lengthen",
+    "view": "side",
+    "accuracy_checks": "arm overhead; spine long",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "142",
+   "requested": "Shoulder CARs",
+   "id": "shoulder-cars",
+   "name": "Shoulder CARs",
+   "aliases": [
+    "Shoulder Controlled Articular Rotations"
+   ],
+   "equipment": "bodyweight",
+   "measurement": "REPS_ONLY",
+   "count": "per side, each direction",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Standing tall, one arm at the side, fist clenched",
+    "finish": "Arm moved in the largest controlled circle: forward, up, back and down",
+    "view": "side",
+    "accuracy_checks": "trunk stays still; one arm at a time",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "143",
+   "requested": "Cross-body shoulder stretch",
+   "id": "cross-body-shoulder-stretch",
+   "name": "Cross-Body Shoulder Stretch",
+   "aliases": [
+    "Posterior Shoulder Stretch"
+   ],
+   "equipment": "bodyweight",
+   "measurement": "DURATION",
+   "count": "per side",
+   "role": "STATIC_STRETCH",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Standing, one arm straight across the chest",
+    "finish": "Other forearm draws the arm closer",
+    "view": "front",
+    "accuracy_checks": "shoulder down; arm at chest height",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "144",
+   "requested": "Sleeper stretch",
+   "id": "sleeper-stretch",
+   "name": "Sleeper Stretch",
+   "aliases": [
+    "Side-Lying Internal Rotation Stretch"
+   ],
+   "equipment": "bodyweight (mat)",
+   "measurement": "DURATION",
+   "count": "per side",
+   "role": "STATIC_STRETCH",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Side-lying on the working shoulder, upper arm out at 90 degrees, elbow bent 90 degrees",
+    "finish": "Top hand presses the forearm gently towards the floor",
+    "view": "front",
+    "accuracy_checks": "shoulder blade set back; forearm rotates down",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": "Gentle pressure only; stop with pinching or pain."
+  },
+  {
+   "matrix_row": "145",
+   "requested": "Wrist circles",
+   "id": "wrist-circles",
+   "name": "Wrist Circles",
+   "aliases": [
+    "Wrist Rotations"
+   ],
+   "equipment": "bodyweight",
+   "measurement": "REPS_ONLY",
+   "count": "each direction",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Standing, forearms forward, fists loosely closed",
+    "finish": "Wrists circled in both directions",
+    "view": "close-up hands",
+    "accuracy_checks": "forearms still; arrows for both directions",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": "Bouldering preparation (#65)."
+  },
+  {
+   "matrix_row": "146",
+   "requested": "Wrist flexor stretch",
+   "id": "wrist-flexor-stretch",
+   "name": "Wrist Flexor Stretch",
+   "aliases": [
+    "Forearm Flexor Stretch"
+   ],
+   "equipment": "bodyweight",
+   "measurement": "DURATION",
+   "count": "per side",
+   "role": "STATIC_STRETCH",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Arm straight forward, palm up",
+    "finish": "Fingers drawn down and back with the other hand",
+    "view": "close-up side",
+    "accuracy_checks": "elbow straight",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "147",
+   "requested": "Wrist extensor stretch",
+   "id": "wrist-extensor-stretch",
+   "name": "Wrist Extensor Stretch",
+   "aliases": [
+    "Forearm Extensor Stretch"
+   ],
+   "equipment": "bodyweight",
+   "measurement": "DURATION",
+   "count": "per side",
+   "role": "STATIC_STRETCH",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Arm straight forward, palm down",
+    "finish": "Back of the hand drawn down and in with the other hand",
+    "view": "close-up side",
+    "accuracy_checks": "elbow straight",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "148",
+   "requested": "Controlled neck rotations",
+   "id": "neck-rotation",
+   "name": "Neck Rotation",
+   "aliases": [
+    "Controlled Neck Rotations",
+    "Neck Turns"
+   ],
+   "equipment": "bodyweight",
+   "measurement": "REPS_ONLY",
+   "count": "each direction",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Seated tall, looking forward",
+    "finish": "Head turned slowly to look over one shoulder, then the other",
+    "view": "front",
+    "accuracy_checks": "chin level; shoulders still",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": "Slow, pain-free range; no rolling the head backwards."
+  },
+  {
+   "matrix_row": "149",
+   "requested": "Neck lateral flexion",
+   "id": "neck-side-bend",
+   "name": "Neck Side Bend",
+   "aliases": [
+    "Neck Lateral Flexion"
+   ],
+   "equipment": "bodyweight",
+   "measurement": "REPS_ONLY",
+   "count": "each direction",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Seated tall, looking forward",
+    "finish": "Ear lowered towards one shoulder, then the other",
+    "view": "front",
+    "accuracy_checks": "shoulder does not lift; face stays forward",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "150",
+   "requested": "Chin tucks",
+   "id": "chin-tuck",
+   "name": "Chin Tuck",
+   "aliases": [
+    "Chin Tucks",
+    "Cervical Retraction"
+   ],
+   "equipment": "bodyweight",
+   "measurement": "REPS_ONLY",
+   "count": "total",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Seated or standing tall, looking forward",
+    "finish": "Chin drawn straight back, making a double chin",
+    "view": "side",
+    "accuracy_checks": "head moves backward, not down",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "151",
+   "requested": "Upper trapezius stretch",
+   "id": "upper-trapezius-stretch",
+   "name": "Upper Trapezius Stretch",
+   "aliases": [
+    "Upper Trap Stretch"
+   ],
+   "equipment": "bodyweight",
+   "measurement": "DURATION",
+   "count": "per side",
+   "role": "STATIC_STRETCH",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Seated, one hand holding the seat edge",
+    "finish": "Head tilted away and slightly forward, other hand gently assisting",
+    "view": "front three-quarter",
+    "accuracy_checks": "shoulder down on the stretched side",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": "Static, hand-assisted; distinct from the active side bend."
+  },
+  {
+   "matrix_row": "152",
+   "requested": "Levator scapulae stretch",
+   "id": "levator-scapulae-stretch",
+   "name": "Levator Scapulae Stretch",
+   "aliases": [
+    "Levator Stretch"
+   ],
+   "equipment": "bodyweight",
+   "measurement": "DURATION",
+   "count": "per side",
+   "role": "STATIC_STRETCH",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Seated, one hand holding the seat edge",
+    "finish": "Head turned 45 degrees away and nose dropped towards the armpit",
+    "view": "front three-quarter",
+    "accuracy_checks": "gentle hand assistance only",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "154",
+   "requested": "Lateral leg swings",
+   "id": "lateral-leg-swing",
+   "name": "Lateral Leg Swing",
+   "aliases": [
+    "Side-to-Side Leg Swings"
+   ],
+   "equipment": "rail or wall",
+   "measurement": "REPS_ONLY",
+   "count": "per side",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Standing facing a wall, hands on it, one leg lifted slightly",
+    "finish": "Leg swung across the body and out to the side",
+    "view": "front",
+    "accuracy_checks": "pelvis square; stance foot flat",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "155",
+   "requested": "Walking knee hugs",
+   "id": "walking-knee-hug",
+   "name": "Walking Knee Hug",
+   "aliases": [
+    "Knee Hugs",
+    "Knee-to-Chest Walk"
+   ],
+   "equipment": "bodyweight",
+   "measurement": "REPS_ONLY",
+   "count": "per side",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Walking tall",
+    "finish": "One knee hugged to the chest, rising onto the stance toes, then step forward and switch",
+    "view": "side",
+    "accuracy_checks": "torso upright; stance leg straight",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "156",
+   "requested": "Walking quadriceps stretch",
+   "id": "walking-quad-stretch",
+   "name": "Walking Quad Stretch",
+   "aliases": [
+    "Walking Quad Pull"
+   ],
+   "equipment": "bodyweight",
+   "measurement": "REPS_ONLY",
+   "count": "per side",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set, MobilityCatalogue024.analyticsExcluded)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Walking tall",
+    "finish": "One heel drawn to the glute with the hand, knees together, then step and switch",
+    "view": "side",
+    "accuracy_checks": "knee points down; torso upright",
+    "format": "WebP, 1536x1024 two-panel (or 1024x1024 single hold), style benchmark guide_bulgarian_split_squat.webp / guide_ski_erg.webp"
+   },
+   "status": "awaiting artwork; guide and muscle targets are written at integration against the accepted image",
+   "notes": ""
+  },
+  {
+   "matrix_row": "96",
+   "requested": "Hip circles",
+   "id": "standing-pelvic-circle",
+   "name": "Standing Pelvic Circles",
+   "aliases": [
+    "Hip Circles"
+   ],
+   "equipment": "Bodyweight",
+   "measurement": "REPS_ONLY",
+   "count": "each direction",
+   "role": "DYNAMIC_MOBILITY",
+   "analytics": "excluded (per-ID set)",
+   "generation": "excluded until issue #65",
+   "artwork_spec": {
+    "start": "Standing, feet hip-width, hands on the hips, soft knees",
+    "finish": "Pelvis circling forward, side, back and side while the head and shoulders stay over the feet",
+    "view": "front three-quarter",
+    "accuracy_checks": "feet stay planted; shoulders still; circle arrow at the pelvis; distinct from single-leg hip CARs (row 102)",
+    "format": "WebP, 1536x1024 two-panel"
+   },
+   "status": "awaiting artwork",
+   "notes": "Owner C-5: hip circles mean standing pelvic circles; hip CARs are a separate entry."
+  }
+ ]
+}

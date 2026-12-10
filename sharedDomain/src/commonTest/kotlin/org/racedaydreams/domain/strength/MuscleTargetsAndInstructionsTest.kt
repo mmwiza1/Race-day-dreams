@@ -30,11 +30,9 @@ class MuscleTargetsAndInstructionsTest {
     }
 
     @Test
-    fun everyRegionExceptNeckMapsToAnExistingBroadArea() {
-        MuscleRegion.entries.forEach {
-            if (it == MuscleRegion.NECK) assertNull(it.broadArea())
-            else assertNotNull(it.broadArea())
-        }
+    fun everyRegionMapsToABroadArea() {
+        MuscleRegion.entries.forEach { assertNotNull(it.broadArea(), it.name) }
+        assertEquals(ExerciseMetadata.BodyArea.NECK, MuscleRegion.NECK.broadArea())
     }
 
     @Test

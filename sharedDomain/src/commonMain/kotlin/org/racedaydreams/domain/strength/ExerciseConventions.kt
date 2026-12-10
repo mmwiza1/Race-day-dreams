@@ -68,6 +68,7 @@ object ExerciseConventions {
             exerciseId in CatalogueAdditions024.eachDirection() -> Count.EACH_DIRECTION
             exerciseId in eachSideWithoutUnilateralRole -> Count.EACH_SIDE
             exerciseId in CatalogueAdditions024.eachSideWithoutUnilateralRole() -> Count.EACH_SIDE
+            exerciseId in MobilityCatalogue024.eachSideWithoutUnilateralRole() -> Count.EACH_SIDE
             ExerciseMetadata.Role.UNILATERAL in metadata.roles() -> Count.EACH_SIDE
             else -> Count.STANDARD
         }
@@ -88,7 +89,9 @@ object ExerciseConventions {
     }
 
     internal fun eachSideExceptions(): Set<String> =
-        eachSideWithoutUnilateralRole + CatalogueAdditions024.eachSideWithoutUnilateralRole()
+        eachSideWithoutUnilateralRole +
+            CatalogueAdditions024.eachSideWithoutUnilateralRole() +
+            MobilityCatalogue024.eachSideWithoutUnilateralRole()
 
     internal fun eachDirectionIds(): Set<String> =
         eachDirection + CatalogueAdditions024.eachDirection()

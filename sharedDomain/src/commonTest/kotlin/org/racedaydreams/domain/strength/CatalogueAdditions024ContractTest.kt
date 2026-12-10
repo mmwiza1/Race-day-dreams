@@ -11,9 +11,9 @@ class CatalogueAdditions024ContractTest {
     fun fiftyFourNewIdentitiesAreAppendedWithoutTouchingEarlierOnes() {
         val all = ExerciseCatalog.definitions().map { it.exercise().id() }
         assertEquals(54, ids.size)
-        assertEquals(302, all.size)
+        assertEquals(311, all.size)
         assertEquals(all.size, all.toSet().size)
-        assertEquals(ids.toList(), all.takeLast(54))
+        assertEquals(ids.toList(), all.subList(248, 302))
     }
 
     @Test

@@ -87,6 +87,7 @@ object StrengthRecords {
             if (session.startedAt().isAfter(asOf ?: throw NullPointerException())) continue
             for (block in session.exercises()) for (set in block.sets()) {
                 if (set.warmUp()) continue
+                if (!ExerciseCatalog.countsTowardsStrengthAnalytics(block.exercise().id())) continue
                 val exercise = block.exercise()
                 val load =
                     if (exercise.measurement().usesLoad())

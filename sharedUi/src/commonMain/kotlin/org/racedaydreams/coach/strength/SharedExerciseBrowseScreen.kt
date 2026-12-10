@@ -224,7 +224,7 @@ fun SharedExerciseBrowseScreen(
                         metadata?.roles() ?: custom?.let { setOf(it.role()) } ?: emptySet()
                     val requirements = metadata?.equipment() ?: custom?.equipment()
                     personal &&
-                        libraryCategoryMatches(quickCategory, exerciseAreas) &&
+                        libraryCategoryMatches(quickCategory, exerciseAreas, exerciseRoles) &&
                         (area == null || exerciseAreas.any { it.name == area }) &&
                         (role == null || exerciseRoles.any { it.name == role }) &&
                         (equipment == null ||
@@ -285,18 +285,18 @@ fun SharedExerciseBrowseScreen(
         }
         item(key = "quick-categories") {
             LibraryChipScrollRow {
-                listOf("All", "Chest", "Back", "Legs", "Arms", "Shoulders", "Core").forEach { value
-                    ->
-                    CoachFilterChip(
-                        selected = quickCategory == value,
-                        onClick = {
-                            quickCategory = value
-                            area = null
-                        },
-                        label = { Text(value) },
-                        modifier = Modifier.testTag("exercise-category-$value"),
-                    )
-                }
+                listOf("All", "Chest", "Back", "Legs", "Arms", "Shoulders", "Core", "Mobility")
+                    .forEach { value ->
+                        CoachFilterChip(
+                            selected = quickCategory == value,
+                            onClick = {
+                                quickCategory = value
+                                area = null
+                            },
+                            label = { Text(value) },
+                            modifier = Modifier.testTag("exercise-category-$value"),
+                        )
+                    }
             }
         }
         if (query.isNotBlank())
@@ -852,8 +852,13 @@ fun customEquipmentDescription(custom: CustomStrengthExercise): String =
 internal fun libraryCategoryMatches(
     category: String,
     areas: Set<ExerciseMetadata.BodyArea>,
+    roles: Set<ExerciseMetadata.Role> = emptySet(),
 ): Boolean {
     val names = areas.map { it.name }.toSet()
+    // Stretches and mobility drills live under "Mobility", not the strength muscle groups.
+    val mobilityOnly = roles.isNotEmpty() && roles.all { it in mobilityRoles }
+    if (category == "Mobility") return roles.any { it in mobilityRoles }
+    if (mobilityOnly && category != "All") return false
     return when (category) {
         "Chest" -> "CHEST" in names
         "Back" -> names.any { it in setOf("UPPER_BACK", "LATS") }
@@ -876,6 +881,14 @@ internal fun libraryCategoryMatches(
         else -> true
     }
 }
+
+private val mobilityRoles =
+    setOf(
+        ExerciseMetadata.Role.DYNAMIC_MOBILITY,
+        ExerciseMetadata.Role.STATIC_STRETCH,
+        ExerciseMetadata.Role.ACTIVATION,
+        ExerciseMetadata.Role.BALANCE,
+    )
 
 internal fun exerciseCompactContext(exercise: StrengthExercise): String {
     val metadata =

@@ -38,6 +38,7 @@ data class TechniqueGuide(
             val expanded =
                 FocusedCatalogueAdditions.guide(id)
                     ?: CatalogueAdditions024.guide(id)
+                    ?: MobilityCatalogue024.guide(id)
                     ?: ExpandedExerciseGuides.guide(id)
             if (expanded != null) return expanded
             var pattern: String

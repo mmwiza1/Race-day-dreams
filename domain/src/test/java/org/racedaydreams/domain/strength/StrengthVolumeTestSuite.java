@@ -93,6 +93,11 @@ public final class StrengthVolumeTestSuite {
                                     1,
                                     NOW)
                             .get(0);
+            if (!ExerciseCatalog.countsTowardsStrengthAnalytics(e.id())) {
+                // 0.24 Part 7C: stretches and mobility drills are saved but never strength volume.
+                eq(0, row.workingSets());
+                continue;
+            }
             eq(1, row.workingSets());
             near(
                     1,

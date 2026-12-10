@@ -51,6 +51,25 @@ object ExerciseCatalog {
     @JvmStatic fun legacyDuplicateOf(id: String?): String? = legacyDuplicates[id]
 
     /**
+     * Approved per-exercise analytics policy (0.24 Part 7C): false only for the explicit 7C
+     * mobility, stretch and preparation IDs. Their sets are saved and shown in history but are
+     * ignored by PBs, e1RM, strength volume, muscle workload, recovery load and target progression.
+     * Every pre-0.24 ID counts exactly as before. Never recorded on stored snapshots.
+     */
+    @JvmStatic
+    fun countsTowardsStrengthAnalytics(id: String?): Boolean =
+        id !in MobilityCatalogue024.analyticsExcluded()
+
+    /**
+     * Exercises Gym Now and the programme generator never choose automatically: the 0.24 additions
+     * and mobility entries, until issue #65 establishes their programme suitability.
+     */
+    @JvmStatic
+    fun excludedFromAutomaticGeneration(id: String?): Boolean =
+        CatalogueAdditions024.excludedFromAutomaticGeneration(id) ||
+            id in MobilityCatalogue024.ids()
+
+    /**
      * Exercises offered for new selection. Hidden duplicates stay available when the person already
      * uses them (history, favourites or programme), so their own continuity is kept.
      */
@@ -2797,6 +2816,7 @@ object ExerciseCatalog {
         )
         out.addAll(FocusedCatalogueAdditions.entries.map { it.definition })
         out.addAll(CatalogueAdditions024.entries.map { it.definition })
+        out.addAll(MobilityCatalogue024.entries.map { it.definition })
         val ids = mutableSetOf<String>()
         for (definition in out) check(ids.add(definition.exercise().id())) {
             "Duplicate exercise identity"

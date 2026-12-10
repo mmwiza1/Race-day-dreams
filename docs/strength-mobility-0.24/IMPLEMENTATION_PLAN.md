@@ -135,6 +135,12 @@ The audit, design, proof of concept and stages I-1 to I-4 are in
 
 CI batching is unchanged: local tests only until 7F.
 
+**Status (7C–7E workstream, authorised 10 December):** 7C implemented — 9 mobility entries with
+accurate existing images (catalogue 311), purpose roles, neck area, stretched-layer highlighting,
+per-ID analytics exclusion, Mobility library category; 49 candidates staged awaiting artwork
+([PART_7C_IMPLEMENTATION.md](PART_7C_IMPLEMENTATION.md)). F24-23 is deferred to a 0.25 strength
+coaching correctness workstream (FINDINGS_REGISTER). Then 7D, 7E; 7F needs owner approval.
+
 **Status (10 December, later):** I-1 accepted; I-2, I-3 and I-4 complete (see
 [CATALOGUE_PROGRESS.md](CATALOGUE_PROGRESS.md) and
 [EXERCISE_DEVELOPMENT_STANDARDS.md](../EXERCISE_DEVELOPMENT_STANDARDS.md)). The catalogue has 302

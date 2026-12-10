@@ -15,7 +15,21 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.24 Stages I-2, I-3 and I-4 complete, awaiting owner review
+## Current checkpoint — 0.24 Parts 7C–7E in progress (authorised 10 December as one workstream)
+
+- **Authorised:** 7C, 7D and 7E continuously, no routine stops; stop at the combined 7C–7E
+  checkpoint. Not authorised: F24-23 coaching changes (deferred to 0.25), 7F, CI, merge, publish.
+- **7C done** (see [PART_7C_IMPLEMENTATION.md](docs/strength-mobility-0.24/PART_7C_IMPLEMENTATION.md)):
+  9 mobility entries (catalogue 311), purpose roles, neck area, stretch highlighting, per-ID
+  analytics exclusion, Mobility category, routine-lunge regression fix (F24-29). 49 candidates
+  staged awaiting artwork (`7c-staged-mobility.json`, F24-30).
+- **Next:** 7D (band/machine setting, drop sets, per-set equipment load rule, Gym Now rope option,
+  chest-supported row label, iOS history parity), then 7E (A24-01..08).
+- **Tests:** jvmTest 753/0; test-domain; audit 311/311 and 14/14; assets 302; sharedUi tests and
+  app compile pass. iOS not compiled here.
+- **State:** version 0.23.0-test1 / 36; main `524a3357`; PR #66 draft; no CI.
+
+## Previous checkpoint — 0.24 Stages I-2, I-3 and I-4 complete (accepted 10 December)
 
 - **Authorised (10 December):** I-2, I-3 and I-4 as one workstream (done). Stop here: the next
   stages (7C, 7D, 7E, 7F) need owner approval.

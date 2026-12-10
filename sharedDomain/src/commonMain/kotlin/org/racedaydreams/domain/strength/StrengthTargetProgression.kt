@@ -87,7 +87,8 @@ object StrengthTargetProgression {
                 continue
             val sets = mutableListOf<StrengthSession.SetEntry>()
             for (block in session.exercises()) if (
-                block.exercise().id() == exercise.id() &&
+                ExerciseCatalog.countsTowardsStrengthAnalytics(block.exercise().id()) &&
+                    block.exercise().id() == exercise.id() &&
                     block.exercise().measurement() == exercise.measurement() &&
                     block.exercise().mode() == exercise.mode()
             )

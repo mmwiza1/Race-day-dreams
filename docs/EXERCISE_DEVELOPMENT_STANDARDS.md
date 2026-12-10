@@ -135,6 +135,21 @@ needs a separate owner decision.
   sync by `LegacyClassificationDifferencesTest` (regenerate with `REGENERATE_LEGACY_CSV=1`).
   Proposed coaching corrections go to the findings register, never silently into metadata.
 
+### 4.5a Mobility, stretching and analytics (0.24 Part 7C)
+
+- Purpose roles `DYNAMIC_MOBILITY`, `STATIC_STRETCH`, `ACTIVATION`, `BALANCE` describe what an
+  entry is for. They never decide analytics.
+- Analytics eligibility is per exercise ID: `ExerciseCatalog.countsTowardsStrengthAnalytics(id)`
+  is false only for the explicit set in `MobilityCatalogue024.analyticsExcluded()`. Excluded sets
+  are saved, shown in history and count as completed work, but never feed PBs, e1RM, volume,
+  workload, recovery or progression. Never add a pre-0.24 ID to the set; never store eligibility
+  on workout snapshots.
+- A stretch maps the lengthened tissue with `stretched`, not `primary`. The map shows it in the
+  "Stretch / mobility" colour and screen readers say "stretched or mobilised, not strength work".
+  A dynamic mobility drill that is also genuine muscular work (for example the bodyweight Cossack
+  squat) may have trained primaries plus stretched regions, but never the same region in both.
+- New mobility entries stay out of Gym Now and generated programmes until issue #65.
+
 ### 4.6 Custom exercises
 
 Custom exercises have no guide, no targets and no generated logging text; the detail screen omits

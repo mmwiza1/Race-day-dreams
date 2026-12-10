@@ -50,6 +50,7 @@ object TechniqueIllustrations {
         val expanded =
             FocusedCatalogueAdditions.artwork(id)
                 ?: CatalogueAdditions024.artwork(id)
+                ?: MobilityCatalogue024.artwork(id)
                 ?: ExpandedExerciseGuides.artwork(id)
         if (expanded != null) return expanded
         return when (id) {
@@ -373,7 +374,7 @@ object TechniqueIllustrations {
     fun forRoutine(id: String?): Artwork? {
         if (id == null) throw NullPointerException()
         return when (id) {
-            "lunge" -> forExercise("walking-lunge")
+            "lunge" -> forExercise("bodyweight-walking-lunge")
             "bridge" -> forExercise("glute-bridge")
             "swing" ->
                 Artwork(

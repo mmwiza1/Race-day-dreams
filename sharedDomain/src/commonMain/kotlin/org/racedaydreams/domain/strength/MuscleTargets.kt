@@ -13,7 +13,7 @@ import org.racedaydreams.domain.strength.ExerciseMetadata.BodyArea
  * group yet.
  */
 enum class MuscleRegion(private val displayLabel: String, private val broad: BodyArea?) {
-    NECK("Neck", null),
+    NECK("Neck", BodyArea.NECK),
     TRAPEZIUS_UPPER("Upper trapezius", BodyArea.UPPER_BACK),
     UPPER_BACK("Mid back", BodyArea.UPPER_BACK),
     LATISSIMUS("Lats", BodyArea.LATS),
@@ -101,7 +101,8 @@ data class MuscleTargets(
         val parts = mutableListOf<String>()
         if (primary.isNotEmpty()) parts += "Primary: ${names(primary)}."
         if (secondary.isNotEmpty()) parts += "Secondary: ${names(secondary)}."
-        if (stretched.isNotEmpty()) parts += "Stretches: ${names(stretched)}."
+        if (stretched.isNotEmpty())
+            parts += "Stretched or mobilised, not strength work: ${names(stretched)}."
         if (sides.size == 1)
             parts +=
                 "${sides.single().name.lowercase().replaceFirstChar { it.uppercase() }} side only."

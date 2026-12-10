@@ -163,7 +163,7 @@ fun MuscleMapLegend(
                     when (role) {
                         MuscleRole.PRIMARY -> "Primary"
                         MuscleRole.SECONDARY -> "Secondary"
-                        MuscleRole.STRETCHED -> "Stretches"
+                        MuscleRole.STRETCHED -> "Stretch / mobility"
                     },
                     style = MaterialTheme.typography.labelLarge,
                 )
@@ -205,7 +205,7 @@ fun ExerciseMuscleMap(
                 )
             if (targets.stretched().isNotEmpty())
                 Text(
-                    "Stretches: " + names(targets.stretched()),
+                    "Stretched or mobilised (not strength work): " + names(targets.stretched()),
                     style = MaterialTheme.typography.bodyMedium,
                 )
             targets.deepNote()?.let {

@@ -97,6 +97,7 @@ internal object ExerciseGuideLibrary {
                 LowerLegGuides.entries,
                 NewGuidesA.entries,
                 NewGuidesB.entries,
+                MobilityGuides.entries,
             )
         val out = linkedMapOf<String, GuideEntry>()
         for (entry in families.flatten()) check(out.put(entry.id, entry) == null) {

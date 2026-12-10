@@ -89,6 +89,15 @@ Severity:
 | F24-27 | Timed seated and timed standing rope pulls reuse the counted rope-pull images (same movement, different measurement) | Info | — | Intended |
 | F24-28 | iOS compile, device TalkBack/VoiceOver of the muscle map and guides, and measured APK size are not verifiable in this container | — | — | 7F |
 
+## New in 7C (10 December)
+
+| ID | Finding | Severity | Size | Status |
+|---|---|---|---|---|
+| F24-23 (scope) | Not changed in 0.24 (owner, 10 December). Priority candidate for a separate **0.25 strength coaching correctness** workstream: classify which of the differences are genuine coaching defects (deadlift and squat first); primary vs supporting involvement; recovery; volume attribution (no activation percentages or weighting formulas); substitution; Gym Now and generation; running/strength interaction; historical analytics; regression tests with before/after coaching simulations | Medium | M | Deferred to 0.25 |
+| F24-29 | Regression from I-3: the running-routine "lunge" illustration resolved through `walking-lunge`, which now shows the barbell image | Medium | S | **Fixed (7C):** routine lunge uses `bodyweight-walking-lunge`; test pins it |
+| F24-30 | 49 approved mobility candidates need new artwork; only 9 entries with accurate existing images ship | High (scope) | L | Staged in `7c-staged-mobility.json` with artwork specs; owner decision on artwork production |
+| F24-31 | Existing activation entries keep their pre-0.24 roles, because adding purpose roles changes substitution scoring | Info | — | Intended; #65 may opt them in |
+
 ## Logging capability (L)
 
 | ID | Capability | Model change | Checkpoint |

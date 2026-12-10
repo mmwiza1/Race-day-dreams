@@ -311,7 +311,9 @@ object DashboardAnalytics {
             "CHEST" -> MuscleGroup.CHEST
             "UPPER_BACK",
             "LATS" -> MuscleGroup.BACK
-            "SHOULDERS" -> MuscleGroup.SHOULDERS
+            // NECK (0.24 7C) sits with the upper trapezius / shoulder girdle display group.
+            "SHOULDERS",
+            "NECK" -> MuscleGroup.SHOULDERS
             "BICEPS",
             "TRICEPS",
             "FOREARMS" -> MuscleGroup.ARMS
@@ -551,6 +553,7 @@ object DashboardAnalytics {
         // a primary area of the exercise, so secondary involvement never duplicates the shares.
         val secondary = mutableMapOf<MuscleGroup, Int>()
         for (session in inPeriod) for (block in session.exercises()) {
+            if (!ExerciseCatalog.countsTowardsStrengthAnalytics(block.exercise().id())) continue
             val meta = metadata(block.exercise()) ?: continue
             if (meta.primaryAreas().isEmpty()) continue
             val primaryGroups = meta.primaryAreas().map(::muscleGroup).toSet()
@@ -609,6 +612,7 @@ object DashboardAnalytics {
         val groupNames = mutableMapOf<MuscleGroup, MutableSet<String>>()
         for (session in inPeriod) for (block in session.exercises()) {
             val exercise = block.exercise()
+            if (!ExerciseCatalog.countsTowardsStrengthAnalytics(exercise.id())) continue
             metadata(exercise)?.primaryAreas()?.forEach { area ->
                 groupNames.getOrPut(muscleGroup(area)) { mutableSetOf() } += exercise.name()
             }

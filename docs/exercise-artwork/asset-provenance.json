@@ -212,6 +212,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_bodyweight_cossack_squat.webp",
+      "bytes": 38484,
+      "sha256": "abefba0f157b90ccfc241d20f122888b4a5ca8a4d4b84f28cb6458a2d2c7af3f",
+      "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment and framing before bundling; restored byte-identical in 0.24 Part 7C from the 0.23 production file guide_cossack_squat.webp (main 524a3357) for the bodyweight variation it depicts",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_bodyweight_curtsy_lunge.webp",
       "bytes": 38242,
       "sha256": "aa650a44369d7fd4ea57c12561ed4c25d205cda6909918a38a2491b579d17b88",
@@ -251,6 +258,13 @@
       "bytes": 35068,
       "sha256": "947592fc7270e9502c547cfb31edce9dd6fcb5f19ad6b79a118e7e72e3731c26",
       "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment, full framing and corrected drafts before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_bodyweight_tibialis_raise.webp",
+      "bytes": 34118,
+      "sha256": "ac3e6550ef341c2f1c6cfb90d2317557f0943934190e77430b3e97bcb3316216",
+      "creation": "Original project image generation, 23 October 2026; individually reviewed movement, equipment and corrected framing before bundling; restored byte-identical in 0.24 Part 7C from the 0.23 production file guide_tibialis_raise.webp (main 524a3357) for the bodyweight variation it depicts",
       "licence": "MIT project contribution"
     },
     {

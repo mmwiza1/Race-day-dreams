@@ -58,6 +58,14 @@ not changed. Counts by difference type (an exercise can have several): drawn wit
 group 173; coaching secondary not drawn 62; anatomical primary not coaching primary 38; coaching
 primary not anatomical primary 19.
 
+## Part 7C: mobility (9 shipped, 49 staged)
+
+| Family | Shipped | Guides + maps | Art | Staged awaiting art |
+|---|---|---|---|---|
+| Mobility, stretching, activation | 9 (`MobilityCatalogue024.kt`) | 9 | 9 (7 routine images, 2 restored pre-0.24) | 49 (`7c-staged-mobility.json`) |
+
+Catalogue total: **311**. `ExerciseGuidanceAudit` 311/311; jvmTest 753/0; legacy CSV 210 rows.
+
 ## Validation
 
 - `:sharedDomain:jvmTest`: 742 tests, 0 failures (after I-3).

@@ -1795,7 +1795,7 @@ object ExerciseMetadataCatalog {
         for (entry in FocusedCatalogueAdditions.entries) {
             check(out.put(entry.metadata.exerciseId(), entry.metadata) == null)
         }
-        for (entry in CatalogueAdditions024.entries) {
+        for (entry in CatalogueAdditions024.entries + MobilityCatalogue024.entries) {
             check(out.put(entry.metadata.exerciseId(), entry.metadata) == null)
         }
         val canonicalIds = ExerciseCatalog.definitions().map { it.exercise().id() }.toSet()
