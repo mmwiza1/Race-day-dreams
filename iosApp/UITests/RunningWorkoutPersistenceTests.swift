@@ -109,6 +109,14 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
             tap(label, in: app)
             let keyboard = app.keyboards.firstMatch
             XCTAssertTrue(keyboard.waitForExistence(timeout: 10))
+            // Load opens a decimal pad, while repetitions use the standard iOS keyboard.
+            let firstDigit = keyboard.keys[String(value.prefix(1))]
+            if !firstDigit.exists {
+                let numbers = keyboard.keys["more"]
+                XCTAssertTrue(numbers.waitForExistence(timeout: 5))
+                numbers.tap()
+            }
+            XCTAssertTrue(firstDigit.waitForExistence(timeout: 5))
             for digit in value { keyboard.keys[String(digit)].tap() }
             tapBarButton("Hide keyboard", in: app)
         }
@@ -117,7 +125,13 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
             enterNumber(load, inField: "Load (kg)")
             enterNumber("5", inField: "Actual repetitions")
             tap("Add set", in: app)
-            XCTAssertTrue(reveal("Set 1: \(load) kg total × 5 reps", in: app))
+            let savedSet = control("Set 1: \(load) kg total × 5 reps", in: app)
+            // Added sets appear above their entry fields, so reveal the row from below.
+            for _ in 0..<3 where !savedSet.isHittable {
+                app.swipeDown()
+                settle()
+            }
+            XCTAssertTrue(savedSet.isHittable, "The logged set should show its load basis and reps.")
         }
 
         addBenchSet("40")

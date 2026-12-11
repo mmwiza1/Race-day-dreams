@@ -35,8 +35,10 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   the API 35 APK and upgrade fixture. Use them for the mandatory authentic signed upgrade.
   The authentic signed upgrade passed on API 28 with all 45 fixture rows and both preference
   files intact. Read the verification record for the exact signing and candidate evidence.
-  Apple verification continues in run 48797581029 on the corrected test head `ea153b6a` and
-  run 48747585200 attempt 2 for device artifacts. Verify both before squash-merging.
+  Apple device artifacts passed in run 48747585200 attempt 2 and were downloaded and checked.
+  Simulator run 48797581029 passed 24 of 25 XCTest cases. It exposed a keyboard-layout selection
+  mistake in the historical test, now corrected. The final simulator retry must pass before
+  merge. Reuse the earlier Android matrix and signed upgrade for the unchanged production tree.
 - **Merge conditions:** verify exact production source, complete Android and Apple gates, emulator
   signed upgrade with representative retained data, packaging and signing identity before merging.
   Verify the rolling release and downloadable artifacts after merging.

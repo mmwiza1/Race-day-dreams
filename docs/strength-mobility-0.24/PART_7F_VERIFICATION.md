@@ -49,6 +49,12 @@ The non-debuggable local release-signed APK is 25,770,844 bytes, compared with t
 - The exact CI-sourced candidate signed for this local test measures 25,770,844 bytes, SHA-256 `a3f906bcf1cef189f3b26c1a0bf75f2e1d3f5d12d80f07280b0a14fba20e72e1`. Publication must verify its own released file. This rehearsal does not establish the final downloadable hash.
 - [Multiplatform retry 48797581029](https://github.com/mmwiza1/Race-day-dreams/actions/runs/48797581029) runs the corrected XCTest at `ea153b6a5c505ed5dbdaa35ef88d149cf723fe0d`. Android performance, packaging and screenshot inputs remain identical to the verified Android run. The device artifact-upload retry is attempt 2 of [48747585200](https://github.com/mmwiza1/Race-day-dreams/actions/runs/48747585200/attempts/2).
 
+## Second simulator attempt
+
+[Run 48797581029](https://github.com/mmwiza1/Race-day-dreams/actions/runs/48797581029) passed focused Android, 1,451 Kotlin/Native cases, 113 shared UI cases and simulator startup. XCTest passed 24 of 25 cases. The workout suite passed four of five, the favourite passed, all 18 native-shell tests passed, and the lifecycle case passed. In the historical-workout test, the corrected selector reached the Bench Press set form and entered the load. Repetitions use the standard keyboard, whose `more` key opens the number layout. The test now switches layouts when the first digit is absent and scrolls upwards to verify and capture the newly added set. Production code is unchanged. The simulator suite still requires a green result.
+
+The targeted Apple device retry passed. The unsigned iPhone archive, IPA and universal simulator archive checksums matched. Each contains 302 production guide WebPs and identifies as `org.racedaydreams.ios`, version `0.24.0`, build `37`. No development artwork or review paths were found. The archives identify synthetic merge `981a04d6`, with the verified app tree from `bc352d11` and base `524a3357`.
+
 ## Device and accessibility acceptance
 
 On a 540 × 1,200 API 28 AOSP emulator, the catalogue navigation capture passed in light, dark and 200% text. The mobility guide test passed in the same three modes. It checks the composed description of target muscle roles. The actual figure-four captures show readable guidance and visible diagonal stripes at app scale in both themes and at 200% text. The AOSP image has no installed TalkBack service. The semantics checks and rendered screenshots do not establish physical-device screen-reader behaviour.
