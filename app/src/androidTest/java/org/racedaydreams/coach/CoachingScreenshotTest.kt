@@ -1781,7 +1781,8 @@ class CoachingScreenshotTest {
                                 )
                     ) {
                         val mistakes =
-                            requireNotNull(TechniqueGuide.forExercise(id)!!.mistakes())
+                            requireNotNull(ExerciseInstructionCatalog.find(id))
+                                .mistakes()
                                 .joinToString("\n") { "• $it" }
                         val body = compose.onNodeWithText(mistakes)
                         // This is near the page end: max scroll may prevent an arbitrary
@@ -1800,12 +1801,11 @@ class CoachingScreenshotTest {
                                     viewport.positionInRoot.y + viewport.size.height + 1f,
                         )
                         capture("exercise-$id-howto-details$suffix", "Common mistakes")
-                        compose
-                            .onNodeWithText(
-                                "Alternatives: ${requireNotNull(org.racedaydreams.domain.strength.TechniqueGuide.forExercise(id)!!.alternatives()).joinToString()}"
-                            )
-                            .performScrollTo()
-                            .assertIsDisplayed()
+                        compose.onNodeWithText("Alternatives").performScrollTo().performClick()
+                        val alternatives =
+                            requireNotNull(TechniqueGuide.forExercise(id)?.alternatives())
+                                .joinToString()
+                        compose.onNodeWithText(alternatives).performScrollTo().assertIsDisplayed()
                     }
                     back()
                     awaitExerciseSearch()
@@ -1852,6 +1852,7 @@ class CoachingScreenshotTest {
                 await("Log workout")
                 compose.onNodeWithText("Exercises").performScrollTo().performClick()
                 awaitExerciseSearch()
+                val list = compose.onNodeWithTag("exercise-browser-list")
                 val search = compose.onNodeWithTag("exercise-search")
                 search.performScrollTo().performTextReplacement("Reverse Fly")
                 androidx.test.espresso.Espresso.closeSoftKeyboard()
@@ -1864,26 +1865,28 @@ class CoachingScreenshotTest {
                 Assert.assertEquals("exercise-row-rear-delt-fly", rows.first())
                 compose.onNodeWithTag("exercise-row-rear-delt-fly").performScrollTo()
                 capture("exercise-alias-search$suffix")
+                list.performScrollToIndex(0)
                 search.performScrollTo().performTextReplacement("Forward Lunge")
                 androidx.test.espresso.Espresso.closeSoftKeyboard()
                 compose.waitForIdle()
-                compose.onNodeWithTag("exercise-row-barbell-lunge").assertExists()
+                // The expanded catalogue can place this valid alias below the visible lazy rows.
+                list.performScrollToNode(hasTestTag("exercise-row-barbell-lunge"))
+                compose.onNodeWithTag("exercise-row-barbell-lunge").assertIsDisplayed()
                 Assert.assertTrue(
                     compose
                         .onAllNodesWithTag("exercise-row-forward-lunge")
                         .fetchSemanticsNodes()
                         .isEmpty()
                 )
+                list.performScrollToIndex(0)
                 search.performScrollTo().performTextReplacement("Thruster")
                 androidx.test.espresso.Espresso.closeSoftKeyboard()
                 compose.waitForIdle()
-                compose
-                    .onNode(
-                        hasTestTag("exercise-row-thruster") and
-                            hasText("Dumbbell Thruster", substring = true)
-                    )
-                    .performScrollTo()
-                    .assertIsDisplayed()
+                val renamedThruster =
+                    hasTestTag("exercise-row-thruster") and
+                        hasText("Dumbbell Thruster", substring = true)
+                list.performScrollToNode(renamedThruster)
+                compose.onNode(renamedThruster).assertIsDisplayed()
                 capture("exercise-thruster-renamed$suffix")
                 closeScenario()
                 scenario = null
@@ -3119,6 +3122,19 @@ class CoachingScreenshotTest {
             shell("cmd uimode night").let {
                 if (it.contains("yes")) "yes" else if (it.contains("auto")) "auto" else "no"
             }
+        fun openReadyAction(label: String) {
+            val action = hasText(label) and hasClickAction()
+            compose.waitUntil(20000) {
+                compose.onAllNodes(action and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+            }
+            compose
+                .onNode(action)
+                .performScrollTo()
+                .assertIsDisplayed()
+                .assertIsEnabled()
+                .performClick()
+        }
+
         var originalFailure: Throwable? = null
         try {
             listOf("", "-dark", "-large-font").forEach { suffix ->
@@ -3142,16 +3158,11 @@ class CoachingScreenshotTest {
                     .performScrollTo()
                     .performClick()
                 await("Saved drafts")
-                compose
-                    .onNodeWithText("Templates & generated programmes")
-                    .performScrollTo()
-                    .performClick()
+                // Both screens can publish labels while their initial database reads are pending.
+                openReadyAction("Templates & generated programmes")
                 await("Templates & generation")
                 if (kind == "history") {
-                    compose
-                        .onNodeWithText("Programme revision history")
-                        .performScrollTo()
-                        .performClick()
+                    openReadyAction("Programme revision history")
                     await("Review ${programme.name()} revision 1")
                     compose
                         .onNode(hasScrollToIndexAction())
@@ -3160,11 +3171,10 @@ class CoachingScreenshotTest {
                     await("${programme.name()} · revision 1")
                     compose.onNodeWithText("${programme.name()} · revision 1").assertIsDisplayed()
                 } else {
-                    compose
-                        .onNodeWithText("Review future programme changes")
-                        .performScrollTo()
-                        .performClick()
-                    await("Review every block")
+                    openReadyAction("Review future programme changes")
+                    // API 28 software emulation can still be persisting the full durable
+                    // preview at the ordinary UI deadline. Keep the actual preview assertion.
+                    await("Review every block", timeoutMillis = 60000)
                     val workout = programme.workouts().first()
                     compose
                         .onNodeWithText(
@@ -3361,7 +3371,12 @@ class CoachingScreenshotTest {
             }
         } catch (failure: Throwable) {
             originalFailure = failure
-            android.util.Log.i("RddGate", "CAPTURE_FAILURE $kind ${failure.javaClass.name}")
+            val fontScale = context.resources.configuration.fontScale
+            android.util.Log.i(
+                "RddGate",
+                "CAPTURE_FAILURE $kind font=$fontScale ${failure.javaClass.name}",
+            )
+            runCatching { compose.onRoot().printToLog("RddGate") }
             failure.stackTrace.take(16).forEach { android.util.Log.i("RddGate", "  at $it") }
             throw failure
         } finally {
@@ -5366,8 +5381,8 @@ class CoachingScreenshotTest {
         compose.waitForIdle()
     }
 
-    private fun await(text: String) {
-        compose.waitUntil(20000) {
+    private fun await(text: String, timeoutMillis: Long = 20000) {
+        compose.waitUntil(timeoutMillis) {
             compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
         }
         compose.waitForIdle()

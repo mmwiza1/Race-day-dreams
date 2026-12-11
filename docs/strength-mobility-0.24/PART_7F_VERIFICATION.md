@@ -24,13 +24,19 @@ Owner authorised release integration on 10 December 2026. Starting head fbc73644
 - Apple run 48671703784 exposed three JVM-only `Instant.plusSeconds` calls in common Kotlin tests. These now use the existing portable epoch factory. Test values and assertions are preserved. The fresh exact head must pass Apple CI.
 - The API 28 software emulator passed the historical strength form and set-editing tests. Its host QEMU watchdog stopped the earlier emulator during the substitution test, so that attempt provides no result for the substitution. CI remains the source of required platform test outcomes.
 
+## Second release-gate results
+
+- [Android run 48673296324](https://github.com/mmwiza1/Race-day-dreams/actions/runs/48673296324) passed formatting and guidance. All three emulator jobs reached instrumentation. Two catalogue screenshot checks failed on each API because they expected the old flat guide text and assumed an exercise alias result was already composed in a lazy list. API 28 also timed out in two programme captures after clicking through the builder at 200% font scale.
+- The catalogue tests now assert the structured Common mistakes text, exercise the Alternatives disclosure, and scroll results to the retained lunge and renamed thruster. The programme captures wait until their navigation actions are enabled. Programme history passed in all three display modes on API 28. A local replacement run then timed out while the accepted review action was still visibly preparing its durable preview. Only that preview wait has a 60-second test budget. The replacement test subsequently passed in light, dark and 200% text, including revision and history safeguards. Screenshot and bounds assertions are retained. The three previously failing 200% exercise detail captures passed on a 540 × 1,200 API 28 AOSP software emulator. This local run selected those three cases. The committed test retains its full catalogue and all three display modes.
+- [Apple run 48673296316](https://github.com/mmwiza1/Race-day-dreams/actions/runs/48673296316) passed the unsigned iPhone build. GitHub annotated the separate shared-test job as losing hosted-runner communication. The simulator tests require a successful rerun on the candidate. A runner disconnect gives no simulator test result. The downloaded unsigned iPhone archive reported `org.racedaydreams.ios`, bundle version `0.24.0` and build `37`. Both unsigned device checksums matched, and the archive contained 302 production guide WebPs with no development reference or review paths.
+
 ## Local signed candidate measurements
 
 The non-debuggable local release-signed APK is 25,770,844 bytes, compared with the published 0.23 APK at 22,912,796 bytes. The local candidate grows by 2,858,048 bytes (12.474%). Packaged illustration bytes grow from 12,000,072 to 14,447,774, measured by matching compiled resource names to APK entries. Compressed DEX grows by 390,436 bytes and native libraries stay at 37,392 bytes. Both APKs contain the same bird dog bytes. The build files add no new dependency for anatomy.
 
 ## Device and accessibility acceptance
 
-Visual evidence should identify the environment, theme and text scale. Automated semantics, emulator screenshots and simulator screenshots do not establish device screen-reader behaviour.
+On a 540 × 1,200 API 28 AOSP emulator, the catalogue navigation capture passed in light, dark and 200% text. The mobility guide test passed in the same three modes. It checks the composed description of target muscle roles. The actual figure-four captures show readable guidance and visible diagonal stripes at app scale in both themes and at 200% text. The AOSP image has no installed TalkBack service. The semantics checks and rendered screenshots do not establish physical-device screen-reader behaviour.
 
 Physical checklist:
 
