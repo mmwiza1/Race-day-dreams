@@ -2,8 +2,9 @@
 
 README uses a stable rolling asset: `Race-Day-Dreams-latest-test.apk` and its own `.sha256`.
 Every feature group keeps an adjacent download link. Version labels come from the release page,
-not a hard-coded README version. Images are genuine local screenshots, one/two per row, linked
-to full-resolution originals; synthetic fixture values are explicitly labelled. The full gallery
+not a hard-coded README version. Images are genuine local screenshots in a three-column, 15-image table with 180-pixel previews
+and short visible captions, linked to full-resolution originals. Synthetic fixture values are
+explicitly labelled. The layout follows the Friends to Amigos README showcase. The full gallery
 and frozen previous README remain accessible.
 
 ## Publishing contract
@@ -36,8 +37,8 @@ publishes the PR APK. The normal merged-main publisher subsequently refreshes al
 
 ## Checks
 
-`test-showcase.py` validates local images/links, descriptive alternatives, two-image rows,
-feature/download adjacency and version-independent APK links. `test-development-assets.py`
+`test-showcase.py` validates local images/links, descriptive alternatives, visible captions, three-image rows,
+feature coverage/download adjacency and version-independent APK links. `test-development-assets.py`
 checks identical APK pairs, checksum names, corruption rejection, future versions and preserved
 assets. Release-note tests cover pinned preview URLs and missing images. Final acceptance also
 requires rendered desktop/mobile inspection and real public asset/version/checksum verification.

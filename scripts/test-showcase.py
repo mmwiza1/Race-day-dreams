@@ -12,20 +12,40 @@ GROUPS = ('Get Started', 'Running Coach', 'Strength and Gym', 'Progress and Perf
 
 def validate(text, root):
     images = re.findall(r'<img\s+[^>]*src="([^"]+)"[^>]*alt="([^"]+)"[^>]*>', text)
-    if len(images) < 12:
-        raise ValueError('Feature showcase requires real screenshots')
+    if len(images) != 15:
+        raise ValueError('Feature showcase requires 15 real screenshots')
+    if len({path for path, _ in images}) != len(images):
+        raise ValueError('Showcase screenshots must be unique')
     for path, label in images:
         if not path.startswith('docs/screenshots/') or not (root / path).is_file() or len(label) < 15:
             raise ValueError('Missing screenshot or descriptive alternative')
         if f'href="{path}"' not in text:
             raise ValueError('Screenshot must link to full-resolution original')
-    for line in text.splitlines():
-        if line.count('<img ') > 2:
-            raise ValueError('At most two screenshots per row')
+    rows = [line for line in text.splitlines() if '<img ' in line]
+    if len(rows) != 5 or any(line.count('<img ') != 3 for line in rows):
+        raise ValueError('Showcase requires five three-column screenshot rows')
+    for row in rows:
+        cells = row.strip('|').split('|')
+        if len(cells) != 3 or any('<br>' not in cell or not cell.split('<br>', 1)[1].strip() for cell in cells):
+            raise ValueError('Each screenshot needs a visible caption')
+    if any('width="180"' not in tag for tag in re.findall(r'<img\s+[^>]*>', text)):
+        raise ValueError('Use consistent 180-pixel screenshot previews')
     for group in GROUPS:
         section = text.split('### ' + group + '\n', 1)[1].split('\n### ', 1)[0].split('\n## ', 1)[0]
-        if '<img ' not in section:
-            raise ValueError('Each feature needs screenshots')
+        if not section.strip():
+            raise ValueError('Each feature needs its description')
+    coverage = (
+        ('starting-path-light.png', 'home.png'),
+        ('training-plan.png', 'live-refined-statistics.png'),
+        ('strength-home.png', 'gym-now.png', 'strength-programme-builder.png',
+         'exercise-library-refined.png', 'bouldering-home.png'),
+        ('progress.png', 'progress-strength-focus.png'),
+        ('training-recovery.png',),
+        ('settings.png', 'storage-management.png'),
+    )
+    paths = {path for path, _ in images}
+    if any('docs/screenshots/' + name not in paths for group in coverage for name in group):
+        raise ValueError('Keep representative screenshots for every feature group')
     # One direct download after the curated showcase rather than one between every pair.
     features = text.split('## Features\n', 1)[1].split('\n## ', 1)[0]
     if DOWNLOAD not in features.rsplit('<img ', 1)[1]:
@@ -66,11 +86,31 @@ class ShowcaseTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate(bad, ROOT)
 
-    def test_feature_group_without_screenshots_is_rejected(self):
+    def test_feature_group_without_description_is_rejected(self):
         begin = self.text.index('### Health and Recovery')
         end = self.text.index('### Privacy and Data Ownership', begin)
         with self.assertRaises(ValueError):
-            validate(self.text[:begin] + '### Health and Recovery\n\nText only.\n\n' + self.text[end:], ROOT)
+            validate(self.text[:begin] + '### Health and Recovery\n\n' + self.text[end:], ROOT)
+
+    def test_missing_caption_is_rejected(self):
+        with self.assertRaises(ValueError):
+            validate(self.text.replace('<br>Choose running, strength or both.', ''), ROOT)
+
+    def test_duplicate_screenshot_is_rejected(self):
+        with self.assertRaises(ValueError):
+            validate(self.text.replace('dream-route-london.png', 'home.png'), ROOT)
+
+    def test_missing_screenshot_is_rejected(self):
+        with self.assertRaises(ValueError):
+            validate(self.text.replace('<img ', '<removed ', 1), ROOT)
+
+    def test_inconsistent_preview_width_is_rejected(self):
+        with self.assertRaises(ValueError):
+            validate(self.text.replace('width="180"', 'width="280"', 1), ROOT)
+
+    def test_screenshot_row_without_three_columns_is_rejected(self):
+        with self.assertRaises(ValueError):
+            validate(self.text.replace('</a><br>', '</a>\n<br>', 1), ROOT)
 
     def test_stable_unsigned_ios_downloads_follow_android_link(self):
         base = DOWNLOAD.rsplit('/', 1)[0] + '/Race-Day-Dreams-latest-'
