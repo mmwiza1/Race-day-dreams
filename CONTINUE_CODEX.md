@@ -38,9 +38,11 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   Apple device artifacts passed in run 48747585200 attempt 2 and were downloaded and checked.
   Simulator run 48797581029 exposed a historical XCTest keyboard-selection mistake. Run
   48815451801 passed the repaired input path and exposed a production iOS deletion-return defect.
-  The 7F record describes the correction and affected tests. The prior signed upgrade and
-  Android matrix describe the older candidate. Verify the corrected source through the required
-  Apple and Android gates and rerun the real signed upgrade using the new API 35 APK.
+  The correction is in `95cf15e8`. Android run 48860033974 attempt 2, canonical commit
+  `8b26cc59`, and a fresh authentic signed upgrade all passed on that source. Apple run
+  48860033861 passed Native, shared UI, simulator startup and device builds. Its XCTest step
+  timed out with launch and termination errors. Review the targeted simulator job retry on
+  that run. Merge only after XCTest and the visual evidence are verified.
 - **Merge conditions:** verify exact production source, complete Android and Apple gates, emulator
   signed upgrade with representative retained data, packaging and signing identity before merging.
   Verify the rolling release and downloadable artifacts after merging.
