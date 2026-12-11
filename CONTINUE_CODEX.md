@@ -33,8 +33,10 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   Full Android validation passed on `bc352d11` in run 48747585140. Canonical commit `c8558d7d`
   carries the verified images and matching source fingerprint. The 7F verification record links
   the API 35 APK and upgrade fixture. Use them for the mandatory authentic signed upgrade.
-  Apple run 48747585200 passed Kotlin/Native and simulator startup. Its device artifact upload
-  and XCTest run require successful retries. The verification record tracks both.
+  The authentic signed upgrade passed on API 28 with all 45 fixture rows and both preference
+  files intact. Read the verification record for the exact signing and candidate evidence.
+  Apple verification continues in run 48797581029 on the corrected test head `ea153b6a` and
+  run 48747585200 attempt 2 for device artifacts. Verify both before squash-merging.
 - **Merge conditions:** verify exact production source, complete Android and Apple gates, emulator
   signed upgrade with representative retained data, packaging and signing identity before merging.
   Verify the rolling release and downloadable artifacts after merging.
