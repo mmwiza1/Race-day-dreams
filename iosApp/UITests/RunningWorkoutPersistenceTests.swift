@@ -98,15 +98,19 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         XCTAssertTrue(control("Log a past workout", in: app).waitForExistence(timeout: 15))
         tap("Find an exercise", in: app)
         app.typeText("Bench Press")
-        tap("Hide keyboard", in: app)
-        tap("Bench Press", in: app)
+        tapBarButton("Hide keyboard", in: app)
+        // The search field also has the label "Bench Press" after entry. Select the result button.
+        let benchPressResult = app.buttons["Bench Press"].firstMatch
+        XCTAssertTrue(benchPressResult.waitForExistence(timeout: 15))
+        XCTAssertTrue(benchPressResult.isHittable)
+        benchPressResult.tap()
 
         func enterNumber(_ value: String, inField label: String) {
             tap(label, in: app)
             let keyboard = app.keyboards.firstMatch
             XCTAssertTrue(keyboard.waitForExistence(timeout: 10))
             for digit in value { keyboard.keys[String(digit)].tap() }
-            tap("Hide keyboard", in: app)
+            tapBarButton("Hide keyboard", in: app)
         }
 
         func addBenchSet(_ load: String) {

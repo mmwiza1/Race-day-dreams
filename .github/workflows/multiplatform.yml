@@ -115,8 +115,9 @@ jobs:
       contents: read
       pull-requests: read
     runs-on: macos-26-intel
-    # Allow the simulator verification steps to finish and upload evidence on slower hosts.
-    timeout-minutes: 110
+    # Run 48747585200 took about 68 minutes before XCTest began. Keep enough of the
+    # job budget for its existing 75-minute XCTest step and result uploads.
+    timeout-minutes: 150
     # Part 6B: pin Xcode 26.6 (build 17F113), the runner image's verified default (image
     # macos-26 20260824.0517 installs 26.0.1–26.6). The first step fails clearly if it disappears.
     env:

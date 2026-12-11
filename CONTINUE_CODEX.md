@@ -30,9 +30,11 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 - **Integration progress:** `8b0846cf` prepared the release and `be2ee2ce` corrected test
   inventory and Kotlin/Native portability. The second ready run found stale Android screenshot
   assertions. Its unsigned iPhone build passed and the separate simulator runner disconnected.
-  The catalogue and programme capture corrections passed targeted API 28 testing. The 7F
-  verification record tracks the final ready workflows. Reuse the successful API 35 release APK
-  and `upgrade-seed-api-35` artifacts for the mandatory authentic signed upgrade before merging.
+  Full Android validation passed on `bc352d11` in run 48747585140. Canonical commit `c8558d7d`
+  carries the verified images and matching source fingerprint. The 7F verification record links
+  the API 35 APK and upgrade fixture. Use them for the mandatory authentic signed upgrade.
+  Apple run 48747585200 passed Kotlin/Native and simulator startup. Its device artifact upload
+  and XCTest run require successful retries. The verification record tracks both.
 - **Merge conditions:** verify exact production source, complete Android and Apple gates, emulator
   signed upgrade with representative retained data, packaging and signing identity before merging.
   Verify the rolling release and downloadable artifacts after merging.
