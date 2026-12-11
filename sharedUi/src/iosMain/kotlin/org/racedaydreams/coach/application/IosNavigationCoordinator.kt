@@ -107,15 +107,19 @@ class IosNavigationCoordinator(
     }
 
     /**
-     * Back from [entry]: pops it (and anything above it). Ignored if it is no longer on a stack.
+     * Back from [entry]: pops it (and anything above it). If [skipPrevious] is the immediate
+     * parent, pops that too, keeping the stack root. Ignored if [entry] has already been removed.
      */
-    fun back(from: IosContext, entry: IosEntry) {
+    fun back(from: IosContext, entry: IosEntry, skipPrevious: IosRoute? = null) {
         val stack = stackOf(from) ?: return
         val entries = stack.entries
         val index = entries.indexOfFirst { it.id == entry.id }
         if (index < 0) return
         if (index > 0) {
-            stack.popTo(entries[index - 1])
+            val previous = entries[index - 1]
+            val target =
+                if (index > 1 && previous.route == skipPrevious) entries[index - 2] else previous
+            stack.popTo(target)
             return
         }
         when (from) {

@@ -18,6 +18,7 @@ This development build expands the exercise catalogue and makes it easier to und
 ## Fixes
 
 - The running routine uses the bodyweight walking-lunge illustration.
+- After deleting a recorded strength workout on iPhone, the app returns to the list once the change is saved.
 - Band and machine setting labels are kept separate from weight-based volume and personal bests. Mobility entries remain in workout history without inflating strength totals.
 
 ## Known limitations

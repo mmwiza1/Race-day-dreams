@@ -42,8 +42,8 @@ internal constructor(
 ) {
     fun open(route: IosRoute) = coordinator.open(context, route)
 
-    /** Back from this screen. Repeated or late calls are ignored. */
-    fun back() = coordinator.back(context, entry)
+    /** Back from this screen. Optionally skip a detail screen that no longer has a record. */
+    fun back(skipPrevious: IosRoute? = null) = coordinator.back(context, entry, skipPrevious)
 
     /** Finishes this screen on [route], with Back to the nearest [returnTo] below it. */
     fun replace(returnTo: IosRoute, route: IosRoute) =
@@ -495,9 +495,11 @@ internal fun IosRouteScreen(
                         delete =
                             editing?.let { workout ->
                                 {
-                                    session.services.strength.deleteStrength(workout.id())
-                                    nav.back()
-                                    nav.back()
+                                    session.services.strength.deleteStrength(workout.id()) {
+                                        nav.back(
+                                            skipPrevious = IosRoute.StrengthRecord(workout.id())
+                                        )
+                                    }
                                 }
                             },
                         back = { nav.back() },

@@ -36,9 +36,11 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   The authentic signed upgrade passed on API 28 with all 45 fixture rows and both preference
   files intact. Read the verification record for the exact signing and candidate evidence.
   Apple device artifacts passed in run 48747585200 attempt 2 and were downloaded and checked.
-  Simulator run 48797581029 passed 24 of 25 XCTest cases. It exposed a keyboard-layout selection
-  mistake in the historical test, now corrected. The final simulator retry must pass before
-  merge. Reuse the earlier Android matrix and signed upgrade for the unchanged production tree.
+  Simulator run 48797581029 exposed a historical XCTest keyboard-selection mistake. Run
+  48815451801 passed the repaired input path and exposed a production iOS deletion-return defect.
+  The 7F record describes the correction and affected tests. The prior signed upgrade and
+  Android matrix describe the older candidate. Verify the corrected source through the required
+  Apple and Android gates and rerun the real signed upgrade using the new API 35 APK.
 - **Merge conditions:** verify exact production source, complete Android and Apple gates, emulator
   signed upgrade with representative retained data, packaging and signing identity before merging.
   Verify the rolling release and downloadable artifacts after merging.

@@ -160,7 +160,12 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         tap("Delete workout", in: app)
         XCTAssertTrue(alert.waitForExistence(timeout: 15))
         alert.buttons["Delete"].tap()
+        XCTAssertTrue(
+            control("Strength records", in: app).waitForExistence(timeout: 15),
+            "Deleting a workout should return to the strength records: \(app.debugDescription)"
+        )
         XCTAssertTrue(reveal("No recorded working-set records yet.", in: app))
+        attachScreenshot("ios-024-historical-deleted", app)
     }
 
     func testSharedNavigationOpensTrainingProgress() {

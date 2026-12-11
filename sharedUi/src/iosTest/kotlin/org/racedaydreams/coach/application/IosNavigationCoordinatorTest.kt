@@ -229,6 +229,38 @@ class IosNavigationCoordinatorTest {
     }
 
     @Test
+    fun confirmedStrengthDeletionPopsTheEditAndItsMatchingDetailOnce() {
+        val context = tab(IosTab.STRENGTH)
+        val detail = IosRoute.StrengthRecord("deleted-workout")
+        coordinator.open(context, IosRoute.StrengthRecords)
+        coordinator.open(context, detail)
+        coordinator.open(context, IosRoute.StrengthLog(detail.activityId))
+        val edit = top(IosTab.STRENGTH)
+
+        coordinator.back(context, edit, skipPrevious = detail)
+        coordinator.back(context, edit, skipPrevious = detail)
+        assertEquals(
+            listOf(IosRoute.StrengthHome, IosRoute.StrengthRecords),
+            shell.stack(IosTab.STRENGTH).routes,
+        )
+    }
+
+    @Test
+    fun backKeepsAnUnrelatedWorkoutDetail() {
+        val context = tab(IosTab.STRENGTH)
+        val detail = IosRoute.StrengthRecord("another-workout")
+        coordinator.open(context, detail)
+        coordinator.open(context, IosRoute.StrengthLog("deleted-workout"))
+
+        coordinator.back(
+            context,
+            top(IosTab.STRENGTH),
+            skipPrevious = IosRoute.StrengthRecord("deleted-workout"),
+        )
+        assertEquals(listOf(IosRoute.StrengthHome, detail), shell.stack(IosTab.STRENGTH).routes)
+    }
+
+    @Test
     fun backFromACoveredScreenPopsEverythingAboveIt() {
         coordinator.open(tab(IosTab.HOME), IosRoute.Baseline)
         val baseline = top(IosTab.HOME)

@@ -55,6 +55,14 @@ The non-debuggable local release-signed APK is 25,770,844 bytes, compared with t
 
 The targeted Apple device retry passed. The unsigned iPhone archive, IPA and universal simulator archive checksums matched. Each contains 302 production guide WebPs and identifies as `org.racedaydreams.ios`, version `0.24.0`, build `37`. No development artwork or review paths were found. The archives identify synthetic merge `981a04d6`, with the verified app tree from `bc352d11` and base `524a3357`.
 
+## iOS historical deletion correction
+
+[Run 48815451801](https://github.com/mmwiza1/Race-day-dreams/actions/runs/48815451801) progressed through saving a historical workout, finding its PB, editing the load, and the Keep and Delete confirmations. It failed the final records-screen assertion. The iOS editor called Back twice with the same route entry. The coordinator intentionally ignores callbacks from an entry already popped, leaving the deleted workout detail above the list.
+
+The editor now waits for the existing transactional delete and snapshot publication. Its completion returns to the originating screen in one stack operation, skipping only the matching deleted detail if it is the immediate parent. Failed persistence leaves the editor open. Native coordinator tests cover the matching detail, repeated callbacks and an unrelated detail. The Android SQLite failure-injection test covers unchanged data on failure and committed state at completion. The XCTest asserts the return to Strength records and the recalculated working-set records. The four focused Android persistence tests passed on a local API 28 emulator.
+
+This is a production fix. The earlier Android and Apple binaries, canonical screenshot fingerprint and signed 36 → 37 proof describe the earlier candidate. Re-run the required release checks and use the updated CI APK for the signed rehearsal before merge.
+
 ## Device and accessibility acceptance
 
 On a 540 × 1,200 API 28 AOSP emulator, the catalogue navigation capture passed in light, dark and 200% text. The mobility guide test passed in the same three modes. It checks the composed description of target muscle roles. The actual figure-four captures show readable guidance and visible diagonal stripes at app scale in both themes and at 200% text. The AOSP image has no installed TalkBack service. The semantics checks and rendered screenshots do not establish physical-device screen-reader behaviour.
