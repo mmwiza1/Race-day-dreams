@@ -31,7 +31,27 @@ Bulgarian split squat. Owner visual approval remains pending.
 
 The alternating overhead triceps extension failed the mechanics criterion. Its
 [rejected card](review/rejected/q-rope/q-rope-alternating-overhead-triceps-extension.webp)
-illustrates the rope clearance and upper-arm issues. Four
-[gym configuration studies](GYM_CONFIGURATION_REVIEW.md) remain provisional.
+illustrates the rope clearance and upper-arm issues. The [initial gym configuration studies](GYM_CONFIGURATION_REVIEW.md) remain available as reference.
 Lossless masters under `working/` preserve reusable poses and equipment studies for future
 illustration. They remain development assets.
+
+## Gym variation expansion
+
+These nine additional illustrations all scored 92–94/100. Every criterion met the 80% floor.
+Card-sized and full-size comparisons use the original approved benchmark. The final combination
+corrects the initial repeated lead by switching the front leg and opposite arm while keeping the
+same view. The rejected version is in the [correction register](artwork-review-history.json).
+The overhead cards show one representative step and distinguish all five grips at card size.
+The original 59 reviewed files remain byte-identical.
+
+| Group | Additional candidates | Full-size sheets | 328 × 219 cards |
+| --- | ---: | --- | --- |
+| Floor exercise and rows | 3 | [Full](review/gym-variations-floor-and-rows-full-size.webp) | [Card](review/gym-variations-floor-and-rows-card-size.webp) |
+| Overhead March equipment | 5 | [Full](review/gym-variations-overhead-march-full-size.webp) | [Card](review/gym-variations-overhead-march-card-size.webp) |
+| Jump combination | 1 | [Full](review/gym-variations-jump-combination-full-size.webp) | [Card](review/gym-variations-jump-combination-card-size.webp) |
+
+Nine more WebPs add 366,034 bytes. All 68 author-reviewed candidate WebPs total
+3,086,176 bytes (3.09 MB) before packaging. Owner visual approval is pending. Four retained
+lossless masters add reusable chest-held ball, thigh-supported row, paired overhead bell and
+opposite-lead landing positions. The per-image [register](artwork-review.json) records the
+individual quality decisions, original and optimised sizes, source hashes and retained paths.

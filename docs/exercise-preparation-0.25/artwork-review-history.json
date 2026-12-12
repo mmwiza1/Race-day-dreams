@@ -698,5 +698,40 @@
       "sha256": "bc8101bbe356c555719f14efd7e25b69482c969b391ddd4a7dbe12c9db3c1e18",
       "retainedMaster": null
     }
+  },
+  {
+    "family": "gym",
+    "id": "jumping-lunge-jump-squat-combination",
+    "decision": "correction required",
+    "score": {
+      "anatomy": 23,
+      "rendering": 19,
+      "consistency": 18,
+      "mechanics": 12,
+      "identity": 9,
+      "composition": 4
+    },
+    "total": 85,
+    "notes": "Both split landings use the same lead leg and arm. Rejected even though individual poses look plausible.",
+    "benchmark": "../../app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+    "path": "review/prior/jumping-lunge-jump-squat-combination-attempt-1.webp",
+    "dimensions": [
+      328,
+      219
+    ],
+    "format": "WEBP",
+    "bytes": 9802,
+    "sha256": "bdbe3eb6dfa2e625226c3e2274eeb334cefab6094652e4f6fc35a243b0a80bfa",
+    "source": {
+      "method": "OpenAI image generation using the approved Bulgarian split squat benchmark and movement references",
+      "fileName": "exec-bbf3cbe8-40ac-4d96-8c89-8096a9db6800.png",
+      "nativeDimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1747144,
+      "sha256": "228f14b27e2a959efb8b3cbc1cc4a9ea1e81baf572777c1e4851966106d82fb5",
+      "retainedMaster": null
+    }
   }
 ]

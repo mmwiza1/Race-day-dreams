@@ -83,3 +83,24 @@ low-anchor dynamic squat. The manufacturer's timed sessions support grip and wor
 logging on the existing timed IDs. No separate anti-rotation or glute-only action was established.
 Uncaptioned rotational and power fragments remain leads pending a full sequence and a readable
 mount, working strand, return strand and reset.
+
+## Part 8E.2 follow-up on overhead extension
+
+Re-read S2 at four frames per second between 00:20.2 and 00:23.2. The mount is in front of the
+athlete around head height. One hand reaches towards the mount while the other travels behind
+the skull. The crop does not resolve the side offset or near/far hand path. The upper arm also
+appears to change angle, which leaves the original elbow-isolation interpretation provisional.
+The fixed-machine comparison does not establish the Q-Rope routing.
+
+The launch page had seven additional embedded media URLs. Three renderings showed the same
+dark montage. Other media show mounting, seated or standing pulling, or short mixed-workout
+fragments. The gym montages did not show a continuous, unoccluded overhead elbow cycle with
+identifiable strands. The manufacturer US storefront search and European publishing search
+returned no triceps entry. The evidence still supports withholding the exercise and all technique
+instructions. Retain the investigation ID and rejected artwork for traceability. Resume only
+with manufacturer instructions or a clear continuous demonstration from both the side and
+three-quarter angles. Specifically verify the elbow action, mount orientation, working strand
+and its clearance around the head and neck, hand transfers and return strand.
+[US launch media](https://qropeusa.com/pages/q-rope) ·
+[Rack montage](https://cdn.shopify.com/videos/c/o/v/0772442c07264d99a7bb74adf73c6f8f.mp4) ·
+[Gym montage](https://cdn.shopify.com/videos/c/o/v/eecf1788bcd64d3293fbd7a4123430a2.mp4)

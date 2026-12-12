@@ -2098,5 +2098,320 @@
       "sha256": "836fdbc0271ab1445b5e76352412300466888329fa3067a838d1cfcb9408248f",
       "retainedMaster": null
     }
+  },
+  {
+    "family": "gym",
+    "id": "medicine-ball-dead-bug",
+    "decision": "author accepted pending owner approval",
+    "score": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "total": 94,
+    "notes": "Fixed two-hand ball over the chest, distinct tabletop and near-heel hover. Top-to-bottom composition keeps the ball and heel readable.",
+    "benchmark": "../../app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+    "path": "artwork/gym/guide_medicine_ball_dead_bug.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "format": "WEBP",
+    "bytes": 43316,
+    "sha256": "3adefac334833e0e02d076cdc136a1ecd88e68ea76c329e7f11034a1520b013f",
+    "source": {
+      "method": "OpenAI image generation using the approved Bulgarian split squat benchmark and movement references",
+      "fileName": "exec-f4fc6aa8-45e8-4bc4-b3ec-e81c648dd35f.png",
+      "nativeDimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1577837,
+      "sha256": "cce0d293767c8b8b372c1ce0239b3a55e57742c6ccc41fe732c5e34bc9d6c046",
+      "retainedMaster": "working/gym/medicine-ball-dead-bug.png"
+    }
+  },
+  {
+    "family": "gym",
+    "id": "standing-single-arm-staggered-stance-dumbbell-row",
+    "decision": "author accepted pending owner approval",
+    "score": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "total": 94,
+    "notes": "One weight; free hand and opposite lead foot stay stable. Dumbbell finishes beside the waist without changes in stance.",
+    "benchmark": "../../app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+    "path": "artwork/gym/guide_standing_single_arm_staggered_stance_dumbbell_row.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "format": "WEBP",
+    "bytes": 43992,
+    "sha256": "47ab04eb404d6eb5b8010a5b0b984624c8ad3e522e391d3e1baed9cf05dcdffd",
+    "source": {
+      "method": "OpenAI image generation using the approved Bulgarian split squat benchmark and movement references",
+      "fileName": "exec-fa4f187f-f66b-4833-909f-ccd0400f1d34.png",
+      "nativeDimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1547374,
+      "sha256": "ed3acf46ffbaba23dca457a2c246a9de254354583458d7cb314d6c3aa16f1ac6",
+      "retainedMaster": "working/gym/standing-single-arm-staggered-stance-dumbbell-row.png"
+    }
+  },
+  {
+    "family": "gym",
+    "id": "standing-bilateral-staggered-stance-dumbbell-row",
+    "decision": "author accepted pending owner approval",
+    "score": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 18,
+      "identity": 9,
+      "composition": 4
+    },
+    "total": 93,
+    "notes": "Both weights read at card size. The torso remains hinged and both grips and lead foot stay unchanged; far elbow is partly occluded.",
+    "benchmark": "../../app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+    "path": "artwork/gym/guide_standing_bilateral_staggered_stance_dumbbell_row.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "format": "WEBP",
+    "bytes": 47736,
+    "sha256": "02de8a98044b94e3d0bee507b68ba4efe673a0abc355eca904a428f1ad0e598e",
+    "source": {
+      "method": "OpenAI image generation using the approved Bulgarian split squat benchmark and movement references",
+      "fileName": "exec-83dcf7e8-27b3-478e-ae5d-8160e96456a4.png",
+      "nativeDimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1638772,
+      "sha256": "ecb081b4d14109afa617654bc3eb52a5f306325be04ce01e64911ae5bf7207dd",
+      "retainedMaster": null
+    }
+  },
+  {
+    "family": "gym",
+    "id": "overhead-march-single-dumbbell",
+    "decision": "author accepted pending owner approval",
+    "score": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "total": 94,
+    "notes": "One fixed overhead dumbbell, unweighted hand clear, opposite knee lifts without a change in shoulder position.",
+    "benchmark": "../../app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+    "path": "artwork/gym/guide_overhead_march_single_dumbbell.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "format": "WEBP",
+    "bytes": 33080,
+    "sha256": "ade7237d359015f4a2c0df38a6c98226ef17bb7d490349144644235af1a8ff70",
+    "source": {
+      "method": "OpenAI image generation using the approved Bulgarian split squat benchmark and movement references",
+      "fileName": "exec-2cafadb1-e0b2-4a15-bfcf-531d612a8cbc.png",
+      "nativeDimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1534492,
+      "sha256": "a3690d095bb093654a556902bbf4edba03e0157e180aca32ec7772d2fc9613d6",
+      "retainedMaster": null
+    }
+  },
+  {
+    "family": "gym",
+    "id": "overhead-march-double-dumbbell",
+    "decision": "author accepted pending owner approval",
+    "score": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "total": 94,
+    "notes": "One separate dumbbell above each shoulder, both wrists stacked and one knee lifted. Both weights remain distinct at card size.",
+    "benchmark": "../../app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+    "path": "artwork/gym/guide_overhead_march_double_dumbbell.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "format": "WEBP",
+    "bytes": 35356,
+    "sha256": "82666fb7c58c1566b04cc471abcf559e16bd91cfca09db693225eede50ae512d",
+    "source": {
+      "method": "OpenAI image generation using the approved Bulgarian split squat benchmark and movement references",
+      "fileName": "exec-ebbbb163-2ffe-405e-8aec-329eca95ea95.png",
+      "nativeDimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1560020,
+      "sha256": "c32d1fe342510f56957747831f93745f4c375e3c4d14eb392532841d233cc1ca",
+      "retainedMaster": null
+    }
+  },
+  {
+    "family": "gym",
+    "id": "overhead-march-single-kettlebell",
+    "decision": "author accepted pending owner approval",
+    "score": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 18,
+      "identity": 9,
+      "composition": 4
+    },
+    "total": 93,
+    "notes": "One secure overhead handle, body of bell outside the forearm, no bottoms-up depiction and clear opposite-side knee lift.",
+    "benchmark": "../../app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+    "path": "artwork/gym/guide_overhead_march_single_kettlebell.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "format": "WEBP",
+    "bytes": 35146,
+    "sha256": "56e7db8b42421ede1fbe5068442982e289685a425196bf5da4ec7d372f0b06e3",
+    "source": {
+      "method": "OpenAI image generation using the approved Bulgarian split squat benchmark and movement references",
+      "fileName": "exec-63d970ad-99ab-4a75-83e2-b82791fb01a9.png",
+      "nativeDimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1572582,
+      "sha256": "89379363ece4e58c1b612fab8bec895fc2ff423d73d5fbc1d13a3b578c0d26bc",
+      "retainedMaster": null
+    }
+  },
+  {
+    "family": "gym",
+    "id": "overhead-march-double-kettlebell",
+    "decision": "author accepted pending owner approval",
+    "score": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 18,
+      "identity": 9,
+      "composition": 4
+    },
+    "total": 93,
+    "notes": "Two independent conventional kettlebell grips, one clearly on each arm. Narrow upper clearance remains legible at card size.",
+    "benchmark": "../../app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+    "path": "artwork/gym/guide_overhead_march_double_kettlebell.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "format": "WEBP",
+    "bytes": 35724,
+    "sha256": "7271bd03427be91e1f29f732338c4449f6fb63ea926485598c1fd8ec7017eca6",
+    "source": {
+      "method": "OpenAI image generation using the approved Bulgarian split squat benchmark and movement references",
+      "fileName": "exec-34a61614-11a6-4163-bf1c-5e0eb60230cf.png",
+      "nativeDimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1585213,
+      "sha256": "5ac4942362ce61c9206b932ceba7393da170b73781778a97b3769d0f1f0f2248",
+      "retainedMaster": "working/gym/overhead-march-double-kettlebell.png"
+    }
+  },
+  {
+    "family": "gym",
+    "id": "overhead-march-weight-plate",
+    "decision": "author accepted pending owner approval",
+    "score": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "total": 94,
+    "notes": "Two-hand grip and both plate hand openings read clearly. The plate stays centred overhead as the knee lifts.",
+    "benchmark": "../../app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+    "path": "artwork/gym/guide_overhead_march_weight_plate.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "format": "WEBP",
+    "bytes": 36696,
+    "sha256": "226a0254a23f73b8482c47bea6474b5681e7b0a55d9539002d82ad8c2877418b",
+    "source": {
+      "method": "OpenAI image generation using the approved Bulgarian split squat benchmark and movement references",
+      "fileName": "exec-81ada6f8-e1f0-4dd3-83a4-cfbd82e3e0b9.png",
+      "nativeDimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1594663,
+      "sha256": "3816099dcc183f5e1c8fc687cb08c69f24fa045a0fb1747f92e2ab929ad49cc2",
+      "retainedMaster": null
+    }
+  },
+  {
+    "family": "gym",
+    "id": "jumping-lunge-jump-squat-combination",
+    "decision": "author accepted pending owner approval",
+    "score": {
+      "anatomy": 23,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 18,
+      "identity": 9,
+      "composition": 4
+    },
+    "total": 92,
+    "notes": "Revision retains camera orientation and shows the opposite front knee and arm in the third pose. Far/near leg switch and all contact points read at card size. The final rear knee is shallower.",
+    "benchmark": "../../app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+    "path": "artwork/gym/guide_jumping_lunge_jump_squat_combination.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "format": "WEBP",
+    "bytes": 54988,
+    "sha256": "553a920b966063ba3ca2445c16523963f44125aa70d65abf82f068b05761d585",
+    "source": {
+      "method": "OpenAI image generation using the approved Bulgarian split squat benchmark and movement references",
+      "fileName": "exec-9190f797-2dbc-4928-8cb9-1b9ce857a3a1.png",
+      "nativeDimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1738279,
+      "sha256": "99da707ca79d9f39442e4605169c6a9aa8adff79e1be1f925f8569a979076a7a",
+      "retainedMaster": "working/gym/jumping-lunge-jump-squat-combination.png"
+    }
   }
 ]

@@ -46,74 +46,166 @@ Bridge and Double-Elevated Single-Leg Hip Thrust.
 **Panels and accessible description.** With shoulders on the mat and one foot on a low step, the
 athlete lowers and lifts her hips while holding the other leg bent and clear of the floor.
 
-## Medicine Ball Dead Bug — chest-held study
+## Medicine Ball Dead Bug
 
-**Overview and equipment.** An anti-extension drill with the ball held vertically over the chest
-and the legs alternating. Use a light medicine ball and a mat. The reviewed chest-held study
-shows this configuration. Keep it as a separate proposal if the owner instead confirms thigh
-compression or an overhead lever.
+**Overview and equipment.** Practise keeping your trunk steady while alternating leg reaches.
+Use a light medicine ball you can hold securely with both hands and a flat mat.
 
-**Setup.** Lie on your back. Hold the ball in both hands over your sternum, with your arms long.
-Bring hips and knees into tabletop. Keep your ribs and pelvis steady.
+**Setup.** Lie on your back. Hold the ball over your sternum with both arms long and elbows
+soft. With your hips and knees bent, bring both shins to tabletop. Relax your head onto the mat.
 
-1. Exhale and extend one leg slowly towards the floor while the ball and opposite knee stay still.
-2. Inhale as you return the leg. Stop the reach before the pelvis tips or the back arches.
-3. Repeat on the other side. Bring both knees in before lowering the ball at the end.
+1. Exhale and slowly reach one heel away as the other knee stays above its hip.
+2. Stop before your back arches, your ribs lift, or the ball drifts. A short, bent-knee reach
+   is an appropriate starting range.
+3. Inhale as the leg returns to tabletop. Alternate until you have completed the same number
+   of clean reaches on each side.
 
-**Log.** Reps per extending side. Optional ball mass describes the implement. Related exercise:
-Dead Bug. **Image description:** The ball stays above the chest as one heel reaches away.
+**Cues, mistakes and safety.** Keep the ball centred over the chest rather than over the face.
+Avoid lifting your head, dropping the leg or holding your breath. If you cannot manage the ball
+securely, shorten the reach or practise the unloaded exercise first.
 
-## Standing Staggered-Stance Dumbbell Row — configuration drafts
+**Logging.** One extension and return on each working leg counts as one rep for that side.
+Ball weight is equipment context. Exclude it from load-based volume and mass PBs.
+**Also called:** Chest-held Medicine Ball Dead Bug, Med Ball Dead Bug. **Related:** Dead Bug
+and Dead Bug Heel Tap. **Panels:** Vertical ball hold with both legs in tabletop, then the
+near leg hovering over the mat. **Image description:** An athlete lies on a mat with a ball
+held over her chest in both hands. She extends one leg while the other stays bent.
 
-**Overview and equipment.** Stand in a short split stance and row one or two dumbbells without
-bench support. The body and loading conventions must match the confirmed variant.
+## Standing Single-Arm Staggered-Stance Dumbbell Row
 
-**Setup.** Plant both feet, soften both knees and hinge from the hips. Keep your head in line
-with the spine. For a single dumbbell, let it hang from the chosen rowing arm and use the free
-arm for balance or light thigh contact. With a dumbbell pair, let both hang below the shoulders.
+**Overview and equipment.** Stand in a shallow split stance and row one dumbbell. Work on a
+clear floor. This guide uses light hand support on your own thigh.
 
-1. Exhale and draw the elbow or elbows back towards your ribs while keeping the stance and hinge.
-2. Inhale and lower in control. Avoid twisting or standing up to raise the weight.
-3. For unilateral sets, switch according to the chosen arm-to-stance relationship and match sides.
+**Setup.** Hold the dumbbell in one hand. Step the opposite foot forwards and plant it.
+Keep the rear forefoot down. Soften both knees, hinge at the hips and rest the free hand
+lightly on the lead thigh. Let the working arm hang beneath its shoulder.
 
-**Log.** Weight per dumbbell. Count per arm for a single implement and one completed paired
-row for bilateral working. Related exercise: Dumbbell Row. **Image description:** The athlete
-holds a staggered standing hinge while the working elbow travels from a long reach towards the
-ribs. The bilateral study must show both weights reaching the same phase.
+1. Exhale and draw the working elbow back towards your hip until the dumbbell nears the lower ribs.
+2. Keep your hips and shoulders steady. Inhale while lowering the dumbbell slowly to the start.
+3. Stand to change sides. Swap both the dumbbell and the lead foot. Match clean reps on both sides.
 
-## Overhead March — stationary configuration draft
+**Cues, mistakes and safety.** Keep your neck in line with your torso and your wrist quiet.
+Avoid rounding, pulling by twisting, shrugging, or using the support hand to drive the movement.
+Pick a weight you can control without shifting the feet.
 
-**Overview and equipment.** March on the spot with a stable overhead hold. Choose one dumbbell,
-a kettlebell, a pair of dumbbells, or a centred plate held with two hands. Start unloaded if
-you cannot keep the overhead position stable.
+**Logging.** Count reps per working arm and record the weight of the one dumbbell.
+**Also called:** Split-Stance One-Arm Dumbbell Row, Single-Arm Staggered Dumbbell Row.
+**Related:** Dumbbell Row and Standing Bilateral Staggered-Stance Dumbbell Row.
+**Panels:** Split stance with one dumbbell hanging, then that elbow pulled back beside the torso.
+**Image description:** An athlete hinges with one foot forward and a hand on the lead thigh.
+She rows one dumbbell from below her shoulder to the side of her waist.
 
-**Setup.** Stack the chosen weight over the shoulder or overhead midline. Keep the ribs settled,
-both feet underneath you and enough space to lower the implement safely.
+## Standing Bilateral Staggered-Stance Dumbbell Row
 
-1. Lift one knee only as high as you can balanced on the other foot. Keep breathing and keep the
-   overhead implement steady.
-2. Lower the first foot and transfer weight before lifting the opposite knee.
-3. With a one-hand hold, repeat the round with the other arm if applicable. Lower the implement
-   before switching.
+**Overview and equipment.** Row two matched dumbbells together while standing in a shallow
+split stance. Use a firm floor with room on both sides.
 
-**Log.** Duration, or one rep per completed step. Use the same convention and label the implement,
-selected side, and load basis. Related concepts: overhead carry and farmer's carry. **Artwork
-requirement:** Show both stance-leg transfers. The current single-dumbbell study is a balance
-reference because the two frames depict the same lifted leg.
+**Setup.** Hold one dumbbell in each hand. Place one foot slightly forward and keep the rear
+forefoot down. Soften both knees, hinge at the hips and let both weights hang under your
+shoulders. Keep chest and pelvis square.
 
-## Jumping Lunge and Jump Squat Combination — sequence decision
+1. Exhale as both elbows move back and both dumbbells rise towards your lower ribs.
+2. Maintain the hinge without changing stance or turning your torso.
+3. Inhale as you lower both weights. Change lead foot between sets if helpful, keeping the
+   same double-arm technique on each set.
 
-**Overview and equipment.** Combine split-stance and parallel-stance jumps on clear stable floor
-space. This file proposes a technique review for each landing and keeps the counted sequence open.
+**Cues, mistakes and safety.** Move both arms together and keep the neck long. Avoid yanking
+the weights, standing up to finish or letting the front knee collapse. Use a load the stance
+can support without a step.
 
-**Setup and technique.** Practise each landing independently first. In a parallel landing,
-absorb the landing by bending hips and knees. In a split landing, land with one foot forward
-and the other back. Keep the knees tracking the toes and regain control before the next takeoff.
-Breathe between jumps. Reduce jump height or use a non-jumping drill if the transitions are
-unstable.
+**Logging.** One paired pull and return is one rep. Record the weight per dumbbell.
+Keep the lead foot as optional setup context. **Also called:** Split-Stance Two-Dumbbell Row,
+Two-Arm Staggered Dumbbell Row. **Related:** the bench-supported Dumbbell Row and the
+Standing Single-Arm Staggered-Stance Dumbbell Row. **Panels:** Both dumbbells hang in the
+hinged stance, then both are drawn to the ribs. **Image description:** An athlete maintains
+a staggered stance while rowing one dumbbell in each hand, both at the same time.
 
-**Log.** Record time and the named sequence, or count a complete owner-approved cycle. Preserve
-which leg leads and where a switch occurs. Related exercises: Jumping Lunge and Squat Jump.
-**Artwork requirement:** Start, transition and final landings must all show the approved order,
-leg switches and stance. One published source demonstrates a squat jump followed by alternating
-jump lunges. The owner’s exact order remains open.
+## Overhead March
+
+**Overview and equipment.** Alternate low, controlled stationary steps while holding a
+specified load steady overhead. The five setups below share the same stepping technique.
+
+**Setup.** Choose the configuration and clear space overhead. Raise a manageable load with
+both feet planted, using the equipment's usual safe setup. Start at hip width with ribs over
+pelvis, wrists supported by the forearms, and load above your shoulders.
+
+1. Shift your weight over one foot and raise the other knee only as far as you can stay tall.
+2. Lower that foot under control and switch legs. Keep the load steady. Breathe continuously
+   and exhale gently on the knee lift if it helps.
+3. Land with both feet before lowering or switching the implement. For a one-hand hold,
+   complete a matching bout on the other arm.
+
+**Cues, mistakes and safety.** Think tall, quiet steps. Avoid leaning away from the load,
+flaring your ribs, reaching the weight forwards, bouncing or switching hands overhead. Use
+a lower step or rehearse unweighted if balance or overhead control is limited. Stop and lower
+the load if the grip or position becomes unstable. Avoid walking away during the set.
+
+**Logging.** Choose completed steps or seconds per bout. With steps, each knee lift and return
+counts once. Record the hold configuration, implement and load basis. On one-arm versions
+record the loaded arm separately from leg counts. **Also called:** Stationary Overhead March,
+Loaded Overhead March. **Related:** Overhead Dumbbell Carry and March. **Common panels:**
+Both feet down with the load stable, then one knee lifted while the opposite foot stays planted.
+The guide alternates knees even when the card illustrates just one.
+
+### Single-Dumbbell Overhead March
+
+Use one dumbbell above the loaded shoulder. Wrap the hand around the handle with the wrist
+stacked. Let the empty arm hang or balance quietly. Change loaded sides with both feet
+grounded and the dumbbell lowered. Log the single implement and the loaded side.
+**Image description:** One dumbbell stays over the same shoulder while the opposite knee lifts.
+**Alias:** One-Arm Dumbbell Overhead March.
+
+### Double-Dumbbell Overhead March
+
+Use two matched dumbbells with one securely held in each hand above its respective shoulder.
+Keep the implements separated. Log the weight per dumbbell and the steps or time for the pair.
+**Image description:** Two dumbbells stay overhead, one in each hand, as one knee lifts.
+**Alias:** Two-Dumbbell Overhead March.
+
+### Single-Kettlebell Overhead March
+
+Use one kettlebell held in the usual overhead position, with the handle diagonal in the palm
+and the bell resting outside the forearm. Keep the wrist aligned. Lower the bell before changing
+loaded sides. Log the weight of the bell and the loaded side.
+**Image description:** A kettlebell rests outside the loaded forearm overhead while the opposite
+knee lifts. **Alias:** One-Arm Kettlebell Overhead March.
+
+### Double-Kettlebell Overhead March
+
+Use two matched kettlebells with independently controlled grips. Keep each bell outside its
+forearm and maintain clearance between them. Log the weight per kettlebell.
+**Image description:** Two bells stay overhead, one outside each forearm, as one knee lifts.
+**Alias:** Two-Kettlebell Overhead March.
+
+### Weight-Plate Overhead March
+
+Use one plate with a secure two-hand grip. Keep it centred overhead throughout the steps.
+Do not balance it on your fingertips. Log the total weight of the one plate.
+**Image description:** Both hands grip a handled plate overhead while the athlete lifts one knee.
+**Alias:** Plate Overhead March.
+
+## Jump Squat to Alternating Jump Lunge
+
+**Overview and equipment.** Combine a bodyweight squat jump with two controlled split-stance
+landings that use opposite leads. Use a firm, nonslip area with clear space. Rehearse squat
+jumps and split landings separately before combining them.
+
+**Setup.** Stand with feet about shoulder width. Lower into a comfortable squat with knees
+tracking over your feet, torso braced and both feet firmly planted.
+
+1. Jump from the parallel squat, breathe out, and land softly with two parallel feet.
+2. Jump from the parallel stance into a split landing with one foot in front. Let the hips
+   and knees bend and keep the rear knee clear of the ground.
+3. Jump again and switch feet in the air. Land in a split stance with the opposite lead.
+4. Reset to a parallel stance. Take a breath and repeat if the landings are still stable.
+
+**Cues, mistakes and safety.** Land quietly and let the knees bend rather than locking them.
+Avoid losing knee alignment, increasing jump height before control, or treating a rushed
+transition as a completed cycle. Skip the sequence if you cannot land each component with control.
+
+**Logging.** One cycle includes one parallel squat-jump landing and two split landings with
+opposite leads. Start and finish each timed bout on completed cycles. Keep cycle and time
+history separate from individual jump or lunge entries. **Also called:** Squat Jump and
+Switch-Lunge Combo. **Related:** Squat Jump and Jumping Lunge. **Panels:** Parallel squat
+landing, first split landing, opposite-lead split landing. **Image description:** Three
+positions show a parallel squat followed by two split landings, each with a different foot forward.

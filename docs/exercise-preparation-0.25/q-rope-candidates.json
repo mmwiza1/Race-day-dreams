@@ -281,7 +281,7 @@
       "Q Rope Alternating Overhead Triceps Extension"
     ],
     "equipment": "Q-Rope, load-rated mount and clear return-strand space",
-    "configuration": "Head-height forward mount; working strand near horizontal",
+    "configuration": "Observed high forward mount. Lateral offset, working line and transfer path unverified.",
     "logging": {
       "measurement": "REPS_ONLY",
       "count": "completed reps per side",
@@ -307,9 +307,12 @@
       "programmeSuitability": "Manual only until selected equipment and coaching eligibility are approved"
     },
     "sources": [
-      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4"
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4",
+      "https://qropeusa.com/pages/q-rope",
+      "https://cdn.shopify.com/videos/c/o/v/0772442c07264d99a7bb74adf73c6f8f.mp4",
+      "https://cdn.shopify.com/videos/c/o/v/eecf1788bcd64d3293fbd7a4123430a2.mp4"
     ],
-    "evidence": "S2 00:20.5–00:22.5",
+    "evidence": "S2 00:20.2–00:23.2 and manufacturer launch clips. See Q_ROPE_RESEARCH.md follow-up.",
     "guide": {
       "overview": "Q-Rope Alternating Overhead Triceps Extension uses the portable rope for overhead alternating elbow extension.",
       "equipment": "Q-Rope, load-rated mount and clear return-strand space",
@@ -326,7 +329,7 @@
       "logging": "Completed extensions per arm; resistance setting",
       "unilateral": "Match sides or stance duration when performing alternating or unilateral sets.",
       "relatedExercises": [
-        "overhead-triceps-extension"
+        "overhead-cable-extension"
       ],
       "panelDescriptions": [
         "Raised upper arm with bent elbow",
@@ -334,11 +337,12 @@
       ],
       "accessibleImageDescription": "Q-Rope Alternating Overhead Triceps Extension. Raised upper arm with bent elbow; elbow extends on the clear working line."
     },
-    "guideStatus": "draft, withhold pending safe setup verification",
+    "guideStatus": "unverified hypothesis retained for review, not for exercise instruction",
     "artwork": null,
     "status": "blocked pending clear offset rope and elbow demonstration",
     "knownLimitations": [
-      "Manufacturer comparison establishes extension but does not show the near/far rope offsets clearly. Every generated candidate leaves a material rope-path or shoulder-mechanics ambiguity."
+      "Manufacturer comparison establishes extension but does not show the near/far rope offsets clearly. Every generated candidate leaves a material rope-path or shoulder-mechanics ambiguity.",
+      "High forward mount is visible, but working-strand lateral offset and independent elbow action are unconfirmed. The shorter alternate clips do not resolve either question."
     ]
   },
   {

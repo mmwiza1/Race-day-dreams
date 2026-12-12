@@ -52,7 +52,9 @@ def candidate_source(candidate):
 
 
 def main():
-    all_items = [item for file in FILES for item in read_json(ROOT / file)]
+    entries = [item for file in FILES for item in read_json(ROOT / file)]
+    configurations = [config for item in entries for config in item.get('configurations', [])]
+    all_items = entries + configurations
     ids = [item['id'] for item in all_items]
     assert len(ids) == len(set(ids)), 'Duplicate candidate identifier'
     names = [item['name'].casefold() for item in all_items]
@@ -62,7 +64,22 @@ def main():
     assert {item['id'] for item in all_items if item['family'] == 'mobility'} == {
         item['id'] for item in staged
     }
-    assert sum(item['family'] == 'gym' for item in all_items) == 6
+    assert sum(item['family'] == 'gym' for item in entries) == 7
+    march = next(item for item in entries if item['id'] == 'overhead-march')
+    assert march['configurations'] == configurations
+    assert march['artwork'] is None, 'The common guide must select art for the saved configuration'
+    required_counts = {
+        'single-dumbbell': (1, 1), 'double-dumbbell': (2, 2),
+        'single-kettlebell': (1, 1), 'double-kettlebell': (2, 2), 'weight-plate': (1, 2),
+    }
+    assert len(configurations) == len(required_counts)
+    assert {config['configurationKey']: (config['equipmentCount'], config['loadedArms'])
+            for config in configurations} == required_counts
+    for config in configurations:
+        assert config['configurationOf'] == march['id']
+        assert config['id'] == f"{march['id']}-{config['configurationKey']}"
+        assert config['artwork'] and config['proposedAnalytics'], config['id']
+
     domain = REPO / 'sharedDomain/src/commonMain/kotlin/org/racedaydreams/domain/strength'
     vocabulary = set(re.findall(r'^    ([A-Z][A-Z_]+)\("', (domain / 'MuscleTargets.kt').read_text(), re.M))
     assert len(vocabulary) == 23
@@ -106,7 +123,12 @@ def main():
         candidate_source(item)
         guide = item['guide']
         if isinstance(guide, str):
-            local_file(guide)
+            path = local_file(guide)
+            if '#' in guide:
+                slug = guide.split('#', 1)[1]
+                headings = re.findall(r'^#{1,6} (.+)$', path.read_text(), re.M)
+                assert slug in {re.sub(r'[^\w -]', '', heading.lower()).replace(' ', '-')
+                                for heading in headings}, guide
         else:
             for key in ['overview', 'equipment', 'setup', 'steps', 'breathing', 'cues',
                         'commonMistakes', 'safety', 'logging', 'panelDescriptions', 'accessibleImageDescription']:
@@ -135,7 +157,8 @@ def main():
     modified = subprocess.check_output(['git', 'diff', '--name-only', BASELINE], cwd=REPO, text=True)
     assert all(path.startswith(allowed) or path == 'CONTINUE_CODEX_025_EXERCISES.md'
                for path in modified.splitlines()), 'A tracked production path differs from baseline'
-    print('Catalogue candidates:', dict(Counter(item['family'] for item in all_items)))
+    print('Catalogue candidates:', dict(Counter(item['family'] for item in entries)))
+    print('Equipment configurations:', len(configurations))
     print('Reviewed candidate images:', len(records))
     print('Author-accepted images:', dict(Counter(r['family'] for r in records if valid_art(r))))
     print('Optimised candidate bytes:', sum(r['bytes'] for r in records if valid_art(r)))

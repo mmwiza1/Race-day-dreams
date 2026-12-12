@@ -97,16 +97,17 @@
     "name": "Medicine Ball Dead Bug",
     "family": "gym",
     "aliases": [
+      "Chest-held Medicine Ball Dead Bug",
       "Med Ball Dead Bug"
     ],
-    "equipment": "Medicine ball and optional mat",
+    "equipment": "Light medicine ball and mat",
     "logging": {
-      "measurement": "PROVISIONAL",
-      "count": "per reaching side, or seconds for a compression hold",
-      "load": "record implement mass independently of training volume"
+      "measurement": "REPS_ONLY",
+      "count": "one extension and return per moving leg",
+      "load": "ball mass as context only"
     },
     "metadata": {
-      "movementPattern": "anti-extension and alternating limb reach",
+      "movementPattern": "supine alternating hip extension with trunk anti-extension and overhead static hold",
       "primary": [
         "rectus_abdominis",
         "obliques"
@@ -115,167 +116,498 @@
         "hip_flexors"
       ],
       "stabilising": [
-        "deltoid_anterior"
+        "deltoid_anterior",
+        "pectorals",
+        "triceps"
       ],
       "stretched": [],
-      "side": "specific to configured sides",
-      "proposedStimulus": "anti-extension and alternating limb reach",
-      "proposedRecoveryDemand": "Unassigned pending Parts 8A–8D",
-      "programmeSuitability": "Manual only pending configuration and coaching approval"
+      "side": "Bilateral abdominal display, alternate working legs for logging",
+      "proposedStimulus": "Trunk control with static ball support",
+      "proposedRecoveryDemand": "Low likely at light load, provisional and dependent on the set",
+      "programmeSuitability": "Manual selection only pending Parts 8A–8D and owner review"
     },
+    "proposedAnalytics": "Compare matched range and ball setup by reps and effort. No external-load PB, volume or automatic fatigue credit.",
+    "existingComparators": [
+      "dead-bug",
+      "dead-bug-heel-tap"
+    ],
     "sources": [
-      "GYM_CONFIGURATION_REVIEW.md",
       "https://fitwill.app/exercise/4124/dead-bug-with-medicine-ball/"
     ],
-    "equivalents": [
-      "dead-bug"
-    ],
-    "guide": "GYM_GUIDES.md#medicine-ball-dead-bug--chest-held-study",
-    "artworkSpec": "Ball above chest, overhead lever and opposite hand–thigh compression have different biomechanics. Exact configuration required before guide/art pairing.",
-    "guideStatus": "blocked on configuration decision",
-    "artwork": null,
-    "status": "blocked on configuration decision"
+    "guide": "GYM_GUIDES.md#medicine-ball-dead-bug",
+    "guideStatus": "author draft, visual review available",
+    "artwork": "artwork/gym/guide_medicine_ball_dead_bug.webp",
+    "status": "author accepted pending owner approval"
   },
   {
-    "id": "standing-staggered-stance-dumbbell-row",
-    "name": "Standing Staggered-Stance Dumbbell Row",
+    "id": "standing-single-arm-staggered-stance-dumbbell-row",
+    "name": "Standing Single-Arm Staggered-Stance Dumbbell Row",
     "family": "gym",
     "aliases": [
-      "Staggered Dumbbell Row",
-      "Split-Stance Dumbbell Row"
+      "Split-Stance One-Arm Dumbbell Row",
+      "Single-Arm Staggered Dumbbell Row"
     ],
-    "equipment": "One dumbbell or two as configured, floor only",
+    "equipment": "One dumbbell and clear floor",
     "logging": {
       "measurement": "LOAD_REPS",
-      "count": "per rowing arm if unilateral or one count per paired row",
-      "load": "one implement or each implement, explicit"
+      "count": "per rowing arm",
+      "load": "one dumbbell"
     },
     "metadata": {
-      "movementPattern": "hip-hinged horizontal pull from staggered stance",
+      "movementPattern": "staggered-stance unilateral horizontal pull with free hand on thigh",
       "primary": [
         "latissimus",
         "upper_back"
       ],
       "secondary": [
+        "deltoid_posterior",
         "biceps",
-        "deltoid_posterior"
+        "forearm_flexors"
       ],
       "stabilising": [
-        "lower_back",
         "obliques",
-        "glute_max"
+        "lower_back",
+        "glute_med",
+        "hamstrings"
       ],
       "stretched": [],
-      "side": "specific to configured sides",
-      "proposedStimulus": "hip-hinged horizontal pull from staggered stance",
-      "proposedRecoveryDemand": "Unassigned pending Parts 8A–8D",
-      "programmeSuitability": "Manual only pending configuration and coaching approval"
+      "side": "Working arm tracked. Symmetric static display unless side is explicitly chosen.",
+      "proposedStimulus": "Dynamic pulling with an isometric hinge and controlled trunk",
+      "proposedRecoveryDemand": "Local pulling plus hinge exposure, provisional and dependent on load and effort",
+      "programmeSuitability": "Manual selection only pending Parts 8A–8D and owner review"
     },
-    "sources": [
-      "GYM_CONFIGURATION_REVIEW.md"
-    ],
-    "equivalents": [
+    "proposedAnalytics": "Candidate load-and-rep PB only after matching exercise ID, configuration and basis. Never pool with the supported row or across unilateral and bilateral versions. No automatic per-side doubling.",
+    "existingComparators": [
       "dumbbell-row"
     ],
-    "guide": "GYM_GUIDES.md#standing-staggered-stance-dumbbell-row--configuration-drafts",
-    "artworkSpec": "The hinge and stance are confirmed. Working-arm arrangement is unresolved. Preserve separate single and paired configurations.",
-    "guideStatus": "blocked on configuration decision",
-    "artwork": null,
-    "status": "blocked on configuration decision"
+    "sources": [
+      "https://www.muscleandstrength.com/exercises/one-arm-dumbbell-row.html"
+    ],
+    "guide": "GYM_GUIDES.md#standing-single-arm-staggered-stance-dumbbell-row",
+    "guideStatus": "author draft, visual review available",
+    "artwork": "artwork/gym/guide_standing_single_arm_staggered_stance_dumbbell_row.webp",
+    "status": "author accepted pending owner approval"
+  },
+  {
+    "id": "standing-bilateral-staggered-stance-dumbbell-row",
+    "name": "Standing Bilateral Staggered-Stance Dumbbell Row",
+    "family": "gym",
+    "aliases": [
+      "Split-Stance Two-Dumbbell Row",
+      "Two-Arm Staggered Dumbbell Row"
+    ],
+    "equipment": "Two matched dumbbells and clear floor",
+    "logging": {
+      "measurement": "LOAD_REPS",
+      "count": "one rep for each simultaneous pair",
+      "load": "per dumbbell retained explicitly"
+    },
+    "metadata": {
+      "movementPattern": "standing staggered-stance bilateral horizontal pull",
+      "primary": [
+        "latissimus",
+        "upper_back"
+      ],
+      "secondary": [
+        "deltoid_posterior",
+        "biceps",
+        "forearm_flexors"
+      ],
+      "stabilising": [
+        "obliques",
+        "lower_back",
+        "glute_med",
+        "hamstrings"
+      ],
+      "stretched": [],
+      "side": "Bilateral pulling. Lead foot is setup context, never the PB side.",
+      "proposedStimulus": "Dynamic pulling with an isometric hinge and controlled trunk",
+      "proposedRecoveryDemand": "Local pulling plus hinge exposure, provisional and dependent on load and effort",
+      "programmeSuitability": "Manual selection only pending Parts 8A–8D and owner review"
+    },
+    "proposedAnalytics": "Candidate load-and-rep PB only after matching exercise ID, configuration and basis. Never pool with the supported row or across unilateral and bilateral versions. No automatic per-side doubling.",
+    "existingComparators": [
+      "dumbbell-row"
+    ],
+    "sources": [
+      "https://www.muscleandstrength.com/exercises/bent-over-dumbbell-row.html"
+    ],
+    "guide": "GYM_GUIDES.md#standing-bilateral-staggered-stance-dumbbell-row",
+    "guideStatus": "author draft, visual review available",
+    "artwork": "artwork/gym/guide_standing_bilateral_staggered_stance_dumbbell_row.webp",
+    "status": "author accepted pending owner approval"
   },
   {
     "id": "overhead-march",
     "name": "Overhead March",
     "family": "gym",
     "aliases": [
-      "Standing Overhead March",
-      "Overhead Loaded March"
+      "Stationary Overhead March",
+      "Loaded Overhead March"
     ],
-    "equipment": "Dumbbell pair, one dumbbell, kettlebell or plate as configured",
+    "equipment": "One compatible overhead equipment configuration and clear floor and ceiling space",
     "logging": {
-      "measurement": "PROVISIONAL",
-      "count": "steps or duration, same convention per history",
-      "load": "explicit implement and side/load basis"
+      "measurement": "REPS_ONLY",
+      "count": "one knee lift and controlled return or elapsed bout seconds",
+      "load": "explicit configuration and load basis",
+      "alternateMeasurement": "DURATION"
     },
     "metadata": {
-      "movementPattern": "overhead stability with alternating hip flexion",
+      "movementPattern": "stationary alternating hip flexion with static overhead hold",
       "primary": [
-        "deltoid_anterior",
         "hip_flexors"
       ],
       "secondary": [
-        "triceps",
-        "glute_med"
+        "deltoid_anterior",
+        "deltoid_lateral"
       ],
       "stabilising": [
         "obliques",
         "rectus_abdominis",
-        "upper_back"
+        "glute_med",
+        "trapezius_upper",
+        "triceps",
+        "forearm_flexors"
       ],
       "stretched": [],
-      "side": "specific to configured sides",
-      "proposedStimulus": "overhead stability with alternating hip flexion",
-      "proposedRecoveryDemand": "Unassigned pending Parts 8A–8D",
-      "programmeSuitability": "Manual only pending configuration and coaching approval"
+      "side": "Alternate legs. Shared map shown bilaterally.",
+      "proposedStimulus": "Balance and static shoulder and trunk control",
+      "proposedRecoveryDemand": "Provisional, depends on overhead load and bout duration",
+      "programmeSuitability": "Manual selection only pending Parts 8A–8D and owner review"
     },
+    "proposedAnalytics": "Compare duration or completed steps by implement, count, hold and load basis with the same mode. No mass PB, dynamic shoulder volume or inferred distance. Never aggregate one-arm and two-arm loads.",
+    "existingComparators": [
+      "overhead-dumbbell-carry",
+      "march"
+    ],
     "sources": [
-      "GYM_CONFIGURATION_REVIEW.md",
       "https://fitnessdrum.com/overhead-marches-exercise/"
     ],
-    "equivalents": [
-      "farmer-carry"
-    ],
-    "guide": "GYM_GUIDES.md#overhead-march--stationary-configuration-draft",
-    "artworkSpec": "One-hand, two-hand centred and two-implement support differ. The implement used in the gym session is unresolved.",
-    "guideStatus": "blocked on configuration decision",
+    "guide": "GYM_GUIDES.md#overhead-march",
+    "guideStatus": "common guide with equipment-specific sections",
     "artwork": null,
-    "status": "blocked on configuration decision"
+    "status": "equipment-specific art and guide sections",
+    "configurations": [
+      {
+        "id": "overhead-march-single-dumbbell",
+        "name": "Single-Dumbbell Overhead March",
+        "family": "gym",
+        "aliases": [
+          "One-Arm Dumbbell Overhead March"
+        ],
+        "equipment": "One dumbbell",
+        "logging": {
+          "measurement": "REPS_ONLY",
+          "count": "one knee lift and controlled return or elapsed bout seconds",
+          "load": "one dumbbell and loaded arm",
+          "alternateMeasurement": "DURATION"
+        },
+        "metadata": {
+          "movementPattern": "stationary alternating hip flexion with static overhead hold",
+          "primary": [
+            "hip_flexors"
+          ],
+          "secondary": [
+            "deltoid_anterior",
+            "deltoid_lateral"
+          ],
+          "stabilising": [
+            "obliques",
+            "rectus_abdominis",
+            "glute_med",
+            "trapezius_upper",
+            "triceps",
+            "forearm_flexors"
+          ],
+          "stretched": [],
+          "side": "Track loaded arm separately from alternating legs.",
+          "proposedStimulus": "Balance and static shoulder and trunk control with asymmetric loading",
+          "proposedRecoveryDemand": "Provisional, depends on overhead load and bout duration",
+          "programmeSuitability": "Manual selection only pending Parts 8A–8D and owner review"
+        },
+        "proposedAnalytics": "Compare duration or completed steps by implement, count, hold and load basis with the same mode. No mass PB, dynamic shoulder volume or inferred distance. Never aggregate one-arm and two-arm loads.",
+        "existingComparators": [
+          "overhead-dumbbell-carry",
+          "march"
+        ],
+        "sources": [
+          "https://fitnessdrum.com/overhead-marches-exercise/"
+        ],
+        "guide": "GYM_GUIDES.md#single-dumbbell-overhead-march",
+        "guideStatus": "author draft, visual review available",
+        "artwork": "artwork/gym/guide_overhead_march_single_dumbbell.webp",
+        "status": "author accepted pending owner approval",
+        "configurationKey": "single-dumbbell",
+        "configurationOf": "overhead-march",
+        "equipmentCount": 1,
+        "loadedArms": 1
+      },
+      {
+        "id": "overhead-march-double-dumbbell",
+        "name": "Double-Dumbbell Overhead March",
+        "family": "gym",
+        "aliases": [
+          "Two-Dumbbell Overhead March"
+        ],
+        "equipment": "Two matched dumbbells",
+        "logging": {
+          "measurement": "REPS_ONLY",
+          "count": "one knee lift and controlled return or elapsed bout seconds",
+          "load": "per dumbbell, matched pair",
+          "alternateMeasurement": "DURATION"
+        },
+        "metadata": {
+          "movementPattern": "stationary alternating hip flexion with static overhead hold",
+          "primary": [
+            "hip_flexors"
+          ],
+          "secondary": [
+            "deltoid_anterior",
+            "deltoid_lateral"
+          ],
+          "stabilising": [
+            "obliques",
+            "rectus_abdominis",
+            "glute_med",
+            "trapezius_upper",
+            "triceps",
+            "forearm_flexors"
+          ],
+          "stretched": [],
+          "side": "Alternate legs. Shared map shown bilaterally.",
+          "proposedStimulus": "Balance and static shoulder and trunk control",
+          "proposedRecoveryDemand": "Provisional, depends on overhead load and bout duration",
+          "programmeSuitability": "Manual selection only pending Parts 8A–8D and owner review"
+        },
+        "proposedAnalytics": "Compare duration or completed steps by implement, count, hold and load basis with the same mode. No mass PB, dynamic shoulder volume or inferred distance. Never aggregate one-arm and two-arm loads.",
+        "existingComparators": [
+          "overhead-dumbbell-carry",
+          "march"
+        ],
+        "sources": [
+          "https://fitnessdrum.com/overhead-marches-exercise/"
+        ],
+        "guide": "GYM_GUIDES.md#double-dumbbell-overhead-march",
+        "guideStatus": "author draft, visual review available",
+        "artwork": "artwork/gym/guide_overhead_march_double_dumbbell.webp",
+        "status": "author accepted pending owner approval",
+        "configurationKey": "double-dumbbell",
+        "configurationOf": "overhead-march",
+        "equipmentCount": 2,
+        "loadedArms": 2
+      },
+      {
+        "id": "overhead-march-single-kettlebell",
+        "name": "Single-Kettlebell Overhead March",
+        "family": "gym",
+        "aliases": [
+          "One-Arm Kettlebell Overhead March"
+        ],
+        "equipment": "One kettlebell",
+        "logging": {
+          "measurement": "REPS_ONLY",
+          "count": "one knee lift and controlled return or elapsed bout seconds",
+          "load": "one kettlebell and loaded arm",
+          "alternateMeasurement": "DURATION"
+        },
+        "metadata": {
+          "movementPattern": "stationary alternating hip flexion with static overhead hold",
+          "primary": [
+            "hip_flexors"
+          ],
+          "secondary": [
+            "deltoid_anterior",
+            "deltoid_lateral"
+          ],
+          "stabilising": [
+            "obliques",
+            "rectus_abdominis",
+            "glute_med",
+            "trapezius_upper",
+            "triceps",
+            "forearm_flexors"
+          ],
+          "stretched": [],
+          "side": "Track loaded arm separately from alternating legs.",
+          "proposedStimulus": "Balance and static shoulder and trunk control with asymmetric loading",
+          "proposedRecoveryDemand": "Provisional, depends on overhead load and bout duration",
+          "programmeSuitability": "Manual selection only pending Parts 8A–8D and owner review"
+        },
+        "proposedAnalytics": "Compare duration or completed steps by implement, count, hold and load basis with the same mode. No mass PB, dynamic shoulder volume or inferred distance. Never aggregate one-arm and two-arm loads.",
+        "existingComparators": [
+          "overhead-dumbbell-carry",
+          "march"
+        ],
+        "sources": [
+          "https://fitnessdrum.com/overhead-marches-exercise/"
+        ],
+        "guide": "GYM_GUIDES.md#single-kettlebell-overhead-march",
+        "guideStatus": "author draft, visual review available",
+        "artwork": "artwork/gym/guide_overhead_march_single_kettlebell.webp",
+        "status": "author accepted pending owner approval",
+        "configurationKey": "single-kettlebell",
+        "configurationOf": "overhead-march",
+        "equipmentCount": 1,
+        "loadedArms": 1
+      },
+      {
+        "id": "overhead-march-double-kettlebell",
+        "name": "Double-Kettlebell Overhead March",
+        "family": "gym",
+        "aliases": [
+          "Two-Kettlebell Overhead March"
+        ],
+        "equipment": "Two matched kettlebells",
+        "logging": {
+          "measurement": "REPS_ONLY",
+          "count": "one knee lift and controlled return or elapsed bout seconds",
+          "load": "per kettlebell, matched pair",
+          "alternateMeasurement": "DURATION"
+        },
+        "metadata": {
+          "movementPattern": "stationary alternating hip flexion with static overhead hold",
+          "primary": [
+            "hip_flexors"
+          ],
+          "secondary": [
+            "deltoid_anterior",
+            "deltoid_lateral"
+          ],
+          "stabilising": [
+            "obliques",
+            "rectus_abdominis",
+            "glute_med",
+            "trapezius_upper",
+            "triceps",
+            "forearm_flexors"
+          ],
+          "stretched": [],
+          "side": "Alternate legs. Shared map shown bilaterally.",
+          "proposedStimulus": "Balance and static shoulder and trunk control",
+          "proposedRecoveryDemand": "Provisional, depends on overhead load and bout duration",
+          "programmeSuitability": "Manual selection only pending Parts 8A–8D and owner review"
+        },
+        "proposedAnalytics": "Compare duration or completed steps by implement, count, hold and load basis with the same mode. No mass PB, dynamic shoulder volume or inferred distance. Never aggregate one-arm and two-arm loads.",
+        "existingComparators": [
+          "overhead-dumbbell-carry",
+          "march"
+        ],
+        "sources": [
+          "https://fitnessdrum.com/overhead-marches-exercise/"
+        ],
+        "guide": "GYM_GUIDES.md#double-kettlebell-overhead-march",
+        "guideStatus": "author draft, visual review available",
+        "artwork": "artwork/gym/guide_overhead_march_double_kettlebell.webp",
+        "status": "author accepted pending owner approval",
+        "configurationKey": "double-kettlebell",
+        "configurationOf": "overhead-march",
+        "equipmentCount": 2,
+        "loadedArms": 2
+      },
+      {
+        "id": "overhead-march-weight-plate",
+        "name": "Weight-Plate Overhead March",
+        "family": "gym",
+        "aliases": [
+          "Plate Overhead March"
+        ],
+        "equipment": "One plate with safe two-hand grip",
+        "logging": {
+          "measurement": "REPS_ONLY",
+          "count": "one knee lift and controlled return or elapsed bout seconds",
+          "load": "total weight of one plate",
+          "alternateMeasurement": "DURATION"
+        },
+        "metadata": {
+          "movementPattern": "stationary alternating hip flexion with static overhead hold",
+          "primary": [
+            "hip_flexors"
+          ],
+          "secondary": [
+            "deltoid_anterior",
+            "deltoid_lateral"
+          ],
+          "stabilising": [
+            "obliques",
+            "rectus_abdominis",
+            "glute_med",
+            "trapezius_upper",
+            "triceps",
+            "forearm_flexors"
+          ],
+          "stretched": [],
+          "side": "Alternate legs. Shared map shown bilaterally.",
+          "proposedStimulus": "Balance and static shoulder and trunk control",
+          "proposedRecoveryDemand": "Provisional, depends on overhead load and bout duration",
+          "programmeSuitability": "Manual selection only pending Parts 8A–8D and owner review"
+        },
+        "proposedAnalytics": "Compare duration or completed steps by implement, count, hold and load basis with the same mode. No mass PB, dynamic shoulder volume or inferred distance. Never aggregate one-arm and two-arm loads.",
+        "existingComparators": [
+          "overhead-dumbbell-carry",
+          "march"
+        ],
+        "sources": [
+          "https://fitnessdrum.com/overhead-marches-exercise/"
+        ],
+        "guide": "GYM_GUIDES.md#weight-plate-overhead-march",
+        "guideStatus": "author draft, visual review available",
+        "artwork": "artwork/gym/guide_overhead_march_weight_plate.webp",
+        "status": "author accepted pending owner approval",
+        "configurationKey": "weight-plate",
+        "configurationOf": "overhead-march",
+        "equipmentCount": 1,
+        "loadedArms": 2
+      }
+    ]
   },
   {
     "id": "jumping-lunge-jump-squat-combination",
-    "name": "Jumping Lunge and Jump Squat Combination",
+    "name": "Jump Squat to Alternating Jump Lunge",
     "family": "gym",
     "aliases": [
-      "Jump Lunge and Jump Squat Combo"
+      "Squat Jump and Switch-Lunge Combo",
+      "Jump Lunge and Jump Squat Combination"
     ],
-    "equipment": "Bodyweight and suitable clear floor",
+    "equipment": "Bodyweight, clear nonslip floor",
     "logging": {
-      "measurement": "PROVISIONAL",
-      "count": "time or one clearly defined sequence",
-      "load": "none"
+      "measurement": "REPS_ONLY",
+      "count": "one cycle = one parallel squat-jump landing and two split landings, one with each lead",
+      "load": "none",
+      "alternateMeasurement": "DURATION"
     },
     "metadata": {
-      "movementPattern": "split and parallel stance plyometric landing",
+      "movementPattern": "bilateral squat jump plus alternating split-stance plyometric landings",
       "primary": [
         "quadriceps",
-        "glute_max",
-        "calves"
+        "glute_max"
       ],
       "secondary": [
+        "calves",
         "hamstrings"
       ],
       "stabilising": [
         "glute_med",
-        "obliques"
+        "adductors",
+        "rectus_abdominis"
       ],
       "stretched": [],
-      "side": "specific to configured sides",
-      "proposedStimulus": "split and parallel stance plyometric landing",
-      "proposedRecoveryDemand": "Unassigned pending Parts 8A–8D",
-      "programmeSuitability": "Manual only pending configuration and coaching approval"
+      "side": "Each cycle uses both lead legs",
+      "proposedStimulus": "Plyometric sequence and controlled landing practice",
+      "proposedRecoveryDemand": "Potentially higher impact and fatigue than an unloaded drill. Verify before programme use.",
+      "programmeSuitability": "Manual selection only pending Parts 8A–8D and owner review"
     },
-    "sources": [
-      "GYM_CONFIGURATION_REVIEW.md",
-      "https://www.caliverse.app/exercises/jump-squat-to-jump-lunge-1184"
-    ],
-    "equivalents": [
+    "proposedAnalytics": "Track complete cycles or bout time only with the same sequence and count definition. No estimated watts, mass PB, distance or weighted volume. Do not compare against individual jumps.",
+    "existingComparators": [
       "jumping-lunge",
       "squat-jump"
     ],
-    "guide": "GYM_GUIDES.md#jumping-lunge-and-jump-squat-combination--sequence-decision",
-    "artworkSpec": "Confirm the phase order and switching rule before tying an image and rep count to the workout.",
-    "guideStatus": "blocked on sequence decision",
-    "artwork": null,
-    "status": "blocked on sequence decision"
+    "sources": [
+      "https://www.caliverse.app/exercises/jump-squat-to-jump-lunge-1184",
+      "https://cdn.caliverse.app/videos/exercises/-6293a04ef0ad2.mp4"
+    ],
+    "guide": "GYM_GUIDES.md#jump-squat-to-alternating-jump-lunge",
+    "guideStatus": "author draft, visual review available",
+    "artwork": "artwork/gym/guide_jumping_lunge_jump_squat_combination.webp",
+    "status": "author accepted pending owner approval"
   }
 ]
