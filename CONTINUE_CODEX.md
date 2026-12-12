@@ -41,8 +41,10 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   The correction is in `95cf15e8`. Android run 48860033974 attempt 2, canonical commit
   `8b26cc59`, and a fresh authentic signed upgrade all passed on that source. Apple run
   48860033861 passed Native, shared UI, simulator startup and device builds. Its XCTest step
-  timed out with launch and termination errors. Review the targeted simulator job retry on
-  that run. Merge only after XCTest and the visual evidence are verified.
+  timed out twice on Intel with Xcode event-loop and lifecycle delays. The simulator-only
+  runner now uses Apple Silicon with the same pinned Xcode and full suite. Verify the latest
+  multiplatform run, XCTest and visual evidence before merging. The device and Android
+  release code remain the verified `95cf15e8` production tree.
 - **Merge conditions:** verify exact production source, complete Android and Apple gates, emulator
   signed upgrade with representative retained data, packaging and signing identity before merging.
   Verify the rolling release and downloadable artifacts after merging.

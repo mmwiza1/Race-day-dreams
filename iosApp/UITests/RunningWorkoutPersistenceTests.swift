@@ -97,11 +97,16 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         tap("Log workout", in: app)
         XCTAssertTrue(control("Log a past workout", in: app).waitForExistence(timeout: 15))
         tap("Find an exercise", in: app)
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
         app.typeText("Bench Press")
-        tapBarButton("Hide keyboard", in: app)
-        // The search field also has the label "Bench Press" after entry. Select the result button.
+        // Wait for the results to reflect the typed query before dismissing the keyboard.
+        // The search field also has the label "Bench Press" after entry, so select the button.
         let benchPressResult = app.buttons["Bench Press"].firstMatch
-        XCTAssertTrue(benchPressResult.waitForExistence(timeout: 15))
+        XCTAssertTrue(
+            benchPressResult.waitForExistence(timeout: 15),
+            "Bench Press did not appear in the exercise results: \(app.debugDescription)"
+        )
+        tapBarButton("Hide keyboard", in: app)
         XCTAssertTrue(benchPressResult.isHittable)
         benchPressResult.tap()
 

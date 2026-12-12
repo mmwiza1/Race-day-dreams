@@ -110,11 +110,12 @@ jobs:
     # The iOS app shares this code: verify it on every PR to main, on main itself and on demand.
     # A manual optimised-Android run tests Android packaging only.
     if: ${{ !inputs.optimised_android }}
-    # macos-latest arm64 has sustained capacity queues; keep real Apple tests on the Intel pool.
+    # Intel runs 48860033861 attempts 1 and 2 hit the simulator UI limit with
+    # event-loop, launch and termination delays. Use the native arm64 simulator.
     permissions:
       contents: read
       pull-requests: read
-    runs-on: macos-26-intel
+    runs-on: macos-26
     # Run 48747585200 took about 68 minutes before XCTest began. Keep enough of the
     # job budget for its existing 75-minute XCTest step and result uploads.
     timeout-minutes: 150

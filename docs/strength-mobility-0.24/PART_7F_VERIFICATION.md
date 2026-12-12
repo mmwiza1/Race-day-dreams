@@ -68,6 +68,12 @@ The corrected production head is `95cf15e80f402055be633c529007634cea4b738e`.
 - [Apple run 48860033861](https://github.com/mmwiza1/Race-day-dreams/actions/runs/48860033861) passed 1,451 Kotlin/Native tests, 115 shared UI tests including both new navigation regressions, simulator startup, and the unsigned iPhone and universal simulator jobs. Downloaded and verified the device ZIP, IPA and simulator ZIP, each at bundle version `0.24.0 / 37` with 302 production guide WebPs and no development-art paths.
 - The 75-minute XCTest step timed out. Its [result bundle](https://github.com/mmwiza1/Race-day-dreams/actions/runs/48860033861/artifacts/16573420055) shows existing cases affected by Xcode launch, termination and idling failures. Historical logging did not progress to the corrected delete on that run and failed after a slow set-entry sequence. The complete simulator UI gate is pending a selective retry of the same Apple job.
 
+## Simulator runner checkpoint
+
+The selective Apple simulator retry in [run 48860033861, attempt 2](https://github.com/mmwiza1/Race-day-dreams/actions/runs/48860033861/attempts/2) again reached the 75-minute limit. The historical test encountered a 60-second Xcode event-loop delay before typing, then did not find the exercise result. Its earlier attempt reached set entry. Native shell tests also exceeded their individual budgets. The corrected deletion still requires a passing end-to-end result.
+
+The existing simulator job now uses GitHub's Apple Silicon macOS 26 runner with the same pinned Xcode 26.6 build `17F113`. The arm64 shared tests and all existing XCTest groups run through the same workflow and time limits. The historical test waits for keyboard readiness and for the exercise result before closing the keyboard. Runtime code, the unsigned device build job and all Android gate inputs are unchanged. [GitHub macOS 26 Arm64 image](https://github.com/actions/runner-images/blob/main/images/macos/macos-26-arm64-Readme.md)
+
 ## Device and accessibility acceptance
 
 On a 540 × 1,200 API 28 AOSP emulator, the catalogue navigation capture passed in light, dark and 200% text. The mobility guide test passed in the same three modes. It checks the composed description of target muscle roles. The actual figure-four captures show readable guidance and visible diagonal stripes at app scale in both themes and at 200% text. The AOSP image has no installed TalkBack service. The semantics checks and rendered screenshots do not establish physical-device screen-reader behaviour.
