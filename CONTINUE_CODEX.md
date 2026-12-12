@@ -15,7 +15,18 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.24 Part 7F release candidate
+## Current checkpoint — 0.24 Part 7F merged, publication verification pending
+
+- [PR #66](https://github.com/mmwiza1/Race-day-dreams/pull/66) was squash-merged as
+  `1f493bc916e2082534b1dcf4470ef1b350785737`. The main tree is identical to verified PR head
+  `471fc4376dc9ea23e1cbe6b8c7e44c1111e71162`.
+- [Main publication run 48967869324](https://github.com/mmwiza1/Race-day-dreams/actions/runs/48967869324)
+  started automatically. Monitor the existing workflow and verify the downloaded 0.24.0-test1 / 37
+  rolling and versioned APK, certificate, checksum, update manifest, build info and iOS archives.
+  The rolling release was still 0.23.0-test1 / 36 at merge. Preserve the final report on the
+  existing feature branch with `[skip ci]`. Stop after publication verification.
+
+### Verified release candidate
 
 - **Authorised (10 December):** final validation, squash merge of PR #66 and publication of
   0.24.0-test1 / 37 after the mandatory gates. Parts 7C–7E are accepted. Published baseline:

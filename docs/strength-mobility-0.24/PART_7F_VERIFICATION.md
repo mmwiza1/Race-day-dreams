@@ -108,3 +108,25 @@ The test-only follow-up checks which running days were selected, verifies the ma
 repetitions survive keyboard dismissal, and brings the tested buttons into view before tapping.
 The original assertions, suite coverage and time limits are retained. The exact causes of the
 two missed dialog actions remain unconfirmed. Merge remains gated on a passing suite.
+
+### Verified PR head and merge
+
+- Final PR head: `471fc4376dc9ea23e1cbe6b8c7e44c1111e71162`. Android production code,
+  packaging and screenshot inputs are identical to the passing ready-PR source `95cf15e8`.
+  The final canonical screenshot fingerprint was recomputed and matched.
+- Apple Silicon passed 1,451 Kotlin/Native tests, 115 shared UI tests, simulator startup and all
+  25 XCTest cases. XCTest covered five persistence cases, the separately executed favourite
+  case, 18 native-shell cases and the lifecycle case. The earlier iPhone build and universal
+  simulator archive passed on the same application code. The rendered iPhone 17 Pro simulator
+  captures of logging a past workout, the 40 kg × 5 strength record, the native deletion alert,
+  and the empty strength records after deletion were inspected. The shared screenshots include
+  light and dark modes. [Final simulator run](https://github.com/mmwiza1/Race-day-dreams/actions/runs/48958911490/attempts/1) ·
+  [XCTest bundle](https://github.com/mmwiza1/Race-day-dreams/actions/runs/48958911490/artifacts/16613127443) ·
+  [Shell screenshots](https://github.com/mmwiza1/Race-day-dreams/actions/runs/48958911490/artifacts/16612977695)
+- The Android-only retry passed after a single visibility assertion failed in the Gym Now
+  open-workout pause/resume case. The full ready matrix had passed that case with the same
+  app and Android test source. The retry changed no code. [Selective retry](https://github.com/mmwiza1/Race-day-dreams/actions/runs/48958911490/attempts/2)
+- [PR #66](https://github.com/mmwiza1/Race-day-dreams/pull/66) was squash-merged as
+  `1f493bc916e2082534b1dcf4470ef1b350785737`. A complete Git tree comparison
+  found no differences between the tested PR head and main. The post-merge workflow started
+  automatically. [Main publication run](https://github.com/mmwiza1/Race-day-dreams/actions/runs/48967869324)
