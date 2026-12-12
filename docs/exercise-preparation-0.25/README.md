@@ -16,8 +16,8 @@ integration is Part 8E.3 and depends on owner approval and the coaching foundati
 - Candidate manifests for [Q-Rope](q-rope-candidates.json), [gym](gym-candidates.json) and [mobility](mobility-candidates.json)
 - [Gym configuration decisions](GYM_CONFIGURATION_REVIEW.md)
 - [Visual review and contact sheets](ARTWORK_REVIEW.md)
-- [Author artwork scores and provenance](artwork-review.json)
-- [Original Q-Rope equipment study](working/q-rope/q-rope-equipment-reference.png)
+- [Author artwork scores and provenance](artwork-review.json) and [first-review corrections](artwork-review-history.json)
+- [Original Q-Rope equipment study](working/q-rope/q-rope-equipment-reference.png) and [study provenance](study-provenance.json)
 - [Part 8E.3 transfer plan](INTEGRATION_PLAN.md)
 
 Run `python3 docs/exercise-preparation-0.25/validate_preparation.py` from the repository checkout.

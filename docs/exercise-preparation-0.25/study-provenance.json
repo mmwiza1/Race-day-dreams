@@ -50,6 +50,31 @@
     "method": "Original image generation from the approved athlete benchmark"
   },
   {
+    "id": "gym-study-bilateral-staggered-row",
+    "exercise": "standing-staggered-stance-dumbbell-row",
+    "title": "Pair of dumbbells in a standing staggered-stance row",
+    "reviewStatus": "configuration study",
+    "path": "review/gym-studies/gym-study-bilateral-staggered-row.webp",
+    "notes": "The owner has not confirmed this configuration.",
+    "sources": [
+      "GYM_CONFIGURATION_REVIEW.md"
+    ],
+    "nativeDimensions": [
+      1536,
+      1024
+    ],
+    "originalBytes": 1514379,
+    "sourceSha256": "47c6293deddf63eb1054cd05fb4282fa6f6bd0785d22e21d087fd2370f6a15c9",
+    "dimensions": [
+      900,
+      600
+    ],
+    "encoding": "WebP",
+    "bytes": 31200,
+    "sha256": "5256dbea893531575adb0370bd45e04b5c48ca0ab86e8cc9aa9d25bcc33566f4",
+    "method": "Original image generation from the approved athlete benchmark"
+  },
+  {
     "id": "gym-study-single-dumbbell-overhead-march",
     "exercise": "overhead-march",
     "title": "Single-dumbbell overhead balance pose",

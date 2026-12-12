@@ -11,13 +11,29 @@ Check the current manifest and review register for per-item state. Preserve the 
 [artwork workflow](docs/exercise-artwork/reference-library/WORKFLOW.md), including the Bulgarian
 split squat reference and the 90/100 weighted review gate.
 
-Draft PR [#68](https://github.com/mmwiza1/Race-day-dreams/pull/68) contains the investigation,
-all candidate manifests and a first visual review of all 49 mobility guides, nine Q-Rope guides
-and two gym guides. That review passed 34 mobility, four Q-Rope and two gym candidates. The
-[artwork review](docs/exercise-preparation-0.25/ARTWORK_REVIEW.md) contains full and card-size
-comparisons. The JSON register records the rejected frames and exact defects. Continue the
-targeted corrections and assess them before changing a candidate's status. Four gym entries
-retain configuration or sequence decisions. Do not use the related studies as accepted guides.
+Draft PR [#68](https://github.com/mmwiza1/Race-day-dreams/pull/68) holds all 64 candidate
+profiles and anatomical proposals. Author review passed 59 illustrations: 49 of 49 mobility,
+eight of nine Q-Rope and two gym. Scores were 91–94/100 and every criterion cleared its
+individual threshold. [Full-size and card-size review](docs/exercise-preparation-0.25/ARTWORK_REVIEW.md)
+and the per-image records document each selection, revision and rejection. The 59 optimised
+assets total 2,720,142 bytes before packaging. The preparation branch changes no runtime asset.
 
-Run `python3 docs/exercise-preparation-0.25/validate_preparation.py` before pushing the next
-`[skip ci]` checkpoint. Compare against the original sources and preserve production paths.
+Four gym candidates need owner confirmation before their guide and artwork can be finalised.
+Confirm the medicine ball's placement, the staggered row's loading side and number of dumbbells,
+the overhead march implement, and the plyometric combination's order and leg switch.
+[Configuration studies and decisions](docs/exercise-preparation-0.25/GYM_CONFIGURATION_REVIEW.md)
+
+The Q-Rope alternating overhead triceps extension needs a reliable three-quarter sequence with
+verified rope clearance and elbow path. Its guide draft and rejected thumbnail are evidence only.
+The public channel and included exercise booklet were inaccessible. The research report records
+the 33 investigated patterns and exactly which clips support the verified techniques.
+[Q-Rope research](docs/exercise-preparation-0.25/Q_ROPE_RESEARCH.md)
+
+The next checkpoint is owner visual review. Once the owner approves the relevant exercise
+guides and Claude's foundations are ready, use the
+[selective transfer plan](docs/exercise-preparation-0.25/INTEGRATION_PLAN.md) for Part 8E.3.
+Keep this PR in draft and transfer approved files individually into the primary 0.25 branch.
+
+Run `python3 docs/exercise-preparation-0.25/validate_preparation.py` from the checkout before
+any later `[skip ci]` preparation checkpoint. Compare against the original sources and preserve
+production paths.

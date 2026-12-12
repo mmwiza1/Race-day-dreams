@@ -201,9 +201,9 @@
       ],
       "accessibleImageDescription": "Q-Rope Alternating Hammer Curl. Neutral low reach; one elbow flexed beside the trunk with the other hand ready lower."
     },
-    "guideStatus": "draft pending artwork alignment",
-    "artwork": null,
-    "status": "correction required"
+    "guideStatus": "author draft, visual review available",
+    "artwork": "artwork/q-rope/guide_q_rope_alternating_hammer_curl.webp",
+    "status": "author accepted pending owner approval"
   },
   {
     "id": "q-rope-alternating-triceps-pressdown",
@@ -334,9 +334,12 @@
       ],
       "accessibleImageDescription": "Q-Rope Alternating Overhead Triceps Extension. Raised upper arm with bent elbow; elbow extends on the clear working line."
     },
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "draft, withhold pending safe setup verification",
     "artwork": null,
-    "status": "correction required"
+    "status": "blocked pending clear offset rope and elbow demonstration",
+    "knownLimitations": [
+      "Manufacturer comparison establishes extension but does not show the near/far rope offsets clearly. Every generated candidate leaves a material rope-path or shoulder-mechanics ambiguity."
+    ]
   },
   {
     "id": "q-rope-split-stance-chest-press",
@@ -401,9 +404,9 @@
       ],
       "accessibleImageDescription": "Q-Rope Split-Stance Chest Press. Chest-height grip in split stance; arm pressed forwards with both feet still planted."
     },
-    "guideStatus": "draft pending artwork alignment",
-    "artwork": null,
-    "status": "correction required"
+    "guideStatus": "author draft, visual review available",
+    "artwork": "artwork/q-rope/guide_q_rope_split_stance_chest_press.webp",
+    "status": "author accepted pending owner approval"
   },
   {
     "id": "q-rope-low-anchor-squat",
@@ -538,9 +541,9 @@
       ],
       "accessibleImageDescription": "Q-Rope Seated Horizontal Row. Seated with forward reach; draw along a low horizontal rope line with the chest tall."
     },
-    "guideStatus": "draft pending artwork alignment",
-    "artwork": null,
-    "status": "correction required"
+    "guideStatus": "author draft, visual review available",
+    "artwork": "artwork/q-rope/guide_q_rope_seated_horizontal_row.webp",
+    "status": "author accepted pending owner approval"
   },
   {
     "id": "q-rope-squat-hold-row",
@@ -609,8 +612,8 @@
       ],
       "accessibleImageDescription": "Q-Rope Squat-Hold Row. Both scenes retain squat depth; reaching and pulling arms alternate."
     },
-    "guideStatus": "draft pending artwork alignment",
-    "artwork": null,
-    "status": "correction required"
+    "guideStatus": "author draft, visual review available",
+    "artwork": "artwork/q-rope/guide_q_rope_squat_hold_row.webp",
+    "status": "author accepted pending owner approval"
   }
 ]

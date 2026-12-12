@@ -10,9 +10,11 @@
     ],
     "equipment": "Stable tall bench and separate low step",
     "logging": {
-      "measurement": "REPS_ONLY",
+      "measurement": "LOAD_REPS",
       "count": "per working side",
-      "load": "optional total external load"
+      "load": "optional total external load",
+      "mode": "WEIGHTED_BODYWEIGHT",
+      "optionalLoad": true
     },
     "metadata": {
       "movementPattern": "unilateral hip extension",
@@ -122,12 +124,13 @@
       "programmeSuitability": "Manual only pending configuration and coaching approval"
     },
     "sources": [
-      "GYM_CONFIGURATION_REVIEW.md"
+      "GYM_CONFIGURATION_REVIEW.md",
+      "https://fitwill.app/exercise/4124/dead-bug-with-medicine-ball/"
     ],
     "equivalents": [
       "dead-bug"
     ],
-    "guide": "GYM_CONFIGURATION_REVIEW.md",
+    "guide": "GYM_GUIDES.md#medicine-ball-dead-bug--chest-held-study",
     "artworkSpec": "Ball above chest, overhead lever and opposite hand–thigh compression have different biomechanics. Exact configuration required before guide/art pairing.",
     "guideStatus": "blocked on configuration decision",
     "artwork": null,
@@ -143,7 +146,7 @@
     ],
     "equipment": "One dumbbell or two as configured, floor only",
     "logging": {
-      "measurement": "WEIGHT_AND_REPS",
+      "measurement": "LOAD_REPS",
       "count": "per rowing arm if unilateral or one count per paired row",
       "load": "one implement or each implement, explicit"
     },
@@ -174,7 +177,7 @@
     "equivalents": [
       "dumbbell-row"
     ],
-    "guide": "GYM_CONFIGURATION_REVIEW.md",
+    "guide": "GYM_GUIDES.md#standing-staggered-stance-dumbbell-row--configuration-drafts",
     "artworkSpec": "The hinge and stance are confirmed. Working-arm arrangement is unresolved. Preserve separate single and paired configurations.",
     "guideStatus": "blocked on configuration decision",
     "artwork": null,
@@ -216,12 +219,13 @@
       "programmeSuitability": "Manual only pending configuration and coaching approval"
     },
     "sources": [
-      "GYM_CONFIGURATION_REVIEW.md"
+      "GYM_CONFIGURATION_REVIEW.md",
+      "https://fitnessdrum.com/overhead-marches-exercise/"
     ],
     "equivalents": [
       "farmer-carry"
     ],
-    "guide": "GYM_CONFIGURATION_REVIEW.md",
+    "guide": "GYM_GUIDES.md#overhead-march--stationary-configuration-draft",
     "artworkSpec": "One-hand, two-hand centred and two-implement support differ. The implement used in the gym session is unresolved.",
     "guideStatus": "blocked on configuration decision",
     "artwork": null,
@@ -261,13 +265,14 @@
       "programmeSuitability": "Manual only pending configuration and coaching approval"
     },
     "sources": [
-      "GYM_CONFIGURATION_REVIEW.md"
+      "GYM_CONFIGURATION_REVIEW.md",
+      "https://www.caliverse.app/exercises/jump-squat-to-jump-lunge-1184"
     ],
     "equivalents": [
       "jumping-lunge",
       "squat-jump"
     ],
-    "guide": "GYM_CONFIGURATION_REVIEW.md",
+    "guide": "GYM_GUIDES.md#jumping-lunge-and-jump-squat-combination--sequence-decision",
     "artworkSpec": "Confirm the phase order and switching rule before tying an image and rep count to the workout.",
     "guideStatus": "blocked on sequence decision",
     "artwork": null,

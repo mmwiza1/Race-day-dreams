@@ -113,6 +113,22 @@ def main():
                 assert guide[key], (item['id'], key)
         assert item['artwork'] == linked.get(item['id']), item['id']
 
+    for record in read_json(ROOT / 'artwork-review-history.json'):
+        assert not valid_art(record), record['id']
+        verify_image(local_file(record['path']), record['dimensions'], record['sha256'], record['bytes'])
+    for study in read_json(ROOT / 'study-provenance.json'):
+        assert study['reviewStatus'] in ('configuration study', 'Reusable reference only'), study['id']
+        verify_image(local_file(study['path']), study.get('dimensions', study['nativeDimensions']),
+                     study['sha256'], study['bytes'])
+        for source in study['sources']:
+            if not source.startswith('https://'):
+                local_file(source)
+
+    inventory = read_json(ROOT / 'q-rope-inventory.json')
+    assert sum(r['disposition'] == 'new' for r in inventory) == sum(
+        r['family'] == 'q-rope' for r in all_items
+    )
+    assert all(r['sources'] and r['evidence'] for r in inventory)
     actual = {p.relative_to(ROOT).as_posix() for p in (ROOT / 'artwork').rglob('*.webp')}
     assert actual == set(linked.values()), 'An approved candidate resource has no manifest entry'
     allowed = 'docs/exercise-preparation-0.25/'

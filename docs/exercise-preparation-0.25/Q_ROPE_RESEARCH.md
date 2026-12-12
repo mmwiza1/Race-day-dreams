@@ -76,3 +76,10 @@ names and reasons for inclusion or deferral. This covers the 23 planning leads p
 evidence-backed patterns or logging comparisons. Nine distinct candidates have enough visual
 evidence for descriptive drafts. The inaccessible channel and booklet leave the completeness of
 the manufacturer's named exercise set unverified.
+
+Confirmed coverage includes standing, seated and kneeling vertical work, standing incline
+pulls, seated horizontal work, several elbow-isolation and chest/pressing patterns, and a
+low-anchor dynamic squat. The manufacturer's timed sessions support grip and work-interval
+logging on the existing timed IDs. No separate anti-rotation or glute-only action was established.
+Uncaptioned rotational and power fragments remain leads pending a full sequence and a readable
+mount, working strand, return strand and reset.
