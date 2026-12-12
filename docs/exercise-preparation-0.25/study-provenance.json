@@ -1,0 +1,95 @@
+[
+  {
+    "id": "gym-study-ball-chest-hold",
+    "exercise": "medicine-ball-dead-bug",
+    "title": "Chest-held ball and alternating legs",
+    "reviewStatus": "configuration study",
+    "path": "review/gym-studies/gym-study-ball-chest-hold.webp",
+    "notes": "Form study only. Upper body remains quiet and a leg extends. The owner has not confirmed this ball configuration.",
+    "sources": [
+      "https://fitwill.app/exercise/4124/dead-bug-with-medicine-ball/"
+    ],
+    "nativeDimensions": [
+      1536,
+      1024
+    ],
+    "originalBytes": 1649276,
+    "sourceSha256": "63504b38b38a94826bdb8172e1a0e26d5ae3fc50cf0244ccc5b8a9b9a00c5e9e",
+    "dimensions": [
+      900,
+      600
+    ],
+    "encoding": "WebP",
+    "bytes": 28658,
+    "sha256": "110a043986d09aa9b00ada96de46c1a64e0fdbe527fe660d8ddec4ee61cae263",
+    "method": "Original image generation from the approved athlete benchmark"
+  },
+  {
+    "id": "gym-study-single-staggered-row",
+    "exercise": "standing-staggered-stance-dumbbell-row",
+    "title": "Single dumbbell in a standing staggered-stance row",
+    "reviewStatus": "configuration study",
+    "path": "review/gym-studies/gym-study-single-staggered-row.webp",
+    "notes": "Thigh contact is light. No bench. The owner has not confirmed unilateral versus bilateral.",
+    "sources": [
+      "GYM_CONFIGURATION_REVIEW.md"
+    ],
+    "nativeDimensions": [
+      1536,
+      1024
+    ],
+    "originalBytes": 1523018,
+    "sourceSha256": "31854caa94b625b26aeacfbc4db9b774e6a9e1427f5d5f9b83c3c120a05ce520",
+    "dimensions": [
+      900,
+      600
+    ],
+    "encoding": "WebP",
+    "bytes": 32512,
+    "sha256": "b2da6011bad6e11583faa799bcd017feb2ac1c9a850675f5ee8e9fae4cfb11c0",
+    "method": "Original image generation from the approved athlete benchmark"
+  },
+  {
+    "id": "gym-study-single-dumbbell-overhead-march",
+    "exercise": "overhead-march",
+    "title": "Single-dumbbell overhead balance pose",
+    "reviewStatus": "configuration study",
+    "path": "review/gym-studies/gym-study-single-dumbbell-overhead-march.webp",
+    "notes": "Both frames raise the same leg. Reuse only as a one-leg balance reference. A complete march needs a verified opposite step and owner equipment selection.",
+    "sources": [
+      "https://fitnessdrum.com/overhead-marches-exercise/"
+    ],
+    "nativeDimensions": [
+      1536,
+      1024
+    ],
+    "originalBytes": 1565372,
+    "sourceSha256": "a64ebc0fee41205869463d9627d7a5a449439171e90ca0b3181430fb66385793",
+    "dimensions": [
+      900,
+      600
+    ],
+    "encoding": "WebP",
+    "bytes": 24484,
+    "sha256": "16ed4f4712dc0dc0a35d1f23cd1470962726bf5dadbd96a4268d578dd5fd7920",
+    "method": "Original image generation from the approved athlete benchmark"
+  },
+  {
+    "id": "q-rope-equipment-reference",
+    "title": "Q-Rope circular housing, swivel clip and closed loop",
+    "path": "working/q-rope/q-rope-equipment-reference.png",
+    "reviewStatus": "Reusable reference only",
+    "sources": [
+      "Q_ROPE_RESEARCH.md"
+    ],
+    "notes": "Original illustration of the verified vertical mounting setup. For other mount heights consult S1 and S2.",
+    "nativeDimensions": [
+      1536,
+      1024
+    ],
+    "encoding": "PNG",
+    "bytes": 1620595,
+    "sha256": "155a780409dff7f4000d17b9046205459156c2e96f75a97b8ab577a41c3491e6",
+    "method": "Original image generation from the device silhouette and manufacturer mounting footage"
+  }
+]

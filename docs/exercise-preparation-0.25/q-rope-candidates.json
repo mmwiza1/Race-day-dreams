@@ -203,7 +203,7 @@
     },
     "guideStatus": "draft pending artwork alignment",
     "artwork": null,
-    "status": "awaiting visual review"
+    "status": "correction required"
   },
   {
     "id": "q-rope-alternating-triceps-pressdown",
@@ -267,9 +267,9 @@
       ],
       "accessibleImageDescription": "Q-Rope Alternating Triceps Pressdown. Bent elbow with low chest-height grip; hand pressed down beside the thigh."
     },
-    "guideStatus": "draft pending artwork alignment",
-    "artwork": null,
-    "status": "awaiting visual review"
+    "guideStatus": "author draft, visual review available",
+    "artwork": "artwork/q-rope/guide_q_rope_alternating_triceps_pressdown.webp",
+    "status": "author accepted pending owner approval"
   },
   {
     "id": "q-rope-alternating-overhead-triceps-extension",
@@ -336,7 +336,7 @@
     },
     "guideStatus": "draft pending artwork alignment",
     "artwork": null,
-    "status": "awaiting visual review"
+    "status": "correction required"
   },
   {
     "id": "q-rope-split-stance-chest-press",
@@ -403,7 +403,7 @@
     },
     "guideStatus": "draft pending artwork alignment",
     "artwork": null,
-    "status": "awaiting visual review"
+    "status": "correction required"
   },
   {
     "id": "q-rope-low-anchor-squat",
@@ -540,7 +540,7 @@
     },
     "guideStatus": "draft pending artwork alignment",
     "artwork": null,
-    "status": "awaiting visual review"
+    "status": "correction required"
   },
   {
     "id": "q-rope-squat-hold-row",
@@ -611,6 +611,6 @@
     },
     "guideStatus": "draft pending artwork alignment",
     "artwork": null,
-    "status": "awaiting visual review"
+    "status": "correction required"
   }
 ]

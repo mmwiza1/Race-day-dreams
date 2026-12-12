@@ -15,6 +15,7 @@ integration is Part 8E.3 and depends on owner approval and the coaching foundati
 - [Q-Rope manufacturer research](Q_ROPE_RESEARCH.md) and [movement inventory](q-rope-inventory.json)
 - Candidate manifests for [Q-Rope](q-rope-candidates.json), [gym](gym-candidates.json) and [mobility](mobility-candidates.json)
 - [Gym configuration decisions](GYM_CONFIGURATION_REVIEW.md)
+- [Visual review and contact sheets](ARTWORK_REVIEW.md)
 - [Author artwork scores and provenance](artwork-review.json)
 - [Original Q-Rope equipment study](working/q-rope/q-rope-equipment-reference.png)
 - [Part 8E.3 transfer plan](INTEGRATION_PLAN.md)

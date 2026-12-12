@@ -36,7 +36,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "95",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "90/90 Hip Switch uses controlled range to practise hip rotation.",
       "equipment": "bodyweight (mat)",
@@ -69,8 +69,8 @@
       "accuracy_checks": "both knees ~90 degrees; feet stay on the floor; rotation comes from the hips, not by sliding",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_ninety_ninety_hip_switch.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -146,7 +146,7 @@
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
     "artwork": null,
-    "status": "awaiting visual review",
+    "status": "correction required",
     "knownLimitations": []
   },
   {
@@ -327,7 +327,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "100",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Supine Figure-Four Stretch uses controlled range to practise hip external rotation stretch.",
       "equipment": "bodyweight (mat)",
@@ -360,8 +360,8 @@
       "accuracy_checks": "head and pelvis on the floor; crossed ankle just above the knee; supporting foot lifted off the floor in the finish",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_supine_figure_four_stretch.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -433,7 +433,7 @@
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
     "artwork": null,
-    "status": "awaiting visual review",
+    "status": "correction required",
     "knownLimitations": []
   },
   {
@@ -475,7 +475,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "104",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Bodyweight Good Morning uses controlled range to practise unloaded hip hinge.",
       "equipment": "bodyweight",
@@ -508,8 +508,8 @@
       "accuracy_checks": "neutral spine; shins near vertical; no external load",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_bodyweight_good_morning.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -689,7 +689,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "107",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Hamstring Sweep uses controlled range to practise dynamic hinge and reach.",
       "equipment": "bodyweight",
@@ -722,8 +722,8 @@
       "accuracy_checks": "front knee straight; motion repeated in a flowing sweep",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_hamstring_sweep.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -867,7 +867,7 @@
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
     "artwork": null,
-    "status": "awaiting visual review",
+    "status": "correction required",
     "knownLimitations": []
   },
   {
@@ -903,7 +903,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "111",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Frog Stretch uses controlled range to practise bilateral adductor stretch.",
       "equipment": "bodyweight (mat)",
@@ -935,8 +935,8 @@
       "accuracy_checks": "knees, ankles and feet aligned; ankles at 90 degrees; padded knees",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_frog_stretch.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -977,7 +977,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "113",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Cat-Cow uses controlled range to practise spinal flexion and extension.",
       "equipment": "bodyweight (mat)",
@@ -1010,8 +1010,8 @@
       "accuracy_checks": "hands and knees fixed; both phases shown",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_cat_cow.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -1052,7 +1052,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "114",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Quadruped Thoracic Rotation uses controlled range to practise thoracic rotation.",
       "equipment": "bodyweight (mat)",
@@ -1085,8 +1085,8 @@
       "accuracy_checks": "hips stay square over the knees; rotation through the upper back",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_quadruped_thoracic_rotation.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -1124,7 +1124,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "115",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Open Book Rotation uses controlled range to practise side-lying thoracic rotation.",
       "equipment": "bodyweight (mat)",
@@ -1157,8 +1157,8 @@
       "accuracy_checks": "knees stay together on the floor; top arm moves in an arc",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_open_book_rotation.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -1267,7 +1267,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "117",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Supine Spinal Twist uses controlled range to practise supine trunk rotation stretch.",
       "equipment": "bodyweight (mat)",
@@ -1300,8 +1300,8 @@
       "accuracy_checks": "both shoulders stay on the floor",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_supine_spinal_twist.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -1372,7 +1372,7 @@
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
     "artwork": null,
-    "status": "awaiting visual review",
+    "status": "correction required",
     "knownLimitations": []
   },
   {
@@ -1412,7 +1412,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "119",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Deep Squat Rotation uses controlled range to practise squat and thoracic rotation.",
       "equipment": "bodyweight",
@@ -1445,8 +1445,8 @@
       "accuracy_checks": "heels down; knees out; rotation from upper back",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_deep_squat_rotation.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -1591,7 +1591,7 @@
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
     "artwork": null,
-    "status": "awaiting visual review",
+    "status": "correction required",
     "knownLimitations": []
   },
   {
@@ -1633,7 +1633,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "122",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Inchworm uses controlled range to practise hinge to plank and return.",
       "equipment": "bodyweight",
@@ -1666,8 +1666,8 @@
       "accuracy_checks": "plank with straight body; three phases",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_inchworm.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -1706,7 +1706,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "123",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Downward-Facing Dog uses controlled range to practise supported posterior-chain stretch.",
       "equipment": "bodyweight (mat)",
@@ -1739,8 +1739,8 @@
       "accuracy_checks": "arms and back in one line; knees may soften",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_downward_facing_dog.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -1878,7 +1878,7 @@
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
     "artwork": null,
-    "status": "awaiting visual review",
+    "status": "correction required",
     "knownLimitations": [
       "Review text-only target display because the anatomy has no dedicated mapped region."
     ]
@@ -1949,7 +1949,7 @@
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
     "artwork": null,
-    "status": "awaiting visual review",
+    "status": "correction required",
     "knownLimitations": [
       "Review text-only target display because the anatomy has no dedicated mapped region.",
       "Staged as STATIC_STRETCH. Proposed classification is activation held for time. No strength-volume eligibility."
@@ -2021,7 +2021,7 @@
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
     "artwork": null,
-    "status": "awaiting visual review",
+    "status": "correction required",
     "knownLimitations": [
       "Review text-only target display because the anatomy has no dedicated mapped region."
     ]
@@ -2095,7 +2095,7 @@
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
     "artwork": null,
-    "status": "awaiting visual review",
+    "status": "correction required",
     "knownLimitations": []
   },
   {
@@ -2135,7 +2135,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "134",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Arm Circles uses controlled range to practise shoulder circumduction.",
       "equipment": "bodyweight",
@@ -2168,8 +2168,8 @@
       "accuracy_checks": "shoulders down; circles drawn as arrows",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_arm_circles.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -2209,7 +2209,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "135",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Wall Slide uses controlled range to practise wall-supported shoulder elevation.",
       "equipment": "wall",
@@ -2242,8 +2242,8 @@
       "accuracy_checks": "lower back near the wall; forearms stay on the wall",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_wall_slide.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -2317,7 +2317,7 @@
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
     "artwork": null,
-    "status": "awaiting visual review",
+    "status": "correction required",
     "knownLimitations": []
   },
   {
@@ -2353,7 +2353,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "138",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Doorway Chest Stretch uses controlled range to practise supported pectoral stretch.",
       "equipment": "doorway or upright",
@@ -2386,8 +2386,8 @@
       "accuracy_checks": "elbow at 90 degrees; shoulder not shrugged",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_doorway_chest_stretch.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -2458,7 +2458,7 @@
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
     "artwork": null,
-    "status": "awaiting visual review",
+    "status": "correction required",
     "knownLimitations": [
       "The chosen staged pose uses a bench. The old optional upright text describes a different setup."
     ]
@@ -2502,7 +2502,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "142",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Shoulder CARs uses controlled range to practise controlled shoulder circumduction.",
       "equipment": "bodyweight",
@@ -2536,8 +2536,8 @@
       "accuracy_checks": "trunk stays still; one arm at a time",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_shoulder_cars.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -2607,7 +2607,7 @@
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
     "artwork": null,
-    "status": "awaiting visual review",
+    "status": "correction required",
     "knownLimitations": []
   },
   {
@@ -2677,7 +2677,7 @@
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
     "artwork": null,
-    "status": "awaiting visual review",
+    "status": "correction required",
     "knownLimitations": []
   },
   {
@@ -2714,7 +2714,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "145",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Wrist Circles uses controlled range to practise wrist circumduction.",
       "equipment": "bodyweight",
@@ -2745,8 +2745,8 @@
       "accuracy_checks": "forearms still; arrows for both directions",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_wrist_circles.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -2782,7 +2782,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "146",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Wrist Flexor Stretch uses controlled range to practise wrist extension stretch.",
       "equipment": "bodyweight",
@@ -2814,8 +2814,8 @@
       "accuracy_checks": "elbow straight",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_wrist_flexor_stretch.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -2851,7 +2851,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "147",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Wrist Extensor Stretch uses controlled range to practise wrist flexion stretch.",
       "equipment": "bodyweight",
@@ -2883,8 +2883,8 @@
       "accuracy_checks": "elbow straight",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_wrist_extensor_stretch.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -2921,7 +2921,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "148",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Neck Rotation uses controlled range to practise cervical rotation.",
       "equipment": "bodyweight",
@@ -2954,8 +2954,8 @@
       "accuracy_checks": "chin level; shoulders still",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_neck_rotation.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -2991,7 +2991,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "149",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Neck Side Bend uses controlled range to practise cervical lateral flexion.",
       "equipment": "bodyweight",
@@ -3024,8 +3024,8 @@
       "accuracy_checks": "shoulder does not lift; face stays forward",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_neck_side_bend.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -3060,7 +3060,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "150",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Chin Tuck uses controlled range to practise cervical retraction.",
       "equipment": "bodyweight",
@@ -3093,8 +3093,8 @@
       "accuracy_checks": "head moves backward, not down",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_chin_tuck.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": [
       "Review text-only target display because the anatomy has no dedicated mapped region."
     ]
@@ -3132,7 +3132,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "151",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Upper Trapezius Stretch uses controlled range to practise lateral neck stretch.",
       "equipment": "bodyweight",
@@ -3166,8 +3166,8 @@
       "accuracy_checks": "shoulder down on the stretched side",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_upper_trapezius_stretch.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -3234,7 +3234,7 @@
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
     "artwork": null,
-    "status": "awaiting visual review",
+    "status": "correction required",
     "knownLimitations": [
       "Review text-only target display because the anatomy has no dedicated mapped region."
     ]
@@ -3309,7 +3309,7 @@
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
     "artwork": null,
-    "status": "awaiting visual review",
+    "status": "correction required",
     "knownLimitations": []
   },
   {
@@ -3349,7 +3349,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "155",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Walking Knee Hug uses controlled range to practise walking single-leg hip flexion.",
       "equipment": "bodyweight",
@@ -3382,8 +3382,8 @@
       "accuracy_checks": "torso upright; stance leg straight",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_walking_knee_hug.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -3419,7 +3419,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "156",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Walking Quad Stretch uses controlled range to practise walking quadriceps stretch.",
       "equipment": "bodyweight",
@@ -3452,8 +3452,8 @@
       "accuracy_checks": "knee points down; torso upright",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_walking_quad_stretch.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   },
   {
@@ -3493,7 +3493,7 @@
       "../strength-mobility-0.24/7c-staged-mobility.json"
     ],
     "sourceRow": "96",
-    "guideStatus": "draft pending artwork alignment",
+    "guideStatus": "author draft, visual review available",
     "guide": {
       "overview": "Standing Pelvic Circles uses controlled range to practise pelvic circumduction.",
       "equipment": "Bodyweight",
@@ -3522,8 +3522,8 @@
       "accuracy_checks": "feet stay planted; shoulders still; circle arrow at the pelvis; distinct from single-leg hip CARs (row 102)",
       "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
     },
-    "artwork": null,
-    "status": "awaiting visual review",
+    "artwork": "artwork/mobility/guide_standing_pelvic_circle.webp",
+    "status": "author accepted pending owner approval",
     "knownLimitations": []
   }
 ]

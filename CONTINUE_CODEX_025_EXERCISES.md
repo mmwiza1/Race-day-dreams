@@ -11,9 +11,13 @@ Check the current manifest and review register for per-item state. Preserve the 
 [artwork workflow](docs/exercise-artwork/reference-library/WORKFLOW.md), including the Bulgarian
 split squat reference and the 90/100 weighted review gate.
 
-The author-reviewed checkpoint contains two gym guides, eight F24-30 illustrations and three
-Q-Rope illustrations. The Q-Rope inventory has 33 leads and nine new candidates. The three
-manifests record all 49 staged mobility IDs, six gym candidates and nine Q-Rope guide drafts.
-See the review JSON for score, provenance and exact candidate path. Four gym entries need the
-owner's actual configuration or repetition sequence. Continue visual review and complete eligible
-candidates within the preparation folder, pushing with `[skip ci]`.
+Draft PR [#68](https://github.com/mmwiza1/Race-day-dreams/pull/68) contains the investigation,
+all candidate manifests and a first visual review of all 49 mobility guides, nine Q-Rope guides
+and two gym guides. That review passed 34 mobility, four Q-Rope and two gym candidates. The
+[artwork review](docs/exercise-preparation-0.25/ARTWORK_REVIEW.md) contains full and card-size
+comparisons. The JSON register records the rejected frames and exact defects. Continue the
+targeted corrections and assess them before changing a candidate's status. Four gym entries
+retain configuration or sequence decisions. Do not use the related studies as accepted guides.
+
+Run `python3 docs/exercise-preparation-0.25/validate_preparation.py` before pushing the next
+`[skip ci]` checkpoint. Compare against the original sources and preserve production paths.
