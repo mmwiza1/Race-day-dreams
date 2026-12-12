@@ -1,0 +1,457 @@
+[
+  {
+    "family": "gym",
+    "id": "double-elevated-single-leg-hip-thrust",
+    "decision": "author accepted pending owner approval",
+    "score": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "total": 94,
+    "notes": "Back on high bench, sole on independent low platform, free knee bent and supported by the athlete. Hip height changes clearly while weight-bearing contacts stay fixed. Minor excess upper margin.",
+    "benchmark": "../../app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+    "path": "artwork/gym/guide_double_elevated_single_leg_hip_thrust.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "format": "WEBP",
+    "bytes": 40188,
+    "sha256": "443cccfede23a9aceedd240c39741e3934f85e44db230b667c792f749bcc87fd",
+    "source": {
+      "method": "OpenAI image generation from approved Race Day Dreams references and per-exercise specification",
+      "fileName": "double-elevated-single-leg-hip-thrust.png",
+      "nativeDimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1412977,
+      "sha256": "1cc92baf17ec5f42282c71d70cc2da2b6bc4ef3b192cefa42320113e9f8b88b4",
+      "retainedMaster": "working/gym/double-elevated-single-leg-hip-thrust.png"
+    }
+  },
+  {
+    "family": "gym",
+    "id": "foot-elevated-single-leg-glute-bridge",
+    "decision": "author accepted pending owner approval",
+    "score": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "total": 94,
+    "notes": "Head and shoulders on mat in both phases, visibly separate foot platform. Raised position reads distinctly from the double-elevated thrust.",
+    "benchmark": "../../app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+    "path": "artwork/gym/guide_foot_elevated_single_leg_glute_bridge.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "format": "WEBP",
+    "bytes": 29510,
+    "sha256": "abe6e96068e717378719262205fa7b75e22bc5b3791db6af380eb127a61fe34d",
+    "source": {
+      "method": "OpenAI image generation from approved Race Day Dreams references and per-exercise specification",
+      "fileName": "foot-elevated-single-leg-glute-bridge.png",
+      "nativeDimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1320377,
+      "sha256": "3d706b71437e216f06e8bfa055d8988d115a5cb1696782f163bb6e88c5fa8022",
+      "retainedMaster": "working/gym/foot-elevated-single-leg-glute-bridge.png"
+    }
+  },
+  {
+    "family": "mobility",
+    "id": "pigeon-stretch",
+    "decision": "author accepted pending owner approval",
+    "score": {
+      "anatomy": 23,
+      "rendering": 18,
+      "consistency": 18,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "total": 91,
+    "notes": "Upright setup and fold, front knee bent and rear leg supported. Side angle partially occludes the front shin.",
+    "benchmark": "../../app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+    "path": "artwork/mobility/guide_pigeon_stretch.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "format": "WEBP",
+    "bytes": 27694,
+    "sha256": "4c3bdfae6a12d4612ac84adef7d7724c73af3788122811554587cc215feedfdc",
+    "source": {
+      "method": "OpenAI image generation from approved Race Day Dreams references and per-exercise specification",
+      "fileName": "exec-fad61e56-3b25-447d-979f-3b604f900d54.png",
+      "nativeDimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1497389,
+      "sha256": "5e97c74e09bbc29f98bfebfcfa24673380305fdc94e061cb8ffbf989c54a1496",
+      "retainedMaster": null
+    }
+  },
+  {
+    "family": "mobility",
+    "id": "butterfly-stretch",
+    "decision": "author accepted pending owner approval",
+    "score": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 18,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "total": 93,
+    "notes": "Front view makes sole contact and symmetric knee opening clear. The hip hinge is modest and should stay modest in the guide.",
+    "benchmark": "../../app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+    "path": "artwork/mobility/guide_butterfly_stretch.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "format": "WEBP",
+    "bytes": 45488,
+    "sha256": "8e89098c016eb72a44d771f9f56d64362c25deafd97e9b62f27e6ac569381a02",
+    "source": {
+      "method": "OpenAI image generation from approved Race Day Dreams references and per-exercise specification",
+      "fileName": "exec-80f55125-2d44-450b-8d09-0d8bb509b3f9.png",
+      "nativeDimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1603707,
+      "sha256": "e978b5c34430eb14c9fdee627cba76888dfe214c74cb613862c0768e33990075",
+      "retainedMaster": null
+    }
+  },
+  {
+    "family": "mobility",
+    "id": "standing-hamstring-stretch",
+    "decision": "author accepted pending owner approval",
+    "score": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "total": 94,
+    "notes": "Heel planted and toes up while hinging, smooth change in torso angle. Floor-only demonstration.",
+    "benchmark": "../../app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+    "path": "artwork/mobility/guide_standing_hamstring_stretch.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "format": "WEBP",
+    "bytes": 40966,
+    "sha256": "12841ffb054aa6b0ed6a92b4ce8ac3920caa16c8d1c22be5fd33dccc968bc2b4",
+    "source": {
+      "method": "OpenAI image generation from approved Race Day Dreams references and per-exercise specification",
+      "fileName": "exec-a7e1fff7-891f-47f4-96fe-a72f5a31b4a2.png",
+      "nativeDimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1558759,
+      "sha256": "0006bb8814b5edbde1cd34f614cb2663c82944f02033c2ca0e870a631c9650f2",
+      "retainedMaster": null
+    }
+  },
+  {
+    "family": "mobility",
+    "id": "seated-hamstring-stretch",
+    "decision": "author accepted pending owner approval",
+    "score": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "total": 94,
+    "notes": "Crossed support foot clearly separate from the long leg, forward reach from the hips.",
+    "benchmark": "../../app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+    "path": "artwork/mobility/guide_seated_hamstring_stretch.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "format": "WEBP",
+    "bytes": 35394,
+    "sha256": "119e23bd882689ff995de5085b9cd577f6b3f0dc690c498c49946f302e7e6b3d",
+    "source": {
+      "method": "OpenAI image generation from approved Race Day Dreams references and per-exercise specification",
+      "fileName": "exec-3b8fb558-5b70-430a-abfb-cba52221f1b8.png",
+      "nativeDimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1343440,
+      "sha256": "3bf051654b0be8bdbc191eaf433ede77242cd1cc0371cd13d604f81acbaef805",
+      "retainedMaster": null
+    }
+  },
+  {
+    "family": "mobility",
+    "id": "couch-stretch",
+    "decision": "author accepted pending owner approval",
+    "score": {
+      "anatomy": 23,
+      "rendering": 18,
+      "consistency": 18,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "total": 91,
+    "notes": "Chair supports rear shin and kneeling pad is clear. Static hold uses a small upright adjustment.",
+    "benchmark": "../../app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+    "path": "artwork/mobility/guide_couch_stretch.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "format": "WEBP",
+    "bytes": 55318,
+    "sha256": "e59cc319342f141a8f061720934a20adbf46f85690e0eabf9800948df6f5e533",
+    "source": {
+      "method": "OpenAI image generation from approved Race Day Dreams references and per-exercise specification",
+      "fileName": "exec-a9ac3413-1d07-4c2f-a6cd-2d0bcb07cf6c.png",
+      "nativeDimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1785965,
+      "sha256": "e3c079bc2b0c412a47ba7b6047731d0e349653d6f87fe567f125f8b0bdc2b205",
+      "retainedMaster": null
+    }
+  },
+  {
+    "family": "mobility",
+    "id": "childs-pose",
+    "decision": "author accepted pending owner approval",
+    "score": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "total": 94,
+    "notes": "Hands and knees give way to hips near heels with arms long and grounded. Caption uses initial quadruped setup.",
+    "benchmark": "../../app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+    "path": "artwork/mobility/guide_childs_pose.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "format": "WEBP",
+    "bytes": 30690,
+    "sha256": "f57de4061c8eb0488689eb512b9828887013ade4542749c14e6184bddd67f257",
+    "source": {
+      "method": "OpenAI image generation from approved Race Day Dreams references and per-exercise specification",
+      "fileName": "exec-edda1707-7fa5-442b-866e-30ed64c08f93.png",
+      "nativeDimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1564129,
+      "sha256": "13b687d070ed2aba274223bf488059d4618e2ec1d803f214904a1f0ce7c50b39",
+      "retainedMaster": null
+    }
+  },
+  {
+    "family": "mobility",
+    "id": "deep-squat-hold",
+    "decision": "author accepted pending owner approval",
+    "score": {
+      "anatomy": 23,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "total": 93,
+    "notes": "Single hold shows both flat feet, low hips and forearms inside knees.",
+    "benchmark": "../../app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+    "path": "artwork/mobility/guide_deep_squat_hold.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "format": "WEBP",
+    "bytes": 36698,
+    "sha256": "58920f4096996f15c3604ce5d60e39302b2019b6347761ba9800dd9e57764518",
+    "source": {
+      "method": "OpenAI image generation from approved Race Day Dreams references and per-exercise specification",
+      "fileName": "exec-3facd08f-b0f4-46f8-b416-bc162efe0bd1.png",
+      "nativeDimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1591530,
+      "sha256": "fd653e8fc178f07cc44736a821341adb380c11affcb2f25ae48f5a6588b18cd8",
+      "retainedMaster": null
+    }
+  },
+  {
+    "family": "mobility",
+    "id": "bent-knee-calf-stretch",
+    "decision": "author accepted pending owner approval",
+    "score": {
+      "anatomy": 24,
+      "rendering": 18,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "total": 93,
+    "notes": "Back knee bends between phases while back heel stays down. Wall contact remains legible.",
+    "benchmark": "../../app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+    "path": "artwork/mobility/guide_bent_knee_calf_stretch.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "format": "WEBP",
+    "bytes": 42250,
+    "sha256": "66c6e21e8e038aef4b3efcc57a55c7a6e498deadcfdad2c58dc4b18a88a6533f",
+    "source": {
+      "method": "OpenAI image generation from approved Race Day Dreams references and per-exercise specification",
+      "fileName": "exec-f665d28d-c41a-4edd-9026-7a9d2c6edcfe.png",
+      "nativeDimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1518867,
+      "sha256": "aeddb334707e943faa20e64638636a1fe28b0c918ac72777c0193c9530eb5abe",
+      "retainedMaster": null
+    }
+  },
+  {
+    "family": "q-rope",
+    "id": "q-rope-tall-kneeling-pull",
+    "decision": "author accepted pending owner approval",
+    "score": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 18,
+      "identity": 9,
+      "composition": 4
+    },
+    "total": 93,
+    "notes": "Both knees supported, hips remain tall, working and return strands traceable, compact overhead housing. Main source S1 at 00:04–00:08.",
+    "benchmark": "../../app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+    "path": "artwork/q-rope/guide_q_rope_tall_kneeling_pull.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "format": "WEBP",
+    "bytes": 70166,
+    "sha256": "71ac8b0f64efefd349d611c4150eb0c82ac8a59290892e5b72f9d2cb515613d8",
+    "source": {
+      "method": "OpenAI image generation from approved Race Day Dreams references and per-exercise specification",
+      "fileName": "exec-9d02a490-168b-45ff-89f2-410ca999efd8.png",
+      "nativeDimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1655843,
+      "sha256": "c5c91f53a1222b76ed853b8cb284685bbd3a820b383d93a213f9aa9c13ac15b8",
+      "retainedMaster": "working/q-rope/q-rope-tall-kneeling-pull.png"
+    }
+  },
+  {
+    "family": "q-rope",
+    "id": "q-rope-half-kneeling-diagonal-pull",
+    "decision": "author accepted pending owner approval",
+    "score": {
+      "anatomy": 23,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 18,
+      "identity": 9,
+      "composition": 4
+    },
+    "total": 92,
+    "notes": "Distinct fixed half-kneel and diagonal loaded strand with a clear hanging return. Card caption should cue keeping the return to the side. Source S3 at 00:16–00:19.",
+    "benchmark": "../../app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+    "path": "artwork/q-rope/guide_q_rope_half_kneeling_diagonal_pull.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "format": "WEBP",
+    "bytes": 70866,
+    "sha256": "e9ced3ea7a3646de8f65279d35a1a7bff5705a3de700d464f42b92d96b74900a",
+    "source": {
+      "method": "OpenAI image generation from approved Race Day Dreams references and per-exercise specification",
+      "fileName": "exec-fe69dd5d-ad8d-4bac-be24-d46e38a4dea1.png",
+      "nativeDimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1813785,
+      "sha256": "d4b1908bad239086a67c74ac2648c9935cb023553c547879288a0ed18dcab713",
+      "retainedMaster": "working/q-rope/q-rope-half-kneeling-diagonal-pull.png"
+    }
+  },
+  {
+    "family": "q-rope",
+    "id": "q-rope-low-anchor-squat",
+    "decision": "author accepted pending owner approval",
+    "score": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "total": 94,
+    "notes": "Both feet stay planted and arms long with the low apparatus and full loop visible. Source S2 at 00:05–00:08.",
+    "benchmark": "../../app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+    "path": "artwork/q-rope/guide_q_rope_low_anchor_squat.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "format": "WEBP",
+    "bytes": 58782,
+    "sha256": "3d10fd3f0aab7160cb160d367046e06ecd37b0b22ef3652445b9878161166309",
+    "source": {
+      "method": "OpenAI image generation from approved Race Day Dreams references and per-exercise specification",
+      "fileName": "exec-6f2236ee-b046-447c-b90b-c7800ec125b0.png",
+      "nativeDimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1686265,
+      "sha256": "6d2063289deb8aee4c076216ff895bde5a2514d7fcf779da9cb664ac8c19934f",
+      "retainedMaster": null
+    }
+  }
+]

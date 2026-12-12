@@ -1,0 +1,3529 @@
+[
+  {
+    "id": "ninety-ninety-hip-switch",
+    "name": "90/90 Hip Switch",
+    "family": "mobility",
+    "aliases": [
+      "90-90 Hip Switch",
+      "Hip Switches"
+    ],
+    "equipment": "bodyweight (mat)",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "total",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "hip rotation",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [
+        "glute_med",
+        "hip_flexors"
+      ],
+      "secondary": [],
+      "stabilising": [
+        "obliques"
+      ],
+      "stretched": [],
+      "side": "both",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "95",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "90/90 Hip Switch uses controlled range to practise hip rotation.",
+      "equipment": "bodyweight (mat)",
+      "setup": "Seated, both knees bent 90 degrees to the same side (front shin across, back shin out to the side), torso tall",
+      "steps": [
+        "Keep both feet in contact as the knees sweep through centre.",
+        "Let the hips rotate before changing the angle of the torso."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Use fingertips behind you for support if you cannot keep a controlled seat.",
+      "commonMistakes": "both knees ~90 degrees; feet stay on the floor; rotation comes from the hips, not by sliding.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, total. Use the same counting convention for each set.",
+      "unilateral": null,
+      "relatedExercises": [
+        "Seated Figure-Four Stretch",
+        "Pigeon Stretch",
+        "Supine Figure-Four Stretch"
+      ],
+      "panelDescriptions": [
+        "Seated, both knees bent 90 degrees to the same side (front shin across, back shin out to the side), torso tall",
+        "Knees rotated over to the other side into the mirrored 90/90 position, hands off the floor if possible"
+      ],
+      "accessibleImageDescription": "90/90 Hip Switch. Seated, both knees bent 90 degrees to the same side (front shin across, back shin out to the side), torso tall. Knees rotated over to the other side into the mirrored 90/90 position, hands off the floor if possible."
+    },
+    "artworkSpec": {
+      "start": "Seated, both knees bent 90 degrees to the same side (front shin across, back shin out to the side), torso tall",
+      "finish": "Knees rotated over to the other side into the mirrored 90/90 position, hands off the floor if possible",
+      "view": "front three-quarter",
+      "accuracy_checks": "both knees ~90 degrees; feet stay on the floor; rotation comes from the hips, not by sliding",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "standing-hip-cars",
+    "name": "Standing Hip CARs",
+    "family": "mobility",
+    "aliases": [
+      "Hip Controlled Articular Rotations",
+      "Hip CARs"
+    ],
+    "equipment": "bodyweight (+support)",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "per side, each direction",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "controlled hip circumduction",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [
+        "hip_flexors",
+        "glute_med"
+      ],
+      "secondary": [
+        "glute_max"
+      ],
+      "stabilising": [
+        "obliques"
+      ],
+      "stretched": [],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "102",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Standing Hip CARs uses controlled range to practise controlled hip circumduction.",
+      "equipment": "bodyweight (+support)",
+      "setup": "Standing tall on one leg, hand on a wall, working knee lifted to hip height in front",
+      "steps": [
+        "Lift the working knee, move it out, rotate around and bring it back to the start.",
+        "Reverse slowly."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Use a wall and shrink the circle if your pelvis turns or lower back arches.",
+      "commonMistakes": "stance leg straight; pelvis and trunk do not rotate with the leg; circle drawn as a curved arrow.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, per side, each direction. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Seated Figure-Four Stretch",
+        "Pigeon Stretch",
+        "Supine Figure-Four Stretch"
+      ],
+      "panelDescriptions": [
+        "Standing tall on one leg, hand on a wall, working knee lifted to hip height in front",
+        "Knee opened out to the side and circled behind into extension, pelvis level"
+      ],
+      "accessibleImageDescription": "Standing Hip CARs. Standing tall on one leg, hand on a wall, working knee lifted to hip height in front. Knee opened out to the side and circled behind into extension, pelvis level."
+    },
+    "artworkSpec": {
+      "start": "Standing tall on one leg, hand on a wall, working knee lifted to hip height in front",
+      "finish": "Knee opened out to the side and circled behind into extension, pelvis level",
+      "view": "front three-quarter",
+      "accuracy_checks": "stance leg straight; pelvis and trunk do not rotate with the leg; circle drawn as a curved arrow",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "pigeon-stretch",
+    "name": "Pigeon Stretch",
+    "family": "mobility",
+    "aliases": [
+      "Pigeon Pose"
+    ],
+    "equipment": "bodyweight (mat)",
+    "logging": {
+      "measurement": "DURATION",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "hip external rotation stretch",
+      "role": "STATIC_STRETCH",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [
+        "glute_max",
+        "glute_med"
+      ],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "98",
+    "guideStatus": "author draft, visual review available",
+    "guide": {
+      "overview": "Pigeon Stretch uses controlled range to practise hip external rotation stretch.",
+      "equipment": "bodyweight (mat)",
+      "setup": "Front shin across the mat, back leg extended straight behind, hands either side of the front knee",
+      "steps": [
+        "Let the front shin settle diagonally across the mat if needed.",
+        "Slide the other leg back and fold only while the front knee stays comfortable."
+      ],
+      "breathing": "Breathe slowly and evenly during the hold.",
+      "cues": "Support the front hip or use the existing figure-four stretch if you feel pressure in the knee.",
+      "commonMistakes": "back leg straight with top of foot down; hips level and square; front foot flexed.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "DURATION, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Seated Figure-Four Stretch",
+        "Supine Figure-Four Stretch",
+        "90/90 Hip Switch"
+      ],
+      "panelDescriptions": [
+        "Front shin across the mat, back leg extended straight behind, hands either side of the front knee",
+        "Torso folded forward over the front shin, hips square"
+      ],
+      "accessibleImageDescription": "Pigeon Stretch. Front shin across the mat, back leg extended straight behind, hands either side of the front knee. Torso folded forward over the front shin, hips square."
+    },
+    "artworkSpec": {
+      "start": "Front shin across the mat, back leg extended straight behind, hands either side of the front knee",
+      "finish": "Torso folded forward over the front shin, hips square",
+      "view": "side",
+      "accuracy_checks": "back leg straight with top of foot down; hips level and square; front foot flexed",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": "artwork/mobility/guide_pigeon_stretch.webp",
+    "status": "author accepted pending owner approval",
+    "knownLimitations": []
+  },
+  {
+    "id": "butterfly-stretch",
+    "name": "Butterfly Stretch",
+    "family": "mobility",
+    "aliases": [
+      "Seated Butterfly",
+      "Bound Angle Stretch"
+    ],
+    "equipment": "bodyweight",
+    "logging": {
+      "measurement": "DURATION",
+      "count": "total",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "hip adduction range stretch",
+      "role": "STATIC_STRETCH",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [
+        "adductors"
+      ],
+      "side": "both",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "99",
+    "guideStatus": "author draft, visual review available",
+    "guide": {
+      "overview": "Butterfly Stretch uses controlled range to practise hip adduction range stretch.",
+      "equipment": "bodyweight",
+      "setup": "Seated tall, soles of the feet together, knees falling out",
+      "steps": [
+        "Let both knees open under their own weight.",
+        "Hinge forward gently from the hips while holding the feet."
+      ],
+      "breathing": "Breathe slowly and evenly during the hold.",
+      "cues": "Support the thighs if needed. Keep pressure off the knees.",
+      "commonMistakes": "soles touch; spine long, not rounded; no pressing knees with hands.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "DURATION, total. Use the same counting convention for each set.",
+      "unilateral": null,
+      "relatedExercises": [
+        "Adductor Rockback",
+        "Frog Stretch",
+        "Bodyweight Cossack Squat"
+      ],
+      "panelDescriptions": [
+        "Seated tall, soles of the feet together, knees falling out",
+        "Same position with chest leaning slightly forward from the hips, hands holding the feet"
+      ],
+      "accessibleImageDescription": "Butterfly Stretch. Seated tall, soles of the feet together, knees falling out. Same position with chest leaning slightly forward from the hips, hands holding the feet."
+    },
+    "artworkSpec": {
+      "start": "Seated tall, soles of the feet together, knees falling out",
+      "finish": "Same position with chest leaning slightly forward from the hips, hands holding the feet",
+      "view": "front",
+      "accuracy_checks": "soles touch; spine long, not rounded; no pressing knees with hands",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": "artwork/mobility/guide_butterfly_stretch.webp",
+    "status": "author accepted pending owner approval",
+    "knownLimitations": []
+  },
+  {
+    "id": "supine-figure-four-stretch",
+    "name": "Supine Figure-Four Stretch",
+    "family": "mobility",
+    "aliases": [
+      "Lying Glute Stretch",
+      "Figure-Four Stretch",
+      "Supine Piriformis Stretch"
+    ],
+    "equipment": "bodyweight (mat)",
+    "logging": {
+      "measurement": "DURATION",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "hip external rotation stretch",
+      "role": "STATIC_STRETCH",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [
+        "glute_max",
+        "glute_med"
+      ],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "100",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Supine Figure-Four Stretch uses controlled range to practise hip external rotation stretch.",
+      "equipment": "bodyweight (mat)",
+      "setup": "Lying on the back, one ankle crossed over the opposite bent knee",
+      "steps": [
+        "Cross the ankle over the thigh above the knee and draw the supporting thigh in with both hands.",
+        "Keep the crossed foot comfortably flexed."
+      ],
+      "breathing": "Breathe slowly and evenly during the hold.",
+      "cues": "Pull behind the thigh and avoid pressing down on the crossed knee.",
+      "commonMistakes": "head and pelvis on the floor; crossed ankle just above the knee; supporting foot lifted off the floor in the finish.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "DURATION, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Seated Figure-Four Stretch",
+        "Pigeon Stretch",
+        "90/90 Hip Switch"
+      ],
+      "panelDescriptions": [
+        "Lying on the back, one ankle crossed over the opposite bent knee",
+        "Hands pull the supporting thigh towards the chest"
+      ],
+      "accessibleImageDescription": "Supine Figure-Four Stretch. Lying on the back, one ankle crossed over the opposite bent knee. Hands pull the supporting thigh towards the chest."
+    },
+    "artworkSpec": {
+      "start": "Lying on the back, one ankle crossed over the opposite bent knee",
+      "finish": "Hands pull the supporting thigh towards the chest",
+      "view": "side",
+      "accuracy_checks": "head and pelvis on the floor; crossed ankle just above the knee; supporting foot lifted off the floor in the finish",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "lying-windshield-wipers",
+    "name": "Lying Windshield Wipers",
+    "family": "mobility",
+    "aliases": [
+      "Supine Hip Windshield Wipers"
+    ],
+    "equipment": "bodyweight (mat)",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "supine hip rotation",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [
+        "glute_med",
+        "obliques"
+      ],
+      "secondary": [],
+      "stabilising": [
+        "rectus_abdominis"
+      ],
+      "stretched": [],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "103",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Lying Windshield Wipers uses controlled range to practise supine hip rotation.",
+      "equipment": "bodyweight (mat)",
+      "setup": "Lying on the back, knees bent 90 degrees and feet wide on the floor, arms out",
+      "steps": [
+        "Lower the bent knees to one side with both feet grounded, draw them back through centre, then switch."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Keep both shoulders down and stop before the pelvis rolls farther than you can control.",
+      "commonMistakes": "shoulders stay down; knees move together; arrows show side-to-side.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Seated Figure-Four Stretch",
+        "Pigeon Stretch",
+        "Supine Figure-Four Stretch"
+      ],
+      "panelDescriptions": [
+        "Lying on the back, knees bent 90 degrees and feet wide on the floor, arms out",
+        "Both knees lowered to one side, shoulders still on the floor"
+      ],
+      "accessibleImageDescription": "Lying Windshield Wipers. Lying on the back, knees bent 90 degrees and feet wide on the floor, arms out. Both knees lowered to one side, shoulders still on the floor."
+    },
+    "artworkSpec": {
+      "start": "Lying on the back, knees bent 90 degrees and feet wide on the floor, arms out",
+      "finish": "Both knees lowered to one side, shoulders still on the floor",
+      "view": "overhead / top-down",
+      "accuracy_checks": "shoulders stay down; knees move together; arrows show side-to-side",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "bodyweight-good-morning",
+    "name": "Bodyweight Good Morning",
+    "family": "mobility",
+    "aliases": [
+      "Unloaded Good Morning",
+      "Hinge Drill",
+      "Hip Hinge Drill"
+    ],
+    "equipment": "bodyweight",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "total",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "unloaded hip hinge",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [
+        "glute_max",
+        "hamstrings"
+      ],
+      "secondary": [],
+      "stabilising": [
+        "lower_back",
+        "obliques"
+      ],
+      "stretched": [],
+      "side": "both",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "104",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Bodyweight Good Morning uses controlled range to practise unloaded hip hinge.",
+      "equipment": "bodyweight",
+      "setup": "Standing, feet hip-width, hands lightly behind the head or crossed on the chest, soft knees",
+      "steps": [
+        "Softly bend the knees and send your hips back until the hamstrings tighten.",
+        "Stand by extending the hips."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Keep the spine long. Keep the knees soft without turning the hinge into a squat.",
+      "commonMistakes": "neutral spine; shins near vertical; no external load.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, total. Use the same counting convention for each set.",
+      "unilateral": null,
+      "relatedExercises": [
+        "Standing Hamstring Stretch",
+        "Seated Hamstring Stretch",
+        "Hamstring Sweep"
+      ],
+      "panelDescriptions": [
+        "Standing, feet hip-width, hands lightly behind the head or crossed on the chest, soft knees",
+        "Hips pushed back, flat back, torso near 45 degrees"
+      ],
+      "accessibleImageDescription": "Bodyweight Good Morning. Standing, feet hip-width, hands lightly behind the head or crossed on the chest, soft knees. Hips pushed back, flat back, torso near 45 degrees."
+    },
+    "artworkSpec": {
+      "start": "Standing, feet hip-width, hands lightly behind the head or crossed on the chest, soft knees",
+      "finish": "Hips pushed back, flat back, torso near 45 degrees",
+      "view": "side",
+      "accuracy_checks": "neutral spine; shins near vertical; no external load",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "standing-hamstring-stretch",
+    "name": "Standing Hamstring Stretch",
+    "family": "mobility",
+    "aliases": [
+      "Elevated Heel Hamstring Stretch"
+    ],
+    "equipment": "low step (optional)",
+    "logging": {
+      "measurement": "DURATION",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "standing hamstring stretch",
+      "role": "STATIC_STRETCH",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [
+        "hamstrings"
+      ],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "105",
+    "guideStatus": "author draft, visual review available",
+    "guide": {
+      "overview": "Standing Hamstring Stretch uses controlled range to practise standing hamstring stretch.",
+      "equipment": "low step (optional)",
+      "setup": "Standing, one heel forward on the floor with toes up, hands on the hips",
+      "steps": [
+        "Place one heel slightly forward with the toes up.",
+        "Hinge over the long front leg while the rear knee stays soft."
+      ],
+      "breathing": "Breathe slowly and evenly during the hold.",
+      "cues": "Choose the floor setup first. Use a low stable step only if you can balance without rounding the back.",
+      "commonMistakes": "front knee straight, not locked; back knee soft; spine long.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "DURATION, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Bodyweight Good Morning",
+        "Seated Hamstring Stretch",
+        "Hamstring Sweep"
+      ],
+      "panelDescriptions": [
+        "Standing, one heel forward on the floor with toes up, hands on the hips",
+        "Hips hinged forward over the straight front leg, back flat"
+      ],
+      "accessibleImageDescription": "Standing Hamstring Stretch. Standing, one heel forward on the floor with toes up, hands on the hips. Hips hinged forward over the straight front leg, back flat."
+    },
+    "artworkSpec": {
+      "start": "Standing, one heel forward on the floor with toes up, hands on the hips",
+      "finish": "Hips hinged forward over the straight front leg, back flat",
+      "view": "side",
+      "accuracy_checks": "front knee straight, not locked; back knee soft; spine long",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": "artwork/mobility/guide_standing_hamstring_stretch.webp",
+    "status": "author accepted pending owner approval",
+    "knownLimitations": []
+  },
+  {
+    "id": "seated-hamstring-stretch",
+    "name": "Seated Hamstring Stretch",
+    "family": "mobility",
+    "aliases": [
+      "Seated Forward Fold (one leg)"
+    ],
+    "equipment": "bodyweight (mat)",
+    "logging": {
+      "measurement": "DURATION",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "seated hamstring stretch",
+      "role": "STATIC_STRETCH",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [
+        "hamstrings"
+      ],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "106",
+    "guideStatus": "author draft, visual review available",
+    "guide": {
+      "overview": "Seated Hamstring Stretch uses controlled range to practise seated hamstring stretch.",
+      "equipment": "bodyweight (mat)",
+      "setup": "Seated, one leg straight, other foot against the inner thigh",
+      "steps": [
+        "Extend one leg and support the other foot against the inner thigh.",
+        "Tilt the pelvis forward and reach toward the shin."
+      ],
+      "breathing": "Breathe slowly and evenly during the hold.",
+      "cues": "Keep the reaching depth modest and let the long knee soften if needed.",
+      "commonMistakes": "hinge from the hips; straight-leg toes up.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "DURATION, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Bodyweight Good Morning",
+        "Standing Hamstring Stretch",
+        "Hamstring Sweep"
+      ],
+      "panelDescriptions": [
+        "Seated, one leg straight, other foot against the inner thigh",
+        "Torso hinged forward over the straight leg, reaching towards the shin"
+      ],
+      "accessibleImageDescription": "Seated Hamstring Stretch. Seated, one leg straight, other foot against the inner thigh. Torso hinged forward over the straight leg, reaching towards the shin."
+    },
+    "artworkSpec": {
+      "start": "Seated, one leg straight, other foot against the inner thigh",
+      "finish": "Torso hinged forward over the straight leg, reaching towards the shin",
+      "view": "side",
+      "accuracy_checks": "hinge from the hips; straight-leg toes up",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": "artwork/mobility/guide_seated_hamstring_stretch.webp",
+    "status": "author accepted pending owner approval",
+    "knownLimitations": []
+  },
+  {
+    "id": "hamstring-sweep",
+    "name": "Hamstring Sweep",
+    "family": "mobility",
+    "aliases": [
+      "Hamstring Scoops",
+      "Walking Hamstring Sweep"
+    ],
+    "equipment": "bodyweight",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "dynamic hinge and reach",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [
+        "glute_max",
+        "hamstrings"
+      ],
+      "secondary": [],
+      "stabilising": [
+        "obliques"
+      ],
+      "stretched": [],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "107",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Hamstring Sweep uses controlled range to practise dynamic hinge and reach.",
+      "equipment": "bodyweight",
+      "setup": "Standing, one heel forward with toes up, arms overhead",
+      "steps": [
+        "Plant a heel ahead and bend gently on the rear leg as your arms sweep past the front shin.",
+        "Stand, step and switch sides."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Move through the range smoothly. Keep the front toes lifted without bouncing into the stretch.",
+      "commonMistakes": "front knee straight; motion repeated in a flowing sweep.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Bodyweight Good Morning",
+        "Standing Hamstring Stretch",
+        "Seated Hamstring Stretch"
+      ],
+      "panelDescriptions": [
+        "Standing, one heel forward with toes up, arms overhead",
+        "Hips hinge back as both arms sweep low past the front shin"
+      ],
+      "accessibleImageDescription": "Hamstring Sweep. Standing, one heel forward with toes up, arms overhead. Hips hinge back as both arms sweep low past the front shin."
+    },
+    "artworkSpec": {
+      "start": "Standing, one heel forward with toes up, arms overhead",
+      "finish": "Hips hinge back as both arms sweep low past the front shin",
+      "view": "side",
+      "accuracy_checks": "front knee straight; motion repeated in a flowing sweep",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "couch-stretch",
+    "name": "Couch Stretch",
+    "family": "mobility",
+    "aliases": [
+      "Rear-Foot Elevated Hip Flexor Stretch"
+    ],
+    "equipment": "wall or bench + mat",
+    "logging": {
+      "measurement": "DURATION",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "kneeling quadriceps and hip flexor stretch",
+      "role": "STATIC_STRETCH",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [
+        "quadriceps",
+        "hip_flexors"
+      ],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "109",
+    "guideStatus": "author draft, visual review available",
+    "guide": {
+      "overview": "Couch Stretch uses controlled range to practise kneeling quadriceps and hip flexor stretch.",
+      "equipment": "wall or bench + mat",
+      "setup": "Back knee on a mat against a wall or couch, shin vertical up the surface, front foot planted in a lunge",
+      "steps": [
+        "Support the rear knee on a mat with its shin up the wall or couch.",
+        "Tuck the pelvis slightly and come upright."
+      ],
+      "breathing": "Breathe slowly and evenly during the hold.",
+      "cues": "Move farther away from the wall to reduce the rear-knee bend. Keep the lower back from arching.",
+      "commonMistakes": "back shin vertical against the support; padded knee; torso tall.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "DURATION, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Half-Kneeling Hip Flexor Stretch",
+        "Standing Quad Stretch",
+        "Walking Quad Stretch"
+      ],
+      "panelDescriptions": [
+        "Back knee on a mat against a wall or couch, shin vertical up the surface, front foot planted in a lunge",
+        "Torso upright, glute squeezed, hips pushed forward"
+      ],
+      "accessibleImageDescription": "Couch Stretch. Back knee on a mat against a wall or couch, shin vertical up the surface, front foot planted in a lunge. Torso upright, glute squeezed, hips pushed forward."
+    },
+    "artworkSpec": {
+      "start": "Back knee on a mat against a wall or couch, shin vertical up the surface, front foot planted in a lunge",
+      "finish": "Torso upright, glute squeezed, hips pushed forward",
+      "view": "side",
+      "accuracy_checks": "back shin vertical against the support; padded knee; torso tall",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": "artwork/mobility/guide_couch_stretch.webp",
+    "status": "author accepted pending owner approval",
+    "knownLimitations": []
+  },
+  {
+    "id": "adductor-rockback",
+    "name": "Adductor Rockback",
+    "family": "mobility",
+    "aliases": [
+      "Quadruped Adductor Rock",
+      "Adductor Rock-Back"
+    ],
+    "equipment": "bodyweight (mat)",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "lateral hip rockback",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [
+        "glute_max"
+      ],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [
+        "adductors"
+      ],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "110",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Adductor Rockback uses controlled range to practise lateral hip rockback.",
+      "equipment": "bodyweight (mat)",
+      "setup": "Quadruped with one leg extended straight out to the side, foot flat",
+      "steps": [
+        "From hands and one knee, extend the other leg sideways.",
+        "Rock your hips towards the kneeling heel and return."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Keep the side foot planted. Reduce the rock if you cannot keep your hips square.",
+      "commonMistakes": "extended foot flat; spine neutral; rock back from the hips.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Butterfly Stretch",
+        "Frog Stretch",
+        "Bodyweight Cossack Squat"
+      ],
+      "panelDescriptions": [
+        "Quadruped with one leg extended straight out to the side, foot flat",
+        "Hips rocked back towards the heels while the side leg stays straight"
+      ],
+      "accessibleImageDescription": "Adductor Rockback. Quadruped with one leg extended straight out to the side, foot flat. Hips rocked back towards the heels while the side leg stays straight."
+    },
+    "artworkSpec": {
+      "start": "Quadruped with one leg extended straight out to the side, foot flat",
+      "finish": "Hips rocked back towards the heels while the side leg stays straight",
+      "view": "front three-quarter",
+      "accuracy_checks": "extended foot flat; spine neutral; rock back from the hips",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "frog-stretch",
+    "name": "Frog Stretch",
+    "family": "mobility",
+    "aliases": [
+      "Frog Pose"
+    ],
+    "equipment": "bodyweight (mat)",
+    "logging": {
+      "measurement": "DURATION",
+      "count": "total",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "bilateral adductor stretch",
+      "role": "STATIC_STRETCH",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [
+        "adductors"
+      ],
+      "side": "both",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "111",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Frog Stretch uses controlled range to practise bilateral adductor stretch.",
+      "equipment": "bodyweight (mat)",
+      "setup": "On forearms and knees, knees wide, shins parallel, feet in line with knees",
+      "steps": [
+        "With the knees comfortably wide, support yourself on your forearms and rock the hips a little towards the heels."
+      ],
+      "breathing": "Breathe slowly and evenly during the hold.",
+      "cues": "Use a mat and narrow the stance if the knees or hips feel pinched.",
+      "commonMistakes": "knees, ankles and feet aligned; ankles at 90 degrees; padded knees.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "DURATION, total. Use the same counting convention for each set.",
+      "unilateral": null,
+      "relatedExercises": [
+        "Butterfly Stretch",
+        "Adductor Rockback",
+        "Bodyweight Cossack Squat"
+      ],
+      "panelDescriptions": [
+        "On forearms and knees, knees wide, shins parallel, feet in line with knees",
+        "Hips eased backwards towards the heels"
+      ],
+      "accessibleImageDescription": "Frog Stretch. On forearms and knees, knees wide, shins parallel, feet in line with knees. Hips eased backwards towards the heels."
+    },
+    "artworkSpec": {
+      "start": "On forearms and knees, knees wide, shins parallel, feet in line with knees",
+      "finish": "Hips eased backwards towards the heels",
+      "view": "rear three-quarter",
+      "accuracy_checks": "knees, ankles and feet aligned; ankles at 90 degrees; padded knees",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "cat-cow",
+    "name": "Cat-Cow",
+    "family": "mobility",
+    "aliases": [
+      "Cat Cow",
+      "Cat-Camel",
+      "Quadruped Spinal Flexion-Extension"
+    ],
+    "equipment": "bodyweight (mat)",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "total",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "spinal flexion and extension",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [
+        "rectus_abdominis",
+        "lower_back"
+      ],
+      "secondary": [],
+      "stabilising": [
+        "obliques"
+      ],
+      "stretched": [],
+      "side": "both",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "113",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Cat-Cow uses controlled range to practise spinal flexion and extension.",
+      "equipment": "bodyweight (mat)",
+      "setup": "Quadruped, hands under shoulders, knees under hips, neutral spine",
+      "steps": [
+        "Exhale as you round the spine.",
+        "Inhale as you move back through neutral and gently lift your chest."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Share the movement across the spine. Keep the neck following the trunk.",
+      "commonMistakes": "hands and knees fixed; both phases shown.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, total. Use the same counting convention for each set.",
+      "unilateral": null,
+      "relatedExercises": [
+        "Quadruped Thoracic Rotation",
+        "Open Book Rotation",
+        "Child’s Pose"
+      ],
+      "panelDescriptions": [
+        "Quadruped, hands under shoulders, knees under hips, neutral spine",
+        "Two phases: spine rounded up (cat) and spine extended with chest forward (cow)"
+      ],
+      "accessibleImageDescription": "Cat-Cow. Quadruped, hands under shoulders, knees under hips, neutral spine. Two phases: spine rounded up (cat) and spine extended with chest forward (cow)."
+    },
+    "artworkSpec": {
+      "start": "Quadruped, hands under shoulders, knees under hips, neutral spine",
+      "finish": "Two phases: spine rounded up (cat) and spine extended with chest forward (cow)",
+      "view": "side",
+      "accuracy_checks": "hands and knees fixed; both phases shown",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "quadruped-thoracic-rotation",
+    "name": "Quadruped Thoracic Rotation",
+    "family": "mobility",
+    "aliases": [
+      "Thoracic Rotation",
+      "T-Spine Rotation",
+      "Thread the Needle (open)"
+    ],
+    "equipment": "bodyweight (mat)",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "thoracic rotation",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [
+        "obliques"
+      ],
+      "secondary": [
+        "upper_back",
+        "deltoid_posterior"
+      ],
+      "stabilising": [],
+      "stretched": [],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "114",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Quadruped Thoracic Rotation uses controlled range to practise thoracic rotation.",
+      "equipment": "bodyweight (mat)",
+      "setup": "Quadruped, one hand behind the head",
+      "steps": [
+        "Support yourself with one hand and both knees.",
+        "Rotate the other elbow up and lower it without moving your hips."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Keep your hips roughly level and use a small range if the supporting wrist is uncomfortable.",
+      "commonMistakes": "hips stay square over the knees; rotation through the upper back.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Cat-Cow",
+        "Open Book Rotation",
+        "Child’s Pose"
+      ],
+      "panelDescriptions": [
+        "Quadruped, one hand behind the head",
+        "Elbow rotated up towards the ceiling, chest opening to that side"
+      ],
+      "accessibleImageDescription": "Quadruped Thoracic Rotation. Quadruped, one hand behind the head. Elbow rotated up towards the ceiling, chest opening to that side."
+    },
+    "artworkSpec": {
+      "start": "Quadruped, one hand behind the head",
+      "finish": "Elbow rotated up towards the ceiling, chest opening to that side",
+      "view": "front three-quarter",
+      "accuracy_checks": "hips stay square over the knees; rotation through the upper back",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "open-book-rotation",
+    "name": "Open Book Rotation",
+    "family": "mobility",
+    "aliases": [
+      "Side-Lying Open Book"
+    ],
+    "equipment": "bodyweight (mat)",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "side-lying thoracic rotation",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [
+        "obliques"
+      ],
+      "secondary": [
+        "upper_back"
+      ],
+      "stabilising": [],
+      "stretched": [],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "115",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Open Book Rotation uses controlled range to practise side-lying thoracic rotation.",
+      "equipment": "bodyweight (mat)",
+      "setup": "Side-lying, knees bent and stacked, arms together straight out in front",
+      "steps": [
+        "With your knees stacked, sweep the top arm open and follow it with your eyes.",
+        "Return without lifting the top knee."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Let the chest turn only as far as you can keep the knees together.",
+      "commonMistakes": "knees stay together on the floor; top arm moves in an arc.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Cat-Cow",
+        "Quadruped Thoracic Rotation",
+        "Child’s Pose"
+      ],
+      "panelDescriptions": [
+        "Side-lying, knees bent and stacked, arms together straight out in front",
+        "Top arm swept over and open to the other side, eyes following the hand"
+      ],
+      "accessibleImageDescription": "Open Book Rotation. Side-lying, knees bent and stacked, arms together straight out in front. Top arm swept over and open to the other side, eyes following the hand."
+    },
+    "artworkSpec": {
+      "start": "Side-lying, knees bent and stacked, arms together straight out in front",
+      "finish": "Top arm swept over and open to the other side, eyes following the hand",
+      "view": "top-down",
+      "accuracy_checks": "knees stay together on the floor; top arm moves in an arc",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "childs-pose",
+    "name": "Child's Pose",
+    "family": "mobility",
+    "aliases": [
+      "Child Pose",
+      "Balasana"
+    ],
+    "equipment": "bodyweight (mat)",
+    "logging": {
+      "measurement": "DURATION",
+      "count": "total",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "hip flexion and shoulder reach stretch",
+      "role": "STATIC_STRETCH",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [
+        "latissimus",
+        "lower_back"
+      ],
+      "side": "both",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "116",
+    "guideStatus": "author draft, visual review available",
+    "guide": {
+      "overview": "Child's Pose uses controlled range to practise hip flexion and shoulder reach stretch.",
+      "equipment": "bodyweight (mat)",
+      "setup": "Start on hands and knees, with your hands grounded in front of you.",
+      "steps": [
+        "Sit your hips back towards your heels and reach both hands forward as you lower your forehead."
+      ],
+      "breathing": "Breathe slowly and evenly during the hold.",
+      "cues": "Widen the knees or place support under the forehead if it makes the position more comfortable.",
+      "commonMistakes": "hips back towards heels; arms long.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "DURATION, total. Use the same counting convention for each set.",
+      "unilateral": null,
+      "relatedExercises": [
+        "Cat-Cow",
+        "Quadruped Thoracic Rotation",
+        "Open Book Rotation"
+      ],
+      "panelDescriptions": [
+        "Hands and knees with the spine neutral.",
+        "Arms stretched forward on the floor, forehead down"
+      ],
+      "accessibleImageDescription": "The athlete starts on hands and knees, then reaches forward and lowers the hips towards the heels."
+    },
+    "artworkSpec": {
+      "start": "Kneeling, sitting back on the heels",
+      "finish": "Arms stretched forward on the floor, forehead down",
+      "view": "side",
+      "accuracy_checks": "hips back towards heels; arms long",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": "artwork/mobility/guide_childs_pose.webp",
+    "status": "author accepted pending owner approval",
+    "knownLimitations": []
+  },
+  {
+    "id": "supine-spinal-twist",
+    "name": "Supine Spinal Twist",
+    "family": "mobility",
+    "aliases": [
+      "Lying Spinal Twist",
+      "Supine Twist"
+    ],
+    "equipment": "bodyweight (mat)",
+    "logging": {
+      "measurement": "DURATION",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "supine trunk rotation stretch",
+      "role": "STATIC_STRETCH",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [
+        "obliques",
+        "glute_max"
+      ],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "117",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Supine Spinal Twist uses controlled range to practise supine trunk rotation stretch.",
+      "equipment": "bodyweight (mat)",
+      "setup": "Lying on the back, one knee drawn up and across the body",
+      "steps": [
+        "Draw up one knee and let it travel gently across the body.",
+        "Keep the opposite shoulder resting and let the other arm rest to the side."
+      ],
+      "breathing": "Breathe slowly and evenly during the hold.",
+      "cues": "Support the crossing knee if it pulls the shoulders off the mat.",
+      "commonMistakes": "both shoulders stay on the floor.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "DURATION, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Cat-Cow",
+        "Quadruped Thoracic Rotation",
+        "Open Book Rotation"
+      ],
+      "panelDescriptions": [
+        "Lying on the back, one knee drawn up and across the body",
+        "Knee lowered to the opposite side, arm out, shoulders down"
+      ],
+      "accessibleImageDescription": "Supine Spinal Twist. Lying on the back, one knee drawn up and across the body. Knee lowered to the opposite side, arm out, shoulders down."
+    },
+    "artworkSpec": {
+      "start": "Lying on the back, one knee drawn up and across the body",
+      "finish": "Knee lowered to the opposite side, arm out, shoulders down",
+      "view": "top-down",
+      "accuracy_checks": "both shoulders stay on the floor",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "kneeling-thoracic-extension",
+    "name": "Kneeling Thoracic Extension",
+    "family": "mobility",
+    "aliases": [
+      "Bench T-Spine Extension",
+      "Kneeling Bench Lat Stretch"
+    ],
+    "equipment": "bench + mat",
+    "logging": {
+      "measurement": "DURATION",
+      "count": "total",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "supported thoracic extension stretch",
+      "role": "STATIC_STRETCH",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [
+        "latissimus"
+      ],
+      "side": "both",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "118",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Kneeling Thoracic Extension uses controlled range to practise supported thoracic extension stretch.",
+      "equipment": "bench + mat",
+      "setup": "Kneeling facing a bench, elbows on the bench, hands together",
+      "steps": [
+        "Rest both elbows on a bench and sit the hips back.",
+        "Let the chest lower between the upper arms."
+      ],
+      "breathing": "Breathe slowly and evenly during the hold.",
+      "cues": "Keep your ribs from flaring and avoid pinching the shoulders.",
+      "commonMistakes": "elbows on bench edge; lower back not over-arched; padded knees.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "DURATION, total. Use the same counting convention for each set.",
+      "unilateral": null,
+      "relatedExercises": [
+        "Cat-Cow",
+        "Quadruped Thoracic Rotation",
+        "Open Book Rotation"
+      ],
+      "panelDescriptions": [
+        "Kneeling facing a bench, elbows on the bench, hands together",
+        "Hips back, chest sunk towards the floor, arms overhead"
+      ],
+      "accessibleImageDescription": "Kneeling Thoracic Extension. Kneeling facing a bench, elbows on the bench, hands together. Hips back, chest sunk towards the floor, arms overhead."
+    },
+    "artworkSpec": {
+      "start": "Kneeling facing a bench, elbows on the bench, hands together",
+      "finish": "Hips back, chest sunk towards the floor, arms overhead",
+      "view": "side",
+      "accuracy_checks": "elbows on bench edge; lower back not over-arched; padded knees",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "deep-squat-rotation",
+    "name": "Deep Squat Rotation",
+    "family": "mobility",
+    "aliases": [
+      "Squat with T-Spine Rotation",
+      "Deep Squat Reach"
+    ],
+    "equipment": "bodyweight",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "squat and thoracic rotation",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [
+        "obliques"
+      ],
+      "secondary": [
+        "quadriceps",
+        "glute_max"
+      ],
+      "stabilising": [],
+      "stretched": [],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "119",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Deep Squat Rotation uses controlled range to practise squat and thoracic rotation.",
+      "equipment": "bodyweight",
+      "setup": "Deep bodyweight squat, hands together in front",
+      "steps": [
+        "Sit in a controlled deep squat and reach one hand up while the other steadies your position.",
+        "Return and switch."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Keep the heels grounded. Use a shallower squat if the feet roll or the knees cave.",
+      "commonMistakes": "heels down; knees out; rotation from upper back.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Deep Squat Hold",
+        "World’s Greatest Stretch",
+        "Bodyweight Cossack Squat"
+      ],
+      "panelDescriptions": [
+        "Deep bodyweight squat, hands together in front",
+        "One arm reaching up to the ceiling with the chest rotating, other hand on the inner knee"
+      ],
+      "accessibleImageDescription": "Deep Squat Rotation. Deep bodyweight squat, hands together in front. One arm reaching up to the ceiling with the chest rotating, other hand on the inner knee."
+    },
+    "artworkSpec": {
+      "start": "Deep bodyweight squat, hands together in front",
+      "finish": "One arm reaching up to the ceiling with the chest rotating, other hand on the inner knee",
+      "view": "front three-quarter",
+      "accuracy_checks": "heels down; knees out; rotation from upper back",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "deep-squat-hold",
+    "name": "Deep Squat Hold",
+    "family": "mobility",
+    "aliases": [
+      "Deep Bodyweight Squat Hold"
+    ],
+    "equipment": "Bodyweight",
+    "logging": {
+      "measurement": "DURATION",
+      "count": "total",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "deep squat mobility hold",
+      "role": "STATIC_STRETCH",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [
+        "adductors",
+        "calves"
+      ],
+      "side": "both",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "D-8",
+    "guideStatus": "author draft, visual review available",
+    "guide": {
+      "overview": "Deep Squat Hold uses controlled range to practise deep squat mobility hold.",
+      "equipment": "Bodyweight",
+      "setup": "Deep relaxed bodyweight squat, heels down, arms inside the knees",
+      "steps": [
+        "Sit into a comfortable low squat and keep both heels grounded.",
+        "Let the arms rest inside the knees without forcing them apart."
+      ],
+      "breathing": "Breathe slowly and evenly during the hold.",
+      "cues": "Use a stable counterbalance or a shallower position if you cannot keep full-foot contact.",
+      "commonMistakes": "heels down; feet slightly out; relaxed end-range hold.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "DURATION, total. Use the same counting convention for each set.",
+      "unilateral": null,
+      "relatedExercises": [
+        "Deep Squat Rotation",
+        "World’s Greatest Stretch",
+        "Bodyweight Cossack Squat"
+      ],
+      "panelDescriptions": [
+        "Deep relaxed bodyweight squat, heels down, arms inside the knees",
+        "Same position held"
+      ],
+      "accessibleImageDescription": "Deep Squat Hold. Deep relaxed bodyweight squat, heels down, arms inside the knees. Same position held."
+    },
+    "artworkSpec": {
+      "start": "Deep relaxed bodyweight squat, heels down, arms inside the knees",
+      "finish": "Same position held",
+      "view": "front three-quarter",
+      "accuracy_checks": "heels down; feet slightly out; relaxed end-range hold",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": "artwork/mobility/guide_deep_squat_hold.webp",
+    "status": "author accepted pending owner approval",
+    "knownLimitations": []
+  },
+  {
+    "id": "worlds-greatest-stretch",
+    "name": "World's Greatest Stretch",
+    "family": "mobility",
+    "aliases": [
+      "Lunge with Rotation and Reach",
+      "WGS"
+    ],
+    "equipment": "bodyweight",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "lunge with thoracic rotation",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [
+        "obliques",
+        "glute_max"
+      ],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [
+        "hip_flexors"
+      ],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "121",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "World's Greatest Stretch uses controlled range to practise lunge with thoracic rotation.",
+      "equipment": "bodyweight",
+      "setup": "Long forward lunge, opposite hand on the floor inside the front foot",
+      "steps": [
+        "From a long lunge, place the opposite hand inside the front foot.",
+        "Lower the near elbow towards the instep, then rotate that hand towards the ceiling."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Use a block under the planted hand if needed. Keep the front foot planted throughout.",
+      "commonMistakes": "back knee off the floor; front heel down; two phases shown.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Deep Squat Rotation",
+        "Deep Squat Hold",
+        "Bodyweight Cossack Squat"
+      ],
+      "panelDescriptions": [
+        "Long forward lunge, opposite hand on the floor inside the front foot",
+        "Same-side elbow dropped towards the instep, then the arm rotated up to the ceiling"
+      ],
+      "accessibleImageDescription": "World's Greatest Stretch. Long forward lunge, opposite hand on the floor inside the front foot. Same-side elbow dropped towards the instep, then the arm rotated up to the ceiling."
+    },
+    "artworkSpec": {
+      "start": "Long forward lunge, opposite hand on the floor inside the front foot",
+      "finish": "Same-side elbow dropped towards the instep, then the arm rotated up to the ceiling",
+      "view": "front three-quarter",
+      "accuracy_checks": "back knee off the floor; front heel down; two phases shown",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "inchworm",
+    "name": "Inchworm",
+    "family": "mobility",
+    "aliases": [
+      "Inchworms",
+      "Walkout"
+    ],
+    "equipment": "bodyweight",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "total",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "hinge to plank and return",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [
+        "deltoid_anterior",
+        "rectus_abdominis"
+      ],
+      "secondary": [],
+      "stabilising": [
+        "obliques"
+      ],
+      "stretched": [
+        "hamstrings"
+      ],
+      "side": "both",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "122",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Inchworm uses controlled range to practise hinge to plank and return.",
+      "equipment": "bodyweight",
+      "setup": "Standing, hinged forward with hands on the floor",
+      "steps": [
+        "Hinge down and walk the hands out to a high plank.",
+        "Walk the feet towards your hands in small steps, then stand."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Bend the knees enough to reach the floor. Keep the hips from sagging in plank.",
+      "commonMistakes": "plank with straight body; three phases.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, total. Use the same counting convention for each set.",
+      "unilateral": null,
+      "relatedExercises": [
+        "Downward-Facing Dog",
+        "Plank",
+        "Hamstring Sweep"
+      ],
+      "panelDescriptions": [
+        "Standing, hinged forward with hands on the floor",
+        "Hands walked out to a high plank, then feet walked to the hands"
+      ],
+      "accessibleImageDescription": "Inchworm. Standing, hinged forward with hands on the floor. Hands walked out to a high plank, then feet walked to the hands."
+    },
+    "artworkSpec": {
+      "start": "Standing, hinged forward with hands on the floor",
+      "finish": "Hands walked out to a high plank, then feet walked to the hands",
+      "view": "side",
+      "accuracy_checks": "plank with straight body; three phases",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "downward-facing-dog",
+    "name": "Downward-Facing Dog",
+    "family": "mobility",
+    "aliases": [
+      "Down Dog",
+      "Downward Dog"
+    ],
+    "equipment": "bodyweight (mat)",
+    "logging": {
+      "measurement": "DURATION",
+      "count": "total",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "supported posterior-chain stretch",
+      "role": "STATIC_STRETCH",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [
+        "calves",
+        "hamstrings",
+        "latissimus"
+      ],
+      "side": "both",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "123",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Downward-Facing Dog uses controlled range to practise supported posterior-chain stretch.",
+      "equipment": "bodyweight (mat)",
+      "setup": "High plank",
+      "steps": [
+        "Push your hips up and back from high plank.",
+        "Keep the arms long and ease the heels towards the floor."
+      ],
+      "breathing": "Breathe slowly and evenly during the hold.",
+      "cues": "Keep a slight bend in the knees if that helps lengthen the back. The heels can stay raised.",
+      "commonMistakes": "arms and back in one line; knees may soften.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "DURATION, total. Use the same counting convention for each set.",
+      "unilateral": null,
+      "relatedExercises": [
+        "Inchworm",
+        "Plank",
+        "Hamstring Sweep"
+      ],
+      "panelDescriptions": [
+        "High plank",
+        "Hips pushed up and back into an inverted V, heels towards the floor"
+      ],
+      "accessibleImageDescription": "Downward-Facing Dog. High plank. Hips pushed up and back into an inverted V, heels towards the floor."
+    },
+    "artworkSpec": {
+      "start": "High plank",
+      "finish": "Hips pushed up and back into an inverted V, heels towards the floor",
+      "view": "side",
+      "accuracy_checks": "arms and back in one line; knees may soften",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "bent-knee-calf-stretch",
+    "name": "Bent-Knee Calf Stretch",
+    "family": "mobility",
+    "aliases": [
+      "Soleus Stretch"
+    ],
+    "equipment": "wall",
+    "logging": {
+      "measurement": "DURATION",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "ankle dorsiflexion stretch with bent knee",
+      "role": "STATIC_STRETCH",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [
+        "calves"
+      ],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "128",
+    "guideStatus": "author draft, visual review available",
+    "guide": {
+      "overview": "Bent-Knee Calf Stretch uses controlled range to practise ankle dorsiflexion stretch with bent knee.",
+      "equipment": "wall",
+      "setup": "Hands on a wall, lunge stance with back foot flat",
+      "steps": [
+        "Face the wall with one leg back.",
+        "Bend the back knee forward gently while keeping that heel down."
+      ],
+      "breathing": "Breathe slowly and evenly during the hold.",
+      "cues": "Keep pressure even through the back foot. Stop before the heel lifts or the ankle pinches.",
+      "commonMistakes": "back heel stays down; back knee bent (contrasts the straight-knee stretch).",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "DURATION, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Straight-Knee Calf Stretch",
+        "Half-Kneeling Ankle Rock",
+        "Ankle Circles"
+      ],
+      "panelDescriptions": [
+        "Hands on a wall, lunge stance with back foot flat",
+        "Back knee bent forward with the heel still down"
+      ],
+      "accessibleImageDescription": "Bent-Knee Calf Stretch. Hands on a wall, lunge stance with back foot flat. Back knee bent forward with the heel still down."
+    },
+    "artworkSpec": {
+      "start": "Hands on a wall, lunge stance with back foot flat",
+      "finish": "Back knee bent forward with the heel still down",
+      "view": "side",
+      "accuracy_checks": "back heel stays down; back knee bent (contrasts the straight-knee stretch)",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": "artwork/mobility/guide_bent_knee_calf_stretch.webp",
+    "status": "author accepted pending owner approval",
+    "knownLimitations": []
+  },
+  {
+    "id": "toe-yoga",
+    "name": "Toe Yoga",
+    "family": "mobility",
+    "aliases": [
+      "Toe Lifts (big toe / lesser toes)"
+    ],
+    "equipment": "bodyweight",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "toe dissociation",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [],
+      "side": "per working side",
+      "deepNote": "Foot intrinsics and long toe flexors and extensors.",
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "129",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Toe Yoga uses controlled range to practise toe dissociation.",
+      "equipment": "bodyweight",
+      "setup": "Seated or standing barefoot, foot flat",
+      "steps": [
+        "Raise the big toe while the smaller toes stay down.",
+        "Lower the big toe, then lift the smaller toes while keeping the big toe down."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Keep the foot planted and use a small range. The toe muscles have no dedicated mapped region.",
+      "commonMistakes": "heel stays down; isolated toe movements.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Short Foot Exercise",
+        "Plantar Fascia Stretch",
+        "Ankle Inversion and Eversion"
+      ],
+      "panelDescriptions": [
+        "Seated or standing barefoot, foot flat",
+        "Big toe lifted while small toes stay down, then reversed"
+      ],
+      "accessibleImageDescription": "Toe Yoga. Seated or standing barefoot, foot flat. Big toe lifted while small toes stay down, then reversed."
+    },
+    "artworkSpec": {
+      "start": "Seated or standing barefoot, foot flat",
+      "finish": "Big toe lifted while small toes stay down, then reversed",
+      "view": "close-up foot side view",
+      "accuracy_checks": "heel stays down; isolated toe movements",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": [
+      "Review text-only target display because the anatomy has no dedicated mapped region."
+    ]
+  },
+  {
+    "id": "short-foot-exercise",
+    "name": "Short Foot Exercise",
+    "family": "mobility",
+    "aliases": [
+      "Short Foot",
+      "Foot Doming"
+    ],
+    "equipment": "Bodyweight, barefoot on a stable floor",
+    "logging": {
+      "measurement": "DURATION",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "foot arch activation hold",
+      "role": "ACTIVATION",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [],
+      "side": "per working side",
+      "deepNote": "Foot intrinsics, including abductor hallucis.",
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "130",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Short Foot Exercise uses controlled range to practise foot arch activation hold.",
+      "equipment": "Bodyweight, barefoot on a stable floor",
+      "setup": "Standing barefoot, foot flat",
+      "steps": [
+        "Without curling your toes, draw the ball of the foot gently towards the heel.",
+        "Hold the arch briefly and release slowly."
+      ],
+      "breathing": "Breathe slowly and evenly during the hold.",
+      "cues": "Keep heel, base of big toe and base of little toe grounded. The foot intrinsics have no mapped region.",
+      "commonMistakes": "toes do not curl; heel and ball stay on the floor.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "DURATION, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Toe Yoga",
+        "Plantar Fascia Stretch",
+        "Ankle Inversion and Eversion"
+      ],
+      "panelDescriptions": [
+        "Standing barefoot, foot flat",
+        "Arch lifted by drawing the ball of the foot towards the heel, toes stay relaxed and flat"
+      ],
+      "accessibleImageDescription": "Short Foot Exercise. Standing barefoot, foot flat. Arch lifted by drawing the ball of the foot towards the heel, toes stay relaxed and flat."
+    },
+    "artworkSpec": {
+      "start": "Standing barefoot, foot flat",
+      "finish": "Arch lifted by drawing the ball of the foot towards the heel, toes stay relaxed and flat",
+      "view": "close-up foot",
+      "accuracy_checks": "toes do not curl; heel and ball stay on the floor",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": [
+      "Review text-only target display because the anatomy has no dedicated mapped region.",
+      "Staged as STATIC_STRETCH. Proposed classification is activation held for time. No strength-volume eligibility."
+    ]
+  },
+  {
+    "id": "plantar-fascia-stretch",
+    "name": "Plantar Fascia Stretch",
+    "family": "mobility",
+    "aliases": [
+      "Toe Extension Stretch",
+      "Foot Arch Stretch"
+    ],
+    "equipment": "bodyweight",
+    "logging": {
+      "measurement": "DURATION",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "plantar tissue stretch",
+      "role": "STATIC_STRETCH",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [],
+      "side": "per working side",
+      "deepNote": "Plantar fascia is connective tissue.",
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "132",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Plantar Fascia Stretch uses controlled range to practise plantar tissue stretch.",
+      "equipment": "bodyweight",
+      "setup": "Seated, one ankle over the opposite knee",
+      "steps": [
+        "Sit and rest one ankle over the opposite thigh.",
+        "Draw the toes gently back towards the shin with your hand."
+      ],
+      "breathing": "Breathe slowly and evenly during the hold.",
+      "cues": "Keep the ankle supported. The plantar fascia is connective tissue and has no muscle-map region.",
+      "commonMistakes": "toes pulled into extension; other hand may press the arch.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "DURATION, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Toe Yoga",
+        "Short Foot Exercise",
+        "Ankle Inversion and Eversion"
+      ],
+      "panelDescriptions": [
+        "Seated, one ankle over the opposite knee",
+        "Hand pulls the toes back towards the shin"
+      ],
+      "accessibleImageDescription": "Plantar Fascia Stretch. Seated, one ankle over the opposite knee. Hand pulls the toes back towards the shin."
+    },
+    "artworkSpec": {
+      "start": "Seated, one ankle over the opposite knee",
+      "finish": "Hand pulls the toes back towards the shin",
+      "view": "close-up side",
+      "accuracy_checks": "toes pulled into extension; other hand may press the arch",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": [
+      "Review text-only target display because the anatomy has no dedicated mapped region."
+    ]
+  },
+  {
+    "id": "ankle-inversion-eversion",
+    "name": "Ankle Inversion and Eversion",
+    "family": "mobility",
+    "aliases": [
+      "Ankle Tilts",
+      "Ankle In and Out"
+    ],
+    "equipment": "bodyweight (seated)",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "per side, each direction",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "ankle inversion and eversion",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [
+        "tibialis_anterior"
+      ],
+      "secondary": [
+        "calves"
+      ],
+      "stabilising": [],
+      "stretched": [],
+      "side": "per working side",
+      "deepNote": "Tibialis posterior and fibularis muscles have no dedicated regions.",
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "133",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Ankle Inversion and Eversion uses controlled range to practise ankle inversion and eversion.",
+      "equipment": "bodyweight (seated)",
+      "setup": "Seated with the leg extended, foot relaxed",
+      "steps": [
+        "Sit with the lower leg steady and move the sole inward, then outward without rotating the whole leg."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Make a small controlled motion through the foot. Deep invertors and lateral evertors are notes, since they have no dedicated map region.",
+      "commonMistakes": "movement at the ankle, not the knee; both directions.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, per side, each direction. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Toe Yoga",
+        "Short Foot Exercise",
+        "Plantar Fascia Stretch"
+      ],
+      "panelDescriptions": [
+        "Seated with the leg extended, foot relaxed",
+        "Sole turned in (inversion) and then out (eversion)"
+      ],
+      "accessibleImageDescription": "Ankle Inversion and Eversion. Seated with the leg extended, foot relaxed. Sole turned in (inversion) and then out (eversion)."
+    },
+    "artworkSpec": {
+      "start": "Seated with the leg extended, foot relaxed",
+      "finish": "Sole turned in (inversion) and then out (eversion)",
+      "view": "front, close-up foot",
+      "accuracy_checks": "movement at the ankle, not the knee; both directions",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "arm-circles",
+    "name": "Arm Circles",
+    "family": "mobility",
+    "aliases": [
+      "Shoulder Circles"
+    ],
+    "equipment": "bodyweight",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "each direction",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "shoulder circumduction",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [
+        "deltoid_anterior",
+        "deltoid_lateral"
+      ],
+      "secondary": [
+        "deltoid_posterior",
+        "upper_back"
+      ],
+      "stabilising": [],
+      "stretched": [],
+      "side": "both",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "134",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Arm Circles uses controlled range to practise shoulder circumduction.",
+      "equipment": "bodyweight",
+      "setup": "Standing, arms straight out to the sides",
+      "steps": [
+        "With the arms out, trace small controlled circles forwards, then reverse.",
+        "Enlarge the circles only if comfortable."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Keep the shoulders relaxed and the ribs still.",
+      "commonMistakes": "shoulders down; circles drawn as arrows.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, each direction. Use the same counting convention for each set.",
+      "unilateral": null,
+      "relatedExercises": [
+        "Wall Slide",
+        "Shoulder Pass-Through",
+        "Overhead Lat Stretch"
+      ],
+      "panelDescriptions": [
+        "Standing, arms straight out to the sides",
+        "Arms making circles forward, then backward"
+      ],
+      "accessibleImageDescription": "Arm Circles. Standing, arms straight out to the sides. Arms making circles forward, then backward."
+    },
+    "artworkSpec": {
+      "start": "Standing, arms straight out to the sides",
+      "finish": "Arms making circles forward, then backward",
+      "view": "front",
+      "accuracy_checks": "shoulders down; circles drawn as arrows",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "wall-slide",
+    "name": "Wall Slide",
+    "family": "mobility",
+    "aliases": [
+      "Wall Angels",
+      "Scapular Wall Slide"
+    ],
+    "equipment": "wall",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "total",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "wall-supported shoulder elevation",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [
+        "deltoid_lateral",
+        "trapezius_upper"
+      ],
+      "secondary": [
+        "upper_back"
+      ],
+      "stabilising": [],
+      "stretched": [],
+      "side": "both",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "135",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Wall Slide uses controlled range to practise wall-supported shoulder elevation.",
+      "equipment": "wall",
+      "setup": "Back, head and arms against a wall, elbows bent 90 degrees in a W",
+      "steps": [
+        "Start with forearms in a W.",
+        "Slide them up towards a Y, then lower without forcing wall contact."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Keep the ribs settled. Use less range if the arms lift off or your back arches.",
+      "commonMistakes": "lower back near the wall; forearms stay on the wall.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, total. Use the same counting convention for each set.",
+      "unilateral": null,
+      "relatedExercises": [
+        "Arm Circles",
+        "Shoulder Pass-Through",
+        "Overhead Lat Stretch"
+      ],
+      "panelDescriptions": [
+        "Back, head and arms against a wall, elbows bent 90 degrees in a W",
+        "Forearms slid up the wall into a Y"
+      ],
+      "accessibleImageDescription": "Wall Slide. Back, head and arms against a wall, elbows bent 90 degrees in a W. Forearms slid up the wall into a Y."
+    },
+    "artworkSpec": {
+      "start": "Back, head and arms against a wall, elbows bent 90 degrees in a W",
+      "finish": "Forearms slid up the wall into a Y",
+      "view": "front",
+      "accuracy_checks": "lower back near the wall; forearms stay on the wall",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "shoulder-pass-through",
+    "name": "Shoulder Pass-Through",
+    "family": "mobility",
+    "aliases": [
+      "Band Dislocates",
+      "Dowel Pass-Through"
+    ],
+    "equipment": "resistance band (or dowel)",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "total",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "bilateral shoulder overhead rotation",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [
+        "deltoid_anterior",
+        "deltoid_posterior"
+      ],
+      "secondary": [
+        "upper_back"
+      ],
+      "stabilising": [],
+      "stretched": [],
+      "side": "both",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "137",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Shoulder Pass-Through uses controlled range to practise bilateral shoulder overhead rotation.",
+      "equipment": "resistance band (or dowel)",
+      "setup": "Standing, holding a band or dowel wide in front at hip height",
+      "steps": [
+        "Hold a band or smooth dowel with a wide grip.",
+        "Move it from the front, up overhead and towards the back, then return."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Widen the grip or stop overhead if needed. Avoid bending the elbows to force the range.",
+      "commonMistakes": "wide grip; arms straight; ribs down.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, total. Use the same counting convention for each set.",
+      "unilateral": null,
+      "relatedExercises": [
+        "Arm Circles",
+        "Wall Slide",
+        "Overhead Lat Stretch"
+      ],
+      "panelDescriptions": [
+        "Standing, holding a band or dowel wide in front at hip height",
+        "Straight arms carried overhead and behind the body"
+      ],
+      "accessibleImageDescription": "Shoulder Pass-Through. Standing, holding a band or dowel wide in front at hip height. Straight arms carried overhead and behind the body."
+    },
+    "artworkSpec": {
+      "start": "Standing, holding a band or dowel wide in front at hip height",
+      "finish": "Straight arms carried overhead and behind the body",
+      "view": "side",
+      "accuracy_checks": "wide grip; arms straight; ribs down",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "doorway-chest-stretch",
+    "name": "Doorway Chest Stretch",
+    "family": "mobility",
+    "aliases": [
+      "Doorway Pec Stretch"
+    ],
+    "equipment": "doorway or upright",
+    "logging": {
+      "measurement": "DURATION",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "supported pectoral stretch",
+      "role": "STATIC_STRETCH",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [
+        "pectorals"
+      ],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "138",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Doorway Chest Stretch uses controlled range to practise supported pectoral stretch.",
+      "equipment": "doorway or upright",
+      "setup": "Forearm on a door frame, elbow at shoulder height",
+      "steps": [
+        "Rest one forearm against a stable doorway upright, elbow at roughly shoulder height.",
+        "Step or turn gently away."
+      ],
+      "breathing": "Breathe slowly and evenly during the hold.",
+      "cues": "Keep the shoulder low and reduce elbow height if the front of the joint pinches.",
+      "commonMistakes": "elbow at 90 degrees; shoulder not shrugged.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "DURATION, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Arm Circles",
+        "Wall Slide",
+        "Shoulder Pass-Through"
+      ],
+      "panelDescriptions": [
+        "Forearm on a door frame, elbow at shoulder height",
+        "Body turned gently away from the arm"
+      ],
+      "accessibleImageDescription": "Doorway Chest Stretch. Forearm on a door frame, elbow at shoulder height. Body turned gently away from the arm."
+    },
+    "artworkSpec": {
+      "start": "Forearm on a door frame, elbow at shoulder height",
+      "finish": "Body turned gently away from the arm",
+      "view": "top-down",
+      "accuracy_checks": "elbow at 90 degrees; shoulder not shrugged",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "overhead-lat-stretch",
+    "name": "Overhead Lat Stretch",
+    "family": "mobility",
+    "aliases": [
+      "Standing Lat Stretch",
+      "Side Bend Lat Stretch"
+    ],
+    "equipment": "Bench and optional mat",
+    "logging": {
+      "measurement": "DURATION",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "bench-supported unilateral shoulder flexion stretch",
+      "role": "STATIC_STRETCH",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [
+        "latissimus"
+      ],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "139",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Overhead Lat Stretch uses controlled range to practise bench-supported unilateral shoulder flexion stretch.",
+      "equipment": "Bench and optional mat",
+      "setup": "Kneeling facing a bench, one forearm on it",
+      "steps": [
+        "Kneel with one forearm supported on a bench.",
+        "Send your hips back and lower your chest until the side of the back lengthens."
+      ],
+      "breathing": "Breathe slowly and evenly during the hold.",
+      "cues": "Keep your ribs settled and avoid rotating your trunk. This guide uses a bench.",
+      "commonMistakes": "arm overhead; spine long.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "DURATION, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Arm Circles",
+        "Wall Slide",
+        "Shoulder Pass-Through"
+      ],
+      "panelDescriptions": [
+        "Kneeling facing a bench, one forearm on it",
+        "Hips sat back so the arm and side lengthen"
+      ],
+      "accessibleImageDescription": "Overhead Lat Stretch. Kneeling facing a bench, one forearm on it. Hips sat back so the arm and side lengthen."
+    },
+    "artworkSpec": {
+      "start": "Kneeling facing a bench, one forearm on it",
+      "finish": "Hips sat back so the arm and side lengthen",
+      "view": "side",
+      "accuracy_checks": "arm overhead; spine long",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": [
+      "The chosen staged pose uses a bench. The old optional upright text describes a different setup."
+    ]
+  },
+  {
+    "id": "shoulder-cars",
+    "name": "Shoulder CARs",
+    "family": "mobility",
+    "aliases": [
+      "Shoulder Controlled Articular Rotations"
+    ],
+    "equipment": "bodyweight",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "per side, each direction",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "controlled shoulder circumduction",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [
+        "deltoid_anterior",
+        "deltoid_lateral",
+        "deltoid_posterior"
+      ],
+      "secondary": [
+        "upper_back"
+      ],
+      "stabilising": [
+        "obliques"
+      ],
+      "stretched": [],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "142",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Shoulder CARs uses controlled range to practise controlled shoulder circumduction.",
+      "equipment": "bodyweight",
+      "setup": "Standing tall, one arm at the side, fist clenched",
+      "steps": [
+        "Lift one long arm forward and overhead.",
+        "Rotate the arm as comfortable to circle it behind and back down.",
+        "Reverse."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Keep the chest still and work in the range you can control without leaning.",
+      "commonMistakes": "trunk stays still; one arm at a time.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, per side, each direction. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Arm Circles",
+        "Wall Slide",
+        "Shoulder Pass-Through"
+      ],
+      "panelDescriptions": [
+        "Standing tall, one arm at the side, fist clenched",
+        "Arm moved in the largest controlled circle: forward, up, back and down"
+      ],
+      "accessibleImageDescription": "Shoulder CARs. Standing tall, one arm at the side, fist clenched. Arm moved in the largest controlled circle: forward, up, back and down."
+    },
+    "artworkSpec": {
+      "start": "Standing tall, one arm at the side, fist clenched",
+      "finish": "Arm moved in the largest controlled circle: forward, up, back and down",
+      "view": "side",
+      "accuracy_checks": "trunk stays still; one arm at a time",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "cross-body-shoulder-stretch",
+    "name": "Cross-Body Shoulder Stretch",
+    "family": "mobility",
+    "aliases": [
+      "Posterior Shoulder Stretch"
+    ],
+    "equipment": "bodyweight",
+    "logging": {
+      "measurement": "DURATION",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "shoulder horizontal adduction stretch",
+      "role": "STATIC_STRETCH",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [
+        "deltoid_posterior"
+      ],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "143",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Cross-Body Shoulder Stretch uses controlled range to practise shoulder horizontal adduction stretch.",
+      "equipment": "bodyweight",
+      "setup": "Standing, one arm straight across the chest",
+      "steps": [
+        "Bring one arm across the chest.",
+        "Use the other forearm to bring it closer above the elbow."
+      ],
+      "breathing": "Breathe slowly and evenly during the hold.",
+      "cues": "Keep the stretched shoulder down. Avoid pulling on the elbow joint.",
+      "commonMistakes": "shoulder down; arm at chest height.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "DURATION, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Arm Circles",
+        "Wall Slide",
+        "Shoulder Pass-Through"
+      ],
+      "panelDescriptions": [
+        "Standing, one arm straight across the chest",
+        "Other forearm draws the arm closer"
+      ],
+      "accessibleImageDescription": "Cross-Body Shoulder Stretch. Standing, one arm straight across the chest. Other forearm draws the arm closer."
+    },
+    "artworkSpec": {
+      "start": "Standing, one arm straight across the chest",
+      "finish": "Other forearm draws the arm closer",
+      "view": "front",
+      "accuracy_checks": "shoulder down; arm at chest height",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "sleeper-stretch",
+    "name": "Sleeper Stretch",
+    "family": "mobility",
+    "aliases": [
+      "Side-Lying Internal Rotation Stretch"
+    ],
+    "equipment": "bodyweight (mat)",
+    "logging": {
+      "measurement": "DURATION",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "supported shoulder internal rotation stretch",
+      "role": "STATIC_STRETCH",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [
+        "deltoid_posterior"
+      ],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "144",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Sleeper Stretch uses controlled range to practise supported shoulder internal rotation stretch.",
+      "equipment": "bodyweight (mat)",
+      "setup": "Side-lying on the working shoulder, upper arm out at 90 degrees, elbow bent 90 degrees",
+      "steps": [
+        "Lie on the working side with the elbow bent and upper arm supported on the mat.",
+        "Use your free hand to guide the forearm a little toward the floor."
+      ],
+      "breathing": "Breathe slowly and evenly during the hold.",
+      "cues": "Use light pressure only and stop if you feel a pinch at the front of the shoulder.",
+      "commonMistakes": "shoulder blade set back; forearm rotates down.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "DURATION, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Arm Circles",
+        "Wall Slide",
+        "Shoulder Pass-Through"
+      ],
+      "panelDescriptions": [
+        "Side-lying on the working shoulder, upper arm out at 90 degrees, elbow bent 90 degrees",
+        "Top hand presses the forearm gently towards the floor"
+      ],
+      "accessibleImageDescription": "Sleeper Stretch. Side-lying on the working shoulder, upper arm out at 90 degrees, elbow bent 90 degrees. Top hand presses the forearm gently towards the floor."
+    },
+    "artworkSpec": {
+      "start": "Side-lying on the working shoulder, upper arm out at 90 degrees, elbow bent 90 degrees",
+      "finish": "Top hand presses the forearm gently towards the floor",
+      "view": "front",
+      "accuracy_checks": "shoulder blade set back; forearm rotates down",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "wrist-circles",
+    "name": "Wrist Circles",
+    "family": "mobility",
+    "aliases": [
+      "Wrist Rotations"
+    ],
+    "equipment": "bodyweight",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "each direction",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "wrist circumduction",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [
+        "forearm_flexors",
+        "forearm_extensors"
+      ],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [],
+      "side": "both",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "145",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Wrist Circles uses controlled range to practise wrist circumduction.",
+      "equipment": "bodyweight",
+      "setup": "Standing, forearms forward, fists loosely closed",
+      "steps": [
+        "Hold both forearms in front, make loose fists, then trace circles at the wrists in both directions."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Keep the forearms still and do not squeeze the fists.",
+      "commonMistakes": "forearms still; arrows for both directions.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, each direction. Use the same counting convention for each set.",
+      "unilateral": null,
+      "relatedExercises": [
+        "Wrist Flexor Stretch",
+        "Wrist Extensor Stretch"
+      ],
+      "panelDescriptions": [
+        "Standing, forearms forward, fists loosely closed",
+        "Wrists circled in both directions"
+      ],
+      "accessibleImageDescription": "Wrist Circles. Standing, forearms forward, fists loosely closed. Wrists circled in both directions."
+    },
+    "artworkSpec": {
+      "start": "Standing, forearms forward, fists loosely closed",
+      "finish": "Wrists circled in both directions",
+      "view": "close-up hands",
+      "accuracy_checks": "forearms still; arrows for both directions",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "wrist-flexor-stretch",
+    "name": "Wrist Flexor Stretch",
+    "family": "mobility",
+    "aliases": [
+      "Forearm Flexor Stretch"
+    ],
+    "equipment": "bodyweight",
+    "logging": {
+      "measurement": "DURATION",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "wrist extension stretch",
+      "role": "STATIC_STRETCH",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [
+        "forearm_flexors"
+      ],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "146",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Wrist Flexor Stretch uses controlled range to practise wrist extension stretch.",
+      "equipment": "bodyweight",
+      "setup": "Arm straight forward, palm up",
+      "steps": [
+        "Reach one arm forward, palm up.",
+        "Use the other hand to ease the fingers down and back."
+      ],
+      "breathing": "Breathe slowly and evenly during the hold.",
+      "cues": "Use gentle pressure. Keep the elbow comfortably long and stop if you feel tingling.",
+      "commonMistakes": "elbow straight.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "DURATION, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Wrist Circles",
+        "Wrist Extensor Stretch"
+      ],
+      "panelDescriptions": [
+        "Arm straight forward, palm up",
+        "Fingers drawn down and back with the other hand"
+      ],
+      "accessibleImageDescription": "Wrist Flexor Stretch. Arm straight forward, palm up. Fingers drawn down and back with the other hand."
+    },
+    "artworkSpec": {
+      "start": "Arm straight forward, palm up",
+      "finish": "Fingers drawn down and back with the other hand",
+      "view": "close-up side",
+      "accuracy_checks": "elbow straight",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "wrist-extensor-stretch",
+    "name": "Wrist Extensor Stretch",
+    "family": "mobility",
+    "aliases": [
+      "Forearm Extensor Stretch"
+    ],
+    "equipment": "bodyweight",
+    "logging": {
+      "measurement": "DURATION",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "wrist flexion stretch",
+      "role": "STATIC_STRETCH",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [
+        "forearm_extensors"
+      ],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "147",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Wrist Extensor Stretch uses controlled range to practise wrist flexion stretch.",
+      "equipment": "bodyweight",
+      "setup": "Arm straight forward, palm down",
+      "steps": [
+        "Reach one arm forward palm down.",
+        "Guide the back of the hand down and towards your body with the other hand."
+      ],
+      "breathing": "Breathe slowly and evenly during the hold.",
+      "cues": "Keep pressure light and stop if you feel tingling. Avoid bending from the shoulder.",
+      "commonMistakes": "elbow straight.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "DURATION, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Wrist Circles",
+        "Wrist Flexor Stretch"
+      ],
+      "panelDescriptions": [
+        "Arm straight forward, palm down",
+        "Back of the hand drawn down and in with the other hand"
+      ],
+      "accessibleImageDescription": "Wrist Extensor Stretch. Arm straight forward, palm down. Back of the hand drawn down and in with the other hand."
+    },
+    "artworkSpec": {
+      "start": "Arm straight forward, palm down",
+      "finish": "Back of the hand drawn down and in with the other hand",
+      "view": "close-up side",
+      "accuracy_checks": "elbow straight",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "neck-rotation",
+    "name": "Neck Rotation",
+    "family": "mobility",
+    "aliases": [
+      "Controlled Neck Rotations",
+      "Neck Turns"
+    ],
+    "equipment": "bodyweight",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "each direction",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "cervical rotation",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [
+        "neck"
+      ],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [],
+      "side": "both",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "148",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Neck Rotation uses controlled range to practise cervical rotation.",
+      "equipment": "bodyweight",
+      "setup": "Seated tall, looking forward",
+      "steps": [
+        "Sit tall and turn the head slowly to one side.",
+        "Return to centre and repeat to the other side."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Keep the chin level and the shoulders still. Stop if you feel dizziness or pain.",
+      "commonMistakes": "chin level; shoulders still.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, each direction. Use the same counting convention for each set.",
+      "unilateral": null,
+      "relatedExercises": [
+        "Neck Side Bend",
+        "Chin Tuck",
+        "Upper Trapezius Stretch"
+      ],
+      "panelDescriptions": [
+        "Seated tall, looking forward",
+        "Head turned slowly to look over one shoulder, then the other"
+      ],
+      "accessibleImageDescription": "Neck Rotation. Seated tall, looking forward. Head turned slowly to look over one shoulder, then the other."
+    },
+    "artworkSpec": {
+      "start": "Seated tall, looking forward",
+      "finish": "Head turned slowly to look over one shoulder, then the other",
+      "view": "front",
+      "accuracy_checks": "chin level; shoulders still",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "neck-side-bend",
+    "name": "Neck Side Bend",
+    "family": "mobility",
+    "aliases": [
+      "Neck Lateral Flexion"
+    ],
+    "equipment": "bodyweight",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "each direction",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "cervical lateral flexion",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [
+        "neck"
+      ],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [],
+      "side": "both",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "149",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Neck Side Bend uses controlled range to practise cervical lateral flexion.",
+      "equipment": "bodyweight",
+      "setup": "Seated tall, looking forward",
+      "steps": [
+        "Lower one ear towards the same shoulder, pause briefly and return through centre.",
+        "Repeat on the other side."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Keep your shoulders level. Avoid lifting a shoulder or twisting your chin.",
+      "commonMistakes": "shoulder does not lift; face stays forward.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, each direction. Use the same counting convention for each set.",
+      "unilateral": null,
+      "relatedExercises": [
+        "Neck Rotation",
+        "Chin Tuck",
+        "Upper Trapezius Stretch"
+      ],
+      "panelDescriptions": [
+        "Seated tall, looking forward",
+        "Ear lowered towards one shoulder, then the other"
+      ],
+      "accessibleImageDescription": "Neck Side Bend. Seated tall, looking forward. Ear lowered towards one shoulder, then the other."
+    },
+    "artworkSpec": {
+      "start": "Seated tall, looking forward",
+      "finish": "Ear lowered towards one shoulder, then the other",
+      "view": "front",
+      "accuracy_checks": "shoulder does not lift; face stays forward",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "chin-tuck",
+    "name": "Chin Tuck",
+    "family": "mobility",
+    "aliases": [
+      "Chin Tucks",
+      "Cervical Retraction"
+    ],
+    "equipment": "bodyweight",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "total",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "cervical retraction",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [],
+      "side": "both",
+      "deepNote": "Deep cervical flexors.",
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "150",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Chin Tuck uses controlled range to practise cervical retraction.",
+      "equipment": "bodyweight",
+      "setup": "Seated or standing tall, looking forward",
+      "steps": [
+        "Glide the chin straight back without tipping the head.",
+        "Release back to neutral."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Use a small movement and light effort. The deep neck flexors have no dedicated map region.",
+      "commonMistakes": "head moves backward, not down.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, total. Use the same counting convention for each set.",
+      "unilateral": null,
+      "relatedExercises": [
+        "Neck Rotation",
+        "Neck Side Bend",
+        "Upper Trapezius Stretch"
+      ],
+      "panelDescriptions": [
+        "Seated or standing tall, looking forward",
+        "Chin drawn straight back, making a double chin"
+      ],
+      "accessibleImageDescription": "Chin Tuck. Seated or standing tall, looking forward. Chin drawn straight back, making a double chin."
+    },
+    "artworkSpec": {
+      "start": "Seated or standing tall, looking forward",
+      "finish": "Chin drawn straight back, making a double chin",
+      "view": "side",
+      "accuracy_checks": "head moves backward, not down",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": [
+      "Review text-only target display because the anatomy has no dedicated mapped region."
+    ]
+  },
+  {
+    "id": "upper-trapezius-stretch",
+    "name": "Upper Trapezius Stretch",
+    "family": "mobility",
+    "aliases": [
+      "Upper Trap Stretch"
+    ],
+    "equipment": "bodyweight",
+    "logging": {
+      "measurement": "DURATION",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "lateral neck stretch",
+      "role": "STATIC_STRETCH",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [
+        "trapezius_upper"
+      ],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "151",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Upper Trapezius Stretch uses controlled range to practise lateral neck stretch.",
+      "equipment": "bodyweight",
+      "setup": "Seated, one hand holding the seat edge",
+      "steps": [
+        "Hold the edge of the chair with one hand.",
+        "Tilt your ear away and a little forward.",
+        "Rest the other hand lightly on your head if helpful."
+      ],
+      "breathing": "Breathe slowly and evenly during the hold.",
+      "cues": "Let gravity provide most of the stretch. Avoid pulling firmly or shrugging.",
+      "commonMistakes": "shoulder down on the stretched side.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "DURATION, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Neck Rotation",
+        "Neck Side Bend",
+        "Chin Tuck"
+      ],
+      "panelDescriptions": [
+        "Seated, one hand holding the seat edge",
+        "Head tilted away and slightly forward, other hand gently assisting"
+      ],
+      "accessibleImageDescription": "Upper Trapezius Stretch. Seated, one hand holding the seat edge. Head tilted away and slightly forward, other hand gently assisting."
+    },
+    "artworkSpec": {
+      "start": "Seated, one hand holding the seat edge",
+      "finish": "Head tilted away and slightly forward, other hand gently assisting",
+      "view": "front three-quarter",
+      "accuracy_checks": "shoulder down on the stretched side",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "levator-scapulae-stretch",
+    "name": "Levator Scapulae Stretch",
+    "family": "mobility",
+    "aliases": [
+      "Levator Stretch"
+    ],
+    "equipment": "bodyweight",
+    "logging": {
+      "measurement": "DURATION",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "diagonal neck stretch",
+      "role": "STATIC_STRETCH",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [],
+      "side": "per working side",
+      "deepNote": "Levator scapulae on the side of the anchored hand.",
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "152",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Levator Scapulae Stretch uses controlled range to practise diagonal neck stretch.",
+      "equipment": "bodyweight",
+      "setup": "Seated, one hand holding the seat edge",
+      "steps": [
+        "Hold the chair with one hand, turn the head about 45 degrees away, then lower your gaze towards the armpit."
+      ],
+      "breathing": "Breathe slowly and evenly during the hold.",
+      "cues": "Use a small comfortable range. The levator scapulae is described in text because it has no dedicated map region.",
+      "commonMistakes": "gentle hand assistance only.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "DURATION, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Neck Rotation",
+        "Neck Side Bend",
+        "Chin Tuck"
+      ],
+      "panelDescriptions": [
+        "Seated, one hand holding the seat edge",
+        "Head turned 45 degrees away and nose dropped towards the armpit"
+      ],
+      "accessibleImageDescription": "Levator Scapulae Stretch. Seated, one hand holding the seat edge. Head turned 45 degrees away and nose dropped towards the armpit."
+    },
+    "artworkSpec": {
+      "start": "Seated, one hand holding the seat edge",
+      "finish": "Head turned 45 degrees away and nose dropped towards the armpit",
+      "view": "front three-quarter",
+      "accuracy_checks": "gentle hand assistance only",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": [
+      "Review text-only target display because the anatomy has no dedicated mapped region."
+    ]
+  },
+  {
+    "id": "lateral-leg-swing",
+    "name": "Lateral Leg Swing",
+    "family": "mobility",
+    "aliases": [
+      "Side-to-Side Leg Swings"
+    ],
+    "equipment": "rail or wall",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "dynamic frontal-plane hip swing",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [
+        "glute_med",
+        "adductors"
+      ],
+      "secondary": [],
+      "stabilising": [
+        "obliques"
+      ],
+      "stretched": [],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "154",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Lateral Leg Swing uses controlled range to practise dynamic frontal-plane hip swing.",
+      "equipment": "rail or wall",
+      "setup": "Standing facing a wall, hands on it, one leg lifted slightly",
+      "steps": [
+        "Hold the support with both hands.",
+        "Let one foot travel across the front of your body and then out to the side."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Start with a small arc. Keep the standing foot steady and the pelvis from turning.",
+      "commonMistakes": "pelvis square; stance foot flat.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Forward Leg Swing",
+        "Walking Knee Hug",
+        "Walking Quad Stretch"
+      ],
+      "panelDescriptions": [
+        "Standing facing a wall, hands on it, one leg lifted slightly",
+        "Leg swung across the body and out to the side"
+      ],
+      "accessibleImageDescription": "Lateral Leg Swing. Standing facing a wall, hands on it, one leg lifted slightly. Leg swung across the body and out to the side."
+    },
+    "artworkSpec": {
+      "start": "Standing facing a wall, hands on it, one leg lifted slightly",
+      "finish": "Leg swung across the body and out to the side",
+      "view": "front",
+      "accuracy_checks": "pelvis square; stance foot flat",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "walking-knee-hug",
+    "name": "Walking Knee Hug",
+    "family": "mobility",
+    "aliases": [
+      "Knee Hugs",
+      "Knee-to-Chest Walk"
+    ],
+    "equipment": "bodyweight",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "walking single-leg hip flexion",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [
+        "hip_flexors",
+        "calves"
+      ],
+      "secondary": [
+        "glute_med"
+      ],
+      "stabilising": [],
+      "stretched": [],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "155",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Walking Knee Hug uses controlled range to practise walking single-leg hip flexion.",
+      "equipment": "bodyweight",
+      "setup": "Walking tall",
+      "steps": [
+        "Hug one knee towards the chest with both hands.",
+        "Rise onto the toes of the standing foot only if balanced, lower the heel, then step and switch."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Use clear floor space. Balance at full-foot contact before adding the heel raise.",
+      "commonMistakes": "torso upright; stance leg straight.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Lateral Leg Swing",
+        "Forward Leg Swing",
+        "Walking Quad Stretch"
+      ],
+      "panelDescriptions": [
+        "Walking tall",
+        "One knee hugged to the chest, rising onto the stance toes, then step forward and switch"
+      ],
+      "accessibleImageDescription": "Walking Knee Hug. Walking tall. One knee hugged to the chest, rising onto the stance toes, then step forward and switch."
+    },
+    "artworkSpec": {
+      "start": "Walking tall",
+      "finish": "One knee hugged to the chest, rising onto the stance toes, then step forward and switch",
+      "view": "side",
+      "accuracy_checks": "torso upright; stance leg straight",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "walking-quad-stretch",
+    "name": "Walking Quad Stretch",
+    "family": "mobility",
+    "aliases": [
+      "Walking Quad Pull"
+    ],
+    "equipment": "bodyweight",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "per side",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "walking quadriceps stretch",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [],
+      "secondary": [],
+      "stabilising": [],
+      "stretched": [
+        "quadriceps"
+      ],
+      "side": "per working side",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "156",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Walking Quad Stretch uses controlled range to practise walking quadriceps stretch.",
+      "equipment": "bodyweight",
+      "setup": "Walking tall",
+      "steps": [
+        "Bring one heel towards the glute and hold the ankle lightly.",
+        "Keep both knees near each other, release, step forward and switch."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Stand tall rather than arching the back. Use stationary support to practise the position if needed.",
+      "commonMistakes": "knee points down; torso upright.",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, per side. Use the same counting convention for each set.",
+      "unilateral": "Switch sides and match control rather than forcing equal range.",
+      "relatedExercises": [
+        "Couch Stretch",
+        "Half-Kneeling Hip Flexor Stretch",
+        "Standing Quad Stretch"
+      ],
+      "panelDescriptions": [
+        "Walking tall",
+        "One heel drawn to the glute with the hand, knees together, then step and switch"
+      ],
+      "accessibleImageDescription": "Walking Quad Stretch. Walking tall. One heel drawn to the glute with the hand, knees together, then step and switch."
+    },
+    "artworkSpec": {
+      "start": "Walking tall",
+      "finish": "One heel drawn to the glute with the hand, knees together, then step and switch",
+      "view": "side",
+      "accuracy_checks": "knee points down; torso upright",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  },
+  {
+    "id": "standing-pelvic-circle",
+    "name": "Standing Pelvic Circles",
+    "family": "mobility",
+    "aliases": [
+      "Hip Circles"
+    ],
+    "equipment": "Bodyweight",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "each direction",
+      "load": "NONE"
+    },
+    "metadata": {
+      "movementPattern": "pelvic circumduction",
+      "role": "DYNAMIC_MOBILITY",
+      "primary": [
+        "obliques",
+        "glute_med"
+      ],
+      "secondary": [
+        "rectus_abdominis",
+        "lower_back"
+      ],
+      "stabilising": [],
+      "stretched": [],
+      "side": "both",
+      "deepNote": null,
+      "proposedStimulus": "mobility or activation",
+      "proposedRecoveryDemand": "unassigned",
+      "programmeSuitability": "manual only pending issue #65 and Parts 8A–8D",
+      "eligibility": "exclude from strength PB, weighted volume and fatigue"
+    },
+    "sources": [
+      "../strength-mobility-0.24/7c-staged-mobility.json"
+    ],
+    "sourceRow": "96",
+    "guideStatus": "draft pending artwork alignment",
+    "guide": {
+      "overview": "Standing Pelvic Circles uses controlled range to practise pelvic circumduction.",
+      "equipment": "Bodyweight",
+      "setup": "Standing, feet hip-width, hands on the hips, soft knees",
+      "steps": [
+        "With soft knees, trace a small circle with the pelvis through front, side, back and side.",
+        "Reverse direction."
+      ],
+      "breathing": "Breathe evenly as you move.",
+      "cues": "Keep your weight over your feet and the head and shoulders quiet.",
+      "commonMistakes": "feet stay planted; shoulders still; circle arrow at the pelvis; distinct from single-leg hip CARs (row 102).",
+      "safety": "Use a stable surface and work within a comfortable range.",
+      "logging": "REPS_ONLY, each direction. Use the same counting convention for each set.",
+      "unilateral": null,
+      "relatedExercises": [],
+      "panelDescriptions": [
+        "Standing, feet hip-width, hands on the hips, soft knees",
+        "Pelvis circling forward, side, back and side while the head and shoulders stay over the feet"
+      ],
+      "accessibleImageDescription": "Standing Pelvic Circles. Standing, feet hip-width, hands on the hips, soft knees. Pelvis circling forward, side, back and side while the head and shoulders stay over the feet."
+    },
+    "artworkSpec": {
+      "start": "Standing, feet hip-width, hands on the hips, soft knees",
+      "finish": "Pelvis circling forward, side, back and side while the head and shoulders stay over the feet",
+      "view": "front three-quarter",
+      "accuracy_checks": "feet stay planted; shoulders still; circle arrow at the pelvis; distinct from single-leg hip CARs (row 102)",
+      "format": "1200 × 800 WebP candidate, downsampled from native source where possible"
+    },
+    "artwork": null,
+    "status": "awaiting visual review",
+    "knownLimitations": []
+  }
+]

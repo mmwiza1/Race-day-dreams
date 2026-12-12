@@ -11,7 +11,9 @@ Check the current manifest and review register for per-item state. Preserve the 
 [artwork workflow](docs/exercise-artwork/reference-library/WORKFLOW.md), including the Bulgarian
 split squat reference and the 90/100 weighted review gate.
 
-Workspace follow-up: two gym studies and their optimised candidates were prepared first. Continue
-the verified manufacturer movement inventory, the remaining gym configuration comparisons and
-the F24-30 art batches. Keep checkpoints under `docs/exercise-preparation-0.25/`, push with
-`[skip ci]`, and keep the PR draft for transfer and review.
+The author-reviewed checkpoint contains two gym guides, eight F24-30 illustrations and three
+Q-Rope illustrations. The Q-Rope inventory has 33 leads and nine new candidates. The three
+manifests record all 49 staged mobility IDs, six gym candidates and nine Q-Rope guide drafts.
+See the review JSON for score, provenance and exact candidate path. Four gym entries need the
+owner's actual configuration or repetition sequence. Continue visual review and complete eligible
+candidates within the preparation folder, pushing with `[skip ci]`.

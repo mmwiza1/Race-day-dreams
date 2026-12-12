@@ -1,0 +1,276 @@
+[
+  {
+    "id": "double-elevated-single-leg-hip-thrust",
+    "name": "Double-Elevated Single-Leg Hip Thrust",
+    "family": "gym",
+    "aliases": [
+      "Foot-Elevated Single-Leg Hip Thrust",
+      "Double-Elevated Unilateral Hip Thrust",
+      "Front-Foot-Elevated Single-Leg Hip Thrust"
+    ],
+    "equipment": "Stable tall bench and separate low step",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "per working side",
+      "load": "optional total external load"
+    },
+    "metadata": {
+      "movementPattern": "unilateral hip extension",
+      "primary": [
+        "glute_max"
+      ],
+      "secondary": [
+        "hamstrings"
+      ],
+      "stabilising": [
+        "glute_med",
+        "obliques"
+      ],
+      "stretched": [],
+      "side": "specific to configured sides",
+      "proposedStimulus": "Unilateral hip extension strength",
+      "proposedRecoveryDemand": "Unassigned pending Parts 8A–8D",
+      "programmeSuitability": "Manual only pending configuration and coaching approval"
+    },
+    "sources": [
+      "GYM_CONFIGURATION_REVIEW.md"
+    ],
+    "equivalents": [
+      "single-leg-hip-thrust",
+      "foot-elevated-single-leg-glute-bridge"
+    ],
+    "guide": "GYM_GUIDES.md#double-elevated-single-leg-hip-thrust",
+    "artworkSpec": "Two grounded apparatus contacts: upper back on a high bench and working foot on a separate low step. The free knee stays bent above the floor.",
+    "guideStatus": "author draft, visual review available",
+    "artwork": "artwork/gym/guide_double_elevated_single_leg_hip_thrust.webp",
+    "status": "author accepted pending owner approval"
+  },
+  {
+    "id": "foot-elevated-single-leg-glute-bridge",
+    "name": "Foot-Elevated Single-Leg Glute Bridge",
+    "family": "gym",
+    "aliases": [
+      "Elevated Single-Leg Glute Bridge",
+      "Single-Leg Glute Bridge with Foot on Step"
+    ],
+    "equipment": "Stable low step and optional mat",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "per working side",
+      "load": "none"
+    },
+    "metadata": {
+      "movementPattern": "unilateral hip extension from floor",
+      "primary": [
+        "glute_max"
+      ],
+      "secondary": [
+        "hamstrings"
+      ],
+      "stabilising": [
+        "glute_med",
+        "obliques"
+      ],
+      "stretched": [],
+      "side": "specific to configured sides",
+      "proposedStimulus": "Unilateral hip extension strength",
+      "proposedRecoveryDemand": "Unassigned pending Parts 8A–8D",
+      "programmeSuitability": "Manual only pending configuration and coaching approval"
+    },
+    "sources": [
+      "GYM_CONFIGURATION_REVIEW.md"
+    ],
+    "equivalents": [
+      "single-leg-glute-bridge",
+      "double-elevated-single-leg-hip-thrust"
+    ],
+    "guide": "GYM_GUIDES.md#foot-elevated-single-leg-glute-bridge",
+    "artworkSpec": "Upper back lies on the floor. One foot stays on the step, the other knee remains raised throughout.",
+    "guideStatus": "author draft, visual review available",
+    "artwork": "artwork/gym/guide_foot_elevated_single_leg_glute_bridge.webp",
+    "status": "author accepted pending owner approval"
+  },
+  {
+    "id": "medicine-ball-dead-bug",
+    "name": "Medicine Ball Dead Bug",
+    "family": "gym",
+    "aliases": [
+      "Med Ball Dead Bug"
+    ],
+    "equipment": "Medicine ball and optional mat",
+    "logging": {
+      "measurement": "PROVISIONAL",
+      "count": "per reaching side, or seconds for a compression hold",
+      "load": "record implement mass independently of training volume"
+    },
+    "metadata": {
+      "movementPattern": "anti-extension and alternating limb reach",
+      "primary": [
+        "rectus_abdominis",
+        "obliques"
+      ],
+      "secondary": [
+        "hip_flexors"
+      ],
+      "stabilising": [
+        "deltoid_anterior"
+      ],
+      "stretched": [],
+      "side": "specific to configured sides",
+      "proposedStimulus": "anti-extension and alternating limb reach",
+      "proposedRecoveryDemand": "Unassigned pending Parts 8A–8D",
+      "programmeSuitability": "Manual only pending configuration and coaching approval"
+    },
+    "sources": [
+      "GYM_CONFIGURATION_REVIEW.md"
+    ],
+    "equivalents": [
+      "dead-bug"
+    ],
+    "guide": "GYM_CONFIGURATION_REVIEW.md",
+    "artworkSpec": "Ball above chest, overhead lever and opposite hand–thigh compression have different biomechanics. Exact configuration required before guide/art pairing.",
+    "guideStatus": "blocked on configuration decision",
+    "artwork": null,
+    "status": "blocked on configuration decision"
+  },
+  {
+    "id": "standing-staggered-stance-dumbbell-row",
+    "name": "Standing Staggered-Stance Dumbbell Row",
+    "family": "gym",
+    "aliases": [
+      "Staggered Dumbbell Row",
+      "Split-Stance Dumbbell Row"
+    ],
+    "equipment": "One dumbbell or two as configured, floor only",
+    "logging": {
+      "measurement": "WEIGHT_AND_REPS",
+      "count": "per rowing arm if unilateral or one count per paired row",
+      "load": "one implement or each implement, explicit"
+    },
+    "metadata": {
+      "movementPattern": "hip-hinged horizontal pull from staggered stance",
+      "primary": [
+        "latissimus",
+        "upper_back"
+      ],
+      "secondary": [
+        "biceps",
+        "deltoid_posterior"
+      ],
+      "stabilising": [
+        "lower_back",
+        "obliques",
+        "glute_max"
+      ],
+      "stretched": [],
+      "side": "specific to configured sides",
+      "proposedStimulus": "hip-hinged horizontal pull from staggered stance",
+      "proposedRecoveryDemand": "Unassigned pending Parts 8A–8D",
+      "programmeSuitability": "Manual only pending configuration and coaching approval"
+    },
+    "sources": [
+      "GYM_CONFIGURATION_REVIEW.md"
+    ],
+    "equivalents": [
+      "dumbbell-row"
+    ],
+    "guide": "GYM_CONFIGURATION_REVIEW.md",
+    "artworkSpec": "The hinge and stance are confirmed. Working-arm arrangement is unresolved. Preserve separate single and paired configurations.",
+    "guideStatus": "blocked on configuration decision",
+    "artwork": null,
+    "status": "blocked on configuration decision"
+  },
+  {
+    "id": "overhead-march",
+    "name": "Overhead March",
+    "family": "gym",
+    "aliases": [
+      "Standing Overhead March",
+      "Overhead Loaded March"
+    ],
+    "equipment": "Dumbbell pair, one dumbbell, kettlebell or plate as configured",
+    "logging": {
+      "measurement": "PROVISIONAL",
+      "count": "steps or duration, same convention per history",
+      "load": "explicit implement and side/load basis"
+    },
+    "metadata": {
+      "movementPattern": "overhead stability with alternating hip flexion",
+      "primary": [
+        "deltoid_anterior",
+        "hip_flexors"
+      ],
+      "secondary": [
+        "triceps",
+        "glute_med"
+      ],
+      "stabilising": [
+        "obliques",
+        "rectus_abdominis",
+        "upper_back"
+      ],
+      "stretched": [],
+      "side": "specific to configured sides",
+      "proposedStimulus": "overhead stability with alternating hip flexion",
+      "proposedRecoveryDemand": "Unassigned pending Parts 8A–8D",
+      "programmeSuitability": "Manual only pending configuration and coaching approval"
+    },
+    "sources": [
+      "GYM_CONFIGURATION_REVIEW.md"
+    ],
+    "equivalents": [
+      "farmer-carry"
+    ],
+    "guide": "GYM_CONFIGURATION_REVIEW.md",
+    "artworkSpec": "One-hand, two-hand centred and two-implement support differ. The implement used in the gym session is unresolved.",
+    "guideStatus": "blocked on configuration decision",
+    "artwork": null,
+    "status": "blocked on configuration decision"
+  },
+  {
+    "id": "jumping-lunge-jump-squat-combination",
+    "name": "Jumping Lunge and Jump Squat Combination",
+    "family": "gym",
+    "aliases": [
+      "Jump Lunge and Jump Squat Combo"
+    ],
+    "equipment": "Bodyweight and suitable clear floor",
+    "logging": {
+      "measurement": "PROVISIONAL",
+      "count": "time or one clearly defined sequence",
+      "load": "none"
+    },
+    "metadata": {
+      "movementPattern": "split and parallel stance plyometric landing",
+      "primary": [
+        "quadriceps",
+        "glute_max",
+        "calves"
+      ],
+      "secondary": [
+        "hamstrings"
+      ],
+      "stabilising": [
+        "glute_med",
+        "obliques"
+      ],
+      "stretched": [],
+      "side": "specific to configured sides",
+      "proposedStimulus": "split and parallel stance plyometric landing",
+      "proposedRecoveryDemand": "Unassigned pending Parts 8A–8D",
+      "programmeSuitability": "Manual only pending configuration and coaching approval"
+    },
+    "sources": [
+      "GYM_CONFIGURATION_REVIEW.md"
+    ],
+    "equivalents": [
+      "jumping-lunge",
+      "squat-jump"
+    ],
+    "guide": "GYM_CONFIGURATION_REVIEW.md",
+    "artworkSpec": "Confirm the phase order and switching rule before tying an image and rep count to the workout.",
+    "guideStatus": "blocked on sequence decision",
+    "artwork": null,
+    "status": "blocked on sequence decision"
+  }
+]
