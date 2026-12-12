@@ -1,7 +1,7 @@
 # 0.24 implementation plan: Parts 7B–7F
 
-Status: **7F pre-merge gates passed and PR #66 merged on 12 December 2026.**
-Post-merge publication verification is in progress. Parts 7B–7E are implemented and accepted.
+Status: **7F complete. PR #66 merged and 0.24.0-test1 / 37 was published and verified on 12 December 2026.**
+Parts 7B–7E are implemented and accepted. Physical-device accessibility checks remain open.
 See the [7F verification record](PART_7F_VERIFICATION.md) for merge and publication evidence.
 
 The plan builds on:

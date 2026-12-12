@@ -130,3 +130,49 @@ two missed dialog actions remain unconfirmed. Merge remains gated on a passing s
   `1f493bc916e2082534b1dcf4470ef1b350785737`. A complete Git tree comparison
   found no differences between the tested PR head and main. The post-merge workflow started
   automatically. [Main publication run](https://github.com/mmwiza1/Race-day-dreams/actions/runs/48967869324)
+
+### Published development build
+
+The [0.24.0-test1 / 37 Latest Development Build](https://github.com/mmwiza1/Race-day-dreams/releases/tag/development)
+is published from `1f493bc916e2082534b1dcf4470ef1b350785737`. The rolling tag, published build
+information and in-app update manifest all name this commit. [Main CI and publication](https://github.com/mmwiza1/Race-day-dreams/actions/runs/48967869324/attempts/3)
+
+- Android APIs 28, 35 and 36 passed with 923 cases per API in the complete suite, including one
+  intentional fixture-only skip per API, plus 25 preliminary persistence cases per API. The
+  optimised API 35 suite passed with 878 cases including one fixture-only skip. Lint, formatting,
+  guide completeness, upgrade rehearsal and canonical screenshot checks passed. The main
+  [API 35 retry](https://github.com/mmwiza1/Race-day-dreams/actions/runs/48967869324/attempts/2)
+  retained the same Gym Now assertion. The first optimised job failed at `GymNowScreenTest.kt:178`
+  on the saved-set row's visibility after the saved set was observed in state. The unchanged retry
+  passed. The exact cause of the intermittent visibility remains unconfirmed.
+- Main Apple verification passed 1,451 Kotlin/Native, 115 shared UI, all 25 XCTest cases and
+  simulator startup. The unsigned iPhone and universal simulator builds passed. The pre-merge
+  captures and the manual physical-device checklist above remain the visual and accessibility record.
+- The publisher verified both release signatures, then the first upgrade attempt lost the emulator
+  connection at `adb root`, before either install. A publisher-only retry of the same source
+  passed. It installed the actual published signed 0.23.0-test1 APK, seeded representative
+  data, and used `adb install -r` with the exact signed APK it subsequently published. The
+  original UID and first-install time were retained. All 45 existing rows across 70 tables
+  and fixture preferences survived the installation and the candidate's successful startup.
+  SQLite integrity and foreign-key checks were clean. [Signed upgrade and publication job](https://github.com/mmwiza1/Race-day-dreams/actions/runs/48967869324/job/150648993949)
+- Independently downloaded files verified against the published checksums and build information.
+  The Android package is `org.racedaydreams`, version 0.24.0-test1 / 37, non-debuggable,
+  and signed with the pinned certificate SHA-256
+  `e7af758a8ff6732ee5fd2e19ab34a85bad1d283ec8b277d83813d7c66afd929d`.
+  Its rolling alias is byte-identical. The manifest matches the APK's package, URL, size, digest,
+  signing certificate, version and commit. Downloaded iOS builds use `org.racedaydreams.ios`,
+  version 0.24.0 / build 37, and their rolling aliases match their versioned files.
+- The signed APK grew from **22,912,796** to **25,770,844** bytes, an increase of **2,858,048
+  bytes (12.474%)**. Packaged artwork grew by 2,447,702 compressed bytes and DEX by 390,448
+  compressed bytes. The native libraries remained at 37,392 compressed bytes. Both downloaded
+  APKs contain the same bird dog artwork bytes. Development-only artwork is absent.
+
+| Download | SHA-256 |
+| --- | --- |
+| [Android APK](https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-0.24.0-test1.apk) | `8880bf298530edc509ee78c10036206cf93d8d82855483bc76d8d8302c5d8815` |
+| [Universal iOS Simulator](https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-0.24.0-test1-ios-simulator.zip) | `bb61cad66f22ced807e2ad447b350b63821d21c5fc18160cd469372520250603` |
+| [Unsigned iPhone ZIP](https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-0.24.0-test1-iphoneos-unsigned.zip) | `4117c01772da9a089c4eecd17f2686c767a38fc6f149205454e16d8268659536` |
+| [Unsigned iPhone IPA](https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-0.24.0-test1-unsigned.ipa) | `c0a08b398de842695d621e2cff055b5c3c729a17cc564bbc2415f410ab1f1f23` |
+
+TalkBack, VoiceOver, physical-device Dynamic Type and physical iPhone acceptance are outstanding.
+Deferred work remains F24-23, F24-30, F24-32, F24-34, F24-35 and issue #65.
