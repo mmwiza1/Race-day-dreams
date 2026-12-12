@@ -1,0 +1,683 @@
+[
+  {
+    "id": "kneeling-rope-pull",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Tall-Kneeling Pull",
+    "disposition": "new",
+    "evidence": "S1 00:04–00:08",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/f6fc773852e34fae8a11a8f85ecdc074/f6fc773852e34fae8a11a8f85ecdc074.HD-1080p-2.5Mbps-89400351.mp4"
+    ],
+    "mount": "Vertical high anchor",
+    "movement": "Both knees down and hips tall; alternating pulls on one working strand.",
+    "equivalents": [
+      "standing-rope-pull",
+      "seated-rope-pull"
+    ],
+    "logging": "Count completed pulls total; duration optional",
+    "likelyRegions": [
+      "latissimus",
+      "biceps",
+      "forearm_flexors"
+    ],
+    "limitation": null
+  },
+  {
+    "id": "rope-pull-through",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Pull-Through",
+    "disposition": "blocked",
+    "evidence": "S1 00:17–00:20 low clip",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/f6fc773852e34fae8a11a8f85ecdc074/f6fc773852e34fae8a11a8f85ecdc074.HD-1080p-2.5Mbps-89400351.mp4"
+    ],
+    "mount": "Unknown for a true pull-through",
+    "movement": "Visible low anchor and hip movement do not establish that the rope passes between the legs from behind.",
+    "equivalents": [
+      "cable-pull-through"
+    ],
+    "logging": "Unassigned",
+    "likelyRegions": [],
+    "limitation": "Visible low anchor and hip movement do not establish that the rope passes between the legs from behind."
+  },
+  {
+    "id": "single-arm-row",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Single-Arm Row",
+    "disposition": "setup review",
+    "evidence": "S2 00:04–00:05 and 00:18–00:20",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4"
+    ],
+    "mount": "Low forward anchor",
+    "movement": "One elbow draws back while the other arm reaches. The comparison establishes alternating hands but not a same-arm reset.",
+    "equivalents": [
+      "standing-horizontal-rope-pull",
+      "dumbbell-row"
+    ],
+    "logging": "Track per side if same-arm variant verified",
+    "likelyRegions": [
+      "latissimus",
+      "upper_back",
+      "biceps"
+    ],
+    "limitation": "One elbow draws back while the other arm reaches. The comparison establishes alternating hands but not a same-arm reset."
+  },
+  {
+    "id": "biceps-curl",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Supinated Curl",
+    "disposition": "blocked",
+    "evidence": "S2 00:13–00:16",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4"
+    ],
+    "mount": "Low anchor",
+    "movement": "Curl is visible. Forearm rotation and palms-up full range cannot be verified from the side clip.",
+    "equivalents": [
+      "dumbbell-curl"
+    ],
+    "logging": "No supinated entry before confirmation",
+    "likelyRegions": [
+      "biceps"
+    ],
+    "limitation": "Curl is visible. Forearm rotation and palms-up full range cannot be verified from the side clip."
+  },
+  {
+    "id": "hammer-curl",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Alternating Hammer Curl",
+    "disposition": "new",
+    "evidence": "S2 00:13–00:16",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4"
+    ],
+    "mount": "Low anchor; working strand rises",
+    "movement": "Standing close to a low anchor, one hand brings the strand upward at a time using a thumb-up grip.",
+    "equivalents": [
+      "hammer-curl"
+    ],
+    "logging": "Completed curls per arm; resistance setting",
+    "likelyRegions": [
+      "biceps",
+      "forearm_extensors"
+    ],
+    "limitation": null
+  },
+  {
+    "id": "deep-squat-hammer-curl",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Squat-Hold Hammer Curl",
+    "disposition": "blocked",
+    "evidence": "S2 00:18–00:20",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4"
+    ],
+    "mount": "Low or knee-height forward anchor",
+    "movement": "Footage shows a squat-hold row, with the elbow drawing back. No squat-hold elbow-isolation curl is established.",
+    "equivalents": [
+      "hammer-curl",
+      "deep-squat-hold"
+    ],
+    "logging": "Unassigned",
+    "likelyRegions": [],
+    "limitation": "Footage shows a squat-hold row, with the elbow drawing back. No squat-hold elbow-isolation curl is established."
+  },
+  {
+    "id": "triceps-extension",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Alternating Triceps Pressdown",
+    "disposition": "new",
+    "evidence": "S2 00:16–00:18.5",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4"
+    ],
+    "mount": "Overhead mount; vertical",
+    "movement": "Standing facing rack, alternating near-vertical elbow extensions with shoulders quiet.",
+    "equivalents": [
+      "cable-triceps-pushdown"
+    ],
+    "logging": "Completed extensions per arm; resistance setting",
+    "likelyRegions": [
+      "triceps",
+      "forearm_flexors"
+    ],
+    "limitation": null
+  },
+  {
+    "id": "overhead-triceps-extension",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Alternating Overhead Triceps Extension",
+    "disposition": "new",
+    "evidence": "S2 00:20.5–00:22.5",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4"
+    ],
+    "mount": "Head-height forward mount; working strand near horizontal",
+    "movement": "Upper arm remains raised while each elbow takes a turn straightening. Free strand routes clear, forward hand stays near the anchor line.",
+    "equivalents": [
+      "overhead-triceps-extension"
+    ],
+    "logging": "Completed extensions per arm; resistance setting",
+    "likelyRegions": [
+      "triceps",
+      "forearm_flexors"
+    ],
+    "limitation": null
+  },
+  {
+    "id": "front-raise",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Front Raise",
+    "disposition": "blocked",
+    "evidence": "S2 00:11–00:13 checked",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4"
+    ],
+    "mount": "Unverified",
+    "movement": "Reach observed with a high rear anchor is a forward press. It does not verify a straight-arm front raise against a low anchor.",
+    "equivalents": [
+      "dumbbell-front-raise"
+    ],
+    "logging": "Unassigned",
+    "likelyRegions": [],
+    "limitation": "Reach observed with a high rear anchor is a forward press. It does not verify a straight-arm front raise against a low anchor."
+  },
+  {
+    "id": "shoulder-extension",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Straight-Arm Pulldown",
+    "disposition": "observed, verify",
+    "evidence": "S1 00:09–00:11",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/f6fc773852e34fae8a11a8f85ecdc074/f6fc773852e34fae8a11a8f85ecdc074.HD-1080p-2.5Mbps-89400351.mp4"
+    ],
+    "mount": "Overhead mount",
+    "movement": "A hinged stance and downward arm action are shown. Repeated elbow bend obscures whether this is a straight-arm pull.",
+    "equivalents": [
+      "straight-arm-pulldown"
+    ],
+    "logging": "Unassigned pending clear cycle",
+    "likelyRegions": [
+      "latissimus",
+      "deltoid_posterior"
+    ],
+    "limitation": "A hinged stance and downward arm action are shown. Repeated elbow bend obscures whether this is a straight-arm pull."
+  },
+  {
+    "id": "face-pull",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Face Pull",
+    "disposition": "blocked",
+    "evidence": "S2 00:08–00:11",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4"
+    ],
+    "mount": "High front mount in comparison",
+    "movement": "Hands draw toward chest in an incline pull. A high elbow and near-face endpoint were not verified.",
+    "equivalents": [
+      "face-pull"
+    ],
+    "logging": "Unassigned",
+    "likelyRegions": [],
+    "limitation": "Hands draw toward chest in an incline pull. A high elbow and near-face endpoint were not verified."
+  },
+  {
+    "id": "butterfly-pull",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Butterfly Pull",
+    "disposition": "blocked",
+    "evidence": "S2, S3 reviewed",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4",
+      "https://qropeusa.com/cdn/shop/videos/c/vp/7e59c11454064bc5b717b9f852456ecd/7e59c11454064bc5b717b9f852456ecd.HD-1080p-7.2Mbps-104533934.mp4"
+    ],
+    "mount": "Unknown",
+    "movement": "No unambiguous demonstration of either a fly or an outward pull under this manufacturer name.",
+    "equivalents": [
+      "Chest fly",
+      "rear-delt fly"
+    ],
+    "logging": "Unassigned",
+    "likelyRegions": [],
+    "limitation": "No unambiguous demonstration of either a fly or an outward pull under this manufacturer name."
+  },
+  {
+    "id": "chest-press",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Split-Stance Chest Press",
+    "disposition": "new",
+    "evidence": "S2 00:11–00:13 and 00:23–00:24",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4"
+    ],
+    "mount": "High rear mount; rope travels forward",
+    "movement": "Split stance facing away from rack, bent elbows extend forwards at chest height. Keep the line clear of neck and face. Alternating and paired fragments appear.",
+    "equivalents": [
+      "cable-chest-press"
+    ],
+    "logging": "Count each completed press; per-side for the alternating configuration",
+    "likelyRegions": [
+      "pectorals",
+      "triceps",
+      "deltoid_anterior"
+    ],
+    "limitation": null
+  },
+  {
+    "id": "squat",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Low-Anchor Squat",
+    "disposition": "new",
+    "evidence": "S2 00:05–00:08",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4"
+    ],
+    "mount": "Rack anchor near floor; strand diagonally forward and downward from hands",
+    "movement": "Athlete sits back into a squat and stands while keeping the two-handed grip and planted feet.",
+    "equivalents": [
+      "bodyweight-squat"
+    ],
+    "logging": "One rep per complete squat and stand; record setting",
+    "likelyRegions": [
+      "quadriceps",
+      "glute_max"
+    ],
+    "limitation": null
+  },
+  {
+    "id": "sumo-squat",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Sumo Squat",
+    "disposition": "blocked",
+    "evidence": "S2 00:05–00:08 checked",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4"
+    ],
+    "mount": "No specific mount verified",
+    "movement": "The regular low-anchor squat is verified. No manufacturer cycle for the documented wide-stance variant was identifiable.",
+    "equivalents": [
+      "sumo-squat"
+    ],
+    "logging": "Unassigned",
+    "likelyRegions": [],
+    "limitation": "The regular low-anchor squat is verified. No manufacturer cycle for the documented wide-stance variant was identifiable."
+  },
+  {
+    "id": "lunge",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Lunge",
+    "disposition": "blocked",
+    "evidence": "S2 00:11–00:13, S3 00:16–00:19",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4",
+      "https://qropeusa.com/cdn/shop/videos/c/vp/7e59c11454064bc5b717b9f852456ecd/7e59c11454064bc5b717b9f852456ecd.HD-1080p-7.2Mbps-104533934.mp4"
+    ],
+    "mount": "Unverified for cyclic movement",
+    "movement": "Split-stance pressing and static half-kneeling pulling verify braced positions. Neither proves a completed lunge repetition.",
+    "equivalents": [
+      "bodyweight-walking-lunge"
+    ],
+    "logging": "Unassigned",
+    "likelyRegions": [],
+    "limitation": "Split-stance pressing and static half-kneeling pulling verify braced positions. Neither proves a completed lunge repetition."
+  },
+  {
+    "id": "standing-hip-thrust",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Standing Hip Thrust",
+    "disposition": "blocked",
+    "evidence": "S1 00:17–00:20 checked",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/f6fc773852e34fae8a11a8f85ecdc074/f6fc773852e34fae8a11a8f85ecdc074.HD-1080p-2.5Mbps-89400351.mp4"
+    ],
+    "mount": "Unknown",
+    "movement": "The last low clip mixes arm and leg motions. No setup showing a verified hips-only standing extension.",
+    "equivalents": [
+      "hip-thrust"
+    ],
+    "logging": "Unassigned",
+    "likelyRegions": [],
+    "limitation": "The last low clip mixes arm and leg motions. No setup showing a verified hips-only standing extension."
+  },
+  {
+    "id": "flying-glutes",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Flying Glutes",
+    "disposition": "blocked",
+    "evidence": "S2, S3 reviewed",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4",
+      "https://qropeusa.com/cdn/shop/videos/c/vp/7e59c11454064bc5b717b9f852456ecd/7e59c11454064bc5b717b9f852456ecd.HD-1080p-7.2Mbps-104533934.mp4"
+    ],
+    "mount": "Unknown",
+    "movement": "No unambiguous branded demonstration or reliable name-to-movement mapping located.",
+    "equivalents": [
+      "Unresolved"
+    ],
+    "logging": "Unassigned",
+    "likelyRegions": [],
+    "limitation": "No unambiguous branded demonstration or reliable name-to-movement mapping located."
+  },
+  {
+    "id": "oblique-swing",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Oblique Swing",
+    "disposition": "observed, verify",
+    "evidence": "S3 00:19–00:28",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/7e59c11454064bc5b717b9f852456ecd/7e59c11454064bc5b717b9f852456ecd.HD-1080p-7.2Mbps-104533934.mp4"
+    ],
+    "mount": "Variable mid and low anchors",
+    "movement": "Torso rotates and changes level. Grip, route and safe endpoints of the named swing could not be confirmed.",
+    "equivalents": [
+      "wood-chop",
+      "side-on-rope-pull"
+    ],
+    "logging": "Unassigned",
+    "likelyRegions": [
+      "obliques"
+    ],
+    "limitation": "Torso rotates and changes level. Grip, route and safe endpoints of the named swing could not be confirmed."
+  },
+  {
+    "id": "rotational-pull",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Rotational Pull",
+    "disposition": "existing alias",
+    "evidence": "S3 00:19–00:23",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/7e59c11454064bc5b717b9f852456ecd/7e59c11454064bc5b717b9f852456ecd.HD-1080p-7.2Mbps-104533934.mp4"
+    ],
+    "mount": "Side-oriented mount",
+    "movement": "Existing alias belongs to Side-On Rope Pull. The manufacturer clip has transverse elements with a different partly obscured rope path.",
+    "equivalents": [
+      "side-on-rope-pull"
+    ],
+    "logging": "Use existing count only for the equivalent pattern",
+    "likelyRegions": [
+      "obliques",
+      "latissimus"
+    ],
+    "limitation": "Existing alias belongs to Side-On Rope Pull. The manufacturer clip has transverse elements with a different partly obscured rope path."
+  },
+  {
+    "id": "vertical-scissors",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Vertical Scissors",
+    "disposition": "blocked",
+    "evidence": "S3 00:09–00:16 and S7 checked",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/7e59c11454064bc5b717b9f852456ecd/7e59c11454064bc5b717b9f852456ecd.HD-1080p-7.2Mbps-104533934.mp4",
+      "https://qropeusa.com/cdn/shop/videos/c/vp/1260c5b231e1463791df709411e27a1b/1260c5b231e1463791df709411e27a1b.HD-1080p-3.3Mbps-89396868.mp4"
+    ],
+    "mount": "Unknown",
+    "movement": "Alternating vertical hands and an elevated straddle clip do not establish a distinct scissor action.",
+    "equivalents": [
+      "standing-rope-pull"
+    ],
+    "logging": "Unassigned",
+    "likelyRegions": [],
+    "limitation": "Alternating vertical hands and an elevated straddle clip do not establish a distinct scissor action."
+  },
+  {
+    "id": "front-throw",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Front Throw",
+    "disposition": "blocked",
+    "evidence": "S2 00:23–00:24 checked",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4"
+    ],
+    "mount": "Unresolved",
+    "movement": "Forward arm extension appears. A ballistic throw or a demonstrated safe release and reset are not established.",
+    "equivalents": [
+      "medicine-ball-throw"
+    ],
+    "logging": "Unassigned",
+    "likelyRegions": [],
+    "limitation": "Forward arm extension appears. A ballistic throw or a demonstrated safe release and reset are not established."
+  },
+  {
+    "id": "front-thrust",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Front Thrust",
+    "disposition": "alias review",
+    "evidence": "S2 00:11–00:13, 00:23–00:24",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4"
+    ],
+    "mount": "High rear",
+    "movement": "Could refer to a forward press. Do not add this alias until the manufacturer term is linked to a verified movement.",
+    "equivalents": [
+      "Q-Rope Split-Stance Chest Press"
+    ],
+    "logging": "Unassigned",
+    "likelyRegions": [],
+    "limitation": "Could refer to a forward press. Do not add this alias until the manufacturer term is linked to a verified movement."
+  },
+  {
+    "id": "half-kneeling-diagonal-pull",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Half-Kneeling Diagonal Pull",
+    "disposition": "new",
+    "evidence": "S3 00:16–00:19",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/7e59c11454064bc5b717b9f852456ecd/7e59c11454064bc5b717b9f852456ecd.HD-1080p-7.2Mbps-104533934.mp4"
+    ],
+    "mount": "High front/diagonal; stable mount",
+    "movement": "Front foot planted and back knee down. Down-and-back alternating rope pulls with the stance fixed.",
+    "equivalents": [
+      "standing-incline-rope-pull",
+      "Q-Rope Tall-Kneeling Pull"
+    ],
+    "logging": "Completed hand pulls in each stance; record setting",
+    "likelyRegions": [
+      "latissimus",
+      "upper_back",
+      "biceps"
+    ],
+    "limitation": null
+  },
+  {
+    "id": "floor-seated-vertical-pull",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Floor-Seated Vertical Pull",
+    "disposition": "existing equivalent",
+    "evidence": "S3 00:09–00:11",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/7e59c11454064bc5b717b9f852456ecd/7e59c11454064bc5b717b9f852456ecd.HD-1080p-7.2Mbps-104533934.mp4"
+    ],
+    "mount": "Overhead vertical",
+    "movement": "Floor legs out rather than the built-in seat. The vertical pull itself is equivalent.",
+    "equivalents": [
+      "seated-rope-pull",
+      "timed-seated-rope-pull"
+    ],
+    "logging": "Reps or seconds through the corresponding entry",
+    "likelyRegions": [
+      "latissimus",
+      "biceps",
+      "forearm_flexors"
+    ],
+    "limitation": null
+  },
+  {
+    "id": "standing-vertical-pull",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Standing Vertical Pull",
+    "disposition": "existing equivalent",
+    "evidence": "S3 00:11–00:13; S7 00:00–00:14",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/7e59c11454064bc5b717b9f852456ecd/7e59c11454064bc5b717b9f852456ecd.HD-1080p-7.2Mbps-104533934.mp4",
+      "https://qropeusa.com/cdn/shop/videos/c/vp/1260c5b231e1463791df709411e27a1b/1260c5b231e1463791df709411e27a1b.HD-1080p-3.3Mbps-89396868.mp4"
+    ],
+    "mount": "Overhead vertical",
+    "movement": "Stand facing the rack and exchange hands on the vertical working strand.",
+    "equivalents": [
+      "standing-rope-pull",
+      "timed-standing-rope-pull"
+    ],
+    "logging": "Reps or seconds through the corresponding entry",
+    "likelyRegions": [
+      "latissimus",
+      "biceps",
+      "forearm_flexors"
+    ],
+    "limitation": null
+  },
+  {
+    "id": "standing-incline-pull",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Standing Incline Pull",
+    "disposition": "existing equivalent",
+    "evidence": "S4 00:00–00:16",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/5ed032349e054beeb78c2d943d96d44f/5ed032349e054beeb78c2d943d96d44f.HD-720p-1.6Mbps-85907931.mp4"
+    ],
+    "mount": "High forward",
+    "movement": "Staggered stance, alternating diagonal pull towards the trunk.",
+    "equivalents": [
+      "standing-incline-rope-pull"
+    ],
+    "logging": "Count completed hand pulls",
+    "likelyRegions": [
+      "latissimus",
+      "upper_back",
+      "biceps"
+    ],
+    "limitation": null
+  },
+  {
+    "id": "standing-horizontal-pull",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Standing Horizontal Pull",
+    "disposition": "existing equivalent",
+    "evidence": "S1 00:12–00:15",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/f6fc773852e34fae8a11a8f85ecdc074/f6fc773852e34fae8a11a8f85ecdc074.HD-1080p-2.5Mbps-89400351.mp4"
+    ],
+    "mount": "Mid mount",
+    "movement": "Alternating rows against a horizontal strand, knees bent.",
+    "equivalents": [
+      "standing-horizontal-rope-pull"
+    ],
+    "logging": "Count completed hand pulls",
+    "likelyRegions": [
+      "upper_back",
+      "latissimus",
+      "biceps"
+    ],
+    "limitation": null
+  },
+  {
+    "id": "seated-horizontal-row",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Seated Horizontal Row",
+    "disposition": "new",
+    "evidence": "S2 00:00–00:02",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4"
+    ],
+    "mount": "Low forward; horizontal near seated height",
+    "movement": "Seated on floor with legs in front and supported posture, draw the strand towards the ribs.",
+    "equivalents": [
+      "seated-incline-rope-pull",
+      "seated-cable-row"
+    ],
+    "logging": "Count each completed draw and record mount/setting",
+    "likelyRegions": [
+      "upper_back",
+      "latissimus",
+      "biceps"
+    ],
+    "limitation": null
+  },
+  {
+    "id": "squat-hold-row",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Squat-Hold Row",
+    "disposition": "new",
+    "evidence": "S2 00:18–00:20",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4"
+    ],
+    "mount": "Low forward; horizontal near squat hand height",
+    "movement": "Maintain squat height and alternate pulling the working strand towards ribs.",
+    "equivalents": [
+      "standing-horizontal-rope-pull",
+      "deep-squat-hold"
+    ],
+    "logging": "Count hand draws or log interval seconds; keep stance consistent",
+    "likelyRegions": [
+      "upper_back",
+      "latissimus",
+      "quadriceps"
+    ],
+    "limitation": null
+  },
+  {
+    "id": "squat-high-vertical-pull",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Squat with High Rope Pull",
+    "disposition": "observed, verify",
+    "evidence": "S2 00:03–00:04",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4"
+    ],
+    "mount": "High forward anchor",
+    "movement": "Standing high reach and low squat pull are visible in brief comparison. Repeated sequence and grip change are not clear.",
+    "equivalents": [
+      "Q-Rope Low-Anchor Squat",
+      "standing-rope-pull"
+    ],
+    "logging": "Unassigned",
+    "likelyRegions": [
+      "quadriceps",
+      "glute_max",
+      "latissimus"
+    ],
+    "limitation": "Standing high reach and low squat pull are visible in brief comparison. Repeated sequence and grip change are not clear."
+  },
+  {
+    "id": "raised-leg-vertical-pull",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Raised-Leg Vertical Pull",
+    "disposition": "excluded",
+    "evidence": "S3 00:13–00:16",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/7e59c11454064bc5b717b9f852456ecd/7e59c11454064bc5b717b9f852456ecd.HD-1080p-7.2Mbps-104533934.mp4"
+    ],
+    "mount": "Overhead",
+    "movement": "Elevated straddle/L-sit silhouette is visible. Body support and approved use of this mount for suspension are unclear.",
+    "equivalents": [
+      "seated-rope-pull"
+    ],
+    "logging": "Excluded from preparation",
+    "likelyRegions": [],
+    "limitation": "Elevated straddle/L-sit silhouette is visible. Body support and approved use of this mount for suspension are unclear."
+  },
+  {
+    "id": "grip-endurance-vertical",
+    "manufacturerName": null,
+    "catalogueName": "Q-Rope Vertical Pull Intervals",
+    "disposition": "logging method",
+    "evidence": "Manufacturer launch page; S7",
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/1260c5b231e1463791df709411e27a1b/1260c5b231e1463791df709411e27a1b.HD-1080p-3.3Mbps-89396868.mp4"
+    ],
+    "mount": "Vertical overhead",
+    "movement": "Same alternating vertical pulls performed in a timed round.",
+    "equivalents": [
+      "timed-standing-rope-pull",
+      "timed-seated-rope-pull"
+    ],
+    "logging": "Elapsed work seconds and setting",
+    "likelyRegions": [
+      "forearm_flexors",
+      "latissimus",
+      "biceps"
+    ],
+    "limitation": null
+  }
+]
