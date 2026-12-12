@@ -200,8 +200,11 @@ class StrengthCoordinator(
             )
         }
 
-    fun deleteStrength(id: String) =
-        operations.submit("Strength workout removed; PB history has been recalculated.") {
+    fun deleteStrength(id: String, onSuccess: () -> Unit = {}) =
+        operations.submit(
+            "Strength workout removed; PB history has been recalculated.",
+            onSuccess,
+        ) {
             coaching.transaction(
                 object : CoachingTransaction {
                     override fun run() {

@@ -53,7 +53,17 @@ import org.racedaydreams.domain.body.MassUnit
     if(points.isEmpty())Text(description)else{
         Row(Modifier.fillMaxWidth().height(168.dp)){
             Column(Modifier.width(60.dp).fillMaxHeight(),verticalArrangement=Arrangement.SpaceBetween){listOf(graph.maximum(),(graph.maximum()+graph.minimum())/2,graph.minimum()).forEach{Text(decimal(it),style=MaterialTheme.typography.labelSmall)}}
-            Canvas(Modifier.weight(1f).fillMaxHeight().pointerInput(graph){detectTapGestures{tap->selectedId=graph.nearest(((tap.x-8f)/(size.width-16).coerceAtLeast(1)).toDouble(),((tap.y-8f)/(size.height-16).coerceAtLeast(1)).toDouble())?.id()}}.semantics{contentDescription="Weight graph in ${s.massUnit.name.lowercase()}. $description. Tap to inspect a recorded point. Lines connect actual measurements, not daily estimates."}){
+            Canvas(Modifier.weight(1f).fillMaxHeight().pointerInput(graph){detectTapGestures{tap->selectedId=graph.nearest(((tap.x-8f)/(size.width-16).coerceAtLeast(1)).toDouble(),((tap.y-8f)/(size.height-16).coerceAtLeast(1)).toDouble())?.id()}}.semantics{
+                // A24-05: long ranges are summarised, and each point can be reached with actions.
+                val spoken=if(points.size<=8)description else "${points.size} measurements from ${decimal(s.massUnit.fromKilograms(points.first().kilograms()))} to ${decimal(s.massUnit.fromKilograms(points.last().kilograms()))} ${s.massUnit.name.lowercase()}"
+                contentDescription="Weight graph in ${s.massUnit.name.lowercase()}. $spoken. Tap to inspect a recorded point. Lines connect actual measurements, not daily estimates."
+                val index=points.indexOfFirst{it.id()==selectedId}
+                selected?.let{stateDescription="Selected ${shortDate(it.at().atOffset(it.offset()).toLocalDate())}, ${decimal(s.massUnit.fromKilograms(it.kilograms()))} ${s.massUnit.name.lowercase()}"}
+                customActions=listOf(
+                    androidx.compose.ui.semantics.CustomAccessibilityAction("Next point"){selectedId=points[(index+1).coerceAtMost(points.lastIndex)].id();true},
+                    androidx.compose.ui.semantics.CustomAccessibilityAction("Previous point"){selectedId=points[(if(index<0)points.lastIndex else index-1).coerceAtLeast(0)].id();true},
+                )
+            }){
                 listOf(8f,size.height/2,size.height-8f).forEach{y->drawLine(grid,Offset(8f,y),Offset(size.width-8f,y),1.dp.toPx())}
                 val coords=points.indices.map{Offset(8f+(size.width-16)*graph.x(it).toFloat(),8f+(size.height-16)*graph.y(it).toFloat())}
                 coords.zipWithNext().forEach{(a,b)->drawLine(colour.copy(alpha=.5f),a,b,2.dp.toPx())}

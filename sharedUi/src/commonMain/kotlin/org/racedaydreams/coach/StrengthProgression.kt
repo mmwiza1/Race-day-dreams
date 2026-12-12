@@ -487,12 +487,17 @@ internal fun MuscleWorkloadCard(data: StrengthPeriod, decimal: (Double) -> Strin
                 val expanded = open == g.group.name
                 Column(
                     Modifier.fillMaxWidth()
-                        .clickable { open = if (expanded) null else g.group.name }
+                        // A24-03: a button with the standard expanded or collapsed state.
+                        .clickable(
+                            role = androidx.compose.ui.semantics.Role.Button,
+                            onClickLabel = if (expanded) "Hide exercises" else "Show exercises",
+                        ) {
+                            open = if (expanded) null else g.group.name
+                        }
                         .heightIn(min = 48.dp)
                         .testTag("muscle-${g.group.name}")
                         .semantics(mergeDescendants = true) {
-                            stateDescription =
-                                if (expanded) "Exercises shown" else "Tap to show exercises"
+                            stateDescription = if (expanded) "Expanded" else "Collapsed"
                         },
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {

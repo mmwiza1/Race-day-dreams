@@ -35,7 +35,11 @@ data class TechniqueGuide(
         fun forExercise(id: String?): TechniqueGuide? {
             if (id == null) throw NullPointerException()
 
-            val expanded = FocusedCatalogueAdditions.guide(id) ?: ExpandedExerciseGuides.guide(id)
+            val expanded =
+                FocusedCatalogueAdditions.guide(id)
+                    ?: CatalogueAdditions024.guide(id)
+                    ?: MobilityCatalogue024.guide(id)
+                    ?: ExpandedExerciseGuides.guide(id)
             if (expanded != null) return expanded
             var pattern: String
             var setup: String
@@ -90,6 +94,8 @@ data class TechniqueGuide(
                             "Place the rear foot on a stable low support; leave room to bend the front knee."
                         else if ((id == "step-up"))
                             "Place the whole working foot on a stable step of manageable height."
+                        else if ((id == "walking-lunge"))
+                            "Take a barbell across your upper back from a rack and stand tall with a clear path ahead."
                         else "Stand tall with space around you and your feet comfortably apart."
                     movement =
                         if ((id == "step-up"))

@@ -37,7 +37,8 @@ final class GymAcceptedActualJson {
             var sets = array(block, "sets", 100);
             for (int k = 0; k < sets.length(); k++) {
                 JSONObject set = row(sets, k);
-                fields(set, "id", "reps", "kg", "rpe", "warmUp", "seconds", "metres", "rir");
+                GymSetDetailsJson.fields(
+                        set, "id", "reps", "kg", "rpe", "warmUp", "seconds", "metres", "rir");
                 text(set, "id", 256);
                 integer(set, "reps");
                 number(set, "kg");

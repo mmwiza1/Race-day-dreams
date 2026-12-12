@@ -694,7 +694,7 @@ object ExpandedExerciseGuides {
                 " then stand through the whole foot. Keep the free leg clear and change sides" +
                 " as prescribed; avoid pulling forcefully on an unstable support.",
             "Quadriceps and glutes with trunk support",
-            "Use a secure upright|Keep the working foot planted|Choose a manageable depth",
+            "Use a secure upright|Keep the working foot planted|Choose a manageable depth|Suspension-trainer straps can replace the upright",
             "Chasing depth before control|Letting the working knee collapse inwards|Using a" +
                 " loose or rolling support",
             "Chair Sit-to-Stand|Bodyweight Squat",

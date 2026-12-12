@@ -183,7 +183,16 @@ final class NativeShellTests: XCTestCase {
         openRaceGoal(in: app)
         // Three runs a week (the default) need at least three available days.
         for day in ["Monday", "Wednesday", "Friday"] {
-            tap(day, in: app)
+            // Available running days precede the long-run and gym choices with the same names.
+            let runningDay = app.buttons.matching(NSPredicate(format: "label == %@", day)).firstMatch
+            if !runningDay.isSelected {
+                guard tapVisible(runningDay, in: app) else { return }
+            }
+            let selected = XCTNSPredicateExpectation(predicate: NSPredicate(format: "selected == true"), object: runningDay)
+            guard XCTWaiter.wait(for: [selected], timeout: 10) == .completed else {
+                XCTFail("\(day) did not become an available running day")
+                return
+            }
         }
         tap("Save goal", in: app)
         tap("Generate my programme", in: app)
@@ -310,7 +319,9 @@ final class NativeShellTests: XCTestCase {
         // The value is kept and nothing was submitted: the editor is still open.
         XCTAssertTrue(hasValue("8", in: app), "The typed repetitions were lost")
         enterMaximumRepetitions("10", in: app)
-        tap("Save exercise", in: app)
+        let saveExercise = app.buttons["Save exercise"].firstMatch
+        guard tapVisible(saveExercise, in: app) else { return }
+        XCTAssertTrue(waitForAbsence(saveExercise), "The exercise editor stayed open")
         let preview = app.descendants(matching: .any)
             .matching(NSPredicate(format: "label BEGINSWITH %@", "Bench Press ·")).firstMatch
         XCTAssertTrue(preview.waitForExistence(timeout: 15), "The exercise was not added")
@@ -614,14 +625,10 @@ final class NativeShellTests: XCTestCase {
         XCTAssertTrue(reveal("Running PBs", in: app))
         tap("Running PBs", in: app)
         tap("Record a result", in: app)
-        let result = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label BEGINSWITH %@", "Result date, ")).firstMatch
-        for _ in 0..<4 where !(result.exists && result.isHittable) {
-            app.swipeUp()
-            settle()
-        }
-        result.tap()
-        XCTAssertTrue(picker.waitForExistence(timeout: 15))
+        let today = Self.dayLabel(Calendar.current.dateComponents([.year, .month, .day], from: Date()))
+        let result = app.buttons["Result date, \(today)"].firstMatch
+        guard tapVisible(result, in: app) else { return }
+        XCTAssertTrue(picker.waitForExistence(timeout: 15), "The result date sheet did not open")
         settle()
         attachScreenshot("ios-shell-date-result-\(appearance)", app)
         app.navigationBars["Result date"].buttons["Cancel"].tap()
@@ -639,7 +646,7 @@ final class NativeShellTests: XCTestCase {
         tap("Hide keyboard", in: app)
         XCTAssertTrue(waitForAbsence(keypad))
         enterMaximumRepetitions("10", in: app)
-        tap("Save exercise", in: app)
+        guard tapVisible(app.buttons["Save exercise"].firstMatch, in: app) else { return }
         tap("New workout", in: app)
         let alert = app.alerts["Start a new workout draft?"]
         XCTAssertTrue(alert.waitForExistence(timeout: 10))
@@ -871,6 +878,29 @@ final class NativeShellTests: XCTestCase {
         XCTFail("Could not reach \(label)", file: file, line: line)
     }
 
+    /// Some Compose controls report hittable while partly clipped. Drag slowly enough to bring
+    /// the control's centre into view without a flick moving it past the tappable area.
+    private func tapVisible(
+        _ button: XCUIElement,
+        in app: XCUIApplication,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) -> Bool {
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.68))
+        let finish = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.46))
+        for attempt in 0..<6 {
+            if isVisible(button, in: app), button.isHittable {
+                button.tap()
+                return true
+            }
+            if attempt < 5 {
+                start.press(forDuration: 0.05, thenDragTo: finish, withVelocity: 190, thenHoldForDuration: 0.2)
+            }
+        }
+        XCTFail("Could not reach button \(button)\n\(app.debugDescription.prefix(12000))", file: file, line: line)
+        return false
+    }
+
     /// A repetition target needs both bounds, so the builder tests also type a maximum after the
     /// minimum they exercise, using the same dialog Done control.
     private func enterMaximumRepetitions(_ digits: String, in app: XCUIApplication) {
@@ -880,5 +910,6 @@ final class NativeShellTests: XCTestCase {
         for digit in digits { keypad.keys[String(digit)].tap() }
         tap("Hide keyboard", in: app)
         XCTAssertTrue(waitForAbsence(keypad), "Done did not hide the keyboard")
+        XCTAssertTrue(hasValue(digits, in: app), "The maximum repetitions were lost")
     }
 }

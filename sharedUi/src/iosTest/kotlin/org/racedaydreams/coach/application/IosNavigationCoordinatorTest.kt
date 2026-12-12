@@ -106,7 +106,8 @@ class IosNavigationCoordinatorTest {
     @Test
     fun everyFormerApplePageHasExactlyOneRouteKind() {
         val samples = IosRoute.samples(CalendarDates.of(2026, 12, 7))
-        assertEquals(34, IosRoute.legacyPages.size)
+        // 34 former pages plus the two 0.24 Part 7D strength routes.
+        assertEquals(36, IosRoute.legacyPages.size)
         assertEquals(IosRoute.legacyPages.toSet(), samples.map { it.legacyPage }.toSet())
         assertEquals(IosRoute.legacyPages.size, samples.size)
         for (route in samples) {
@@ -225,6 +226,38 @@ class IosNavigationCoordinatorTest {
             listOf(IosRoute.StrengthHome, IosRoute.Bouldering),
             shell.stack(IosTab.STRENGTH).routes,
         )
+    }
+
+    @Test
+    fun confirmedStrengthDeletionPopsTheEditAndItsMatchingDetailOnce() {
+        val context = tab(IosTab.STRENGTH)
+        val detail = IosRoute.StrengthRecord("deleted-workout")
+        coordinator.open(context, IosRoute.StrengthRecords)
+        coordinator.open(context, detail)
+        coordinator.open(context, IosRoute.StrengthLog(detail.activityId))
+        val edit = top(IosTab.STRENGTH)
+
+        coordinator.back(context, edit, skipPrevious = detail)
+        coordinator.back(context, edit, skipPrevious = detail)
+        assertEquals(
+            listOf(IosRoute.StrengthHome, IosRoute.StrengthRecords),
+            shell.stack(IosTab.STRENGTH).routes,
+        )
+    }
+
+    @Test
+    fun backKeepsAnUnrelatedWorkoutDetail() {
+        val context = tab(IosTab.STRENGTH)
+        val detail = IosRoute.StrengthRecord("another-workout")
+        coordinator.open(context, detail)
+        coordinator.open(context, IosRoute.StrengthLog("deleted-workout"))
+
+        coordinator.back(
+            context,
+            top(IosTab.STRENGTH),
+            skipPrevious = IosRoute.StrengthRecord("deleted-workout"),
+        )
+        assertEquals(listOf(IosRoute.StrengthHome, detail), shell.stack(IosTab.STRENGTH).routes)
     }
 
     @Test

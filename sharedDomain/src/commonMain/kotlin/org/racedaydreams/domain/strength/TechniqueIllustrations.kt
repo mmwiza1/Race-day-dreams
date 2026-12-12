@@ -47,7 +47,11 @@ object TechniqueIllustrations {
     fun forExercise(id: String?): Artwork? {
         if (id == null) throw NullPointerException()
 
-        val expanded = FocusedCatalogueAdditions.artwork(id) ?: ExpandedExerciseGuides.artwork(id)
+        val expanded =
+            FocusedCatalogueAdditions.artwork(id)
+                ?: CatalogueAdditions024.artwork(id)
+                ?: MobilityCatalogue024.artwork(id)
+                ?: ExpandedExerciseGuides.artwork(id)
         if (expanded != null) return expanded
         return when (id) {
             "dead-hang" ->
@@ -359,8 +363,8 @@ object TechniqueIllustrations {
             "walking-lunge" ->
                 Artwork(
                     "guide_walking_lunge",
-                    "Walking lunge: begin standing; step forward and bend both knees with the front foot flat, torso upright and back knee lowered under control.",
-                    Immutable.list("Stand tall", "Step and lower"),
+                    "Barbell walking lunge: a barbell rests across the upper back. Step forward and bend both knees with the front foot flat, torso upright and back knee lowered under control, then step through into the next lunge.",
+                    Immutable.list("Stand tall; bar on the upper back", "Step and lower"),
                 )
             else -> CatalogueTechniqueIllustrations.forExercise(id)
         }
@@ -370,7 +374,7 @@ object TechniqueIllustrations {
     fun forRoutine(id: String?): Artwork? {
         if (id == null) throw NullPointerException()
         return when (id) {
-            "lunge" -> forExercise("walking-lunge")
+            "lunge" -> forExercise("bodyweight-walking-lunge")
             "bridge" -> forExercise("glute-bridge")
             "swing" ->
                 Artwork(

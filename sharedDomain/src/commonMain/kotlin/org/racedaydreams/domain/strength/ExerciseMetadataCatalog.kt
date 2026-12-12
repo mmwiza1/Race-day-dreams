@@ -283,7 +283,7 @@ object ExerciseMetadataCatalog {
         )
         define(
             out,
-            "reverse-lunge dumbbell-lunge",
+            "dumbbell-lunge",
             UNILATERAL,
             areas(QUADS, GLUTES),
             areas(HAMSTRINGS, TRUNK),
@@ -292,12 +292,30 @@ object ExerciseMetadataCatalog {
         )
         define(
             out,
-            "lateral-lunge curtsy-lunge",
+            "reverse-lunge",
+            UNILATERAL,
+            areas(QUADS, GLUTES),
+            areas(HAMSTRINGS, TRUNK),
+            BEGINNER_FRIENDLY,
+            alternatives(set(DUMBBELLS), set(KETTLEBELLS)),
+        )
+        define(
+            out,
+            "curtsy-lunge",
             UNILATERAL,
             areas(QUADS, GLUTES),
             areas(HIP_ADDUCTORS, TRUNK),
             INTERMEDIATE,
             setup(DUMBBELLS),
+        )
+        define(
+            out,
+            "lateral-lunge",
+            UNILATERAL,
+            areas(QUADS, GLUTES),
+            areas(HIP_ADDUCTORS, TRUNK),
+            INTERMEDIATE,
+            alternatives(set(DUMBBELLS), set(KETTLEBELLS)),
         )
         define(
             out,
@@ -315,7 +333,11 @@ object ExerciseMetadataCatalog {
             areas(QUADS, GLUTES),
             areas(HAMSTRINGS, TRUNK),
             INTERMEDIATE,
-            alternatives(set(BARBELL, BENCH, SQUAT_RACK), set(DUMBBELLS, BENCH)),
+            alternatives(
+                set(BARBELL, BENCH, SQUAT_RACK),
+                set(DUMBBELLS, BENCH),
+                set(KETTLEBELLS, BENCH),
+            ),
         )
         define(
             out,
@@ -687,7 +709,8 @@ object ExerciseMetadataCatalog {
             areas(UPPER_BACK, LATS),
             areas(BICEPS),
             BEGINNER_FRIENDLY,
-            setup(BARBELL, ADJUSTABLE_BENCH),
+            // 0.24 Part 7D (F24-26): dumbbells as pictured; a barbell below the bench remains.
+            alternatives(set(DUMBBELLS, ADJUSTABLE_BENCH), set(BARBELL, ADJUSTABLE_BENCH)),
         )
         define(
             out,
@@ -1220,12 +1243,21 @@ object ExerciseMetadataCatalog {
         )
         define(
             out,
-            "weighted-plank weighted-side-plank",
+            "weighted-side-plank",
             CORE,
             areas(TRUNK),
             areas(),
             INTERMEDIATE,
             setup(WEIGHT_PLATE),
+        )
+        define(
+            out,
+            "weighted-plank",
+            CORE,
+            areas(TRUNK),
+            areas(),
+            INTERMEDIATE,
+            alternatives(set(WEIGHT_PLATE), set(WEIGHTED_VEST)),
         )
         define(
             out,
@@ -1307,7 +1339,7 @@ object ExerciseMetadataCatalog {
             areas(QUADS),
             areas(GLUTES),
             BEGINNER_FRIENDLY,
-            setup(WALL, WEIGHT_PLATE),
+            alternatives(set(WALL, WEIGHT_PLATE), set(WALL, WEIGHTED_VEST), set(WALL, DUMBBELLS)),
         )
 
         define(
@@ -1673,7 +1705,7 @@ object ExerciseMetadataCatalog {
             areas(QUADS, GLUTES),
             areas(TRUNK),
             INTERMEDIATE,
-            setup(SQUAT_RACK),
+            alternatives(set(SQUAT_RACK), set(SUSPENSION_TRAINER)),
             UNILATERAL,
         )
         define(
@@ -1762,6 +1794,9 @@ object ExerciseMetadataCatalog {
         )
 
         for (entry in FocusedCatalogueAdditions.entries) {
+            check(out.put(entry.metadata.exerciseId(), entry.metadata) == null)
+        }
+        for (entry in CatalogueAdditions024.entries + MobilityCatalogue024.entries) {
             check(out.put(entry.metadata.exerciseId(), entry.metadata) == null)
         }
         val canonicalIds = ExerciseCatalog.definitions().map { it.exercise().id() }.toSet()

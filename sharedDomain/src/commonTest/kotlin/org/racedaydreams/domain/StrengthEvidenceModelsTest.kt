@@ -9,12 +9,17 @@ class StrengthEvidenceModelsTest {
     @Test
     fun canonicalCatalogueKeepsAllOriginalIdentitiesAliasesAndFrozenOrdering() {
         val rows = ExerciseCatalog.definitions()
-        assertEquals(246, rows.size)
-        assertEquals(246, rows.map { it.exercise().id() }.toSet().size)
+        assertEquals(311, rows.size)
+        assertEquals(311, rows.map { it.exercise().id() }.toSet().size)
         assertEquals("back-squat", rows.first().exercise().id())
         assertEquals("cable-internal-rotation", rows[219].exercise().id())
         assertEquals("squat-pulse", rows[220].exercise().id())
-        assertEquals("forward-step-down", rows.last().exercise().id())
+        assertEquals("forward-step-down", rows[245].exercise().id())
+        assertEquals("bodyweight-walking-lunge", rows[247].exercise().id())
+        // 0.24 Stage I-3 appends the 54 new exercises after the 248 earlier identities.
+        assertEquals("zottman-curl", rows[248].exercise().id())
+        assertEquals("wall-supported-alternating-dumbbell-curl", rows[301].exercise().id())
+        assertEquals("bodyweight-tibialis-raise", rows.last().exercise().id())
         assertEquals(rows.map { it.exercise() }, StrengthExercise.starters())
         assertTrue(
             requireNotNull(ExerciseCatalog.definition("romanian-deadlift"))

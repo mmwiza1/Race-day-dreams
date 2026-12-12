@@ -83,6 +83,7 @@ internal fun AppleExerciseLibrary(session: AppleCoachSession<*>, back: () -> Uni
                                     TechniqueGuide.forExercise(exercise),
                                     art?.phases(),
                                     false,
+                                    exercise,
                                 ) {
                                     AppleGuidanceArtwork(art)
                                 }
@@ -136,19 +137,27 @@ internal fun AppleExerciseLibrary(session: AppleCoachSession<*>, back: () -> Uni
 private fun displaySet(set: StrengthSession.SetEntry, mass: MassUnit, units: UnitSystem): String {
     val prefix =
         if (set.kilograms() > 0)
-            "${number(mass.fromKilograms(set.kilograms()))} ${mass.name.lowercase()} × "
+            "${number(mass.fromKilograms(set.kilograms()))} ${mass.name.lowercase()}" +
+                SetDetailsPolicy.loadSuffix(set) +
+                " × "
         else ""
     val duration = set.durationSeconds()
-    if (duration != null) return prefix + StrengthMeasurementPolicy.duration(duration)
+    if (duration != null)
+        return prefix + StrengthMeasurementPolicy.duration(duration) + setExtras(set)
     val distance = set.distanceMetres()
     if (distance != null) {
         val imperial = units == UnitSystem.IMPERIAL
         return prefix +
             number(if (imperial) distance / 0.9144 else distance) +
-            if (imperial) " yd" else " m"
+            (if (imperial) " yd" else " m") +
+            setExtras(set)
     }
-    return "$prefix${set.reps()} reps"
+    return "$prefix${set.reps()} reps${SetDetailsPolicy.countSuffix(set)}" + setExtras(set)
 }
+
+/** 0.24 Part 7D drop-set and setting labels; empty for older sets. */
+private fun setExtras(set: StrengthSession.SetEntry): String =
+    SetDetailsPolicy.extras(set)?.takeIf { it.isNotEmpty() }?.let { " · $it" }.orEmpty()
 
 private fun number(value: Double): String {
     val tenths = (value * 10).roundToLong()
@@ -156,25 +165,32 @@ private fun number(value: Double): String {
 }
 
 @Composable
-internal fun AppleStrengthRecord(state: CoachUiState, source: String, back: () -> Unit) =
-    CoachPage {
-        if (!org.racedaydreams.coach.LocalHostProvidesNavigation.current) CoachButton("Back", back)
-        CoachHeading("Recorded strength workout")
-        val workout = state.strengthSessions.firstOrNull { it.id() == source }
-        if (workout == null) Text("This source workout is unavailable.")
-        else
-            workout.exercises().forEach { group ->
-                CoachCard {
-                    Text(group.exercise().name())
-                    group.sets().forEach { set ->
-                        Text(
-                            displaySet(
-                                set,
-                                state.massUnit,
-                                state.profile?.preferences()?.units() ?: UnitSystem.METRIC,
-                            )
+internal fun AppleStrengthRecord(
+    state: CoachUiState,
+    source: String,
+    edit: (() -> Unit)? = null,
+    back: () -> Unit,
+) = CoachPage {
+    if (!org.racedaydreams.coach.LocalHostProvidesNavigation.current) CoachButton("Back", back)
+    CoachHeading("Recorded strength workout")
+    val workout = state.strengthSessions.firstOrNull { it.id() == source }
+    if (workout == null) Text("This source workout is unavailable.")
+    else {
+        // 0.24 Part 7D: edit or delete, as on Android.
+        if (edit != null) CoachButton("Edit or delete workout", edit)
+        workout.exercises().forEach { group ->
+            CoachCard {
+                Text(group.exercise().name())
+                group.sets().forEach { set ->
+                    Text(
+                        displaySet(
+                            set,
+                            state.massUnit,
+                            state.profile?.preferences()?.units() ?: UnitSystem.METRIC,
                         )
-                    }
+                    )
                 }
             }
+        }
     }
+}

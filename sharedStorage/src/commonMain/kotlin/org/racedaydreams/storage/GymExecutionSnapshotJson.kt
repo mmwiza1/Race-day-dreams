@@ -199,10 +199,11 @@ object GymExecutionSnapshotJson {
         put("durationSeconds", set.durationSeconds()?.let { JsonPrimitive(it) } ?: JsonNull)
         put("distanceMetres", StoredJson.nullable(set.distanceMetres()))
         put("repetitionsInReserve", StoredJson.nullable(set.repetitionsInReserve()))
+        SetDetailsJson.write(this, set)
     }
 
     private fun readSet(row: JsonObject): StrengthSession.SetEntry {
-        fields(
+        SetDetailsJson.fields(
             row,
             "id",
             "reps",
@@ -213,15 +214,18 @@ object GymExecutionSnapshotJson {
             "distanceMetres",
             "repetitionsInReserve",
         )
-        return StrengthSession.SetEntry(
-            text(row, "id", 256),
-            integer(row, "reps"),
-            number(row, "kilograms"),
-            nullableNumber(row, "rpe"),
-            bool(row, "warmUp"),
-            nullableLong(row, "durationSeconds"),
-            nullableNumber(row, "distanceMetres"),
-            nullableNumber(row, "repetitionsInReserve"),
+        return SetDetailsJson.read(
+            row,
+            StrengthSession.SetEntry(
+                text(row, "id", 256),
+                integer(row, "reps"),
+                number(row, "kilograms"),
+                nullableNumber(row, "rpe"),
+                bool(row, "warmUp"),
+                nullableLong(row, "durationSeconds"),
+                nullableNumber(row, "distanceMetres"),
+                nullableNumber(row, "repetitionsInReserve"),
+            ),
         )
     }
 

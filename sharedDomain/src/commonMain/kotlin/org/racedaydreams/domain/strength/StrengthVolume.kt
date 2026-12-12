@@ -108,10 +108,12 @@ object StrengthVolume {
         var unknown = 0
         for (session in sessions) for (block in session.exercises()) {
             val exercise = block.exercise()
+            // Mobility and stretch sets are history, not strength volume (0.24 Part 7C).
+            if (!ExerciseCatalog.countsTowardsStrengthAnalytics(exercise.id())) continue
             val totals = exercises.getOrPut(exercise) { Totals() }
             val canonical = ExerciseCatalog.definition(exercise.id())
             val metadata =
-                if (canonical != null && canonical.exercise() == exercise)
+                if (canonical != null && ExerciseCatalog.recognises(exercise))
                     ExerciseMetadataCatalog.find(exercise.id())
                 else null
             for (set in block.sets()) {

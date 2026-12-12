@@ -46,7 +46,12 @@ object GymWarmup {
         if (slot == null) throw NullPointerException()
         if (now == null) throw NullPointerException()
         if (experience == null) throw NullPointerException()
-        if (today.any { it.exercise() == slot.exercise() && !it.actual().warmUp() })
+        if (
+            today.any {
+                ExerciseCatalog.sameDefinition(it.exercise(), slot.exercise()) &&
+                    !it.actual().warmUp()
+            }
+        )
             return Suggestion(
                 "You have already recorded working sets for this exercise. Prepare again only if useful.",
                 "No additional ramp is suggested after working sets.",
@@ -94,7 +99,9 @@ object GymWarmup {
                 .sortedByDescending { it.startedAt() }
         for (session in recent) {
             val eligible = mutableListOf<StrengthSession.SetEntry>()
-            for (exercise in session.exercises()) if (exercise.exercise() == slot.exercise())
+            for (exercise in session.exercises()) if (
+                ExerciseCatalog.sameDefinition(exercise.exercise(), slot.exercise())
+            )
                 for (set in exercise.sets()) {
                     val effort = set.coachingRpe()
                     if (

@@ -355,15 +355,15 @@ internal object CatalogueTechniqueIllustrations {
                 art(
                     id,
                     "cossack_squat",
-                    "Wide comfortable stance",
-                    "Shift to one side; working heel down",
+                    "Wide stance; barbell on the upper back",
+                    "Shift to one side; other leg straight, toes up",
                 )
             "pistol-squat" ->
                 art(
                     id,
                     "pistol_squat",
-                    "Hold secure support; free leg forwards",
-                    "Lower within control; use support",
+                    "Stand on one leg; free leg forwards",
+                    "Sit deep without support; free foot clear",
                 )
             "swiss-ball-leg-curl" ->
                 art(
@@ -397,8 +397,8 @@ internal object CatalogueTechniqueIllustrations {
                 art(
                     id,
                     "tibialis_raise",
-                    "Wall support; heels on floor",
-                    "Lift forefeet; keep heels down",
+                    "Seated; load over the feet, heels down",
+                    "Pull toes up towards the shins",
                 )
             "barbell-lunge" ->
                 art(

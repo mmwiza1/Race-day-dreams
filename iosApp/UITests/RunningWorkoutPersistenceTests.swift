@@ -91,6 +91,88 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         XCTAssertTrue(control("Workout discarded", in: app).waitForExistence(timeout: 15))
     }
 
+    func testHistoricalStrengthWorkoutFeedsRecordsAndCanBeEditedAndDeleted() {
+        let app = freshApp()
+        selectTab("Strength", in: app)
+        tap("Log workout", in: app)
+        XCTAssertTrue(control("Log a past workout", in: app).waitForExistence(timeout: 15))
+        tap("Find an exercise", in: app)
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
+        app.typeText("Bench Press")
+        // Wait for the results to reflect the typed query before dismissing the keyboard.
+        // The search field also has the label "Bench Press" after entry, so select the button.
+        let benchPressResult = app.buttons["Bench Press"].firstMatch
+        XCTAssertTrue(
+            benchPressResult.waitForExistence(timeout: 15),
+            "Bench Press did not appear in the exercise results: \(app.debugDescription)"
+        )
+        tapBarButton("Hide keyboard", in: app)
+        XCTAssertTrue(benchPressResult.isHittable)
+        benchPressResult.tap()
+
+        func enterNumber(_ value: String, inField label: String) {
+            tap(label, in: app)
+            let keyboard = app.keyboards.firstMatch
+            XCTAssertTrue(keyboard.waitForExistence(timeout: 10))
+            // Load opens a decimal pad, while repetitions use the standard iOS keyboard.
+            let firstDigit = keyboard.keys[String(value.prefix(1))]
+            if !firstDigit.exists {
+                let numbers = keyboard.keys["more"]
+                XCTAssertTrue(numbers.waitForExistence(timeout: 5))
+                numbers.tap()
+            }
+            XCTAssertTrue(firstDigit.waitForExistence(timeout: 5))
+            for digit in value { keyboard.keys[String(digit)].tap() }
+            tapBarButton("Hide keyboard", in: app)
+        }
+
+        func addBenchSet(_ load: String) {
+            enterNumber(load, inField: "Load (kg)")
+            enterNumber("5", inField: "Actual repetitions")
+            tap("Add set", in: app)
+            let savedSet = control("Set 1: \(load) kg total × 5 reps", in: app)
+            // Added sets appear above their entry fields, so reveal the row from below.
+            for _ in 0..<3 where !savedSet.isHittable {
+                app.swipeDown()
+                settle()
+            }
+            XCTAssertTrue(savedSet.isHittable, "The logged set should show its load basis and reps.")
+        }
+
+        addBenchSet("40")
+        attachScreenshot("ios-024-historical-log", app)
+        tap("Save exercise", in: app)
+        tap("Finish workout", in: app)
+
+        tap("PBs & progression", in: app)
+        XCTAssertTrue(reveal("Personal bests", in: app))
+        XCTAssertTrue(reveal("Bench Press", in: app))
+        attachScreenshot("ios-024-strength-records", app)
+        tap("View supporting workout", in: app)
+        tap("Edit or delete workout", in: app)
+        tap("Edit Bench Press", in: app)
+        tap("Remove set 1", in: app)
+        addBenchSet("42")
+        tap("Save exercise", in: app)
+        tap("Finish workout", in: app)
+        XCTAssertTrue(reveal("42.0 kg total × 5 reps", in: app))
+        tap("Edit or delete workout", in: app)
+        tap("Delete workout", in: app)
+        let alert = app.alerts["Delete this workout?"]
+        XCTAssertTrue(alert.waitForExistence(timeout: 15))
+        attachScreenshot("ios-024-historical-delete", app)
+        alert.buttons["Keep"].tap()
+        tap("Delete workout", in: app)
+        XCTAssertTrue(alert.waitForExistence(timeout: 15))
+        alert.buttons["Delete"].tap()
+        XCTAssertTrue(
+            control("Strength records", in: app).waitForExistence(timeout: 15),
+            "Deleting a workout should return to the strength records: \(app.debugDescription)"
+        )
+        XCTAssertTrue(reveal("No recorded working-set records yet.", in: app))
+        attachScreenshot("ios-024-historical-deleted", app)
+    }
+
     func testSharedNavigationOpensTrainingProgress() {
         let app = freshApp()
         selectTab("Progress", in: app)

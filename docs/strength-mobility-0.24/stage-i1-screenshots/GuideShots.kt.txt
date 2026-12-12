@@ -1,0 +1,79 @@
+package tmpshots
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.toAwtImage
+import androidx.compose.ui.graphics.toComposeImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.*
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import java.io.File
+import javax.imageio.ImageIO
+import org.jetbrains.skia.Image as SkImage
+import org.racedaydreams.coach.CoachUiState
+import org.racedaydreams.coach.SharedExerciseDetail
+import org.racedaydreams.coach.SharedTechniqueContent
+import org.racedaydreams.coach.theme.SharedRaceDayTheme
+import org.racedaydreams.domain.strength.ExerciseCatalog
+import org.racedaydreams.domain.strength.TechniqueGuide
+import org.racedaydreams.domain.strength.TechniqueIllustrations
+import org.junit.Test
+
+/** TEMPORARY, never committed: renders the real shared exercise detail on the desktop target. */
+@OptIn(ExperimentalTestApi::class)
+class GuideShots {
+    private val root = File(System.getProperty("user.dir")).parentFile
+    private val out = File(System.getenv("SHOT_DIR") ?: "/tmp/shots").apply { mkdirs() }
+
+    private fun shoot(id: String, dark: Boolean, font: Float, name: String, expand: Boolean) =
+        runDesktopComposeUiTest(width = 412 * 2, height = 6400) {
+            val state = CoachUiState(exercises = ExerciseCatalog.definitions().map { it.exercise() })
+            setContent {
+                CompositionLocalProvider(LocalDensity provides Density(2f, font)) {
+                    SharedRaceDayTheme(darkTheme = dark) {
+                        Surface {
+                            SharedExerciseDetail(
+                                state, id, { _, _, _ -> }, { _, _ -> }, {}, {}, {}, { it.toString() },
+                                { it.toString() }, { _, _, _ -> "" },
+                                technique = { ex ->
+                                    val art = TechniqueIllustrations.forExercise(ex)
+                                    SharedTechniqueContent(
+                                        TechniqueGuide.forExercise(ex), art?.phases(), false, ex,
+                                    ) {
+                                        if (art != null) {
+                                            val f = File(root, "app/src/main/res/drawable-nodpi/${art.asset()}.webp")
+                                            val bmp = remember { SkImage.makeFromEncoded(f.readBytes()).toComposeImageBitmap() }
+                                            Image(bmp, art.description(), Modifier.fillMaxWidth().aspectRatio(1.5f).clip(RoundedCornerShape(22.dp)), contentScale = ContentScale.Fit)
+                                        }
+                                    }
+                                },
+                            )
+                        }
+                    }
+                }
+            }
+            onNodeWithText("How to do it").performClick()
+            waitForIdle()
+            if (expand) { onNodeWithText("Muscle names").performClick(); waitForIdle() }
+            val img = onRoot().captureToImage().toAwtImage()
+            ImageIO.write(img, "png", File(out, "$name.png"))
+        }
+
+    @Test fun shots() {
+        shoot("back-squat", false, 1f, "back-squat-light", false)
+        shoot("back-squat", true, 1f, "back-squat-dark", false)
+        shoot("bench-press", false, 1f, "bench-press-light", false)
+        shoot("deadlift", true, 1f, "deadlift-dark", false)
+        shoot("hammer-curl", false, 1f, "hammer-curl-light-names", true)
+        shoot("hammer-curl", false, 1.3f, "hammer-curl-light-large", false)
+        shoot("deadlift", false, 1.3f, "deadlift-light-large", true)
+        shoot("plank", false, 1f, "plank-legacy-light", false)
+    }
+}

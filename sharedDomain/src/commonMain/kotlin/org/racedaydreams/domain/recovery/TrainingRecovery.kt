@@ -91,7 +91,11 @@ object TrainingRecovery {
             var working = 0
             var effort = 0
             var demanding = 0
-            for (block in session.exercises()) for (set in block.sets()) if (!set.warmUp()) {
+            for (block in session.exercises()) for (set in block.sets()) if (
+                !set.warmUp() &&
+                    org.racedaydreams.domain.strength.ExerciseCatalog
+                        .countsTowardsStrengthAnalytics(block.exercise().id())
+            ) {
                 working++
                 if (set.rpe() != null || set.repetitionsInReserve() != null) effort++
                 if (
@@ -313,7 +317,7 @@ object TrainingRecovery {
         for (slot in workout.definition().slots()) {
             val canonical = ExerciseCatalog.definition(slot.exercise().id())
             val metadata =
-                if (canonical != null && canonical.exercise() == slot.exercise())
+                if (canonical != null && ExerciseCatalog.recognises(slot.exercise()))
                     ExerciseMetadataCatalog.find(slot.exercise().id())
                 else null
             val lower =

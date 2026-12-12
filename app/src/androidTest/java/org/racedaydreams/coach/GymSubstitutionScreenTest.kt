@@ -143,7 +143,7 @@ class GymSubstitutionScreenTest {
         compose.onNodeWithText("0 of 3 working sets").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Before this swap").performScrollTo().assertIsDisplayed()
         assertTrue(io { CoachingStore(application).strength().isEmpty() })
-        enter("Actual load · kg", "30")
+        enter("Actual load, each weight · kg", "30")
         enter("Actual repetitions", "8")
         // Stabilize the real IME viewport before saving and checking the updated counter.
         androidx.test.espresso.Espresso.closeSoftKeyboard()
@@ -152,6 +152,10 @@ class GymSubstitutionScreenTest {
         val entered = execution().actualSets().last()
         assertEquals("dumbbell-floor-press", entered.exercise().id())
         assertEquals(30.0, entered.actual().kilograms(), 0.0)
+        assertEquals(
+            org.racedaydreams.domain.strength.ExerciseConventions.Load.EACH_IMPLEMENT,
+            entered.actual().loadBasis(),
+        )
         assertEquals(firstActual, execution().actualSets().first())
         compose.onNodeWithText("1 of 3 working sets").performScrollTo().assertIsDisplayed()
         finishAndVerifyOriginalProgramme()

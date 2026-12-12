@@ -23,6 +23,20 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_anchored_band_flutter_kick.webp",
+      "bytes": 54136,
+      "sha256": "1215adda7919214ce9900415b54f65d673d29ec9d3df42b2805f6f85a262ce45",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-19/candidates/anchored-band-flutter-kick.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_anchored_band_straight_leg_hold.webp",
+      "bytes": 46532,
+      "sha256": "a75c5b64e202f35ece707111101aeb2c3223ca4f3fa5bd9cfcc2eb0361c96827",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-19/candidates/anchored-band-straight-leg-hold.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_ankle_circles.webp",
       "bytes": 22886,
       "sha256": "b6e2da3a01965ddecc54039ef5199be2ed6eb07f30a3c9df2f2c579da454d427",
@@ -62,6 +76,13 @@
       "bytes": 15918,
       "sha256": "41447a3ae6601eaaf3cc3adbad5df463f9253c159fc9048c53971b46b56304ed",
       "creation": "Original project image generation, 25 November 2026; reviewed band position, equipment anchoring and movement phases before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_banded_clamshell.webp",
+      "bytes": 34804,
+      "sha256": "44b8c3386883ef236a7e6d7d4b52ca4756e02bd6511cb4abb25691b36bb4466e",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-04/candidates/banded-clamshell.webp; independently reviewed and owner-approved for integration on 10 December 2026",
       "licence": "MIT project contribution"
     },
     {
@@ -114,10 +135,24 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_barbell_reverse_lunge.webp",
+      "bytes": 45466,
+      "sha256": "18d497630d88156a3ff514860900058da515541d1878fa2984324dbaaf1fab6e",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-05/candidates/barbell-reverse-lunge.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_barbell_row.webp",
       "bytes": 66168,
       "sha256": "62e74724feb1ee216215aecd6b37b2dc3c25a22e2566636a5a65d8d387b70da2",
       "creation": "Original project image generation,23 October2026; reviewed before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_barbell_thruster.webp",
+      "bytes": 43094,
+      "sha256": "2313dcd05bfc8821f943e5ee6d7bca0158cb2b483693f451bdb7a6653c7e2813",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-19/candidates/barbell-thruster.webp; independently reviewed and owner-approved for integration on 10 December 2026",
       "licence": "MIT project contribution"
     },
     {
@@ -177,6 +212,48 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_bodyweight_cossack_squat.webp",
+      "bytes": 38484,
+      "sha256": "abefba0f157b90ccfc241d20f122888b4a5ca8a4d4b84f28cb6458a2d2c7af3f",
+      "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment and framing before bundling; restored byte-identical in 0.24 Part 7C from the 0.23 production file guide_cossack_squat.webp (main 524a3357) for the bodyweight variation it depicts",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_bodyweight_curtsy_lunge.webp",
+      "bytes": 38242,
+      "sha256": "aa650a44369d7fd4ea57c12561ed4c25d205cda6909918a38a2491b579d17b88",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-05/candidates/bodyweight-curtsy-lunge.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_bodyweight_deficit_reverse_lunge.webp",
+      "bytes": 41354,
+      "sha256": "21c1ccbaa7eb62e1db2b6b51557d173834744375b9ef06eeecffb7caabf6df32",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-06/candidates/bodyweight-deficit-reverse-lunge.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_bodyweight_forward_lunge.webp",
+      "bytes": 44228,
+      "sha256": "3d930104c8bad85eed4d137a1bfd0cd28430153d96405ceb37f8b3e53c0c287b",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-01/candidates/bodyweight-forward-lunge.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_bodyweight_lateral_lunge.webp",
+      "bytes": 36534,
+      "sha256": "5e474f8a2ed07f857dbda571bf3ab988068b091f24250c6237801f8686a7107f",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-05/candidates/bodyweight-lateral-lunge.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_bodyweight_split_squat.webp",
+      "bytes": 38530,
+      "sha256": "e2e01e5be8562f018abad570f025bfe7af780efc89d771d12a719a927863c20f",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-02/candidates/bodyweight-split-squat.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_bodyweight_squat.webp",
       "bytes": 35068,
       "sha256": "947592fc7270e9502c547cfb31edce9dd6fcb5f19ad6b79a118e7e72e3731c26",
@@ -184,10 +261,31 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_bodyweight_tibialis_raise.webp",
+      "bytes": 34118,
+      "sha256": "ac3e6550ef341c2f1c6cfb90d2317557f0943934190e77430b3e97bcb3316216",
+      "creation": "Original project image generation, 23 October 2026; individually reviewed movement, equipment and corrected framing before bundling; restored byte-identical in 0.24 Part 7C from the 0.23 production file guide_tibialis_raise.webp (main 524a3357) for the bodyweight variation it depicts",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_bodyweight_walking_lunge.webp",
+      "bytes": 26418,
+      "sha256": "fc1563cf9cf1716d56439568124328d0659e84d83c3531fd444457e75c879216",
+      "creation": "Original project image generation,23 October2026; reviewed before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_box_jump.webp",
       "bytes": 11848,
       "sha256": "ef9d54982a915db72cf8ce8d3fc76167fd650670c85ae2b2bf099d34f4ff4f6c",
       "creation": "Original project image generation, 25 November 2026; reviewed posture, equipment and instructional phases before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_box_pistol_squat.webp",
+      "bytes": 42930,
+      "sha256": "3726ca68b3e6e7938c2bef37cc683af4f71e8e8d533594e920114b49695ff73e",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-13/candidates/box-pistol-squat.webp; independently reviewed and owner-approved for integration on 10 December 2026",
       "licence": "MIT project contribution"
     },
     {
@@ -275,6 +373,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_cable_rear_delt_fly.webp",
+      "bytes": 69364,
+      "sha256": "ac6482a928847e72f47ad94c10621ec089ddda31352823e2a3185903720a7a44",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-15/candidates/cable-rear-delt-fly.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_cable_y_raise.webp",
       "bytes": 59196,
       "sha256": "281e1ce4bc34c519bb7ee2f4887cbadf69757b0292048b04871ff92ed98afa45",
@@ -317,6 +422,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_clamshell.webp",
+      "bytes": 33548,
+      "sha256": "2fb8d874a37c55379051cb27b64c579a0fd21d71e6a033fe9fb620ed47d565cc",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-02/candidates/clamshell.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_clean.webp",
       "bytes": 52094,
       "sha256": "701f1dd709c926b2284d5e82f8de530037d0ec537a90a4da7e1756a911d11254",
@@ -328,6 +440,13 @@
       "bytes": 56736,
       "sha256": "6d5b06348aa90bd6680d078762858bc7c56f476f7169bc813e92601f61270b3c",
       "creation": "Original project image generation, 23 October 2026; individually reviewed movement, receiving positions and equipment before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_clock_lunge.webp",
+      "bytes": 22594,
+      "sha256": "5433da44b57393159ada4e3532463a87610f691c322400a36d913c02779ebb07",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-19/candidates/clock-lunge.webp; independently reviewed and owner-approved for integration on 10 December 2026",
       "licence": "MIT project contribution"
     },
     {
@@ -367,9 +486,16 @@
     },
     {
       "file": "app/src/main/res/drawable-nodpi/guide_cossack_squat.webp",
-      "bytes": 38484,
-      "sha256": "abefba0f157b90ccfc241d20f122888b4a5ca8a4d4b84f28cb6458a2d2c7af3f",
-      "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment and framing before bundling",
+      "bytes": 42172,
+      "sha256": "ca4f26c6707f558c9c35b6768882b4d24651f3cc1b19f4c10ebf9585b7676ca5",
+      "creation": "Original project image generation from the project reference library, December 2026; replacement for the corrected movement; source docs/strength-mobility-0.24/artwork-review/batch-03/candidates/cossack-squat.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_counterbalance_pistol_squat.webp",
+      "bytes": 39006,
+      "sha256": "06ee33bb81092c3c8f6f77b167bfd8f9d2b92594d108e0097b9f502e4a2478ce",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-13/candidates/counterbalance-pistol-squat.webp; independently reviewed and owner-approved for integration on 10 December 2026",
       "licence": "MIT project contribution"
     },
     {
@@ -506,6 +632,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_dumbbell_forward_lunge.webp",
+      "bytes": 40592,
+      "sha256": "49f69ae9e81f6b4253108dd5ff742c2095533a617fe1fc3ad5932a7dda4c8a25",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-05/candidates/dumbbell-forward-lunge.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_dumbbell_overhead_extension.webp",
       "bytes": 42710,
       "sha256": "5b19c6cec3af5a7fc7d9ae30063fbd2c10de1e31c0b880f54536f4d0aebf4845",
@@ -531,6 +664,27 @@
       "bytes": 53652,
       "sha256": "e88ef17edac2ffd196dc2b830f7492a100a4afa5eddfc536d8ce2f095f7d37d2",
       "creation": "Original project image generation, 23 October 2026; individually reviewed movement, receiving positions and equipment before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_dumbbell_walking_lunge.webp",
+      "bytes": 45750,
+      "sha256": "66319e147dd5387a016aa54b0c8dc3347171a7026ee21f78943dbd7a54cc3d2f",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-19/candidates/dumbbell-walking-lunge.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_eccentric_pistol_squat.webp",
+      "bytes": 39926,
+      "sha256": "2e364433f9c157e31cda758cc9dd4be16db4d02f5decaecdaa6a9ad11b9d44a8",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-13/candidates/eccentric-pistol-squat.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_elevated_pistol_squat.webp",
+      "bytes": 39770,
+      "sha256": "52845ded8d39253085d2baaecb988c6c0ff2699c71180285ba2c7a3289a64303",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-15/candidates/elevated-pistol-squat.webp; independently reviewed and owner-approved for integration on 10 December 2026",
       "licence": "MIT project contribution"
     },
     {
@@ -646,6 +800,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_half_kneeling_single_arm_press.webp",
+      "bytes": 41704,
+      "sha256": "d8630cf46641412a8d03b8399368d767bcf02a06df84b4d977e121e890ca901a",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-01/candidates/half-kneeling-single-arm-press.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_hammer_curl.webp",
       "bytes": 39338,
       "sha256": "c4d49a1de4e0a5ab5e5b019895c50a8a0d0233155086a9ba741a0942ad65cce0",
@@ -692,6 +853,13 @@
       "bytes": 13930,
       "sha256": "4f6caa03719041a77d18931c22ab67e6e6f4260f0f33def78ce42f3ea8a49c09",
       "creation": "Original project image generation, 25 November 2026; reviewed posture, equipment and instructional phases before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_high_plank.webp",
+      "bytes": 31824,
+      "sha256": "bd348f14bca87838a5410954d54e2093ebe72c3e53eb1865a95d6a96fc83b649",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-01/candidates/high-plank.webp; independently reviewed and owner-approved for integration on 10 December 2026",
       "licence": "MIT project contribution"
     },
     {
@@ -758,6 +926,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_incline_machine_chest_press.webp",
+      "bytes": 55954,
+      "sha256": "e1243f4a0aa906ea1c768f078ac55edc8cced0ebbccadc6be1ae93f4586c38bc",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-17/candidates/incline-machine-chest-press.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_incline_push_up.webp",
       "bytes": 41302,
       "sha256": "8cecb1478f4bb05359f5893e0bdc4fc30c2b431d9cecf3825bdc2e5778de57fa",
@@ -776,6 +951,13 @@
       "bytes": 49580,
       "sha256": "f32adce1cd606f78f32e70d7dd92e4546f932b02edf85f43b4868dfb3f4331e6",
       "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment and corrected drafts before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_jumping_lunge.webp",
+      "bytes": 50298,
+      "sha256": "be0e607a2656654c5700ef60438c4bce9c59d866a5c9d60d4e13647db894586b",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-19/candidates/jumping-lunge.webp; independently reviewed and owner-approved for integration on 10 December 2026",
       "licence": "MIT project contribution"
     },
     {
@@ -811,6 +993,20 @@
       "bytes": 44418,
       "sha256": "fcd55b15ff3c3084ef80956333702e37384416f1d17330ed8bfe2b8df2b28f73",
       "creation": "Original project image generation,23 October2026; reviewed movement, equipment and framing before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_kettlebell_tandem_around_the_body_pass.webp",
+      "bytes": 50776,
+      "sha256": "792e6afeeb32531b9554b6b3d641554ae8f536236164e835eb646a66444fe5ba",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-19/candidates/kettlebell-tandem-around-the-body-pass.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_kettlebell_thruster.webp",
+      "bytes": 38362,
+      "sha256": "fb180856a289b78fba1489b04213c5e533682bbe709661f4a1c750da5f25157b",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-09/candidates/kettlebell-thruster.webp; independently reviewed and owner-approved for integration on 10 December 2026",
       "licence": "MIT project contribution"
     },
     {
@@ -856,6 +1052,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_lateral_squat_walk.webp",
+      "bytes": 41126,
+      "sha256": "0d60fd73c01427c0ca0f921586cf9476912438a1ab916cda67d621d4d3acb308",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-07/candidates/lateral-squat-walk.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_lateral_step_down.webp",
       "bytes": 31504,
       "sha256": "2f3b9de133a9bed098411a488793434c44a950bfac8e4c609a2b719e7b3b2e09",
@@ -895,6 +1098,13 @@
       "bytes": 54956,
       "sha256": "eb11a8ca218e22abf135bbe1b6a888c875a06becd95edde8d7d79e890253ba5f",
       "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment, full framing and corrected drafts before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_lunge_with_rotation.webp",
+      "bytes": 39054,
+      "sha256": "5e2a795264c8c63b114c32899ca950d39315d866b8a0d58d98990d6b70f0af6c",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-12/candidates/lunge-with-rotation.webp; independently reviewed and owner-approved for integration on 10 December 2026",
       "licence": "MIT project contribution"
     },
     {
@@ -947,6 +1157,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_medicine_ball_rotational_lunge.webp",
+      "bytes": 48986,
+      "sha256": "bf9f13aecd0888fea1f9c36923e33fabfab27ec69e1ac2d600cde0483da95f97",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-12/candidates/medicine-ball-rotational-lunge.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_medicine_ball_slam.webp",
       "bytes": 13036,
       "sha256": "2636c6690d74282d2cf7c0e16e460ddbdc405cebdb9f8e1a87d8fece2676f8f1",
@@ -975,6 +1192,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_overhead_barbell_lunge.webp",
+      "bytes": 40842,
+      "sha256": "506340a2d4fd03ba9e77b08d37f62a92de9ec8e6d1170f3e50c888746fdd6b26",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-06/candidates/overhead-barbell-lunge.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_overhead_cable_extension.webp",
       "bytes": 52754,
       "sha256": "4d6417d20948e5b5176678811a2b9211afdf525b0fe0861c3780652439aecf55",
@@ -986,6 +1210,20 @@
       "bytes": 34408,
       "sha256": "a8fa3b9e6c0b18c996a286447de84b8a2b03129fdff15d75ca9dfe8e9378e51c",
       "creation": "Original project image generation, 6 November 2026; reviewed full-body framing, actual equipment and measurement-specific movement states; resized to1200x800 WebP quality84",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_overhead_dumbbell_lunge.webp",
+      "bytes": 36706,
+      "sha256": "573d8f25fc3abf6be09b648406f9b36598a0b74a7bb9c5c3f1cf381710e4219b",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-06/candidates/overhead-dumbbell-lunge.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_overhead_plate_lunge.webp",
+      "bytes": 34676,
+      "sha256": "8bbc49fc5763d28d9b3f9be0f0fd95b8c04eb5838560e46f5e371bf918a3a2b2",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-06/candidates/overhead-plate-lunge.webp; independently reviewed and owner-approved for integration on 10 December 2026",
       "licence": "MIT project contribution"
     },
     {
@@ -1025,9 +1263,9 @@
     },
     {
       "file": "app/src/main/res/drawable-nodpi/guide_pistol_squat.webp",
-      "bytes": 49658,
-      "sha256": "ba0c793b03c31b9ae6d37f198d9e2c949c38878aaee417e4c2579b4bc14c34b3",
-      "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment and framing before bundling",
+      "bytes": 38122,
+      "sha256": "29f5c47e3eca25a534d3b6e660af1b7625628b6d67015f63dc6a5b4d15b2f398",
+      "creation": "Original project image generation from the project reference library, December 2026; replacement for the corrected movement; source docs/strength-mobility-0.24/artwork-review/batch-19/candidates/pistol-squat.webp; independently reviewed and owner-approved for integration on 10 December 2026",
       "licence": "MIT project contribution"
     },
     {
@@ -1049,6 +1287,13 @@
       "bytes": 57494,
       "sha256": "fb16784129c6bd2e67018c5ba6ce3a8e6c935cebb085adedb9aa2b5fcba297ab",
       "creation": "Original project image generation, 6 November 2026; individually reviewed movement direction, equipment contact, limb placement and complete framing before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_plate_squat_to_press.webp",
+      "bytes": 31496,
+      "sha256": "cd40f8d5609583e2ca9e9e34c7060d136e8e22c3cae9997b6663cfe357a455db",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-02/candidates/plate-squat-to-press.webp; independently reviewed and owner-approved for integration on 10 December 2026",
       "licence": "MIT project contribution"
     },
     {
@@ -1133,6 +1378,13 @@
       "bytes": 49452,
       "sha256": "57e8ac6892f5f94ef5dfc31fe47deeb46dd06f2a00297994527a2bb32aec72ac",
       "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment and corrected drafts before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_reverse_clamshell.webp",
+      "bytes": 33494,
+      "sha256": "d5cfb6dd53f292193801bdc1fad83c956ac1d9de94b8ec435420fa88ec36c0ec",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-04/candidates/reverse-clamshell.webp; independently reviewed and owner-approved for integration on 10 December 2026",
       "licence": "MIT project contribution"
     },
     {
@@ -1262,10 +1514,31 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_seated_incline_rope_pull.webp",
+      "bytes": 74206,
+      "sha256": "b7b5b06dec39212050cdf3716a6e2a21be56ec9d7f659a342da6c4964e831bb9",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-14/candidates/seated-incline-rope-pull.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_seated_leg_curl.webp",
       "bytes": 78022,
       "sha256": "be9280429b44a30d74fdd3f1a924d4371d09e63c2dda3f82c21d09d5994f0a00",
       "creation": "Original project image generation,23 October2026; reviewed movement, equipment and framing before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_seated_rope_pull.webp",
+      "bytes": 73130,
+      "sha256": "d8e864a73013f3fbeb698a353e54147316a154d75572534d37a21f49ea8a99f4",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-11/candidates/seated-rope-pull.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_shrimp_squat.webp",
+      "bytes": 40578,
+      "sha256": "ad5e49973f7fcb87fc42de832cac198b2dc756eb748ef1f19c0a7f198075b5d2",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-08/candidates/shrimp-squat.webp; independently reviewed and owner-approved for integration on 10 December 2026",
       "licence": "MIT project contribution"
     },
     {
@@ -1287,6 +1560,13 @@
       "bytes": 79548,
       "sha256": "709633df338aa466fa1f209cd763cf3152994ccf49217e33d3ff76cd5829aa61",
       "creation": "Original project image generation,6 November2026; full-body/equipment and both movement states reviewed; external rotation corrected to far-arm outward motion; resized1200x800 WebP quality84",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_side_on_rope_pull.webp",
+      "bytes": 66296,
+      "sha256": "ae05c222b4226619f66208aecfed852da23e09dffbd36928656a4af840e9d317",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-11/candidates/side-on-rope-pull.webp; independently reviewed and owner-approved for integration on 10 December 2026",
       "licence": "MIT project contribution"
     },
     {
@@ -1346,6 +1626,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_single_leg_plank.webp",
+      "bytes": 48036,
+      "sha256": "c055fa1c70c26e7565fb602edc00553b976ce002477b9094bb14094f1e22995e",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-19/candidates/single-leg-plank.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_single_leg_press.webp",
       "bytes": 92348,
       "sha256": "9b1b7a1e1a46f86566504226b8459b7b0a569ea0448bc359186cfccee25b80c2",
@@ -1367,10 +1654,24 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_single_leg_wall_sit.webp",
+      "bytes": 48952,
+      "sha256": "93f9d5a75fac9e9d2b6579a0b01df56853b8cccf1e528e62718aa350638bf727",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-04/candidates/single-leg-wall-sit.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_sissy_squat.webp",
       "bytes": 37550,
       "sha256": "11dc8f266e0b27d8d376965fbab944b2ab4928c64b2e20bdc6c589baa048b896",
       "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment, full framing and corrected drafts before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_skater_squat.webp",
+      "bytes": 39768,
+      "sha256": "f76fcd7b2e9ce14f75aab9dca93787230c060099c9dd12a072a1fb7d3b8957c5",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-13/candidates/skater-squat-revised.webp; independently reviewed and owner-approved for integration on 10 December 2026",
       "licence": "MIT project contribution"
     },
     {
@@ -1399,6 +1700,20 @@
       "bytes": 45452,
       "sha256": "0c4d83c8051b54eed4c5dbc01e6fed27b079df429382a1b6cbf30137dc5aaa7f",
       "creation": "Original project image generation, 23 October 2026; individually reviewed movement, receiving positions and equipment before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_slider_lateral_lunge.webp",
+      "bytes": 39234,
+      "sha256": "a1b1ea8d5c863ae492e6e9b834402aa28898bddab24e333cbd319a8d93046225",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-06/candidates/slider-lateral-lunge.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_slider_reverse_lunge.webp",
+      "bytes": 37808,
+      "sha256": "5412bcea54fc5b7e376f2cfcfaddde4fd842b58a2cd2325940e2ea02f6ebee30",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-06/candidates/slider-reverse-lunge.webp; independently reviewed and owner-approved for integration on 10 December 2026",
       "licence": "MIT project contribution"
     },
     {
@@ -1493,6 +1808,20 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_standing_horizontal_rope_pull.webp",
+      "bytes": 58686,
+      "sha256": "5eb7d6381b5c5086154fcbcb841c59991c69a10e629187c30d5aea44b8bd3c45",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-14/candidates/standing-horizontal-rope-pull.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_standing_incline_rope_pull.webp",
+      "bytes": 75314,
+      "sha256": "b6c8133533d8c24eefc3a99a5d55ef418fbf4139df59b830ffcc0e1012d29df7",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-14/candidates/standing-incline-rope-pull.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_standing_leg_curl.webp",
       "bytes": 64664,
       "sha256": "820412cf174295e247d4c148bf27b7ca04d6dda4a88437f58ce723b964d019f4",
@@ -1504,6 +1833,20 @@
       "bytes": 31184,
       "sha256": "58c2fe8e25ccd268a76c093aa593c8871971827b3b204a828439e78b712ddeb4",
       "creation": "Original project image generation, 6 November 2026; reviewed full-body framing, actual equipment and measurement-specific movement states; resized to1200x800 WebP quality84",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_standing_rope_pull.webp",
+      "bytes": 59558,
+      "sha256": "f7a767fd42116ae16b817ee392c20e097111bc527fbae3ccf9177d4d28b8fc7e",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-11/candidates/standing-rope-pull.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_stationary_split_squat.webp",
+      "bytes": 39228,
+      "sha256": "e81d2b13db7b6e76ec44e411e503b18918acc42fd1d9c4bd42c2f17ad5a6d686",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-07/candidates/stationary-split-squat.webp; independently reviewed and owner-approved for integration on 10 December 2026",
       "licence": "MIT project contribution"
     },
     {
@@ -1577,6 +1920,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_tall_kneeling_overhead_press.webp",
+      "bytes": 40594,
+      "sha256": "4ced65dab5d52df6330d1d4e8b99e8995fab40600b4225ceac7166f351b03925",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-01/candidates/tall-kneeling-overhead-press.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_thruster.webp",
       "bytes": 45884,
       "sha256": "3a163014f2780fa8a608e6f30d49e1ba19e09b40213c5ba6c9d778374637d94b",
@@ -1585,9 +1935,9 @@
     },
     {
       "file": "app/src/main/res/drawable-nodpi/guide_tibialis_raise.webp",
-      "bytes": 34118,
-      "sha256": "ac3e6550ef341c2f1c6cfb90d2317557f0943934190e77430b3e97bcb3316216",
-      "creation": "Original project image generation, 23 October 2026; individually reviewed movement, equipment and corrected framing before bundling",
+      "bytes": 50008,
+      "sha256": "79bd2ee6efbc6b601ee03fd23b631d7416bf2aafa2a9983686e7b5b3662e8292",
+      "creation": "Original project image generation from the project reference library, December 2026; replacement for the corrected movement; source docs/strength-mobility-0.24/artwork-review/batch-03/candidates/tibialis-raise.webp; independently reviewed and owner-approved for integration on 10 December 2026",
       "licence": "MIT project contribution"
     },
     {
@@ -1627,9 +1977,9 @@
     },
     {
       "file": "app/src/main/res/drawable-nodpi/guide_walking_lunge.webp",
-      "bytes": 26418,
-      "sha256": "fc1563cf9cf1716d56439568124328d0659e84d83c3531fd444457e75c879216",
-      "creation": "Original project image generation,23 October2026; reviewed before bundling",
+      "bytes": 47642,
+      "sha256": "feb2c69dab5e456f36feaa438dee090e882ca76f9fa6cd5ed6e1295d22235ead",
+      "creation": "Original project image generation from the project reference library, December 2026; replacement for the corrected movement; source docs/strength-mobility-0.24/artwork-review/batch-03/candidates/walking-lunge.webp; independently reviewed and owner-approved for integration on 10 December 2026",
       "licence": "MIT project contribution"
     },
     {
@@ -1654,6 +2004,27 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_wall_supported_alternating_dumbbell_curl.webp",
+      "bytes": 38402,
+      "sha256": "5255d4afe3830d221120e62d17a306c831f9d2e70d6f2e6198cecd45bbaa628d",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-09/candidates/wall-supported-alternating-dumbbell-curl.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_wall_supported_dumbbell_curl.webp",
+      "bytes": 40584,
+      "sha256": "10bb77f4dfff04052b7c60cb5a1e5f6ef3084139a03c33e61525b5704b6f81b5",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-09/candidates/wall-supported-dumbbell-curl.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_wall_supported_hammer_curl.webp",
+      "bytes": 42094,
+      "sha256": "974790db7a1339bd94808ca4ac8cab595eab94fe9d0cf50cd1248fc77ea63716",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-09/candidates/wall-supported-hammer-curl.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_weighted_chin_up.webp",
       "bytes": 52342,
       "sha256": "2cf3b5c6150b27bba289566a653a10e6d7c4e9a327b1c8866fe3ca130767d0e8",
@@ -1665,6 +2036,13 @@
       "bytes": 58766,
       "sha256": "74d1cbf3aa72d87f5c0c0293e7ee6695be1167da9d7c1fb02777546ae9d3bdc8",
       "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment, full framing and corrected drafts before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_weighted_pistol_squat.webp",
+      "bytes": 37306,
+      "sha256": "3df3332ede6cbb4dd34b286d7694825b62fabc605d224a9fbb017c50fa1f0e6b",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-13/candidates/weighted-pistol-squat.webp; independently reviewed and owner-approved for integration on 10 December 2026",
       "licence": "MIT project contribution"
     },
     {
@@ -1728,6 +2106,13 @@
       "bytes": 44990,
       "sha256": "6a8bdc8ee739e64273637cf1fd1159f50980e4e9572a0011cc32ad19eeb1b314",
       "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment, full framing and corrected drafts before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_zottman_curl.webp",
+      "bytes": 47944,
+      "sha256": "9d8e76cef75d596f91f2fa9c88bf007cab4c3306ad1365d32225ca1a35c1c82f",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-03/candidates/zottman-curl-grip-insets.webp; independently reviewed and owner-approved for integration on 10 December 2026",
       "licence": "MIT project contribution"
     }
   ]

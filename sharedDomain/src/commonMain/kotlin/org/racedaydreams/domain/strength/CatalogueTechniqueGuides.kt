@@ -211,7 +211,7 @@ internal object CatalogueTechniqueGuides {
                     "Set up against a wall with feet flat; steady one manageable plate securely across the thighs.",
                     "Hold a comfortable bent-knee position while breathing; remove the plate safely before standing.",
                     "Quadriceps and glutes",
-                    "Secure the load|Choose a manageable hold|Keep feet planted",
+                    "Secure the load|Choose a manageable hold|Keep feet planted|A weighted vest, or dumbbells resting on the thighs, can replace the plate",
                     "An unstable plate|Holding through discomfort|Standing abruptly with loose load",
                     "Wall Sit|Goblet Squat",
                 )

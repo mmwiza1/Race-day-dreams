@@ -216,27 +216,29 @@ public final class GymExecutionJson {
     }
 
     private static JSONObject set(StrengthSession.SetEntry set) {
-        return object(
-                "id",
-                set.id(),
-                "reps",
-                set.reps(),
-                "kilograms",
-                set.kilograms(),
-                "rpe",
-                set.rpe(),
-                "warmUp",
-                set.warmUp(),
-                "durationSeconds",
-                set.durationSeconds(),
-                "distanceMetres",
-                set.distanceMetres(),
-                "repetitionsInReserve",
-                set.repetitionsInReserve());
+        return GymSetDetailsJson.write(
+                object(
+                        "id",
+                        set.id(),
+                        "reps",
+                        set.reps(),
+                        "kilograms",
+                        set.kilograms(),
+                        "rpe",
+                        set.rpe(),
+                        "warmUp",
+                        set.warmUp(),
+                        "durationSeconds",
+                        set.durationSeconds(),
+                        "distanceMetres",
+                        set.distanceMetres(),
+                        "repetitionsInReserve",
+                        set.repetitionsInReserve()),
+                set);
     }
 
     private static StrengthSession.SetEntry set(JSONObject json) {
-        fields(
+        GymSetDetailsJson.fields(
                 json,
                 "id",
                 "reps",
@@ -246,15 +248,17 @@ public final class GymExecutionJson {
                 "durationSeconds",
                 "distanceMetres",
                 "repetitionsInReserve");
-        return new StrengthSession.SetEntry(
-                text(json, "id", 256),
-                integer(json, "reps"),
-                number(json, "kilograms"),
-                nullableNumber(json, "rpe"),
-                bool(json, "warmUp"),
-                nullableLong(json, "durationSeconds"),
-                nullableNumber(json, "distanceMetres"),
-                nullableNumber(json, "repetitionsInReserve"));
+        return GymSetDetailsJson.read(
+                json,
+                new StrengthSession.SetEntry(
+                        text(json, "id", 256),
+                        integer(json, "reps"),
+                        number(json, "kilograms"),
+                        nullableNumber(json, "rpe"),
+                        bool(json, "warmUp"),
+                        nullableLong(json, "durationSeconds"),
+                        nullableNumber(json, "distanceMetres"),
+                        nullableNumber(json, "repetitionsInReserve")));
     }
 
     private static JSONObject session(StrengthSession session) {

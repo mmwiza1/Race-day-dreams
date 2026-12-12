@@ -62,6 +62,7 @@ import org.racedaydreams.coach.hostDialogKeyboard
 import org.racedaydreams.coach.rememberHostDialogKeyboard
 import org.racedaydreams.domain.body.MassUnit
 import org.racedaydreams.domain.presentation.MassText
+import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseSearch
 import org.racedaydreams.domain.strength.GymWorkoutDefinition
 import org.racedaydreams.domain.strength.StrengthExercise
@@ -392,7 +393,16 @@ fun SharedGymSlotEditor(
             ?: slot?.exercise()?.takeIf { it.id() == selectedId }
     val results =
         remember(exercises, query, favourites, recent, archived, excluded) {
-            ExerciseSearch.search(exercises, query, favourites, recent, archived)
+            ExerciseSearch.search(
+                    ExerciseCatalog.selectable(
+                        exercises,
+                        favourites + recent + listOfNotNull(slot?.exercise()?.id()),
+                    ),
+                    query,
+                    favourites,
+                    recent,
+                    archived,
+                )
                 .filter { query.isNotBlank() || it.id() !in excluded }
                 .take(12)
         }

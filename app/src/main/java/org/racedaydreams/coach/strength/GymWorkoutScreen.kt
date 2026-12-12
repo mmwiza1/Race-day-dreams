@@ -56,11 +56,15 @@ internal fun gymActualDescription(
         if (
             exercise.measurement().usesLoad() && exercise.mode() != StrengthExercise.Mode.BODYWEIGHT
         )
-            if (unit == MassUnit.KG) "${gymDecimal(actual.kilograms())} kg × "
-            else "${MassText.label(actual.kilograms(), unit)} × "
+            (if (unit == MassUnit.KG) "${gymDecimal(actual.kilograms())} kg"
+            else MassText.label(actual.kilograms(), unit)) +
+                org.racedaydreams.domain.strength.SetDetailsPolicy.loadSuffix(actual) +
+                " × "
         else ""
     val measurement =
-        if (exercise.measurement().usesReps()) "${actual.reps()} reps"
+        if (exercise.measurement().usesReps())
+            "${actual.reps()} reps" +
+                org.racedaydreams.domain.strength.SetDetailsPolicy.countSuffix(actual)
         else
             actual.durationSeconds()?.let { "${it}s" }
                 ?: "${gymDecimal(actual.distanceMetres()!!)} m"
@@ -68,7 +72,11 @@ internal fun gymActualDescription(
         actual.rpe()?.let { " · RPE ${gymDecimal(it)}" }
             ?: actual.repetitionsInReserve()?.let { " · RIR ${gymDecimal(it)}" }
             ?: ""
-    return "$load$measurement$effort" + if (actual.warmUp()) " · warm-up" else ""
+    val extras =
+        org.racedaydreams.domain.strength.SetDetailsPolicy.extras(actual)
+            ?.let { " · $it" }
+            .orEmpty()
+    return "$load$measurement$effort$extras" + if (actual.warmUp()) " · warm-up" else ""
 }
 
 internal fun gymElapsed(millis: Long): String {

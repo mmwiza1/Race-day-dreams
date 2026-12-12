@@ -125,6 +125,7 @@ UPDATES_REQUIRED = ("settings-app-updates-available.png", "settings-app-updates-
 BUGFIX_REQUIRED = ("progress-weekly-run-sources.png", "onboarding-review-distance.png", "onboarding-review-actions.png")
 BOULDERING_REQUIRED = ("bouldering-empty.png", "bouldering-home.png", "bouldering-home-analytics.png", "bouldering-session.png", "bouldering-home-dark.png", "bouldering-home-large-font.png")
 RUNNING_REFINEMENT_DETAIL_REQUIRED = ("live-refined-narrow-large-font.png", "live-refined-narrow-metrics-large-font.png", "running-records-third-large-font.png", "running-heart-rate-chart-large-font.png")
+CATALOGUE_CORRECTIONS_REQUIRED = tuple(f"{scene}{suffix}.png" for scene in ("exercise-alias-search", "exercise-thruster-renamed") for suffix in ("", "-dark", "-large-font"))
 LIBRARY_REFINEMENT_REQUIRED = tuple(f"{scene}{suffix}.png" for scene in ("exercise-library-refined", "exercise-library-rows-refined", "exercise-filters-refined", "exercise-detail-tabs-refined") for suffix in ("", "-dark", "-large-font"))
 PLAIN_LANGUAGE_REQUIRED = tuple(f"{scene}{suffix}.png" for scene in ("settings-backup-plain", "settings-backup-actions-plain", "health-context-plain", "health-measurement-plain", "running-task-plain", "running-target-plain") for suffix in ("", "-dark", "-large-font"))
 # UX simplification review: scrolled Home and Strength Today, strength-first Progress, an open
@@ -137,7 +138,7 @@ TRAINING_REVIEW_REQUIRED = (
     'weekly-review-rebuild-preview.png',
     'weekly-review-progress-preview.png',
 )
-REQUIRED = tuple(sorted(TRAINING_REVIEW_REQUIRED + UX_REQUIRED + BUGFIX_REQUIRED + UPDATES_REQUIRED + BOULDERING_REQUIRED + DASHBOARD_REQUIRED + PLAIN_LANGUAGE_REQUIRED + LIBRARY_REFINEMENT_REQUIRED + RUNNING_REFINEMENT_DETAIL_REQUIRED + RUNNING_REFINEMENT_REQUIRED + PERMISSION_REQUIRED + MATERIAL_REQUIRED + CATALOGUE_EXPANSION_REQUIRED + STORAGE_REQUIRED + BODY_REQUIRED + RECOVERY_REQUIRED + STRENGTH_INTELLIGENCE_REQUIRED + GYM_TOOLS_REQUIRED + PROGRAMME_REVIEW_REQUIRED + PROGRAMME_SWAP_REQUIRED + REVISION_REQUIRED + TEMPLATE_REQUIRED + OTHER_REQUIRED + DREAM_REQUIRED + STRENGTH_REQUIRED + GYM_REQUIRED + PROGRAMMING_REQUIRED))
+REQUIRED = tuple(sorted(CATALOGUE_CORRECTIONS_REQUIRED + TRAINING_REVIEW_REQUIRED + UX_REQUIRED + BUGFIX_REQUIRED + UPDATES_REQUIRED + BOULDERING_REQUIRED + DASHBOARD_REQUIRED + PLAIN_LANGUAGE_REQUIRED + LIBRARY_REFINEMENT_REQUIRED + RUNNING_REFINEMENT_DETAIL_REQUIRED + RUNNING_REFINEMENT_REQUIRED + PERMISSION_REQUIRED + MATERIAL_REQUIRED + CATALOGUE_EXPANSION_REQUIRED + STORAGE_REQUIRED + BODY_REQUIRED + RECOVERY_REQUIRED + STRENGTH_INTELLIGENCE_REQUIRED + GYM_TOOLS_REQUIRED + PROGRAMME_REVIEW_REQUIRED + PROGRAMME_SWAP_REQUIRED + REVISION_REQUIRED + TEMPLATE_REQUIRED + OTHER_REQUIRED + DREAM_REQUIRED + STRENGTH_REQUIRED + GYM_REQUIRED + PROGRAMMING_REQUIRED))
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 MAX_FILE_BYTES = 16 * 1024 * 1024
 MAX_DECODED_BYTES = 42 * 1024 * 1024

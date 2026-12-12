@@ -159,10 +159,7 @@ data class StrengthProgrammeDraft(
                         }
                         requiredEquipment = definition.equipment()
                     } else {
-                        require(
-                            ExerciseCatalog.definition(slot.exercise().id())!!.exercise() ==
-                                slot.exercise()
-                        ) {
+                        require(ExerciseCatalog.recognises(slot.exercise())) {
                             "The canonical exercise definition is inconsistent."
                         }
                         requiredEquipment = metadata.equipment()

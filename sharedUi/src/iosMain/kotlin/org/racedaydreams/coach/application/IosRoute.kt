@@ -160,6 +160,21 @@ sealed class IosRoute(
 
     data object Achievements : IosRoute("Milestones", null, "ACHIEVEMENTS")
 
+    /** 0.24 Part 7D: strength personal bests (Android parity); no former page. */
+    data object StrengthRecords :
+        IosRoute("PBs & progression", ColourDiscipline.STRENGTH, "STRENGTH_RECORDS")
+
+    /**
+     * 0.24 Part 7D: log a past strength workout, or edit one when [activityId] is set (Android
+     * parity); no former page.
+     */
+    data class StrengthLog(val activityId: String? = null) :
+        IosRoute(
+            if (activityId == null) "Log workout" else "Edit workout",
+            ColourDiscipline.STRENGTH,
+            "STRENGTH_LOG",
+        )
+
     // Bouldering.
     data object Bouldering : IosRoute("Bouldering", ColourDiscipline.BOULDERING, "BOULDERING")
 
@@ -218,6 +233,9 @@ sealed class IosRoute(
                 "ROUTINES",
                 "RESULTS",
                 "STRENGTH_RECORD",
+                // 0.24 Part 7D additions, with no former page.
+                "STRENGTH_RECORDS",
+                "STRENGTH_LOG",
                 "ACTIVITY",
                 "SETTINGS",
                 "SHOES",
@@ -257,6 +275,8 @@ sealed class IosRoute(
                 Routines,
                 Results,
                 StrengthRecord("workout"),
+                StrengthRecords,
+                StrengthLog(),
                 Activity("run"),
                 Settings,
                 Shoes,

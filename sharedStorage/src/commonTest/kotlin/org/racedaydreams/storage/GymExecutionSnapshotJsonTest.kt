@@ -90,6 +90,30 @@ class GymExecutionSnapshotJsonTest {
     }
 
     @Test
+    fun setDetailsSurviveSnapshotsAndOlderSnapshotsReadUnchanged() {
+        val engine = start()
+        engine.saveSet("a", actual(), tick(100))
+        val plainPayload = GymExecutionSnapshotJson.encode(engine.snapshot())
+        assertFalse("dropSet" in plainPayload || "loadBasis" in plainPayload)
+        engine.saveSet(
+            "a",
+            actual("drop")
+                .withDetails(
+                    "Pin 4",
+                    true,
+                    ExerciseConventions.Count.STANDARD,
+                    ExerciseConventions.Load.TOTAL,
+                ),
+            tick(200),
+        )
+        val back = roundTrip(engine.snapshot()).actualSets()[1].actual()
+        assertTrue(back.dropSet())
+        assertEquals("Pin 4", back.setting())
+        val bad = GymExecutionSnapshotJson.encode(engine.snapshot()).replace("\"Pin 4\"", "4")
+        assertFailsWith<IllegalArgumentException> { GymExecutionSnapshotJson.decode(bad) }
+    }
+
+    @Test
     fun recoveryNeverInventsDowntimeOrResume() {
         val engine = start()
         engine.saveSet("a", actual(), tick(1000))

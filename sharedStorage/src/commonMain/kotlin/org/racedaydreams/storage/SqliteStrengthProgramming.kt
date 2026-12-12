@@ -303,8 +303,7 @@ class SqliteStrengthProgramming(
                 val metadata = ExerciseMetadataCatalog.find(slot.exercise().id())
                 if (metadata != null)
                     require(
-                        ExerciseCatalog.definition(slot.exercise().id())!!.exercise() ==
-                            slot.exercise() &&
+                        ExerciseCatalog.recognises(slot.exercise()) &&
                             metadata.equipment().availableWith(p.settings().equipment())
                     ) {
                         "Review the canonical exercise setup."

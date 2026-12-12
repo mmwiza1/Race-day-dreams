@@ -1,0 +1,2903 @@
+{
+  "version": 1,
+  "checkpoint": "0.24 Part 7B.2",
+  "status": "Staged, not registered in the catalogue. Integrate each entry only when its illustration has been accepted.",
+  "conventions": {
+    "count": [
+      "STANDARD",
+      "EACH_SIDE",
+      "EACH_DIRECTION"
+    ],
+    "load": [
+      "NONE",
+      "TOTAL",
+      "EACH_IMPLEMENT"
+    ],
+    "note": "Count and load are derived by ExerciseConventions from roles, exceptions and equipment; the values here are the intended results and must be asserted by tests at integration."
+  },
+  "entries": [
+    {
+      "id": "zottman-curl",
+      "name": "Zottman Curl",
+      "aliases": [
+        "Zottman Curls",
+        "Standing Zottman Curl",
+        "Seated Zottman Curl",
+        "Alternating Zottman Curl"
+      ],
+      "category": "Biceps",
+      "region": "UPPER",
+      "mode": "WEIGHTED",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "ISOLATION"
+      ],
+      "primary": [
+        "BICEPS"
+      ],
+      "secondary": [
+        "FOREARMS"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        [
+          "DUMBBELLS"
+        ]
+      ],
+      "equipment_label": "dumbbells",
+      "count": "STANDARD",
+      "load": "EACH_IMPLEMENT",
+      "pattern": "curl",
+      "setup": "Stand tall holding a dumbbell in each hand at your sides, palms facing forwards.",
+      "movement": "Curl both dumbbells up with palms up. At the top, turn your palms to face down, then lower slowly with palms down. Turn the palms back up at the bottom.",
+      "cue": "Rotate only at the top and keep your elbows close to your sides.",
+      "mistake": "Avoid swinging the weights or turning the palms down before the top.",
+      "alternatives": [
+        "Hammer Curl",
+        "Dumbbell Curl"
+      ],
+      "asset": "guide_zottman_curl",
+      "phases": [
+        "Palms forward at your sides",
+        "Curl up palms up",
+        "Turn palms down and lower slowly"
+      ],
+      "accessible_description": "Zottman Curl. Stand tall holding a dumbbell in each hand at your sides, palms facing forwards. Curl both dumbbells up with palms up. At the top, turn your palms to face down, then lower slowly with palms down. Turn the palms back up at the bottom.",
+      "matrix_rows": [
+        1,
+        2,
+        3
+      ],
+      "illustration_batch": 1,
+      "notes": "Load is one dumbbell of the pair. Alternating style: one repetition when each arm has curled once."
+    },
+    {
+      "id": "tall-kneeling-overhead-press",
+      "name": "Tall-Kneeling Overhead Press",
+      "aliases": [
+        "Tall-Kneeling Dumbbell Press",
+        "Tall-Kneeling Kettlebell Press",
+        "Kneeling Overhead Press"
+      ],
+      "category": "Shoulders",
+      "region": "UPPER",
+      "mode": "WEIGHTED",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "VERTICAL_PUSH"
+      ],
+      "primary": [
+        "SHOULDERS"
+      ],
+      "secondary": [
+        "TRICEPS",
+        "TRUNK"
+      ],
+      "suitability": "INTERMEDIATE",
+      "equipment_alternatives": [
+        [
+          "DUMBBELLS"
+        ],
+        [
+          "KETTLEBELLS"
+        ]
+      ],
+      "equipment_label": "dumbbells or kettlebells",
+      "count": "STANDARD",
+      "load": "EACH_IMPLEMENT",
+      "pattern": "overhead",
+      "setup": "Kneel on both knees on a pad, knees hip-width apart, hips straight over your knees. Hold a dumbbell or kettlebell at each shoulder.",
+      "movement": "Press both weights overhead until your arms are straight, keeping your hips extended. Lower them back to your shoulders under control.",
+      "cue": "Squeeze your glutes and keep your ribs down so you do not lean back.",
+      "mistake": "Avoid sitting back onto your heels or arching your lower back to finish the press.",
+      "alternatives": [
+        "Half-Kneeling Single-Arm Press",
+        "Dumbbell Shoulder Press"
+      ],
+      "asset": "guide_tall_kneeling_overhead_press",
+      "phases": [
+        "Kneel tall, weights at the shoulders",
+        "Press overhead with hips extended"
+      ],
+      "accessible_description": "Tall-Kneeling Overhead Press. Kneel on both knees on a pad, knees hip-width apart, hips straight over your knees. Hold a dumbbell or kettlebell at each shoulder. Press both weights overhead until your arms are straight, keeping your hips extended. Lower them back to your shoulders under control.",
+      "matrix_rows": [
+        16
+      ],
+      "illustration_batch": 1,
+      "notes": "D-9: both stances are provided. Load is one implement of the pair."
+    },
+    {
+      "id": "half-kneeling-single-arm-press",
+      "name": "Half-Kneeling Single-Arm Press",
+      "aliases": [
+        "Half-Kneeling Kettlebell Press",
+        "Half-Kneeling Dumbbell Press",
+        "Half-Kneeling Overhead Press"
+      ],
+      "category": "Shoulders",
+      "region": "UPPER",
+      "mode": "WEIGHTED",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "VERTICAL_PUSH",
+        "UNILATERAL"
+      ],
+      "primary": [
+        "SHOULDERS"
+      ],
+      "secondary": [
+        "TRICEPS",
+        "TRUNK"
+      ],
+      "suitability": "INTERMEDIATE",
+      "equipment_alternatives": [
+        [
+          "DUMBBELLS"
+        ],
+        [
+          "KETTLEBELLS"
+        ]
+      ],
+      "equipment_label": "dumbbell or kettlebell",
+      "count": "EACH_SIDE",
+      "load": "EACH_IMPLEMENT",
+      "pattern": "overhead",
+      "setup": "Kneel on one knee on a pad with the other foot flat in front, both knees at about right angles. Hold one dumbbell or kettlebell at the shoulder on the side of the down knee.",
+      "movement": "Press the weight overhead until your arm is straight, then lower it to your shoulder. Finish every repetition on one arm, then switch knee and arm.",
+      "cue": "Squeeze the glute of the down leg and keep your trunk upright.",
+      "mistake": "Avoid leaning away from the weight or letting your front knee drift inward.",
+      "alternatives": [
+        "Tall-Kneeling Overhead Press",
+        "Landmine Press"
+      ],
+      "asset": "guide_half_kneeling_single_arm_press",
+      "phases": [
+        "Half-kneel, weight at the shoulder",
+        "Press overhead"
+      ],
+      "accessible_description": "Half-Kneeling Single-Arm Press. Kneel on one knee on a pad with the other foot flat in front, both knees at about right angles. Hold one dumbbell or kettlebell at the shoulder on the side of the down knee. Press the weight overhead until your arm is straight, then lower it to your shoulder. Finish every repetition on one arm, then switch knee and arm.",
+      "matrix_rows": [
+        15
+      ],
+      "illustration_batch": 1,
+      "notes": "Batch 1 called this `half-kneeling-overhead-press`; the matrix ID `half-kneeling-single-arm-press` is used. Load is the one implement."
+    },
+    {
+      "id": "kettlebell-thruster",
+      "name": "Kettlebell Thruster",
+      "aliases": [
+        "KB Thruster",
+        "Double Kettlebell Thruster"
+      ],
+      "category": "Functional",
+      "region": "FULL",
+      "mode": "WEIGHTED",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "SQUAT",
+        "VERTICAL_PUSH"
+      ],
+      "primary": [
+        "SHOULDERS",
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "TRICEPS",
+        "TRUNK"
+      ],
+      "suitability": "INTERMEDIATE",
+      "equipment_alternatives": [
+        [
+          "KETTLEBELLS"
+        ]
+      ],
+      "equipment_label": "kettlebells",
+      "count": "STANDARD",
+      "load": "EACH_IMPLEMENT",
+      "pattern": "squat",
+      "setup": "Stand with feet shoulder-width apart and two kettlebells racked at your chest, resting on your forearms.",
+      "movement": "Squat down under control, then drive up and use that momentum to press both kettlebells overhead in one movement. Return them to the rack before the next squat.",
+      "cue": "Keep your elbows high in the squat and your whole foot on the floor.",
+      "mistake": "Avoid pressing before your hips have finished driving up, or letting the kettlebells pull you forwards.",
+      "alternatives": [
+        "Dumbbell Thruster",
+        "Barbell Thruster",
+        "Goblet Squat"
+      ],
+      "asset": "guide_kettlebell_thruster",
+      "phases": [
+        "Squat with kettlebells racked",
+        "Stand and press overhead"
+      ],
+      "accessible_description": "Kettlebell Thruster. Stand with feet shoulder-width apart and two kettlebells racked at your chest, resting on your forearms. Squat down under control, then drive up and use that momentum to press both kettlebells overhead in one movement. Return them to the rack before the next squat.",
+      "matrix_rows": [
+        29
+      ],
+      "illustration_batch": 1,
+      "notes": "Double kettlebell only. A single-kettlebell thruster would mix load histories and is not proposed."
+    },
+    {
+      "id": "barbell-thruster",
+      "name": "Barbell Thruster",
+      "aliases": [
+        "Barbell Squat to Press"
+      ],
+      "category": "Functional",
+      "region": "FULL",
+      "mode": "WEIGHTED",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "SQUAT",
+        "VERTICAL_PUSH"
+      ],
+      "primary": [
+        "SHOULDERS",
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "TRICEPS",
+        "TRUNK"
+      ],
+      "suitability": "TECHNICAL",
+      "equipment_alternatives": [
+        [
+          "BARBELL",
+          "SQUAT_RACK"
+        ]
+      ],
+      "equipment_label": "barbell",
+      "count": "STANDARD",
+      "load": "TOTAL",
+      "pattern": "squat",
+      "setup": "Take a barbell from a rack in the front rack position, resting on your shoulders with elbows high. Stand with feet shoulder-width apart.",
+      "movement": "Front squat under control, then drive up and press the bar overhead in one movement, finishing with the bar over the middle of your feet. Lower it to the front rack before the next squat.",
+      "cue": "Keep your elbows high at the bottom and move your head back slightly as the bar passes your face.",
+      "mistake": "Avoid letting the elbows drop in the squat or pressing the bar forward of your feet.",
+      "alternatives": [
+        "Dumbbell Thruster",
+        "Front Squat",
+        "Overhead Press"
+      ],
+      "asset": "guide_barbell_thruster",
+      "phases": [
+        "Front squat with bar racked",
+        "Stand and press overhead"
+      ],
+      "accessible_description": "Barbell Thruster. Take a barbell from a rack in the front rack position, resting on your shoulders with elbows high. Stand with feet shoulder-width apart. Front squat under control, then drive up and press the bar overhead in one movement, finishing with the bar over the middle of your feet. Lower it to the front rack before the next squat.",
+      "matrix_rows": [
+        30
+      ],
+      "illustration_batch": 1,
+      "notes": ""
+    },
+    {
+      "id": "kettlebell-tandem-around-the-body-pass",
+      "name": "Kettlebell Tandem-Stance Around-the-Body Pass",
+      "aliases": [
+        "KB Tightrope Rotation",
+        "Tightrope Rotation",
+        "Kettlebell Tightrope Rotation",
+        "Tandem Stance Around the World"
+      ],
+      "category": "Core",
+      "region": "FULL",
+      "mode": "WEIGHTED",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "CORE"
+      ],
+      "primary": [
+        "TRUNK"
+      ],
+      "secondary": [
+        "SHOULDERS",
+        "FOREARMS"
+      ],
+      "suitability": "INTERMEDIATE",
+      "equipment_alternatives": [
+        [
+          "KETTLEBELLS"
+        ]
+      ],
+      "equipment_label": "kettlebell",
+      "count": "EACH_DIRECTION",
+      "load": "EACH_IMPLEMENT",
+      "pattern": "carry",
+      "setup": "Stand in a tandem stance with one foot directly in front of the other. Hold one kettlebell in front of your hips with straight, low arms.",
+      "movement": "Pass the kettlebell from hand to hand around your waist, behind your hips and back to the front, keeping your arms low throughout. Complete the passes in one direction, then reverse direction and swap your front foot.",
+      "cue": "Stay tall and keep your hips square as the weight travels behind you.",
+      "mistake": "Avoid lifting the kettlebell above your waist; this is not an overhead halo.",
+      "alternatives": [
+        "Pallof Press",
+        "Suitcase Carry"
+      ],
+      "asset": "guide_kettlebell_tandem_around_the_body_pass",
+      "phases": [
+        "Tandem stance, kettlebell in front",
+        "Pass behind the hips",
+        "Return to the front"
+      ],
+      "accessible_description": "Kettlebell Tandem-Stance Around-the-Body Pass. Stand in a tandem stance with one foot directly in front of the other. Hold one kettlebell in front of your hips with straight, low arms. Pass the kettlebell from hand to hand around your waist, behind your hips and back to the front, keeping your arms low throughout. Complete the passes in one direction, then reverse direction and swap your front foot.",
+      "matrix_rows": [
+        14
+      ],
+      "illustration_batch": 1,
+      "notes": "Owner definition: low tandem-stance pass, never a halo. Count passes in each direction."
+    },
+    {
+      "id": "plate-squat-to-press",
+      "name": "Plate Squat to Overhead Press",
+      "aliases": [
+        "Plate Thruster",
+        "Plate Squat Press"
+      ],
+      "category": "Functional",
+      "region": "FULL",
+      "mode": "WEIGHTED",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "SQUAT",
+        "VERTICAL_PUSH"
+      ],
+      "primary": [
+        "QUADS",
+        "SHOULDERS"
+      ],
+      "secondary": [
+        "GLUTES",
+        "TRUNK",
+        "TRICEPS"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        [
+          "WEIGHT_PLATE"
+        ]
+      ],
+      "equipment_label": "weight plate",
+      "count": "STANDARD",
+      "load": "TOTAL",
+      "pattern": "squat",
+      "setup": "Stand with feet shoulder-width apart, holding a weight plate by its sides at chest height.",
+      "movement": "Squat down under control, then stand up and press the plate overhead until your arms are straight. Bring it back to your chest before the next squat.",
+      "cue": "Keep the plate close to your body in the squat and your heels down.",
+      "mistake": "Avoid arching your lower back as the plate goes overhead.",
+      "alternatives": [
+        "Dumbbell Thruster",
+        "Goblet Squat"
+      ],
+      "asset": "guide_plate_squat_to_press",
+      "phases": [
+        "Squat holding the plate at the chest",
+        "Stand and press the plate overhead"
+      ],
+      "accessible_description": "Plate Squat to Overhead Press. Stand with feet shoulder-width apart, holding a weight plate by its sides at chest height. Squat down under control, then stand up and press the plate overhead until your arms are straight. Bring it back to your chest before the next squat.",
+      "matrix_rows": [
+        27,
+        28
+      ],
+      "illustration_batch": 2,
+      "notes": "C-4: a lighter plate later in the session is logged as a separate set (drop-set marker in 7D), not a new exercise."
+    },
+    {
+      "id": "high-plank",
+      "name": "High Plank",
+      "aliases": [
+        "Straight-Arm Plank",
+        "Push-Up Plank Hold",
+        "Plank on Hands"
+      ],
+      "category": "Core",
+      "region": "FULL",
+      "mode": "BODYWEIGHT",
+      "profile": "DURATION",
+      "roles": [
+        "CORE"
+      ],
+      "primary": [
+        "TRUNK"
+      ],
+      "secondary": [
+        "SHOULDERS",
+        "CHEST"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        []
+      ],
+      "equipment_label": "bodyweight",
+      "count": "STANDARD",
+      "load": "NONE",
+      "pattern": "plank",
+      "setup": "Set your hands under your shoulders with straight arms and step your feet back so you rest on your hands and toes.",
+      "movement": "Hold a straight line from head to heels while breathing steadily. Lower your knees to end the hold.",
+      "cue": "Push the floor away and keep your hips level with your shoulders.",
+      "mistake": "Avoid letting your hips sag or your shoulders creep towards your ears.",
+      "alternatives": [
+        "Plank",
+        "Weighted Plank"
+      ],
+      "asset": "guide_high_plank",
+      "phases": [
+        "Hold on hands and toes"
+      ],
+      "accessible_description": "High Plank. Set your hands under your shoulders with straight arms and step your feet back so you rest on your hands and toes. Hold a straight line from head to heels while breathing steadily. Lower your knees to end the hold.",
+      "matrix_rows": [
+        21
+      ],
+      "illustration_batch": 2,
+      "notes": "Compact single-pose panel."
+    },
+    {
+      "id": "single-leg-plank",
+      "name": "Single-Leg Plank",
+      "aliases": [
+        "Three-Point Plank",
+        "Plank with Leg Lift"
+      ],
+      "category": "Core",
+      "region": "FULL",
+      "mode": "BODYWEIGHT",
+      "profile": "DURATION",
+      "roles": [
+        "CORE",
+        "HIP_EXTENSION"
+      ],
+      "primary": [
+        "TRUNK"
+      ],
+      "secondary": [
+        "GLUTES",
+        "SHOULDERS"
+      ],
+      "suitability": "INTERMEDIATE",
+      "equipment_alternatives": [
+        []
+      ],
+      "equipment_label": "bodyweight",
+      "count": "EACH_SIDE",
+      "load": "NONE",
+      "pattern": "plank",
+      "setup": "Start in a forearm plank with your elbows under your shoulders and your body in a straight line.",
+      "movement": "Lift one foot a few centimetres off the floor and hold, keeping your hips level. Lower it, then hold the same time with the other foot raised.",
+      "cue": "Squeeze the glute of the raised leg and keep both hips facing the floor.",
+      "mistake": "Avoid twisting your pelvis or lifting the leg so high that your back arches.",
+      "alternatives": [
+        "Plank",
+        "Bird Dog"
+      ],
+      "asset": "guide_single_leg_plank",
+      "phases": [
+        "Forearm plank",
+        "Lift one foot and hold"
+      ],
+      "accessible_description": "Single-Leg Plank. Start in a forearm plank with your elbows under your shoulders and your body in a straight line. Lift one foot a few centimetres off the floor and hold, keeping your hips level. Lower it, then hold the same time with the other foot raised.",
+      "matrix_rows": [
+        24
+      ],
+      "illustration_batch": 2,
+      "notes": "Record the hold time for each raised leg. Needs `single-leg-plank` in the each-side exceptions if the UNILATERAL role is not used."
+    },
+    {
+      "id": "single-leg-wall-sit",
+      "name": "Single-Leg Wall Sit",
+      "aliases": [
+        "One-Leg Wall Sit"
+      ],
+      "category": "Squat / quad",
+      "region": "LOWER",
+      "mode": "BODYWEIGHT",
+      "profile": "DURATION",
+      "roles": [
+        "SQUAT",
+        "UNILATERAL"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "TRUNK"
+      ],
+      "suitability": "INTERMEDIATE",
+      "equipment_alternatives": [
+        [
+          "WALL"
+        ]
+      ],
+      "equipment_label": "wall",
+      "count": "EACH_SIDE",
+      "load": "NONE",
+      "pattern": "squat",
+      "setup": "Lean your back flat against a wall and walk your feet forward. Slide down until your knees are bent at about a right angle.",
+      "movement": "Lift one foot just off the floor and hold, keeping your back against the wall. Lower the foot, rest if needed, then hold the same time on the other leg.",
+      "cue": "Keep the standing knee over your ankle and your weight through the whole foot.",
+      "mistake": "Avoid letting the standing knee cave inward or sliding up the wall to rest.",
+      "alternatives": [
+        "Wall Sit",
+        "Static Squat Hold"
+      ],
+      "asset": "guide_single_leg_wall_sit",
+      "phases": [
+        "Wall sit at right angles",
+        "Lift one foot and hold"
+      ],
+      "accessible_description": "Single-Leg Wall Sit. Lean your back flat against a wall and walk your feet forward. Slide down until your knees are bent at about a right angle. Lift one foot just off the floor and hold, keeping your back against the wall. Lower the foot, rest if needed, then hold the same time on the other leg.",
+      "matrix_rows": [
+        18
+      ],
+      "illustration_batch": 2,
+      "notes": ""
+    },
+    {
+      "id": "clamshell",
+      "name": "Clamshell",
+      "aliases": [
+        "Side Clamshell",
+        "Side-Lying Clamshell",
+        "Clams"
+      ],
+      "category": "Hip stability",
+      "region": "LOWER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "HIP_STABILITY",
+        "UNILATERAL"
+      ],
+      "primary": [
+        "GLUTES"
+      ],
+      "secondary": [],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        []
+      ],
+      "equipment_label": "bodyweight",
+      "count": "EACH_SIDE",
+      "load": "NONE",
+      "pattern": "hip",
+      "setup": "Lie on your side with your hips and knees bent and your heels together in line with your back. Rest your head on your lower arm.",
+      "movement": "Keeping your heels touching, lift your top knee as far as you can without rolling your pelvis back. Lower it slowly. Finish every repetition on one side, then turn over.",
+      "cue": "Stack your hips vertically and move only at the hip.",
+      "mistake": "Avoid rocking your top hip backwards to lift the knee higher.",
+      "alternatives": [
+        "Banded Clamshell",
+        "Side-Lying Hip Abduction"
+      ],
+      "asset": "guide_clamshell",
+      "phases": [
+        "Side-lying, knees bent",
+        "Open the top knee"
+      ],
+      "accessible_description": "Clamshell. Lie on your side with your hips and knees bent and your heels together in line with your back. Rest your head on your lower arm. Keeping your heels touching, lift your top knee as far as you can without rolling your pelvis back. Lower it slowly. Finish every repetition on one side, then turn over.",
+      "matrix_rows": [
+        11
+      ],
+      "illustration_batch": 2,
+      "notes": ""
+    },
+    {
+      "id": "banded-clamshell",
+      "name": "Banded Clamshell",
+      "aliases": [
+        "Clamshell with Band",
+        "Mini Band Clamshell"
+      ],
+      "category": "Hip stability",
+      "region": "LOWER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "HIP_STABILITY",
+        "UNILATERAL"
+      ],
+      "primary": [
+        "GLUTES"
+      ],
+      "secondary": [],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        [
+          "RESISTANCE_BAND"
+        ]
+      ],
+      "equipment_label": "resistance bands",
+      "count": "EACH_SIDE",
+      "load": "NONE",
+      "pattern": "hip",
+      "setup": "Place a loop band just above both knees. Lie on your side with your hips and knees bent and your heels together.",
+      "movement": "Keeping your heels touching, lift your top knee against the band without rolling your pelvis back, then lower it slowly. Finish every repetition on one side, then turn over.",
+      "cue": "Keep light tension in the band at the bottom of each repetition.",
+      "mistake": "Avoid rolling your top hip backwards or letting the band snap the knee down.",
+      "alternatives": [
+        "Clamshell",
+        "Lateral Band Walk"
+      ],
+      "asset": "guide_banded_clamshell",
+      "phases": [
+        "Side-lying with band above knees",
+        "Open the top knee against the band"
+      ],
+      "accessible_description": "Banded Clamshell. Place a loop band just above both knees. Lie on your side with your hips and knees bent and your heels together. Keeping your heels touching, lift your top knee against the band without rolling your pelvis back, then lower it slowly. Finish every repetition on one side, then turn over.",
+      "matrix_rows": [
+        12
+      ],
+      "illustration_batch": 2,
+      "notes": "Band strength is not recorded as kilograms; the optional band setting arrives in 7D (D-2)."
+    },
+    {
+      "id": "reverse-clamshell",
+      "name": "Reverse Clamshell",
+      "aliases": [
+        "Side-Lying Hip Internal Rotation"
+      ],
+      "category": "Hip stability",
+      "region": "LOWER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "HIP_STABILITY",
+        "UNILATERAL"
+      ],
+      "primary": [
+        "GLUTES"
+      ],
+      "secondary": [
+        "HIP_ADDUCTORS"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        []
+      ],
+      "equipment_label": "bodyweight",
+      "count": "EACH_SIDE",
+      "load": "NONE",
+      "pattern": "hip",
+      "setup": "Lie on your side with your hips and knees bent and your knees together. Rest your head on your lower arm.",
+      "movement": "Keeping your knees together, lift your top foot up and away from the lower foot, then lower it slowly. Finish every repetition on one side, then turn over.",
+      "cue": "Keep your knees touching and your hips stacked.",
+      "mistake": "Avoid rolling your pelvis forward to lift the foot higher.",
+      "alternatives": [
+        "Clamshell",
+        "Side-Lying Hip Abduction"
+      ],
+      "asset": "guide_reverse_clamshell",
+      "phases": [
+        "Side-lying, knees together",
+        "Lift the top foot"
+      ],
+      "accessible_description": "Reverse Clamshell. Lie on your side with your hips and knees bent and your knees together. Rest your head on your lower arm. Keeping your knees together, lift your top foot up and away from the lower foot, then lower it slowly. Finish every repetition on one side, then turn over.",
+      "matrix_rows": [
+        13
+      ],
+      "illustration_batch": 2,
+      "notes": "The knees stay together and the foot moves: the reverse of a clamshell (hip internal rotation)."
+    },
+    {
+      "id": "anchored-band-flutter-kick",
+      "name": "Anchored Band Flutter Kick",
+      "aliases": [
+        "Band Flutter Kicks",
+        "Resistance Band Flutter Kick"
+      ],
+      "category": "Core",
+      "region": "FULL",
+      "mode": "BODYWEIGHT",
+      "profile": "DURATION",
+      "roles": [
+        "CORE"
+      ],
+      "primary": [
+        "TRUNK"
+      ],
+      "secondary": [
+        "HIP_FLEXORS",
+        "LATS"
+      ],
+      "suitability": "INTERMEDIATE",
+      "equipment_alternatives": [
+        [
+          "RESISTANCE_BAND",
+          "SECURE_BAND_ANCHOR"
+        ]
+      ],
+      "equipment_label": "resistance bands",
+      "count": "STANDARD",
+      "load": "NONE",
+      "pattern": "core",
+      "setup": "Anchor a long band securely to a low point behind your head. Lie on your back, hold the band with your arms extended upward in line with your shoulders, keeping it under constant tension.",
+      "movement": "Lift both legs off the floor and kick them up and down in small, alternating movements while the band stays taut and your lower back stays down. Lower both legs to end the set.",
+      "cue": "Keep your arms still and the band tense throughout; only your legs move.",
+      "mistake": "Avoid letting the band go slack or your lower back lift off the floor.",
+      "alternatives": [
+        "Anchored Band Straight-Leg Hold",
+        "Dead Bug"
+      ],
+      "asset": "guide_anchored_band_flutter_kick",
+      "phases": [
+        "Arms extended, band taut",
+        "Alternate small leg kicks"
+      ],
+      "accessible_description": "Anchored Band Flutter Kick. Anchor a long band securely to a low point behind your head. Lie on your back, hold the band with your arms extended upward in line with your shoulders, keeping it under constant tension. Lift both legs off the floor and kick them up and down in small, alternating movements while the band stays taut and your lower back stays down. Lower both legs to end the set.",
+      "matrix_rows": [
+        25
+      ],
+      "illustration_batch": 2,
+      "notes": "Owner definition (issue #61). Separate from the straight-leg hold."
+    },
+    {
+      "id": "anchored-band-straight-leg-hold",
+      "name": "Anchored Band Straight-Leg Hold",
+      "aliases": [
+        "Band Hollow Leg Hold",
+        "Resistance Band Leg Hold"
+      ],
+      "category": "Core",
+      "region": "FULL",
+      "mode": "BODYWEIGHT",
+      "profile": "DURATION",
+      "roles": [
+        "CORE"
+      ],
+      "primary": [
+        "TRUNK"
+      ],
+      "secondary": [
+        "HIP_FLEXORS",
+        "LATS"
+      ],
+      "suitability": "INTERMEDIATE",
+      "equipment_alternatives": [
+        [
+          "RESISTANCE_BAND",
+          "SECURE_BAND_ANCHOR"
+        ]
+      ],
+      "equipment_label": "resistance bands",
+      "count": "STANDARD",
+      "load": "NONE",
+      "pattern": "core",
+      "setup": "Anchor a long band securely to a low point behind your head. Lie on your back, hold the band with your arms extended upward in line with your shoulders, keeping it under constant tension.",
+      "movement": "Lift both straight legs together off the floor and hold them still while the band stays taut and your lower back stays down. Lower both legs to end the hold.",
+      "cue": "Raise the legs only as low as you can hold with your back flat.",
+      "mistake": "Avoid holding your breath or letting the band go slack.",
+      "alternatives": [
+        "Anchored Band Flutter Kick",
+        "Dead Bug"
+      ],
+      "asset": "guide_anchored_band_straight_leg_hold",
+      "phases": [
+        "Arms extended, band taut",
+        "Hold both legs raised and still"
+      ],
+      "accessible_description": "Anchored Band Straight-Leg Hold. Anchor a long band securely to a low point behind your head. Lie on your back, hold the band with your arms extended upward in line with your shoulders, keeping it under constant tension. Lift both straight legs together off the floor and hold them still while the band stays taut and your lower back stays down. Lower both legs to end the hold.",
+      "matrix_rows": [
+        26
+      ],
+      "illustration_batch": 2,
+      "notes": "Isometric counterpart of the flutter kick."
+    },
+    {
+      "id": "cable-rear-delt-fly",
+      "name": "Cable Rear-Delt Fly",
+      "aliases": [
+        "Cable Reverse Fly",
+        "Cable Rear Delt Crossover"
+      ],
+      "category": "Shoulders",
+      "region": "UPPER",
+      "mode": "WEIGHTED",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "ISOLATION",
+        "SCAPULAR_CONTROL"
+      ],
+      "primary": [
+        "SHOULDERS"
+      ],
+      "secondary": [
+        "UPPER_BACK"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        [
+          "CABLE_STATION"
+        ]
+      ],
+      "equipment_label": "cables",
+      "count": "STANDARD",
+      "load": "TOTAL",
+      "pattern": "fly",
+      "setup": "Set two cable pulleys at shoulder height. Stand centred between them and take the left cable in your right hand and the right cable in your left hand, arms crossed in front.",
+      "movement": "With a slight bend in your elbows, sweep both arms out and back until they are in line with your shoulders, then return slowly to the crossed position.",
+      "cue": "Lead with the backs of your hands and keep your shoulders down.",
+      "mistake": "Avoid bending the elbows to turn it into a row or leaning back.",
+      "alternatives": [
+        "Reverse Pec Deck",
+        "Band Pull-Apart"
+      ],
+      "asset": "guide_cable_rear_delt_fly",
+      "phases": [
+        "Cables crossed in front",
+        "Sweep the arms out to the sides"
+      ],
+      "accessible_description": "Cable Rear-Delt Fly. Set two cable pulleys at shoulder height. Stand centred between them and take the left cable in your right hand and the right cable in your left hand, arms crossed in front. With a slight bend in your elbows, sweep both arms out and back until they are in line with your shoulders, then return slowly to the crossed position.",
+      "matrix_rows": [
+        6
+      ],
+      "illustration_batch": 2,
+      "notes": "Load records the stack setting used on each pulley, as for the existing cable crossover; 7D shows the convention."
+    },
+    {
+      "id": "incline-machine-chest-press",
+      "name": "Incline Machine Chest Press",
+      "aliases": [
+        "Incline Chest Press Machine",
+        "Machine Incline Press"
+      ],
+      "category": "Chest",
+      "region": "UPPER",
+      "mode": "WEIGHTED",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "HORIZONTAL_PUSH"
+      ],
+      "primary": [
+        "CHEST"
+      ],
+      "secondary": [
+        "SHOULDERS",
+        "TRICEPS"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        [
+          "INCLINE_CHEST_PRESS_MACHINE"
+        ]
+      ],
+      "equipment_label": "machines",
+      "count": "STANDARD",
+      "load": "TOTAL",
+      "pattern": "press",
+      "setup": "Adjust the seat so the handles line up with your upper chest. Sit with your back against the inclined pad and feet flat.",
+      "movement": "Press the handles up and away until your arms are nearly straight, then return slowly until you feel a stretch across your chest.",
+      "cue": "Keep your shoulder blades against the pad throughout.",
+      "mistake": "Avoid lifting your back off the pad or letting the weight stack crash.",
+      "alternatives": [
+        "Machine Chest Press",
+        "Incline Dumbbell Press"
+      ],
+      "asset": "guide_incline_machine_chest_press",
+      "phases": [
+        "Handles at upper chest",
+        "Press up and away"
+      ],
+      "accessible_description": "Incline Machine Chest Press. Adjust the seat so the handles line up with your upper chest. Sit with your back against the inclined pad and feet flat. Press the handles up and away until your arms are nearly straight, then return slowly until you feel a stretch across your chest.",
+      "matrix_rows": [
+        37
+      ],
+      "illustration_batch": 2,
+      "notes": "Not specialist: an ordinary selectorised machine, offered through \"machines\"."
+    },
+    {
+      "id": "seated-rope-pull",
+      "name": "Seated Rope Pull",
+      "aliases": [
+        "Seated Rope Climb",
+        "Rope Pulldown (Endless Rope)",
+        "Seated Rope Climber"
+      ],
+      "category": "Back",
+      "region": "UPPER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "VERTICAL_PULL"
+      ],
+      "primary": [
+        "LATS",
+        "UPPER_BACK"
+      ],
+      "secondary": [
+        "BICEPS",
+        "FOREARMS"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        [
+          "ENDLESS_ROPE_MACHINE"
+        ]
+      ],
+      "equipment_label": "endless rope machine",
+      "count": "STANDARD",
+      "load": "NONE",
+      "pattern": "pull",
+      "setup": "Sit on the machine's seat facing the rope with your feet braced. Reach up and grip the rope with one hand above the other.",
+      "movement": "Pull the rope down hand over hand towards your chest, reaching up for a fresh grip with each pull. Count every hand-over-hand pull.",
+      "cue": "Stay tall and drive each pull with your elbow down towards your ribs.",
+      "mistake": "Avoid rocking your trunk to keep the rope moving.",
+      "alternatives": [
+        "Lat Pulldown",
+        "Timed Seated Rope Pull"
+      ],
+      "asset": "guide_seated_rope_pull",
+      "phases": [
+        "Seated, reaching up for the rope",
+        "Pull down hand over hand"
+      ],
+      "accessible_description": "Seated Rope Pull. Sit on the machine's seat facing the rope with your feet braced. Reach up and grip the rope with one hand above the other. Pull the rope down hand over hand towards your chest, reaching up for a fresh grip with each pull. Count every hand-over-hand pull.",
+      "matrix_rows": [
+        38
+      ],
+      "illustration_batch": 3,
+      "notes": "Specialist equipment: offered only when the endless rope machine is selected explicitly. Machine resistance is never kilograms; the setting is recorded in 7D (D-2). D-3: total pulls."
+    },
+    {
+      "id": "standing-rope-pull",
+      "name": "Standing Rope Pull",
+      "aliases": [
+        "Standing Rope Climb",
+        "Single-Leg Rope Pull"
+      ],
+      "category": "Back",
+      "region": "UPPER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "VERTICAL_PULL"
+      ],
+      "primary": [
+        "LATS",
+        "UPPER_BACK"
+      ],
+      "secondary": [
+        "BICEPS",
+        "FOREARMS",
+        "TRUNK"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        [
+          "ENDLESS_ROPE_MACHINE"
+        ]
+      ],
+      "equipment_label": "endless rope machine",
+      "count": "STANDARD",
+      "load": "NONE",
+      "pattern": "pull",
+      "setup": "Stand facing the rope with feet hip-width apart and knees soft. Reach up and grip the rope with one hand above the other.",
+      "movement": "Pull the rope down hand over hand past your chest, reaching up for a fresh grip with each pull. Count every hand-over-hand pull.",
+      "cue": "Brace your trunk so your body stays still while the arms work.",
+      "mistake": "Avoid leaning back or using a squatting motion to move the rope.",
+      "alternatives": [
+        "Seated Rope Pull",
+        "Timed Standing Rope Pull"
+      ],
+      "asset": "guide_standing_rope_pull",
+      "phases": [
+        "Standing, reaching up for the rope",
+        "Pull down hand over hand"
+      ],
+      "accessible_description": "Standing Rope Pull. Stand facing the rope with feet hip-width apart and knees soft. Reach up and grip the rope with one hand above the other. Pull the rope down hand over hand past your chest, reaching up for a fresh grip with each pull. Count every hand-over-hand pull.",
+      "matrix_rows": [
+        39,
+        44
+      ],
+      "illustration_batch": 3,
+      "notes": "Specialist equipment: offered only when the endless rope machine is selected explicitly. Machine resistance is never kilograms; the setting is recorded in 7D (D-2). The single-leg balance version is an alias (row 44)."
+    },
+    {
+      "id": "seated-incline-rope-pull",
+      "name": "Seated Incline Rope Pull",
+      "aliases": [
+        "Seated Incline Rope Climb"
+      ],
+      "category": "Back",
+      "region": "UPPER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "VERTICAL_PULL",
+        "HORIZONTAL_PULL"
+      ],
+      "primary": [
+        "LATS",
+        "UPPER_BACK"
+      ],
+      "secondary": [
+        "BICEPS",
+        "FOREARMS"
+      ],
+      "suitability": "INTERMEDIATE",
+      "equipment_alternatives": [
+        [
+          "ENDLESS_ROPE_MACHINE"
+        ]
+      ],
+      "equipment_label": "endless rope machine",
+      "count": "STANDARD",
+      "load": "NONE",
+      "pattern": "pull",
+      "setup": "Set the machine's rope at an incline and sit on its seat facing the rope, feet braced. Grip the rope in front of you and above head height.",
+      "movement": "Pull the rope hand over hand down and back towards your lower chest, following the angle of the rope. Count every hand-over-hand pull.",
+      "cue": "Keep your chest up and pull along the rope's line rather than straight down.",
+      "mistake": "Avoid rounding your back or rocking to keep the rope moving.",
+      "alternatives": [
+        "Seated Rope Pull",
+        "Seated Cable Row"
+      ],
+      "asset": "guide_seated_incline_rope_pull",
+      "phases": [
+        "Seated, rope angled in front",
+        "Pull down and back along the rope"
+      ],
+      "accessible_description": "Seated Incline Rope Pull. Set the machine's rope at an incline and sit on its seat facing the rope, feet braced. Grip the rope in front of you and above head height. Pull the rope hand over hand down and back towards your lower chest, following the angle of the rope. Count every hand-over-hand pull.",
+      "matrix_rows": [
+        40
+      ],
+      "illustration_batch": 3,
+      "notes": "Specialist equipment: offered only when the endless rope machine is selected explicitly. Machine resistance is never kilograms; the setting is recorded in 7D (D-2). C-3: separate from the standing incline pull because the legs and trunk are not involved. Confirm the incline setup against the owner's machine at art review. Owner approved generic machine art, mechanics verified at review (9 December)."
+    },
+    {
+      "id": "standing-incline-rope-pull",
+      "name": "Standing Incline Rope Pull",
+      "aliases": [
+        "Standing Incline Rope Climb"
+      ],
+      "category": "Back",
+      "region": "UPPER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "VERTICAL_PULL",
+        "HORIZONTAL_PULL"
+      ],
+      "primary": [
+        "LATS",
+        "UPPER_BACK"
+      ],
+      "secondary": [
+        "BICEPS",
+        "FOREARMS",
+        "TRUNK"
+      ],
+      "suitability": "INTERMEDIATE",
+      "equipment_alternatives": [
+        [
+          "ENDLESS_ROPE_MACHINE"
+        ]
+      ],
+      "equipment_label": "endless rope machine",
+      "count": "STANDARD",
+      "load": "NONE",
+      "pattern": "pull",
+      "setup": "Set the machine's rope at an incline and stand facing it in a staggered stance. Grip the rope in front of you and above head height.",
+      "movement": "Pull the rope hand over hand down and back towards your hips, following the angle of the rope while your legs and trunk stay braced. Count every hand-over-hand pull.",
+      "cue": "Hold a firm staggered stance and keep your trunk at a fixed angle.",
+      "mistake": "Avoid stepping back or using your bodyweight to fall away from the rope.",
+      "alternatives": [
+        "Standing Rope Pull",
+        "Standing Horizontal Rope Pull"
+      ],
+      "asset": "guide_standing_incline_rope_pull",
+      "phases": [
+        "Staggered stance, rope angled in front",
+        "Pull down and back along the rope"
+      ],
+      "accessible_description": "Standing Incline Rope Pull. Set the machine's rope at an incline and stand facing it in a staggered stance. Grip the rope in front of you and above head height. Pull the rope hand over hand down and back towards your hips, following the angle of the rope while your legs and trunk stay braced. Count every hand-over-hand pull.",
+      "matrix_rows": [
+        40
+      ],
+      "illustration_batch": 3,
+      "notes": "Specialist equipment: offered only when the endless rope machine is selected explicitly. Machine resistance is never kilograms; the setting is recorded in 7D (D-2). C-3: standing version uses legs and trunk; confirm the setup against the owner's machine at art review. Owner approved generic machine art, mechanics verified at review (9 December)."
+    },
+    {
+      "id": "standing-horizontal-rope-pull",
+      "name": "Standing Horizontal Rope Pull",
+      "aliases": [
+        "Horizontal Rope Row",
+        "Rope Pull Row"
+      ],
+      "category": "Back",
+      "region": "UPPER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "HORIZONTAL_PULL"
+      ],
+      "primary": [
+        "UPPER_BACK",
+        "LATS"
+      ],
+      "secondary": [
+        "BICEPS",
+        "FOREARMS",
+        "TRUNK"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        [
+          "ENDLESS_ROPE_MACHINE"
+        ]
+      ],
+      "equipment_label": "endless rope machine",
+      "count": "STANDARD",
+      "load": "NONE",
+      "pattern": "row",
+      "setup": "Set the rope to run horizontally at about chest height. Stand facing it in a split or athletic stance and grip the rope in front of you.",
+      "movement": "Pull the rope towards your body hand over hand, reaching forward for a fresh grip with each pull. Count every hand-over-hand pull.",
+      "cue": "Keep your trunk still and pull your elbows back past your ribs.",
+      "mistake": "Avoid leaning back with each pull.",
+      "alternatives": [
+        "Seated Cable Row",
+        "Banded Row"
+      ],
+      "asset": "guide_standing_horizontal_rope_pull",
+      "phases": [
+        "Facing a horizontal rope",
+        "Pull towards you hand over hand"
+      ],
+      "accessible_description": "Standing Horizontal Rope Pull. Set the rope to run horizontally at about chest height. Stand facing it in a split or athletic stance and grip the rope in front of you. Pull the rope towards your body hand over hand, reaching forward for a fresh grip with each pull. Count every hand-over-hand pull.",
+      "matrix_rows": [
+        41
+      ],
+      "illustration_batch": 3,
+      "notes": "Specialist equipment: offered only when the endless rope machine is selected explicitly. Machine resistance is never kilograms; the setting is recorded in 7D (D-2)."
+    },
+    {
+      "id": "side-on-rope-pull",
+      "name": "Side-On Rope Pull",
+      "aliases": [
+        "Cross-Lateral Rope Pull",
+        "Rotational Rope Pull"
+      ],
+      "category": "Back",
+      "region": "FULL",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "VERTICAL_PULL",
+        "CORE"
+      ],
+      "primary": [
+        "LATS",
+        "TRUNK"
+      ],
+      "secondary": [
+        "UPPER_BACK",
+        "FOREARMS"
+      ],
+      "suitability": "INTERMEDIATE",
+      "equipment_alternatives": [
+        [
+          "ENDLESS_ROPE_MACHINE"
+        ]
+      ],
+      "equipment_label": "endless rope machine",
+      "count": "EACH_SIDE",
+      "load": "NONE",
+      "pattern": "pull",
+      "setup": "Stand side-on to the rope with your feet wider than hip-width. Reach across your body and grip the rope above head height.",
+      "movement": "Pull the rope hand over hand diagonally down across your body towards the far hip, letting your trunk rotate slightly. Finish the set, then turn to face the other way.",
+      "cue": "Rotate from your upper back and keep your hips steady.",
+      "mistake": "Avoid twisting through your knees or lower back.",
+      "alternatives": [
+        "Pallof Press",
+        "Standing Rope Pull"
+      ],
+      "asset": "guide_side_on_rope_pull",
+      "phases": [
+        "Side-on, reaching across for the rope",
+        "Pull diagonally to the far hip"
+      ],
+      "accessible_description": "Side-On Rope Pull. Stand side-on to the rope with your feet wider than hip-width. Reach across your body and grip the rope above head height. Pull the rope hand over hand diagonally down across your body towards the far hip, letting your trunk rotate slightly. Finish the set, then turn to face the other way.",
+      "matrix_rows": [
+        43
+      ],
+      "illustration_batch": 3,
+      "notes": "Specialist equipment: offered only when the endless rope machine is selected explicitly. Machine resistance is never kilograms; the setting is recorded in 7D (D-2). Pulls counted per side."
+    },
+    {
+      "id": "timed-seated-rope-pull",
+      "name": "Timed Seated Rope Pull",
+      "aliases": [
+        "Seated Rope Climb for Time",
+        "Seated Rope Pull Interval"
+      ],
+      "category": "Conditioning",
+      "region": "UPPER",
+      "mode": "BODYWEIGHT",
+      "profile": "DURATION",
+      "roles": [
+        "CONDITIONING"
+      ],
+      "primary": [
+        "LATS",
+        "UPPER_BACK"
+      ],
+      "secondary": [
+        "BICEPS",
+        "FOREARMS"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        [
+          "ENDLESS_ROPE_MACHINE"
+        ]
+      ],
+      "equipment_label": "endless rope machine",
+      "count": "STANDARD",
+      "load": "NONE",
+      "pattern": "conditioning",
+      "setup": "Sit on the machine's seat facing the rope with your feet braced. Reach up and grip the rope with one hand above the other.",
+      "movement": "Pull the rope down hand over hand continuously for the planned time at a steady effort. Let go only when the time is up.",
+      "cue": "Keep a steady rhythm you can hold for the whole interval.",
+      "mistake": "Avoid letting your form fade into rocking as you tire.",
+      "alternatives": [
+        "Seated Rope Pull",
+        "Air Bike"
+      ],
+      "asset": "guide_seated_rope_pull",
+      "phases": [
+        "Seated, reaching up for the rope",
+        "Pull continuously for time"
+      ],
+      "accessible_description": "Timed Seated Rope Pull. Sit on the machine's seat facing the rope with your feet braced. Reach up and grip the rope with one hand above the other. Pull the rope down hand over hand continuously for the planned time at a steady effort. Let go only when the time is up.",
+      "matrix_rows": [
+        38
+      ],
+      "illustration_batch": 3,
+      "notes": "Specialist equipment: offered only when the endless rope machine is selected explicitly. Machine resistance is never kilograms; the setting is recorded in 7D (D-2). D-3: timed effort; a separate ID because one ID cannot record both pulls and time. Shares the seated rope pull illustration."
+    },
+    {
+      "id": "timed-standing-rope-pull",
+      "name": "Timed Standing Rope Pull",
+      "aliases": [
+        "Standing Rope Climb for Time",
+        "Standing Rope Pull Interval"
+      ],
+      "category": "Conditioning",
+      "region": "UPPER",
+      "mode": "BODYWEIGHT",
+      "profile": "DURATION",
+      "roles": [
+        "CONDITIONING"
+      ],
+      "primary": [
+        "LATS",
+        "UPPER_BACK"
+      ],
+      "secondary": [
+        "BICEPS",
+        "FOREARMS",
+        "TRUNK"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        [
+          "ENDLESS_ROPE_MACHINE"
+        ]
+      ],
+      "equipment_label": "endless rope machine",
+      "count": "STANDARD",
+      "load": "NONE",
+      "pattern": "conditioning",
+      "setup": "Stand facing the rope with feet hip-width apart and knees soft. Reach up and grip the rope with one hand above the other.",
+      "movement": "Pull the rope down hand over hand continuously for the planned time at a steady effort. Let go only when the time is up.",
+      "cue": "Keep a steady rhythm you can hold for the whole interval.",
+      "mistake": "Avoid leaning back or squatting to keep the rope moving as you tire.",
+      "alternatives": [
+        "Standing Rope Pull",
+        "Ski Erg"
+      ],
+      "asset": "guide_standing_rope_pull",
+      "phases": [
+        "Standing, reaching up for the rope",
+        "Pull continuously for time"
+      ],
+      "accessible_description": "Timed Standing Rope Pull. Stand facing the rope with feet hip-width apart and knees soft. Reach up and grip the rope with one hand above the other. Pull the rope down hand over hand continuously for the planned time at a steady effort. Let go only when the time is up.",
+      "matrix_rows": [
+        39
+      ],
+      "illustration_batch": 3,
+      "notes": "Specialist equipment: offered only when the endless rope machine is selected explicitly. Machine resistance is never kilograms; the setting is recorded in 7D (D-2). Shares the standing rope pull illustration."
+    },
+    {
+      "id": "bodyweight-forward-lunge",
+      "name": "Bodyweight Forward Lunge",
+      "aliases": [
+        "Forward Lunge (Bodyweight)",
+        "Front Lunge",
+        "Unweighted Forward Lunge"
+      ],
+      "category": "Unilateral",
+      "region": "LOWER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "HAMSTRINGS",
+        "TRUNK"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        []
+      ],
+      "equipment_label": "bodyweight",
+      "count": "EACH_SIDE",
+      "load": "NONE",
+      "pattern": "split",
+      "setup": "Stand tall with your feet hip-width apart and your hands on your hips.",
+      "movement": "Step forward with one foot and bend both knees until the back knee is just above the floor. Push through the front foot to step back to standing. Finish every repetition on one leg, or alternate and count each leg.",
+      "cue": "Land heel first and keep your front knee over your foot.",
+      "mistake": "Avoid letting your front heel lift or your trunk tip forward.",
+      "alternatives": [
+        "Bodyweight Reverse Lunge",
+        "Bodyweight Split Squat"
+      ],
+      "asset": "guide_bodyweight_forward_lunge",
+      "phases": [
+        "Stand tall",
+        "Step forward and lower"
+      ],
+      "accessible_description": "Bodyweight Forward Lunge. Stand tall with your feet hip-width apart and your hands on your hips. Step forward with one foot and bend both knees until the back knee is just above the floor. Push through the front foot to step back to standing. Finish every repetition on one leg, or alternate and count each leg.",
+      "matrix_rows": [
+        49
+      ],
+      "illustration_batch": 4,
+      "notes": ""
+    },
+    {
+      "id": "dumbbell-forward-lunge",
+      "name": "Dumbbell Forward Lunge",
+      "aliases": [
+        "DB Forward Lunge",
+        "Kettlebell Forward Lunge"
+      ],
+      "category": "Unilateral",
+      "region": "LOWER",
+      "mode": "WEIGHTED",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "HAMSTRINGS",
+        "TRUNK"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        [
+          "DUMBBELLS"
+        ],
+        [
+          "KETTLEBELLS"
+        ]
+      ],
+      "equipment_label": "dumbbells or kettlebells",
+      "count": "EACH_SIDE",
+      "load": "EACH_IMPLEMENT",
+      "pattern": "split",
+      "setup": "Stand tall with a dumbbell or kettlebell in each hand at your sides.",
+      "movement": "Step forward with one foot and bend both knees until the back knee is just above the floor. Push through the front foot to step back to standing.",
+      "cue": "Keep the weights hanging still at your sides and your trunk upright.",
+      "mistake": "Avoid pushing off the back foot or letting the front knee cave inward.",
+      "alternatives": [
+        "Bodyweight Forward Lunge",
+        "Dumbbell Reverse Lunge"
+      ],
+      "asset": "guide_dumbbell_forward_lunge",
+      "phases": [
+        "Stand with weights at your sides",
+        "Step forward and lower"
+      ],
+      "accessible_description": "Dumbbell Forward Lunge. Stand tall with a dumbbell or kettlebell in each hand at your sides. Step forward with one foot and bend both knees until the back knee is just above the floor. Push through the front foot to step back to standing.",
+      "matrix_rows": [
+        50,
+        51
+      ],
+      "illustration_batch": 4,
+      "notes": "Load is one implement of the pair. Kettlebells are an alias, not a separate ID."
+    },
+    {
+      "id": "barbell-reverse-lunge",
+      "name": "Barbell Reverse Lunge",
+      "aliases": [
+        "Back-Loaded Reverse Lunge"
+      ],
+      "category": "Unilateral",
+      "region": "LOWER",
+      "mode": "WEIGHTED",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "HAMSTRINGS",
+        "TRUNK"
+      ],
+      "suitability": "TECHNICAL",
+      "equipment_alternatives": [
+        [
+          "BARBELL",
+          "SQUAT_RACK"
+        ]
+      ],
+      "equipment_label": "barbell",
+      "count": "EACH_SIDE",
+      "load": "TOTAL",
+      "pattern": "split",
+      "setup": "Take a barbell from a rack across your upper back, not your neck, and step back to stand with feet hip-width apart.",
+      "movement": "Step one foot back and bend both knees until the back knee is just above the floor. Push through the front foot to return to standing.",
+      "cue": "Keep the bar level and your weight over the front foot.",
+      "mistake": "Avoid twisting under the bar or stepping too narrow to balance.",
+      "alternatives": [
+        "Dumbbell Reverse Lunge",
+        "Barbell Lunge"
+      ],
+      "asset": "guide_barbell_reverse_lunge",
+      "phases": [
+        "Bar on the upper back",
+        "Step back and lower"
+      ],
+      "accessible_description": "Barbell Reverse Lunge. Take a barbell from a rack across your upper back, not your neck, and step back to stand with feet hip-width apart. Step one foot back and bend both knees until the back knee is just above the floor. Push through the front foot to return to standing.",
+      "matrix_rows": [
+        56
+      ],
+      "illustration_batch": 4,
+      "notes": ""
+    },
+    {
+      "id": "dumbbell-walking-lunge",
+      "name": "Dumbbell Walking Lunge",
+      "aliases": [
+        "DB Walking Lunge",
+        "Kettlebell Walking Lunge"
+      ],
+      "category": "Unilateral",
+      "region": "LOWER",
+      "mode": "WEIGHTED",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "HAMSTRINGS",
+        "TRUNK",
+        "FOREARMS"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        [
+          "DUMBBELLS"
+        ],
+        [
+          "KETTLEBELLS"
+        ]
+      ],
+      "equipment_label": "dumbbells or kettlebells",
+      "count": "EACH_SIDE",
+      "load": "EACH_IMPLEMENT",
+      "pattern": "split",
+      "setup": "Stand tall at the start of a clear walkway with a dumbbell or kettlebell in each hand at your sides.",
+      "movement": "Step forward, bend both knees under control, then push through the front foot and step through into the next lunge. Record the repetitions completed on each leg.",
+      "cue": "Keep the weights still at your sides and take a stride long enough for the front heel to stay down.",
+      "mistake": "Avoid letting the rear knee hit the floor or the weights swing.",
+      "alternatives": [
+        "Bodyweight Walking Lunge",
+        "Walking Lunge"
+      ],
+      "asset": "guide_dumbbell_walking_lunge",
+      "phases": [
+        "Stand with weights at your sides",
+        "Step forward and lower",
+        "Step through"
+      ],
+      "accessible_description": "Dumbbell Walking Lunge. Stand tall at the start of a clear walkway with a dumbbell or kettlebell in each hand at your sides. Step forward, bend both knees under control, then push through the front foot and step through into the next lunge. Record the repetitions completed on each leg.",
+      "matrix_rows": [
+        58,
+        59
+      ],
+      "illustration_batch": 4,
+      "notes": ""
+    },
+    {
+      "id": "bodyweight-lateral-lunge",
+      "name": "Bodyweight Lateral Lunge",
+      "aliases": [
+        "Bodyweight Side Lunge",
+        "Unweighted Lateral Lunge"
+      ],
+      "category": "Unilateral",
+      "region": "LOWER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES",
+        "HIP_ADDUCTORS"
+      ],
+      "secondary": [
+        "TRUNK"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        []
+      ],
+      "equipment_label": "bodyweight",
+      "count": "EACH_SIDE",
+      "load": "NONE",
+      "pattern": "split",
+      "setup": "Stand tall with your feet together and your hands clasped at your chest.",
+      "movement": "Take a wide step to one side and sit your hips back over that foot, keeping the other leg straight. Push off the bent leg to return to standing.",
+      "cue": "Keep both feet pointing forwards and the bent knee over the toes.",
+      "mistake": "Avoid letting the heel of the stepping foot lift.",
+      "alternatives": [
+        "Lateral Lunge",
+        "Cossack Squat"
+      ],
+      "asset": "guide_bodyweight_lateral_lunge",
+      "phases": [
+        "Stand with feet together",
+        "Step wide and sit back over one leg"
+      ],
+      "accessible_description": "Bodyweight Lateral Lunge. Stand tall with your feet together and your hands clasped at your chest. Take a wide step to one side and sit your hips back over that foot, keeping the other leg straight. Push off the bent leg to return to standing.",
+      "matrix_rows": [
+        61
+      ],
+      "illustration_batch": 4,
+      "notes": ""
+    },
+    {
+      "id": "bodyweight-curtsy-lunge",
+      "name": "Bodyweight Curtsy Lunge",
+      "aliases": [
+        "Unweighted Curtsy Lunge"
+      ],
+      "category": "Unilateral",
+      "region": "LOWER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "GLUTES",
+        "QUADS"
+      ],
+      "secondary": [
+        "HIP_ADDUCTORS"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        []
+      ],
+      "equipment_label": "bodyweight",
+      "count": "EACH_SIDE",
+      "load": "NONE",
+      "pattern": "split",
+      "setup": "Stand tall with your feet hip-width apart and your hands on your hips.",
+      "movement": "Step one foot back and across behind the other, then bend both knees to lower. Push through the front foot to return to standing.",
+      "cue": "Keep your hips square to the front and the front knee over the foot.",
+      "mistake": "Avoid crossing so far that the front knee twists inward.",
+      "alternatives": [
+        "Curtsy Lunge",
+        "Bodyweight Reverse Lunge"
+      ],
+      "asset": "guide_bodyweight_curtsy_lunge",
+      "phases": [
+        "Stand tall",
+        "Step back and across, then lower"
+      ],
+      "accessible_description": "Bodyweight Curtsy Lunge. Stand tall with your feet hip-width apart and your hands on your hips. Step one foot back and across behind the other, then bend both knees to lower. Push through the front foot to return to standing.",
+      "matrix_rows": [
+        64
+      ],
+      "illustration_batch": 4,
+      "notes": ""
+    },
+    {
+      "id": "bodyweight-deficit-reverse-lunge",
+      "name": "Bodyweight Deficit Reverse Lunge",
+      "aliases": [
+        "Unweighted Deficit Reverse Lunge"
+      ],
+      "category": "Unilateral",
+      "region": "LOWER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "HAMSTRINGS"
+      ],
+      "suitability": "INTERMEDIATE",
+      "equipment_alternatives": [
+        [
+          "STABLE_STEP"
+        ],
+        [
+          "DEFICIT_PLATFORM"
+        ]
+      ],
+      "equipment_label": "stable step",
+      "count": "EACH_SIDE",
+      "load": "NONE",
+      "pattern": "split",
+      "setup": "Stand tall on a low, stable step or platform with your feet hip-width apart.",
+      "movement": "Step one foot back off the platform to the floor and lower until the back knee is just above the floor. Push through the front foot to return onto the platform.",
+      "cue": "Keep your front foot flat on the platform throughout.",
+      "mistake": "Avoid using a step so high that you lose control at the bottom.",
+      "alternatives": [
+        "Deficit Reverse Lunge",
+        "Bodyweight Reverse Lunge"
+      ],
+      "asset": "guide_bodyweight_deficit_reverse_lunge",
+      "phases": [
+        "Stand on the platform",
+        "Step back down and lower"
+      ],
+      "accessible_description": "Bodyweight Deficit Reverse Lunge. Stand tall on a low, stable step or platform with your feet hip-width apart. Step one foot back off the platform to the floor and lower until the back knee is just above the floor. Push through the front foot to return onto the platform.",
+      "matrix_rows": [
+        66
+      ],
+      "illustration_batch": 4,
+      "notes": ""
+    },
+    {
+      "id": "overhead-dumbbell-lunge",
+      "name": "Overhead Dumbbell Lunge",
+      "aliases": [
+        "Single-Arm Overhead Lunge",
+        "Overhead Kettlebell Lunge"
+      ],
+      "category": "Unilateral",
+      "region": "LOWER",
+      "mode": "WEIGHTED",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "SHOULDERS",
+        "TRUNK"
+      ],
+      "suitability": "INTERMEDIATE",
+      "equipment_alternatives": [
+        [
+          "DUMBBELLS"
+        ],
+        [
+          "KETTLEBELLS"
+        ]
+      ],
+      "equipment_label": "dumbbell or kettlebell",
+      "count": "EACH_SIDE",
+      "load": "EACH_IMPLEMENT",
+      "pattern": "split",
+      "setup": "Press one dumbbell or kettlebell overhead and lock your arm straight. Stand tall with your feet hip-width apart.",
+      "movement": "Step back into a lunge, lowering the back knee towards the floor while the weight stays directly over your shoulder. Return to standing.",
+      "cue": "Keep the overhead arm vertical and your ribs down.",
+      "mistake": "Avoid letting the weight drift forward or your back arch.",
+      "alternatives": [
+        "Overhead Plate Lunge",
+        "Bodyweight Reverse Lunge"
+      ],
+      "asset": "guide_overhead_dumbbell_lunge",
+      "phases": [
+        "Weight locked overhead",
+        "Lunge with the weight overhead"
+      ],
+      "accessible_description": "Overhead Dumbbell Lunge. Press one dumbbell or kettlebell overhead and lock your arm straight. Stand tall with your feet hip-width apart. Step back into a lunge, lowering the back knee towards the floor while the weight stays directly over your shoulder. Return to standing.",
+      "matrix_rows": [
+        68,
+        69
+      ],
+      "illustration_batch": 4,
+      "notes": "One implement overhead. Record which side holds the weight in the session; count repetitions per leg."
+    },
+    {
+      "id": "overhead-plate-lunge",
+      "name": "Overhead Plate Lunge",
+      "aliases": [
+        "Plate Overhead Lunge"
+      ],
+      "category": "Unilateral",
+      "region": "LOWER",
+      "mode": "WEIGHTED",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "SHOULDERS",
+        "TRUNK"
+      ],
+      "suitability": "INTERMEDIATE",
+      "equipment_alternatives": [
+        [
+          "WEIGHT_PLATE"
+        ]
+      ],
+      "equipment_label": "weight plate",
+      "count": "EACH_SIDE",
+      "load": "TOTAL",
+      "pattern": "split",
+      "setup": "Hold a weight plate by its sides and press it overhead with straight arms. Stand tall with your feet hip-width apart.",
+      "movement": "Step back into a lunge, lowering the back knee towards the floor while the plate stays overhead. Return to standing.",
+      "cue": "Keep the plate above the middle of your head and your ribs down.",
+      "mistake": "Avoid letting the plate drift forward or your back arch.",
+      "alternatives": [
+        "Overhead Dumbbell Lunge",
+        "Plate Squat to Overhead Press"
+      ],
+      "asset": "guide_overhead_plate_lunge",
+      "phases": [
+        "Plate held overhead",
+        "Lunge with the plate overhead"
+      ],
+      "accessible_description": "Overhead Plate Lunge. Hold a weight plate by its sides and press it overhead with straight arms. Stand tall with your feet hip-width apart. Step back into a lunge, lowering the back knee towards the floor while the plate stays overhead. Return to standing.",
+      "matrix_rows": [
+        70
+      ],
+      "illustration_batch": 4,
+      "notes": ""
+    },
+    {
+      "id": "overhead-barbell-lunge",
+      "name": "Overhead Barbell Lunge",
+      "aliases": [
+        "Barbell Overhead Lunge"
+      ],
+      "category": "Unilateral",
+      "region": "LOWER",
+      "mode": "WEIGHTED",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "SHOULDERS",
+        "TRUNK"
+      ],
+      "suitability": "TECHNICAL",
+      "equipment_alternatives": [
+        [
+          "BARBELL",
+          "SQUAT_RACK"
+        ]
+      ],
+      "equipment_label": "barbell",
+      "count": "EACH_SIDE",
+      "load": "TOTAL",
+      "pattern": "split",
+      "setup": "Take a barbell from a rack and press it overhead with a wide grip, arms locked. Stand tall with your feet hip-width apart.",
+      "movement": "Step back into a lunge, lowering the back knee towards the floor while the bar stays over the middle of your body. Return to standing.",
+      "cue": "Keep your arms locked and the bar in line with your ears.",
+      "mistake": "Avoid using a load you cannot hold steady overhead; set it down in front if you lose balance.",
+      "alternatives": [
+        "Overhead Plate Lunge",
+        "Barbell Reverse Lunge"
+      ],
+      "asset": "guide_overhead_barbell_lunge",
+      "phases": [
+        "Bar locked overhead",
+        "Lunge with the bar overhead"
+      ],
+      "accessible_description": "Overhead Barbell Lunge. Take a barbell from a rack and press it overhead with a wide grip, arms locked. Stand tall with your feet hip-width apart. Step back into a lunge, lowering the back knee towards the floor while the bar stays over the middle of your body. Return to standing.",
+      "matrix_rows": [
+        71
+      ],
+      "illustration_batch": 4,
+      "notes": ""
+    },
+    {
+      "id": "jumping-lunge",
+      "name": "Jumping Lunge",
+      "aliases": [
+        "Split Jump",
+        "Lunge Jump"
+      ],
+      "category": "Power",
+      "region": "LOWER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "POWER"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "CALVES"
+      ],
+      "suitability": "INTERMEDIATE",
+      "equipment_alternatives": [
+        []
+      ],
+      "equipment_label": "bodyweight",
+      "count": "STANDARD",
+      "load": "NONE",
+      "pattern": "jump",
+      "setup": "Stand in a split stance with one foot forward and both knees slightly bent, arms ready to swing.",
+      "movement": "Lower into a lunge, then jump up and switch legs in the air, landing softly in a lunge with the other foot forward. Count every landing.",
+      "cue": "Land quietly on the whole front foot and sink straight into the next lunge.",
+      "mistake": "Avoid landing with a straight front knee or letting the back knee hit the floor.",
+      "alternatives": [
+        "Bodyweight Split Squat",
+        "Squat Jump"
+      ],
+      "asset": "guide_jumping_lunge",
+      "phases": [
+        "Split stance lowered",
+        "Jump and switch legs",
+        "Land in the other lunge"
+      ],
+      "accessible_description": "Jumping Lunge. Stand in a split stance with one foot forward and both knees slightly bent, arms ready to swing. Lower into a lunge, then jump up and switch legs in the air, landing softly in a lunge with the other foot forward. Count every landing.",
+      "matrix_rows": [
+        72
+      ],
+      "illustration_batch": 4,
+      "notes": "Count is the total number of alternating landings (not per leg)."
+    },
+    {
+      "id": "slider-reverse-lunge",
+      "name": "Slider Reverse Lunge",
+      "aliases": [
+        "Sliding Reverse Lunge"
+      ],
+      "category": "Unilateral",
+      "region": "LOWER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "HAMSTRINGS"
+      ],
+      "suitability": "INTERMEDIATE",
+      "equipment_alternatives": [
+        [
+          "SLIDERS"
+        ],
+        [
+          "SLIDING_SURFACE"
+        ]
+      ],
+      "equipment_label": "sliders",
+      "count": "EACH_SIDE",
+      "load": "NONE",
+      "pattern": "split",
+      "setup": "Stand tall on a smooth floor with one foot on a slider and your weight on the other foot.",
+      "movement": "Slide the slider foot straight back as you bend the front knee, lowering until the back knee is just above the floor. Pull the slider foot back in as you stand up through the front leg.",
+      "cue": "Keep most of your weight on the front foot.",
+      "mistake": "Avoid pushing the slider so far that your front heel lifts.",
+      "alternatives": [
+        "Bodyweight Reverse Lunge",
+        "Slider Lateral Lunge"
+      ],
+      "asset": "guide_slider_reverse_lunge",
+      "phases": [
+        "Stand with one foot on the slider",
+        "Slide back and lower"
+      ],
+      "accessible_description": "Slider Reverse Lunge. Stand tall on a smooth floor with one foot on a slider and your weight on the other foot. Slide the slider foot straight back as you bend the front knee, lowering until the back knee is just above the floor. Pull the slider foot back in as you stand up through the front leg.",
+      "matrix_rows": [
+        73
+      ],
+      "illustration_batch": 4,
+      "notes": ""
+    },
+    {
+      "id": "slider-lateral-lunge",
+      "name": "Slider Lateral Lunge",
+      "aliases": [
+        "Sliding Lateral Lunge",
+        "Adductor Slider",
+        "Adductor Slide",
+        "Lateral Slide-Out"
+      ],
+      "category": "Hips / inner thigh",
+      "region": "LOWER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "HIP_ADDUCTORS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "QUADS"
+      ],
+      "suitability": "INTERMEDIATE",
+      "equipment_alternatives": [
+        [
+          "SLIDERS"
+        ],
+        [
+          "SLIDING_SURFACE"
+        ]
+      ],
+      "equipment_label": "sliders",
+      "count": "EACH_SIDE",
+      "load": "NONE",
+      "pattern": "split",
+      "setup": "Stand tall on a smooth floor with one foot on a slider and your weight on the other foot.",
+      "movement": "Slide the slider foot straight out to the side, keeping that leg straight, as you sit your hips back over the bent standing leg. Pull the slider back in with your inner thigh as you stand.",
+      "cue": "Use your inner thigh to draw the slider back rather than pushing up off it.",
+      "mistake": "Avoid sliding further than you can control or letting the standing knee cave inward.",
+      "alternatives": [
+        "Bodyweight Lateral Lunge",
+        "Knee-Supported Copenhagen Plank"
+      ],
+      "asset": "guide_slider_lateral_lunge",
+      "phases": [
+        "Stand with one foot on the slider",
+        "Slide out and sit back"
+      ],
+      "accessible_description": "Slider Lateral Lunge. Stand tall on a smooth floor with one foot on a slider and your weight on the other foot. Slide the slider foot straight out to the side, keeping that leg straight, as you sit your hips back over the bent standing leg. Pull the slider back in with your inner thigh as you stand.",
+      "matrix_rows": [
+        9,
+        74
+      ],
+      "illustration_batch": 4,
+      "notes": "C-1: the separate kneeling adductor slide is deferred until the owner confirms it."
+    },
+    {
+      "id": "lunge-with-rotation",
+      "name": "Lunge with Rotation",
+      "aliases": [
+        "Rotational Lunge",
+        "Lunge and Twist"
+      ],
+      "category": "Unilateral",
+      "region": "LOWER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "TRUNK"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        []
+      ],
+      "equipment_label": "bodyweight",
+      "count": "EACH_SIDE",
+      "load": "NONE",
+      "pattern": "split",
+      "setup": "Stand tall with your feet hip-width apart and your hands clasped at chest height.",
+      "movement": "Step forward into a lunge, then turn your chest and arms towards the side of the front leg. Turn back to the centre and push through the front foot to stand.",
+      "cue": "Rotate from your upper back while your hips and front knee stay pointing forwards.",
+      "mistake": "Avoid letting the front knee follow the rotation.",
+      "alternatives": [
+        "Medicine Ball Rotational Lunge",
+        "Bodyweight Forward Lunge"
+      ],
+      "asset": "guide_lunge_with_rotation",
+      "phases": [
+        "Lunge with hands at the chest",
+        "Turn towards the front leg"
+      ],
+      "accessible_description": "Lunge with Rotation. Stand tall with your feet hip-width apart and your hands clasped at chest height. Step forward into a lunge, then turn your chest and arms towards the side of the front leg. Turn back to the centre and push through the front foot to stand.",
+      "matrix_rows": [
+        75
+      ],
+      "illustration_batch": 4,
+      "notes": ""
+    },
+    {
+      "id": "medicine-ball-rotational-lunge",
+      "name": "Medicine Ball Rotational Lunge",
+      "aliases": [
+        "Med Ball Lunge with Twist"
+      ],
+      "category": "Unilateral",
+      "region": "LOWER",
+      "mode": "WEIGHTED",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "TRUNK",
+        "SHOULDERS"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        [
+          "MEDICINE_BALL"
+        ]
+      ],
+      "equipment_label": "medicine ball",
+      "count": "EACH_SIDE",
+      "load": "TOTAL",
+      "pattern": "split",
+      "setup": "Stand tall holding a medicine ball in front of your chest with both hands.",
+      "movement": "Step forward into a lunge, then move the ball across towards the side of the front leg by turning your chest. Bring it back to the centre and push through the front foot to stand.",
+      "cue": "Keep the ball close and rotate from your upper back.",
+      "mistake": "Avoid letting the front knee follow the rotation or swinging the ball.",
+      "alternatives": [
+        "Lunge with Rotation",
+        "Pallof Press"
+      ],
+      "asset": "guide_medicine_ball_rotational_lunge",
+      "phases": [
+        "Lunge holding the ball",
+        "Turn the ball towards the front leg"
+      ],
+      "accessible_description": "Medicine Ball Rotational Lunge. Stand tall holding a medicine ball in front of your chest with both hands. Step forward into a lunge, then move the ball across towards the side of the front leg by turning your chest. Bring it back to the centre and push through the front foot to stand.",
+      "matrix_rows": [
+        76
+      ],
+      "illustration_batch": 4,
+      "notes": ""
+    },
+    {
+      "id": "stationary-split-squat",
+      "name": "Dumbbell Split Squat",
+      "aliases": [
+        "Stationary Lunge",
+        "Static Lunge",
+        "Kettlebell Split Squat"
+      ],
+      "category": "Unilateral",
+      "region": "LOWER",
+      "mode": "WEIGHTED",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "HAMSTRINGS",
+        "TRUNK"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        [
+          "DUMBBELLS"
+        ],
+        [
+          "KETTLEBELLS"
+        ]
+      ],
+      "equipment_label": "dumbbells or kettlebells",
+      "count": "EACH_SIDE",
+      "load": "EACH_IMPLEMENT",
+      "pattern": "split",
+      "setup": "Stand in a long split stance with both feet on the floor, holding a dumbbell or kettlebell in each hand at your sides.",
+      "movement": "Lower straight down until the back knee is just above the floor, then push through the front foot to rise. Keep your feet in place for every repetition, then switch legs.",
+      "cue": "Drop straight down rather than forwards.",
+      "mistake": "Avoid shortening the stance so much that the front heel lifts.",
+      "alternatives": [
+        "Bodyweight Split Squat",
+        "Bulgarian Split Squat"
+      ],
+      "asset": "guide_stationary_split_squat",
+      "phases": [
+        "Split stance, weights at sides",
+        "Lower straight down"
+      ],
+      "accessible_description": "Dumbbell Split Squat. Stand in a long split stance with both feet on the floor, holding a dumbbell or kettlebell in each hand at your sides. Lower straight down until the back knee is just above the floor, then push through the front foot to rise. Keep your feet in place for every repetition, then switch legs.",
+      "matrix_rows": [
+        77
+      ],
+      "illustration_batch": 4,
+      "notes": "Proposed name changed from the matrix's \"Split Squat\" to \"Dumbbell Split Squat\" so it cannot be confused with `split-squat` (Bulgarian). Check alias collisions with `split-squat` at integration."
+    },
+    {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat",
+      "aliases": [
+        "Bodyweight Stationary Lunge",
+        "Unweighted Split Squat"
+      ],
+      "category": "Unilateral",
+      "region": "LOWER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "TRUNK"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        []
+      ],
+      "equipment_label": "bodyweight",
+      "count": "EACH_SIDE",
+      "load": "NONE",
+      "pattern": "split",
+      "setup": "Stand in a long split stance with both feet on the floor and your hands on your hips.",
+      "movement": "Lower straight down until the back knee is just above the floor, then push through the front foot to rise. Keep your feet in place for every repetition, then switch legs.",
+      "cue": "Drop straight down and keep your trunk upright.",
+      "mistake": "Avoid letting the front knee cave inward.",
+      "alternatives": [
+        "Dumbbell Split Squat",
+        "Bodyweight Reverse Lunge"
+      ],
+      "asset": "guide_bodyweight_split_squat",
+      "phases": [
+        "Split stance",
+        "Lower straight down"
+      ],
+      "accessible_description": "Bodyweight Split Squat. Stand in a long split stance with both feet on the floor and your hands on your hips. Lower straight down until the back knee is just above the floor, then push through the front foot to rise. Keep your feet in place for every repetition, then switch legs.",
+      "matrix_rows": [
+        78
+      ],
+      "illustration_batch": 4,
+      "notes": ""
+    },
+    {
+      "id": "clock-lunge",
+      "name": "Clock Lunge",
+      "aliases": [
+        "Multidirectional Lunge",
+        "Around-the-Clock Lunge"
+      ],
+      "category": "Unilateral",
+      "region": "LOWER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES",
+        "HIP_ADDUCTORS"
+      ],
+      "secondary": [
+        "TRUNK"
+      ],
+      "suitability": "INTERMEDIATE",
+      "equipment_alternatives": [
+        []
+      ],
+      "equipment_label": "bodyweight",
+      "count": "EACH_SIDE",
+      "load": "NONE",
+      "pattern": "split",
+      "setup": "Stand tall with your feet together and imagine a clock face on the floor around you.",
+      "movement": "With one leg, lunge forwards, then to the side, then backwards, returning to standing between each. One round of all three lunges is one repetition. Finish the rounds on one leg, then switch.",
+      "cue": "Return fully to standing between directions and keep the standing foot planted.",
+      "mistake": "Avoid rushing the direction changes or letting the knee cave inward.",
+      "alternatives": [
+        "Bodyweight Lateral Lunge",
+        "Bodyweight Forward Lunge"
+      ],
+      "asset": "guide_clock_lunge",
+      "phases": [
+        "Lunge forwards",
+        "Lunge to the side",
+        "Lunge backwards"
+      ],
+      "accessible_description": "Clock Lunge. Stand tall with your feet together and imagine a clock face on the floor around you. With one leg, lunge forwards, then to the side, then backwards, returning to standing between each. One round of all three lunges is one repetition. Finish the rounds on one leg, then switch.",
+      "matrix_rows": [
+        79
+      ],
+      "illustration_batch": 4,
+      "notes": "Repetition = one round of forward, side and back lunge on one leg."
+    },
+    {
+      "id": "lateral-squat-walk",
+      "name": "Lateral Squat Walk",
+      "aliases": [
+        "Crab Walk (Upright)",
+        "Side Squat Walk",
+        "Bodyweight Lateral Walk"
+      ],
+      "category": "Hip stability",
+      "region": "LOWER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "HIP_STABILITY"
+      ],
+      "primary": [
+        "GLUTES"
+      ],
+      "secondary": [
+        "QUADS"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        []
+      ],
+      "equipment_label": "bodyweight",
+      "count": "EACH_DIRECTION",
+      "load": "NONE",
+      "pattern": "hip",
+      "setup": "Stand with your feet hip-width apart and lower into a quarter squat with your chest up.",
+      "movement": "Step sideways with one foot, then follow with the other, staying in the squat. Take the planned steps in one direction, then return the other way. Count one lead step as one repetition.",
+      "cue": "Stay at the same squat height throughout.",
+      "mistake": "Avoid standing up between steps or letting your feet click together.",
+      "alternatives": [
+        "Lateral Band Walk",
+        "Bodyweight Lateral Lunge"
+      ],
+      "asset": "guide_lateral_squat_walk",
+      "phases": [
+        "Quarter squat",
+        "Step sideways"
+      ],
+      "accessible_description": "Lateral Squat Walk. Stand with your feet hip-width apart and lower into a quarter squat with your chest up. Step sideways with one foot, then follow with the other, staying in the squat. Take the planned steps in one direction, then return the other way. Count one lead step as one repetition.",
+      "matrix_rows": [
+        47
+      ],
+      "illustration_batch": 4,
+      "notes": "Upright squat-position side steps; not a reverse tabletop crawl. Needs `lateral-squat-walk` in the each-direction set."
+    },
+    {
+      "id": "box-pistol-squat",
+      "name": "Box Pistol Squat",
+      "aliases": [
+        "Pistol Squat to Box",
+        "Single-Leg Box Squat"
+      ],
+      "category": "Unilateral",
+      "region": "LOWER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "TRUNK"
+      ],
+      "suitability": "INTERMEDIATE",
+      "equipment_alternatives": [
+        [
+          "PLYOMETRIC_BOX"
+        ],
+        [
+          "BENCH"
+        ]
+      ],
+      "equipment_label": "bench",
+      "count": "EACH_SIDE",
+      "load": "NONE",
+      "pattern": "squat",
+      "setup": "Stand on one leg in front of a box or bench with the other leg held straight out in front and your arms forward.",
+      "movement": "Sit back under control on the standing leg until you lightly touch the box, then stand back up on the same leg without rocking.",
+      "cue": "Touch the box lightly rather than sitting down fully.",
+      "mistake": "Avoid dropping onto the box or using momentum to stand.",
+      "alternatives": [
+        "Pistol Squat",
+        "Eccentric Pistol Squat"
+      ],
+      "asset": "guide_box_pistol_squat",
+      "phases": [
+        "Stand on one leg facing away from the box",
+        "Lower to touch the box"
+      ],
+      "accessible_description": "Box Pistol Squat. Stand on one leg in front of a box or bench with the other leg held straight out in front and your arms forward. Sit back under control on the standing leg until you lightly touch the box, then stand back up on the same leg without rocking.",
+      "matrix_rows": [
+        86
+      ],
+      "illustration_batch": 5,
+      "notes": ""
+    },
+    {
+      "id": "elevated-pistol-squat",
+      "name": "Elevated Pistol Squat",
+      "aliases": [
+        "Box-Standing Pistol Squat",
+        "Deficit Pistol Squat"
+      ],
+      "category": "Unilateral",
+      "region": "LOWER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "TRUNK"
+      ],
+      "suitability": "TECHNICAL",
+      "equipment_alternatives": [
+        [
+          "PLYOMETRIC_BOX"
+        ],
+        [
+          "STABLE_STEP"
+        ]
+      ],
+      "equipment_label": "stable step",
+      "count": "EACH_SIDE",
+      "load": "NONE",
+      "pattern": "squat",
+      "setup": "Stand on one leg on the edge of a stable box or step, with the other leg free to hang below the edge.",
+      "movement": "Lower into a pistol squat on the standing leg, letting the free leg drop below the level of the box instead of holding it level. Stand back up on the same leg.",
+      "cue": "Keep the standing heel down and the knee over the toes.",
+      "mistake": "Avoid letting the box tip or the standing knee cave inward.",
+      "alternatives": [
+        "Box Pistol Squat",
+        "Pistol Squat"
+      ],
+      "asset": "guide_elevated_pistol_squat",
+      "phases": [
+        "Stand on one leg at the box edge",
+        "Lower with the free leg below the edge"
+      ],
+      "accessible_description": "Elevated Pistol Squat. Stand on one leg on the edge of a stable box or step, with the other leg free to hang below the edge. Lower into a pistol squat on the standing leg, letting the free leg drop below the level of the box instead of holding it level. Stand back up on the same leg.",
+      "matrix_rows": [
+        87,
+        88
+      ],
+      "illustration_batch": 5,
+      "notes": "D-6: elevated and deficit pistols share the same setup (standing on a raised surface so the free leg can drop below it), so they are proposed as one ID with \"Deficit Pistol Squat\" as an alias. Confirm at art review; if the owner's deficit version differs, split before integration. Owner approved consolidation where equivalent (9 December)."
+    },
+    {
+      "id": "counterbalance-pistol-squat",
+      "name": "Counterbalance Pistol Squat",
+      "aliases": [
+        "Counterweight Pistol Squat"
+      ],
+      "category": "Unilateral",
+      "region": "LOWER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "TRUNK"
+      ],
+      "suitability": "INTERMEDIATE",
+      "equipment_alternatives": [
+        [
+          "WEIGHT_PLATE"
+        ],
+        [
+          "KETTLEBELLS"
+        ],
+        [
+          "DUMBBELLS"
+        ]
+      ],
+      "equipment_label": "weight plate",
+      "count": "EACH_SIDE",
+      "load": "NONE",
+      "pattern": "squat",
+      "setup": "Stand on one leg, holding a light plate, kettlebell or dumbbell in both hands at chest height, with the other leg slightly forward.",
+      "movement": "Push the weight forward as you lower into a pistol squat on the standing leg, using it to balance. Stand back up, bringing the weight back to your chest.",
+      "cue": "Reach the weight forward only as far as you need to stay balanced.",
+      "mistake": "Avoid choosing a heavy counterweight; it is a balance aid, not a load.",
+      "alternatives": [
+        "Pistol Squat",
+        "Box Pistol Squat"
+      ],
+      "asset": "guide_counterbalance_pistol_squat",
+      "phases": [
+        "Stand on one leg with weight at the chest",
+        "Push the weight forward and lower"
+      ],
+      "accessible_description": "Counterbalance Pistol Squat. Stand on one leg, holding a light plate, kettlebell or dumbbell in both hands at chest height, with the other leg slightly forward. Push the weight forward as you lower into a pistol squat on the standing leg, using it to balance. Stand back up, bringing the weight back to your chest.",
+      "matrix_rows": [
+        89
+      ],
+      "illustration_batch": 5,
+      "notes": "D-7: REPS_ONLY so the counterweight is never treated as load or a PB. The counterweight is recorded in the optional 7D setting field."
+    },
+    {
+      "id": "eccentric-pistol-squat",
+      "name": "Eccentric Pistol Squat",
+      "aliases": [
+        "Negative Pistol Squat"
+      ],
+      "category": "Unilateral",
+      "region": "LOWER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "TRUNK"
+      ],
+      "suitability": "INTERMEDIATE",
+      "equipment_alternatives": [
+        []
+      ],
+      "equipment_label": "bodyweight",
+      "count": "EACH_SIDE",
+      "load": "NONE",
+      "pattern": "squat",
+      "setup": "Stand on one leg with the other leg held straight in front and your arms forward.",
+      "movement": "Lower slowly on the standing leg for about three to five seconds to the deepest position you can control. Put the other foot down and stand up on both legs before the next repetition.",
+      "cue": "Make the lowering slow and even all the way down.",
+      "mistake": "Avoid dropping quickly at the bottom.",
+      "alternatives": [
+        "Box Pistol Squat",
+        "Pistol Squat"
+      ],
+      "asset": "guide_eccentric_pistol_squat",
+      "phases": [
+        "Stand on one leg",
+        "Lower slowly to the bottom"
+      ],
+      "accessible_description": "Eccentric Pistol Squat. Stand on one leg with the other leg held straight in front and your arms forward. Lower slowly on the standing leg for about three to five seconds to the deepest position you can control. Put the other foot down and stand up on both legs before the next repetition.",
+      "matrix_rows": [
+        90
+      ],
+      "illustration_batch": 5,
+      "notes": ""
+    },
+    {
+      "id": "weighted-pistol-squat",
+      "name": "Weighted Pistol Squat",
+      "aliases": [
+        "Dumbbell Pistol Squat",
+        "Goblet Pistol Squat",
+        "Kettlebell Pistol Squat"
+      ],
+      "category": "Unilateral",
+      "region": "LOWER",
+      "mode": "WEIGHTED_BODYWEIGHT",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "TRUNK"
+      ],
+      "suitability": "TECHNICAL",
+      "equipment_alternatives": [
+        [
+          "DUMBBELLS"
+        ],
+        [
+          "KETTLEBELLS"
+        ]
+      ],
+      "equipment_label": "dumbbell or kettlebell",
+      "count": "EACH_SIDE",
+      "load": "EACH_IMPLEMENT",
+      "pattern": "squat",
+      "setup": "Stand on one leg holding one dumbbell or kettlebell close to your chest, with the other leg held straight in front.",
+      "movement": "Lower into a full pistol squat on the standing leg with the weight held at your chest, then stand back up on the same leg.",
+      "cue": "Keep the weight close to your chest and the standing heel down.",
+      "mistake": "Avoid adding load before you can do unweighted pistol squats with control.",
+      "alternatives": [
+        "Pistol Squat",
+        "Counterbalance Pistol Squat"
+      ],
+      "asset": "guide_weighted_pistol_squat",
+      "phases": [
+        "Stand on one leg, weight at the chest",
+        "Lower to a full pistol"
+      ],
+      "accessible_description": "Weighted Pistol Squat. Stand on one leg holding one dumbbell or kettlebell close to your chest, with the other leg held straight in front. Lower into a full pistol squat on the standing leg with the weight held at your chest, then stand back up on the same leg.",
+      "matrix_rows": [
+        91,
+        92
+      ],
+      "illustration_batch": 5,
+      "notes": "Held at the chest as added load, unlike the counterbalance version. Load is the one implement."
+    },
+    {
+      "id": "shrimp-squat",
+      "name": "Shrimp Squat",
+      "aliases": [
+        "Shrimp Pistol"
+      ],
+      "category": "Unilateral",
+      "region": "LOWER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "TRUNK"
+      ],
+      "suitability": "TECHNICAL",
+      "equipment_alternatives": [
+        []
+      ],
+      "equipment_label": "bodyweight",
+      "count": "EACH_SIDE",
+      "load": "NONE",
+      "pattern": "squat",
+      "setup": "Stand on one leg, bend the other knee and hold that foot behind you with the hand on the same side.",
+      "movement": "Lower on the standing leg until the knee of the held leg lightly touches the floor, then stand back up.",
+      "cue": "Lean your trunk forward slightly to stay balanced over the standing foot.",
+      "mistake": "Avoid letting the back knee crash into the floor.",
+      "alternatives": [
+        "Skater Squat",
+        "Bodyweight Reverse Lunge"
+      ],
+      "asset": "guide_shrimp_squat",
+      "phases": [
+        "Stand on one leg holding the rear foot",
+        "Lower until the rear knee touches"
+      ],
+      "accessible_description": "Shrimp Squat. Stand on one leg, bend the other knee and hold that foot behind you with the hand on the same side. Lower on the standing leg until the knee of the held leg lightly touches the floor, then stand back up.",
+      "matrix_rows": [
+        93
+      ],
+      "illustration_batch": 5,
+      "notes": "Distinct from the skater squat: the rear foot is held in the hand."
+    },
+    {
+      "id": "skater-squat",
+      "name": "Skater Squat",
+      "aliases": [
+        "Single-Leg Skater Squat"
+      ],
+      "category": "Unilateral",
+      "region": "LOWER",
+      "mode": "BODYWEIGHT",
+      "profile": "REPS_ONLY",
+      "roles": [
+        "UNILATERAL",
+        "SQUAT"
+      ],
+      "primary": [
+        "QUADS",
+        "GLUTES"
+      ],
+      "secondary": [
+        "HAMSTRINGS",
+        "TRUNK"
+      ],
+      "suitability": "INTERMEDIATE",
+      "equipment_alternatives": [
+        []
+      ],
+      "equipment_label": "bodyweight",
+      "count": "EACH_SIDE",
+      "load": "NONE",
+      "pattern": "squat",
+      "setup": "Stand on one leg with the other knee bent so that foot is lifted behind you, arms forward. Place a folded mat behind you if you like.",
+      "movement": "Lower on the standing leg, hinging forwards slightly, until the knee of the free leg lightly touches the floor or mat. Stand back up without holding the rear foot.",
+      "cue": "Reach your arms forwards to balance as your hips move back.",
+      "mistake": "Avoid pushing off the rear knee to stand.",
+      "alternatives": [
+        "Shrimp Squat",
+        "Bodyweight Split Squat"
+      ],
+      "asset": "guide_skater_squat",
+      "phases": [
+        "Stand on one leg, rear foot lifted",
+        "Lower until the rear knee touches"
+      ],
+      "accessible_description": "Skater Squat. Stand on one leg with the other knee bent so that foot is lifted behind you, arms forward. Place a folded mat behind you if you like. Lower on the standing leg, hinging forwards slightly, until the knee of the free leg lightly touches the floor or mat. Stand back up without holding the rear foot.",
+      "matrix_rows": [
+        94
+      ],
+      "illustration_batch": 5,
+      "notes": "The rear foot is free (not held), unlike the shrimp squat."
+    },
+    {
+      "category": "Biceps",
+      "region": "UPPER",
+      "mode": "WEIGHTED",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "ISOLATION"
+      ],
+      "primary": [
+        "BICEPS"
+      ],
+      "secondary": [
+        "FOREARMS"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        [
+          "DUMBBELLS",
+          "WALL"
+        ]
+      ],
+      "equipment_label": "dumbbells + wall",
+      "load": "EACH_IMPLEMENT",
+      "pattern": "curl",
+      "illustration_batch": 6,
+      "id": "wall-supported-dumbbell-curl",
+      "name": "Wall-Supported Dumbbell Curl",
+      "aliases": [
+        "Wall Curl",
+        "Dumbbell Wall Curl",
+        "Back-to-Wall Curl",
+        "Strict Curl",
+        "Strict Dumbbell Curl"
+      ],
+      "count": "STANDARD",
+      "setup": "Stand with your upper back and the back of your head against a wall and your feet a small step forward, holding a dumbbell in each hand at your sides with your palms facing forwards.",
+      "movement": "Keeping your upper back on the wall, curl both dumbbells up by bending only at the elbows, then lower them slowly until your arms are straight.",
+      "cue": "Keep your elbows by your sides and your upper back touching the wall throughout.",
+      "mistake": "Avoid swinging, leaning away from the wall or letting your elbows drift forward.",
+      "alternatives": [
+        "Dumbbell Curl",
+        "Wall-Supported Hammer Curl"
+      ],
+      "asset": "guide_wall_supported_dumbbell_curl",
+      "phases": [
+        "Upper back on the wall, palms forward",
+        "Curl up without leaving the wall"
+      ],
+      "matrix_rows": [
+        157
+      ],
+      "notes": "Owner approved 9 December 2026. Both arms curl together; load is one dumbbell of the pair.",
+      "accessible_description": "Wall-Supported Dumbbell Curl. Stand with your upper back and the back of your head against a wall and your feet a small step forward, holding a dumbbell in each hand at your sides with your palms facing forwards. Keeping your upper back on the wall, curl both dumbbells up by bending only at the elbows, then lower them slowly until your arms are straight."
+    },
+    {
+      "category": "Biceps",
+      "region": "UPPER",
+      "mode": "WEIGHTED",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "ISOLATION"
+      ],
+      "primary": [
+        "BICEPS"
+      ],
+      "secondary": [
+        "FOREARMS"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        [
+          "DUMBBELLS",
+          "WALL"
+        ]
+      ],
+      "equipment_label": "dumbbells + wall",
+      "load": "EACH_IMPLEMENT",
+      "pattern": "curl",
+      "illustration_batch": 6,
+      "id": "wall-supported-hammer-curl",
+      "name": "Wall-Supported Hammer Curl",
+      "aliases": [
+        "Wall Hammer Curl",
+        "Strict Hammer Curl"
+      ],
+      "count": "STANDARD",
+      "setup": "Stand with your upper back and the back of your head against a wall and your feet a small step forward, holding a dumbbell in each hand at your sides with your palms facing your thighs.",
+      "movement": "Keeping your upper back on the wall and your palms facing each other, curl both dumbbells up by bending only at the elbows, then lower them slowly.",
+      "cue": "Thumbs stay on top and the wrists stay straight; the elbows stay by your sides.",
+      "mistake": "Avoid swinging, leaning away from the wall or turning the palms up.",
+      "alternatives": [
+        "Hammer Curl",
+        "Wall-Supported Dumbbell Curl"
+      ],
+      "asset": "guide_wall_supported_hammer_curl",
+      "phases": [
+        "Upper back on the wall, palms in",
+        "Curl up with a neutral grip"
+      ],
+      "matrix_rows": [
+        158
+      ],
+      "notes": "Owner approved 9 December 2026. Neutral grip; both arms curl together; load is one dumbbell of the pair.",
+      "accessible_description": "Wall-Supported Hammer Curl. Stand with your upper back and the back of your head against a wall and your feet a small step forward, holding a dumbbell in each hand at your sides with your palms facing your thighs. Keeping your upper back on the wall and your palms facing each other, curl both dumbbells up by bending only at the elbows, then lower them slowly."
+    },
+    {
+      "category": "Biceps",
+      "region": "UPPER",
+      "mode": "WEIGHTED",
+      "profile": "LOAD_REPS",
+      "roles": [
+        "ISOLATION"
+      ],
+      "primary": [
+        "BICEPS"
+      ],
+      "secondary": [
+        "FOREARMS"
+      ],
+      "suitability": "BEGINNER_FRIENDLY",
+      "equipment_alternatives": [
+        [
+          "DUMBBELLS",
+          "WALL"
+        ]
+      ],
+      "equipment_label": "dumbbells + wall",
+      "load": "EACH_IMPLEMENT",
+      "pattern": "curl",
+      "illustration_batch": 6,
+      "id": "wall-supported-alternating-dumbbell-curl",
+      "name": "Wall-Supported Alternating Dumbbell Curl",
+      "aliases": [
+        "Alternating Wall Curl",
+        "Strict Alternating Curl",
+        "Strict Alternating Dumbbell Curl"
+      ],
+      "count": "EACH_SIDE",
+      "setup": "Stand with your upper back and the back of your head against a wall and your feet a small step forward, holding a dumbbell in each hand at your sides with your palms facing forwards.",
+      "movement": "Keeping your upper back on the wall, curl one dumbbell up by bending only at the elbow and lower it slowly, then curl the other arm. Count repetitions for each arm.",
+      "cue": "The working elbow stays by your side and your upper back stays on the wall; the resting arm stays still.",
+      "mistake": "Avoid twisting your torso or rocking off the wall as you switch arms.",
+      "alternatives": [
+        "Dumbbell Curl",
+        "Wall-Supported Dumbbell Curl"
+      ],
+      "asset": "guide_wall_supported_alternating_dumbbell_curl",
+      "phases": [
+        "Upper back on the wall, palms forward",
+        "One arm curls while the other stays long"
+      ],
+      "matrix_rows": [
+        159
+      ],
+      "notes": "Owner approved 9 December 2026. Repetitions are counted per arm (EACH_SIDE): a set of 10 means 10 curls with each arm. Load is one dumbbell of the pair.",
+      "accessible_description": "Wall-Supported Alternating Dumbbell Curl. Stand with your upper back and the back of your head against a wall and your feet a small step forward, holding a dumbbell in each hand at your sides with your palms facing forwards. Keeping your upper back on the wall, curl one dumbbell up by bending only at the elbow and lower it slowly, then curl the other arm. Count repetitions for each arm."
+    }
+  ],
+  "corrections": [
+    {
+      "id": "walking-lunge",
+      "finding": "F24-01",
+      "batch": 1,
+      "current": "Barbell entry; art and guide show bodyweight",
+      "change": "New loaded art (barbell on the upper back); guide setup updated to a barbell; ID, name, profile and history unchanged. Bodyweight users now have bodyweight-walking-lunge (integrated in 7B.2)."
+    },
+    {
+      "id": "pistol-squat",
+      "finding": "F24-03",
+      "batch": 1,
+      "current": "Bodyweight REPS_ONLY; guide describes an assisted pistol",
+      "change": "New unsupported-pistol art and guide; assisted versions are separate (assisted-pistol-squat). Profile and history unchanged."
+    },
+    {
+      "id": "cossack-squat",
+      "finding": "F24-02",
+      "batch": 1,
+      "current": "Barbell + squat rack, LOAD_REPS (TOTAL); guide unloaded",
+      "change": "Art and guide must show the stored barbell meaning (bar across the upper back). Batch 1 spec #3 is revised from goblet to barbell: adding dumbbell or kettlebell alternatives would switch the derived load convention to EACH_IMPLEMENT for existing barbell sets."
+    },
+    {
+      "id": "tibialis-raise",
+      "finding": "F24-03 / D-13",
+      "batch": 1,
+      "current": "WEIGHTED LOAD_REPS; guide shows a bodyweight wall raise",
+      "change": "Kept as the loaded variation (plate or tib bar over the feet). The bodyweight wall/toe raise is added in 7C (C-6). Profile and history unchanged."
+    }
+  ],
+  "deferred": [
+    "kneeling adductor slide (C-1)",
+    "upward rope pull (C-2)",
+    "suitcase lunge (row 82)"
+  ]
+}

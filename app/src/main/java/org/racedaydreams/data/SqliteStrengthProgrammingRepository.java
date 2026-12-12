@@ -577,9 +577,7 @@ public final class SqliteStrengthProgrammingRepository extends SqliteStoreAccess
                     throw invalid("missing target or excluded exercise");
                 var m = ExerciseMetadataCatalog.find(slot.exercise().id());
                 if (m != null) {
-                    if (!ExerciseCatalog.definition(slot.exercise().id())
-                                    .exercise()
-                                    .equals(slot.exercise())
+                    if (!ExerciseCatalog.recognises(slot.exercise())
                             || !m.equipment().availableWith(p.settings().equipment()))
                         throw invalid("canonical exercise setup");
                 } else {

@@ -1038,6 +1038,8 @@ private val GYM_EQUIPMENT =
         "band anchor",
         "stable step",
         "full gym",
+        // Specialist: never implied by "full gym" or "machines" (0.24 Part 7D).
+        "endless rope machine",
     )
 
 private fun gymEnumLabel(value: String) =

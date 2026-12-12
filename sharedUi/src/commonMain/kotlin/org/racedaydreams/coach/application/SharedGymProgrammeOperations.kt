@@ -109,7 +109,13 @@ class SharedGymProgrammeOperations(
         exercises: List<StrengthExercise>,
     ): List<StrengthExercise> {
         val definition = ExerciseCatalog.definition(from)
-        return ExerciseSearch.search(exercises, query, emptySet(), emptyList(), emptySet())
+        return ExerciseSearch.search(
+                ExerciseCatalog.selectable(exercises),
+                query,
+                emptySet(),
+                emptyList(),
+                emptySet(),
+            )
             .filter { candidate ->
                 val alternative = ExerciseCatalog.definition(candidate.id())
                 candidate.id() != from &&

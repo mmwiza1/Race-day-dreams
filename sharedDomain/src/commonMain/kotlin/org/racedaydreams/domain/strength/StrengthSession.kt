@@ -1,5 +1,6 @@
 package org.racedaydreams.domain.strength
 
+import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 import org.racedaydreams.domain.coaching.Immutable
 import org.racedaydreams.domain.time.*
@@ -14,7 +15,9 @@ data class StrengthSession(
     private var notes: String?,
     private var exercises: List<ExerciseSets>?,
 ) {
-    data class SetEntry(
+    data class SetEntry
+    @JvmOverloads
+    constructor(
         private val id: String?,
         private val reps: Int,
         private val kilograms: Double,
@@ -23,6 +26,23 @@ data class StrengthSession(
         private val durationSeconds: Long?,
         private val distanceMetres: Double?,
         private val repetitionsInReserve: Double?,
+        /**
+         * 0.24 Part 7D. Optional band colour or machine setting, as the user wrote it. It is a
+         * label only: never kilograms, never volume and never a personal best.
+         */
+        private val setting: String? = null,
+        /** 0.24 Part 7D. This set followed the previous one immediately at a reduced load. */
+        private val dropSet: Boolean = false,
+        /**
+         * 0.24 Part 7D. How the count was entered. Null for sets saved before 0.24, whose meaning
+         * is "as recorded" and is never reinterpreted.
+         */
+        private val countBasis: ExerciseConventions.Count? = null,
+        /**
+         * 0.24 Part 7D. Whether [kilograms] is the whole load or one hand-held implement. Null for
+         * sets saved before 0.24 (unknown, shown as before) and for unloaded sets.
+         */
+        private val loadBasis: ExerciseConventions.Load? = null,
     ) {
         constructor(
             id: String?,
@@ -80,7 +100,55 @@ data class StrengthSession(
                 "Record RPE or rep-based RIR, not both."
             }
             checkRpe(rpe)
+            require(
+                setting == null ||
+                    setting.length in 1..40 &&
+                        setting == setting.trim() &&
+                        setting.none { it < ' ' }
+            ) {
+                "Write the band or machine setting in 1 to 40 characters."
+            }
+            require(!dropSet || !warmUp) { "A warm-up set cannot be a drop set." }
+            require(
+                loadBasis == null || loadBasis != ExerciseConventions.Load.NONE && kilograms > 0
+            ) {
+                "A load basis needs a recorded load."
+            }
         }
+
+        fun setting(): String? = setting
+
+        fun dropSet(): Boolean = dropSet
+
+        fun countBasis(): ExerciseConventions.Count? = countBasis
+
+        fun loadBasis(): ExerciseConventions.Load? = loadBasis
+
+        /** True when the set carries any 0.24 detail; older sets never do. */
+        fun hasDetails(): Boolean =
+            setting != null || dropSet || countBasis != null || loadBasis != null
+
+        /** The same set with 0.24 details; values and identity are unchanged. */
+        fun withDetails(
+            setting: String?,
+            dropSet: Boolean,
+            countBasis: ExerciseConventions.Count?,
+            loadBasis: ExerciseConventions.Load?,
+        ): SetEntry =
+            SetEntry(
+                id,
+                reps,
+                kilograms,
+                rpe,
+                warmUp,
+                durationSeconds,
+                distanceMetres,
+                repetitionsInReserve,
+                setting,
+                dropSet,
+                countBasis,
+                loadBasis,
+            )
 
         fun coachingRpe(): Double? = rpe ?: repetitionsInReserve?.let { 10 - it }
 
@@ -101,7 +169,11 @@ data class StrengthSession(
         fun repetitionsInReserve(): Double? = repetitionsInReserve
 
         override fun toString(): String =
-            "SetEntry[id=$id, reps=$reps, kilograms=$kilograms, rpe=$rpe, warmUp=$warmUp, durationSeconds=$durationSeconds, distanceMetres=$distanceMetres, repetitionsInReserve=$repetitionsInReserve]"
+            "SetEntry[id=$id, reps=$reps, kilograms=$kilograms, rpe=$rpe, warmUp=$warmUp, durationSeconds=$durationSeconds, distanceMetres=$distanceMetres, repetitionsInReserve=$repetitionsInReserve" +
+                (if (hasDetails())
+                    ", setting=$setting, dropSet=$dropSet, countBasis=$countBasis, loadBasis=$loadBasis"
+                else "") +
+                "]"
     }
 
     data class ExerciseSets(

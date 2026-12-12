@@ -56,8 +56,33 @@ fun StrengthTrend(points: List<StrengthProgression.Point>, state: CoachUiState) 
                 }
             }
             .semantics {
+                // A24-05: long histories are summarised; each point is reachable with actions.
+                val spoken =
+                    if (dated.size <= 8) "Recorded evidence points: $summary."
+                    else
+                        "${dated.size} recorded evidence points from ${decimal(lo)} to ${decimal(hi)}."
                 contentDescription =
-                    "Strength PB progression. Recorded evidence points: $summary. Lines only connect recorded points; unknown dates are not plotted."
+                    "Strength PB progression. $spoken Lines only connect recorded points; unknown dates are not plotted."
+                val index = dated.indexOfFirst { it.id() == selected }
+                dated.getOrNull(index)?.let { p ->
+                    stateDescription =
+                        "Selected ${shortDate(requireNotNull(p.date()))}, ${decimal(value(p))}"
+                }
+                customActions =
+                    listOf(
+                        androidx.compose.ui.semantics.CustomAccessibilityAction("Next point") {
+                            selected = dated[(index + 1).coerceAtMost(dated.lastIndex)].id()
+                            true
+                        },
+                        androidx.compose.ui.semantics.CustomAccessibilityAction("Previous point") {
+                            selected =
+                                dated[
+                                        (if (index < 0) dated.lastIndex else index - 1)
+                                            .coerceAtLeast(0)]
+                                    .id()
+                            true
+                        },
+                    )
             }
     ) {
         val pad = 12.dp.toPx()

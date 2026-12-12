@@ -269,7 +269,11 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
 
         @JvmStatic
         fun available(id: String?, equipment: Set<String>): Boolean {
-            if ("full gym" in equipment) return ExerciseCatalog.definition(id) != null
+            if ("full gym" in equipment)
+                return ExerciseCatalog.definition(id) != null &&
+                    ExerciseMetadataCatalog.find(id)
+                        ?.equipment()
+                        ?.availableWith(GymNowWorkouts.capabilities(equipment)) != false
             val definition = ExerciseCatalog.definition(id) ?: return false
             val known = id!!
             if (definition.equipment() in setOf("resistance bands", "stable step"))
@@ -413,7 +417,7 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                     )
             }
             if (settings.goal() == GymProgramme.Goal.SUPPORT_RUNNING && lower)
-                ids.add(pick("calf-raise", "single-leg-calf-raise-bodyweight"))
+                ids.add(pick("standing-calf-raise", "single-leg-calf-raise-bodyweight"))
             if (settings.minutes() >= 45 && ids.size < 5 && "plank" !in excluded) ids.add("plank")
             if (settings.minutes() >= 60 && upper)
                 ids.add(

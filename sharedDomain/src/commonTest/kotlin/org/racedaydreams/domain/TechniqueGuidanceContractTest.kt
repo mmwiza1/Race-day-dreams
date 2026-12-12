@@ -6,7 +6,7 @@ import org.racedaydreams.domain.strength.*
 class TechniqueGuidanceContractTest {
     @Test
     fun everyCanonicalExerciseRetainsItsCompleteOriginalGuideAndArtwork() {
-        assertEquals(246, ExerciseCatalog.exercises().size)
+        assertEquals(311, ExerciseCatalog.exercises().size)
         for (exercise in ExerciseCatalog.exercises()) {
             val guide = assertNotNull(TechniqueGuide.forExercise(exercise.id()))
             val art = assertNotNull(TechniqueIllustrations.forExercise(exercise.id()))
@@ -101,7 +101,9 @@ class TechniqueGuidanceContractTest {
             TechniqueIllustrations.forExercise("calf-raise")!!.asset(),
         )
         assertEquals(
-            TechniqueIllustrations.forExercise("walking-lunge"),
+            // 0.24 7C: the routine lunge is bodyweight; walking-lunge shows the barbell guide since
+            // I-3.
+            TechniqueIllustrations.forExercise("bodyweight-walking-lunge"),
             TechniqueIllustrations.forRoutine("lunge"),
         )
         assertEquals(

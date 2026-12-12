@@ -76,6 +76,7 @@ object StrengthEvidenceJson {
         put("seconds", set.durationSeconds()?.let { JsonPrimitive(it) } ?: JsonNull)
         put("metres", StoredJson.nullable(set.distanceMetres()))
         put("rir", StoredJson.nullable(set.repetitionsInReserve()))
+        SetDetailsJson.write(this, set)
     }
 
     fun decodeSession(text: String): StrengthSession = readSession(StoredJson.objectValue(text))
@@ -98,6 +99,9 @@ object StrengthEvidenceJson {
         )
 
     internal fun readSet(row: JsonObject): StrengthSession.SetEntry =
+        SetDetailsJson.read(row, readBaseSet(row))
+
+    private fun readBaseSet(row: JsonObject): StrengthSession.SetEntry =
         StrengthSession.SetEntry(
             row.required("id"),
             row.requiredInteger("reps"),
@@ -139,7 +143,17 @@ object StrengthEvidenceJson {
                 choice<StrengthExercise.MeasurementProfile>(exercise, "measurement")
                 for (item in array(block, "sets", 100)) {
                     val set = row(item)
-                    fields(set, "id", "reps", "kg", "rpe", "warmUp", "seconds", "metres", "rir")
+                    SetDetailsJson.fields(
+                        set,
+                        "id",
+                        "reps",
+                        "kg",
+                        "rpe",
+                        "warmUp",
+                        "seconds",
+                        "metres",
+                        "rir",
+                    )
                     text(set, "id", 256)
                     integer(set, "reps")
                     number(set, "kg")

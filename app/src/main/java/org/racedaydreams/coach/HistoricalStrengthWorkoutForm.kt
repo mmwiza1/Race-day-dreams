@@ -27,6 +27,7 @@ import org.racedaydreams.coach.strength.StrengthRowState
 import org.racedaydreams.coach.strength.StrengthSetTable
 import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.body.MassUnit
+import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.StrengthMeasurements
 import org.racedaydreams.domain.strength.StrengthSession
 
@@ -101,6 +102,10 @@ internal fun StrengthForm(
         mutableStateOf(s.gymProgramme?.settings()?.effort()?.name == "RIR")
     }
     var warmUp by rememberSaveable { mutableStateOf(false) }
+    // 0.24 Part 7D optional set details.
+    var dropSet by rememberSaveable { mutableStateOf(false) }
+    var setting by rememberSaveable { mutableStateOf("") }
+    var loadBasis by rememberSaveable { mutableStateOf("") }
     var dirty by rememberSaveable { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
     var exerciseSaved by rememberSaveable { mutableStateOf(editing != null) }
@@ -123,7 +128,9 @@ internal fun StrengthForm(
                 }
                 .sortedByDescending { it.startedAt() }
                 .mapNotNull { session ->
-                    session.exercises().firstOrNull { it.exercise() == exercise }
+                    session.exercises().firstOrNull {
+                        ExerciseCatalog.sameDefinition(it.exercise(), exercise)
+                    }
                 }
                 .firstOrNull()
         }
@@ -147,6 +154,7 @@ internal fun StrengthForm(
         measure = ""
         effort = ""
         warmUp = false
+        dropSet = false
         setDetails = false
         editingSet = null
         dirty = false
@@ -164,7 +172,15 @@ internal fun StrengthForm(
             if (index == null) ""
             else (set.repetitionsInReserve() ?: set.rpe())?.toString().orEmpty()
         if (index != null) rir = set.repetitionsInReserve() != null
-        setDetails = warmUp || effort.isNotEmpty()
+        dropSet = index != null && set.dropSet()
+        if (index != null) {
+            setting = set.setting().orEmpty()
+            loadBasis = set.loadBasis()?.name.orEmpty()
+        } else {
+            set.setting()?.let { setting = it }
+            set.loadBasis()?.let { loadBasis = it.name }
+        }
+        setDetails = warmUp || effort.isNotEmpty() || dropSet
         editingSet = index
         dirty = index == null
         error = null
@@ -226,7 +242,7 @@ internal fun StrengthForm(
         try {
             val usingRir = rir && profile.usesReps()
             val effortValue = effort.takeIf { it.isNotBlank() }?.toDouble()
-            val pending =
+            val entered =
                 ActualSet(
                     operation?.let { decodeSet(sets[it]).id() } ?: UUID.randomUUID().toString(),
                     if (profile.usesReps()) measure.toInt() else 0,
@@ -237,6 +253,42 @@ internal fun StrengthForm(
                     if (profile.usesDistance()) measure.toDouble() * metresPerUnit else null,
                     effortValue.takeIf { usingRir },
                 )
+            // Editing keeps the basis a set was entered with (none for older sets); a new set is
+            // stamped with the conventions it is entered under.
+            val original = operation?.let { decodeSet(sets[it]) }
+            val chosenLoad =
+                org.racedaydreams.domain.strength.ExerciseConventions.Load.entries.firstOrNull {
+                    it.name == loadBasis
+                }
+            val pending =
+                if (original != null)
+                    entered.withDetails(
+                        setting.trim().ifEmpty { null }
+                            ?.takeIf {
+                                org.racedaydreams.domain.strength.SetDetailsPolicy.settingApplies(
+                                    exercise.id()
+                                )
+                            },
+                        dropSet && !warmUp,
+                        original.countBasis(),
+                        original.loadBasis()?.let { basis ->
+                            (if (
+                                    org.racedaydreams.domain.strength.SetDetailsPolicy
+                                        .loadBasisChoice(exercise.id())
+                                )
+                                    chosenLoad ?: basis
+                                else basis)
+                                .takeIf { entered.kilograms() > 0 }
+                        },
+                    )
+                else
+                    org.racedaydreams.domain.strength.SetDetailsPolicy.stamp(
+                        exercise.id(),
+                        entered,
+                        setting,
+                        dropSet,
+                        chosenLoad,
+                    )
             val revised = sets.map(::decodeSet).toMutableList()
             if (operation == null) revised.add(pending) else revised[operation] = pending
             StrengthSession.ExerciseSets(exercise, revised)
@@ -380,10 +432,24 @@ internal fun StrengthForm(
         val editable = editingSet == null && !dirty
         val weightLabel =
             if (selected == "farmers-carry" || selected == "suitcase-carry") "Load per hand"
-            else "Weight"
+            else
+                "Weight" +
+                    (org.racedaydreams.domain.strength.SetDetailsPolicy.loadEntryQualifier(
+                            selected,
+                            loadBasis,
+                        )
+                        ?.let { ", $it" }
+                        .orEmpty())
+        // A24-01: say how repetitions are counted where the exercise defines it.
         val measureLabel =
             when {
-                profile.usesReps() -> "Reps"
+                profile.usesReps() ->
+                    "Reps" +
+                        (org.racedaydreams.domain.strength.SetDetailsPolicy.repetitionsQualifier(
+                                selected
+                            )
+                            ?.let { " $it" }
+                            .orEmpty())
                 profile.usesDuration() -> "Duration (seconds or m:ss)"
                 else -> distanceLabel
             }
@@ -567,6 +633,58 @@ internal fun StrengthForm(
                     dirty = true
                 },
             )
+            if (!warmUp)
+                CheckRow(
+                    "Drop set (reduced load straight after the previous set)",
+                    dropSet,
+                    {
+                        dropSet = it
+                        exerciseSaved = false
+                        dirty = true
+                    },
+                )
+            if (
+                profile.usesLoad() &&
+                    org.racedaydreams.domain.strength.SetDetailsPolicy.loadBasisChoice(
+                        exercise.id()
+                    )
+            )
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    val current =
+                        org.racedaydreams.domain.strength.ExerciseConventions.Load.entries
+                            .firstOrNull { it.name == loadBasis }
+                            ?: org.racedaydreams.domain.strength.ExerciseConventions.load(
+                                exercise.id()
+                            )
+                    listOf(
+                            org.racedaydreams.domain.strength.ExerciseConventions.Load
+                                .EACH_IMPLEMENT to "Weight of each dumbbell",
+                            org.racedaydreams.domain.strength.ExerciseConventions.Load.TOTAL to
+                                "Total weight (bar or single)",
+                        )
+                        .forEach { (basis, label) ->
+                            CoachFilterChip(
+                                current == basis,
+                                {
+                                    loadBasis = basis.name
+                                    exerciseSaved = false
+                                    dirty = true
+                                },
+                                { Text(label) },
+                            )
+                        }
+                }
+            if (org.racedaydreams.domain.strength.SetDetailsPolicy.settingApplies(exercise.id()))
+                CoachInput(
+                    org.racedaydreams.domain.strength.SetDetailsPolicy.settingLabel(exercise.id()),
+                    setting,
+                    {
+                        setting = it.take(40)
+                        exerciseSaved = false
+                        dirty = true
+                    },
+                    false,
+                )
         }
 
         Button(
@@ -871,8 +989,19 @@ private fun encodeSet(set: ActualSet) =
             set.durationSeconds(),
             set.distanceMetres(),
             set.repetitionsInReserve(),
+            // 0.24 Part 7D details; an older draft line has only the eight fields above.
+            set.setting()?.let(::escapeDraft),
+            set.dropSet().takeIf { it },
+            set.countBasis()?.name,
+            set.loadBasis()?.name,
         )
         .joinToString("|") { it?.toString().orEmpty() }
+
+private fun escapeDraft(text: String) =
+    text.replace("%", "%25").replace("|", "%7C").replace(";", "%3B").replace("\t", "%09")
+
+private fun unescapeDraft(text: String) =
+    text.replace("%09", "\t").replace("%3B", ";").replace("%7C", "|").replace("%25", "%")
 
 private fun decodeSet(line: String): ActualSet {
     val fields = line.split('|')
@@ -886,6 +1015,18 @@ private fun decodeSet(line: String): ActualSet {
         fields[6].toDoubleOrNull(),
         fields[7].toDoubleOrNull(),
     )
+        .let { set ->
+            if (fields.size < 12) set
+            else
+                set.withDetails(
+                    fields[8].ifEmpty { null }?.let(::unescapeDraft),
+                    fields[9] == "true",
+                    org.racedaydreams.domain.strength.ExerciseConventions.Count.entries
+                        .firstOrNull { it.name == fields[10] },
+                    org.racedaydreams.domain.strength.ExerciseConventions.Load.entries
+                        .firstOrNull { it.name == fields[11] },
+                )
+        }
 }
 
 @Composable

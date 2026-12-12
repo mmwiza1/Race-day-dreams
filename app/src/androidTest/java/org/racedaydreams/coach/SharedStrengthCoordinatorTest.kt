@@ -186,6 +186,42 @@ class SharedStrengthCoordinatorTest {
         }
 
     @Test
+    fun deleteCompletionRunsOnlyAfterCommittedEvidenceIsPublished() = fixture { f ->
+        val actual = session()
+        assertNull(execute(f) { f.service.saveStrength(actual, plannedDate = today) }.error)
+        val completed = CompletableDeferred<CoachUiState>()
+        f.db.execute(
+            "CREATE TRIGGER reject_strength_deletion BEFORE DELETE ON strength_sessions BEGIN SELECT RAISE(ABORT,'injected deletion failure'); END"
+        )
+        assertNotNull(
+            execute(f) {
+                    f.service.deleteStrength(actual.id()) {
+                        completed.complete(f.runner.state.value)
+                    }
+                }
+                .error
+        )
+        assertFalse(completed.isCompleted)
+        assertEquals(actual, f.coaching.strength().single())
+        assertEquals(today, f.context.strengthLinks()[actual.id()])
+
+        f.db.execute("DROP TRIGGER reject_strength_deletion")
+        assertNull(
+            execute(f) {
+                    f.service.deleteStrength(actual.id()) {
+                        completed.complete(f.runner.state.value)
+                    }
+                }
+                .error
+        )
+        val published = runBlocking { withTimeout(5_000) { completed.await() } }
+        assertTrue(published.strengthSessions.isEmpty())
+        assertTrue(published.strengthPlannedDates.isEmpty())
+        assertTrue(f.coaching.strength().isEmpty())
+        assertEquals(historical("retained-pb"), f.context.historical().single())
+    }
+
+    @Test
     fun failedAssociationRollsBackActualAndLinkWhileRetainingHistoricalEvidence() = fixture { f ->
         f.db.execute(
             "CREATE TRIGGER reject_strength_projection BEFORE INSERT ON strength_association_targets BEGIN SELECT RAISE(ABORT,'injected association failure'); END"
