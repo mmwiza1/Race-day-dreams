@@ -45,6 +45,11 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   runner now uses Apple Silicon with the same pinned Xcode and full suite. Verify the latest
   multiplatform run, XCTest and visual evidence before merging. The device and Android
   release code remain the verified `95cf15e8` production tree.
+  Apple Silicon run 48951566328 passed the five workout XCTest cases, including edit, Keep,
+  Delete and return to recalculated Strength records. The complete gate remains open. Three shell
+  interactions failed and the light recording case hit its five-minute execution limit during
+  Xcode idle waits. The next simulator run includes test-only changes to verify selected running
+  days, numeric input retention and visible button taps. No production or Android inputs changed.
 - **Merge conditions:** verify exact production source, complete Android and Apple gates, emulator
   signed upgrade with representative retained data, packaging and signing identity before merging.
   Verify the rolling release and downloadable artifacts after merging.

@@ -88,3 +88,23 @@ Physical checklist:
 ## Outstanding verification
 
 Record focused local results, final CI and screenshot links, signed upgrade evidence, packaged APK size, and release artifact hashes before closing this record. This checkpoint does not carry forward the 0.23 Apple CI exception.
+
+### Apple Silicon simulator checkpoint
+
+[Run 48951566328](https://github.com/mmwiza1/Race-day-dreams/actions/runs/48951566328)
+passed focused Android, Kotlin/Native, shared UI, simulator startup and all five workout
+persistence XCTest cases. The historical test verified saving the 40 kg set, editing it to 42 kg,
+keeping it when deletion was cancelled, then deleting it and returning to recalculated Strength
+records. The favourite and lifecycle tests also passed.
+
+The shell gate failed. The reminder setup retained two of the three intended running days.
+The light interaction tour did not open the native result date picker after a tap. The dedicated
+builder test did not find the saved exercise preview. The corresponding dark interaction tour
+and standalone result-date test passed. The light recording test hit its existing five-minute
+limit during repeated Xcode app-idle waits, while the dark case passed. The full result bundle
+retains the individual test evidence. [XCTest results](https://github.com/mmwiza1/Race-day-dreams/actions/runs/48951566328/artifacts/16609424529)
+
+The test-only follow-up checks which running days were selected, verifies the maximum
+repetitions survive keyboard dismissal, and brings the tested buttons into view before tapping.
+The original assertions, suite coverage and time limits are retained. The exact causes of the
+two missed dialog actions remain unconfirmed. Merge remains gated on a passing suite.
