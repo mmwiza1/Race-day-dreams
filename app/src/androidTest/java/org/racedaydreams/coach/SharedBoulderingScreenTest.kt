@@ -511,10 +511,13 @@ class SharedBoulderingScreenTest {
         compose
             .onNodeWithTag("strength-bouldering-card")
             .assert(hasText("hardest V3", substring = true))
-        // Climbing never becomes working sets, workouts or records.
-        compose.onNodeWithTag("kpi-Working sets").assert(hasText("0"))
-        compose.onNodeWithTag("kpi-Workouts").assert(hasText("0"))
-        compose.onNodeWithTag("kpi-New records").assert(hasText("0"))
+        // Climbing never becomes working sets, workouts or PBs: with a climb but no lifting, the
+        // 0.25 Part 8F.2 dashboard still has no strength workouts, so it keeps its empty state
+        // and shows none of the lifting figures.
+        compose.onNodeWithText("Your strength training will show here").assertExists()
+        compose.onNodeWithTag("kpi-Working sets").assertDoesNotExist()
+        compose.onNodeWithTag("kpi-Workouts").assertDoesNotExist()
+        compose.onNodeWithTag("kpi-New PBs").assertDoesNotExist()
         compose.onNodeWithTag("strength-bouldering-card").performScrollTo().performClick()
         assertEquals(StrengthLink.BOULDERING, opened.last())
     }

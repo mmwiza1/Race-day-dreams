@@ -109,7 +109,13 @@ class SharedExerciseDetailTest {
             .assertIsDisplayed()
         // The record log keeps its entries; the analytics above repeat the best set as a figure.
         assertTrue(compose.onAllNodesWithText("82.3 kg × 6").fetchSemanticsNodes().size >= 2)
-        compose.onNodeWithText("From a workout").performScrollTo().assertExists()
+        // One recorded set yields several record-log entries (heaviest weight, best for six
+        // repetitions, estimated maximum); every one names the workout as its source and none
+        // is presented as manually entered.
+        val fromWorkout = compose.onAllNodesWithText("From a workout")
+        assertTrue(fromWorkout.fetchSemanticsNodes().isNotEmpty())
+        fromWorkout.onFirst().performScrollTo().assertExists()
+        compose.onNodeWithText("Entered manually").assertDoesNotExist()
         compose
             .onNodeWithText("Estimated maximum for one repetition:", substring = true)
             .performScrollTo()

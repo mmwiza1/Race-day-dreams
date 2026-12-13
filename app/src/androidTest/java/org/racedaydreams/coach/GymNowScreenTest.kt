@@ -614,8 +614,18 @@ class GymNowScreenTest {
         click("Review suggested workout")
         await { model.state.value.generated != null }
         val suggestion = requireNotNull(model.state.value.generated)
-        val scales = suggestion.definition().slots().mapNotNull { it.target()?.effort()?.scale() }
-        assertEquals(setOf(GymWorkoutDefinition.EffortScale.RIR), scales.toSet())
+        // The chosen RIR scale applies to every repetition-counted slot. Repetitions in reserve
+        // cannot describe a timed hold, so timed slots (core added to short sessions in 0.25
+        // Part 8G) keep RPE; GymWorkoutDefinition itself rejects RIR without repetitions.
+        val targeted = suggestion.definition().slots().filter { it.target()?.effort() != null }
+        val (counted, timed) = targeted.partition { it.exercise().measurement().usesReps() }
+        assertTrue("A generated workout has repetition-counted slots", counted.isNotEmpty())
+        counted.forEach {
+            assertEquals(GymWorkoutDefinition.EffortScale.RIR, it.target()!!.effort()!!.scale())
+        }
+        timed.forEach {
+            assertEquals(GymWorkoutDefinition.EffortScale.RPE, it.target()!!.effort()!!.scale())
+        }
         assertTrue(suggestion.explanation().contains("balanced priority"))
     }
 

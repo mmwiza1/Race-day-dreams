@@ -4709,8 +4709,11 @@ class CoachingScreenshotTest {
         await("Distance this week")
         compose.onNodeWithTag("progress-tab-STRENGTH").performScrollTo().performClick()
         await("At a glance")
-        // One workout: one bar, never drawn as a trend line, and no comparison percentage.
-        compose.onNodeWithTag("kpi-Workouts").assert(hasText("1"))
+        // The default 12-week period counts every recorded workout: this one and the class
+        // fixture's recent "demo-strength" session (0.25 Part 8F.3). Read the count from the store
+        // rather than assuming the fixture is empty.
+        val recorded = CoachingStore(context).strength().size
+        compose.onNodeWithTag("kpi-Workouts").assert(hasText(recorded.toString()))
         alignHeadingOrPageEnd("Training over time")
         capture("progress-strength-single-week")
     }

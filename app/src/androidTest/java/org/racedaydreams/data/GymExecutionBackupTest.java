@@ -328,11 +328,14 @@ public final class GymExecutionBackupTest extends AndroidTestCase {
         assertEquals(original, gym.load("edited-actual").execution());
         var current = new CoachingStore(getContext()).strength();
         assertEquals(Immutable.list(corrected), current);
+        // The fixture's frozen "Frozen bench" snapshot is not a catalogue definition, so its
+        // weight meaning cannot be established and its records form the separate "as recorded"
+        // history (0.25 Part 8C; never reinterpreted).
         var pb =
                 StrengthProgression.best(
                         StrengthProgression.timeline(current, Immutable.list()),
                         "bench-press",
-                        "Load");
+                        "Load (as recorded)");
         assertNotNull(pb);
         assertEquals(62.5, pb.kilograms(), 0);
         assertEquals(

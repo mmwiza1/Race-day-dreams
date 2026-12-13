@@ -239,7 +239,9 @@ class CoachCompletionStateTest {
             "Strength Today must be part of the coherent IO-prepared snapshot",
             snapshot.strengthToday,
         )
-        assertEquals(1, snapshot.strengthToday!!.recentPbExercises())
+        // F25-05 (0.25 Part 8C): a first performance is a starting record, not a beaten PB, on
+        // every screen. This is the athlete's only bench session, so no PB is reported yet.
+        assertEquals(0, snapshot.strengthToday!!.recentPbExercises())
         assertNull(
             "No gym prescription means no invented progression advice",
             snapshot.strengthToday!!.recommendation(),

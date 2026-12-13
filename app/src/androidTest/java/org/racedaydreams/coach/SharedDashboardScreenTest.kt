@@ -144,7 +144,9 @@ class SharedDashboardScreenTest {
 
         // No programme: the next-session card offers only the programme action, because Gym
         // now and Log workout already lead the hero.
-        compose.onNodeWithTag("strength-next-session").assert(hasText("No strength programme", substring = true))
+        compose
+            .onNodeWithTag("strength-next-session")
+            .assert(hasAnyDescendant(hasText("No strength programme", substring = true)))
         compose.onAllNodesWithText("Log workout").assertCountEquals(1)
         compose.onNodeWithText("Create programme").performScrollTo().performClick()
         assertEquals(StrengthLink.PROGRAMME, links.last())
