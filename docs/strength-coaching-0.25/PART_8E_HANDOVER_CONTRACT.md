@@ -1,5 +1,8 @@
 # Part 8E.3 handover contract (Codex: integrating the prepared exercise package)
 
+The implementation, owner decisions on repetitions and Q-Rope equipment, and verification
+are recorded in [Part 8E.3](PART_8E_IMPLEMENTATION.md). The original contract follows.
+
 Prepared in Part 8A, rewritten after Parts 8B–8D (Claude). Codex starts 8E.3 only after the owner
 approves it, on `feature/0.25-strength-coaching` / draft PR #67, from the 8D handover commit or
 later. The prepared package is on draft PR #68 (`feature/0.25-exercise-preparation`, reviewed

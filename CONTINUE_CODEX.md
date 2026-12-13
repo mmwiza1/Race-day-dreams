@@ -15,7 +15,35 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.25 Parts 8B, 8C (incl. 8F.1) and 8D complete, awaiting owner approval for 8E.3
+## Current checkpoint — 0.25 Part 8E.3 staged for owner visual review
+
+- **Primary:** `feature/0.25-strength-coaching`, draft PR #67. Implementation checkpoint
+  `7f789aacc310d4e0ac0159e91ac3bd1242ca2896`. Prepared source remains in draft PR #68 at
+  `a5e82f6fe20935e7ca27760680c39670363bd9de`. Main and published 0.24.0-test1 / 37 stay unchanged.
+- **Start here:** [8E.3 implementation](docs/strength-coaching-0.25/PART_8E_IMPLEMENTATION.md),
+  [owner artwork package](docs/strength-coaching-0.25/8e-artwork-review/README.md),
+  [findings register](docs/strength-coaching-0.25/FINDINGS_REGISTER.md), and
+  [implementation plan](docs/strength-coaching-0.25/IMPLEMENTATION_PLAN.md).
+- **Integrated:** 64 new IDs (49 mobility, 8 Q-Rope, 7 gym), 375 built-ins in total, 68 new WebPs.
+  Five Overhead March configurations use the optional per-set field. Existing IDs, historical
+  evidence, backup formats, version and database schema are unchanged.
+- **F25-29:** shared logging, configured guide and illustration, saved-set editing and history.
+  Unknown configurations stay unassigned. iOS manual historical PB entry/history and durable
+  draft persistence remain the established Part 8G work (F25-20/F25-21).
+- **F25-30:** Q-Rope and endless rope are independent equipment labels. Six of eight existing
+  generic exercises have a verified Q-Rope alternative. Specialist exercises stay manual.
+- **Local verification:** shared domain 821, shared storage 708, shared UI 55, zero failures.
+  Android production and instrumented suites compile. Two focused API 28 configuration picker
+  tests passed, with light and dark 200% text captures. The 8B–8D scenario baseline is unchanged,
+  and 8E.3 adds five reviewed generation candidates. See the implementation record for platform
+  test evidence and pending owner and device checks.
+- **Still open:** owner visual approval of all 68 staged images. F25-13, F25-19, F25-23, F25-24,
+  F25-27, F25-28, limited core and unilateral choices in short sessions, repetitive six-week
+  structure, Gym Now arms focus, and iOS and physical acceptance are preserved for later work.
+- **Next authorised action:** wait for explicit owner approval. Keep both PRs in draft. Do not
+  start 8F.2–8F.4, 8G or 8H and do not merge or publish.
+
+## Previous checkpoint — 0.25 Parts 8B, 8C (incl. 8F.1) and 8D complete
 
 - **Published release:** 0.24.0-test1 / 37 from main `1f493bc9` (tag `development`). Unchanged.
 - **Branch and PR:** `feature/0.25-strength-coaching`, draft PR #67 (target 0.25.0-test1 / 38). All

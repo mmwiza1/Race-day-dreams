@@ -74,7 +74,26 @@ overhead triceps extension in preparation. All three lack sufficient movement ve
 
 ## Verification and next action
 
-Local verification results are recorded at the final checkpoint. Apple compilation and simulator/device
-accessibility require the Apple environment and remain open. Keep the other 8F, 8G and 8H workstreams
+- Shared JVM domain **821 passed**, shared JVM storage **708 passed**, and shared Android UI
+  unit **55 passed**, with zero failures. The existing backup and restore suites passed.
+  New storage tests round-trip all five March configurations alongside an unconfigured set.
+- All retained Java domain suites passed, including the production coaching simulations and
+  the six-month replay. Guidance audit resolves 375/375 exercise guides and 14/14 routines,
+  including the five configured artwork associations. The deterministic coaching scenario report
+  is byte-identical to the pre-integration report.
+- Android debug and instrumented test sources compiled, and both APKs assembled. The debug
+  APK contains all 68 new 1200 × 800 images at 3,086,176 compressed bytes before archive
+  overhead. Each image matches the preparation SHA-256. No development review assets were
+  present in the APK. The 49 mobility IDs match the staged F24-30 source exactly.
+- Two focused Android instrumentation tests passed on an API 28 software emulator at
+  360 dp width. The production picker switched the artwork and text for all five configurations.
+  I inspected the light and dark 200% text renders at 360 × 728 pixels, with 328 × 219 artwork.
+  These captures use the production picker in the Compose test host.
+  [Light plate](8e-artwork-review/overhead-march-plate-light.png) ·
+  [Dark 200% kettlebell pair](8e-artwork-review/overhead-march-pair-dark-200.png)
+- Pinned Kotlin and Java formatting, provenance verification and `git diff --check` passed.
+
+Apple compilation, simulator validation and physical-device accessibility require separate
+platform evidence and remain open. Keep the other 8F, 8G and 8H workstreams
 parked pending the owner's approval. The owner supplies final visual acceptance before artwork
 findings may be closed.
