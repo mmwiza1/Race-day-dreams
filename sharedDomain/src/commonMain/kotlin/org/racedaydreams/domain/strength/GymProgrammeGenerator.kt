@@ -515,7 +515,12 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                         ?.availableWith(GymNowWorkouts.capabilities(equipment)) != false
             val definition = ExerciseCatalog.definition(id) ?: return false
             val known = id!!
-            if (definition.equipment() in setOf("resistance bands", "stable step"))
+            if (
+                definition.equipment() in
+                    setOf("resistance bands", "stable step", "endless rope machine") ||
+                    CatalogueAdditions025.find(known) != null ||
+                    MobilityCatalogue025.find(known) != null
+            )
                 return ExerciseMetadataCatalog.require(known)
                     .equipment()
                     .availableWith(GymNowWorkouts.capabilities(equipment))

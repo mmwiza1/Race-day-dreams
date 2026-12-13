@@ -78,6 +78,43 @@ class SetDetailsJsonTest {
     }
 
     @Test
+    fun allMarchConfigurationsRoundTripWithAnUnconfiguredLegacySet() {
+        val exercise = ExerciseCatalog.definition("overhead-march")!!.exercise()
+        val sets =
+            ExerciseConfigurations.of(exercise.id()).map { config ->
+                SetDetailsPolicy.stamp(
+                    exercise.id(),
+                    plain.copy(id = config.id),
+                    null,
+                    false,
+                    null,
+                    config.id,
+                )
+            } + plain
+        val actual =
+            StrengthSession(
+                "march",
+                Instants.ofEpochSecond(1794218400),
+                Offsets.ofTotalSeconds(0),
+                Durations.ofMinutes(30),
+                null,
+                null,
+                listOf(StrengthSession.ExerciseSets(exercise, sets)),
+            )
+        val encoded = StrengthEvidenceJson.encodeSession(actual)
+        assertEquals(actual, StrengthEvidenceJson.decodeSession(encoded))
+        assertEquals(actual, StrengthEvidenceJson.decodeAcceptedSession(encoded))
+        assertNull(
+            StrengthEvidenceJson.decodeSession(encoded)
+                .exercises()
+                .single()
+                .sets()
+                .last()
+                .configuration()
+        )
+    }
+
+    @Test
     fun malformedOrUnknownDetailsAreRejected() {
         val encoded = StrengthEvidenceJson.encodeSession(session(detailed))
         for ((from, to) in

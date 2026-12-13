@@ -41,6 +41,7 @@ data class GymSetDraft(
     val dropSet: Boolean = false,
     /** 0.24 Part 7D: "EACH_IMPLEMENT" or "TOTAL" for mixed-equipment exercises; blank = default. */
     val loadBasis: String = "",
+    val configuration: String? = null,
 )
 
 data class GymBuilderDraft(
@@ -791,7 +792,13 @@ class SharedGymNowCoordinator(
         val formKey = formKey(slot.id())
         afterAcknowledgement = {
             // The band or machine setting and the load basis usually carry to the next set.
-            val clean = newForm().copy(setting = draft.setting, loadBasis = draft.loadBasis)
+            val clean =
+                newForm()
+                    .copy(
+                        setting = draft.setting,
+                        loadBasis = draft.loadBasis,
+                        configuration = draft.configuration,
+                    )
             saveForm(formKey, clean)
             mutable.update { it.copy(form = clean) }
         }
@@ -1195,13 +1202,14 @@ class SharedGymNowCoordinator(
                 form.setting,
                 form.dropSet.toString(),
                 form.loadBasis,
+                form.configuration.orEmpty(),
             )
     }
 
     private fun readForm(slotId: String): GymSetDraft {
         val values = retained.strings("gym.form.$slotId") ?: return newForm()
-        // 8 values before 0.24; 11 with the Part 7D set details.
-        return if (values.size == 8 || values.size == 11)
+        // Keep both prior draft shapes readable. The twelfth value is optional on older drafts.
+        return if (values.size == 8 || values.size == 11 || values.size == 12)
             GymSetDraft(
                 values[0],
                 values[1],
@@ -1214,6 +1222,7 @@ class SharedGymNowCoordinator(
                 values.getOrNull(8).orEmpty(),
                 values.getOrNull(9)?.toBooleanStrictOrNull() ?: false,
                 values.getOrNull(10).orEmpty(),
+                values.getOrNull(11)?.takeIf(String::isNotBlank),
             )
         else newForm()
     }
@@ -1227,6 +1236,7 @@ class SharedGymNowCoordinator(
             exercise: StrengthExercise,
             draft: GymSetDraft,
             unit: MassUnit,
+            original: StrengthSession.SetEntry? = null,
         ): StrengthSession.SetEntry {
             val profile = exercise.measurement()
             val effort = optionalNumber(draft.effort, "effort")
@@ -1246,12 +1256,24 @@ class SharedGymNowCoordinator(
                     else null,
                     if (useRir) effort else null,
                 )
+            val load = ExerciseConventions.Load.entries.firstOrNull { it.name == draft.loadBasis }
+            if (original != null)
+                return SetDetailsPolicy.edit(
+                    exercise.id(),
+                    base,
+                    original,
+                    draft.setting,
+                    draft.dropSet,
+                    load,
+                    draft.configuration,
+                )
             return SetDetailsPolicy.stamp(
                 exercise.id(),
                 base,
                 draft.setting,
                 draft.dropSet,
-                ExerciseConventions.Load.entries.firstOrNull { it.name == draft.loadBasis },
+                load,
+                draft.configuration,
             )
         }
 

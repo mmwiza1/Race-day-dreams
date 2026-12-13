@@ -21,7 +21,7 @@ class LegacyClassificationDifferencesTest {
     private fun expected(): String {
         val rows =
             MuscleTargetCatalog.ids().sorted().mapNotNull { id ->
-                val metadata = ExerciseMetadataCatalog.frozen024(id)!!
+                val metadata = ExerciseMetadataCatalog.frozen024(id) ?: return@mapNotNull null
                 val targets = MuscleTargetCatalog.find(id)!!
                 val differences = MuscleTargetPolicy.legacyDifferences(targets, metadata)
                 if (differences.isEmpty()) null

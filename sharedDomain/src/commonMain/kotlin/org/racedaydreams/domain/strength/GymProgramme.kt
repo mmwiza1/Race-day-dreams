@@ -65,6 +65,9 @@ data class GymProgramme(
                 "stable step",
                 "full gym",
                 "endless rope machine",
+                "q-rope",
+                "medicine ball",
+                "weight plate",
             )
     }
 

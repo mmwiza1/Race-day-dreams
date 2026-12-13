@@ -372,9 +372,10 @@ object GymNowWorkouts {
      */
     fun capabilities(labels: Set<String>): Set<Equipment> {
         // Specialist equipment is added only by its own explicit label (0.24 Part 7D, F24-20).
-        val specialist =
-            if ("endless rope machine" in labels) setOf(Equipment.ENDLESS_ROPE_MACHINE)
-            else emptySet()
+        val specialist = buildSet {
+            if ("endless rope machine" in labels) add(Equipment.ENDLESS_ROPE_MACHINE)
+            if ("q-rope" in labels) add(Equipment.Q_ROPE)
+        }
         if ("full gym" in labels)
             return Equipment.entries.filterNot { it.specialist() }.toSet() + specialist
         return specialist +
@@ -401,6 +402,8 @@ object GymNowWorkouts {
                         "resistance bands" -> add(Equipment.RESISTANCE_BAND)
                         "band anchor" -> add(Equipment.SECURE_BAND_ANCHOR)
                         "stable step" -> add(Equipment.STABLE_STEP)
+                        "medicine ball" -> add(Equipment.MEDICINE_BALL)
+                        "weight plate" -> add(Equipment.WEIGHT_PLATE)
                     }
                 }
             }

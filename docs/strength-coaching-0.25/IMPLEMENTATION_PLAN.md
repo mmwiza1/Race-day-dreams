@@ -145,7 +145,11 @@ The parts below follow R-3.
 
 ## 8E — Q-Rope and catalogue expansion (Codex)
 
-**Status:** 8E.1–8E.2 prepared by Codex on PR #68 (awaiting owner visual approval). **8E.3 integration awaits owner approval** and follows the rewritten `PART_8E_HANDOVER_CONTRACT.md` (incompatibilities in §6, open decision F25-30). F25-29 (configuration picker and per-configuration artwork) is part of 8E.3.
+**Status:** 8E.3 integrated in draft PR #67 under the owner-approved equipment and logging
+decisions. The staged artwork awaits owner visual acceptance. F25-29 and F25-30 have local
+implementation and regression evidence. PR #68 remains a separate draft with the source
+references and preparation history. [Implementation](PART_8E_IMPLEMENTATION.md) ·
+[Owner artwork review](8e-artwork-review/README.md)
 
 Follows `PART_8E_HANDOVER_CONTRACT.md` exactly. Claude reviews the 8E output against the contract before 8F.2.
 

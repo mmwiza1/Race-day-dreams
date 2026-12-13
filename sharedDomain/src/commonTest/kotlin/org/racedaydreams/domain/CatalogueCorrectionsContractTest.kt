@@ -294,12 +294,16 @@ class CatalogueCorrectionsContractTest {
     fun noPublishedIdentityIsRemovedAndEveryEntryKeepsMetadataGuideAndArtwork() {
         val ids = ExerciseCatalog.definitions().map { it.exercise().id() }
         assertEquals(publishedIds.size, publishedIds.toSet().size)
-        assertEquals(311, ids.size)
+        assertEquals(375, ids.size)
         assertEquals(ids.size, ids.toSet().size)
         assertTrue(ids.containsAll(publishedIds))
         // 0.24 Part 7B.2 appends new identities only; it never renames or removes one.
         assertEquals(
-            added7b2 + CatalogueAdditions024.ids() + MobilityCatalogue024.ids(),
+            added7b2 +
+                CatalogueAdditions024.ids() +
+                MobilityCatalogue024.ids() +
+                org.racedaydreams.domain.strength.CatalogueAdditions025.ids() +
+                org.racedaydreams.domain.strength.MobilityCatalogue025.ids(),
             ids.toSet() - publishedIds.toSet(),
         )
         assertEquals(publishedIds, ids.take(publishedIds.size))
@@ -316,7 +320,7 @@ class CatalogueCorrectionsContractTest {
             ExerciseCatalog.definitions().associate {
                 it.exercise().name().lowercase() to it.exercise().id()
             }
-        assertEquals(311, names.size, "Display names stay unique.")
+        assertEquals(375, names.size, "Display names stay unique.")
         val owner = mutableMapOf<String, String>()
         for (definition in ExerciseCatalog.definitions()) {
             val id = definition.exercise().id()
@@ -452,7 +456,7 @@ class CatalogueCorrectionsContractTest {
             canonical,
         )
         val offered = ExerciseCatalog.selectable(ExerciseCatalog.exercises()).map { it.id() }
-        assertEquals(306, offered.size)
+        assertEquals(370, offered.size)
         assertTrue(offered.none { it in legacy })
         assertTrue(search("lunge").none { it.id() in legacy })
         assertTrue(search("row").none { it.id() in legacy })
@@ -460,7 +464,7 @@ class CatalogueCorrectionsContractTest {
         // Someone who already uses a hidden identity keeps seeing it.
         assertTrue(search("lunge", setOf("lunge")).any { it.id() == "lunge" })
         assertEquals(
-            307,
+            371,
             ExerciseCatalog.selectable(ExerciseCatalog.exercises(), setOf("row")).size,
         )
         // History search is unfiltered: it must still find old workouts.
@@ -673,9 +677,9 @@ class CatalogueCorrectionsContractTest {
         // Appended, so the stored names and positions of every earlier value are unchanged.
         assertEquals(
             listOf("SUSPENSION_TRAINER", "ENDLESS_ROPE_MACHINE", "INCLINE_CHEST_PRESS_MACHINE"),
-            Equipment.entries.takeLast(3).map { it.name },
+            Equipment.entries.dropLast(2).takeLast(3).map { it.name },
         )
-        assertEquals("SKI_ERG", Equipment.entries[Equipment.entries.size - 4].name)
+        assertEquals("SKI_ERG", Equipment.entries[Equipment.entries.size - 6].name)
     }
 
     @Test

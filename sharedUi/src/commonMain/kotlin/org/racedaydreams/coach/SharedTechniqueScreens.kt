@@ -25,11 +25,20 @@ fun SharedTechniqueContent(
     phases: List<String>?,
     wideNotes: Boolean,
     exerciseId: String? = null,
+    configurationNotes: String? = null,
     illustration: @Composable () -> Unit,
 ) {
     val instructions = ExerciseInstructionCatalog.find(exerciseId)
     if (guide != null && instructions != null && exerciseId != null) {
-        StructuredTechniqueContent(exerciseId, guide, instructions, phases, wideNotes, illustration)
+        StructuredTechniqueContent(
+            exerciseId,
+            guide,
+            instructions,
+            phases,
+            wideNotes,
+            configurationNotes,
+            illustration,
+        )
         return
     }
     if (guide == null) {
@@ -111,6 +120,7 @@ private fun StructuredTechniqueContent(
     instructions: ExerciseInstructions,
     phases: List<String>?,
     wideNotes: Boolean,
+    configurationNotes: String?,
     illustration: @Composable () -> Unit,
 ) {
     val name = ExerciseCatalog.definition(id)?.exercise()?.name() ?: id
@@ -137,7 +147,7 @@ private fun StructuredTechniqueContent(
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         SectionLabel("How to do it", Glyph.LIST, ChartHue.PLUM)
         Panel(contentPadding = PaddingValues(16.dp)) {
-            LabelledText("Equipment", instructions.equipment())
+            LabelledText("Equipment", configurationNotes ?: instructions.equipment())
             LabelledText("Starting position", instructions.setup())
             Text(
                 "Steps",

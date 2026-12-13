@@ -67,7 +67,8 @@ object ExerciseCatalog {
      */
     @JvmStatic
     fun countsTowardsStrengthAnalytics(id: String?): Boolean =
-        id !in MobilityCatalogue024.analyticsExcluded()
+        id !in MobilityCatalogue024.analyticsExcluded() &&
+            id !in MobilityCatalogue025.analyticsExcluded()
 
     /**
      * Exercises Gym Now and the programme generators never choose automatically: the 0.24 additions
@@ -2825,6 +2826,8 @@ object ExerciseCatalog {
         out.addAll(FocusedCatalogueAdditions.entries.map { it.definition })
         out.addAll(CatalogueAdditions024.entries.map { it.definition })
         out.addAll(MobilityCatalogue024.entries.map { it.definition })
+        out.addAll(MobilityCatalogue025.entries.map { it.definition })
+        out.addAll(CatalogueAdditions025.entries.map { it.definition })
         val ids = mutableSetOf<String>()
         for (definition in out) check(ids.add(definition.exercise().id())) {
             "Duplicate exercise identity"

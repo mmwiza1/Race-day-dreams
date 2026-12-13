@@ -62,6 +62,9 @@ object ExerciseConventions {
     @JvmStatic
     fun count(exerciseId: String?): Count? {
         ExerciseCatalog.definition(exerciseId) ?: return null
+        (CatalogueAdditions025.find(exerciseId) ?: MobilityCatalogue025.find(exerciseId))?.let {
+            return it.count
+        }
         val metadata = ExerciseMetadataCatalog.find(exerciseId) ?: return null
         return when {
             exerciseId in eachDirection -> Count.EACH_DIRECTION
@@ -78,6 +81,9 @@ object ExerciseConventions {
     @JvmStatic
     fun load(exerciseId: String?): Load? {
         val definition = ExerciseCatalog.definition(exerciseId) ?: return null
+        (CatalogueAdditions025.find(exerciseId) ?: MobilityCatalogue025.find(exerciseId))?.let {
+            return it.load
+        }
         val metadata = ExerciseMetadataCatalog.find(exerciseId) ?: return null
         if (!definition.exercise().measurement().usesLoad()) return Load.NONE
         val handHeld =

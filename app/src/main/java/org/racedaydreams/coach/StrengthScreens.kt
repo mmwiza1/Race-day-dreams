@@ -227,6 +227,14 @@ internal fun ExercisePicker(
     LaunchedEffect(s.massUnit){if(enteredUnit!=s.massUnit.name){kg=kg.toDoubleOrNull()?.let{s.massUnit.fromKilograms(org.racedaydreams.domain.body.MassUnit.valueOf(enteredUnit).toKilograms(it)).toString()}?:kg;enteredUnit=s.massUnit.name}}
     CoachCard{Text("Historical strength PB");ExercisePicker(s,exercise,{next->if(s.exercises.first{it.id()==exercise}.measurement()!=s.exercises.first{it.id()==next}.measurement()){reps="";kg=""};exercise=next});val selected=s.exercises.first{it.id()==exercise};val profile=selected.measurement();if(profile.usesLoad())CoachInput("Load (${s.massUnit.name.lowercase()}; added load for weighted bodyweight)",kg,{kg=it},true);if(profile.usesReps())CoachInput("Reps",reps,{reps=it},true);if(profile.usesDuration())CoachInput("Duration (seconds or m:ss)",reps,{reps=it});if(profile.usesDistance())CoachInput("Distance (metres)",reps,{reps=it},true)
         HistoricalStrengthRecord.DatePrecision.values().forEach{p->CoachFilterChip(selected=precision==p.name,onClick={precision=p.name},label={Text(p.name.lowercase())})};if(precision!="UNKNOWN")DateInput("PB date",date,{date=it});CoachInput("Notes (optional)",notes,{notes=it});error?.let{Text(it)}
-        CoachButton("Save historical PB",{try{model.strength.saveHistorical(HistoricalStrengthRecord(existing?.id()?:UUID.randomUUID().toString(),s.exercises.first{it.id()==exercise},if(profile.usesLoad())s.massUnit.toKilograms(kg.toDouble())else 0.0,if(profile.usesReps())reps.toInt()else 0,if(precision=="UNKNOWN")null else LocalDate.parse(date),HistoricalStrengthRecord.DatePrecision.valueOf(precision),notes,if(profile.usesDuration())StrengthMeasurements.seconds(reps)else null,if(profile.usesDistance())reps.toDouble()else null),done)}catch(e:Exception){error=e.message?:"Check record values."}})
+        if (org.racedaydreams.domain.strength.ExerciseConfigurations.of(exercise).isNotEmpty() &&
+            existing?.exercise()?.id() != exercise
+        ) Text("Log this result as a past workout to record its equipment configuration.")
+        CoachButton("Save historical PB",{try{
+            require(org.racedaydreams.domain.strength.ExerciseConfigurations.of(exercise).isEmpty() ||
+                existing?.exercise()?.id() == exercise) {
+                "Log a past workout to record the equipment configuration."
+            }
+            model.strength.saveHistorical(HistoricalStrengthRecord(existing?.id()?:UUID.randomUUID().toString(),s.exercises.first{it.id()==exercise},if(profile.usesLoad())s.massUnit.toKilograms(kg.toDouble())else 0.0,if(profile.usesReps())reps.toInt()else 0,if(precision=="UNKNOWN")null else LocalDate.parse(date),HistoricalStrengthRecord.DatePrecision.valueOf(precision),notes,if(profile.usesDuration())StrengthMeasurements.seconds(reps)else null,if(profile.usesDistance())reps.toDouble()else null),done)}catch(e:Exception){error=e.message?:"Check record values."}})
     }
 }

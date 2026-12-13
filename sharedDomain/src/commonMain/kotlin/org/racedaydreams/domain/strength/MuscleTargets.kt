@@ -75,6 +75,7 @@ data class MuscleTargets(
     private val sides: Set<BodySide> = BodySide.entries.toSet(),
     private val deepNote: String? = null,
 ) {
+
     fun primary(): Set<MuscleRegion> = primary
 
     fun secondary(): Set<MuscleRegion> = secondary
@@ -137,7 +138,13 @@ object MuscleTargetPolicy {
     @JvmStatic
     fun contradictions(targets: MuscleTargets, metadata: ExerciseMetadata): List<String> {
         val out = mutableListOf<String>()
-        if (targets.primary().isEmpty() && targets.stretched().isEmpty())
+        val textOnlyMobility =
+            targets.deepNote() != null &&
+                !ExerciseCatalog.countsTowardsStrengthAnalytics(metadata.exerciseId()) &&
+                targets.primary().isEmpty() &&
+                targets.secondary().isEmpty() &&
+                targets.stretched().isEmpty()
+        if (!textOnlyMobility && targets.primary().isEmpty() && targets.stretched().isEmpty())
             out += "no primary or stretched region"
         val both = targets.primary() intersect targets.secondary()
         if (both.isNotEmpty()) out += "both primary and secondary: ${both.joinToString()}"
@@ -150,7 +157,8 @@ object MuscleTargetPolicy {
                 .mapNotNull { it.broadArea() }
                 .toSet()
         if (
-            metadata.primaryAreas().isNotEmpty() &&
+            !textOnlyMobility &&
+                metadata.primaryAreas().isNotEmpty() &&
                 (metadata.primaryAreas() intersect drawn).isEmpty()
         )
             out += "no coaching primary group is drawn: ${metadata.primaryAreas()}"

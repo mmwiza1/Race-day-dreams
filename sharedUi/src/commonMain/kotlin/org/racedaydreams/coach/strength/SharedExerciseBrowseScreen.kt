@@ -231,6 +231,14 @@ fun SharedExerciseBrowseScreen(
                             requirements != null &&
                                 when (equipment) {
                                     "BODYWEIGHT" -> requirements.equipmentFree()
+                                    "Q_ROPE" ->
+                                        requirements.alternatives().any {
+                                            ExerciseMetadata.Equipment.Q_ROPE in it
+                                        }
+                                    "ENDLESS_ROPE_MACHINE" ->
+                                        requirements.alternatives().any {
+                                            ExerciseMetadata.Equipment.ENDLESS_ROPE_MACHINE in it
+                                        }
                                     else ->
                                         requirements.alternatives().any { setup ->
                                             setup.any { it.group().name == equipment }
@@ -500,6 +508,22 @@ fun SharedExerciseBrowseScreen(
                                                 Modifier.heightIn(min = 48.dp)
                                                     .testTag("exercise-equipment-BODYWEIGHT"),
                                         )
+                                    listOf(
+                                            "Q_ROPE" to "Q-Rope",
+                                            "ENDLESS_ROPE_MACHINE" to "Endless rope machine",
+                                        )
+                                        .forEach { (key, label) ->
+                                            CoachFilterChip(
+                                                selected = equipment == key,
+                                                onClick = {
+                                                    equipment = if (equipment == key) null else key
+                                                },
+                                                label = { Text(label) },
+                                                modifier =
+                                                    Modifier.heightIn(min = 48.dp)
+                                                        .testTag("exercise-equipment-$key"),
+                                            )
+                                        }
                                     equipmentGroups.forEach { value ->
                                         CoachFilterChip(
                                             selected = equipment == value.name,
@@ -523,7 +547,11 @@ fun SharedExerciseBrowseScreen(
                                         area?.let { ExerciseMetadata.BodyArea.valueOf(it).label() },
                                         role?.let { ExerciseMetadata.Role.valueOf(it).label() },
                                         equipment?.let {
-                                            if (it == "BODYWEIGHT") "Bodyweight" else browseEnum(it)
+                                            when (it) {
+                                                "BODYWEIGHT" -> "Bodyweight"
+                                                "Q_ROPE" -> "Q-Rope"
+                                                else -> browseEnum(it)
+                                            }
                                         },
                                     )
                                     .joinToString(" · ")

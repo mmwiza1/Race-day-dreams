@@ -27,7 +27,7 @@ class ClassificationChangesTest {
     private fun expected(): String {
         val rows = mutableListOf<String>()
         for ((id, live) in ExerciseMetadataCatalog.entries().toSortedMap()) {
-            val old = ExerciseMetadataCatalog.frozen024(id)!!
+            val old = ExerciseMetadataCatalog.frozen024(id) ?: continue
             val stimulus = TrainingClassification.find(id)!!
             val primaryChanged = old.primaryAreas() != live.primaryAreas()
             val secondaryChanged = old.secondaryAreas() != live.secondaryAreas()

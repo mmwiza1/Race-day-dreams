@@ -44,6 +44,15 @@ internal object GenerationReview {
             "stationary-split-squat" to "Loaded split squat without a bench.",
             "bodyweight-split-squat" to "Beginner-friendly split squat.",
             "bodyweight-tibialis-raise" to "Lower-leg accessory for running support.",
+            "double-elevated-single-leg-hip-thrust" to
+                "Intermediate unilateral hip extension; requires a bench and separate step.",
+            "foot-elevated-single-leg-glute-bridge" to
+                "Beginner-friendly unilateral hip extension; requires a stable step.",
+            "medicine-ball-dead-bug" to "Beginner core accessory; requires a medicine ball.",
+            "standing-single-arm-staggered-stance-dumbbell-row" to
+                "Intermediate single-arm horizontal pull using one dumbbell.",
+            "standing-bilateral-staggered-stance-dumbbell-row" to
+                "Intermediate bilateral horizontal pull using a matched pair.",
         )
 
     /** Retained outside automatic generation, with the reason. */
@@ -101,12 +110,25 @@ internal object GenerationReview {
                 "Endless rope counts total pulls; it needs rope-specific targets (Part 8E.3).",
             "timed-seated-rope-pull" to "Timed conditioning effort, not a strength slot.",
             "timed-standing-rope-pull" to "Timed conditioning effort, not a strength slot.",
-        )
+            "overhead-march" to
+                "The logging configuration and overhead stability need a deliberate choice.",
+            "jumping-lunge-jump-squat-combination" to
+                "The landing sequence needs explicit impact and experience decisions.",
+        ) +
+            CatalogueAdditions025.ids().filter(RopeEquipment::isSpecialistExercise).associateWith {
+                "Specialist anchor and setting-dependent targets need manual selection."
+            } +
+            MobilityCatalogue025.ids().associateWith {
+                "Mobility is deliberately selected and kept out of strength slots."
+            }
 
     /** Mobility and stretching entries are never generated as strength work (Part 7C policy). */
     fun excluded(id: String?): Boolean {
         if (id == null) return false
         if (id in approved) return false
-        return id in CatalogueAdditions024.ids() || id in MobilityCatalogue024.ids()
+        return id in CatalogueAdditions024.ids() ||
+            id in MobilityCatalogue024.ids() ||
+            id in CatalogueAdditions025.ids() ||
+            id in MobilityCatalogue025.ids()
     }
 }

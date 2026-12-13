@@ -9,6 +9,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_adductor_rockback.webp",
+      "bytes": 36446,
+      "sha256": "7b2e524bd3638a7a96e37ec7583cbb4cacf775c8fedd348531794b4205c7b9e6",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_adductor_rockback.webp",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_air_bike.webp",
       "bytes": 17806,
       "sha256": "e110f791d7106293ba5e967c5f9a2bef5a5400411c291e545b1cfd6b00b419a3",
@@ -44,10 +51,24 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_ankle_inversion_eversion.webp",
+      "bytes": 28758,
+      "sha256": "40f1d86d3499714ddbfb00f8077731576395f5feaf6af0770fb174b8bb1df0d4",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_ankle_inversion_eversion.webp",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_ankle_rocks.webp",
       "bytes": 25852,
       "sha256": "ce0a6b534a185cb0c3fea27c966621edeb119439f939355dd7f41bf1d865b9fd",
       "creation": "Original project image generation,23 October2026; reviewed before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_arm_circles.webp",
+      "bytes": 36474,
+      "sha256": "03cb71ea848eb328e87262e266c5adc86f254727ecb2dd99e09f597a022169ba",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_arm_circles.webp",
       "licence": "MIT project contribution"
     },
     {
@@ -191,6 +212,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_bent_knee_calf_stretch.webp",
+      "bytes": 42250,
+      "sha256": "66c6e21e8e038aef4b3efcc57a55c7a6e498deadcfdad2c58dc4b18a88a6533f",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_bent_knee_calf_stretch.webp",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_bicycle_crunch.webp",
       "bytes": 19688,
       "sha256": "68f96868e7e835cca28b9ea39045397fe2458e1a24e7b456cd91c970baa68865",
@@ -237,6 +265,13 @@
       "bytes": 44228,
       "sha256": "3d930104c8bad85eed4d137a1bfd0cd28430153d96405ceb37f8b3e53c0c287b",
       "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-01/candidates/bodyweight-forward-lunge.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_bodyweight_good_morning.webp",
+      "bytes": 31226,
+      "sha256": "62c2d0a1c5edc69939a8ab81a244c8ecf50e1a4d873a012599f387df9d1723db",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_bodyweight_good_morning.webp",
       "licence": "MIT project contribution"
     },
     {
@@ -300,6 +335,13 @@
       "bytes": 47998,
       "sha256": "654cc88e313bb82ae7bee02832d059343ad1b6775f6091b11b127713b18a69fb",
       "creation": "Original project image generation,23 October2026; reviewed before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_butterfly_stretch.webp",
+      "bytes": 45488,
+      "sha256": "8e89098c016eb72a44d771f9f56d64362c25deafd97e9b62f27e6ac569381a02",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_butterfly_stretch.webp",
       "licence": "MIT project contribution"
     },
     {
@@ -401,6 +443,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_cat_cow.webp",
+      "bytes": 31692,
+      "sha256": "b8f977d337116d7a2913e56ce19df2944dc87b3093c3a0df74a85bace9b121de",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_cat_cow.webp",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_chair_sit_to_stand.webp",
       "bytes": 39710,
       "sha256": "5d245f3e26ef7f6ec6e97216983eeb3ad6e73bb68a2f264b17fa686c6b536d0e",
@@ -412,6 +461,20 @@
       "bytes": 68740,
       "sha256": "f17edb75b62481ce27d13bfc916579551ce6c8879793032fa5859b25f5fe14bc",
       "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment, full framing and corrected drafts before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_childs_pose.webp",
+      "bytes": 30690,
+      "sha256": "f57de4061c8eb0488689eb512b9828887013ade4542749c14e6184bddd67f257",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_childs_pose.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_chin_tuck.webp",
+      "bytes": 61296,
+      "sha256": "105c479ec17f975fedb52c0e016456821598d33912f5d9f51ab31b9a98ba4baf",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_chin_tuck.webp",
       "licence": "MIT project contribution"
     },
     {
@@ -492,10 +555,24 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_couch_stretch.webp",
+      "bytes": 55318,
+      "sha256": "e59cc319342f141a8f061720934a20adbf46f85690e0eabf9800948df6f5e533",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_couch_stretch.webp",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_counterbalance_pistol_squat.webp",
       "bytes": 39006,
       "sha256": "06ee33bb81092c3c8f6f77b167bfd8f9d2b92594d108e0097b9f502e4a2478ce",
       "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-13/candidates/counterbalance-pistol-squat.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_cross_body_shoulder_stretch.webp",
+      "bytes": 36572,
+      "sha256": "23ffbc1cb990e8b3352145f209eb16bbf77d1d1afe83a0d88612caad14148c13",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_cross_body_shoulder_stretch.webp",
       "licence": "MIT project contribution"
     },
     {
@@ -555,6 +632,20 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_deep_squat_hold.webp",
+      "bytes": 36698,
+      "sha256": "58920f4096996f15c3604ce5d60e39302b2019b6347761ba9800dd9e57764518",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_deep_squat_hold.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_deep_squat_rotation.webp",
+      "bytes": 46468,
+      "sha256": "1774572460712d796838b767dfee98a64135eba3d86c20514f9eae0c96246d90",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_deep_squat_rotation.webp",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_deficit_deadlift.webp",
       "bytes": 68332,
       "sha256": "0c8a6488262a26722c0beb32996ed6ee8e19ed7ea6a9c606e1bcdbecd634397b",
@@ -594,6 +685,27 @@
       "bytes": 64966,
       "sha256": "38164ead2cd289e0f49d3b98a8a953a73d969ff4c4cd805380ba56b005d557ad",
       "creation": "Original project image generation, 23 October 2026; individually reviewed movement, equipment and corrected framing before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_doorway_chest_stretch.webp",
+      "bytes": 46700,
+      "sha256": "ad570416402bb8377df4941699cc702c3d44f6e06c7011d060cf97e17bcb1b69",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_doorway_chest_stretch.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_double_elevated_single_leg_hip_thrust.webp",
+      "bytes": 40188,
+      "sha256": "443cccfede23a9aceedd240c39741e3934f85e44db230b667c792f749bcc87fd",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/gym/guide_double_elevated_single_leg_hip_thrust.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_downward_facing_dog.webp",
+      "bytes": 25244,
+      "sha256": "396c29653a1dacb95593e843020897962fc2a8e8dcbb897087ece8f4beb99f30",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_downward_facing_dog.webp",
       "licence": "MIT project contribution"
     },
     {
@@ -716,10 +828,24 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_foot_elevated_single_leg_glute_bridge.webp",
+      "bytes": 29510,
+      "sha256": "abe6e96068e717378719262205fa7b75e22bc5b3791db6af380eb127a61fe34d",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/gym/guide_foot_elevated_single_leg_glute_bridge.webp",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_forward_step_down.webp",
       "bytes": 8356,
       "sha256": "1296f55c99742621a9abd51778a76d7f3018ebcd6b295e0b8b5ac43a26c233b3",
       "creation": "Original project image generation, 25 November 2026; reviewed posture, equipment and instructional phases before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_frog_stretch.webp",
+      "bytes": 45552,
+      "sha256": "b7ca317e6fd8ad81bc9e551f40c8a1f01adf0ce4309287490891d489580abfd1",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_frog_stretch.webp",
       "licence": "MIT project contribution"
     },
     {
@@ -814,6 +940,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_hamstring_sweep.webp",
+      "bytes": 38536,
+      "sha256": "060a42cd398d06d1a1fde7e0eaaa408a58b101ce1e6c23133cd848a35b6effd3",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_hamstring_sweep.webp",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_hang_clean.webp",
       "bytes": 60480,
       "sha256": "27ebe744b44b6c1f4aebaf4dac91a8435ce37f2bab35707963246eff9527f568",
@@ -905,6 +1038,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_inchworm.webp",
+      "bytes": 31074,
+      "sha256": "e59063d54403b9613e2ec39e144fd8984608896c06fda729b8415262e3a44f32",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_inchworm.webp",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_incline_bench_press.webp",
       "bytes": 69354,
       "sha256": "7c4d679ea30100e069c24cd0c36ed3a1110e87e67af6938532e2f677dcd6052c",
@@ -958,6 +1098,13 @@
       "bytes": 50298,
       "sha256": "be0e607a2656654c5700ef60438c4bce9c59d866a5c9d60d4e13647db894586b",
       "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-19/candidates/jumping-lunge.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_jumping_lunge_jump_squat_combination.webp",
+      "bytes": 54988,
+      "sha256": "553a920b966063ba3ca2445c16523963f44125aa70d65abf82f068b05761d585",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/gym/guide_jumping_lunge_jump_squat_combination.webp",
       "licence": "MIT project contribution"
     },
     {
@@ -1017,6 +1164,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_kneeling_thoracic_extension.webp",
+      "bytes": 41422,
+      "sha256": "ea5a6a8a2dfee161b6043ff43330587d4103229c2a2151b41b2b1a00dc91df48",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_kneeling_thoracic_extension.webp",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_landmine_press.webp",
       "bytes": 36408,
       "sha256": "e8c01a8918e7f6de722f373f292d9b7b7708eafd74f2b1cdb6863b1ef6093982",
@@ -1035,6 +1189,13 @@
       "bytes": 21654,
       "sha256": "596a90f6168c31252118aa8b95a3cc38e0f4368ef34c450076dee839fb3a1eba",
       "creation": "Original project image generation, 25 November 2026; reviewed band position, equipment anchoring and movement phases before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_lateral_leg_swing.webp",
+      "bytes": 38886,
+      "sha256": "f9ad8dca7b207754e0e9e740f7d572127e1e9ed4a0bc489ded435f42cda57460",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_lateral_leg_swing.webp",
       "licence": "MIT project contribution"
     },
     {
@@ -1094,6 +1255,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_levator_scapulae_stretch.webp",
+      "bytes": 59110,
+      "sha256": "08a3b42bc24e1ebaf886ff0ca21dd6be26b4b9ddd7dd76198f775d5e3deca35b",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_levator_scapulae_stretch.webp",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_low_bar_squat.webp",
       "bytes": 54956,
       "sha256": "eb11a8ca218e22abf135bbe1b6a888c875a06becd95edde8d7d79e890253ba5f",
@@ -1112,6 +1280,13 @@
       "bytes": 68828,
       "sha256": "320d228edcd0e67d871769637fce2bc02155f0a1e40bb7272de348deb57545d9",
       "creation": "Original project image generation,23 October2026; reviewed movement, equipment and framing before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_lying_windshield_wipers.webp",
+      "bytes": 68046,
+      "sha256": "8836cd5b5e06db10b3d8852e2a24066c1dfbd42c65cc681233297df1946b7856",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_lying_windshield_wipers.webp",
       "licence": "MIT project contribution"
     },
     {
@@ -1157,6 +1332,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_medicine_ball_dead_bug.webp",
+      "bytes": 43316,
+      "sha256": "3adefac334833e0e02d076cdc136a1ecd88e68ea76c329e7f11034a1520b013f",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/gym/guide_medicine_ball_dead_bug.webp",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_medicine_ball_rotational_lunge.webp",
       "bytes": 48986,
       "sha256": "bf9f13aecd0888fea1f9c36923e33fabfab27ec69e1ac2d600cde0483da95f97",
@@ -1171,10 +1353,31 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_neck_rotation.webp",
+      "bytes": 70180,
+      "sha256": "138bc79011899955eb9393ec7cadebd548a8fdb4ddf6dda86993d4d7480da7dc",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_neck_rotation.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_neck_side_bend.webp",
+      "bytes": 56810,
+      "sha256": "51f8fd0b7fa1ac5d8cdc146655cb3805454c379d691dea8b39f28bad68e338b7",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_neck_side_bend.webp",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_neutral_grip_pull_up.webp",
       "bytes": 66320,
       "sha256": "85891b747cae3e3409026155b6811ef07f789621c3180c00b5365afdbfc468fb",
       "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment, full framing and corrected drafts before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_ninety_ninety_hip_switch.webp",
+      "bytes": 42992,
+      "sha256": "068f165b662c96ce485d28f9494aecc6384263e2ac8ccc950f9793a29b2ae186",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_ninety_ninety_hip_switch.webp",
       "licence": "MIT project contribution"
     },
     {
@@ -1189,6 +1392,13 @@
       "bytes": 14618,
       "sha256": "d35e9722d43e0c80baeaefbf017c0bbb41cc7f5e84595561bd60874174237067",
       "creation": "Original project image generation, 25 November 2026; reviewed posture, equipment and instructional phases before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_open_book_rotation.webp",
+      "bytes": 48556,
+      "sha256": "84999066e293bff35d9a3aa56d2a61096671fd54021b27470a204c9a3821363c",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_open_book_rotation.webp",
       "licence": "MIT project contribution"
     },
     {
@@ -1217,6 +1427,48 @@
       "bytes": 36706,
       "sha256": "573d8f25fc3abf6be09b648406f9b36598a0b74a7bb9c5c3f1cf381710e4219b",
       "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-06/candidates/overhead-dumbbell-lunge.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_overhead_lat_stretch.webp",
+      "bytes": 48118,
+      "sha256": "7f2325251ece3f8fbc90fb2227b36e28b00344cc173026f87ef93a7a55c2e949",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_overhead_lat_stretch.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_overhead_march_double_dumbbell.webp",
+      "bytes": 35356,
+      "sha256": "82666fb7c58c1566b04cc471abcf559e16bd91cfca09db693225eede50ae512d",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/gym/guide_overhead_march_double_dumbbell.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_overhead_march_double_kettlebell.webp",
+      "bytes": 35724,
+      "sha256": "7271bd03427be91e1f29f732338c4449f6fb63ea926485598c1fd8ec7017eca6",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/gym/guide_overhead_march_double_kettlebell.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_overhead_march_single_dumbbell.webp",
+      "bytes": 33080,
+      "sha256": "ade7237d359015f4a2c0df38a6c98226ef17bb7d490349144644235af1a8ff70",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/gym/guide_overhead_march_single_dumbbell.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_overhead_march_single_kettlebell.webp",
+      "bytes": 35146,
+      "sha256": "56e7db8b42421ede1fbe5068442982e289685a425196bf5da4ec7d372f0b06e3",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/gym/guide_overhead_march_single_kettlebell.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_overhead_march_weight_plate.webp",
+      "bytes": 36696,
+      "sha256": "226a0254a23f73b8482c47bea6474b5681e7b0a55d9539002d82ad8c2877418b",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/gym/guide_overhead_march_weight_plate.webp",
       "licence": "MIT project contribution"
     },
     {
@@ -1262,6 +1514,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_pigeon_stretch.webp",
+      "bytes": 27694,
+      "sha256": "4c3bdfae6a12d4612ac84adef7d7724c73af3788122811554587cc215feedfdc",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_pigeon_stretch.webp",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_pistol_squat.webp",
       "bytes": 38122,
       "sha256": "29f5c47e3eca25a534d3b6e660af1b7625628b6d67015f63dc6a5b4d15b2f398",
@@ -1287,6 +1546,13 @@
       "bytes": 57494,
       "sha256": "fb16784129c6bd2e67018c5ba6ce3a8e6c935cebb085adedb9aa2b5fcba297ab",
       "creation": "Original project image generation, 6 November 2026; individually reviewed movement direction, equipment contact, limb placement and complete framing before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_plantar_fascia_stretch.webp",
+      "bytes": 53280,
+      "sha256": "f815eed609a2dabc7068891b94dbe423c0d31c35271f606a126f805ce4d7a3f0",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_plantar_fascia_stretch.webp",
       "licence": "MIT project contribution"
     },
     {
@@ -1360,10 +1626,73 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_q_rope_alternating_hammer_curl.webp",
+      "bytes": 62564,
+      "sha256": "0cd41575eb2ca6210b8d969276793e776d1adbcc0d0334acd83d00be8b301329",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/q-rope/guide_q_rope_alternating_hammer_curl.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_q_rope_alternating_triceps_pressdown.webp",
+      "bytes": 64388,
+      "sha256": "d9db74e916048618956cf3ebc082329c5107401995109500ea1d6f5e8afca95a",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/q-rope/guide_q_rope_alternating_triceps_pressdown.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_q_rope_half_kneeling_diagonal_pull.webp",
+      "bytes": 70866,
+      "sha256": "e9ced3ea7a3646de8f65279d35a1a7bff5705a3de700d464f42b92d96b74900a",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/q-rope/guide_q_rope_half_kneeling_diagonal_pull.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_q_rope_low_anchor_squat.webp",
+      "bytes": 58782,
+      "sha256": "3d10fd3f0aab7160cb160d367046e06ecd37b0b22ef3652445b9878161166309",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/q-rope/guide_q_rope_low_anchor_squat.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_q_rope_seated_horizontal_row.webp",
+      "bytes": 76776,
+      "sha256": "970e206e6db343f22e098742b87cf4889d8b92200eb024c7dc16b4b4fdbfb61e",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/q-rope/guide_q_rope_seated_horizontal_row.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_q_rope_split_stance_chest_press.webp",
+      "bytes": 74788,
+      "sha256": "a50e4530fd9f506162eeb559f9952ffae81f5f9374477f4bb6135eb9afb24bc6",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/q-rope/guide_q_rope_split_stance_chest_press.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_q_rope_squat_hold_row.webp",
+      "bytes": 54600,
+      "sha256": "1163fd5802ce03e71cd12b956b1e30a7cb4179f3d40784aa2eba59b867aef8ff",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/q-rope/guide_q_rope_squat_hold_row.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_q_rope_tall_kneeling_pull.webp",
+      "bytes": 70166,
+      "sha256": "71ac8b0f64efefd349d611c4150eb0c82ac8a59290892e5b72f9d2cb515613d8",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/q-rope/guide_q_rope_tall_kneeling_pull.webp",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_quad_stretch.webp",
       "bytes": 22368,
       "sha256": "355523c03fddd794844b489cd65dd64db0849da6d57f285fe7dd698f711a7b8c",
       "creation": "Original project image generation,23 October2026; reviewed before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_quadruped_thoracic_rotation.webp",
+      "bytes": 41222,
+      "sha256": "810bf611f18714060344e8d2df34414dff96e9c46800cec84390ac0a1c091c64",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_quadruped_thoracic_rotation.webp",
       "licence": "MIT project contribution"
     },
     {
@@ -1514,6 +1843,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_seated_hamstring_stretch.webp",
+      "bytes": 35394,
+      "sha256": "119e23bd882689ff995de5085b9cd577f6b3f0dc690c498c49946f302e7e6b3d",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_seated_hamstring_stretch.webp",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_seated_incline_rope_pull.webp",
       "bytes": 74206,
       "sha256": "b7b5b06dec39212050cdf3716a6e2a21be56ec9d7f659a342da6c4964e831bb9",
@@ -1532,6 +1868,27 @@
       "bytes": 73130,
       "sha256": "d8e864a73013f3fbeb698a353e54147316a154d75572534d37a21f49ea8a99f4",
       "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-11/candidates/seated-rope-pull.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_short_foot_exercise.webp",
+      "bytes": 32302,
+      "sha256": "c2e36dfe059ef44c073188940ab308e7d0a877026fee8b6551f0ed9ce8164410",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_short_foot_exercise.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_shoulder_cars.webp",
+      "bytes": 38480,
+      "sha256": "8e06d0eb37ea71d59f3107263a55dc69267e0319a6487109086a912af41823ef",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_shoulder_cars.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_shoulder_pass_through.webp",
+      "bytes": 54892,
+      "sha256": "e29e71246e4cd790b7762171882409a9c2ea6521999d50dddb117ed404e20ba7",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_shoulder_pass_through.webp",
       "licence": "MIT project contribution"
     },
     {
@@ -1703,6 +2060,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_sleeper_stretch.webp",
+      "bytes": 63764,
+      "sha256": "bf43028d3f7ad956290985c23389fd93cfbf9e220d9fc8758663cdeac9be23d5",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_sleeper_stretch.webp",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_slider_lateral_lunge.webp",
       "bytes": 39234,
       "sha256": "a1b1ea8d5c863ae492e6e9b834402aa28898bddab24e333cbd319a8d93046225",
@@ -1808,6 +2172,27 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_standing_bilateral_staggered_stance_dumbbell_row.webp",
+      "bytes": 47736,
+      "sha256": "02de8a98044b94e3d0bee507b68ba4efe673a0abc355eca904a428f1ad0e598e",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/gym/guide_standing_bilateral_staggered_stance_dumbbell_row.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_standing_hamstring_stretch.webp",
+      "bytes": 40966,
+      "sha256": "12841ffb054aa6b0ed6a92b4ce8ac3920caa16c8d1c22be5fd33dccc968bc2b4",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_standing_hamstring_stretch.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_standing_hip_cars.webp",
+      "bytes": 55572,
+      "sha256": "640e5bdcb2791fc637d3570240c2e1c775e802e730492c10ac0329cab2fafc05",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_standing_hip_cars.webp",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_standing_horizontal_rope_pull.webp",
       "bytes": 58686,
       "sha256": "5eb7d6381b5c5086154fcbcb841c59991c69a10e629187c30d5aea44b8bd3c45",
@@ -1836,10 +2221,24 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_standing_pelvic_circle.webp",
+      "bytes": 57278,
+      "sha256": "216f180baf5390c44b428fdc48236baf2a5dc4267985d54e91691ff098feb846",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_standing_pelvic_circle.webp",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_standing_rope_pull.webp",
       "bytes": 59558,
       "sha256": "f7a767fd42116ae16b817ee392c20e097111bc527fbae3ccf9177d4d28b8fc7e",
       "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-11/candidates/standing-rope-pull.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_standing_single_arm_staggered_stance_dumbbell_row.webp",
+      "bytes": 43992,
+      "sha256": "47ab04eb404d6eb5b8010a5b0b984624c8ad3e522e391d3e1baed9cf05dcdffd",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/gym/guide_standing_single_arm_staggered_stance_dumbbell_row.webp",
       "licence": "MIT project contribution"
     },
     {
@@ -1892,6 +2291,20 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_supine_figure_four_stretch.webp",
+      "bytes": 33764,
+      "sha256": "8aa1cdde8f8c229f3ef5581fddd5395306636b498b199b1a5b914e44fafe1acf",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_supine_figure_four_stretch.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_supine_spinal_twist.webp",
+      "bytes": 39434,
+      "sha256": "0c4f2d154373bdf2ad49f047da9b370036a995944e79b71e827ac7a3bdc4fd63",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_supine_spinal_twist.webp",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_supported_hip_airplane.webp",
       "bytes": 41160,
       "sha256": "814236c02b20d9a154e9d3ee8df07b057434927f87494f7b4e925371886a8a9b",
@@ -1941,6 +2354,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_toe_yoga.webp",
+      "bytes": 35732,
+      "sha256": "19e9d29679590e55e4033219ac03731d97a8134b7d0f060f5d68ae8cc1326e22",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_toe_yoga.webp",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_toes_to_bar.webp",
       "bytes": 51502,
       "sha256": "65ebebcc4fcd2e6fe911ca0c8827f8a7a99834c7f7345747aa96fbe4c4cbe6c6",
@@ -1962,6 +2382,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_upper_trapezius_stretch.webp",
+      "bytes": 54924,
+      "sha256": "f1c5f70bcf0b9a5a3ae26733020c6ce1a03aa7345c98799c8cdcc23bfcf5daf2",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_upper_trapezius_stretch.webp",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_upright_row.webp",
       "bytes": 41522,
       "sha256": "541ae9db937587ce58fe466f24f942b5abaec3d409caaa8f149a7f59e808fb0b",
@@ -1976,10 +2403,24 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_walking_knee_hug.webp",
+      "bytes": 31924,
+      "sha256": "65a4f1f593cd9c8ce2237c2c7c5ee832a11b163180b22ed39478e0c597ba9072",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_walking_knee_hug.webp",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_walking_lunge.webp",
       "bytes": 47642,
       "sha256": "feb2c69dab5e456f36feaa438dee090e882ca76f9fa6cd5ed6e1295d22235ead",
       "creation": "Original project image generation from the project reference library, December 2026; replacement for the corrected movement; source docs/strength-mobility-0.24/artwork-review/batch-03/candidates/walking-lunge.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_walking_quad_stretch.webp",
+      "bytes": 37956,
+      "sha256": "fa15c3197074c651f01db7340db1bceab10ea9a18d6434f72bdf233233f85283",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_walking_quad_stretch.webp",
       "licence": "MIT project contribution"
     },
     {
@@ -2001,6 +2442,13 @@
       "bytes": 29142,
       "sha256": "3cde096e86bccc02bf903d80e8aa08da42ec3f46a4d22d057c61041b4402c250",
       "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment, full framing and corrected drafts before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_wall_slide.webp",
+      "bytes": 36218,
+      "sha256": "66419c7369c0caa9f666ae5f129df554fe6bdb470e59c70602cb613dfd077619",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_wall_slide.webp",
       "licence": "MIT project contribution"
     },
     {
@@ -2099,6 +2547,34 @@
       "bytes": 14118,
       "sha256": "75c4f2540f56e342dcf900ad5ea2ec7b1587996f8ee9b5f77e3761bec89989e6",
       "creation": "Original project image generation, 25 November 2026; reviewed posture, equipment and instructional phases before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_worlds_greatest_stretch.webp",
+      "bytes": 41016,
+      "sha256": "a24c92f86b4a2e36fd695be05e5fc5fb4008874abef0e9a1122ca5b0752c4d05",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_worlds_greatest_stretch.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_wrist_circles.webp",
+      "bytes": 53194,
+      "sha256": "f93001291d6fbcd72bcf5e85a2e40e123fb4f619f000030677ab73be128dca52",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_wrist_circles.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_wrist_extensor_stretch.webp",
+      "bytes": 38568,
+      "sha256": "8dc4417e8fb70092cd6ac462592d62b3d1872389e839b7ce463093eb8ef6af93",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_wrist_extensor_stretch.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_wrist_flexor_stretch.webp",
+      "bytes": 33338,
+      "sha256": "54317ee2201ee7c70a0b8ba92d84044e5467c47938f38242643ddbb238630308",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_wrist_flexor_stretch.webp",
       "licence": "MIT project contribution"
     },
     {

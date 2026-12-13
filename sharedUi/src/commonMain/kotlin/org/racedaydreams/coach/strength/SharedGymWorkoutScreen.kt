@@ -314,6 +314,12 @@ fun SharedGymWorkoutScreen(
                 val nextPrevious =
                     previous?.getOrNull(working)
                         ?: previous?.lastOrNull().takeIf { working >= (previous?.size ?: 0) }
+                SetEquipmentChoice(
+                    slot.exercise().id(),
+                    state.form,
+                    canEdit,
+                    update = model::updateForm,
+                )
                 StrengthSetTable(
                     slot.exercise(),
                     state.massUnit,
@@ -337,6 +343,7 @@ fun SharedGymWorkoutScreen(
                                             (SetDetailsPolicy.loadEntryQualifier(
                                                     slot.exercise().id(),
                                                     state.form.loadBasis,
+                                                    state.form.configuration,
                                                 )
                                                 ?.let { ", $it" }
                                                 .orEmpty()) +
@@ -410,6 +417,7 @@ fun SharedGymWorkoutScreen(
                                                     .number(repeat.kilograms(), state.massUnit)
                                             else it.kilograms,
                                         loadBasis = repeat.loadBasis()?.name ?: it.loadBasis,
+                                        configuration = repeat.configuration(),
                                         repetitions =
                                             if (profile.usesReps()) repeat.reps().toString()
                                             else it.repetitions,
@@ -1069,4 +1077,30 @@ private fun GymCompletion(
     Button(onClick = onBack, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
         Text("Done")
     }
+}
+
+@Composable
+internal fun SetEquipmentChoice(
+    exerciseId: String,
+    form: GymSetDraft,
+    enabled: Boolean,
+    editing: Boolean = false,
+    update: ((GymSetDraft) -> GymSetDraft) -> Unit,
+) {
+    org.racedaydreams.coach.ExerciseConfigurationPicker(
+        exerciseId,
+        form.configuration,
+        onSelect = { key ->
+            update {
+                if (key == it.configuration) it
+                else
+                    it.copy(
+                        configuration = key,
+                        kilograms = if (it.configuration == null && !editing) it.kilograms else "",
+                    )
+            }
+        },
+        enabled = enabled,
+        editing = editing,
+    )
 }

@@ -691,7 +691,12 @@ private fun OneOffWorkoutPicker(
                         showPreview = false
                     },
                     enabled = enabled,
-                    label = { Text(value.replaceFirstChar { it.titlecase() }) },
+                    label = {
+                        Text(
+                            if (value == "q-rope") "Q-Rope"
+                            else value.replaceFirstChar { it.titlecase() }
+                        )
+                    },
                 )
             }
         }

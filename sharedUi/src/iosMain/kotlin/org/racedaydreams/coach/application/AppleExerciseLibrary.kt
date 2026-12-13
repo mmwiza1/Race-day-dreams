@@ -78,14 +78,21 @@ internal fun AppleExerciseLibrary(session: AppleCoachSession<*>, back: () -> Uni
                             ::number,
                             ::displaySet,
                             technique = { exercise ->
-                                val art = TechniqueIllustrations.forExercise(exercise)
-                                SharedTechniqueContent(
-                                    TechniqueGuide.forExercise(exercise),
-                                    art?.phases(),
-                                    false,
-                                    exercise,
+                                if (
+                                    !org.racedaydreams.coach.ConfigurableExerciseTechnique(
+                                        exercise,
+                                        false,
+                                    )
                                 ) {
-                                    AppleGuidanceArtwork(art)
+                                    val art = TechniqueIllustrations.forExercise(exercise)
+                                    SharedTechniqueContent(
+                                        TechniqueGuide.forExercise(exercise),
+                                        art?.phases(),
+                                        false,
+                                        exercise,
+                                    ) {
+                                        AppleGuidanceArtwork(art)
+                                    }
                                 }
                             },
                             customMetadata = metadata?.get(id),

@@ -19,6 +19,8 @@ object ExerciseConfigurations {
         val load: ExerciseConventions.Load,
         /** Implements lifted in each counted repetition; 1 for a total-load implement. */
         val implements: Int,
+        val instructions: String? = null,
+        val artwork: TechniqueIllustrations.Artwork? = null,
     ) {
         init {
             require(id.isNotEmpty() && id.all { it in 'a'..'z' || it in '0'..'9' || it == '-' })
@@ -28,11 +30,83 @@ object ExerciseConfigurations {
         }
     }
 
-    private val declared: Map<String, List<Configuration>> = emptyMap()
+    private fun march(
+        id: String,
+        label: String,
+        load: ExerciseConventions.Load,
+        implements: Int,
+        instructions: String,
+        description: String,
+    ) =
+        Configuration(
+            id,
+            label,
+            load,
+            implements,
+            instructions,
+            TechniqueIllustrations.Artwork(
+                "guide_overhead_march_${id.replace('-', '_')}",
+                description,
+                listOf(
+                    "Both feet down; steady overhead hold",
+                    "Lift one knee; keep the load steady",
+                ),
+            ),
+        )
+
+    private val declared =
+        mapOf(
+            "overhead-march" to
+                listOf(
+                    march(
+                        "single-dumbbell",
+                        "One dumbbell",
+                        ExerciseConventions.Load.EACH_IMPLEMENT,
+                        1,
+                        "Keep one dumbbell over the loaded shoulder and your wrist stacked. Lower it before switching arms. Enter the weight of the single dumbbell.",
+                        "One dumbbell stays over the same shoulder while the opposite knee lifts.",
+                    ),
+                    march(
+                        "double-dumbbell",
+                        "Two dumbbells",
+                        ExerciseConventions.Load.EACH_IMPLEMENT,
+                        2,
+                        "Use matched dumbbells, one above each shoulder. Keep them separate. Enter the weight per dumbbell.",
+                        "Two dumbbells stay overhead, one in each hand, as one knee lifts.",
+                    ),
+                    march(
+                        "single-kettlebell",
+                        "One kettlebell",
+                        ExerciseConventions.Load.EACH_IMPLEMENT,
+                        1,
+                        "Hold the handle across your palm with the bell outside the forearm. Lower it before changing arms. Enter the weight of the single kettlebell.",
+                        "A kettlebell stays outside the loaded forearm overhead while the opposite knee lifts.",
+                    ),
+                    march(
+                        "double-kettlebell",
+                        "Two kettlebells",
+                        ExerciseConventions.Load.EACH_IMPLEMENT,
+                        2,
+                        "Use matched kettlebells. Hold one above each shoulder with the bell outside your forearm. Enter the weight per kettlebell.",
+                        "Two bells stay overhead, one outside each forearm, as one knee lifts.",
+                    ),
+                    march(
+                        "weight-plate",
+                        "Weight plate",
+                        ExerciseConventions.Load.TOTAL,
+                        1,
+                        "Use a plate you can grip securely with both hands. Keep it centred overhead. Enter the total plate weight.",
+                        "Both hands grip a handled plate overhead while the athlete lifts one knee.",
+                    ),
+                )
+        )
+
+    internal fun exampleArtwork(exerciseId: String?): TechniqueIllustrations.Artwork? =
+        declared[exerciseId]?.firstOrNull()?.artwork
 
     private var byExercise: Map<String, List<Configuration>> = declared
 
-    /** Tests only: declares configurations until [resetForTest]; the catalogue declares none. */
+    /** Tests only: replaces declarations until [resetForTest]. */
     internal fun overrideForTest(configurations: Map<String, List<Configuration>>) {
         byExercise = configurations
     }
@@ -46,6 +120,12 @@ object ExerciseConfigurations {
     @JvmStatic
     fun find(exerciseId: String?, configuration: String?): Configuration? =
         of(exerciseId).firstOrNull { it.id == configuration }
+
+    /** History keeps unknown values intact and never substitutes a named configuration. */
+    @JvmStatic
+    fun historyLabel(exerciseId: String?, configuration: String?): String? =
+        if (of(exerciseId).isEmpty()) null
+        else find(exerciseId, configuration)?.label ?: "Configuration not recorded"
 }
 
 /**
@@ -109,6 +189,7 @@ object StrengthSetFacts {
             "goblet-squat",
             "kettlebell-goblet-squat",
             "dumbbell-row",
+            "standing-single-arm-staggered-stance-dumbbell-row",
             "concentration-curl",
             "dumbbell-overhead-extension",
             "kettlebell-swing",
@@ -175,6 +256,7 @@ object StrengthSetFacts {
         ExerciseConfigurations.find(exercise.id(), set.configuration())?.let {
             return it.load.toBasis()
         }
+        if (ExerciseConfigurations.of(exercise.id()).isNotEmpty()) return LoadBasis.AS_RECORDED
         set.loadBasis()?.let {
             return it.toBasis()
         }
@@ -252,8 +334,24 @@ object StrengthSetFacts {
                         configuration = set.configuration(),
                         completedRepetitions = if (set.warmUp()) null else reps,
                         externalLoadKg =
-                            if (set.warmUp() || load == null || reps == null) null else load * reps,
-                        recordEligible = strength && !set.warmUp() && validStage,
+                            if (
+                                set.warmUp() ||
+                                    load == null ||
+                                    reps == null ||
+                                    exercise.id() == "overhead-march"
+                            )
+                                null
+                            else load * reps,
+                        recordEligible =
+                            strength &&
+                                !set.warmUp() &&
+                                validStage &&
+                                !RopeEquipment.isSpecialistExercise(exercise.id()) &&
+                                (ExerciseConfigurations.of(exercise.id()).isEmpty() ||
+                                    ExerciseConfigurations.find(
+                                        exercise.id(),
+                                        set.configuration(),
+                                    ) != null),
                         strength = strength,
                     )
                 out += fact

@@ -268,6 +268,9 @@ object TrainingClassification {
         var primaryAreas =
             project(direct, true) +
                 (if (mobility) targets.stretched().mapNotNull { it.broadArea() } else emptySet())
+        if (mobility && primaryAreas.isEmpty() && targets.deepNote() != null) {
+            primaryAreas = MobilityCatalogue025.find(id)?.metadata?.primaryAreas().orEmpty()
+        }
         primaryAreas = primaryAreas + (review?.keepPrimary ?: emptySet())
         primaryAreas = primaryAreas - (review?.dropPrimary ?: emptySet())
         val demotedLowerBack =
@@ -294,6 +297,57 @@ object TrainingClassification {
                 "nordic-hamstring-curl",
                 RecoveryDemand.HIGH to
                     "Bodyweight but a near-maximal eccentric hamstring load; treated as demanding for running coordination.",
+            )
+            put(
+                "q-rope-tall-kneeling-pull",
+                RecoveryDemand.LOW to
+                    "Tall kneeling removes lower-body drive from the repeated vertical pull.",
+            )
+            put(
+                "q-rope-half-kneeling-diagonal-pull",
+                RecoveryDemand.LOW to
+                    "Supported kneeling diagonal pull primarily loads the upper body.",
+            )
+            put(
+                "q-rope-alternating-hammer-curl",
+                RecoveryDemand.LOW to
+                    "Local elbow-flexor work with no meaningful lower-body loading.",
+            )
+            put(
+                "q-rope-alternating-triceps-pressdown",
+                RecoveryDemand.LOW to "Local elbow-extension work with no lower-body drive.",
+            )
+            put(
+                "q-rope-split-stance-chest-press",
+                RecoveryDemand.LOW to "Split stance provides balance while the upper body presses.",
+            )
+            put(
+                "q-rope-low-anchor-squat",
+                RecoveryDemand.MODERATE to
+                    "Repeated bilateral hip and knee extension against rope resistance.",
+            )
+            put(
+                "q-rope-seated-horizontal-row",
+                RecoveryDemand.LOW to "Seated upper-body pulls without standing lower-body work.",
+            )
+            put(
+                "q-rope-squat-hold-row",
+                RecoveryDemand.MODERATE to
+                    "Sustained squat position adds meaningful quadriceps loading during the pulls.",
+            )
+            put(
+                "double-elevated-single-leg-hip-thrust",
+                RecoveryDemand.MODERATE to "Loaded unilateral hip extension through a longer range.",
+            )
+            put(
+                "overhead-march",
+                RecoveryDemand.LOW to
+                    "Stationary balance and unloaded knee raises with a static overhead hold.",
+            )
+            put(
+                "jumping-lunge-jump-squat-combination",
+                RecoveryDemand.MODERATE to
+                    "Repeated bilateral and split landings carry meaningful plyometric demand.",
             )
             fun moderate(ids: String, reason: String) {
                 for (id in ids.split(" ")) put(id, RecoveryDemand.MODERATE to reason)

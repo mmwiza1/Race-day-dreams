@@ -73,7 +73,7 @@ internal fun gymActualDescription(
             ?: actual.repetitionsInReserve()?.let { " · RIR ${gymDecimal(it)}" }
             ?: ""
     val extras =
-        org.racedaydreams.domain.strength.SetDetailsPolicy.extras(actual)
+        org.racedaydreams.domain.strength.SetDetailsPolicy.extras(actual, exercise.id())
             ?.let { " · $it" }
             .orEmpty()
     return "$load$measurement$effort$extras" + if (actual.warmUp()) " · warm-up" else ""

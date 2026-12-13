@@ -374,10 +374,20 @@ class Generation025Test {
     @Test
     fun newBuiltInExercisesNeedAGenerationDecisionBeforeTheyCanBeGenerated() {
         assertEquals(
-            311,
+            375,
             ExerciseCatalog.definitions().size,
             "New exercises: record a GenerationReview decision, then update this count.",
         )
+        val baseline = ExerciseCatalog.definitions().take(311).map { it.exercise().id() }.toSet()
+        val added = ExerciseCatalog.exercises().map { it.id() }.toSet() - baseline
+        for (id in added) {
+            assertTrue((id in GenerationReview.approved) xor (id in GenerationReview.retained), id)
+            assertEquals(
+                id in GenerationReview.retained,
+                ExerciseCatalog.excludedFromAutomaticGeneration(id),
+                id,
+            )
+        }
     }
 
     @Test

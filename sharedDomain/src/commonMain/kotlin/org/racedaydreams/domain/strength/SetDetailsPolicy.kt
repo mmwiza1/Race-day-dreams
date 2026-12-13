@@ -35,8 +35,11 @@ object SetDetailsPolicy {
     /** The label for the optional setting field. */
     @JvmStatic
     fun settingLabel(id: String?): String =
-        if (id in counterweighted) "Counterweight (not counted as load)"
-        else "Band or machine setting (optional)"
+        when {
+            id in counterweighted -> "Counterweight (not counted as load)"
+            RopeEquipment.isSpecialistExercise(id) -> "Q-Rope setting (optional)"
+            else -> "Band or machine setting (optional)"
+        }
 
     /**
      * True when the exercise can be loaded either with a hand-held pair or with a single bar,
@@ -44,6 +47,7 @@ object SetDetailsPolicy {
      */
     @JvmStatic
     fun loadBasisChoice(id: String?): Boolean {
+        if (ExerciseConfigurations.of(id).isNotEmpty()) return false
         val options = alternatives(id) ?: return false
         if (ExerciseConventions.load(id) == ExerciseConventions.Load.NONE) return false
         val pair = options.any { set -> set.any { it in handHeld } }
@@ -66,25 +70,62 @@ object SetDetailsPolicy {
      * Custom exercises get no basis, because the app cannot know it.
      */
     @JvmStatic
+    @JvmOverloads
     fun stamp(
         exerciseId: String?,
         set: StrengthSession.SetEntry,
         setting: String?,
         dropSet: Boolean,
         chosenLoad: ExerciseConventions.Load?,
+        configuration: String? = null,
     ): StrengthSession.SetEntry {
+        val options = ExerciseConfigurations.of(exerciseId)
+        val equipment =
+            ExerciseConfigurations.find(exerciseId, configuration) ?: options.singleOrNull()
+        require(options.isEmpty() || equipment != null) { "Choose an equipment configuration." }
         val count = ExerciseConventions.count(exerciseId)
         val catalogueLoad = ExerciseConventions.load(exerciseId)
         val load =
             if (set.kilograms() <= 0.0 || catalogueLoad == null) null
+            else if (equipment != null) equipment.load
             else if (loadBasisChoice(exerciseId)) chosenLoad ?: catalogueLoad
             else catalogueLoad.takeIf { it != ExerciseConventions.Load.NONE }
         return set.withDetails(
-            setting?.trim()?.takeIf { it.isNotEmpty() && settingApplies(exerciseId) },
-            dropSet && !set.warmUp(),
-            count,
-            load,
-        )
+                setting?.trim()?.takeIf { it.isNotEmpty() && settingApplies(exerciseId) },
+                dropSet && !set.warmUp(),
+                count,
+                load,
+            )
+            .withConfiguration(equipment?.id ?: set.configuration())
+    }
+
+    /** Edits keep the recorded count, load and equipment unless the user changes a known choice. */
+    @JvmStatic
+    fun edit(
+        exerciseId: String?,
+        replacement: StrengthSession.SetEntry,
+        original: StrengthSession.SetEntry,
+        setting: String?,
+        dropSet: Boolean,
+        chosenLoad: ExerciseConventions.Load?,
+        configuration: String?,
+    ): StrengthSession.SetEntry {
+        if (configuration != original.configuration()) {
+            return stamp(exerciseId, replacement, setting, dropSet, chosenLoad, configuration)
+        }
+        val load =
+            original
+                .loadBasis()
+                ?.let { basis -> if (loadBasisChoice(exerciseId)) chosenLoad ?: basis else basis }
+                ?.takeIf { replacement.kilograms() > 0 }
+        return replacement
+            .withDetails(
+                setting?.trim()?.takeIf { it.isNotEmpty() && settingApplies(exerciseId) },
+                dropSet && !replacement.warmUp(),
+                original.countBasis(),
+                load,
+            )
+            .withConfiguration(original.configuration())
     }
 
     /**
@@ -93,7 +134,17 @@ object SetDetailsPolicy {
      * null so ordinary labels are unchanged. [chosen] is the form's load-basis choice.
      */
     @JvmStatic
-    fun loadEntryQualifier(exerciseId: String?, chosen: String): String? {
+    @JvmOverloads
+    fun loadEntryQualifier(
+        exerciseId: String?,
+        chosen: String,
+        configuration: String? = null,
+    ): String? {
+        ExerciseConfigurations.find(exerciseId, configuration)?.let {
+            return if (it.load == ExerciseConventions.Load.TOTAL) "total"
+            else if (it.implements == 2) "each weight" else "single weight"
+        }
+        if (ExerciseConfigurations.of(exerciseId).isNotEmpty()) return null
         val catalogue = ExerciseConventions.load(exerciseId) ?: return null
         val choice = loadBasisChoice(exerciseId)
         val basis =
@@ -136,22 +187,34 @@ object SetDetailsPolicy {
 
     /** Readable extras for a saved set, such as "Drop set · Red band"; null when none. */
     @JvmStatic
-    fun extras(set: StrengthSession.SetEntry): String? =
-        listOfNotNull("Drop set".takeIf { set.dropSet() }, set.setting())
+    @JvmOverloads
+    fun extras(set: StrengthSession.SetEntry, exerciseId: String? = null): String? =
+        listOfNotNull(
+                "Drop set".takeIf { set.dropSet() },
+                set.setting(),
+                ExerciseConfigurations.historyLabel(exerciseId, set.configuration()),
+            )
             .joinToString(" · ")
             .ifEmpty { null }
 
     /** True for endless rope machine exercises, whose reps are total hand-over-hand pulls. */
     @JvmStatic
     fun countsPulls(id: String?): Boolean =
-        alternatives(id)?.any { ExerciseMetadata.Equipment.ENDLESS_ROPE_MACHINE in it } == true &&
+        (alternatives(id)?.any { ExerciseMetadata.Equipment.ENDLESS_ROPE_MACHINE in it } == true ||
+            id in RopeEquipment.handDrawIds) &&
             ExerciseCatalog.definition(id)?.exercise()?.measurement()?.usesReps() == true
 
     /** Entry heading for the count column, e.g. "Reps/side" or "Pulls". */
     @JvmStatic
     fun countHeading(id: String?): String =
-        if (countsPulls(id)) "Pulls"
-        else
+        if (countsPulls(id)) {
+            if (
+                id in RopeEquipment.handDrawIds &&
+                    ExerciseConventions.count(id) == ExerciseConventions.Count.EACH_SIDE
+            )
+                "Pulls/side"
+            else "Pulls"
+        } else
             when (ExerciseConventions.count(id)) {
                 ExerciseConventions.Count.EACH_SIDE -> "Reps/side"
                 ExerciseConventions.Count.EACH_DIRECTION -> "Reps/direction"

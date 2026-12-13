@@ -37,7 +37,7 @@ class TrainingClassification025Test {
     @Test
     fun everyMainGroupChangeHasAReviewedReason() {
         for ((id, live) in ExerciseMetadataCatalog.entries()) {
-            val old = ExerciseMetadataCatalog.frozen024(id)!!
+            val old = ExerciseMetadataCatalog.frozen024(id) ?: continue
             if (old.primaryAreas() != live.primaryAreas())
                 assertNotNull(stimulus(id).reviewNote(), "Unreviewed coaching change: $id")
         }

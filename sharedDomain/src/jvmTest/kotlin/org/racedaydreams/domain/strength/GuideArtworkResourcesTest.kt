@@ -23,6 +23,16 @@ class GuideArtworkResourcesTest {
             val asset = TechniqueIllustrations.forExercise(exercise.id())!!.asset()
             assertTrue(asset in packaged, "${exercise.id()} -> $asset")
             used += asset
+            val configurations = ExerciseConfigurations.of(exercise.id())
+            val configurationAssets =
+                configurations.map {
+                    val artwork = assertNotNull(it.artwork, it.id)
+                    assertTrue(artwork.asset() in packaged, it.id)
+                    assertFalse(it.instructions.isNullOrBlank(), it.id)
+                    artwork.asset()
+                }
+            assertEquals(configurationAssets.size, configurationAssets.toSet().size, exercise.id())
+            used += configurationAssets
         }
         val routines = packaged - used
         // Assets not used by a catalogue exercise must belong to a guided routine, not be orphans.
