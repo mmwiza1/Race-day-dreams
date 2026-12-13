@@ -85,8 +85,12 @@ object StrengthAnalytics {
         val region =
             if (lower == 0) StrengthExercise.Region.UPPER
             else if (upper == 0) StrengthExercise.Region.LOWER else StrengthExercise.Region.FULL
+        // 0.25 Part 8B (F25-07): without any recorded effort, a session is judged from its logged
+        // content. Missing effort is not low effort, and recorded effort is never overridden.
+        val exposure = TrainingExposure.session(session)
         val involvement =
             if (lower >= 3 && hardLower) Involvement.HIGH
+            else if (!exposure.effortRecorded() && exposure.substantialLower()) Involvement.HIGH
             else if (lower > 0) Involvement.MODERATE else Involvement.LOW
         return Context(
             region,
@@ -96,7 +100,7 @@ object StrengthAnalytics {
             involvement,
             Immutable.list(
                 "$lower working sets involved the lower body.",
-                "Effort uses recorded session/set RPE or an approximate 10−RIR conversion; load alone does not establish fatigue. This is coaching context, not a physiological measurement.",
+                "Effort uses recorded session/set RPE or an approximate 10−RIR conversion. When no effort is recorded, a large amount of demanding lower-body work is treated as hard from the logged exercises and sets. This is coaching context, not a physiological measurement.",
             ),
         )
     }

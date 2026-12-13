@@ -69,23 +69,25 @@ class MuscleTargetsAndInstructionsTest {
     }
 
     @Test
-    fun deadliftMapShowsTheFullPosteriorChainWithoutChangingCoachingGroups() {
+    fun deadliftMapAndCoachingGroupsShowTheFullPosteriorChain() {
         val deadlift = MuscleTargetCatalog.find("deadlift")!!
         listOf(MuscleRegion.GLUTE_MAX, MuscleRegion.HAMSTRINGS, MuscleRegion.LOWER_BACK).forEach {
             assertEquals(MuscleRole.PRIMARY, deadlift.roleOf(it, null), it.name)
         }
         assertEquals(MuscleRole.SECONDARY, deadlift.roleOf(MuscleRegion.QUADRICEPS, null))
         assertEquals(MuscleRole.SECONDARY, deadlift.roleOf(MuscleRegion.LATISSIMUS, null))
-        // Coaching and volume classification is unchanged (R-2: recorded, not silently edited).
+        // 0.25 Part 8B (F24-23): the coaching groups are generated from the reviewed anatomy, so
+        // the deadlift is now a glute and hamstring hinge; the 0.24 record is kept for comparison.
         val metadata = ExerciseMetadataCatalog.require("deadlift")
         assertEquals(
-            setOf(ExerciseMetadata.BodyArea.GLUTES, ExerciseMetadata.BodyArea.QUADS),
+            setOf(ExerciseMetadata.BodyArea.GLUTES, ExerciseMetadata.BodyArea.HAMSTRINGS),
             metadata.primaryAreas(),
         )
-        assertTrue(
-            MuscleTargetPolicy.legacyDifferences(deadlift, metadata).any {
-                it.contains("HAMSTRINGS")
-            }
+        assertTrue(ExerciseMetadata.BodyArea.QUADS in metadata.secondaryAreas())
+        assertTrue(ExerciseMetadata.BodyArea.TRUNK in metadata.secondaryAreas())
+        assertEquals(
+            setOf(ExerciseMetadata.BodyArea.GLUTES, ExerciseMetadata.BodyArea.QUADS),
+            ExerciseMetadataCatalog.frozen024("deadlift")!!.primaryAreas(),
         )
     }
 

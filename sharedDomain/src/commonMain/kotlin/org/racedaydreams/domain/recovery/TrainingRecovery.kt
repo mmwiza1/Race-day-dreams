@@ -105,15 +105,23 @@ object TrainingRecovery {
                     demanding++
             }
             if (working == 0) continue
-            if (session.rpe() != null || effort > 0) knownEffort++ else unknownEffort++
+            val recordedEffort = session.rpe() != null || effort > 0
+            if (recordedEffort) knownEffort++ else unknownEffort++
+            val exposure =
+                if (recordedEffort) null
+                else org.racedaydreams.domain.strength.TrainingExposure.session(session)
+            val byContent = exposure?.substantial() == true
             val high =
                 session.rpe()?.let { it >= 8 } == true ||
-                    effort >= 2 && demanding >= 2 && demanding * 2 >= effort
+                    effort >= 2 && demanding >= 2 && demanding * 2 >= effort ||
+                    byContent
             if (high) {
                 highDates.add(CalendarDates.atOffset(session.startedAt(), session.offset()))
                 val detail =
                     if (session.rpe()?.let { it >= 8 } == true)
                         "Strength workout recorded with perceived effort ${session.rpe()} out of 10."
+                    else if (byContent)
+                        "No effort was recorded for this workout. It contained a large amount of demanding work (${exposure!!.demandingExercises().take(3).joinToString(", ")}), so it is treated as demanding from what was logged. This describes the workout, not a measured fatigue score."
                     else
                         "Several working sets recorded very high perceived effort or no more than one repetition left before failure. These are separate recorded effort scales, not a measured fatigue score."
                 evidence.add(Evidence("strength", session.id(), session.startedAt(), detail))
@@ -180,7 +188,7 @@ object TrainingRecovery {
         val limitations =
             mutableListOf(
                 "Recorded effort is subjective. Unlogged training and missing measurements remain unknown; this does not diagnose recovery, illness or injury.",
-                "$knownEffort recent strength workouts have some effort evidence; $unknownEffort do not. Warm-up-only sessions are excluded.",
+                "$knownEffort recent strength workouts have some effort evidence; $unknownEffort do not. Workouts without effort are judged from their logged exercises and sets instead. Warm-up-only sessions are excluded.",
             )
         if (corroborating < 2)
             limitations.add(
@@ -311,41 +319,21 @@ object TrainingRecovery {
         return Immutable.copyList(result)
     }
 
+    /**
+     * Whether a planned workout holds enough lower-body work to be worth coordinating with a
+     * demanding run. Sets are weighted by recovery demand (0.25 Part 8B), so inner-thigh and other
+     * lower-body exercises count, but a few light accessory sets do not raise a conflict on their
+     * own.
+     */
     @JvmStatic
-    fun meaningfulLower(workout: StrengthProgramme.Workout): Boolean {
-        var sets = 0
-        for (slot in workout.definition().slots()) {
-            val canonical = ExerciseCatalog.definition(slot.exercise().id())
-            val metadata =
-                if (canonical != null && ExerciseCatalog.recognises(slot.exercise()))
-                    ExerciseMetadataCatalog.find(slot.exercise().id())
-                else null
-            val lower =
-                if (metadata != null)
-                    metadata.primaryAreas().any {
-                        it == ExerciseMetadata.BodyArea.QUADS ||
-                            it == ExerciseMetadata.BodyArea.HAMSTRINGS ||
-                            it == ExerciseMetadata.BodyArea.GLUTES ||
-                            it == ExerciseMetadata.BodyArea.CALVES ||
-                            it == ExerciseMetadata.BodyArea.LOWER_LEG
-                    }
-                else slot.exercise().region() == StrengthExercise.Region.LOWER
-            if (lower && slot.target() != null) sets += slot.target()!!.sets()
-        }
-        return sets >= 2
-    }
+    fun meaningfulLower(workout: StrengthProgramme.Workout): Boolean =
+        org.racedaydreams.domain.strength.TrainingExposure.plannedLower(workout.definition()) >=
+            org.racedaydreams.domain.strength.TrainingExposure.PLANNED_LOWER_CONFLICT
 
+    /** One definition of a demanding run, shared with the programme generator (F25-08). */
     @JvmStatic
     fun demanding(run: PlannedWorkout): Boolean =
-        run.category() in
-            listOf(
-                WorkoutCategory.LONG_RUN,
-                WorkoutCategory.TEMPO_THRESHOLD_RUN,
-                WorkoutCategory.INTERVALS,
-                WorkoutCategory.RACE_PACE_RUN,
-                WorkoutCategory.TIME_TRIAL,
-                WorkoutCategory.RACE,
-            )
+        org.racedaydreams.domain.strength.GymProgrammeGenerator.demanding(run.category())
 
     private fun before(now: Instant, seconds: Long): Instant =
         Instants.ofEpochSecond(checkedAdd(now.getEpochSecond(), -seconds), now.getNano().toLong())

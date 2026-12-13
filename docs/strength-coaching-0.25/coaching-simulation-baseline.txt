@@ -136,16 +136,16 @@ settings: goal=MUSCLE priority=STRENGTH_FIRST experience=INTERMEDIATE frequency=
 - G4 full body, 30 min, bodyweight only: bodyweight-squat 3x, reverse-lunge-bodyweight 3x, push-up 3x
     limitation: No upper-body pulling exercise fits this selection. Core work is not a replacement for rows or pull-ups; review equipment or allow more time if pulling is wanted today.
 - G5 focused legs + back, 45 min, full gym, experienced: barbell-row 3x, back-squat 3x, block-pull 3x, belt-squat 3x
-- G6 focused arms, 30 min, full gym + endless rope machine: close-grip-bench-press 3x, banded-curl 3x
+- G6 focused arms, 30 min, full gym + endless rope machine: chin-up 3x, close-grip-bench-press 3x
 
 # Part 3 — recovery and run/strength interaction
 
 - S2a high-volume squat+deadlift yesterday, set RPE 9 recorded: "Consider a lighter approach today" lighterWeek=false reviewToday=true evidence=1
-- S2b the same session with no effort recorded: "No programme change is suggested from these records" lighterWeek=false reviewToday=false evidence=0
+- S2b the same session with no effort recorded: "Consider a lighter approach today" lighterWeek=false reviewToday=true evidence=1
 - S5 three hard sessions across seven days (set RPE 9): "An optional lighter week is available for review" lighterWeek=true reviewToday=true evidence=3
-- S5b the same three sessions without effort: "No programme change is suggested from these records" lighterWeek=false reviewToday=false evidence=0
-- hardLowerBodyDates for the unlogged-effort heavy session: [] (empty means the run planner is not warned)
-- demanding-run definitions differ: generator counts PROGRESSION_RUN=true, TrainingRecovery counts PROGRESSION_RUN=false
+- S5b the same three sessions without effort: "An optional lighter week is available for review" lighterWeek=true reviewToday=true evidence=3
+- hardLowerBodyDates for the unlogged-effort heavy session: [2027-01-04] (empty means the run planner is not warned)
+- demanding-run definitions differ: generator counts PROGRESSION_RUN=true, TrainingRecovery counts PROGRESSION_RUN=true
 
 # Part 4 — personal bests and volume (F24-32 and related)
 
