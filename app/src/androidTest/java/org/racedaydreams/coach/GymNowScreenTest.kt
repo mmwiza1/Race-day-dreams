@@ -175,9 +175,14 @@ class GymNowScreenTest {
         assertNotEquals(originalInputId, model.state.value.form.id)
         assertEquals("", model.state.value.form.repetitions)
         assertEquals("", model.state.value.form.effort)
-        compose.onNodeWithTag("strength-set-saved-1").performScrollTo().assertIsDisplayed()
+        // 0.25 Part 8G (F25-19): saving removes the focused RIR field, so the soft keyboard and
+        // the rest timer can still be changing the layout. Settle both before one scroll, then
+        // make the visibility and content assertions on that same scrolled node.
+        androidx.test.espresso.Espresso.closeSoftKeyboard()
+        compose.waitForIdle()
         compose
             .onNodeWithTag("strength-set-saved-1")
+            .performScrollTo()
             .assertIsDisplayed()
             .assert(
                 androidx.compose.ui.test.hasContentDescription("Load (kg) 65 total") and
