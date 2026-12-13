@@ -116,6 +116,9 @@ class SharedGymNowCoordinator(
     private val newId: () -> String,
     private val ioDispatcher: CoroutineDispatcher = applicationIoDispatcher(),
 ) {
+    /** 0.25 Part 8G.2 (F25-21): the past-workout form draft, kept in the same retained store. */
+    fun historicalLogDraft(editingId: String?) = HistoricalLogDraft(retained, editingId)
+
     private fun newForm() = GymSetDraft(newId())
 
     private fun newBuilderDraft() = GymBuilderDraft(newId(), createdAt = now())

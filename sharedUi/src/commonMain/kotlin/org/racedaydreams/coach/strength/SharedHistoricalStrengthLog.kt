@@ -39,21 +39,38 @@ fun SharedHistoricalStrengthLog(
     save: (StrengthSession) -> Unit,
     delete: (() -> Unit)?,
     back: () -> Unit,
+    /** 0.25 Part 8G.2 (F25-21): where the unsaved form is kept; null keeps it in memory only. */
+    draft: HistoricalLogDraft? = null,
 ) {
     val existingDay = editing?.let { CalendarDates.atOffset(it.startedAt(), it.offset()) }
-    var date by remember { mutableStateOf((existingDay ?: today).toString()) }
-    var minutes by remember {
-        mutableStateOf(
+    val baseline = remember {
+        HistoricalLogDraft.Snapshot(
+            (existingDay ?: today).toString(),
             editing
                 ?.takeIf { it.hasRecordedDuration() }
                 ?.let { (it.duration().getSeconds() / 60).toString() }
-                .orEmpty()
+                .orEmpty(),
+            editing?.notes().orEmpty(),
+            editing?.exercises().orEmpty(),
+            null,
+            emptyList(),
         )
     }
-    var notes by remember { mutableStateOf(editing?.notes().orEmpty()) }
-    var groups by remember { mutableStateOf(editing?.exercises().orEmpty()) }
-    var current by remember { mutableStateOf<StrengthExercise?>(null) }
-    var currentSets by remember { mutableStateOf<List<StrengthSession.SetEntry>>(emptyList()) }
+    val restored = remember { draft?.read(exercises)?.takeIf { it != baseline } }
+    val start = restored ?: baseline
+    var date by remember { mutableStateOf(start.date) }
+    var minutes by remember { mutableStateOf(start.minutes) }
+    var notes by remember { mutableStateOf(start.notes) }
+    var groups by remember { mutableStateOf(start.groups) }
+    var current by remember { mutableStateOf(start.current) }
+    var currentSets by remember { mutableStateOf(start.currentSets) }
+    var showRestored by remember { mutableStateOf(restored != null) }
+    if (draft != null)
+        LaunchedEffect(date, minutes, notes, groups, current, currentSets) {
+            val snapshot =
+                HistoricalLogDraft.Snapshot(date, minutes, notes, groups, current, currentSets)
+            if (snapshot == baseline) draft.clear() else draft.write(snapshot)
+        }
     var form by remember { mutableStateOf(GymSetDraft(newId())) }
     var editingSet by remember { mutableStateOf<Int?>(null) }
     var query by remember { mutableStateOf("") }
@@ -84,6 +101,27 @@ fun SharedHistoricalStrengthLog(
     CoachPage {
         if (!LocalHostProvidesNavigation.current) CoachButton("Back", back)
         CoachHeading(if (editing == null) "Log a past workout" else "Edit workout")
+        if (showRestored)
+            CoachCard {
+                Text(
+                    "Your unsaved entries were restored.",
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                )
+                TextButton(
+                    onClick = {
+                        date = baseline.date
+                        minutes = baseline.minutes
+                        notes = baseline.notes
+                        groups = baseline.groups
+                        current = null
+                        currentSets = emptyList()
+                        showRestored = false
+                    },
+                    modifier = Modifier.heightIn(min = CoachSpace.Touch),
+                ) {
+                    Text("Discard unsaved entries")
+                }
+            }
         dateField(date) { date = it }
         CoachTextInput("Duration in minutes (optional)", minutes, { minutes = it })
         groups.forEachIndexed { index, group ->

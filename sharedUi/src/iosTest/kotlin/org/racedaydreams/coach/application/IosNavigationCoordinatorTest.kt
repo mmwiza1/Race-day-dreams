@@ -106,8 +106,9 @@ class IosNavigationCoordinatorTest {
     @Test
     fun everyFormerApplePageHasExactlyOneRouteKind() {
         val samples = IosRoute.samples(CalendarDates.of(2026, 12, 7))
-        // 34 former pages, the two 0.24 Part 7D strength routes and 0.25 exercise progress.
-        assertEquals(37, IosRoute.legacyPages.size)
+        // 34 former pages, the two 0.24 Part 7D strength routes, 0.25 exercise progress and
+        // 0.25 historical PBs.
+        assertEquals(38, IosRoute.legacyPages.size)
         assertEquals(IosRoute.legacyPages.toSet(), samples.map { it.legacyPage }.toSet())
         assertEquals(IosRoute.legacyPages.size, samples.size)
         for (route in samples) {
