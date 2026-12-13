@@ -1021,26 +1021,7 @@ private fun GeneratedExerciseCard(
     }
 }
 
-private val GYM_EQUIPMENT =
-    listOf(
-        "bodyweight",
-        "dumbbells",
-        "barbell",
-        "squat rack",
-        "bench",
-        "machines",
-        "cables",
-        "kettlebells",
-        "pull-up bar",
-        "trap bar",
-        "sled",
-        "resistance bands",
-        "band anchor",
-        "stable step",
-        "full gym",
-        // Specialist: never implied by "full gym" or "machines" (0.24 Part 7D).
-        "endless rope machine",
-    )
+private val GYM_EQUIPMENT = GymProgramme.SUPPORTED_EQUIPMENT
 
 private fun gymEnumLabel(value: String) =
     value.lowercase().replace('_', ' ').replaceFirstChar { it.titlecase() }
