@@ -153,25 +153,13 @@ class PresentationProjectionContractTest {
         val future = actual("future", offset(5))
         val history = listOf(earlier, atCutoff, future)
         val records = StrengthAnalytics.progression(listOf(earlier, atCutoff))
-        val atBoundary =
-            StrengthTodaySummary.from(null, history, emptyList(), today, now) {
-                assertEquals(listOf(earlier, atCutoff), it)
-                records
-            }
-        val afterBoundary =
-            StrengthTodaySummary.from(null, history, emptyList(), today, offset(1)) {
-                assertEquals(listOf(earlier, atCutoff), it)
-                records
-            }
+        val atBoundary = StrengthTodaySummary.from(null, history, emptyList(), today, now)
+        val afterBoundary = StrengthTodaySummary.from(null, history, emptyList(), today, offset(1))
         assertEquals(1, atBoundary.recentPbExercises())
         assertEquals(0, afterBoundary.recentPbExercises())
         val monday = today.plusDays(1)
         val afterFuture = offset(86400)
-        val nextWeek =
-            StrengthTodaySummary.from(null, history, emptyList(), monday, afterFuture) {
-                assertEquals(history, it)
-                StrengthAnalytics.progression(it)
-            }
+        val nextWeek = StrengthTodaySummary.from(null, history, emptyList(), monday, afterFuture)
         assertEquals(
             StrengthTodaySummary.from(null, history, emptyList(), monday, afterFuture),
             nextWeek,

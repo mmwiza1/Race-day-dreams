@@ -316,7 +316,7 @@ fun SharedProgressDashboard(
             }
             val range = StrengthReport.Range.valueOf(rangeName)
             val snapshot = rememberStrengthSnapshot(state, today, requireNotNull(asOf))
-            val report = rememberStrengthReport(snapshot, today, range)
+            val report = snapshot?.let { rememberStrengthReport(it, today, range) }
             val format =
                 StrengthFormat(
                     unit,
@@ -327,7 +327,8 @@ fun SharedProgressDashboard(
             StrengthRangeSelector(range, StrengthReport.Range.entries, Discipline.PROGRESS) {
                 rangeName = it.name
             }
-            if (snapshot.workouts.isEmpty())
+            if (snapshot == null || report == null) AnalyticsLoading()
+            else if (snapshot.workouts.isEmpty())
                 ProgressEmptyState(
                     Glyph.DUMBBELL,
                     "No strength workouts yet",
@@ -787,8 +788,9 @@ fun SharedStrengthDashboard(
     // from one analytics snapshot shared with Progress and the exercise pages.
     var rangeName by rememberSaveable { mutableStateOf(StrengthReport.Range.FOUR_WEEKS.name) }
     val range = StrengthReport.Range.valueOf(rangeName)
+    // 0.25 Part 8G (F25-33): null while a large history is analysed off the main thread.
     val snapshot = rememberStrengthSnapshot(state, today, asOf)
-    val report = rememberStrengthReport(snapshot, today, range)
+    val report = snapshot?.let { rememberStrengthReport(it, today, range) }
     val format = StrengthFormat(state.massUnit, shortDate, friendlyDate, decimal)
     val schedule =
         remember(
@@ -811,9 +813,9 @@ fun SharedStrengthDashboard(
     val hybrid = state.currentPlan != null || state.plannedWorkouts.isNotEmpty()
     val notes =
         remember(snapshot, today, state.plannedWorkouts, hybrid) {
-            StrengthCoachingNotes.notes(snapshot, today, state.plannedWorkouts, hybrid)
+            snapshot?.let { StrengthCoachingNotes.notes(it, today, state.plannedWorkouts, hybrid) }
         }
-    val last = snapshot.workouts.maxByOrNull { it.date.toEpochDay() }
+    val last = snapshot?.workouts?.maxByOrNull { it.date.toEpochDay() }
     // Hero: the tab's identity, one line of context from recorded workouts, Gym now as the
     // primary action and the two other frequent jobs as quieter secondary actions.
     ScreenHero(
@@ -836,7 +838,10 @@ fun SharedStrengthDashboard(
 
     NextStrengthSessionCard(next, schedule != null, today, format, links, open)
 
-    if (last == null) {
+    if (snapshot == null || report == null) {
+        SectionLabel("Your training", Glyph.DUMBBELL, ChartHue.PLUM, range.label)
+        AnalyticsLoading()
+    } else if (last == null) {
         ProgressEmptyState(
             Glyph.DUMBBELL,
             "Your strength training will show here",
@@ -868,7 +873,7 @@ fun SharedStrengthDashboard(
             if (StrengthLink.PBS in links) ({ open(StrengthLink.PBS) }) else null,
         )
         MuscleCoverageCard(report, "Muscles trained", compare = false)
-        CoachingNotesCard(notes)
+        notes?.let { CoachingNotesCard(it) }
         AchievementsCard(
             "Recent PBs",
             report.achievements,

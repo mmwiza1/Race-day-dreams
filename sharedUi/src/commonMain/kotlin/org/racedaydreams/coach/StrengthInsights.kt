@@ -19,6 +19,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlin.math.abs
 import kotlin.math.round
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.withContext
 import org.racedaydreams.coach.anatomy.MuscleMapFigure
 import org.racedaydreams.coach.anatomy.MuscleMapLegend
 import org.racedaydreams.coach.strength.RecordText
@@ -33,6 +39,7 @@ import org.racedaydreams.domain.strength.StrengthAchievements
 import org.racedaydreams.domain.strength.StrengthAnalyticsEngine
 import org.racedaydreams.domain.strength.StrengthMeasurementPolicy
 import org.racedaydreams.domain.strength.StrengthRecords
+import org.racedaydreams.domain.strength.StrengthSession
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.LocalDate
 
@@ -42,66 +49,210 @@ import org.racedaydreams.domain.time.LocalDate
  * StrengthCoachingNotes or ExerciseAnalytics; nothing here calculates a metric of its own.
  */
 
-/** One snapshot per screen: rebuilt only when workouts, body weights or the date change. */
+/**
+ * The shared analytics snapshot for the Strength tab, Progress and every exercise page, or null
+ * while it is being built (0.25 Part 8G, F25-33).
+ * - A snapshot for exactly these workouts, body weights and day is reused at once, so moving
+ *   between screens or switching periods never rebuilds it.
+ * - A small history (at most [SYNC_SET_LIMIT] recorded sets) is built during composition, as
+ *   before: it costs about a millisecond on desktop and keeps the first frame complete.
+ * - A larger history is built on a background thread. The screen shows a loading row, never the
+ *   empty state and never an older snapshot, so a deleted or edited workout cannot reappear.
+ * - One build runs at a time for one input. A newer input cancels the older build, and a result is
+ *   cached only while its input is still the current one.
+ */
 @Composable
 internal fun rememberStrengthSnapshot(
     state: CoachUiState,
     today: LocalDate,
     asOf: Instant,
-): StrengthAnalyticsEngine.Snapshot =
-    remember(state.strengthSessions, state.weights, today) {
-        SnapshotCache.get(state.strengthSessions, state.weights, today) {
-            StrengthAnalyticsEngine.snapshot(
-                state.strengthSessions,
-                asOf,
-                state.weights.mapNotNull {
-                    runCatching { StrengthAnalyticsEngine.BodyMass.from(it) }.getOrNull()
-                },
-            )
-        }
+): StrengthAnalyticsEngine.Snapshot? {
+    val sessions = state.strengthSessions
+    val weights = state.weights
+    val build = {
+        StrengthAnalyticsEngine.snapshot(
+            sessions,
+            asOf,
+            weights.mapNotNull {
+                runCatching { StrengthAnalyticsEngine.BodyMass.from(it) }.getOrNull()
+            },
+        )
     }
+    val ready =
+        remember(sessions, weights, today) {
+            SnapshotCache.peek(sessions, weights, today)
+                ?: if (recordedSets(sessions) <= SYNC_SET_LIMIT)
+                    build().also { SnapshotCache.store(sessions, weights, today, it) }
+                else null
+        }
+    if (ready != null) return ready
+    val loaded by
+        produceState<StrengthAnalyticsEngine.Snapshot?>(null, sessions, weights, today) {
+            value = SnapshotCache.load(sessions, weights, today, build)
+        }
+    return loaded
+}
 
 /**
- * One snapshot shared by the Strength tab, Progress and every exercise page: moving between them
- * reuses it until the recorded history (the same list instances from the repository), the body
- * weights or the day change. Composition runs on one thread, so a single entry is enough.
+ * Histories up to this many recorded sets build during composition. On the desktop benchmark
+ * (analytics-benchmark.txt, 8G lines) 960 sets cost about 0.4 ms for the snapshot and 1.7 ms for
+ * the all-history report, so 600 sets leaves a wide margin for a phone several times slower; device
+ * profiling in 8H checks that assumption. Anything larger is built in the background.
  */
-private object SnapshotCache {
+internal const val SYNC_SET_LIMIT = 600
+
+internal fun recordedSets(sessions: List<StrengthSession>): Int {
+    var count = 0
+    for (session in sessions) for (block in session.exercises()) count += block.sets().size
+    return count
+}
+
+/**
+ * The single shared snapshot entry. Reads and writes happen on the main thread (composition and its
+ * effects); only the build runs on [Dispatchers.Default].
+ */
+internal object SnapshotCache {
     private var sessions: Any? = null
     private var weights: Any? = null
     private var day: LocalDate? = null
     private var value: StrengthAnalyticsEngine.Snapshot? = null
+    private var pending: Pending? = null
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    fun get(
+    /** Background builds started, for tests: requests for one input share one build. */
+    internal var builds = 0
+        private set
+
+    private class Pending(
+        val sessions: Any,
+        val weights: Any,
+        val day: LocalDate,
+        val result: Deferred<StrengthAnalyticsEngine.Snapshot>,
+    )
+
+    /**
+     * A refreshed read of the repository returns new list objects with the same workouts, so the
+     * inputs match by identity first and then by content; content equality costs far less than a
+     * rebuild.
+     */
+    private fun same(a: Any?, b: Any?): Boolean = a === b || a == b
+
+    fun peek(sessions: Any, weights: Any, day: LocalDate): StrengthAnalyticsEngine.Snapshot? {
+        val cached = value ?: return null
+        return if (same(sessions, this.sessions) && same(weights, this.weights) && day == this.day)
+            cached
+        else null
+    }
+
+    fun store(
+        sessions: Any,
+        weights: Any,
+        day: LocalDate,
+        snapshot: StrengthAnalyticsEngine.Snapshot,
+    ) {
+        this.sessions = sessions
+        this.weights = weights
+        this.day = day
+        value = snapshot
+    }
+
+    /**
+     * The snapshot for this input, from the cache, from a build already running for it, or from a
+     * new background build. A build superseded by a newer input is cancelled and its waiting
+     * callers are cancelled too (their screen has already moved to the newer input), so an old
+     * build is never restarted and never cached.
+     */
+    suspend fun load(
         sessions: Any,
         weights: Any,
         day: LocalDate,
         build: () -> StrengthAnalyticsEngine.Snapshot,
     ): StrengthAnalyticsEngine.Snapshot {
-        val cached = value
-        if (
-            cached != null &&
-                sessions === this.sessions &&
-                weights === this.weights &&
-                day == this.day
-        )
-            return cached
-        return build().also {
-            this.sessions = sessions
-            this.weights = weights
-            this.day = day
-            value = it
+        peek(sessions, weights, day)?.let {
+            return it
         }
+        val current = pending
+        val job =
+            if (
+                current != null &&
+                    same(sessions, current.sessions) &&
+                    same(weights, current.weights) &&
+                    day == current.day
+            )
+                current
+            else {
+                current?.result?.cancel()
+                builds++
+                Pending(sessions, weights, day, scope.async { build() }).also { pending = it }
+            }
+        val snapshot = job.result.await()
+        if (pending === job) {
+            store(sessions, weights, day, snapshot)
+            pending = null
+        }
+        return snapshot
+    }
+
+    /** Test isolation only. */
+    internal fun clear() {
+        pending?.result?.cancel()
+        pending = null
+        value = null
+        sessions = null
+        weights = null
+        day = null
+        builds = 0
     }
 }
 
+/**
+ * The period report from a snapshot. A small history computes it during composition; a larger one
+ * computes on a background thread and is null until the report for the selected period is ready, so
+ * figures from the previous period are never shown under the new period's label. Reports are kept
+ * per period for the snapshot, so switching back is immediate.
+ */
 @Composable
 internal fun rememberStrengthReport(
     snapshot: StrengthAnalyticsEngine.Snapshot,
     today: LocalDate,
     range: Range,
-): StrengthReport.Report =
-    remember(snapshot, today, range) { StrengthReport.build(snapshot, today, range) }
+): StrengthReport.Report? {
+    val reports = remember(snapshot, today) { mutableStateMapOf<Range, StrengthReport.Report>() }
+    reports[range]?.let {
+        return it
+    }
+    if (snapshot.facts.size <= SYNC_SET_LIMIT) {
+        val report = StrengthReport.build(snapshot, today, range)
+        reports[range] = report
+        return report
+    }
+    LaunchedEffect(snapshot, today, range) {
+        reports[range] =
+            withContext(Dispatchers.Default) { StrengthReport.build(snapshot, today, range) }
+    }
+    return null
+}
+
+/** Shown while analytics for a large history are prepared; announced politely. */
+@Composable
+internal fun AnalyticsLoading(label: String = "Preparing your strength analytics…") {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        modifier =
+            Modifier.fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .testTag("strength-analytics-loading")
+                .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+    ) {
+        CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+        Text(
+            label,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
 
 /** Platform formatting for the strength analytics screens. */
 internal class StrengthFormat(

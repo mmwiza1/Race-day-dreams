@@ -94,6 +94,22 @@ object StrengthAchievements {
             !at.isBefore(from) && !at.isAfter(to)
         }
 
+    /**
+     * The number of exercises with a new personal best in each workout, keyed by workout id: the
+     * workout-history badge (0.25 Part 8G, F25-31). Each workout is judged only against the
+     * workouts recorded before it, so adding, editing or deleting a later workout never changes an
+     * earlier badge, and an older workout is never compared with today's best. Manually entered
+     * records do not create or suppress a badge, exactly as on the dashboards.
+     */
+    @JvmStatic
+    fun byWorkout(sessions: List<StrengthSession>): Map<String, Int> {
+        if (sessions.isEmpty()) return emptyMap()
+        val asOf = sessions.map { it.startedAt() }.reduce { a, b -> if (b.isAfter(a)) b else a }
+        return all(StrengthRecords.progression(sessions, asOf))
+            .groupBy { it.workoutId() ?: "" }
+            .mapValues { (_, list) -> exercises(list) }
+    }
+
     /** Distinct exercises among [achievements], the unit Today shows. */
     @JvmStatic
     fun exercises(achievements: List<Achievement>): Int =

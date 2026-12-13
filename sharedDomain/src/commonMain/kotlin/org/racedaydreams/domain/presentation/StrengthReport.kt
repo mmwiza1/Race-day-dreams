@@ -259,9 +259,11 @@ object StrengthReport {
         val achievements = StrengthAchievements.between(snapshot.records, start, end)
         val interval = interval(range, start, end)
 
+        val bounds = boundaries(interval, start, end)
+        val parts = current.partition(bounds)
         val buckets =
-            boundaries(interval, start, end).map { (from, to) ->
-                val part = current.within(from, to)
+            bounds.mapIndexed { index, (from, to) ->
+                val part = parts[index]
                 val durations = part.workouts.mapNotNull { it.durationMinutes }
                 Bucket(
                     from,

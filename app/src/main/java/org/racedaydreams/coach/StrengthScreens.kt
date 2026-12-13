@@ -28,6 +28,10 @@ import org.racedaydreams.domain.strength.*
     var savedWorkout by rememberSaveable { mutableStateOf(false) }
     val progression=remember(state.strengthSessions){StrengthAnalytics.progression(state.strengthSessions)}
     val timeline=remember(state.strengthSessions,state.historicalStrength){StrengthProgression.timeline(state.strengthSessions,state.historicalStrength)}
+    // 0.25 Part 8G (F25-31): a workout's "New personal best" badge uses the same rule as Today,
+    // Strength and Progress: a headline record that beats an earlier workout of its own history.
+    // Computed off the main thread (F25-33): the whole record history is read for the badges.
+    val pbExercisesByWorkout by produceState(emptyMap<String,Int>(),state.strengthSessions){value=kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default){StrengthAchievements.byWorkout(state.strengthSessions)}}
     fun mass(kg:Double)="${decimal(state.massUnit.fromKilograms(kg))} ${state.massUnit.name.lowercase()}"
     CoachPage{
         if (!logging || section != "log") CoachHeading("Strength")
@@ -107,9 +111,8 @@ import org.racedaydreams.domain.strength.*
             Text(friendlyDate(s.startedAt().atOffset(s.offset()).toLocalDate()) + if (s.hasRecordedDuration()) " · ${s.duration().toMinutes()} min" else "")
             state.strengthPlannedDates[s.id()]?.let{Text("Planned for ${friendlyDate(it)}",style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant) }
             state.gymLinks[s.id()]?.let{Text("From your programme",style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)}
-            val newRecords=progression.filter{r->r.sessionId()==s.id()&&r.category()!="Estimated 1RM"&&timeline.none{it.sessionId()==null&&it.exerciseId()==r.exerciseId()&&it.category()==r.category()&&it.value()>=r.value()}}
-            if(newRecords.isNotEmpty()){
-                val count=newRecords.map{it.exerciseId()}.distinct().size
+            val count=pbExercisesByWorkout[s.id()]?:0
+            if(count>0){
                 Row(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
                     GlyphIcon(Glyph.TROPHY,MaterialTheme.colorScheme.primary,18.dp)
                     Text(if(count==1)"New personal best" else "New personal bests in $count exercises",style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.primary)

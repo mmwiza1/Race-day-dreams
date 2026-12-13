@@ -81,8 +81,6 @@ constructor(
             associations: List<Association>,
             today: LocalDate,
             asOf: Instant,
-            progression: (List<StrengthSession>) -> List<StrengthAnalytics.Record> =
-                StrengthAnalytics::progression,
         ): StrengthTodaySummary {
             val actual = history.filter { !it.startedAt().isAfter(asOf) }
             val actualIds = actual.map { it.id() }.toSet()
@@ -141,10 +139,8 @@ constructor(
             associations: List<Association>,
             today: LocalDate,
             asOf: Instant,
-            progression: (List<StrengthSession>) -> List<StrengthAnalytics.Record> =
-                StrengthAnalytics::progression,
         ): StrengthTodaySummary {
-            val actualSummary = from(null, history, emptyList(), today, asOf, progression)
+            val actualSummary = from(null, history, emptyList(), today, asOf)
             val actualIds = history.filter { !it.startedAt().isAfter(asOf) }.map { it.id() }.toSet()
             val completed =
                 associations

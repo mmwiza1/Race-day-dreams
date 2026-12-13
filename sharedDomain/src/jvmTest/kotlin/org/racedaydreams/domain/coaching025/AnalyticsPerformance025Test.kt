@@ -27,11 +27,14 @@ import org.racedaydreams.domain.strength.StrengthVolume
  * test runs stay fast and stable.
  */
 class AnalyticsPerformance025Test {
-    private val history: List<StrengthSession> by lazy {
+    private val history: List<StrengthSession> by lazy { history(156) }
+
+    /** [weeks] weeks of four sessions (80 sets a week), ending the week before [start]. */
+    private fun history(weeks: Int): List<StrengthSession> {
         val each = ExerciseConventions.Load.EACH_IMPLEMENT
         val total = ExerciseConventions.Load.TOTAL
-        (0 until 156).flatMap { week ->
-            val base = start.minusWeeks(156L - week)
+        return (0 until weeks).flatMap { week ->
+            val base = start.minusWeeks(weeks.toLong() - week)
             val kg = 60.0 + week * 0.25
             listOf(
                 session(
@@ -161,5 +164,41 @@ class AnalyticsPerformance025Test {
                 )
         }
         assertTrue(build + dashboard + ranges.values.sum() + exercise < 20_000.0)
+    }
+
+    /**
+     * 0.25 Part 8G (F25-33): how the snapshot scales and what a cache check costs. The screens
+     * build small histories during composition and larger ones in the background; a repeated visit
+     * with the same workouts (even a freshly read, equal list) only compares the lists.
+     */
+    @Test
+    fun snapshotScalingAndCacheChecks() {
+        val asOf: Instant = start.atTime(23, 0).toInstant(Fixtures025.utc)
+        val sizes = listOf(3, 12, 156, 520)
+        val rows =
+            sizes.map { weeks ->
+                val sessions = history(weeks)
+                val copy = sessions.map { it.copy() }
+                val sets = sessions.sumOf { s -> s.exercises().sumOf { it.sets().size } }
+                val snapshot = StrengthAnalyticsEngine.snapshot(sessions, asOf)
+                val build = median { StrengthAnalyticsEngine.snapshot(sessions, asOf) }
+                val equal = median { check(sessions == copy) }
+                val notes = median {
+                    StrengthCoachingNotes.notes(snapshot, start, emptyList(), false)
+                }
+                val all = median { StrengthReport.build(snapshot, start, StrengthReport.Range.ALL) }
+                "$weeks weeks ($sets sets): snapshot %.1f, cache check on an equal re-read %.2f, notes %.1f, All-history report %.1f"
+                    .format(build, equal, notes, all)
+            }
+        val label = System.getenv("RECORD_ANALYTICS_BENCHMARK")
+        if (label != null) {
+            val dir =
+                listOf("../docs", "docs")
+                    .map { File(it, "strength-coaching-0.25") }
+                    .first { it.parentFile.isDirectory }
+            File(dir, "analytics-benchmark.txt")
+                .appendText("$label; median ms — ${rows.joinToString("; ")}\n")
+        }
+        assertTrue(rows.size == sizes.size)
     }
 }

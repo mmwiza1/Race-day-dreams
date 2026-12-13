@@ -216,25 +216,29 @@ fun SharedExerciseDetail(
                     var variant by rememberSaveable(id) { mutableStateOf<String?>(null) }
                     val model =
                         remember(snapshot, e, variant, day) {
-                            org.racedaydreams.domain.strength.ExerciseAnalytics.build(
-                                snapshot,
-                                e.id(),
-                                e,
-                                variant,
-                                day,
-                            )
+                            if (snapshot == null) null
+                            else
+                                org.racedaydreams.domain.strength.ExerciseAnalytics.build(
+                                    snapshot,
+                                    e.id(),
+                                    e,
+                                    variant,
+                                    day,
+                                )
                         }
-                    ExerciseAnalyticsContent(
-                        model,
-                        StrengthFormat(
-                            state.massUnit,
-                            shortDate ?: formatDate,
-                            formatDate,
-                            formatNumber,
-                        ),
-                        { variant = it },
-                        source,
-                    )
+                    if (model == null) AnalyticsLoading()
+                    else
+                        ExerciseAnalyticsContent(
+                            model,
+                            StrengthFormat(
+                                state.massUnit,
+                                shortDate ?: formatDate,
+                                formatDate,
+                                formatNumber,
+                            ),
+                            { variant = it },
+                            source,
+                        )
                 } else
                     ProgressEmptyState(
                         Glyph.DUMBBELL,

@@ -125,6 +125,41 @@ object StrengthAnalyticsEngine {
             )
         }
 
+        /**
+         * The snapshot split into consecutive, non-overlapping date [bounds] (ascending) in one
+         * pass: the same result as calling [within] for each, without rescanning the whole history
+         * per bound (0.25 Part 8G, F25-33).
+         */
+        fun partition(bounds: List<Pair<LocalDate, LocalDate>>): List<Snapshot> {
+            val starts = LongArray(bounds.size) { bounds[it].first.toEpochDay() }
+            fun slot(date: LocalDate?): Int {
+                if (date == null) return -1
+                val day = date.toEpochDay()
+                var low = 0
+                var high = starts.size - 1
+                var found = -1
+                while (low <= high) {
+                    val mid = (low + high) ushr 1
+                    if (starts[mid] <= day) {
+                        found = mid
+                        low = mid + 1
+                    } else high = mid - 1
+                }
+                return if (found >= 0 && day <= bounds[found].second.toEpochDay()) found else -1
+            }
+            val workoutParts = List(bounds.size) { mutableListOf<WorkoutPoint>() }
+            val factParts = List(bounds.size) { mutableListOf<StrengthSetFacts.SetFact>() }
+            for (workout in workouts) slot(workout.date)
+                .takeIf { it >= 0 }
+                ?.let { workoutParts[it] += workout }
+            for (fact in facts) slot(dates[fact.session.id()])
+                .takeIf { it >= 0 }
+                ?.let { factParts[it] += fact }
+            return bounds.indices.map {
+                Snapshot(asOf, workoutParts[it], factParts[it], records, dates, bodyMass)
+            }
+        }
+
         /** Earliest strength workout date, or null without workouts. */
         fun firstDate(): LocalDate? = workouts.firstOrNull()?.date
 
@@ -395,15 +430,18 @@ object StrengthAnalyticsEngine {
             )
         val dates =
             ordered.associate { it.id() to CalendarDates.atOffset(it.startedAt(), it.offset()) }
-        val facts = ordered.flatMap { StrengthSetFacts.facts(it) }
+        // Facts are produced per workout, so each workout's facts are read once (0.25 Part 8G,
+        // F25-33: scanning every fact for every workout grew quadratically with history).
+        val perWorkout = ordered.map { it to StrengthSetFacts.facts(it) }
+        val facts = perWorkout.flatMap { it.second }
         val workouts =
-            ordered
-                .filter { session -> facts.any { it.session === session && it.strength } }
-                .map { session ->
+            perWorkout
+                .filter { (_, own) -> own.any { it.strength } }
+                .map { (session, own) ->
                     WorkoutPoint(
                         session.id(),
                         dates.getValue(session.id()),
-                        facts.count { it.session === session && it.working },
+                        own.count { it.working },
                         if (session.hasRecordedDuration()) session.duration().getSeconds() / 60
                         else null,
                     )
