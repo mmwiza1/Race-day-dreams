@@ -543,7 +543,11 @@ public final class GymProgrammeAllocationTestSuite {
                 "Positive equipment trade-off fixture actually retains Core work");
         ok(
                 retainedCorePlan.tradeoffs().stream()
-                        .anyMatch(tradeoff -> tradeoff.contains("Trunk work fills")),
+                        // 0.25 Part 8G (F25-27): the block now prescribes upper-back work and its
+                        // note says that it is not equivalent to rows or pull-ups.
+                        .anyMatch(
+                                tradeoff ->
+                                        tradeoff.contains("not equivalent to rows or pull-ups")),
                 "Retained trunk fallback remains explainable when no pulling equipment is"
                         + " selected");
     }

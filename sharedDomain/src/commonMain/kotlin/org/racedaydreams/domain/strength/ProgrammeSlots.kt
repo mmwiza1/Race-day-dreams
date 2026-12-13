@@ -263,22 +263,24 @@ internal object ProgrammeSlots {
                 else ->
                     if (short(settings)) {
                         // 0.25 Part 8G (§9): a 20–30 minute session holds three main patterns.
-                        // Every
-                        // fourth lower day uses a single-leg squat as the lower main, and trunk
-                        // work is
-                        // tried straight after the pull, so both appear across the week when they
-                        // fit.
+                        // Every fourth lower day uses a single-leg squat as the lower main, and
+                        // trunk work is tried straight after the pull, so both appear across the
+                        // week when they fit. Runners keep single-leg work ahead of trunk work: it
+                        // is the more running-specific, and keeps the lower-body load visible to
+                        // the running-conflict check.
                         val shortLower =
                             if (singleLegDay(settings, lowerOrdinal, squatEmphasis))
                                 slot("single leg", Kind.MAIN, unilateral, Role.UNILATERAL)
                             else lowerMain
+                        val lowerFollow =
+                            if (shortLower === lowerMain) lowerSecondary else otherPattern
                         listOfNotNull(
                             powerSlot,
                             shortLower,
                             firstPush,
                             firstPull,
-                            coreSlot,
-                            if (shortLower === lowerMain) lowerSecondary else otherPattern,
+                            if (running) lowerFollow else coreSlot,
+                            if (running) coreSlot else lowerFollow,
                             secondPull.copyAs(Kind.SECONDARY),
                             secondPush,
                         )

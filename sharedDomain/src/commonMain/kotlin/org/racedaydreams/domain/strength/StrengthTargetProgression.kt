@@ -73,6 +73,7 @@ object StrengthTargetProgression {
             )
         val evidence = mutableListOf<Evidence>()
         val seen = mutableSetOf<String>()
+        var configuration: String? = null
         for (session in recent) {
             if (
                 session
@@ -87,14 +88,20 @@ object StrengthTargetProgression {
                 continue
             val sets = mutableListOf<StrengthSession.SetEntry>()
             for (block in session.exercises()) if (
-                ExerciseCatalog.countsTowardsStrengthAnalytics(block.exercise().id()) &&
-                    block.exercise().id() == exercise.id() &&
+                block.exercise().id() == exercise.id() &&
                     block.exercise().measurement() == exercise.measurement() &&
                     block.exercise().mode() == exercise.mode()
             )
-                for (set in block.sets()) if (!set.warmUp()) sets.add(set)
+                for (set in block.sets()) if (
+                    StrengthProgressionAdvisor.evidence(block.exercise(), set) &&
+                        (evidence.isEmpty() && sets.isEmpty() ||
+                            set.configuration() == configuration)
+                ) {
+                    if (evidence.isEmpty() && sets.isEmpty()) configuration = set.configuration()
+                    sets.add(set)
+                }
             if (sets.isNotEmpty()) evidence.add(Evidence(session, sets))
-            if (evidence.size == 2) break
+            if (evidence.size == StrengthProgressionAdvisor.UNRECORDED_EFFORT_SESSIONS) break
         }
         val ids = evidence.map { it.session.id() }
         if (evidence.isEmpty())
@@ -142,18 +149,27 @@ object StrengthTargetProgression {
                 ids,
             )
         val load = latest[0].kilograms()
-        for (e in evidence) if (
-            e.sets.size < target.sets() ||
-                e.sets.any { s ->
-                    s.coachingRpe() == null ||
-                        s.coachingRpe()!! > maximumRpe ||
-                        !reachedTop(s, target) ||
-                        s.kilograms() != load
+        // F25-23: the same rule as programme prescriptions. Two sessions at the top of the task
+        // with recorded effort, or three when effort was not recorded; never one session.
+        fun reached(e: Evidence, effortRequired: Boolean) =
+            e.sets.size >= target.sets() &&
+                e.sets.all { s ->
+                    reachedTop(s, target) &&
+                        s.kilograms() == load &&
+                        (s.coachingRpe()?.let { it <= maximumRpe } ?: !effortRequired)
                 }
-        )
+        val withEffort =
+            evidence.size >= StrengthProgressionAdvisor.RECORDED_EFFORT_SESSIONS &&
+                evidence.take(StrengthProgressionAdvisor.RECORDED_EFFORT_SESSIONS).all {
+                    reached(it, effortRequired = true)
+                }
+        val withoutEffort =
+            evidence.size == StrengthProgressionAdvisor.UNRECORDED_EFFORT_SESSIONS &&
+                evidence.all { reached(it, effortRequired = false) }
+        if (!withEffort && !withoutEffort)
             return Advice(
                 StrengthProgressionAdvisor.Action.HOLD,
-                "Two recent comparable sessions at the same loading and intended recorded effort are required. Missing effort is unknown.",
+                "Two recent comparable sessions at the top of the task with recorded effort, or three without recorded effort, are needed. Missing effort is not assumed to be easy.",
                 null,
                 ids,
             )
@@ -262,7 +278,10 @@ object StrengthTargetProgression {
             else null
         return Advice(
             StrengthProgressionAdvisor.Action.CONSIDER_INCREASE,
-            "Two recent exact-exercise sessions reached the intended task at recorded effort. A small rep/time/distance increase at the same proven load is optional; do not assume added load is equivalent.",
+            if (withEffort)
+                "Two recent exact-exercise sessions reached the intended task at recorded effort. A small rep/time/distance increase at the same proven load is optional; do not assume added load is equivalent."
+            else
+                "Effort was not recorded. Three recent exact-exercise sessions reached the intended task, so a small rep/time/distance increase at the same load is optional, based on the task alone. Keep the target if those sets felt hard.",
             GymWorkoutDefinition.Target(
                 target.sets(),
                 low,

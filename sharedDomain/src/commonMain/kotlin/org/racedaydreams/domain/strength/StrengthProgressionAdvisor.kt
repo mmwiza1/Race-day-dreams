@@ -52,7 +52,8 @@ object StrengthProgressionAdvisor {
         val anyWorkingEvidence =
             history.any { s ->
                 s.exercises().any { e ->
-                    e.exercise().id() == prescription.exerciseId() && e.sets().any { !it.warmUp() }
+                    e.exercise().id() == prescription.exerciseId() &&
+                        e.sets().any { evidence(e.exercise(), it) }
                 }
             }
         val result = review(prescription, recent)
@@ -73,12 +74,21 @@ object StrengthProgressionAdvisor {
                 compareByDescending<StrengthSession> { it.startedAt() }.thenBy { it.id() }
             )
         val observations = mutableListOf<List<StrengthSession.SetEntry>>()
+        var configuration: String? = null
         for (session in sessions) {
             val sets = mutableListOf<StrengthSession.SetEntry>()
             for (block in session.exercises()) if (
                 block.exercise().id() == prescription.exerciseId()
             )
-                for (set in block.sets()) if (!set.warmUp()) sets.add(set)
+                for (set in block.sets()) if (
+                    evidence(block.exercise(), set) &&
+                        (observations.isEmpty() && sets.isEmpty() ||
+                            set.configuration() == configuration)
+                ) {
+                    if (observations.isEmpty() && sets.isEmpty())
+                        configuration = set.configuration()
+                    sets.add(set)
+                }
             if (sets.isNotEmpty()) {
                 observations.add(sets)
                 if (observations.size == UNRECORDED_EFFORT_SESSIONS) break
@@ -135,7 +145,13 @@ object StrengthProgressionAdvisor {
                             ?: !effortRequired)
                 }
         val canIncrease = load > 0 && roundedIncrease(load) > load && roundedIncrease(load) <= 1500
-        if (canIncrease && observations.take(2).all { topOfRange(it, effortRequired = true) })
+        if (
+            canIncrease &&
+                observations.size >= RECORDED_EFFORT_SESSIONS &&
+                observations.take(RECORDED_EFFORT_SESSIONS).all {
+                    topOfRange(it, effortRequired = true)
+                }
+        )
             return advice(
                 Action.CONSIDER_INCREASE,
                 "Two recorded sessions reached the top of the rep range at the intended effort and the same load. A small increase is an option, not a requirement.",
@@ -163,7 +179,25 @@ object StrengthProgressionAdvisor {
         )
     }
 
-    private const val UNRECORDED_EFFORT_SESSIONS = 3
+    /**
+     * 0.25 Part 8G (F25-23): the one evidence rule shared by programme prescriptions and saved
+     * workout targets. A working set counts when it is not a warm-up, not a drop-set stage (a
+     * deliberately lighter continuation), has no band or machine setting label (whose kilograms
+     * mean nothing) and belongs to an exercise that counts towards strength analytics. Evidence is
+     * also kept to one equipment configuration, the latest one recorded.
+     */
+    @JvmStatic
+    fun evidence(exercise: StrengthExercise, set: StrengthSession.SetEntry): Boolean =
+        !set.warmUp() &&
+            !set.dropSet() &&
+            set.setting() == null &&
+            ExerciseCatalog.countsTowardsStrengthAnalytics(exercise.id())
+
+    /** Sessions needed when effort was recorded; one session never establishes progression. */
+    const val RECORDED_EFFORT_SESSIONS = 2
+
+    /** Sessions needed when effort was not recorded: missing effort is never read as easy. */
+    const val UNRECORDED_EFFORT_SESSIONS = 3
 
     // Math.round's positive half-up rule, preserving the original multiply order. Set loads are
     // validated finite and <=1500 kg, far below Long saturation or precision limits here.
