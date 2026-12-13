@@ -5,138 +5,116 @@ Programme start: 2027-01-04 (Monday). Week-1 sessions shown; six-week facts summ
 
 ## P1 beginner, twice a week
 settings: goal=GENERAL priority=BALANCED experience=BEGINNER frequency=2 minutes=45 equipment=[full gym]
-  MONDAY Full body 1: back-squat 2x6-10, hip-thrust 2x6-10, bench-press 2x6-10, seated-cable-row 2x6-10, plank 2x30s | est. 25 min of 45
-  THURSDAY Full body 2: romanian-deadlift 2x6-10, hip-thrust 2x6-10, bench-press 2x6-10, seated-cable-row 2x6-10, plank 2x30s | est. 25 min of 45
-  six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=NO HORIZONTAL_PUSH=yes VERTICAL_PUSH=NO HORIZONTAL_PULL=yes VERTICAL_PULL=NO CORE=yes
-  six-week distinct exercises: 6 (back-squat, bench-press, hip-thrust, plank, romanian-deadlift, seated-cable-row); weekly sessions identical across weeks: true
+  MONDAY Full body 1: goblet-squat 2x6-10, dumbbell-bench-press 2x6-10, seated-cable-row 2x6-10, hip-thrust 2x6-10, lat-pulldown 2x6-10, plank 2x30s, dumbbell-shoulder-press 2x6-10, back-extension-forty-five-degree 2x8-12 | est. 38 min of 45 | model 44 min
+  THURSDAY Full body 2: cable-pull-through 2x6-10, dumbbell-shoulder-press 2x6-10, lat-pulldown 2x6-10, reverse-lunge 2x6-10, seated-cable-row 2x6-10, dead-bug 2x8-12, dumbbell-bench-press 2x6-10 | est. 34 min of 45 | model 44 min
+  six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=yes HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=yes CORE=yes
+  six-week distinct exercises: 11 (back-extension-forty-five-degree, cable-pull-through, dead-bug, dumbbell-bench-press, dumbbell-shoulder-press, goblet-squat, hip-thrust, lat-pulldown, plank, reverse-lunge, seated-cable-row); weekly sessions identical across weeks: true
 
 ## P2 intermediate, three full-body sessions
 settings: goal=MUSCLE priority=STRENGTH_FIRST experience=INTERMEDIATE frequency=3 minutes=60 equipment=[full gym]
-  MONDAY Full body 1: back-squat 3x8-12, hip-thrust 3x8-12, bench-press 3x8-12, seated-cable-row 3x8-12, plank 3x30s, overhead-press 3x8-12 | est. 45 min of 60
-  WEDNESDAY Full body 2: romanian-deadlift 3x8-12, hip-thrust 3x8-12, bench-press 3x8-12, seated-cable-row 3x8-12, plank 3x30s, overhead-press 3x8-12 | est. 45 min of 60
-  FRIDAY Full body 3: back-squat 3x8-12, hip-thrust 3x8-12, bench-press 3x8-12, seated-cable-row 3x8-12, plank 3x30s, overhead-press 3x8-12 | est. 45 min of 60
-  six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=NO HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=NO CORE=yes
-  six-week distinct exercises: 7 (back-squat, bench-press, hip-thrust, overhead-press, plank, romanian-deadlift, seated-cable-row); weekly sessions identical across weeks: true
+  MONDAY Full body 1: back-squat 3x8-12, bench-press 3x8-12, seated-cable-row 3x8-12, hip-thrust 3x8-12, lat-pulldown 3x8-12, plank 3x30s, overhead-press 3x8-12 | est. 51 min of 60 | model 60 min
+  WEDNESDAY Full body 2: romanian-deadlift 3x8-12, overhead-press 3x8-12, lat-pulldown 3x8-12, split-squat 3x8-12, seated-cable-row 3x8-12, dead-bug 3x10-15 | est. 44 min of 60 | model 57 min
+  FRIDAY Full body 3: back-squat 3x8-12, bench-press 3x8-12, seated-cable-row 3x8-12, hip-thrust 3x8-12, lat-pulldown 3x8-12, side-plank 3x30s, cable-curl 3x10-15 | est. 50 min of 60 | model 59 min
+  six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=yes HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=yes CORE=yes
+  six-week distinct exercises: 12 (back-squat, bench-press, cable-curl, dead-bug, hip-thrust, lat-pulldown, overhead-press, plank, romanian-deadlift, seated-cable-row, side-plank, split-squat); weekly sessions identical across weeks: true
 
 ## P3 strength-focused, four sessions
 settings: goal=STRENGTH priority=STRENGTH_FIRST experience=EXPERIENCED frequency=4 minutes=75 equipment=[full gym]
-  MONDAY Upper 1: bench-press 3x4-6, seated-cable-row 3x4-6, plank 3x30s, overhead-press 3x4-6 | est. 42 min of 75
-  TUESDAY Lower 2: back-squat 3x4-6, hip-thrust 3x4-6, plank 3x30s | est. 32 min of 75
-  THURSDAY Upper 3: bench-press 3x4-6, seated-cable-row 3x4-6, plank 3x30s, overhead-press 3x4-6 | est. 42 min of 75
-  FRIDAY Lower 4: romanian-deadlift 3x4-6, hip-thrust 3x4-6, plank 3x30s | est. 32 min of 75
-  six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=NO HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=NO CORE=yes
-  six-week distinct exercises: 7 (back-squat, bench-press, hip-thrust, overhead-press, plank, romanian-deadlift, seated-cable-row); weekly sessions identical across weeks: true
+  MONDAY Upper 1: bench-press 3x4-6, seated-cable-row 3x4-6, lat-pulldown 3x4-6, overhead-press 3x4-6, lateral-raise 3x8-12, dumbbell-curl 3x8-12, triceps-pressdown 3x8-12 | est. 65 min of 75 | model 62 min
+  TUESDAY Lower 2: back-squat 3x4-6, hip-thrust 3x4-6, single-leg-rdl 3x4-6, plank 3x30s, standing-calf-raise 3x8-12, lateral-band-walk 3x8-12 | est. 54 min of 75 | model 54 min
+  THURSDAY Upper 3: overhead-press 3x4-6, lat-pulldown 3x4-6, seated-cable-row 3x4-6, bench-press 3x4-6, rear-delt-fly 3x8-12, hammer-curl 3x8-12, rope-pressdown 3x8-12 | est. 65 min of 75 | model 62 min
+  FRIDAY Lower 4: romanian-deadlift 3x4-6, split-squat 3x4-6, leg-press 3x4-6, dead-bug 3x8-12, single-leg-calf-raise-bodyweight 3x8-12, banded-clamshell 3x8-12 | est. 54 min of 75 | model 60 min
+  six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=yes HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=yes CORE=yes
+  six-week distinct exercises: 22 (back-squat, banded-clamshell, bench-press, dead-bug, dumbbell-curl, hammer-curl, hip-thrust, lat-pulldown, lateral-band-walk, lateral-raise, leg-press, overhead-press, plank, rear-delt-fly, romanian-deadlift, rope-pressdown, seated-cable-row, single-leg-calf-raise-bodyweight, single-leg-rdl, split-squat, standing-calf-raise, triceps-pressdown); weekly sessions identical across weeks: true
 
 ## P4 hybrid, three runs and three gym sessions (S1 heavy lower before demanding runs, S4 intervals before lower)
 settings: goal=GENERAL priority=BALANCED experience=INTERMEDIATE frequency=3 minutes=60 equipment=[full gym]
 planned runs (week 1): TUESDAY INTERVALS, THURSDAY TEMPO_THRESHOLD_RUN, SUNDAY LONG_RUN
-  MONDAY Full body 1: back-squat 3x6-10, hip-thrust 3x6-10, bench-press 3x6-10, seated-cable-row 3x6-10, plank 3x30s, overhead-press 3x6-10 | est. 45 min of 60
-  WEDNESDAY Full body 2: romanian-deadlift 3x6-10, hip-thrust 3x6-10, bench-press 3x6-10, seated-cable-row 3x6-10, plank 3x30s, overhead-press 3x6-10 | est. 45 min of 60
-  FRIDAY Full body 3: back-squat 3x6-10, hip-thrust 3x6-10, bench-press 3x6-10, seated-cable-row 3x6-10, plank 3x30s, overhead-press 3x6-10 | est. 45 min of 60
-  six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=NO HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=NO CORE=yes
-  six-week distinct exercises: 7 (back-squat, bench-press, hip-thrust, overhead-press, plank, romanian-deadlift, seated-cable-row); weekly sessions identical across weeks: true
-  tradeoff: Lower-body strength on 4 Jan 2027 is the day before intervals on 5 Jan 2027. Consider separating sessions or reducing gym effort; nothing has been removed.
-  tradeoff: Lower-body strength on 6 Jan 2027 is the day after intervals on 5 Jan 2027. Review recovery and reduce gym effort if needed; nothing has been removed.
-  tradeoff: Lower-body strength on 6 Jan 2027 is the day before tempo threshold run on 7 Jan 2027. Consider separating sessions or reducing gym effort; nothing has been removed.
-  tradeoff: Lower-body strength on 8 Jan 2027 is the day after tempo threshold run on 7 Jan 2027. Review recovery and reduce gym effort if needed; nothing has been removed.
-  tradeoff: Lower-body strength on 11 Jan 2027 is the day after long run on 10 Jan 2027. Review recovery and reduce gym effort if needed; nothing has been removed.
-  tradeoff: Lower-body strength on 11 Jan 2027 is the day before intervals on 12 Jan 2027. Consider separating sessions or reducing gym effort; nothing has been removed.
-  tradeoff: Lower-body strength on 13 Jan 2027 is the day after intervals on 12 Jan 2027. Review recovery and reduce gym effort if needed; nothing has been removed.
-  tradeoff: Lower-body strength on 13 Jan 2027 is the day before tempo threshold run on 14 Jan 2027. Consider separating sessions or reducing gym effort; nothing has been removed.
-  tradeoff: Lower-body strength on 15 Jan 2027 is the day after tempo threshold run on 14 Jan 2027. Review recovery and reduce gym effort if needed; nothing has been removed.
-  tradeoff: Lower-body strength on 18 Jan 2027 is the day after long run on 17 Jan 2027. Review recovery and reduce gym effort if needed; nothing has been removed.
-  tradeoff: Lower-body strength on 18 Jan 2027 is the day before intervals on 19 Jan 2027. Consider separating sessions or reducing gym effort; nothing has been removed.
-  tradeoff: Lower-body strength on 20 Jan 2027 is the day after intervals on 19 Jan 2027. Review recovery and reduce gym effort if needed; nothing has been removed.
-  tradeoff: Lower-body strength on 20 Jan 2027 is the day before tempo threshold run on 21 Jan 2027. Consider separating sessions or reducing gym effort; nothing has been removed.
-  tradeoff: Lower-body strength on 22 Jan 2027 is the day after tempo threshold run on 21 Jan 2027. Review recovery and reduce gym effort if needed; nothing has been removed.
-  tradeoff: Lower-body strength on 25 Jan 2027 is the day after long run on 24 Jan 2027. Review recovery and reduce gym effort if needed; nothing has been removed.
-  tradeoff: Lower-body strength on 25 Jan 2027 is the day before intervals on 26 Jan 2027. Consider separating sessions or reducing gym effort; nothing has been removed.
-  tradeoff: Lower-body strength on 27 Jan 2027 is the day after intervals on 26 Jan 2027. Review recovery and reduce gym effort if needed; nothing has been removed.
-  tradeoff: Lower-body strength on 27 Jan 2027 is the day before tempo threshold run on 28 Jan 2027. Consider separating sessions or reducing gym effort; nothing has been removed.
-  tradeoff: Lower-body strength on 29 Jan 2027 is the day after tempo threshold run on 28 Jan 2027. Review recovery and reduce gym effort if needed; nothing has been removed.
-  tradeoff: Lower-body strength on 1 Feb 2027 is the day after long run on 31 Jan 2027. Review recovery and reduce gym effort if needed; nothing has been removed.
-  tradeoff: Lower-body strength on 1 Feb 2027 is the day before intervals on 2 Feb 2027. Consider separating sessions or reducing gym effort; nothing has been removed.
-  tradeoff: Lower-body strength on 3 Feb 2027 is the day after intervals on 2 Feb 2027. Review recovery and reduce gym effort if needed; nothing has been removed.
-  tradeoff: Lower-body strength on 3 Feb 2027 is the day before tempo threshold run on 4 Feb 2027. Consider separating sessions or reducing gym effort; nothing has been removed.
-  tradeoff: Lower-body strength on 5 Feb 2027 is the day after tempo threshold run on 4 Feb 2027. Review recovery and reduce gym effort if needed; nothing has been removed.
-  tradeoff: Lower-body strength on 8 Feb 2027 is the day after long run on 7 Feb 2027. Review recovery and reduce gym effort if needed; nothing has been removed.
-  tradeoff: Lower-body strength on 8 Feb 2027 is the day before intervals on 9 Feb 2027. Consider separating sessions or reducing gym effort; nothing has been removed.
-  tradeoff: Lower-body strength on 10 Feb 2027 is the day after intervals on 9 Feb 2027. Review recovery and reduce gym effort if needed; nothing has been removed.
-  tradeoff: Lower-body strength on 10 Feb 2027 is the day before tempo threshold run on 11 Feb 2027. Consider separating sessions or reducing gym effort; nothing has been removed.
-  tradeoff: Lower-body strength on 12 Feb 2027 is the day after tempo threshold run on 11 Feb 2027. Review recovery and reduce gym effort if needed; nothing has been removed.
+  MONDAY Full body 1 (upper emphasis): bench-press 3x6-10, seated-cable-row 3x6-10, lat-pulldown 3x6-10, overhead-press 3x6-10, lateral-raise 3x8-12, dumbbell-curl 3x8-12, triceps-pressdown 3x8-12 | est. 48 min of 60 | model 53 min
+  WEDNESDAY Full body 2 (upper emphasis): overhead-press 3x6-10, lat-pulldown 3x6-10, seated-cable-row 3x6-10, bench-press 3x6-10, rear-delt-fly 3x8-12, hammer-curl 3x8-12, rope-pressdown 3x8-12 | est. 48 min of 60 | model 53 min
+  FRIDAY Full body 3: back-squat 3x6-10, bench-press 3x6-10, seated-cable-row 3x6-10, hip-thrust 3x6-10, lat-pulldown 3x6-10, side-plank 3x30s, cable-pull-through 3x6-10 | est. 51 min of 60 | model 60 min
+  six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=NO HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=yes CORE=yes
+  six-week distinct exercises: 14 (back-squat, bench-press, cable-pull-through, dumbbell-curl, hammer-curl, hip-thrust, lat-pulldown, lateral-raise, overhead-press, rear-delt-fly, rope-pressdown, seated-cable-row, side-plank, triceps-pressdown); weekly sessions identical across weeks: true
+  tradeoff: The Monday session uses an upper-body emphasis every week because it is the day before intervals on Tuesday. Lower-body work stays in your other sessions.
+  tradeoff: The Wednesday session uses an upper-body emphasis every week because it is the day before tempo threshold run on Thursday. Lower-body work stays in your other sessions.
+  tradeoff: Lower-body strength on Friday is the day after tempo threshold run on Thursday every week. Review recovery and reduce gym effort if needed; nothing has been removed.
 
 ## P5 half-marathon runner keeping strength, race on day 42 (S8 upcoming race, S3 upper before easy run)
 settings: goal=SUPPORT_RUNNING priority=RUNNING_FIRST experience=INTERMEDIATE frequency=2 minutes=45 equipment=[full gym]
 planned runs (week 1): TUESDAY EASY_RUN, THURSDAY TEMPO_THRESHOLD_RUN, SATURDAY LONG_RUN
-  MONDAY Full body 1: back-squat 2x6-10, split-squat 2x6-10, bench-press 2x6-10, seated-cable-row 2x6-10, standing-calf-raise 2x6-10 | est. 25 min of 45
-  WEDNESDAY Full body 2: romanian-deadlift 2x6-10, split-squat 2x6-10, bench-press 2x6-10, seated-cable-row 2x6-10, standing-calf-raise 2x6-10 | est. 25 min of 45
-  six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=yes HORIZONTAL_PUSH=yes VERTICAL_PUSH=NO HORIZONTAL_PULL=yes VERTICAL_PULL=NO CORE=NO
-  six-week distinct exercises: 6 (back-squat, bench-press, romanian-deadlift, seated-cable-row, split-squat, standing-calf-raise); weekly sessions identical across weeks: true
-  tradeoff: Lower-body strength on 6 Jan 2027 is the day before tempo threshold run on 7 Jan 2027. Consider separating sessions or reducing gym effort; nothing has been removed.
-  tradeoff: Lower-body strength on 13 Jan 2027 is the day before tempo threshold run on 14 Jan 2027. Consider separating sessions or reducing gym effort; nothing has been removed.
-  tradeoff: Lower-body strength on 20 Jan 2027 is the day before tempo threshold run on 21 Jan 2027. Consider separating sessions or reducing gym effort; nothing has been removed.
-  tradeoff: Lower-body strength on 27 Jan 2027 is the day before tempo threshold run on 28 Jan 2027. Consider separating sessions or reducing gym effort; nothing has been removed.
-  tradeoff: Lower-body strength on 3 Feb 2027 is the day before tempo threshold run on 4 Feb 2027. Consider separating sessions or reducing gym effort; nothing has been removed.
-  tradeoff: Lower-body strength on 10 Feb 2027 is the day before tempo threshold run on 11 Feb 2027. Consider separating sessions or reducing gym effort; nothing has been removed.
+  MONDAY Full body 1: back-squat 2x6-10, bench-press 2x6-10, seated-cable-row 2x6-10, split-squat 2x6-10, standing-calf-raise 2x8-12, plank 2x30s, lat-pulldown 2x6-10 | est. 33 min of 45 | model 42 min
+  WEDNESDAY Full body 2 (upper emphasis): overhead-press 2x6-10, lat-pulldown 2x6-10, seated-cable-row 2x6-10, bench-press 2x6-10, rear-delt-fly 2x8-12, hammer-curl 2x8-12, rope-pressdown 2x8-12 | est. 32 min of 45 | model 39 min
+  six-week movement roles: SQUAT=yes HINGE=NO UNILATERAL=yes HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=yes CORE=yes
+  six-week distinct exercises: 11 (back-squat, bench-press, hammer-curl, lat-pulldown, overhead-press, plank, rear-delt-fly, rope-pressdown, seated-cable-row, split-squat, standing-calf-raise); weekly sessions identical across weeks: true
+  tradeoff: Race on 14 Feb 2027: demanding lower-body work is removed from two days before to the day after each race, and lower-body sets are reduced in the rest of that race week. Upper-body work continues.
+  tradeoff: The Wednesday session uses an upper-body emphasis every week because it is the day before tempo threshold run on Thursday. Lower-body work stays in your other sessions.
 
 ## P6 home gym with dumbbells, bench and bands (S7 equipment restriction)
 settings: goal=GENERAL priority=BALANCED experience=INTERMEDIATE frequency=3 minutes=45 equipment=[bench, dumbbells, resistance bands]
-  MONDAY Full body 1: goblet-squat 3x6-10, hip-thrust 3x6-10, dumbbell-bench-press 3x6-10, dumbbell-row 3x6-10, plank 3x30s | est. 38 min of 45
-  WEDNESDAY Full body 2: goblet-squat 3x6-10, hip-thrust 3x6-10, dumbbell-bench-press 3x6-10, dumbbell-row 3x6-10, plank 3x30s | est. 38 min of 45
-  FRIDAY Full body 3: goblet-squat 3x6-10, hip-thrust 3x6-10, dumbbell-bench-press 3x6-10, dumbbell-row 3x6-10, plank 3x30s | est. 38 min of 45
-  six-week movement roles: SQUAT=yes HINGE=NO UNILATERAL=yes HORIZONTAL_PUSH=yes VERTICAL_PUSH=NO HORIZONTAL_PULL=yes VERTICAL_PULL=NO CORE=yes
-  six-week distinct exercises: 5 (dumbbell-bench-press, dumbbell-row, goblet-squat, hip-thrust, plank); weekly sessions identical across weeks: true
+  MONDAY Full body 1: goblet-squat 3x6-10, dumbbell-bench-press 3x6-10, dumbbell-row 3x6-10, hip-thrust 3x6-10, plank 3x30s | est. 36 min of 45 | model 42 min
+  WEDNESDAY Full body 2: single-leg-rdl 3x6-10, bench-dip 3x6-10, split-squat 3x6-10, dumbbell-row 3x6-10, bodyweight-squat 3x8-12 | est. 36 min of 45 | model 45 min
+  FRIDAY Full body 3: goblet-squat 3x6-10, dumbbell-bench-press 3x6-10, dumbbell-row 3x6-10, hip-thrust 3x6-10, side-plank 3x30s | est. 36 min of 45 | model 45 min
+  six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=yes HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=NO CORE=yes
+  six-week distinct exercises: 10 (bench-dip, bodyweight-squat, dumbbell-bench-press, dumbbell-row, goblet-squat, hip-thrust, plank, side-plank, single-leg-rdl, split-squat); weekly sessions identical across weeks: true
 
 ## P6b bodyweight only (S7 equipment restriction)
 settings: goal=GENERAL priority=BALANCED experience=INTERMEDIATE frequency=3 minutes=45 equipment=[bodyweight]
-  MONDAY Full body 1: bodyweight-squat 3x6-10, reverse-lunge-bodyweight 3x6-10, push-up 3x6-10, bird-dog 3x6-10, plank 3x30s | est. 38 min of 45
-  WEDNESDAY Full body 2: bodyweight-squat 3x6-10, reverse-lunge-bodyweight 3x6-10, push-up 3x6-10, bird-dog 3x6-10, plank 3x30s | est. 38 min of 45
-  FRIDAY Full body 3: bodyweight-squat 3x6-10, reverse-lunge-bodyweight 3x6-10, push-up 3x6-10, bird-dog 3x6-10, plank 3x30s | est. 38 min of 45
+  MONDAY Full body 1: bodyweight-squat 3x8-12, push-up 3x8-12, single-leg-glute-bridge 3x8-12, plank 3x30s | est. 24 min of 45 | model 29 min
+  WEDNESDAY Full body 2: glute-bridge 3x8-12, reverse-lunge-bodyweight 3x8-12, dead-bug 3x8-12, push-up 3x8-12, squat-pulse 3x8-12 | est. 30 min of 45 | model 36 min
+  FRIDAY Full body 3: bodyweight-squat 3x8-12, push-up 3x8-12, single-leg-glute-bridge 3x8-12, side-plank 3x30s | est. 24 min of 45 | model 31 min
   six-week movement roles: SQUAT=yes HINGE=NO UNILATERAL=yes HORIZONTAL_PUSH=yes VERTICAL_PUSH=NO HORIZONTAL_PULL=NO VERTICAL_PULL=NO CORE=yes
-  six-week distinct exercises: 5 (bird-dog, bodyweight-squat, plank, push-up, reverse-lunge-bodyweight); weekly sessions identical across weeks: true
+  six-week distinct exercises: 9 (bodyweight-squat, dead-bug, glute-bridge, plank, push-up, reverse-lunge-bodyweight, side-plank, single-leg-glute-bridge, squat-pulse); weekly sessions identical across weeks: true
+  tradeoff: Full body 1 is estimated at about 29 of 45 minutes because few suitable exercises fit the selected equipment. It is not padded with repeated movements; add equipment or keep the shorter session.
+  tradeoff: Full body 3 is estimated at about 31 of 45 minutes because few suitable exercises fit the selected equipment. It is not padded with repeated movements; add equipment or keep the shorter session.
   tradeoff: No pulling equipment was selected. Trunk work fills a practical slot; it is not equivalent to rows or pull-ups.
 
 ## P7 returning after a 10-week break (S6 missed sessions)
 settings: goal=STRENGTH priority=BALANCED experience=INTERMEDIATE frequency=3 minutes=60 equipment=[full gym]
-  MONDAY Full body 1: back-squat 3x4-6, hip-thrust 3x4-6, bench-press 3x4-6, seated-cable-row 3x4-6, plank 3x30s | est. 53 min of 60
-  WEDNESDAY Full body 2: romanian-deadlift 3x4-6, hip-thrust 3x4-6, bench-press 3x4-6, seated-cable-row 3x4-6, plank 3x30s | est. 53 min of 60
-  FRIDAY Full body 3: back-squat 3x4-6, hip-thrust 3x4-6, bench-press 3x4-6, seated-cable-row 3x4-6, plank 3x30s | est. 53 min of 60
-  six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=NO HORIZONTAL_PUSH=yes VERTICAL_PUSH=NO HORIZONTAL_PULL=yes VERTICAL_PULL=NO CORE=yes
-  six-week distinct exercises: 6 (back-squat, bench-press, hip-thrust, plank, romanian-deadlift, seated-cable-row); weekly sessions identical across weeks: true
+  MONDAY Full body 1: back-squat 2x4-6, bench-press 2x4-6, seated-cable-row 2x4-6, hip-thrust 2x4-6, lat-pulldown 2x4-6, plank 2x30s | est. 40 min of 60 | model 41 min
+  WEDNESDAY Full body 2: romanian-deadlift 2x4-6, overhead-press 2x4-6, lat-pulldown 2x4-6, split-squat 2x4-6, seated-cable-row 2x4-6 | est. 35 min of 60 | model 38 min
+  FRIDAY Full body 3: back-squat 2x4-6, bench-press 2x4-6, seated-cable-row 2x4-6, hip-thrust 2x4-6, lat-pulldown 2x4-6 | est. 35 min of 60 | model 37 min
+  six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=yes HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=yes CORE=yes
+  six-week distinct exercises: 9 (back-squat, bench-press, hip-thrust, lat-pulldown, overhead-press, plank, romanian-deadlift, seated-cable-row, split-squat); weekly sessions identical across weeks: true
+  tradeoff: Your last logged strength session was 15 weeks before this block. Week 1 uses one fewer set per exercise and an effort ceiling of RPE 6, and week 2 keeps the ceiling at RPE 7, to rebuild gradually. Earlier loads are not assumed to be current; choose loads that feel manageable.
 
-  P7 check: programme with 12 old heavy sessions equals programme with no history: true
+  P7 check: programme with 12 old heavy sessions equals programme with no history: false
 
 ## P8 time-constrained, 30 minutes (shortest supported)
 settings: goal=GENERAL priority=BALANCED experience=INTERMEDIATE frequency=3 minutes=30 equipment=[full gym]
-  MONDAY Full body 1: back-squat 3x6-10, hip-thrust 3x6-10, bench-press 3x6-10 | est. 23 min of 30
-  WEDNESDAY Full body 2: romanian-deadlift 3x6-10, hip-thrust 3x6-10, bench-press 3x6-10 | est. 23 min of 30
-  FRIDAY Full body 3: back-squat 3x6-10, hip-thrust 3x6-10, bench-press 3x6-10 | est. 23 min of 30
-  six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=NO HORIZONTAL_PUSH=yes VERTICAL_PUSH=NO HORIZONTAL_PULL=NO VERTICAL_PULL=NO CORE=NO
-  six-week distinct exercises: 4 (back-squat, bench-press, hip-thrust, romanian-deadlift); weekly sessions identical across weeks: true
+  MONDAY Full body 1: back-squat 3x6-10, bench-press 3x6-10, seated-cable-row 3x6-10 | est. 23 min of 30 | model 30 min
+  WEDNESDAY Full body 2: romanian-deadlift 3x6-10, overhead-press 3x6-10, lat-pulldown 3x6-10 | est. 23 min of 30 | model 30 min
+  FRIDAY Full body 3: back-squat 3x6-10, bench-press 3x6-10, seated-cable-row 3x6-10 | est. 23 min of 30 | model 30 min
+  six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=NO HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=yes CORE=NO
+  six-week distinct exercises: 6 (back-squat, bench-press, lat-pulldown, overhead-press, romanian-deadlift, seated-cable-row); weekly sessions identical across weeks: true
 
-P8b 20-minute session request is rejected: "Choose 1–6 available days and a supported session length."
+## P8b time-constrained, 20 minutes
+settings: goal=GENERAL priority=BALANCED experience=INTERMEDIATE frequency=3 minutes=20 equipment=[full gym]
+  MONDAY Full body 1: goblet-squat 2x6-10, dumbbell-bench-press 2x6-10, seated-cable-row 2x6-10 | est. 15 min of 20 | model 19 min
+  WEDNESDAY Full body 2: trap-bar-deadlift 2x6-10, dumbbell-shoulder-press 2x6-10, lat-pulldown 2x6-10 | est. 15 min of 20 | model 19 min
+  FRIDAY Full body 3: goblet-squat 2x6-10, dumbbell-bench-press 2x6-10, seated-cable-row 2x6-10 | est. 15 min of 20 | model 19 min
+  six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=NO HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=yes CORE=NO
+  six-week distinct exercises: 6 (dumbbell-bench-press, dumbbell-shoulder-press, goblet-squat, lat-pulldown, seated-cable-row, trap-bar-deadlift); weekly sessions identical across weeks: true
+
 
 ## P9 gym-only, five sessions, no running
 settings: goal=MUSCLE priority=STRENGTH_FIRST experience=INTERMEDIATE frequency=5 minutes=60 equipment=[full gym]
-  MONDAY Upper 1: bench-press 3x8-12, seated-cable-row 3x8-12, plank 3x30s, overhead-press 3x8-12 | est. 30 min of 60
-  TUESDAY Lower 2: back-squat 3x8-12, hip-thrust 3x8-12, plank 3x30s | est. 23 min of 60
-  WEDNESDAY Push 3: bench-press 3x8-12, plank 3x30s, overhead-press 3x8-12 | est. 23 min of 60
-  FRIDAY Pull 4: seated-cable-row 3x8-12, plank 3x30s, barbell-curl 3x8-12 | est. 23 min of 60
-  SATURDAY Lower 5: romanian-deadlift 3x8-12, hip-thrust 3x8-12, plank 3x30s | est. 23 min of 60
-  six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=NO HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=NO CORE=yes
-  six-week distinct exercises: 8 (back-squat, barbell-curl, bench-press, hip-thrust, overhead-press, plank, romanian-deadlift, seated-cable-row); weekly sessions identical across weeks: true
+  MONDAY Upper 1: bench-press 3x8-12, seated-cable-row 3x8-12, lat-pulldown 3x8-12, overhead-press 3x8-12, lateral-raise 3x10-15, dumbbell-curl 3x10-15, triceps-pressdown 3x10-15 | est. 48 min of 60 | model 55 min
+  TUESDAY Lower 2: back-squat 3x8-12, hip-thrust 3x8-12, single-leg-rdl 3x8-12, plank 3x30s, standing-calf-raise 3x10-15, lateral-band-walk 3x10-15, leg-extension 3x10-15 | est. 47 min of 60 | model 54 min
+  WEDNESDAY Push 3: bench-press 3x8-12, overhead-press 3x8-12, cable-fly 3x10-15, triceps-pressdown 3x10-15, lateral-raise 3x10-15, plank 3x30s | est. 39 min of 60 | model 45 min
+  FRIDAY Pull 4: lat-pulldown 3x8-12, seated-cable-row 3x8-12, rear-delt-fly 3x10-15, dumbbell-curl 3x10-15, plank 3x30s, farmers-carry 3xnulls | est. 39 min of 60 | model 43 min
+  SATURDAY Lower 5: romanian-deadlift 3x8-12, split-squat 3x8-12, leg-press 3x8-12, dead-bug 3x10-15, single-leg-calf-raise-bodyweight 3x10-15, banded-clamshell 3x10-15 | est. 41 min of 60 | model 57 min
+  six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=yes HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=yes CORE=yes
+  six-week distinct exercises: 23 (back-squat, banded-clamshell, bench-press, cable-fly, dead-bug, dumbbell-curl, farmers-carry, hip-thrust, lat-pulldown, lateral-band-walk, lateral-raise, leg-extension, leg-press, overhead-press, plank, rear-delt-fly, romanian-deadlift, seated-cable-row, single-leg-calf-raise-bodyweight, single-leg-rdl, split-squat, standing-calf-raise, triceps-pressdown); weekly sessions identical across weeks: true
 
 # Part 2 — Gym Now one-off workouts
 
-- G1 full body, 30 min, full gym, beginner: back-squat 2x, hip-thrust 2x, bench-press 2x, seated-cable-row 2x
-    limitation: Back Squat uses a more complex variation than your selected experience. Review its technique guide and choose another variation if preferred.
-    limitation: Bench Press uses a more complex variation than your selected experience. Review its technique guide and choose another variation if preferred.
-- G2 upper, 45 min, full gym, intermediate: bench-press 3x, seated-cable-row 3x, plank 3x
-- G3 lower, 45 min, dumbbells and bench: goblet-squat 3x, hip-thrust 3x, plank 3x
-- G4 full body, 30 min, bodyweight only: bodyweight-squat 3x, reverse-lunge-bodyweight 3x, push-up 3x
+- G1 full body, 30 min, full gym, beginner: goblet-squat 2x, dumbbell-bench-press 2x, seated-cable-row 2x, hip-thrust 2x, plank 2x
+- G2 upper, 45 min, full gym, intermediate: bench-press 3x, seated-cable-row 3x, lat-pulldown 3x, overhead-press 3x, lateral-raise 3x
+- G3 lower, 45 min, dumbbells and bench: goblet-squat 3x, hip-thrust 3x, single-leg-rdl 3x, plank 3x, single-leg-calf-raise-bodyweight 3x
+- G4 full body, 30 min, bodyweight only: bodyweight-squat 3x, push-up 3x, single-leg-glute-bridge 3x, plank 3x
     limitation: No upper-body pulling exercise fits this selection. Core work is not a replacement for rows or pull-ups; review equipment or allow more time if pulling is wanted today.
-- G5 focused legs + back, 45 min, full gym, experienced: barbell-row 3x, back-squat 3x, block-pull 3x, belt-squat 3x
-- G6 focused arms, 30 min, full gym + endless rope machine: chin-up 3x, close-grip-bench-press 3x
+- G5 focused legs + back, 45 min, full gym, experienced: block-pull 3x, barbell-row 3x, back-squat 3x, chin-up 3x
+- G6 focused arms, 30 min, full gym + endless rope machine: chin-up 3x, close-grip-bench-press 3x, bench-dip 3x
 
 # Part 3 — recovery and run/strength interaction
 

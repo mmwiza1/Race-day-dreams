@@ -101,7 +101,7 @@ class CatalogueAdditions024ContractTest {
     }
 
     @Test
-    fun newExercisesAreSelectableAndSearchableButNotAutomaticallyGenerated() {
+    fun newExercisesAreSelectableAndSearchableAndOnlyReviewedOnesGenerated() {
         val selectable = ExerciseCatalog.selectable(ExerciseCatalog.exercises()).map { it.id() }
         assertTrue(selectable.containsAll(ids))
         val search =
@@ -125,7 +125,22 @@ class CatalogueAdditions024ContractTest {
                 .first()
                 .id(),
         )
-        assertTrue(ids.all { CatalogueAdditions024.excludedFromAutomaticGeneration(it) })
+        // Issue #65 (0.25 Part 8D): every addition has exactly one recorded review decision.
+        assertEquals(
+            ids,
+            GenerationReview.approved.keys.filter { it in ids }.toSet() +
+                GenerationReview.retained.keys,
+        )
+        assertTrue(GenerationReview.approved.keys.none { it in GenerationReview.retained })
+        assertTrue(
+            GenerationReview.retained.keys.all {
+                CatalogueAdditions024.excludedFromAutomaticGeneration(it)
+            }
+        )
+        assertTrue(
+            ids.filter { it in GenerationReview.approved }
+                .none { CatalogueAdditions024.excludedFromAutomaticGeneration(it) }
+        )
         assertFalse(CatalogueAdditions024.excludedFromAutomaticGeneration("back-squat"))
         val equipment =
             setOf(
@@ -154,9 +169,11 @@ class CatalogueAdditions024ContractTest {
                     setOf(group),
                 )
             val slots = GymNowWorkouts.generate("g", time, request).definition().slots()
-            assertTrue(slots.none { it.exercise().id() in ids }, "$group $focus")
+            // Only additions approved by the issue #65 review may be generated.
+            val retained = GenerationReview.retained.keys
+            assertTrue(slots.none { it.exercise().id() in retained }, "$group $focus")
             val plain = GymNowWorkouts.generate("p", time, request.copy(muscleGroups = emptySet()))
-            assertTrue(plain.definition().slots().none { it.exercise().id() in ids }, "$focus")
+            assertTrue(plain.definition().slots().none { it.exercise().id() in retained }, "$focus")
         }
     }
 }

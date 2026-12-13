@@ -133,7 +133,7 @@ class SharedGymProgrammeOperations(
     ): List<String> =
         GymProgrammeGenerator.conflicts(
             session.date(),
-            GymProgrammeGenerator.hasLowerBodyWork(session.exercises()),
+            GymProgrammeGenerator.lowerConflict(session.exercises()),
             running,
             StrengthAnalytics.hardLowerBodyDates(actualStrength),
         )

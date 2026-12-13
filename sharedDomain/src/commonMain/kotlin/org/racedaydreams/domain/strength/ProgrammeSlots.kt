@@ -1,0 +1,422 @@
+package org.racedaydreams.domain.strength
+
+import org.racedaydreams.domain.strength.ExerciseMetadata.Equipment
+import org.racedaydreams.domain.strength.ExerciseMetadata.Role
+
+/**
+ * Catalogue-driven movement-role slots for generated gym sessions (0.25 Part 8D, F25-09/10/11/12).
+ *
+ * A session template is an ordered list of [Slot]s, most important first. Each slot names a short
+ * curated preference list (the established choices, heaviest equipment first, so existing
+ * programmes keep their intent) followed by every catalogue exercise whose primary role matches.
+ * Candidates pass the same gates everywhere: not excluded, not a legacy duplicate, reviewed for
+ * automatic generation, equipment available and, when possible, suitable for the selected
+ * experience ([ExerciseMetadata.Suitability.appropriateFor], the rule Gym Now already reported).
+ * The time model ([ProgrammeTime]) then decides how many slots a session can hold, so a 20-minute
+ * session keeps its most important slots and a 75-minute session gains accessories instead of
+ * stopping at a fixed list.
+ */
+internal object ProgrammeSlots {
+    enum class Kind {
+        MAIN,
+        SECONDARY,
+        ACCESSORY,
+    }
+
+    class Slot(
+        val name: String,
+        val kind: Kind,
+        val preferred: List<String>,
+        val roles: Set<Role>,
+        /** Accessory slots rotate through their first few candidates across sessions. */
+        val rotate: Boolean = kind == Kind.ACCESSORY,
+    )
+
+    private val squat =
+        listOf(
+            "back-squat",
+            "goblet-squat",
+            "kettlebell-goblet-squat",
+            "leg-press",
+            "bodyweight-squat",
+        )
+    private val hinge =
+        listOf(
+            "romanian-deadlift",
+            "trap-bar-deadlift",
+            "single-leg-rdl",
+            "cable-pull-through",
+            "hip-thrust",
+            "glute-bridge",
+        )
+    private val hingeAccessory =
+        listOf(
+            "single-leg-rdl",
+            "back-extension-forty-five-degree",
+            "cable-pull-through",
+            "seated-leg-curl",
+            "lying-leg-curl",
+            "hip-thrust",
+            "single-leg-glute-bridge",
+            "glute-bridge",
+        )
+    private val squatAccessory =
+        listOf("goblet-squat", "leg-press", "box-step-up", "step-up", "bodyweight-squat")
+    private val unilateral =
+        listOf(
+            "split-squat",
+            "reverse-lunge",
+            "stationary-split-squat",
+            "step-up",
+            "reverse-lunge-bodyweight",
+            "bodyweight-split-squat",
+        )
+    private val hipExtension =
+        listOf("hip-thrust", "barbell-glute-bridge", "single-leg-glute-bridge", "glute-bridge")
+    private val pushHorizontal =
+        listOf(
+            "bench-press",
+            "dumbbell-bench-press",
+            "machine-chest-press",
+            "dumbbell-floor-press",
+            "push-up",
+            "knee-push-up",
+        )
+    private val pushVertical =
+        listOf(
+            "overhead-press",
+            "dumbbell-shoulder-press",
+            "machine-shoulder-press",
+            "landmine-press",
+            "tall-kneeling-overhead-press",
+            "half-kneeling-single-arm-press",
+        )
+    private val pullHorizontal =
+        listOf(
+            "seated-cable-row",
+            "dumbbell-row",
+            "chest-supported-row",
+            "barbell-row",
+            "machine-row",
+            "inverted-row",
+            "banded-row",
+        )
+    private val pullVertical =
+        listOf(
+            "lat-pulldown",
+            "pull-up",
+            "chin-up",
+            "neutral-grip-pull-up",
+            "close-grip-pulldown",
+            "straight-arm-pulldown",
+        )
+    private val core =
+        listOf(
+            "plank",
+            "dead-bug",
+            "side-plank",
+            "pallof-press",
+            "banded-pallof-press",
+            "bird-dog",
+            "high-plank",
+        )
+    private val calf =
+        listOf(
+            "standing-calf-raise",
+            "single-leg-calf-raise-bodyweight",
+            "seated-calf-raise",
+            "bodyweight-tibialis-raise",
+        )
+    private val hipStability =
+        listOf(
+            "lateral-band-walk",
+            "banded-clamshell",
+            "clamshell",
+            "side-lying-hip-abduction",
+            "lateral-squat-walk",
+        )
+    private val biceps = listOf("dumbbell-curl", "hammer-curl", "cable-curl", "barbell-curl")
+    private val triceps =
+        listOf("triceps-pressdown", "rope-pressdown", "dumbbell-overhead-extension")
+    private val shoulderAccessory =
+        listOf("lateral-raise", "face-pull", "rear-delt-fly", "band-pull-apart")
+    private val power =
+        listOf("box-jump", "kettlebell-swing", "squat-jump", "pop-squat", "push-press")
+
+    private fun slot(name: String, kind: Kind, preferred: List<String>, vararg roles: Role) =
+        Slot(name, kind, preferred, roles.toSet())
+
+    fun lowerMain(squatEmphasis: Boolean) =
+        if (squatEmphasis) slot("squat", Kind.MAIN, squat, Role.SQUAT)
+        else slot("hinge", Kind.MAIN, hinge, Role.HINGE, Role.HIP_EXTENSION)
+
+    /** The ordered slots of one session; exposed for the eligibility report and tests. */
+    fun template(
+        template: String,
+        settings: GymProgramme.Settings,
+        sessionOrdinal: Int,
+        lowerOrdinal: Int,
+    ): List<Slot> {
+        val goal = settings.goal()
+        val running = goal == GymProgramme.Goal.SUPPORT_RUNNING
+        val squatEmphasis = lowerOrdinal % 2 == 0
+        val lowerMain = lowerMain(squatEmphasis)
+        val lowerSecondary =
+            if (running || !squatEmphasis)
+                slot("single leg", Kind.SECONDARY, unilateral, Role.UNILATERAL)
+            else slot("hip extension", Kind.SECONDARY, hipExtension, Role.HIP_EXTENSION)
+        val otherPattern =
+            if (squatEmphasis)
+                slot("hinge accessory", Kind.ACCESSORY, hingeAccessory, Role.HINGE, Role.HAMSTRING)
+            else slot("squat accessory", Kind.ACCESSORY, squatAccessory, Role.SQUAT)
+        val pushH = slot("horizontal push", Kind.MAIN, pushHorizontal, Role.HORIZONTAL_PUSH)
+        val pushV = slot("vertical push", Kind.SECONDARY, pushVertical, Role.VERTICAL_PUSH)
+        val pullH = slot("horizontal pull", Kind.MAIN, pullHorizontal, Role.HORIZONTAL_PULL)
+        val pullV = slot("vertical pull", Kind.MAIN, pullVertical, Role.VERTICAL_PULL)
+        val coreSlot = slot("core", Kind.ACCESSORY, core, Role.CORE)
+        val calfSlot = slot("calf", Kind.ACCESSORY, calf, Role.CALF)
+        val hipSlot = slot("hip stability", Kind.ACCESSORY, hipStability, Role.HIP_STABILITY)
+        val bicepsSlot = slot("biceps", Kind.ACCESSORY, biceps, Role.ISOLATION)
+        val tricepsSlot = slot("triceps", Kind.ACCESSORY, triceps, Role.ISOLATION)
+        val shoulderSlot =
+            slot(
+                "shoulder accessory",
+                Kind.ACCESSORY,
+                shoulderAccessory,
+                Role.SCAPULAR_CONTROL,
+                Role.ISOLATION,
+            )
+        val powerSlot =
+            if (
+                goal == GymProgramme.Goal.POWER &&
+                    settings.experience() != GymProgramme.Experience.BEGINNER
+            )
+                slot("power", Kind.MAIN, power, Role.POWER)
+            else null
+        // Alternating the first pull and push plane covers both planes across the week even when a
+        // short session holds only one of each (F25-09).
+        val firstPull = if (sessionOrdinal % 2 == 0) pullH else pullV
+        val secondPull = if (sessionOrdinal % 2 == 0) pullV else pullH
+        val firstPush = if (sessionOrdinal % 2 == 0) pushH else pushV.copyAs(Kind.MAIN)
+        val secondPush = if (sessionOrdinal % 2 == 0) pushV else pushH.copyAs(Kind.SECONDARY)
+        val slots =
+            when (template) {
+                "Lower" ->
+                    listOfNotNull(
+                        powerSlot,
+                        lowerMain,
+                        lowerSecondary,
+                        otherPattern,
+                        if (running) calfSlot else coreSlot,
+                        if (running) hipSlot else calfSlot,
+                        if (running) coreSlot else hipSlot,
+                    )
+                "Upper" ->
+                    listOf(
+                        firstPush,
+                        firstPull,
+                        secondPull.copyAs(Kind.SECONDARY),
+                        secondPush,
+                        shoulderSlot,
+                        bicepsSlot,
+                        tricepsSlot,
+                    )
+                "Push" ->
+                    listOf(
+                        pushH,
+                        pushV,
+                        slot(
+                            "chest accessory",
+                            Kind.ACCESSORY,
+                            listOf(
+                                "incline-dumbbell-press",
+                                "cable-fly",
+                                "dumbbell-fly",
+                                "incline-push-up",
+                            ),
+                            Role.HORIZONTAL_PUSH,
+                        ),
+                        tricepsSlot,
+                        shoulderSlot,
+                        coreSlot,
+                    )
+                "Pull" ->
+                    listOf(
+                        pullV,
+                        pullH.copyAs(Kind.SECONDARY),
+                        slot(
+                            "rear shoulder",
+                            Kind.ACCESSORY,
+                            listOf(
+                                "face-pull",
+                                "rear-delt-fly",
+                                "cable-rear-delt-fly",
+                                "reverse-pec-deck",
+                                "band-pull-apart",
+                            ),
+                            Role.SCAPULAR_CONTROL,
+                        ),
+                        bicepsSlot,
+                        coreSlot,
+                        slot("carry", Kind.ACCESSORY, listOf("farmers-carry"), Role.CARRY),
+                    )
+                else ->
+                    listOfNotNull(
+                        powerSlot,
+                        lowerMain,
+                        firstPush,
+                        firstPull,
+                        lowerSecondary,
+                        if (running) calfSlot else secondPull.copyAs(Kind.SECONDARY),
+                        coreSlot,
+                        if (running) secondPull.copyAs(Kind.SECONDARY) else secondPush,
+                        if (running) hipSlot else otherPattern,
+                        if (goal == GymProgramme.Goal.MUSCLE) bicepsSlot else null,
+                    )
+            }
+        return if (goal == GymProgramme.Goal.MUSCLE && template == "Lower")
+            slots + slot("quadriceps", Kind.ACCESSORY, listOf("leg-extension"), Role.ISOLATION)
+        else slots
+    }
+
+    private fun Slot.copyAs(kind: Kind) = Slot(name, kind, preferred, roles)
+
+    /** Selected exercise IDs and any suitability fallback notes for one planned session. */
+    class Selection(val slots: List<Pair<Slot, String>>, val notes: List<String>)
+
+    fun select(
+        template: String,
+        settings: GymProgramme.Settings,
+        sessionOrdinal: Int,
+        lowerOrdinal: Int,
+        favourites: Set<String>,
+        excluded: Set<String>,
+        oneOffEquipment: Set<Equipment>?,
+    ): Selection {
+        val chosen = mutableListOf<Pair<Slot, String>>()
+        val used = mutableSetOf<String>()
+        val notes = mutableListOf<String>()
+        for (slot in template(template, settings, sessionOrdinal, lowerOrdinal)) {
+            val id =
+                pick(
+                    slot,
+                    settings,
+                    sessionOrdinal,
+                    favourites,
+                    excluded,
+                    oneOffEquipment,
+                    used,
+                    chosen.map { it.second },
+                    notes,
+                ) ?: continue
+            used += id
+            chosen += slot to id
+        }
+        return Selection(chosen, notes)
+    }
+
+    /** True when the programme generator may prescribe [id] for these settings. */
+    fun eligible(
+        id: String,
+        settings: GymProgramme.Settings,
+        excluded: Set<String>,
+        oneOffEquipment: Set<Equipment>?,
+    ): Boolean {
+        val metadata = ExerciseMetadataCatalog.find(id) ?: return false
+        return id !in excluded &&
+            ExerciseCatalog.definition(id) != null &&
+            ExerciseCatalog.legacyDuplicateOf(id) == null &&
+            !ExerciseCatalog.excludedFromAutomaticGeneration(id) &&
+            ExerciseCatalog.countsTowardsStrengthAnalytics(id) &&
+            GymProgrammeGenerator.available(id, settings.equipment()) &&
+            metadata.equipment().availableWith(GymNowWorkouts.capabilities(settings.equipment())) &&
+            (oneOffEquipment == null || metadata.equipment().availableWith(oneOffEquipment))
+    }
+
+    private val catalogueByRole: Map<Role, List<String>> by lazy {
+        val out = linkedMapOf<Role, MutableList<String>>()
+        for (definition in ExerciseCatalog.definitions()) {
+            val id = definition.exercise().id()
+            val metadata = ExerciseMetadataCatalog.find(id) ?: continue
+            out.getOrPut(metadata.primaryRole()) { mutableListOf() } += id
+        }
+        out
+    }
+
+    private fun pick(
+        slot: Slot,
+        settings: GymProgramme.Settings,
+        sessionOrdinal: Int,
+        favourites: Set<String>,
+        excluded: Set<String>,
+        oneOffEquipment: Set<Equipment>?,
+        used: Set<String>,
+        session: List<String>,
+        notes: MutableList<String>,
+    ): String? {
+        val ordered = LinkedHashSet<String>(slot.preferred)
+        for (role in slot.roles) ordered += catalogueByRole[role].orEmpty()
+        val eligible =
+            ordered.filter {
+                it !in used &&
+                    eligible(it, settings, excluded, oneOffEquipment) &&
+                    // Isolation slots keep to their named muscle: a biceps slot never takes a
+                    // leg extension just because both share the isolation role.
+                    (Role.ISOLATION !in slot.roles ||
+                        slot.preferred.isEmpty() ||
+                        sameIsolationTarget(it, slot.preferred)) &&
+                    // An accessory never repeats a movement already in the session, such as a
+                    // second bridge after a hip-extension slot.
+                    (slot.kind != Kind.ACCESSORY ||
+                        session.none { other -> samePattern(it, other) })
+            }
+        if (eligible.isEmpty()) return null
+        val suitable =
+            eligible.filter {
+                ExerciseMetadataCatalog.require(it)
+                    .suitability()
+                    .appropriateFor(settings.experience())
+            }
+        val ranked =
+            suitable.ifEmpty {
+                if (slot.kind != Kind.ACCESSORY)
+                    notes +=
+                        "No ${slot.name} exercise suited to ${settings.experience().name.lowercase()} experience fits this equipment, so a more complex variation is used. Review its technique guide."
+                eligible
+            }
+        // A 20-minute session prefers variations without barbell set-up, so it can still hold a
+        // lower-body, a push and a pull exercise (decision 3.2).
+        val pool =
+            if (settings.minutes() <= 20) ranked.sortedBy { ProgrammeTime.barbell(it) } else ranked
+        val anchor = pool[0]
+        for (id in pool) {
+            if (id !in favourites) continue
+            if (samePattern(id, anchor)) return id
+        }
+        if (!slot.rotate) return anchor
+        val window = minOf(pool.size, 3)
+        return pool[sessionOrdinal % window]
+    }
+
+    private fun sameIsolationTarget(id: String, preferred: List<String>): Boolean {
+        val areas = ExerciseMetadataCatalog.require(id).primaryAreas()
+        return preferred.any { p ->
+            val other = ExerciseMetadataCatalog.find(p) ?: return@any false
+            other.primaryAreas().any { it in areas }
+        }
+    }
+
+    /**
+     * A favourite may replace a slot's first choice only with the same movement and measurement.
+     */
+    private fun samePattern(id: String, anchor: String): Boolean {
+        if (id == anchor) return true
+        val guide = TechniqueGuide.forExercise(id)
+        val first = TechniqueGuide.forExercise(anchor)
+        return guide != null &&
+            first != null &&
+            guide.pattern() == first.pattern() &&
+            ExerciseCatalog.definition(id)!!.exercise().measurement() ==
+                ExerciseCatalog.definition(anchor)!!.exercise().measurement()
+    }
+}

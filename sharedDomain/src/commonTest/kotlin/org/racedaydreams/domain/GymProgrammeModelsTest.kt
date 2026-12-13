@@ -133,7 +133,9 @@ class GymProgrammeModelsTest {
         )
         assertEquals(Effort.RIR, settings().effort())
         assertFailsWith<IllegalArgumentException> { settings().copy(frequency = 3) }
-        assertFailsWith<IllegalArgumentException> { settings().copy(minutes = 20) }
+        // 0.25 decision 3.2: 20-minute sessions are supported; other lengths are still refused.
+        assertEquals(20, settings().copy(minutes = 20).minutes())
+        assertFailsWith<IllegalArgumentException> { settings().copy(minutes = 25) }
         assertFailsWith<IllegalArgumentException> { settings(equipment = setOf("unknown")) }
         assertFailsWith<NullPointerException> { settings().copy(goal = null) }
         assertFailsWith<IllegalArgumentException> { session(exercises = emptyList()) }

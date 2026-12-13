@@ -86,7 +86,9 @@ data class GymProgramme(
             days = Immutable.copySet(days ?: throw NullPointerException())
             equipment = Immutable.copySet(equipment ?: throw NullPointerException())
             require(
-                frequency in 1..6 && frequency <= days!!.size && minutes in listOf(30, 45, 60, 75)
+                frequency in 1..6 &&
+                    frequency <= days!!.size &&
+                    minutes in listOf(20, 30, 45, 60, 75)
             ) {
                 "Choose 1–6 available days and a supported session length."
             }

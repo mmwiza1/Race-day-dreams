@@ -7,7 +7,6 @@ import java.time.LocalDate
 import java.time.ZoneOffset
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
 import org.racedaydreams.domain.PlannedWorkout
 import org.racedaydreams.domain.WorkoutCategory
 import org.racedaydreams.domain.recovery.TrainingRecovery
@@ -20,6 +19,7 @@ import org.racedaydreams.domain.strength.GymProgramme
 import org.racedaydreams.domain.strength.GymProgrammeGenerator
 import org.racedaydreams.domain.strength.MuscleRegion
 import org.racedaydreams.domain.strength.MuscleTargetCatalog
+import org.racedaydreams.domain.strength.ProgrammeTime
 import org.racedaydreams.domain.strength.StrengthAnalytics
 import org.racedaydreams.domain.strength.StrengthRecords
 import org.racedaydreams.domain.strength.StrengthSession
@@ -175,7 +175,8 @@ class CoachingBaseline025Test {
                             else "${p.seconds()}s"
                         "${p.exerciseId()} ${p.sets()}x$count"
                     } +
-                    " | est. ${"%.0f".format(minutes)} min of ${settings.minutes()}"
+                    " | est. ${"%.0f".format(minutes)} min of ${settings.minutes()}" +
+                    " | model ${ProgrammeTime.sessionMinutes(settings.minutes(), session.exercises())} min"
             )
         }
         val ids = programme.sessions().flatMap { s -> s.exercises().map { it.exerciseId() } }
@@ -373,19 +374,20 @@ class CoachingBaseline025Test {
                 30,
             ),
         )
-        val twenty =
-            assertFailsWith<IllegalArgumentException> {
-                settings(
-                    GymProgramme.Goal.GENERAL,
-                    GymProgramme.Priority.BALANCED,
-                    GymProgramme.Experience.INTERMEDIATE,
-                    mwf,
-                    3,
-                    fullGym,
-                    20,
-                )
-            }
-        out.appendLine("P8b 20-minute session request is rejected: \"${twenty.message}\"")
+        // Before 0.25 Part 8D a 20-minute request was rejected (F25-12); decision 3.2 adds it.
+        describeProgramme(
+            out,
+            "P8b time-constrained, 20 minutes",
+            settings(
+                GymProgramme.Goal.GENERAL,
+                GymProgramme.Priority.BALANCED,
+                GymProgramme.Experience.INTERMEDIATE,
+                mwf,
+                3,
+                fullGym,
+                20,
+            ),
+        )
         out.appendLine()
         describeProgramme(
             out,

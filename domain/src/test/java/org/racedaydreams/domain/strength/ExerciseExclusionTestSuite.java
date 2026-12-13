@@ -73,18 +73,25 @@ public final class ExerciseExclusionTestSuite {
         var quick = GymNowWorkouts.generate("quick", NOW, request, excluded, excluded);
         for (var slot : quick.definition().slots())
             check(!excluded.contains(slot.exercise().id()), "One-off selection honours exclusions");
+        // 0.25 Part 8D: slots fall back to the whole catalogue, so excluding the five original
+        // lower-body choices still yields another eligible lower-body exercise.
+        var fiveExcluded =
+                Set.of(
+                        "back-squat",
+                        "romanian-deadlift",
+                        "goblet-squat",
+                        "deadlift",
+                        "bodyweight-squat");
+        var fallback = GymNowWorkouts.generate("fallback", NOW, request, Set.of(), fiveExcluded);
+        for (var slot : fallback.definition().slots())
+            check(
+                    !fiveExcluded.contains(slot.exercise().id()),
+                    "Catalogue fallback honours exclusions");
+        var everything = new HashSet<String>();
+        for (var definition : ExerciseCatalog.definitions())
+            everything.add(definition.exercise().id());
         try {
-            GymNowWorkouts.generate(
-                    "none",
-                    NOW,
-                    request,
-                    Set.of(),
-                    Set.of(
-                            "back-squat",
-                            "romanian-deadlift",
-                            "goblet-squat",
-                            "deadlift",
-                            "bodyweight-squat"));
+            GymNowWorkouts.generate("none", NOW, request, Set.of(), everything);
             throw new AssertionError("No suitable candidate must fail explicitly");
         } catch (IllegalArgumentException expected) {
             check(expected.getMessage().contains("exclusions"), "Explain unsatisfied selection");

@@ -110,7 +110,14 @@ class MobilityCatalogue024ContractTest {
 
     @Test
     fun mobilityIsNeverGeneratedAndRoutinesLinkToRealEntries() {
-        assertTrue(ids.all { ExerciseCatalog.excludedFromAutomaticGeneration(it) })
+        // Mobility is never generated as strength work. The bodyweight tibialis raise is the one
+        // strengthening entry, approved for running-support calf slots by the issue #65 review.
+        assertTrue(
+            (ids - "bodyweight-tibialis-raise").all {
+                ExerciseCatalog.excludedFromAutomaticGeneration(it)
+            }
+        )
+        assertFalse(ExerciseCatalog.excludedFromAutomaticGeneration("bodyweight-tibialis-raise"))
         for ((_, id) in MobilityCatalogue024.routineLinks) assertNotNull(
             ExerciseCatalog.definition(id),
             id,

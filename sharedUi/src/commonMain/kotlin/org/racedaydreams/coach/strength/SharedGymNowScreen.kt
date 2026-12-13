@@ -654,7 +654,7 @@ private fun OneOffWorkoutPicker(
             horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
             verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
         ) {
-            listOf(30, 45, 60, 75).forEach { value ->
+            listOf(20, 30, 45, 60, 75).forEach { value ->
                 CoachFilterChip(
                     selected = minutes == value,
                     onClick = {

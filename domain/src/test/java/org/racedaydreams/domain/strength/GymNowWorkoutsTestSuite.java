@@ -27,8 +27,12 @@ public final class GymNowWorkoutsTestSuite {
         reject(
                 () -> request(30, Set.of(), GymNowWorkouts.Focus.FULL_BODY),
                 "Unknown equipment is not silently treated as a full gym");
+        // 0.25 decision 3.2: 20 minutes is supported; 25 is still not a supported choice.
+        ok(
+                request(20, Set.of("bodyweight"), GymNowWorkouts.Focus.FULL_BODY).minutes() == 20,
+                "Twenty-minute one-off is supported");
         reject(
-                () -> request(20, Set.of("bodyweight"), GymNowWorkouts.Focus.FULL_BODY),
+                () -> request(25, Set.of("bodyweight"), GymNowWorkouts.Focus.FULL_BODY),
                 "Unsupported duration needs a supported choice");
         reject(
                 () -> request(31, Set.of("bodyweight"), GymNowWorkouts.Focus.FULL_BODY),

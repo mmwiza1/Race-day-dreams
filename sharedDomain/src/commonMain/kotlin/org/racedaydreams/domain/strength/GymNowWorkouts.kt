@@ -264,15 +264,25 @@ object GymNowWorkouts {
                         Role.POWER !in metadata.roles()
                 }
             }
+        // 0.25 Part 8D (F25-16): rank by movement role rather than alphabetically. Within a group,
+        // favourites come first, then more demanding compound work, and the list alternates
+        // between movement roles so legs offer a squat, a hinge and a single-leg choice, and back
+        // offers both a row and a vertical pull before any second variation of the same role.
         val slotsByGroup =
             selected.associateWith { group ->
-                candidates
-                    .filter(group::matches)
-                    .sortedWith(
-                        compareByDescending<ExerciseMetadata> { it.exerciseId() in favourites }
-                            .thenByDescending { Role.PRIMARY_STRENGTH in it.roles() }
-                            .thenBy { it.exerciseId() }
-                    )
+                diversify(
+                    candidates
+                        .filter(group::matches)
+                        .sortedWith(
+                            compareByDescending<ExerciseMetadata> { it.exerciseId() in favourites }
+                                .thenByDescending { Role.PRIMARY_STRENGTH in it.roles() }
+                                .thenByDescending {
+                                    TrainingClassification.find(it.exerciseId())?.demand()
+                                        ?: RecoveryDemand.LOW
+                                }
+                                .thenBy { it.exerciseId() }
+                        )
+                )
             }
         val proposed = linkedSetOf<String>()
         val gained = mutableSetOf<MuscleGroup>()
@@ -341,6 +351,19 @@ object GymNowWorkouts {
             "Focus on ${selected.joinToString { it.label.lowercase() }} in one ${request.minutes()}-minute workout. The targets use your goal and experience. Choose a manageable load.",
             limits,
         )
+    }
+
+    /** Interleaves candidates by primary role, keeping each role's own order. */
+    private fun diversify(ordered: List<ExerciseMetadata>): List<ExerciseMetadata> {
+        val byRole = linkedMapOf<Role, ArrayDeque<ExerciseMetadata>>()
+        for (metadata in ordered) byRole
+            .getOrPut(metadata.primaryRole()) { ArrayDeque() }
+            .add(metadata)
+        val out = mutableListOf<ExerciseMetadata>()
+        while (byRole.values.any { it.isNotEmpty() }) for (queue in byRole.values) queue
+            .removeFirstOrNull()
+            ?.let(out::add)
+        return out
     }
 
     /**

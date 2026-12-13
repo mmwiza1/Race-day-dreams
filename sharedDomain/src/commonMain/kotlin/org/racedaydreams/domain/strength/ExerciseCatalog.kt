@@ -70,13 +70,11 @@ object ExerciseCatalog {
         id !in MobilityCatalogue024.analyticsExcluded()
 
     /**
-     * Exercises Gym Now and the programme generator never choose automatically: the 0.24 additions
-     * and mobility entries, until issue #65 establishes their programme suitability.
+     * Exercises Gym Now and the programme generators never choose automatically: the 0.24 additions
+     * and mobility entries that the issue #65 review ([GenerationReview], 0.25 Part 8D) retained.
      */
     @JvmStatic
-    fun excludedFromAutomaticGeneration(id: String?): Boolean =
-        CatalogueAdditions024.excludedFromAutomaticGeneration(id) ||
-            id in MobilityCatalogue024.ids()
+    fun excludedFromAutomaticGeneration(id: String?): Boolean = GenerationReview.excluded(id)
 
     /**
      * Exercises offered for new selection. Hidden duplicates stay available when the person already
