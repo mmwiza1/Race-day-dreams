@@ -89,7 +89,8 @@ object StrengthAnalyticsEngine {
         val workoutId: String,
         val date: LocalDate,
         val workingSets: Int,
-        val durationMinutes: Long,
+        /** Recorded duration in minutes; null when the workout was saved without one (not zero). */
+        val durationMinutes: Long?,
     )
 
     class Snapshot
@@ -101,6 +102,32 @@ object StrengthAnalyticsEngine {
         private val dates: Map<String, LocalDate>,
         private val bodyMass: List<BodyMass>,
     ) {
+        /** The calendar date of a workout in this snapshot. */
+        fun dateOf(workoutId: String): LocalDate? = dates[workoutId]
+
+        /**
+         * The same snapshot limited to workouts dated [start]..[end] inclusive (0.25 Part 8F).
+         * Record points keep the whole history, so a record in the window is still judged against
+         * every earlier performance; callers filter points by date.
+         */
+        fun within(start: LocalDate, end: LocalDate): Snapshot {
+            fun inside(date: LocalDate?) =
+                date != null &&
+                    date.toEpochDay() >= start.toEpochDay() &&
+                    date.toEpochDay() <= end.toEpochDay()
+            return Snapshot(
+                asOf,
+                workouts.filter { inside(it.date) },
+                facts.filter { inside(dates[it.session.id()]) },
+                records,
+                dates,
+                bodyMass,
+            )
+        }
+
+        /** Earliest strength workout date, or null without workouts. */
+        fun firstDate(): LocalDate? = workouts.firstOrNull()?.date
+
         /** Completed strength workouts with at least one strength set. */
         fun completedWorkouts(): Int = workouts.size
 
@@ -377,7 +404,8 @@ object StrengthAnalyticsEngine {
                         session.id(),
                         dates.getValue(session.id()),
                         facts.count { it.session === session && it.working },
-                        session.duration().getSeconds() / 60,
+                        if (session.hasRecordedDuration()) session.duration().getSeconds() / 60
+                        else null,
                     )
                 }
         return Snapshot(

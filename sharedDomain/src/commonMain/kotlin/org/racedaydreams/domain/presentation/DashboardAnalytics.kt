@@ -10,6 +10,7 @@ import org.racedaydreams.domain.coaching.WorkoutDecision
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseMetadata
 import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
+import org.racedaydreams.domain.strength.StrengthAchievements
 import org.racedaydreams.domain.strength.StrengthExercise
 import org.racedaydreams.domain.strength.StrengthRecordPolicy
 import org.racedaydreams.domain.strength.StrengthRecords
@@ -465,14 +466,13 @@ object DashboardAnalytics {
         val earliest = counted.minOfOrNull { dateOf(it).toEpochDay() }
         val inPeriod = counted.filter { window.contains(dateOf(it)) }
 
-        // One improvement per record type per workout: successive better sets in the same workout
-        // are a single new record, not several.
-        val improved = mutableSetOf<Pair<StrengthRecords.Key?, String?>>()
-        for (point in StrengthRecords.improvements(StrengthRecords.progression(counted, asOf))) {
-            if (!StrengthRecords.headline(point.key()?.kind())) continue
-            val date = point.date() ?: continue
-            if (window.contains(date)) improved.add(point.key() to point.workoutId())
-        }
+        // 0.25 Part 8F: the shared new-PB rule (StrengthAchievements), as on Today and Progress.
+        val improved =
+            StrengthAchievements.between(
+                StrengthRecords.progression(counted, asOf),
+                window.start,
+                window.end,
+            )
 
         val eligibleSets = mutableMapOf<String, Int>()
         val exercises = mutableMapOf<String, StrengthExercise>()
