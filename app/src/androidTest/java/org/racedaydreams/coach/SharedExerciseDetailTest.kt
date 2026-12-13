@@ -102,12 +102,14 @@ class SharedExerciseDetailTest {
             bench.id(),
             source = { opened.set(it) },
         )
-        compose.onNodeWithText("PBs").performClick()
+        compose.onNodeWithText("Progress").performClick()
         compose
             .onNodeWithText("Best weight for 6 repetitions")
             .performScrollTo()
             .assertIsDisplayed()
-        compose.onAllNodesWithText("82.3 kg × 6").assertCountEquals(2)
+        // The record log keeps its entries; the analytics above repeat the best set as a figure.
+        assertTrue(compose.onAllNodesWithText("82.3 kg × 6").fetchSemanticsNodes().size >= 2)
+        compose.onNodeWithText("From a workout").performScrollTo().assertExists()
         compose
             .onNodeWithText("Estimated maximum for one repetition:", substring = true)
             .performScrollTo()
@@ -208,9 +210,12 @@ class SharedExerciseDetailTest {
             plank.id(),
             delete = { removed.set(it) },
         )
-        compose.onNodeWithText("PBs").performClick()
+        compose.onNodeWithText("Progress").performClick()
         compose.onNodeWithText("1 min 15 sec").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Date unknown · outside chronology").assertExists()
+        // A record entered by hand says so, and the analytics do not invent a workout history.
+        compose.onNodeWithText("Entered manually").assertExists()
+        compose.onNodeWithText("No workouts with Plank yet").assertExists()
         compose
             .onNodeWithText("Estimated maximum for one repetition:", substring = true)
             .assertDoesNotExist()

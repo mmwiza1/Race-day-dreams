@@ -1,3 +1,5 @@
 before 8C (commit 291c8633): 624 workouts, 12480 sets; median ms — records 17.8, legacy progression 6.1, weekly volume (52 weeks) 2.4, dashboard strength (1 year) 17.3
 after 8C: 624 workouts, 12480 sets; median ms — records 30.3, legacy progression 28.5, weekly volume (52 weeks) 11.6, dashboard strength (1 year) 72.1
 after 8C (lookup maps): 624 workouts, 12480 sets; median ms — records 12.9, legacy progression 8.9, weekly volume (52 weeks) 5.8, dashboard strength (1 year) 17.6
+8F screens: 624 workouts, 12480 sets; median ms — snapshot (initial load) 23.2, Strength dashboard report + notes 4.8, Progress range switch This week 1.8, 4 weeks 3.1, 12 weeks 5.4, 6 months 8.7, 12 months 9.1, All 19.5, one exercise page 2.4
+after 8F (existing calculations, same run): 624 workouts, 12480 sets; median ms — records 2.8, legacy progression 9.4, weekly volume (52 weeks) 5.2, dashboard strength (1 year) 21.4

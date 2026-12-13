@@ -164,3 +164,14 @@ now precomputed maps (`ExerciseCatalog.definition`, the mobility exclusion set a
 load/count tables). Weekly volume does more work than before (region exposure, two load figures)
 but stays under 6 ms for a year of heavy training. Times are from one container, so compare
 relative changes, not absolute device times.
+
+## 11. Screens (Part 8F)
+
+- Every strength figure on the Strength tab, Progress → Strength and an exercise's Progress tab comes from one `StrengthAnalyticsEngine.Snapshot` through `StrengthReport`, `StrengthAchievements`, `StrengthCoachingNotes` and `ExerciseAnalytics`. A new screen must extend these, with tests, instead of calculating in UI code.
+- Ranges follow the recorded calendar date: this week (ISO week), 4 and 12 weeks, 6 and 12 months, all history. Bars are grouped by day, week, month or quarter. A comparison appears only when an equivalent earlier period exists.
+- Muscle rows show direct working sets and the workouts that contained them. Supporting involvement is listed separately. Region counts never add up to a total.
+- Movement balance compares working sets. Its caption says that no single ratio is right.
+- Exercise variants are configuration ids, or the "each", "whole" and "as recorded" load histories. Unknown configurations stay a separate "not recorded" history.
+- Mobility pages show sessions, sets and longest holds. They have no records, trend or volume.
+- Performance and the per-metric inventory: [PART_8F_IMPLEMENTATION.md](PART_8F_IMPLEMENTATION.md).
+

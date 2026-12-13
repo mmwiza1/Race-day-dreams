@@ -293,6 +293,17 @@ internal class RecordText(
             StrengthRecords.Kind.ESTIMATED_ONE_REP_MAX -> "Estimated one-repetition maximum"
         }
 
+    /** Short form for tiles and rows, such as "75 kg × 5"; [value] spells it out. */
+    fun compactValue(record: StrengthRecords.Point): String =
+        when (record.key()!!.kind()!!) {
+            StrengthRecords.Kind.HEAVIEST_LOAD,
+            StrengthRecords.Kind.EXACT_REPETITIONS_LOAD ->
+                "${mass(record.actual()!!.kilograms())} × ${record.actual()!!.reps()}"
+            StrengthRecords.Kind.REPETITIONS_AT_LOAD,
+            StrengthRecords.Kind.BODYWEIGHT_REPETITIONS -> "${record.actual()!!.reps()} reps"
+            else -> value(record)
+        }
+
     fun value(record: StrengthRecords.Point): String =
         when (record.key()!!.kind()!!) {
             StrengthRecords.Kind.HEAVIEST_LOAD,

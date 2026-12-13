@@ -1,4 +1,4 @@
-# 0.25 implementation plan (revised in Part 8A, status after 8D)
+# 0.25 implementation plan (revised in Part 8A, status after 8F.4)
 
 Target: **0.25.0-test1 / versionCode 38**. One branch (`feature/0.25-strength-coaching`) and one draft PR for the whole programme.
 
@@ -155,6 +155,8 @@ Follows `PART_8E_HANDOVER_CONTRACT.md` exactly. Claude reviews the 8E output aga
 
 ## 8F.2 — Strength dashboard (Claude)
 
+**Status: implemented in draft** (`2d9a49c5`, `15ef1669` and the 8F review commit). See [PART_8F_IMPLEMENTATION.md](PART_8F_IMPLEMENTATION.md). Device and CI validation in 8H.
+
 - **Scope:** action-oriented summary, reusing the existing anatomical `MuscleMap` component:
   - what was trained in the last 7 days, as a region exposure map;
   - suggested next focus, from under-exposed regions and the programme;
@@ -171,6 +173,8 @@ Follows `PART_8E_HANDOVER_CONTRACT.md` exactly. Claude reviews the 8E output aga
 
 ## 8F.3 — Progress strength analytics (Claude)
 
+**Status: implemented in draft** (`2d9a49c5`, `15ef1669` and the 8F review commit). See [PART_8F_IMPLEMENTATION.md](PART_8F_IMPLEMENTATION.md). Device and CI validation in 8H.
+
 - **Scope:**
   - Strength view P1 metrics:
     - comparable volume (where known);
@@ -186,6 +190,8 @@ Follows `PART_8E_HANDOVER_CONTRACT.md` exactly. Claude reviews the 8E output aga
 - **Complexity:** L.
 
 ## 8F.4 — Per-exercise analytics (Claude)
+
+**Status: implemented in draft** (`2d9a49c5`, `15ef1669` and the 8F review commit). See [PART_8F_IMPLEMENTATION.md](PART_8F_IMPLEMENTATION.md). Device and CI validation in 8H.
 
 - **Scope:**
   - One shared screen, adaptive to the measurement profile and conventions: load × reps, bodyweight reps, duration, distance, rope pulls or time with settings, and assisted.

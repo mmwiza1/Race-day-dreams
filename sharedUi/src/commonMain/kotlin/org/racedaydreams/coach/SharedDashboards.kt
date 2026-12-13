@@ -18,6 +18,7 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlin.math.abs
@@ -1112,13 +1113,22 @@ internal fun DashboardRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.weight(1.4f)) {
                 Text(title, style = MaterialTheme.typography.titleMedium)
                 Text(detail, style = MaterialTheme.typography.bodyMedium)
             }
-            Column(horizontalAlignment = Alignment.End) {
-                if (value.isNotEmpty()) Text(value, style = MaterialTheme.typography.titleMedium)
-                secondary?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+            // The value never takes more than its share, so long values wrap instead of
+            // squeezing the exercise name into a narrow column.
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
+                if (value.isNotEmpty())
+                    Text(
+                        value,
+                        style = MaterialTheme.typography.titleMedium,
+                        textAlign = TextAlign.End,
+                    )
+                secondary?.let {
+                    Text(it, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.End)
+                }
             }
         }
     }

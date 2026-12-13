@@ -8,8 +8,13 @@ import org.racedaydreams.domain.coaching025.Fixtures025.session
 import org.racedaydreams.domain.coaching025.Fixtures025.sets
 import org.racedaydreams.domain.coaching025.Fixtures025.start
 import org.racedaydreams.domain.presentation.DashboardAnalytics
+import org.racedaydreams.domain.presentation.StrengthCoachingNotes
+import org.racedaydreams.domain.presentation.StrengthReport
+import org.racedaydreams.domain.strength.ExerciseAnalytics
+import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseConventions
 import org.racedaydreams.domain.strength.StrengthAnalytics
+import org.racedaydreams.domain.strength.StrengthAnalyticsEngine
 import org.racedaydreams.domain.strength.StrengthRecords
 import org.racedaydreams.domain.strength.StrengthSession
 import org.racedaydreams.domain.strength.StrengthVolume
@@ -108,5 +113,53 @@ class AnalyticsPerformance025Test {
                 )
         }
         assertTrue(records + legacy + weekly + dashboard < 20_000.0)
+    }
+
+    /**
+     * 0.25 Part 8F: what the new screens cost on the same history. The screens build one snapshot
+     * per history change (remembered on the session list) and derive every card from it, so the
+     * snapshot is the initial-load cost and each range switch or exercise page only re-reads it.
+     */
+    @Test
+    fun screenAnalyticsReuseOneSnapshot() {
+        val asOf: Instant = start.atTime(23, 0).toInstant(Fixtures025.utc)
+        val snapshot = StrengthAnalyticsEngine.snapshot(history, asOf)
+        val build = median { StrengthAnalyticsEngine.snapshot(history, asOf) }
+        val dashboard = median {
+            StrengthReport.build(snapshot, start, StrengthReport.Range.FOUR_WEEKS)
+            StrengthCoachingNotes.notes(snapshot, start, emptyList(), false)
+        }
+        val ranges =
+            StrengthReport.Range.entries.associateWith { range ->
+                median { StrengthReport.build(snapshot, start, range) }
+            }
+        val squat = requireNotNull(ExerciseCatalog.definition("back-squat")).exercise()
+        val curl = requireNotNull(ExerciseCatalog.definition("dumbbell-curl")).exercise()
+        val exercise =
+            median {
+                ExerciseAnalytics.build(snapshot, squat.id(), squat, null, start)
+                ExerciseAnalytics.build(snapshot, curl.id(), curl, null, start)
+            } / 2
+        val sets = history.sumOf { s -> s.exercises().sumOf { it.sets().size } }
+        val label = System.getenv("RECORD_ANALYTICS_BENCHMARK")
+        if (label != null) {
+            val dir =
+                listOf("../docs", "docs")
+                    .map { File(it, "strength-coaching-0.25") }
+                    .first { it.parentFile.isDirectory }
+            File(dir, "analytics-benchmark.txt")
+                .appendText(
+                    "$label: ${history.size} workouts, $sets sets; median ms — snapshot (initial load) %.1f, Strength dashboard report + notes %.1f, Progress range switch %s, one exercise page %.1f\n"
+                        .format(
+                            build,
+                            dashboard,
+                            ranges.entries.joinToString(", ") { (r, ms) ->
+                                "${r.label} %.1f".format(ms)
+                            },
+                            exercise,
+                        )
+                )
+        }
+        assertTrue(build + dashboard + ranges.values.sum() + exercise < 20_000.0)
     }
 }

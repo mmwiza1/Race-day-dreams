@@ -252,10 +252,12 @@ class ProgressReviewTest {
 
         compose.onNodeWithTag("progress-tab-STRENGTH").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithTag("kpi-Working sets").performScrollTo().assertExists()
-        compose.onNodeWithTag("period-FOUR_WEEKS").performScrollTo()
+        compose.onNodeWithTag("range-TWELVE_WEEKS").performScrollTo()
         compose.reviewRootCapture(context, "progress-strength")
-        compose.onNodeWithTag("kpi-Working sets").performScrollTo()
+        compose.onNodeWithText("Training over time").performScrollTo()
         compose.reviewRootCapture(context, "progress-strength-figures")
+        compose.onNodeWithText("Muscle training").performScrollTo()
+        compose.reviewRootCapture(context, "progress-strength-muscles")
 
         compose.onNodeWithTag("progress-tab-BOULDERING").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithTag("progress-bouldering-headline").performScrollTo().assertExists()

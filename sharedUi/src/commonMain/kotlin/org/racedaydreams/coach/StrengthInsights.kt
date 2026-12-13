@@ -50,14 +50,50 @@ internal fun rememberStrengthSnapshot(
     asOf: Instant,
 ): StrengthAnalyticsEngine.Snapshot =
     remember(state.strengthSessions, state.weights, today) {
-        StrengthAnalyticsEngine.snapshot(
-            state.strengthSessions,
-            asOf,
-            state.weights.mapNotNull {
-                runCatching { StrengthAnalyticsEngine.BodyMass.from(it) }.getOrNull()
-            },
-        )
+        SnapshotCache.get(state.strengthSessions, state.weights, today) {
+            StrengthAnalyticsEngine.snapshot(
+                state.strengthSessions,
+                asOf,
+                state.weights.mapNotNull {
+                    runCatching { StrengthAnalyticsEngine.BodyMass.from(it) }.getOrNull()
+                },
+            )
+        }
     }
+
+/**
+ * One snapshot shared by the Strength tab, Progress and every exercise page: moving between them
+ * reuses it until the recorded history (the same list instances from the repository), the body
+ * weights or the day change. Composition runs on one thread, so a single entry is enough.
+ */
+private object SnapshotCache {
+    private var sessions: Any? = null
+    private var weights: Any? = null
+    private var day: LocalDate? = null
+    private var value: StrengthAnalyticsEngine.Snapshot? = null
+
+    fun get(
+        sessions: Any,
+        weights: Any,
+        day: LocalDate,
+        build: () -> StrengthAnalyticsEngine.Snapshot,
+    ): StrengthAnalyticsEngine.Snapshot {
+        val cached = value
+        if (
+            cached != null &&
+                sessions === this.sessions &&
+                weights === this.weights &&
+                day == this.day
+        )
+            return cached
+        return build().also {
+            this.sessions = sessions
+            this.weights = weights
+            this.day = day
+            value = it
+        }
+    }
+}
 
 @Composable
 internal fun rememberStrengthReport(
@@ -296,12 +332,12 @@ internal fun NextStrengthSessionCard(
             }
             hasProgramme ->
                 Text(
-                    "Nothing left to do in your programme. Start a workout with Gym now or adjust the programme.",
+                    "Nothing left to do in your programme. Use Gym now above for an extra workout, or adjust the programme.",
                     style = MaterialTheme.typography.bodyLarge,
                 )
             else ->
                 Text(
-                    "No strength programme. Gym now builds a workout from your equipment and recent training, or you can log a workout you've done.",
+                    "No strength programme. Gym now above builds a workout from your equipment and recent training. A programme plans your sessions ahead.",
                     style = MaterialTheme.typography.bodyLarge,
                 )
         }
@@ -309,33 +345,20 @@ internal fun NextStrengthSessionCard(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            if (next != null && StrengthLink.PROGRAMME in links)
+            // Gym now and Log workout already lead the hero above, so this card only offers the
+            // programme action that fits: open the session, adjust or create the programme.
+            if (StrengthLink.PROGRAMME in links)
                 Button(
                     onClick = { open(StrengthLink.PROGRAMME) },
                     modifier = Modifier.heightIn(min = CoachSpace.Touch),
                 ) {
-                    Text("Open session")
-                }
-            else if (StrengthLink.GYM_NOW in links)
-                Button(
-                    onClick = { open(StrengthLink.GYM_NOW) },
-                    modifier = Modifier.heightIn(min = CoachSpace.Touch),
-                ) {
-                    Text("Gym now")
-                }
-            if (next == null && StrengthLink.LOG in links)
-                OutlinedButton(
-                    onClick = { open(StrengthLink.LOG) },
-                    modifier = Modifier.heightIn(min = CoachSpace.Touch),
-                ) {
-                    Text("Log workout")
-                }
-            if (!hasProgramme && StrengthLink.PROGRAMME in links)
-                OutlinedButton(
-                    onClick = { open(StrengthLink.PROGRAMME) },
-                    modifier = Modifier.heightIn(min = CoachSpace.Touch),
-                ) {
-                    Text("Create programme")
+                    Text(
+                        when {
+                            next != null -> "Open session"
+                            hasProgramme -> "Open programme"
+                            else -> "Create programme"
+                        }
+                    )
                 }
         }
     }
@@ -530,6 +553,7 @@ internal fun AchievementsCard(
     seeAll: (() -> Unit)?,
     empty: String =
         "No new personal bests in this period. A PB appears when you beat your best from an earlier workout.",
+    showExercise: Boolean = true,
 ) =
     ExpressiveSection(
         title,
@@ -541,11 +565,16 @@ internal fun AchievementsCard(
         var all by rememberSaveable(title) { mutableStateOf(false) }
         val newest = achievements.asReversed()
         for (achievement in if (all) newest else newest.take(limit)) DashboardRow(
-            title = achievement.exerciseName(),
+            // Inside one exercise's page the name is already the heading, so the record leads.
+            title =
+                if (showExercise) achievement.exerciseName()
+                else format.records.label(achievement.point),
             detail =
-                format.records.label(achievement.point) +
-                    (achievement.date()?.let { " · ${format.friendlyDate(it)}" } ?: ""),
-            value = format.records.value(achievement.point),
+                if (showExercise)
+                    format.records.label(achievement.point) +
+                        (achievement.date()?.let { " · ${format.friendlyDate(it)}" } ?: "")
+                else achievement.date()?.let { format.friendlyDate(it) } ?: "Date unknown",
+            value = format.records.compactValue(achievement.point),
             secondary = "was ${format.recordValue(achievement.kind(), achievement.previous)}",
             onClick = openExercise?.let { open -> { open(achievement.exerciseId()) } },
         )
@@ -1099,7 +1128,7 @@ internal fun ExerciseAnalyticsContent(
     for (point in model.best) tiles +=
         Kpi(
             shortRecordTitle(point),
-            format.records.value(point),
+            format.records.compactValue(point),
             point.date()?.let { format.friendlyDate(it) } ?: "Date unknown",
         )
     model.bestEstimate?.let {
@@ -1152,19 +1181,34 @@ internal fun ExerciseAnalyticsContent(
             limit = 5,
             seeAll = null,
             empty = "No PBs beaten yet. Your first workout sets the starting record.",
+            showExercise = false,
         )
     ExpressiveSection("Recent workouts", Glyph.CALENDAR, ChartHue.PLUM) {
+        val mobility = model.profile == ExerciseAnalytics.Profile.MOBILITY
         for (session in model.sessions.takeLast(6).asReversed()) DashboardRow(
             title = format.friendlyDate(session.date),
             detail =
                 listOfNotNull(
-                        plural(session.workingSets, "working set"),
+                        // Stretches are not working sets, so their rows count what was done.
+                        if (mobility) plural(session.sets.count { !it.warmUp() }, "set")
+                        else plural(session.workingSets, "working set"),
                         if (session.dropStages > 0) plural(session.dropStages, "drop stage")
                         else null,
                         session.settings.takeIf { it.isNotEmpty() }?.joinToString(", "),
                     )
                     .joinToString(" · "),
-            value = sessionHeadline(session, format),
+            value =
+                if (mobility)
+                    session.sets
+                        .mapNotNull { it.durationSeconds() }
+                        .maxOrNull()
+                        ?.let { "${StrengthMeasurementPolicy.duration(it)} longest" }
+                        ?: session.sets
+                            .maxOfOrNull { it.reps() }
+                            ?.takeIf { it > 0 }
+                            ?.let { plural(it, "rep") }
+                        ?: ""
+                else sessionHeadline(session, format),
             secondary = session.volumeKg?.let { "${format.volume(it)} volume" },
             onClick = openWorkout?.let { open -> { open(session.workoutId) } },
         )

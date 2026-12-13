@@ -15,7 +15,32 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.25 Part 8E.3 staged for owner visual review
+## Current checkpoint — 0.25 Parts 8F.2–8F.4 complete for owner review (stop before 8G)
+
+- **Branch:** `feature/0.25-strength-coaching`, draft PR #67.
+- **Commits:** `2d9a49c5` (shared models) and `15ef1669` (screens), followed by the 8F review and
+  verification commit. All use `[skip ci]`.
+- **Unchanged:** main and published 0.24.0-test1 / 37. No CI, merge or version change.
+- **Start here:** [8F implementation and metric inventory](docs/strength-coaching-0.25/PART_8F_IMPLEMENTATION.md),
+  [screenshot package](docs/strength-coaching-0.25/8f-screenshots/),
+  [findings](docs/strength-coaching-0.25/FINDINGS_REGISTER.md) (F25-24 resolved in draft; new F25-31–34),
+  [conventions §11](docs/strength-coaching-0.25/ANALYTICS_CONVENTIONS.md).
+- **Delivered:**
+  - **Strength tab:** action-first dashboard with the next session, report KPIs and the 23-region muscle map, training notes, recent PBs and recent workouts.
+  - **Progress → Strength:** six reporting periods, trend chart, progression, PB history, volume by exercise, muscle training and movement balance.
+  - **Exercise detail:** "PBs" became "Progress", with adaptive per-exercise analytics plus the record log.
+  - **Deep links:** Android `exercise/{id}?section=Progress`; iOS `IosRoute.ExerciseProgress`.
+- **Local verification:**
+  - shared domain 837, shared UI 55, storage 708 tests, zero failures;
+  - coaching simulation baseline unchanged;
+  - format and artwork checks pass;
+  - Android app and instrumented sources compile.
+- **Not run:** instrumented tests (no emulator) and iOS compilation (no Xcode). Both are in 8H; see F25-32.
+- **Benchmark (12,480 sets):** snapshot 23 ms, range switch 2–20 ms, exercise page 2 ms, in `analytics-benchmark.txt`.
+- **Desktop render target:** temporary and never committed. To re-render, add `jvm('desktop')` to `sharedUi/build.gradle` and restore the harness from `Shots8F.kt.txt`. Desktop actuals are needed for `applicationIoDispatcher` and `ConfiguredGuidanceArtwork`.
+- **Next authorised action:** none. Wait for owner approval of 8F before Part 8G, the remaining coaching remediation or 8H.
+
+## Previous checkpoint — 0.25 Part 8E.3 staged for owner visual review
 
 - **Primary:** `feature/0.25-strength-coaching`, draft PR #67. Implementation checkpoint
   `7f789aacc310d4e0ac0159e91ac3bd1242ca2896`. Prepared source remains in draft PR #68 at

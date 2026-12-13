@@ -97,6 +97,7 @@ class SharedDashboardScreenTest {
         workouts: MutableList<String> = CopyOnWriteArrayList(),
         links: MutableList<StrengthLink> = CopyOnWriteArrayList(),
         fontScale: Float = 1f,
+        exercises: MutableList<String> = CopyOnWriteArrayList(),
     ) {
         compose.setContent {
             val density = LocalDensity.current
@@ -112,6 +113,7 @@ class SharedDashboardScreenTest {
                         StrengthLink.entries.toList(),
                         open = { links.add(it) },
                         openWorkout = { workouts.add(it) },
+                        openExercise = { exercises.add(it) },
                     )
                 }
             }
@@ -119,145 +121,82 @@ class SharedDashboardScreenTest {
     }
 
     @Test
-    fun strengthPeriodsExerciseSelectionAndEvidenceLinksUseRecordedWorkouts() {
+    fun strengthDashboardReportsThePeriodAndOpensWorkoutsAndExercises() {
         val workouts = CopyOnWriteArrayList<String>()
         val links = CopyOnWriteArrayList<StrengthLink>()
-        strength(CoachUiState(loading = false, strengthSessions = sessions), workouts, links)
+        val exercises = CopyOnWriteArrayList<String>()
+        strength(CoachUiState(loading = false, strengthSessions = sessions), workouts, links, exercises = exercises)
 
+        // Gym now leads the hero and is the only Gym now action on the page.
         compose.onNodeWithText("Gym now").performClick()
         assertEquals(listOf(StrengthLink.GYM_NOW), links.toList())
 
-        // 4 weeks: 1 + 2 + 5 working sets; the 200-day-old workout is outside the period.
+        // 4 weeks (default): 1 + 2 + 5 working sets; the 200-day-old workout is outside it.
+        compose.onNodeWithTag("range-FOUR_WEEKS").assertIsSelected()
         compose.onNodeWithTag("kpi-Working sets").assert(hasText("8"))
         compose.onNodeWithTag("kpi-Workouts").assert(hasText("3"))
-        compose.onNodeWithTag("kpi-Programme").assert(hasText("No gym programme scheduled"))
-        compose.onNodeWithTag("period-ONE_YEAR").performClick()
-        compose.onNodeWithTag("kpi-Working sets").assert(hasText("9"))
-        compose.onNodeWithTag("kpi-Workouts").assert(hasText("4"))
-        compose.onNodeWithTag("period-FOUR_WEEKS").performClick()
-        // C-09: Strength uses Progress's tonal period pills (selected with a checkmark and radio
-        // semantics), not the plain chip fallback whose selection was shown by colour only.
-        compose
-            .onNodeWithTag("period-FOUR_WEEKS")
-            .assertIsSelected()
-            .assert(
-                androidx.compose.ui.test.SemanticsMatcher.expectValue(
-                    androidx.compose.ui.semantics.SemanticsProperties.Role,
-                    androidx.compose.ui.semantics.Role.RadioButton,
-                )
-            )
+        // This week began on Monday 16 November: yesterday's and today's workouts only.
+        compose.onNodeWithTag("range-WEEK").performClick()
+        compose.onNodeWithTag("range-WEEK").assertIsSelected()
+        compose.onNodeWithTag("kpi-Working sets").assert(hasText("7"))
+        compose.onNodeWithTag("kpi-Workouts").assert(hasText("2"))
+        compose.onNodeWithTag("range-FOUR_WEEKS").performClick()
 
-        // Back squat has the most eligible sets; choose bench press instead.
-        compose.onNodeWithTag("exercise-back-squat").performScrollTo().assertIsSelected()
-        // Exercises are chips: choose bench press directly.
-        compose.onNodeWithTag("exercise-bench-press").performScrollTo().performClick()
-        // The readout keeps the actual heaviest set and the estimate apart, with its sample.
+        // No programme: the next-session card offers only the programme action, because Gym
+        // now and Log workout already lead the hero.
+        compose.onNodeWithTag("strength-next-session").assert(hasText("No strength programme", substring = true))
+        compose.onAllNodesWithText("Log workout").assertCountEquals(1)
+        compose.onNodeWithText("Create programme").performScrollTo().performClick()
+        assertEquals(StrengthLink.PROGRAMME, links.last())
+
+        // Muscle coverage is the shared anatomical map with a text equivalent and the overlap
+        // caveat: region counts never add up to the workout's working sets.
+        compose.onNodeWithTag("strength-muscle-map").performScrollTo().assertExists()
+        compose.onNodeWithText("Trained directly").assertExists()
+        compose.onNodeWithText("do not add up to your 8 working sets", substring = true).performScrollTo().assertExists()
+
+        // Bench press beat its earlier best in this period; the PB opens its exercise analytics.
         compose
-            .onNodeWithTag("selected-one-rep-max")
+            .onAllNodes(hasText("Bench Press") and hasAnyAncestor(hasClickAction()))
+            .onFirst()
             .performScrollTo()
-            .assert(hasText("80.0 kg × 5"))
-            .assert(hasText("Heaviest set · recorded"))
-            .assert(hasText("Estimated 1RM · from 80.0 kg × 5 · 2 qualifying sets"))
-        compose.onNodeWithTag("progression-earlier").performScrollTo().performClick()
-        compose
-            .onNodeWithTag("selected-one-rep-max")
-            .assert(hasText("75.0 kg × 5"))
-            .assert(hasText("Estimated 1RM · from 75.0 kg × 5 · 1 qualifying set"))
-        // Heaviest set and estimate come from the same workout here: one button opens it.
-        compose.onNodeWithText("Open workout").performScrollTo().performClick()
-        assertEquals("last-week", workouts.last())
+            .performClick()
+        assertEquals("bench-press", exercises.last())
 
-        // Tapping the chart near its right edge selects the latest week again.
-        compose.onNodeWithTag("one-rep-max-chart").performScrollTo().performTouchInput {
-            click(centerRight)
-        }
-        compose.onNodeWithTag("selected-one-rep-max").assert(hasText("80.0 kg × 5"))
-
-        // Piece 2: no tonnage headline or volume chart on the dashboard.
-        compose.onNodeWithTag("volume-chart").assertDoesNotExist()
-        compose.onNodeWithText("Training volume").assertDoesNotExist()
-
-        // Muscle workload keeps unclassified and secondary involvement visible and separate,
-        // and a group opens the exercises that contributed.
-        compose.onNodeWithText("not assigned to a group", substring = true).performScrollTo().assertExists()
-        compose.onNodeWithTag("muscle-CHEST").performScrollTo().performClick()
-        compose.onNodeWithTag("muscle-CHEST-exercises", useUnmergedTree = true).assert(hasText("Bench Press", substring = true))
-        // Recent workouts show what was done (exercises, date, working sets), never a load ×
-        // repetitions tonnage that could be read as a lifted weight or a sign of strength.
-        compose.onAllNodesWithText("Training volume (load × reps)").assertCountEquals(0)
+        // Recent workouts open the actual recorded session.
         compose
-            .onAllNodes(
-                SemanticsMatcher("thousands-grouped volume") { node ->
-                    node.config.getOrNull(SemanticsProperties.Text).orEmpty().any {
-                        Regex("""\d{1,3}(,\d{3})+ kg""").matches(it.text)
-                    }
-                }
-            )
-            .assertCountEquals(0)
-        compose
-            .onNodeWithText("Recorded workload only — not a measure of muscle growth or recovery.", substring = true)
-            .performScrollTo()
-            .assertExists()
-
-        // Recent workouts still open the actual recorded session.
-        compose
-            .onNode(
-                hasText("Back Squat, Overhead Press, My machine") and
-                    !hasAnyAncestor(hasTestTag("volume-week-workouts"))
-            )
+            .onNode(hasText("Back Squat, Overhead Press, My machine") and hasAnyAncestor(hasClickAction()))
             .performScrollTo()
             .performClick()
         assertEquals("today", workouts.last())
-        compose.onNodeWithText("See all").performScrollTo().performClick()
-        assertEquals(StrengthLink.HISTORY, links.last())
         compose.onNodeWithText("Recovery & training balance").performScrollTo().performClick()
         assertEquals(StrengthLink.RECOVERY, links.last())
+        // The old per-group tonnage card and top-set rows are gone.
+        compose.onAllNodesWithText("Muscle-group workload").assertCountEquals(0)
+        compose.onAllNodesWithText("Top set:", substring = true).assertCountEquals(0)
     }
 
     @Test
-    fun strengthDashboardLeadsWithProgressAndAccomplishmentsNotTonnage() {
-        // Piece 2: progression, then the figures (workouts first), recent workouts and sets by
-        // muscle group. No volume chart, and no tonnage anywhere on the dashboard.
+    fun strengthDashboardLeadsWithTheNextActionThenTheReport() {
         strength(CoachUiState(loading = false, strengthSessions = sessions))
-        // The page is one scrolling column, so every card is laid out even when off screen.
-        // Positions are read in one pass without scrolling: scrolling to each node before reading
-        // it would measure each at a different scroll offset, and the order would be meaningless.
         fun y(node: androidx.compose.ui.test.SemanticsNodeInteraction) =
             node.fetchSemanticsNode().positionInRoot.y
-        val progression = y(compose.onNodeWithText("Exercise progression"))
-        val workouts = y(compose.onNodeWithTag("kpi-Workouts"))
-        val records = y(compose.onNodeWithTag("kpi-New records"))
+        val next = y(compose.onNodeWithTag("strength-next-session"))
+        val kpis = y(compose.onNodeWithTag("kpi-Workouts"))
+        val muscles = y(compose.onNodeWithTag("strength-muscle-map"))
         val recent = y(compose.onNodeWithText("Recent workouts"))
-        val muscles = y(compose.onNodeWithText("Muscle-group workload"))
-        val order = "progression=$progression workouts=$workouts records=$records " +
-            "recent=$recent muscles=$muscles"
-        org.junit.Assert.assertTrue(order, progression < workouts && workouts <= records)
-        org.junit.Assert.assertTrue(order, records < recent && recent < muscles)
-        compose.onNodeWithTag("volume-chart").assertDoesNotExist()
-        compose.onAllNodesWithText("load × rep", substring = true).assertCountEquals(0)
-        compose.onAllNodesWithText("By exercise", substring = true).assertCountEquals(0)
-        // Recent workouts show an actual set lifted instead of a tonnage total.
-        assertTrue(
-            compose.onAllNodesWithText("Top set:", substring = true).fetchSemanticsNodes().isNotEmpty()
-        )
+        val order = "next=$next kpis=$kpis muscles=$muscles recent=$recent"
+        assertTrue(order, next < kpis && kpis < muscles && muscles < recent)
     }
 
     @Test
     fun newStrengthUserSeesHonestEmptyStatesAtLargeText() {
         strength(CoachUiState(loading = false), fontScale = 2f)
-        compose.onNodeWithTag("kpi-Working sets").assert(hasText("0"))
-        compose
-            .onNodeWithText(
-                "Record weighted working sets of 2–10 repetitions in this period to see an estimate."
-            )
-            .performScrollTo()
-            .assertExists()
-        compose
-            .onNodeWithText("Record working sets to see how your training is spread.")
-            .performScrollTo()
-            .assertExists()
-        compose.onNodeWithText("No strength workouts recorded yet.").performScrollTo().assertExists()
-        compose.onNodeWithTag("one-rep-max-chart").assertDoesNotExist()
+        compose.onNodeWithText("Your strength training will show here").performScrollTo().assertExists()
+        // No zero-filled figures or empty charts for someone who has not trained yet.
+        compose.onNodeWithTag("kpi-Working sets").assertDoesNotExist()
+        compose.onNodeWithTag("strength-muscle-map").assertDoesNotExist()
+        compose.onNodeWithTag("strength-next-session").performScrollTo().assertIsDisplayed()
     }
 
     private fun run(
@@ -411,19 +350,18 @@ class SharedDashboardScreenTest {
         val workouts = CopyOnWriteArrayList<String>()
         val links = CopyOnWriteArrayList<ProgressLink>()
         focusedProgress(org.racedaydreams.domain.settings.PrimaryFocus.STRENGTH, workouts, links)
-        // The chart leads, so the figures may start below the fold on small screens.
         compose.onNodeWithTag("kpi-Working sets").assert(hasText("2")).performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("kpi-Workouts").assert(hasText("2"))
-        // Strength focus opens on the strength tab, chart first: progression above the figures.
+        // Strength focus opens on the strength tab: the figures, then the trend chart.
         compose.onNodeWithTag("progress-tab-STRENGTH").assertIsSelected()
+        compose.onNodeWithTag("range-TWELVE_WEEKS").assertIsSelected()
         org.junit.Assert.assertTrue(
-            compose.onNodeWithText("Exercise progression").fetchSemanticsNode().positionInRoot.y <
-                compose.onNodeWithTag("kpi-Working sets").fetchSemanticsNode().positionInRoot.y
+            compose.onNodeWithTag("kpi-Working sets").fetchSemanticsNode().positionInRoot.y <
+                compose.onNodeWithText("Training over time").fetchSemanticsNode().positionInRoot.y
         )
         compose.onNodeWithText("Recent workouts").assertExists()
-        compose.onNodeWithText("Exercise progression").assertExists()
-        compose.onNodeWithText("Training volume").assertDoesNotExist()
-        compose.onNodeWithText("Muscle-group workload").assertExists()
+        compose.onNodeWithText("Muscle training").assertExists()
+        compose.onNodeWithText("Movement balance").assertExists()
         compose.onNodeWithText("Distance this week").assertDoesNotExist()
         compose.onNodeWithTag("kpi-Distance").assertDoesNotExist()
         compose
@@ -717,24 +655,4 @@ class SharedDashboardScreenTest {
     @Test
     fun runningMeasureSelectorIsWholeAtDefaultTextOnThisDevice() =
         checkMeasureSelector(1f, null, chips = null)
-
-    @Test
-    fun oneRepMaxWithASingleWeekShowsTheEstimateWithoutImplyingATrend() {
-        // Back squat, the default exercise, has an estimate in this week only.
-        strength(CoachUiState(loading = false, strengthSessions = sessions))
-        compose.onNodeWithTag("selected-one-rep-max").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithTag("one-rep-max-single-week").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithTag("one-rep-max-chart").assertDoesNotExist()
-        compose.onNodeWithText("Range", substring = true).assertDoesNotExist()
-        compose.onNodeWithTag("progression-earlier").assertDoesNotExist()
-        compose.onNodeWithTag("selected-one-rep-max").assert(hasText("Heaviest set · recorded"))
-        compose.onAllNodesWithText("Open workout").onFirst().assertExists()
-
-        // Bench press has estimates in two weeks, so the trend line appears.
-        compose.onNodeWithTag("exercise-bench-press").performScrollTo().performClick()
-        compose.onNodeWithTag("exercise-bench-press").assertIsSelected()
-        compose.onNodeWithTag("one-rep-max-chart").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithTag("one-rep-max-single-week").assertDoesNotExist()
-        compose.onNodeWithTag("progression-earlier").performScrollTo().assertIsEnabled()
-    }
 }

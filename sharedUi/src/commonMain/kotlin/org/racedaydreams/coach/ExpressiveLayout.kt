@@ -198,9 +198,14 @@ fun HeroSurface(
 /** A hero's display title; the accessibility heading of its region. */
 @Composable
 fun HeroTitle(text: String) {
+    // At very large text sizes the display style breaks single words such as "Strength" across
+    // lines, so it steps down one level; the title still leads the screen.
+    val large = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.5f
     Text(
         text,
-        style = MaterialTheme.typography.displaySmall,
+        style =
+            if (large) MaterialTheme.typography.headlineLarge
+            else MaterialTheme.typography.displaySmall,
         fontWeight = FontWeight.Bold,
         modifier = Modifier.semantics { heading() },
     )

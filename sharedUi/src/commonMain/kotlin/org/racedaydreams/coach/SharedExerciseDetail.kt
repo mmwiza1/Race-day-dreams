@@ -5,6 +5,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -255,67 +256,84 @@ fun SharedExerciseDetail(
                         "No personal best recorded yet. Record your main sets or add a previous result from PBs & progression.",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                records.forEach { r ->
-                    // Borderless record panel: the label, then the result as the figure that leads.
-                    Panel(contentPadding = PaddingValues(16.dp)) {
+                // The full log repeats the PB history above, so long logs start folded; entered
+                // records stay one tap away with their edit and delete actions.
+                var showLog by rememberSaveable(id) { mutableStateOf(records.size <= 3) }
+                if (records.size > 3)
+                    TextButton(
+                        onClick = { showLog = !showLog },
+                        modifier = Modifier.heightIn(min = 48.dp).testTag("record-log-toggle"),
+                    ) {
                         Text(
-                            org.racedaydreams.domain.presentation.AthleteLanguage.recordLabel(
-                                // A loaded hold or carry's key names its kg load (B-05).
-                                org.racedaydreams.domain.presentation.MassText.category(
-                                    requireNotNull(r.category()),
-                                    state.massUnit,
-                                )
-                            ),
-                            style = MaterialTheme.typography.titleMedium,
+                            if (showLog) "Hide record log"
+                            else "Show record log (${records.size} entries)"
                         )
-                        Text(
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold,
-                            color = Discipline.STRENGTH.accent(),
-                            text =
-                                if (requireNotNull(r.category()).startsWith("Duration"))
-                                    StrengthMeasurementPolicy.duration(r.value().toLong())
-                                else if (requireNotNull(r.category()).startsWith("Distance"))
-                                    "${formatNumber(r.value())} m"
-                                else if (r.category() == "Estimated 1RM")
-                                    "Estimated maximum for one repetition: ~${kotlin.math.round(state.massUnit.fromKilograms(r.value())).toInt()} ${state.massUnit.name.lowercase()}"
-                                else if (r.category() == "Bodyweight reps") "${r.reps()} reps"
-                                else
-                                    "${formatNumber(state.massUnit.fromKilograms(r.kilograms()))} ${state.massUnit.name.lowercase()} × ${r.reps()}",
-                        )
-                        Text(
-                            requireNotNull(r.provenance()),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        Text(
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            text =
-                                r.date()?.let {
-                                    (if (
-                                        r.precision() ==
-                                            HistoricalStrengthRecord.DatePrecision.APPROXIMATE
-                                    )
-                                        "Around "
-                                    else "") + formatDate(it)
-                                } ?: "Date unknown · outside chronology",
-                        )
-                        Text(
-                            if (r.sessionId() == null) "Entered manually" else "From a workout",
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        if (r.sessionId() != null)
-                            TextButton(onClick = { source(requireNotNull(r.sessionId())) }) {
-                                Text("Edit source workout")
-                            }
-                        if (r.sessionId() == null)
-                            TextButton(onClick = { onDeleteHistorical(requireNotNull(r.id())) }) {
-                                Text("Delete historical PB")
-                            }
                     }
-                }
+                if (showLog)
+                    records.forEach { r ->
+                        // Borderless record panel: the label, then the result as the figure that
+                        // leads.
+                        Panel(contentPadding = PaddingValues(16.dp)) {
+                            Text(
+                                org.racedaydreams.domain.presentation.AthleteLanguage.recordLabel(
+                                    // A loaded hold or carry's key names its kg load (B-05).
+                                    org.racedaydreams.domain.presentation.MassText.category(
+                                        requireNotNull(r.category()),
+                                        state.massUnit,
+                                    )
+                                ),
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                            Text(
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = Discipline.STRENGTH.accent(),
+                                text =
+                                    if (requireNotNull(r.category()).startsWith("Duration"))
+                                        StrengthMeasurementPolicy.duration(r.value().toLong())
+                                    else if (requireNotNull(r.category()).startsWith("Distance"))
+                                        "${formatNumber(r.value())} m"
+                                    else if (r.category() == "Estimated 1RM")
+                                        "Estimated maximum for one repetition: ~${kotlin.math.round(state.massUnit.fromKilograms(r.value())).toInt()} ${state.massUnit.name.lowercase()}"
+                                    else if (r.category() == "Bodyweight reps") "${r.reps()} reps"
+                                    else
+                                        "${formatNumber(state.massUnit.fromKilograms(r.kilograms()))} ${state.massUnit.name.lowercase()} × ${r.reps()}",
+                            )
+                            Text(
+                                requireNotNull(r.provenance()),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Text(
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                text =
+                                    r.date()?.let {
+                                        (if (
+                                            r.precision() ==
+                                                HistoricalStrengthRecord.DatePrecision.APPROXIMATE
+                                        )
+                                            "Around "
+                                        else "") + formatDate(it)
+                                    } ?: "Date unknown · outside chronology",
+                            )
+                            Text(
+                                if (r.sessionId() == null) "Entered manually" else "From a workout",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            if (r.sessionId() != null)
+                                TextButton(onClick = { source(requireNotNull(r.sessionId())) }) {
+                                    Text("Edit source workout")
+                                }
+                            if (r.sessionId() == null)
+                                TextButton(
+                                    onClick = { onDeleteHistorical(requireNotNull(r.id())) }
+                                ) {
+                                    Text("Delete historical PB")
+                                }
+                        }
+                    }
             }
         }
     }

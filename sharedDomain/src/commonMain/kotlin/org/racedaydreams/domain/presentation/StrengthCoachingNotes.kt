@@ -258,10 +258,9 @@ object StrengthCoachingNotes {
                     Observation(
                         "repeated",
                         "Same muscles in each of your last 3 workouts",
-                        MuscleRegion.entries
-                            .filter { it in shared }
-                            .take(3)
-                            .joinToString(", ") { it.label() } +
+                        naturalList(
+                            MuscleRegion.entries.filter { it in shared }.take(3).map { it.label() }
+                        ) +
                             " were trained directly every time. Varying the focus spreads the work across the week.",
                     )
         }
@@ -299,4 +298,12 @@ object StrengthCoachingNotes {
         val limited = snapshot.within(today.minusDays(27), today).completedWorkouts() == 0
         return Notes(out, focus, reason, limited && out.none { it.id == "break" })
     }
+}
+
+/** "Lats", "Lats and glutes", "Lats, glutes and quads": the first name keeps its capital. */
+internal fun naturalList(names: List<String>): String {
+    val words =
+        names.mapIndexed { i, n -> if (i == 0) n else n.replaceFirstChar { it.lowercase() } }
+    return if (words.size <= 1) words.joinToString()
+    else words.dropLast(1).joinToString(", ") + " and " + words.last()
 }
