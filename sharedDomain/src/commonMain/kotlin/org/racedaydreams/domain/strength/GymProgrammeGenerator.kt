@@ -236,8 +236,14 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                         ExerciseCatalog.definition(it.exerciseId())!!.category() == "Core"
                     }
                 }
+            val upperBack =
+                plans.any { p ->
+                    p.exercises.any { it.exerciseId() in ProgrammeSlots.upperBack.preferred }
+                }
             tradeoffs.add(
-                if (trunkPrescribed)
+                if (upperBack)
+                    "No pulling equipment was selected, so this block has no rows or pull-ups. Prone Y raises or band pull-aparts train the upper back and shoulder blades instead; they are not equivalent to rows or pull-ups. A pull-up bar, a secure low bar or a band with a secure anchor would allow them."
+                else if (trunkPrescribed)
                     "No pulling equipment was selected. Trunk work fills a practical slot; it is not equivalent to rows or pull-ups."
                 else
                     "No pulling equipment was selected. This block does not prescribe rows or pull-ups."
@@ -518,6 +524,10 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
             if (
                 definition.equipment() in
                     setOf("resistance bands", "stable step", "endless rope machine") ||
+                    // 0.25 Part 8G (F25-28): 0.24 additions describe alternatives in their
+                    // equipment text ("dumbbells or kettlebells"), which never equals a selected
+                    // label, so they are matched on their structured equipment like 0.25 ones.
+                    known in CatalogueAdditions024.ids() ||
                     CatalogueAdditions025.find(known) != null ||
                     MobilityCatalogue025.find(known) != null
             )
@@ -588,8 +598,12 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
             require(selection.slots.isNotEmpty()) {
                 "No suitable exercise fits your equipment and exclusions. Review these preferences; existing programmes are unchanged."
             }
-            return prescriptionsForIds(settings, selection.slots.map { it.second }, favourites) to
-                selection.notes
+            return prescriptionsForIds(
+                settings,
+                selection.slots.map { it.second },
+                favourites,
+                compact = ProgrammeSlots.compact(settings, sessionOrdinal, lowerSessionOrdinal),
+            ) to selection.notes
         }
 
         /**
@@ -606,6 +620,7 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
             ids: List<String>,
             favourites: Set<String>,
             conservativeTimeBudget: Boolean = false,
+            compact: Boolean = false,
         ): List<GymProgramme.Prescription> {
             var sets =
                 if (
@@ -619,7 +634,7 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                     settings.priority() == GymProgramme.Priority.RUNNING_FIRST
             )
                 sets = 2
-            if (settings.minutes() <= 20) sets = minOf(sets, 2)
+            if (settings.minutes() <= 20 || compact) sets = minOf(sets, 2)
             val out = mutableListOf<GymProgramme.Prescription>()
             val budget =
                 (settings.minutes() * 60 * (if (conservativeTimeBudget) 0.85 else 1.0)).toInt()

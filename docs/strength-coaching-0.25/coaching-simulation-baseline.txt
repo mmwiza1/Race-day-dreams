@@ -64,21 +64,19 @@ planned runs (week 1): TUESDAY EASY_RUN, THURSDAY TEMPO_THRESHOLD_RUN, SATURDAY 
 ## P6 home gym with dumbbells, bench and bands (S7 equipment restriction)
 settings: goal=GENERAL priority=BALANCED experience=INTERMEDIATE frequency=3 minutes=45 equipment=[bench, dumbbells, resistance bands]
   MONDAY Full body 1: goblet-squat 3x6-10, dumbbell-bench-press 3x6-10, dumbbell-row 3x6-10, hip-thrust 3x6-10, plank 3x30s | est. 36 min of 45 | model 42 min
-  WEDNESDAY Full body 2: single-leg-rdl 3x6-10, bench-dip 3x6-10, split-squat 3x6-10, dumbbell-row 3x6-10, bodyweight-squat 3x8-12 | est. 36 min of 45 | model 45 min
+  WEDNESDAY Full body 2: single-leg-rdl 3x6-10, tall-kneeling-overhead-press 3x6-10, dumbbell-row 3x6-10, split-squat 3x6-10 | est. 30 min of 45 | model 41 min
   FRIDAY Full body 3: goblet-squat 3x6-10, dumbbell-bench-press 3x6-10, dumbbell-row 3x6-10, hip-thrust 3x6-10, side-plank 3x30s | est. 36 min of 45 | model 45 min
   six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=yes HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=NO CORE=yes
-  six-week distinct exercises: 10 (bench-dip, bodyweight-squat, dumbbell-bench-press, dumbbell-row, goblet-squat, hip-thrust, plank, side-plank, single-leg-rdl, split-squat); weekly sessions identical across weeks: true
+  six-week distinct exercises: 9 (dumbbell-bench-press, dumbbell-row, goblet-squat, hip-thrust, plank, side-plank, single-leg-rdl, split-squat, tall-kneeling-overhead-press); weekly sessions identical across weeks: true
 
 ## P6b bodyweight only (S7 equipment restriction)
 settings: goal=GENERAL priority=BALANCED experience=INTERMEDIATE frequency=3 minutes=45 equipment=[bodyweight]
-  MONDAY Full body 1: bodyweight-squat 3x8-12, push-up 3x8-12, single-leg-glute-bridge 3x8-12, plank 3x30s | est. 24 min of 45 | model 29 min
-  WEDNESDAY Full body 2: glute-bridge 3x8-12, reverse-lunge-bodyweight 3x8-12, dead-bug 3x8-12, push-up 3x8-12, squat-pulse 3x8-12 | est. 30 min of 45 | model 36 min
-  FRIDAY Full body 3: bodyweight-squat 3x8-12, push-up 3x8-12, single-leg-glute-bridge 3x8-12, side-plank 3x30s | est. 24 min of 45 | model 31 min
+  MONDAY Full body 1: bodyweight-squat 3x8-12, push-up 3x8-12, prone-y-raise 3x8-12, single-leg-glute-bridge 3x8-12, plank 3x30s | est. 30 min of 45 | model 34 min
+  WEDNESDAY Full body 2: glute-bridge 3x8-12, prone-y-raise 3x8-12, reverse-lunge-bodyweight 3x8-12, dead-bug 3x8-12, push-up 3x8-12, squat-pulse 3x8-12 | est. 36 min of 45 | model 41 min
+  FRIDAY Full body 3: bodyweight-squat 3x8-12, push-up 3x8-12, prone-y-raise 3x8-12, single-leg-glute-bridge 3x8-12, side-plank 3x30s | est. 30 min of 45 | model 36 min
   six-week movement roles: SQUAT=yes HINGE=NO UNILATERAL=yes HORIZONTAL_PUSH=yes VERTICAL_PUSH=NO HORIZONTAL_PULL=NO VERTICAL_PULL=NO CORE=yes
-  six-week distinct exercises: 9 (bodyweight-squat, dead-bug, glute-bridge, plank, push-up, reverse-lunge-bodyweight, side-plank, single-leg-glute-bridge, squat-pulse); weekly sessions identical across weeks: true
-  tradeoff: Full body 1 is estimated at about 29 of 45 minutes because few suitable exercises fit the selected equipment. It is not padded with repeated movements; add equipment or keep the shorter session.
-  tradeoff: Full body 3 is estimated at about 31 of 45 minutes because few suitable exercises fit the selected equipment. It is not padded with repeated movements; add equipment or keep the shorter session.
-  tradeoff: No pulling equipment was selected. Trunk work fills a practical slot; it is not equivalent to rows or pull-ups.
+  six-week distinct exercises: 10 (bodyweight-squat, dead-bug, glute-bridge, plank, prone-y-raise, push-up, reverse-lunge-bodyweight, side-plank, single-leg-glute-bridge, squat-pulse); weekly sessions identical across weeks: true
+  tradeoff: No pulling equipment was selected, so this block has no rows or pull-ups. Prone Y raises or band pull-aparts train the upper back and shoulder blades instead; they are not equivalent to rows or pull-ups. A pull-up bar, a secure low bar or a band with a secure anchor would allow them.
 
 ## P7 returning after a 10-week break (S6 missed sessions)
 settings: goal=STRENGTH priority=BALANCED experience=INTERMEDIATE frequency=3 minutes=60 equipment=[full gym]
@@ -112,10 +110,10 @@ settings: goal=STRENGTH priority=BALANCED experience=INTERMEDIATE frequency=3 mi
 ## P8 time-constrained, 30 minutes (shortest supported)
 settings: goal=GENERAL priority=BALANCED experience=INTERMEDIATE frequency=3 minutes=30 equipment=[full gym]
   MONDAY Full body 1: back-squat 3x6-10, bench-press 3x6-10, seated-cable-row 3x6-10 | est. 23 min of 30 | model 30 min
-  WEDNESDAY Full body 2: romanian-deadlift 3x6-10, overhead-press 3x6-10, lat-pulldown 3x6-10 | est. 23 min of 30 | model 30 min
-  FRIDAY Full body 3: back-squat 3x6-10, bench-press 3x6-10, seated-cable-row 3x6-10 | est. 23 min of 30 | model 30 min
-  six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=NO HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=yes CORE=NO
-  six-week distinct exercises: 6 (back-squat, bench-press, lat-pulldown, overhead-press, romanian-deadlift, seated-cable-row); weekly sessions identical across weeks: true
+  WEDNESDAY Full body 2: romanian-deadlift 2x6-10, overhead-press 2x6-10, lat-pulldown 2x6-10, dead-bug 2x8-12 | est. 19 min of 30 | model 28 min
+  FRIDAY Full body 3: split-squat 2x6-10, bench-press 2x6-10, seated-cable-row 2x6-10, side-plank 2x30s | est. 19 min of 30 | model 29 min
+  six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=yes HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=yes CORE=yes
+  six-week distinct exercises: 9 (back-squat, bench-press, dead-bug, lat-pulldown, overhead-press, romanian-deadlift, seated-cable-row, side-plank, split-squat); weekly sessions identical across weeks: true
 
 ## P8b time-constrained, 20 minutes
 settings: goal=GENERAL priority=BALANCED experience=INTERMEDIATE frequency=3 minutes=20 equipment=[full gym]
@@ -222,10 +220,10 @@ settings: goal=STRENGTH priority=STRENGTH_FIRST experience=EXPERIENCED frequency
 
 # Part 2 — Gym Now one-off workouts
 
-- G1 full body, 30 min, full gym, beginner: goblet-squat 2x, dumbbell-bench-press 2x, seated-cable-row 2x, hip-thrust 2x, plank 2x
+- G1 full body, 30 min, full gym, beginner: goblet-squat 2x, dumbbell-bench-press 2x, seated-cable-row 2x, plank 2x, hip-thrust 2x
 - G2 upper, 45 min, full gym, intermediate: bench-press 3x, seated-cable-row 3x, lat-pulldown 3x, overhead-press 3x, lateral-raise 3x
 - G3 lower, 45 min, dumbbells and bench: goblet-squat 3x, hip-thrust 3x, single-leg-rdl 3x, plank 3x, single-leg-calf-raise-bodyweight 3x
-- G4 full body, 30 min, bodyweight only: bodyweight-squat 3x, push-up 3x, single-leg-glute-bridge 3x, plank 3x
+- G4 full body, 30 min, bodyweight only: bodyweight-squat 3x, push-up 3x, prone-y-raise 3x, plank 3x
     limitation: No upper-body pulling exercise fits this selection. Core work is not a replacement for rows or pull-ups; review equipment or allow more time if pulling is wanted today.
 - G5 focused legs + back, 45 min, full gym, experienced: block-pull 3x, barbell-row 3x, back-squat 3x, chin-up 3x
 - G6 focused arms, 30 min, full gym + endless rope machine: chin-up 3x, close-grip-bench-press 3x, bench-dip 3x

@@ -261,25 +261,82 @@ internal object ProgrammeSlots {
                         slot("carry", Kind.ACCESSORY, listOf("farmers-carry"), Role.CARRY),
                     )
                 else ->
-                    listOfNotNull(
-                        powerSlot,
-                        lowerMain,
-                        firstPush,
-                        firstPull,
-                        lowerSecondary,
-                        if (running) calfSlot else secondPull.copyAs(Kind.SECONDARY),
-                        coreSlot,
-                        if (running) secondPull.copyAs(Kind.SECONDARY) else secondPush,
-                        if (running) hipSlot else otherPattern,
-                        if (goal == GymProgramme.Goal.MUSCLE) bicepsSlot else null,
-                    )
+                    if (short(settings)) {
+                        // 0.25 Part 8G (§9): a 20–30 minute session holds three main patterns.
+                        // Every
+                        // fourth lower day uses a single-leg squat as the lower main, and trunk
+                        // work is
+                        // tried straight after the pull, so both appear across the week when they
+                        // fit.
+                        val shortLower =
+                            if (singleLegDay(settings, lowerOrdinal, squatEmphasis))
+                                slot("single leg", Kind.MAIN, unilateral, Role.UNILATERAL)
+                            else lowerMain
+                        listOfNotNull(
+                            powerSlot,
+                            shortLower,
+                            firstPush,
+                            firstPull,
+                            coreSlot,
+                            if (shortLower === lowerMain) lowerSecondary else otherPattern,
+                            secondPull.copyAs(Kind.SECONDARY),
+                            secondPush,
+                        )
+                    } else {
+                        listOfNotNull(
+                            powerSlot,
+                            lowerMain,
+                            firstPush,
+                            firstPull,
+                            lowerSecondary,
+                            if (running) calfSlot else secondPull.copyAs(Kind.SECONDARY),
+                            coreSlot,
+                            if (running) secondPull.copyAs(Kind.SECONDARY) else secondPush,
+                            if (running) hipSlot else otherPattern,
+                            if (goal == GymProgramme.Goal.MUSCLE) bicepsSlot else null,
+                        )
+                    }
             }
         return if (goal == GymProgramme.Goal.MUSCLE && template == "Lower")
             slots + slot("quadriceps", Kind.ACCESSORY, listOf("leg-extension"), Role.ISOLATION)
         else slots
     }
 
+    /** Sessions of 30 minutes or less, which fit the main patterns plus at most one or two more. */
+    fun short(settings: GymProgramme.Settings): Boolean = settings.minutes() <= 30
+
+    /**
+     * Alternate 30-minute sessions use two working sets so trunk work fits; 20-minute sessions
+     * already use two sets throughout.
+     */
+    fun compact(settings: GymProgramme.Settings, sessionOrdinal: Int, lowerOrdinal: Int): Boolean =
+        short(settings) &&
+            (sessionOrdinal % 2 == 1 || singleLegDay(settings, lowerOrdinal, lowerOrdinal % 2 == 0))
+
+    /**
+     * Every fourth lower day of a 30-minute programme uses a single-leg squat as its lower main. A
+     * 20-minute session cannot fit a one-side-at-a-time main lift with a push and a pull, so it
+     * keeps the bilateral lift (a single-leg hinge can still be chosen as the hinge main).
+     */
+    private fun singleLegDay(
+        settings: GymProgramme.Settings,
+        lowerOrdinal: Int,
+        squatEmphasis: Boolean,
+    ): Boolean = settings.minutes() in 21..30 && squatEmphasis && lowerOrdinal % 4 == 2
+
     private fun Slot.copyAs(kind: Kind) = Slot(name, kind, preferred, roles)
+
+    private val pullRoles = setOf(Role.HORIZONTAL_PULL, Role.VERTICAL_PULL)
+
+    /** Equipment-free or band-only upper-back work; scapular control, not a pulling pattern. */
+    internal val upperBack =
+        Slot(
+            "upper back",
+            Kind.ACCESSORY,
+            listOf("prone-y-raise", "band-pull-apart"),
+            setOf(Role.SCAPULAR_CONTROL),
+            rotate = false,
+        )
 
     /** Selected exercise IDs and any suitability fallback notes for one planned session. */
     class Selection(val slots: List<Pair<Slot, String>>, val notes: List<String>)
@@ -296,8 +353,20 @@ internal object ProgrammeSlots {
         val chosen = mutableListOf<Pair<Slot, String>>()
         val used = mutableSetOf<String>()
         val notes = mutableListOf<String>()
-        for (slot in template(template, settings, sessionOrdinal, lowerOrdinal)) {
-            val id =
+        // Only when no row or pull-up of either plane is available; a missing plane alone (no bar
+        // for vertical pulls) is covered by the other plane, not by the upper-back fallback.
+        val noPulling =
+            pullRoles.none { role ->
+                catalogueByRole[role].orEmpty().any {
+                    eligible(it, settings, excluded, oneOffEquipment)
+                }
+            }
+        var upperBackUsed = !noPulling
+        val planned = template(template, settings, sessionOrdinal, lowerOrdinal).toMutableList()
+        var index = 0
+        while (index < planned.size) {
+            val next = planned[index++]
+            fun choose(slot: Slot) =
                 pick(
                     slot,
                     settings,
@@ -308,7 +377,32 @@ internal object ProgrammeSlots {
                     used,
                     chosen.map { it.second },
                     notes,
-                ) ?: continue
+                )
+            var slot = next
+            var id = choose(slot)
+            // 0.25 Part 8G (§9): when the main pull's plane has no equipment (no bar for vertical
+            // pulls), the session's other-plane pull moves up into its place, so a short session
+            // keeps a pull rather than filling the time with trunk work first.
+            if (id == null && slot.kind == Kind.MAIN && slot.roles.any { it in pullRoles }) {
+                val other =
+                    (index until planned.size).firstOrNull { i ->
+                        planned[i].roles.any { it in pullRoles }
+                    }
+                if (other != null) {
+                    slot = planned.removeAt(other).copyAs(Kind.MAIN)
+                    id = choose(slot)
+                }
+            }
+            // 0.25 Part 8G (F25-27): without pulling equipment the first unfilled pull slot takes
+            // a legitimate upper-back exercise (prone Y raise, band pull-apart) instead of being
+            // dropped. It is an accessory, never counted as a row or pull-up, and the programme
+            // note says so.
+            if (id == null && !upperBackUsed && next.roles.any { it in pullRoles }) {
+                upperBackUsed = true
+                slot = upperBack
+                id = choose(slot)
+            }
+            if (id == null) continue
             used += id
             chosen += slot to id
         }
@@ -386,8 +480,18 @@ internal object ProgrammeSlots {
             }
         // A 20-minute session prefers variations without barbell set-up, so it can still hold a
         // lower-body, a push and a pull exercise (decision 3.2).
+        // 0.25 Part 8G (§9): outside single-leg slots it also prefers bilateral variations, because
+        // a one-side-at-a-time row or press doubles the working time and would push the pull out.
         val pool =
-            if (settings.minutes() <= 20) ranked.sortedBy { ProgrammeTime.barbell(it) } else ranked
+            if (settings.minutes() <= 20)
+                ranked.sortedWith(
+                    compareBy<String> { ProgrammeTime.barbell(it) }
+                        .thenBy {
+                            Role.UNILATERAL !in slot.roles &&
+                                ExerciseConventions.count(it) == ExerciseConventions.Count.EACH_SIDE
+                        }
+                )
+            else ranked
         val anchor = pool[0]
         for (id in pool) {
             if (id !in favourites) continue

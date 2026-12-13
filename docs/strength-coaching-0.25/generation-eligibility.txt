@@ -50,32 +50,32 @@ eligible after: 263
 ## By equipment (before -> after)
 - full gym: 27 -> 263
 - barbell, rack, bench, pull-up bar: 17 -> 98
-- dumbbells and bench: 14 -> 79
-- dumbbells, bench, bands, anchor, step: 15 -> 98
-- kettlebells: 9 -> 53
+- dumbbells and bench: 14 -> 84
+- dumbbells, bench, bands, anchor, step: 15 -> 103
+- kettlebells: 9 -> 58
 - bodyweight: 8 -> 45
 
 ## Selected in the simulation matrix
 matrix: every goal x experience x the equipment profiles above x 2-5 sessions x 20/45/75 minutes, no running
-distinct exercises selected: 69 (before 8D the generator could select at most 27)
+distinct exercises selected: 77 (before 8D the generator could select at most 27)
 - SQUAT (8): back-squat, bodyweight-squat, front-squat, goblet-squat, leg-press, sissy-squat, squat-pulse, static-squat-hold
 - HINGE (5): back-extension-forty-five-degree, cable-pull-through, romanian-deadlift, single-leg-rdl, trap-bar-deadlift
 - HIP_EXTENSION (3): glute-bridge, hip-thrust, single-leg-glute-bridge
 - HIP_STABILITY (4): banded-clamshell, clamshell, lateral-band-walk, lateral-squat-walk
-- UNILATERAL (4): reverse-lunge, reverse-lunge-bodyweight, split-squat, step-up
+- UNILATERAL (4): reverse-lunge, reverse-lunge-bodyweight, split-squat, stationary-split-squat
 - HORIZONTAL_PUSH (5): bench-press, dumbbell-bench-press, incline-push-up, kettlebell-floor-press, push-up
-- VERTICAL_PUSH (3): bench-dip, dumbbell-shoulder-press, overhead-press
-- HORIZONTAL_PULL (3): barbell-row, dumbbell-row, seated-cable-row
+- VERTICAL_PUSH (4): bench-dip, dumbbell-shoulder-press, overhead-press, tall-kneeling-overhead-press
+- HORIZONTAL_PULL (5): banded-row, barbell-row, dumbbell-row, seated-cable-row, standing-bilateral-staggered-stance-dumbbell-row
 - VERTICAL_PULL (2): lat-pulldown, pull-up
 - HAMSTRING (1): seated-leg-curl
 - CALF (3): seated-calf-raise, single-leg-calf-raise-bodyweight, standing-calf-raise
-- CORE (3): dead-bug, plank, side-plank
+- CORE (8): bear-plank, cable-crunch, dead-bug, hanging-knee-raise, high-plank, plank, side-plank, weighted-plank
 - CARRY (2): farmers-carry, front-rack-carry
 - SCAPULAR_CONTROL (3): prone-y-raise, scapular-pull-up, scapular-push-up
 - POWER (3): box-jump, kettlebell-swing, squat-jump
 - ISOLATION (17): barbell-curl, cable-curl, cable-fly, concentration-curl, dumbbell-curl, dumbbell-fly, dumbbell-overhead-extension, hammer-curl, lateral-raise, leg-extension, rear-delt-fly, reverse-nordic, rope-pressdown, side-lying-hip-abduction, single-leg-leg-extension, skull-crusher, triceps-pressdown
 
-eligible but never selected in this matrix: 194
+eligible but never selected in this matrix: 186
 
 ## Additions approved by the issue #65 review and Part 8E.3
 anchored-band-flutter-kick, anchored-band-straight-leg-hold, banded-clamshell, barbell-reverse-lunge, bodyweight-curtsy-lunge, bodyweight-deficit-reverse-lunge, bodyweight-forward-lunge, bodyweight-lateral-lunge, bodyweight-split-squat, bodyweight-tibialis-raise, cable-rear-delt-fly, clamshell, double-elevated-single-leg-hip-thrust, dumbbell-forward-lunge, dumbbell-walking-lunge, foot-elevated-single-leg-glute-bridge, half-kneeling-single-arm-press, high-plank, incline-machine-chest-press, lateral-squat-walk, medicine-ball-dead-bug, reverse-clamshell, single-leg-plank, standing-bilateral-staggered-stance-dumbbell-row, standing-single-arm-staggered-stance-dumbbell-row, stationary-split-squat, tall-kneeling-overhead-press, wall-supported-alternating-dumbbell-curl, wall-supported-dumbbell-curl, wall-supported-hammer-curl, zottman-curl
