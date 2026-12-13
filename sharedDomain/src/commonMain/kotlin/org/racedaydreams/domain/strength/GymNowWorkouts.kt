@@ -241,6 +241,46 @@ object GymNowWorkouts {
         return Suggestion(definition, explanation, limitations)
     }
 
+    private val armAreas = setOf(BodyArea.BICEPS, BodyArea.TRICEPS, BodyArea.FOREARMS)
+
+    /**
+     * 0.25 Part 8G (§11): an arms focus leads with direct biceps and triceps work, alternating the
+     * two, before compound presses or pulls that only include the arms, and before grip work such
+     * as carries and hangs, which train the forearms rather than the biceps or triceps.
+     */
+    private fun armsOrder(
+        ranked: List<ExerciseMetadata>,
+        favourites: Set<String>,
+    ): List<ExerciseMetadata> {
+        fun direct(area: BodyArea) =
+            // [ranked] already puts favourites first, then the more demanding variations; among
+            // the rest a loadable variation comes before a band-only one when both are available.
+            ranked
+                .filter { m -> area in m.primaryAreas() && m.primaryAreas().all { it in armAreas } }
+                .sortedWith(
+                    compareByDescending<ExerciseMetadata> { it.exerciseId() in favourites }
+                        .thenByDescending {
+                            ExerciseCatalog.definition(it.exerciseId())
+                                ?.exercise()
+                                ?.measurement()
+                                ?.usesLoad() == true
+                        }
+                )
+        val biceps = direct(BodyArea.BICEPS)
+        val triceps = direct(BodyArea.TRICEPS).filter { it !in biceps }
+        val interleaved = mutableListOf<ExerciseMetadata>()
+        for (i in 0 until maxOf(biceps.size, triceps.size)) {
+            biceps.getOrNull(i)?.let(interleaved::add)
+            triceps.getOrNull(i)?.let(interleaved::add)
+        }
+        val compound =
+            ranked.filter { m ->
+                m !in interleaved &&
+                    (BodyArea.BICEPS in m.primaryAreas() || BodyArea.TRICEPS in m.primaryAreas())
+            }
+        return interleaved + compound + ranked.filter { it !in interleaved && it !in compound }
+    }
+
     private fun focusedWorkout(
         workoutId: String?,
         createdAt: Instant?,
@@ -270,7 +310,7 @@ object GymNowWorkouts {
         // offers both a row and a vertical pull before any second variation of the same role.
         val slotsByGroup =
             selected.associateWith { group ->
-                diversify(
+                val ranked =
                     candidates
                         .filter(group::matches)
                         .sortedWith(
@@ -282,7 +322,7 @@ object GymNowWorkouts {
                                 }
                                 .thenBy { it.exerciseId() }
                         )
-                )
+                if (group == MuscleGroup.ARMS) armsOrder(ranked, favourites) else diversify(ranked)
             }
         val proposed = linkedSetOf<String>()
         val gained = mutableSetOf<MuscleGroup>()

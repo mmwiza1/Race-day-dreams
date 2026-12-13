@@ -7,11 +7,14 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import org.racedaydreams.domain.coaching025.Fixtures025.start
 import org.racedaydreams.domain.coaching025.Fixtures025.utc
+import org.racedaydreams.domain.strength.ExerciseMetadata.BodyArea
 import org.racedaydreams.domain.strength.ExerciseMetadata.Role
 import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
+import org.racedaydreams.domain.strength.GymNowWorkouts
 import org.racedaydreams.domain.strength.GymProgramme
 import org.racedaydreams.domain.strength.GymProgrammeGenerator
 import org.racedaydreams.domain.strength.ProgrammeTime
+import org.racedaydreams.domain.time.Instants
 
 /** 0.25 Part 8G.1: generation hardening (F25-27, F25-28, short sessions). */
 class Generation8GTest {
@@ -116,5 +119,39 @@ class Generation8GTest {
         assertEquals(3, week.first().exercises().first().sets())
         assertEquals(2, week[1].exercises().first().sets())
         assertTrue(programme.sessions().all { s -> s.exercises().all { it.sets() >= 2 } })
+    }
+
+    /** §11: an arms focus leads with direct biceps and triceps work, not carries or presses. */
+    @Test
+    fun gymNowArmsFocusPrioritisesBicepsAndTriceps() {
+        for (equipment in listOf(setOf("full gym"), setOf("dumbbells", "bench"))) {
+            for (experience in GymProgramme.Experience.entries) {
+                val request =
+                    GymNowWorkouts.Request(
+                        30,
+                        equipment,
+                        GymNowWorkouts.Focus.FULL_BODY,
+                        GymProgramme.Goal.GENERAL,
+                        experience,
+                        GymProgramme.Priority.BALANCED,
+                        GymProgramme.Effort.RPE,
+                        setOf(GymNowWorkouts.MuscleGroup.ARMS),
+                    )
+                val ids =
+                    GymNowWorkouts.generate("arms", Instants.ofEpochSecond(100), request)
+                        .definition()
+                        .slots()
+                        .map { it.exercise().id() }
+                val areas = ids.map { ExerciseMetadataCatalog.require(it).primaryAreas() }
+                val label = "$equipment $experience $ids"
+                assertTrue(BodyArea.BICEPS in areas[0], label)
+                assertTrue(areas.any { BodyArea.TRICEPS in it }, label)
+                assertTrue(
+                    areas.take(3).all { BodyArea.BICEPS in it || BodyArea.TRICEPS in it },
+                    label,
+                )
+                assertFalse("farmers-carry" in ids.take(3), label)
+            }
+        }
     }
 }

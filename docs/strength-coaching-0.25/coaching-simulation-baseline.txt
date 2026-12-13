@@ -226,7 +226,7 @@ settings: goal=STRENGTH priority=STRENGTH_FIRST experience=EXPERIENCED frequency
 - G4 full body, 30 min, bodyweight only: bodyweight-squat 3x, push-up 3x, prone-y-raise 3x, plank 3x
     limitation: No upper-body pulling exercise fits this selection. Core work is not a replacement for rows or pull-ups; review equipment or allow more time if pulling is wanted today.
 - G5 focused legs + back, 45 min, full gym, experienced: block-pull 3x, barbell-row 3x, back-squat 3x, chin-up 3x
-- G6 focused arms, 30 min, full gym + endless rope machine: chin-up 3x, close-grip-bench-press 3x, bench-dip 3x
+- G6 focused arms, 30 min, full gym + endless rope machine: barbell-curl 3x, dumbbell-overhead-extension 3x, cable-curl 3x
 
 # Part 3 — recovery and run/strength interaction
 
