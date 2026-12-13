@@ -81,11 +81,30 @@ class SetDetailsPolicyTest {
             assertEquals(each, eachSet.loadBasis())
             assertEquals(total, totalSet.loadBasis())
             assertNull(historical.loadBasis())
-            assertEquals(evidence(historical), evidence(eachSet))
-            assertEquals(evidence(historical), evidence(totalSet))
+            // Values are never rescaled: the recorded number stays the record value. Only sets
+            // with a known load meaning gain an estimated 1RM.
+            fun measured(entry: StrengthSession.SetEntry) =
+                evidence(entry)
+                    .filter { it.first!!.kind() != StrengthRecords.Kind.ESTIMATED_ONE_REP_MAX }
+                    .map { it.second }
+            assertEquals(measured(historical), measured(eachSet))
+            assertEquals(measured(historical), measured(totalSet))
+            assertTrue(
+                evidence(historical).none {
+                    it.first!!.kind() == StrengthRecords.Kind.ESTIMATED_ONE_REP_MAX
+                }
+            )
+            // 0.25 Part 8C (F24-32): a mixed-equipment exercise keeps separate histories for a
+            // whole load, a per-dumbbell load and an older set whose meaning is unknown.
+            val headline = { entry: StrengthSession.SetEntry ->
+                evidence(entry)
+                    .first { it.first!!.kind() == StrengthRecords.Kind.HEAVIEST_LOAD }
+                    .first!!
+            }
+            assertEquals(StrengthSetFacts.LoadBasis.AS_RECORDED, headline(historical).loadBasis())
+            assertEquals(StrengthSetFacts.LoadBasis.EACH_IMPLEMENT, headline(eachSet).loadBasis())
+            assertNull(headline(totalSet).loadBasis())
         }
-        // Mixed equipment still shares a PB history (F24-32). Each 20 and total 40
-        // retain their logged basis and distinct numeric evidence without conversion.
         assertNotEquals(evidence(set(20.0)), evidence(set(40.0)))
     }
 
@@ -132,13 +151,21 @@ class SetDetailsPolicyTest {
             },
         )
         val day = CalendarDates.atOffset(at, Offsets.ofTotalSeconds(0))
+        // 0.25 Part 8C (decision 3.1): a drop stage is completed work but not an extra working
+        // set. Repetitions and load are still counted.
+        val straight =
+            StrengthVolume.weekly(listOf(session(plain, undetailed)), day, 1, later).single()
+        val dropped = StrengthVolume.weekly(listOf(session(plain, drop)), day, 1, later).single()
+        assertEquals(2, straight.workingSets())
+        assertEquals(1, dropped.workingSets())
+        assertEquals(1, dropped.dropStages())
         assertEquals(
-            StrengthVolume.weekly(listOf(session(plain, undetailed)), day, 1, later).map {
-                it.workingSets()
-            },
-            StrengthVolume.weekly(listOf(session(plain, drop)), day, 1, later).map {
-                it.workingSets()
-            },
+            straight.exercises().single().repetitions(),
+            dropped.exercises().single().repetitions(),
+        )
+        assertEquals(
+            straight.exercises().single().comparableExternalLoadKg(),
+            dropped.exercises().single().comparableExternalLoadKg(),
         )
         // A warm-up is never a drop set, and settings apply only where they make sense.
         assertFalse(

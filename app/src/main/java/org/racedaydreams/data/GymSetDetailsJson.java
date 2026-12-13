@@ -17,7 +17,9 @@ import java.util.Set;
  */
 final class GymSetDetailsJson {
     static final Set<String> KEYS =
-            new HashSet<>(Arrays.asList("setting", "dropSet", "countBasis", "loadBasis"));
+            new HashSet<>(
+                    Arrays.asList(
+                            "setting", "dropSet", "countBasis", "loadBasis", "configuration"));
 
     private GymSetDetailsJson() {}
 
@@ -27,6 +29,7 @@ final class GymSetDetailsJson {
             if (set.dropSet()) row.put("dropSet", true);
             if (set.countBasis() != null) row.put("countBasis", set.countBasis().name());
             if (set.loadBasis() != null) row.put("loadBasis", set.loadBasis().name());
+            if (set.configuration() != null) row.put("configuration", set.configuration());
             return row;
         } catch (JSONException impossible) {
             throw new IllegalStateException(impossible);
@@ -61,7 +64,8 @@ final class GymSetDetailsJson {
                     row.has("loadBasis")
                             ? ExerciseConventions.Load.valueOf(text(row, "loadBasis"))
                             : null;
-            return set.withDetails(setting, drop, count, load);
+            String configuration = row.has("configuration") ? text(row, "configuration") : null;
+            return set.withDetails(setting, drop, count, load).withConfiguration(configuration);
         } catch (JSONException invalid) {
             throw new IllegalArgumentException("Invalid gym JSON: set details.", invalid);
         }

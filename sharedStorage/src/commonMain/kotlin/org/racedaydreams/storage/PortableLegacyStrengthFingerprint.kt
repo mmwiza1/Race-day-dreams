@@ -47,6 +47,10 @@ object PortableLegacyStrengthFingerprint : LegacyStrengthFingerprint {
                                                 (s.loadBasis()?.let { quoted(it.name) } ?: "null"),
                                         )
                                     else emptyArray()),
+                                    // 0.25 configuration only when present.
+                                    *(s.configuration()?.let {
+                                        arrayOf("configuration" to quoted(it))
+                                    } ?: emptyArray()),
                                 )
                             },
                     )

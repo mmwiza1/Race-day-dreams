@@ -30,8 +30,17 @@ object ExerciseCatalog {
     @JvmStatic
     fun exercises(): List<StrengthExercise> = Immutable.copyList(definitions.map { it.exercise() })
 
-    @JvmStatic
-    fun definition(id: String?): Definition? = definitions.firstOrNull { it.exercise().id() == id }
+    /** First definition per ID, built once: definition() is called for every logged set. */
+    private val byId: Map<String, Definition> by lazy {
+        val out = HashMap<String, Definition>()
+        for (definition in definitions) {
+            val id = definition.exercise().id()
+            if (!out.containsKey(id)) out[id] = definition
+        }
+        out
+    }
+
+    @JvmStatic fun definition(id: String?): Definition? = if (id == null) null else byId[id]
 
     /**
      * Verified duplicates kept only so history, records, programmes and drafts still resolve. Each

@@ -1,0 +1,112 @@
+package org.racedaydreams.domain.coaching025
+
+import java.io.File
+import java.time.Instant
+import kotlin.test.Test
+import kotlin.test.assertTrue
+import org.racedaydreams.domain.coaching025.Fixtures025.session
+import org.racedaydreams.domain.coaching025.Fixtures025.sets
+import org.racedaydreams.domain.coaching025.Fixtures025.start
+import org.racedaydreams.domain.presentation.DashboardAnalytics
+import org.racedaydreams.domain.strength.ExerciseConventions
+import org.racedaydreams.domain.strength.StrengthAnalytics
+import org.racedaydreams.domain.strength.StrengthRecords
+import org.racedaydreams.domain.strength.StrengthSession
+import org.racedaydreams.domain.strength.StrengthVolume
+
+/**
+ * 0.25 Part 8C (6.6) benchmark. Three years of four weekly sessions (624 workouts, about 15,000
+ * sets) through the record, weekly volume and dashboard calculations. Prints median milliseconds of
+ * five runs after two warm-up runs to docs/strength-coaching-0.25/analytics-benchmark.txt when
+ * RECORD_ANALYTICS_BENCHMARK names a label; otherwise only checks a generous ceiling so ordinary
+ * test runs stay fast and stable.
+ */
+class AnalyticsPerformance025Test {
+    private val history: List<StrengthSession> by lazy {
+        val each = ExerciseConventions.Load.EACH_IMPLEMENT
+        val total = ExerciseConventions.Load.TOTAL
+        (0 until 156).flatMap { week ->
+            val base = start.minusWeeks(156L - week)
+            val kg = 60.0 + week * 0.25
+            listOf(
+                session(
+                    "w$week-a",
+                    base,
+                    null,
+                    sets("back-squat", 5, 5, kg + 20, load = total),
+                    sets("bench-press", 5, 5, kg, load = total),
+                    sets("barbell-row", 4, 8, kg - 10, load = total),
+                    sets("dumbbell-curl", 3, 10, 12.0, load = each),
+                    sets("calf-raise", 3, 15, 40.0, load = total),
+                    sets("hanging-leg-raise", 3, 12, 0.0),
+                ),
+                session(
+                    "w$week-b",
+                    base.plusDays(1),
+                    null,
+                    sets("deadlift", 4, 5, kg + 40, load = total),
+                    sets("overhead-press", 5, 5, kg / 2, load = total),
+                    sets("pull-up", 4, 8, 0.0),
+                    sets("dumbbell-walking-lunge", 3, 10, 16.0, load = each),
+                    sets("dumbbell-bench-press", 3, 10, kg / 3, load = each),
+                ),
+                session(
+                    "w$week-c",
+                    base.plusDays(3),
+                    null,
+                    sets("front-squat", 5, 5, kg, load = total),
+                    sets("incline-dumbbell-press", 4, 10, kg / 3, load = each),
+                    sets("seated-cable-row", 4, 10, kg / 2, load = total),
+                    sets("lateral-raise", 3, 15, 8.0, load = each),
+                    sets("hip-thrust", 4, 10, kg + 20, load = total),
+                ),
+                session(
+                    "w$week-d",
+                    base.plusDays(5),
+                    null,
+                    sets("romanian-deadlift", 4, 8, kg + 10, load = total),
+                    sets("dumbbell-shoulder-press", 4, 10, kg / 4, load = each),
+                    sets("lat-pulldown", 4, 10, kg, load = total),
+                    sets("triceps-pressdown", 3, 12, 25.0, load = total),
+                    sets("leg-extension", 3, 12, 40.0, load = total),
+                ),
+            )
+        }
+    }
+
+    private fun median(block: () -> Unit): Double {
+        repeat(2) { block() }
+        val times =
+            (1..5).map {
+                val t = System.nanoTime()
+                block()
+                (System.nanoTime() - t) / 1e6
+            }
+        return times.sorted()[2]
+    }
+
+    @Test
+    fun analyticsStayWithinBudget() {
+        val asOf: Instant = start.atTime(23, 0).toInstant(Fixtures025.utc)
+        val records = median { StrengthRecords.progression(history, asOf) }
+        val legacy = median { StrengthAnalytics.progression(history) }
+        val weekly = median { StrengthVolume.weekly(history, start.minusWeeks(51), 52, asOf) }
+        val dashboard = median {
+            DashboardAnalytics.strength(history, start, asOf, DashboardAnalytics.Period.ONE_YEAR)
+        }
+        val sets = history.sumOf { s -> s.exercises().sumOf { it.sets().size } }
+        val label = System.getenv("RECORD_ANALYTICS_BENCHMARK")
+        if (label != null) {
+            val dir =
+                listOf("../docs", "docs")
+                    .map { File(it, "strength-coaching-0.25") }
+                    .first { it.parentFile.isDirectory }
+            File(dir, "analytics-benchmark.txt")
+                .appendText(
+                    "$label: ${history.size} workouts, $sets sets; median ms — records %.1f, legacy progression %.1f, weekly volume (52 weeks) %.1f, dashboard strength (1 year) %.1f\n"
+                        .format(records, legacy, weekly, dashboard)
+                )
+        }
+        assertTrue(records + legacy + weekly + dashboard < 20_000.0)
+    }
+}

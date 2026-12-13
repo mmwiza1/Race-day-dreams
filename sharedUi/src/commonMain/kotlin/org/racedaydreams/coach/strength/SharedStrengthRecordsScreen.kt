@@ -267,7 +267,14 @@ private class RecordText(
 ) {
     fun mass(kg: Double) = "${decimal(unit.fromKilograms(kg))} ${unit.name.lowercase()}"
 
-    fun label(record: StrengthRecords.Point): String =
+    /** The record label plus its history qualifier, such as "(each weight)" (0.25 Part 8C). */
+    fun label(record: StrengthRecords.Point): String {
+        val qualifiers = StrengthRecords.qualifiers(record.key()!!)
+        val base = baseLabel(record)
+        return if (qualifiers.isEmpty()) base else "$base (${qualifiers.joinToString(", ")})"
+    }
+
+    private fun baseLabel(record: StrengthRecords.Point): String =
         when (record.key()!!.kind()!!) {
             StrengthRecords.Kind.HEAVIEST_LOAD ->
                 if (record.exercise()!!.mode() == StrengthExercise.Mode.WEIGHTED_BODYWEIGHT)

@@ -118,4 +118,28 @@ class SetDetailsJsonTest {
         assertEquals(plain.kilograms(), labelled.kilograms())
         assertEquals(plain.id(), labelled.id())
     }
+
+    @Test
+    fun configurationRoundTripsAndLeavesOtherSetsUnchanged() {
+        // 0.25 Part 8C: an optional equipment configuration, written only when present.
+        val configured = detailed.withConfiguration("double-kettlebell")
+        val actual = session(plain, configured)
+        val encoded = StrengthEvidenceJson.encodeSession(actual)
+        assertEquals(actual, StrengthEvidenceJson.decodeSession(encoded))
+        assertEquals(actual, StrengthEvidenceJson.decodeAcceptedSession(encoded))
+        assertEquals(
+            "double-kettlebell",
+            StrengthEvidenceJson.decodeSession(encoded).exercises()[0].sets()[1].configuration(),
+        )
+        assertTrue("configuration" in PortableLegacyStrengthFingerprint.input(actual))
+        // Sets without a configuration keep exactly their 0.24 encoding and fingerprint.
+        assertEquals(
+            PortableLegacyStrengthFingerprint.input(session(plain, detailed)),
+            PortableLegacyStrengthFingerprint.input(
+                session(plain, detailed.withConfiguration(null))
+            ),
+        )
+        assertFalse("configuration" in StrengthEvidenceJson.encodeSession(session(plain, detailed)))
+        assertFailsWith<IllegalArgumentException> { plain.withConfiguration("Not Valid") }
+    }
 }

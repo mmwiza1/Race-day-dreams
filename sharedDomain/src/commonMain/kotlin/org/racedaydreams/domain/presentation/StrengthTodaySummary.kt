@@ -103,10 +103,15 @@ constructor(
                 actual.count {
                     inWeek(CalendarDates.atOffset(it.startedAt(), it.offset()), weekStart)
                 }
+            // 0.25 Part 8C (F25-05): the same rule as the dashboard. Only an improvement on an
+            // earlier comparable record counts as a new personal best; a first performance is a
+            // starting record. Estimates and repetition-specific records are not headline PBs.
+            val seen = mutableSetOf<Pair<String?, String?>>()
             val recentPbs =
                 progression(actual)
+                    .filter { seen.add(it.exerciseId() to it.category()).not() }
                     .filter {
-                        it.category() != "Estimated 1RM" &&
+                        StrengthAnalytics.headlineCategory(it.category()) &&
                             Durations.between(it.at()!!, asOf) <= Durations.ofSeconds(28 * 86400L)
                     }
                     .map { it.exerciseId() }

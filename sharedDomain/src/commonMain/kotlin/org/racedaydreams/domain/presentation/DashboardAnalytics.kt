@@ -14,6 +14,7 @@ import org.racedaydreams.domain.strength.StrengthExercise
 import org.racedaydreams.domain.strength.StrengthRecordPolicy
 import org.racedaydreams.domain.strength.StrengthRecords
 import org.racedaydreams.domain.strength.StrengthSession
+import org.racedaydreams.domain.strength.StrengthSetFacts
 import org.racedaydreams.domain.strength.StrengthVolume
 import org.racedaydreams.domain.time.CalendarDates
 import org.racedaydreams.domain.time.Instant
@@ -356,8 +357,11 @@ object DashboardAnalytics {
     data class ExerciseVolume(
         val exerciseId: String,
         val name: String,
+        /** External load × repetitions for sets with a known load convention (0.25 Part 8C). */
         val loadVolumeKg: Double,
         val workingSets: Int,
+        /** Recorded weight × repetitions for sets whose convention is unknown; kept separate. */
+        val asRecordedVolumeKg: Double? = null,
     )
 
     data class RecentWorkout(
@@ -372,6 +376,11 @@ object DashboardAnalytics {
         val loadVolumeKg: Double?,
         /** The heaviest weighted working set actually lifted; null when none applies. */
         val topSet: TopSet? = null,
+        /**
+         * Recorded weight × repetitions for sets saved without a load convention (mostly before
+         * 0.24), where the weight may mean one dumbbell or the pair. Never added to [loadVolumeKg].
+         */
+        val asRecordedVolumeKg: Double? = null,
     )
 
     /** One actual recorded set: the exercise, its load and its repetitions. */
@@ -459,16 +468,8 @@ object DashboardAnalytics {
         // One improvement per record type per workout: successive better sets in the same workout
         // are a single new record, not several.
         val improved = mutableSetOf<Pair<StrengthRecords.Key?, String?>>()
-        val seenKeys = mutableSetOf<StrengthRecords.Key?>()
-        for (point in StrengthRecords.progression(counted, asOf)) {
-            val firstForKey = seenKeys.add(point.key())
-            if (firstForKey || point.estimated()) continue
-            val kind = point.key()?.kind()
-            if (
-                kind == StrengthRecords.Kind.EXACT_REPETITIONS_LOAD ||
-                    kind == StrengthRecords.Kind.REPETITIONS_AT_LOAD
-            )
-                continue
+        for (point in StrengthRecords.improvements(StrengthRecords.progression(counted, asOf))) {
+            if (!StrengthRecords.headline(point.key()?.kind())) continue
             val date = point.date() ?: continue
             if (window.contains(date)) improved.add(point.key() to point.workoutId())
         }
@@ -476,7 +477,7 @@ object DashboardAnalytics {
         val eligibleSets = mutableMapOf<String, Int>()
         val exercises = mutableMapOf<String, StrengthExercise>()
         for (session in inPeriod) for (block in session.exercises()) for (set in block.sets()) {
-            if (set.warmUp()) continue
+            if (set.warmUp() || set.dropSet()) continue
             if (StrengthRecordPolicy.estimatedOneRepMax(block.exercise(), set) == null) continue
             val id = block.exercise().id()
             eligibleSets[id] = (eligibleSets[id] ?: 0) + 1
@@ -502,7 +503,7 @@ object DashboardAnalytics {
                 for (block in session.exercises()) {
                     if (block.exercise().id() != trendId) continue
                     for (set in block.sets()) {
-                        if (set.warmUp()) continue
+                        if (set.warmUp() || set.dropSet()) continue
                         if (
                             block.exercise().mode() == StrengthExercise.Mode.WEIGHTED &&
                                 block.exercise().measurement() ==
@@ -559,7 +560,7 @@ object DashboardAnalytics {
             val primaryGroups = meta.primaryAreas().map(::muscleGroup).toSet()
             val groups = meta.secondaryAreas().map(::muscleGroup).toSet() - primaryGroups
             if (groups.isEmpty()) continue
-            val working = block.sets().count { !it.warmUp() }
+            val working = block.sets().count { !it.warmUp() && !it.dropSet() }
             for (group in groups) secondary[group] = (secondary[group] ?: 0) + working
         }
         val workload =
@@ -608,27 +609,30 @@ object DashboardAnalytics {
                     .mapNotNull { recentWorkout(it).loadVolumeKg }
                     .takeIf { it.isNotEmpty() }
                     ?.sum() ?: 0.0
-        val exerciseVolume = mutableMapOf<String, Pair<String, Pair<Double, Int>>>()
+        val exerciseVolume = linkedMapOf<String, VolumeTotals>()
         val groupNames = mutableMapOf<MuscleGroup, MutableSet<String>>()
-        for (session in inPeriod) for (block in session.exercises()) {
-            val exercise = block.exercise()
-            if (!ExerciseCatalog.countsTowardsStrengthAnalytics(exercise.id())) continue
-            metadata(exercise)?.primaryAreas()?.forEach { area ->
-                groupNames.getOrPut(muscleGroup(area)) { mutableSetOf() } += exercise.name()
+        for (session in inPeriod) {
+            for (block in session.exercises()) {
+                val exercise = block.exercise()
+                if (!ExerciseCatalog.countsTowardsStrengthAnalytics(exercise.id())) continue
+                metadata(exercise)?.primaryAreas()?.forEach { area ->
+                    groupNames.getOrPut(muscleGroup(area)) { mutableSetOf() } += exercise.name()
+                }
             }
-            if (!loadReps(exercise)) continue
-            for (set in block.sets()) {
-                if (set.warmUp()) continue
-                val (name, totals) =
-                    exerciseVolume[exercise.id()] ?: (exercise.name() to (0.0 to 0))
-                exerciseVolume[exercise.id()] =
-                    name to (totals.first + set.kilograms() * set.reps() to totals.second + 1)
+            for (fact in StrengthSetFacts.facts(session)) {
+                if (!fact.strength || fact.set.warmUp() || !loadReps(fact.exercise)) continue
+                val totals =
+                    exerciseVolume.getOrPut(fact.exercise.id()) {
+                        VolumeTotals(fact.exercise.name())
+                    }
+                totals.add(fact)
             }
         }
+        exerciseVolume.values.removeAll { it.known == null && it.asRecorded == null }
         val volumeByExercise =
             exerciseVolume
                 .map { (id, value) ->
-                    ExerciseVolume(id, value.first, value.second.first, value.second.second)
+                    ExerciseVolume(id, value.name, value.known ?: 0.0, value.sets, value.asRecorded)
                 }
                 .sortedWith(
                     compareByDescending<ExerciseVolume> { it.loadVolumeKg }.thenBy { it.name }
@@ -677,39 +681,57 @@ object DashboardAnalytics {
         exercise.mode() == StrengthExercise.Mode.WEIGHTED &&
             exercise.measurement() == StrengthExercise.MeasurementProfile.LOAD_REPS
 
-    /** A workout's working sets and load × repetitions volume (null when no set applies). */
+    /**
+     * Load volume split by whether the load convention is known (0.25 Part 8C). Drop stages add
+     * their completed work but are not extra working sets.
+     */
+    private class VolumeTotals(val name: String) {
+        var known: Double? = null
+        var asRecorded: Double? = null
+        var sets = 0
+
+        fun add(fact: StrengthSetFacts.SetFact) {
+            if (fact.working) sets++
+            val external = fact.externalLoadKg
+            if (fact.loadBasis == StrengthSetFacts.LoadBasis.AS_RECORDED)
+                asRecorded = (asRecorded ?: 0.0) + fact.set.kilograms() * fact.set.reps()
+            else if (external != null) known = (known ?: 0.0) + external
+            else if (fact.loadBasis == StrengthSetFacts.LoadBasis.NONE) known = known ?: 0.0
+        }
+    }
+
+    /** A workout's working sets and load volume (null when no set applies). */
     private fun recentWorkout(session: StrengthSession): RecentWorkout {
         var working = 0
-        var volume = 0.0
-        var hasVolume = false
+        val totals = VolumeTotals("")
+        var hasLoadReps = false
         var top: TopSet? = null
-        for (block in session.exercises()) {
-            val counts = loadReps(block.exercise())
-            for (set in block.sets()) {
-                if (set.warmUp()) continue
-                working++
-                if (counts) {
-                    hasVolume = true
-                    volume += set.kilograms() * set.reps()
-                    // Heaviest load first; at equal load, more repetitions; first set wins ties.
-                    val current = top
-                    if (
-                        set.kilograms() > 0 &&
-                            (current == null ||
-                                set.kilograms() > current.kilograms ||
-                                set.kilograms() == current.kilograms && set.reps() > current.reps)
-                    )
-                        top = TopSet(block.exercise().name(), set.kilograms(), set.reps())
-                }
-            }
+        for (fact in StrengthSetFacts.facts(session)) {
+            if (!fact.strength || fact.set.warmUp()) continue
+            if (fact.working) working++
+            val set = fact.set
+            if (!loadReps(fact.exercise)) continue
+            hasLoadReps = true
+            totals.add(fact)
+            if (fact.dropStage) continue
+            // Heaviest load first; at equal load, more repetitions; first set wins ties.
+            val current = top
+            if (
+                set.kilograms() > 0 &&
+                    (current == null ||
+                        set.kilograms() > current.kilograms ||
+                        set.kilograms() == current.kilograms && set.reps() > current.reps)
+            )
+                top = TopSet(fact.exercise.name(), set.kilograms(), set.reps())
         }
         return RecentWorkout(
             session.id(),
             dateOf(session),
             session.exercises().map { it.exercise().name() }.distinct(),
             working,
-            if (hasVolume) volume else null,
+            if (hasLoadReps) totals.known ?: if (totals.asRecorded == null) 0.0 else null else null,
             top,
+            totals.asRecorded,
         )
     }
 }

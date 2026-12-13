@@ -149,26 +149,27 @@ settings: goal=MUSCLE priority=STRENGTH_FIRST experience=INTERMEDIATE frequency=
 
 # Part 4 — personal bests and volume (F24-32 and related)
 
+- record dumbbell-bench-press HEAVIEST_LOAD reps=null load=null value=27.00 from set p1 loadBasis=EACH_IMPLEMENT dropSet=false
 - record dumbbell-bench-press HEAVIEST_LOAD reps=null load=null value=30.00 from set x1 loadBasis=null dropSet=false
 - record dumbbell-bench-press EXACT_REPETITIONS_LOAD reps=8 load=null value=30.00 from set x1 loadBasis=null dropSet=false
 - record dumbbell-bench-press EXACT_REPETITIONS_LOAD reps=10 load=null value=27.00 from set p1 loadBasis=EACH_IMPLEMENT dropSet=false
-- record dumbbell-bench-press EXACT_REPETITIONS_LOAD reps=12 load=null value=20.00 from set x2 loadBasis=null dropSet=true
-- record dumbbell-bench-press REPETITIONS_AT_LOAD reps=null load=20.0 value=12.00 from set x2 loadBasis=null dropSet=true
 - record dumbbell-bench-press REPETITIONS_AT_LOAD reps=null load=27.0 value=10.00 from set p1 loadBasis=EACH_IMPLEMENT dropSet=false
 - record dumbbell-bench-press REPETITIONS_AT_LOAD reps=null load=30.0 value=8.00 from set x1 loadBasis=null dropSet=false
 - record dumbbell-row HEAVIEST_LOAD reps=null load=null value=27.00 from set r1 loadBasis=EACH_IMPLEMENT dropSet=false
 - record dumbbell-row EXACT_REPETITIONS_LOAD reps=10 load=null value=27.00 from set r1 loadBasis=EACH_IMPLEMENT dropSet=false
 - record dumbbell-row REPETITIONS_AT_LOAD reps=null load=27.0 value=10.00 from set r1 loadBasis=EACH_IMPLEMENT dropSet=false
-- record seated-cable-row REPETITIONS_AT_LOAD reps=null load=0.0 value=10.00 from set m1 loadBasis=null dropSet=false
 - record split-squat HEAVIEST_LOAD reps=null load=null value=60.00 from set b1 loadBasis=TOTAL dropSet=false
+- record split-squat HEAVIEST_LOAD reps=null load=null value=27.00 from set d1 loadBasis=EACH_IMPLEMENT dropSet=false
 - record split-squat EXACT_REPETITIONS_LOAD reps=8 load=null value=60.00 from set b1 loadBasis=TOTAL dropSet=false
+- record split-squat EXACT_REPETITIONS_LOAD reps=8 load=null value=27.00 from set d1 loadBasis=EACH_IMPLEMENT dropSet=false
 - record split-squat REPETITIONS_AT_LOAD reps=null load=27.0 value=8.00 from set d1 loadBasis=EACH_IMPLEMENT dropSet=false
 - record split-squat REPETITIONS_AT_LOAD reps=null load=60.0 value=8.00 from set b1 loadBasis=TOTAL dropSet=false
 - record split-squat ESTIMATED_ONE_REP_MAX reps=null load=null value=76.00 from set b1 loadBasis=TOTAL dropSet=false
+- record split-squat ESTIMATED_ONE_REP_MAX reps=null load=null value=34.20 from set d1 loadBasis=EACH_IMPLEMENT dropSet=false
 - volume week 2026-12-21 split-squat: sets=2 load×reps=696.0
 - volume week 2026-12-21 dumbbell-bench-press: sets=3 load×reps=810.0
 - volume week 2026-12-21 dumbbell-row: sets=3 load×reps=810.0
-- volume week 2026-12-28 dumbbell-bench-press: sets=2 load×reps=480.0
+- volume week 2026-12-28 dumbbell-bench-press: sets=1 load×reps=480.0
 - volume week 2026-12-28 seated-cable-row: sets=1 load×reps=0.0
-- legacy StrengthAnalytics.progression awards a record for a mobility stretch: true; StrengthRecords.progression does: false
+- legacy StrengthAnalytics.progression awards a record for a mobility stretch: false; StrengthRecords.progression does: false
 

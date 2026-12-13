@@ -1,0 +1,265 @@
+package org.racedaydreams.domain.strength
+
+import kotlin.jvm.JvmStatic
+
+/**
+ * Equipment configurations of one exercise entry (0.25 Part 8C). An exercise that can be loaded in
+ * materially different ways, such as the planned Stationary Overhead March with one or two
+ * dumbbells, one or two kettlebells or a plate, declares its configurations here and every set
+ * records which one was used ([StrengthSession.SetEntry.configuration]). Each configuration has its
+ * own personal-best history; nothing is compared across configurations.
+ *
+ * No 0.24 catalogue exercise declares configurations; Part 8E.3 adds the first. Exercises without
+ * configurations keep using [ExerciseConventions] and the set's load basis.
+ */
+object ExerciseConfigurations {
+    class Configuration(
+        val id: String,
+        val label: String,
+        val load: ExerciseConventions.Load,
+        /** Implements lifted in each counted repetition; 1 for a total-load implement. */
+        val implements: Int,
+    ) {
+        init {
+            require(id.isNotEmpty() && id.all { it in 'a'..'z' || it in '0'..'9' || it == '-' })
+            require(label.isNotBlank())
+            require(implements in 1..2)
+            require(load != ExerciseConventions.Load.TOTAL || implements == 1)
+        }
+    }
+
+    private val declared: Map<String, List<Configuration>> = emptyMap()
+
+    private var byExercise: Map<String, List<Configuration>> = declared
+
+    /** Tests only: declares configurations until [resetForTest]; the catalogue declares none. */
+    internal fun overrideForTest(configurations: Map<String, List<Configuration>>) {
+        byExercise = configurations
+    }
+
+    internal fun resetForTest() {
+        byExercise = declared
+    }
+
+    @JvmStatic fun of(exerciseId: String?): List<Configuration> = byExercise[exerciseId].orEmpty()
+
+    @JvmStatic
+    fun find(exerciseId: String?, configuration: String?): Configuration? =
+        of(exerciseId).firstOrNull { it.id == configuration }
+}
+
+/**
+ * The single authority for what a logged set means in records, volume and analytics (0.25 Part 8C,
+ * F25-02 to F25-05). Every strength calculation reads sets through [facts] so screens cannot
+ * disagree.
+ *
+ * **Working sets.** Not a warm-up, not a drop-set stage and not a mobility exercise excluded from
+ * strength analytics. A drop-set stage continues the set before it: its work counts, but it is not
+ * another working set.
+ *
+ * **Load basis.** The set's recorded basis when it has one. Sets saved before 0.24 have none; they
+ * are read as the whole load only when that is the only possible meaning (a bar, machine, vest or
+ * other single implement with no hand-held alternative). Otherwise, notably dumbbell pairs, the
+ * meaning is unknown and the set keeps a separate "as recorded" history. Nothing is reinterpreted.
+ *
+ * **Count basis.** The set's recorded basis, or one count per movement for exercises that are not
+ * done per side or per direction. A pre-0.24 set of a per-side exercise is "as recorded".
+ *
+ * **External load moved.** For known bases only: the whole load, or each implement × the number of
+ * implements lifted per repetition (two for a pair of dumbbells, one for single-arm work), times
+ * the completed repetitions (both sides for a per-side count). Body mass is never added. Band and
+ * machine settings are labels, never kilograms.
+ */
+object StrengthSetFacts {
+    enum class LoadBasis {
+        /** No external load recorded (bodyweight, timed hold without load, setting only). */
+        NONE,
+        TOTAL,
+        EACH_IMPLEMENT,
+
+        /** Recorded before 0.24 where the weight could mean either a pair's total or one weight. */
+        AS_RECORDED,
+    }
+
+    class SetFact(
+        val exercise: StrengthExercise,
+        val set: StrengthSession.SetEntry,
+        val session: StrengthSession,
+        /** Position of the set within its exercise block. */
+        val index: Int,
+        val working: Boolean,
+        val dropStage: Boolean,
+        val loadBasis: LoadBasis,
+        /** Null when the count meaning is unknown (a pre-0.24 per-side set). */
+        val countBasis: ExerciseConventions.Count?,
+        val configuration: String?,
+        /** Completed repetitions including both sides, or null when unknown or not counted. */
+        val completedRepetitions: Int?,
+        /** External kilograms moved by this set, or null when not known or not loaded. */
+        val externalLoadKg: Double?,
+        /** True when the set may stand as a personal-best performance. */
+        val recordEligible: Boolean,
+        /** True when the set counts towards strength analytics at all (not mobility). */
+        val strength: Boolean,
+    )
+
+    /** Implements lifted per counted repetition for hand-held exercises whose guide uses one. */
+    private val singleImplement =
+        setOf(
+            "goblet-squat",
+            "kettlebell-goblet-squat",
+            "dumbbell-row",
+            "concentration-curl",
+            "dumbbell-overhead-extension",
+            "kettlebell-swing",
+            "american-kettlebell-swing",
+            "kettlebell-clean",
+            "kettlebell-snatch",
+            "dumbbell-snatch",
+            "suitcase-carry",
+            "single-arm-overhead-carry",
+            "side-lying-dumbbell-external-rotation",
+            "half-kneeling-single-arm-press",
+            "kettlebell-tandem-around-the-body-pass",
+            "overhead-dumbbell-lunge",
+            "weighted-pistol-squat",
+            // One weight lifted per repetition although a pair is held.
+            "wall-supported-alternating-dumbbell-curl",
+            // Choice exercises whose per-weight option is a single dumbbell on the hips.
+            "hip-thrust",
+        )
+
+    /**
+     * How a set saved without a load basis is read, per catalogue exercise, computed once (these
+     * lookups run for every logged set). Absent means "as recorded".
+     */
+    private val unrecordedLoad: Map<String, LoadBasis> by lazy {
+        val out = HashMap<String, LoadBasis>()
+        for (definition in ExerciseCatalog.definitions()) {
+            val id = definition.exercise().id()
+            val catalogue = ExerciseConventions.load(id)
+            val choice = SetDetailsPolicy.loadBasisChoice(id)
+            when {
+                catalogue == ExerciseConventions.Load.TOTAL && !choice -> out[id] = LoadBasis.TOTAL
+                catalogue == ExerciseConventions.Load.EACH_IMPLEMENT &&
+                    !choice &&
+                    implementsPerRepetition(id, null) == 1 -> out[id] = LoadBasis.EACH_IMPLEMENT
+            }
+        }
+        out
+    }
+
+    /** Catalogue exercises counted per side or direction, whose unrecorded count is unknown. */
+    private val unrecordedCountUnknown: Set<String> by lazy {
+        ExerciseCatalog.definitions()
+            .map { it.exercise().id() }
+            .filter {
+                val count = ExerciseConventions.count(it)
+                count != null && count != ExerciseConventions.Count.STANDARD
+            }
+            .toHashSet()
+    }
+
+    /** Implements lifted per repetition when the load is recorded per implement. */
+    @JvmStatic
+    fun implementsPerRepetition(exerciseId: String?, configuration: String?): Int {
+        ExerciseConfigurations.find(exerciseId, configuration)?.let {
+            return it.implements
+        }
+        return if (exerciseId in singleImplement) 1 else 2
+    }
+
+    @JvmStatic
+    fun effectiveLoadBasis(exercise: StrengthExercise, set: StrengthSession.SetEntry): LoadBasis {
+        if (!exercise.measurement().usesLoad() || set.kilograms() <= 0.0) return LoadBasis.NONE
+        ExerciseConfigurations.find(exercise.id(), set.configuration())?.let {
+            return it.load.toBasis()
+        }
+        set.loadBasis()?.let {
+            return it.toBasis()
+        }
+        if (!ExerciseCatalog.recognises(exercise)) return LoadBasis.AS_RECORDED
+        return unrecordedLoad[exercise.id()] ?: LoadBasis.AS_RECORDED
+    }
+
+    @JvmStatic
+    fun effectiveCountBasis(
+        exercise: StrengthExercise,
+        set: StrengthSession.SetEntry,
+    ): ExerciseConventions.Count? {
+        set.countBasis()?.let {
+            return it
+        }
+        if (!ExerciseCatalog.recognises(exercise)) return ExerciseConventions.Count.STANDARD
+        return if (exercise.id() in unrecordedCountUnknown) null
+        else ExerciseConventions.Count.STANDARD
+    }
+
+    private fun ExerciseConventions.Load.toBasis(): LoadBasis =
+        when (this) {
+            ExerciseConventions.Load.NONE -> LoadBasis.NONE
+            ExerciseConventions.Load.TOTAL -> LoadBasis.TOTAL
+            ExerciseConventions.Load.EACH_IMPLEMENT -> LoadBasis.EACH_IMPLEMENT
+        }
+
+    /** Facts for every set of [session], in recorded order. */
+    @JvmStatic
+    fun facts(session: StrengthSession): List<SetFact> {
+        val out = ArrayList<SetFact>()
+        for (block in session.exercises()) {
+            val exercise = block.exercise()
+            val strength = ExerciseCatalog.countsTowardsStrengthAnalytics(exercise.id())
+            var previous: SetFact? = null
+            for ((index, set) in block.sets().withIndex()) {
+                val loadBasis = effectiveLoadBasis(exercise, set)
+                val countBasis = effectiveCountBasis(exercise, set)
+                val reps =
+                    if (!exercise.measurement().usesReps() || countBasis == null) null
+                    else
+                        when (countBasis) {
+                            ExerciseConventions.Count.STANDARD -> set.reps()
+                            ExerciseConventions.Count.EACH_SIDE,
+                            ExerciseConventions.Count.EACH_DIRECTION -> set.reps() * 2
+                        }
+                val load =
+                    when (loadBasis) {
+                        LoadBasis.TOTAL -> set.kilograms()
+                        LoadBasis.EACH_IMPLEMENT ->
+                            set.kilograms() *
+                                implementsPerRepetition(exercise.id(), set.configuration())
+                        else -> null
+                    }
+                val dropStage = set.dropSet() && !set.warmUp()
+                val validStage =
+                    !dropStage ||
+                        previous != null &&
+                            !previous.set.warmUp() &&
+                            set.kilograms() > 0.0 &&
+                            set.kilograms() < previous.set.kilograms() &&
+                            loadBasis == previous.loadBasis &&
+                            loadBasis != LoadBasis.AS_RECORDED &&
+                            set.configuration() == previous.set.configuration()
+                val fact =
+                    SetFact(
+                        exercise,
+                        set,
+                        session,
+                        index,
+                        working = strength && !set.warmUp() && !dropStage,
+                        dropStage = dropStage,
+                        loadBasis = loadBasis,
+                        countBasis = countBasis,
+                        configuration = set.configuration(),
+                        completedRepetitions = if (set.warmUp()) null else reps,
+                        externalLoadKg =
+                            if (set.warmUp() || load == null || reps == null) null else load * reps,
+                        recordEligible = strength && !set.warmUp() && validStage,
+                        strength = strength,
+                    )
+                out += fact
+                previous = fact
+            }
+        }
+        return out
+    }
+}
