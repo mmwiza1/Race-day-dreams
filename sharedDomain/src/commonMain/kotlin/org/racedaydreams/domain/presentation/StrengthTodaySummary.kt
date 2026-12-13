@@ -19,6 +19,7 @@ constructor(
     private val recentPbExercises: Int,
     private val recommendation: Recommendation?,
     private val authoredToday: StrengthProgramme.Workout? = null,
+    private val missed: MissedStrengthSessions.Advice? = null,
 ) {
     fun today(): GymProgramme.Session? = today
 
@@ -38,8 +39,11 @@ constructor(
 
     fun authoredToday(): StrengthProgramme.Workout? = authoredToday
 
+    /** 0.25 Part 8G (F25-13): advice about planned sessions missed earlier this week. */
+    fun missed(): MissedStrengthSessions.Advice? = missed
+
     override fun toString(): String =
-        "StrengthTodaySummary[today=$today, todayCompleted=$todayCompleted, weekStart=$weekStart, plannedThisWeek=$plannedThisWeek, completedThisWeek=$completedThisWeek, actualWorkoutsThisWeek=$actualWorkoutsThisWeek, recentPbExercises=$recentPbExercises, recommendation=$recommendation, authoredToday=$authoredToday]"
+        "StrengthTodaySummary[today=$today, todayCompleted=$todayCompleted, weekStart=$weekStart, plannedThisWeek=$plannedThisWeek, completedThisWeek=$completedThisWeek, actualWorkoutsThisWeek=$actualWorkoutsThisWeek, recentPbExercises=$recentPbExercises, recommendation=$recommendation, authoredToday=$authoredToday, missed=$missed]"
 
     /** Explicit actual/prescription association with preserved revision identity. */
     data class Association(
@@ -81,6 +85,7 @@ constructor(
             associations: List<Association>,
             today: LocalDate,
             asOf: Instant,
+            runs: List<org.racedaydreams.domain.PlannedWorkout> = emptyList(),
         ): StrengthTodaySummary {
             val actual = history.filter { !it.startedAt().isAfter(asOf) }
             val actualIds = actual.map { it.id() }.toSet()
@@ -128,6 +133,8 @@ constructor(
                 actualThisWeek,
                 recentPbs,
                 recommendation(programme, actual, today, asOf),
+                null,
+                programme?.let { MissedStrengthSessions.review(it, completed, actual, runs, today) },
             )
         }
 

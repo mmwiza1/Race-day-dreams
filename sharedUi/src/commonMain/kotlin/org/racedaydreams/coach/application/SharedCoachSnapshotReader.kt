@@ -146,6 +146,7 @@ class SharedCoachSnapshotReader(
                             associations,
                             today,
                             now,
+                            currentPlan?.plan()?.workouts().orEmpty(),
                         )
                 CoachUiState(
                     loading = false,
