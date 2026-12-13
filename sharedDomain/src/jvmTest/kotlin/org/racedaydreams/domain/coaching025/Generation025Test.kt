@@ -320,6 +320,9 @@ class Generation025Test {
                 week(programme, w).any { GymProgrammeGenerator.lowerConflict(it.exercises()) },
                 "$priority week $w",
             )
+            // Upper-emphasis days must not remove a whole lower pattern from the block.
+            val covered = roles(programme)
+            assertTrue(Role.SQUAT in covered && Role.HINGE in covered, "$priority $covered")
             assertEquals(programme.tradeoffs().size, programme.tradeoffs().toSet().size)
             assertTrue(programme.tradeoffs().size <= 8, "$priority ${programme.tradeoffs()}")
             if (priority == GymProgramme.Priority.STRENGTH_FIRST)

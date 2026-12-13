@@ -166,6 +166,17 @@ class StrengthRecommendationContractTest {
         val noEffort = listOf(session("a", effort = null), session("b", at = at(2), effort = null))
         assertEquals(Action.HOLD, review(noEffort).action())
         assertEquals(Action.HOLD, StrengthProgressionAdvisor.review(p(), noEffort, now).action())
+        // F25-23: a third unlogged session at the top of the range allows an optional increase,
+        // explicitly based on repetitions and load only.
+        val threeNoEffort = noEffort + session("c", at = at(3), effort = null)
+        val unlogged = StrengthProgressionAdvisor.review(p(), threeNoEffort, now)
+        assertEquals(Action.CONSIDER_INCREASE, unlogged.action())
+        assertTrue(unlogged.reason()!!.startsWith("Effort was not recorded."))
+        assertEquals(82.0, unlogged.suggestedKilograms())
+        val shortThird = noEffort + session("c", at = at(3), effort = null, success = false)
+        assertTrue(review(shortThird).action() != Action.CONSIDER_INCREASE)
+        val changedLoad = noEffort + session("c", at = at(3), load = 75.0, effort = null)
+        assertEquals(Action.HOLD, review(changedLoad).action())
         assertEquals(
             Action.HOLD,
             review(listOf(session("a"), session("b", at = at(2))), target(effort = null)).action(),

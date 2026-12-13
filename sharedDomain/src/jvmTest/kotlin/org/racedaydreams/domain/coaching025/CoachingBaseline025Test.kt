@@ -20,10 +20,12 @@ import org.racedaydreams.domain.strength.GymProgrammeGenerator
 import org.racedaydreams.domain.strength.MuscleRegion
 import org.racedaydreams.domain.strength.MuscleTargetCatalog
 import org.racedaydreams.domain.strength.ProgrammeTime
+import org.racedaydreams.domain.strength.RecoveryDemand
 import org.racedaydreams.domain.strength.StrengthAnalytics
 import org.racedaydreams.domain.strength.StrengthRecords
 import org.racedaydreams.domain.strength.StrengthSession
 import org.racedaydreams.domain.strength.StrengthVolume
+import org.racedaydreams.domain.strength.TrainingClassification
 
 /**
  * 0.25 Part 8A coaching simulation baseline. Test-only and deterministic: it records what the
@@ -135,12 +137,46 @@ class CoachingBaseline025Test {
     private fun roles(id: String): Set<ExerciseMetadata.Role> =
         ExerciseMetadataCatalog.find(id)?.roles() ?: emptySet()
 
+    /** One line per session for every week: total sets, demanding lower-body sets, effort cap. */
+    private fun describeWeeks(
+        out: StringBuilder,
+        programme: GymProgramme,
+        runs: List<PlannedWorkout>,
+    ) {
+        for (session in programme.sessions()) {
+            val week = (session.date().toEpochDay() - start.toEpochDay()) / 7 + 1
+            val lower =
+                session
+                    .exercises()
+                    .filter { p ->
+                        TrainingClassification.find(p.exerciseId())?.let {
+                            it.lowerBody() && it.demand() >= RecoveryDemand.MODERATE
+                        } == true
+                    }
+                    .sumOf { it.sets() }
+            val race =
+                runs
+                    .filter { it.category() == WorkoutCategory.RACE }
+                    .map { it.date().toEpochDay() - session.date().toEpochDay() }
+                    .filter { it in -1L..6L }
+                    .minOrNull()
+                    ?.let { " | race in $it day(s)" } ?: ""
+            out.appendLine(
+                "  week $week ${session.date().dayOfWeek} ${session.title()}: " +
+                    "${session.exercises().sumOf { it.sets() }} sets, " +
+                    "$lower moderate-or-high lower-body sets, max RPE " +
+                    "${session.exercises().maxOf { it.maximumRpe() }}$race"
+            )
+        }
+    }
+
     private fun describeProgramme(
         out: StringBuilder,
         name: String,
         settings: GymProgramme.Settings,
         runs: List<PlannedWorkout> = emptyList(),
         actual: List<StrengthSession> = emptyList(),
+        weeks: Boolean = false,
     ): GymProgramme {
         val programme =
             GymProgrammeGenerator()
@@ -172,7 +208,8 @@ class CoachingBaseline025Test {
                     session.exercises().joinToString { p ->
                         val count =
                             if (p.minimumReps() > 0) "${p.minimumReps()}-${p.maximumReps()}"
-                            else "${p.seconds()}s"
+                            else if (p.seconds() != null) "${p.seconds()}s"
+                            else "${p.metres()?.toInt()}m"
                         "${p.exerciseId()} ${p.sets()}x$count"
                     } +
                     " | est. ${"%.0f".format(minutes)} min of ${settings.minutes()}" +
@@ -199,6 +236,7 @@ class CoachingBaseline025Test {
                 (0 until 6).map { w -> programme.sessions().filter { it.date() >= start.plusWeeks(w.toLong()) && it.date() < start.plusWeeks(w + 1L) }.map { s -> s.exercises().map { it.exerciseId() } } }.toSet().size == 1
             }"
         )
+        if (weeks) describeWeeks(out, programme, runs)
         for (t in programme.tradeoffs()) out.appendLine("  tradeoff: $t")
         out.appendLine()
         return programme
@@ -296,6 +334,7 @@ class CoachingBaseline025Test {
                 45,
             ),
             halfRuns,
+            weeks = true,
         )
         describeProgramme(
             out,
@@ -344,6 +383,7 @@ class CoachingBaseline025Test {
                 returning,
                 emptyList(),
                 old,
+                weeks = true,
             )
         val withoutHistory =
             GymProgrammeGenerator()
@@ -401,6 +441,49 @@ class CoachingBaseline025Test {
                 fullGym,
                 60,
             ),
+        )
+        out.appendLine()
+        // 0.25 Part 8D additions: two half marathons two weeks apart, and adaptive lighter weeks.
+        describeProgramme(
+            out,
+            "P10 two half marathons two weeks apart (races on Sundays of weeks 2 and 4)",
+            settings(
+                GymProgramme.Goal.SUPPORT_RUNNING,
+                GymProgramme.Priority.BALANCED,
+                GymProgramme.Experience.INTERMEDIATE,
+                mwf,
+                3,
+                fullGym,
+                45,
+            ),
+            weeklyRuns(1L to WorkoutCategory.EASY_RUN, 3L to WorkoutCategory.TEMPO_THRESHOLD_RUN) +
+                run("race1", 13, WorkoutCategory.RACE) +
+                run("race2", 27, WorkoutCategory.RACE),
+            weeks = true,
+        )
+        val strength =
+            settings(
+                GymProgramme.Goal.STRENGTH,
+                GymProgramme.Priority.STRENGTH_FIRST,
+                GymProgramme.Experience.EXPERIENCED,
+                mwf,
+                3,
+                fullGym,
+                60,
+            )
+        describeProgramme(
+            out,
+            "P11a eight continuous weeks of logged training, effort not recorded (lighter week expected late in the block)",
+            strength,
+            emptyList(),
+            (1..24).map { heavyLowerSession("c$it", start.minusDays(it * 7L / 3 + 1), null) },
+            weeks = true,
+        )
+        describeProgramme(
+            out,
+            "P11b no logged history (no lighter week expected)",
+            strength,
+            weeks = true,
         )
     }
 

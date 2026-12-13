@@ -81,7 +81,7 @@ object StrengthProgressionAdvisor {
                 for (set in block.sets()) if (!set.warmUp()) sets.add(set)
             if (sets.isNotEmpty()) {
                 observations.add(sets)
-                if (observations.size == 2) break
+                if (observations.size == UNRECORDED_EFFORT_SESSIONS) break
             }
         }
         if (observations.isEmpty())
@@ -126,19 +126,32 @@ object StrengthProgressionAdvisor {
                 load,
                 null,
             )
-        val top =
-            observations.all { sets ->
-                sets.size >= prescription.sets() &&
-                    sets.all { s ->
-                        s.reps() >= prescription.maximumReps() &&
-                            s.coachingRpe()?.let { it <= prescription.maximumRpe() } == true &&
-                            s.kilograms() == load
-                    }
-            }
-        if (top && load > 0 && roundedIncrease(load) > load && roundedIncrease(load) <= 1500)
+        fun topOfRange(sets: List<StrengthSession.SetEntry>, effortRequired: Boolean): Boolean =
+            sets.size >= prescription.sets() &&
+                sets.all { s ->
+                    s.reps() >= prescription.maximumReps() &&
+                        s.kilograms() == load &&
+                        (s.coachingRpe()?.let { it <= prescription.maximumRpe() }
+                            ?: !effortRequired)
+                }
+        val canIncrease = load > 0 && roundedIncrease(load) > load && roundedIncrease(load) <= 1500
+        if (canIncrease && observations.take(2).all { topOfRange(it, effortRequired = true) })
             return advice(
                 Action.CONSIDER_INCREASE,
                 "Two recorded sessions reached the top of the rep range at the intended effort and the same load. A small increase is an option, not a requirement.",
+                load,
+                roundedIncrease(load),
+            )
+        // F25-23: without recorded effort, ask for more evidence (three sessions, not two) and
+        // say plainly that the suggestion rests on repetitions and load only.
+        if (
+            canIncrease &&
+                observations.size == UNRECORDED_EFFORT_SESSIONS &&
+                observations.all { topOfRange(it, effortRequired = false) }
+        )
+            return advice(
+                Action.CONSIDER_INCREASE,
+                "Effort was not recorded. Three sessions in a row reached the top of the rep range at the same load, so a small increase is an option, based on repetitions and load only. Keep the load if those sets felt hard.",
                 load,
                 roundedIncrease(load),
             )
@@ -149,6 +162,8 @@ object StrengthProgressionAdvisor {
             null,
         )
     }
+
+    private const val UNRECORDED_EFFORT_SESSIONS = 3
 
     // Math.round's positive half-up rule, preserving the original multiply order. Set loads are
     // validated finite and <=1500 kg, far below Long saturation or precision limits here.

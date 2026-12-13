@@ -53,6 +53,26 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                     oneOffEquipment,
                 )
             tradeoffs.addAll(notes)
+            // The same session with the other main lower lift (squat <-> hinge), used when an
+            // upper-emphasis day would otherwise remove a whole lower pattern from the block.
+            val alternate =
+                if (lowerTemplate)
+                    runCatching {
+                            prescriptions(
+                                    settings,
+                                    template,
+                                    ordinal,
+                                    lowerSessionOrdinal + 1,
+                                    favourites,
+                                    excluded,
+                                    oneOffEquipment,
+                                )
+                                .first
+                        }
+                        .getOrNull()
+                        ?.takeIf { it.isNotEmpty() }
+                else null
+            val parity = lowerSessionOrdinal % 2
             if (lowerTemplate) lowerSessionOrdinal++
             val upperVariant =
                 if (template == "Full body")
@@ -71,7 +91,16 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                         .getOrNull()
                         ?.takeIf { it.isNotEmpty() && !lowerConflict(it) }
                 else null
-            plans.add(SessionPlan(template, exercises, lowerConflict(exercises), upperVariant))
+            plans.add(
+                SessionPlan(
+                    template,
+                    exercises,
+                    lowerConflict(exercises),
+                    upperVariant,
+                    if (lowerTemplate) parity else null,
+                    alternate,
+                )
+            )
         }
         for ((index, plan) in plans.withIndex()) {
             val estimate = ProgrammeTime.sessionMinutes(settings.minutes(), plan.exercises)
@@ -121,10 +150,26 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
             val upperEmphasis =
                 if (keepsLower > 0 || adjacent.isEmpty()) adjacent.toSet()
                 else adjacent.drop(1).toSet()
+            // When upper emphasis removes sessions, rotate the main lower lift across the sessions
+            // that keep lower work so both squat and hinge patterns stay in the block.
+            val kept =
+                best.chosen.indices.filter {
+                    plans[it].lower && plans[it].parity != null && it !in upperEmphasis
+                }
+            val lostPattern =
+                upperEmphasis.any { plans[it].parity != null } &&
+                    kept.isNotEmpty() &&
+                    kept.map { plans[it].parity }.toSet().size == 1 &&
+                    plans.any { p -> p.parity != null && p.parity != plans[kept[0]].parity }
+            val swapped =
+                if (!lostPattern) emptySet()
+                else if (kept.size == 1) if (programmeWeek % 2 == 1) kept.toSet() else emptySet()
+                else kept.filterIndexed { k, _ -> k % 2 == 1 }.toSet()
             for (i in best.chosen.indices) {
                 val day = best.chosen[i]
                 val plan = plans[i]
-                var exercises = plan.exercises
+                var exercises =
+                    if (i in swapped) plan.alternate ?: plan.exercises else plan.exercises
                 var title = "${plan.template} ${i + 1}"
                 val race = ProgrammeAdaptation.raceRelation(day, races)
                 if (race == ProgrammeAdaptation.RaceRelation.ADJACENT) {
@@ -223,6 +268,8 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
         val exercises: List<GymProgramme.Prescription>,
         val lower: Boolean,
         val upperVariant: List<GymProgramme.Prescription>?,
+        val parity: Int?,
+        val alternate: List<GymProgramme.Prescription>?,
     )
 
     private data class ConflictEvent(
