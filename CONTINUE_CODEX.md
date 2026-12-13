@@ -15,27 +15,39 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.25 Part 8A complete, awaiting owner approval for 8B
+## Current checkpoint — 0.25 Parts 8B, 8C (incl. 8F.1) and 8D complete, awaiting owner approval for 8E.3
 
-- **Published release:** 0.24.0-test1 / 37 from main `1f493bc9` (tag `development`). The 0.24
-  Part 7F record below is historical.
-- **Branch and PR:** `feature/0.25-strength-coaching` (from `1f493bc9`), one draft PR for all of
-  0.25 (target 0.25.0-test1 / 38). Commits use `[skip ci]` per the CI batching policy. Claude leads
-  every part except 8E (Codex, catalogue expansion).
-- **Done in 8A (investigation only, no production change):** `docs/strength-coaching-0.25/` —
-  `PART_8A_INVESTIGATION.md` (start here), `FINDINGS_REGISTER.md` (F25-01…F25-26),
-  `STRENGTH_ANALYTICS_INVENTORY.md`, `COACHING_SIMULATION_BASELINE.md`, `IMPLEMENTATION_PLAN.md`,
-  `PART_8E_HANDOVER_CONTRACT.md`. The test-only harness
-  `sharedDomain/src/jvmTest/kotlin/org/racedaydreams/domain/coaching025/CoachingBaseline025Test.kt`
-  pins `coaching-simulation-baseline.txt` and `catalogue-coaching-audit.csv`; any coaching change
-  in 8B–8D must regenerate them (`REGENERATE_COACHING_BASELINE=1`) and explain the diff.
-- **Key confirmed defects:** F25-01 Gym Now "endless rope machine" selection is rejected
-  ("Unsupported equipment selection"); F25-02/03/04/05 PB and volume correctness (mixed load basis,
-  0 kg setting records, two PB engines, non-comparable volume).
-- **Open owner decisions:** roadmap amendments R-1 (fix F25-01 first in 8B), R-2 (fold 8F.1 into
-  8C), R-3 (order 8B → 8C → 8D → 8E → 8F.2–8F.4 → 8G → 8H); F25-06 drop-set records; F25-12
-  20-minute sessions; F25-18 adductors as lower demand; F25-26 deload; region exposure counting.
-- **Next authorised action:** none. Wait for explicit owner approval before starting 8B.
+- **Published release:** 0.24.0-test1 / 37 from main `1f493bc9` (tag `development`). Unchanged.
+- **Branch and PR:** `feature/0.25-strength-coaching`, draft PR #67 (target 0.25.0-test1 / 38). All
+  commits `[skip ci]`; no CI, merge, version change or release. Codex's preparation package is on
+  draft PR #68 (`feature/0.25-exercise-preparation`, `a5e82f6f`); it was reviewed read-only and
+  nothing from it is integrated.
+- **Commits:** 8B `016c530c`, `291c8633`; 8C/8F.1 `f8f38ee1`; 8D `75941d51`, `00e290b9`; docs and
+  handover in the commit that updated this section.
+- **Start here:** `docs/strength-coaching-0.25/PART_8B_8D_IMPLEMENTATION.md` (what changed, before/
+  after simulations, ADRs, test results, limitations L-1…L-9). Then `FINDINGS_REGISTER.md`
+  (statuses updated; new F25-27…F25-30), `ANALYTICS_CONVENTIONS.md`, `PART_8E_HANDOVER_CONTRACT.md`
+  (rewritten for 8E.3, with the PR #68 incompatibilities in §6).
+- **Owner decisions applied:** R-1/R-2/R-3; drop-set stages may hold records but are not extra
+  working sets (3.1); 20-minute sessions with a time model (3.2); adductor work counts by recovery
+  demand (3.3); adaptive lighter weeks (3.4); full direct set credit per region, indirect separate,
+  never summed (3.5).
+- **Key code:** `TrainingClassification` / `TrainingExposure` (8B); `StrengthSetFacts`,
+  `StrengthRecords`, `StrengthAnalyticsEngine`, `ExerciseConfigurations` (8C); `ProgrammeSlots`,
+  `ProgrammeTime`, `ProgrammeAdaptation`, `GenerationReview`, `GymProgrammeGenerator` (8D).
+- **Regenerable evidence** (tests fail on drift): `coaching-simulation-baseline.txt`
+  (`REGENERATE_COACHING_BASELINE=1`), `generation-eligibility.txt` (`REGENERATE_ELIGIBILITY_REPORT=1`),
+  `classification-changes.csv` (`REGENERATE_CLASSIFICATION_CSV=1`), `catalogue-coaching-audit.csv`,
+  `analytics-benchmark.txt` (`RECORD_ANALYTICS_BENCHMARK=label`).
+- **Local results at the docs commit:** sharedDomain 816/0 failures, sharedStorage 707/0,
+  sharedUi 54/0, Java suites pass, Android debug and androidTest compile, guidance audit 311/311,
+  assets verified, formatting clean. Not run: iOS compile (no Xcode), instrumented/emulator tests,
+  physical-device accessibility — all for 8H.
+- **Open:** F25-19 Gym Now flake (suspected test sync, 8G); F25-20/21/22 iOS and device work (8G/8H);
+  F25-28 dumbbell press bench label; F25-29 configuration picker and per-configuration artwork (8E.3);
+  F25-30 Q-Rope equipment decision (owner, 8E.3).
+- **Next authorised action:** none. Wait for explicit owner approval of Part 8E.3. Do not start
+  8F.2–8F.4 dashboards, iOS parity or asset integration without approval.
 
 ## Current checkpoint — 0.24 Part 7F release candidate
 

@@ -60,3 +60,11 @@ Rules:
 - It doesn't render screens, so the UI wording of the outputs is covered by the existing UI tests.
 - Running-plan interactions are represented by `PlannedWorkout` inputs, not by generating a running plan.
 - The recovery cases use only strength evidence; the health-trend inputs are empty.
+
+## After Parts 8B–8D
+
+`coaching-simulation-before-8b.txt` keeps the 8A output unchanged. `coaching-simulation-baseline.txt`
+is now the post-8D output and adds week-by-week lines for P5 and P7, and three new profiles: P10
+(two half marathons two weeks apart) and P11a/b (adaptive lighter week with and without logged
+history). The 8A expectations above were not edited. The scenario-by-scenario before/after
+comparison, with what is resolved and what is partial, is in `PART_8B_8D_IMPLEMENTATION.md` §4.

@@ -1,4 +1,4 @@
-# 0.25 implementation plan (revised in Part 8A)
+# 0.25 implementation plan (revised in Part 8A, status after 8D)
 
 Target: **0.25.0-test1 / versionCode 38**. One branch (`feature/0.25-strength-coaching`) and one draft PR for the whole programme.
 
@@ -19,6 +19,8 @@ How work is tested and committed:
 The parts below follow R-3.
 
 ## 8B — Muscle classification, training stimulus and recovery signal (Claude)
+
+**Status: complete** (`016c530c`, `291c8633`). See `PART_8B_8D_IMPLEMENTATION.md` §1.
 
 - **Scope:**
   1. F25-01 fix (R-1).
@@ -64,6 +66,8 @@ The parts below follow R-3.
 
 ## 8C — PB and volume correctness, single analytics engine (Claude; includes 8F.1)
 
+**Status: complete** (`f8f38ee1`). See `PART_8B_8D_IMPLEMENTATION.md` §2 and `ANALYTICS_CONVENTIONS.md`.
+
 - **Scope:**
   - **F25-02:** PB key includes the load basis. Null-basis (pre-0.24) sets keep an "as recorded" history.
   - **F25-03:** no load records from setting-only sets.
@@ -104,6 +108,8 @@ The parts below follow R-3.
 
 ## 8D — Programme generation and Gym Now (Claude)
 
+**Status: complete** (`75941d51`, `00e290b9`). See `PART_8B_8D_IMPLEMENTATION.md` §3–§4. Limitations L-1 to L-9 carried forward.
+
 - **Scope:**
   - Replace the hard-coded candidate lists with **metadata-driven role slots** (squat, hinge, horizontal/vertical push, horizontal/vertical pull, unilateral, core, plus accessory slots to fill the time budget) chosen by goal, experience suitability, equipment, exclusions, favourites and recent use (F25-09, F25-10, F25-11).
   - Issue #65 **eligibility table**: the 0.24 additions opted in per goal and level, with reasons. The rest stay excluded.
@@ -138,6 +144,8 @@ The parts below follow R-3.
 - **Deferred:** optional warm-ups (issue #65 → 0.26), deload policy (F25-26 decision).
 
 ## 8E — Q-Rope and catalogue expansion (Codex)
+
+**Status:** 8E.1–8E.2 prepared by Codex on PR #68 (awaiting owner visual approval). **8E.3 integration awaits owner approval** and follows the rewritten `PART_8E_HANDOVER_CONTRACT.md` (incompatibilities in §6, open decision F25-30). F25-29 (configuration picker and per-configuration artwork) is part of 8E.3.
 
 Follows `PART_8E_HANDOVER_CONTRACT.md` exactly. Claude reviews the 8E output against the contract before 8F.2.
 

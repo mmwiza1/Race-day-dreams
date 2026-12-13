@@ -14,6 +14,7 @@ import org.racedaydreams.domain.coaching025.Fixtures025.session
 import org.racedaydreams.domain.coaching025.Fixtures025.set
 import org.racedaydreams.domain.coaching025.Fixtures025.start
 import org.racedaydreams.domain.coaching025.Fixtures025.utc
+import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseMetadata.Role
 import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
 import org.racedaydreams.domain.strength.GenerationReview
@@ -362,6 +363,21 @@ class Generation025Test {
             )
             assertTrue(Role.VERTICAL_PULL in roles(programme))
         }
+    }
+
+    /**
+     * Tripwire for Part 8E.3 and later additions: the 311 exercises present when 8D closed each
+     * have a generation decision (reviewed core list, approved or retained). A new built-in
+     * exercise must be added to GenerationReview.approved or GenerationReview.retained, and
+     * excluded() must cover it, before this count is raised (PART_8E_HANDOVER_CONTRACT.md §5).
+     */
+    @Test
+    fun newBuiltInExercisesNeedAGenerationDecisionBeforeTheyCanBeGenerated() {
+        assertEquals(
+            311,
+            ExerciseCatalog.definitions().size,
+            "New exercises: record a GenerationReview decision, then update this count.",
+        )
     }
 
     @Test
