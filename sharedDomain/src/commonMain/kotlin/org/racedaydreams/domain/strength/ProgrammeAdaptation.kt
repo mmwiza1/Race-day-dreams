@@ -14,8 +14,10 @@ import org.racedaydreams.domain.time.*
  *   With no logged history at all there is nothing to return from, so no rebuilding week is added.
  * - **Adaptive lighter week (decision 3.4).** Added only when the evidence supports it, and never
  *   in a rebuilding block:
- *     - when the athlete arrives with at least 6 consecutive weeks of logged training, week 6
- *       becomes lighter, because by then the run of continuous weeks reaches 12;
+ *     - when the athlete arrives with at least 6 consecutive weeks of logged training and there is
+ *       evidence of accumulated demand (recorded effort averaging RPE 7.5 or more, or a demanding
+ *       block: 4+ sessions a week, or a strength or power goal beyond beginner level), week 6
+ *       becomes lighter, because by then the run of continuous weeks reaches 12 (0.25 Part 8G);
  *     - when at least 6 working sets in the 3 weeks before the block recorded effort and their mean
  *       is RPE 8.5 or more (RIR 1.5 or less), week 4 becomes lighter instead.
  *
@@ -34,6 +36,14 @@ internal object ProgrammeAdaptation {
     const val CONTINUOUS_WEEKS: Int = 6
     const val HIGH_EFFORT_RPE: Double = 8.5
     const val HIGH_EFFORT_SETS: Int = 6
+    const val SUSTAINED_EFFORT_RPE: Double = 7.5
+
+    /** Four or more sessions a week, or heavy strength or power work beyond beginner level. */
+    fun demandingBlock(settings: GymProgramme.Settings): Boolean =
+        settings.frequency() >= 4 ||
+            settings.experience() != GymProgramme.Experience.BEGINNER &&
+                (settings.goal() == GymProgramme.Goal.STRENGTH ||
+                    settings.goal() == GymProgramme.Goal.POWER)
 
     class History(
         val lastSession: LocalDate?,
@@ -126,10 +136,21 @@ internal object ProgrammeAdaptation {
             val highEffort =
                 history.recentEffortSets >= HIGH_EFFORT_SETS &&
                     (history.recentMeanEffort ?: 0.0) >= HIGH_EFFORT_RPE
+            // 0.25 Part 8G (§10): a run of continuous weeks alone no longer triggers a lighter
+            // week. It also needs evidence of accumulated demand: recorded effort averaging at
+            // least RPE 7.5, or a demanding block (four or more sessions a week, or a strength or
+            // power goal beyond beginner level). Training that is progressing comfortably is not
+            // reduced just because the calendar says so; missing effort is not read as either.
+            val sustainedEffort =
+                history.recentEffortSets >= HIGH_EFFORT_SETS &&
+                    (history.recentMeanEffort ?: 0.0) >= SUSTAINED_EFFORT_RPE
+            val continuity =
+                history.continuousWeeks >= CONTINUOUS_WEEKS &&
+                    (sustainedEffort || demandingBlock(settings))
             val week =
                 when {
                     highEffort -> 3
-                    history.continuousWeeks >= CONTINUOUS_WEEKS -> 5
+                    continuity -> 5
                     else -> null
                 }
             if (week != null) {
@@ -145,7 +166,7 @@ internal object ProgrammeAdaptation {
                         if (highEffort)
                             "Week ${week + 1} is lighter (one fewer set and a lower effort ceiling) because your recent logged sets averaged RPE ${formatEffort(history.recentMeanEffort!!)} or harder. This is a planning choice, not a measurement of fatigue."
                         else
-                            "Week ${week + 1} is lighter (one fewer set and a lower effort ceiling) because this block follows ${history.continuousWeeks} consecutive weeks of logged strength training. This is a planning choice, not a measurement of fatigue."
+                            "Week ${week + 1} is lighter (one fewer set and a lower effort ceiling) because this block follows ${history.continuousWeeks} consecutive weeks of logged strength training ${if (sustainedEffort) "at a recorded effort averaging RPE ${formatEffort(history.recentMeanEffort!!)}" else "and the block itself is demanding"}. This is a planning choice, not a measurement of fatigue."
                 }
             }
         }

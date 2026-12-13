@@ -258,10 +258,21 @@ class Generation025Test {
             week(programme, index)
                 .flatMap { it.exercises() }
                 .all { it.sets() == 2 && it.maximumRpe() == 7 }
-        val continuous = generate(base, actual = history(8, endDaysBefore = 2))
+        // 0.25 Part 8G (§10): continuity alone is calendar-based and no longer enough; it needs
+        // sustained recorded effort (RPE 7.5+) or a demanding block.
+        val comfortable = generate(base, actual = history(8, endDaysBefore = 2))
+        assertTrue((0 until 6).none { lighter(comfortable, it) })
+        val continuous = generate(base, actual = history(8, endDaysBefore = 2, rpe = 8.0))
         assertTrue(lighter(continuous, 5))
         assertFalse(lighter(continuous, 3))
         assertTrue(continuous.tradeoffs().any { it.contains("8 consecutive weeks") })
+        assertTrue(continuous.tradeoffs().any { it.contains("averaging RPE 8") })
+        val demanding =
+            generate(
+                settings(goal = GymProgramme.Goal.STRENGTH),
+                actual = history(8, endDaysBefore = 2),
+            )
+        assertTrue(demanding.tradeoffs().any { it.contains("block itself is demanding") })
         val hard = generate(base, actual = history(2, endDaysBefore = 2, rpe = 9.0))
         assertTrue(lighter(hard, 3))
         assertTrue(hard.tradeoffs().any { it.contains("not a measurement of fatigue") })

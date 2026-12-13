@@ -190,7 +190,7 @@ settings: goal=STRENGTH priority=STRENGTH_FIRST experience=EXPERIENCED frequency
   week 6 MONDAY Full body 1: 12 sets, 4 moderate-or-high lower-body sets, max RPE 7
   week 6 WEDNESDAY Full body 2: 10 sets, 4 moderate-or-high lower-body sets, max RPE 7
   week 6 FRIDAY Full body 3: 10 sets, 4 moderate-or-high lower-body sets, max RPE 7
-  tradeoff: Week 6 is lighter (one fewer set and a lower effort ceiling) because this block follows 9 consecutive weeks of logged strength training. This is a planning choice, not a measurement of fatigue.
+  tradeoff: Week 6 is lighter (one fewer set and a lower effort ceiling) because this block follows 9 consecutive weeks of logged strength training and the block itself is demanding. This is a planning choice, not a measurement of fatigue.
 
 ## P11b no logged history (no lighter week expected)
 settings: goal=STRENGTH priority=STRENGTH_FIRST experience=EXPERIENCED frequency=3 minutes=60 equipment=[full gym]
