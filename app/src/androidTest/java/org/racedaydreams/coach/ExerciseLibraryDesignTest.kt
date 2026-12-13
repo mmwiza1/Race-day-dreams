@@ -158,6 +158,6 @@ class ExerciseLibraryDesignTest {
         compose.onNodeWithText("How to do it").performScrollTo().performClick().assertIsSelected()
         compose.onNodeWithText("Section: How to do it").assertIsDisplayed()
         compose.onNodeWithText("Progress").performScrollTo().performClick().assertIsSelected()
-        compose.onNodeWithText("Section: PBs").assertIsDisplayed()
+        compose.onNodeWithText("Section: Progress").assertIsDisplayed()
     }
 }
