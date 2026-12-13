@@ -160,6 +160,10 @@ sealed class IosRoute(
 
     data object Achievements : IosRoute("Milestones", null, "ACHIEVEMENTS")
 
+    /** 0.25 Part 8F.4: one exercise opened on its Progress tab; no former page. */
+    data class ExerciseProgress(val exerciseId: String) :
+        IosRoute("Exercise progress", ColourDiscipline.STRENGTH, "EXERCISE_PROGRESS")
+
     /** 0.24 Part 7D: strength personal bests (Android parity); no former page. */
     data object StrengthRecords :
         IosRoute("PBs & progression", ColourDiscipline.STRENGTH, "STRENGTH_RECORDS")
@@ -236,6 +240,8 @@ sealed class IosRoute(
                 // 0.24 Part 7D additions, with no former page.
                 "STRENGTH_RECORDS",
                 "STRENGTH_LOG",
+                // 0.25 Part 8F.4 addition, with no former page.
+                "EXERCISE_PROGRESS",
                 "ACTIVITY",
                 "SETTINGS",
                 "SHOES",
@@ -277,6 +283,7 @@ sealed class IosRoute(
                 StrengthRecord("workout"),
                 StrengthRecords,
                 StrengthLog(),
+                ExerciseProgress("exercise"),
                 Activity("run"),
                 Settings,
                 Shoes,

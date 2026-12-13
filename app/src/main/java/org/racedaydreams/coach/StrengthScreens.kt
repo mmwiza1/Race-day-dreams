@@ -17,7 +17,7 @@ import org.racedaydreams.coach.strength.StrengthRowState
 import org.racedaydreams.coach.strength.StrengthSetTable
 import org.racedaydreams.domain.strength.*
 
-@Composable fun StrengthScreen(state:CoachUiState,model:CoachViewModel,planned:String?=null, section:String="log", sourceId:String?=null, onLeave:(()->Unit)?=null){
+@Composable fun StrengthScreen(state:CoachUiState,model:CoachViewModel,planned:String?=null, section:String="log", sourceId:String?=null, onLeave:(()->Unit)?=null, openExercise:((String)->Unit)?=null){
     var routineDate by rememberSaveable(planned){mutableStateOf(planned)}
     val plannedDate=routineDate?.let{runCatching{LocalDate.parse(it)}.getOrNull()}
     var logging by rememberSaveable(planned){mutableStateOf(plannedDate!=null)};var historical by rememberSaveable{mutableStateOf(false)}
@@ -122,6 +122,9 @@ import org.racedaydreams.domain.strength.*
             s.exercises().forEach{b->
                 Text(b.exercise().name(),style=MaterialTheme.typography.titleMedium)
                 Text("${b.sets().size} sets",style=MaterialTheme.typography.labelMedium)
+                // 0.25 Part 8F.4: the exercise's performance history from the workout it was in.
+                if(openExercise!=null&&state.exercises.any{it.id()==b.exercise().id()})
+                    TextButton(onClick={openExercise(b.exercise().id())},modifier=Modifier.heightIn(min=48.dp)){Text("${b.exercise().name()} progress ›")}
                 StrengthSetTable(
                     b.exercise(), state.massUnit, b.sets(), StrengthRowState.SAVED,
                     yards = state.profile?.preferences()?.units() == org.racedaydreams.domain.UnitSystem.IMPERIAL,

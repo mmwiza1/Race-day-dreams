@@ -30,9 +30,21 @@ fun SharedExerciseDetail(
         (StrengthSession.SetEntry, org.racedaydreams.domain.body.MassUnit, UnitSystem) -> String,
     technique: @Composable (String) -> Unit,
     customMetadata: CustomStrengthExercise? = null,
+    /** "Progress" opens the exercise's performance history (0.25 Part 8F.4). */
+    initialSection: String = "Overview",
+    today: org.racedaydreams.domain.time.LocalDate? = null,
+    asOf: org.racedaydreams.domain.time.Instant? = null,
+    shortDate: ((org.racedaydreams.domain.time.LocalDate) -> String)? = null,
 ) {
     val e = state.exercises.firstOrNull { it.id() == id } ?: return
-    var section by rememberSaveable(id) { mutableStateOf("Overview") }
+    var section by
+        rememberSaveable(id) {
+            mutableStateOf(
+                // Earlier saved state may still say "PBs"; it is now part of Progress.
+                initialSection.takeIf { it in exerciseSections }
+                    ?: if (initialSection == "PBs") "Progress" else "Overview"
+            )
+        }
     var renamed by rememberSaveable(id) { mutableStateOf(e.name()) }
     val choice = state.exerciseChoices.firstOrNull { it.exerciseId() == id }
     val sessions =
@@ -74,9 +86,7 @@ fun SharedExerciseDetail(
                 )
             }
         }
-        CoachSectionTabs(listOf("Overview", "How to do it", "History", "PBs"), section) {
-            section = it
-        }
+        CoachSectionTabs(exerciseSections, section) { section = it }
         if (section == "Overview")
             org.racedaydreams.coach.strength.ExerciseExclusionControl(
                 e.name(),
@@ -193,7 +203,45 @@ fun SharedExerciseDetail(
                 if (sessions.size > limit)
                     TextButton(onClick = { limit += 20 }) { Text("Load more") }
             }
-            "PBs" -> {
+            "Progress" -> {
+                // Performance analytics from the shared snapshot, then every recorded and
+                // manually entered record with its edit and delete actions.
+                val latest = sessions.firstOrNull()
+                val now = asOf ?: latest?.startedAt()
+                val day =
+                    today ?: latest?.let { CalendarDates.atOffset(it.startedAt(), it.offset()) }
+                if (now != null && day != null) {
+                    val snapshot = rememberStrengthSnapshot(state, day, now)
+                    var variant by rememberSaveable(id) { mutableStateOf<String?>(null) }
+                    val model =
+                        remember(snapshot, e, variant, day) {
+                            org.racedaydreams.domain.strength.ExerciseAnalytics.build(
+                                snapshot,
+                                e.id(),
+                                e,
+                                variant,
+                                day,
+                            )
+                        }
+                    ExerciseAnalyticsContent(
+                        model,
+                        StrengthFormat(
+                            state.massUnit,
+                            shortDate ?: formatDate,
+                            formatDate,
+                            formatNumber,
+                        ),
+                        { variant = it },
+                        source,
+                    )
+                } else
+                    ProgressEmptyState(
+                        Glyph.DUMBBELL,
+                        "No workouts with ${e.name()} yet",
+                        "Log a workout with this exercise to start its history.",
+                        "Your best sets, records and trends will appear here.",
+                    )
+                SectionLabel("Record log", Glyph.FLAG, ChartHue.PLUM, "Recorded and entered bests")
                 val records =
                     remember(state.strengthSessions, state.historicalStrength, id) {
                         StrengthProgression.timeline(
@@ -253,6 +301,11 @@ fun SharedExerciseDetail(
                                     else "") + formatDate(it)
                                 } ?: "Date unknown · outside chronology",
                         )
+                        Text(
+                            if (r.sessionId() == null) "Entered manually" else "From a workout",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                         if (r.sessionId() != null)
                             TextButton(onClick = { source(requireNotNull(r.sessionId())) }) {
                                 Text("Edit source workout")
@@ -267,3 +320,5 @@ fun SharedExerciseDetail(
         }
     }
 }
+
+internal val exerciseSections = listOf("Overview", "How to do it", "History", "Progress")

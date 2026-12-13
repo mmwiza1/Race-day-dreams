@@ -157,11 +157,18 @@ fun NavGraphBuilder.strengthGraph(
             section = "history",
             sourceId = d.arguments?.getString("id"),
             onLeave = { nav.popBackStack() },
+            openExercise = { nav.navigate(exerciseProgressRoute(it)) },
         )
     }
 
     composable("strength/history") {
-        StrengthScreen(readState(), model, section = "history", onLeave = { nav.popBackStack() })
+        StrengthScreen(
+            readState(),
+            model,
+            section = "history",
+            onLeave = { nav.popBackStack() },
+            openExercise = { nav.navigate(exerciseProgressRoute(it)) },
+        )
     }
 
     composable("gym") {
@@ -192,10 +199,26 @@ fun NavGraphBuilder.strengthGraph(
         }
     }
 
-    composable("exercise/{id}") { destination ->
+    // 0.25 Part 8F.4: "?section=Progress" opens the exercise's performance history.
+    composable(
+        "exercise/{id}?section={section}",
+        arguments =
+            listOf(
+                navArgument("section") {
+                    type = NavType.StringType
+                    defaultValue = "Overview"
+                }
+            ),
+    ) { destination ->
         val authoring by programmeModel().state.collectAsStateWithLifecycle()
         val id = destination.arguments?.getString("id")
-        ExerciseDetail(readState(), model, id, customMetadata = authoring.customExercises[id]) {
+        ExerciseDetail(
+            readState(),
+            model,
+            id,
+            customMetadata = authoring.customExercises[id],
+            section = destination.arguments?.getString("section") ?: "Overview",
+        ) {
             nav.navigate("strength/source/${Uri.encode(it)}")
         }
     }

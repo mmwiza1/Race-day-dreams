@@ -260,7 +260,7 @@ private fun RecordResult(
 }
 
 /** Record text with injected platform date and number formatting. */
-private class RecordText(
+internal class RecordText(
     val unit: MassUnit,
     val date: (org.racedaydreams.domain.time.LocalDate) -> String,
     val decimal: (Double) -> String,

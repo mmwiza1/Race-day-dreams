@@ -55,6 +55,7 @@ import org.racedaydreams.domain.UnitSystem
     openWorkout = { open("strength/source/${android.net.Uri.encode(it)}") },
     climbing = climbing?.sessions.orEmpty(),
     climbingDraft = climbing?.draft != null,
+    openExercise = { open(exerciseProgressRoute(it)) },
     gradeSystem = climbing?.gradeSystem ?: org.racedaydreams.domain.climbing.GradeSystem.V_SCALE,
 )
 @Composable fun ProgressDashboard(
@@ -81,6 +82,7 @@ import org.racedaydreams.domain.UnitSystem
     climbing = climbing?.sessions.orEmpty(),
     climbingGradeSystem = climbing?.gradeSystem ?: org.racedaydreams.domain.climbing.GradeSystem.V_SCALE,
     openBouldering = { open("bouldering") },
+    openExercise = { open(exerciseProgressRoute(it)) },
 ) { link ->
     open(
         when (link) {
@@ -119,6 +121,7 @@ fun ExerciseDetail(
     model: CoachViewModel,
     id: String?,
     customMetadata: CustomStrengthExercise? = null,
+    section: String = "Overview",
     source: (String) -> Unit = {},
 ) = SharedExerciseDetail(
     state = state,
@@ -135,4 +138,11 @@ fun ExerciseDetail(
     displaySet = StrengthMeasurements::display,
     technique = { TechniqueSection(it) },
     customMetadata = customMetadata,
+    initialSection = section,
+    today = java.time.LocalDate.now(),
+    asOf = java.time.Instant.now(),
+    shortDate = ::shortDate,
 )
+
+/** The exercise page opened on its Progress tab (0.25 Part 8F.4). */
+fun exerciseProgressRoute(id: String) = "exercise/${android.net.Uri.encode(id)}?section=Progress"

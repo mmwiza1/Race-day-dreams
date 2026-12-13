@@ -21,7 +21,12 @@ import org.racedaydreams.domain.strength.*
 import platform.Foundation.NSUUID
 
 @Composable
-internal fun AppleExerciseLibrary(session: AppleCoachSession<*>, back: () -> Unit) {
+internal fun AppleExerciseLibrary(
+    session: AppleCoachSession<*>,
+    initialExercise: String? = null,
+    initialSection: String = "Overview",
+    back: () -> Unit,
+) {
     val state by session.services.operations.state.collectAsState()
     val author by session.authoring.state.collectAsState()
     val metadata by
@@ -37,7 +42,7 @@ internal fun AppleExerciseLibrary(session: AppleCoachSession<*>, back: () -> Uni
                 value = null
             }
         }
-    var exerciseId by remember { mutableStateOf<String?>(null) }
+    var exerciseId by remember { mutableStateOf(initialExercise) }
     var sourceId by remember { mutableStateOf<String?>(null) }
     var custom by remember { mutableStateOf(false) }
     val id = exerciseId
@@ -77,6 +82,11 @@ internal fun AppleExerciseLibrary(session: AppleCoachSession<*>, back: () -> Uni
                             AppleCalendarDates::label,
                             ::number,
                             ::displaySet,
+                            initialSection =
+                                if (id == initialExercise) initialSection else "Overview",
+                            today = AppleCalendarDates.today(),
+                            asOf = org.racedaydreams.recording.AppleRecordingClock.now(),
+                            shortDate = AppleCalendarDates::label,
                             technique = { exercise ->
                                 if (
                                     !org.racedaydreams.coach.ConfigurableExerciseTechnique(
@@ -176,6 +186,7 @@ internal fun AppleStrengthRecord(
     state: CoachUiState,
     source: String,
     edit: (() -> Unit)? = null,
+    openExercise: ((String) -> Unit)? = null,
     back: () -> Unit,
 ) = CoachPage {
     if (!org.racedaydreams.coach.LocalHostProvidesNavigation.current) CoachButton("Back", back)
@@ -188,6 +199,15 @@ internal fun AppleStrengthRecord(
         workout.exercises().forEach { group ->
             CoachCard {
                 Text(group.exercise().name())
+                // 0.25 Part 8F.4: the exercise's performance history.
+                if (
+                    openExercise != null && state.exercises.any { it.id() == group.exercise().id() }
+                )
+                    androidx.compose.material3.TextButton(
+                        onClick = { openExercise(group.exercise().id()) }
+                    ) {
+                        Text("${group.exercise().name()} progress ›")
+                    }
                 group.sets().forEach { set ->
                     Text(
                         displaySet(

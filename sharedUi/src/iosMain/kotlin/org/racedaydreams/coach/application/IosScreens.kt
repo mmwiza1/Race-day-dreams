@@ -256,6 +256,8 @@ internal fun IosRouteScreen(
             AppleStrengthProgrammes(session, route.draftId) { nav.back() }
         IosRoute.Programmes -> AppleStrengthProgrammes(session) { nav.back() }
         IosRoute.Exercises -> AppleExerciseLibrary(session) { nav.back() }
+        is IosRoute.ExerciseProgress ->
+            AppleExerciseLibrary(session, route.exerciseId, "Progress") { nav.back() }
         IosRoute.StrengthHistory ->
             AppleHistoryScreen(session, strengthOnly = true, open = openActivity)
         IosRoute.StrengthAnalytics ->
@@ -291,6 +293,7 @@ internal fun IosRouteScreen(
                 climbing = climbingState.sessions,
                 climbingGradeSystem = climbingState.gradeSystem,
                 openBouldering = { nav.open(IosRoute.Bouldering) },
+                openExercise = { nav.open(IosRoute.ExerciseProgress(it)) },
             ) { link ->
                 nav.open(
                     when (link) {
@@ -347,6 +350,7 @@ internal fun IosRouteScreen(
                 climbing = climbingState.sessions,
                 climbingDraft = climbingState.draft != null,
                 gradeSystem = climbingState.gradeSystem,
+                openExercise = { nav.open(IosRoute.ExerciseProgress(it)) },
             )
         }
         IosRoute.Bouldering ->
@@ -449,6 +453,7 @@ internal fun IosRouteScreen(
                 state,
                 route.activityId,
                 edit = { nav.open(IosRoute.StrengthLog(route.activityId)) },
+                openExercise = { nav.open(IosRoute.ExerciseProgress(it)) },
             ) {
                 nav.back()
             }
