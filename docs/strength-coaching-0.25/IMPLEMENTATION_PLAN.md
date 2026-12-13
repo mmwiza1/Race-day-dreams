@@ -198,14 +198,22 @@ Follows `PART_8E_HANDOVER_CONTRACT.md` exactly. Claude reviews the 8E output aga
   - Reachable from the library, the dashboard, Progress, PB records and workout history, by extending the existing exercise detail rather than adding a duplicate screen.
 - **Complexity:** M.
 
-## 8G — iOS parity and reliability (Claude)
+## 8G — Coaching hardening and iOS parity (Claude) — complete for owner review
 
-- **Scope:**
-  - F25-20 historical PB entry and history on iOS;
-  - F25-21 draft persistence;
-  - F25-19 Gym Now test synchronisation fix, with a stability run;
-  - device checklists for TalkBack, VoiceOver, Dynamic Type and iPhone acceptance (F25-22).
-- **What runs where:** the automated and simulator parts run in CI at 8H. The physical parts need the owner's devices and are never claimed otherwise.
+- **Delivered** (record: [PART_8G_IMPLEMENTATION.md](PART_8G_IMPLEMENTATION.md)):
+  - F25-31 PB badges;
+  - F25-33 background snapshot;
+  - F25-13 missed-session advice;
+  - F25-23 one progression rule;
+  - F25-27 and F25-28;
+  - short-session coverage;
+  - adaptive lighter-week trigger;
+  - Gym Now arms;
+  - F25-19 test synchronisation;
+  - F25-20 iOS historical PBs;
+  - F25-21 iOS draft persistence;
+  - F25-35 iOS compile fix.
+- **Outstanding for 8H:** everything in [RELEASE_ACCEPTANCE_0.25.md](RELEASE_ACCEPTANCE_0.25.md). That covers the F25-19 execution, Apple CI (F25-32) and device and owner acceptance (F25-22, artwork, analytics visuals).
 
 ## 8H — Final validation and publication (Claude)
 
@@ -213,6 +221,7 @@ The 0.24 7F checklist, carried forward:
 - version 0.25.0-test1 / 38;
 - one full CI run (Android API 28/35/36, optimised, Apple shared, iOS UI, device build, screenshots);
 - the signed upgrade check from the published 0.24 APK, with data preservation;
+- every item in [RELEASE_ACCEPTANCE_0.25.md](RELEASE_ACCEPTANCE_0.25.md);
 - size comparison with 0.24;
 - merge only after explicit owner approval.
 

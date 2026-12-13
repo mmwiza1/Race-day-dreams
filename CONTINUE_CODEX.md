@@ -15,7 +15,34 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.25 Parts 8F.2–8F.4 complete for owner review (stop before 8G)
+## Current checkpoint — 0.25 Parts 8G.1 and 8G.2 complete for owner review (stop before 8H)
+
+- **Branch:** `feature/0.25-strength-coaching`, draft PR #67.
+- **8G commits:** `8826b93a`, `1a9685c2`, `4575c8c6`, `903130dc`, `6076762c`, `25686ed7`, `93dc322e`, `d87e40bf`, `4aec9ad9`, plus the documentation commit. All use `[skip ci]`.
+- **Unchanged:** main and published 0.24.0-test1 / 37. No CI, merge, version change or schema change.
+- **Start here:**
+  - [8G record](docs/strength-coaching-0.25/PART_8G_IMPLEMENTATION.md);
+  - [8H acceptance matrix and device checklists](docs/strength-coaching-0.25/RELEASE_ACCEPTANCE_0.25.md);
+  - [findings](docs/strength-coaching-0.25/FINDINGS_REGISTER.md).
+- **Delivered:**
+  - one PB rule everywhere (F25-31);
+  - analytics snapshot built off the main thread above 600 sets (F25-33; 12,480 sets: 35 → 7 ms desktop);
+  - missed-session advice (F25-13);
+  - one progression evidence rule (F25-23);
+  - home press and bodyweight upper-back work (F25-27/28);
+  - short-session core and single-leg coverage;
+  - evidence-based lighter week;
+  - Gym Now arms;
+  - iOS historical PBs (F25-20) and persisted past-workout draft (F25-21).
+- **Found and fixed:** an iOS build blocker from 8E.3 (F25-35, missing `JvmOverloads` import).
+- **Local verification:**
+  - `:sharedUi:compileIosMainKotlinMetadata` type-checks iOS sources on Linux. Use it whenever iOS or common code changes.
+  - Tests: shared domain 858, storage 708, shared UI 64, zero failures.
+  - Java suites, Android app and androidTest compile, and format all pass.
+- **Not run:** instrumented tests (including the F25-19 fix), the native iOS build and tests, and physical devices. All are listed in the acceptance file.
+- **Next authorised action:** none. Wait for owner approval before Part 8H, CI, merge or publication.
+
+## Previous checkpoint — 0.25 Parts 8F.2–8F.4 complete for owner review (approved)
 
 - **Branch:** `feature/0.25-strength-coaching`, draft PR #67.
 - **Commits:** `2d9a49c5` (shared models) and `15ef1669` (screens), followed by the 8F review and
