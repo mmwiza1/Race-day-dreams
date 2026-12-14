@@ -37,7 +37,10 @@
     "sources": [
       "https://simplifaster.com/articles/effective-track-sprint-drills/"
     ],
-    "preparationMode": "STANDARD"
+    "preparationMode": "STANDARD",
+    "exerciseRegion": "LOWER",
+    "exerciseMode": "BODYWEIGHT",
+    "estimateOneRepMax": false
   },
   "a-skip": {
     "name": "A-skip",
@@ -77,7 +80,10 @@
     "sources": [
       "https://simplifaster.com/articles/effective-track-sprint-drills/"
     ],
-    "preparationMode": "NO_BEGINNER_OR_RETURNING_AUTO"
+    "preparationMode": "NO_BEGINNER_OR_RETURNING_AUTO",
+    "exerciseRegion": "LOWER",
+    "exerciseMode": "BODYWEIGHT",
+    "estimateOneRepMax": false
   },
   "b-skip": {
     "name": "B-skip",
@@ -117,7 +123,10 @@
     "sources": [
       "https://simplifaster.com/articles/effective-track-sprint-drills/"
     ],
-    "preparationMode": "EXTENDED_EXPERIENCED_ONLY"
+    "preparationMode": "EXTENDED_EXPERIENCED_ONLY",
+    "exerciseRegion": "LOWER",
+    "exerciseMode": "BODYWEIGHT",
+    "estimateOneRepMax": false
   },
   "butt-kicks": {
     "name": "Butt kicks",
@@ -159,7 +168,10 @@
       "https://simplifaster.com/articles/11000-warmups-template/",
       "https://kinetic-revolution.com/running-drills"
     ],
-    "preparationMode": "STANDARD"
+    "preparationMode": "STANDARD",
+    "exerciseRegion": "LOWER",
+    "exerciseMode": "BODYWEIGHT",
+    "estimateOneRepMax": false
   },
   "carioca": {
     "name": "Carioca",
@@ -200,7 +212,10 @@
     "sources": [
       "https://simplifaster.com/articles/11000-warmups-template/"
     ],
-    "preparationMode": "NO_BEGINNER_OR_RETURNING_AUTO"
+    "preparationMode": "NO_BEGINNER_OR_RETURNING_AUTO",
+    "exerciseRegion": "LOWER",
+    "exerciseMode": "BODYWEIGHT",
+    "estimateOneRepMax": false
   },
   "ankling": {
     "name": "Ankling",
@@ -240,7 +255,10 @@
     "sources": [
       "https://simplifaster.com/articles/off-season-speed-high-school-football/"
     ],
-    "preparationMode": "STANDARD"
+    "preparationMode": "STANDARD",
+    "exerciseRegion": "LOWER",
+    "exerciseMode": "BODYWEIGHT",
+    "estimateOneRepMax": false
   },
   "rowing-machine": {
     "name": "Rowing machine",
@@ -285,6 +303,9 @@
       "https://www.concept2.com/training/rowing-technique",
       "https://www.britishrowing.org/indoor-rowing/go-row-indoor/how-to-indoor-row/british-rowing-technique/"
     ],
-    "preparationMode": "STANDARD"
+    "preparationMode": "STANDARD",
+    "exerciseRegion": "FULL",
+    "exerciseMode": "BODYWEIGHT",
+    "estimateOneRepMax": false
   }
 }

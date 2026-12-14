@@ -3,20 +3,7 @@
     "overview": "A controlled march performed in place to rehearse knee drive and opposite-arm timing.",
     "equipment": "No equipment",
     "setup": "Stand tall with your feet under your hips and your elbows comfortably bent.",
-    "execution": [
-      "Raise one thigh toward hip height only as far as you can keep your pelvis level. Bring the opposite arm forward.",
-      "Keep the supporting foot grounded and lift the toes of the raised foot gently.",
-      "Place the raised foot beneath your hips and repeat on the other side without a hop."
-    ],
     "breathing": "Keep breathing comfortably at the easy pace of the drill.",
-    "techniqueCues": [
-      "March quietly in an even rhythm.",
-      "Keep your ribs above your pelvis."
-    ],
-    "commonMistakes": [
-      "Leaning back to lift the knee higher.",
-      "Skipping or reaching for the floor in front of you."
-    ],
     "safety": "Start with a low knee lift. Perform the drill off the treadmill belt on a clear surface.",
     "logging": "Record the seconds in one bout when logging this separately.",
     "unilateralGuidance": "Alternate the working side at the same comfortable range and rhythm.",
@@ -30,26 +17,26 @@
       "b-skip"
     ],
     "panelDescription": "Standing start with both feet down, followed by a controlled knee lift and the opposite arm forward while the supporting foot stays on the floor.",
-    "accessibleImageDescription": "Standing start with both feet down, followed by a controlled knee lift and the opposite arm forward while the supporting foot stays on the floor."
+    "accessibleImageDescription": "Standing start with both feet down, followed by a controlled knee lift and the opposite arm forward while the supporting foot stays on the floor.",
+    "steps": [
+      "Raise one thigh toward hip height only as far as you can keep your pelvis level. Bring the opposite arm forward.",
+      "Keep the supporting foot grounded and lift the toes of the raised foot gently.",
+      "Place the raised foot beneath your hips and repeat on the other side without a hop."
+    ],
+    "cues": [
+      "March quietly in an even rhythm.",
+      "Keep your ribs above your pelvis."
+    ],
+    "mistakes": [
+      "Leaning back to lift the knee higher.",
+      "Skipping or reaching for the floor in front of you."
+    ]
   },
   "a-skip": {
     "overview": "A travelling knee-drive drill that adds a small rhythmic hop to the A-march.",
     "equipment": "No equipment",
     "setup": "Choose a straight clear lane. Stand tall and start with the rhythm of an A-march.",
-    "execution": [
-      "Raise one knee and bring the opposite arm forward.",
-      "Add a small hop from the supporting foot, keeping the raised knee comfortably bent.",
-      "Land lightly and bring the raised foot back down beneath the hips. Repeat on the other side, covering little ground per skip."
-    ],
     "breathing": "Keep breathing comfortably at the easy pace of the drill.",
-    "techniqueCues": [
-      "Think knee up, then foot down under the hip.",
-      "Keep the hop low and the elbows relaxed."
-    ],
-    "commonMistakes": [
-      "Jumping for height or long distance.",
-      "Kicking the raised foot forward or reaching down far ahead."
-    ],
     "safety": "Use only once you can control the A-march. Use a firm, clear surface and keep the drill easy.",
     "logging": "Record metres travelled for the bout, including both alternating sides.",
     "unilateralGuidance": "Alternate the working side at the same comfortable range and rhythm.",
@@ -63,26 +50,26 @@
       "b-skip"
     ],
     "panelDescription": "Side views of knee drive, a low airborne hop and the foot returning beneath the body.",
-    "accessibleImageDescription": "Side views of knee drive, a low airborne hop and the foot returning beneath the body."
+    "accessibleImageDescription": "Side views of knee drive, a low airborne hop and the foot returning beneath the body.",
+    "steps": [
+      "Raise one knee and bring the opposite arm forward.",
+      "Add a small hop from the supporting foot, keeping the raised knee comfortably bent.",
+      "Land lightly and bring the raised foot back down beneath the hips. Repeat on the other side, covering little ground per skip."
+    ],
+    "cues": [
+      "Think knee up, then foot down under the hip.",
+      "Keep the hop low and the elbows relaxed."
+    ],
+    "mistakes": [
+      "Jumping for height or long distance.",
+      "Kicking the raised foot forward or reaching down far ahead."
+    ]
   },
   "b-skip": {
     "overview": "A travelling skip for experienced athletes that adds a short lower-leg extension and active return to the A-skip.",
     "equipment": "No equipment",
     "setup": "Use a straight clear lane and begin with a familiar low skip rhythm.",
-    "execution": [
-      "Raise one knee with the opposite arm forward, as for the A-skip.",
-      "Let the lower leg open briefly in front while you stay tall. Keep the knee soft and avoid snapping into a lock.",
-      "Sweep that foot down and back to meet the surface close beneath the hip. Repeat on the other side."
-    ],
     "breathing": "Keep breathing comfortably at the easy pace of the drill.",
-    "techniqueCues": [
-      "Knee lift first, then open and return.",
-      "Keep the sweep small enough to place the foot under you."
-    ],
-    "commonMistakes": [
-      "Leading with a straight-leg kick.",
-      "Reaching into a hard heel-first landing or leaning back."
-    ],
     "safety": "Use only after a fluent A-skip. Practise the sequence slowly first and leave it out if timing or balance breaks down.",
     "logging": "Record metres travelled per bout. Both sides alternate within the distance.",
     "unilateralGuidance": "Alternate the working side at the same comfortable range and rhythm.",
@@ -96,26 +83,26 @@
       "a-skip"
     ],
     "panelDescription": "Side views showing high bent knee, the lower leg opening ahead and the same foot returning under the hip.",
-    "accessibleImageDescription": "Side views showing high bent knee, the lower leg opening ahead and the same foot returning under the hip."
+    "accessibleImageDescription": "Side views showing high bent knee, the lower leg opening ahead and the same foot returning under the hip.",
+    "steps": [
+      "Raise one knee with the opposite arm forward, as for the A-skip.",
+      "Let the lower leg open briefly in front while you stay tall. Keep the knee soft and avoid snapping into a lock.",
+      "Sweep that foot down and back to meet the surface close beneath the hip. Repeat on the other side."
+    ],
+    "cues": [
+      "Knee lift first, then open and return.",
+      "Keep the sweep small enough to place the foot under you."
+    ],
+    "mistakes": [
+      "Leading with a straight-leg kick.",
+      "Reaching into a hard heel-first landing or leaning back."
+    ]
   },
   "butt-kicks": {
     "overview": "An easy alternating heel recovery drill performed in place.",
     "equipment": "No equipment",
     "setup": "Stand tall with your feet under your hips and start with a very light step in place.",
-    "execution": [
-      "Bend one knee so the heel cycles up toward the buttock while the other foot supports you.",
-      "Keep the recovery short and allow natural opposite-arm movement.",
-      "Place the recovering foot back under your body and repeat on the other leg."
-    ],
     "breathing": "Keep breathing comfortably at the easy pace of the drill.",
-    "techniqueCues": [
-      "Aim for quick, quiet contacts at a comfortable pace.",
-      "The heel does not need to touch."
-    ],
-    "commonMistakes": [
-      "Arching your back or throwing the thigh far behind you.",
-      "Pulling the foot by hand or forcing the heel higher."
-    ],
     "safety": "Keep the first repetitions small and perform off the treadmill. Stop if the movement causes pain.",
     "logging": "Record the seconds in one bout.",
     "unilateralGuidance": "Alternate the working side at the same comfortable range and rhythm.",
@@ -128,26 +115,26 @@
       "high-knees"
     ],
     "panelDescription": "Side views show an easy step in place and one heel rising behind the body with the other foot supporting.",
-    "accessibleImageDescription": "Side views show an easy step in place and one heel rising behind the body with the other foot supporting."
+    "accessibleImageDescription": "Side views show an easy step in place and one heel rising behind the body with the other foot supporting.",
+    "steps": [
+      "Bend one knee so the heel cycles up toward the buttock while the other foot supports you.",
+      "Keep the recovery short and allow natural opposite-arm movement.",
+      "Place the recovering foot back under your body and repeat on the other leg."
+    ],
+    "cues": [
+      "Aim for quick, quiet contacts at a comfortable pace.",
+      "The heel does not need to touch."
+    ],
+    "mistakes": [
+      "Arching your back or throwing the thigh far behind you.",
+      "Pulling the foot by hand or forcing the heel higher."
+    ]
   },
   "carioca": {
     "overview": "A lateral coordination drill that alternates crossing in front and behind.",
     "equipment": "No equipment",
     "setup": "Find a clear lateral lane. Face forward with soft knees, feet under you and arms loose for balance.",
-    "execution": [
-      "Step sideways with the lead foot and cross the trailing foot in front.",
-      "Take another sideways step with the lead foot, then cross the trailing foot behind.",
-      "Continue the side–front–side–behind rhythm. Reverse at the end of the lane and practise with the other foot leading."
-    ],
     "breathing": "Keep breathing comfortably at the easy pace of the drill.",
-    "techniqueCues": [
-      "Keep your eyes up and let your hips turn comfortably.",
-      "Use small steps so you have space for each crossing."
-    ],
-    "commonMistakes": [
-      "Crossing only in front or only behind.",
-      "Turning it into a forward run, racing the footwork or forcing rotation on a planted foot."
-    ],
     "safety": "Walk the pattern before speeding up. Choose a level surface with clear space on both sides.",
     "logging": "Record the metres in each direction as one equal per-direction distance, for example 8 m each way. Do not enter 16 m for that bout.",
     "unilateralGuidance": "Reverse the direction and lead foot at the end of the lane. Use an equal distance each way.",
@@ -161,26 +148,26 @@
       "high-knees"
     ],
     "panelDescription": "Front views show a lateral lead step, a front cross and a behind cross. Take a separate side step between the two crossings.",
-    "accessibleImageDescription": "Front views show a lateral lead step, a front cross and a behind cross. Take a separate side step between the two crossings."
+    "accessibleImageDescription": "Front views show a lateral lead step, a front cross and a behind cross. Take a separate side step between the two crossings.",
+    "steps": [
+      "Step sideways with the lead foot and cross the trailing foot in front.",
+      "Take another sideways step with the lead foot, then cross the trailing foot behind.",
+      "Continue the side–front–side–behind rhythm. Reverse at the end of the lane and practise with the other foot leading."
+    ],
+    "cues": [
+      "Keep your eyes up and let your hips turn comfortably.",
+      "Use small steps so you have space for each crossing."
+    ],
+    "mistakes": [
+      "Crossing only in front or only behind.",
+      "Turning it into a forward run, racing the footwork or forcing rotation on a planted foot."
+    ]
   },
   "ankling": {
     "overview": "A low, short-stride travelling drill with light contacts and quick foot recovery near the ankles.",
     "equipment": "No equipment",
     "setup": "Stand tall in a clear straight lane with softly bent knees. Start below jogging effort.",
-    "execution": [
-      "Move forward with very short alternating steps and keep the recovering foot close to the opposite ankle.",
-      "Place each foot quietly under the hips, then lift it promptly and let the ankle move naturally.",
-      "Let the arms swing gently in opposition. Sustain the same low rhythm for a short bout and then walk."
-    ],
     "breathing": "Keep breathing comfortably at the easy pace of the drill.",
-    "techniqueCues": [
-      "Keep both the step length and foot lift small.",
-      "Stay elastic through the ankle without deliberately jamming it stiff."
-    ],
-    "commonMistakes": [
-      "Turning it into high knees, exaggerated heel kicks or bouncing for height.",
-      "Reaching out in front or tiptoeing with a rigid ankle."
-    ],
     "safety": "Start slowly on a clear, level surface and avoid using a moving treadmill belt.",
     "logging": "Record metres travelled per bout.",
     "unilateralGuidance": "Alternate the working side at the same comfortable range and rhythm.",
@@ -193,27 +180,26 @@
       "high-knees"
     ],
     "panelDescription": "Side views show short, low ankle-height steps with contact under the body and no high knee drive.",
-    "accessibleImageDescription": "Side views show short, low ankle-height steps with contact under the body and no high knee drive."
+    "accessibleImageDescription": "Side views show short, low ankle-height steps with contact under the body and no high knee drive.",
+    "steps": [
+      "Move forward with very short alternating steps and keep the recovering foot close to the opposite ankle.",
+      "Place each foot quietly under the hips, then lift it promptly and let the ankle move naturally.",
+      "Let the arms swing gently in opposition. Sustain the same low rhythm for a short bout and then walk."
+    ],
+    "cues": [
+      "Keep both the step length and foot lift small.",
+      "Stay elastic through the ankle without deliberately jamming it stiff."
+    ],
+    "mistakes": [
+      "Turning it into high knees, exaggerated heel kicks or bouncing for height.",
+      "Reaching out in front or tiptoeing with a rigid ankle."
+    ]
   },
   "rowing-machine": {
     "overview": "Steady strokes on an indoor rowing ergometer for an easy aerobic raise or independently logged conditioning.",
     "equipment": "Indoor rowing ergometer with a sliding seat, foot straps and a handle",
     "setup": "Set the footrests so the straps cross the widest part of your shoes. Choose a comfortable low starting resistance. Sit tall and take the handle with both hands, palms down and wrists straight.",
-    "execution": [
-      "Catch: slide toward the flywheel, just until the shins approach vertical or as far as your comfortable range permits. Keep the arms long and hinge slightly forward from the hips.",
-      "Drive: push the footplates with the legs first, then open the hips and draw the handle toward the lower ribs. Keep the handle path level.",
-      "Finish: sit just behind upright with the legs long, shoulders relaxed and wrists straight.",
-      "Recovery: send the hands away, hinge forward from the hips, then bend the knees and let the seat glide forward once the handle has cleared the knees."
-    ],
     "breathing": "Breathe steadily. Exhale through the drive and inhale during the relaxed recovery if that feels natural.",
-    "techniqueCues": [
-      "Legs, torso, arms on the drive. Arms, torso, legs to return.",
-      "As preparation, stay at an easy effort you could talk through."
-    ],
-    "commonMistakes": [
-      "Pulling with the arms before the leg drive.",
-      "Rounding the lower back, over-reaching at the catch or lifting the knees before the handle clears."
-    ],
     "safety": "Check the machine is stable and the feet secure. Use a comfortable range and lower resistance while you learn the sequence.",
     "logging": "Record elapsed time in seconds using the existing duration field. Monitor metres are optional context in notes where available and do not affect strength analytics.",
     "unilateralGuidance": "Perform the same movement on both sides during each stroke.",
@@ -228,6 +214,20 @@
       "air-bike"
     ],
     "panelDescription": "Four side views in reading order show the catch, leg drive with arms still long, finish with the handle at the lower ribs and the recovery with arms away before the knees bend.",
-    "accessibleImageDescription": "Four side views in reading order show the catch, leg drive with arms still long, finish with the handle at the lower ribs and the recovery with arms away before the knees bend."
+    "accessibleImageDescription": "Four side views in reading order show the catch, leg drive with arms still long, finish with the handle at the lower ribs and the recovery with arms away before the knees bend.",
+    "steps": [
+      "Catch: slide toward the flywheel, just until the shins approach vertical or as far as your comfortable range permits. Keep the arms long and hinge slightly forward from the hips.",
+      "Drive: push the footplates with the legs first, then open the hips and draw the handle toward the lower ribs. Keep the handle path level.",
+      "Finish: sit just behind upright with the legs long, shoulders relaxed and wrists straight.",
+      "Recovery: send the hands away, hinge forward from the hips, then bend the knees and let the seat glide forward once the handle has cleared the knees."
+    ],
+    "cues": [
+      "Legs, torso, arms on the drive. Arms, torso, legs to return.",
+      "As preparation, stay at an easy effort you could talk through."
+    ],
+    "mistakes": [
+      "Pulling with the arms before the leg drive.",
+      "Rounding the lower back, over-reaching at the catch or lifting the knees before the handle clears."
+    ]
   }
 }
