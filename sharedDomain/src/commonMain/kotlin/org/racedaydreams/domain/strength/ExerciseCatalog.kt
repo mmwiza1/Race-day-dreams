@@ -30,8 +30,17 @@ object ExerciseCatalog {
     @JvmStatic
     fun exercises(): List<StrengthExercise> = Immutable.copyList(definitions.map { it.exercise() })
 
-    @JvmStatic
-    fun definition(id: String?): Definition? = definitions.firstOrNull { it.exercise().id() == id }
+    /** First definition per ID, built once: definition() is called for every logged set. */
+    private val byId: Map<String, Definition> by lazy {
+        val out = HashMap<String, Definition>()
+        for (definition in definitions) {
+            val id = definition.exercise().id()
+            if (!out.containsKey(id)) out[id] = definition
+        }
+        out
+    }
+
+    @JvmStatic fun definition(id: String?): Definition? = if (id == null) null else byId[id]
 
     /**
      * Verified duplicates kept only so history, records, programmes and drafts still resolve. Each
@@ -58,16 +67,15 @@ object ExerciseCatalog {
      */
     @JvmStatic
     fun countsTowardsStrengthAnalytics(id: String?): Boolean =
-        id !in MobilityCatalogue024.analyticsExcluded()
+        id !in MobilityCatalogue024.analyticsExcluded() &&
+            id !in MobilityCatalogue025.analyticsExcluded()
 
     /**
-     * Exercises Gym Now and the programme generator never choose automatically: the 0.24 additions
-     * and mobility entries, until issue #65 establishes their programme suitability.
+     * Exercises Gym Now and the programme generators never choose automatically: the 0.24 additions
+     * and mobility entries that the issue #65 review ([GenerationReview], 0.25 Part 8D) retained.
      */
     @JvmStatic
-    fun excludedFromAutomaticGeneration(id: String?): Boolean =
-        CatalogueAdditions024.excludedFromAutomaticGeneration(id) ||
-            id in MobilityCatalogue024.ids()
+    fun excludedFromAutomaticGeneration(id: String?): Boolean = GenerationReview.excluded(id)
 
     /**
      * Exercises offered for new selection. Hidden duplicates stay available when the person already
@@ -2818,6 +2826,8 @@ object ExerciseCatalog {
         out.addAll(FocusedCatalogueAdditions.entries.map { it.definition })
         out.addAll(CatalogueAdditions024.entries.map { it.definition })
         out.addAll(MobilityCatalogue024.entries.map { it.definition })
+        out.addAll(MobilityCatalogue025.entries.map { it.definition })
+        out.addAll(CatalogueAdditions025.entries.map { it.definition })
         val ids = mutableSetOf<String>()
         for (definition in out) check(ids.add(definition.exercise().id())) {
             "Duplicate exercise identity"

@@ -102,12 +102,20 @@ class SharedExerciseDetailTest {
             bench.id(),
             source = { opened.set(it) },
         )
-        compose.onNodeWithText("PBs").performClick()
+        compose.onNodeWithText("Progress").performClick()
         compose
             .onNodeWithText("Best weight for 6 repetitions")
             .performScrollTo()
             .assertIsDisplayed()
-        compose.onAllNodesWithText("82.3 kg × 6").assertCountEquals(2)
+        // The record log keeps its entries; the analytics above repeat the best set as a figure.
+        assertTrue(compose.onAllNodesWithText("82.3 kg × 6").fetchSemanticsNodes().size >= 2)
+        // One recorded set yields several record-log entries (heaviest weight, best for six
+        // repetitions, estimated maximum); every one names the workout as its source and none
+        // is presented as manually entered.
+        val fromWorkout = compose.onAllNodesWithText("From a workout")
+        assertTrue(fromWorkout.fetchSemanticsNodes().isNotEmpty())
+        fromWorkout.onFirst().performScrollTo().assertExists()
+        compose.onNodeWithText("Entered manually").assertDoesNotExist()
         compose
             .onNodeWithText("Estimated maximum for one repetition:", substring = true)
             .performScrollTo()
@@ -208,9 +216,12 @@ class SharedExerciseDetailTest {
             plank.id(),
             delete = { removed.set(it) },
         )
-        compose.onNodeWithText("PBs").performClick()
+        compose.onNodeWithText("Progress").performClick()
         compose.onNodeWithText("1 min 15 sec").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Date unknown · outside chronology").assertExists()
+        // A record entered by hand says so, and the analytics do not invent a workout history.
+        compose.onNodeWithText("Entered manually").assertExists()
+        compose.onNodeWithText("No workouts with Plank yet").assertExists()
         compose
             .onNodeWithText("Estimated maximum for one repetition:", substring = true)
             .assertDoesNotExist()

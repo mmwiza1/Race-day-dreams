@@ -18,6 +18,7 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlin.math.abs
@@ -26,6 +27,8 @@ import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.activity.ActivityDates
 import org.racedaydreams.domain.presentation.DashboardAnalytics
 import org.racedaydreams.domain.presentation.DashboardAnalytics.Period
+import org.racedaydreams.domain.presentation.StrengthCoachingNotes
+import org.racedaydreams.domain.presentation.StrengthReport
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.LocalDate
 
@@ -68,6 +71,8 @@ fun SharedProgressDashboard(
     climbingGradeSystem: org.racedaydreams.domain.climbing.GradeSystem =
         org.racedaydreams.domain.climbing.GradeSystem.V_SCALE,
     openBouldering: (() -> Unit)? = null,
+    /** Opens an exercise's Progress page; null hides those links. */
+    openExercise: ((String) -> Unit)? = null,
     open: (ProgressLink) -> Unit,
 ) = CoachPage {
     val today = presentation.currentDate()
@@ -303,28 +308,58 @@ fun SharedProgressDashboard(
     when (tab) {
         // Strength (V3): exercise progression with actual lifts first, then volume, workload,
         // supporting figures and recent workouts.
+        // 0.25 Part 8F.3: historical strength analytics from the shared snapshot, with its own
+        // reporting periods (including this week and all history).
         ProgressTab.STRENGTH -> {
-            val strength =
-                rememberStrengthPeriod(state, today, requireNotNull(asOf), period, exerciseId)
-            periodSelector()
-            ExerciseProgressionCard(
-                strength,
-                ::mass,
-                presentation.shortDate,
-                presentation.friendlyDate,
-                { exerciseId = it },
-                openWorkout ?: {},
-            )
-            // Piece 2: accomplishments and progress first; no tonnage headline or volume chart.
-            SectionLabel(
-                "At a glance",
-                Glyph.DUMBBELL,
-                ChartHue.PLUM,
-                "${period.label} · changes compare with the previous ${period.label}",
-            )
-            StrengthKpis(strength, strengthRecords)
-            RecentWorkoutsCard(strength, presentation.friendlyDate, ::mass, null, openWorkout)
-            MuscleWorkloadCard(strength, presentation.decimal)
+            var rangeName by rememberSaveable {
+                mutableStateOf(StrengthReport.Range.TWELVE_WEEKS.name)
+            }
+            val range = StrengthReport.Range.valueOf(rangeName)
+            val snapshot = rememberStrengthSnapshot(state, today, requireNotNull(asOf))
+            val report = snapshot?.let { rememberStrengthReport(it, today, range) }
+            val format =
+                StrengthFormat(
+                    unit,
+                    presentation.shortDate,
+                    presentation.friendlyDate,
+                    presentation.decimal,
+                )
+            StrengthRangeSelector(range, StrengthReport.Range.entries, Discipline.PROGRESS) {
+                rangeName = it.name
+            }
+            if (snapshot == null || report == null) AnalyticsLoading()
+            else if (snapshot.workouts.isEmpty())
+                ProgressEmptyState(
+                    Glyph.DUMBBELL,
+                    "No strength workouts yet",
+                    "Log a workout or start Gym now from the Strength tab.",
+                    "Volume, PBs, muscles trained and movement balance will build up here.",
+                )
+            else {
+                SectionLabel(
+                    "At a glance",
+                    Glyph.DUMBBELL,
+                    ChartHue.PLUM,
+                    if (report.comparable())
+                        "${range.label} · compared with ${previousLabel(range)}"
+                    else "${range.label} · recorded",
+                )
+                StrengthReportKpis(report, format, strengthRecords)
+                StrengthTrendCard(report, format)
+                StrengthProgressionCard(report, format, openExercise)
+                AchievementsCard(
+                    "PB history",
+                    report.achievements,
+                    format,
+                    openExercise,
+                    limit = 5,
+                    seeAll = strengthRecords,
+                )
+                VolumeByExerciseCard(report, format, openExercise)
+                MuscleCoverageCard(report, "Muscle training", compare = true)
+                MovementBalanceCard(report)
+                ReportRecentWorkouts(report, format, null, openWorkout)
+            }
         }
         // Hybrid: one split summary, then the running chart, then both sets of figures.
         ProgressTab.OVERVIEW -> {
@@ -745,14 +780,42 @@ fun SharedStrengthDashboard(
     climbingDraft: Boolean = false,
     gradeSystem: org.racedaydreams.domain.climbing.GradeSystem =
         org.racedaydreams.domain.climbing.GradeSystem.V_SCALE,
+    /** Opens an exercise's Progress page; null hides those links. */
+    openExercise: ((String) -> Unit)? = null,
 ) = CoachPage {
-    var periodName by rememberSaveable { mutableStateOf(Period.FOUR_WEEKS.name) }
-    var exerciseId by rememberSaveable { mutableStateOf<String?>(null) }
-    val period = Period.valueOf(periodName)
-    val data = rememberStrengthPeriod(state, today, asOf, period, exerciseId)
-    val unit = state.massUnit
-    fun mass(kilograms: Double) =
-        "${decimal(unit.fromKilograms(kilograms))} ${unit.name.lowercase()}"
+    // 0.25 Part 8F.2: an action-oriented dashboard. What is next, what was trained and how it
+    // went, where the work went, what to consider, then recent PBs and workouts. Every figure is
+    // from one analytics snapshot shared with Progress and the exercise pages.
+    var rangeName by rememberSaveable { mutableStateOf(StrengthReport.Range.FOUR_WEEKS.name) }
+    val range = StrengthReport.Range.valueOf(rangeName)
+    // 0.25 Part 8G (F25-33): null while a large history is analysed off the main thread.
+    val snapshot = rememberStrengthSnapshot(state, today, asOf)
+    val report = snapshot?.let { rememberStrengthReport(it, today, range) }
+    val format = StrengthFormat(state.massUnit, shortDate, friendlyDate, decimal)
+    val schedule =
+        remember(
+            state.authoredGymProgramme,
+            state.gymProgramme,
+            state.gymLinks,
+            state.strengthSessions,
+        ) {
+            programmeSchedule(state)
+        }
+    val next =
+        remember(schedule, today) {
+            StrengthCoachingNotes.nextSession(
+                state.authoredGymProgramme,
+                state.gymProgramme,
+                schedule?.second.orEmpty(),
+                today,
+            )
+        }
+    val hybrid = state.currentPlan != null || state.plannedWorkouts.isNotEmpty()
+    val notes =
+        remember(snapshot, today, state.plannedWorkouts, hybrid) {
+            snapshot?.let { StrengthCoachingNotes.notes(it, today, state.plannedWorkouts, hybrid) }
+        }
+    val last = snapshot?.workouts?.maxByOrNull { it.date.toEpochDay() }
     // Hero: the tab's identity, one line of context from recorded workouts, Gym now as the
     // primary action and the two other frequent jobs as quieter secondary actions.
     ScreenHero(
@@ -761,9 +824,8 @@ fun SharedStrengthDashboard(
         eyebrow = "Strength training",
         title = "Strength",
         supporting =
-            data.overview.recentWorkouts.firstOrNull()?.let {
-                "Last workout ${friendlyDate(it.date)}"
-            } ?: "Start a workout or log one you've done.",
+            last?.let { "Last workout ${friendlyDate(it.date)}" }
+                ?: "Start a workout or log one you've done.",
         primary =
             if (StrengthLink.GYM_NOW in links)
                 StrengthLink.GYM_NOW.title to { open(StrengthLink.GYM_NOW) }
@@ -774,22 +836,61 @@ fun SharedStrengthDashboard(
                 .map { link -> link.title to { open(link) } },
     )
 
-    PeriodSelector(period, Discipline.STRENGTH) { periodName = it.name }
+    NextStrengthSessionCard(next, schedule != null, today, format, links, open)
 
-    // Piece 2 hierarchy: am I improving (exercise progression with actual lifts), what did I
-    // do (figures and recent workouts), then where the work went (sets by muscle group). Total
-    // load × repetitions tonnage is no longer shown by default; it is not a measure of strength.
-    ExerciseProgressionCard(data, ::mass, shortDate, friendlyDate, { exerciseId = it }, openWorkout)
-    SectionLabel("At a glance", Glyph.DUMBBELL, ChartHue.PLUM, "${data.period.label} · recorded")
-    StrengthKpis(data, if (StrengthLink.PBS in links) ({ open(StrengthLink.PBS) }) else null)
-    RecentWorkoutsCard(
-        data,
-        friendlyDate,
-        ::mass,
-        if (StrengthLink.HISTORY in links) ({ open(StrengthLink.HISTORY) }) else null,
-        openWorkout,
-    )
-    MuscleWorkloadCard(data, decimal)
+    if (snapshot == null || report == null) {
+        SectionLabel("Your training", Glyph.DUMBBELL, ChartHue.PLUM, range.label)
+        AnalyticsLoading()
+    } else if (last == null) {
+        ProgressEmptyState(
+            Glyph.DUMBBELL,
+            "Your strength training will show here",
+            "Start Gym now or log a workout you've already done.",
+            "You'll see workouts, working sets, muscles trained and new PBs.",
+        )
+    } else {
+        SectionLabel(
+            "Your training",
+            Glyph.DUMBBELL,
+            ChartHue.PLUM,
+            if (report.comparable()) "${range.label} · compared with ${previousLabel(range)}"
+            else "${range.label} · recorded",
+        )
+        StrengthRangeSelector(
+            range,
+            listOf(
+                StrengthReport.Range.WEEK,
+                StrengthReport.Range.FOUR_WEEKS,
+                StrengthReport.Range.TWELVE_WEEKS,
+            ),
+            Discipline.STRENGTH,
+        ) {
+            rangeName = it.name
+        }
+        StrengthReportKpis(
+            report,
+            format,
+            if (StrengthLink.PBS in links) ({ open(StrengthLink.PBS) }) else null,
+        )
+        MuscleCoverageCard(report, "Muscles trained", compare = false)
+        notes?.let { CoachingNotesCard(it) }
+        AchievementsCard(
+            "Recent PBs",
+            report.achievements,
+            format,
+            openExercise,
+            limit = 4,
+            seeAll = if (StrengthLink.PBS in links) ({ open(StrengthLink.PBS) }) else null,
+        )
+        ReportRecentWorkouts(
+            report,
+            format,
+            if (StrengthLink.HISTORY in links) ({ open(StrengthLink.HISTORY) }) else null,
+            openWorkout,
+        )
+    }
+    val period =
+        if (range == StrengthReport.Range.TWELVE_WEEKS) Period.TWELVE_WEEKS else Period.FOUR_WEEKS
 
     // Bouldering stays separate from lifting metrics; shown only to people who climb.
     if (StrengthLink.BOULDERING in links && (climbing.isNotEmpty() || climbingDraft)) {
@@ -1017,13 +1118,22 @@ internal fun DashboardRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.weight(1.4f)) {
                 Text(title, style = MaterialTheme.typography.titleMedium)
                 Text(detail, style = MaterialTheme.typography.bodyMedium)
             }
-            Column(horizontalAlignment = Alignment.End) {
-                if (value.isNotEmpty()) Text(value, style = MaterialTheme.typography.titleMedium)
-                secondary?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+            // The value never takes more than its share, so long values wrap instead of
+            // squeezing the exercise name into a narrow column.
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
+                if (value.isNotEmpty())
+                    Text(
+                        value,
+                        style = MaterialTheme.typography.titleMedium,
+                        textAlign = TextAlign.End,
+                    )
+                secondary?.let {
+                    Text(it, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.End)
+                }
             }
         }
     }

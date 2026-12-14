@@ -16,6 +16,7 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.racedaydreams.coach.*
 import org.racedaydreams.coach.activity.SharedShoesScreen
+import org.racedaydreams.coach.strength.SharedHistoricalPbScreen
 import org.racedaydreams.coach.strength.SharedHistoricalStrengthLog
 import org.racedaydreams.coach.strength.SharedStrengthAnalyticsScreen
 import org.racedaydreams.coach.strength.SharedStrengthRecordsScreen
@@ -256,6 +257,8 @@ internal fun IosRouteScreen(
             AppleStrengthProgrammes(session, route.draftId) { nav.back() }
         IosRoute.Programmes -> AppleStrengthProgrammes(session) { nav.back() }
         IosRoute.Exercises -> AppleExerciseLibrary(session) { nav.back() }
+        is IosRoute.ExerciseProgress ->
+            AppleExerciseLibrary(session, route.exerciseId, "Progress") { nav.back() }
         IosRoute.StrengthHistory ->
             AppleHistoryScreen(session, strengthOnly = true, open = openActivity)
         IosRoute.StrengthAnalytics ->
@@ -291,6 +294,7 @@ internal fun IosRouteScreen(
                 climbing = climbingState.sessions,
                 climbingGradeSystem = climbingState.gradeSystem,
                 openBouldering = { nav.open(IosRoute.Bouldering) },
+                openExercise = { nav.open(IosRoute.ExerciseProgress(it)) },
             ) { link ->
                 nav.open(
                     when (link) {
@@ -347,6 +351,7 @@ internal fun IosRouteScreen(
                 climbing = climbingState.sessions,
                 climbingDraft = climbingState.draft != null,
                 gradeSystem = climbingState.gradeSystem,
+                openExercise = { nav.open(IosRoute.ExerciseProgress(it)) },
             )
         }
         IosRoute.Bouldering ->
@@ -449,6 +454,7 @@ internal fun IosRouteScreen(
                 state,
                 route.activityId,
                 edit = { nav.open(IosRoute.StrengthLog(route.activityId)) },
+                openExercise = { nav.open(IosRoute.ExerciseProgress(it)) },
             ) {
                 nav.back()
             }
@@ -458,12 +464,30 @@ internal fun IosRouteScreen(
                 state.strengthSessions,
                 state.massUnit,
                 state.historicalStrength.size,
-                onHistory = { nav.open(IosRoute.StrengthHistory) },
+                onHistory = { nav.open(IosRoute.StrengthHistoricalPbs) },
                 onWorkout = { nav.open(IosRoute.StrengthRecord(it)) },
                 onBack = { nav.back() },
                 now = { AppleRecordingClock.now() },
                 friendlyDate = AppleCalendarDates::label,
                 decimal = { it.toString().removeSuffix(".0") },
+            )
+        // 0.25 Part 8G.2 (F25-20): historical PB entry and history (Android parity).
+        IosRoute.StrengthHistoricalPbs ->
+            SharedHistoricalPbScreen(
+                records = state.historicalStrength,
+                exercises = state.exercises,
+                unit = state.massUnit,
+                today = AppleCalendarDates.today(),
+                dateField = { value, change ->
+                    AppleDateField("PB date", "PB date (YYYY-MM-DD)", value, change)
+                },
+                dateLabel = AppleCalendarDates::label,
+                decimal = { it.toString().removeSuffix(".0") },
+                newId = { NSUUID().UUIDString },
+                busy = state.busy,
+                save = { record, done -> session.services.strength.saveHistorical(record, done) },
+                delete = { session.services.strength.deleteHistorical(it) },
+                onWorkoutHistory = { nav.open(IosRoute.StrengthHistory) },
             )
         is IosRoute.StrengthLog -> {
             val editing =
@@ -471,6 +495,7 @@ internal fun IosRouteScreen(
             if (route.activityId != null && editing == null) Text("This workout is unavailable.")
             else
                 key(route.activityId) {
+                    val draft = remember { session.gym.historicalLogDraft(route.activityId) }
                     SharedHistoricalStrengthLog(
                         exercises = state.exercises,
                         unit = state.massUnit,
@@ -490,12 +515,19 @@ internal fun IosRouteScreen(
                         now = { AppleRecordingClock.now() },
                         busy = state.busy,
                         save = { workout ->
-                            session.services.strength.saveStrength(workout, { nav.back() })
+                            session.services.strength.saveStrength(
+                                workout,
+                                {
+                                    draft.clear()
+                                    nav.back()
+                                },
+                            )
                         },
                         delete =
                             editing?.let { workout ->
                                 {
                                     session.services.strength.deleteStrength(workout.id()) {
+                                        draft.clear()
                                         nav.back(
                                             skipPrevious = IosRoute.StrengthRecord(workout.id())
                                         )
@@ -503,6 +535,7 @@ internal fun IosRouteScreen(
                                 }
                             },
                         back = { nav.back() },
+                        draft = draft,
                     )
                 }
         }

@@ -26,6 +26,7 @@ internal fun StrengthTodayScreen(
                 state.authoredGymProgramme,
                 state.strengthSessions,
                 state.gymLinks,
+                state.currentPlan,
                 today,
             ) {
                 val links =
@@ -51,6 +52,7 @@ internal fun StrengthTodayScreen(
                         links,
                         today,
                         Instant.now(),
+                        state.currentPlan?.plan()?.workouts().orEmpty(),
                     )
             }
     SharedStrengthTodayScreen(

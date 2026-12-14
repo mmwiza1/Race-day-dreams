@@ -69,6 +69,7 @@ class PresentationProjectionContractTest {
         at: Instant = now,
         offset: Int = 0,
         warmup: Boolean = false,
+        kilograms: Double = 80.0,
     ) =
         StrengthSession(
             id,
@@ -80,7 +81,7 @@ class PresentationProjectionContractTest {
             listOf(
                 StrengthSession.ExerciseSets(
                     ExerciseCatalog.definition("bench-press")!!.exercise(),
-                    listOf(StrengthSession.SetEntry("$id-set", 8, 80.0, null, warmup)),
+                    listOf(StrengthSession.SetEntry("$id-set", 8, kilograms, null, warmup)),
                 )
             ),
         )
@@ -145,29 +146,20 @@ class PresentationProjectionContractTest {
     fun reusingProgressionPreservesItsTimeCutoffAndWeekRollover() {
         fun offset(seconds: Long) =
             Instants.ofEpochSecond(now.getEpochSecond() + seconds, now.getNano().toLong())
+        // 0.25 Part 8C (F25-05): only an improvement on an earlier record is a new PB, so the
+        // improvement at the cutoff needs an earlier, lighter workout.
+        val earlier = actual("earlier", offset(-40 * 86400L), kilograms = 70.0)
         val atCutoff = actual(at = offset(-28 * 86400L))
         val future = actual("future", offset(5))
-        val history = listOf(atCutoff, future)
-        val records = StrengthAnalytics.progression(listOf(atCutoff))
-        val atBoundary =
-            StrengthTodaySummary.from(null, history, emptyList(), today, now) {
-                assertEquals(listOf(atCutoff), it)
-                records
-            }
-        val afterBoundary =
-            StrengthTodaySummary.from(null, history, emptyList(), today, offset(1)) {
-                assertEquals(listOf(atCutoff), it)
-                records
-            }
+        val history = listOf(earlier, atCutoff, future)
+        val records = StrengthAnalytics.progression(listOf(earlier, atCutoff))
+        val atBoundary = StrengthTodaySummary.from(null, history, emptyList(), today, now)
+        val afterBoundary = StrengthTodaySummary.from(null, history, emptyList(), today, offset(1))
         assertEquals(1, atBoundary.recentPbExercises())
         assertEquals(0, afterBoundary.recentPbExercises())
         val monday = today.plusDays(1)
         val afterFuture = offset(86400)
-        val nextWeek =
-            StrengthTodaySummary.from(null, history, emptyList(), monday, afterFuture) {
-                assertEquals(history, it)
-                StrengthAnalytics.progression(it)
-            }
+        val nextWeek = StrengthTodaySummary.from(null, history, emptyList(), monday, afterFuture)
         assertEquals(
             StrengthTodaySummary.from(null, history, emptyList(), monday, afterFuture),
             nextWeek,
@@ -185,8 +177,17 @@ class PresentationProjectionContractTest {
 
     @Test
     fun warmupsNeverBecomeMeasuredPersonalBests() {
-        assertEquals(0, summary(listOf(actual(warmup = true))).recentPbExercises())
-        assertEquals(1, summary(listOf(actual())).recentPbExercises())
+        val earlier =
+            actual(
+                "earlier",
+                Instants.ofEpochSecond(now.getEpochSecond() - 7 * 86400L),
+                kilograms = 70.0,
+            )
+        assertEquals(0, summary(listOf(earlier, actual(warmup = true))).recentPbExercises())
+        assertEquals(1, summary(listOf(earlier, actual())).recentPbExercises())
+        // 0.25 Part 8C (F25-05): a first performance is a starting record, not a new PB, matching
+        // the dashboard.
+        assertEquals(0, summary(listOf(actual())).recentPbExercises())
     }
 
     @Test

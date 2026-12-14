@@ -128,15 +128,23 @@ class SharedTrainingRecoveryCoordinatorTest {
 
     @Test
     fun hybridMoveOnlySavesPreviewAndChangedProgrammingRejectsAStaleReview() = fixture { f ->
+        // Since 0.25 Part 8B a lower-body conflict needs meaningful recovery demand: a beginner's
+        // bodyweight programme (at most 1.5 weighted lower sets) is light accessory work and is
+        // correctly never a conflict. Use a loaded programme that genuinely is one.
         val settings =
             StrengthProgramme.Settings(
                 GymProgramme.Goal.GENERAL,
                 GymProgramme.Priority.STRENGTH_FIRST,
-                GymProgramme.Experience.BEGINNER,
+                GymProgramme.Experience.INTERMEDIATE,
                 DayOfWeek.values().toSet(),
                 2,
                 45,
-                emptySet(),
+                setOf(
+                    ExerciseMetadata.Equipment.BARBELL,
+                    ExerciseMetadata.Equipment.SQUAT_RACK,
+                    ExerciseMetadata.Equipment.BENCH,
+                    ExerciseMetadata.Equipment.DUMBBELLS,
+                ),
             )
         val original =
             StrengthProgrammeGenerator()

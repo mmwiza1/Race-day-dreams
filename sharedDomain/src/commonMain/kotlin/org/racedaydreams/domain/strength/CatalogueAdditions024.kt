@@ -14,9 +14,9 @@ import org.racedaydreams.domain.strength.StrengthExercise.Region
  * The 54 exercises added in 0.24 Stage I-3, generated from the reviewed staged definitions in
  * docs/strength-mobility-0.24/7b2-staged-definitions.json and the independently accepted artwork.
  *
- * They are available for selection, logging, history and substitution. They are deliberately kept
- * out of automatic generation (Gym Now and the programme generator) until their programme
- * suitability is reviewed in issue #65; see [excludedFromAutomaticGeneration].
+ * They are available for selection, logging, history and substitution. Their suitability for
+ * automatic generation (Gym Now and the programme generators) was reviewed for issue #65 in 0.25
+ * Part 8D; see [GenerationReview].
  */
 internal object CatalogueAdditions024 {
     class Entry(
@@ -1561,10 +1561,9 @@ internal object CatalogueAdditions024 {
 
     fun artwork(id: String): TechniqueIllustrations.Artwork? = byId[id]?.artwork
 
-    /**
-     * Kept out of Gym Now and the programme generator until issue #65 reviews their suitability.
-     */
-    fun excludedFromAutomaticGeneration(id: String?): Boolean = id in byId
+    /** Retained outside automatic generation by the issue #65 review ([GenerationReview]). */
+    fun excludedFromAutomaticGeneration(id: String?): Boolean =
+        id in byId && GenerationReview.excluded(id)
 
     /** Side-specific entries without the unilateral role (alternating or per-side holds). */
     internal fun eachSideWithoutUnilateralRole(): Set<String> =

@@ -120,7 +120,7 @@ class FeatureNavigationTest {
                 "strength-custom-exercise",
                 "gym/session/{id}",
                 "exercises",
-                "exercise/{id}",
+                "exercise/{id}?section={section}",
                 "progress",
                 "progress/body",
                 "achievements",

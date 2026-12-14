@@ -288,7 +288,9 @@ internal object MobilityCatalogue024 {
      * bodyweight tibialis raise is deliberately absent: it is tibialis strengthening, like the
      * existing loaded entry.
      */
-    fun analyticsExcluded(): Set<String> = ids() - "bodyweight-tibialis-raise"
+    private val excluded: Set<String> by lazy { ids() - "bodyweight-tibialis-raise" }
+
+    fun analyticsExcluded(): Set<String> = excluded
 
     internal fun eachSideWithoutUnilateralRole(): Set<String> =
         entries

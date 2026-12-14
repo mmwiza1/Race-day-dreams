@@ -81,6 +81,35 @@ object StrengthEvidenceJson {
 
     fun decodeSession(text: String): StrengthSession = readSession(StoredJson.objectValue(text))
 
+    /** 0.25 Part 8G.2 (F25-21): exercise groups of an unsaved past-workout draft. */
+    fun encodeExerciseSets(groups: List<StrengthSession.ExerciseSets>): String =
+        buildJsonObject {
+                put(
+                    "exercises",
+                    buildJsonArray {
+                        for (group in groups) add(
+                            buildJsonObject {
+                                put("exercise", exercise(group.exercise()))
+                                put(
+                                    "sets",
+                                    buildJsonArray { group.sets().forEach { add(set(it)) } },
+                                )
+                            }
+                        )
+                    },
+                )
+            }
+            .toString()
+
+    fun decodeExerciseSets(text: String): List<StrengthSession.ExerciseSets> =
+        StoredJson.objectValue(text).array("exercises", 100).map {
+            val item = it.row()
+            StrengthSession.ExerciseSets(
+                readExercise(item.getValue("exercise").row()),
+                item.array("sets", 100).map { readSet(it.row()) },
+            )
+        }
+
     internal fun readSession(row: JsonObject): StrengthSession =
         StrengthSession(
             row.required("id"),

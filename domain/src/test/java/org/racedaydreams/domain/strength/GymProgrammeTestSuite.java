@@ -94,9 +94,14 @@ public final class GymProgrammeTestSuite {
                             sets += p.sets();
                             ok(p.minimumRpe() <= p.maximumRpe(), "Valid effort range");
                         }
-                        ok(sets <= 18, "Reasonable session volume");
-                        if (minutes == 30)
-                            ok(session.exercises().size() <= 4, "Short session budget");
+                        // 0.25 Part 8D: long sessions are filled (F25-11) but capped at 21 sets.
+                        ok(sets <= 21, "Reasonable session volume");
+                        // 0.25 Part 8D: the shared time model bounds every session length.
+                        ok(
+                                ProgrammeTime.INSTANCE.sessionMinutes(minutes, session.exercises())
+                                                <= minutes
+                                        || session.exercises().size() == 1,
+                                "Session fits its time budget");
                     }
                 }
         var settings =

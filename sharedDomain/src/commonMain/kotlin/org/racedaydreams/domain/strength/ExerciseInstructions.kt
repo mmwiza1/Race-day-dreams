@@ -69,6 +69,10 @@ object ExerciseLoggingGuidance {
         val load = ExerciseConventions.load(id) ?: return null
         val exercise = definition.exercise()
         val profile = exercise.measurement()
+        if (id == "overhead-march")
+            return "One completed knee raise counts as one rep. Alternate legs and enter the number of reps completed on each side. Choose the configuration for the correct weight convention."
+        if (id == "jumping-lunge-jump-squat-combination")
+            return "One rep is one squat jump and two split landings with opposite lead legs."
         val parts = mutableListOf<String>()
         parts +=
             when {

@@ -17,7 +17,7 @@ import org.racedaydreams.coach.strength.StrengthRowState
 import org.racedaydreams.coach.strength.StrengthSetTable
 import org.racedaydreams.domain.strength.*
 
-@Composable fun StrengthScreen(state:CoachUiState,model:CoachViewModel,planned:String?=null, section:String="log", sourceId:String?=null, onLeave:(()->Unit)?=null){
+@Composable fun StrengthScreen(state:CoachUiState,model:CoachViewModel,planned:String?=null, section:String="log", sourceId:String?=null, onLeave:(()->Unit)?=null, openExercise:((String)->Unit)?=null){
     var routineDate by rememberSaveable(planned){mutableStateOf(planned)}
     val plannedDate=routineDate?.let{runCatching{LocalDate.parse(it)}.getOrNull()}
     var logging by rememberSaveable(planned){mutableStateOf(plannedDate!=null)};var historical by rememberSaveable{mutableStateOf(false)}
@@ -28,6 +28,10 @@ import org.racedaydreams.domain.strength.*
     var savedWorkout by rememberSaveable { mutableStateOf(false) }
     val progression=remember(state.strengthSessions){StrengthAnalytics.progression(state.strengthSessions)}
     val timeline=remember(state.strengthSessions,state.historicalStrength){StrengthProgression.timeline(state.strengthSessions,state.historicalStrength)}
+    // 0.25 Part 8G (F25-31): a workout's "New personal best" badge uses the same rule as Today,
+    // Strength and Progress: a headline record that beats an earlier workout of its own history.
+    // Computed off the main thread (F25-33): the whole record history is read for the badges.
+    val pbExercisesByWorkout by produceState(emptyMap<String,Int>(),state.strengthSessions){value=kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default){StrengthAchievements.byWorkout(state.strengthSessions)}}
     fun mass(kg:Double)="${decimal(state.massUnit.fromKilograms(kg))} ${state.massUnit.name.lowercase()}"
     CoachPage{
         if (!logging || section != "log") CoachHeading("Strength")
@@ -107,9 +111,8 @@ import org.racedaydreams.domain.strength.*
             Text(friendlyDate(s.startedAt().atOffset(s.offset()).toLocalDate()) + if (s.hasRecordedDuration()) " · ${s.duration().toMinutes()} min" else "")
             state.strengthPlannedDates[s.id()]?.let{Text("Planned for ${friendlyDate(it)}",style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant) }
             state.gymLinks[s.id()]?.let{Text("From your programme",style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)}
-            val newRecords=progression.filter{r->r.sessionId()==s.id()&&r.category()!="Estimated 1RM"&&timeline.none{it.sessionId()==null&&it.exerciseId()==r.exerciseId()&&it.category()==r.category()&&it.value()>=r.value()}}
-            if(newRecords.isNotEmpty()){
-                val count=newRecords.map{it.exerciseId()}.distinct().size
+            val count=pbExercisesByWorkout[s.id()]?:0
+            if(count>0){
                 Row(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
                     GlyphIcon(Glyph.TROPHY,MaterialTheme.colorScheme.primary,18.dp)
                     Text(if(count==1)"New personal best" else "New personal bests in $count exercises",style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.primary)
@@ -122,6 +125,9 @@ import org.racedaydreams.domain.strength.*
             s.exercises().forEach{b->
                 Text(b.exercise().name(),style=MaterialTheme.typography.titleMedium)
                 Text("${b.sets().size} sets",style=MaterialTheme.typography.labelMedium)
+                // 0.25 Part 8F.4: the exercise's performance history from the workout it was in.
+                if(openExercise!=null&&state.exercises.any{it.id()==b.exercise().id()})
+                    TextButton(onClick={openExercise(b.exercise().id())},modifier=Modifier.heightIn(min=48.dp)){Text("${b.exercise().name()} progress ›")}
                 StrengthSetTable(
                     b.exercise(), state.massUnit, b.sets(), StrengthRowState.SAVED,
                     yards = state.profile?.preferences()?.units() == org.racedaydreams.domain.UnitSystem.IMPERIAL,
@@ -227,6 +233,14 @@ internal fun ExercisePicker(
     LaunchedEffect(s.massUnit){if(enteredUnit!=s.massUnit.name){kg=kg.toDoubleOrNull()?.let{s.massUnit.fromKilograms(org.racedaydreams.domain.body.MassUnit.valueOf(enteredUnit).toKilograms(it)).toString()}?:kg;enteredUnit=s.massUnit.name}}
     CoachCard{Text("Historical strength PB");ExercisePicker(s,exercise,{next->if(s.exercises.first{it.id()==exercise}.measurement()!=s.exercises.first{it.id()==next}.measurement()){reps="";kg=""};exercise=next});val selected=s.exercises.first{it.id()==exercise};val profile=selected.measurement();if(profile.usesLoad())CoachInput("Load (${s.massUnit.name.lowercase()}; added load for weighted bodyweight)",kg,{kg=it},true);if(profile.usesReps())CoachInput("Reps",reps,{reps=it},true);if(profile.usesDuration())CoachInput("Duration (seconds or m:ss)",reps,{reps=it});if(profile.usesDistance())CoachInput("Distance (metres)",reps,{reps=it},true)
         HistoricalStrengthRecord.DatePrecision.values().forEach{p->CoachFilterChip(selected=precision==p.name,onClick={precision=p.name},label={Text(p.name.lowercase())})};if(precision!="UNKNOWN")DateInput("PB date",date,{date=it});CoachInput("Notes (optional)",notes,{notes=it});error?.let{Text(it)}
-        CoachButton("Save historical PB",{try{model.strength.saveHistorical(HistoricalStrengthRecord(existing?.id()?:UUID.randomUUID().toString(),s.exercises.first{it.id()==exercise},if(profile.usesLoad())s.massUnit.toKilograms(kg.toDouble())else 0.0,if(profile.usesReps())reps.toInt()else 0,if(precision=="UNKNOWN")null else LocalDate.parse(date),HistoricalStrengthRecord.DatePrecision.valueOf(precision),notes,if(profile.usesDuration())StrengthMeasurements.seconds(reps)else null,if(profile.usesDistance())reps.toDouble()else null),done)}catch(e:Exception){error=e.message?:"Check record values."}})
+        if (org.racedaydreams.domain.strength.ExerciseConfigurations.of(exercise).isNotEmpty() &&
+            existing?.exercise()?.id() != exercise
+        ) Text("Log this result as a past workout to record its equipment configuration.")
+        CoachButton("Save historical PB",{try{
+            require(org.racedaydreams.domain.strength.ExerciseConfigurations.of(exercise).isEmpty() ||
+                existing?.exercise()?.id() == exercise) {
+                "Log a past workout to record the equipment configuration."
+            }
+            model.strength.saveHistorical(HistoricalStrengthRecord(existing?.id()?:UUID.randomUUID().toString(),s.exercises.first{it.id()==exercise},if(profile.usesLoad())s.massUnit.toKilograms(kg.toDouble())else 0.0,if(profile.usesReps())reps.toInt()else 0,if(precision=="UNKNOWN")null else LocalDate.parse(date),HistoricalStrengthRecord.DatePrecision.valueOf(precision),notes,if(profile.usesDuration())StrengthMeasurements.seconds(reps)else null,if(profile.usesDistance())reps.toDouble()else null),done)}catch(e:Exception){error=e.message?:"Check record values."}})
     }
 }

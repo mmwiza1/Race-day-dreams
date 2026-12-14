@@ -43,6 +43,12 @@ data class StrengthSession(
          * sets saved before 0.24 (unknown, shown as before) and for unloaded sets.
          */
         private val loadBasis: ExerciseConventions.Load? = null,
+        /**
+         * 0.25 Part 8C. The equipment configuration of an exercise that declares several (see
+         * [ExerciseConfigurations]), for example one or two dumbbells. Null when the exercise has a
+         * single configuration and for every set saved before 0.25.
+         */
+        private val configuration: String? = null,
     ) {
         constructor(
             id: String?,
@@ -114,7 +120,34 @@ data class StrengthSession(
             ) {
                 "A load basis needs a recorded load."
             }
+            require(
+                configuration == null ||
+                    configuration.length in 1..40 &&
+                        configuration.all { it in 'a'..'z' || it in '0'..'9' || it == '-' }
+            ) {
+                "An equipment configuration is a short lowercase identifier."
+            }
         }
+
+        fun configuration(): String? = configuration
+
+        /** The same set with an equipment configuration; values and identity are unchanged. */
+        fun withConfiguration(configuration: String?): SetEntry =
+            SetEntry(
+                id,
+                reps,
+                kilograms,
+                rpe,
+                warmUp,
+                durationSeconds,
+                distanceMetres,
+                repetitionsInReserve,
+                setting,
+                dropSet,
+                countBasis,
+                loadBasis,
+                configuration,
+            )
 
         fun setting(): String? = setting
 
@@ -124,9 +157,13 @@ data class StrengthSession(
 
         fun loadBasis(): ExerciseConventions.Load? = loadBasis
 
-        /** True when the set carries any 0.24 detail; older sets never do. */
+        /** True when the set carries any 0.24 or later detail; older sets never do. */
         fun hasDetails(): Boolean =
-            setting != null || dropSet || countBasis != null || loadBasis != null
+            setting != null ||
+                dropSet ||
+                countBasis != null ||
+                loadBasis != null ||
+                configuration != null
 
         /** The same set with 0.24 details; values and identity are unchanged. */
         fun withDetails(
@@ -148,6 +185,7 @@ data class StrengthSession(
                 dropSet,
                 countBasis,
                 loadBasis,
+                configuration,
             )
 
         fun coachingRpe(): Double? = rpe ?: repetitionsInReserve?.let { 10 - it }
@@ -171,7 +209,8 @@ data class StrengthSession(
         override fun toString(): String =
             "SetEntry[id=$id, reps=$reps, kilograms=$kilograms, rpe=$rpe, warmUp=$warmUp, durationSeconds=$durationSeconds, distanceMetres=$distanceMetres, repetitionsInReserve=$repetitionsInReserve" +
                 (if (hasDetails())
-                    ", setting=$setting, dropSet=$dropSet, countBasis=$countBasis, loadBasis=$loadBasis"
+                    ", setting=$setting, dropSet=$dropSet, countBasis=$countBasis, loadBasis=$loadBasis" +
+                        (if (configuration != null) ", configuration=$configuration" else "")
                 else "") +
                 "]"
     }

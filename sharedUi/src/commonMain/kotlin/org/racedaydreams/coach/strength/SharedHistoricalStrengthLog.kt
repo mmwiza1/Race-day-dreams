@@ -39,22 +39,40 @@ fun SharedHistoricalStrengthLog(
     save: (StrengthSession) -> Unit,
     delete: (() -> Unit)?,
     back: () -> Unit,
+    /** 0.25 Part 8G.2 (F25-21): where the unsaved form is kept; null keeps it in memory only. */
+    draft: HistoricalLogDraft? = null,
 ) {
     val existingDay = editing?.let { CalendarDates.atOffset(it.startedAt(), it.offset()) }
-    var date by remember { mutableStateOf((existingDay ?: today).toString()) }
-    var minutes by remember {
-        mutableStateOf(
+    val baseline = remember {
+        HistoricalLogDraft.Snapshot(
+            (existingDay ?: today).toString(),
             editing
                 ?.takeIf { it.hasRecordedDuration() }
                 ?.let { (it.duration().getSeconds() / 60).toString() }
-                .orEmpty()
+                .orEmpty(),
+            editing?.notes().orEmpty(),
+            editing?.exercises().orEmpty(),
+            null,
+            emptyList(),
         )
     }
-    var notes by remember { mutableStateOf(editing?.notes().orEmpty()) }
-    var groups by remember { mutableStateOf(editing?.exercises().orEmpty()) }
-    var current by remember { mutableStateOf<StrengthExercise?>(null) }
-    var currentSets by remember { mutableStateOf<List<StrengthSession.SetEntry>>(emptyList()) }
+    val restored = remember { draft?.read(exercises)?.takeIf { it != baseline } }
+    val start = restored ?: baseline
+    var date by remember { mutableStateOf(start.date) }
+    var minutes by remember { mutableStateOf(start.minutes) }
+    var notes by remember { mutableStateOf(start.notes) }
+    var groups by remember { mutableStateOf(start.groups) }
+    var current by remember { mutableStateOf(start.current) }
+    var currentSets by remember { mutableStateOf(start.currentSets) }
+    var showRestored by remember { mutableStateOf(restored != null) }
+    if (draft != null)
+        LaunchedEffect(date, minutes, notes, groups, current, currentSets) {
+            val snapshot =
+                HistoricalLogDraft.Snapshot(date, minutes, notes, groups, current, currentSets)
+            if (snapshot == baseline) draft.clear() else draft.write(snapshot)
+        }
     var form by remember { mutableStateOf(GymSetDraft(newId())) }
+    var editingSet by remember { mutableStateOf<Int?>(null) }
     var query by remember { mutableStateOf("") }
     var message by remember { mutableStateOf<String?>(null) }
     var confirmDelete by remember { mutableStateOf(false) }
@@ -66,6 +84,10 @@ fun SharedHistoricalStrengthLog(
 
     fun saveExercise() {
         val exercise = current ?: return
+        if (editingSet != null) {
+            message = "Save or cancel the set edit first."
+            return
+        }
         if (currentSets.isEmpty()) {
             message = "Add at least one set before saving this exercise."
             return
@@ -79,18 +101,43 @@ fun SharedHistoricalStrengthLog(
     CoachPage {
         if (!LocalHostProvidesNavigation.current) CoachButton("Back", back)
         CoachHeading(if (editing == null) "Log a past workout" else "Edit workout")
+        if (showRestored)
+            CoachCard {
+                Text(
+                    "Your unsaved entries were restored.",
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                )
+                TextButton(
+                    onClick = {
+                        date = baseline.date
+                        minutes = baseline.minutes
+                        notes = baseline.notes
+                        groups = baseline.groups
+                        current = null
+                        currentSets = emptyList()
+                        showRestored = false
+                    },
+                    modifier = Modifier.heightIn(min = CoachSpace.Touch),
+                ) {
+                    Text("Discard unsaved entries")
+                }
+            }
         dateField(date) { date = it }
         CoachTextInput("Duration in minutes (optional)", minutes, { minutes = it })
         groups.forEachIndexed { index, group ->
             CoachCard {
                 Text(group.exercise().name(), style = MaterialTheme.typography.titleSmall)
-                group.sets().forEach { Text(historicalSetText(it, unit, decimal)) }
+                group.sets().forEach {
+                    Text(historicalSetText(it, unit, group.exercise().id(), decimal))
+                }
                 Row(horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip)) {
                     TextButton(
                         onClick = {
                             if (current == null) {
                                 current = group.exercise()
                                 currentSets = group.sets()
+                                form = GymSetDraft(newId())
+                                editingSet = null
                                 groups = groups.filterIndexed { i, _ -> i != index }
                                 message = null
                             } else message = "Save or clear the current exercise first."
@@ -114,7 +161,15 @@ fun SharedHistoricalStrengthLog(
             val needle = query.trim().lowercase()
             if (needle.isNotEmpty())
                 choices
-                    .filter { it.name().lowercase().contains(needle) }
+                    .let {
+                        org.racedaydreams.domain.strength.ExerciseSearch.search(
+                            it,
+                            needle,
+                            emptySet(),
+                            emptyList(),
+                            emptySet(),
+                        )
+                    }
                     .take(8)
                     .forEach { choice ->
                         TextButton(
@@ -122,6 +177,7 @@ fun SharedHistoricalStrengthLog(
                                 current = choice
                                 currentSets = emptyList()
                                 form = GymSetDraft(newId())
+                                editingSet = null
                                 query = ""
                                 message = null
                             },
@@ -136,13 +192,47 @@ fun SharedHistoricalStrengthLog(
                 currentSets.forEachIndexed { index, set ->
                     Row(Modifier.fillMaxWidth()) {
                         Text(
-                            "Set ${index + 1}: ${historicalSetText(set, unit, decimal)}",
+                            "Set ${index + 1}: ${historicalSetText(set, unit, exercise.id(), decimal)}",
                             modifier = Modifier.weight(1f).padding(top = 12.dp),
                         )
+                        if (
+                            org.racedaydreams.domain.strength.ExerciseConfigurations.of(
+                                    exercise.id()
+                                )
+                                .isNotEmpty()
+                        ) {
+                            TextButton(
+                                onClick = {
+                                    editingSet = index
+                                    form =
+                                        GymSetDraft(
+                                            id = set.id(),
+                                            kilograms =
+                                                unit.fromKilograms(set.kilograms()).toString(),
+                                            repetitions = set.reps().toString(),
+                                            effort =
+                                                (set.repetitionsInReserve() ?: set.rpe())
+                                                    ?.toString()
+                                                    .orEmpty(),
+                                            rir = set.repetitionsInReserve() != null,
+                                            warmUp = set.warmUp(),
+                                            setting = set.setting().orEmpty(),
+                                            dropSet = set.dropSet(),
+                                            loadBasis = set.loadBasis()?.name.orEmpty(),
+                                            configuration = set.configuration(),
+                                        )
+                                },
+                                enabled = editingSet == null && !busy,
+                                modifier = Modifier.heightIn(min = CoachSpace.Touch),
+                            ) {
+                                Text("Edit set ${index + 1}")
+                            }
+                        }
                         TextButton(
                             onClick = {
                                 currentSets = currentSets.filterIndexed { i, _ -> i != index }
                             },
+                            enabled = editingSet == null && !busy,
                             modifier = Modifier.heightIn(min = CoachSpace.Touch),
                         ) {
                             Text("Remove set ${index + 1}")
@@ -152,10 +242,18 @@ fun SharedHistoricalStrengthLog(
                 val profile = exercise.measurement()
                 val hasLoad =
                     profile.usesLoad() && exercise.mode() != StrengthExercise.Mode.BODYWEIGHT
+                SetEquipmentChoice(exercise.id(), form, !busy, editing = editingSet != null) {
+                    change ->
+                    form = change(form)
+                }
                 if (hasLoad)
                     CoachTextInput(
                         "Load" +
-                            (SetDetailsPolicy.loadEntryQualifier(exercise.id(), form.loadBasis)
+                            (SetDetailsPolicy.loadEntryQualifier(
+                                    exercise.id(),
+                                    form.loadBasis,
+                                    form.configuration,
+                                )
                                 ?.let { ", $it" }
                                 .orEmpty()) +
                             " (${unit.name.lowercase()})",
@@ -195,13 +293,25 @@ fun SharedHistoricalStrengthLog(
                 OutlinedButton(
                     onClick = {
                         try {
+                            val index = editingSet
+                            val original = index?.let { currentSets[it] }
+                            val revised =
+                                SharedGymNowCoordinator.gymDraftSet(exercise, form, unit, original)
                             currentSets =
-                                currentSets +
-                                    SharedGymNowCoordinator.gymDraftSet(exercise, form, unit)
+                                if (index == null) currentSets + revised
+                                else
+                                    currentSets.mapIndexed { i, set ->
+                                        if (i == index) revised else set
+                                    }
+                            editingSet = null
                             // The band or machine setting and the load basis carry to the next set.
                             form =
                                 GymSetDraft(newId())
-                                    .copy(setting = form.setting, loadBasis = form.loadBasis)
+                                    .copy(
+                                        setting = form.setting,
+                                        loadBasis = form.loadBasis,
+                                        configuration = form.configuration,
+                                    )
                             message = null
                         } catch (e: IllegalArgumentException) {
                             message = e.message ?: "Check the set values."
@@ -210,8 +320,18 @@ fun SharedHistoricalStrengthLog(
                     enabled = !busy,
                     modifier = Modifier.fillMaxWidth().heightIn(min = CoachSpace.Touch),
                 ) {
-                    Text("Add set")
+                    Text(if (editingSet == null) "Add set" else "Save set changes")
                 }
+                if (editingSet != null)
+                    TextButton(
+                        onClick = {
+                            editingSet = null
+                            form = GymSetDraft(newId())
+                        },
+                        modifier = Modifier.heightIn(min = CoachSpace.Touch),
+                    ) {
+                        Text("Cancel set edit")
+                    }
                 Button(
                     onClick = ::saveExercise,
                     enabled = !busy,
@@ -334,6 +454,7 @@ internal fun parseIsoDate(text: String): LocalDate? {
 internal fun historicalSetText(
     set: StrengthSession.SetEntry,
     unit: MassUnit,
+    exerciseId: String? = null,
     decimal: (Double) -> String,
 ): String {
     val load =
@@ -346,7 +467,7 @@ internal fun historicalSetText(
         set.durationSeconds()?.let { StrengthMeasurementPolicy.duration(it) }
             ?: set.distanceMetres()?.let { "${decimal(it)} m" }
             ?: "${set.reps()} reps${SetDetailsPolicy.countSuffix(set)}"
-    val extras = SetDetailsPolicy.extras(set)
+    val extras = SetDetailsPolicy.extras(set, exerciseId)
     return (if (set.warmUp()) "Warm-up · " else "") +
         load +
         measure +

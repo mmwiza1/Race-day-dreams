@@ -241,6 +241,46 @@ object GymNowWorkouts {
         return Suggestion(definition, explanation, limitations)
     }
 
+    private val armAreas = setOf(BodyArea.BICEPS, BodyArea.TRICEPS, BodyArea.FOREARMS)
+
+    /**
+     * 0.25 Part 8G (§11): an arms focus leads with direct biceps and triceps work, alternating the
+     * two, before compound presses or pulls that only include the arms, and before grip work such
+     * as carries and hangs, which train the forearms rather than the biceps or triceps.
+     */
+    private fun armsOrder(
+        ranked: List<ExerciseMetadata>,
+        favourites: Set<String>,
+    ): List<ExerciseMetadata> {
+        fun direct(area: BodyArea) =
+            // [ranked] already puts favourites first, then the more demanding variations; among
+            // the rest a loadable variation comes before a band-only one when both are available.
+            ranked
+                .filter { m -> area in m.primaryAreas() && m.primaryAreas().all { it in armAreas } }
+                .sortedWith(
+                    compareByDescending<ExerciseMetadata> { it.exerciseId() in favourites }
+                        .thenByDescending {
+                            ExerciseCatalog.definition(it.exerciseId())
+                                ?.exercise()
+                                ?.measurement()
+                                ?.usesLoad() == true
+                        }
+                )
+        val biceps = direct(BodyArea.BICEPS)
+        val triceps = direct(BodyArea.TRICEPS).filter { it !in biceps }
+        val interleaved = mutableListOf<ExerciseMetadata>()
+        for (i in 0 until maxOf(biceps.size, triceps.size)) {
+            biceps.getOrNull(i)?.let(interleaved::add)
+            triceps.getOrNull(i)?.let(interleaved::add)
+        }
+        val compound =
+            ranked.filter { m ->
+                m !in interleaved &&
+                    (BodyArea.BICEPS in m.primaryAreas() || BodyArea.TRICEPS in m.primaryAreas())
+            }
+        return interleaved + compound + ranked.filter { it !in interleaved && it !in compound }
+    }
+
     private fun focusedWorkout(
         workoutId: String?,
         createdAt: Instant?,
@@ -264,15 +304,25 @@ object GymNowWorkouts {
                         Role.POWER !in metadata.roles()
                 }
             }
+        // 0.25 Part 8D (F25-16): rank by movement role rather than alphabetically. Within a group,
+        // favourites come first, then more demanding compound work, and the list alternates
+        // between movement roles so legs offer a squat, a hinge and a single-leg choice, and back
+        // offers both a row and a vertical pull before any second variation of the same role.
         val slotsByGroup =
             selected.associateWith { group ->
-                candidates
-                    .filter(group::matches)
-                    .sortedWith(
-                        compareByDescending<ExerciseMetadata> { it.exerciseId() in favourites }
-                            .thenByDescending { Role.PRIMARY_STRENGTH in it.roles() }
-                            .thenBy { it.exerciseId() }
-                    )
+                val ranked =
+                    candidates
+                        .filter(group::matches)
+                        .sortedWith(
+                            compareByDescending<ExerciseMetadata> { it.exerciseId() in favourites }
+                                .thenByDescending { Role.PRIMARY_STRENGTH in it.roles() }
+                                .thenByDescending {
+                                    TrainingClassification.find(it.exerciseId())?.demand()
+                                        ?: RecoveryDemand.LOW
+                                }
+                                .thenBy { it.exerciseId() }
+                        )
+                if (group == MuscleGroup.ARMS) armsOrder(ranked, favourites) else diversify(ranked)
             }
         val proposed = linkedSetOf<String>()
         val gained = mutableSetOf<MuscleGroup>()
@@ -343,15 +393,29 @@ object GymNowWorkouts {
         )
     }
 
+    /** Interleaves candidates by primary role, keeping each role's own order. */
+    private fun diversify(ordered: List<ExerciseMetadata>): List<ExerciseMetadata> {
+        val byRole = linkedMapOf<Role, ArrayDeque<ExerciseMetadata>>()
+        for (metadata in ordered) byRole
+            .getOrPut(metadata.primaryRole()) { ArrayDeque() }
+            .add(metadata)
+        val out = mutableListOf<ExerciseMetadata>()
+        while (byRole.values.any { it.isNotEmpty() }) for (queue in byRole.values) queue
+            .removeFirstOrNull()
+            ?.let(out::add)
+        return out
+    }
+
     /**
      * Uses the same explicit equipment capabilities as live substitution. Broad labels ("full gym",
      * "machines") never imply specialist equipment such as an endless rope machine.
      */
     fun capabilities(labels: Set<String>): Set<Equipment> {
         // Specialist equipment is added only by its own explicit label (0.24 Part 7D, F24-20).
-        val specialist =
-            if ("endless rope machine" in labels) setOf(Equipment.ENDLESS_ROPE_MACHINE)
-            else emptySet()
+        val specialist = buildSet {
+            if ("endless rope machine" in labels) add(Equipment.ENDLESS_ROPE_MACHINE)
+            if ("q-rope" in labels) add(Equipment.Q_ROPE)
+        }
         if ("full gym" in labels)
             return Equipment.entries.filterNot { it.specialist() }.toSet() + specialist
         return specialist +
@@ -378,6 +442,8 @@ object GymNowWorkouts {
                         "resistance bands" -> add(Equipment.RESISTANCE_BAND)
                         "band anchor" -> add(Equipment.SECURE_BAND_ANCHOR)
                         "stable step" -> add(Equipment.STABLE_STEP)
+                        "medicine ball" -> add(Equipment.MEDICINE_BALL)
+                        "weight plate" -> add(Equipment.WEIGHT_PLATE)
                     }
                 }
             }

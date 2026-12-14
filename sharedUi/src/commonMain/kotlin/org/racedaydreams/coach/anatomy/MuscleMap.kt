@@ -169,13 +169,21 @@ private fun DrawScope.stripes(colour: Color, width: Float, gap: Float, area: Rec
 }
 
 /** Compact legend: only the roles shown, each with a word, never colour alone. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun MuscleMapLegend(
     roles: List<MuscleRole>,
     modifier: Modifier = Modifier,
     palette: MuscleMapPalette = MuscleMapPalette.current(),
+    /** Words for each role; training-coverage maps say "Direct sets" rather than "Primary". */
+    label: (MuscleRole) -> String = ::defaultLegendLabel,
 ) {
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+    // Wraps at large text instead of clipping the last label.
+    androidx.compose.foundation.layout.FlowRow(
+        modifier,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
         roles.forEach { role ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
@@ -198,14 +206,7 @@ fun MuscleMapLegend(
                         .border(1.dp, palette.outline, RoundedCornerShape(3.dp))
                 )
                 Spacer(Modifier.width(6.dp))
-                Text(
-                    when (role) {
-                        MuscleRole.PRIMARY -> "Primary"
-                        MuscleRole.SECONDARY -> "Secondary"
-                        MuscleRole.STRETCHED -> "Stretch / mobility"
-                    },
-                    style = MaterialTheme.typography.labelLarge,
-                )
+                Text(label(role), style = MaterialTheme.typography.labelLarge)
             }
         }
     }
@@ -265,3 +266,10 @@ fun ExerciseMuscleMap(
 
 private fun names(regions: Set<MuscleRegion>): String =
     MuscleRegion.entries.filter { it in regions }.joinToString(", ") { it.label() }
+
+internal fun defaultLegendLabel(role: MuscleRole): String =
+    when (role) {
+        MuscleRole.PRIMARY -> "Primary"
+        MuscleRole.SECONDARY -> "Secondary"
+        MuscleRole.STRETCHED -> "Stretch / mobility"
+    }

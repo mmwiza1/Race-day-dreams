@@ -1,0 +1,254 @@
+package org.racedaydreams.coach
+
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.graphics.toAwtImage
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.*
+import androidx.compose.ui.unit.Density
+import java.io.File
+import java.time.DayOfWeek
+import java.time.Duration
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
+import javax.imageio.ImageIO
+import org.junit.Test
+import org.racedaydreams.coach.theme.SharedRaceDayTheme
+import org.racedaydreams.domain.PlannedWorkout
+import org.racedaydreams.domain.WorkoutCategory
+import org.racedaydreams.domain.body.BodyWeight
+import org.racedaydreams.domain.strength.*
+
+/**
+ * TEMPORARY, never committed: renders the real shared 8F screens on a desktop target with clearly
+ * labelled development fixtures. Kept for reference as docs/strength-coaching-0.25/8f-screenshots.
+ */
+@OptIn(ExperimentalTestApi::class)
+class ShotsBefore {
+    private val out = File(System.getenv("SHOT_DIR") ?: "/tmp/shots").apply { mkdirs() }
+    private val utc = ZoneOffset.UTC
+    // Development fixture "today": Wednesday 17 March 2027.
+    private val today = LocalDate.of(2027, 3, 17)
+    private val asOf: Instant = today.atTime(20, 0).toInstant(utc)
+    private val friendly = DateTimeFormatter.ofPattern("EEE d MMM")
+    private val short = DateTimeFormatter.ofPattern("d MMM")
+
+    private fun ex(id: String) = ExerciseCatalog.definition(id)!!.exercise()
+
+    private var counter = 0
+
+    private fun set(
+        e: StrengthExercise,
+        reps: Int,
+        kg: Double,
+        seconds: Long? = null,
+        setting: String? = null,
+        legacy: Boolean = false,
+        config: String? = null,
+        drop: Boolean = false,
+    ): StrengthSession.SetEntry {
+        val p = e.measurement()
+        val load = if (p.usesLoad() && e.mode() != StrengthExercise.Mode.BODYWEIGHT) kg else 0.0
+        val entry =
+            StrengthSession.SetEntry(
+                "s${counter++}",
+                if (p.usesReps()) reps else 0,
+                load,
+                null,
+                false,
+                if (p.usesDuration()) seconds ?: 45L else null,
+                if (p.usesDistance()) 20.0 else null,
+                null,
+                setting,
+                drop,
+                if (legacy) null else ExerciseConventions.count(e.id()),
+                if (legacy || load <= 0.0) null else ExerciseConventions.load(e.id()),
+            )
+        return if (config != null) entry.withConfiguration(config) else entry
+    }
+
+    private fun block(id: String, sets: Int, make: (StrengthExercise, Int) -> StrengthSession.SetEntry) =
+        ex(id).let { e -> StrengthSession.ExerciseSets(e, (0 until sets).map { make(e, it) }) }
+
+    private fun session(id: String, day: LocalDate, minutes: Long?, vararg blocks: StrengthSession.ExerciseSets) =
+        StrengthSession(
+            id,
+            day.atTime(18, 0).toInstant(utc),
+            utc,
+            if (minutes == null) StrengthSession.UNRECORDED_DURATION else Duration.ofMinutes(minutes),
+            null,
+            "",
+            blocks.toList(),
+        )
+
+    /** 26 weeks of A/B/C full-body training, with pre-0.24 sets in the first month. */
+    private fun established(weeks: Int = 26): List<StrengthSession> {
+        val monday = today.with(DayOfWeek.MONDAY)
+        val out = mutableListOf<StrengthSession>()
+        for (w in 0 until weeks) {
+            val week = monday.minusWeeks((weeks - 1 - w).toLong())
+            val legacy = w < 4
+            val minutes: (Int) -> Long? = { d -> if ((w * 3 + d) % 7 == 3) null else 55L + (w + d) % 15 }
+            out += session("a$w", week, minutes(0),
+                block("back-squat", 3) { e, _ -> set(e, 5, 80.0 + 2.5 * (w / 2)) },
+                block("bench-press", 3) { e, _ -> set(e, 5, 60.0 + 1.25 * (w / 2)) },
+                block("barbell-row", 3) { e, _ -> set(e, 8, 50.0 + 1.25 * (w / 3)) },
+                block("plank", 2) { e, _ -> set(e, 0, 0.0, seconds = 45L + w * 2) },
+            )
+            val wednesday = week.plusDays(2)
+            if (!wednesday.isAfter(today))
+                out += session("b$w", wednesday, minutes(1),
+                    block("deadlift", 3) { e, _ -> set(e, 5, 100.0 + 2.5 * (w / 2)) },
+                    block("overhead-press", 3) { e, _ -> set(e, 6, 35.0 + 1.25 * (w / 4)) },
+                    block("lat-pulldown", 3) { e, _ -> set(e, 10, 0.0, setting = "Pin ${6 + w / 8}") },
+                    ex("dumbbell-curl").let { e ->
+                        StrengthSession.ExerciseSets(e, listOf(
+                            set(e, 10, 10.0 + w / 6), set(e, 10, 10.0 + w / 6), set(e, 8, 8.0 + w / 6, drop = true)))
+                    },
+                    block("q-rope-seated-horizontal-row", 3) { e, _ -> set(e, 20, 0.0, seconds = 40, setting = "Level ${3 + w / 9}") },
+                )
+            val friday = week.plusDays(4)
+            if (!friday.isAfter(today))
+                out += session("c$w", friday, minutes(2),
+                    block("split-squat", 3) { e, _ -> set(e, 8, 16.0 + w / 4) },
+                    block("dumbbell-bench-press", 3) { e, _ -> set(e, 10, 22.0 + w / 5, legacy = legacy) },
+                    block("pull-up", 3) { e, _ -> set(e, 5 + w / 5, 0.0) },
+                    block("hip-thrust", 3) { e, _ -> set(e, 10, 70.0 + 2.5 * (w / 2)) },
+                    block("overhead-march", 2) { e, _ ->
+                        set(e, 10, if (w % 2 == 0) 16.0 + w / 6 else 12.0 + w / 8,
+                            config = when { w == 5 -> null; w % 2 == 0 -> "single-dumbbell"; else -> "double-kettlebell" })
+                    },
+                    block("pigeon-stretch", 2) { e, _ -> set(e, 0, 0.0, seconds = 60) },
+                )
+        }
+        return out
+    }
+
+    private val weights =
+        listOf(70.0 to 120L, 71.0 to 60L, 71.5 to 5L).map { (kg, daysAgo) ->
+            BodyWeight("w$daysAgo", kg, asOf.minusSeconds(daysAgo * 86400), utc, "manual", "w$daysAgo", null)
+        }
+
+    private fun programme(sessions: List<StrengthSession>) =
+        GymProgrammeGenerator().generate(
+            "fixture",
+            1,
+            asOf,
+            "development fixture",
+            GymProgramme.Settings(
+                GymProgramme.Goal.GENERAL,
+                GymProgramme.Priority.BALANCED,
+                GymProgramme.Experience.INTERMEDIATE,
+                setOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY),
+                3,
+                setOf("full gym"),
+                60,
+                GymProgramme.Effort.RPE,
+            ),
+            today.plusDays(1),
+            emptyList(),
+            sessions,
+        )
+
+    private fun state(
+        sessions: List<StrengthSession>,
+        programme: Boolean = false,
+        runs: List<PlannedWorkout> = emptyList(),
+    ) =
+        CoachUiState(
+            loading = false,
+            exercises = ExerciseCatalog.definitions().map { it.exercise() },
+            strengthSessions = sessions,
+            weights = weights,
+            gymProgramme = if (programme) programme(sessions) else null,
+            plannedWorkouts = runs,
+        )
+
+    private val presentation =
+        HomePresentation(
+            { today },
+            { "Wed 17 Mar" },
+            { it.format(friendly) },
+            { it.format(short) },
+            { it.name },
+            { (Math.round(it * 10) / 10.0).toString().removeSuffix(".0") },
+            { it.toString() },
+            { "" },
+            { "${(Math.round(it / 100) / 10.0)} km" },
+            { it },
+        )
+
+    private fun render(
+        name: String,
+        dark: Boolean = false,
+        font: Float = 1f,
+        widthDp: Int = 412,
+        heightDp: Int = 4200,
+        actions: ComposeUiTest.() -> Unit = {},
+        content: @androidx.compose.runtime.Composable () -> Unit,
+    ) =
+        runDesktopComposeUiTest(width = widthDp * 2, height = heightDp * 2) {
+            setContent {
+                CompositionLocalProvider(LocalDensity provides Density(2f, font)) {
+                    SharedRaceDayTheme(darkTheme = dark) { Surface { content() } }
+                }
+            }
+            waitForIdle()
+            actions()
+            waitForIdle()
+            ImageIO.write(onRoot().captureToImage().toAwtImage(), "png", File(out, "$name.png"))
+        }
+
+    private fun strength(s: CoachUiState) =
+        @androidx.compose.runtime.Composable {
+            SharedStrengthDashboard(
+                s,
+                today,
+                asOf,
+                { it.format(short) },
+                { it.format(friendly) },
+                presentation.decimal,
+                StrengthLink.entries.toList(),
+                {},
+                {},
+            )
+        }
+
+    private fun progress(s: CoachUiState) =
+        @androidx.compose.runtime.Composable {
+            SharedProgressDashboard(
+                s,
+                presentation,
+                { it.atZone(utc).toLocalDate() },
+                ProgressLink.entries.toList(),
+                {},
+                asOf,
+                {},
+            ) {}
+        }
+
+    private fun detail(s: CoachUiState, id: String) =
+        @androidx.compose.runtime.Composable {
+            SharedExerciseDetail(
+                s, id, { _, _, _ -> }, { _, _ -> }, {}, {}, {}, { it.format(friendly) },
+                presentation.decimal, { _, _, _ -> "" }, technique = {},
+            )
+        }
+
+    @Test
+    fun before() {
+        val all = established()
+        render("before-strength-established-light", content = strength(state(all, programme = true)))
+        render("before-progress-strength-light", heightDp = 6000, content = progress(state(all)), actions = {
+            onNodeWithTag("progress-tab-STRENGTH").performClick()
+        })
+        render("before-exercise-bench-pbs", content = detail(state(all), "bench-press"), actions = {
+            onNodeWithText("PBs").performClick()
+        })
+        render("before-exercise-overhead-march-pbs", content = detail(state(all), "overhead-march"), actions = {
+            onNodeWithText("PBs").performClick()
+        })
+    }
+}

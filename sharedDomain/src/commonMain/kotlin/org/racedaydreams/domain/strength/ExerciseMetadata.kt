@@ -158,7 +158,9 @@ data class ExerciseMetadata(
         // 0.24: appended so existing ordinals and stored names never move.
         SUSPENSION_TRAINER(EquipmentGroup.OTHER),
         ENDLESS_ROPE_MACHINE(EquipmentGroup.MACHINES, specialistOnly = true),
-        INCLINE_CHEST_PRESS_MACHINE(EquipmentGroup.MACHINES);
+        INCLINE_CHEST_PRESS_MACHINE(EquipmentGroup.MACHINES),
+        Q_ROPE(EquipmentGroup.MACHINES, specialistOnly = true),
+        DOWEL(EquipmentGroup.OTHER);
 
         fun group(): EquipmentGroup = equipmentGroup
 

@@ -106,6 +106,7 @@ internal fun StrengthForm(
     var dropSet by rememberSaveable { mutableStateOf(false) }
     var setting by rememberSaveable { mutableStateOf("") }
     var loadBasis by rememberSaveable { mutableStateOf("") }
+    var configuration by rememberSaveable { mutableStateOf<String?>(null) }
     var dirty by rememberSaveable { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
     var exerciseSaved by rememberSaveable { mutableStateOf(editing != null) }
@@ -173,6 +174,7 @@ internal fun StrengthForm(
             else (set.repetitionsInReserve() ?: set.rpe())?.toString().orEmpty()
         if (index != null) rir = set.repetitionsInReserve() != null
         dropSet = index != null && set.dropSet()
+        configuration = set.configuration()
         if (index != null) {
             setting = set.setting().orEmpty()
             loadBasis = set.loadBasis()?.name.orEmpty()
@@ -200,6 +202,7 @@ internal fun StrengthForm(
     fun openExercise(next: String, index: Int) {
         activeIndex = index
         selected = next
+        configuration = null
         sets = ArrayList(blocks.getOrNull(index)?.substringAfter('\t')?.split(';').orEmpty())
         clearEntry()
         copied = false
@@ -262,24 +265,8 @@ internal fun StrengthForm(
                 }
             val pending =
                 if (original != null)
-                    entered.withDetails(
-                        setting.trim().ifEmpty { null }
-                            ?.takeIf {
-                                org.racedaydreams.domain.strength.SetDetailsPolicy.settingApplies(
-                                    exercise.id()
-                                )
-                            },
-                        dropSet && !warmUp,
-                        original.countBasis(),
-                        original.loadBasis()?.let { basis ->
-                            (if (
-                                    org.racedaydreams.domain.strength.SetDetailsPolicy
-                                        .loadBasisChoice(exercise.id())
-                                )
-                                    chosenLoad ?: basis
-                                else basis)
-                                .takeIf { entered.kilograms() > 0 }
-                        },
+                    org.racedaydreams.domain.strength.SetDetailsPolicy.edit(
+                        exercise.id(), entered, original, setting, dropSet, chosenLoad, configuration,
                     )
                 else
                     org.racedaydreams.domain.strength.SetDetailsPolicy.stamp(
@@ -288,6 +275,7 @@ internal fun StrengthForm(
                         setting,
                         dropSet,
                         chosenLoad,
+                        configuration,
                     )
             val revised = sets.map(::decodeSet).toMutableList()
             if (operation == null) revised.add(pending) else revised[operation] = pending
@@ -427,6 +415,17 @@ internal fun StrengthForm(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
+        org.racedaydreams.coach.ExerciseConfigurationPicker(
+            selected, configuration,
+            onSelect = { next ->
+                if (next != configuration) {
+                    if (configuration != null || editingSet != null) load = ""
+                    configuration = next
+                }
+            },
+            enabled = !saving,
+            editing = editingSet != null,
+        )
         // One table: the sets in this draft, then the set being entered (or edited) in place.
         val decoded = sets.map(::decodeSet)
         val editable = editingSet == null && !dirty
@@ -437,6 +436,7 @@ internal fun StrengthForm(
                     (org.racedaydreams.domain.strength.SetDetailsPolicy.loadEntryQualifier(
                             selected,
                             loadBasis,
+                            configuration,
                         )
                         ?.let { ", $it" }
                         .orEmpty())
@@ -994,6 +994,7 @@ private fun encodeSet(set: ActualSet) =
             set.dropSet().takeIf { it },
             set.countBasis()?.name,
             set.loadBasis()?.name,
+            set.configuration()?.let(::escapeDraft),
         )
         .joinToString("|") { it?.toString().orEmpty() }
 
@@ -1025,7 +1026,7 @@ private fun decodeSet(line: String): ActualSet {
                         .firstOrNull { it.name == fields[10] },
                     org.racedaydreams.domain.strength.ExerciseConventions.Load.entries
                         .firstOrNull { it.name == fields[11] },
-                )
+                ).withConfiguration(fields.getOrNull(12)?.takeIf { it.isNotEmpty() }?.let(::unescapeDraft))
         }
 }
 

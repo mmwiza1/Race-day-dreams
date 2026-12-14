@@ -230,7 +230,12 @@ public final class StrengthTodaySummaryTestSuite {
         ok(
                 free.actualWorkoutsThisWeek() == 1,
                 "Standalone actual workout counts without race or programme");
-        ok(free.recentPbExercises() == 1, "Actual working evidence may establish a PB");
+        // 0.25 Part 8C (F25-05): a first performance is a starting record, as on the dashboard.
+        ok(free.recentPbExercises() == 0, "A first performance is a starting record, not a PB");
+        var lighter = loaded("lighter", NOW.minus(Duration.ofDays(10)), 70);
+        ok(
+                summary(null, List.of(lighter, session), List.of()).recentPbExercises() == 1,
+                "Actual working evidence that beats an earlier record is a PB");
         ok(
                 free.completedThisWeek() == 0,
                 "Standalone workout cannot complete an absent prescription");
@@ -324,7 +329,9 @@ public final class StrengthTodaySummaryTestSuite {
                 summary.actualWorkoutsThisWeek() == 1,
                 "Session offset determines local week, not UTC day");
         ok(!summary.todayCompleted(), "Future actual timestamps cannot complete a prescription");
-        ok(summary.recentPbExercises() == 1, "Future PB evidence is excluded");
+        ok(
+                summary.recentPbExercises() == 0,
+                "Future PB evidence is excluded and a first performance is a starting record");
     }
 
     private static void recommendationsNeedRecentComparableEvidence() {
@@ -454,6 +461,23 @@ public final class StrengthTodaySummaryTestSuite {
                                                 id + "-1", 8, 80, effort, false),
                                         new StrengthSession.SetEntry(
                                                 id + "-2", 8, 80, effort, false)))));
+    }
+
+    private static StrengthSession loaded(String id, Instant at, double kilograms) {
+        var exercise = ExerciseCatalog.definition("bench-press").exercise();
+        return new StrengthSession(
+                id,
+                at,
+                ZoneOffset.UTC,
+                Duration.ofMinutes(40),
+                null,
+                "Actual training",
+                List.of(
+                        new StrengthSession.ExerciseSets(
+                                exercise,
+                                List.of(
+                                        new StrengthSession.SetEntry(
+                                                id + "-1", 8, kilograms, null, false)))));
     }
 
     private static void ok(boolean condition, String message) {

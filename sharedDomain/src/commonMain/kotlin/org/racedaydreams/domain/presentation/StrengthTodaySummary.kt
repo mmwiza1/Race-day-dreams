@@ -19,6 +19,7 @@ constructor(
     private val recentPbExercises: Int,
     private val recommendation: Recommendation?,
     private val authoredToday: StrengthProgramme.Workout? = null,
+    private val missed: MissedStrengthSessions.Advice? = null,
 ) {
     fun today(): GymProgramme.Session? = today
 
@@ -38,8 +39,11 @@ constructor(
 
     fun authoredToday(): StrengthProgramme.Workout? = authoredToday
 
+    /** 0.25 Part 8G (F25-13): advice about planned sessions missed earlier this week. */
+    fun missed(): MissedStrengthSessions.Advice? = missed
+
     override fun toString(): String =
-        "StrengthTodaySummary[today=$today, todayCompleted=$todayCompleted, weekStart=$weekStart, plannedThisWeek=$plannedThisWeek, completedThisWeek=$completedThisWeek, actualWorkoutsThisWeek=$actualWorkoutsThisWeek, recentPbExercises=$recentPbExercises, recommendation=$recommendation, authoredToday=$authoredToday]"
+        "StrengthTodaySummary[today=$today, todayCompleted=$todayCompleted, weekStart=$weekStart, plannedThisWeek=$plannedThisWeek, completedThisWeek=$completedThisWeek, actualWorkoutsThisWeek=$actualWorkoutsThisWeek, recentPbExercises=$recentPbExercises, recommendation=$recommendation, authoredToday=$authoredToday, missed=$missed]"
 
     /** Explicit actual/prescription association with preserved revision identity. */
     data class Association(
@@ -81,8 +85,7 @@ constructor(
             associations: List<Association>,
             today: LocalDate,
             asOf: Instant,
-            progression: (List<StrengthSession>) -> List<StrengthAnalytics.Record> =
-                StrengthAnalytics::progression,
+            runs: List<org.racedaydreams.domain.PlannedWorkout> = emptyList(),
         ): StrengthTodaySummary {
             val actual = history.filter { !it.startedAt().isAfter(asOf) }
             val actualIds = actual.map { it.id() }.toSet()
@@ -103,15 +106,24 @@ constructor(
                 actual.count {
                     inWeek(CalendarDates.atOffset(it.startedAt(), it.offset()), weekStart)
                 }
+            // 0.25 Part 8C (F25-05): the same rule as the dashboard. Only an improvement on an
+            // earlier comparable record counts as a new personal best; a first performance is a
+            // starting record. Estimates and repetition-specific records are not headline PBs.
             val recentPbs =
-                progression(actual)
-                    .filter {
-                        it.category() != "Estimated 1RM" &&
-                            Durations.between(it.at()!!, asOf) <= Durations.ofSeconds(28 * 86400L)
-                    }
-                    .map { it.exerciseId() }
-                    .distinct()
-                    .size
+                if (actual.isEmpty()) 0
+                else
+                    StrengthAchievements.exercises(
+                        StrengthAchievements.performedBetween(
+                            StrengthRecords.progression(
+                                actual,
+                                actual
+                                    .map { it.startedAt() }
+                                    .reduce { a, b -> if (b.isAfter(a)) b else a },
+                            ),
+                            Instants.ofEpochSecond(asOf.getEpochSecond() - 28 * 86400L),
+                            asOf,
+                        )
+                    )
             return StrengthTodaySummary(
                 prescribed,
                 prescribed != null && prescribed.id() in completed,
@@ -121,6 +133,8 @@ constructor(
                 actualThisWeek,
                 recentPbs,
                 recommendation(programme, actual, today, asOf),
+                null,
+                programme?.let { MissedStrengthSessions.review(it, completed, actual, runs, today) },
             )
         }
 
@@ -132,10 +146,8 @@ constructor(
             associations: List<Association>,
             today: LocalDate,
             asOf: Instant,
-            progression: (List<StrengthSession>) -> List<StrengthAnalytics.Record> =
-                StrengthAnalytics::progression,
         ): StrengthTodaySummary {
-            val actualSummary = from(null, history, emptyList(), today, asOf, progression)
+            val actualSummary = from(null, history, emptyList(), today, asOf)
             val actualIds = history.filter { !it.startedAt().isAfter(asOf) }.map { it.id() }.toSet()
             val completed =
                 associations

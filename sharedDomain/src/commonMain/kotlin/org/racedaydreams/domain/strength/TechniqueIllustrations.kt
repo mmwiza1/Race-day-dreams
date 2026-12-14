@@ -51,6 +51,9 @@ object TechniqueIllustrations {
             FocusedCatalogueAdditions.artwork(id)
                 ?: CatalogueAdditions024.artwork(id)
                 ?: MobilityCatalogue024.artwork(id)
+                ?: MobilityCatalogue025.find(id)?.artwork
+                ?: CatalogueAdditions025.find(id)?.artwork
+                ?: ExerciseConfigurations.exampleArtwork(id)
                 ?: ExpandedExerciseGuides.artwork(id)
         if (expanded != null) return expanded
         return when (id) {

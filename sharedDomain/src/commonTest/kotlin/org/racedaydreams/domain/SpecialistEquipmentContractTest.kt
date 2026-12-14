@@ -19,9 +19,9 @@ class SpecialistEquipmentContractTest {
         )
 
     @Test
-    fun onlyTheEndlessRopeMachineIsSpecialist() {
+    fun bothRopeEquipmentTypesAreSpecialist() {
         assertEquals(
-            setOf(Equipment.ENDLESS_ROPE_MACHINE),
+            setOf(Equipment.ENDLESS_ROPE_MACHINE, Equipment.Q_ROPE),
             Equipment.entries.filter { it.specialist() }.toSet(),
         )
     }
@@ -30,6 +30,7 @@ class SpecialistEquipmentContractTest {
     fun broadLabelsExcludeSpecialistEquipment() {
         for (labels in broadLabels) {
             val capabilities = GymNowWorkouts.capabilities(labels)
+            assertFalse(Equipment.Q_ROPE in capabilities, "$labels must not imply Q-Rope")
             assertFalse(
                 Equipment.ENDLESS_ROPE_MACHINE in capabilities,
                 "$labels must not imply a rope machine",

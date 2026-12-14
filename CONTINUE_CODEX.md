@@ -15,6 +15,120 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
+## Current checkpoint — 0.25 Parts 8G.1 and 8G.2 complete for owner review (stop before 8H)
+
+- **Branch:** `feature/0.25-strength-coaching`, draft PR #67.
+- **8G commits:** `8826b93a`, `1a9685c2`, `4575c8c6`, `903130dc`, `6076762c`, `25686ed7`, `93dc322e`, `d87e40bf`, `4aec9ad9`, plus the documentation commit. All use `[skip ci]`.
+- **Unchanged:** main and published 0.24.0-test1 / 37. No CI, merge, version change or schema change.
+- **Start here:**
+  - [8G record](docs/strength-coaching-0.25/PART_8G_IMPLEMENTATION.md);
+  - [8H acceptance matrix and device checklists](docs/strength-coaching-0.25/RELEASE_ACCEPTANCE_0.25.md);
+  - [findings](docs/strength-coaching-0.25/FINDINGS_REGISTER.md).
+- **Delivered:**
+  - one PB rule everywhere (F25-31);
+  - analytics snapshot built off the main thread above 600 sets (F25-33; 12,480 sets: 35 → 7 ms desktop);
+  - missed-session advice (F25-13);
+  - one progression evidence rule (F25-23);
+  - home press and bodyweight upper-back work (F25-27/28);
+  - short-session core and single-leg coverage;
+  - evidence-based lighter week;
+  - Gym Now arms;
+  - iOS historical PBs (F25-20) and persisted past-workout draft (F25-21).
+- **Found and fixed:** an iOS build blocker from 8E.3 (F25-35, missing `JvmOverloads` import).
+- **Local verification:**
+  - `:sharedUi:compileIosMainKotlinMetadata` type-checks iOS sources on Linux. Use it whenever iOS or common code changes.
+  - Tests: shared domain 858, storage 708, shared UI 64, zero failures.
+  - Java suites, Android app and androidTest compile, and format all pass.
+- **Not run:** instrumented tests (including the F25-19 fix), the native iOS build and tests, and physical devices. All are listed in the acceptance file.
+- **Next authorised action:** none. Wait for owner approval before Part 8H, CI, merge or publication.
+
+## Previous checkpoint — 0.25 Parts 8F.2–8F.4 complete for owner review (approved)
+
+- **Branch:** `feature/0.25-strength-coaching`, draft PR #67.
+- **Commits:** `2d9a49c5` (shared models) and `15ef1669` (screens), followed by the 8F review and
+  verification commit. All use `[skip ci]`.
+- **Unchanged:** main and published 0.24.0-test1 / 37. No CI, merge or version change.
+- **Start here:** [8F implementation and metric inventory](docs/strength-coaching-0.25/PART_8F_IMPLEMENTATION.md),
+  [screenshot package](docs/strength-coaching-0.25/8f-screenshots/),
+  [findings](docs/strength-coaching-0.25/FINDINGS_REGISTER.md) (F25-24 resolved in draft; new F25-31–34),
+  [conventions §11](docs/strength-coaching-0.25/ANALYTICS_CONVENTIONS.md).
+- **Delivered:**
+  - **Strength tab:** action-first dashboard with the next session, report KPIs and the 23-region muscle map, training notes, recent PBs and recent workouts.
+  - **Progress → Strength:** six reporting periods, trend chart, progression, PB history, volume by exercise, muscle training and movement balance.
+  - **Exercise detail:** "PBs" became "Progress", with adaptive per-exercise analytics plus the record log.
+  - **Deep links:** Android `exercise/{id}?section=Progress`; iOS `IosRoute.ExerciseProgress`.
+- **Local verification:**
+  - shared domain 837, shared UI 55, storage 708 tests, zero failures;
+  - coaching simulation baseline unchanged;
+  - format and artwork checks pass;
+  - Android app and instrumented sources compile.
+- **Not run:** instrumented tests (no emulator) and iOS compilation (no Xcode). Both are in 8H; see F25-32.
+- **Benchmark (12,480 sets):** snapshot 23 ms, range switch 2–20 ms, exercise page 2 ms, in `analytics-benchmark.txt`.
+- **Desktop render target:** temporary and never committed. To re-render, add `jvm('desktop')` to `sharedUi/build.gradle` and restore the harness from `Shots8F.kt.txt`. Desktop actuals are needed for `applicationIoDispatcher` and `ConfiguredGuidanceArtwork`.
+- **Next authorised action:** none. Wait for owner approval of 8F before Part 8G, the remaining coaching remediation or 8H.
+
+## Previous checkpoint — 0.25 Part 8E.3 staged for owner visual review
+
+- **Primary:** `feature/0.25-strength-coaching`, draft PR #67. Implementation checkpoint
+  `7f789aacc310d4e0ac0159e91ac3bd1242ca2896`. Prepared source remains in draft PR #68 at
+  `a5e82f6fe20935e7ca27760680c39670363bd9de`. Main and published 0.24.0-test1 / 37 stay unchanged.
+- **Start here:** [8E.3 implementation](docs/strength-coaching-0.25/PART_8E_IMPLEMENTATION.md),
+  [owner artwork package](docs/strength-coaching-0.25/8e-artwork-review/README.md),
+  [findings register](docs/strength-coaching-0.25/FINDINGS_REGISTER.md), and
+  [implementation plan](docs/strength-coaching-0.25/IMPLEMENTATION_PLAN.md).
+- **Integrated:** 64 new IDs (49 mobility, 8 Q-Rope, 7 gym), 375 built-ins in total, 68 new WebPs.
+  Five Overhead March configurations use the optional per-set field. Existing IDs, historical
+  evidence, backup formats, version and database schema are unchanged.
+- **F25-29:** shared logging, configured guide and illustration, saved-set editing and history.
+  Unknown configurations stay unassigned. iOS manual historical PB entry/history and durable
+  draft persistence remain the established Part 8G work (F25-20/F25-21).
+- **F25-30:** Q-Rope and endless rope are independent equipment labels. Six of eight existing
+  generic exercises have a verified Q-Rope alternative. Specialist exercises stay manual.
+- **Local verification:** shared domain 821, shared storage 708, shared UI 55, zero failures.
+  Android production and instrumented suites compile. Two focused API 28 configuration picker
+  tests passed, with light and dark 200% text captures. The 8B–8D scenario baseline is unchanged,
+  and 8E.3 adds five reviewed generation candidates. See the implementation record for platform
+  test evidence and pending owner and device checks.
+- **Still open:** owner visual approval of all 68 staged images. F25-13, F25-19, F25-23, F25-24,
+  F25-27, F25-28, limited core and unilateral choices in short sessions, repetitive six-week
+  structure, Gym Now arms focus, and iOS and physical acceptance are preserved for later work.
+- **Next authorised action:** wait for explicit owner approval. Keep both PRs in draft. Do not
+  start 8F.2–8F.4, 8G or 8H and do not merge or publish.
+
+## Previous checkpoint — 0.25 Parts 8B, 8C (incl. 8F.1) and 8D complete
+
+- **Published release:** 0.24.0-test1 / 37 from main `1f493bc9` (tag `development`). Unchanged.
+- **Branch and PR:** `feature/0.25-strength-coaching`, draft PR #67 (target 0.25.0-test1 / 38). All
+  commits `[skip ci]`; no CI, merge, version change or release. Codex's preparation package is on
+  draft PR #68 (`feature/0.25-exercise-preparation`, `a5e82f6f`); it was reviewed read-only and
+  nothing from it is integrated.
+- **Commits:** 8B `016c530c`, `291c8633`; 8C/8F.1 `f8f38ee1`; 8D `75941d51`, `00e290b9`; docs and
+  handover in the commit that updated this section.
+- **Start here:** `docs/strength-coaching-0.25/PART_8B_8D_IMPLEMENTATION.md` (what changed, before/
+  after simulations, ADRs, test results, limitations L-1…L-9). Then `FINDINGS_REGISTER.md`
+  (statuses updated; new F25-27…F25-30), `ANALYTICS_CONVENTIONS.md`, `PART_8E_HANDOVER_CONTRACT.md`
+  (rewritten for 8E.3, with the PR #68 incompatibilities in §6).
+- **Owner decisions applied:** R-1/R-2/R-3; drop-set stages may hold records but are not extra
+  working sets (3.1); 20-minute sessions with a time model (3.2); adductor work counts by recovery
+  demand (3.3); adaptive lighter weeks (3.4); full direct set credit per region, indirect separate,
+  never summed (3.5).
+- **Key code:** `TrainingClassification` / `TrainingExposure` (8B); `StrengthSetFacts`,
+  `StrengthRecords`, `StrengthAnalyticsEngine`, `ExerciseConfigurations` (8C); `ProgrammeSlots`,
+  `ProgrammeTime`, `ProgrammeAdaptation`, `GenerationReview`, `GymProgrammeGenerator` (8D).
+- **Regenerable evidence** (tests fail on drift): `coaching-simulation-baseline.txt`
+  (`REGENERATE_COACHING_BASELINE=1`), `generation-eligibility.txt` (`REGENERATE_ELIGIBILITY_REPORT=1`),
+  `classification-changes.csv` (`REGENERATE_CLASSIFICATION_CSV=1`), `catalogue-coaching-audit.csv`,
+  `analytics-benchmark.txt` (`RECORD_ANALYTICS_BENCHMARK=label`).
+- **Local results at the docs commit:** sharedDomain 816/0 failures, sharedStorage 707/0,
+  sharedUi 54/0, Java suites pass, Android debug and androidTest compile, guidance audit 311/311,
+  assets verified, formatting clean. Not run: iOS compile (no Xcode), instrumented/emulator tests,
+  physical-device accessibility — all for 8H.
+- **Open:** F25-19 Gym Now flake (suspected test sync, 8G); F25-20/21/22 iOS and device work (8G/8H);
+  F25-28 dumbbell press bench label; F25-29 configuration picker and per-configuration artwork (8E.3);
+  F25-30 Q-Rope equipment decision (owner, 8E.3).
+- **Next authorised action:** none. Wait for explicit owner approval of Part 8E.3. Do not start
+  8F.2–8F.4 dashboards, iOS parity or asset integration without approval.
+
 ## Current checkpoint — 0.24 Part 7F release candidate
 
 - **Authorised (10 December):** final validation, squash merge of PR #66 and publication of

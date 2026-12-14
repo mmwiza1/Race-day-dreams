@@ -397,29 +397,18 @@ public final class GymProgrammeAllocationTestSuite {
                         GymProgramme.Effort.RPE);
         var plan = generate(settings, start, List.of());
         verifyAllocation(plan, settings, start);
+        // 0.25 Part 8D (F25-14): a repeating weekly pattern is explained once, naming the days
+        // and the affected weeks, instead of once per occurrence.
+        var adjacency =
+                plan.tradeoffs().stream()
+                        .filter(text -> text.contains("Planned lower-body"))
+                        .toList();
+        ok(adjacency.size() == 1, "The repeating block-week boundary is explained once");
         ok(
-                plan.tradeoffs().size() == 5,
-                "All five unavoidable consecutive block-week boundaries are explained");
-        for (int week = 1; week < 6; week++) {
-            var day = start.plusWeeks(week);
-            var previousLabel =
-                    day.minusDays(1)
-                            .format(
-                                    java.time.format.DateTimeFormatter.ofPattern(
-                                            "d MMM uuuu", Locale.UK));
-            var dayLabel =
-                    day.format(
-                            java.time.format.DateTimeFormatter.ofPattern("d MMM uuuu", Locale.UK));
-            ok(
-                    plan.tradeoffs().stream()
-                            .anyMatch(
-                                    text ->
-                                            text.contains("Planned lower-body")
-                                                    && text.contains(previousLabel)
-                                                    && text.contains(dayLabel)
-                                                    && text.contains("nothing has been removed")),
-                    "Unavoidable planned adjacency preserves both dates and an explicit choice");
-        }
+                adjacency.get(0).contains("Monday and Tuesday")
+                        && adjacency.get(0).contains("weeks 2, 3, 4, 5 and 6")
+                        && adjacency.get(0).contains("nothing has been removed"),
+                "Unavoidable planned adjacency names the days, the weeks and an explicit choice");
         ok(
                 plan.tradeoffs().stream().noneMatch(text -> text.contains("actually recorded")),
                 "Planned adjacency is never represented as completed evidence");
@@ -440,21 +429,22 @@ public final class GymProgrammeAllocationTestSuite {
                             GymProgramme.Priority.RUNNING_FIRST);
             var plan = generate(settings, MONDAY, runs);
             verifyAllocation(plan, settings, MONDAY);
+            // 0.25 Part 8D (F25-14): conflicts are summarised once per weekly pattern, so each
+            // retained lower-body session is covered by a note naming its weekday.
             for (var session : plan.sessions()) {
-                var context =
-                        GymProgrammeGenerator.conflicts(
-                                session.date(),
-                                GymProgrammeGenerator.hasLowerBodyWork(session.exercises()),
-                                runs,
-                                Set.of());
+                if (!GymProgrammeGenerator.lowerConflict(session.exercises())) continue;
+                var weekday =
+                        session.date()
+                                .getDayOfWeek()
+                                .getDisplayName(java.time.format.TextStyle.FULL, Locale.UK);
                 ok(
-                        plan.tradeoffs().containsAll(context),
-                        "All retained lower conflicts remain inspectable");
-                if (GymProgrammeGenerator.hasLowerBodyWork(session.exercises())) {
-                    ok(
-                            !context.isEmpty(),
-                            "Unavoidable lower conflict is explained without removing a session");
-                }
+                        plan.tradeoffs().stream()
+                                .anyMatch(
+                                        text ->
+                                                text.startsWith("Lower-body strength on " + weekday)
+                                                        && text.contains(
+                                                                "nothing has been removed")),
+                        "Unavoidable lower conflict is explained without removing a session");
             }
         }
     }
@@ -553,7 +543,11 @@ public final class GymProgrammeAllocationTestSuite {
                 "Positive equipment trade-off fixture actually retains Core work");
         ok(
                 retainedCorePlan.tradeoffs().stream()
-                        .anyMatch(tradeoff -> tradeoff.contains("Trunk work fills")),
+                        // 0.25 Part 8G (F25-27): the block now prescribes upper-back work and its
+                        // note says that it is not equivalent to rows or pull-ups.
+                        .anyMatch(
+                                tradeoff ->
+                                        tradeoff.contains("not equivalent to rows or pull-ups")),
                 "Retained trunk fallback remains explainable when no pulling equipment is"
                         + " selected");
     }

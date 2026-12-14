@@ -78,6 +78,43 @@ class SetDetailsJsonTest {
     }
 
     @Test
+    fun allMarchConfigurationsRoundTripWithAnUnconfiguredLegacySet() {
+        val exercise = ExerciseCatalog.definition("overhead-march")!!.exercise()
+        val sets =
+            ExerciseConfigurations.of(exercise.id()).map { config ->
+                SetDetailsPolicy.stamp(
+                    exercise.id(),
+                    plain.copy(id = config.id),
+                    null,
+                    false,
+                    null,
+                    config.id,
+                )
+            } + plain
+        val actual =
+            StrengthSession(
+                "march",
+                Instants.ofEpochSecond(1794218400),
+                Offsets.ofTotalSeconds(0),
+                Durations.ofMinutes(30),
+                null,
+                null,
+                listOf(StrengthSession.ExerciseSets(exercise, sets)),
+            )
+        val encoded = StrengthEvidenceJson.encodeSession(actual)
+        assertEquals(actual, StrengthEvidenceJson.decodeSession(encoded))
+        assertEquals(actual, StrengthEvidenceJson.decodeAcceptedSession(encoded))
+        assertNull(
+            StrengthEvidenceJson.decodeSession(encoded)
+                .exercises()
+                .single()
+                .sets()
+                .last()
+                .configuration()
+        )
+    }
+
+    @Test
     fun malformedOrUnknownDetailsAreRejected() {
         val encoded = StrengthEvidenceJson.encodeSession(session(detailed))
         for ((from, to) in
@@ -117,5 +154,29 @@ class SetDetailsJsonTest {
         val labelled = plain.withDetails("Red band", false, null, null)
         assertEquals(plain.kilograms(), labelled.kilograms())
         assertEquals(plain.id(), labelled.id())
+    }
+
+    @Test
+    fun configurationRoundTripsAndLeavesOtherSetsUnchanged() {
+        // 0.25 Part 8C: an optional equipment configuration, written only when present.
+        val configured = detailed.withConfiguration("double-kettlebell")
+        val actual = session(plain, configured)
+        val encoded = StrengthEvidenceJson.encodeSession(actual)
+        assertEquals(actual, StrengthEvidenceJson.decodeSession(encoded))
+        assertEquals(actual, StrengthEvidenceJson.decodeAcceptedSession(encoded))
+        assertEquals(
+            "double-kettlebell",
+            StrengthEvidenceJson.decodeSession(encoded).exercises()[0].sets()[1].configuration(),
+        )
+        assertTrue("configuration" in PortableLegacyStrengthFingerprint.input(actual))
+        // Sets without a configuration keep exactly their 0.24 encoding and fingerprint.
+        assertEquals(
+            PortableLegacyStrengthFingerprint.input(session(plain, detailed)),
+            PortableLegacyStrengthFingerprint.input(
+                session(plain, detailed.withConfiguration(null))
+            ),
+        )
+        assertFalse("configuration" in StrengthEvidenceJson.encodeSession(session(plain, detailed)))
+        assertFailsWith<IllegalArgumentException> { plain.withConfiguration("Not Valid") }
     }
 }

@@ -6,8 +6,10 @@ import kotlin.test.assertEquals
 
 /**
  * Keeps docs/strength-mobility-0.24/legacy-classification-differences.csv in step with the
- * catalogue. The CSV records where the anatomical map differs from the coaching muscle groups that
- * drive volume, substitutions and recovery; those groups are deliberately unchanged (R-2). Run with
+ * catalogue. The CSV records where the anatomical map differed from the 0.24 coaching muscle groups
+ * (ExerciseMetadataCatalog.frozen024). Since 0.25 Part 8B the live groups are generated from the
+ * anatomy; the reviewed outcome of every difference is in
+ * docs/strength-coaching-0.25/classification-changes.csv (ClassificationChangesTest). Run with
  * REGENERATE_LEGACY_CSV=1 to rewrite the file after an intentional change.
  */
 class LegacyClassificationDifferencesTest {
@@ -19,7 +21,7 @@ class LegacyClassificationDifferencesTest {
     private fun expected(): String {
         val rows =
             MuscleTargetCatalog.ids().sorted().mapNotNull { id ->
-                val metadata = ExerciseMetadataCatalog.require(id)
+                val metadata = ExerciseMetadataCatalog.frozen024(id) ?: return@mapNotNull null
                 val targets = MuscleTargetCatalog.find(id)!!
                 val differences = MuscleTargetPolicy.legacyDifferences(targets, metadata)
                 if (differences.isEmpty()) null

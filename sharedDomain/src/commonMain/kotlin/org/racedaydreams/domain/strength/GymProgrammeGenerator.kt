@@ -36,21 +36,93 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
         val plannedLowerDates = linkedSetOf<LocalDate>()
         val plans = mutableListOf<SessionPlan>()
         var lowerSessionOrdinal = 0
+        val templateOrdinals = mutableMapOf<String, Int>()
         for (i in 0 until settings.frequency()) {
             val template = template(settings.frequency(), i)
             val lowerTemplate = template == "Lower" || template == "Full body"
-            val exercises =
+            val ordinal = templateOrdinals.getOrElse(template) { 0 }
+            templateOrdinals[template] = ordinal + 1
+            val (exercises, notes) =
                 prescriptions(
                     settings,
                     template,
+                    ordinal,
                     lowerSessionOrdinal,
                     favourites,
                     excluded,
                     oneOffEquipment,
                 )
+            tradeoffs.addAll(notes)
+            // The same session with the other main lower lift (squat <-> hinge), used when an
+            // upper-emphasis day would otherwise remove a whole lower pattern from the block.
+            val alternate =
+                if (lowerTemplate)
+                    runCatching {
+                            prescriptions(
+                                    settings,
+                                    template,
+                                    ordinal,
+                                    lowerSessionOrdinal + 1,
+                                    favourites,
+                                    excluded,
+                                    oneOffEquipment,
+                                )
+                                .first
+                        }
+                        .getOrNull()
+                        ?.takeIf { it.isNotEmpty() }
+                else null
+            val parity = lowerSessionOrdinal % 2
             if (lowerTemplate) lowerSessionOrdinal++
-            plans.add(SessionPlan(template, exercises, hasLowerBodyWork(exercises)))
+            val upperVariant =
+                if (template == "Full body")
+                    runCatching {
+                            prescriptions(
+                                    settings,
+                                    "Upper",
+                                    ordinal,
+                                    0,
+                                    favourites,
+                                    excluded,
+                                    oneOffEquipment,
+                                )
+                                .first
+                        }
+                        .getOrNull()
+                        ?.takeIf { it.isNotEmpty() && !lowerConflict(it) }
+                else null
+            plans.add(
+                SessionPlan(
+                    template,
+                    exercises,
+                    lowerConflict(exercises),
+                    upperVariant,
+                    if (lowerTemplate) parity else null,
+                    alternate,
+                )
+            )
         }
+        for ((index, plan) in plans.withIndex()) {
+            val estimate = ProgrammeTime.sessionMinutes(settings.minutes(), plan.exercises)
+            if (estimate * 10 < settings.minutes() * 7)
+                tradeoffs.add(
+                    "${plan.template} ${index + 1} is estimated at about $estimate of ${settings.minutes()} minutes because few suitable exercises fit the selected equipment. It is not padded with repeated movements; add equipment or keep the shorter session."
+                )
+        }
+        val history = ProgrammeAdaptation.history(actual, start)
+        val races =
+            runs
+                .filter { it.category() == WorkoutCategory.RACE }
+                .map { it.date() }
+                .filter {
+                    it.toEpochDay() >= start.toEpochDay() - 2 &&
+                        it.toEpochDay() <= end.toEpochDay() + 2
+                }
+                .distinct()
+                .sortedBy { it.toEpochDay() }
+        val weekAdjustments = ProgrammeAdaptation.weekAdjustments(settings, history, races, start)
+        tradeoffs.addAll(weekAdjustments.notes)
+        val events = mutableListOf<ConflictEvent>()
         for (programmeWeek in 0 until 6) {
             val week = start.plusWeeks(programmeWeek.toLong())
             val candidates =
@@ -59,51 +131,119 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                     .filter { it.getDayOfWeek() in settings.days() }
             val best = Search(settings, runs, hardActual, plannedLowerDates, plans, week)
             best.permute(candidates, mutableListOf(), mutableSetOf())
+            // Upper-emphasis on days next to demanding runs, but never every lower session of the
+            // week: at least one keeps its lower-body work (F25-14).
+            val adjacent =
+                best.chosen.indices.filter { i ->
+                    val plan = plans[i]
+                    plan.lower &&
+                        plan.upperVariant != null &&
+                        settings.priority() != GymProgramme.Priority.STRENGTH_FIRST &&
+                        runs.any {
+                            demanding(it.category()) &&
+                                it.category() != WorkoutCategory.RACE &&
+                                (it.date() == best.chosen[i] ||
+                                    it.date() == best.chosen[i].plusDays(1))
+                        }
+                }
+            val keepsLower = best.chosen.indices.count { plans[it].lower && it !in adjacent }
+            val upperEmphasis =
+                if (keepsLower > 0 || adjacent.isEmpty()) adjacent.toSet()
+                else adjacent.drop(1).toSet()
+            // When upper emphasis removes sessions, rotate the main lower lift across the sessions
+            // that keep lower work so both squat and hinge patterns stay in the block.
+            val kept =
+                best.chosen.indices.filter {
+                    plans[it].lower && plans[it].parity != null && it !in upperEmphasis
+                }
+            val lostPattern =
+                upperEmphasis.any { plans[it].parity != null } &&
+                    kept.isNotEmpty() &&
+                    kept.map { plans[it].parity }.toSet().size == 1 &&
+                    plans.any { p -> p.parity != null && p.parity != plans[kept[0]].parity }
+            val swapped =
+                if (!lostPattern) emptySet()
+                else if (kept.size == 1) if (programmeWeek % 2 == 1) kept.toSet() else emptySet()
+                else kept.filterIndexed { k, _ -> k % 2 == 1 }.toSet()
             for (i in best.chosen.indices) {
                 val day = best.chosen[i]
                 val plan = plans[i]
-                tradeoffs.addAll(conflicts(day, plan.lower, runs, hardActual))
-                if (plan.lower) plannedLowerDates.add(day)
+                var exercises =
+                    if (i in swapped) plan.alternate ?: plan.exercises else plan.exercises
+                var title = "${plan.template} ${i + 1}"
+                val race = ProgrammeAdaptation.raceRelation(day, races)
+                if (race == ProgrammeAdaptation.RaceRelation.ADJACENT) {
+                    exercises =
+                        plan.upperVariant ?: ProgrammeAdaptation.withoutDemandingLower(exercises)
+                    if (plan.upperVariant != null) title += " (upper emphasis)"
+                } else if (i in upperEmphasis) {
+                    exercises = plan.upperVariant!!
+                    title += " (upper emphasis)"
+                } else if (race == ProgrammeAdaptation.RaceRelation.RACE_WEEK) {
+                    exercises = ProgrammeAdaptation.reduceLower(exercises)
+                }
+                exercises =
+                    ProgrammeAdaptation.applyWeek(exercises, weekAdjustments.byWeek[programmeWeek])
+                val lower = lowerConflict(exercises)
+                events.addAll(conflictEvents(day, lower, runs, programmeWeek, i in upperEmphasis))
+                if (lower && day.minusDays(1) in hardActual)
+                    tradeoffs.add(
+                        "Hard lower-body work was actually recorded before ${formatGymProgrammeDate(day)}. Review the proposed session before training."
+                    )
+                if (lower) plannedLowerDates.add(day)
                 sessions.add(
                     GymProgramme.Session(
                         "$id-v$version-$day",
                         day,
-                        "${plan.template} ${i + 1}",
-                        plan.exercises,
-                        explanation(settings, plan.exercises),
+                        title,
+                        exercises,
+                        explanation(settings, exercises),
                     )
                 )
             }
         }
+        tradeoffs.addAll(summariseConflicts(events))
         sessions.sortBy { it.date().toEpochDay() }
         val lowerDates = plannedLowerDates.sortedBy { it.toEpochDay() }
+        val consecutive = linkedMapOf<Pair<DayOfWeek, DayOfWeek>, MutableList<Int>>()
         for (i in 1 until lowerDates.size) {
             val previous = lowerDates[i - 1]
             val day = lowerDates[i]
             if (day.toEpochDay() - previous.toEpochDay() == 1L)
-                tradeoffs.add(
-                    "Planned lower-body strength falls on consecutive days, ${formatGymProgrammeDate(previous)} and ${formatGymProgrammeDate(day)}. Consider moving a session or reducing gym effort; nothing has been removed."
-                )
+                consecutive
+                    .getOrPut(previous.getDayOfWeek() to day.getDayOfWeek()) { mutableListOf() }
+                    .add(((day.toEpochDay() - start.toEpochDay()) / 7).toInt())
         }
+        for ((days, weeks) in consecutive) tradeoffs.add(
+            "Planned lower-body strength falls on consecutive days, ${dayName(days.first)} and ${dayName(days.second)}, ${weekPhrase(weeks)}. Consider moving a session or reducing gym effort; nothing has been removed."
+        )
         if (settings.frequency() > 3 && settings.priority() == GymProgramme.Priority.RUNNING_FIRST)
             tradeoffs.add(
                 "You selected frequent gym training with running first. Working sets are deliberately limited; more days are not inherently better."
             )
-        if (
-            "full gym" !in settings.equipment() &&
-                !available("banded-row", settings.equipment()) &&
-                listOf("dumbbells", "barbell", "cables", "pull-up bar").none {
-                    it in settings.equipment()
+        val pulling =
+            plans.any { p ->
+                p.exercises.any {
+                    val role = ExerciseMetadataCatalog.find(it.exerciseId())?.primaryRole()
+                    role == ExerciseMetadata.Role.HORIZONTAL_PULL ||
+                        role == ExerciseMetadata.Role.VERTICAL_PULL
                 }
-        ) {
+            }
+        if (!pulling && plans.any { it.template != "Lower" && it.template != "Push" }) {
             val trunkPrescribed =
                 plans.any { p ->
                     p.exercises.any {
                         ExerciseCatalog.definition(it.exerciseId())!!.category() == "Core"
                     }
                 }
+            val upperBack =
+                plans.any { p ->
+                    p.exercises.any { it.exerciseId() in ProgrammeSlots.upperBack.preferred }
+                }
             tradeoffs.add(
-                if (trunkPrescribed)
+                if (upperBack)
+                    "No pulling equipment was selected, so this block has no rows or pull-ups. Prone Y raises or band pull-aparts train the upper back and shoulder blades instead; they are not equivalent to rows or pull-ups. A pull-up bar, a secure low bar or a band with a secure anchor would allow them."
+                else if (trunkPrescribed)
                     "No pulling equipment was selected. Trunk work fills a practical slot; it is not equivalent to rows or pull-ups."
                 else
                     "No pulling equipment was selected. This block does not prescribe rows or pull-ups."
@@ -133,6 +273,18 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
         val template: String,
         val exercises: List<GymProgramme.Prescription>,
         val lower: Boolean,
+        val upperVariant: List<GymProgramme.Prescription>?,
+        val parity: Int?,
+        val alternate: List<GymProgramme.Prescription>?,
+    )
+
+    private data class ConflictEvent(
+        val gymDay: DayOfWeek,
+        val relation: String,
+        val run: WorkoutCategory,
+        val runDay: DayOfWeek,
+        val week: Int,
+        val adapted: Boolean,
     )
 
     private class Search(
@@ -214,6 +366,99 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
             return penalty
         }
 
+        /**
+         * True when a planned session's lower-body demand is worth a running conflict note: its
+         * lower-body weighted sets reach [TrainingExposure.PLANNED_LOWER_CONFLICT]. Adductor work
+         * counts (decision 3.3); light accessory work such as calf raises alone does not.
+         */
+        @JvmStatic
+        fun lowerConflict(exercises: List<GymProgramme.Prescription>): Boolean {
+            var lower = 0.0
+            for (prescription in exercises) {
+                val definition = ExerciseCatalog.definition(prescription.exerciseId()) ?: continue
+                val exercise = definition.exercise()
+                if (!ExerciseCatalog.countsTowardsStrengthAnalytics(exercise.id())) continue
+                if (TrainingExposure.lowerBody(exercise))
+                    lower += prescription.sets() * TrainingExposure.demand(exercise).weight
+            }
+            return lower >= TrainingExposure.PLANNED_LOWER_CONFLICT
+        }
+
+        private fun conflictEvents(
+            day: LocalDate,
+            lower: Boolean,
+            runs: List<PlannedWorkout>,
+            week: Int,
+            adapted: Boolean,
+        ): List<ConflictEvent> {
+            val out = mutableListOf<ConflictEvent>()
+            for (run in runs) {
+                if (!demanding(run.category())) continue
+                val relation =
+                    when (run.date()) {
+                        day -> "the same day as"
+                        day.plusDays(1) -> "the day before"
+                        day.minusDays(1) -> "the day after"
+                        else -> continue
+                    }
+                if (!lower && !(adapted && relation != "the day after")) continue
+                out.add(
+                    ConflictEvent(
+                        day.getDayOfWeek(),
+                        relation,
+                        run.category(),
+                        run.date().getDayOfWeek(),
+                        week,
+                        adapted,
+                    )
+                )
+            }
+            return out
+        }
+
+        /** One note per repeating weekly pattern instead of one per session (F25-14). */
+        private fun summariseConflicts(events: List<ConflictEvent>): List<String> {
+            val grouped = linkedMapOf<List<Any>, MutableList<Int>>()
+            for (event in events) grouped
+                .getOrPut(
+                    listOf(event.gymDay, event.relation, event.run, event.runDay, event.adapted)
+                ) {
+                    mutableListOf()
+                }
+                .add(event.week)
+            return grouped.map { (key, weeks) ->
+                val gymDay = dayName(key[0] as DayOfWeek)
+                val relation = key[1] as String
+                val run = categoryName(key[2] as WorkoutCategory)
+                val runDay = dayName(key[3] as DayOfWeek)
+                if (key[4] as Boolean)
+                    "The $gymDay session uses an upper-body emphasis ${weekPhrase(weeks)} because it is $relation $run on $runDay. Lower-body work stays in your other sessions."
+                else {
+                    val advice =
+                        if (relation == "the day after")
+                            "Review recovery and reduce gym effort if needed; nothing has been removed."
+                        else
+                            "Consider separating sessions or reducing gym effort; nothing has been removed."
+                    "Lower-body strength on $gymDay is $relation $run on $runDay ${weekPhrase(weeks)}. $advice"
+                }
+            }
+        }
+
+        internal fun dayName(day: DayOfWeek): String =
+            day.name.lowercase().replaceFirstChar { it.uppercaseChar() }
+
+        private fun categoryName(category: WorkoutCategory): String =
+            category.name.lowercase().replace('_', ' ')
+
+        /** "every week", "in week 3" or "in weeks 1, 2 and 4" for a six-week block. */
+        internal fun weekPhrase(weeks: List<Int>): String {
+            val distinct = weeks.distinct().sorted()
+            if (distinct.size >= 6) return "every week"
+            val labels = distinct.map { (it + 1).toString() }
+            return if (labels.size == 1) "in week ${labels[0]}"
+            else "in weeks ${labels.dropLast(1).joinToString(", ")} and ${labels.last()}"
+        }
+
         @JvmStatic
         fun hasLowerBodyWork(exercises: List<GymProgramme.Prescription>): Boolean =
             exercises.any {
@@ -276,7 +521,16 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                         ?.availableWith(GymNowWorkouts.capabilities(equipment)) != false
             val definition = ExerciseCatalog.definition(id) ?: return false
             val known = id!!
-            if (definition.equipment() in setOf("resistance bands", "stable step"))
+            if (
+                definition.equipment() in
+                    setOf("resistance bands", "stable step", "endless rope machine") ||
+                    // 0.25 Part 8G (F25-28): 0.24 additions describe alternatives in their
+                    // equipment text ("dumbbells or kettlebells"), which never equals a selected
+                    // label, so they are matched on their structured equipment like 0.25 ones.
+                    known in CatalogueAdditions024.ids() ||
+                    CatalogueAdditions025.find(known) != null ||
+                    MobilityCatalogue025.find(known) != null
+            )
                 return ExerciseMetadataCatalog.require(known)
                     .equipment()
                     .availableWith(GymNowWorkouts.capabilities(equipment))
@@ -322,120 +576,51 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
             return true
         }
 
-        private fun choose(
-            equipment: Set<String>,
-            favourites: Set<String>,
-            excluded: Set<String>,
-            oneOffEquipment: Set<Equipment>?,
-            ids: List<String>,
-        ): String {
-            fun compatible(id: String): Boolean =
-                id !in excluded &&
-                    available(id, equipment) &&
-                    (oneOffEquipment == null ||
-                        ExerciseMetadataCatalog.require(id)
-                            .equipment()
-                            .availableWith(oneOffEquipment))
-            for (id in ids) {
-                if (id in favourites && compatible(id)) {
-                    val guide = TechniqueGuide.forExercise(id)
-                    val first = TechniqueGuide.forExercise(ids[0])
-                    if (
-                        guide != null &&
-                            first != null &&
-                            guide.pattern()!! == first.pattern() &&
-                            ExerciseCatalog.definition(id)!!.exercise().measurement() ==
-                                ExerciseCatalog.definition(ids[0])!!.exercise().measurement()
-                    )
-                        return id
-                }
-            }
-            for (id in ids) if (compatible(id)) return id
-            throw IllegalArgumentException(
-                "No suitable exercise fits your equipment and exclusions. Review these preferences; existing programmes are unchanged."
-            )
-        }
-
         private fun prescriptions(
             settings: GymProgramme.Settings,
             template: String,
+            sessionOrdinal: Int,
             lowerSessionOrdinal: Int,
             favourites: Set<String>,
             excluded: Set<String>,
             oneOffEquipment: Set<Equipment>?,
-        ): List<GymProgramme.Prescription> {
-            val equipment = settings.equipment()
-            fun pick(vararg ids: String, machine: String? = null): String {
-                val candidates =
-                    if (machine != null && oneOffEquipment != null && "machines" in equipment)
-                        ids.dropLast(1) + machine + ids.last()
-                    else ids.toList()
-                return choose(equipment, favourites, excluded, oneOffEquipment, candidates)
-            }
-            val ids = mutableListOf<String>()
-            val lower = template == "Lower" || template == "Full body"
-            val upper = template != "Lower"
-            if (lower) {
-                ids.add(
-                    pick(
-                        if (lowerSessionOrdinal % 2 == 0) "back-squat" else "romanian-deadlift",
-                        "goblet-squat",
-                        "deadlift",
-                        "bodyweight-squat",
-                        machine = "leg-press",
-                    )
+        ): Pair<List<GymProgramme.Prescription>, List<String>> {
+            val selection =
+                ProgrammeSlots.select(
+                    template,
+                    settings,
+                    sessionOrdinal,
+                    lowerSessionOrdinal,
+                    favourites,
+                    excluded,
+                    oneOffEquipment,
                 )
-                ids.add(
-                    pick(
-                        if (settings.goal() == GymProgramme.Goal.SUPPORT_RUNNING) "split-squat"
-                        else "hip-thrust",
-                        "reverse-lunge-bodyweight",
-                        "glute-bridge",
-                    )
-                )
+            require(selection.slots.isNotEmpty()) {
+                "No suitable exercise fits your equipment and exclusions. Review these preferences; existing programmes are unchanged."
             }
-            if (upper) {
-                if (template != "Pull")
-                    ids.add(
-                        pick(
-                            "bench-press",
-                            "dumbbell-bench-press",
-                            "push-up",
-                            machine = "machine-chest-press",
-                        )
-                    )
-                if (template != "Push")
-                    ids.add(
-                        pick(
-                            "seated-cable-row",
-                            "dumbbell-row",
-                            "barbell-row",
-                            "banded-row",
-                            "bird-dog",
-                            machine = "machine-row",
-                        )
-                    )
-            }
-            if (settings.goal() == GymProgramme.Goal.SUPPORT_RUNNING && lower)
-                ids.add(pick("standing-calf-raise", "single-leg-calf-raise-bodyweight"))
-            if (settings.minutes() >= 45 && ids.size < 5 && "plank" !in excluded) ids.add("plank")
-            if (settings.minutes() >= 60 && upper)
-                ids.add(
-                    pick(
-                        if (template == "Pull") "barbell-curl" else "overhead-press",
-                        "dumbbell-shoulder-press",
-                        "dead-bug",
-                    )
-                )
-            return prescriptionsForIds(settings, ids, favourites)
+            return prescriptionsForIds(
+                settings,
+                selection.slots.map { it.second },
+                favourites,
+                compact = ProgrammeSlots.compact(settings, sessionOrdinal, lowerSessionOrdinal),
+            ) to selection.notes
         }
 
-        /** The same target and time budget also serve an explicitly focused one-off workout. */
+        /**
+         * Targets for each exercise, fitted to the session length by [ProgrammeTime]. The same
+         * targets and time model also serve an explicitly focused one-off workout.
+         *
+         * Main and secondary lifts use the goal's repetition range and rest. Accessories
+         * (isolation, trunk, calf, hip-stability, scapular and carry work) use 8–12 repetitions
+         * (10–15 for muscle building) and shorter rest, because 4–6 repetition targets suit heavy
+         * compound lifts rather than a plank or a curl. Power exercises use 3–5 fast repetitions.
+         */
         internal fun prescriptionsForIds(
             settings: GymProgramme.Settings,
             ids: List<String>,
             favourites: Set<String>,
             conservativeTimeBudget: Boolean = false,
+            compact: Boolean = false,
         ): List<GymProgramme.Prescription> {
             var sets =
                 if (
@@ -449,65 +634,84 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                     settings.priority() == GymProgramme.Priority.RUNNING_FIRST
             )
                 sets = 2
+            if (settings.minutes() <= 20 || compact) sets = minOf(sets, 2)
+            val out = mutableListOf<GymProgramme.Prescription>()
+            val budget =
+                (settings.minutes() * 60 * (if (conservativeTimeBudget) 0.85 else 1.0)).toInt()
+            var used = ProgrammeTime.warmUpSeconds(settings.minutes())
+            for (id in ids.toSet()) {
+                if (out.size >= ProgrammeTime.MAX_EXERCISES) break
+                val prescription = prescription(settings, id, sets, favourites)
+                val cost = ProgrammeTime.exerciseSeconds(prescription)
+                if (used + cost > budget && out.isNotEmpty()) continue
+                if (out.sumOf { it.sets() } + prescription.sets() > ProgrammeTime.MAX_SESSION_SETS)
+                    break
+                used += cost
+                out.add(prescription)
+            }
+            return Immutable.copyList(out)
+        }
+
+        private fun prescription(
+            settings: GymProgramme.Settings,
+            id: String,
+            sets: Int,
+            favourites: Set<String>,
+        ): GymProgramme.Prescription {
+            val goal = settings.goal()
+            val accessory = ProgrammeTime.accessory(id)
+            val power = ProgrammeTime.power(id)
+            val heavyGoal = goal == GymProgramme.Goal.STRENGTH || goal == GymProgramme.Goal.POWER
             val minimum =
-                when (settings.goal()) {
-                    GymProgramme.Goal.STRENGTH -> 4
-                    GymProgramme.Goal.POWER -> 3
-                    GymProgramme.Goal.MUSCLE -> 8
+                when {
+                    power -> 3
+                    accessory -> if (goal == GymProgramme.Goal.MUSCLE) 10 else 8
+                    goal == GymProgramme.Goal.STRENGTH -> 4
+                    goal == GymProgramme.Goal.POWER -> 3
+                    goal == GymProgramme.Goal.MUSCLE -> 8
                     else -> 6
                 }
             val maximum =
-                when (settings.goal()) {
-                    GymProgramme.Goal.STRENGTH -> 6
-                    GymProgramme.Goal.POWER -> 5
-                    GymProgramme.Goal.MUSCLE -> 12
+                when {
+                    power -> 5
+                    accessory -> if (goal == GymProgramme.Goal.MUSCLE) 15 else 12
+                    goal == GymProgramme.Goal.STRENGTH -> 6
+                    goal == GymProgramme.Goal.POWER -> 5
+                    goal == GymProgramme.Goal.MUSCLE -> 12
                     else -> 10
                 }
             val minRpe = if (settings.experience() == GymProgramme.Experience.BEGINNER) 5 else 6
             val maxRpe = if (settings.priority() == GymProgramme.Priority.RUNNING_FIRST) 7 else 8
             val rest =
-                if (
-                    settings.goal() == GymProgramme.Goal.STRENGTH ||
-                        settings.goal() == GymProgramme.Goal.POWER
-                )
-                    150
-                else 90
-            val out = mutableListOf<GymProgramme.Prescription>()
-            var budget = settings.minutes() - 6
-            for (id in ids.toSet()) {
-                val cost =
-                    if (conservativeTimeBudget) (sets * (rest + 60) + 119) / 60
-                    else sets * (rest / 60 + 1) + 1
-                if (budget < cost && out.isNotEmpty()) break
-                budget -= cost
-                val profile = ExerciseCatalog.definition(id)!!.exercise().measurement()
-                val intent =
-                    if (settings.goal() == GymProgramme.Goal.POWER) {
-                        if (settings.experience() == GymProgramme.Experience.BEGINNER)
-                            "Develop controlled fundamentals before adding power work. No maximal testing."
-                        else
-                            "Use a manageable moderate load, controlled lowering and an intentionally fast upward phase. Stop before speed or control deteriorates."
-                    } else
-                        "Choose a manageable load or variation within the effort range; progression is optional." +
-                            if (id in favourites)
-                                " This suitable exercise is one of your favourites."
-                            else ""
-                out.add(
-                    GymProgramme.Prescription(
-                        id,
-                        sets,
-                        if (profile.usesReps()) minimum else 0,
-                        if (profile.usesReps()) maximum else 0,
-                        if (profile.usesDuration()) 30 else null,
-                        if (profile.usesDistance()) 30.0 else null,
-                        minRpe,
-                        maxRpe,
-                        rest,
-                        intent,
-                    )
-                )
-            }
-            return Immutable.copyList(out)
+                when {
+                    power -> 120
+                    accessory -> if (heavyGoal) 90 else 60
+                    heavyGoal -> 150
+                    else -> 90
+                }
+            val profile = ExerciseCatalog.definition(id)!!.exercise().measurement()
+            val intent =
+                if (goal == GymProgramme.Goal.POWER) {
+                    if (settings.experience() == GymProgramme.Experience.BEGINNER)
+                        "Develop controlled fundamentals before adding power work. No maximal testing."
+                    else
+                        "Use a manageable moderate load, controlled lowering and an intentionally fast upward phase. Stop before speed or control deteriorates."
+                } else
+                    "Choose a manageable load or variation within the effort range; progression is optional." +
+                        if (id in favourites) " This suitable exercise is one of your favourites."
+                        else ""
+            return GymProgramme.Prescription(
+                id,
+                sets,
+                if (profile.usesReps()) minimum else 0,
+                if (profile.usesReps()) maximum else 0,
+                if (profile.usesDuration()) 30 else null,
+                if (profile.usesDistance()) 30.0 else null,
+                minRpe,
+                maxRpe,
+                rest,
+                intent,
+            )
         }
 
         private fun explanation(

@@ -42,6 +42,11 @@ object ExerciseSearch {
         if (name.contains(query)) return 3
         val definition = ExerciseCatalog.definition(exercise.id())
         if (definition != null) {
+            if (
+                query in setOf("q-rope", "qrope", "q rope") &&
+                    exercise.id() in RopeEquipment.compatibleGenericIds
+            )
+                return 6
             // An exact alias outranks one that merely contains the query (0.24).
             if (definition.aliases().any { normal(it) == query }) return 4
             if (definition.aliases().any { normal(it).contains(query) }) return 5

@@ -133,6 +133,21 @@ fun SharedStrengthTodayScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
 
+        // 0.25 Part 8G (F25-13): advice about missed sessions; the plan itself is unchanged.
+        summary.missed()?.let { missed ->
+            Box(Modifier.testTag("strength-missed-session")) {
+                SemanticCard(Tile.Insight) {
+                    Text(
+                        if (missed.missed.size == 1) "Missed session"
+                        else "${missed.missed.size} missed sessions",
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    Text(missed.message)
+                    TextButton(onClick = { open("gym") }) { Text("Review programme") }
+                }
+            }
+        }
+
         summary.recommendation()?.let { advice ->
             SemanticCard(Tile.Insight) {
                 Text("Coach", style = MaterialTheme.typography.titleMedium)

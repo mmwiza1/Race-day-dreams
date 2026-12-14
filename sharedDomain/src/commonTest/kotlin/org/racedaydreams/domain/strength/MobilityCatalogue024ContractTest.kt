@@ -9,11 +9,11 @@ class MobilityCatalogue024ContractTest {
     private val at = Instants.ofEpochSecond(1794218400)
 
     @Test
-    fun mobilityEntriesAreAppendedLastWithGuidesMapsAndArt() {
+    fun mobilityEntriesKeepTheirPublishedOrderWithGuidesMapsAndArt() {
         val all = ExerciseCatalog.definitions().map { it.exercise().id() }
         assertEquals(9, ids.size)
-        assertEquals(311, all.size)
-        assertEquals(ids.toList(), all.takeLast(9))
+        assertEquals(375, all.size)
+        assertEquals(ids.toList(), all.subList(302, 311))
         for (id in ids) {
             assertNotNull(ExerciseInstructionCatalog.find(id), id)
             assertNotNull(MuscleTargetCatalog.find(id), id)
@@ -26,7 +26,7 @@ class MobilityCatalogue024ContractTest {
         val excluded = MobilityCatalogue024.analyticsExcluded()
         assertEquals(8, excluded.size)
         assertTrue("bodyweight-tibialis-raise" !in excluded)
-        val earlier = ExerciseCatalog.definitions().map { it.exercise().id() } - ids
+        val earlier = ExerciseCatalog.definitions().take(302).map { it.exercise().id() }
         assertTrue(earlier.all { ExerciseCatalog.countsTowardsStrengthAnalytics(it) })
         assertTrue(excluded.none { ExerciseCatalog.countsTowardsStrengthAnalytics(it) })
         assertTrue(ExerciseCatalog.countsTowardsStrengthAnalytics("my-custom-move"))
@@ -110,7 +110,14 @@ class MobilityCatalogue024ContractTest {
 
     @Test
     fun mobilityIsNeverGeneratedAndRoutinesLinkToRealEntries() {
-        assertTrue(ids.all { ExerciseCatalog.excludedFromAutomaticGeneration(it) })
+        // Mobility is never generated as strength work. The bodyweight tibialis raise is the one
+        // strengthening entry, approved for running-support calf slots by the issue #65 review.
+        assertTrue(
+            (ids - "bodyweight-tibialis-raise").all {
+                ExerciseCatalog.excludedFromAutomaticGeneration(it)
+            }
+        )
+        assertFalse(ExerciseCatalog.excludedFromAutomaticGeneration("bodyweight-tibialis-raise"))
         for ((_, id) in MobilityCatalogue024.routineLinks) assertNotNull(
             ExerciseCatalog.definition(id),
             id,

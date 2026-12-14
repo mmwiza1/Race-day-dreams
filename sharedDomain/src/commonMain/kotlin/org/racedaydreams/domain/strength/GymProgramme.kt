@@ -40,6 +40,37 @@ data class GymProgramme(
         RIR,
     }
 
+    companion object {
+        /**
+         * Every equipment label the app offers, in display order. The one list shared by settings
+         * validation, Gym Now and the programme screens (0.25 Part 8B, F25-01). Specialist labels
+         * (the endless rope machine) are never implied by "full gym" or "machines".
+         */
+        @kotlin.jvm.JvmField
+        val SUPPORTED_EQUIPMENT: List<String> =
+            listOf(
+                "bodyweight",
+                "dumbbells",
+                "barbell",
+                "squat rack",
+                "bench",
+                "machines",
+                "cables",
+                "kettlebells",
+                "pull-up bar",
+                "trap bar",
+                "sled",
+                "resistance bands",
+                "band anchor",
+                "stable step",
+                "full gym",
+                "endless rope machine",
+                "q-rope",
+                "medicine ball",
+                "weight plate",
+            )
+    }
+
     data class Settings(
         private val goal: Goal?,
         private val priority: Priority?,
@@ -58,29 +89,15 @@ data class GymProgramme(
             days = Immutable.copySet(days ?: throw NullPointerException())
             equipment = Immutable.copySet(equipment ?: throw NullPointerException())
             require(
-                frequency in 1..6 && frequency <= days!!.size && minutes in listOf(30, 45, 60, 75)
+                frequency in 1..6 &&
+                    frequency <= days!!.size &&
+                    minutes in listOf(20, 30, 45, 60, 75)
             ) {
                 "Choose 1–6 available days and a supported session length."
             }
-            val supported =
-                listOf(
-                    "bodyweight",
-                    "dumbbells",
-                    "barbell",
-                    "squat rack",
-                    "bench",
-                    "machines",
-                    "cables",
-                    "kettlebells",
-                    "pull-up bar",
-                    "trap bar",
-                    "sled",
-                    "resistance bands",
-                    "band anchor",
-                    "stable step",
-                    "full gym",
-                )
-            require(equipment!!.all { it in supported }) { "Unsupported equipment selection." }
+            require(equipment!!.all { it in SUPPORTED_EQUIPMENT }) {
+                "Unsupported equipment selection."
+            }
         }
 
         fun goal(): Goal = goal!!

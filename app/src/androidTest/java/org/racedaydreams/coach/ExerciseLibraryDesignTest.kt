@@ -145,7 +145,7 @@ class ExerciseLibraryDesignTest {
                     var section by remember { mutableStateOf("Overview") }
                     Column(Modifier.width(280.dp)) {
                         CoachSectionTabs(
-                            listOf("Overview", "How to do it", "History", "PBs"),
+                            listOf("Overview", "How to do it", "History", "Progress"),
                             section,
                         ) {
                             section = it
@@ -157,7 +157,7 @@ class ExerciseLibraryDesignTest {
         }
         compose.onNodeWithText("How to do it").performScrollTo().performClick().assertIsSelected()
         compose.onNodeWithText("Section: How to do it").assertIsDisplayed()
-        compose.onNodeWithText("PBs").performScrollTo().performClick().assertIsSelected()
-        compose.onNodeWithText("Section: PBs").assertIsDisplayed()
+        compose.onNodeWithText("Progress").performScrollTo().performClick().assertIsSelected()
+        compose.onNodeWithText("Section: Progress").assertIsDisplayed()
     }
 }

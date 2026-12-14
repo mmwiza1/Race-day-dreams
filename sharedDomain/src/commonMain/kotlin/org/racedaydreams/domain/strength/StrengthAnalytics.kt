@@ -85,8 +85,12 @@ object StrengthAnalytics {
         val region =
             if (lower == 0) StrengthExercise.Region.UPPER
             else if (upper == 0) StrengthExercise.Region.LOWER else StrengthExercise.Region.FULL
+        // 0.25 Part 8B (F25-07): without any recorded effort, a session is judged from its logged
+        // content. Missing effort is not low effort, and recorded effort is never overridden.
+        val exposure = TrainingExposure.session(session)
         val involvement =
             if (lower >= 3 && hardLower) Involvement.HIGH
+            else if (!exposure.effortRecorded() && exposure.substantialLower()) Involvement.HIGH
             else if (lower > 0) Involvement.MODERATE else Involvement.LOW
         return Context(
             region,
@@ -96,7 +100,7 @@ object StrengthAnalytics {
             involvement,
             Immutable.list(
                 "$lower working sets involved the lower body.",
-                "Effort uses recorded session/set RPE or an approximate 10−RIR conversion; load alone does not establish fatigue. This is coaching context, not a physiological measurement.",
+                "Effort uses recorded session/set RPE or an approximate 10−RIR conversion. When no effort is recorded, a large amount of demanding lower-body work is treated as hard from the logged exercises and sets. This is coaching context, not a physiological measurement.",
             ),
         )
     }
@@ -116,81 +120,75 @@ object StrengthAnalytics {
     fun estimatedOneRepMax(exercise: StrengthExercise?, set: StrengthSession.SetEntry?): Double? =
         StrengthRecordPolicy.estimatedOneRepMax(exercise, set)
 
+    /**
+     * The older category-labelled projection, kept for its existing screens. Since 0.25 Part 8C it
+     * is derived from [StrengthRecords], the single record engine, so mobility exercises, unloaded
+     * machine settings and incomparable load bases are handled identically everywhere (F25-05).
+     * Categories gain a suffix only where a history is not the ordinary one: "each weight" for
+     * per-implement loads, "as recorded" for pre-0.24 sets whose weight meaning is unknown, and the
+     * configuration label for exercises that declare several.
+     */
     @JvmStatic
     fun progression(sessions: List<StrengthSession>): List<Record> {
-        val sorted =
-            sessions.sortedWith(compareBy<StrengthSession> { it.startedAt() }.thenBy { it.id() })
-        val best = mutableMapOf<String, Double>()
-        val history = mutableListOf<Record>()
-        for (session in sorted) for (block in session.exercises()) for (set in block.sets()) if (
-            !set.warmUp()
-        ) {
-            val exercise = block.exercise()
-            if (!exercise.measurement().usesReps()) {
-                val duration = set.durationSeconds()
-                val value = duration?.toDouble() ?: set.distanceMetres()!!
-                var unit = if (duration != null) "Duration seconds" else "Distance metres"
-                if (exercise.measurement().usesLoad()) unit += " at ${set.kilograms()} kg"
-                award(history, best, exercise, unit, value, set, session)
-            } else if (exercise.mode() == StrengthExercise.Mode.BODYWEIGHT)
-                award(
-                    history,
-                    best,
-                    exercise,
-                    "Bodyweight reps",
-                    set.reps().toDouble(),
-                    set,
-                    session,
+        if (sessions.isEmpty()) return emptyList()
+        // Every supplied session counts: the latest start, nanoseconds included, is the cutoff.
+        val asOf = sessions.map { it.startedAt() }.reduce { a, b -> if (b.isAfter(a)) b else a }
+        val notes = HashMap<String, String?>()
+        for (session in sessions) notes[session.id()] = session.notes()
+        val out = mutableListOf<Record>()
+        for (point in StrengthRecords.progression(sessions, asOf)) {
+            val key = point.key()!!
+            val set = point.actual()!!
+            val exercise = point.exercise()!!
+            val prefix =
+                if (exercise.mode() == StrengthExercise.Mode.WEIGHTED_BODYWEIGHT) "Added load"
+                else "Load"
+            val base =
+                when (key.kind()!!) {
+                    StrengthRecords.Kind.HEAVIEST_LOAD -> prefix
+                    StrengthRecords.Kind.EXACT_REPETITIONS_LOAD ->
+                        if (set.reps() in listOf(1, 3, 5, 6, 8, 10)) "$prefix × ${set.reps()}"
+                        else null
+                    StrengthRecords.Kind.ESTIMATED_ONE_REP_MAX -> "Estimated 1RM"
+                    StrengthRecords.Kind.BODYWEIGHT_REPETITIONS -> "Bodyweight reps"
+                    StrengthRecords.Kind.DURATION ->
+                        "Duration seconds" +
+                            (if (exercise.measurement().usesLoad()) " at ${set.kilograms()} kg"
+                            else "")
+                    StrengthRecords.Kind.DISTANCE ->
+                        "Distance metres" +
+                            (if (exercise.measurement().usesLoad()) " at ${set.kilograms()} kg"
+                            else "")
+                    StrengthRecords.Kind.REPETITIONS_AT_LOAD -> null
+                } ?: continue
+            val qualifier = StrengthRecords.qualifiers(key)
+            val category =
+                if (qualifier.isEmpty()) base else "$base (${qualifier.joinToString(", ")})"
+            out.add(
+                Record(
+                    exercise.id(),
+                    category,
+                    point.value(),
+                    set.kilograms(),
+                    set.reps(),
+                    point.at(),
+                    point.workoutId(),
+                    set.id(),
+                    notes[point.workoutId()],
                 )
-            else {
-                val prefix =
-                    if (exercise.mode() == StrengthExercise.Mode.WEIGHTED_BODYWEIGHT) "Added load"
-                    else "Load"
-                award(history, best, exercise, prefix, set.kilograms(), set, session)
-                if (set.reps() in listOf(1, 3, 5, 6, 8, 10))
-                    award(
-                        history,
-                        best,
-                        exercise,
-                        "$prefix × ${set.reps()}",
-                        set.kilograms(),
-                        set,
-                        session,
-                    )
-                val estimate = estimatedOneRepMax(exercise, set)
-                if (estimate != null)
-                    award(history, best, exercise, "Estimated 1RM", estimate, set, session)
-            }
+            )
         }
-        return Immutable.copyList(history)
+        return Immutable.copyList(out)
     }
 
-    private fun award(
-        history: MutableList<Record>,
-        best: MutableMap<String, Double>,
-        exercise: StrengthExercise,
-        category: String,
-        value: Double,
-        set: StrengthSession.SetEntry,
-        session: StrengthSession,
-    ) {
-        val key = "${exercise.id()}:$category"
-        if (value <= 0 || value <= (best[key] ?: -1.0) + 0.0000001) return
-        best[key] = value
-        history.add(
-            Record(
-                exercise.id(),
-                category,
-                value,
-                set.kilograms(),
-                set.reps(),
-                session.startedAt(),
-                session.id(),
-                set.id(),
-                session.notes(),
-            )
-        )
-    }
+    /**
+     * Headline record categories: heaviest load, bodyweight repetitions, duration and distance.
+     * Estimates and repetition-specific records are shown in detail but are not counted as new
+     * personal bests in summaries, matching [StrengthRecords.headline].
+     */
+    @JvmStatic
+    fun headlineCategory(category: String?): Boolean =
+        category != null && !category.startsWith("Estimated 1RM") && " × " !in category
 
     @JvmStatic
     fun hardLowerBodyDates(sessions: List<StrengthSession>): Set<LocalDate> =

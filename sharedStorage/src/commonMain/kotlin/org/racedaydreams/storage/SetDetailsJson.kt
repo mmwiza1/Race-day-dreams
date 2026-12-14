@@ -13,13 +13,16 @@ internal object SetDetailsJson {
     const val DROP_SET = "dropSet"
     const val COUNT_BASIS = "countBasis"
     const val LOAD_BASIS = "loadBasis"
-    val keys = setOf(SETTING, DROP_SET, COUNT_BASIS, LOAD_BASIS)
+    /** 0.25 Part 8C: equipment configuration identifier, written only when present. */
+    const val CONFIGURATION = "configuration"
+    val keys = setOf(SETTING, DROP_SET, COUNT_BASIS, LOAD_BASIS, CONFIGURATION)
 
     fun write(builder: JsonObjectBuilder, set: StrengthSession.SetEntry) {
         set.setting()?.let { builder.put(SETTING, it) }
         if (set.dropSet()) builder.put(DROP_SET, true)
         set.countBasis()?.let { builder.put(COUNT_BASIS, it.name) }
         set.loadBasis()?.let { builder.put(LOAD_BASIS, it.name) }
+        set.configuration()?.let { builder.put(CONFIGURATION, it) }
     }
 
     /** Strict guard: exactly [base] plus any subset of the optional detail keys. */
@@ -40,12 +43,18 @@ internal object SetDetailsJson {
             row[DROP_SET]?.let {
                 (it as? JsonPrimitive)?.booleanOrNull ?: GymStoredJson.invalid(DROP_SET)
             } ?: false
+        val configuration =
+            row[CONFIGURATION]?.let {
+                (it as? JsonPrimitive)?.takeIf { p -> p.isString }?.content
+                    ?: GymStoredJson.invalid(CONFIGURATION)
+            }
         return set.withDetails(
-            setting,
-            drop,
-            row[COUNT_BASIS]?.let { choice<ExerciseConventions.Count>(it, COUNT_BASIS) },
-            row[LOAD_BASIS]?.let { choice<ExerciseConventions.Load>(it, LOAD_BASIS) },
-        )
+                setting,
+                drop,
+                row[COUNT_BASIS]?.let { choice<ExerciseConventions.Count>(it, COUNT_BASIS) },
+                row[LOAD_BASIS]?.let { choice<ExerciseConventions.Load>(it, LOAD_BASIS) },
+            )
+            .withConfiguration(configuration)
     }
 
     private inline fun <reified T : Enum<T>> choice(value: JsonElement, key: String): T {

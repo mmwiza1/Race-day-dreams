@@ -36,6 +36,43 @@ class HistoricalStrengthLogTest {
     }
 
     @Test
+    fun marchDraftAndSavedEditKeepTheEquipmentConfiguration() {
+        val march = ExerciseCatalog.definition("overhead-march")!!.exercise()
+        val draft =
+            GymSetDraft(
+                "march-set",
+                kilograms = "12",
+                repetitions = "8",
+                configuration = "double-kettlebell",
+            )
+        val set = SharedGymNowCoordinator.gymDraftSet(march, draft, MassUnit.KG)
+        val revised =
+            SharedGymNowCoordinator.gymDraftSet(
+                march,
+                draft.copy(repetitions = "9"),
+                MassUnit.KG,
+                set,
+            )
+        assertEquals("double-kettlebell", revised.configuration())
+        assertEquals(set.id(), revised.id())
+        assertEquals(9, revised.reps())
+        assertEquals(ExerciseConventions.Load.EACH_IMPLEMENT, revised.loadBasis())
+        val old = set.withConfiguration(null)
+        val legacyEdit =
+            SharedGymNowCoordinator.gymDraftSet(
+                march,
+                draft.copy(configuration = null),
+                MassUnit.KG,
+                old,
+            )
+        assertNull(legacyEdit.configuration())
+        assertEquals(
+            "12.0 kg each × 8 reps/side · Configuration not recorded",
+            historicalSetText(legacyEdit, MassUnit.KG, march.id()) { it.toString() },
+        )
+    }
+
+    @Test
     fun invalidNumbersAreRejected() {
         assertFailsWith<IllegalArgumentException> {
             SharedGymNowCoordinator.gymDraftSet(

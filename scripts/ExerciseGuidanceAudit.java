@@ -12,7 +12,13 @@ class ExerciseGuidanceAudit {
             String id=definition.exercise().id();var guide=TechniqueGuide.forExercise(id);var art=TechniqueIllustrations.forExercise(id);
             if(guide==null||art==null){missing.add(id);continue;}
             if(guide.setup().trim().isEmpty()||guide.movement().trim().isEmpty()||guide.cues().isEmpty()||guide.cues().stream().anyMatch(String::isBlank)||guide.mistakes().isEmpty()||guide.mistakes().stream().anyMatch(String::isBlank)||guide.muscles().trim().isEmpty())throw new IllegalStateException("Incomplete text: "+id);
-            check(root,art);complete++;
+            check(root,art);
+            for(var configuration:ExerciseConfigurations.of(id)) {
+                if (configuration.getArtwork()==null || configuration.getInstructions()==null)
+                    throw new IllegalStateException("Incomplete configured guidance: "+id+"/"+configuration.getId());
+                check(root,configuration.getArtwork());
+            }
+            complete++;
         }
         var routineMissing=new ArrayList<String>();
         for(var movement:RunningRoutines.MOVEMENTS) {var art=TechniqueIllustrations.forRoutine(movement.id());if(art==null)routineMissing.add(movement.id());else check(root,art);}

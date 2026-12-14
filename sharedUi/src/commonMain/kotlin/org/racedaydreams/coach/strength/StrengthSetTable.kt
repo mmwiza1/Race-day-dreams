@@ -68,7 +68,7 @@ class StrengthSetEntry(
     val modifier: Modifier = Modifier,
 )
 
-private class SetColumns(exercise: StrengthExercise, val mass: MassUnit, val yards: Boolean) {
+private class SetColumns(val exercise: StrengthExercise, val mass: MassUnit, val yards: Boolean) {
     private val profile = exercise.measurement()
     private val perHand = exercise.id() == "farmers-carry" || exercise.id() == "suitcase-carry"
     /** Full label, used by screen readers and the stacked layout. */
@@ -241,7 +241,11 @@ private fun SetRow(
             ?: set.rpe()?.let { "RPE ${StrengthPrescriptionText.number(it)}" }
     // 0.24 Part 7D: drop set, setting and basis appear only on sets entered with them.
     val note =
-        listOfNotNull("Warm-up".takeIf { set.warmUp() }, SetDetailsPolicy.extras(set), effort)
+        listOfNotNull(
+                "Warm-up".takeIf { set.warmUp() },
+                SetDetailsPolicy.extras(set, columns.exercise.id()),
+                effort,
+            )
             .joinToString(" · ")
     val load = columns.loadLabel?.let { columns.load(set) + SetDetailsPolicy.loadSuffix(set) }
     val amount =

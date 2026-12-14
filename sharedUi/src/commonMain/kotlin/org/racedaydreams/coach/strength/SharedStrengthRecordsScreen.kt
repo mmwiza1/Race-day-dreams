@@ -260,14 +260,21 @@ private fun RecordResult(
 }
 
 /** Record text with injected platform date and number formatting. */
-private class RecordText(
+internal class RecordText(
     val unit: MassUnit,
     val date: (org.racedaydreams.domain.time.LocalDate) -> String,
     val decimal: (Double) -> String,
 ) {
     fun mass(kg: Double) = "${decimal(unit.fromKilograms(kg))} ${unit.name.lowercase()}"
 
-    fun label(record: StrengthRecords.Point): String =
+    /** The record label plus its history qualifier, such as "(each weight)" (0.25 Part 8C). */
+    fun label(record: StrengthRecords.Point): String {
+        val qualifiers = StrengthRecords.qualifiers(record.key()!!)
+        val base = baseLabel(record)
+        return if (qualifiers.isEmpty()) base else "$base (${qualifiers.joinToString(", ")})"
+    }
+
+    private fun baseLabel(record: StrengthRecords.Point): String =
         when (record.key()!!.kind()!!) {
             StrengthRecords.Kind.HEAVIEST_LOAD ->
                 if (record.exercise()!!.mode() == StrengthExercise.Mode.WEIGHTED_BODYWEIGHT)
@@ -284,6 +291,17 @@ private class RecordText(
                 "Furthest recorded distance" +
                     (record.key()!!.load()?.let { " at ${mass(it)}" } ?: "")
             StrengthRecords.Kind.ESTIMATED_ONE_REP_MAX -> "Estimated one-repetition maximum"
+        }
+
+    /** Short form for tiles and rows, such as "75 kg × 5"; [value] spells it out. */
+    fun compactValue(record: StrengthRecords.Point): String =
+        when (record.key()!!.kind()!!) {
+            StrengthRecords.Kind.HEAVIEST_LOAD,
+            StrengthRecords.Kind.EXACT_REPETITIONS_LOAD ->
+                "${mass(record.actual()!!.kilograms())} × ${record.actual()!!.reps()}"
+            StrengthRecords.Kind.REPETITIONS_AT_LOAD,
+            StrengthRecords.Kind.BODYWEIGHT_REPETITIONS -> "${record.actual()!!.reps()} reps"
+            else -> value(record)
         }
 
     fun value(record: StrengthRecords.Point): String =

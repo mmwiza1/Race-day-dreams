@@ -654,7 +654,7 @@ private fun OneOffWorkoutPicker(
             horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
             verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
         ) {
-            listOf(30, 45, 60, 75).forEach { value ->
+            listOf(20, 30, 45, 60, 75).forEach { value ->
                 CoachFilterChip(
                     selected = minutes == value,
                     onClick = {
@@ -691,7 +691,12 @@ private fun OneOffWorkoutPicker(
                         showPreview = false
                     },
                     enabled = enabled,
-                    label = { Text(value.replaceFirstChar { it.titlecase() }) },
+                    label = {
+                        Text(
+                            if (value == "q-rope") "Q-Rope"
+                            else value.replaceFirstChar { it.titlecase() }
+                        )
+                    },
                 )
             }
         }
@@ -1021,26 +1026,7 @@ private fun GeneratedExerciseCard(
     }
 }
 
-private val GYM_EQUIPMENT =
-    listOf(
-        "bodyweight",
-        "dumbbells",
-        "barbell",
-        "squat rack",
-        "bench",
-        "machines",
-        "cables",
-        "kettlebells",
-        "pull-up bar",
-        "trap bar",
-        "sled",
-        "resistance bands",
-        "band anchor",
-        "stable step",
-        "full gym",
-        // Specialist: never implied by "full gym" or "machines" (0.24 Part 7D).
-        "endless rope machine",
-    )
+private val GYM_EQUIPMENT = GymProgramme.SUPPORTED_EQUIPMENT
 
 private fun gymEnumLabel(value: String) =
     value.lowercase().replace('_', ' ').replaceFirstChar { it.titlecase() }

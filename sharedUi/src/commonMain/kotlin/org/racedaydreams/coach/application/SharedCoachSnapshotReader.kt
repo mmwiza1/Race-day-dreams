@@ -15,8 +15,6 @@ import org.racedaydreams.domain.coaching.AdaptiveCoaching
 import org.racedaydreams.domain.coaching.CoachingRepository
 import org.racedaydreams.domain.coaching.PlannedWorkoutRepository
 import org.racedaydreams.domain.coaching.WeeklyCoaching
-import org.racedaydreams.domain.strength.StrengthAnalytics
-import org.racedaydreams.domain.strength.StrengthSession
 import org.racedaydreams.domain.time.*
 import org.racedaydreams.health.HealthAvailability
 import org.racedaydreams.storage.SqliteCoachSnapshotReads
@@ -39,24 +37,6 @@ class SharedCoachSnapshotReader(
     private val ioDispatcher: CoroutineDispatcher = applicationIoDispatcher(),
     private val snapshotReads: SqliteCoachSnapshotReads? = null,
 ) {
-    private var progressionHistory = emptyList<StrengthSession>()
-    private var progressionRecords = emptyList<StrengthAnalytics.Record>()
-
-    /** The time-sensitive cutoffs stay in StrengthTodaySummary. This memo only covers actuals. */
-    private fun strengthProgression(actual: List<StrengthSession>): List<StrengthAnalytics.Record> {
-        if (snapshotReads == null) return StrengthAnalytics.progression(actual)
-        if (actual == progressionHistory) return progressionRecords
-        val records = StrengthAnalytics.progression(actual)
-        if (actual.size <= 4096 && records.size <= 4096) {
-            progressionHistory = actual
-            progressionRecords = records
-        } else {
-            progressionHistory = emptyList()
-            progressionRecords = emptyList()
-        }
-        return records
-    }
-
     suspend fun read(readHealthAccess: Boolean = true): CoachUiState {
         val permissions =
             if (readHealthAccess && sources.healthAvailability() == HealthAvailability.AVAILABLE) {
@@ -158,7 +138,6 @@ class SharedCoachSnapshotReader(
                             associations,
                             today,
                             now,
-                            ::strengthProgression,
                         )
                     else
                         org.racedaydreams.domain.presentation.StrengthTodaySummary.from(
@@ -167,7 +146,7 @@ class SharedCoachSnapshotReader(
                             associations,
                             today,
                             now,
-                            ::strengthProgression,
+                            currentPlan?.plan()?.workouts().orEmpty(),
                         )
                 CoachUiState(
                     loading = false,
