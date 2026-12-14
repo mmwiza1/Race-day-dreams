@@ -1,0 +1,342 @@
+{
+  "benchmark": "app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+  "sourceLibrary": "docs/exercise-artwork/reference-library/athlete-reference-sheet.png",
+  "baseline": "946a9377ab488b0aab711962ce60d1d67934b7b3",
+  "scoreWeights": {
+    "anatomy": 25,
+    "rendering": 20,
+    "consistency": 20,
+    "mechanics": 20,
+    "identity": 10,
+    "composition": 5
+  },
+  "minimumAuthorScore": 90,
+  "minimumCriterionFraction": 0.8,
+  "assets": {
+    "a-march": {
+      "source": {
+        "path": "source/a-march.png",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "format": "PNG",
+        "bytes": 1545073,
+        "sha256": "653480432efad59d2dca9ad2a6ffcfa8999135eabe7d867e7b655a189123b2b0"
+      },
+      "sourceProvenance": {
+        "method": "OpenAI image generation; original illustration based on Race Day Dreams references and researched text cues",
+        "generationId": "exec-2435260a-1e1b-4b85-99a6-3e0aee02f0d0",
+        "refs": [
+          "app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+          "docs/exercise-artwork/reference-library/athlete-reference-sheet.png"
+        ],
+        "thirdPartyImageInputs": []
+      },
+      "webpQuality": 84,
+      "scores": {
+        "anatomy": 24,
+        "rendering": 19,
+        "consistency": 19,
+        "mechanics": 19,
+        "identity": 9,
+        "composition": 5
+      },
+      "authorScore": 95,
+      "reviewStatus": "AUTHOR_PASS_OWNER_PENDING",
+      "export": {
+        "path": "webp/guide_a_march.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "format": "WEBP",
+        "bytes": 39566,
+        "sha256": "43268882d7270f627f74d71954b864e8210334363527e6c851b2b60b1169762b"
+      }
+    },
+    "a-skip": {
+      "source": {
+        "path": "source/a-skip.png",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "format": "PNG",
+        "bytes": 1638120,
+        "sha256": "b7591b81b3a41fdaea23a70fd2d7de90810b4e4e57dd02a0285e90f962ae0905"
+      },
+      "sourceProvenance": {
+        "method": "OpenAI image generation; original illustration based on Race Day Dreams references and researched text cues",
+        "generationId": "exec-754f4612-ad61-446b-a6fd-b24682f4ef46",
+        "refs": [
+          "app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+          "docs/exercise-artwork/reference-library/athlete-reference-sheet.png"
+        ],
+        "thirdPartyImageInputs": []
+      },
+      "webpQuality": 84,
+      "scores": {
+        "anatomy": 24,
+        "rendering": 19,
+        "consistency": 19,
+        "mechanics": 18,
+        "identity": 9,
+        "composition": 5
+      },
+      "authorScore": 94,
+      "reviewStatus": "AUTHOR_PASS_OWNER_PENDING",
+      "export": {
+        "path": "webp/guide_a_skip.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "format": "WEBP",
+        "bytes": 51838,
+        "sha256": "5fc62b585977a3c70c3edb6cec610f93fa018d852bb1163ab35bf5ef67398a17"
+      }
+    },
+    "b-skip": {
+      "source": {
+        "path": "source/b-skip.png",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "format": "PNG",
+        "bytes": 1663767,
+        "sha256": "1c8e0b8bf90249511bcabc64b49b5df52487ad1ac23ea3a1658304f22c170fdf"
+      },
+      "sourceProvenance": {
+        "method": "OpenAI image generation; original illustration based on Race Day Dreams references and researched text cues",
+        "generationId": "exec-34676987-1008-4722-8c6c-e29bd2413e07",
+        "refs": [
+          "app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+          "docs/exercise-artwork/reference-library/athlete-reference-sheet.png"
+        ],
+        "thirdPartyImageInputs": []
+      },
+      "webpQuality": 84,
+      "scores": {
+        "anatomy": 24,
+        "rendering": 19,
+        "consistency": 19,
+        "mechanics": 18,
+        "identity": 9,
+        "composition": 5
+      },
+      "authorScore": 94,
+      "reviewStatus": "AUTHOR_PASS_OWNER_PENDING",
+      "export": {
+        "path": "webp/guide_b_skip.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "format": "WEBP",
+        "bytes": 50238,
+        "sha256": "8d1cab41d7491f24d14a3dcb1d9f0e4ac9fc6dc0c2e3f321ce8774b0b21ac515"
+      }
+    },
+    "butt-kicks": {
+      "source": {
+        "path": "source/butt-kicks.png",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "format": "PNG",
+        "bytes": 1246447,
+        "sha256": "a9aff339403c85276fbf070d16247c9d047c799744b67bc45b60d2bdffd260a6"
+      },
+      "sourceProvenance": {
+        "method": "OpenAI image generation; original illustration based on Race Day Dreams references and researched text cues",
+        "generationId": "exec-4447b6f8-cc93-4824-8158-cf684fcb8810",
+        "refs": [
+          "app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+          "docs/exercise-artwork/reference-library/athlete-reference-sheet.png"
+        ],
+        "thirdPartyImageInputs": []
+      },
+      "webpQuality": 84,
+      "scores": {
+        "anatomy": 24,
+        "rendering": 19,
+        "consistency": 19,
+        "mechanics": 18,
+        "identity": 9,
+        "composition": 5
+      },
+      "authorScore": 94,
+      "reviewStatus": "AUTHOR_PASS_OWNER_PENDING",
+      "export": {
+        "path": "webp/guide_butt_kicks.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "format": "WEBP",
+        "bytes": 36976,
+        "sha256": "d8d6a1103cd92d53a7fd00967169b850ea06241a1b641438b3cb963191678c98"
+      }
+    },
+    "carioca": {
+      "source": {
+        "path": "source/carioca.png",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "format": "PNG",
+        "bytes": 1610282,
+        "sha256": "1d94f8cf1951928c3a0a55b327c075d79930eb5a650e64bb3b10f993ad7bfc63"
+      },
+      "sourceProvenance": {
+        "method": "OpenAI image generation; original illustration based on Race Day Dreams references and researched text cues",
+        "generationId": "exec-6fd9f42b-ff65-41b2-8ee7-bd5d3fc4aefb",
+        "refs": [
+          "app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+          "docs/exercise-artwork/reference-library/athlete-reference-sheet.png"
+        ],
+        "thirdPartyImageInputs": []
+      },
+      "webpQuality": 84,
+      "scores": {
+        "anatomy": 24,
+        "rendering": 19,
+        "consistency": 19,
+        "mechanics": 18,
+        "identity": 9,
+        "composition": 5
+      },
+      "authorScore": 94,
+      "reviewStatus": "AUTHOR_PASS_OWNER_PENDING",
+      "export": {
+        "path": "webp/guide_carioca.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "format": "WEBP",
+        "bytes": 51672,
+        "sha256": "2e192b19643750686fff8f0f1fd641ab5489ede082ea025297b1567e5d7699f5"
+      }
+    },
+    "ankling": {
+      "source": {
+        "path": "source/ankling.png",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "format": "PNG",
+        "bytes": 1677043,
+        "sha256": "0a0ab66420e3bd37a9dea4df52f92d4a4b0f8844759d24a37c619adac2553e5c"
+      },
+      "sourceProvenance": {
+        "method": "OpenAI image generation; original illustration based on Race Day Dreams references and researched text cues",
+        "generationId": "exec-6b44fb33-6294-4e8c-b175-86f063b0d2ef",
+        "refs": [
+          "app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+          "docs/exercise-artwork/reference-library/athlete-reference-sheet.png"
+        ],
+        "thirdPartyImageInputs": []
+      },
+      "webpQuality": 84,
+      "scores": {
+        "anatomy": 23,
+        "rendering": 19,
+        "consistency": 19,
+        "mechanics": 17,
+        "identity": 9,
+        "composition": 5
+      },
+      "authorScore": 92,
+      "reviewStatus": "AUTHOR_PASS_OWNER_PENDING",
+      "export": {
+        "path": "webp/guide_ankling.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "format": "WEBP",
+        "bytes": 52048,
+        "sha256": "7523bbe18361237b8fdc8447e1653b90ecce7a459c4a6e058268240a7b849116"
+      }
+    },
+    "rowing-machine": {
+      "source": {
+        "path": "source/rowing-machine.png",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "format": "PNG",
+        "bytes": 1842854,
+        "sha256": "02d774e6f01716b19cb0eae25b8035c3cbf733bcab106a9716cd222e1c138c05"
+      },
+      "sourceProvenance": {
+        "method": "OpenAI image generation; original illustration based on Race Day Dreams references and researched text cues",
+        "generationId": "exec-a8f26025-7df0-40d1-a8e4-f459c7ce6954",
+        "refs": [
+          "app/src/main/res/drawable-nodpi/guide_bulgarian_split_squat.webp",
+          "docs/exercise-artwork/reference-library/athlete-reference-sheet.png"
+        ],
+        "thirdPartyImageInputs": []
+      },
+      "webpQuality": 84,
+      "scores": {
+        "anatomy": 23,
+        "rendering": 19,
+        "consistency": 18,
+        "mechanics": 18,
+        "identity": 9,
+        "composition": 5
+      },
+      "authorScore": 92,
+      "reviewStatus": "AUTHOR_PASS_OWNER_PENDING",
+      "export": {
+        "path": "webp/guide_rowing_machine.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "format": "WEBP",
+        "bytes": 73330,
+        "sha256": "026be9f357e7532abb06d9a882698cd1d97e1bd281eac322ca6022a5477c6e14"
+      }
+    }
+  },
+  "reviewSheets": {
+    "fullSize": {
+      "path": "review/full-size.webp",
+      "dimensions": [
+        2508,
+        3620
+      ],
+      "format": "WEBP",
+      "bytes": 2473846,
+      "sha256": "99acce3a93a32df0ffba1718ad056d0199ae9c037359ad7e26e9649a6317c672",
+      "panelDimensions": [
+        1200,
+        800
+      ]
+    },
+    "cardSize": {
+      "path": "review/card-size.webp",
+      "dimensions": [
+        692,
+        1048
+      ],
+      "format": "WEBP",
+      "bytes": 387046,
+      "sha256": "a8e0b7cd55c694dc72517e9991726a9df97dce45b59488d238a2f64e6a40902a",
+      "panelDimensions": [
+        328,
+        219
+      ]
+    }
+  },
+  "totalWebpBytes": 355668
+}
