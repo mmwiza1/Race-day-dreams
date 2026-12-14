@@ -1,0 +1,362 @@
+package org.racedaydreams.coach
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toAwtImage
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.*
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import java.io.File
+import java.time.Instant
+import java.time.ZoneOffset
+import javax.imageio.ImageIO
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import org.junit.Test
+import org.racedaydreams.coach.application.PreparationSettingsCoordinator
+import org.racedaydreams.coach.strength.GymWarmupGuidanceCard
+import org.racedaydreams.coach.theme.SharedRaceDayTheme
+import org.racedaydreams.domain.WorkoutCategory
+import org.racedaydreams.domain.WorkoutSegment
+import org.racedaydreams.domain.body.MassUnit
+import org.racedaydreams.domain.preparation.*
+import org.racedaydreams.domain.settings.SettingsRepository
+import org.racedaydreams.domain.strength.*
+
+/**
+ * TEMPORARY, never committed: renders the real shared 0.26 preparation composables on a desktop
+ * target with clearly labelled development fixtures. Kept for reference as
+ * docs/workout-preparation-0.26/9e-screenshots/Shots9E.kt.txt.
+ */
+@OptIn(ExperimentalTestApi::class)
+class Shots9E {
+    private val out = File(System.getenv("SHOT_DIR") ?: "/tmp/shots").apply { mkdirs() }
+    private val utc = ZoneOffset.UTC
+    // Development fixture "now": Monday 1 February 2027, 18:00 UTC.
+    private val now: Instant = Instant.parse("2027-02-01T18:00:00Z")
+
+    private class MemorySettings : SettingsRepository {
+        val values = HashMap<String, String>()
+
+        override fun getSetting(key: String): String? = values[key]
+
+        override fun putSetting(key: String, value: String) {
+            values[key] = value
+        }
+
+        override fun removeSetting(key: String) {
+            values.remove(key)
+        }
+    }
+
+    private fun ex(id: String) = ExerciseCatalog.definition(id)!!.exercise()
+
+    private fun slot(id: String, load: Double? = null, sets: Int = 3, min: Int = 5, max: Int = 8) =
+        GymWorkoutDefinition.Slot(
+            id,
+            ex(id),
+            GymWorkoutDefinition.Target(sets, min, max, null, null, null, 120, load),
+            null,
+        )
+
+    private fun history(id: String, kg: Double, reps: Int, daysAgo: Long): StrengthSession {
+        val e = ex(id)
+        return StrengthSession(
+            "h-$id-$daysAgo",
+            now.minusSeconds(daysAgo * 86_400),
+            utc,
+            java.time.Duration.ofMinutes(50),
+            null,
+            null,
+            listOf(
+                StrengthSession.ExerciseSets(
+                    e,
+                    (1..3).map {
+                        StrengthSession.SetEntry(
+                            "h-$id-$daysAgo-$it",
+                            reps,
+                            kg,
+                            null,
+                            false,
+                            null,
+                            null,
+                            null,
+                            null,
+                            false,
+                            ExerciseConventions.count(id),
+                            ExerciseConventions.load(id),
+                        )
+                    },
+                )
+            ),
+        )
+    }
+
+    private fun strength(
+        vararg slots: GymWorkoutDefinition.Slot,
+        minutes: Int? = 45,
+        equipment: Set<String>? = setOf("full gym"),
+        history: List<StrengthSession> = emptyList(),
+        experience: GymProgramme.Experience = GymProgramme.Experience.INTERMEDIATE,
+    ) =
+        StrengthPreparation.options(
+            StrengthPreparationContext(
+                slots.toList(),
+                minutes,
+                experience,
+                history,
+                now,
+                equipment?.let { GymNowWorkouts.capabilities(it) },
+            )
+        )
+
+    private fun shot(
+        name: String,
+        dark: Boolean = false,
+        font: Float = 1f,
+        widthDp: Int = 412,
+        heightDp: Int = 2600,
+        actions: ComposeUiTest.() -> Unit = {},
+        content: @Composable () -> Unit,
+    ) =
+        runDesktopComposeUiTest(width = widthDp * 2, height = heightDp * 2) {
+            setContent {
+                CompositionLocalProvider(LocalDensity provides Density(2f, font)) {
+                    SharedRaceDayTheme(darkTheme = dark) {
+                        Surface { Column(Modifier.padding(16.dp)) { content() } }
+                    }
+                }
+            }
+            waitForIdle()
+            actions()
+            waitForIdle()
+            ImageIO.write(onRoot().captureToImage().toAwtImage(), "png", File(out, "$name.png"))
+        }
+
+    @Composable
+    private fun section(
+        options: PreparationOptions,
+        preference: PreparationPreference = PreparationPreference.SHOW_STANDARD,
+        tile: Tile = Tile.Strength,
+        start: PreparationProgress = PreparationProgress(PreparationDiscipline.STRENGTH, "fixture"),
+    ) {
+        var progress by remember { mutableStateOf(start) }
+        PreparationSection(
+            options = options,
+            preference = preference,
+            progress = progress,
+            onProgress = { progress = it },
+            tile = tile,
+            onGuide = {},
+            onUseWarmUpStep = { _, _ -> },
+        )
+    }
+
+    private val expand: ComposeUiTest.() -> Unit = {
+        onNode(hasText("Optional preparation", substring = true)).performClick()
+    }
+
+    private fun ComposeUiTest.chip(label: String) {
+        onNode(hasText(label, substring = true) and hasClickAction()).performClick()
+    }
+
+    private val barbell by lazy {
+        strength(
+            slot("back-squat", load = 100.0),
+            slot("romanian-deadlift", load = 80.0),
+            slot("bench-press", load = 70.0),
+        )
+    }
+
+    @Test
+    fun capture() {
+        shot("01-strength-collapsed-light") { section(barbell) }
+        shot("02-strength-standard-expanded-light", actions = expand) { section(barbell) }
+        shot("03-strength-standard-expanded-dark", dark = true, actions = expand) {
+            section(barbell)
+        }
+        shot("04-strength-standard-200pct-text", font = 2f, heightDp = 5200, actions = expand) {
+            section(barbell)
+        }
+        shot(
+            "05-strength-quick",
+            actions = {
+                expand()
+                chip("Quick")
+            },
+        ) {
+            section(barbell)
+        }
+        shot(
+            "06-strength-extended",
+            actions = {
+                expand()
+                chip("Extended")
+            },
+        ) {
+            section(barbell)
+        }
+        shot(
+            "07-strength-skipped",
+            actions = {
+                expand()
+                onNodeWithText("Skip").performClick()
+            },
+        ) {
+            section(barbell)
+        }
+        shot("08-strength-hidden-preference") {
+            section(barbell, preference = PreparationPreference.HIDE)
+        }
+        val squat =
+            barbell
+                .plan(PreparationLevel.STANDARD)
+                .items
+                .first { it.warmUpSets != null }
+                .warmUpSets!!
+        shot(
+            "09-exercise-warmup-card-barbell",
+            actions = {
+                onNode(hasText("Optional warm-up", substring = true) and hasClickAction())
+                    .performClick()
+            },
+        ) {
+            GymWarmupGuidanceCard(
+                "back-squat",
+                "back-squat",
+                squat,
+                recorded = false,
+                enabled = true,
+                massUnit = MassUnit.KG,
+                onUse = { _, _ -> },
+                onOwn = {},
+            )
+        }
+        val dumbbells =
+            strength(
+                slot("goblet-squat", min = 8, max = 12),
+                slot("dumbbell-bench-press", min = 8, max = 12),
+                equipment = setOf("dumbbells", "bench"),
+                history =
+                    listOf(
+                        history("goblet-squat", 24.0, 10, 3),
+                        history("dumbbell-bench-press", 22.0, 10, 3),
+                    ),
+            )
+        shot("10-strength-home-dumbbells-per-dumbbell", actions = expand) { section(dumbbells) }
+        val rope =
+            strength(
+                slot("q-rope-tall-kneeling-pull", min = 10, max = 15),
+                slot("q-rope-half-kneeling-diagonal-pull", min = 10, max = 15),
+                minutes = 30,
+                equipment = null,
+            )
+        shot("11-strength-q-rope-rehearsal", actions = expand) { section(rope) }
+        val generated =
+            GymNowWorkouts.generate(
+                    "now",
+                    now,
+                    GymNowWorkouts.Request(
+                        20,
+                        setOf("full gym"),
+                        GymNowWorkouts.Focus.LOWER,
+                        GymProgramme.Goal.STRENGTH,
+                        GymProgramme.Experience.INTERMEDIATE,
+                        GymProgramme.Priority.BALANCED,
+                        GymProgramme.Effort.RPE,
+                    ),
+                )
+                .definition()
+                .slots()
+        shot("12-strength-20-minute-gym-now", actions = expand) {
+            section(strength(*generated.toTypedArray(), minutes = 20))
+        }
+        fun running(ctx: RunningPreparationContext) = RunningPreparation.options(ctx)
+        val runningStart = PreparationProgress(PreparationDiscipline.RUNNING, "fixture-run")
+        shot("13-running-easy-beginner", actions = expand) {
+            section(
+                running(
+                    RunningPreparationContext(
+                        WorkoutCategory.EASY_RUN,
+                        distanceKm = 5.0,
+                        runner = RunnerStatus.BEGINNER,
+                    )
+                ),
+                tile = Tile.Planned,
+                start = runningStart,
+            )
+        }
+        shot("14-running-intervals-warm-up-segment", actions = expand) {
+            section(
+                running(
+                    RunningPreparationContext(
+                        WorkoutCategory.INTERVALS,
+                        segments =
+                            listOf(
+                                WorkoutSegment(
+                                    WorkoutSegment.Kind.WARM_UP,
+                                    2.0,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                    null,
+                                )
+                            ),
+                        distanceKm = 9.0,
+                    )
+                ),
+                tile = Tile.Planned,
+                start = runningStart,
+            )
+        }
+        shot("15-running-half-marathon-race", actions = expand) {
+            section(
+                running(
+                    RunningPreparationContext(
+                        WorkoutCategory.RACE,
+                        distanceKm = 21.1,
+                        raceDistanceKm = 21.1,
+                    )
+                ),
+                tile = Tile.Planned,
+                start = runningStart,
+            )
+        }
+        val settings = MemorySettings()
+        val coordinator =
+            PreparationSettingsCoordinator(
+                settings,
+                CoroutineScope(Dispatchers.Unconfined),
+                { now },
+                Dispatchers.Unconfined,
+            )
+        shot(
+            "16-running-treadmill-switch",
+            actions = {
+                waitUntil(timeoutMillis = 5_000) {
+                    onAllNodes(hasText("Optional preparation", substring = true))
+                        .fetchSemanticsNodes()
+                        .isNotEmpty()
+                }
+                expand()
+                onNodeWithText("Indoor or treadmill run").performClick()
+            },
+        ) {
+            RunningPreparationPanel(
+                coordinator,
+                "fixture-treadmill",
+                RunningPreparationContext(WorkoutCategory.TEMPO_THRESHOLD_RUN, distanceKm = 8.0),
+                emptyList(),
+                emptyList(),
+            )
+        }
+        shot("17-settings-preparation-suggestions") { SharedPreparationSettings(coordinator) }
+        shot("18-strength-standard-360dp", widthDp = 360, actions = expand) { section(barbell) }
+    }
+}

@@ -455,3 +455,21 @@ object WarmUpSetPlanner {
         }
     }
 }
+
+/**
+ * Rest after the most recent saved set of one exercise (0.26 Part 9E, F26-10). The classification
+ * follows the saved warm-up flag, never screen position: after a warm-up set the preparation rest
+ * guidance applies, otherwise the unchanged working-set rest. Nothing here starts a timer.
+ */
+object WarmUpRest {
+    /**
+     * [warmUpFlags] are the slot's saved sets in order (true = warm-up). [working] is the existing
+     * working-set suggestion, returned unchanged unless the last saved set is a warm-up.
+     */
+    @JvmStatic
+    fun afterLastSet(warmUpFlags: List<Boolean>, working: Int, guidance: WarmUpSets): Int {
+        if (warmUpFlags.lastOrNull() != true || guidance.rest.isEmpty()) return working
+        val index = (warmUpFlags.count { it } - 1).coerceIn(0, guidance.rest.lastIndex)
+        return guidance.rest[index].suggestedSeconds
+    }
+}

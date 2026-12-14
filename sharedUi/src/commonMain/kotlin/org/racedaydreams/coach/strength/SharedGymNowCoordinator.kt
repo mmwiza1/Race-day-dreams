@@ -409,8 +409,7 @@ class SharedGymNowCoordinator(
                     PreparationLevel.STANDARD,
                     GymProgramme.Experience.BEGINNER,
                 )
-        val index = (sets.count { it.actual().warmUp() } - 1).coerceIn(0, guidance.rest.lastIndex)
-        return guidance.rest[index].suggestedSeconds
+        return WarmUpRest.afterLastSet(sets.map { it.actual().warmUp() }, working, guidance)
     }
 
     private var afterAcknowledgement: (() -> Unit)? = null

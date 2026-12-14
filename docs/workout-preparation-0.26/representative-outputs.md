@@ -142,10 +142,8 @@ Level EXTENDED: 9 min (reserved 8 min, +75s extra) — Prepare gradually for fas
 
 Working exercises: back-squat, romanian-deadlift, walking-lunge, standing-calf-raise
 
-Level QUICK: 9 min (reserved 10 min) — Prepare your hips, knees and ankles, then build up to your main lifts.
-- RAISE · Air Bike · 1–2 min · ~60s
+Level QUICK: 6 min (reserved 10 min) — Prepare your hips, knees and ankles, then build up to your main lifts.
 - MOBILISE · Bodyweight Cossack Squat · 6 reps (EACH_SIDE) · ~45s
-- MOBILISE · Hamstring Sweep · 6 reps (EACH_SIDE) · ~45s
 - WARM_UP_SETS · Back Squat · 2 lighter sets · ~171s
   - basis PLANNED_WORKING_LOAD, label TOTAL, working 120.0 kg, increments assumed
     - 60.0 kg × 5, rest 30–45s
@@ -153,9 +151,6 @@ Level QUICK: 9 min (reserved 10 min) — Prepare your hips, knees and ankles, th
 - WARM_UP_SETS · Romanian Deadlift · 1 lighter set · ~114s
   - basis PLANNED_WORKING_LOAD, label TOTAL, working 100.0 kg, increments assumed, brief
     - 70.0 kg × 3, rest 90–120s
-- WARM_UP_SETS · Walking Lunge · One lighter rehearsal set of about 3–5 easy repetitions. · ~126s
-  - basis QUALITATIVE, label NONE, working — kg, brief
-    - One lighter rehearsal set of about 3–5 easy repetitions. × 0, rest 60–90s
   > Log warm-up sets with the Warm-up set option. They never count as working sets, records or volume.
 
 Level STANDARD: 9 min (reserved 10 min) — Prepare your hips, knees and ankles, then build up to your main lifts.
@@ -199,19 +194,14 @@ Level EXTENDED: 17 min (reserved 10 min, +426s extra) — Prepare your hips, kne
 
 Working exercises: dumbbell-bench-press, lat-pulldown, dumbbell-row, hammer-curl
 
-Level QUICK: 8 min (reserved 10 min) — Prepare your shoulders and upper back, then build up to your main lifts.
-- RAISE · Air Bike · 1–2 min · ~60s
+Level QUICK: 4 min (reserved 10 min) — Prepare your shoulders and upper back, then build up to your main lifts.
 - MOBILISE · Wall Slide · 6 reps (STANDARD) · ~30s
-- MOBILISE · Wrist Circles · 6 reps (EACH_DIRECTION) · ~45s
 - WARM_UP_SETS · Dumbbell Bench Press · 1 lighter set · ~114s
   - basis RECENT_COMPARABLE_SETS, label PER_DUMBBELL, working 26.0 kg, increments assumed
     - 14.0 kg × 3, rest 90–120s
 - WARM_UP_SETS · Lat Pulldown · 1 lighter set · ~84s
   - basis PLANNED_WORKING_LOAD, label TOTAL, working 55.0 kg, increments assumed, brief
     - 30.0 kg × 3, rest 60–90s
-- WARM_UP_SETS · Dumbbell Row · One lighter rehearsal set of about 3–5 easy repetitions. · ~126s
-  - basis QUALITATIVE, label NONE, working — kg, brief
-    - One lighter rehearsal set of about 3–5 easy repetitions. × 0, rest 60–90s
   > Log warm-up sets with the Warm-up set option. They never count as working sets, records or volume.
 
 Level STANDARD: 9 min (reserved 10 min) — Prepare your shoulders and upper back, then build up to your main lifts.
@@ -254,22 +244,17 @@ Level EXTENDED: 15 min (reserved 10 min, +315s extra) — Prepare your shoulders
 
 Working exercises: goblet-squat, dumbbell-bench-press, seated-cable-row
 
-Level QUICK: 6 min (reserved 8 min) — Prepare the whole body, then build up to your main lifts.
-- MOBILISE · Bodyweight Cossack Squat · 6 reps (EACH_SIDE) · ~45s
-- MOBILISE · Wall Slide · 6 reps (STANDARD) · ~30s
+Level QUICK: 3 min (reserved 8 min) — Prepare the whole body, then build up to your main lifts.
 - WARM_UP_SETS · Goblet Squat · One or two lighter practice sets before your working sets, building gradually. No weights are suggested without a reliable working load. · ~93s
   - basis QUALITATIVE, label NONE, working — kg
     - One or two lighter practice sets before your working sets, building gradually. No weights are suggested without a reliable working load. × 0, rest 60–90s
 - WARM_UP_SETS · Dumbbell Bench Press · One or two lighter practice sets before your working sets, building gradually. No weights are suggested without a reliable working load. · ~93s
   - basis QUALITATIVE, label NONE, working — kg
     - One or two lighter practice sets before your working sets, building gradually. No weights are suggested without a reliable working load. × 0, rest 60–90s
-- WARM_UP_SETS · Seated Cable Row · One lighter rehearsal set of about 3–5 easy repetitions. · ~93s
-  - basis QUALITATIVE, label NONE, working — kg, brief
-    - One lighter rehearsal set of about 3–5 easy repetitions. × 0, rest 60–90s
+  > Short session: preparation is kept brief so most of your time goes to the workout.
   > Log warm-up sets with the Warm-up set option. They never count as working sets, records or volume.
 
-Level STANDARD: 7 min (reserved 8 min) — Prepare the whole body, then build up to your main lifts.
-- RAISE · Air Bike · 2–3 min · ~120s
+Level STANDARD: 4 min (reserved 8 min) — Prepare the whole body, then build up to your main lifts.
 - MOBILISE · Bodyweight Cossack Squat · 6 reps (EACH_SIDE) · ~45s
 - WARM_UP_SETS · Goblet Squat · One or two lighter practice sets before your working sets, building gradually. No weights are suggested without a reliable working load. · ~93s
   - basis QUALITATIVE, label NONE, working — kg
@@ -277,9 +262,7 @@ Level STANDARD: 7 min (reserved 8 min) — Prepare the whole body, then build up
 - WARM_UP_SETS · Dumbbell Bench Press · One or two lighter practice sets before your working sets, building gradually. No weights are suggested without a reliable working load. · ~93s
   - basis QUALITATIVE, label NONE, working — kg
     - One or two lighter practice sets before your working sets, building gradually. No weights are suggested without a reliable working load. × 0, rest 60–90s
-- WARM_UP_SETS · Seated Cable Row · One lighter rehearsal set of about 3–5 easy repetitions. · ~93s
-  - basis QUALITATIVE, label NONE, working — kg, brief
-    - One lighter rehearsal set of about 3–5 easy repetitions. × 0, rest 60–90s
+  > Short session: preparation is kept brief so most of your time goes to the workout.
   > Log warm-up sets with the Warm-up set option. They never count as working sets, records or volume.
 
 Level EXTENDED: 12 min (reserved 8 min, +279s extra) — Prepare the whole body, then build up to your main lifts.
@@ -306,26 +289,18 @@ Level EXTENDED: 12 min (reserved 8 min, +279s extra) — Prepare the whole body,
 
 Working exercises: goblet-squat, dumbbell-floor-press, standing-single-arm-staggered-stance-dumbbell-row
 
-Level QUICK: 8 min (reserved 10 min) — Prepare the whole body, then build up to your main lifts.
-- RAISE · Controlled marching · 1–2 min · ~60s
-- MOBILISE · Bodyweight Cossack Squat · 6 reps (EACH_SIDE) · ~45s
-- MOBILISE · Quadruped Thoracic Rotation · 6 reps (EACH_SIDE) · ~45s
+Level QUICK: 3 min (reserved 10 min) — Prepare the whole body, then build up to your main lifts.
 - WARM_UP_SETS · Goblet Squat · One or two lighter practice sets before your working sets, building gradually. No weights are suggested without a reliable working load. · ~93s
   - basis QUALITATIVE, label NONE, working — kg
     - One or two lighter practice sets before your working sets, building gradually. No weights are suggested without a reliable working load. × 0, rest 60–90s
 - WARM_UP_SETS · Dumbbell Floor Press · One or two lighter practice sets before your working sets, building gradually. No weights are suggested without a reliable working load. · ~93s
   - basis QUALITATIVE, label NONE, working — kg
     - One or two lighter practice sets before your working sets, building gradually. No weights are suggested without a reliable working load. × 0, rest 60–90s
-- WARM_UP_SETS · Standing Single-Arm Staggered-Stance Dumbbell Row · One lighter rehearsal set of about 3–5 easy repetitions. · ~126s
-  - basis QUALITATIVE, label NONE, working — kg, brief
-    - One lighter rehearsal set of about 3–5 easy repetitions. × 0, rest 60–90s
+  > Short session: preparation is kept brief so most of your time goes to the workout.
   > Log warm-up sets with the Warm-up set option. They never count as working sets, records or volume.
 
-Level STANDARD: 9 min (reserved 10 min) — Prepare the whole body, then build up to your main lifts.
-- RAISE · Controlled marching · 2–3 min · ~120s
+Level STANDARD: 6 min (reserved 10 min) — Prepare the whole body, then build up to your main lifts.
 - MOBILISE · Bodyweight Cossack Squat · 6 reps (EACH_SIDE) · ~45s
-- MOBILISE · Quadruped Thoracic Rotation · 6 reps (EACH_SIDE) · ~45s
-- MOBILISE · 90/90 Hip Switch · 6 reps (STANDARD) · ~30s
 - WARM_UP_SETS · Goblet Squat · One or two lighter practice sets before your working sets, building gradually. No weights are suggested without a reliable working load. · ~93s
   - basis QUALITATIVE, label NONE, working — kg
     - One or two lighter practice sets before your working sets, building gradually. No weights are suggested without a reliable working load. × 0, rest 60–90s
@@ -335,6 +310,7 @@ Level STANDARD: 9 min (reserved 10 min) — Prepare the whole body, then build u
 - WARM_UP_SETS · Standing Single-Arm Staggered-Stance Dumbbell Row · One lighter rehearsal set of about 3–5 easy repetitions. · ~126s
   - basis QUALITATIVE, label NONE, working — kg, brief
     - One lighter rehearsal set of about 3–5 easy repetitions. × 0, rest 60–90s
+  > Short session: preparation is kept brief so most of your time goes to the workout.
   > Log warm-up sets with the Warm-up set option. They never count as working sets, records or volume.
 
 Level EXTENDED: 13 min (reserved 10 min, +207s extra) — Prepare the whole body, then build up to your main lifts.
@@ -361,13 +337,12 @@ Level EXTENDED: 13 min (reserved 10 min, +207s extra) — Prepare the whole body
 
 Working exercises: q-rope-low-anchor-squat, q-rope-seated-horizontal-row, q-rope-split-stance-chest-press
 
-Level QUICK: 4 min (reserved 5 min) — Prepare your hips, knees and ankles, then build up to your main lifts.
-- RAISE · Controlled marching · 1–2 min · ~60s
+Level QUICK: 2 min (reserved 5 min) — Prepare your hips, knees and ankles, then build up to your main lifts.
 - MOBILISE · Bodyweight Cossack Squat · 6 reps (EACH_SIDE) · ~45s
-- MOBILISE · 90/90 Hip Switch · 6 reps (STANDARD) · ~30s
 - WARM_UP_SETS · Q-Rope Low-Anchor Squat · One or two easy sets at a lighter Q-Rope setting, 8–10 smooth pulls, before your working setting. · ~93s
   - basis QUALITATIVE, label NONE, working — kg
     - One or two easy sets at a lighter Q-Rope setting, 8–10 smooth pulls, before your working setting. × 0, rest 60–90s
+  > Short session: preparation is kept brief so most of your time goes to the workout.
   > Log warm-up sets with the Warm-up set option. They never count as working sets, records or volume.
 
 Level STANDARD: 5 min (reserved 5 min) — Prepare your hips, knees and ankles, then build up to your main lifts.
@@ -379,7 +354,7 @@ Level STANDARD: 5 min (reserved 5 min) — Prepare your hips, knees and ankles, 
     - One or two easy sets at a lighter Q-Rope setting, 8–10 smooth pulls, before your working setting. × 0, rest 60–90s
   > Log warm-up sets with the Warm-up set option. They never count as working sets, records or volume.
 
-Level EXTENDED: 9 min (reserved 5 min, +258s extra) — Prepare your hips, knees and ankles, then build up to your main lifts.
+Level EXTENDED: 10 min (reserved 5 min, +288s extra) — Prepare your hips, knees and ankles, then build up to your main lifts.
 - RAISE · High Knees · 180s · ~180s
 - MOBILISE · Bodyweight Cossack Squat · 6 reps (EACH_SIDE) · ~45s
 - MOBILISE · 90/90 Hip Switch · 6 reps (STANDARD) · ~30s
@@ -388,6 +363,7 @@ Level EXTENDED: 9 min (reserved 5 min, +258s extra) — Prepare your hips, knees
 - ACTIVATE · Bird Dog · 8 reps (EACH_SIDE) · ~45s
 - ACTIVATE · Glute Bridge · 8 reps (STANDARD) · ~45s
 - REHEARSE · Bodyweight Squat · 6 reps (STANDARD) · ~30s
+- REHEARSE · Q-Rope Seated Horizontal Row · Start on an easy setting for a few smooth repetitions, then choose your working setting. · ~30s
 - WARM_UP_SETS · Q-Rope Low-Anchor Squat · One or two easy sets at a lighter Q-Rope setting, 8–10 smooth pulls, before your working setting. · ~93s
   - basis QUALITATIVE, label NONE, working — kg
     - One or two easy sets at a lighter Q-Rope setting, 8–10 smooth pulls, before your working setting. × 0, rest 60–90s
@@ -399,11 +375,13 @@ Working exercises: bodyweight-squat, push-up, prone-y-raise, plank
 
 Level QUICK: 1 min (reserved 5 min) — A short, light preparation for a lower-intensity session.
 - MOBILISE · Lying Windshield Wipers · 6 reps (EACH_SIDE) · ~45s
+  > Short session: preparation is kept brief so most of your time goes to the workout.
 
 Level STANDARD: 3 min (reserved 5 min) — A short, light preparation for a lower-intensity session.
 - RAISE · Controlled marching · 1–2 min · ~60s
 - MOBILISE · Lying Windshield Wipers · 6 reps (EACH_SIDE) · ~45s
 - MOBILISE · Quadruped Thoracic Rotation · 6 reps (EACH_SIDE) · ~45s
+  > Short session: preparation is kept brief so most of your time goes to the workout.
 
 Level EXTENDED: 6 min (reserved 5 min, +60s extra) — A short, light preparation for a lower-intensity session.
 - RAISE · Controlled marching · 3–4 min · ~180s

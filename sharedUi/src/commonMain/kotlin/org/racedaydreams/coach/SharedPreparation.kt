@@ -73,7 +73,7 @@ fun PreparationSection(
                         stateDescription = if (open) "Expanded" else "Collapsed"
                         role = Role.Button
                     },
-                contentPadding = PaddingValues(horizontal = 0.dp),
+                contentPadding = PaddingValues(horizontal = 12.dp),
             ) {
                 Text(
                     PreparationText.summary(plan, progress, recordedWarmUpExercises),
@@ -166,6 +166,16 @@ private fun ColumnScope.PreparationDetails(
         Text(
             "Nothing extra is suggested for this workout.",
             style = MaterialTheme.typography.bodyMedium,
+        )
+    // Shared warm-up notes appear once, not under every exercise.
+    plan.items
+        .firstNotNullOfOrNull { it.warmUpSets?.let(PreparationText::assumedIncrements) }
+        ?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+    if (onUseWarmUpStep != null && plan.items.any { it.warmUpSets?.steps?.isNotEmpty() == true })
+        Text(
+            "Use fills the set form as a warm-up set; it is recorded only when you save it.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     for (note in plan.notes) Text(
         note,
@@ -324,15 +334,6 @@ private fun WarmUpItem(
                     }
             }
         }
-        PreparationText.assumedIncrements(sets)?.let {
-            Text(it, style = MaterialTheme.typography.bodySmall)
-        }
-        if (onUseWarmUpStep != null)
-            Text(
-                "Use fills the set form as a warm-up set; it is recorded only when you save it. Warm-up sets never count as working sets, records or volume.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
         if (onGuide != null)
             TextButton(
                 onClick = { onGuide(sets.exerciseId) },

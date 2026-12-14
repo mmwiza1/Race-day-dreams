@@ -48,6 +48,9 @@ data class StrengthPreparationContext(
  * the reservation, and the extra time is reported in `additionalSeconds`.
  */
 object StrengthPreparation {
+    /** Quick uses at most this percentage of the time a session reserves for preparation. */
+    const val QUICK_SHARE = 60
+
     private val lowerAreas =
         setOf(
             BodyArea.QUADS,
@@ -417,9 +420,14 @@ object StrengthPreparation {
             notes.add("This session is gentle mobility; begin its first movements slowly.")
 
         var items = general + ramps
-        val budget = budgetSeconds(context.sessionMinutes, level, focus, ramps, reserved)
+        // Quick is the shorter choice (F26-24): at most 60 % of the reservation, so it never ends
+        // up as long as Standard with more general items.
+        val sessionBudget = budgetSeconds(context.sessionMinutes, level, focus, ramps, reserved)
+        val budget =
+            if (level == PreparationLevel.QUICK) minOf(sessionBudget, reserved * QUICK_SHARE / 100)
+            else sessionBudget
         if (level != PreparationLevel.EXTENDED) items = fit(items, budget)
-        if (budget < reserved && level != PreparationLevel.EXTENDED)
+        if (sessionBudget < reserved && level != PreparationLevel.EXTENDED)
             notes.add(
                 "Short session: preparation is kept brief so most of your time goes to the workout."
             )
