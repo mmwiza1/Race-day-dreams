@@ -70,3 +70,7 @@ The contract is compatible. Integration must:
 - expect 382 built-ins and extend the suitability inventory test.
 
 Details are in `PART_9F_IMPLEMENTATION.md` §9. The owner's artwork approval is still outstanding.
+
+## Integrated checkpoint
+
+The authorised seven entries, including Ankling and B-skip, were integrated. Treadmill walking retains the existing preparation guidance. B-skip has a selectable guide and a manual measurement profile without automatic selection. See the [implementation, review evidence and release handover](CATALOGUE_INTEGRATION_IMPLEMENTATION.md).

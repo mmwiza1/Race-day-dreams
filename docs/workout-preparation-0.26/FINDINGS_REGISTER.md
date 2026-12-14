@@ -99,3 +99,10 @@ exclusion from analytics was verified on every consumer listed in
 | F26-24 (new) | **Resolved**, Medium (9F visual review) | Quick could equal Standard on 45-minute barbell sessions and showed a wrong "Short session" note. Quick is now capped at 60% of the reservation; tested Quick < Standard for every focus and length |
 | F26-25 (new) | Accepted behaviour, Low | Beginner and returning runners are one level lighter, so Quick and Standard can be identical for them (screenshot 13) |
 | F26-26 (new) | Integration requirement | PR #70: B-skip must stay out of automatic preparation (no positive experience source); `Equipment.ROWER` is missing; Carioca needs a distance "per direction" label (PART_9F §9) |
+
+## Status after targeted catalogue integration
+
+| Finding | Status | Evidence |
+| --- | --- | --- |
+| F26-12 | Resolved where an exact new routine equivalent exists | Controlled `march` now links to A-march. Ten of fourteen are linked. The [four remaining intentional omissions](CATALOGUE_INTEGRATION_IMPLEMENTATION.md#f26-12-movement-links) have no equivalent in the approved additions. |
+| Catalogue owner review | Pending | Review the seven integrated exercise guides and Part 9E preparation states. Author review and source verification are recorded in the [integration notes](CATALOGUE_INTEGRATION_IMPLEMENTATION.md). |

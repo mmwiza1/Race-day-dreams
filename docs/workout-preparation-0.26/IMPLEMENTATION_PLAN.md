@@ -222,3 +222,7 @@ implementation is recorded in the part documents. D-5 needs a further decision: 
 - **Next (owner approval required):**
   1. Targeted integration of the PR #70 catalogue additions, against the requirements in PART_9F §9.
   2. Part 9G, following `RELEASE_ACCEPTANCE_0.26.md`.
+
+## Targeted catalogue integration before 9G
+
+Seven additions from PR #70 are integrated in draft PR #69, with the shared preparation and logging rules recorded in [the integration checkpoint](CATALOGUE_INTEGRATION_IMPLEMENTATION.md). Part 9G remains a separate release-validation step with the existing physical-device findings, owner artwork and preparation review, signed upgrade and full estimated workout duration checks.

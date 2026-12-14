@@ -90,3 +90,9 @@
 | Backup round trip and 0.25 backup defaults (`sharedStorage`) | Pass |
 
 Regenerated `representative-outputs.md` after the Quick cap.
+
+## Targeted catalogue integration
+
+A-skip and Ankling replace one 45-second Extended slot in the eligible outdoor quality and easy-run contexts. They leave Quick/Standard reservations, structured warm-up segments, race plans and counted run mileage unchanged. The strength raise keeps its existing duration with a confirmed rower. The new catalogue tests exercise these policies, plus B-skip suppression, travel restrictions and time-only rowing history. Existing preparation simulations continue to cover the full duration and recovery variants.
+
+The regenerated 382-entry coaching inventory differs from the 375-entry inventory by exactly seven rows. Every prior row is identical. The eligibility report changes only its catalogue total; its eligible pool and selected exercises are unchanged. The coaching simulation reference output is byte-identical.

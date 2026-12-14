@@ -15,7 +15,15 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.26 Parts 9E–9F complete (locally validated), awaiting approval for catalogue integration and 9G
+## Current checkpoint — 0.26 targeted catalogue integration staged for owner review
+
+- Continue on [draft PR #69](https://github.com/mmwiza1/Race-day-dreams/pull/69), branch `feature/0.26-workout-preparation`. Verify its live head first. [Catalogue implementation and checks](docs/workout-preparation-0.26/CATALOGUE_INTEGRATION_IMPLEMENTATION.md)
+- Seven entries from [PR #70](https://github.com/mmwiza1/Race-day-dreams/pull/70) bring the catalogue to 382. The approved technical scope covers explicit rower availability, duration-only rowing, metres per direction for Carioca and manual-only B-skip. Owner visual decisions remain open.
+- Verified implementation commit `ad6e0c60d97c1e9c5f72c1112f378b92dfdf1917`. Local validation passed 892 shared domain tests, 712 shared storage tests, both shared UI unit-test variants, retained Java suites, schema and artwork audits, and Android app and test APK assembly. The iOS-specific metadata task was skipped by the Linux host.
+- No comprehensive CI, version change, merge or publication. Keep the PR in draft and preserve the original artwork and research on PR #70.
+- Stop before Part 9G. When authorised, use the [release checklist](docs/workout-preparation-0.26/RELEASE_ACCEPTANCE_0.26.md) for the exact-head full CI batch and signed 0.25 upgrade. Verify complete workout duration across preparation, working sets or running segments, rest and transitions. Carry forward all physical-device and accessibility findings.
+
+## Previous checkpoint — 0.26 Parts 9E–9F complete (locally validated)
 
 - **Branch and PR:** `feature/0.26-workout-preparation`, draft PR #69. All pushed with `[skip ci]`.
   - 9E: `302ce21f` (strength), `6c717177` (running and setting), `53c24200` (mobility shortcut).

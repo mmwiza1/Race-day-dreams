@@ -162,3 +162,7 @@ catalogue but is treated as advanced for preparation.
 
 The D-5 candidate assessment is in `CATALOGUE_INTEGRATION_CONTRACT.md`.
 
+
+## After the targeted 0.26 integration
+
+The refreshed CSV contains 382 identities. The suitability engine has 85 entries: 3 general raises, 6 movement rehearsals, 21 activations, 29 dynamic mobility entries and 26 post-session stretches. The seven new IDs are individually classified in the [integration notes](CATALOGUE_INTEGRATION_IMPLEMENTATION.md). B-skip's technical classification is visible in the inventory and automatic candidate lists filter it out. The published 0.25 counts above remain the investigation baseline.
