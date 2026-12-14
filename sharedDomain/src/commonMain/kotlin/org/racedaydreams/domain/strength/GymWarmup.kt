@@ -103,15 +103,9 @@ object GymWarmup {
                 ExerciseCatalog.sameDefinition(exercise.exercise(), slot.exercise())
             )
                 for (set in exercise.sets()) {
-                    val effort = set.coachingRpe()
-                    if (
-                        !set.warmUp() &&
-                            set.kilograms() > 0 &&
-                            set.reps() in 3..12 &&
-                            effort != null &&
-                            effort >= 4 &&
-                            effort <= 8
-                    )
+                    // 0.26 D-7: an effort rating is no longer required. Numeric working sets are
+                    // the evidence; the lowest one is used, so a missing rating cannot raise loads.
+                    if (!set.warmUp() && set.kilograms() > 0 && set.reps() in 3..12)
                         eligible.add(set)
                 }
             if (eligible.size < 2) continue
@@ -128,7 +122,7 @@ object GymWarmup {
                 )
             return Suggestion(
                 "Optional light practice sets before your working sets. Adjust for the equipment and how the movement feels.",
-                "Two recent exact-exercise working sets with recorded effort support these lower-load examples. They are not a working-weight recommendation or actual results.",
+                "Two recent exact-exercise working sets support these lower-load examples. They are not a working-weight recommendation or actual results.",
                 ramps,
             )
         }

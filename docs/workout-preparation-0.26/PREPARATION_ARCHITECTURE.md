@@ -287,3 +287,21 @@ Details:
   - Against the 0.25 APK of 29,104,772 B that is under 0.5 %. This is an estimate, measured
     in 9G.
 - No LLMs, cloud services or new dependencies.
+
+## 12. As implemented in 9B–9D (differences from this proposal)
+
+- **No `PreparationEngine` dispatch class.** `RunningPreparation` and `StrengthPreparation` each
+  expose `options(context)` and `plan(context, level)` over the shared models.
+- **Strength reservation.** The reservation is `ProgrammeTime.warmUpSeconds(minutes)` plus 90 s per
+  loaded non-accessory exercise, matching the generator exactly. When trimming to fit, the heaviest
+  warm-up step goes last, so a ramp never starts heavy.
+- **Related patterns.** A different pattern in an already-warmed body region gets one brief
+  rehearsal step (S3/S4), not a full ramp.
+- **Progress storage (D-4).** Progress lives in the existing settings table as a versioned string,
+  one record per discipline. There is no schema change.
+- **D-7.** Both the legacy `GymWarmup` and the new `WarmUpSetPlanner` no longer require effort
+  ratings. Until 9E retires the legacy numeric path, both exist (F26-19).
+- **Lookback.** Comparable history looks back 42 days. The legacy suggestion keeps 28 days.
+
+Details: `PART_9B_IMPLEMENTATION.md`, `PART_9C_IMPLEMENTATION.md`, `PART_9D_IMPLEMENTATION.md`.
+

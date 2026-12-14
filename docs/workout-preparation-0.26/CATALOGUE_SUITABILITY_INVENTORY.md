@@ -143,3 +143,22 @@ per exercise and a proposed `proposed_preparation_use`.
 
 All proposed preparation IDs already have complete guides, artwork and anatomical maps, which
 were enforced by the I-4 strict completeness tests. Part 9B must re-assert this in a test.
+
+## Implementation note (9B)
+
+The table is implemented as `PreparationSuitability` and verified by test:
+- 78 entries: 2 raise, 6 rehearsal, 16 activation, 28 dynamic mobility, 26 post-session stretch;
+- every ID is live and none is a hidden legacy duplicate.
+
+**Metadata observations used by the engine:**
+- `lateral-leg-swing` and `bodyweight-tibialis-raise` need a wall;
+- `supported-hip-airplane` needs a squat rack;
+- `scapular-pull-up` needs a pull-up bar and is INTERMEDIATE;
+- `shoulder-pass-through` needs a band or dowel;
+- `neck-rotation` needs a chair or bench.
+
+Items are offered only when the equipment is available. `high-knees` is BEGINNER_FRIENDLY in the
+catalogue but is treated as advanced for preparation.
+
+The D-5 candidate assessment is in `CATALOGUE_INTEGRATION_CONTRACT.md`.
+

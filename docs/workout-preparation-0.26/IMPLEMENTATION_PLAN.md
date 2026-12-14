@@ -167,3 +167,49 @@ three owner checkpoints in total, plus 9G.
 | D-6 | Strength cool-down | Defer (weak evidence); keep running cool-downs as today |
 | D-7 | Relax the RPE requirement for numeric ramps (F26-02) | Approve, with conservative rules |
 | D-8 | Combine 9B–9D, and 9E–9F, into two continuous authorisations | Approve |
+
+## Status (updated after Parts 9B–9D)
+
+| Part | Status | Evidence |
+|---|---|---|
+| 9A | Approved | `PART_9A_INVESTIGATION.md` |
+| 9B | Implemented, locally verified | `PART_9B_IMPLEMENTATION.md` |
+| 9C | Implemented, locally verified | `PART_9C_IMPLEMENTATION.md` |
+| 9D | Implemented, locally verified | `PART_9D_IMPLEMENTATION.md`, `SIMULATION_RESULTS.md`, `representative-outputs.md` |
+| 9E–9F | **Awaiting owner approval** | — |
+| 9G | Not started | — |
+
+Owner decisions D-1 to D-8 were approved with Prompt 2. D-3, D-4 and D-5 were amended. Their
+implementation is recorded in the part documents. D-5 needs a further decision: see
+`CATALOGUE_INTEGRATION_CONTRACT.md`.
+
+### Requirements carried into 9E–9F (from 9B–9D)
+
+- **Preparation section** in planned workouts, Run Now and Gym Now: collapsed, with Start as the
+  primary action. Level chips come from `PreparationOptions.levels`.
+- **Preference:**
+  - The Settings row uses `PreparationPreferences.read/write`.
+  - The per-workout override uses `PreparationProgress.choose`.
+- **Progress:**
+  - Stored with `PreparationProgressStore`, keyed by the planned workout ID or a Gym Now draft ID.
+  - Cleared when the workout is saved or discarded.
+- **Warm-up sets:**
+  - Pre-fill the existing warm-up set entry from `WarmUpStep`: kg in the `loadLabel` basis, reps, and the `warmUp = true` flag.
+  - Show "assumed increments" when `incrementsAssumed`.
+- **Rest timer:** after a warm-up set, suggest `RestGuidance.suggestedSeconds` (F26-10).
+- **Switch-over:** move the 0.25 warm-up card from `GymWarmup.suggest` to `WarmUpSetPlanner` (F26-19).
+- **Running context:**
+  - Derive runner status from the existing returning-runner signals.
+  - Derive recent lower-body strength from `TrainingExposure` or recovery (48 h).
+  - Ask the indoor choice in the preparation sheet.
+- **Race note:** a recorded warm-up jog is its own activity.
+- **Threading:** generate off the UI thread (F26-20).
+- **9F:**
+  - Backup round trip with the preference and progress keys (A10).
+  - Draft restore (A4).
+  - Historical editing shows no preparation (A6).
+  - Accessibility labels for each item, dose and level.
+  - Mobile timing.
+  - The optional "logged warm-up ≥ working load" hint (no analytics change).
+- **D-6:** investigate a post-strength shortcut to the existing mobility routines in 9E. No
+  recovery claims.

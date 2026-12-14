@@ -40,6 +40,30 @@ No confirmed **defects** (wrong results) were found in existing preparation code
 exclusion from analytics was verified on every consumer listed in
 `PART_9A_INVESTIGATION.md §2.1`.
 
+## Status after Parts 9B–9D
+
+| ID | Status | Evidence / remaining |
+|---|---|---|
+| F26-01 | **Resolved in domain**; UI in 9E | `StrengthPreparation` general block within the `ProgrammeTime` reservation (U2 test) |
+| F26-02 | **Resolved** (D-7) | `GymWarmup` no longer needs an effort rating; `WarmUpSetPlanner` uses planned, then comparable, load without one |
+| F26-03 | **Resolved in domain**; display in 9E | Labels, equipment steps and assumed increments in `WarmUpSets`. `MassText.warmup` is still used by the 0.25 card until 9E switches it |
+| F26-04 | **Resolved** | First demanding exercise of each pattern; brief rehearsal for related patterns; accessories excluded |
+| F26-05 | **Resolved in domain** | No jog when a WARM_UP segment exists (U9) |
+| F26-06 | **Resolved in domain**; context wiring in 9E | `RunningPreparationContext` |
+| F26-07 | Unchanged (deferred) | `hills = true` input only |
+| F26-08 | Domain ready; choice UI in 9E | `indoor` input |
+| F26-09 | **Implemented** (D-3) | `BEFORE_RACE_SEPARATE`; mileage test |
+| F26-10 | Domain ready; timer in 9E | `RestGuidance` per step |
+| F26-11 | **Holds** | No new routine IDs (asserted); settings keys only |
+| F26-12 | **Partially resolved** | Movement → `catalogueId` links (9 of 14 movements) |
+| F26-13 | Domain ready; settings and chips in 9E | `PreparationPreference`, `resolve` |
+| F26-14 | **Implemented** | Checklist progress (D-4) never creates sets; warm-up flag reused |
+| F26-15–18 | Unchanged | 9E–9G |
+| F26-16 | Assessed | `CATALOGUE_INTEGRATION_CONTRACT.md` — awaiting owner decision |
+| F26-19 (new) | Architectural decision, Low | Two numeric warm-up policies exist until 9E: the legacy `GymWarmup.suggest` (0.25 card, now RPE-free) and `WarmUpSetPlanner`. 9E should switch the card to the planner and retire `GymWarmup`'s numeric path; its contract tests move with it |
+| F26-20 (new) | Validation dependency | Preparation generation must run off the UI thread in 9E (desktop: ~2 ms repeated, up to 25 ms on first use); mobile timing in 9F/9G |
+| F26-21 (new) | Existing limitation, Low | Warm-up sets add no recovery demand. Kept intentionally (no evidence-based coefficient); see PART_9D §Recovery |
+
 ## Preserved 0.25 acceptance items (from `docs/strength-coaching-0.25/RELEASE_ACCEPTANCE_0.25.md`)
 
 | Item | Status | Dependency on 0.26 preparation |

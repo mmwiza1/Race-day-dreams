@@ -65,7 +65,7 @@ class GymWarmupContractTest {
     }
 
     @Test
-    fun staleFutureUnknownEffortAndWarmupsCannotJustifyLoadExamples() {
+    fun staleFutureAndWarmupsCannotJustifyLoadExamples() {
         val oldest = Instants.ofEpochSecond(now.getEpochSecond() - 28L * 24 * 60 * 60, 500000000)
         assertEquals(
             2,
@@ -83,7 +83,6 @@ class GymWarmupContractTest {
             listOf(
                 history(Instants.ofEpochSecond(oldest.getEpochSecond(), 499999999)),
                 history(Instants.ofEpochSecond(now.getEpochSecond(), 500000001)),
-                history(effort = null),
                 history(warmUp = true),
             )) {
             val suggestion =
@@ -91,6 +90,21 @@ class GymWarmupContractTest {
             assertTrue(suggestion.ramps().isEmpty())
             assertTrue(suggestion.why()!!.contains("No kilograms are invented"))
         }
+    }
+
+    @Test
+    fun missingEffortRatingNoLongerBlocksNumericExamples() {
+        // 0.26 D-7 (owner-approved): numeric warm-up examples no longer require an effort rating.
+        val suggestion =
+            GymWarmup.suggest(
+                slot,
+                history(effort = null),
+                emptyList(),
+                GymProgramme.Experience.BEGINNER,
+                now,
+            )
+        assertEquals(listOf(32.0, 52.0), suggestion.ramps().map { it.kilograms() })
+        assertFalse(suggestion.why()!!.contains("recorded effort"))
     }
 
     @Test

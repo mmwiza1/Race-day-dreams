@@ -118,7 +118,6 @@ public final class GymToolsTestSuite {
         for (var h :
                 List.of(
                         history(NOW.minus(Duration.ofDays(29)), false, 7.0),
-                        history(NOW, false, null),
                         history(NOW, true, 7.0),
                         history(NOW.plusSeconds(1), false, 7.0)))
             check(
@@ -126,7 +125,17 @@ public final class GymToolsTestSuite {
                                     s, List.of(h), List.of(), GymProgramme.Experience.BEGINNER, NOW)
                             .ramps()
                             .isEmpty(),
-                    "stale/missing effort/warmup/future no kg");
+                    "stale/warmup/future no kg");
+        check(
+                !GymWarmup.suggest(
+                                s,
+                                List.of(history(NOW.minusSeconds(86400), false, null)),
+                                List.of(),
+                                GymProgramme.Experience.BEGINNER,
+                                NOW)
+                        .ramps()
+                        .isEmpty(),
+                "0.26 D-7: missing effort rating no longer blocks numeric examples");
         check(
                 GymWarmup.suggest(s, List.of(), List.of(), GymProgramme.Experience.BEGINNER, NOW)
                         .ramps()

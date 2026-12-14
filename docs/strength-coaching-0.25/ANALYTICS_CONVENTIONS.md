@@ -175,3 +175,27 @@ relative changes, not absolute device times.
 - Mobility pages show sessions, sets and longest holds. They have no records, trend or volume.
 - Performance and the per-metric inventory: [PART_8F_IMPLEMENTATION.md](PART_8F_IMPLEMENTATION.md).
 
+## 12. Preparation and warm-up sets (0.26 Parts 9B–9D)
+
+- **Warm-up sets are not working sets.** Suggested warm-up sets are logged with the existing
+  `warmUp` flag. They stay outside:
+  - working sets;
+  - PBs;
+  - volume;
+  - exposure and recovery;
+  - progression;
+  - programme completion.
+
+  This holds whatever load is entered.
+- **Preparation items are not sets.** Raise, mobility, activation and rehearsal items are checklist
+  ticks (`PreparationProgress`). Ticking them never completes a workout or awards adherence.
+- **Warm-up loads are never kilograms by default.** A warm-up load shows kilograms only when the
+  planned working load or comparable recent working sets support it. Labels follow §2:
+  - TOTAL for barbells and machines;
+  - per-implement for pairs;
+  - single-implement for single implements.
+
+  Machine, band and Q-Rope settings are never converted to kilograms.
+- **Running preparation has no distance.** A separately recorded pre-race jog is real mileage: it is
+  counted once and never linked to the race.
+

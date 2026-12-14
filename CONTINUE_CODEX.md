@@ -15,7 +15,49 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.26 Part 9A complete (investigation only), awaiting owner approval
+## Current checkpoint — 0.26 Parts 9B–9D complete (domain engine), awaiting approval for 9E–9F
+
+- **Branch and PR:** `feature/0.26-workout-preparation`, draft PR #69.
+  - 9B `f8801e81`, 9C `5440c668`, 9D and docs in the following commit (see `git log`).
+  - All pushed with `[skip ci]`.
+- **Implemented** — shared, deterministic preparation in `sharedDomain/.../domain/preparation/`:
+  - `Preparation.kt` — models.
+  - `PreparationSuitability.kt` — 78 catalogue entries.
+  - `PreparationPreferences.kt`:
+    - the global preference (D-2);
+    - the per-workout override;
+    - progress with four states (D-4), stored as versioned strings in the settings table.
+  - `RunningPreparation.kt` (9C) — built on the existing routines:
+    - no duplicate jog with a warm-up segment;
+    - strides at the end of the warm-up segment;
+    - race items are separate (D-3).
+  - `StrengthPreparation.kt` and `WarmUpSetPlanner.kt` (9D):
+    - RAMP blocks within the `ProgrammeTime` reservation;
+    - numeric ramps from planned load, then comparable history, with no effort rating needed (D-7);
+    - qualitative ramps for settings, Q-Rope, bodyweight, timed and unknown configurations;
+    - equipment labels and increments;
+    - rest guidance.
+  - `GymWarmup.kt` — the effort requirement was removed (D-7). Contract and Java tests were updated for this approved change.
+- **Docs** in `docs/workout-preparation-0.26/`:
+  - `PART_9B/9C/9D_IMPLEMENTATION.md`;
+  - `SIMULATION_RESULTS.md` (every U/R/S/A scenario with its status);
+  - `representative-outputs.md`;
+  - `CATALOGUE_INTEGRATION_CONTRACT.md` (D-5);
+  - updated findings (F26-19…21 new), implementation plan (with 9E–9F requirements), architecture §12 and inventory;
+  - `docs/strength-coaching-0.25/ANALYTICS_CONVENTIONS.md` §12.
+- **Local validation (all passed):**
+  - `:sharedDomain:jvmTest` (882 tests) and `allTests`;
+  - preparation and GymWarmup tests after the final changes;
+  - `:domain:test` (Java suites) and `:sharedStorage:jvmTest`;
+  - `:app:compileDebugKotlin` and `:app:compileDebugAndroidTestKotlin`;
+  - `:sharedUi:compileIosMainKotlinMetadata`;
+  - `scripts/format-code.py --check`.
+- **Not run:** Android instrumentation, full Apple build and tests, physical devices. No UI exists yet.
+- **No UI integration. No full CI, merge, version change or release.**
+- **Open owner decision:** D-5 catalogue additions. The recommendation is A-march, A-skip, butt kicks, carioca and a rowing machine, as a separate Codex task.
+- **Next:** wait for approval of Parts 9E–9F. Do not start production UI integration without it.
+
+## Previous checkpoint — 0.26 Part 9A complete (investigation only), approved
 
 - **Programme:** 0.26 Intelligent Workout Preparation. Branch `feature/0.26-workout-preparation`, draft PR #69. Baseline main `76c8db99` (0.25.0-test1 / 38).
 - **First branch commit `1b77ae98`:** a cherry-pick of the 0.25 post-publication handover `a3031008`, which existed only on `feature/0.25-strength-coaching`. It brings the final 0.25 evidence (PART_8H_VALIDATION, RELEASE_ACCEPTANCE_0.25, findings, plan) to main with the 0.26 merge. The old branch was not modified.
@@ -35,7 +77,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   - What is missing is a deterministic, shared, context-aware preparation engine, the Quick / Standard / Extended / Skip choice, strength general warm-up content (time is already reserved in `ProgrammeTime`), and broader, equipment-aware ramp sets.
   - Do not add new routine IDs: backup restore rejects unknown IDs (F26-11).
 - **No production code was changed. No CI, merge, version change or release.**
-- **Next:** wait for the owner's approval of Part 9A and decisions D-1…D-8. Do not start 9B, 9C or 9D without it.
+- **Next (historical):** Part 9A and decisions D-1…D-8 were approved with Prompt 2.
 
 ## Previous checkpoint — 0.25.0-test1 / 38 published and verified (Part 8H complete)
 
