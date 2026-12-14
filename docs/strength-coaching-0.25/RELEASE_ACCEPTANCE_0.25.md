@@ -1,6 +1,6 @@
 # 0.25.0-test1 / 38 — Part 8H release acceptance
 
-Prepared at the end of 8G (`4aec9ad9`, draft PR #67). Updated during 8H: the pre-merge CI evidence is in `PART_8H_VALIDATION.md`, validated application source `ac491c48`. Merge and publication evidence is appended there.
+Prepared at the end of 8G (`4aec9ad9`, draft PR #67). Updated during 8H: the pre-merge CI evidence is in `PART_8H_VALIDATION.md`, validated application source `ac491c48`. Merge and publication evidence is appended there. **Final status: published and verified, with physical-device and owner acceptance outstanding** (main `76c8db99`, run 49199505938).
 
 ## 1. Findings disposition
 
@@ -13,7 +13,7 @@ Prepared at the end of 8G (`4aec9ad9`, draft PR #67). Updated during 8H: the pre
 | F25-07, 08, 17, 18 | Recovery signal, rule drift, classification triage, adductor exposure | Resolved 8B | 8B tests, `classification-changes.csv` | CI | No | Close |
 | F25-09–12, 14–16 | Generator coverage, suitability, duration, 20 min, hybrid, race week, Gym Now ordering | Resolved 8D | simulation baseline | CI | No | Close |
 | F25-13 | Missed sessions not handled | Resolved 8G (advice, never moves sessions) | `Missed8GTest` | S24 check (below) | No | Close after owner check |
-| F25-19 | Intermittent Gym Now visibility assertion | Implemented, validation outstanding | 7/7 passes: API 28/35/36 on `52f10090`; API 28/35/35-optimised/36 on `ac491c48` | Reach 20 consecutive passes (post-merge runs add 4 per cycle) | No (test-only defect, no user impact) | Keep open until 20 passes |
+| F25-19 | Intermittent Gym Now visibility assertion | Implemented, validation outstanding | 11/11 passes: API 28/35/36 on `52f10090`; API 28/35/35-optimised/36 on `ac491c48` and on main `76c8db99` | Reach 20 consecutive passes (each full cycle adds 4) | No (test-only defect, no user impact) | Keep open until 20 passes |
 | F25-20 | No iOS historical PB entry | Implemented; Apple CI passed | Apple shared attempt 2 (job 151324523300): Kotlin/Native tests, framework link, 25 XCTests | iPhone check | No | Physical iPhone check outstanding |
 | F25-21 | iOS past-workout draft in memory only | Implemented; Apple CI passed | `HistoricalLogDraftTest`, Apple shared tests | iPhone: force-quit and restore | No | Physical iPhone check outstanding |
 | F25-22 | No physical accessibility validation | Checklist ready | — | S24 TalkBack/large text; iPhone VoiceOver/Dynamic Type | **Yes** (owner) | Owner signs the checklist |
@@ -30,6 +30,9 @@ Prepared at the end of 8G (`4aec9ad9`, draft PR #67). Updated during 8H: the pre
 | F25-35 | iOS common-code compile defect (`@JvmOverloads` without import) | Resolved and verified | `d87e40bf`; metadata compile; full Apple build green on `ac491c48` | — | No | Closed |
 | F25-34 | Tab row scroll offset | Accepted | — | — | No | Accepted cosmetic |
 | Artwork | 68 new 8E illustrations | Awaiting owner | review package `8e-artwork-review/` | Owner visual approval | **Yes** | Owner approves or lists rejections |
+
+| Signed upgrade 0.24 → 0.25 | In-place upgrade with data preserved | Resolved and verified | `SIGNED_UPGRADE PASSED 37 -> 38`, uid and first install kept, 45 rows, integrity ok, 0 FK violations | On-device S24 upgrade (owner) | No | Closed for CI; owner check below |
+| Published artifact | Identity and equivalence | Resolved and verified | Independent download: SHA-256 `024575d2…`, v3 signer equals the pin, versioned = latest | — | No | Closed |
 
 ## 2. Automated acceptance (8H, CI or Mac)
 

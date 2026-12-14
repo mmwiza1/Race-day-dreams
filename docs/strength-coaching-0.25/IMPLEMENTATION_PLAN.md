@@ -217,13 +217,15 @@ Follows `PART_8E_HANDOVER_CONTRACT.md` exactly. Claude reviews the 8E output aga
 
 ## 8H — Final validation and publication (Claude)
 
+**Status: complete.** 0.25.0-test1 / 38 was published from main `76c8db99` (run 49199505938). Evidence: [PART_8H_VALIDATION.md](PART_8H_VALIDATION.md). Physical-device checks and owner visual approval are still outstanding (see [RELEASE_ACCEPTANCE_0.25.md](RELEASE_ACCEPTANCE_0.25.md)).
+
 The 0.24 7F checklist, carried forward:
 - version 0.25.0-test1 / 38;
 - one full CI run (Android API 28/35/36, optimised, Apple shared, iOS UI, device build, screenshots);
 - the signed upgrade check from the published 0.24 APK, with data preservation;
 - every item in [RELEASE_ACCEPTANCE_0.25.md](RELEASE_ACCEPTANCE_0.25.md);
 - size comparison with 0.24;
-- merge only after explicit owner approval.
+- merge only after explicit owner approval (given in the Part 8H prompt).
 
 ## Complexity and order summary
 

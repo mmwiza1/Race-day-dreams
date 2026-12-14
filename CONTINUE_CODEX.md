@@ -15,7 +15,27 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.25 Parts 8G.1 and 8G.2 complete for owner review (stop before 8H)
+## Current checkpoint — 0.25.0-test1 / 38 published and verified (Part 8H complete)
+
+- **Release:** 0.25.0-test1 / versionCode 38 (iOS 0.25.0 build 38) is the Latest Development Build (release `development`, id 422624610). No stable tag was created.
+- **Merge:** PR #67 was squash-merged as main `76c8db99`, locked to head `bd2515e9`. Main's tree equals that head's tree. The validated application source is `ac491c48`; only `docs/` differs.
+- **CI:**
+  - Pre-merge, on `ac491c48`: runs 49179203767 and 49179203742. Apple shared passed on attempt 2 after a simulator-slowness failure; the analysis is in the evidence file.
+  - Publication: main run 49199505938, everything green first time.
+- **Published APK:**
+  - SHA-256 `024575d2313c1869b6173ec4b0a7bec97c644308d64e92ca29a4241dfe0b9382`, 29,104,772 bytes;
+  - certificate `e7af758a…929d` (the pin);
+  - the versioned and `latest-test` downloads are byte-identical;
+  - it is the same file that passed the authentic signed upgrade 37 → 38: uid and first-install time kept, 70 tables and 45 rows preserved, integrity ok, 0 foreign-key violations.
+- **Evidence:** [PART_8H_VALIDATION.md](docs/strength-coaching-0.25/PART_8H_VALIDATION.md) and [RELEASE_ACCEPTANCE_0.25.md](docs/strength-coaching-0.25/RELEASE_ACCEPTANCE_0.25.md).
+- **Outstanding, not blocking this development build:**
+  - Galaxy S24 and iPhone physical checks, including TalkBack, VoiceOver, Dynamic Type and large-history responsiveness (F25-22, F25-33);
+  - owner visual approval of the 68 illustrations and 37 analytics screenshots;
+  - F25-19: 11/11 passes so far, target 20.
+- **PR #68** (Codex exercise preparation) is preserved, open and in draft.
+- **Next:** no further work is authorised. Wait for the owner's next instruction (0.26 planning, or acting on physical-device or visual review results).
+
+## Previous checkpoint — 0.25 Parts 8G.1 and 8G.2 complete for owner review (approved)
 
 - **Branch:** `feature/0.25-strength-coaching`, draft PR #67.
 - **8G commits:** `8826b93a`, `1a9685c2`, `4575c8c6`, `903130dc`, `6076762c`, `25686ed7`, `93dc322e`, `d87e40bf`, `4aec9ad9`, plus the documentation commit. All use `[skip ci]`.
