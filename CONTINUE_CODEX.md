@@ -17,7 +17,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 
 ## Current checkpoint — 0.26 Part 9A complete (investigation only), awaiting owner approval
 
-- **Programme:** 0.26 Intelligent Workout Preparation. Branch `feature/0.26-workout-preparation`, one draft PR (see the PR list; it was created at the end of 9A). Baseline main `76c8db99` (0.25.0-test1 / 38).
+- **Programme:** 0.26 Intelligent Workout Preparation. Branch `feature/0.26-workout-preparation`, draft PR #69. Baseline main `76c8db99` (0.25.0-test1 / 38).
 - **First branch commit `1b77ae98`:** a cherry-pick of the 0.25 post-publication handover `a3031008`, which existed only on `feature/0.25-strength-coaching`. It brings the final 0.25 evidence (PART_8H_VALIDATION, RELEASE_ACCEPTANCE_0.25, findings, plan) to main with the 0.26 merge. The old branch was not modified.
 - **Documentation:** all in `docs/workout-preparation-0.26/`:
   - `PART_9A_INVESTIGATION.md` — inventory with source references;
