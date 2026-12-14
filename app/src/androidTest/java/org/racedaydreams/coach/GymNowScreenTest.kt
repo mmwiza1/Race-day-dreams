@@ -943,14 +943,13 @@ class GymNowScreenTest {
         await { execution()?.slots()?.size == 1 }
         assertTrue(execution()!!.actualSets().isEmpty())
         click("Optional warm-up ▾")
-        click("Why this preparation?")
+        // 0.26 Part 9E: the open warm-up card always states the analytics exclusion.
         compose
             .onNodeWithText(
-                "Warm-ups do not count as working sets, PBs or progression evidence. Suggested loads are not completed lifts or working-weight prescriptions."
+                "Warm-up sets do not count as working sets, PBs, volume or progression evidence. Suggested loads are practice ideas, not completed lifts."
             )
             .performScrollTo()
             .assertIsDisplayed()
-        click("Hide preparation evidence")
         click("Enter my own warm-up")
         assertTrue(model.state.value.form.warmUp)
         assertTrue(execution()!!.actualSets().isEmpty())

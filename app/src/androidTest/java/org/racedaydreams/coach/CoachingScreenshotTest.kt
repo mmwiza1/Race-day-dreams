@@ -56,6 +56,8 @@ class CoachingScreenshotTest {
     private data class ClosingHost(val jobs: List<Job>, val windows: List<Recomposer>)
 
     private companion object {
+        const val WARM_UP_EVIDENCE =
+            "Warm-up sets do not count as working sets, PBs, volume or progression evidence. Suggested loads are practice ideas, not completed lifts."
         // A failed barrier must also prevent the following fixture from deleting a live DB.
         val pendingHostShutdown = mutableListOf<ClosingHost>()
     }
@@ -722,7 +724,28 @@ class CoachingScreenshotTest {
             .performClick()
         await("Workout structure")
         capture("planned-workout")
-        compose.onNode(hasText("Warm-up ·", substring = true)).performScrollTo().performClick()
+        // 0.26 Part 9E: an upcoming planned run shows the optional preparation panel in place of
+        // the old "Warm-up · N min" link; the routine itself stays in the routine library.
+        compose.waitUntil(20000) {
+            compose
+                .onAllNodes(hasText("Optional preparation ·", substring = true))
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+        compose
+            .onNode(hasText("Optional preparation ·", substring = true))
+            .performScrollTo()
+            .performClick()
+        compose.onNodeWithText("Skip preparation").performScrollTo().assertIsDisplayed()
+        compose
+            .onNode(hasText("Optional preparation ·", substring = true))
+            .performScrollTo()
+            .performClick()
+        compose.onNodeWithText("Skip preparation").assertDoesNotExist()
+        back()
+        compose.onNodeWithText("View routines").performScrollTo().performClick()
+        await("Movement support")
+        compose.onNodeWithText("Start Easy-run preparation").performScrollTo().performClick()
         compose.waitUntil(20000) {
             compose
                 .onAllNodes(hasText("1 of ", substring = true))
@@ -2270,11 +2293,12 @@ class CoachingScreenshotTest {
                 compose.onNodeWithText("Optional warm-up ▾").performScrollTo().performClick()
                 alignHeading("Optional warm-up ▴")
                 capture("gym-warmup$suffix")
-                compose.onNodeWithText("Why this preparation?").performScrollTo().performClick()
-                alignHeading("Hide preparation evidence")
+                // 0.26 Part 9E: the evidence note is always shown in the open card; there is no
+                // separate "Why this preparation?" toggle or skip button inside the card.
+                alignHeadingOrPageEnd(WARM_UP_EVIDENCE)
                 capture("gym-warmup-evidence$suffix")
-                compose.onNodeWithText("Hide preparation evidence").performScrollTo().performClick()
-                compose.onNodeWithText("Skip preparation guidance").performScrollTo().performClick()
+                compose.onNodeWithText("Optional warm-up ▴").performScrollTo().performClick()
+                compose.onNodeWithText(WARM_UP_EVIDENCE).assertDoesNotExist()
                 alignHeading("Superset")
                 capture("gym-superset$suffix")
                 Assert.assertTrue(
