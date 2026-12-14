@@ -1,6 +1,6 @@
 # 0.25.0-test1 / 38 — Part 8H release acceptance
 
-Prepared at the end of 8G (`4aec9ad9`, draft PR #67). Nothing in this file has been executed for 8H yet. Each item records who must run it.
+Prepared at the end of 8G (`4aec9ad9`, draft PR #67). Updated during 8H: the pre-merge CI evidence is in `PART_8H_VALIDATION.md`, validated application source `ac491c48`. Merge and publication evidence is appended there.
 
 ## 1. Findings disposition
 
@@ -13,9 +13,9 @@ Prepared at the end of 8G (`4aec9ad9`, draft PR #67). Nothing in this file has b
 | F25-07, 08, 17, 18 | Recovery signal, rule drift, classification triage, adductor exposure | Resolved 8B | 8B tests, `classification-changes.csv` | CI | No | Close |
 | F25-09–12, 14–16 | Generator coverage, suitability, duration, 20 min, hybrid, race week, Gym Now ordering | Resolved 8D | simulation baseline | CI | No | Close |
 | F25-13 | Missed sessions not handled | Resolved 8G (advice, never moves sessions) | `Missed8GTest` | S24 check (below) | No | Close after owner check |
-| F25-19 | Intermittent Gym Now visibility assertion | Synchronisation fixed 8G; **not executed** | compiles | Run `GymNowScreenTest` on API 28/35/36, at least 3 repeats on API 35 | **Yes** | Resolve only on passing runs |
-| F25-20 | No iOS historical PB entry | Implemented 8G | `HistoricalPbFormTest`, iosMain metadata compile | Xcode build, iOS UI test pass, iPhone check | **Yes** (iOS build) | Close on Apple CI + iPhone |
-| F25-21 | iOS past-workout draft in memory only | Implemented 8G | `HistoricalLogDraftTest` | iPhone: force-quit and restore | No | Close on iPhone check |
+| F25-19 | Intermittent Gym Now visibility assertion | Implemented, validation outstanding | 7/7 passes: API 28/35/36 on `52f10090`; API 28/35/35-optimised/36 on `ac491c48` | Reach 20 consecutive passes (post-merge runs add 4 per cycle) | No (test-only defect, no user impact) | Keep open until 20 passes |
+| F25-20 | No iOS historical PB entry | Implemented; Apple CI passed | Apple shared attempt 2 (job 151324523300): Kotlin/Native tests, framework link, 25 XCTests | iPhone check | No | Physical iPhone check outstanding |
+| F25-21 | iOS past-workout draft in memory only | Implemented; Apple CI passed | `HistoricalLogDraftTest`, Apple shared tests | iPhone: force-quit and restore | No | Physical iPhone check outstanding |
 | F25-22 | No physical accessibility validation | Checklist ready | — | S24 TalkBack/large text; iPhone VoiceOver/Dynamic Type | **Yes** (owner) | Owner signs the checklist |
 | F25-23 | Two progression advisors; effort required | Resolved 8G | `Progression8GTest` | CI | No | Close |
 | F25-24 | No exercise/coverage analytics | Resolved in draft 8F | 8F tests, 37 screenshots | Owner visual review | **Yes** (owner) | Owner accepts the analytics screens |
@@ -25,8 +25,9 @@ Prepared at the end of 8G (`4aec9ad9`, draft PR #67). Nothing in this file has b
 | F25-28 | Home dumbbell press never offered | Resolved 8G | `Generation8GTest` | CI | No | Close |
 | F25-29, 30 | Configuration picker, Q-Rope | Implemented 8E.3 | catalogue tests | S24: five Overhead March configurations; Q-Rope logging | **Yes** | Close on owner check |
 | F25-31 | History PB badge used old rule | Resolved 8G | `Hardening8GTest` | CI | No | Close |
-| F25-32 | 8F/8G iOS code not compiled | iosMain type-checks; 8E.3 iOS blocker fixed (`d87e40bf`) | metadata compile | Apple shared, iOS UI, device build | **Yes** | Close on Apple CI |
+| F25-32 | 8F/8G iOS code not compiled | Resolved and verified | Apple shared and apple-device green on `ac491c48` (run 49179203742) | — | No | Closed |
 | F25-33 | Snapshot on UI thread | Resolved 8G (background build above 600 sets) | `SnapshotCacheTest`, benchmarks | S24 responsiveness with large history | No (owner judgement) | Close on S24 check |
+| F25-35 | iOS common-code compile defect (`@JvmOverloads` without import) | Resolved and verified | `d87e40bf`; metadata compile; full Apple build green on `ac491c48` | — | No | Closed |
 | F25-34 | Tab row scroll offset | Accepted | — | — | No | Accepted cosmetic |
 | Artwork | 68 new 8E illustrations | Awaiting owner | review package `8e-artwork-review/` | Owner visual approval | **Yes** | Owner approves or lists rejections |
 
@@ -95,7 +96,7 @@ Install the 8H release-candidate APK over the published 0.24 build. Do not unins
 
 ## 4. Checks requiring an iPhone or Apple development environment
 
-- [ ] Xcode build and Apple CI jobs pass (F25-32).
+- [x] Xcode build and Apple CI jobs pass (F25-32): verified in CI run 49179203742, attempt 2.
 - [ ] PBs & progression → full PB history opens **Historical PBs**. Add, edit and delete an entry (with confirmation). A future date is refused.
 - [ ] Log a past workout, add an exercise with sets, then force-quit the app. Reopen Log workout: entries are restored, and "Discard unsaved entries" works. After Finish workout, the draft is gone.
 - [ ] Overhead March configuration picker in Gym Now and Log workout.
