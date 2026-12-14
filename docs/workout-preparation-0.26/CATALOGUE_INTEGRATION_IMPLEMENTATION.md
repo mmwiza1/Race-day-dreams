@@ -46,6 +46,7 @@ The seven WebPs were copied byte-for-byte, all **1200 × 800** and totalling **3
 
 - [Unscaled artwork comparison](https://github.com/mmwiza1/Race-day-dreams/blob/cdbffaeb80e4ef987155e1ee3554735f3d35c500/docs/workout-preparation-0.26/exercise-candidates/review/full-size.webp)
 - [Exercise-card-size artwork comparison](https://github.com/mmwiza1/Race-day-dreams/blob/cdbffaeb80e4ef987155e1ee3554735f3d35c500/docs/workout-preparation-0.26/exercise-candidates/review/card-size.webp)
+- [Integrated Android exercise cards, guides, maps, logging and preparation states](catalogue-android-review/README.md)
 - [All 18 existing preparation desktop captures and their provenance](PART_9F_IMPLEMENTATION.md#7-screenshots-desktop-jvm-renders-not-emulator-captures)
 
 ### Targeted Android review harness
@@ -67,6 +68,6 @@ The existing instrumentation classes now contain the three targeted behaviours b
 - The repository catalogue audit found 382/382 exercise illustrations and 14/14 routine illustrations. The pinned Kotlin formatter check passed for the 47 changed files within its scope.
 - SQLite schema parity passed at all 20 migration boundaries. All 78 schema checks passed.
 - The checkout was reused on `/tmp` because the workspace overlay has no available blocks. The separate 23 MB of previously preserved, regenerable build caches is still intact at `/tmp/rdd-026-preserved-build-cache`. No source files or original artwork were removed. The existing pinned Guava dependency was populated in the temporary Gradle cache from Maven Central, without repository dependency changes.
-- The API 28 software emulator did not reach a usable application session on the available runner. There is no KVM device, and software-emulator retries under the host memory limit were unsuccessful. The new app screenshots and instrumentation execution are outstanding. The 18 prior desktop preparation captures and original exercise-art sheets remain available.
+- All three focused API 28 instrumentation tests passed (221 seconds). The software emulator booted with Gradle stopped, and a non-streaming install avoided the initial ADB stall. The first test run identified two fixture problems. The catalogue test now enters Explore all exercises and the logging test uses model-backed input values to avoid an emulator keyboard focus stall. The logging test still asserts visible labels, uses the actual save actions and verifies persisted evidence. The rowing and Carioca fixture stored 120 seconds without distance and 8 metres per direction, respectively. [Android captures](catalogue-android-review/README.md)
 
 Implementation checkpoint `ad6e0c60d97c1e9c5f72c1112f378b92dfdf1917`. Take the final draft head into Part 9G once authorised. Verify complete estimated workout durations against the workout including preparation, working sets or running segments, rest and transitions. Keep the final CI matrix, physical-device acceptance, signed upgrade from published 0.25.0-test1 / 38 and publication for Part 9G. [Release acceptance](RELEASE_ACCEPTANCE_0.26.md)

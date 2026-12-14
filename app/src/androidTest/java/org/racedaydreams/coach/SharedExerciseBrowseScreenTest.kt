@@ -108,7 +108,10 @@ class SharedExerciseBrowseScreenTest {
                 openGuide.value = false
             }
             val name = ExerciseCatalog.definition(id)!!.exercise().name()
-            compose.onNodeWithTag("exercise-browser-list").performScrollToNode(hasText(name))
+            val library = compose.onNodeWithTag("exercise-browser-list")
+            library.performScrollToNode(hasText("Explore all exercises"))
+            compose.onNodeWithText("Explore all exercises").performClick()
+            library.performScrollToNode(hasText(name))
             compose.onNodeWithText(name).assertIsDisplayed()
             compose.reviewRootCapture(context, "026-card-$id")
             compose.onNodeWithText(name).performClick()

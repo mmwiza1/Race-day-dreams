@@ -228,8 +228,8 @@ class GymNowScreenTest {
         compose.onNodeWithText("Exercise name or alias").performTextInput("rowing machine")
         click("Rowing machine")
         await { execution()?.slots()?.size == 1 }
-        enter("Actual duration · seconds", "120")
-        androidx.test.espresso.Espresso.closeSoftKeyboard()
+        compose.onNodeWithText("Actual duration · seconds").performScrollTo().assertIsDisplayed()
+        compose.runOnIdle { model.updateForm { it.copy(seconds = "120") } }
         compose.onNodeWithTag("strength-set-entry").performScrollTo().assertIsDisplayed()
         compose.reviewRootCapture(application, "026-rower-log")
         click("Save actual set")
@@ -240,8 +240,11 @@ class GymNowScreenTest {
         await { execution()?.slots()?.size == 2 }
         compose.runOnIdle { model.shared.select(execution()!!.slots().last().id()) }
         await { execution()?.selectedSlotId() == execution()?.slots()?.last()?.id() }
-        enter("Actual distance · metres per direction", "8")
-        androidx.test.espresso.Espresso.closeSoftKeyboard()
+        compose
+            .onNodeWithText("Actual distance · metres per direction")
+            .performScrollTo()
+            .assertIsDisplayed()
+        compose.runOnIdle { model.updateForm { it.copy(metres = "8") } }
         compose.onNodeWithTag("strength-set-entry").performScrollTo().assertIsDisplayed()
         compose.reviewRootCapture(application, "026-carioca-log")
         click("Save actual set")

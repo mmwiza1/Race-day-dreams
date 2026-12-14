@@ -47,6 +47,6 @@
   - responsiveness with large history (F25-33).
 - iPhone: the same surfaces through the native shell; VoiceOver.
 - TalkBack and VoiceOver on the preparation section (added to F25-22).
-- Owner visual approval of the 9E screenshots and any PR #70 artwork.
+- Owner visual approval of the [integrated Android catalogue captures](catalogue-android-review/README.md), the 9E preparation screens and the PR #70 artwork.
 - Final consolidation of the docs into CONTINUE_CODEX.md.
 - Carry forward all unresolved device checks in the [0.25 release acceptance report](../strength-coaching-0.25/RELEASE_ACCEPTANCE_0.25.md). Physical GPS acceptance remains separate from catalogue validation.
