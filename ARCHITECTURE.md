@@ -514,7 +514,8 @@ raw archive 2 and complete package 1 stay unchanged.
 
 ## 0.11 gym and read-only intelligence boundaries (development)
 
-`GymRestTimer`, `GymWarmup` and `GymSupersets` are pure policies around the existing single
+`GymRestTimer` and `GymSupersets` are pure policies (0.26 replaced `GymWarmup` with the shared
+preparation engine, `domain/preparation/WarmUpSetPlanner`, see `docs/workout-preparation-0.26/`) around the existing single
 `GymExecutionEngine`/session coordinator. A separate typed advisory-rest repository shares the
 SQLite pool and restore transaction; it cannot write actual sets or prescriptions. A private
 install/boot identity plus elapsed-realtime anchors prevents false continuity after reboot or

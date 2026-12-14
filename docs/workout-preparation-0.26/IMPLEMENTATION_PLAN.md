@@ -213,3 +213,12 @@ implementation is recorded in the part documents. D-5 needs a further decision: 
   - The optional "logged warm-up ≥ working load" hint (no analytics change).
 - **D-6:** investigate a post-strength shortcut to the existing mobility routines in 9E. No
   recovery claims.
+
+## Progress after Parts 9E–9F
+
+- **9E: done.** Commits `302ce21f`, `6c717177`, `53c24200`; see `PART_9E_IMPLEMENTATION.md`.
+- **9F: done locally.** Commit `603c0519` plus documentation; see `PART_9F_IMPLEMENTATION.md`.
+  - Device, emulator and Xcode validation moves to 9G and the owner checklists.
+- **Next (owner approval required):**
+  1. Targeted integration of the PR #70 catalogue additions, against the requirements in PART_9F §9.
+  2. Part 9G, following `RELEASE_ACCEPTANCE_0.26.md`.

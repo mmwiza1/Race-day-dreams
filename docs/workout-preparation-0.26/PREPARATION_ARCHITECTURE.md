@@ -305,3 +305,32 @@ Details:
 
 Details: `PART_9B_IMPLEMENTATION.md`, `PART_9C_IMPLEMENTATION.md`, `PART_9D_IMPLEMENTATION.md`.
 
+
+## 13. As integrated (Part 9E)
+
+**Single engine (F26-19)**
+- `WarmUpSetPlanner` → `StrengthPreparation` / `RunningPreparation` → `PreparationOptions`.
+- The legacy `GymWarmup` was deleted.
+
+**UI**
+- One shared `PreparationSection` (`sharedUi/.../SharedPreparation.kt`) hosted by:
+  - Gym Now and live workouts;
+  - planned runs;
+  - race day;
+  - Run Now (Android);
+  - Settings, through `SharedPreparationSettings`.
+
+**State**
+- Strength: `SharedGymNowCoordinator.preparation`.
+- Running and the global setting: `PreparationSettingsCoordinator`, owned by `SharedCoachApplicationServices`.
+- Persistence is limited to the settings rows from §8, cleaned up against live keys.
+
+**Signals**
+- `RunningPreparationSignals` derives context from recorded data only.
+
+**Threading**
+- Generation runs on `Dispatchers.Default`.
+- Storage runs on the IO dispatcher under a mutex.
+
+**Strength budget**
+- Quick is at most `QUICK_SHARE` (60%) of the reservation (F26-24).

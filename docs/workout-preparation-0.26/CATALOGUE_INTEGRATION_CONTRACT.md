@@ -59,3 +59,14 @@ real gaps: running coordination drills and the most common gym raise machine. B-
 are optional. Straight-leg bounds are not suitable as preparation. Treadmill walking needs no
 catalogue entry while running preparation already describes it. This needs owner approval and is
 not started.
+
+## Review of PR #70 after Part 9E (read-only, `cdbffaeb`)
+
+The contract is compatible. Integration must:
+- keep B-skip guide-only until a positive experience source exists;
+- add `Equipment.ROWER`, separate from `ROW_MACHINE`, chosen explicitly;
+- add distance "per direction" labels for Carioca;
+- link the routine march only if the choreography matches;
+- expect 382 built-ins and extend the suitability inventory test.
+
+Details are in `PART_9F_IMPLEMENTATION.md` §9. The owner's artwork approval is still outstanding.

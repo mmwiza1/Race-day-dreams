@@ -76,3 +76,26 @@ exclusion from analytics was verified on every consumer listed in
 | F25-33 Responsiveness with large history on S24 | Outstanding (owner) | Preparation engine must run off the UI thread |
 | 68 new 8E illustrations | Awaiting owner | None |
 | S24 on-device 0.24 → 0.25 upgrade | Owner check | 9G repeats the CI signed-upgrade gate 38 → 39 |
+
+## Status after Parts 9E–9F
+
+| ID | Status | Evidence / remaining |
+|---|---|---|
+| F26-01 | **Resolved** | Strength section on Gym Now and live workouts, Android and iOS (PART_9E §3) |
+| F26-03 | **Resolved** | Warm-up card shows the planner's total, per-dumbbell, per-side or setting labels (screenshots 09, 10) |
+| F26-06 | **Resolved** | `RunningPreparationSignals` gives runner status, recent leg training and indoor default from recorded data |
+| F26-08 | **Resolved** | "Indoor or treadmill run" switch (screenshot 16) |
+| F26-10 | **Resolved** | Rest after a saved warm-up set follows the planner (`WarmUpRest.afterLastSet`) |
+| F26-12 | Partially resolved (unchanged) | 9 of 14 movements are linked; the rest need PR #70 entries |
+| F26-13 | **Resolved** | Settings preference (both platforms) and per-workout level chips |
+| F26-15 | **Resolved** | Progress cleanup is bounded: one record per discipline, live keys only |
+| F26-17 | Outstanding (9G and owner) | Emulator and device screenshots, TalkBack and VoiceOver |
+| F26-18 | Outstanding (9G) | Full CI, signed upgrade 38 → 39 |
+| F26-19 | **Resolved** | `GymWarmup` deleted; one engine (`WarmUpSetPlanner`) |
+| F26-20 | **Resolved in code**; phone timing is an owner check | Generation on `Dispatchers.Default`; desktop about 2 ms repeated |
+| F26-21 | Kept (by design) | Warm-ups add no recovery demand |
+| F26-22 (new) | **Resolved** | Optional 5-minute mobility shortcut after a finished workout (D-6) |
+| F26-23 (new) | Design decision, Low | No separate Today line; preparation lives on the planned-run page one tap away. Historical logging shows none |
+| F26-24 (new) | **Resolved**, Medium (9F visual review) | Quick could equal Standard on 45-minute barbell sessions and showed a wrong "Short session" note. Quick is now capped at 60% of the reservation; tested Quick < Standard for every focus and length |
+| F26-25 (new) | Accepted behaviour, Low | Beginner and returning runners are one level lighter, so Quick and Standard can be identical for them (screenshot 13) |
+| F26-26 (new) | Integration requirement | PR #70: B-skip must stay out of automatic preparation (no positive experience source); `Equipment.ROWER` is missing; Carioca needs a distance "per direction" label (PART_9F §9) |

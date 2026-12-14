@@ -15,7 +15,38 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.26 Parts 9B–9D complete (domain engine), awaiting approval for 9E–9F
+## Current checkpoint — 0.26 Parts 9E–9F complete (locally validated), awaiting approval for catalogue integration and 9G
+
+- **Branch and PR:** `feature/0.26-workout-preparation`, draft PR #69. All pushed with `[skip ci]`.
+  - 9E: `302ce21f` (strength), `6c717177` (running and setting), `53c24200` (mobility shortcut).
+  - 9F: `603c0519` (Quick share fix, warm-up rest, integration and backup tests, screenshots), followed by a docs commit.
+- **Read first:** `docs/workout-preparation-0.26/PART_9E_IMPLEMENTATION.md`, `PART_9F_IMPLEMENTATION.md`, `RELEASE_ACCEPTANCE_0.26.md`, `FINDINGS_REGISTER.md` (section "Status after Parts 9E–9F").
+- **Implemented:**
+  - one preparation engine (`GymWarmup` deleted);
+  - a shared `PreparationSection` on Gym Now and live workouts, planned runs, race day, Run Now (Android), and Settings on both platforms;
+  - warm-up card **Use** and rest;
+  - treadmill switch;
+  - bounded progress persistence and cleanup;
+  - optional mobility shortcut.
+  - No schema change (v20). The catalogue stays at 375.
+- **Local validation (passed):**
+  - sharedDomain jvm: 888 tests;
+  - sharedStorage jvm: 710 tests;
+  - sharedUi: 129 tests;
+  - `:domain:test`;
+  - app and androidTest compile;
+  - iOS metadata compile;
+  - format check.
+- **Not run:** Android instrumentation, Xcode build and tests, emulator, simulator and physical devices, screen readers.
+  - Screenshots in `9e-screenshots/` are desktop JVM renders, not emulator captures. The desktop target was temporary and removed; the harness is kept as `Shots9E.kt.txt`.
+- **No full CI, merge, version change or release.**
+- **Owner decisions pending:**
+  1. Integrate the PR #70 catalogue additions. Requirements are in PART_9F §9: B-skip guide-only, add `Equipment.ROWER`, Carioca distance-per-direction labels, 382 built-ins, artwork approval.
+  2. Authorise Part 9G.
+  3. Visual approval of the 9E screenshots.
+- **Next:** wait for owner approval. Do not integrate PR #70 or start 9G without it.
+
+## Previous checkpoint — 0.26 Parts 9B–9D complete (domain engine), approved
 
 - **Branch and PR:** `feature/0.26-workout-preparation`, draft PR #69.
   - 9B `f8801e81`, 9C `5440c668`, 9D and docs in the following commit (see `git log`).
@@ -37,7 +68,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
     - qualitative ramps for settings, Q-Rope, bodyweight, timed and unknown configurations;
     - equipment labels and increments;
     - rest guidance.
-  - `GymWarmup.kt` — the effort requirement was removed (D-7). Contract and Java tests were updated for this approved change.
+  - `GymWarmup.kt` — the effort requirement was removed (D-7); the file was later deleted in 9E (single engine).
 - **Docs** in `docs/workout-preparation-0.26/`:
   - `PART_9B/9C/9D_IMPLEMENTATION.md`;
   - `SIMULATION_RESULTS.md` (every U/R/S/A scenario with its status);
@@ -47,7 +78,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   - `docs/strength-coaching-0.25/ANALYTICS_CONVENTIONS.md` §12.
 - **Local validation (all passed):**
   - `:sharedDomain:jvmTest` (882 tests) and `allTests`;
-  - preparation and GymWarmup tests after the final changes;
+  - preparation and (then) GymWarmup tests after the final changes;
   - `:domain:test` (Java suites) and `:sharedStorage:jvmTest`;
   - `:app:compileDebugKotlin` and `:app:compileDebugAndroidTestKotlin`;
   - `:sharedUi:compileIosMainKotlinMetadata`;

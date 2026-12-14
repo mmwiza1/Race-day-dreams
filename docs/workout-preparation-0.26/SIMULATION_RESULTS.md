@@ -76,3 +76,17 @@
 | A10 | Domain pass / 9F | Settings keys are optional; full backup round trip in 9F |
 | A11 | Pass | No new routine IDs (asserted for every category and level) |
 | A12 | Domain pass / 9E | `RestGuidance` per step; timer wiring is 9E |
+
+## Added in Part 9F (`PreparationIntegration026Test`)
+
+| Check | Result |
+|---|---|
+| Duration table for 20, 30, 45 and 75 min × full, upper and lower | Pass. Standard ≤ 24%; at 20 min, 18–19%; Quick < Standard everywhere (PART_9F §1) |
+| Progress lifecycle, cleanup and stale progress | Pass |
+| Live running keys and Run Now | Pass |
+| Q-Rope qualitative rehearsal | Pass |
+| Rest after warm-up versus working sets | Pass |
+| Runner status and recent leg training signals | Pass |
+| Backup round trip and 0.25 backup defaults (`sharedStorage`) | Pass |
+
+Regenerated `representative-outputs.md` after the Quick cap.
