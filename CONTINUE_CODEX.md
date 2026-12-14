@@ -15,7 +15,29 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.25.0-test1 / 38 published and verified (Part 8H complete)
+## Current checkpoint — 0.26 Part 9A complete (investigation only), awaiting owner approval
+
+- **Programme:** 0.26 Intelligent Workout Preparation. Branch `feature/0.26-workout-preparation`, one draft PR (see the PR list; it was created at the end of 9A). Baseline main `76c8db99` (0.25.0-test1 / 38).
+- **First branch commit `1b77ae98`:** a cherry-pick of the 0.25 post-publication handover `a3031008`, which existed only on `feature/0.25-strength-coaching`. It brings the final 0.25 evidence (PART_8H_VALIDATION, RELEASE_ACCEPTANCE_0.25, findings, plan) to main with the 0.26 merge. The old branch was not modified.
+- **Documentation:** all in `docs/workout-preparation-0.26/`:
+  - `PART_9A_INVESTIGATION.md` — inventory with source references;
+  - `PREPARATION_RESEARCH.md` — evidence and sources;
+  - `PREPARATION_ARCHITECTURE.md` — proposal;
+  - `CATALOGUE_SUITABILITY_INVENTORY.md` with `catalogue-preparation-suitability.csv`;
+  - `PREPARATION_SIMULATION_PLAN.md`;
+  - `FINDINGS_REGISTER.md` (F26-01…F26-18 plus the preserved 0.25 items);
+  - `IMPLEMENTATION_PLAN.md` (9B–9G and owner decisions D-1…D-8).
+- **Key conclusions:**
+  - Warm-up sets already exist (`SetEntry.warmUp`) and are excluded from every analytic.
+  - Running warm-up distance is already inside planned km.
+  - Preparation routines never create activities.
+  - **No schema change is needed.**
+  - What is missing is a deterministic, shared, context-aware preparation engine, the Quick / Standard / Extended / Skip choice, strength general warm-up content (time is already reserved in `ProgrammeTime`), and broader, equipment-aware ramp sets.
+  - Do not add new routine IDs: backup restore rejects unknown IDs (F26-11).
+- **No production code was changed. No CI, merge, version change or release.**
+- **Next:** wait for the owner's approval of Part 9A and decisions D-1…D-8. Do not start 9B, 9C or 9D without it.
+
+## Previous checkpoint — 0.25.0-test1 / 38 published and verified (Part 8H complete)
 
 - **Release:** 0.25.0-test1 / versionCode 38 (iOS 0.25.0 build 38) is the Latest Development Build (release `development`, id 422624610). No stable tag was created.
 - **Merge:** PR #67 was squash-merged as main `76c8db99`, locked to head `bd2515e9`. Main's tree equals that head's tree. The validated application source is `ac491c48`; only `docs/` differs.

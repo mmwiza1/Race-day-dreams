@@ -1,0 +1,54 @@
+# 0.26 findings register (workout preparation)
+
+Scope: workout preparation only. This is not an application-wide audit.
+
+**Classifications:**
+- Confirmed defect
+- Existing limitation
+- Missing feature
+- Architectural decision
+- Validation dependency
+- Deferred enhancement
+
+**Severity:**
+- High: wrong data, or preparation would corrupt analytics or mileage.
+- Medium: users get poor or missing guidance.
+- Low: polish.
+
+| ID | Class | Sev | Evidence | Affected | Proposed resolution | Part | Regression requirement |
+|---|---|---|---|---|---|---|---|
+| F26-01 | Missing feature | Medium | `ProgrammeTime` reserves 180/300 s for a general warm-up, but no screen offers general warm-up content | Strength (planned, Gym Now) | Shared engine RAISE/MOBILISE/ACTIVATE blocks that fit within the reservation | 9B/9D | Simulation U2, S7–S9 |
+| F26-02 | Existing limitation | Medium | `GymWarmup.suggest` requires ≥ 2 recent sets **with RPE 4–8**, so users who don't record effort never get numeric ramps | Strength | Accept same-configuration working-load evidence without RPE; use RPE only to reduce confidence; keep the qualitative fallback | 9D | S2, S13; existing `GymWarmupContractTest` kept or extended |
+| F26-03 | Existing limitation | Medium | `MassText.warmup` floors to a single plate step (2.5 kg / 5 lb); the card shows no per-implement/total label; there is no dumbbell, kettlebell or stack step | Strength | Equipment-aware rounding plus a load-basis label from the existing `loadBasis` | 9D | S10, U5 |
+| F26-04 | Existing limitation | Low | Ramps only for `PRIMARY_STRENGTH` | Strength | First loaded compound of each pattern; accessories excluded | 9D | S3, S14 |
+| F26-05 | Existing limitation | Medium | The `warm-quality`/`warm-race-*` routines start with "jog" while quality workouts already begin with a WARM_UP jog segment. This invites a duplicated jog. Mileage is not affected, because routines are never recorded | Running | Engine drops jog when the workout has a WARM_UP segment and says so | 9C | U9, R5, R12 |
+| F26-06 | Existing limitation | Medium | `RunningRoutines.warmup()` chooses by category and race distance only | Running | Context-aware engine (experience, time, treadmill, recent strength) | 9C | R1–R12 |
+| F26-07 | Existing limitation | Low | No hill category or template exists | Running | Map hills to quality preparation if a category is ever added; no category added in 0.26 | Deferred | — |
+| F26-08 | Existing limitation | Low | Treadmill/indoor is only known after recording (activity source) | Running | Optional "Indoor / treadmill" choice in the preparation sheet (not persisted to the plan) | 9C/9E | R7 |
+| F26-09 | Architectural decision | Medium | A race warm-up jog recorded as its own activity is a real, unlinked run counted in weekly distance (`plannedWorkoutId` links are explicit only) | Running analytics | Keep counting it: it is real running. Do not link it to the race. Explain this in race preparation text. **Owner decision D-3** | 9C | R8; dedupe tests unchanged |
+| F26-10 | Existing limitation | Low | The rest timer suggests the slot's working rest after a warm-up set | Strength | Short transition suggestion after warm-up sets | 9E | A12 |
+| F26-11 | Architectural decision | High (compatibility) | Backup restore rejects unknown routine IDs (`RunningRoutines.get`). New IDs would make 0.26 backups fail on 0.25 | Backup | No new routine IDs; plans not persisted; any new stored field optional and ignorable | 9B/9F | A10, A11 |
+| F26-12 | Existing limitation | Low | Routine movements are a separate hard-coded list without the catalogue's guides or artwork | Running | Optional `catalogueId` link per movement; IDs unchanged | 9C | Catalogue link test (U7) |
+| F26-13 | Missing feature | Medium | No preparation level (Quick/Standard/Extended/Skip) and no "hide preparation" preference | Both | One preference plus level chips | 9E | UI tests |
+| F26-14 | Architectural decision | Medium | Preparation items other than ramps must not become logged sets | Analytics | Checklist plus optional "preparation done" marker; ramps keep the `warmUp` flag | 9B/9F | U8, A3, A7, A8 |
+| F26-15 | Validation dependency | Medium | Run Now's custom segment editor is Android (`RunNowScreen`); iOS behaviour of Run Now preparation was not verified in 9A | iOS parity | Shared preparation sheet; verify the iOS host in 9F/9G CI | 9E/9F | Apple CI + checklist |
+| F26-16 | Missing feature (catalogue gap) | Low | No running drills (A/B-skips, butt kicks, carioca); only 1 `ACTIVATION`-role exercise | Catalogue | Derived suitability table; optional Codex drill task only on owner approval (**D-5**) | Deferred / optional | — |
+| F26-17 | Deferred enhancement | Low | No strength cool-down | Strength | Defer — weak evidence (Van Hooren & Peake 2018) | Deferred | — |
+| F26-18 | Validation dependency | — | Apple compile/tests for new shared UI | iOS | Linux `compileIosMainKotlinMetadata` per checkpoint; full Apple CI in 9G | 9G | Apple CI green |
+
+No confirmed **defects** (wrong results) were found in existing preparation code. The warm-up
+exclusion from analytics was verified on every consumer listed in
+`PART_9A_INVESTIGATION.md §2.1`.
+
+## Preserved 0.25 acceptance items (from `docs/strength-coaching-0.25/RELEASE_ACCEPTANCE_0.25.md`)
+
+| Item | Status | Dependency on 0.26 preparation |
+|---|---|---|
+| F25-19 Gym Now visibility assertion: 20 consecutive passes | 11/11 so far | Yes — 9E changes the Gym Now screen, so its instrumentation runs count towards the 20 |
+| F25-20/21 iOS historical PB entry and draft — physical iPhone check | Outstanding | None |
+| F25-22 Physical TalkBack / VoiceOver / large text | Outstanding (owner) | The new preparation sheet must be added to the same checklist |
+| F25-24 Owner review of analytics screens | Outstanding (owner) | None |
+| F25-29/30 Overhead March configurations, Q-Rope on S24 | Outstanding (owner) | Q-Rope preparation must stay qualitative (U3) |
+| F25-33 Responsiveness with large history on S24 | Outstanding (owner) | Preparation engine must run off the UI thread |
+| 68 new 8E illustrations | Awaiting owner | None |
+| S24 on-device 0.24 → 0.25 upgrade | Owner check | 9G repeats the CI signed-upgrade gate 38 → 39 |
