@@ -342,3 +342,99 @@ private fun WarmUpItem(
             }
     }
 }
+
+/** Optional running preparation for one planned run, keyed by the workout ID. */
+@Composable
+fun RunningPreparationPanel(
+    coordinator: org.racedaydreams.coach.application.PreparationSettingsCoordinator,
+    workout: org.racedaydreams.domain.PlannedWorkout,
+    raceDistanceKm: Double?,
+    activities: List<org.racedaydreams.domain.activity.ActivityRecord>,
+    strengthSessions: List<org.racedaydreams.domain.strength.StrengthSession>,
+    modifier: Modifier = Modifier,
+    onGuide: ((String) -> Unit)? = null,
+) =
+    RunningPreparationPanel(
+        coordinator,
+        workout.id(),
+        RunningPreparationContext.of(workout, raceDistanceKm),
+        activities,
+        strengthSessions,
+        modifier,
+        onGuide,
+        excludeWorkoutId = workout.id(),
+    )
+
+/**
+ * Optional running preparation (0.26 Part 9E). The context comes from recorded history
+ * ([RunningPreparationSignals]); the only choice offered is indoor or treadmill, which removes
+ * travelling drills. Progress is kept for [workoutKey] only and never records mileage, completes a
+ * run or links anything to it.
+ */
+@Composable
+fun RunningPreparationPanel(
+    coordinator: org.racedaydreams.coach.application.PreparationSettingsCoordinator,
+    workoutKey: String,
+    base: RunningPreparationContext,
+    activities: List<org.racedaydreams.domain.activity.ActivityRecord>,
+    strengthSessions: List<org.racedaydreams.domain.strength.StrengthSession>,
+    modifier: Modifier = Modifier,
+    onGuide: ((String) -> Unit)? = null,
+    excludeWorkoutId: String? = null,
+) {
+    val key = workoutKey
+    var indoor by
+        rememberSaveable(key) {
+            mutableStateOf(RunningPreparationSignals.lastRunIndoor(activities))
+        }
+    var loaded by
+        remember(key) { mutableStateOf<Pair<PreparationPreference, PreparationProgress>?>(null) }
+    LaunchedEffect(key) { loaded = coordinator.load(key) }
+    val options by
+        produceState<PreparationOptions?>(null, key, base, indoor, activities, strengthSessions) {
+            value =
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                    RunningPreparation.options(
+                        RunningPreparationSignals.context(
+                            base,
+                            activities,
+                            strengthSessions,
+                            coordinator.now(),
+                            indoor,
+                            excludeWorkoutId,
+                        )
+                    )
+                }
+        }
+    val current = loaded ?: return
+    PreparationSection(
+        options = options,
+        preference = current.first,
+        progress = current.second,
+        onProgress = {
+            loaded = current.first to it
+            coordinator.save(it)
+        },
+        tile = Tile.Planned,
+        modifier = modifier,
+        onGuide = onGuide,
+    ) {
+        Row(
+            Modifier.fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .toggleable(
+                    value = indoor,
+                    role = androidx.compose.ui.semantics.Role.Switch,
+                    onValueChange = { indoor = it },
+                ),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                "Indoor or treadmill run",
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.weight(1f),
+            )
+            Switch(checked = indoor, onCheckedChange = null)
+        }
+    }
+}

@@ -79,6 +79,7 @@ internal fun AppleCalendar(
     startPlanned: (String) -> Unit,
     logPlannedStrength: (LocalDate) -> Unit,
     activity: (String) -> Unit,
+    openExercise: ((String) -> Unit)? = null,
 ) {
     val state by session.services.operations.state.collectAsState()
     val imperial = state.profile?.preferences()?.units() == UnitSystem.IMPERIAL
@@ -114,6 +115,20 @@ internal fun AppleCalendar(
                     if (state.currentPlan != null && !completed) {
                         CoachButton("Start with Live Coach") { startPlanned(runId) }
                     }
+                    val plan = state.currentPlan
+                    if (
+                        plan != null &&
+                            !completed &&
+                            workout.date().toEpochDay() >= AppleCalendarDates.today().toEpochDay()
+                    )
+                        org.racedaydreams.coach.RunningPreparationPanel(
+                            session.services.preparation,
+                            workout,
+                            plan.goalSnapshot().raceGoal().distance().kilometres(),
+                            state.activities,
+                            state.strengthSessions,
+                            onGuide = openExercise,
+                        )
                     workout.segments().forEach { segment ->
                         CoachCard {
                             Text(

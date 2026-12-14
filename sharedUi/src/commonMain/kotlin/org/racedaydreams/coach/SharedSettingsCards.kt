@@ -102,3 +102,58 @@ fun SharedBackupSettings(
         )
     }
 }
+
+/**
+ * Global workout preparation preference (0.26 Part 9E, D-2). Saved immediately in the settings
+ * table, so it travels with backups. Hiding suggestions never removes a planned run's warm-up
+ * segment or the option to record a warm-up set, and a single workout can still show them.
+ */
+@Composable
+fun SharedPreparationSettings(
+    coordinator: org.racedaydreams.coach.application.PreparationSettingsCoordinator,
+    enabled: Boolean = true,
+) {
+    LaunchedEffect(coordinator) { coordinator.refresh() }
+    val current by coordinator.preference.collectAsState()
+    CoachCard {
+        Text("Preparation suggestions", style = MaterialTheme.typography.titleLarge)
+        Text(
+            "Optional warm-up suggestions before runs and strength workouts. You can always start straight away, and change or skip preparation for a single workout."
+        )
+        org.racedaydreams.domain.preparation.PreparationPreference.entries.forEach { option ->
+            Row(
+                Modifier.fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .selectable(
+                        selected = current == option,
+                        enabled = enabled && current != null,
+                        role = Role.RadioButton,
+                        onClick = { coordinator.setPreference(option) },
+                    )
+                    .testTag("preparation-preference-${option.name.lowercase()}"),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                RadioButton(selected = current == option, onClick = null, enabled = enabled)
+                Column {
+                    Text(preparationPreferenceLabel(option))
+                    if (option == org.racedaydreams.domain.preparation.PreparationPreference.HIDE)
+                        Text(
+                            "Planned warm-up segments and warm-up sets stay available.",
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                }
+            }
+        }
+    }
+}
+
+internal fun preparationPreferenceLabel(
+    option: org.racedaydreams.domain.preparation.PreparationPreference
+): String =
+    when (option) {
+        org.racedaydreams.domain.preparation.PreparationPreference.SHOW_STANDARD ->
+            "Show suggestions (Standard)"
+        org.racedaydreams.domain.preparation.PreparationPreference.QUICK_BY_DEFAULT ->
+            "Quick preparation by default"
+        org.racedaydreams.domain.preparation.PreparationPreference.HIDE -> "Hide suggestions"
+    }

@@ -64,6 +64,8 @@ fun SharedPlannedWorkoutScreen(
     recovery: @Composable (String?) -> Unit,
     warmup: @Composable (String, String, () -> Unit) -> Unit,
     input: @Composable (String, String, (String) -> Unit, Boolean) -> Unit,
+    preparation: org.racedaydreams.coach.application.PreparationSettingsCoordinator? = null,
+    openExercise: ((String) -> Unit)? = null,
 ) {
     val version = state.currentPlan
     val workout = version?.plan()?.workouts()?.firstOrNull { it.id() == id }
@@ -126,7 +128,19 @@ fun SharedPlannedWorkoutScreen(
                     workout.category(),
                     version.goalSnapshot().raceGoal().distance().kilometres(),
                 )
-            warmup(warm, workout.id()) { routine(warm, workout.id()) }
+            val upcoming =
+                workout.date().toEpochDay() >= dates.today().toEpochDay() &&
+                    state.activities.none { it.plannedWorkoutId() == workout.id() }
+            if (preparation != null && upcoming)
+                RunningPreparationPanel(
+                    preparation,
+                    workout,
+                    version.goalSnapshot().raceGoal().distance().kilometres(),
+                    state.activities,
+                    state.strengthSessions,
+                    onGuide = openExercise,
+                )
+            else warmup(warm, workout.id()) { routine(warm, workout.id()) }
             TextButton(
                 onClick = {
                     routine(
