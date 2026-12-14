@@ -923,6 +923,14 @@ private fun OneOffWorkoutPicker(
         GymStartAction(if (quick) "Start quick workout" else "Start generated workout", mayStart) {
             model.startGenerated(quick, onWorkout)
         }
+        // 0.26 Part 9E: preparation is offered after Start, never before it.
+        state.generatedPreparation?.let {
+            Text(
+                it,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         WhyDetails(suggestion.explanation(), title = "How this workout was chosen")
     }
 }

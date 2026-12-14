@@ -94,7 +94,7 @@ fun NavGraphBuilder.strengthGraph(
     }
 
     composable("gym-workout") {
-        GymWorkoutScreen(gymModel()) {
+        GymWorkoutScreen(gymModel(), { nav.navigate("exercise/${Uri.encode(it)}") }) {
             model.refresh()
             if (!nav.popBackStack("gym-now", false)) nav.navigate("gym-now")
         }

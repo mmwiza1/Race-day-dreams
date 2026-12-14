@@ -229,7 +229,15 @@ internal fun IosRouteScreen(
                     }
                 }
                 Box(Modifier.weight(1f)) {
-                    key(route.date) { AppleGymScreen(session, route.date) { nav.back() } }
+                    key(route.date) {
+                        AppleGymScreen(
+                            session,
+                            route.date,
+                            openExercise = { nav.open(IosRoute.ExerciseProgress(it, "Overview")) },
+                        ) {
+                            nav.back()
+                        }
+                    }
                 }
             }
         IosRoute.TrainingRecovery -> {
@@ -258,7 +266,7 @@ internal fun IosRouteScreen(
         IosRoute.Programmes -> AppleStrengthProgrammes(session) { nav.back() }
         IosRoute.Exercises -> AppleExerciseLibrary(session) { nav.back() }
         is IosRoute.ExerciseProgress ->
-            AppleExerciseLibrary(session, route.exerciseId, "Progress") { nav.back() }
+            AppleExerciseLibrary(session, route.exerciseId, route.section) { nav.back() }
         IosRoute.StrengthHistory ->
             AppleHistoryScreen(session, strengthOnly = true, open = openActivity)
         IosRoute.StrengthAnalytics ->

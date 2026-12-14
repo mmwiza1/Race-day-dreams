@@ -387,11 +387,42 @@ object StrengthPreparation {
                         )
                     )
                 }
+        // Q-Rope rows and presses are low-demand, so they get no warm-up sets (settings are labels,
+        // never kilograms). One brief qualitative rehearsal on an easy setting is offered instead.
+        if (level != PreparationLevel.QUICK && !mobilityFocus) {
+            val ramped = ramps.mapNotNull { it.warmUpSets?.slotId }.toSet()
+            infos
+                .firstOrNull {
+                    !it.mobility && it.slot.id() !in ramped && it.id !in doneToday && qRope(it.id)
+                }
+                ?.let { info ->
+                    general.add(
+                        PreparationItem(
+                            id = "rehearse:" + info.slot.id(),
+                            phase = PreparationPhase.REHEARSE,
+                            title = info.slot.exercise().name(),
+                            purpose = "A brief rehearsal on an easy setting before your first set.",
+                            dose =
+                                PreparationDose.Guidance(
+                                    "Start on an easy setting for a few smooth repetitions, then choose your working setting."
+                                ),
+                            estimatedSeconds = 30,
+                            catalogueId = info.id,
+                            equipment = setOf(Equipment.Q_ROPE),
+                        )
+                    )
+                }
+        }
         if (mobilityFocus)
             notes.add("This session is gentle mobility; begin its first movements slowly.")
 
         var items = general + ramps
-        if (level != PreparationLevel.EXTENDED) items = fit(items, reserved)
+        val budget = budgetSeconds(context.sessionMinutes, level, focus, ramps, reserved)
+        if (level != PreparationLevel.EXTENDED) items = fit(items, budget)
+        if (budget < reserved && level != PreparationLevel.EXTENDED)
+            notes.add(
+                "Short session: preparation is kept brief so most of your time goes to the workout."
+            )
         if (ramps.isNotEmpty())
             notes.add(
                 "Log warm-up sets with the Warm-up set option. They never count as working sets, records or volume."
@@ -465,6 +496,46 @@ object StrengthPreparation {
                 movementId = "march",
                 evidence = EvidenceBasis.SUPPORTED,
             )
+    }
+
+    /** True for exercises that can only be done on a Q-Rope (resistance is a setting). */
+    private fun qRope(id: String): Boolean {
+        val alternatives = ExerciseMetadataCatalog.find(id)?.equipment()?.alternatives().orEmpty()
+        return alternatives.isNotEmpty() && alternatives.all { Equipment.Q_ROPE in it }
+    }
+
+    /**
+     * The time Quick and Standard may use. Generated sessions of 30 minutes or less keep
+     * preparation proportionate (Part 9E): a share of the session that is larger for demanding
+     * barbell work and smaller for light or bodyweight sessions, and never more than the time the
+     * session already set aside. Working exercises are never removed to make room.
+     */
+    @JvmStatic
+    fun budgetSeconds(
+        minutes: Int?,
+        level: PreparationLevel,
+        focus: Focus,
+        ramps: List<PreparationItem>,
+        reserved: Int,
+    ): Int {
+        if (minutes == null || minutes > 30 || level == PreparationLevel.EXTENDED) return reserved
+        val demanding =
+            focus != Focus.LIGHT &&
+                focus != Focus.MOBILITY &&
+                ramps.any {
+                    val sets = it.warmUpSets!!
+                    !sets.brief &&
+                        sets.basis != WarmUpBasis.QUALITATIVE &&
+                        ProgrammeTime.barbell(sets.exerciseId)
+                }
+        val share =
+            when {
+                focus == Focus.LIGHT || focus == Focus.MOBILITY ->
+                    if (level == PreparationLevel.QUICK) 0.10 else 0.15
+                demanding -> if (level == PreparationLevel.QUICK) 0.20 else 0.30
+                else -> if (level == PreparationLevel.QUICK) 0.12 else 0.20
+            }
+        return minOf(reserved, (minutes * 60 * share).toInt())
     }
 
     private fun equipmentClass(id: String): String {

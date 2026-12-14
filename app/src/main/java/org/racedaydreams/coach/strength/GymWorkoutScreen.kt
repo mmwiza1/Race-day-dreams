@@ -17,7 +17,11 @@ import org.racedaydreams.domain.strength.StrengthSession
 
 /** The screen displays acknowledged evidence; the shared coordinator owns all workout timing. */
 @Composable
-fun GymWorkoutScreen(model: GymNowViewModel, onBack: () -> Unit) {
+fun GymWorkoutScreen(
+    model: GymNowViewModel,
+    openExercise: ((String) -> Unit)? = null,
+    onBack: () -> Unit,
+) {
     BackHandler(onBack = onBack)
     val state by model.state.collectAsStateWithLifecycle()
     val owner = LocalLifecycleOwner.current
@@ -43,7 +47,7 @@ fun GymWorkoutScreen(model: GymNowViewModel, onBack: () -> Unit) {
         { slot -> gymTargetDescription(slot, state.massUnit) },
         { it.format(java.time.format.DateTimeFormatter.ofPattern("d MMM uuuu", Locale.UK)) },
         { slot, enabled -> GymRestCard(state, model, slot, enabled) },
-        { slot, enabled -> GymWarmupCard(state, model, slot, enabled) },
+        onGuide = openExercise,
     )
 }
 

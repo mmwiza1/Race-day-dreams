@@ -7,6 +7,7 @@ import kotlinx.coroutines.sync.withLock
 import org.racedaydreams.coach.application.applicationIoDispatcher
 import org.racedaydreams.domain.body.MassUnit
 import org.racedaydreams.domain.coaching.CoachingRepository
+import org.racedaydreams.domain.preparation.*
 import org.racedaydreams.domain.presentation.MassText
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.*
@@ -87,7 +88,37 @@ data class GymNowState(
      * the typed text in this unit and is converted to kilograms only when a set is saved (B-05).
      */
     val massUnit: MassUnit = MassUnit.KG,
+    /** 0.26 Part 9E: optional preparation for the open workout; null while not applicable. */
+    val preparation: StrengthPreparationView? = null,
+    /** 0.26 Part 9E: a one-line preparation estimate for the generated workout preview. */
+    val generatedPreparation: String? = null,
 )
+
+/**
+ * Preparation for one open workout. [options] are regenerated from the workout and history, never
+ * stored; [progress] holds only the user's choices (D-4). [recordedWarmUps] are exercises with an
+ * actually saved warm-up set in this workout.
+ */
+data class StrengthPreparationView(
+    val workoutKey: String,
+    val options: PreparationOptions,
+    val preference: PreparationPreference,
+    val progress: PreparationProgress,
+    val recordedWarmUps: Set<String>,
+) {
+    /** The plan for the level currently chosen, or null when suggestions are hidden or skipped. */
+    fun activePlan(): PreparationPlan? {
+        val choice = PreparationPreferences.resolve(preference, progress.override, options.levels)
+        if (!choice.visible || progress.skipped) return null
+        return options.plan(choice.level)
+    }
+
+    /** The warm-up sets suggested for [slotId] at the chosen level, if any. */
+    fun warmUpFor(slotId: String): WarmUpSets? =
+        activePlan()?.items?.firstNotNullOfOrNull {
+            it.warmUpSets?.takeIf { s -> s.slotId == slotId }
+        }
+}
 
 data class GeneratedWorkoutSwap(
     val slotId: String,
@@ -141,6 +172,247 @@ class SharedGymNowCoordinator(
         )
     val state: StateFlow<GymNowState> = mutable.asStateFlow()
     private var displayJob: Job? = null
+
+    /** History used by preparation, read once per open workout rather than on every change. */
+    private var preparationHistory: Pair<String, List<StrengthSession>>? = null
+
+    private data class PreparationKey(
+        val id: String,
+        val slots: List<GymWorkoutDefinition.Slot>,
+        val sets: List<GymExecutionSet>,
+        val experience: GymProgramme.Experience,
+        val unit: MassUnit,
+    )
+
+    init {
+        // 0.26 Part 9E (F26-20): preparation is generated off the UI thread. collectLatest
+        // cancels a calculation when a newer workout, exercise or set arrives, and a result is
+        // applied only while the same workout is still open, so stale results never overwrite.
+        scope.launch {
+            mutable
+                .map { current ->
+                    val execution = current.view?.observed()
+                    if (execution == null || !unfinished(execution)) null
+                    else
+                        PreparationKey(
+                            execution.id(),
+                            execution.slots(),
+                            execution.actualSets(),
+                            experience(current),
+                            current.massUnit,
+                        )
+                }
+                .distinctUntilChanged()
+                .collectLatest { key ->
+                    if (key == null) {
+                        if (mutable.value.preparation != null)
+                            mutable.update { it.copy(preparation = null) }
+                        return@collectLatest
+                    }
+                    try {
+                        refreshPreparation(key)
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (_: Exception) {
+                        // Preparation is optional: a failure never blocks the workout.
+                        mutable.update { it.copy(preparation = null) }
+                    }
+                }
+        }
+    }
+
+    private fun experience(state: GymNowState): GymProgramme.Experience =
+        state.authoredProgramme?.settings()?.experience()
+            ?: state.programme?.settings()?.experience()
+            ?: GymProgramme.Experience.BEGINNER
+
+    private suspend fun refreshPreparation(key: PreparationKey) {
+        data class Stored(
+            val preference: PreparationPreference,
+            val progress: PreparationProgress,
+            val history: List<StrengthSession>,
+        )
+        val stored =
+            withContext(ioDispatcher) {
+                mutex.withLock {
+                    val history =
+                        preparationHistory?.takeIf { it.first == key.id }?.second
+                            ?: recentActual(40).also { preparationHistory = key.id to it }
+                    Stored(
+                        PreparationPreferences.read(settings),
+                        PreparationProgressStore.read(
+                            settings,
+                            PreparationDiscipline.STRENGTH,
+                            key.id,
+                        ),
+                        history,
+                    )
+                }
+            }
+        val options =
+            withContext(Dispatchers.Default) {
+                StrengthPreparation.options(
+                    StrengthPreparationContext(
+                        slots = key.slots,
+                        sessionMinutes = stored.progress.sessionMinutes,
+                        experience = key.experience,
+                        history = stored.history,
+                        now = now(),
+                        availableEquipment = certainEquipment(key.slots),
+                        todaySets = key.sets,
+                        configurations =
+                            key.sets
+                                .mapNotNull { set ->
+                                    set.actual().configuration()?.let { set.slotId() to it }
+                                }
+                                .toMap(),
+                        unit = key.unit,
+                    )
+                )
+            }
+        val recorded = key.sets.filter { it.actual().warmUp() }.map { it.exercise().id() }.toSet()
+        mutable.update { current ->
+            if (current.view?.observed()?.id() != key.id) current
+            else
+                current.copy(
+                    preparation =
+                        StrengthPreparationView(
+                            key.id,
+                            options,
+                            stored.preference,
+                            current.preparation?.takeIf { it.workoutKey == key.id }?.progress
+                                ?: stored.progress,
+                            recorded,
+                        )
+                )
+        }
+    }
+
+    /**
+     * Equipment the open workout certainly has: items every setup of one of its exercises needs.
+     * Preparation then never suggests equipment the user may not have.
+     */
+    private fun certainEquipment(
+        slots: List<GymWorkoutDefinition.Slot>
+    ): Set<org.racedaydreams.domain.strength.ExerciseMetadata.Equipment> =
+        slots
+            .flatMap { slot ->
+                val alternatives =
+                    ExerciseMetadataCatalog.find(slot.exercise().id())
+                        ?.equipment()
+                        ?.alternatives()
+                        .orEmpty()
+                if (alternatives.isEmpty()) emptySet()
+                else alternatives.reduce { a, b -> a intersect b }
+            }
+            .toSet()
+
+    /** Records the user's preparation choices for the open workout (D-4). Never a set. */
+    fun preparationProgress(progress: PreparationProgress) {
+        val current = mutable.value.preparation ?: return
+        if (current.workoutKey != progress.workoutKey) return
+        mutable.update { it.copy(preparation = current.copy(progress = progress)) }
+        scope.launch {
+            try {
+                withContext(ioDispatcher) {
+                    mutex.withLock { PreparationProgressStore.write(settings, progress) }
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                // Progress is a convenience; the workout itself is unaffected.
+            }
+        }
+    }
+
+    /**
+     * Fills the set form with a warm-up step: the warm-up flag, repetitions and, when the step has
+     * a load, its weight in the user's unit. Nothing is recorded until the user saves the set, and
+     * recorded sets are never changed.
+     */
+    fun useWarmUpStep(sets: WarmUpSets, step: WarmUpStep) {
+        val target = sets.slotId ?: return
+        if (selectedSlot()?.id() != target) {
+            // Move to the exercise first; the form belongs to the selected exercise.
+            command(onSuccess = { fillWarmUpForm(sets, step) }) {
+                coordinator.selectExercise(target)
+            }
+            return
+        }
+        fillWarmUpForm(sets, step)
+    }
+
+    private fun fillWarmUpForm(sets: WarmUpSets, step: WarmUpStep) {
+        if (selectedSlot()?.id() != sets.slotId) return
+        updateForm {
+            it.copy(
+                warmUp = true,
+                dropSet = false,
+                kilograms =
+                    step.kilograms?.let { kg -> MassText.entry(kg, mutable.value.massUnit) }
+                        ?: it.kilograms,
+                repetitions =
+                    if (step.repetitions > 0) step.repetitions.toString() else it.repetitions,
+                loadBasis =
+                    when (sets.loadLabel) {
+                        LoadLabel.PER_DUMBBELL,
+                        LoadLabel.PER_KETTLEBELL ->
+                            if (SetDetailsPolicy.loadBasisChoice(sets.exerciseId))
+                                ExerciseConventions.Load.EACH_IMPLEMENT.name
+                            else it.loadBasis
+                        LoadLabel.TOTAL ->
+                            if (SetDetailsPolicy.loadBasisChoice(sets.exerciseId))
+                                ExerciseConventions.Load.TOTAL.name
+                            else it.loadBasis
+                        else -> it.loadBasis
+                    },
+            )
+        }
+    }
+
+    /**
+     * The rest suggestion shown and used by the timer for [slot]: see [restSecondsAfterLastSet].
+     */
+    fun restSuggestion(slot: GymWorkoutDefinition.Slot): Int {
+        val execution = mutable.value.view?.observed()
+        return if (execution == null)
+            GymRestTimer.suggestedSeconds(
+                slot.target()?.restSeconds(),
+                mutable.value.restPreferences,
+            )
+        else restSecondsAfterLastSet(execution, slot, mutable.value.restPreferences)
+    }
+
+    /**
+     * Rest after the most recent saved set of [slot] (F26-10). The classification follows the saved
+     * warm-up flag of that set, never its position on screen: after a warm-up set the preparation
+     * guidance applies, otherwise the unchanged working-set rule.
+     */
+    private fun restSecondsAfterLastSet(
+        execution: GymExecution,
+        slot: GymWorkoutDefinition.Slot?,
+        preferences: GymRestTimer.Preferences,
+    ): Int {
+        val working = GymRestTimer.suggestedSeconds(slot?.target()?.restSeconds(), preferences)
+        if (slot == null) return working
+        val sets = execution.actualSets().filter { it.slotId() == slot.id() }
+        val last = sets.lastOrNull() ?: return working
+        if (!last.actual().warmUp()) return working
+        val guidance =
+            mutable.value.preparation
+                ?.takeIf { it.workoutKey == execution.id() }
+                ?.warmUpFor(slot.id())
+                ?: WarmUpSetPlanner.plan(
+                    slot,
+                    emptyList(),
+                    now(),
+                    PreparationLevel.STANDARD,
+                    GymProgramme.Experience.BEGINNER,
+                )
+        val index = (sets.count { it.actual().warmUp() } - 1).coerceIn(0, guidance.rest.lastIndex)
+        return guidance.rest[index].suggestedSeconds
+    }
+
     private var afterAcknowledgement: (() -> Unit)? = null
     private var terminalView: GymExecutionRepository.Stored? = null
 
@@ -189,12 +461,20 @@ class SharedGymNowCoordinator(
             }
             ?.let { syncRestAlert(it.skip(restNow()), tools.preferences()) }
         val rest = executionId?.let(tools::timer)
+        val unfinished = repository.unfinished()
+        // Preparation progress belongs only to a workout that can still be resumed (Part 9E):
+        // one record per discipline at most, removed once its workout is finished or discarded.
+        PreparationProgressStore.clearUnless(
+            settings,
+            PreparationDiscipline.STRENGTH,
+            unfinished.mapNotNull { it.id() }.toSet(),
+        )
         return Panel(
             tools.preferences(),
             rest,
             if (authored == null) currentProgramme() else null,
             authored,
-            repository.unfinished(),
+            unfinished,
             saved.take(20),
             saved.size > 20,
             recent,
@@ -720,10 +1000,7 @@ class SharedGymNowCoordinator(
                             GymRestTimer.start(
                                 execution.id(),
                                 newId(),
-                                GymRestTimer.suggestedSeconds(
-                                    slot?.target()?.restSeconds(),
-                                    tools.preferences(),
-                                ),
+                                restSecondsAfterLastSet(execution, slot, tools.preferences()),
                                 now,
                             )
                     "pause" -> requireNotNull(old).pause(now)
@@ -737,34 +1014,6 @@ class SharedGymNowCoordinator(
             }
         if (previous != null) syncRestAlert(previous.skip(now), tools.preferences())
         syncRestAlert(next, tools.preferences())
-    }
-
-    fun warmupSuggestion(): GymWarmup.Suggestion? {
-        val execution = mutable.value.view?.observed() ?: return null
-        val slot = selectedSlot() ?: return null
-        return GymWarmup.suggest(
-            slot,
-            mutable.value.recent,
-            execution.actualSets(),
-            mutable.value.authoredProgramme?.settings()?.experience()
-                ?: mutable.value.programme?.settings()?.experience()
-                ?: GymProgramme.Experience.BEGINNER,
-            now(),
-        )
-    }
-
-    fun prepareWarmup(ramp: GymWarmup.Ramp?) = updateForm {
-        it.copy(
-            warmUp = true,
-            // In the user's unit, rounded down to a loadable plate step (B-05, B-R8).
-            kilograms =
-                ramp?.let { r ->
-                    MassText.warmup(r.kilograms(), mutable.value.massUnit).let { value ->
-                        if (value % 1.0 == 0.0) value.toLong().toString() else value.toString()
-                    }
-                } ?: it.kilograms,
-            repetitions = ramp?.repetitions()?.toString() ?: it.repetitions,
-        )
     }
 
     fun nextSuperset() = command {
@@ -901,8 +1150,53 @@ class SharedGymNowCoordinator(
                 mutable.value.favouriteExerciseIds,
                 mutable.value.archivedExerciseIds + exclusions.exclusions().map { it.exerciseId() },
             )
-        mutable.update { it.copy(generated = suggestion) }
+        mutable.update {
+            it.copy(
+                generated = suggestion,
+                generatedPreparation = preparationEstimate(suggestion, request),
+            )
+        }
     }
+
+    /**
+     * The preview's preparation line: the default level's time and whether it fits the time the
+     * workout already sets aside. Text only; nothing is stored.
+     */
+    private fun preparationEstimate(
+        suggestion: GymNowWorkouts.Suggestion,
+        request: GymNowWorkouts.Request,
+    ): String? =
+        try {
+            val preference = PreparationPreferences.read(settings)
+            val slots = suggestion.definition().slots()
+            val options =
+                StrengthPreparation.options(
+                    StrengthPreparationContext(
+                        slots = slots,
+                        sessionMinutes = request.minutes(),
+                        experience =
+                            runCatching { request.experience() }.getOrNull()
+                                ?: experience(mutable.value),
+                        history = mutable.value.recent,
+                        now = now(),
+                        availableEquipment = certainEquipment(slots),
+                    )
+                )
+            val choice = PreparationPreferences.resolve(preference, null, options.levels)
+            if (!choice.visible) null
+            else {
+                val plan = options.plan(choice.level)
+                if (plan.items.isEmpty()) null
+                else
+                    "Optional preparation: ${PreparationText.level(plan.level)}, about " +
+                        PreparationText.minutes(plan.estimatedSeconds) +
+                        ", within the time this workout sets aside. You can change or skip it once you start."
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            null
+        }
 
     fun openGeneratedAlternatives(slotId: String) = command {
         val definition = mutable.value.generated?.definition() ?: return@command
@@ -958,6 +1252,18 @@ class SharedGymNowCoordinator(
                 null,
                 offsetAt(now()),
             )
+            // Keep the requested length so preparation stays proportionate (Part 9E).
+            val started = coordinator.view().accepted()?.execution()?.id()
+            val minutes = generatedRequest?.minutes()
+            if (started != null && minutes != null)
+                PreparationProgressStore.write(
+                    settings,
+                    PreparationProgress(
+                        PreparationDiscipline.STRENGTH,
+                        started,
+                        sessionMinutes = minutes.coerceIn(5, 240),
+                    ),
+                )
         }
 
     fun newBuilder() {

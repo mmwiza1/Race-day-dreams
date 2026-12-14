@@ -27,6 +27,7 @@ private enum class GymPage {
 internal fun AppleGymScreen(
     session: AppleCoachSession<*>,
     plannedDate: LocalDate? = null,
+    openExercise: ((String) -> Unit)? = null,
     back: () -> Unit,
 ) {
     val model = session.gym
@@ -95,7 +96,7 @@ internal fun AppleGymScreen(
                     GymRestControls(
                         prefs = state.restPreferences,
                         timer = state.restTimer,
-                        prescribedRestSeconds = slot.target()?.restSeconds(),
+                        prescribedRestSeconds = model.restSuggestion(slot),
                         enabled = enabled,
                         notificationExplanation =
                             "Rest never blocks your next set. Completion alerts follow your iPhone notification settings.",
@@ -128,21 +129,7 @@ internal fun AppleGymScreen(
                     )
                     alertError?.let { Text(it) }
                 },
-                warmupGuidance = { slot, enabled ->
-                    val suggestion =
-                        remember(slot, state.recent, state.view?.observed()?.actualSets()) {
-                            model.warmupSuggestion()
-                        }
-                    GymWarmupGuidanceCard(
-                        slotId = slot.id(),
-                        exerciseId = slot.exercise().id(),
-                        suggestion = suggestion,
-                        enabled = enabled,
-                        formatKilograms = ::number,
-                        onPrepare = model::prepareWarmup,
-                        massUnit = state.massUnit,
-                    )
-                },
+                onGuide = openExercise,
             )
         }
     }

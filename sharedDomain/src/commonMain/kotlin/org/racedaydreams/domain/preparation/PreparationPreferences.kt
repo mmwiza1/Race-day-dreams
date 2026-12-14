@@ -106,10 +106,25 @@ data class PreparationProgress(
     val skipped: Boolean = false,
     /** Item ID → replacement catalogue exercise ID chosen by the user. */
     val replacements: Map<String, String> = emptyMap(),
+    /**
+     * Item ID → the user's own repetitions or seconds for a checklist item (Part 9E). Warm-up set
+     * loads are edited in the set form instead, because only recorded sets are evidence.
+     */
+    val adjustments: Map<String, Int> = emptyMap(),
+    /** The requested length of a generated session, so its preparation stays proportionate. */
+    val sessionMinutes: Int? = null,
 ) {
     init {
         require(workoutKey.isNotBlank())
+        require(adjustments.values.all { it in 1..600 })
+        require(sessionMinutes == null || sessionMinutes in 5..240)
     }
+
+    /** Shows preparation again after "Skip"; ticks made before skipping are kept. */
+    fun resume(): PreparationProgress = copy(skipped = false)
+
+    fun adjust(itemId: String, value: Int): PreparationProgress =
+        copy(adjustments = adjustments + (itemId to value.coerceIn(1, 600)))
 
     fun complete(itemId: String): PreparationProgress =
         copy(completedItems = completedItems + itemId, skipped = false)
@@ -169,6 +184,12 @@ object PreparationProgressCodec {
                     progress.replacements.entries
                         .sortedBy { it.key }
                         .joinToString(",") { escape(it.key) + ":" + escape(it.value) },
+                // Added in Part 9E. Older readers ignore unknown fields, so v1 is kept.
+                "a=" +
+                    progress.adjustments.entries
+                        .sortedBy { it.key }
+                        .joinToString(",") { escape(it.key) + ":" + it.value },
+                "m=" + (progress.sessionMinutes?.toString() ?: ""),
             )
             .joinToString(";")
 
@@ -209,6 +230,19 @@ object PreparationProgressCodec {
                     }
                 }
                 .toMap()
+        val adjustments =
+            fields["a"]
+                .orEmpty()
+                .split(',')
+                .filter { it.isNotEmpty() }
+                .mapNotNull { pair ->
+                    val at = pair.indexOf(':')
+                    val item = if (at <= 0) null else unescape(pair.substring(0, at))
+                    val value = if (at <= 0) null else pair.substring(at + 1).toIntOrNull()
+                    if (item == null || value == null || value !in 1..600) null else item to value
+                }
+                .toMap()
+        val minutes = fields["m"]?.toIntOrNull()?.takeIf { it in 5..240 }
         return PreparationProgress(
             discipline,
             key,
@@ -216,6 +250,8 @@ object PreparationProgressCodec {
             completed,
             fields["s"] == "1",
             replacements,
+            adjustments,
+            minutes,
         )
     }
 
@@ -289,5 +325,24 @@ object PreparationProgressStore {
     @JvmStatic
     fun clear(settings: SettingsRepository, discipline: PreparationDiscipline) {
         settings.removeSetting(key(discipline))
+    }
+
+    /**
+     * Clears the stored record unless it belongs to one of [liveKeys] (workouts that can still be
+     * resumed). Corrupt or unreadable records are removed too. Returns true when a record was
+     * removed. This keeps at most one record per discipline and never applies stale progress.
+     */
+    @JvmStatic
+    fun clearUnless(
+        settings: SettingsRepository,
+        discipline: PreparationDiscipline,
+        liveKeys: Set<String>,
+    ): Boolean {
+        val raw = settings.getSetting(key(discipline)) ?: return false
+        val stored = PreparationProgressCodec.decode(raw)
+        if (stored != null && stored.discipline == discipline && stored.workoutKey in liveKeys)
+            return false
+        settings.removeSetting(key(discipline))
+        return true
     }
 }

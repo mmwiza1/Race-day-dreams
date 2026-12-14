@@ -67,9 +67,8 @@ fun SharedGymWorkoutScreen(
     restControls:
         @Composable
         (org.racedaydreams.domain.strength.GymWorkoutDefinition.Slot, Boolean) -> Unit,
-    warmupGuidance:
-        @Composable
-        (org.racedaydreams.domain.strength.GymWorkoutDefinition.Slot, Boolean) -> Unit,
+    /** Opens an exercise's guide (0.26 Part 9E); null hides the preparation "Guide" links. */
+    onGuide: ((String) -> Unit)? = null,
 ) {
     var chooseExercise by rememberSaveable { mutableStateOf(false) }
     var discardConfirmation by rememberSaveable { mutableStateOf(false) }
@@ -160,6 +159,24 @@ fun SharedGymWorkoutScreen(
                 SemanticCard(Tile.Warning) {
                     Text(
                         "Your saved sets are safe. Time while the workout was interrupted isn't counted. Resume when you're ready."
+                    )
+                }
+
+            // 0.26 Part 9E: optional preparation, collapsed. It never blocks the workout.
+            state.preparation
+                ?.takeIf { it.workoutKey == execution.id() }
+                ?.let { preparation ->
+                    org.racedaydreams.coach.PreparationSection(
+                        options = preparation.options,
+                        preference = preparation.preference,
+                        progress = preparation.progress,
+                        onProgress = model::preparationProgress,
+                        tile = Tile.Strength,
+                        recordedWarmUpExercises = preparation.recordedWarmUps,
+                        massUnit = state.massUnit,
+                        enabled = enabled,
+                        onGuide = onGuide,
+                        onUseWarmUpStep = if (active) model::useWarmUpStep else null,
                     )
                 }
 
@@ -535,7 +552,17 @@ fun SharedGymWorkoutScreen(
                     }
 
                 if (active && !timerVisible) restControls(slot, enabled)
-                if (active) warmupGuidance(slot, enabled)
+                if (active)
+                    GymWarmupGuidanceCard(
+                        slotId = slot.id(),
+                        exerciseId = slot.exercise().id(),
+                        sets = state.preparation?.warmUpFor(slot.id()),
+                        recorded = currentSets.any { it.actual().warmUp() },
+                        enabled = canEdit,
+                        massUnit = state.massUnit,
+                        onUse = model::useWarmUpStep,
+                        onOwn = { model.updateForm { it.copy(warmUp = true, dropSet = false) } },
+                    )
 
                 // Prescription, technique cues, last workout and plan provenance: on request.
                 WhyDetails("Exercise details") {
