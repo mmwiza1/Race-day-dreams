@@ -13,6 +13,12 @@ import org.racedaydreams.domain.support.RunningRoutines
  * always written out, never shown by colour alone.
  */
 object PreparationText {
+    /**
+     * The existing routine offered after a finished strength workout (D-6). It is optional, adds no
+     * training totals and carries no recovery claim.
+     */
+    const val MOBILITY_ROUTINE = "mobility-five"
+
     @JvmStatic
     fun level(level: PreparationLevel): String =
         when (level) {

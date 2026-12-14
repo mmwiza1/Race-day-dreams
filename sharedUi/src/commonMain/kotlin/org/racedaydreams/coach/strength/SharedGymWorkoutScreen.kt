@@ -43,6 +43,7 @@ import org.racedaydreams.coach.Tile
 import org.racedaydreams.coach.WhyDetails
 import org.racedaydreams.coach.hostDialogKeyboard
 import org.racedaydreams.coach.rememberHostDialogKeyboard
+import org.racedaydreams.domain.preparation.PreparationText
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseConventions
 import org.racedaydreams.domain.strength.ExerciseSearch
@@ -69,6 +70,11 @@ fun SharedGymWorkoutScreen(
         (org.racedaydreams.domain.strength.GymWorkoutDefinition.Slot, Boolean) -> Unit,
     /** Opens an exercise's guide (0.26 Part 9E); null hides the preparation "Guide" links. */
     onGuide: ((String) -> Unit)? = null,
+    /**
+     * Opens an existing mobility routine after a finished workout (0.26 Part 9E, D-6); null hides
+     * the shortcut. It reuses the existing routines and makes no recovery claim.
+     */
+    onMobility: ((String) -> Unit)? = null,
 ) {
     var chooseExercise by rememberSaveable { mutableStateOf(false) }
     var discardConfirmation by rememberSaveable { mutableStateOf(false) }
@@ -126,6 +132,7 @@ fun SharedGymWorkoutScreen(
                 formatTarget = formatTarget,
                 formatAssociationDate = formatAssociationDate,
                 onBack = onBack,
+                onMobility = onMobility,
             )
         } else {
             val activeTime = formatElapsed(execution.activeMillis())
@@ -990,6 +997,7 @@ private fun GymCompletion(
     formatTarget: (org.racedaydreams.domain.strength.GymWorkoutDefinition.Slot) -> String,
     formatAssociationDate: (org.racedaydreams.domain.time.LocalDate) -> String,
     onBack: () -> Unit,
+    onMobility: ((String) -> Unit)? = null,
 ) {
     val colours = MaterialTheme.colorScheme
     val finished = execution.status() == GymExecution.Status.FINISHED
@@ -1100,6 +1108,13 @@ private fun GymCompletion(
             style = MaterialTheme.typography.bodySmall,
             color = colours.onSurfaceVariant,
         )
+        if (onMobility != null)
+            OutlinedButton(
+                onClick = { onMobility(PreparationText.MOBILITY_ROUTINE) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("gym-mobility"),
+            ) {
+                Text("Optional: 5-minute mobility routine")
+            }
     }
     Button(onClick = onBack, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
         Text("Done")

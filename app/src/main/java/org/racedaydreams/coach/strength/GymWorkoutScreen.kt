@@ -20,6 +20,7 @@ import org.racedaydreams.domain.strength.StrengthSession
 fun GymWorkoutScreen(
     model: GymNowViewModel,
     openExercise: ((String) -> Unit)? = null,
+    openRoutine: ((String) -> Unit)? = null,
     onBack: () -> Unit,
 ) {
     BackHandler(onBack = onBack)
@@ -48,6 +49,7 @@ fun GymWorkoutScreen(
         { it.format(java.time.format.DateTimeFormatter.ofPattern("d MMM uuuu", Locale.UK)) },
         { slot, enabled -> GymRestCard(state, model, slot, enabled) },
         onGuide = openExercise,
+        onMobility = openRoutine,
     )
 }
 

@@ -28,6 +28,7 @@ internal fun AppleGymScreen(
     session: AppleCoachSession<*>,
     plannedDate: LocalDate? = null,
     openExercise: ((String) -> Unit)? = null,
+    openRoutine: ((String) -> Unit)? = null,
     back: () -> Unit,
 ) {
     val model = session.gym
@@ -130,6 +131,7 @@ internal fun AppleGymScreen(
                     alertError?.let { Text(it) }
                 },
                 onGuide = openExercise,
+                onMobility = openRoutine,
             )
         }
     }
