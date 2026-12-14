@@ -411,14 +411,16 @@ object GymNowWorkouts {
      * "machines") never imply specialist equipment such as an endless rope machine.
      */
     fun capabilities(labels: Set<String>): Set<Equipment> {
-        // Specialist equipment is added only by its own explicit label (0.24 Part 7D, F24-20).
-        val specialist = buildSet {
+        // Named equipment requires its own selection when a broad capability would be ambiguous.
+        val explicit = buildSet {
             if ("endless rope machine" in labels) add(Equipment.ENDLESS_ROPE_MACHINE)
             if ("q-rope" in labels) add(Equipment.Q_ROPE)
+            if ("rowing machine" in labels) add(Equipment.ROWER)
         }
         if ("full gym" in labels)
-            return Equipment.entries.filterNot { it.specialist() }.toSet() + specialist
-        return specialist +
+            return Equipment.entries.filter { !it.specialist() && it != Equipment.ROWER }.toSet() +
+                explicit
+        return explicit +
             buildSet {
                 for (label in labels) {
                     when (label) {
@@ -433,7 +435,7 @@ object GymNowWorkouts {
                                 if (label == "machines") ExerciseMetadata.EquipmentGroup.MACHINES
                                 else ExerciseMetadata.EquipmentGroup.CABLES
                             Equipment.entries.filterTo(this) {
-                                it.group() == group && !it.specialist()
+                                it.group() == group && !it.specialist() && it != Equipment.ROWER
                             }
                         }
                         "pull-up bar" -> add(Equipment.PULL_UP_BAR)

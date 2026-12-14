@@ -47,7 +47,12 @@ abstract class CoreBackupRestoreRepositoryContract {
         val settings = SqliteSettings(source)
         PreparationPreferences.write(settings, PreparationPreference.QUICK_BY_DEFAULT)
         val strength =
-            PreparationProgress(PreparationDiscipline.STRENGTH, "gym-1", sessionMinutes = 20)
+            PreparationProgress(
+                    PreparationDiscipline.STRENGTH,
+                    "gym-1",
+                    sessionMinutes = 20,
+                    rowerConfirmed = true,
+                )
                 .complete("pulse")
                 .adjust("hip-airplane", 6)
                 .replace("swing", "leg-swing-front")

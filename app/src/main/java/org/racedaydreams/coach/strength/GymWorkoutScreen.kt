@@ -12,6 +12,7 @@ import java.util.Locale
 import org.racedaydreams.domain.body.MassUnit
 import org.racedaydreams.domain.presentation.MassText
 import org.racedaydreams.domain.strength.GymExecution
+import org.racedaydreams.domain.strength.SetDetailsPolicy
 import org.racedaydreams.domain.strength.StrengthExercise
 import org.racedaydreams.domain.strength.StrengthSession
 
@@ -73,7 +74,9 @@ internal fun gymActualDescription(
                 org.racedaydreams.domain.strength.SetDetailsPolicy.countSuffix(actual)
         else
             actual.durationSeconds()?.let { "${it}s" }
-                ?: "${gymDecimal(actual.distanceMetres()!!)} m"
+                ?: ("${gymDecimal(actual.distanceMetres()!!)} m" +
+                    if (SetDetailsPolicy.distancePerDirection(exercise.id())) " per direction"
+                    else "")
     val effort =
         actual.rpe()?.let { " · RPE ${gymDecimal(it)}" }
             ?: actual.repetitionsInReserve()?.let { " · RIR ${gymDecimal(it)}" }

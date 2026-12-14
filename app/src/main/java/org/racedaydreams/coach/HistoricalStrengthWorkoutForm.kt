@@ -47,8 +47,6 @@ internal fun StrengthForm(
     val today = LocalDate.now()
     val existingDate = editing?.startedAt()?.atOffset(editing.offset())?.toLocalDate()
     val imperial = s.profile?.preferences()?.units() == UnitSystem.IMPERIAL
-    val metresPerUnit = if (imperial) 0.9144 else 1.0
-    val distanceLabel = if (imperial) "Distance (yards)" else "Distance (metres)"
     val unit = s.massUnit
     var date by rememberSaveable {
         mutableStateOf((existingDate ?: plannedDate?.coerceAtMost(today) ?: today).toString())
@@ -118,6 +116,15 @@ internal fun StrengthForm(
         editing?.exercises()?.firstOrNull { it.exercise().id() == selected }?.exercise()
             ?: s.exercises.first { it.id() == selected }
     val profile = exercise.measurement()
+    val perDirection = org.racedaydreams.domain.strength.SetDetailsPolicy.distancePerDirection(exercise.id())
+    val yards = imperial && !perDirection
+    val metresPerUnit = if (yards) 0.9144 else 1.0
+    val distanceLabel =
+        when {
+            perDirection -> "Distance (metres per direction)"
+            yards -> "Distance (yards)"
+            else -> "Distance (metres)"
+        }
     val chosenDay = LocalDate.parse(date)
     val previous =
         remember(s.strengthSessions, exercise, chosenDay, editing?.id()) {
@@ -462,7 +469,7 @@ internal fun StrengthForm(
             state = StrengthRowState.DRAFT,
             modifier = Modifier.testTag("draft-strength-sets"),
             previous = previous?.sets().orEmpty(),
-            yards = imperial,
+            yards = yards,
             editing = editingSet,
             onEdit = if (editable) ({ index -> readIntoEntry(decoded[index], index) }) else null,
             entry =

@@ -113,6 +113,8 @@ data class PreparationProgress(
     val adjustments: Map<String, Int> = emptyMap(),
     /** The requested length of a generated session, so its preparation stays proportionate. */
     val sessionMinutes: Int? = null,
+    /** Explicit equipment selection for this generated session. */
+    val rowerConfirmed: Boolean = false,
 ) {
     init {
         require(workoutKey.isNotBlank())
@@ -190,6 +192,7 @@ object PreparationProgressCodec {
                         .sortedBy { it.key }
                         .joinToString(",") { escape(it.key) + ":" + it.value },
                 "m=" + (progress.sessionMinutes?.toString() ?: ""),
+                "rower=" + if (progress.rowerConfirmed) "1" else "0",
             )
             .joinToString(";")
 
@@ -252,6 +255,7 @@ object PreparationProgressCodec {
             replacements,
             adjustments,
             minutes,
+            discipline == PreparationDiscipline.STRENGTH && fields["rower"] == "1",
         )
     }
 

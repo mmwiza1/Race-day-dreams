@@ -10,6 +10,7 @@ import org.racedaydreams.domain.coaching.CoachingRepository
 import org.racedaydreams.domain.preparation.*
 import org.racedaydreams.domain.presentation.MassText
 import org.racedaydreams.domain.strength.*
+import org.racedaydreams.domain.strength.ExerciseMetadata.Equipment
 import org.racedaydreams.domain.time.*
 import org.racedaydreams.storage.*
 
@@ -182,6 +183,7 @@ class SharedGymNowCoordinator(
         val sets: List<GymExecutionSet>,
         val experience: GymProgramme.Experience,
         val unit: MassUnit,
+        val rowerFromProgramme: Boolean,
     )
 
     init {
@@ -200,6 +202,7 @@ class SharedGymNowCoordinator(
                             execution.actualSets(),
                             experience(current),
                             current.massUnit,
+                            programmeRower(current, execution),
                         )
                 }
                 .distinctUntilChanged()
@@ -225,6 +228,26 @@ class SharedGymNowCoordinator(
         state.authoredProgramme?.settings()?.experience()
             ?: state.programme?.settings()?.experience()
             ?: GymProgramme.Experience.BEGINNER
+
+    private fun programmeRower(state: GymNowState, execution: GymExecution): Boolean {
+        val source =
+            execution.source()?.takeIf { it.kind() == GymExecution.SourceKind.PROGRAMME }
+                ?: return false
+        val authored =
+            state.authoredProgramme?.takeIf {
+                it.id() == source.id() && it.revision() == source.revision()
+            }
+        val legacy =
+            state.programme?.takeIf { it.id() == source.id() && it.version() == source.revision() }
+        return Equipment.ROWER in authored?.settings()?.equipment().orEmpty() ||
+            "rowing machine" in legacy?.settings()?.equipment().orEmpty()
+    }
+
+    private fun preparationEquipment(
+        slots: List<GymWorkoutDefinition.Slot>,
+        rowerConfirmed: Boolean,
+    ): Set<Equipment> =
+        if (rowerConfirmed) certainEquipment(slots) + Equipment.ROWER else certainEquipment(slots)
 
     private suspend fun refreshPreparation(key: PreparationKey) {
         data class Stored(
@@ -258,7 +281,11 @@ class SharedGymNowCoordinator(
                         experience = key.experience,
                         history = stored.history,
                         now = now(),
-                        availableEquipment = certainEquipment(key.slots),
+                        availableEquipment =
+                            preparationEquipment(
+                                key.slots,
+                                key.rowerFromProgramme || stored.progress.rowerConfirmed,
+                            ),
                         todaySets = key.sets,
                         configurations =
                             key.sets
@@ -1178,7 +1205,8 @@ class SharedGymNowCoordinator(
                                 ?: experience(mutable.value),
                         history = mutable.value.recent,
                         now = now(),
-                        availableEquipment = certainEquipment(slots),
+                        availableEquipment =
+                            preparationEquipment(slots, "rowing machine" in request.equipment()),
                     )
                 )
             val choice = PreparationPreferences.resolve(preference, null, options.levels)
@@ -1261,6 +1289,7 @@ class SharedGymNowCoordinator(
                         PreparationDiscipline.STRENGTH,
                         started,
                         sessionMinutes = minutes.coerceIn(5, 240),
+                        rowerConfirmed = "rowing machine" in generatedRequest?.equipment().orEmpty(),
                     ),
                 )
         }

@@ -240,10 +240,13 @@ fun SharedGymWorkoutScreen(
                     }
                 val working = currentSets.count { !it.actual().warmUp() }
                 val target = slot.target()
+                val countsAsStrength =
+                    ExerciseCatalog.countsTowardsStrengthAnalytics(slot.exercise().id())
+                val singular = if (countsAsStrength) "working set" else "bout"
+                val plural = if (countsAsStrength) "working sets" else "bouts"
                 val progress =
-                    if (target == null)
-                        "$working working ${if (working == 1) "set" else "sets"} saved"
-                    else "$working of ${target.sets()} working sets"
+                    if (target == null) "$working ${if (working == 1) singular else plural} saved"
+                    else "$working of ${target.sets()} $plural"
                 val position =
                     if (execution.slots().size > 1)
                         "Exercise ${execution.slots().indexOf(slot) + 1} of ${execution.slots().size} · "
@@ -255,7 +258,7 @@ fun SharedGymWorkoutScreen(
                     target =
                         target?.let {
                             org.racedaydreams.domain.presentation.StrengthPrescriptionText
-                                .compactTarget(it)
+                                .compactTarget(it, slot.exercise().id())
                         },
                 ) {
                     if (active)
@@ -400,7 +403,13 @@ fun SharedGymWorkoutScreen(
                                         )
                                         .takeIf { profile.usesDuration() },
                                     StrengthEntryCell(
-                                            "Actual distance · metres",
+                                            if (
+                                                SetDetailsPolicy.distancePerDirection(
+                                                    slot.exercise().id()
+                                                )
+                                            )
+                                                "Actual distance · metres per direction"
+                                            else "Actual distance · metres",
                                             state.form.metres,
                                             { value ->
                                                 model.updateForm { it.copy(metres = value) }
@@ -587,7 +596,7 @@ fun SharedGymWorkoutScreen(
                             StrengthRowState.PREVIOUS,
                         )
                         if (previous.size > 6)
-                            Text("${previous.size - 6} more working sets in that workout")
+                            Text("${previous.size - 6} more $plural in that workout")
                     }
                     if (execution.origin() == GymExecution.Origin.PLANNED)
                         Text(

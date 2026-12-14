@@ -5,6 +5,7 @@ import org.racedaydreams.domain.PlannedWorkout
 import org.racedaydreams.domain.WorkoutCategory
 import org.racedaydreams.domain.WorkoutSegment
 import org.racedaydreams.domain.coaching.WorkoutCategories
+import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.support.RunningRoutines
 
 enum class RunnerStatus {
@@ -69,6 +70,7 @@ data class RunningPreparationContext(
 object RunningPreparation {
     private val catalogueIds =
         mapOf(
+            "march" to "a-march",
             "ankle" to "half-kneeling-ankle-rock",
             "circles" to "ankle-circles",
             "swing" to "forward-leg-swing",
@@ -271,7 +273,41 @@ object RunningPreparation {
         }
         if (mobility.isEmpty() && !(easy && content == PreparationLevel.QUICK))
             mobility.add("ankle")
-        for (id in mobility.filterNotNull().distinct()) {
+        // Replace an existing Extended slot, so a drill adds neither time nor mileage.
+        val travellingDrill =
+            if (
+                !context.indoor &&
+                    !cautious &&
+                    !race &&
+                    !context.taper &&
+                    !context.recentDemandingLowerBody &&
+                    content == PreparationLevel.EXTENDED
+            ) {
+                when {
+                    quality -> "a-skip"
+                    context.category == WorkoutCategory.EASY_RUN -> "ankling"
+                    else -> null
+                }
+            } else null
+        for (id in mobility.distinct()) {
+            if (id == "lunge" && travellingDrill != null) {
+                val exercise = ExerciseCatalog.definition(travellingDrill)!!.exercise()
+                items.add(
+                    PreparationItem(
+                        id = "run:$travellingDrill",
+                        phase = PreparationPhase.ACTIVATE,
+                        title = exercise.name(),
+                        purpose = "Use a clear, level lane, or march in place if space is limited.",
+                        dose =
+                            PreparationDose.Guidance("5–10 m easy, if familiar and space permits"),
+                        estimatedSeconds = doseSeconds("lunge"),
+                        catalogueId = travellingDrill,
+                        association = SegmentAssociation.BEFORE_RECORDING,
+                        evidence = EvidenceBasis.CONVENTION,
+                    )
+                )
+                continue
+            }
             val phase =
                 if (id == "march" || id == "calf") PreparationPhase.ACTIVATE
                 else PreparationPhase.MOBILISE

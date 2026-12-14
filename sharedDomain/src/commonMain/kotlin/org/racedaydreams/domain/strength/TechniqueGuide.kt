@@ -41,6 +41,7 @@ data class TechniqueGuide(
                     ?: MobilityCatalogue024.guide(id)
                     ?: MobilityCatalogue025.find(id)?.guide
                     ?: CatalogueAdditions025.find(id)?.guide
+                    ?: PreparationCatalogue026.find(id)?.guide
                     ?: ExpandedExerciseGuides.guide(id)
             if (expanded != null) return expanded
             var pattern: String

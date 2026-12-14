@@ -96,6 +96,40 @@ abstract class ProgrammingBackupRestoreRepositoryContract {
         )
     }
 
+    @Test
+    fun oldEquipmentPayloadStaysUnchangedAndUnknownEquipmentFailsClosed() {
+        val template = programme()
+        val old =
+            template.copy(
+                settings =
+                    template
+                        .settings()
+                        .copy(
+                            equipment =
+                                setOf(
+                                    ExerciseMetadata.Equipment.ROW_MACHINE,
+                                    ExerciseMetadata.Equipment.DUMBBELLS,
+                                )
+                        )
+            )
+        val oldPayload = StrengthProgrammingPayloadJson.encode(old)
+        assertEquals(old, StrengthProgrammingPayloadJson.decode(oldPayload))
+        val current =
+            template.copy(
+                settings =
+                    old.settings()
+                        .copy(
+                            equipment =
+                                old.settings().equipment() + ExerciseMetadata.Equipment.ROWER
+                        )
+            )
+        val currentPayload = StrengthProgrammingPayloadJson.encode(current)
+        assertEquals(current, StrengthProgrammingPayloadJson.decode(currentPayload))
+        assertFails {
+            StrengthProgrammingPayloadJson.decode(currentPayload.replace("ROWER", "FUTURE_ERG"))
+        }
+    }
+
     private fun seed(db: SqlDatabase): UserBackupDataJson.Snapshot {
         val p = programme()
         val drafts = SqliteStrengthDrafts(db)

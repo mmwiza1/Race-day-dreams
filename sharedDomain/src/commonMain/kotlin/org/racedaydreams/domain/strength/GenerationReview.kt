@@ -120,6 +120,9 @@ internal object GenerationReview {
             } +
             MobilityCatalogue025.ids().associateWith {
                 "Mobility is deliberately selected and kept out of strength slots."
+            } +
+            PreparationCatalogue026.ids().associateWith {
+                "Preparation and conditioning are kept out of automatic strength slots."
             }
 
     /** Mobility and stretching entries are never generated as strength work (Part 7C policy). */
@@ -129,6 +132,7 @@ internal object GenerationReview {
         return id in CatalogueAdditions024.ids() ||
             id in MobilityCatalogue024.ids() ||
             id in CatalogueAdditions025.ids() ||
-            id in MobilityCatalogue025.ids()
+            id in MobilityCatalogue025.ids() ||
+            id in PreparationCatalogue026.ids()
     }
 }

@@ -5,6 +5,7 @@ import kotlin.jvm.JvmStatic
 import org.racedaydreams.domain.body.MassUnit
 import org.racedaydreams.domain.coaching.Immutable
 import org.racedaydreams.domain.strength.GymWorkoutDefinition
+import org.racedaydreams.domain.strength.SetDetailsPolicy
 import org.racedaydreams.domain.strength.StrengthExercise
 
 /** Presentation only: no progression calculations, inferred actuals or RPE-to-RIR conversions. */
@@ -22,7 +23,7 @@ object StrengthPrescriptionText {
                 range(target.minimumReps()!!.toDouble(), target.maximumReps()!!.toDouble()) +
                     (if (target.maximumReps() == 1) " repetition" else " repetitions")
             else if (target.seconds() != null) duration(target.seconds()!!)
-            else number(target.metres()!!) + " metres"
+            else number(target.metres()!!) + " metres" + distanceQualifier(slot.exercise().id())
         lines.add(
             "Complete ${target.sets()}${if(target.sets()==1) " set of " else " sets of "}$task."
         )
@@ -45,7 +46,10 @@ object StrengthPrescriptionText {
                 )
             }
         }
-        if (slot.exercise().mode() == StrengthExercise.Mode.BODYWEIGHT)
+        if (
+            slot.exercise().mode() == StrengthExercise.Mode.BODYWEIGHT &&
+                slot.exercise().id() != "rowing-machine"
+        )
             lines.add("Use your body weight; no added weight is prescribed.")
         return Immutable.copyList(lines)
     }
@@ -75,7 +79,11 @@ object StrengthPrescriptionText {
                 }
             )
         }
-        if (slot.exercise().mode() == StrengthExercise.Mode.BODYWEIGHT) facts.add("Body weight")
+        if (
+            slot.exercise().mode() == StrengthExercise.Mode.BODYWEIGHT &&
+                slot.exercise().id() != "rowing-machine"
+        )
+            facts.add("Body weight")
         return Immutable.copyList(facts)
     }
 
@@ -192,8 +200,12 @@ object StrengthPrescriptionText {
                 rows,
                 "distance",
                 "Distance per set",
-                current?.metres()?.let { "${number(it)} metres" },
-                next?.metres()?.let { "${number(it)} metres" },
+                current?.metres()?.let {
+                    "${number(it)} metres" + distanceQualifier(slot.exercise().id())
+                },
+                next?.metres()?.let {
+                    "${number(it)} metres" + distanceQualifier(slot.exercise().id())
+                },
             )
         row(
             rows,
@@ -246,12 +258,16 @@ object StrengthPrescriptionText {
         target?.minimumReps()?.let { range(it.toDouble(), target.maximumReps()!!.toDouble()) }
 
     /** One short line for the exercise in focus, such as "Target 3 × 6–8 reps · RIR 2–3". */
+    private fun distanceQualifier(exerciseId: String?): String =
+        if (SetDetailsPolicy.distancePerDirection(exerciseId)) " per direction" else ""
+
     @JvmStatic
-    fun compactTarget(target: GymWorkoutDefinition.Target): String {
+    @JvmOverloads
+    fun compactTarget(target: GymWorkoutDefinition.Target, exerciseId: String? = null): String {
         val task =
             if (target.minimumReps() != null) "${reps(target)} reps"
             else if (target.seconds() != null) duration(target.seconds()!!)
-            else number(target.metres()!!) + " m"
+            else number(target.metres()!!) + " m" + distanceQualifier(exerciseId)
         return "Target ${target.sets()} × $task" +
             (compactEffort(target.effort())?.let { " · $it" } ?: "")
     }

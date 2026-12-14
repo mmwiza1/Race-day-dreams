@@ -6,7 +6,7 @@ Regenerate with REGENERATE_ELIGIBILITY_REPORT=1.
 Eligible = the generator may choose it for some setting (slot role, review, gates).
 Selected = actually chosen somewhere in the simulation matrix below.
 
-catalogue exercises: 375
+catalogue exercises: 382
 eligible before: 27
 eligible after: 263
 

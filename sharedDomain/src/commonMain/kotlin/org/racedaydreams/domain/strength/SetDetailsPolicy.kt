@@ -9,6 +9,11 @@ import kotlin.jvm.JvmStatic
  * "as recorded"; nothing here changes a stored value or a calculation.
  */
 object SetDetailsPolicy {
+    @JvmStatic
+    fun distancePerDirection(id: String?): Boolean =
+        ExerciseConventions.count(id) == ExerciseConventions.Count.EACH_DIRECTION &&
+            ExerciseCatalog.definition(id)?.exercise()?.measurement()?.usesDistance() == true
+
     private val handHeld =
         setOf(ExerciseMetadata.Equipment.DUMBBELLS, ExerciseMetadata.Equipment.KETTLEBELLS)
     private val settingGroups =

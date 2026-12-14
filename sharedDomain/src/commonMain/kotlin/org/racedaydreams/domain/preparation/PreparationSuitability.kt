@@ -7,6 +7,7 @@ import org.racedaydreams.domain.strength.ExerciseMetadata.BodyArea
 import org.racedaydreams.domain.strength.ExerciseMetadata.Role
 import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
 import org.racedaydreams.domain.strength.GymProgramme
+import org.racedaydreams.domain.strength.PreparationCatalogue026
 import org.racedaydreams.domain.strength.StrengthExercise
 
 /**
@@ -17,7 +18,7 @@ import org.racedaydreams.domain.strength.StrengthExercise
  * - role `STATIC_STRETCH` → after-session stretching only;
  * - a short curated list of low-load strength exercises → activation at a low dose;
  * - a short curated list of bodyweight patterns → rehearsal;
- * - two cardio entries → general raise.
+ * - selected cardio entries → general raise.
  *
  * Regions come from each exercise's existing primary and secondary [BodyArea]s, so there is no
  * second anatomical system. Experience comes from the catalogue suitability. Equipment comes from
@@ -74,10 +75,15 @@ object PreparationSuitability {
             "inchworm",
         )
 
-    private val raise = setOf("air-bike", "high-knees")
+    private val raise = setOf("air-bike", "high-knees", "rowing-machine")
 
     private val activation =
         setOf(
+            "a-march",
+            "a-skip",
+            "b-skip",
+            "carioca",
+            "ankling",
             "band-pull-apart",
             "banded-clamshell",
             "banded-glute-bridge",
@@ -98,6 +104,10 @@ object PreparationSuitability {
 
     private val travelling =
         setOf(
+            "a-skip",
+            "b-skip",
+            "carioca",
+            "ankling",
             "bodyweight-walking-lunge",
             "walking-knee-hug",
             "walking-quad-stretch",
@@ -107,7 +117,15 @@ object PreparationSuitability {
         )
 
     private val advanced =
-        setOf("high-knees", "bodyweight-cossack-squat", "supported-hip-airplane", "inchworm")
+        setOf(
+            "high-knees",
+            "bodyweight-cossack-squat",
+            "supported-hip-airplane",
+            "inchworm",
+            "a-skip",
+            "b-skip",
+            "carioca",
+        )
 
     /** Curated additions to the role-derived classification, by ID. */
     private val curated: Map<String, Use> =
@@ -160,6 +178,10 @@ object PreparationSuitability {
 
     @JvmStatic fun use(id: String?): Use? = find(id)?.use
 
+    /** The new running drills are curated by the running policy, separate from lift preparation. */
+    internal fun isRunningDrill(id: String): Boolean =
+        id != "rowing-machine" && PreparationCatalogue026.find(id) != null
+
     /** The curated IDs, for catalogue consistency tests. */
     internal fun curatedIds(): Set<String> = curated.keys
 
@@ -184,6 +206,7 @@ object PreparationSuitability {
             entries.values
                 .filter {
                     it.use == use &&
+                        it.id != "b-skip" &&
                         it.appropriateFor(experience) &&
                         it.availableWith(equipment) &&
                         (allowTravelling || !it.travelling) &&

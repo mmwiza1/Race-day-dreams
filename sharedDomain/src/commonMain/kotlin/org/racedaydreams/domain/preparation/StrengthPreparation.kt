@@ -169,7 +169,11 @@ object StrengthPreparation {
     ): List<Pair<PreparationSuitability.Entry, List<String>>> {
         if (count <= 0) return emptyList()
         val lists =
-            areaGroups.map { PreparationSuitability.candidates(use, it, experience, equipment) }
+            areaGroups.map { areas ->
+                PreparationSuitability.candidates(use, areas, experience, equipment).filterNot {
+                    PreparationSuitability.isRunningDrill(it.id)
+                }
+            }
         val chosen = ArrayList<PreparationSuitability.Entry>()
         var round = 0
         while (chosen.size < count && round < 10) {
@@ -464,18 +468,26 @@ object StrengthPreparation {
         level: PreparationLevel,
     ): PreparationItem {
         val minutes = maxOf(1, seconds / 60)
-        if (Equipment.AIR_BIKE in equipment)
+        val machine =
+            when {
+                Equipment.ROWER in equipment -> Equipment.ROWER to "rowing-machine"
+                Equipment.AIR_BIKE in equipment -> Equipment.AIR_BIKE to "air-bike"
+                else -> null
+            }
+        if (machine != null) {
+            val (gear, catalogueId) = machine
             return PreparationItem(
-                id = "raise:air-bike",
+                id = "raise:$catalogueId",
                 phase = PreparationPhase.RAISE,
-                title = ExerciseCatalog.definition("air-bike")!!.exercise().name(),
+                title = ExerciseCatalog.definition(catalogueId)!!.exercise().name(),
                 purpose = "Raise your temperature and breathing gradually at an easy pace.",
                 dose = PreparationDose.Minutes(minutes, minutes + 1),
                 estimatedSeconds = seconds,
-                catalogueId = "air-bike",
-                equipment = setOf(Equipment.AIR_BIKE),
+                catalogueId = catalogueId,
+                equipment = setOf(gear),
                 evidence = EvidenceBasis.SUPPORTED,
             )
+        }
         val march = RunningRoutines.MOVEMENTS.first { it.id() == "march" }
         val brisk =
             level == PreparationLevel.EXTENDED &&
@@ -502,6 +514,7 @@ object StrengthPreparation {
                 dose = PreparationDose.Minutes(minutes, minutes + 1),
                 estimatedSeconds = seconds,
                 movementId = "march",
+                catalogueId = RunningPreparation.catalogueIdFor("march"),
                 evidence = EvidenceBasis.SUPPORTED,
             )
     }

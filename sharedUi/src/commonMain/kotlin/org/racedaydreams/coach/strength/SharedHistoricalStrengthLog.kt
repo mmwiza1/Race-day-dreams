@@ -275,7 +275,9 @@ fun SharedHistoricalStrengthLog(
                     )
                 if (profile.usesDistance())
                     CoachTextInput(
-                        "Distance in metres",
+                        if (SetDetailsPolicy.distancePerDirection(exercise.id()))
+                            "Distance in metres per direction"
+                        else "Distance in metres",
                         form.metres,
                         { v -> form = form.copy(metres = v) },
                         decimal = true,
@@ -465,7 +467,10 @@ internal fun historicalSetText(
         else ""
     val measure =
         set.durationSeconds()?.let { StrengthMeasurementPolicy.duration(it) }
-            ?: set.distanceMetres()?.let { "${decimal(it)} m" }
+            ?: set.distanceMetres()?.let {
+                "${decimal(it)} m" +
+                    if (SetDetailsPolicy.distancePerDirection(exerciseId)) " per direction" else ""
+            }
             ?: "${set.reps()} reps${SetDetailsPolicy.countSuffix(set)}"
     val extras = SetDetailsPolicy.extras(set, exerciseId)
     return (if (set.warmUp()) "Warm-up · " else "") +

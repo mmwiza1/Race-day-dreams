@@ -11,6 +11,7 @@ import org.racedaydreams.domain.PaceCalculator
 import org.racedaydreams.domain.presentation.StrengthPrescriptionText
 import org.racedaydreams.domain.strength.GymRestTimer
 import org.racedaydreams.domain.strength.GymWorkoutDefinition
+import org.racedaydreams.domain.strength.SetDetailsPolicy
 import org.racedaydreams.domain.strength.StrengthExercise
 import org.racedaydreams.domain.strength.StrengthSession
 import org.racedaydreams.domain.time.Durations
@@ -168,7 +169,10 @@ private fun actual(
                 "${set.reps()} repetitions" +
                     org.racedaydreams.domain.strength.SetDetailsPolicy.countSuffix(set)
             set.durationSeconds() != null -> "${set.durationSeconds()} seconds"
-            else -> "${number(requireNotNull(set.distanceMetres()))} metres"
+            else ->
+                "${number(requireNotNull(set.distanceMetres()))} metres" +
+                    if (SetDetailsPolicy.distancePerDirection(exercise.id())) " per direction"
+                    else ""
         }
     val effort =
         set.rpe()?.let { " · RPE ${number(it)}" }
