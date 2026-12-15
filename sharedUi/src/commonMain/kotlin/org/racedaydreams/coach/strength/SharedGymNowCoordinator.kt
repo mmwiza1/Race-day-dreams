@@ -819,12 +819,33 @@ class SharedGymNowCoordinator(
     }
 
     fun recover(id: String, onReady: () -> Unit) =
-        start(onReady) { coordinator.recoverExplicitly(id) }
+        start(onReady) {
+            Diagnostics.measure(
+                DiagnosticSubsystem.STRENGTH,
+                "interrupted_workout_recovery",
+                trigger = "user",
+                summary = { _: Unit ->
+                    val execution = coordinator.view().accepted()?.execution()
+                    mapOf(
+                        "status" to execution?.status()?.name,
+                        "hasExecution" to (execution != null),
+                    )
+                },
+            ) {
+                coordinator.recoverExplicitly(id)
+            }
+        }
 
     fun discardUnfinished(id: String) = command {
         if (coordinator.view().accepted()?.execution()?.id() != id)
             coordinator.recoverExplicitly(id)
         coordinator.discard()
+        Diagnostics.record(
+            DiagnosticSubsystem.STRENGTH,
+            "interrupted_workout_discarded",
+            DiagnosticOutcome.COMPLETED,
+            trigger = "user",
+        )
     }
 
     fun favouritePage(delta: Int) {
@@ -1232,14 +1253,46 @@ class SharedGymNowCoordinator(
     fun generate(request: GymNowWorkouts.Request) = command {
         generatedRequest = request
         mutable.update { it.copy(generated = null, generatedSwap = null) }
-        val suggestion =
-            GymNowWorkouts.generate(
-                newId(),
-                now(),
-                request,
-                mutable.value.favouriteExerciseIds,
-                mutable.value.archivedExerciseIds + exclusions.exclusions().map { it.exerciseId() },
+        val excluded =
+            mutable.value.archivedExerciseIds + exclusions.exclusions().map { it.exerciseId() }
+        val requestContext =
+            mapOf(
+                "requestedMinutes" to request.minutes(),
+                "focus" to runCatching { request.focus().name }.getOrNull(),
+                "goal" to runCatching { request.goal().name }.getOrNull(),
+                "experience" to runCatching { request.experience().name }.getOrNull(),
+                "equipmentCount" to runCatching { request.equipment().size }.getOrNull(),
+                "excludedExercises" to excluded.size,
+                "variant" to request.variant,
             )
+        // 0.26.1 diagnostics: what was asked for against what was generated (PA26-001 evidence).
+        val suggestion =
+            Diagnostics.measure(
+                DiagnosticSubsystem.STRENGTH,
+                "gym_now_generation",
+                trigger = "user",
+                context = requestContext,
+                summary = { generated ->
+                    val slots = generated.definition().slots()
+                    mapOf(
+                        "exercises" to slots.size,
+                        "limitations" to generated.limitations().size,
+                        "preparationReservedSeconds" to
+                            runCatching {
+                                    StrengthPreparation.reservedSeconds(slots, request.minutes())
+                                }
+                                .getOrNull(),
+                    )
+                },
+            ) {
+                GymNowWorkouts.generate(
+                    newId(),
+                    now(),
+                    request,
+                    mutable.value.favouriteExerciseIds,
+                    excluded,
+                )
+            }
         mutable.update {
             it.copy(
                 generated = suggestion,

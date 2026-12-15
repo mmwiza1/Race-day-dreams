@@ -39,6 +39,18 @@ class RunningPlanCoordinator(
             val schedule = release.schedule()
             val unavailable = schedule?.unavailable ?: emptySet()
             val candidate =
+                org.racedaydreams.domain.diagnostics.Diagnostics.measure(
+                    org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.COACHING,
+                    "running_plan_generation",
+                    trigger = "user",
+                    context =
+                        mapOf(
+                            "unavailableDays" to unavailable.size,
+                            "maximumMinutesSet" to (schedule?.maximumMinutes != null),
+                            "distribution" to (schedule?.distribution ?: "BALANCED"),
+                            "hasRaceGoal" to (profile.raceGoal() != null),
+                        ),
+                ) {
                 OriginalTrainingPlanGenerator()
                     .generate(
                         PlanRequest(
@@ -52,6 +64,7 @@ class RunningPlanCoordinator(
                             PlanRequest.recentLongestKm(activities.activities(), today()),
                         )
                     )
+                }
             val versions = coaching.versions()
             val responses = coaching.responses().associateBy { it.activityId() }
             val oldCurrent = coaching.current()

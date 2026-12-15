@@ -251,6 +251,21 @@ class SharedStrengthGenerationCoordinator(
                     "Regeneration retains the original programme start."
                 }
             val candidate =
+                org.racedaydreams.domain.diagnostics.Diagnostics.measure(
+                    org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.STRENGTH,
+                    "strength_programme_generation",
+                    trigger = if (base != null) "regenerate" else "create",
+                    context =
+                        mapOf(
+                            "weeks" to weeks,
+                            "focus" to focus.name,
+                            "template" to (templateId != null),
+                            "recovery" to recovery,
+                            "excludedExercises" to excluded.size,
+                            "demandingRunDays" to demanding.size,
+                            "raceScheduled" to (race != null),
+                        ),
+                ) {
                 StrengthProgrammeGenerator()
                     .generate(
                         StrengthProgrammeGenerator.Request(
@@ -269,6 +284,7 @@ class SharedStrengthGenerationCoordinator(
                             recovery,
                         )
                     )
+                }
             val proposal =
                 base?.let {
                     StrengthProgrammeEditor.replaceFuture(
