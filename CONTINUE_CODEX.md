@@ -15,7 +15,25 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.26 Part 9G: validated, merging and publishing 0.26.0-test1 / 39
+## Current checkpoint — 0.26.0-test1 / 39 published and verified (0.26 complete)
+
+- **Published:** 0.26.0-test1 / versionCode 39 is the Latest Development Build, released from main `3ac6a252` (squash of PR #69, locked to head `cdaf3a03`; only `docs/` differs from the validated source `16c4ed25`). Publication run 49448212942: publish attempt 1 failed with an environmental HTTP 429 from Maven Central before publishing anything, and the rerun of only that job passed.
+- **Verified on the downloaded artifacts:**
+  - APK SHA-256 `49c4213d…077b`, 29,576,214 bytes (+471,442, +1.62 % against 0.25);
+  - certificate `e7af758a…d929d`;
+  - latest alias byte-identical;
+  - iOS artifacts match their checksums and aliases;
+  - authentic signed upgrade 38 → 39 passed, with uid and first install time kept, 45 of 45 rows kept, integrity ok and 0 foreign-key violations.
+- **Evidence:** [PART_9G_VALIDATION.md](docs/workout-preparation-0.26/PART_9G_VALIDATION.md) §6.
+- **Owner acceptance outstanding (not completed):**
+  - Galaxy S24 and iPhone checklists, including TalkBack, VoiceOver and Dynamic Type;
+  - restoring a backup actually produced by 0.25 on a device;
+  - visual approval of the seven illustrations and the preparation screens;
+  - unresolved 0.25 physical checks.
+  - All are listed in [RELEASE_ACCEPTANCE_0.26.md](docs/workout-preparation-0.26/RELEASE_ACCEPTANCE_0.26.md).
+- **Next authorised action:** none. Do not begin 0.27 or any further programme without explicit owner authorisation. PR #70 remains the original artwork and research reference.
+
+## Previous checkpoint — 0.26 Part 9G (completed)
 
 - **Validated source:** `16c4ed25` on `feature/0.26-workout-preparation`, PR #69. Cycle 3 is green on every Android and Apple job (Android run 49437178916, Apple run 49437178826). The bot commit `c6a4d88a` touches only `docs/screenshots`. Evidence is in [PART_9G_VALIDATION.md](docs/workout-preparation-0.26/PART_9G_VALIDATION.md).
 - **Next step if this is interrupted:** check whether PR #69 is merged into main.

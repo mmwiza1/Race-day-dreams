@@ -113,7 +113,7 @@ exclusion from analytics was verified on every consumer listed in
 | --- | --- | --- |
 | F26-12 | **Closed — intentional limitation** | 10 of 14 routine movements are linked to a catalogue exercise. `jog`, `walk`, `stride` and `calf` stay generic routine guidance: there is no exact catalogue equivalent, and forcing an inexact link would mislead. All 14 keep their routine guide and artwork |
 | F26-17 | **Partly complete** | Automated Android instrumentation (API 28/35/36, light/dark/200 % text gym flows) and iOS simulator UI tests passed. Canonical emulator screenshots were regenerated. **Outstanding (owner):** physical TalkBack and VoiceOver, and owner visual approval of the 9E screens and the seven illustrations |
-| F26-18 | **Pre-merge part complete** | Full Android and Apple CI green on `16c4ed25` (cycle 3). The authentic signed upgrade 38 → 39 runs in the main publication job (PART_9G §6) |
+| F26-18 | **Closed** | Full Android and Apple CI passed on `16c4ed25` (cycle 3) and again on main `3ac6a252` (run 49448212942). The authentic signed upgrade 38 → 39 passed before publication, and the downloaded artifacts were verified independently (PART_9G §6) |
 | F26-20 | Resolved in code; **physical timing outstanding (owner)** | Generation is off the UI thread. Desktop and emulator only; no Galaxy S24 or iPhone measurement is claimed |
 | F26-25 | **Confirmed intentional** | Beginner and returning runners are one level lighter, so their Quick and Standard plans may be identical. No artificial distinction added |
 | F26-26 | **Resolved** | ROWER equipment, Carioca metres per direction, B-skip manual-only and 382 catalogue entries are verified (PART_9G §2) |
