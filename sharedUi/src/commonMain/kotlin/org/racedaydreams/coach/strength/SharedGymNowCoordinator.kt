@@ -1,5 +1,8 @@
 package org.racedaydreams.coach.strength
 
+import org.racedaydreams.domain.diagnostics.DiagnosticOutcome
+import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
+import org.racedaydreams.domain.diagnostics.Diagnostics
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.sync.Mutex
@@ -212,12 +215,30 @@ class SharedGymNowCoordinator(
                             mutable.update { it.copy(preparation = null) }
                         return@collectLatest
                     }
+                    val op =
+                        Diagnostics.begin(
+                            DiagnosticSubsystem.PREPARATION,
+                            "strength_preparation",
+                            trigger = "workout-change",
+                        )
                     try {
-                        refreshPreparation(key)
+                        refreshPreparation(key, op)
                     } catch (cancelled: CancellationException) {
+                        // A newer workout/set superseded this calculation (expected).
+                        op.event(
+                            DiagnosticOutcome.CANCELLED,
+                            context = mapOf("reason" to "superseded"),
+                            severity = org.racedaydreams.domain.diagnostics.DiagnosticSeverity.INFO,
+                        )
                         throw cancelled
-                    } catch (_: Exception) {
+                    } catch (error: Exception) {
                         // Preparation is optional: a failure never blocks the workout.
+                        op.fail(
+                            error,
+                            context = mapOf("slots" to key.slots.size, "sets" to key.sets.size),
+                            errorCategory = "generation",
+                            recoveryAction = "preparation-hidden",
+                        )
                         mutable.update { it.copy(preparation = null) }
                     }
                 }
@@ -249,7 +270,10 @@ class SharedGymNowCoordinator(
     ): Set<Equipment> =
         if (rowerConfirmed) certainEquipment(slots) + Equipment.ROWER else certainEquipment(slots)
 
-    private suspend fun refreshPreparation(key: PreparationKey) {
+    private suspend fun refreshPreparation(
+        key: PreparationKey,
+        op: org.racedaydreams.domain.diagnostics.DiagnosticOperation? = null,
+    ) {
         data class Stored(
             val preference: PreparationPreference,
             val progress: PreparationProgress,
@@ -298,9 +322,13 @@ class SharedGymNowCoordinator(
                 )
             }
         val recorded = key.sets.filter { it.actual().warmUp() }.map { it.exercise().id() }.toSet()
+        val choice =
+            PreparationPreferences.resolve(stored.preference, stored.progress.override, options.levels)
+        var applied = false
         mutable.update { current ->
             if (current.view?.observed()?.id() != key.id) current
-            else
+            else {
+                applied = true
                 current.copy(
                     preparation =
                         StrengthPreparationView(
@@ -312,7 +340,43 @@ class SharedGymNowCoordinator(
                             recorded,
                         )
                 )
+            }
         }
+        // Distinguish "intentionally hidden" from "generated but empty" and "stale result".
+        val chosen = options.plan(choice.level)
+        op?.event(
+            when {
+                !applied -> DiagnosticOutcome.SKIPPED
+                chosen.items.isEmpty() && choice.level != PreparationLevel.SKIP ->
+                    DiagnosticOutcome.PARTIAL
+                else -> DiagnosticOutcome.COMPLETED
+            },
+            context =
+                mapOf(
+                    "slots" to key.slots.size,
+                    "sets" to key.sets.size,
+                    "experience" to key.experience.name,
+                    "preference" to stored.preference.name,
+                    "override" to stored.progress.override?.name,
+                    "level" to choice.level.name,
+                    "visible" to choice.visible,
+                    "levels" to options.levels.joinToString("|") { it.name },
+                    "items" to options.plans.entries.joinToString("|") { "${it.key.name}:${it.value.items.size}" },
+                    "estimatedSeconds" to chosen.reservedSeconds + chosen.additionalSeconds,
+                    "historySessions" to stored.history.size,
+                    "result" to
+                        when {
+                            !applied -> "discarded-stale-workout"
+                            !choice.visible -> "hidden-by-preference"
+                            chosen.items.isEmpty() -> "empty-plan"
+                            else -> "delivered"
+                        },
+                ),
+            severity =
+                if (applied && chosen.items.isEmpty() && choice.level != PreparationLevel.SKIP)
+                    org.racedaydreams.domain.diagnostics.DiagnosticSeverity.WARNING
+                else null,
+        )
     }
 
     /**

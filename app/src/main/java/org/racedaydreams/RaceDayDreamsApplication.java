@@ -10,6 +10,8 @@ public final class RaceDayDreamsApplication extends Application {
 
     @Override public void onCreate() {
         super.onCreate();
+        // Local, bounded diagnostic history (0.26.1). Never blocks startup; never uploaded.
+        org.racedaydreams.data.AndroidDiagnostics.install(this);
         profiles = new ProfileController(new SqliteUserPreferencesRepository(this));
     }
 

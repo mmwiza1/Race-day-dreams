@@ -33,6 +33,8 @@ internal data class HealthConnectRunCheckpoint(
     val deferredSessions: Map<String, Instant> = emptyMap(),
     val version: Int = CURRENT_VERSION,
     val checkedAt: Instant? = null,
+    /** Imported runs whose optional metric read failed; refreshed on the next check (0.26.1). */
+    val metricRetry: Set<String> = emptySet(),
 ) {
     fun encode(): String =
         JSONObject()
@@ -67,6 +69,7 @@ internal data class HealthConnectRunCheckpoint(
                     deferredSessions.forEach { (id, end) -> put(id, end.toString()) }
                 },
             )
+            .put("metricRetry", JSONArray(metricRetry.sorted()))
             .toString()
 
     companion object {
@@ -76,6 +79,7 @@ internal data class HealthConnectRunCheckpoint(
         const val CURRENT_VERSION = 2
         const val MAX_OBSERVATIONS = 2048
         const val MAX_DEFERRED = 10000
+        const val MAX_METRIC_RETRY = 2000
 
         fun decode(value: String?): HealthConnectRunCheckpoint? {
             if (value == null) return null
@@ -122,6 +126,13 @@ internal data class HealthConnectRunCheckpoint(
                     },
                     checkedAt =
                         json.optString("checkedAt").takeIf { it.isNotBlank() }?.let(Instant::parse),
+                    // Optional and additive: 0.21–0.26 checkpoints decode with an empty set.
+                    metricRetry =
+                        json.optJSONArray("metricRetry")?.let { list ->
+                            (0 until minOf(list.length(), MAX_METRIC_RETRY))
+                                .map { list.getString(it) }
+                                .toSet()
+                        } ?: emptySet(),
                 )
             } catch (_: Exception) {
                 null

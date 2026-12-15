@@ -33,6 +33,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.toKotlinInstant
+import org.racedaydreams.domain.diagnostics.DiagnosticOutcome
 import org.racedaydreams.data.DevelopmentStore
 import org.racedaydreams.data.SqliteBodyMeasurementsRepository
 import org.racedaydreams.domain.activity.ActivityLap
@@ -60,11 +61,15 @@ internal constructor(
     private val clock: Clock,
     clientFactory: () -> HealthConnectClient,
     private val availabilityOverride: HealthAvailability?,
+    stateStore: HealthSyncStateStore? = null,
 ) : ForegroundHealthGateway {
     constructor(
         context: Context,
         clock: Clock = Clock.systemUTC(),
     ) : this(context, clock, { HealthConnectClient.getOrCreate(context.applicationContext) }, null)
+
+    private val stateStore: HealthSyncStateStore =
+        stateStore ?: PreferencesHealthSyncStateStore(context)
 
     private val context = context.applicationContext
     private val client: HealthConnectClient by lazy(clientFactory)
@@ -226,7 +231,9 @@ internal constructor(
 
     override suspend fun sync(store: HealthImportRepository): HealthSyncResult =
         withContext(Dispatchers.IO) {
-            SYNC_LOCK.withLock { syncLocked(store, grantedPermissions(), {}, ::writeValidated) }
+            SYNC_LOCK.withLock {
+                syncLocked(store, grantedPermissions(), {}, ::writeValidated, "direct")
+            }
         }
 
     private suspend fun <T> writeValidated(validate: suspend () -> Unit, write: () -> T): T {
@@ -238,10 +245,11 @@ internal constructor(
         store: HealthImportRepository,
         permissions: Set<String>,
         onRecovery: () -> Unit,
+        trigger: String,
         commit: suspend (suspend () -> Unit, () -> RunningImportChanges) -> RunningImportChanges,
     ): HealthSyncResult =
         withContext(Dispatchers.IO) {
-            SYNC_LOCK.withLock { syncLocked(store, permissions, onRecovery, commit) }
+            SYNC_LOCK.withLock { syncLocked(store, permissions, onRecovery, commit, trigger) }
         }
 
     private suspend fun syncLocked(
@@ -249,8 +257,49 @@ internal constructor(
         granted: Set<String>,
         onRecovery: () -> Unit,
         commit: suspend (suspend () -> Unit, () -> RunningImportChanges) -> RunningImportChanges,
+        trigger: String,
     ): HealthSyncResult {
-        when (availability()) {
+        val report = SyncReport(trigger, clock.instant())
+        val previousState = stateStore.read()
+        val outcome =
+            try {
+                syncAttempt(store, granted, onRecovery, commit, report, previousState)
+            } catch (cancelled: CancellationException) {
+                report.event(DiagnosticOutcome.CANCELLED)
+                throw cancelled
+            } catch (denied: SecurityException) {
+                report.fail(denied, HealthSyncFailure.PROVIDER_ERROR, "permission-denied")
+                result(
+                    HealthSyncStatus.PERMISSION_REQUIRED,
+                    "Health Connect did not allow this read. No import/checkpoint was committed. Review permissions or continue manually.",
+                )
+            } catch (error: Exception) {
+                // Never log health content, provider IDs, checkpoints or raw exception messages:
+                // the report holds the stage, category, exception type and a sanitised message.
+                val category = classify(error, report.stage)
+                report.fail(error, category)
+                HealthSyncResult(
+                    HealthSyncStatus.FAILED,
+                    message = failureMessage(category),
+                    failure = category,
+                )
+            }
+        persist(report, outcome, previousState)
+        return outcome
+    }
+
+    private suspend fun syncAttempt(
+        store: HealthImportRepository,
+        granted: Set<String>,
+        onRecovery: () -> Unit,
+        commit: suspend (suspend () -> Unit, () -> RunningImportChanges) -> RunningImportChanges,
+        report: SyncReport,
+        previousState: HealthSyncState,
+    ): HealthSyncResult {
+        report.stage = STAGE_AVAILABILITY
+        val available = availability()
+        report.put("availability", available.name)
+        when (available) {
             HealthAvailability.UNAVAILABLE ->
                 return result(
                     HealthSyncStatus.UNAVAILABLE,
@@ -263,204 +312,332 @@ internal constructor(
                 )
             HealthAvailability.AVAILABLE -> Unit
         }
+        report.stage = STAGE_PERMISSIONS
+        report.put("permissions", granted.intersect(ALL_PERMISSIONS + HISTORY_PERMISSION).map(::permissionLabel).sorted())
         if (EXERCISE_PERMISSION !in granted)
             return result(
                 HealthSyncStatus.PERMISSION_REQUIRED,
                 "Exercise-session access was not granted. Your existing data is unchanged; manual setup remains available.",
             )
 
-        return try {
-            val scope = granted.intersect(ALL_PERMISSIONS + HISTORY_PERMISSION)
-            val metrics = retainedMetricScope(scope)
-            val hasHistory = HISTORY_PERMISSION in scope
-            val now = clock.instant()
-            val start = HealthReadPolicy.windowStart(now, hasHistory)
-            val savedToken = store.importToken(PROVIDER)
-            val previous = HealthConnectRunCheckpoint.decode(savedToken)
-            val reusable =
-                previous?.takeIf {
-                    it.version == HealthConnectRunCheckpoint.CURRENT_VERSION &&
-                        it.permissions == scope
-                }
-            val existing = store.providerActivities(PROVIDER).associateBy { it.source().recordId() }
-            var delta = RunChanges(reusable, existing)
-            val changedToken =
-                reusable?.let { readChanges(it.token) { change -> delta.apply(change, now) } }
-            val repair = changedToken == null
-            if (repair) onRecovery()
-            val queryStart =
-                if (repair && hasHistory)
-                    minOf(start, existing.values.minOfOrNull { it.start() } ?: start)
-                else start
-            val nextToken =
-                if (changedToken == null) {
-                    // Discard an expired feed's staged pages, then hold the pre-read cursor
-                    // so changes racing this snapshot can be replayed.
-                    val anchor = client.getChangesToken(ChangesTokenRequest(recordTypes(scope)))
-                    delta = RunChanges(null, existing)
-                    delta.resetForSnapshot(
-                        metrics +
-                            previous?.pendingMetrics.orEmpty() +
-                            retainedMetricScope(previous?.permissions.orEmpty())
-                    )
-                    readSessions(queryStart, now).forEach { delta.session(it, now) }
-                    anchor
-                } else changedToken
-            for ((id, _) in delta.deferred.filterValues { it <= now }) {
-                val response = client.readRecord(ExerciseSessionRecord::class, id)
-                check(response.record.metadata.id == id)
-                delta.session(response.record, now)
+        report.stage = STAGE_CHECKPOINT
+        val scope = granted.intersect(ALL_PERMISSIONS + HISTORY_PERMISSION)
+        val metrics = retainedMetricScope(scope)
+        val hasHistory = HISTORY_PERMISSION in scope
+        val now = clock.instant()
+        val start = HealthReadPolicy.windowStart(now, hasHistory)
+        val savedToken = store.importToken(PROVIDER)
+        val previous = HealthConnectRunCheckpoint.decode(savedToken)
+        val reusable =
+            previous?.takeIf {
+                it.version == HealthConnectRunCheckpoint.CURRENT_VERSION && it.permissions == scope
             }
+        // A change feed that failed repeatedly in the same place may hold a record this version
+        // cannot process. A full re-read of sessions never replays it and is duplicate-safe.
+        val forceSnapshot =
+            reusable != null &&
+                previousState.consecutiveFailures >= FORCED_SNAPSHOT_AFTER &&
+                previousState.lastFailureStage in INCREMENTAL_STAGES
+        report.put(
+            "checkpoint",
+            when {
+                previous == null -> if (savedToken == null) "none" else "unreadable"
+                reusable == null -> "rescope-or-version"
+                else -> "reusable"
+            },
+        )
+        report.put("historyAccess", hasHistory)
+        val existing = store.providerActivities(PROVIDER).associateBy { it.source().recordId() }
+        report.put("existingImported", existing.size)
+        var delta = RunChanges(reusable, existing)
+        report.stage = STAGE_CHANGES
+        val feed =
+            if (reusable == null || forceSnapshot) null
+            else readChanges(reusable.token, report) { change -> delta.apply(change, now) }
+        val changedToken = feed
+        val repair = changedToken == null
+        report.put(
+            "mode",
+            when {
+                !repair -> "incremental"
+                forceSnapshot -> "snapshot-after-repeated-failures"
+                reusable == null -> "snapshot-initial-or-rescope"
+                else -> "snapshot-feed-${report.feedEnd ?: "unavailable"}"
+            },
+        )
+        if (repair) onRecovery()
+        val queryStart =
+            if (repair && hasHistory) minOf(start, existing.values.minOfOrNull { it.start() } ?: start)
+            else start
+        report.put("queryWindowStart", queryStart.toString())
+        report.put("queryWindowEnd", now.toString())
+        val nextToken =
+            if (changedToken == null) {
+                report.stage = STAGE_SNAPSHOT
+                // Discard an expired feed's staged pages, then hold the pre-read cursor
+                // so changes racing this snapshot can be replayed.
+                val anchor = client.getChangesToken(ChangesTokenRequest(recordTypes(scope)))
+                delta = RunChanges(null, existing)
+                delta.resetForSnapshot(
+                    metrics +
+                        previous?.pendingMetrics.orEmpty() +
+                        retainedMetricScope(previous?.permissions.orEmpty())
+                )
+                val sessions = readSessions(queryStart, now, report)
+                report.put("snapshotSessions", sessions.size)
+                sessions.forEach { delta.session(it, now) }
+                anchor
+            } else changedToken
 
-            val staged = mutableListOf<ActivityRecord>()
-            val pending = mutableSetOf<RunMetric>()
-            for ((id, session) in delta.sessions) {
-                val old = existing[id]
-                val activity = mapSession(session, old)
-                val sameWindow =
-                    old != null &&
-                        old.start() == activity.start() &&
-                        old.end() == activity.end() &&
-                        old.source() == activity.source()
-                val affected = if (sameWindow) delta.affectedMetrics(activity) else metrics
-                val allowed = if (activity.start() >= start || hasHistory) metrics else emptySet()
-                pending.addAll(affected - allowed)
-                staged.add(refreshMetrics(activity, affected.intersect(allowed)))
-            }
-            for ((id, old) in existing) {
-                if (id in delta.sessions || id in delta.deleted) continue
-                val affected = delta.affectedMetrics(old)
-                if (affected.isEmpty()) continue
-                // With only ordinary access, never interpret unavailable old measurements as
-                // empty. A later rescope with a history grant can apply these obligations.
-                val allowed =
-                    if (
-                        old.source().originPackage().isNullOrBlank() ||
-                            old.start() < start && !hasHistory
-                    )
-                        emptySet()
-                    else metrics
-                pending.addAll(affected - allowed)
-                val repairable = affected.intersect(allowed)
-                if (repairable.isNotEmpty()) staged.add(refreshMetrics(old, repairable))
-            }
-            // An old pending obligation may still be outside the same unchanged permission scope.
-            if (!repair) pending.addAll(reusable!!.pendingMetrics)
-
-            var checkedAt: Instant? = null
-            val changes =
-                commit({
-                    if (
-                        grantedPermissions().intersect(ALL_PERMISSIONS + HISTORY_PERMISSION) !=
-                            scope
-                    )
-                        throw SecurityException("Health Connect run scope changed.")
-                    currentCoroutineContext().ensureActive()
-                }) {
-                    check(store.importToken(PROVIDER) == savedToken) {
-                        "The Health Connect cursor changed while fetching activity data."
+        report.stage = STAGE_DEFERRED
+        for ((id, _) in delta.deferred.filterValues { it <= now }) {
+            val record =
+                try {
+                    client.readRecord(ExerciseSessionRecord::class, id).record.takeIf {
+                        it.metadata.id == id
                     }
-                    if (staged.isNotEmpty() || delta.deleted.isNotEmpty()) {
-                        val retained =
-                            store.providerActivities(PROVIDER).associate {
-                                it.source().recordId() to it.withDuplicateChoices(emptyMap())
-                            }
-                        check(
-                            retained ==
-                                existing.mapValues { it.value.withDuplicateChoices(emptyMap()) }
-                        ) {
-                            "The Health Connect observations changed while fetching activity data."
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (denied: SecurityException) {
+                    throw denied
+                } catch (_: Exception) {
+                    null
+                }
+            if (record == null) {
+                // A run that ended in the future and has since disappeared or become unreadable
+                // must not block every later import. A deletion change still removes it.
+                delta.deferred.remove(id)
+                report.reject("deferred-unreadable")
+            } else delta.session(record, now)
+        }
+
+        report.stage = STAGE_METRICS
+        val staged = mutableListOf<ActivityRecord>()
+        val pending = mutableSetOf<RunMetric>()
+        val retry = mutableSetOf<String>()
+        suspend fun refresh(activity: ActivityRecord, wanted: Set<RunMetric>): ActivityRecord {
+            if (wanted.isEmpty()) return activity
+            return try {
+                refreshMetrics(activity, wanted).also { report.increment("metricRefreshes") }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (denied: SecurityException) {
+                throw denied
+            } catch (error: Exception) {
+                // Import the run with its previous values; retry the optional metrics next check.
+                report.metricFailure(error)
+                retry.add(activity.source().recordId())
+                activity
+            }
+        }
+        for ((id, session) in delta.sessions) {
+            val old = existing[id]
+            val activity = mapSession(session, old)
+            val sameWindow =
+                old != null &&
+                    old.start() == activity.start() &&
+                    old.end() == activity.end() &&
+                    old.source() == activity.source()
+            val affected =
+                if (sameWindow)
+                    delta.affectedMetrics(activity) +
+                        if (id in reusable?.metricRetry.orEmpty()) metrics else emptySet()
+                else metrics
+            val allowed = if (activity.start() >= start || hasHistory) metrics else emptySet()
+            pending.addAll(affected - allowed)
+            staged.add(refresh(activity, affected.intersect(allowed)))
+        }
+        for ((id, old) in existing) {
+            if (id in delta.sessions || id in delta.deleted) continue
+            val retrying = !repair && id in reusable!!.metricRetry
+            val affected = delta.affectedMetrics(old) + if (retrying) metrics else emptySet()
+            if (affected.isEmpty()) continue
+            // With only ordinary access, never interpret unavailable old measurements as
+            // empty. A later rescope with a history grant can apply these obligations.
+            val allowed =
+                if (
+                    old.source().originPackage().isNullOrBlank() ||
+                        old.start() < start && !hasHistory
+                )
+                    emptySet()
+                else metrics
+            pending.addAll(affected - allowed)
+            val repairable = affected.intersect(allowed)
+            if (repairable.isNotEmpty()) staged.add(refresh(old, repairable))
+        }
+        // An old pending obligation may still be outside the same unchanged permission scope.
+        if (!repair) pending.addAll(reusable!!.pendingMetrics)
+        report.recordDelta(delta, staged)
+
+        report.stage = STAGE_COMMIT
+        var checkedAt: Instant? = null
+        val changes =
+            commit({
+                if (grantedPermissions().intersect(ALL_PERMISSIONS + HISTORY_PERMISSION) != scope)
+                    throw SecurityException("Health Connect run scope changed.")
+                currentCoroutineContext().ensureActive()
+            }) {
+                check(store.importToken(PROVIDER) == savedToken) {
+                    "The Health Connect cursor changed while fetching activity data."
+                }
+                if (staged.isNotEmpty() || delta.deleted.isNotEmpty()) {
+                    val retained =
+                        store.providerActivities(PROVIDER).associate {
+                            it.source().recordId() to it.withDuplicateChoices(emptyMap())
                         }
+                    check(
+                        retained == existing.mapValues { it.value.withDuplicateChoices(emptyMap()) }
+                    ) {
+                        "The Health Connect observations changed while fetching activity data."
                     }
-                    val completed = clock.instant()
-                    val checkpoint =
-                        HealthConnectRunCheckpoint(
-                                nextToken,
-                                scope,
-                                start,
-                                now,
-                                delta.observations,
-                                pending,
-                                delta.deferred,
-                                checkedAt = completed,
-                            )
-                            .encode()
-                    val applied =
-                        HealthImportPolicy.commitIncremental(
-                            store,
-                            HealthImportPolicy.Batch(
-                                PROVIDER,
-                                staged,
-                                delta.deleted.toList(),
-                                checkpoint,
-                                queryStart,
-                                now,
-                                false, // Absence never supplies deletion authority.
-                            ),
-                            existing,
-                            savedToken,
-                        )
-                    checkedAt = completed
-                    RunningImportChanges(applied.added, applied.edited, applied.removed)
                 }
+                val completed = clock.instant()
+                val checkpoint =
+                    HealthConnectRunCheckpoint(
+                            nextToken,
+                            scope,
+                            start,
+                            now,
+                            delta.observations,
+                            pending,
+                            delta.deferred,
+                            checkedAt = completed,
+                            metricRetry = retry.take(HealthConnectRunCheckpoint.MAX_METRIC_RETRY).toSet(),
+                        )
+                        .encode()
+                val applied =
+                    HealthImportPolicy.commitIncremental(
+                        store,
+                        HealthImportPolicy.Batch(
+                            PROVIDER,
+                            staged,
+                            delta.deleted.toList(),
+                            checkpoint,
+                            queryStart,
+                            now,
+                            false, // Absence never supplies deletion authority.
+                        ),
+                        existing,
+                        savedToken,
+                    )
+                checkedAt = completed
+                RunningImportChanges(applied.added, applied.edited, applied.removed)
+            }
+        report.stage = STAGE_DONE
+        report.put("cursorAdvanced", true)
+        report.put("persistenceCompleted", true)
+        report.put("imported", changes.added)
+        report.put("updated", changes.edited)
+        report.put("removed", changes.removed)
+        report.put("unchangedOrDuplicate", (staged.size - changes.added - changes.edited).coerceAtLeast(0))
+        report.put("metricRetryPending", retry.size)
 
-            val updated = staged.associateBy { it.source().recordId() }
-            val recentCount =
-                ((existing - delta.deleted) + updated).values.count { it.start() >= start }
-            val hasDistance = RunMetric.DISTANCE in metrics
-            val olderUnavailable =
-                pending.isNotEmpty() || !hasHistory && existing.values.any { it.start() < start }
-            val windowText =
-                if (hasHistory) "up to 12 weeks"
-                else "the last 29 days (extended history is not enabled)"
-            val parts =
-                mutableListOf(
-                    "Your history includes $recentCount Health Connect runs from $windowText. Review the recorded baseline before using it."
-                )
-            if (!hasDistance)
-                parts.add(
-                    "Distance permission is missing; unavailable distances remain blank. Previously imported distance is retained."
-                )
-            if (RunMetric.HEART_RATE !in metrics)
-                parts.add("Heart rate is optional and was not refreshed.")
-            if (olderUnavailable)
-                parts.add(
-                    "Some associated metrics could not be refreshed with the current permissions and were retained."
-                )
-            if (delta.deleted.isNotEmpty())
-                parts.add(
-                    "Health Connect removed or changed ${delta.deleted.size} previously imported running sessions. Other recordings are retained."
-                )
+        val updated = staged.associateBy { it.source().recordId() }
+        val recentCount = ((existing - delta.deleted) + updated).values.count { it.start() >= start }
+        val hasDistance = RunMetric.DISTANCE in metrics
+        val olderUnavailable =
+            pending.isNotEmpty() || !hasHistory && existing.values.any { it.start() < start }
+        val windowText =
+            if (hasHistory) "up to 12 weeks" else "the last 29 days (extended history is not enabled)"
+        val parts =
+            mutableListOf(
+                "Your history includes $recentCount Health Connect runs from $windowText. Review the recorded baseline before using it."
+            )
+        if (!hasDistance)
             parts.add(
-                "Session totals do not provide continuous samples for kilometre splits or rolling personal bests."
+                "Distance permission is missing; unavailable distances remain blank. Previously imported distance is retained."
             )
-            HealthSyncResult(
-                if (!hasDistance || olderUnavailable) HealthSyncStatus.PARTIAL
-                else HealthSyncStatus.SUCCESS,
-                recentCount,
-                start,
-                now,
-                parts.joinToString(" "),
-                changes,
-                checkedAt,
+        if (RunMetric.HEART_RATE !in metrics) parts.add("Heart rate is optional and was not refreshed.")
+        if (olderUnavailable)
+            parts.add(
+                "Some associated metrics could not be refreshed with the current permissions and were retained."
             )
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (_: SecurityException) {
-            result(
-                HealthSyncStatus.PERMISSION_REQUIRED,
-                "Health Connect did not allow this read. No import/checkpoint was committed. Review permissions or continue manually.",
+        if (retry.isNotEmpty())
+            parts.add(
+                "Distance or heart rate could not be read for ${retry.size} runs; they were imported and will be refreshed at the next check."
+            )
+        if (delta.deleted.isNotEmpty())
+            parts.add(
+                "Health Connect removed or changed ${delta.deleted.size} previously imported running sessions. Other recordings are retained."
+            )
+        parts.add(
+            "Session totals do not provide continuous samples for kilometre splits or rolling personal bests."
+        )
+        return HealthSyncResult(
+            if (!hasDistance || olderUnavailable || retry.isNotEmpty()) HealthSyncStatus.PARTIAL
+            else HealthSyncStatus.SUCCESS,
+            recentCount,
+            start,
+            now,
+            parts.joinToString(" "),
+            changes,
+            checkedAt,
+            metricRetries = retry.size,
+        )
+    }
+
+    private fun persist(report: SyncReport, outcome: HealthSyncResult, previous: HealthSyncState) {
+        try {
+            val at = clock.instant()
+            val ok = outcome.status == HealthSyncStatus.SUCCESS || outcome.status == HealthSyncStatus.PARTIAL
+            val failed = outcome.status == HealthSyncStatus.FAILED
+            report.put("status", outcome.status.name)
+            report.put("durationMillis", report.elapsedMillis())
+            if (!failed && !ok) report.event(DiagnosticOutcome.SKIPPED, outcome.status.name.lowercase())
+            else if (ok)
+                report.event(
+                    if (outcome.status == HealthSyncStatus.PARTIAL) DiagnosticOutcome.PARTIAL
+                    else DiagnosticOutcome.COMPLETED
+                )
+            stateStore.write(
+                previous.copy(
+                    lastAttemptAt = at,
+                    lastAttemptStatus = outcome.status.name,
+                    lastTrigger = report.trigger,
+                    lastSuccessAt = if (ok) outcome.checkedAt ?: at else previous.lastSuccessAt,
+                    lastFailureAt = if (failed) at else previous.lastFailureAt,
+                    lastFailureCategory = if (failed) outcome.failure?.name else previous.lastFailureCategory,
+                    lastFailureStage = if (failed) report.failedStage else previous.lastFailureStage,
+                    lastFailureException = if (failed) report.exceptionType else previous.lastFailureException,
+                    lastFailureMessage = if (failed) report.exceptionMessage else previous.lastFailureMessage,
+                    consecutiveFailures =
+                        when {
+                            failed -> previous.consecutiveFailures + 1
+                            ok -> 0
+                            else -> previous.consecutiveFailures
+                        },
+                    lastReport = report.json,
+                )
             )
         } catch (_: Exception) {
-            // Do not log health content, provider IDs, checkpoints or sensitive exception messages.
-            result(
-                HealthSyncStatus.FAILED,
-                "Health Connect could not finish the import. Your existing data and checkpoint are unchanged. Try again or continue manually.",
-            )
+            // Diagnostic persistence must never change the import result.
         }
     }
 
-    private suspend fun readSessions(start: Instant, end: Instant): List<ExerciseSessionRecord> {
+    override fun lastSyncAttempt(): HealthSyncAttempt? {
+        val state = stateStore.read()
+        val at = state.lastAttemptAt ?: return null
+        val status =
+            state.lastAttemptStatus?.let { runCatching { HealthSyncStatus.valueOf(it) }.getOrNull() }
+                ?: return null
+        return HealthSyncAttempt(
+            at,
+            status,
+            state.lastFailureCategory
+                ?.takeIf { status == HealthSyncStatus.FAILED }
+                ?.let { runCatching { HealthSyncFailure.valueOf(it) }.getOrNull() },
+            state.lastSuccessAt,
+        )
+    }
+
+    /** Snapshot for the diagnostic export; never contains record IDs or provider cursors. */
+    internal fun diagnosticState(): HealthSyncState = stateStore.read()
+
+    private suspend fun readSessions(
+        start: Instant,
+        end: Instant,
+        report: SyncReport,
+    ): List<ExerciseSessionRecord> {
         val sessions = mutableListOf<ExerciseSessionRecord>()
         var page: String? = null
         var pages = 0
@@ -477,6 +654,7 @@ internal constructor(
                         pageToken = page,
                     )
                 )
+            report.increment("snapshotPages")
             sessions.addAll(response.records)
             if (sessions.size > MAX_SESSIONS)
                 throw IllegalStateException("The readable history is too large for one import.")
@@ -565,26 +743,36 @@ internal constructor(
         )
     }
 
-    private suspend fun readChanges(token: String, consume: (Change) -> Unit): String? {
+    /**
+     * Returns the next cursor, or null when the feed cannot be used and a full session re-read is
+     * required (expired, rejected, or larger than one import can safely stage). Before 0.26.1 an
+     * oversized feed failed the import without advancing, so it could never recover.
+     */
+    private suspend fun readChanges(
+        token: String,
+        report: SyncReport,
+        consume: (Change) -> Unit,
+    ): String? {
         var next = token
         var pages = 0
         var records = 0
         do {
-            check(++pages <= MAX_PAGES) { "Too many Health Connect change pages." }
+            if (++pages > MAX_PAGES) return report.feedEnded("too-many-pages", pages - 1, records)
             val changes =
                 try {
                     client.getChanges(next)
                 } catch (_: IllegalArgumentException) {
                     // A provider can reject an obsolete opaque cursor after a reinstall/reset.
-                    return null
+                    return report.feedEnded("cursor-rejected", pages - 1, records)
                 }
-            if (changes.changesTokenExpired) return null
+            if (changes.changesTokenExpired) return report.feedEnded("expired", pages - 1, records)
             records += changes.changes.size
-            check(records <= MAX_CHANGES) { "Too many Health Connect changes for one import." }
+            if (records > MAX_CHANGES) return report.feedEnded("too-many-changes", pages, records)
             changes.changes.forEach(consume)
             next = changes.nextChangesToken
             check(next.isNotBlank()) { "Health Connect returned an empty changes cursor." }
         } while (changes.hasMore)
+        report.feedEnded(null, pages, records)
         return next
     }
 
@@ -604,8 +792,50 @@ internal constructor(
         // Multiple Activity/ViewModel instances must not race provider checkpoints.
         private val SYNC_LOCK = Mutex()
         private const val MAX_PAGES = 1000
-        private const val MAX_SESSIONS = 10000
+        private const val MAX_SESSIONS = 50000
         private const val MAX_CHANGES = 50000
+        private const val FORCED_SNAPSHOT_AFTER = 2
+        internal const val STAGE_AVAILABILITY = "availability"
+        internal const val STAGE_PERMISSIONS = "permissions"
+        internal const val STAGE_CHECKPOINT = "checkpoint"
+        internal const val STAGE_CHANGES = "change-feed"
+        internal const val STAGE_SNAPSHOT = "session-snapshot"
+        internal const val STAGE_DEFERRED = "deferred-sessions"
+        internal const val STAGE_METRICS = "run-metrics"
+        internal const val STAGE_COMMIT = "commit"
+        internal const val STAGE_DONE = "done"
+        // Commit failures are storage problems, not evidence of an unprocessable change feed.
+        private val INCREMENTAL_STAGES = setOf(STAGE_CHANGES, STAGE_DEFERRED, STAGE_METRICS)
+
+        internal fun permissionLabel(permission: String): String =
+            permission.substringAfterLast('.').lowercase()
+
+        /** Sanitised failure category. Messages are matched only to recognise rate limiting. */
+        internal fun classify(error: Throwable, stage: String?): HealthSyncFailure {
+            val text = (error.message ?: "").lowercase()
+            return when {
+                "rate limit" in text || "quota" in text -> HealthSyncFailure.RATE_LIMITED
+                error is android.os.DeadObjectException -> HealthSyncFailure.PROVIDER_UNAVAILABLE
+                error is android.os.RemoteException || error is java.io.IOException ->
+                    HealthSyncFailure.PROVIDER_ERROR
+                error is android.database.SQLException || stage == STAGE_COMMIT ->
+                    HealthSyncFailure.STORAGE
+                else -> HealthSyncFailure.UNEXPECTED
+            }
+        }
+
+        internal fun failureMessage(category: HealthSyncFailure): String =
+            when (category) {
+                HealthSyncFailure.RATE_LIMITED ->
+                    "Health Connect is limiting requests from this app. Your data is unchanged; try again in a few minutes."
+                HealthSyncFailure.PROVIDER_UNAVAILABLE,
+                HealthSyncFailure.PROVIDER_ERROR ->
+                    "Health Connect did not respond. Your existing data and checkpoint are unchanged. Try again."
+                HealthSyncFailure.STORAGE ->
+                    "Imported runs could not be saved. Your existing history is unchanged. Try again."
+                HealthSyncFailure.UNEXPECTED ->
+                    "Health Connect could not finish the import. Your existing data and checkpoint are unchanged. Try again or export a diagnostic report from Settings."
+            }
         val HEIGHT_PERMISSION: String = HealthPermission.getReadPermission(HeightRecord::class)
         val BODY_PERMISSIONS: Set<String>
             get() = setOf(HEIGHT_PERMISSION, WEIGHT_PERMISSION)

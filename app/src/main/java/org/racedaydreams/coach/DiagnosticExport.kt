@@ -53,8 +53,30 @@ fun DiagnosticExport(state: CoachUiState) {
                         }
                 }
         }
+    // Built off the main thread: version 4 reads the bounded event history and recording summary.
     fun basic() =
-        DiagnosticReport.build(context, state.healthAvailability.name, state.healthPermissions)
+        DiagnosticReport.build(
+            context,
+            state.healthAvailability.name,
+            state.healthPermissions,
+            configuration =
+                mapOf(
+                    "massUnit" to state.massUnit.name,
+                    "calendarView" to state.calendarView,
+                    "reminderMode" to state.reminderPreferences.mode.name,
+                    "milestonesEnabled" to state.milestonesEnabled,
+                    "activitySyncResult" to state.activitySync.result?.name,
+                    "hasProfile" to (state.profile != null),
+                    "hasRunningPlan" to (state.currentPlan != null),
+                    "hasGymProgramme" to (state.gymProgramme != null || state.authoredGymProgramme != null),
+                ),
+            healthHistoryFeature = state.healthHistoryAvailable,
+        )
+    fun review(extra: JSONObject.() -> Unit = {}) =
+        scope.launch {
+            preview = withContext(Dispatchers.Default) { basic().apply(extra).toString(2) }
+        }
+    var confirmClear by remember { mutableStateOf(false) }
 
     // Inside Settings' Data and storage group: a quiet panel with one main action, so it reads as
     // a tool for troubleshooting rather than a feature.
@@ -66,11 +88,11 @@ fun DiagnosticExport(state: CoachUiState) {
             modifier = Modifier.semantics { heading() },
         )
         Text(
-            "Basic diagnostics show device, app and permission information. You review the report before anything is exported.",
+            "Diagnostics show device, app and permission information, plus a short history of recent checks, imports and errors on this device. Health records, routes and workout details are never included. You review the report before anything is exported.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        PrimaryAction(null, "Review basic diagnostics", Glyph.LIST) { preview = basic().toString(2) }
+        PrimaryAction(null, "Review diagnostics", Glyph.LIST) { review() }
         OutlinedButton(
             onClick = {
                 if (sessions != null) sessions = null
@@ -95,13 +117,45 @@ fun DiagnosticExport(state: CoachUiState) {
                         .atZone(ZoneId.systemDefault())
                         .format(DateTimeFormatter.ofPattern("d MMM uuuu, HH:mm", Locale.UK))
                 ActionRow("Review recording from $whenRecorded") {
-                    preview = basic().put("recording", run).toString(2)
+                    review { put("recording", run) }
                 }
             } }
         }
         if (sessions != null && android.os.Build.VERSION.SDK_INT >= 31) LocationProviderTest()
+        OutlinedButton(
+            onClick = { confirmClear = true },
+            modifier = Modifier.fillMaxWidth().heightIn(min = CoachSpace.Touch),
+        ) {
+            Text("Clear diagnostic history")
+        }
         message?.let { Text(it) }
     }
+    if (confirmClear)
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { confirmClear = false },
+            title = { Text("Clear diagnostic history?") },
+            text = {
+                Text(
+                    "This removes the troubleshooting history kept on this device. Activities, settings, programmes and personal bests are not affected."
+                )
+            },
+            confirmButton = {
+                androidx.compose.material3.TextButton(
+                    onClick = {
+                        confirmClear = false
+                        org.racedaydreams.data.AndroidDiagnostics.clear(context)
+                        message = "Diagnostic history cleared."
+                    }
+                ) {
+                    Text("Clear")
+                }
+            },
+            dismissButton = {
+                androidx.compose.material3.TextButton(onClick = { confirmClear = false }) {
+                    Text("Cancel")
+                }
+            },
+        )
     preview?.let { json ->
         DiagnosticReview(json, dismiss = { preview = null }) {
             pendingExport = json
