@@ -2,7 +2,7 @@
 
 Source: interactive execution of the published **0.26.0-test1 / 39** APK on an Android API 28 emulator (see EMULATOR_ENVIRONMENT.md). Previous PA26 identifiers are kept; new findings use **UX26-###**. The CSV next to this file has every field.
 
-Severity counts (new findings): High 1, Low 21, Medium 4
+Severity counts (new findings): High 1, Low 22, Medium 4
 
 ## New findings
 
@@ -34,6 +34,7 @@ Severity counts (new findings): High 1, Low 21, Medium 4
 | UX26-024 | Equipment chip wording and state are inconsistent | Visual inconsistency | Low | P3 | High |
 | UX26-025 | A one-attempt climb defaults to 'Sent', not 'Flash' | Usability friction | Low | P3 | High |
 | UX26-026 | The exercise library is hard to reach | Discoverability issue | Low | P3 | High |
+| UX26-027 | Mobility guide summaries use one template sentence | Usability friction | Low | P3 | High |
 
 ## Details
 
@@ -399,6 +400,20 @@ Severity counts (new findings): High 1, Low 21, Medium 4
 - **Root cause:** Placed in a secondary list.
 - **Recommendation:** Add a top-level 'Exercises' shortcut beside Gym programme. (complexity: Small)
 - **Regression test:** Navigation test.
+- **Confidence:** High
+
+### UX26-027 — Mobility guide summaries use one template sentence
+
+- **Area / platform:** Exercise guides (mobility) / Shared
+- **Class / severity / priority:** Usability friction / Low / P3
+- **Expected:** Each mobility summary describes the stretch in plain words, like the strength summaries do.
+- **Actual:** World's Greatest Stretch, Pigeon, Couch Stretch, Deep Squat Hold and Adductor Rockback all read 'X uses controlled range to practise …' (for example '…to practise hip external rotation stretch').
+- **Reproduce:** Open any of the mobility guides above → How to do it.
+- **Source:** Mobility catalogue entries (summary field)
+- **Evidence:** screens guides/g35, g49–g52; evidence/guide-review.md
+- **Root cause:** Generated summary wording for the 0.25 mobility batch.
+- **Recommendation:** Rewrite the summary sentence for the mobility entries; the steps below are already specific. (complexity: Small (content only))
+- **Regression test:** Catalogue lint: reject the template phrase.
 - **Confidence:** High
 
 ## Previous findings: interactive reproduction

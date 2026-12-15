@@ -180,6 +180,12 @@ NEW = [
      "The library is one tap from Strength and reachable from Gym Now.",
      "Strength → scroll → More detail → Train → Exercises. No entry in the Gym Now hub.", "Look for the library from Strength and Gym Now.", "Strength dashboard More detail list", "screens e2-lib-01, e2-str-28-history-3sets",
      "Placed in a secondary list.", "Add a top-level 'Exercises' shortcut beside Gym programme.", "Small", "Navigation test.", "High"],
+    ["UX26-027", "Mobility guide summaries use one template sentence",
+     "Exercise guides (mobility)", "Shared", "Usability friction", "Low", "P3",
+     "Each mobility summary describes the stretch in plain words, like the strength summaries do.",
+     "World's Greatest Stretch, Pigeon, Couch Stretch, Deep Squat Hold and Adductor Rockback all read 'X uses controlled range to practise …' (for example '…to practise hip external rotation stretch').",
+     "Open any of the mobility guides above → How to do it.", "Mobility catalogue entries (summary field)", "screens guides/g35, g49–g52; evidence/guide-review.md",
+     "Generated summary wording for the 0.25 mobility batch.", "Rewrite the summary sentence for the mobility entries; the steps below are already specific.", "Small (content only)", "Catalogue lint: reject the template phrase.", "High"],
 ]
 
 # Previous PA26 findings: interactive reproduction status.
