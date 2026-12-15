@@ -1,3 +1,18 @@
+# Diagnostics and Health Connect import resilience (0.26.1)
+
+- **Shared diagnostic standard:** `sharedDomain/.../domain/diagnostics/Diagnostics.kt` provides the event model, the bounded `DiagnosticJournal`, `DiagnosticSanitizer`, and the `Diagnostics` facade with a pluggable sink. Recording is best effort and never throws.
+- **Android sink:** `app/.../data/AndroidDiagnostics.kt` keeps a background-thread JSONL store under `noBackupFilesDir`. It is never included in backups and never uploaded.
+- **Export:** `DiagnosticReport`, format version 4. Rules for adding events are in [DIAGNOSTIC_ARCHITECTURE.md](docs/health-connect-diagnostics-0.26.1/DIAGNOSTIC_ARCHITECTURE.md).
+- **Health Connect incremental import:**
+  - `RunChanges` skips and counts unexpected records instead of throwing. Instantaneous heart-rate records are valid.
+  - Change-feed overflow, expiry or rejection falls back to a duplicate-safe full session re-read.
+  - Two consecutive incremental-stage failures force a snapshot read.
+  - Optional metric failures keep the run and retry its metrics (checkpoint `metricRetry`).
+  - Failure category, stage and attempt history are kept in `HealthSyncState` (no-backup preferences) and shown in Settings.
+  - Startup, foreground, manual and permission triggers all use the single `HealthConnectGateway.syncLocked` path.
+  - The root cause of USER-BUG-001 is in [ROOT_CAUSE_ANALYSIS.md](docs/health-connect-diagnostics-0.26.1/ROOT_CAUSE_ANALYSIS.md).
+- **Unchanged:** database schema (20), backup formats, target SDK and dependencies.
+
 # Android app updates (Android only)
 
 Pure rules live in `sharedDomain` `org.racedaydreams.domain.update.AppUpdates` (versionCode

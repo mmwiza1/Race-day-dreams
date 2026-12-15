@@ -15,7 +15,21 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.26.0-test1 / 39 published and verified (0.26 complete)
+## Current checkpoint — 0.26.1 Health Connect reliability and diagnostics (implemented, awaiting owner review)
+
+- **Branch and PR:** `fix/0.26.1-health-connect-diagnostics`, one draft PR, created from main `17f1f880` (the published 0.26.0 source `3ac6a252` plus documentation). Checkpoints H1–H4 are pushed with `[skip ci]`. **No version change** (the target is 0.26.1-test1 / 40), no merge, no publication and no full CI.
+- **USER-BUG-001:** the most probable root cause is an intolerant change-feed processor introduced in 0.21 (`28a75779`). For example, one valid instantaneous heart-rate record permanently failed every incremental import. The fix and evidence are in [docs/health-connect-diagnostics-0.26.1/](docs/health-connect-diagnostics-0.26.1/). **The fix has not been verified on the owner's Galaxy S24. Do not describe the issue as resolved** until [PHYSICAL_DEVICE_ACCEPTANCE.md](docs/health-connect-diagnostics-0.26.1/PHYSICAL_DEVICE_ACCEPTANCE.md) passes.
+- **Diagnostics:** shared standard plus Android sink, export format 4 and a clear-history action. The rules for adding diagnostics to new features are in DIAGNOSTIC_ARCHITECTURE.md, "Rules for future features". Follow them whenever a feature is added or changed.
+- **Validation:** see [REGRESSION_TEST_RESULTS.md](docs/health-connect-diagnostics-0.26.1/REGRESSION_TEST_RESULTS.md). The release plan is in [RELEASE_ACCEPTANCE_0.26.1.md](docs/health-connect-diagnostics-0.26.1/RELEASE_ACCEPTANCE_0.26.1.md).
+- **Not done (by instruction):**
+  - UX26-001 behaviour (diagnostics only);
+  - PA26-001/002/003/025/026/028;
+  - coaching changes;
+  - Apple Health diagnostics;
+  - 0.27.
+- **Next authorised action:** none. Await owner review. The owner's single later authorisation would cover the version bump to 0.26.1-test1 / 40, one comprehensive CI cycle, the signed upgrade 39 → 40, merge and publication.
+
+## Previous checkpoint — 0.26.0-test1 / 39 published and verified (0.26 complete)
 
 - **Published:** 0.26.0-test1 / versionCode 39 is the Latest Development Build, released from main `3ac6a252` (squash of PR #69, locked to head `cdaf3a03`; only `docs/` differs from the validated source `16c4ed25`). Publication run 49448212942: publish attempt 1 failed with an environmental HTTP 429 from Maven Central before publishing anything, and the rerun of only that job passed.
 - **Verified on the downloaded artifacts:**
@@ -31,7 +45,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   - visual approval of the seven illustrations and the preparation screens;
   - unresolved 0.25 physical checks.
   - All are listed in [RELEASE_ACCEPTANCE_0.26.md](docs/workout-preparation-0.26/RELEASE_ACCEPTANCE_0.26.md).
-- **Next authorised action:** none. Do not begin 0.27 or any further programme without explicit owner authorisation. PR #70 remains the original artwork and research reference.
+- PR #70 remains the original artwork and research reference.
 
 ## Previous checkpoint — 0.26 Part 9G (completed)
 
