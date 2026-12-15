@@ -1,0 +1,45 @@
+10:00:32 screenshot screens/e0-01-first-launch.png
+10:00:55 tap 'Wait' at 540,1244
+10:01:26 screenshot screens/e0-02-starting-path.png
+10:01:33 tap 'Train for a race' at 289,654
+10:01:42 screenshot screens/e0-03-after-tap.png
+10:01:53 scroll down
+10:01:55 screenshot screens/e1-onb-01b.png
+10:02:11 tap 'Looks right' at 540,1858
+10:02:15 screenshot screens/e1-onb-02-goals.png
+10:02:28 tap '5K' at 540,814
+10:02:38 tap 'Continue' at 540,2027
+10:02:42 screenshot screens/e1-onb-03-step2.png
+10:02:56 tap 'Finish' at 540,756
+10:03:04 tap 'Continue' at 540,1727
+10:03:09 screenshot screens/e1-onb-04-step3.png
+10:03:20 tap xy 474,698
+10:03:27 clear field
+10:03:31 type '3'
+10:03:34 key BACK
+10:03:41 tap 'Preferred running day: Tuesday' at 539,1065
+10:03:50 tap 'Preferred running day: Thursday' at 216,1197
+10:03:58 tap 'Preferred running day: Saturday' at 863,1197
+10:03:59 screenshot screens/e0-04-form-entry.png
+10:04:07 scroll down
+10:04:21 tap xy 422,1065
+10:04:28 screenshot screens/e0-05-tap-check.png
+10:04:45 tap 'Preferred running day: Tuesday' at 539,616
+10:04:53 screenshot screens/e0-05b.png
+10:05:08 tap 'Preferred running day: Thursday' at 216,748
+10:05:18 tap 'Preferred running day: Saturday' at 863,748
+10:05:28 tap 'Continue' at 540,1818
+10:05:33 screenshot screens/e1-onb-05-step4.png
+10:05:48 tap 'Create my programme' at 540,1813
+10:05:59 screenshot screens/e1-home-01-after-onboarding.png
+10:06:11 screenshot screens/e1-home-01-after-onboarding.png
+10:06:27 tap 'Plan' at 320,2082
+10:06:32 screenshot screens/e1-r1-tab-Plan.png
+10:06:46 tap 'Calendar' at 541,2082
+10:06:52 screenshot screens/e1-r1-tab-Calendar.png
+10:07:05 tap 'Progress' at 760,2082
+10:07:11 screenshot screens/e1-r1-tab-Progress.png
+10:07:24 tap 'Strength' at 981,2082
+10:07:29 screenshot screens/e1-r1-tab-Strength.png
+10:08:10 screenshot screens/e0-06-after-reset.png
+reset done
