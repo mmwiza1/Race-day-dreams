@@ -172,7 +172,22 @@ The four failures were **stale expectations**, not product defects. Each test st
 
 No assertion was dropped, and every capture name required by `scripts/verify-dream-screenshots.py` is still produced. Fix commit: `4a2b016b`, test sources only. It was pushed with `[skip ci]` so the in-flight Apple jobs on the identical production source could finish. The production (non-test) source in cycle 2 is byte-identical to `660559f8`.
 
-### Cycle 2 — final candidate
+### Cycle 2 — `01e24ef0` (Android run 49429673927, Apple run 49429673866)
+
+| Job | Result |
+|---|---|
+| formatting, guidance-completeness, apple-device | success |
+| build (35) | **failure — environmental.** The formatter jar download returned HTTP 429 three times in the Dream Route geometry step. No tests ran. |
+| build (28) / (36) | **failure:** 1 test each (`capturesCurrentBuildScreensAndVerifiesCoachingNavigation`, line 729). The three gym-preparation tests fixed in `4a2b016b` passed. |
+| apple-shared | superseded by cycle 3 (production source unchanged) |
+
+The one remaining failure was again a test assumption, not a product defect. Part 9E shows the preparation panel only on an **upcoming** planned run; a past or recorded run keeps the original warm-up link (`SharedPlannedWorkoutScreen`, `upcoming`). The test opens the first workout of the week. Cycle 1 ran on Monday 14 December (UTC), when that workout was today's, so it showed the panel. Cycle 2 ran after midnight on Tuesday, when it was past, so it correctly showed the link, and the cycle-1 fix had required the panel. The test now accepts and verifies both approved states:
+- with the panel, no link is shown, and the panel expands and collapses;
+- with the link, no panel is shown.
+
+It logs `PLANNED_RUN_PREPARATION panel|link` so each cycle records which state it saw. Production source is still unchanged.
+
+### Cycle 3 — final candidate
 
 _To be completed after the runs finish._
 
