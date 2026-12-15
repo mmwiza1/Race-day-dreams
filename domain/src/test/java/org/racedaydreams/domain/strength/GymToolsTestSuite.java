@@ -101,51 +101,79 @@ public final class GymToolsTestSuite {
                                         new StrengthSession.SetEntry("2", 6, 80, effort, warm)))));
     }
 
+    /**
+     * 0.26 Part 9E: the 0.25 warm-up calculator was retired; these checks now run against the one
+     * authoritative planner (WarmUpSetPlanner, used through StrengthPreparation).
+     */
+    private static org.racedaydreams.domain.preparation.WarmUpSets plan(
+            GymWorkoutDefinition.Slot s, List<StrengthSession> history) {
+        return org.racedaydreams.domain.preparation.WarmUpSetPlanner.plan(
+                s,
+                history,
+                NOW,
+                org.racedaydreams.domain.preparation.PreparationLevel.STANDARD,
+                GymProgramme.Experience.BEGINNER,
+                false,
+                null,
+                org.racedaydreams.domain.body.MassUnit.KG,
+                org.racedaydreams.domain.preparation.LoadIncrements.getUNKNOWN(),
+                null,
+                false);
+    }
+
+    private static boolean numeric(org.racedaydreams.domain.preparation.WarmUpSets sets) {
+        return sets.getBasis() != org.racedaydreams.domain.preparation.WarmUpBasis.QUALITATIVE;
+    }
+
     private static void warmups() {
-        var s = slot("bench", "bench-press", 3, null);
-        var valid =
-                GymWarmup.suggest(
-                        s,
-                        List.of(history(NOW.minusSeconds(86400), false, 7.0)),
-                        List.of(),
-                        GymProgramme.Experience.BEGINNER,
-                        NOW);
-        check(!valid.ramps().isEmpty(), "recent exact working evidence supports optional ramp");
-        for (var ramp : valid.ramps())
+        var unplanned =
+                new GymWorkoutDefinition.Slot(
+                        "bench",
+                        ExerciseCatalog.definition("bench-press").exercise(),
+                        new GymWorkoutDefinition.Target(3, 5, 8, null, null, null, 90, null),
+                        null);
+        var valid = plan(unplanned, List.of(history(NOW.minusSeconds(86400), false, 7.0)));
+        check(numeric(valid), "recent exact working evidence supports optional ramp");
+        for (var step : valid.getSteps())
             check(
-                    ramp.kilograms() < 80 && ramp.repetitions() <= 6,
-                    "light low-fatigue preparation");
+                    step.getKilograms() == null || step.getKilograms() < 80,
+                    "light low-fatigue preparation below the working load");
         for (var h :
                 List.of(
-                        history(NOW.minus(Duration.ofDays(29)), false, 7.0),
-                        history(NOW, false, null),
+                        history(NOW.minus(Duration.ofDays(43)), false, 7.0),
                         history(NOW, true, 7.0),
                         history(NOW.plusSeconds(1), false, 7.0)))
-            check(
-                    GymWarmup.suggest(
-                                    s, List.of(h), List.of(), GymProgramme.Experience.BEGINNER, NOW)
-                            .ramps()
-                            .isEmpty(),
-                    "stale/missing effort/warmup/future no kg");
+            check(!numeric(plan(unplanned, List.of(h))), "stale/warmup/future no kg");
         check(
-                GymWarmup.suggest(s, List.of(), List.of(), GymProgramme.Experience.BEGINNER, NOW)
-                        .ramps()
-                        .isEmpty(),
-                "no evidence general preparation");
+                numeric(plan(unplanned, List.of(history(NOW.minusSeconds(86400), false, null)))),
+                "0.26 D-7: missing effort rating no longer blocks numeric examples");
+        check(!numeric(plan(unplanned, List.of())), "no evidence general preparation");
+        check(
+                numeric(plan(slot("bench", "bench-press", 3, null), List.of())),
+                "today's planned working load is the first basis");
+        var s = slot("bench", "bench-press", 3, null);
         var actual =
                 new GymExecutionSet(
                         s.id(),
                         s.exercise(),
                         new StrengthSession.SetEntry("today", 5, 70, 7.0, false));
+        var context =
+                new org.racedaydreams.domain.preparation.StrengthPreparationContext(
+                        List.of(s),
+                        null,
+                        GymProgramme.Experience.BEGINNER,
+                        List.of(history(NOW, false, 7.0)),
+                        NOW,
+                        null,
+                        List.of(actual),
+                        Map.of(),
+                        org.racedaydreams.domain.body.MassUnit.KG,
+                        org.racedaydreams.domain.preparation.LoadIncrements.getUNKNOWN());
+        var after =
+                org.racedaydreams.domain.preparation.StrengthPreparation.plan(
+                        context, org.racedaydreams.domain.preparation.PreparationLevel.STANDARD);
         check(
-                GymWarmup.suggest(
-                                s,
-                                List.of(history(NOW, false, 7.0)),
-                                List.of(actual),
-                                GymProgramme.Experience.BEGINNER,
-                                NOW)
-                        .ramps()
-                        .isEmpty(),
+                after.getItems().stream().noneMatch(item -> item.getWarmUpSets() != null),
                 "no redundant ramp after working set");
     }
 

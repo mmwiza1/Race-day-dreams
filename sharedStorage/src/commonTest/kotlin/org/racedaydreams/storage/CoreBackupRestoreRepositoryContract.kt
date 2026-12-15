@@ -4,6 +4,7 @@ import kotlin.test.*
 import kotlinx.serialization.json.*
 import org.racedaydreams.domain.activity.*
 import org.racedaydreams.domain.baseline.*
+import org.racedaydreams.domain.preparation.*
 import org.racedaydreams.domain.settings.*
 import org.racedaydreams.domain.time.*
 
@@ -38,6 +39,56 @@ abstract class CoreBackupRestoreRepositoryContract {
             DisciplineColours.read(restored),
         )
         assertNull(restored.getSetting(ColourDiscipline.PROGRESS.key))
+    }
+
+    /** 0.26 Part 9F: the preparation preference and progress travel with a 0.26 backup. */
+    @Test
+    fun preparationPreferenceAndProgressRoundTrip() = storage { source, target ->
+        val settings = SqliteSettings(source)
+        PreparationPreferences.write(settings, PreparationPreference.QUICK_BY_DEFAULT)
+        val strength =
+            PreparationProgress(
+                    PreparationDiscipline.STRENGTH,
+                    "gym-1",
+                    sessionMinutes = 20,
+                    rowerConfirmed = true,
+                )
+                .complete("pulse")
+                .adjust("hip-airplane", 6)
+                .replace("swing", "leg-swing-front")
+        val running =
+            PreparationProgress(PreparationDiscipline.RUNNING, "plan-w3")
+                .choose(PreparationLevel.QUICK)
+        PreparationProgressStore.write(settings, strength)
+        PreparationProgressStore.write(settings, running)
+        val backup = SqliteCoreBackup(source).snapshot().data
+        SqliteCoreBackupRestore(target).populate(CoreBackupDataJson.decode(backup))
+        val restored = SqliteSettings(target)
+        assertEquals(PreparationPreference.QUICK_BY_DEFAULT, PreparationPreferences.read(restored))
+        assertEquals(
+            strength,
+            PreparationProgressStore.read(restored, PreparationDiscipline.STRENGTH, "gym-1"),
+        )
+        assertEquals(
+            running,
+            PreparationProgressStore.read(restored, PreparationDiscipline.RUNNING, "plan-w3"),
+        )
+    }
+
+    /** 0.26 Part 9F: a 0.25 backup has no preparation keys; restore gives the defaults. */
+    @Test
+    fun backupWithoutPreparationKeysRestoresDefaults() = storage { source, target ->
+        source.execute("INSERT INTO settings VALUES('primary.focus','hybrid')")
+        val backup = SqliteCoreBackup(source).snapshot().data
+        assertFalse(backup.contains("preparation."), "a 0.25-shaped backup")
+        SqliteCoreBackupRestore(target).populate(CoreBackupDataJson.decode(backup))
+        val restored = SqliteSettings(target)
+        assertEquals(PreparationPreference.SHOW_STANDARD, PreparationPreferences.read(restored))
+        assertEquals(
+            PreparationProgress(PreparationDiscipline.STRENGTH, "any"),
+            PreparationProgressStore.read(restored, PreparationDiscipline.STRENGTH, "any"),
+        )
+        assertEquals("hybrid", restored.getSetting("primary.focus"))
     }
 
     @Test

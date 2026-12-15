@@ -27,7 +27,15 @@ fun NavGraphBuilder.runningGraph(
     connect: (Boolean, Boolean) -> Unit,
     providerUpdate: () -> Unit,
 ) {
-    composable("run-now") { RunNowScreen { snapshot -> startSpontaneous(snapshot) } }
+    composable("run-now") {
+        RunNowScreen(
+            readState(),
+            model.preparation,
+            { nav.navigate("exercise/${Uri.encode(it)}") },
+        ) { snapshot ->
+            startSpontaneous(snapshot)
+        }
+    }
 
     composable("spontaneous-run") {
         RecordingScreen(
@@ -57,6 +65,8 @@ fun NavGraphBuilder.runningGraph(
             { v, w, h -> nav.navigate("race-run/${Uri.encode(v)}/${Uri.encode(w)}/$h") },
             { nav.navigate("progress/pbs") },
             { r -> nav.navigate("routine/$r") },
+            model.preparation,
+            { nav.navigate("exercise/${Uri.encode(it)}") },
         )
     }
 
@@ -135,6 +145,7 @@ fun NavGraphBuilder.runningGraph(
             { nav.navigate("activity/${Uri.encode(it)}") },
             { v, w -> nav.navigate("execute/${Uri.encode(v)}/${Uri.encode(w)}") },
             { r, w -> nav.navigate("routine/$r?related=${Uri.encode(w?:"")}") },
+            { nav.navigate("exercise/${Uri.encode(it)}") },
         )
     }
 

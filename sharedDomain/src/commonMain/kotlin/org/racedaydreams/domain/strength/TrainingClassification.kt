@@ -223,7 +223,8 @@ object TrainingClassification {
     /** Every exercise with a reviewed classification or demand decision. */
     @JvmStatic
     val REVIEWED_IDS: Set<String>
-        get() = REVIEWS.keys + CORRECTIONS.keys + DEMAND_REVIEWS.keys
+        get() =
+            REVIEWS.keys + CORRECTIONS.keys + DEMAND_REVIEWS.keys + PreparationCatalogue026.ids()
 
     private val all: Map<String, TrainingStimulus> by lazy {
         ExerciseMetadataCatalog.entries().keys.associateWith { id ->
@@ -255,6 +256,22 @@ object TrainingClassification {
         targets: MuscleTargets,
         exercise: StrengthExercise?,
     ): TrainingStimulus {
+        PreparationCatalogue026.find(id)?.let { entry ->
+            val demand =
+                if (entry.metadata.suitability() == ExerciseMetadata.Suitability.BEGINNER_FRIENDLY)
+                    RecoveryDemand.NONE
+                else RecoveryDemand.LOW
+            return TrainingStimulus(
+                id,
+                emptySet(),
+                emptySet(),
+                emptySet(),
+                demand,
+                entry.metadata.primaryAreas(),
+                entry.metadata.secondaryAreas(),
+                "Preparation or conditioning without direct or indirect strength exposure.",
+            )
+        }
         val review = REVIEWS[id]
         val mobility = primaryRole in MOBILITY_ROLES
         val direct = review?.direct ?: targets.primary()

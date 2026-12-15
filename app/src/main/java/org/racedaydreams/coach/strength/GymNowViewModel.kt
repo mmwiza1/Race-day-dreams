@@ -125,10 +125,6 @@ class GymNowViewModel(application: Application, retained: SavedStateHandle) :
 
     fun restAction(action: String) = shared.restAction(action)
 
-    fun warmupSuggestion() = shared.warmupSuggestion()
-
-    fun prepareWarmup(ramp: GymWarmup.Ramp?) = shared.prepareWarmup(ramp)
-
     fun nextSuperset() = shared.nextSuperset()
 
     fun skipMovement() = shared.skipMovement()

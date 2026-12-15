@@ -1,6 +1,10 @@
 package org.racedaydreams.coach.application
 
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import org.racedaydreams.domain.activity.*
 import org.racedaydreams.domain.baseline.BaselineRepository
 import org.racedaydreams.domain.coaching.*
@@ -127,6 +131,26 @@ class SharedCoachApplicationServices<File>(
             now,
             today,
         )
+    val preparation = PreparationSettingsCoordinator(repositories.settings, scope, now)
+
+    init {
+        // 0.26 Part 9E: running preparation progress is dropped once its workout is recorded,
+        // removed or past. At most one record exists, so this is cheap and bounded.
+        scope.launch {
+            operations.state
+                .filter { !it.loading }
+                .map {
+                    org.racedaydreams.domain.preparation.RunningPreparationSignals.liveKeys(
+                        it.currentPlan?.plan()?.workouts().orEmpty(),
+                        it.activities,
+                        today(),
+                    )
+                }
+                .distinctUntilChanged()
+                .collect { preparation.cleanup(it) }
+        }
+    }
+
     val progress = ProgressCoordinator(operations, context, today, platform.localNoon, newId)
     val health =
         HealthCoordinator(

@@ -65,6 +65,7 @@ import org.racedaydreams.domain.presentation.MassText
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseSearch
 import org.racedaydreams.domain.strength.GymWorkoutDefinition
+import org.racedaydreams.domain.strength.SetDetailsPolicy
 import org.racedaydreams.domain.strength.StrengthExercise
 
 /** One reusable editor for frozen workout intentions. Set logging remains a separate flow. */
@@ -530,7 +531,8 @@ fun SharedGymSlotEditor(
                             GymBuilderField(
                                 sets,
                                 { sets = it },
-                                "Working sets",
+                                if (selected.id() == "rowing-machine") "Rowing bouts"
+                                else "Working sets",
                                 KeyboardType.Number,
                             )
                             val measurement = selected.measurement()
@@ -559,7 +561,9 @@ fun SharedGymSlotEditor(
                                 GymBuilderField(
                                     metres,
                                     { metres = it },
-                                    "Distance per set · metres",
+                                    if (SetDetailsPolicy.distancePerDirection(selected.id()))
+                                        "Distance per direction · metres"
+                                    else "Distance per set · metres",
                                     KeyboardType.Decimal,
                                 )
                             Text(

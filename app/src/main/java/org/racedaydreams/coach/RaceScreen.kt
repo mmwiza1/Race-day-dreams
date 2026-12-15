@@ -9,6 +9,8 @@ fun RaceScreen(
     start: (String, String, Boolean) -> Unit,
     results: () -> Unit,
     routine: (String) -> Unit,
+    preparation: org.racedaydreams.coach.application.PreparationSettingsCoordinator? = null,
+    openExercise: ((String) -> Unit)? = null,
 ) =
     SharedRaceDay(
         state,
@@ -20,4 +22,6 @@ fun RaceScreen(
         results,
         routine,
         checklist = { RaceWeekChecklist(it) },
+        preparation = preparation,
+        openExercise = openExercise,
     )

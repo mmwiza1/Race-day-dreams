@@ -79,6 +79,7 @@ fun SettingsScreen(
         glyph = Glyph.FLAG,
     ) {
         SharedPrimaryFocusSettings(state) { model.settings.primaryFocus(it) }
+        SharedPreparationSettings(model.preparation, enabled = !state.busy)
         ActionGroup(null) {
             ActionRow("Edit race goal and availability", "Goal, race date and weekly routine") {
                 editGoals()

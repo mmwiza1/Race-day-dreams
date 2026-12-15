@@ -11,6 +11,7 @@ import org.racedaydreams.domain.PaceCalculator
 import org.racedaydreams.domain.presentation.StrengthPrescriptionText
 import org.racedaydreams.domain.strength.GymRestTimer
 import org.racedaydreams.domain.strength.GymWorkoutDefinition
+import org.racedaydreams.domain.strength.SetDetailsPolicy
 import org.racedaydreams.domain.strength.StrengthExercise
 import org.racedaydreams.domain.strength.StrengthSession
 import org.racedaydreams.domain.time.Durations
@@ -27,6 +28,8 @@ private enum class GymPage {
 internal fun AppleGymScreen(
     session: AppleCoachSession<*>,
     plannedDate: LocalDate? = null,
+    openExercise: ((String) -> Unit)? = null,
+    openRoutine: ((String) -> Unit)? = null,
     back: () -> Unit,
 ) {
     val model = session.gym
@@ -95,7 +98,7 @@ internal fun AppleGymScreen(
                     GymRestControls(
                         prefs = state.restPreferences,
                         timer = state.restTimer,
-                        prescribedRestSeconds = slot.target()?.restSeconds(),
+                        prescribedRestSeconds = model.restSuggestion(slot),
                         enabled = enabled,
                         notificationExplanation =
                             "Rest never blocks your next set. Completion alerts follow your iPhone notification settings.",
@@ -128,21 +131,8 @@ internal fun AppleGymScreen(
                     )
                     alertError?.let { Text(it) }
                 },
-                warmupGuidance = { slot, enabled ->
-                    val suggestion =
-                        remember(slot, state.recent, state.view?.observed()?.actualSets()) {
-                            model.warmupSuggestion()
-                        }
-                    GymWarmupGuidanceCard(
-                        slotId = slot.id(),
-                        exerciseId = slot.exercise().id(),
-                        suggestion = suggestion,
-                        enabled = enabled,
-                        formatKilograms = ::number,
-                        onPrepare = model::prepareWarmup,
-                        massUnit = state.massUnit,
-                    )
-                },
+                onGuide = openExercise,
+                onMobility = openRoutine,
             )
         }
     }
@@ -179,7 +169,10 @@ private fun actual(
                 "${set.reps()} repetitions" +
                     org.racedaydreams.domain.strength.SetDetailsPolicy.countSuffix(set)
             set.durationSeconds() != null -> "${set.durationSeconds()} seconds"
-            else -> "${number(requireNotNull(set.distanceMetres()))} metres"
+            else ->
+                "${number(requireNotNull(set.distanceMetres()))} metres" +
+                    if (SetDetailsPolicy.distancePerDirection(exercise.id())) " per direction"
+                    else ""
         }
     val effort =
         set.rpe()?.let { " · RPE ${number(it)}" }

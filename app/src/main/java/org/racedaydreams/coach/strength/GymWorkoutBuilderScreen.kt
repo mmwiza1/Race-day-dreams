@@ -68,7 +68,12 @@ internal fun gymTargetDescription(
             if (minimum == maximum) "$minimum reps" else "$minimum–$maximum reps"
         }
             ?: target.seconds()?.let { "${it}s per set" }
-            ?: target.metres()?.let { "${gymNumber(it)} m per set" }
+            ?: target.metres()?.let {
+                val basis =
+                    if (SetDetailsPolicy.distancePerDirection(slot.exercise().id())) "per direction"
+                    else "per set"
+                "${gymNumber(it)} m $basis"
+            }
             ?: ""
     val effort =
         target.effort()?.let {

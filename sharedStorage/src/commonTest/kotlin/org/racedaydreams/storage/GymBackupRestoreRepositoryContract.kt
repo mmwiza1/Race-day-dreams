@@ -89,6 +89,38 @@ abstract class GymBackupRestoreRepositoryContract {
         SqliteBodyAwardsBackupRestore(target).populate(parent)
     }
 
+    @Test
+    fun preparationCatalogueActualsRestoreWithTheirOriginalUnits() = storage { source, target ->
+        val rowing = ExerciseCatalog.definition("rowing-machine")!!.exercise()
+        val carioca = ExerciseCatalog.definition("carioca")!!.exercise()
+        val actual =
+            StrengthSession(
+                "conditioning",
+                at,
+                Offsets.ofTotalSeconds(0),
+                Durations.ofSeconds(240),
+                null,
+                null,
+                listOf(
+                    StrengthSession.ExerciseSets(
+                        rowing,
+                        listOf(StrengthSession.SetEntry("row", 0, 0.0, null, false, 120L, null)),
+                    ),
+                    StrengthSession.ExerciseSets(
+                        carioca,
+                        listOf(StrengthSession.SetEntry("cross", 0, 0.0, null, false, null, 8.0)),
+                    ),
+                ),
+            )
+        repository(source).saveActual(actual)
+        val snapshot = SqliteApplicationBackup(source).snapshot()
+        context(target, snapshot)
+        restorer(target).populateArchive(snapshot)
+        val restored = repository(target).recentActual(10).single()
+        assertEquals(actual, restored)
+        assertTrue(StrengthRecords.progression(listOf(restored), at).isEmpty())
+    }
+
     private fun compare(parent: UserBackupDataJson.Snapshot, target: SqlDatabase) {
         val actual = SqliteApplicationBackup(target).snapshot()
         assertEquals(

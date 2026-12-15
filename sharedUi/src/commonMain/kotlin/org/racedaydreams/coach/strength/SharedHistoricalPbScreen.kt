@@ -164,6 +164,10 @@ private fun HistoricalPbForm(
     val choices =
         remember(exercises, existing) {
             ExerciseCatalog.selectable(exercises, listOfNotNull(existing?.exercise()?.id()))
+                .filter {
+                    ExerciseCatalog.countsTowardsStrengthAnalytics(it.id()) ||
+                        it.id() == existing?.exercise()?.id()
+                }
                 .sortedBy { it.name() }
         }
     CoachCard {

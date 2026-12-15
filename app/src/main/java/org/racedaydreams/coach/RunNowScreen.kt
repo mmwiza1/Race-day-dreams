@@ -21,7 +21,12 @@ import org.racedaydreams.domain.execution.WorkoutExecutionEngine.Step
 import org.racedaydreams.domain.WorkoutSegment
 import org.json.*
 
-@Composable fun RunNowScreen(start:(String?)->Unit){
+@Composable fun RunNowScreen(
+    state: CoachUiState? = null,
+    preparation: org.racedaydreams.coach.application.PreparationSettingsCoordinator? = null,
+    openExercise: ((String) -> Unit)? = null,
+    start:(String?)->Unit,
+){
     val context=LocalContext.current;val scope=rememberCoroutineScope()
     var section by rememberSaveable{mutableStateOf("Overview")}
     BackHandler(enabled=section!="Overview"){section="Overview"}
@@ -44,6 +49,15 @@ import org.json.*
             Text("No programme or target required. Spontaneous runs stay separate from planned training.",style=MaterialTheme.typography.bodyLarge)
             HeroPrimaryAction(Discipline.RUNNING,"Free run"){start(null)}
         }
+        // 0.26 Part 9E: optional easy-run preparation for an unplanned run, keyed by today's date.
+        if(state!=null&&preparation!=null)RunningPreparationPanel(
+            preparation,
+            org.racedaydreams.domain.preparation.RunNowPreparation.key(java.time.LocalDate.now().toString()),
+            org.racedaydreams.domain.preparation.RunningPreparationSignals.unplanned(),
+            state.activities,
+            state.strengthSessions,
+            onGuide=openExercise,
+        )
         ActionGroup("Run with a target",glyph=Glyph.FLAG,hue=ChartHue.BLUE){
             ActionRow("Quick run","Choose a distance or time"){section="Quick run"}
             ActionRow("Custom workout","Build steps, recoveries and repeats"){section="Custom workout"}

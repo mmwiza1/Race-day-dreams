@@ -164,6 +164,10 @@ fun AppleSettingsScreen(
             glyph = Glyph.FLAG,
         ) {
             SharedPrimaryFocusSettings(state) { session.services.settings.primaryFocus(it) }
+            org.racedaydreams.coach.SharedPreparationSettings(
+                session.services.preparation,
+                enabled = !state.busy,
+            )
             AppleScheduleSettings(session.runningSupport)
             AppleDreamSettings(session.runningSupport)
         }

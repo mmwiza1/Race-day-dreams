@@ -68,7 +68,11 @@ class StrengthSetEntry(
     val modifier: Modifier = Modifier,
 )
 
-private class SetColumns(val exercise: StrengthExercise, val mass: MassUnit, val yards: Boolean) {
+private class SetColumns(val exercise: StrengthExercise, val mass: MassUnit, yards: Boolean) {
+    private val perDirection = SetDetailsPolicy.distancePerDirection(exercise.id())
+    private val yards = yards && !perDirection
+    private val distanceUnit =
+        if (perDirection) "m per direction" else if (this.yards) "yd" else "m"
     private val profile = exercise.measurement()
     private val perHand = exercise.id() == "farmers-carry" || exercise.id() == "suitcase-carry"
     /** Full label, used by screen readers and the stacked layout. */
@@ -83,13 +87,13 @@ private class SetColumns(val exercise: StrengthExercise, val mass: MassUnit, val
     val amountLabel =
         when {
             profile.usesDuration() -> "Time"
-            profile.usesDistance() -> if (yards) "Distance (yd)" else "Distance (m)"
+            profile.usesDistance() -> "Distance ($distanceUnit)"
             else -> "Reps"
         }
     val amountHeading =
         when {
             profile.usesDuration() -> "Time"
-            profile.usesDistance() -> if (yards) "yd" else "m"
+            profile.usesDistance() -> if (perDirection) "m/dir" else distanceUnit
             else -> "Reps"
         }
 
@@ -110,8 +114,7 @@ private class SetColumns(val exercise: StrengthExercise, val mass: MassUnit, val
     fun compactPrevious(set: ActualSet): String {
         val amount =
             if (profile.usesReps()) set.reps().toString()
-            else if (profile.usesDistance()) "${amount(set)} ${if (yards) "yd" else "m"}"
-            else amount(set)
+            else if (profile.usesDistance()) "${amount(set)} $distanceUnit" else amount(set)
         return if (loadLabel != null) "${load(set)} × $amount"
         else "× $amount".takeIf { profile.usesReps() } ?: amount
     }
@@ -120,8 +123,7 @@ private class SetColumns(val exercise: StrengthExercise, val mass: MassUnit, val
         listOfNotNull(
                 MassText.label(set.kilograms(), mass).takeIf { loadLabel != null },
                 if (profile.usesReps()) "${set.reps()} reps"
-                else if (profile.usesDistance()) "${amount(set)} ${if (yards) "yd" else "m"}"
-                else amount(set),
+                else if (profile.usesDistance()) "${amount(set)} $distanceUnit" else amount(set),
             )
             .joinToString(" · ")
 }

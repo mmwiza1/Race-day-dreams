@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
-import java.util.Locale
 import org.racedaydreams.coach.*
 import org.racedaydreams.domain.strength.*
 
@@ -42,7 +41,7 @@ internal fun GymRestCard(
     GymRestControls(
         prefs = prefs,
         timer = timer,
-        prescribedRestSeconds = slot.target()?.restSeconds(),
+        prescribedRestSeconds = model.shared.restSuggestion(slot),
         enabled = enabled,
         notificationExplanation =
             "Remaining time uses the device's monotonic clock. Android may delay notifications while locked or saving battery. Rest never blocks your next set. Alerts stay quiet during run recording; Android notification and audio settings also apply.",
@@ -67,27 +66,5 @@ internal fun GymRestCard(
                     )
                 )
         },
-    )
-}
-
-@Composable
-internal fun GymWarmupCard(
-    state: GymNowState,
-    model: GymNowViewModel,
-    slot: GymWorkoutDefinition.Slot,
-    enabled: Boolean,
-) {
-    val suggestion =
-        remember(slot, state.recent, state.view?.observed()?.actualSets()) {
-            model.warmupSuggestion()
-        }
-    GymWarmupGuidanceCard(
-        slotId = slot.id(),
-        exerciseId = slot.exercise().id(),
-        suggestion = suggestion,
-        enabled = enabled,
-        formatKilograms = { String.format(Locale.UK, "%.1f", it) },
-        onPrepare = model::prepareWarmup,
-        massUnit = state.massUnit,
     )
 }

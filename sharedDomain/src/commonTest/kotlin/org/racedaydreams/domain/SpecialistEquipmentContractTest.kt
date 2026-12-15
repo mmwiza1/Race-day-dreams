@@ -30,6 +30,10 @@ class SpecialistEquipmentContractTest {
     fun broadLabelsExcludeSpecialistEquipment() {
         for (labels in broadLabels) {
             val capabilities = GymNowWorkouts.capabilities(labels)
+            assertFalse(
+                Equipment.ROWER in capabilities,
+                "$labels must not imply a rowing ergometer",
+            )
             assertFalse(Equipment.Q_ROPE in capabilities, "$labels must not imply Q-Rope")
             assertFalse(
                 Equipment.ENDLESS_ROPE_MACHINE in capabilities,
@@ -46,7 +50,8 @@ class SpecialistEquipmentContractTest {
         assertTrue(
             Equipment.INCLINE_CHEST_PRESS_MACHINE in GymNowWorkouts.capabilities(setOf("machines"))
         )
-        val nonSpecialist = Equipment.entries.filterNot { it.specialist() }.toSet()
+        val nonSpecialist =
+            Equipment.entries.filterNot { it.specialist() }.toSet() - Equipment.ROWER
         assertEquals(nonSpecialist, GymNowWorkouts.capabilities(setOf("full gym")))
     }
 

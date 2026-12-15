@@ -100,3 +100,81 @@ The test has passed 7 times out of 7 since the 8G synchronisation fix (`93dc322e
 - **Retries:** only the failed Apple job was rerun. Nothing passing was repeated.
 - **Unavoidable duplication:** `publish-test-release` signs with repository secrets and must take its APK, upgrade seed and iOS artifacts from the same main-push run. The workflow has no safe promotion path from a PR run, and building one would be the unreliable promotion mechanism the owner excluded. So the main-push matrix runs once more on the merged tree, which matches the validated tree.
 - **Documentation-only commits** use `[skip ci]`.
+
+## 5. Merge
+
+| Item | Value |
+|---|---|
+| Merge | PR #67 squash-merged into main as `76c8db99d3e07ad0bbc8aa6fcd7ed60e925192e7`, locked to head `bd2515e903d9893901396b25892772f622f07b06` |
+| Tree check | Main tree `4aa62870…` equals the PR head tree. Compared with validated `ac491c48`, only `docs/` differs (screenshots and evidence) |
+| Branch protection | main has no protection rules or rulesets, so no checks were bypassed |
+| PR #68 | Open and in draft, unchanged |
+
+## 6. Publication run (main): 49199505938
+
+| Job | Result |
+|---|---|
+| formatting, guidance-completeness | success |
+| build (28) | success: 25 + 925 tests, 0 failed |
+| build (35) | success: 25 + 925 tests, 0 failed; throwaway-key upgrade 9000 → 9001 passed; optimised gate 880 tests, 0 failed |
+| build (36) | success: 25 + 925 tests, 0 failed |
+| apple / apple-shared | success on the first attempt: Kotlin/Native, framework link, shared UI tests, launch and database startup, XCTest 5 + 1 + 18 + 1 = 25 tests, 0 failures |
+| apple / apple-device | success |
+| publish-test-release | success |
+| canonical-screenshots, bootstrap alias, apple / android-shared | skipped by design (PR-only, missing-alias-only and draft-only jobs) |
+
+F25-19 added four more passes (API 28, 35, 35 optimised, 36). The running total is **11/11**.
+
+The publish job also reran its gates:
+- guidance suites: 375 exercises and 375 guides; 375/375 canonical guides; 14/14 routines;
+- 530 canonical screenshots verified;
+- release APK `debuggable=false`.
+
+## 7. Authentic signed upgrade (pre-publication gate, publish job)
+
+The baseline was the published `Race-Day-Dreams-0.24.0-test1.apk`, whose SHA-256 `8880bf298530edc509ee78c10036206cf93d8d82855483bc76d8d8302c5d8815` matches its published checksum. The candidate was the release-signed `build/distribution/app.apk`. The upgrade seed is the `upgrade-seed-api-35` artifact from the same run: the established fixture of running, strength, PB, programme and preference rows.
+
+```
+SIGNED_UPGRADE both APKs are org.racedaydreams, signed by e7af758a8ff6732ee5fd2e19ab34a85bad1d283ec8b277d83813d7c66afd929d; versionCode 37 -> 38
+SIGNED_UPGRADE baseline 37 launched, showed its window and did not crash
+UPGRADE_SNAPSHOT 1 databases, 70 tables, 45 rows, 1 preference files; integrity ok and 0 foreign-key violations
+SIGNED_UPGRADE updated in place: uid 10148 and first install 2026-12-14 03:51:51 kept
+UPGRADE_SNAPSHOT 1 databases, 70 tables, 45 rows, 1 preference files; integrity ok and 0 foreign-key violations
+SIGNED_UPGRADE candidate 38 launched, showed its window and did not crash
+UPGRADE_SNAPSHOT 1 databases, 70 tables, 45 rows, 1 preference files; integrity ok and 0 foreign-key violations
+SIGNED_UPGRADE PASSED 37 -> 38
+```
+
+There was no uninstall and no data clear. Every row present before the upgrade is identical after it, with no destructive migration. The schema is unchanged in 0.25 (SQLite `user_version` 20).
+
+**Backup and restore:**
+- `GymExecutionBackupTest` (restore, integrity, equipment-specific sets and PB lookups) and the storage backup suites passed in every Android suite.
+- A backup created by the published 0.24 build and restored into 0.25 is covered only by that automated fixture compatibility. An on-device 0.24-backup → 0.25-restore round trip remains in the owner S24 checklist.
+- Restoring into an older version is not claimed.
+
+## 8. Published artifacts, independently verified
+
+The files were downloaded from `releases/download/development/` and checked locally:
+
+| Check | Result |
+|---|---|
+| `Race-Day-Dreams-0.25.0-test1.apk` | 29,104,772 bytes, SHA-256 `024575d2313c1869b6173ec4b0a7bec97c644308d64e92ca29a4241dfe0b9382`; matches its `.sha256` file and the update manifest |
+| `Race-Day-Dreams-latest-test.apk` | byte-identical to the versioned APK (`cmp`) |
+| aapt2 badging | package `org.racedaydreams`, versionCode `38`, versionName `0.25.0-test1`, targetSdk 35, not debuggable |
+| apksigner | Verifies (v3), 1 signer, certificate SHA-256 `e7af758a8ff6732ee5fd2e19ab34a85bad1d283ec8b277d83813d7c66afd929d`, which equals `config/android-signing-certificate.sha256` and the 0.24 signer |
+| Published APK equals upgrade-tested APK | the workflow copies `build/distribution/app.apk`, the exact file passed to `verify-signed-upgrade.sh`, as the versioned asset |
+| `latest-update.json` | versionCode 38, apkSha256 and certificate as above, commit `76c8db99` |
+| iOS assets | simulator zip `20274a27…`, iPhone zip `8d212eed…`, unsigned ipa `c5952755…`. Versioned and latest checksums match; the ipa hash was recomputed from the download |
+| Release | `development`, "Latest Development Build", pre-release, not draft. No stable or "latest" release exists |
+
+## 9. APK size (compressed sizes inside the archive)
+
+| | 0.24.0-test1 (37) | 0.25.0-test1 (38) | Change |
+|---|---|---|---|
+| Total APK | 25,770,844 B (25.77 MB) | 29,104,772 B (29.10 MB) | +3,333,928 B (+12.94%) |
+| WebP artwork | 15,920,500 | 19,006,676 | +3,086,176 (exactly the 68 new 8E illustrations) |
+| DEX | 6,849,320 | 7,084,320 | +235,000 |
+| Native libraries | 37,392 | 37,392 | 0 |
+| Other resources and metadata | 2,861,497 | 2,872,959 | +11,462 |
+
+There is no unexpected duplication. Development reference libraries, contact sheets and review packages are not packaged; the WebP growth equals the integrated illustrations byte for byte.

@@ -2,6 +2,7 @@ package org.racedaydreams.coach.application
 
 import org.racedaydreams.domain.coaching.CoachingRepository
 import org.racedaydreams.domain.coaching.CoachingTransaction
+import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseExclusionRepository
 import org.racedaydreams.domain.strength.GymProgramme
 import org.racedaydreams.domain.strength.HistoricalStrengthRecord
@@ -227,6 +228,14 @@ class StrengthCoordinator(
             val date = record.date()
             require(date == null || date.toEpochDay() <= today().toEpochDay()) {
                 "A historical PB cannot be in the future."
+            }
+            require(
+                ExerciseCatalog.countsTowardsStrengthAnalytics(record.exercise().id()) ||
+                    development.historical().any {
+                        it.id() == record.id() && it.exercise().id() == record.exercise().id()
+                    }
+            ) {
+                "Log this exercise as a workout. It does not create strength PBs."
             }
             development.saveHistorical(record)
         }

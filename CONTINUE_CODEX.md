@@ -15,7 +15,144 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.25 Parts 8G.1 and 8G.2 complete for owner review (stop before 8H)
+## Current checkpoint — 0.26 Part 9G: validated, merging and publishing 0.26.0-test1 / 39
+
+- **Validated source:** `16c4ed25` on `feature/0.26-workout-preparation`, PR #69. Cycle 3 is green on every Android and Apple job (Android run 49437178916, Apple run 49437178826). The bot commit `c6a4d88a` touches only `docs/screenshots`. Evidence is in [PART_9G_VALIDATION.md](docs/workout-preparation-0.26/PART_9G_VALIDATION.md).
+- **Next step if this is interrupted:** check whether PR #69 is merged into main.
+  - If not merged: squash-merge it, locked to the head SHA. Its tree must equal the validated tree, with only `docs/` differing.
+  - If merged: follow the main publication run. Then verify the published APK (SHA-256, certificate, version 0.26.0-test1 / 39, latest alias) and the iOS artifacts, and record them in PART_9G §6 through a `[skip ci]` documentation PR.
+- **Owner checks still outstanding** (not completed; see [RELEASE_ACCEPTANCE_0.26.md](docs/workout-preparation-0.26/RELEASE_ACCEPTANCE_0.26.md)):
+  - Galaxy S24 and iPhone physical checks;
+  - TalkBack and VoiceOver;
+  - restore of a backup actually produced by 0.25;
+  - visual approval of the seven illustrations and the 9E screens.
+- **Do not begin 0.27** without explicit authorisation.
+
+## Previous checkpoint — 0.26 targeted catalogue integration staged for owner review (approved)
+
+- Continue on [draft PR #69](https://github.com/mmwiza1/Race-day-dreams/pull/69), branch `feature/0.26-workout-preparation`. Verify its live head first. [Catalogue implementation and checks](docs/workout-preparation-0.26/CATALOGUE_INTEGRATION_IMPLEMENTATION.md)
+- Seven entries from [PR #70](https://github.com/mmwiza1/Race-day-dreams/pull/70) bring the catalogue to 382. The approved technical scope covers explicit rower availability, duration-only rowing, metres per direction for Carioca and manual-only B-skip. Owner visual decisions remain open.
+- Verified implementation commit `ad6e0c60d97c1e9c5f72c1112f378b92dfdf1917`. Local validation passed 892 shared domain tests, 712 shared storage tests, both shared UI unit-test variants, retained Java suites, schema and artwork audits, and Android app and test APK assembly. The iOS-specific metadata task was skipped by the Linux host.
+- All three targeted API 28 instrumentation tests passed. Review the [seven Android cards and guides, anatomical maps, manual logging and preparation captures](docs/workout-preparation-0.26/catalogue-android-review/README.md). These are emulator Compose captures. The 18 earlier preparation captures are desktop renders.
+- No comprehensive CI, version change, merge or publication. Keep the PR in draft and preserve the original artwork and research on PR #70.
+- Stop before Part 9G. When authorised, use the [release checklist](docs/workout-preparation-0.26/RELEASE_ACCEPTANCE_0.26.md) for the exact-head full CI batch and signed 0.25 upgrade. Verify complete workout duration across preparation, working sets or running segments, rest and transitions. Carry forward all physical-device and accessibility findings.
+
+## Previous checkpoint — 0.26 Parts 9E–9F complete (locally validated)
+
+- **Branch and PR:** `feature/0.26-workout-preparation`, draft PR #69. All pushed with `[skip ci]`.
+  - 9E: `302ce21f` (strength), `6c717177` (running and setting), `53c24200` (mobility shortcut).
+  - 9F: `603c0519` (Quick share fix, warm-up rest, integration and backup tests, screenshots), followed by a docs commit.
+- **Read first:** `docs/workout-preparation-0.26/PART_9E_IMPLEMENTATION.md`, `PART_9F_IMPLEMENTATION.md`, `RELEASE_ACCEPTANCE_0.26.md`, `FINDINGS_REGISTER.md` (section "Status after Parts 9E–9F").
+- **Implemented:**
+  - one preparation engine (`GymWarmup` deleted);
+  - a shared `PreparationSection` on Gym Now and live workouts, planned runs, race day, Run Now (Android), and Settings on both platforms;
+  - warm-up card **Use** and rest;
+  - treadmill switch;
+  - bounded progress persistence and cleanup;
+  - optional mobility shortcut.
+  - No schema change (v20). The catalogue stays at 375.
+- **Local validation (passed):**
+  - sharedDomain jvm: 888 tests;
+  - sharedStorage jvm: 710 tests;
+  - sharedUi: 129 tests;
+  - `:domain:test`;
+  - app and androidTest compile;
+  - iOS metadata compile;
+  - format check.
+- **Not run:** Android instrumentation, Xcode build and tests, emulator, simulator and physical devices, screen readers.
+  - Screenshots in `9e-screenshots/` are desktop JVM renders, not emulator captures. The desktop target was temporary and removed; the harness is kept as `Shots9E.kt.txt`.
+- **No full CI, merge, version change or release.**
+- **Owner decisions pending:**
+  1. Integrate the PR #70 catalogue additions. Requirements are in PART_9F §9: B-skip guide-only, add `Equipment.ROWER`, Carioca distance-per-direction labels, 382 built-ins, artwork approval.
+  2. Authorise Part 9G.
+  3. Visual approval of the 9E screenshots.
+- **Next:** wait for owner approval. Do not integrate PR #70 or start 9G without it.
+
+## Previous checkpoint — 0.26 Parts 9B–9D complete (domain engine), approved
+
+- **Branch and PR:** `feature/0.26-workout-preparation`, draft PR #69.
+  - 9B `f8801e81`, 9C `5440c668`, 9D and docs in the following commit (see `git log`).
+  - All pushed with `[skip ci]`.
+- **Implemented** — shared, deterministic preparation in `sharedDomain/.../domain/preparation/`:
+  - `Preparation.kt` — models.
+  - `PreparationSuitability.kt` — 78 catalogue entries.
+  - `PreparationPreferences.kt`:
+    - the global preference (D-2);
+    - the per-workout override;
+    - progress with four states (D-4), stored as versioned strings in the settings table.
+  - `RunningPreparation.kt` (9C) — built on the existing routines:
+    - no duplicate jog with a warm-up segment;
+    - strides at the end of the warm-up segment;
+    - race items are separate (D-3).
+  - `StrengthPreparation.kt` and `WarmUpSetPlanner.kt` (9D):
+    - RAMP blocks within the `ProgrammeTime` reservation;
+    - numeric ramps from planned load, then comparable history, with no effort rating needed (D-7);
+    - qualitative ramps for settings, Q-Rope, bodyweight, timed and unknown configurations;
+    - equipment labels and increments;
+    - rest guidance.
+  - `GymWarmup.kt` — the effort requirement was removed (D-7); the file was later deleted in 9E (single engine).
+- **Docs** in `docs/workout-preparation-0.26/`:
+  - `PART_9B/9C/9D_IMPLEMENTATION.md`;
+  - `SIMULATION_RESULTS.md` (every U/R/S/A scenario with its status);
+  - `representative-outputs.md`;
+  - `CATALOGUE_INTEGRATION_CONTRACT.md` (D-5);
+  - updated findings (F26-19…21 new), implementation plan (with 9E–9F requirements), architecture §12 and inventory;
+  - `docs/strength-coaching-0.25/ANALYTICS_CONVENTIONS.md` §12.
+- **Local validation (all passed):**
+  - `:sharedDomain:jvmTest` (882 tests) and `allTests`;
+  - preparation and (then) GymWarmup tests after the final changes;
+  - `:domain:test` (Java suites) and `:sharedStorage:jvmTest`;
+  - `:app:compileDebugKotlin` and `:app:compileDebugAndroidTestKotlin`;
+  - `:sharedUi:compileIosMainKotlinMetadata`;
+  - `scripts/format-code.py --check`.
+- **Not run:** Android instrumentation, full Apple build and tests, physical devices. No UI exists yet.
+- **No UI integration. No full CI, merge, version change or release.**
+- **Open owner decision:** D-5 catalogue additions. The recommendation is A-march, A-skip, butt kicks, carioca and a rowing machine, as a separate Codex task.
+- **Next:** wait for approval of Parts 9E–9F. Do not start production UI integration without it.
+
+## Previous checkpoint — 0.26 Part 9A complete (investigation only), approved
+
+- **Programme:** 0.26 Intelligent Workout Preparation. Branch `feature/0.26-workout-preparation`, draft PR #69. Baseline main `76c8db99` (0.25.0-test1 / 38).
+- **First branch commit `1b77ae98`:** a cherry-pick of the 0.25 post-publication handover `a3031008`, which existed only on `feature/0.25-strength-coaching`. It brings the final 0.25 evidence (PART_8H_VALIDATION, RELEASE_ACCEPTANCE_0.25, findings, plan) to main with the 0.26 merge. The old branch was not modified.
+- **Documentation:** all in `docs/workout-preparation-0.26/`:
+  - `PART_9A_INVESTIGATION.md` — inventory with source references;
+  - `PREPARATION_RESEARCH.md` — evidence and sources;
+  - `PREPARATION_ARCHITECTURE.md` — proposal;
+  - `CATALOGUE_SUITABILITY_INVENTORY.md` with `catalogue-preparation-suitability.csv`;
+  - `PREPARATION_SIMULATION_PLAN.md`;
+  - `FINDINGS_REGISTER.md` (F26-01…F26-18 plus the preserved 0.25 items);
+  - `IMPLEMENTATION_PLAN.md` (9B–9G and owner decisions D-1…D-8).
+- **Key conclusions:**
+  - Warm-up sets already exist (`SetEntry.warmUp`) and are excluded from every analytic.
+  - Running warm-up distance is already inside planned km.
+  - Preparation routines never create activities.
+  - **No schema change is needed.**
+  - What is missing is a deterministic, shared, context-aware preparation engine, the Quick / Standard / Extended / Skip choice, strength general warm-up content (time is already reserved in `ProgrammeTime`), and broader, equipment-aware ramp sets.
+  - Do not add new routine IDs: backup restore rejects unknown IDs (F26-11).
+- **No production code was changed. No CI, merge, version change or release.**
+- **Next (historical):** Part 9A and decisions D-1…D-8 were approved with Prompt 2.
+
+## Previous checkpoint — 0.25.0-test1 / 38 published and verified (Part 8H complete)
+
+- **Release:** 0.25.0-test1 / versionCode 38 (iOS 0.25.0 build 38) is the Latest Development Build (release `development`, id 422624610). No stable tag was created.
+- **Merge:** PR #67 was squash-merged as main `76c8db99`, locked to head `bd2515e9`. Main's tree equals that head's tree. The validated application source is `ac491c48`; only `docs/` differs.
+- **CI:**
+  - Pre-merge, on `ac491c48`: runs 49179203767 and 49179203742. Apple shared passed on attempt 2 after a simulator-slowness failure; the analysis is in the evidence file.
+  - Publication: main run 49199505938, everything green first time.
+- **Published APK:**
+  - SHA-256 `024575d2313c1869b6173ec4b0a7bec97c644308d64e92ca29a4241dfe0b9382`, 29,104,772 bytes;
+  - certificate `e7af758a…929d` (the pin);
+  - the versioned and `latest-test` downloads are byte-identical;
+  - it is the same file that passed the authentic signed upgrade 37 → 38: uid and first-install time kept, 70 tables and 45 rows preserved, integrity ok, 0 foreign-key violations.
+- **Evidence:** [PART_8H_VALIDATION.md](docs/strength-coaching-0.25/PART_8H_VALIDATION.md) and [RELEASE_ACCEPTANCE_0.25.md](docs/strength-coaching-0.25/RELEASE_ACCEPTANCE_0.25.md).
+- **Outstanding, not blocking this development build:**
+  - Galaxy S24 and iPhone physical checks, including TalkBack, VoiceOver, Dynamic Type and large-history responsiveness (F25-22, F25-33);
+  - owner visual approval of the 68 illustrations and 37 analytics screenshots;
+  - F25-19: 11/11 passes so far, target 20.
+- **PR #68** (Codex exercise preparation) is preserved, open and in draft.
+- **Next:** no further work is authorised. Wait for the owner's next instruction (0.26 planning, or acting on physical-device or visual review results).
+
+## Previous checkpoint — 0.25 Parts 8G.1 and 8G.2 complete for owner review (approved)
 
 - **Branch:** `feature/0.25-strength-coaching`, draft PR #67.
 - **8G commits:** `8826b93a`, `1a9685c2`, `4575c8c6`, `903130dc`, `6076762c`, `25686ed7`, `93dc322e`, `d87e40bf`, `4aec9ad9`, plus the documentation commit. All use `[skip ci]`.

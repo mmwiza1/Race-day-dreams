@@ -12,12 +12,18 @@ import java.util.Locale
 import org.racedaydreams.domain.body.MassUnit
 import org.racedaydreams.domain.presentation.MassText
 import org.racedaydreams.domain.strength.GymExecution
+import org.racedaydreams.domain.strength.SetDetailsPolicy
 import org.racedaydreams.domain.strength.StrengthExercise
 import org.racedaydreams.domain.strength.StrengthSession
 
 /** The screen displays acknowledged evidence; the shared coordinator owns all workout timing. */
 @Composable
-fun GymWorkoutScreen(model: GymNowViewModel, onBack: () -> Unit) {
+fun GymWorkoutScreen(
+    model: GymNowViewModel,
+    openExercise: ((String) -> Unit)? = null,
+    openRoutine: ((String) -> Unit)? = null,
+    onBack: () -> Unit,
+) {
     BackHandler(onBack = onBack)
     val state by model.state.collectAsStateWithLifecycle()
     val owner = LocalLifecycleOwner.current
@@ -43,7 +49,8 @@ fun GymWorkoutScreen(model: GymNowViewModel, onBack: () -> Unit) {
         { slot -> gymTargetDescription(slot, state.massUnit) },
         { it.format(java.time.format.DateTimeFormatter.ofPattern("d MMM uuuu", Locale.UK)) },
         { slot, enabled -> GymRestCard(state, model, slot, enabled) },
-        { slot, enabled -> GymWarmupCard(state, model, slot, enabled) },
+        onGuide = openExercise,
+        onMobility = openRoutine,
     )
 }
 
@@ -67,7 +74,9 @@ internal fun gymActualDescription(
                 org.racedaydreams.domain.strength.SetDetailsPolicy.countSuffix(actual)
         else
             actual.durationSeconds()?.let { "${it}s" }
-                ?: "${gymDecimal(actual.distanceMetres()!!)} m"
+                ?: ("${gymDecimal(actual.distanceMetres()!!)} m" +
+                    if (SetDetailsPolicy.distancePerDirection(exercise.id())) " per direction"
+                    else "")
     val effort =
         actual.rpe()?.let { " · RPE ${gymDecimal(it)}" }
             ?: actual.repetitionsInReserve()?.let { " · RIR ${gymDecimal(it)}" }

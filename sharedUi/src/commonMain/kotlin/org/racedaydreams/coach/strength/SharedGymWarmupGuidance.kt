@@ -4,70 +4,98 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.*
-import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.*
 import org.racedaydreams.domain.body.MassUnit
-import org.racedaydreams.domain.presentation.MassText
-import org.racedaydreams.domain.strength.GymWarmup
+import org.racedaydreams.domain.preparation.PreparationText
+import org.racedaydreams.domain.preparation.WarmUpSets
+import org.racedaydreams.domain.preparation.WarmUpStep
 
-/** Existing production preparation UI; callbacks only stage the editable warm-up form. */
+/**
+ * The exercise's optional warm-up card (0.26 Part 9E). It shows the same warm-up sets as the
+ * workout's preparation section, from the one authoritative planner ([WarmUpSets] from
+ * `StrengthPreparation`), so the two can never disagree. "Use" only fills the editable set form as
+ * a warm-up set; nothing is recorded until the user saves it.
+ */
 @Composable
 fun GymWarmupGuidanceCard(
     slotId: String,
     exerciseId: String,
-    suggestion: GymWarmup.Suggestion?,
+    sets: WarmUpSets?,
+    recorded: Boolean,
     enabled: Boolean,
-    formatKilograms: (Double) -> String,
-    onPrepare: (GymWarmup.Ramp?) -> Unit,
-    /** Ramps are shown in this unit, rounded down to a loadable plate step (B-05, B-R8). */
-    massUnit: MassUnit = MassUnit.KG,
+    massUnit: MassUnit,
+    onUse: (WarmUpSets, WarmUpStep) -> Unit,
+    onOwn: () -> Unit,
 ) {
     var open by rememberSaveable(slotId, exerciseId) { mutableStateOf(false) }
-    var evidence by rememberSaveable(slotId, exerciseId) { mutableStateOf(false) }
     SemanticCard(Tile.Insight) {
         TextButton(
             onClick = { open = !open },
             modifier =
-                Modifier.heightIn(min = 48.dp).semantics {
+                Modifier.heightIn(min = CoachSpace.Touch).semantics {
                     stateDescription = if (open) "Expanded" else "Collapsed"
                 },
         ) {
-            Text(if (open) "Optional warm-up ▴" else "Optional warm-up ▾")
-        }
-        if (open && suggestion != null) {
             Text(
-                "Warm-up sets are optional practice before your main sets. Use a comfortable movement and record only what you actually do."
+                "Optional warm-up" +
+                    when {
+                        recorded -> " · warm-up set recorded"
+                        sets == null -> ""
+                        else -> " · ${sets.steps.size} suggested"
+                    } +
+                    if (open) " ▴" else " ▾"
             )
-            Text(requireNotNull(suggestion.instruction()))
-            Text("These are practice ideas, not recorded sets. Review and edit them before saving.")
-            suggestion.ramps().forEach { ramp ->
-                OutlinedButton(onClick = { onPrepare(ramp) }, enabled = enabled) {
-                    Text(
-                        "Review ${formatKilograms(MassText.warmup(ramp.kilograms(), massUnit))} ${MassText.symbol(massUnit)} × ${ramp.repetitions()} practice repetitions"
-                    )
+        }
+        if (!open) return@SemanticCard
+        if (sets == null)
+            Text(
+                "No warm-up sets are suggested for this exercise now: it follows a movement you have already prepared, or preparation is skipped or hidden. You can still enter your own warm-up set.",
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        else {
+            Text(PreparationText.basis(sets), style = MaterialTheme.typography.bodyMedium)
+            sets.steps.forEachIndexed { index, step ->
+                val text = PreparationText.step(sets, step, massUnit)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(text, style = MaterialTheme.typography.bodyMedium)
+                        Text(
+                            PreparationText.rest(sets.rest[index]),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    OutlinedButton(
+                        onClick = { onUse(sets, step) },
+                        enabled = enabled,
+                        modifier =
+                            Modifier.heightIn(min = CoachSpace.Touch).semantics {
+                                contentDescription =
+                                    "Fill the set form with warm-up step ${index + 1}: $text"
+                            },
+                    ) {
+                        Text("Use")
+                    }
                 }
             }
-            TextButton(onClick = { onPrepare(null) }, enabled = enabled) {
-                Text("Enter my own warm-up")
+            PreparationText.assumedIncrements(sets)?.let {
+                Text(it, style = MaterialTheme.typography.bodySmall)
             }
-            TextButton(
-                onClick = { evidence = !evidence },
-                modifier =
-                    Modifier.heightIn(min = 48.dp).semantics {
-                        stateDescription = if (evidence) "Expanded" else "Collapsed"
-                    },
-            ) {
-                Text(if (evidence) "Hide preparation evidence" else "Why this preparation?")
-            }
-            if (evidence) {
-                Text(requireNotNull(suggestion.why()), style = MaterialTheme.typography.bodyMedium)
-                Text(
-                    "Warm-ups do not count as working sets, PBs or progression evidence. Suggested loads are not completed lifts or working-weight prescriptions."
-                )
-            }
-            TextButton(onClick = { open = false }) { Text("Skip preparation guidance") }
         }
+        TextButton(
+            onClick = onOwn,
+            enabled = enabled,
+            modifier = Modifier.heightIn(min = CoachSpace.Touch),
+        ) {
+            Text("Enter my own warm-up")
+        }
+        Text(
+            "Warm-up sets do not count as working sets, PBs, volume or progression evidence. Suggested loads are practice ideas, not completed lifts.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }

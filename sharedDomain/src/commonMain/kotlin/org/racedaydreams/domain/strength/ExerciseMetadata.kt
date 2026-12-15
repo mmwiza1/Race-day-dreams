@@ -160,7 +160,8 @@ data class ExerciseMetadata(
         ENDLESS_ROPE_MACHINE(EquipmentGroup.MACHINES, specialistOnly = true),
         INCLINE_CHEST_PRESS_MACHINE(EquipmentGroup.MACHINES),
         Q_ROPE(EquipmentGroup.MACHINES, specialistOnly = true),
-        DOWEL(EquipmentGroup.OTHER);
+        DOWEL(EquipmentGroup.OTHER),
+        ROWER(EquipmentGroup.MACHINES);
 
         fun group(): EquipmentGroup = equipmentGroup
 

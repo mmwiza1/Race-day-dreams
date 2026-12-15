@@ -191,6 +191,7 @@ internal fun ExercisePicker(
     showExclusionNotice: Boolean = buttonLabel == null,
     modifier: Modifier = Modifier.fillMaxWidth(),
     chip: Boolean = false,
+    eligible: (StrengthExercise) -> Boolean = { true },
 ) {
     var menu by remember { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -207,7 +208,7 @@ internal fun ExercisePicker(
         text = {
             Column {
                 CoachExerciseSearch(query, { query = it })
-                val rows = exerciseMatches(state, query)
+                val rows = exerciseMatches(state, query).filter(eligible)
                 Text("${rows.size} matching exercises")
                 androidx.compose.foundation.lazy.LazyColumn(Modifier.heightIn(max = 320.dp)) {
                     items(rows.size) { index ->
@@ -228,10 +229,12 @@ internal fun ExercisePicker(
     )
 }
 @Composable private fun HistoricalForm(s:CoachUiState,model:CoachViewModel,existing:HistoricalStrengthRecord?=null,done:()->Unit){
-    var exercise by rememberSaveable{mutableStateOf(existing?.exercise()?.id()?:s.exercises.first().id())};var kg by rememberSaveable{mutableStateOf(existing?.kilograms()?.let{s.massUnit.fromKilograms(it).toString()}?:"")};var reps by rememberSaveable{mutableStateOf(existing?.let{it.durationSeconds()?.toString()?:it.distanceMetres()?.toString()?:it.reps().toString()}?:"")};var notes by rememberSaveable{mutableStateOf(existing?.notes()?:"")};var precision by rememberSaveable{mutableStateOf(existing?.precision()?.name?:"UNKNOWN")};var date by rememberSaveable{mutableStateOf((existing?.date()?:LocalDate.now()).toString())};var error by rememberSaveable{mutableStateOf<String?>(null)}
+    var exercise by rememberSaveable{mutableStateOf(existing?.exercise()?.id()?:s.exercises.first { ExerciseCatalog.countsTowardsStrengthAnalytics(it.id()) }.id())};var kg by rememberSaveable{mutableStateOf(existing?.kilograms()?.let{s.massUnit.fromKilograms(it).toString()}?:"")};var reps by rememberSaveable{mutableStateOf(existing?.let{it.durationSeconds()?.toString()?:it.distanceMetres()?.toString()?:it.reps().toString()}?:"")};var notes by rememberSaveable{mutableStateOf(existing?.notes()?:"")};var precision by rememberSaveable{mutableStateOf(existing?.precision()?.name?:"UNKNOWN")};var date by rememberSaveable{mutableStateOf((existing?.date()?:LocalDate.now()).toString())};var error by rememberSaveable{mutableStateOf<String?>(null)}
     var enteredUnit by rememberSaveable{mutableStateOf(s.massUnit.name)}
     LaunchedEffect(s.massUnit){if(enteredUnit!=s.massUnit.name){kg=kg.toDoubleOrNull()?.let{s.massUnit.fromKilograms(org.racedaydreams.domain.body.MassUnit.valueOf(enteredUnit).toKilograms(it)).toString()}?:kg;enteredUnit=s.massUnit.name}}
-    CoachCard{Text("Historical strength PB");ExercisePicker(s,exercise,{next->if(s.exercises.first{it.id()==exercise}.measurement()!=s.exercises.first{it.id()==next}.measurement()){reps="";kg=""};exercise=next});val selected=s.exercises.first{it.id()==exercise};val profile=selected.measurement();if(profile.usesLoad())CoachInput("Load (${s.massUnit.name.lowercase()}; added load for weighted bodyweight)",kg,{kg=it},true);if(profile.usesReps())CoachInput("Reps",reps,{reps=it},true);if(profile.usesDuration())CoachInput("Duration (seconds or m:ss)",reps,{reps=it});if(profile.usesDistance())CoachInput("Distance (metres)",reps,{reps=it},true)
+    CoachCard{Text("Historical strength PB");ExercisePicker(s,exercise,{next->if(s.exercises.first{it.id()==exercise}.measurement()!=s.exercises.first{it.id()==next}.measurement()){reps="";kg=""};exercise=next}, eligible = {
+        ExerciseCatalog.countsTowardsStrengthAnalytics(it.id()) || it.id() == existing?.exercise()?.id()
+    });val selected=s.exercises.first{it.id()==exercise};val profile=selected.measurement();if(profile.usesLoad())CoachInput("Load (${s.massUnit.name.lowercase()}; added load for weighted bodyweight)",kg,{kg=it},true);if(profile.usesReps())CoachInput("Reps",reps,{reps=it},true);if(profile.usesDuration())CoachInput("Duration (seconds or m:ss)",reps,{reps=it});if(profile.usesDistance())CoachInput("Distance (metres)",reps,{reps=it},true)
         HistoricalStrengthRecord.DatePrecision.values().forEach{p->CoachFilterChip(selected=precision==p.name,onClick={precision=p.name},label={Text(p.name.lowercase())})};if(precision!="UNKNOWN")DateInput("PB date",date,{date=it});CoachInput("Notes (optional)",notes,{notes=it});error?.let{Text(it)}
         if (org.racedaydreams.domain.strength.ExerciseConfigurations.of(exercise).isNotEmpty() &&
             existing?.exercise()?.id() != exercise

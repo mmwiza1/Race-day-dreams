@@ -174,6 +174,7 @@ internal fun IosRouteScreen(
                 startPlanned = { nav.open(IosRoute.Recording(workoutId = it)) },
                 logPlannedStrength = openDatedGym,
                 activity = openActivity,
+                openExercise = { nav.open(IosRoute.ExerciseProgress(it, "Overview")) },
             )
         IosRoute.Plan ->
             AppleRunningPlan(
@@ -229,7 +230,16 @@ internal fun IosRouteScreen(
                     }
                 }
                 Box(Modifier.weight(1f)) {
-                    key(route.date) { AppleGymScreen(session, route.date) { nav.back() } }
+                    key(route.date) {
+                        AppleGymScreen(
+                            session,
+                            route.date,
+                            openExercise = { nav.open(IosRoute.ExerciseProgress(it, "Overview")) },
+                            openRoutine = { nav.open(IosRoute.Routine(it)) },
+                        ) {
+                            nav.back()
+                        }
+                    }
                 }
             }
         IosRoute.TrainingRecovery -> {
@@ -258,7 +268,7 @@ internal fun IosRouteScreen(
         IosRoute.Programmes -> AppleStrengthProgrammes(session) { nav.back() }
         IosRoute.Exercises -> AppleExerciseLibrary(session) { nav.back() }
         is IosRoute.ExerciseProgress ->
-            AppleExerciseLibrary(session, route.exerciseId, "Progress") { nav.back() }
+            AppleExerciseLibrary(session, route.exerciseId, route.section) { nav.back() }
         IosRoute.StrengthHistory ->
             AppleHistoryScreen(session, strengthOnly = true, open = openActivity)
         IosRoute.StrengthAnalytics ->
@@ -423,6 +433,8 @@ internal fun IosRouteScreen(
                 },
                 results = { nav.open(IosRoute.Results) },
                 routine = { nav.open(IosRoute.Routine(it)) },
+                preparation = session.services.preparation,
+                openExercise = { nav.open(IosRoute.ExerciseProgress(it, "Overview")) },
                 checklist = { goal ->
                     SharedRaceChecklist(
                         goal,

@@ -43,6 +43,7 @@ import org.racedaydreams.coach.Tile
 import org.racedaydreams.coach.WhyDetails
 import org.racedaydreams.coach.hostDialogKeyboard
 import org.racedaydreams.coach.rememberHostDialogKeyboard
+import org.racedaydreams.domain.preparation.PreparationText
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseConventions
 import org.racedaydreams.domain.strength.ExerciseSearch
@@ -67,9 +68,13 @@ fun SharedGymWorkoutScreen(
     restControls:
         @Composable
         (org.racedaydreams.domain.strength.GymWorkoutDefinition.Slot, Boolean) -> Unit,
-    warmupGuidance:
-        @Composable
-        (org.racedaydreams.domain.strength.GymWorkoutDefinition.Slot, Boolean) -> Unit,
+    /** Opens an exercise's guide (0.26 Part 9E); null hides the preparation "Guide" links. */
+    onGuide: ((String) -> Unit)? = null,
+    /**
+     * Opens an existing mobility routine after a finished workout (0.26 Part 9E, D-6); null hides
+     * the shortcut. It reuses the existing routines and makes no recovery claim.
+     */
+    onMobility: ((String) -> Unit)? = null,
 ) {
     var chooseExercise by rememberSaveable { mutableStateOf(false) }
     var discardConfirmation by rememberSaveable { mutableStateOf(false) }
@@ -127,6 +132,7 @@ fun SharedGymWorkoutScreen(
                 formatTarget = formatTarget,
                 formatAssociationDate = formatAssociationDate,
                 onBack = onBack,
+                onMobility = onMobility,
             )
         } else {
             val activeTime = formatElapsed(execution.activeMillis())
@@ -160,6 +166,24 @@ fun SharedGymWorkoutScreen(
                 SemanticCard(Tile.Warning) {
                     Text(
                         "Your saved sets are safe. Time while the workout was interrupted isn't counted. Resume when you're ready."
+                    )
+                }
+
+            // 0.26 Part 9E: optional preparation, collapsed. It never blocks the workout.
+            state.preparation
+                ?.takeIf { it.workoutKey == execution.id() }
+                ?.let { preparation ->
+                    org.racedaydreams.coach.PreparationSection(
+                        options = preparation.options,
+                        preference = preparation.preference,
+                        progress = preparation.progress,
+                        onProgress = model::preparationProgress,
+                        tile = Tile.Strength,
+                        recordedWarmUpExercises = preparation.recordedWarmUps,
+                        massUnit = state.massUnit,
+                        enabled = enabled,
+                        onGuide = onGuide,
+                        onUseWarmUpStep = if (active) model::useWarmUpStep else null,
                     )
                 }
 
@@ -216,10 +240,13 @@ fun SharedGymWorkoutScreen(
                     }
                 val working = currentSets.count { !it.actual().warmUp() }
                 val target = slot.target()
+                val countsAsStrength =
+                    ExerciseCatalog.countsTowardsStrengthAnalytics(slot.exercise().id())
+                val singular = if (countsAsStrength) "working set" else "bout"
+                val plural = if (countsAsStrength) "working sets" else "bouts"
                 val progress =
-                    if (target == null)
-                        "$working working ${if (working == 1) "set" else "sets"} saved"
-                    else "$working of ${target.sets()} working sets"
+                    if (target == null) "$working ${if (working == 1) singular else plural} saved"
+                    else "$working of ${target.sets()} $plural"
                 val position =
                     if (execution.slots().size > 1)
                         "Exercise ${execution.slots().indexOf(slot) + 1} of ${execution.slots().size} · "
@@ -231,7 +258,7 @@ fun SharedGymWorkoutScreen(
                     target =
                         target?.let {
                             org.racedaydreams.domain.presentation.StrengthPrescriptionText
-                                .compactTarget(it)
+                                .compactTarget(it, slot.exercise().id())
                         },
                 ) {
                     if (active)
@@ -376,7 +403,13 @@ fun SharedGymWorkoutScreen(
                                         )
                                         .takeIf { profile.usesDuration() },
                                     StrengthEntryCell(
-                                            "Actual distance · metres",
+                                            if (
+                                                SetDetailsPolicy.distancePerDirection(
+                                                    slot.exercise().id()
+                                                )
+                                            )
+                                                "Actual distance · metres per direction"
+                                            else "Actual distance · metres",
                                             state.form.metres,
                                             { value ->
                                                 model.updateForm { it.copy(metres = value) }
@@ -535,7 +568,17 @@ fun SharedGymWorkoutScreen(
                     }
 
                 if (active && !timerVisible) restControls(slot, enabled)
-                if (active) warmupGuidance(slot, enabled)
+                if (active)
+                    GymWarmupGuidanceCard(
+                        slotId = slot.id(),
+                        exerciseId = slot.exercise().id(),
+                        sets = state.preparation?.warmUpFor(slot.id()),
+                        recorded = currentSets.any { it.actual().warmUp() },
+                        enabled = canEdit,
+                        massUnit = state.massUnit,
+                        onUse = model::useWarmUpStep,
+                        onOwn = { model.updateForm { it.copy(warmUp = true, dropSet = false) } },
+                    )
 
                 // Prescription, technique cues, last workout and plan provenance: on request.
                 WhyDetails("Exercise details") {
@@ -553,7 +596,7 @@ fun SharedGymWorkoutScreen(
                             StrengthRowState.PREVIOUS,
                         )
                         if (previous.size > 6)
-                            Text("${previous.size - 6} more working sets in that workout")
+                            Text("${previous.size - 6} more $plural in that workout")
                     }
                     if (execution.origin() == GymExecution.Origin.PLANNED)
                         Text(
@@ -963,6 +1006,7 @@ private fun GymCompletion(
     formatTarget: (org.racedaydreams.domain.strength.GymWorkoutDefinition.Slot) -> String,
     formatAssociationDate: (org.racedaydreams.domain.time.LocalDate) -> String,
     onBack: () -> Unit,
+    onMobility: ((String) -> Unit)? = null,
 ) {
     val colours = MaterialTheme.colorScheme
     val finished = execution.status() == GymExecution.Status.FINISHED
@@ -1073,6 +1117,13 @@ private fun GymCompletion(
             style = MaterialTheme.typography.bodySmall,
             color = colours.onSurfaceVariant,
         )
+        if (onMobility != null)
+            OutlinedButton(
+                onClick = { onMobility(PreparationText.MOBILITY_ROUTINE) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("gym-mobility"),
+            ) {
+                Text("Optional: 5-minute mobility routine")
+            }
     }
     Button(onClick = onBack, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
         Text("Done")

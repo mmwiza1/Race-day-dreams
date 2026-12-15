@@ -89,6 +89,8 @@ object ExerciseLoggingGuidance {
                     if (count == ExerciseConventions.Count.EACH_SIDE)
                         "Enter the time you held good form on one side, and match it on the other."
                     else "Enter the time you held good form."
+                SetDetailsPolicy.distancePerDirection(id) ->
+                    "Enter metres for one direction and match that distance on the way back. Enter 8 m for 8 m each way."
                 else -> "Enter the distance you covered."
             }
         if (profile.usesLoad()) {

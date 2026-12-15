@@ -215,6 +215,49 @@ class GymNowScreenTest {
     }
 
     @Test
+    fun manualRowingAndCariocaSaveOnlyTheEnteredMeasurements() {
+        install()
+        click("Design a workout for me")
+        click("Rowing machine")
+        compose.onNodeWithText("Rowing machine").assertIsSelected()
+        compose.reviewRootCapture(application, "026-rower-equipment")
+        click("Back to Gym Now")
+        click("Start open workout")
+        await { execution()?.origin() == GymExecution.Origin.FREE }
+        click("Add exercise")
+        compose.onNodeWithText("Exercise name or alias").performTextInput("rowing machine")
+        click("Rowing machine")
+        await { execution()?.slots()?.size == 1 }
+        compose.onNodeWithText("Actual duration · seconds").performScrollTo().assertIsDisplayed()
+        compose.runOnIdle { model.updateForm { it.copy(seconds = "120") } }
+        compose.onNodeWithTag("strength-set-entry").performScrollTo().assertIsDisplayed()
+        compose.reviewRootCapture(application, "026-rower-log")
+        click("Save actual set")
+        await { execution()?.actualSets()?.size == 1 }
+        click("Add exercise")
+        compose.onNodeWithText("Exercise name or alias").performTextInput("carioca")
+        click("Carioca")
+        await { execution()?.slots()?.size == 2 }
+        compose.runOnIdle { model.shared.select(execution()!!.slots().last().id()) }
+        await { execution()?.selectedSlotId() == execution()?.slots()?.last()?.id() }
+        compose
+            .onNodeWithText("Actual distance · metres per direction")
+            .performScrollTo()
+            .assertIsDisplayed()
+        compose.runOnIdle { model.updateForm { it.copy(metres = "8") } }
+        compose.onNodeWithTag("strength-set-entry").performScrollTo().assertIsDisplayed()
+        compose.reviewRootCapture(application, "026-carioca-log")
+        click("Save actual set")
+        await { execution()?.actualSets()?.size == 2 }
+        click("Finish and save workout")
+        await { execution()?.status() == GymExecution.Status.FINISHED }
+        val blocks = io { CoachingStore(application).strength().single().exercises() }
+        assertEquals(120L, blocks.first().sets().single().durationSeconds())
+        assertNull(blocks.first().sets().single().distanceMetres())
+        assertEquals(8.0, blocks.last().sets().single().distanceMetres()!!, 0.0)
+    }
+
+    @Test
     fun explicitTotalLoadAndDropSetKeepTheirBasisAndStopRest() {
         install()
         click("Start open workout")
@@ -900,14 +943,13 @@ class GymNowScreenTest {
         await { execution()?.slots()?.size == 1 }
         assertTrue(execution()!!.actualSets().isEmpty())
         click("Optional warm-up ▾")
-        click("Why this preparation?")
+        // 0.26 Part 9E: the open warm-up card always states the analytics exclusion.
         compose
             .onNodeWithText(
-                "Warm-ups do not count as working sets, PBs or progression evidence. Suggested loads are not completed lifts or working-weight prescriptions."
+                "Warm-up sets do not count as working sets, PBs, volume or progression evidence. Suggested loads are practice ideas, not completed lifts."
             )
             .performScrollTo()
             .assertIsDisplayed()
-        click("Hide preparation evidence")
         click("Enter my own warm-up")
         assertTrue(model.state.value.form.warmUp)
         assertTrue(execution()!!.actualSets().isEmpty())

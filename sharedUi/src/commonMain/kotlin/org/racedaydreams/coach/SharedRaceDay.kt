@@ -90,6 +90,8 @@ fun SharedRaceDay(
     results: () -> Unit,
     routine: (String) -> Unit,
     checklist: @Composable (RaceGoal) -> Unit = {},
+    preparation: org.racedaydreams.coach.application.PreparationSettingsCoordinator? = null,
+    openExercise: ((String) -> Unit)? = null,
 ) = CoachPage {
     val goal = state.profile?.raceGoal()
     val raceDate = goal?.raceDate()
@@ -231,15 +233,33 @@ fun SharedRaceDay(
         QuietNote(
             "Create or explicitly rebuild the programme for this goal before linking Race Day. Free recording remains available from Home; no goal is changed automatically."
         )
+    // 0.26 Part 9E: the linked race gets the same optional preparation as any planned run. A
+    // recorded warm-up jog stays its own activity and never counts toward the race result.
+    val preparedRace =
+        race != null &&
+            preparation != null &&
+            state.currentPlan?.goalSnapshot()?.raceGoal() == goal &&
+            days >= 0 &&
+            state.activities.none { it.plannedWorkoutId() == race.id() }
+    if (preparedRace)
+        RunningPreparationPanel(
+            preparation!!,
+            race!!,
+            goal.distance().kilometres(),
+            state.activities,
+            state.strengthSessions,
+            onGuide = openExercise,
+        )
     ActionGroup(null) {
-        ActionRow("Race warm-up", "A warm-up routine for this distance") {
-            routine(
-                org.racedaydreams.domain.support.RunningRoutines.warmup(
-                    org.racedaydreams.domain.WorkoutCategory.RACE,
-                    goal.distance().kilometres(),
+        if (!preparedRace)
+            ActionRow("Race warm-up", "A warm-up routine for this distance") {
+                routine(
+                    org.racedaydreams.domain.support.RunningRoutines.warmup(
+                        org.racedaydreams.domain.WorkoutCategory.RACE,
+                        goal.distance().kilometres(),
+                    )
                 )
-            )
-        }
+            }
         ActionRow("Add or view official result", onClick = results)
     }
     if (days in 0L..7L) {

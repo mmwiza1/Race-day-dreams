@@ -58,6 +58,7 @@ fun PlannedWorkoutScreen(
     openActivity: (String) -> Unit,
     startRun: (String, String) -> Unit = { _, _ -> },
     routine: (String, String?) -> Unit = { _, _ -> },
+    openExercise: ((String) -> Unit)? = null,
 ) =
     SharedPlannedWorkoutScreen(
         state,
@@ -74,6 +75,8 @@ fun PlannedWorkoutScreen(
         { workoutId -> RecoveryContextSection(state, model, workoutId) },
         { id, related, open -> WarmupSupportLink(id, related, open) },
         { label, value, change, decimal -> CoachInput(label, value, change, decimal) },
+        model.preparation,
+        openExercise,
     )
 
 @Composable
