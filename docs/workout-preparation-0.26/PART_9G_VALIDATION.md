@@ -9,7 +9,7 @@ This is the companion to `RELEASE_ACCEPTANCE_0.26.md`, which holds the plan, the
 | Branch / PR | `feature/0.26-workout-preparation`, PR #69 (ready for review from this point) |
 | Codex catalogue integration | `ad6e0c60` (implementation), `20a32da4` and `082ccabf` (docs and Android verification) |
 | Release preparation commit | `660559f8`: versionCode 39, versionName `0.26.0-test1`, iOS 0.26.0 (39), `docs/RELEASE_0_26_0.md`, workflow artifact names, `WorkoutDuration026Test` |
-| Validated application source | _see §3_ |
+| Validated application source | `16c4ed25` (cycle 3, all checks green). Its non-test, non-docs source is byte-identical to `660559f8`. Only the canonical screenshot bot commit `c6a4d88a` (`docs/screenshots` only) follows it |
 
 The PR was marked ready while its head was the `[skip ci]` commit `082ccabf`, so no run started. The release preparation push then started exactly one full validation cycle.
 
@@ -187,9 +187,39 @@ The one remaining failure was again a test assumption, not a product defect. Par
 
 It logs `PLANNED_RUN_PREPARATION panel|link` so each cycle records which state it saw. Production source is still unchanged.
 
-### Cycle 3 — final candidate
+### Cycle 3 (final) — `16c4ed25` (Android run 49437178916, Apple run 49437178826)
 
-_To be completed after the runs finish._
+| Job | Result |
+|---|---|
+| formatting, guidance-completeness | success |
+| build (28) | success: 25 + 928 tests, 0 failed, 1 conventional skip |
+| build (35) | success: 25 + 928 tests, 0 failed, 1 skip. Throwaway-key upgrade 9000 → 9001 updated in place with identical data, and the in-app verifier accepted 9002 and rejected key B. Optimised release gate: 883 tests, 0 failed |
+| build (36) | success: 25 + 928 tests, 0 failed, 1 skip |
+| canonical-screenshots | success: bot commit `c6a4d88a` (535 `docs/screenshots` files, no source) |
+| apple-device | success |
+| apple-shared | success on the first attempt: Kotlin/Native, framework link, Xcode build, simulator startup and database startup. XCTest suites 5 + 1 + 18 + 1 = 25 tests, 0 failures; the 18 are the iOS workout UI tests |
+| apple, android-shared, publish-test-release, alias bootstrap | skipped by design (push-only, draft-only and main-only jobs) |
+
+All three emulators logged `PLANNED_RUN_PREPARATION link`, because the 14 December run was past on 15 December. The panel state was exercised on Monday in cycle 1, and the canonical `planned-workout.png` shows the link state. Both states are also covered by the shared `upcoming` rule.
+
+### F25-19 (`GymNowScreenTest.openWorkoutSavesOnlyEnteredActualsAndPauseRequiresExplicitResume`)
+
+| Run / commit | Passes |
+|---|---|
+| 0.25 (PART_8H §3, §6) | 11 |
+| 49417371182 / `660559f8` | 3 (API 28, 35, 36) |
+| 49429673927 / `01e24ef0` | 2 (API 28, 36; API 35 did not reach tests) |
+| 49437178916 / `16c4ed25` | 4 (API 28, 35, 35 optimised, 36) |
+
+That is **20 passes out of 20** since the 8G synchronisation fix, which meets the register's 20-repetition criterion. F25-19 is closed as a resolved test-only synchronisation defect. The main publication run adds further executions.
+
+### CI efficiency
+
+- **Pre-merge:** one comprehensive cycle on the final source (cycle 3). Cycles 1 and 2 each exposed stale or date-dependent test expectations, and the corrected source was fully revalidated. The production source never changed after `660559f8`.
+- **Retries:** none were needed. The build (35) HTTP 429 in cycle 2 was superseded by cycle 3 rather than rerun separately.
+- **Avoided duplication:** the `[skip ci]` push of `4a2b016b` let cycle 1's Apple jobs finish on identical production source instead of cancelling them.
+- **Unavoidable duplication:** as in 0.25 (PART_8H §4), `publish-test-release` must sign and take its APK, upgrade seed and iOS artifacts from the same main-push run, so the matrix runs once more on the merged tree.
+- **Documentation-only commits** use `[skip ci]`.
 
 ## 5. Backup compatibility
 

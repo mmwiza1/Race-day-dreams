@@ -15,7 +15,20 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.26 targeted catalogue integration staged for owner review
+## Current checkpoint — 0.26 Part 9G: validated, merging and publishing 0.26.0-test1 / 39
+
+- **Validated source:** `16c4ed25` on `feature/0.26-workout-preparation`, PR #69. Cycle 3 is green on every Android and Apple job (Android run 49437178916, Apple run 49437178826). The bot commit `c6a4d88a` touches only `docs/screenshots`. Evidence is in [PART_9G_VALIDATION.md](docs/workout-preparation-0.26/PART_9G_VALIDATION.md).
+- **Next step if this is interrupted:** check whether PR #69 is merged into main.
+  - If not merged: squash-merge it, locked to the head SHA. Its tree must equal the validated tree, with only `docs/` differing.
+  - If merged: follow the main publication run. Then verify the published APK (SHA-256, certificate, version 0.26.0-test1 / 39, latest alias) and the iOS artifacts, and record them in PART_9G §6 through a `[skip ci]` documentation PR.
+- **Owner checks still outstanding** (not completed; see [RELEASE_ACCEPTANCE_0.26.md](docs/workout-preparation-0.26/RELEASE_ACCEPTANCE_0.26.md)):
+  - Galaxy S24 and iPhone physical checks;
+  - TalkBack and VoiceOver;
+  - restore of a backup actually produced by 0.25;
+  - visual approval of the seven illustrations and the 9E screens.
+- **Do not begin 0.27** without explicit authorisation.
+
+## Previous checkpoint — 0.26 targeted catalogue integration staged for owner review (approved)
 
 - Continue on [draft PR #69](https://github.com/mmwiza1/Race-day-dreams/pull/69), branch `feature/0.26-workout-preparation`. Verify its live head first. [Catalogue implementation and checks](docs/workout-preparation-0.26/CATALOGUE_INTEGRATION_IMPLEMENTATION.md)
 - Seven entries from [PR #70](https://github.com/mmwiza1/Race-day-dreams/pull/70) bring the catalogue to 382. The approved technical scope covers explicit rower availability, duration-only rowing, metres per direction for Carioca and manual-only B-skip. Owner visual decisions remain open.

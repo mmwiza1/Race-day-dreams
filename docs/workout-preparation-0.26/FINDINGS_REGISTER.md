@@ -106,3 +106,19 @@ exclusion from analytics was verified on every consumer listed in
 | --- | --- | --- |
 | F26-12 | Resolved where an exact new routine equivalent exists | Controlled `march` now links to A-march. Ten of fourteen are linked. The [four remaining intentional omissions](CATALOGUE_INTEGRATION_IMPLEMENTATION.md#f26-12-movement-links) have no equivalent in the approved additions. |
 | Catalogue owner review | Pending | Review the seven integrated exercise guides and Part 9E preparation states. Author review and source verification are recorded in the [integration notes](CATALOGUE_INTEGRATION_IMPLEMENTATION.md). |
+
+## Status at Part 9G (final validation; see [PART_9G_VALIDATION.md](PART_9G_VALIDATION.md))
+
+| Finding | Status | Evidence |
+| --- | --- | --- |
+| F26-12 | **Closed — intentional limitation** | 10 of 14 routine movements are linked to a catalogue exercise. `jog`, `walk`, `stride` and `calf` stay generic routine guidance: there is no exact catalogue equivalent, and forcing an inexact link would mislead. All 14 keep their routine guide and artwork |
+| F26-17 | **Partly complete** | Automated Android instrumentation (API 28/35/36, light/dark/200 % text gym flows) and iOS simulator UI tests passed. Canonical emulator screenshots were regenerated. **Outstanding (owner):** physical TalkBack and VoiceOver, and owner visual approval of the 9E screens and the seven illustrations |
+| F26-18 | **Pre-merge part complete** | Full Android and Apple CI green on `16c4ed25` (cycle 3). The authentic signed upgrade 38 → 39 runs in the main publication job (PART_9G §6) |
+| F26-20 | Resolved in code; **physical timing outstanding (owner)** | Generation is off the UI thread. Desktop and emulator only; no Galaxy S24 or iPhone measurement is claimed |
+| F26-25 | **Confirmed intentional** | Beginner and returning runners are one level lighter, so their Quick and Standard plans may be identical. No artificial distinction added |
+| F26-26 | **Resolved** | ROWER equipment, Carioca metres per direction, B-skip manual-only and 382 catalogue entries are verified (PART_9G §2) |
+| F26-27 (new) | Accepted, Low (cosmetic) | Arms-only Quick is empty ("Quick · 0 min"); Standard is a 1-minute raise |
+| F26-28 (new) | Pre-existing 0.25 limitation, Low | Long sessions with very limited equipment are shorter than requested (e.g. 75-minute Q-Rope ≈ 15 min). Not caused by preparation |
+| F26-29 (new) | **Resolved (test-only)** | Three instrumentation flows still targeted retired 9E UI, and one assumed the first planned run is always upcoming. Fixed in `4a2b016b` and `16c4ed25` without weakening assertions |
+| F25-19 (0.25) | **Closed** | 20/20 passes since the 8G fix (PART_9G §4) |
+| Authentic 0.25-generated backup restore | **Outstanding (owner)** | Fixture-based 0.25-shaped restores pass. A backup actually produced by the published 0.25 app needs a device with KVM and the SAF picker; it is on the Galaxy S24 checklist |
