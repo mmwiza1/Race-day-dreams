@@ -123,7 +123,7 @@ class SupportingScreensReviewTest {
         compose.onNodeWithText("What access means").performScrollTo()
         compose.reviewRootCapture(context, "g1-data-sources-activity")
         compose.onNodeWithTag("settings-data").performScrollTo().performClick()
-        await("Review basic diagnostics")
+        await("Review diagnostics")
         compose.onNodeWithText("Find recording troubleshooting reports").performScrollTo()
         compose.reviewRootCapture(context, "g1-diagnostics")
         compose.onNodeWithTag("settings-training").performScrollTo().performClick()
