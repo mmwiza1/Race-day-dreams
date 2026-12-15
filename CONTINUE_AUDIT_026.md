@@ -17,8 +17,8 @@ Read this first to resume the audit without the original conversation.
 | A1 | Baseline, previous findings, feature inventory | **Done** |
 | A2 | Running, strength, bouldering, hybrid, catalogue | **Done** (`5e93ee18`) |
 | A3 | Analytics, persistence, integrations, performance, security | **Done** (this commit) |
-| A4 | UI/UX, accessibility, parity, architecture, CI | Next |
-| A5 | Nine journeys | Pending |
+| A4 | UI/UX, accessibility, parity, architecture, CI | **Done** |
+| A5 | Nine journeys | Next |
 | A6 | Findings register (md + csv), scorecards, remediation plan, owner acceptance, executive summary; finalise inventory outcomes | Pending |
 
 ## A1 evidence
@@ -89,12 +89,26 @@ UI evidence is the CI screenshots and instrumentation on `16c4ed25` and `3ac6a25
 | PA26-015 | Backup has no integrity check; a renamed optional key is silently dropped | Data integrity | Low |
 | PA26-016 | Android complete backup sits on "Record a run", not Settings; iOS has it in Settings | UI/UX / parity | Low |
 | PA26-017 | Implausible imported summaries still count in weekly distance (H22-09) | Unverified concern | Low |
+| PA26-018 | Android-only parallel implementations (Java gym execution persistence; past-workout log form) | Technical debt | Medium |
+| PA26-019 | iOS past-workout log cannot mark drop sets and lacks the prefill actions | Platform parity gap | Medium |
+| PA26-020 | Two similar prefill actions on the Android past-workout log | UI/UX friction | Low |
+| PA26-021 | Release version hard-coded in CI artifact names | Technical debt | Low |
+| PA26-022 | CI dependency downloads hit HTTP 429; zero-job red PR runs | Release infrastructure | Low |
+| PA26-023 | Android-only: run adjustment proposals, durability card, Health Intelligence, writing runs to the health store | Platform parity gap | Medium |
+| PA26-024 | Planned-run preparation panel test coverage depends on the calendar date | Test coverage gap | Low |
+
+## A4 evidence
+
+- UI_UX_AND_ACCESSIBILITY_AUDIT: 25 of 533 CI screenshots inspected as contact sheets, plus source accessibility checks.
+- PLATFORM_PARITY_MATRIX: 47 rows re-derived from the Android routes, `IosRoute.kt` and `IosScreens.kt`.
+- ARCHITECTURE_AND_CI_AUDIT: module sizes, parallel implementations, workflows, run history.
 
 ## Next actions
 
-A4:
-- UI/UX and accessibility from the 533 CI screenshots in `docs/screenshots/` plus source.
-- PLATFORM_PARITY_MATRIX (re-derive; do not trust `docs/PLATFORM_PARITY.md`).
-- ARCHITECTURE_AND_CI_AUDIT (workflows, the 0.26 run history, Maven Central rate limit, Apple simulator reliability, test-count reporting).
+A5: the nine journeys (R1–R3, S1–S3, B1–B3) plus cross-journey failure scenarios. Use production domain and persistence paths with deterministic dates:
 
-Then A5 (journeys) and A6 (consolidation).
+- `AdaptiveSimulation` (commonTest `org.racedaydreams.domain.coaching`) for running;
+- `GymProgrammeGenerator`, `GymNowWorkouts`, `StrengthPreparation`, `StrengthAnalyticsEngine` and the storage repositories for strength;
+- `ClimbingAnalytics`, the climbing storage and the backup round trip for bouldering.
+
+Classify every step (UI-CI / Domain / Persistence / Source / Simulated / Not executable). Then A6.
