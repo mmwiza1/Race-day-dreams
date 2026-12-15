@@ -18,8 +18,8 @@ Read this first to resume the audit without the original conversation.
 | A2 | Running, strength, bouldering, hybrid, catalogue | **Done** (`5e93ee18`) |
 | A3 | Analytics, persistence, integrations, performance, security | **Done** (this commit) |
 | A4 | UI/UX, accessibility, parity, architecture, CI | **Done** |
-| A5 | Nine journeys | Next |
-| A6 | Findings register (md + csv), scorecards, remediation plan, owner acceptance, executive summary; finalise inventory outcomes | Pending |
+| A5 | Nine journeys + failure scenarios | **Done** |
+| A6 | Findings register (md + csv), scorecards, remediation plan, owner acceptance, executive summary; finalise inventory outcomes | **Next** |
 
 ## A1 evidence
 
@@ -96,6 +96,12 @@ UI evidence is the CI screenshots and instrumentation on `16c4ed25` and `3ac6a25
 | PA26-022 | CI dependency downloads hit HTTP 429; zero-job red PR runs | Release infrastructure | Low |
 | PA26-023 | Android-only: run adjustment proposals, durability card, Health Intelligence, writing runs to the health store | Platform parity gap | Medium |
 | PA26-024 | Planned-run preparation panel test coverage depends on the calendar date | Test coverage gap | Low |
+| PA26-025 | A plan regenerated after a race puts a tempo the next day and a ~20 km long run inside the recovery window, against the app's own post-race guidance (R2) | Coaching correctness | **High** |
+| PA26-026 | Regenerating a plan mid-block collapses the marathon race-specific phase from 4 weeks to 3 days, so race-pace sessions are lost (R3) | Coaching correctness | Medium |
+| PA26-027 | The progression advisor never suggests an increase at loads of 9.5 kg or less; 0.5 kg rounding ignores the equipment; the reason text is misleading (S1) | Coaching correctness | Medium |
+| PA26-028 | Gym Now replacement list is empty for home equipment because measurement-changing alternatives are filtered out (S1) | UI/UX friction | Medium |
+| PA26-029 | Weekly review headline "Something may need adjusting" sits over "No adjustment required" | UI/UX friction | Low |
+| PA26-030 | Breaks shorter than 14 days get no return option and the next week still progresses | Coaching policy | Low |
 
 ## A4 evidence
 
@@ -103,12 +109,16 @@ UI evidence is the CI screenshots and instrumentation on `16c4ed25` and `3ac6a25
 - PLATFORM_PARITY_MATRIX: 47 rows re-derived from the Android routes, `IosRoute.kt` and `IosScreens.kt`.
 - ARCHITECTURE_AND_CI_AUDIT: module sizes, parallel implementations, workflows, run history.
 
+## A5 evidence
+
+- `user-journeys/`: R1–R3, S1–S3, B1–B3 and JOURNEY_COMPARISON (journey scorecard and cross-journey failure scenarios).
+- Tests:
+  - `sharedDomain/.../audit/Audit026RunningJourneysTest.kt` (R1–R3, R3 control)
+  - `Audit026StrengthJourneysTest.kt` (S1–S3, S1 replacement diagnostics)
+  - `sharedStorage/.../storage/audit/Audit026JourneyPersistenceTest.kt` (B1–B3, S3 persistence)
+- Output: `evidence/journeys-running.txt`, `journeys-strength.txt`, `journeys-persistence.txt`.
+- No step was executed through interactive UI. UI evidence is the CI screenshot renders (UI-CI).
+
 ## Next actions
 
-A5: the nine journeys (R1–R3, S1–S3, B1–B3) plus cross-journey failure scenarios. Use production domain and persistence paths with deterministic dates:
-
-- `AdaptiveSimulation` (commonTest `org.racedaydreams.domain.coaching`) for running;
-- `GymProgrammeGenerator`, `GymNowWorkouts`, `StrengthPreparation`, `StrengthAnalyticsEngine` and the storage repositories for strength;
-- `ClimbingAnalytics`, the climbing storage and the backup round trip for bouldering.
-
-Classify every step (UI-CI / Domain / Persistence / Source / Simulated / Not executable). Then A6.
+A6: write FINDINGS_REGISTER.md and .csv (all PA26 findings with the full evidence fields), FUNCTIONAL_AUDIT, PRODUCT_QUALITY_SCORECARD (including the journey scores from JOURNEY_COMPARISON), PRIORITISED_REMEDIATION_PLAN (5 groups), OUTSTANDING_OWNER_ACCEPTANCE and EXECUTIVE_SUMMARY. Finalise the outcomes in FEATURE_INVENTORY, update this file, push, and deliver the final report. Then stop.
