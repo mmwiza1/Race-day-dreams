@@ -168,7 +168,7 @@ three owner checkpoints in total, plus 9G.
 | D-7 | Relax the RPE requirement for numeric ramps (F26-02) | Approve, with conservative rules |
 | D-8 | Combine 9B–9D, and 9E–9F, into two continuous authorisations | Approve |
 
-## Status (updated after Parts 9B–9D)
+## Status (updated after Part 9G)
 
 | Part | Status | Evidence |
 |---|---|---|
@@ -176,8 +176,8 @@ three owner checkpoints in total, plus 9G.
 | 9B | Implemented, locally verified | `PART_9B_IMPLEMENTATION.md` |
 | 9C | Implemented, locally verified | `PART_9C_IMPLEMENTATION.md` |
 | 9D | Implemented, locally verified | `PART_9D_IMPLEMENTATION.md`, `SIMULATION_RESULTS.md`, `representative-outputs.md` |
-| 9E–9F | **Awaiting owner approval** | — |
-| 9G | Not started | — |
+| 9E–9F | Approved | `PART_9E_IMPLEMENTATION.md`, `PART_9F_IMPLEMENTATION.md` |
+| 9G | **Published and verified** as 0.26.0-test1 / 39 from main `3ac6a252`. Owner and physical-device acceptance outstanding | `PART_9G_VALIDATION.md`, `RELEASE_ACCEPTANCE_0.26.md` |
 
 Owner decisions D-1 to D-8 were approved with Prompt 2. D-3, D-4 and D-5 were amended. Their
 implementation is recorded in the part documents. D-5 needs a further decision: see

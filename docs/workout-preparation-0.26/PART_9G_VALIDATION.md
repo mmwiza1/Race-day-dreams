@@ -248,4 +248,89 @@ That is **20 passes out of 20** since the 8G synchronisation fix, which meets th
 
 ## 6. Signed upgrade, merge, publication and artifacts
 
-_To be completed after publication._
+### Merge
+
+| Item | Value |
+|---|---|
+| PR #69 head at merge | `cdaf3a03d3719bc46fe79f3c2847ae74872616a0` (squash merge locked to this SHA) |
+| Merge commit on main | `3ac6a25286a08aebdab2428a1f8072cdcadf71a7` ("Race Day Dreams 0.26.0-test1: intelligent workout preparation (#69)") |
+| Previous main | `76c8db99` |
+| Tree check | Main tree `ef56a030` equals the PR head tree. Compared with the validated source `16c4ed25`, only `docs/` differs: the bot screenshot commit `c6a4d88a` and the `[skip ci]` documentation commit `cdaf3a03` |
+
+### Publication run on main (run 49448212942)
+
+The main push repeats the full matrix before publishing, which the established workflow requires. Published artifacts must come from one main-branch run, so the PR run's binaries cannot be reused (same reasoning as 0.25, `PART_8H_VALIDATION.md`).
+
+| Job | Result |
+|---|---|
+| formatting, guidance-completeness | success |
+| build (28), build (35, including the optimised gate and the throwaway-key upgrade rehearsal), build (36) | success |
+| apple / apple-device, apple / apple-shared | success |
+| android-shared, canonical-screenshots, bootstrap-verified-download-alias | skipped (normal on a main push) |
+| publish-test-release, attempt 1 (job 152247090959) | **failure, environmental.** Its first step, the instruction-coverage gate, could not download `error_prone_annotations:2.3.1`: Maven Central returned HTTP 429 Too Many Requests 21 times. Signing, the upgrade check and publication were all skipped, and no release asset changed |
+| publish-test-release, attempt 2 (job 152249181371, rerun of the failed job only) | success, 03:52–03:56 UTC |
+
+There was one targeted retry and no repeat of any passing job.
+
+### Authentic signed in-place upgrade 38 → 39 (publish job, before publication)
+
+The baseline came from the live update manifest: the published `Race-Day-Dreams-0.25.0-test1.apk`, SHA-256 `024575d2313c1869b6173ec4b0a7bec97c644308d64e92ca29a4241dfe0b9382`, which matches the 0.25 published checksum. The verifier checked it against the certificate pin before use.
+
+```
+SIGNED_UPGRADE both APKs are org.racedaydreams, signed by e7af758a…d929d; versionCode 38 -> 39
+SIGNED_UPGRADE baseline 38 launched, showed its window and did not crash
+UPGRADE_SNAPSHOT 1 databases, 70 tables, 45 rows, 1 preference files; integrity ok and 0 foreign-key violations
+SIGNED_UPGRADE updated in place: uid 10148 and first install 2026-12-15 03:55:52 kept
+UPGRADE_COMPARE identical: all 45 existing rows and every preference kept
+SIGNED_UPGRADE candidate 39 launched, showed its window and did not crash
+UPGRADE_SNAPSHOT 1 databases, 70 tables, 45 rows, 1 preference files; integrity ok and 0 foreign-key violations
+UPGRADE_COMPARE preserved: all 45 existing rows and every preference kept
+SIGNED_UPGRADE PASSED 38 -> 39
+```
+
+The APK tested in this step is the one that was published: the publish step uploads `build/distribution/app.apk` without rebuilding it. The table count did not change (70 → 70), consistent with schema version 20 being unchanged.
+
+### Independent verification of the downloaded published artifacts
+
+Every asset was downloaded through the GitHub release-asset API, away from the workflow, and checked locally.
+
+| Check | Result |
+|---|---|
+| Release | `development`, "Latest Development Build", prerelease, not marked latest. It is the only release; the only tag is `development` → `3ac6a252`. No stable release or tag was created |
+| APK | `Race-Day-Dreams-0.26.0-test1.apk`, 29,576,214 bytes |
+| APK SHA-256 | `49c4213d47b1dbb0a3316e8061f388ee54c0c2914911cdb6b6ec17957938077b`; matches `.sha256`, `latest-update.json` and build-info |
+| Latest alias | `Race-Day-Dreams-latest-test.apk` is byte-identical (`cmp`), and so is its checksum |
+| Identity (`aapt2 dump badging`) | `org.racedaydreams`, versionCode 39, versionName `0.26.0-test1`; no `debuggable` attribute in the manifest |
+| Signing (`apksigner verify`) | Verified with the v3 scheme, 1 signer, CN=Race Day Dreams. Certificate SHA-256 `e7af758a8ff6732ee5fd2e19ab34a85bad1d283ec8b277d83813d7c66afd929d`, equal to `config/android-signing-certificate.sha256` |
+| Update manifest | `latest-update.json`: versionCode 39, apkBytes 29,576,214, minSdk 28, commit `3ac6a252`, certificate pinned |
+| iOS simulator zip | SHA-256 `e7573875797109111ed5955c1733432de1f5eb9fd372a19f849542e5bb0215eb`; versioned file equals latest |
+| iPhone arm64 zip (unsigned) | SHA-256 `fb2c1e0c98cf0ac73db5006cf4641ce773ad7a9025ac5e0f349e9b20cbbc1225`; versioned file equals latest |
+| iPhone .ipa (unsigned) | SHA-256 `6514838734b89ca317f82b8f9f5e7b664511b13a54f7f308a2271ba3d9f63616`; versioned file equals latest. Its Info.plist reads `org.racedaydreams.ios`, 0.26.0 (39) |
+| Build info | Versioned and latest copies are identical. All binaries come from commit `3ac6a252`, run 49448212942 |
+
+### APK size
+
+| | 0.25.0-test1 / 38 | 0.26.0-test1 / 39 | Change |
+|---|---|---|---|
+| APK file | 29,104,772 | 29,576,214 | **+471,442 (+1.62 %)** |
+| WebP artwork (compressed in zip) | 19,006,676 | 19,362,344 | +355,668, exactly the seven new illustrations |
+| DEX | 7,084,320 | 7,198,824 | +114,504 (preparation engine and UI) |
+| Native libraries | 37,392 | 37,392 | 0 |
+| Other resources and metadata | 2,872,959 | 2,875,206 | +2,247 |
+
+The earlier estimate was about 29.6 MB, and the actual size is 29.58 MB. There is no unexplained growth. Development-only material is not in the APK: the reference library, contact sheets, research, review screenshots and desktop renderers all live under `docs/` or outside the app module.
+
+### Downloads
+
+- Versioned APK: https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-0.26.0-test1.apk
+- Latest APK: https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-latest-test.apk
+- Release page: https://github.com/mmwiza1/Race-day-dreams/releases/tag/development
+
+### Final status
+
+**PUBLISHED AND VERIFIED — PHYSICAL-DEVICE OR OWNER ACCEPTANCE OUTSTANDING.** Every mandatory automated, signing, upgrade and integrity condition passed. These remain outstanding and are not claimed as done:
+- the Galaxy S24 and iPhone checklists, including TalkBack and VoiceOver;
+- restoring a backup actually produced by 0.25 on a device;
+- owner visual approval of the seven illustrations and the preparation screens.
+
+They are listed in `RELEASE_ACCEPTANCE_0.26.md`.
