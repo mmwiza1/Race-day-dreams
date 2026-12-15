@@ -144,3 +144,218 @@ reset done
 10:28:10 back
 10:28:20 scroll down
 10:28:21 screenshot screens/e2-boulder-09-summary.png
+10:28:46 back
+10:28:52 back
+10:29:00 tap xy 980,2030
+10:29:06 tap xy 980,2030
+10:29:17 tap 'Gym now' at 584,804
+10:29:19 screenshot screens/e2-gym-01.png
+10:29:34 tap 'Design a workout for me' at 490,1835
+10:29:36 screenshot screens/e2-gym-02-design.png
+10:29:52 scroll down
+10:29:53 screenshot screens/e2-gym-03-design2.png
+10:30:11 tap xy 506,1128
+10:30:18 tap xy 506,1412
+10:30:24 scroll up
+10:30:36 tap '20 min' at 147,968
+10:30:44 scroll down
+10:30:51 scroll down
+10:30:53 screenshot screens/e2-gym-04-qrope-form.png
+10:31:11 tap 'Q-Rope' at 634,434
+10:31:18 scroll up
+10:31:33 tap 'Bodyweight' at 221,644
+10:31:35 screenshot screens/e2-gym-04-qrope-form.png
+10:31:52 tap 'Resistance bands' at 708,1106
+10:32:00 scroll down
+10:32:07 scroll down
+10:32:14 scroll down
+10:32:16 screenshot screens/tmpv.png
+10:32:33 tap 'Review suggested workout' at 540,2038
+10:32:39 screenshot screens/e2-gym-05-qrope-preview.png
+10:32:55 screenshot screens/e2-gym-05-qrope-preview.png
+10:33:03 scroll down
+10:33:25 scroll down
+10:33:31 screenshot screens/e2-gym-06-qrope-preview2.png
+10:33:45 tap 'Find alternative to Prone Y Raise' at 218,1177
+10:33:46 screenshot screens/e2-gym-07-alt.png
+10:34:07 scroll up
+10:34:15 scroll up
+10:34:22 scroll up
+10:34:31 tap 'Start this workout now' at 159,814
+10:34:34 screenshot screens/e2-gym-08-start.png
+10:34:53 tap xy 528,1476
+10:34:59 type '10'
+10:35:53 screenshot screens/e2-gym-09-set1.png
+10:36:58 tap xy 942,1300
+10:37:00 screenshot screens/e2-gym-09-set1.png
+10:37:10 tap xy 225,1665
+10:37:14 screenshot screens/e2-gym-10-repeat.png
+10:37:23 tap xy 942,1460
+10:37:28 screenshot screens/e2-gym-11-ex-done.png
+10:37:38 tap xy 612,550
+10:37:45 tap xy 528,1300
+10:37:48 type '12'
+10:37:54 tap xy 942,1300
+10:37:58 screenshot screens/e2-gym-12-pushup.png
+10:38:09 scroll down
+10:38:17 scroll down
+10:38:26 scroll down
+10:38:34 scroll down
+10:38:36 screenshot screens/e2-gym-13-bottom.png
+10:38:57 tap xy 275,1432
+10:39:02 screenshot screens/e2-gym-14-prep.png
+10:39:26 scroll down
+10:39:39 stap 'Finish and save workout' at 744,1862
+10:39:44 screenshot screens/e2-gym-15-finish.png
+10:40:05 tap 'Finish early and save' at 702,1387
+10:40:09 screenshot screens/e2-gym-16-summary.png
+10:40:35 tap 'Done' at 540,2027
+10:40:39 screenshot screens/e2-gym-17-after-done.png
+10:40:59 tap 'Edit workout choices' at 580,814
+10:41:23 tap 'Dumbbells' at 490,1551
+10:41:31 scroll down
+10:41:42 tap 'Q-Rope' at 667,1368
+10:41:46 tap 'Arms' -> NOT FOUND
+10:41:48 screenshot screens/e2-gym-18-db-arms-form.png
+10:42:08 scroll down
+10:42:18 tap 'Arms' at 822,1344
+10:42:25 scroll down
+10:42:34 scroll down
+10:42:43 tap 'Review suggested workout' at 540,2038
+10:42:49 screenshot screens/e2-gym-19-db-arms-preview.png
+10:43:07 tap 'Find alternative to Hammer Curl' at 218,2008
+10:43:08 screenshot screens/e2-gym-20-alt-hammer.png
+10:43:21 scroll down
+10:43:22 screenshot screens/e2-gym-20-alt-hammer.png
+10:43:41 scroll up
+10:43:48 scroll up
+10:43:51 tap 'Start' -> NOT FOUND
+10:43:56 screenshot screens/e2-gym-21-arms-live.png
+10:44:03 scroll down
+10:44:10 scroll down
+10:44:17 scroll down
+10:44:24 scroll down
+10:44:27 screenshot screens/e2-gym-22-arms-live-bottom.png
+10:44:45 tap 'How this workout was chosen' at 394,2027
+10:44:52 scroll down
+10:44:53 screenshot screens/e2-gym-23-how-chosen.png
+10:45:20 tap 'Start generated workout' at 584,1455
+10:45:25 screenshot screens/e2-gym-24-arms-live.png
+10:45:43 scroll down
+10:45:51 scroll down
+10:45:58 scroll down
+10:46:04 tap xy 540,1100
+10:46:06 screenshot screens/e2-gym-25-arms-bottom.png
+10:46:27 tap 'Optional warm-up' at 283,1433
+10:46:31 screenshot screens/e2-gym-26-arms-warmup.png
+10:46:57 tap 'Warm-up and effort (optional)' at 558,800
+10:47:02 screenshot screens/e2-gym-27-warm-effort.png
+10:47:25 scroll up
+10:47:33 scroll up
+10:47:44 scroll up
+10:47:52 scroll up
+10:47:54 screenshot screens/e2-gym-28-arms-top-later.png
+10:48:22 tap 'Settings' at 1003,154
+10:48:25 screenshot screens/e3-settings-01.png
+10:48:43 tap 'Training' at 315,572
+10:48:47 screenshot screens/e3-settings-02-training.png
+10:49:03 scroll down
+10:49:05 screenshot screens/e3-settings-03-prep-pref.png
+10:51:14 back
+10:51:17 screenshot screens/e2-gym-29-back.png
+10:51:34 scroll down
+10:51:49 scroll down
+10:52:16 scroll down
+10:52:27 stap 'Discard' at 540,2038
+10:52:29 screenshot screens/e2-gym-30-discard.png
+10:52:43 tap 'Discard workout' at 741,1332
+10:52:45 screenshot screens/e2-gym-31-after-discard.png
+10:53:05 tap 'Done' at 540,1056
+10:53:09 tap 'Home' -> NOT FOUND
+10:53:19 back
+10:53:23 back
+10:53:40 tap 'Home' at 99,2082
+10:53:57 tap 'View workout details' at 518,1361
+10:53:59 screenshot screens/e2-run-01-details.png
+10:54:09 tap xy 540,1495
+10:54:10 screenshot screens/e2-run-02-prep-open.png
+10:54:20 scroll down
+10:54:22 screenshot screens/e2-run-03-prep-body.png
+10:54:36 tap 'Guide' at 170,1529
+10:54:38 screenshot screens/e2-run-04-prep-guide.png
+10:54:52 tap 'How to do it' at 438,692
+10:54:54 screenshot screens/e2-run-05-guide-how.png
+10:55:06 back
+10:55:15 scroll up
+10:55:27 tap 'Start with Live Coach' at 584,1267
+10:55:28 screenshot screens/e2-run-06-start.png
+10:55:43 tap 'Start GPS recording' at 593,1089
+10:55:44 screenshot screens/e2-run-07-perm.png
+10:55:58 tap 'DENY' at 610,1232
+10:56:00 screenshot screens/e2-run-08-denied.png
+10:56:12 scroll down
+10:56:20 screenshot screens/e2-run-09-denied-msg.png
+10:56:30 tap 'Start GPS recording' at 593,298
+10:57:05 tap 'ALLOW' at 595,986
+10:57:07 screenshot screens/e2-run-10-recording.png
+10:57:17 tap xy 795,1293
+10:57:24 screenshot screens/e2-run-10-recording.png
+10:57:37 screenshot screens/e2-run-11-rec2.png
+10:58:34 screenshot screens/e2-run-12-rec-moving.png
+10:58:47 tap xy 282,2038
+10:59:10 screenshot screens/e2-run-13-paused.png
+10:59:36 tap xy 282,2038
+11:00:08 screenshot screens/e2-run-14-resumed.png
+11:00:22 tap xy 315,1520
+11:00:24 screenshot screens/e2-run-15-route.png
+11:01:16 screenshot screens/e2-run-16-after-bg.png
+11:01:27 screenshot screens/e2-run-17-notification.png
+11:01:39 screenshot screens/e2-run-16-after-bg.png
+11:02:19 screenshot screens/e2-run-18-after-kill.png
+11:02:34 screenshot screens/e2-run-19-recovered.png
+11:02:50 scroll down
+11:02:58 tap 'Run now' -> NOT FOUND
+11:03:03 screenshot screens/e2-run-20-runnow-after-kill.png
+11:03:16 scroll up
+11:03:25 tap 'Start with Live Coach' at 584,1009
+11:03:31 screenshot screens/e2-run-21-livecoach-after-kill.png
+11:03:46 tap 'Recover recorded portion' at 540,1722
+11:03:54 screenshot screens/e2-run-22-recover.png
+11:04:10 scroll down
+11:04:12 screenshot screens/e2-run-23-detail2.png
+11:04:28 scroll down
+11:04:35 scroll down
+11:04:44 scroll down
+11:04:50 screenshot screens/e2-run-24-detail3.png
+11:04:59 scroll down
+11:05:07 scroll down
+11:05:15 scroll down
+11:05:22 scroll down
+11:05:30 screenshot screens/e2-run-25-detail4.png
+11:05:37 screenshot screens/e2-run-26-dream.png
+11:05:45 scroll down
+11:05:52 scroll down
+11:06:00 scroll down
+11:06:09 scroll down
+11:06:14 screenshot screens/e2-run-27-bottom.png
+11:06:24 scroll down
+11:06:31 scroll down
+11:06:38 scroll down
+11:06:54 screenshot screens/e2-run-28-actions.png
+11:07:05 scroll down
+11:07:13 scroll down
+11:07:20 scroll down
+11:07:27 scroll down
+11:07:34 screenshot screens/e2-run-29-actions2.png
+11:07:44 scroll down
+11:07:53 scroll down
+11:08:01 scroll down
+11:08:09 scroll down
+11:08:16 scroll down
+11:08:23 scroll down
+11:08:30 scroll down
+11:08:39 scroll down
+11:08:47 screenshot screens/e2-run-30-end.png
+11:08:57 scroll down
+11:09:04 scroll down
+11:09:09 screenshot screens/e2-run-31-end2.png

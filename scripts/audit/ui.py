@@ -39,13 +39,16 @@ def log(msg):
 
 
 def nodes():
-    for _ in range(3):
+    xml = ""
+    for _ in range(5):
         adb("shell", "rm", "-f", "/sdcard/ui.xml")  # never read a stale dump
         adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
         xml = adb("shell", "cat", "/sdcard/ui.xml")
         if "<hierarchy" in xml:
             break
         time.sleep(2)
+    if "<hierarchy" not in xml:
+        return []  # dump failed (screen never idle, e.g. a running clock); caller falls back to coordinates
     root = ET.fromstring(xml[xml.index("<hierarchy"):])
     result = []
     for n in root.iter("node"):
