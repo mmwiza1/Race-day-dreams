@@ -12,6 +12,7 @@ Usage (examples):
   ui.py type "42"                 # type text into the focused field
   ui.py shot name                 # screenshot -> $AUDIT_SHOTS/name.png
   ui.py scroll down|up
+  ui.py stap "Save"               # scroll down until visible, then tap
   ui.py back
   ui.py key ENTER
 """
@@ -39,6 +40,7 @@ def log(msg):
 
 def nodes():
     for _ in range(3):
+        adb("shell", "rm", "-f", "/sdcard/ui.xml")  # never read a stale dump
         adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
         xml = adb("shell", "cat", "/sdcard/ui.xml")
         if "<hierarchy" in xml:
@@ -78,6 +80,15 @@ def tap_xy(x, y):
     time.sleep(float(os.environ.get("AUDIT_WAIT", "3.5")))
 
 
+def main_scroll(direction):
+    size = adb("shell", "wm", "size").split()[-1].split("x")
+    w, h = int(size[0]), int(size[1])
+    y1, y2 = (int(h * 0.75), int(h * 0.3)) if direction == "down" else (int(h * 0.3), int(h * 0.75))
+    adb("shell", "input", "swipe", str(w // 2), str(y1), str(w // 2), str(y2), "400")
+    time.sleep(float(os.environ.get("AUDIT_WAIT", "3.5")) + 1)
+    log(f"scroll {direction}")
+
+
 def main():
     cmd, args = sys.argv[1], sys.argv[2:]
     if cmd == "dump":
@@ -96,6 +107,20 @@ def main():
         tap_xy(n["cx"], n["cy"])
         log(f"tap {args[0]!r} at {n['cx']},{n['cy']}")
         print(f"tapped {args[0]!r} at {n['cx']},{n['cy']}")
+    elif cmd == "stap":
+        # scroll down (up to 6 times) until the label is visible, then tap it
+        for _ in range(7):
+            hits = find(args[0])
+            if hits:
+                n = hits[0]
+                tap_xy(n["cx"], n["cy"])
+                log(f"stap {args[0]!r} at {n['cx']},{n['cy']}")
+                print(f"tapped {args[0]!r} at {n['cx']},{n['cy']}")
+                return
+            main_scroll("down")
+        print(f"NOT FOUND: {args[0]}")
+        log(f"stap {args[0]!r} -> NOT FOUND")
+        sys.exit(2)
     elif cmd == "xy":
         tap_xy(int(args[0]), int(args[1]))
         log(f"tap xy {args[0]},{args[1]}")
@@ -117,6 +142,8 @@ def main():
         time.sleep(1.5)
         log("back")
     elif cmd == "scroll":
+        main_scroll(args[0])
+    elif cmd == "_unused":
         size = adb("shell", "wm", "size").split()[-1].split("x")
         w, h = int(size[0]), int(size[1])
         y1, y2 = (int(h * 0.75), int(h * 0.3)) if args[0] == "down" else (int(h * 0.3), int(h * 0.75))

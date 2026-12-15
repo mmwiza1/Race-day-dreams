@@ -43,3 +43,104 @@
 10:07:29 screenshot screens/e1-r1-tab-Strength.png
 10:08:10 screenshot screens/e0-06-after-reset.png
 reset done
+10:12:43 tap 'Running + strength' at 340,1666
+10:12:51 screenshot screens/e1-hyb-01.png
+10:13:00 scroll down
+10:13:16 tap 'Why this status?' at 301,1807
+10:13:21 screenshot screens/e1-hyb-02-status-why.png
+10:13:28 tap 'Looks right' -> NOT FOUND
+10:13:34 screenshot screens/e1-hyb-03-goal.png
+10:13:56 scroll down
+10:14:06 stap 'Looks right' at 540,2124
+10:14:21 tap 'Half Marathon' at 540,1108
+10:14:31 tap 'specific race' at 540,1549
+10:14:37 screenshot screens/e1-hyb-04-goal-race.png
+10:14:46 tap xy 540,1880
+10:14:56 type 'Spring Half'
+10:15:00 key ESCAPE
+10:15:13 scroll down
+10:15:25 scroll down
+10:15:35 scroll down
+10:15:45 scroll down
+10:15:57 scroll down
+10:16:08 scroll down
+10:16:20 scroll down
+10:16:20 stap 'Choose race date' -> NOT FOUND
+10:16:27 screenshot screens/e1-hyb-05-datepicker.png
+10:16:37 tap xy 540,1306
+10:17:13 clear field
+10:17:18 type 'Spring Half'
+10:17:31 screenshot screens/tmp.png
+10:17:41 tap xy 540,1610
+10:17:45 screenshot screens/e1-hyb-05-datepicker.png
+10:17:53 tap xy 830,777
+10:17:59 tap xy 830,777
+10:18:05 tap xy 830,777
+10:18:10 tap xy 830,777
+10:18:12 screenshot screens/tmp.png
+10:18:19 tap xy 247,1338
+10:18:24 tap xy 815,1700
+10:18:32 tap xy 540,2005
+10:18:36 screenshot screens/e1-hyb-06-step2.png
+10:18:44 tap xy 540,1728
+10:18:49 screenshot screens/e1-hyb-07-step3.png
+10:18:56 tap xy 99,1696
+10:19:02 tap xy 745,1696
+10:19:09 scroll down
+10:19:11 screenshot screens/tmp.png
+10:19:15 screenshot screens/e1-hyb-08-week.png
+10:19:21 tap xy 540,1818
+10:19:25 screenshot screens/e1-hyb-09-review.png
+10:19:33 tap xy 540,1915
+10:19:43 screenshot screens/e1-hyb-10-home.png
+10:19:57 scroll down
+10:19:59 screenshot screens/e1-hyb-11-home2.png
+10:20:11 scroll down
+10:20:12 screenshot screens/e1-hyb-12-home3.png
+10:20:30 scroll down
+10:20:31 screenshot screens/e1-hyb-13-home4.png
+10:20:42 scroll down
+10:20:43 screenshot screens/e1-hyb-14-home5.png
+10:20:52 tap xy 980,2030
+10:20:56 screenshot screens/e1-hyb-15-strength.png
+10:21:08 scroll down
+10:21:09 screenshot screens/e1-hyb-16-strength2.png
+10:21:19 scroll down
+10:21:26 scroll down
+10:21:28 screenshot screens/e1-hyb-17-strength3.png
+10:21:55 tap 'Bouldering' at 180,1003
+10:21:58 screenshot screens/e2-boulder-01.png
+10:22:18 tap 'Start bouldering session' at 585,804
+10:22:20 screenshot screens/e2-boulder-02-live.png
+10:22:37 tap 'Add problem' at 587,1234
+10:22:38 screenshot screens/e2-boulder-03-add.png
+10:22:57 tap 'V2' at 234,876
+10:23:09 tap 'Save problem' at 732,2016
+10:23:18 tap 'Add problem' at 587,1234
+10:23:28 tap 'V3' at 387,876
+10:23:40 tap 'More attempts' at 848,1444
+10:23:50 tap 'More attempts' at 848,1444
+10:24:00 tap 'Save problem' at 732,2016
+10:24:10 tap 'Add problem' at 587,1234
+10:24:27 tap 'V4' at 540,876
+10:24:38 tap 'More attempts' at 848,1444
+10:24:50 tap 'More attempts' at 848,1444
+10:25:00 tap 'More attempts' at 848,1444
+10:25:13 tap 'More attempts' at 848,1444
+10:25:24 tap 'Not sent' at 795,1755
+10:25:35 tap 'Save problem' at 732,2016
+10:25:36 screenshot screens/e2-boulder-04-three.png
+10:26:14 screenshot screens/e2-boulder-05-after-kill.png
+10:26:29 tap xy 980,2030
+10:26:44 scroll down
+10:26:54 stap 'Bouldering' at 353,1857
+10:26:56 screenshot screens/e2-boulder-06-resume.png
+10:27:12 tap 'Resume session' at 584,870
+10:27:21 tap 'Finish and review' at 540,1432
+10:27:23 screenshot screens/e2-boulder-07-review.png
+10:27:41 scroll down
+10:27:51 stap 'Save session' at 540,2127
+10:27:53 screenshot screens/e2-boulder-08-saved.png
+10:28:10 back
+10:28:20 scroll down
+10:28:21 screenshot screens/e2-boulder-09-summary.png
