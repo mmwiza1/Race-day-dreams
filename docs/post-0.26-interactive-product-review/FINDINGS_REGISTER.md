@@ -2,7 +2,7 @@
 
 Source: interactive execution of the published **0.26.0-test1 / 39** APK on an Android API 28 emulator (see EMULATOR_ENVIRONMENT.md). Previous PA26 identifiers are kept; new findings use **UX26-###**. The CSV next to this file has every field.
 
-Severity counts (new findings): High 1, Low 22, Medium 4
+Severity counts (new findings): High 1, Low 23, Medium 5
 
 ## New findings
 
@@ -35,6 +35,8 @@ Severity counts (new findings): High 1, Low 22, Medium 4
 | UX26-025 | A one-attempt climb defaults to 'Sent', not 'Flash' | Usability friction | Low | P3 | High |
 | UX26-026 | The exercise library is hard to reach | Discoverability issue | Low | P3 | High |
 | UX26-027 | Mobility guide summaries use one template sentence | Usability friction | Low | P3 | High |
+| UX26-028 | Progress and Strength tiles break words in the middle | Visual inconsistency | Medium | P2 | High |
+| UX26-029 | 'Quick workout' touch target is below 48 dp | Accessibility defect | Low | P3 | High |
 
 ## Details
 
@@ -414,6 +416,34 @@ Severity counts (new findings): High 1, Low 22, Medium 4
 - **Root cause:** Generated summary wording for the 0.25 mobility batch.
 - **Recommendation:** Rewrite the summary sentence for the mobility entries; the steps below are already specific. (complexity: Small (content only))
 - **Regression test:** Catalogue lint: reject the template phrase.
+- **Confidence:** High
+
+### UX26-028 — Progress and Strength tiles break words in the middle
+
+- **Area / platform:** Progress overview, Strength dashboard / Android (observed); shared layout
+- **Class / severity / priority:** Visual inconsistency / Medium / P2
+- **Expected:** Numbers and units stay whole; a narrow tile wraps between words or stacks the tiles, as it already does at 200% text.
+- **Actual:** The three 'this week' tiles split words: '2 workout/s' in dark theme at default text size on a 411 dp wide screen; '2 worko/uts' and '1 sessio/n' at 360 dp with 130% text. The Strength buttons show 'Gym programm/e'. At 200% text the tiles stack vertically and read correctly.
+- **Reproduce:** Record two strength workouts → Progress → Overview. Or set Display size small/360 dp and Font size 130%.
+- **Source:** SharedDashboards.kt this-week tile row; Strength dashboard action row
+- **Evidence:** screens e3-dark-progress, e3-compact-progress, e3-compact-strength, e3-font200-progress
+- **Root cause:** Fixed three-column row with no minimum width or word-level wrapping; the stacked layout only triggers at very large font scales.
+- **Recommendation:** Switch to the stacked layout earlier (by available width per tile), or shorten values ('2 sessions' → '2'); keep words unbroken. (complexity: Small)
+- **Regression test:** Screenshot tests at 360 dp × 1.3 and 411 dp × 1.0 with plural values.
+- **Confidence:** High
+
+### UX26-029 — 'Quick workout' touch target is below 48 dp
+
+- **Area / platform:** Gym Now hub / Android (observed)
+- **Class / severity / priority:** Accessibility defect / Low / P3
+- **Expected:** Every action is at least 48 × 48 dp.
+- **Actual:** 'Quick workout' measures 992 × 103 px (≈ 37 dp high at 440 dpi). All other controls checked on the five tabs, Gym Now designer and Settings met 48 dp.
+- **Reproduce:** Strength → Gym now → measure 'Quick workout' in the accessibility tree.
+- **Source:** Gym Now hub text button
+- **Evidence:** evidence/a11y/gym-now-hub.xml
+- **Root cause:** Text button without minimum height.
+- **Recommendation:** Apply the 48 dp minimum height used elsewhere (CoachSpace.Touch). (complexity: Small)
+- **Regression test:** Touch-target assertion in the existing accessibility test.
 - **Confidence:** High
 
 ## Previous findings: interactive reproduction

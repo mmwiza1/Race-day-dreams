@@ -186,6 +186,17 @@ NEW = [
      "World's Greatest Stretch, Pigeon, Couch Stretch, Deep Squat Hold and Adductor Rockback all read 'X uses controlled range to practise …' (for example '…to practise hip external rotation stretch').",
      "Open any of the mobility guides above → How to do it.", "Mobility catalogue entries (summary field)", "screens guides/g35, g49–g52; evidence/guide-review.md",
      "Generated summary wording for the 0.25 mobility batch.", "Rewrite the summary sentence for the mobility entries; the steps below are already specific.", "Small (content only)", "Catalogue lint: reject the template phrase.", "High"],
+    ["UX26-028", "Progress and Strength tiles break words in the middle",
+     "Progress overview, Strength dashboard", "Android (observed); shared layout", "Visual inconsistency", "Medium", "P2",
+     "Numbers and units stay whole; a narrow tile wraps between words or stacks the tiles, as it already does at 200% text.",
+     "The three 'this week' tiles split words: '2 workout/s' in dark theme at default text size on a 411 dp wide screen; '2 worko/uts' and '1 sessio/n' at 360 dp with 130% text. The Strength buttons show 'Gym programm/e'. At 200% text the tiles stack vertically and read correctly.",
+     "Record two strength workouts → Progress → Overview. Or set Display size small/360 dp and Font size 130%.", "SharedDashboards.kt this-week tile row; Strength dashboard action row", "screens e3-dark-progress, e3-compact-progress, e3-compact-strength, e3-font200-progress",
+     "Fixed three-column row with no minimum width or word-level wrapping; the stacked layout only triggers at very large font scales.", "Switch to the stacked layout earlier (by available width per tile), or shorten values ('2 sessions' → '2'); keep words unbroken.", "Small", "Screenshot tests at 360 dp × 1.3 and 411 dp × 1.0 with plural values.", "High"],
+    ["UX26-029", "'Quick workout' touch target is below 48 dp",
+     "Gym Now hub", "Android (observed)", "Accessibility defect", "Low", "P3",
+     "Every action is at least 48 × 48 dp.", "'Quick workout' measures 992 × 103 px (≈ 37 dp high at 440 dpi). All other controls checked on the five tabs, Gym Now designer and Settings met 48 dp.",
+     "Strength → Gym now → measure 'Quick workout' in the accessibility tree.", "Gym Now hub text button", "evidence/a11y/gym-now-hub.xml",
+     "Text button without minimum height.", "Apply the 48 dp minimum height used elsewhere (CoachSpace.Touch).", "Small", "Touch-target assertion in the existing accessibility test.", "High"],
 ]
 
 # Previous PA26 findings: interactive reproduction status.

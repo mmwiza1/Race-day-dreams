@@ -511,3 +511,46 @@ reset done
 14:17:04 screenshot screens/tmpc.png
 14:19:23 screenshot screens/tmpc.png
 14:30:23 screenshot screens/tmpc.png
+14:37:01 screenshot screens/tmpc.png
+14:37:59 tap 'How to do it' at 438,692
+14:39:22 tap 'How to do it' at 438,692
+14:40:41 tap 'How to do it' at 438,791
+14:42:05 tap 'How to do it' at 438,593
+14:43:24 tap 'How to do it' at 438,791
+14:44:41 tap 'How to do it' at 438,593
+14:45:59 tap 'How to do it' at 438,593
+14:47:16 tap 'How to do it' at 438,593
+14:48:34 tap 'How to do it' at 438,593
+14:50:02 tap 'How to do it' at 438,593
+14:51:28 tap 'How to do it' at 438,593
+14:52:52 tap 'How to do it' at 438,593
+14:54:18 tap 'How to do it' at 438,593
+14:55:39 tap 'How to do it' at 438,593
+14:56:59 tap 'How to do it' at 438,692
+14:58:19 tap 'How to do it' at 438,593
+14:59:52 tap 'How to do it' at 438,593
+15:01:13 tap 'How to do it' at 438,692
+15:02:41 tap 'How to do it' at 438,593
+15:03:56 tap 'How to do it' at 438,593
+15:05:10 tap 'How to do it' at 438,593
+15:06:39 tap 'How to do it' at 438,692
+15:10:10 tap 'How to do it' at 438,593
+15:11:28 tap 'How to do it' at 438,692
+15:12:41 tap 'How to do it' at 438,791
+15:13:55 tap 'How to do it' at 438,692
+15:15:26 tap 'How to do it' at 438,593
+15:16:36 tap 'How to do it' at 438,593
+15:17:49 tap 'How to do it' at 438,593
+15:19:08 tap 'How to do it' at 438,593
+15:20:28 tap 'How to do it' at 438,593
+15:21:42 tap 'How to do it' at 438,593
+15:22:56 tap 'How to do it' at 438,791
+15:24:12 tap 'How to do it' at 438,593
+15:25:25 tap 'How to do it' at 438,593
+15:26:41 tap 'How to do it' at 438,593
+15:28:03 tap 'How to do it' at 438,593
+15:29:30 tap 'How to do it' at 438,692
+15:30:42 tap 'How to do it' at 438,593
+15:32:03 tap 'How to do it' at 438,593
+15:33:22 tap 'How to do it' at 438,593
+15:36:23 tap 'How to do it' at 438,593
