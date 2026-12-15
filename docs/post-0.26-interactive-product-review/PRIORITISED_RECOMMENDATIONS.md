@@ -12,6 +12,7 @@ Based on interactive findings (UX26-###), reproduced PA26 findings and competito
 | 1.4 | **Consistent working-set definition** for drop sets across the summary, history and Progress. | UX26-012 | Analytics trust | Small | Low | Presenter tests | No |
 | 1.5 | **Post-race recovery and marathon phase on regeneration** (from PR #72). | PA26-025, PA26-026 | Prevents a materially wrong prescription | Medium | Medium | Coaching simulations | No |
 | 1.6 | **Light-dumbbell progression** (from PR #72). | PA26-027 | Home lifters can progress | Small | Low | Progression tests | No |
+| 1.7 | **Discard a live recording.** Add 'Discard recording' to the recorder's Finish dialog and prompt before saving a run under 100 m. | UX26-030 (with UX26-002) | Stops accidental runs becoming permanent training data and polluting weekly counts | Small | Low | Instrumentation: start → discard → no activity stored | Recommended (S24) |
 
 ## 2. High-value quality-of-life improvements (low effort)
 
@@ -25,6 +26,9 @@ Based on interactive findings (UX26-###), reproduced PA26 findings and competito
 | 2.6 | Clear the stale location message; show the denial message on screen; m:ss countdown. | UX26-008/009/010 | Small |
 | 2.7 | Done → Gym Now hub, not the generated preview. | UX26-014 | Small |
 | 2.8 | Move the complete backup into Settings; show a restore result dialog. | PA26-016, UX26-022 | Small |
+| 2.10 | Edit or remove a saved set during the live workout (same ⋮ menu as the history editor); label the set check mark. | UX26-032 | Small–Medium |
+| 2.11 | Persist an in-progress onboarding draft; numeric keyboards on the baseline fields. | UX26-034 | Small |
+| 2.12 | Offer a treadmill/manual log in Run now, not only below the fold on Live Coach. | R1 journey (F-025) | Small |
 | 2.9 | Exercise library shortcut on Strength and Gym Now; illustration on the guide Overview tab; correct category label. | UX26-026, UX26-017 | Small |
 
 ## 3. Coaching improvements
@@ -33,6 +37,8 @@ Based on interactive findings (UX26-###), reproduced PA26 findings and competito
 |---|---|---|---|
 | 3.1 | Multiple race goals (A/B races) with taper/recovery interplay. | PA26-007 | Large |
 | 3.2 | One preparation option for beginners when the modes are identical, with the reason shown. | UX26-016 / F26-25 | Small |
+| 3.4 | Make 'Not feeling 100%?' offer a short tired/unwell/sore adjustment (1–3 days lighter) or rename it to what it opens. | UX26-031 | Small–Medium |
+| 3.5 | Default the runs-per-week step to the baseline's value (the R1 baseline said 2; the wizard preselected 3). | R1 journey | Small |
 | 3.3 | Label week-1 "Long run" sessions as "Longer easy run" when they equal the easy run. | R1 journey | Small |
 
 ## 4. Analytical improvements
@@ -51,6 +57,7 @@ Based on interactive findings (UX26-###), reproduced PA26 findings and competito
 | 5.2 | Climbing on the starting path and on Home. | PA26-009 | Small |
 | 5.3 | Fuzzy search; dismiss the keyboard on search. | UX26-018 | Small |
 | 5.4 | Wording and colour fixes: onboarding "Performance-focused"; neutral recovery banner; "runner mobility" title; equipment casing; Flash default at 1 attempt; specific "no warm-up" reason. | UX26-019/020/023/024/025 | Small |
+| 5.6 | Drop the ' each' suffix for single-implement exercises (Goblet Squat '10 each'). | UX26-033 | Small |
 | 5.5 | Large-text and dark-mode issues from E3 (see FINDINGS_REGISTER). | E3 | Small |
 
 ## 6. Competitive feature gaps (optional; decide deliberately)
@@ -68,9 +75,18 @@ Based on interactive findings (UX26-###), reproduced PA26 findings and competito
 - Log, rather than swallow, exceptions in UI coordinators.
 - Keep the interactive audit harness (`scripts/audit/ui.py`) development-only.
 
+## 8. Optional future development
+
+| # | Idea | Rationale | Recommendation |
+|---|---|---|---|
+| 8.1 | Colour-circuit grades for climbing gyms | Many beginner gyms grade by colour; B1 could only choose Ungraded | Consider with 6.1 |
+| 8.2 | Beginner glossary for climbing and strength terms (send, flash, RPE) | B1/S1 met jargon without explanation; the in-dialog flash definition shows the pattern works | Small; worth doing |
+| 8.3 | Short-term fatigue adjustment as a general feature across disciplines | Extends 3.4 | Decide after 3.4 |
+| 8.4 | Health Connect import of treadmill runs from gym equipment | Removes manual entry for R1-type users | Only after physical validation of Health Connect |
+
 ## Low-effort, high-value
 
-1.1, 1.4, 2.1, 2.3, 2.4, 2.5, 2.6, 2.7, 4.1 and 5.1 are each Small and address frequently encountered issues.
+1.1, 1.4, 1.7, 2.1, 2.3, 2.4, 2.5, 2.6, 2.7, 2.11, 2.12, 4.1, 5.1 and 5.6 are each Small and address frequently encountered issues.
 
 ## Expensive with limited benefit
 
