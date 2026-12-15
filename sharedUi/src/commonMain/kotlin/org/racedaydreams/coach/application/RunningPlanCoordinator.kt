@@ -51,19 +51,19 @@ class RunningPlanCoordinator(
                             "hasRaceGoal" to (profile.raceGoal() != null),
                         ),
                 ) {
-                OriginalTrainingPlanGenerator()
-                    .generate(
-                        PlanRequest(
-                            profile,
-                            baseline,
-                            today(),
-                            unavailable,
-                            coaching.strength(),
-                            schedule?.maximumMinutes,
-                            schedule?.distribution ?: "BALANCED",
-                            PlanRequest.recentLongestKm(activities.activities(), today()),
+                    OriginalTrainingPlanGenerator()
+                        .generate(
+                            PlanRequest(
+                                profile,
+                                baseline,
+                                today(),
+                                unavailable,
+                                coaching.strength(),
+                                schedule?.maximumMinutes,
+                                schedule?.distribution ?: "BALANCED",
+                                PlanRequest.recentLongestKm(activities.activities(), today()),
+                            )
                         )
-                    )
                 }
             val versions = coaching.versions()
             val responses = coaching.responses().associateBy { it.activityId() }

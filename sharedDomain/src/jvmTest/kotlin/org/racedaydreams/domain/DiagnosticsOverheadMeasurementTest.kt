@@ -35,8 +35,10 @@ class DiagnosticsOverheadMeasurementTest {
         val start = System.nanoTime()
         repeat(events) { journal.add(sample(it + 2_000)) }
         val perEventMicros = (System.nanoTime() - start) / 1_000.0 / events
-        println("DIAG journal.add: %.2f µs/event, retained=%d, estimatedBytes=%d"
-            .format(perEventMicros, journal.size, journal.estimatedBytes))
+        println(
+            "DIAG journal.add: %.2f µs/event, retained=%d, estimatedBytes=%d"
+                .format(perEventMicros, journal.size, journal.estimatedBytes)
+        )
         assertTrue(journal.size <= 500 && journal.estimatedBytes <= 512 * 1024)
         assertTrue(perEventMicros < 500, "journal add regressed: $perEventMicros µs")
     }
@@ -49,23 +51,39 @@ class DiagnosticsOverheadMeasurementTest {
                 object : DiagnosticSink {
                     override fun nowMillis() = 0L
 
-                    override fun record(event: DiagnosticEvent) = Unit // the Android sink only enqueues
+                    override fun record(event: DiagnosticEvent) =
+                        Unit // the Android sink only enqueues
                 }
-            repeat(5_000) { Diagnostics.record("strength", "op", DiagnosticOutcome.COMPLETED, context = mapOf("n" to it)) }
+            repeat(5_000) {
+                Diagnostics.record(
+                    "strength",
+                    "op",
+                    DiagnosticOutcome.COMPLETED,
+                    context = mapOf("n" to it),
+                )
+            }
             val calls = 50_000
             val start = System.nanoTime()
             repeat(calls) {
-                Diagnostics.record("strength", "gym_now_generation", DiagnosticOutcome.COMPLETED,
-                    context = mapOf("requestedMinutes" to 30, "exercises" to 5))
+                Diagnostics.record(
+                    "strength",
+                    "gym_now_generation",
+                    DiagnosticOutcome.COMPLETED,
+                    context = mapOf("requestedMinutes" to 30, "exercises" to 5),
+                )
             }
             val perCallMicros = (System.nanoTime() - start) / 1_000.0 / calls
             val errorStart = System.nanoTime()
             repeat(5_000) {
                 DiagnosticSanitizer.message(
-                    "Request failed for content://x/y/z id 3f2b8c1e-1d2a-4b3c-9d8e-0123456789ab")
+                    "Request failed for content://x/y/z id 3f2b8c1e-1d2a-4b3c-9d8e-0123456789ab"
+                )
             }
             val sanitiseMicros = (System.nanoTime() - errorStart) / 1_000.0 / 5_000
-            println("DIAG record(): %.2f µs/call; sanitiser: %.2f µs/message".format(perCallMicros, sanitiseMicros))
+            println(
+                "DIAG record(): %.2f µs/call; sanitiser: %.2f µs/message"
+                    .format(perCallMicros, sanitiseMicros)
+            )
             assertTrue(perCallMicros < 500)
         } finally {
             Diagnostics.sink = previous

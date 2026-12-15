@@ -34,8 +34,14 @@
   (strict). So instant heart-rate records are valid; instant distance records are not.
 - **Regression test:** `HealthConnectGatewayTest.testInstantaneousHeartRateRecordNoLongerBlocksLaterRuns`
   injects an instant heart-rate record before a new run and passes with the fix: the run imports
-  and the cursor advances. Removed check: the 0.26.0 `check(... end > start)` would throw for this
-  input by inspection. The test was not re-executed against reverted 0.26.0 code.
+  and the cursor advances.
+- **Reproduced against the unmodified 0.26.0 code (final validation, 15 Dec 2026):** a temporary
+  git worktree at `17f1f880` (published 0.26.0 source, main untouched) received only the same
+  test scenario, adapted to the 0.26.0 test helpers
+  ([patch](evidence/old-code-reproduction-test.patch)). On the API 28 emulator it **failed**:
+  `expected:<SUCCESS> but was:<FAILED>` ([result](evidence/old-code-0.26.0-result.xml)). The
+  same scenario **passes** on the corrected branch, together with the other 35 focused tests
+  ([result](evidence/branch-focused-instrumentation-result.xml)). The worktree was then removed.
 - **Timeline:** one pipeline change in the window, and the last success one day after it shipped.
 - **Owner symptoms:** all permissions granted, foreground, every provider affected, an update did
   not help. Each of these is predicted by the mechanism.

@@ -1,8 +1,5 @@
 package org.racedaydreams.coach.application
 
-import org.racedaydreams.domain.diagnostics.DiagnosticOutcome
-import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
-import org.racedaydreams.domain.diagnostics.Diagnostics
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -17,6 +14,9 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.racedaydreams.coach.CoachUiState
+import org.racedaydreams.domain.diagnostics.DiagnosticOutcome
+import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
+import org.racedaydreams.domain.diagnostics.Diagnostics
 
 /**
  * Serialises application commands across features and publishes one coherent read model.

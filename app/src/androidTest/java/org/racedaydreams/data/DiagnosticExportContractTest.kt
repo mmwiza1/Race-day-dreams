@@ -73,4 +73,32 @@ class DiagnosticExportContractTest {
         assertTrue(after.none { it.operation == "run_import" })
         assertTrue(after.any { it.operation == "history_cleared" })
     }
+
+    @Test
+    fun clearingDiagnosticHistoryLeavesTrainingDataAndPreferencesUntouched() {
+        AndroidDiagnostics.install(context)
+        val sensors = context.getSharedPreferences("run-sensors", android.content.Context.MODE_PRIVATE)
+        val coach = context.getSharedPreferences("live-coach", android.content.Context.MODE_PRIVATE)
+        sensors.edit().putBoolean("auto-pause", true).putString("hr-device", "AA:BB").commit()
+        coach.edit().putString("diagnostic-clear-probe", "kept").commit()
+        val database = context.getDatabasePath("racedaydreams.db")
+        val dbBefore = if (database.isFile) database.readBytes().contentHashCode() else null
+        val probe = File(context.filesDir, "diagnostic-clear-probe.txt").apply { writeText("training") }
+        Diagnostics.record(DiagnosticSubsystem.HEALTH_CONNECT, "run_import", DiagnosticOutcome.FAILED)
+        AndroidDiagnostics.drain()
+
+        AndroidDiagnostics.clear(context)
+        AndroidDiagnostics.drain()
+
+        assertTrue(sensors.getBoolean("auto-pause", false))
+        assertEquals("AA:BB", sensors.getString("hr-device", null))
+        assertEquals("kept", coach.getString("diagnostic-clear-probe", null))
+        assertEquals("training", probe.readText())
+        assertEquals(dbBefore, if (database.isFile) database.readBytes().contentHashCode() else null)
+        assertTrue(AndroidDiagnostics.events().none { it.operation == "run_import" })
+
+        sensors.edit().remove("auto-pause").remove("hr-device").commit()
+        coach.edit().remove("diagnostic-clear-probe").commit()
+        probe.delete()
+    }
 }

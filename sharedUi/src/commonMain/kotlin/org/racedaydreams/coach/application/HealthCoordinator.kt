@@ -73,7 +73,10 @@ class HealthCoordinator(
         }
     }
 
-    private fun requestCheck(manual: Boolean = false, trigger: String = if (manual) "manual" else "permission") {
+    private fun requestCheck(
+        manual: Boolean = false,
+        trigger: String = if (manual) "manual" else "permission",
+    ) {
         val gateway = health as? ForegroundHealthGateway ?: return
         startupChecked = true
         wantsBody = wantsBody || manual
@@ -227,7 +230,8 @@ class HealthCoordinator(
                             operations
                                 .commitExternalUpdate(generation, validate, write) { it.any }
                                 .also { changes ->
-                                    // Persistence finished; the read model refreshes only on change.
+                                    // Persistence finished; the read model refreshes only on
+                                    // change.
                                     Diagnostics.record(
                                         DiagnosticSubsystem.HEALTH_CONNECT,
                                         "import_persisted",

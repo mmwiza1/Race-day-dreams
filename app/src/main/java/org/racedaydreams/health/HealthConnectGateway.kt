@@ -33,7 +33,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.toKotlinInstant
-import org.racedaydreams.domain.diagnostics.DiagnosticOutcome
 import org.racedaydreams.data.DevelopmentStore
 import org.racedaydreams.data.SqliteBodyMeasurementsRepository
 import org.racedaydreams.domain.activity.ActivityLap
@@ -41,6 +40,7 @@ import org.racedaydreams.domain.activity.ActivityRecord
 import org.racedaydreams.domain.activity.RunEnvironment
 import org.racedaydreams.domain.activity.SourceIdentity
 import org.racedaydreams.domain.body.BodyWeight
+import org.racedaydreams.domain.diagnostics.DiagnosticOutcome
 import org.racedaydreams.domain.health.HealthImportPolicy
 import org.racedaydreams.domain.health.HealthImportRepository
 import org.racedaydreams.domain.health.HealthReadPolicy
@@ -313,7 +313,10 @@ internal constructor(
             HealthAvailability.AVAILABLE -> Unit
         }
         report.stage = STAGE_PERMISSIONS
-        report.put("permissions", granted.intersect(ALL_PERMISSIONS + HISTORY_PERMISSION).map(::permissionLabel).sorted())
+        report.put(
+            "permissions",
+            granted.intersect(ALL_PERMISSIONS + HISTORY_PERMISSION).map(::permissionLabel).sorted(),
+        )
         if (EXERCISE_PERMISSION !in granted)
             return result(
                 HealthSyncStatus.PERMISSION_REQUIRED,
@@ -367,7 +370,8 @@ internal constructor(
         )
         if (repair) onRecovery()
         val queryStart =
-            if (repair && hasHistory) minOf(start, existing.values.minOfOrNull { it.start() } ?: start)
+            if (repair && hasHistory)
+                minOf(start, existing.values.minOfOrNull { it.start() } ?: start)
             else start
         report.put("queryWindowStart", queryStart.toString())
         report.put("queryWindowEnd", now.toString())
@@ -502,7 +506,8 @@ internal constructor(
                             pending,
                             delta.deferred,
                             checkedAt = completed,
-                            metricRetry = retry.take(HealthConnectRunCheckpoint.MAX_METRIC_RETRY).toSet(),
+                            metricRetry =
+                                retry.take(HealthConnectRunCheckpoint.MAX_METRIC_RETRY).toSet(),
                         )
                         .encode()
                 val applied =
@@ -529,16 +534,21 @@ internal constructor(
         report.put("imported", changes.added)
         report.put("updated", changes.edited)
         report.put("removed", changes.removed)
-        report.put("unchangedOrDuplicate", (staged.size - changes.added - changes.edited).coerceAtLeast(0))
+        report.put(
+            "unchangedOrDuplicate",
+            (staged.size - changes.added - changes.edited).coerceAtLeast(0),
+        )
         report.put("metricRetryPending", retry.size)
 
         val updated = staged.associateBy { it.source().recordId() }
-        val recentCount = ((existing - delta.deleted) + updated).values.count { it.start() >= start }
+        val recentCount =
+            ((existing - delta.deleted) + updated).values.count { it.start() >= start }
         val hasDistance = RunMetric.DISTANCE in metrics
         val olderUnavailable =
             pending.isNotEmpty() || !hasHistory && existing.values.any { it.start() < start }
         val windowText =
-            if (hasHistory) "up to 12 weeks" else "the last 29 days (extended history is not enabled)"
+            if (hasHistory) "up to 12 weeks"
+            else "the last 29 days (extended history is not enabled)"
         val parts =
             mutableListOf(
                 "Your history includes $recentCount Health Connect runs from $windowText. Review the recorded baseline before using it."
@@ -547,7 +557,8 @@ internal constructor(
             parts.add(
                 "Distance permission is missing; unavailable distances remain blank. Previously imported distance is retained."
             )
-        if (RunMetric.HEART_RATE !in metrics) parts.add("Heart rate is optional and was not refreshed.")
+        if (RunMetric.HEART_RATE !in metrics)
+            parts.add("Heart rate is optional and was not refreshed.")
         if (olderUnavailable)
             parts.add(
                 "Some associated metrics could not be refreshed with the current permissions and were retained."
@@ -579,11 +590,14 @@ internal constructor(
     private fun persist(report: SyncReport, outcome: HealthSyncResult, previous: HealthSyncState) {
         try {
             val at = clock.instant()
-            val ok = outcome.status == HealthSyncStatus.SUCCESS || outcome.status == HealthSyncStatus.PARTIAL
+            val ok =
+                outcome.status == HealthSyncStatus.SUCCESS ||
+                    outcome.status == HealthSyncStatus.PARTIAL
             val failed = outcome.status == HealthSyncStatus.FAILED
             report.put("status", outcome.status.name)
             report.put("durationMillis", report.elapsedMillis())
-            if (!failed && !ok) report.event(DiagnosticOutcome.SKIPPED, outcome.status.name.lowercase())
+            if (!failed && !ok)
+                report.event(DiagnosticOutcome.SKIPPED, outcome.status.name.lowercase())
             else if (ok)
                 report.event(
                     if (outcome.status == HealthSyncStatus.PARTIAL) DiagnosticOutcome.PARTIAL
@@ -596,10 +610,14 @@ internal constructor(
                     lastTrigger = report.trigger,
                     lastSuccessAt = if (ok) outcome.checkedAt ?: at else previous.lastSuccessAt,
                     lastFailureAt = if (failed) at else previous.lastFailureAt,
-                    lastFailureCategory = if (failed) outcome.failure?.name else previous.lastFailureCategory,
-                    lastFailureStage = if (failed) report.failedStage else previous.lastFailureStage,
-                    lastFailureException = if (failed) report.exceptionType else previous.lastFailureException,
-                    lastFailureMessage = if (failed) report.exceptionMessage else previous.lastFailureMessage,
+                    lastFailureCategory =
+                        if (failed) outcome.failure?.name else previous.lastFailureCategory,
+                    lastFailureStage =
+                        if (failed) report.failedStage else previous.lastFailureStage,
+                    lastFailureException =
+                        if (failed) report.exceptionType else previous.lastFailureException,
+                    lastFailureMessage =
+                        if (failed) report.exceptionMessage else previous.lastFailureMessage,
                     consecutiveFailures =
                         when {
                             failed -> previous.consecutiveFailures + 1
@@ -618,8 +636,9 @@ internal constructor(
         val state = stateStore.read()
         val at = state.lastAttemptAt ?: return null
         val status =
-            state.lastAttemptStatus?.let { runCatching { HealthSyncStatus.valueOf(it) }.getOrNull() }
-                ?: return null
+            state.lastAttemptStatus?.let {
+                runCatching { HealthSyncStatus.valueOf(it) }.getOrNull()
+            } ?: return null
         return HealthSyncAttempt(
             at,
             status,
@@ -836,6 +855,7 @@ internal constructor(
                 HealthSyncFailure.UNEXPECTED ->
                     "Health Connect could not finish the import. Your existing data and checkpoint are unchanged. Try again or export a diagnostic report from Settings."
             }
+
         val HEIGHT_PERMISSION: String = HealthPermission.getReadPermission(HeightRecord::class)
         val BODY_PERMISSIONS: Set<String>
             get() = setOf(HEIGHT_PERMISSION, WEIGHT_PERMISSION)

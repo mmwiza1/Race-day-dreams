@@ -100,11 +100,16 @@ class RunRecordingService : Service() {
             mapOf(
                 "service_started" to org.racedaydreams.domain.diagnostics.DiagnosticOutcome.STARTED,
                 "session_saved" to org.racedaydreams.domain.diagnostics.DiagnosticOutcome.COMPLETED,
-                "empty_session_discarded" to org.racedaydreams.domain.diagnostics.DiagnosticOutcome.SKIPPED,
-                "recording_command_failed" to org.racedaydreams.domain.diagnostics.DiagnosticOutcome.FAILED,
-                "location_processing_failed" to org.racedaydreams.domain.diagnostics.DiagnosticOutcome.FAILED,
-                "device_state_receiver_failed" to org.racedaydreams.domain.diagnostics.DiagnosticOutcome.PARTIAL,
-                "wake_lock_expired" to org.racedaydreams.domain.diagnostics.DiagnosticOutcome.PARTIAL,
+                "empty_session_discarded" to
+                    org.racedaydreams.domain.diagnostics.DiagnosticOutcome.SKIPPED,
+                "recording_command_failed" to
+                    org.racedaydreams.domain.diagnostics.DiagnosticOutcome.FAILED,
+                "location_processing_failed" to
+                    org.racedaydreams.domain.diagnostics.DiagnosticOutcome.FAILED,
+                "device_state_receiver_failed" to
+                    org.racedaydreams.domain.diagnostics.DiagnosticOutcome.PARTIAL,
+                "wake_lock_expired" to
+                    org.racedaydreams.domain.diagnostics.DiagnosticOutcome.PARTIAL,
                 "service_destroyed_with_unfinished_run" to
                     org.racedaydreams.domain.diagnostics.DiagnosticOutcome.PARTIAL,
             )

@@ -162,9 +162,7 @@ class DiagnosticsContractTest {
             }
             class FakeCancellationException : RuntimeException()
             assertFailsWith<FakeCancellationException> {
-                Diagnostics.measure<Unit>("test", "cancelled") {
-                    throw FakeCancellationException()
-                }
+                Diagnostics.measure<Unit>("test", "cancelled") { throw FakeCancellationException() }
             }
             assertEquals(
                 listOf(

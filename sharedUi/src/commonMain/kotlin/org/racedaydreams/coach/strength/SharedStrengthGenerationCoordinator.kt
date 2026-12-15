@@ -266,24 +266,24 @@ class SharedStrengthGenerationCoordinator(
                             "raceScheduled" to (race != null),
                         ),
                 ) {
-                StrengthProgrammeGenerator()
-                    .generate(
-                        StrengthProgrammeGenerator.Request(
-                            base?.programme()?.id() ?: id(),
-                            now(),
-                            name,
-                            settings,
-                            start,
-                            weeks,
-                            templateId,
-                            focus,
-                            demanding,
-                            race,
-                            excluded,
-                            favourites,
-                            recovery,
+                    StrengthProgrammeGenerator()
+                        .generate(
+                            StrengthProgrammeGenerator.Request(
+                                base?.programme()?.id() ?: id(),
+                                now(),
+                                name,
+                                settings,
+                                start,
+                                weeks,
+                                templateId,
+                                focus,
+                                demanding,
+                                race,
+                                excluded,
+                                favourites,
+                                recovery,
+                            )
                         )
-                    )
                 }
             val proposal =
                 base?.let {

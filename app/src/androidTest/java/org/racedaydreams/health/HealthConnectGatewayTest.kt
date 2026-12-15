@@ -26,6 +26,9 @@ import java.time.Clock
 import java.time.Instant
 import java.time.ZoneOffset
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.runBlocking
 import org.racedaydreams.domain.activity.ActivityRecord
 import org.racedaydreams.domain.health.HealthImportRepository
@@ -464,7 +467,8 @@ class HealthConnectGatewayTest : AndroidTestCase() {
         provider.gateway().sync(store)
         val good = provider.run("good", 1)
         val anonymous = provider.runWithWriter("anonymous", 2, "")
-        val orphanDistance = provider.distance("orphan-distance", provider.runWithWriter("x", 2, ""))
+        val orphanDistance =
+            provider.distance("orphan-distance", provider.runWithWriter("x", 2, ""))
         provider.changes["anchor"] =
             feed(
                 "after-bad",
@@ -503,6 +507,102 @@ class HealthConnectGatewayTest : AndroidTestCase() {
         val report = provider.state.read().lastReport!!
         assertEquals("too-many-pages", report.getString("feedEndedEarly"))
         assertTrue(report.getString("mode").startsWith("snapshot-feed"))
+    }
+
+    fun testSuccessfulFallbackReturnsToIncrementalSyncOnTheNextCheck() = runBlocking {
+        val provider = Provider()
+        val store = ImportStore()
+        val existing = provider.run("existing", 5)
+        provider.pages[null] = ReadRecordsResponse(listOf(existing), null)
+        provider.gateway().sync(store)
+        provider.changes["anchor"] = feed("anchor", more = true)
+        provider.newToken = "fresh-anchor"
+        provider.pages[null] =
+            ReadRecordsResponse(listOf(provider.run("missed", 1), existing), null)
+        assertEquals(HealthSyncStatus.SUCCESS, provider.gateway().sync(store).status)
+
+        // The next two checks read only the change feed: no window read, no repeated full import.
+        val later = provider.run("later", 2)
+        provider.changes["fresh-anchor"] = feed("steady", changes = listOf(UpsertionChange(later)))
+        provider.changes["steady"] = feed("steady")
+        repeat(2) {
+            provider.calls.clear()
+            assertEquals(HealthSyncStatus.SUCCESS, provider.gateway().sync(store).status)
+            assertFalse(provider.calls.contains("window"))
+            assertFalse(provider.calls.contains("anchor"))
+            assertTrue(provider.calls.any { it.startsWith("changes:") })
+            assertEquals("incremental", provider.state.read().lastReport!!.getString("mode"))
+        }
+        assertEquals(setOf("existing", "missed", "later"), store.rows.keys)
+        assertEquals("steady", HealthConnectRunCheckpoint.decode(store.token)!!.token)
+    }
+
+    fun testFailedPersistenceDoesNotAdvanceCursorOrRecordSuccess() = runBlocking {
+        val provider = Provider()
+        val store = ImportStore()
+        provider.gateway().sync(store)
+        val goodCursor = store.token
+        val firstSuccess = provider.gateway().lastSyncAttempt()!!.lastSuccessAt
+        provider.changes["anchor"] =
+            feed("advanced", changes = listOf(UpsertionChange(provider.run("pending", 1))))
+        store.failCommit = true
+        val failed = provider.gateway().sync(store)
+        assertEquals(HealthSyncStatus.FAILED, failed.status)
+        assertEquals(goodCursor, store.token)
+        assertTrue(store.rows.isEmpty())
+        val state = provider.state.read()
+        assertEquals(1, state.consecutiveFailures)
+        assertEquals(firstSuccess, provider.gateway().lastSyncAttempt()!!.lastSuccessAt)
+
+        store.failCommit = false
+        assertEquals(HealthSyncStatus.SUCCESS, provider.gateway().sync(store).status)
+        assertEquals(setOf("pending"), store.rows.keys)
+        assertEquals(0, provider.state.read().consecutiveFailures)
+    }
+
+    fun testConcurrentStartupAndManualChecksImportEachRunOnce() = runBlocking {
+        val provider = Provider()
+        val store = ImportStore()
+        provider.gateway().sync(store)
+        val baseline = store.upsertCount
+        provider.changes["anchor"] =
+            feed("advanced", changes = listOf(UpsertionChange(provider.run("shared", 1))))
+        provider.changes["advanced"] = feed("advanced")
+        val startup = provider.gateway()
+        val manual = provider.gateway()
+        val results =
+            listOf(
+                    async(Dispatchers.Default) { startup.sync(store) },
+                    async(Dispatchers.Default) { manual.sync(store) },
+                )
+                .awaitAll()
+        assertTrue(results.all { it.status == HealthSyncStatus.SUCCESS })
+        assertEquals(1, results.sumOf { it.changes.added })
+        assertEquals(baseline + 1, store.upsertCount)
+        assertEquals(setOf("shared"), store.rows.keys)
+        assertEquals(1, provider.calls.count { it == "changes:anchor" })
+    }
+
+    fun testBrokenDiagnosticSinkCannotAffectAnImport() = runBlocking {
+        val previous = org.racedaydreams.domain.diagnostics.Diagnostics.sink
+        org.racedaydreams.domain.diagnostics.Diagnostics.sink =
+            object : org.racedaydreams.domain.diagnostics.DiagnosticSink {
+                override fun nowMillis(): Long = error("clock unavailable")
+
+                override fun record(event: org.racedaydreams.domain.diagnostics.DiagnosticEvent) =
+                    error("disk full")
+            }
+        try {
+            val provider = Provider()
+            val store = ImportStore()
+            provider.gateway().sync(store)
+            provider.changes["anchor"] =
+                feed("advanced", changes = listOf(UpsertionChange(provider.run("logged", 1))))
+            assertEquals(HealthSyncStatus.SUCCESS, provider.gateway().sync(store).status)
+            assertEquals(setOf("logged"), store.rows.keys)
+        } finally {
+            org.racedaydreams.domain.diagnostics.Diagnostics.sink = previous
+        }
     }
 
     fun testOptionalMetricFailureImportsRunThenRetriesOnNextCheck() = runBlocking {
@@ -606,14 +706,19 @@ class HealthConnectGatewayTest : AndroidTestCase() {
         assertTrue(HealthConnectRunCheckpoint.decode(store.token)!!.deferredSessions.isEmpty())
         assertEquals(
             1,
-            provider.state.read().lastReport!!.getJSONObject("rejected").getInt("deferred-unreadable"),
+            provider.state
+                .read()
+                .lastReport!!
+                .getJSONObject("rejected")
+                .getInt("deferred-unreadable"),
         )
     }
 
     fun testExportedSyncStateContainsNoRecordIdentifiersOrCursors() = runBlocking {
         val provider = Provider()
         val store = ImportStore()
-        provider.pages[null] = ReadRecordsResponse(listOf(provider.run("secret-record-id", 2)), null)
+        provider.pages[null] =
+            ReadRecordsResponse(listOf(provider.run("secret-record-id", 2)), null)
         provider.gateway().sync(store)
         val exported = provider.state.read().toJson().toString()
         assertFalse(exported.contains("secret-record-id"))
@@ -649,7 +754,7 @@ class HealthConnectGatewayTest : AndroidTestCase() {
         var newToken = "anchor"
         var distance: Double? = 5100.0
         var onAggregate: () -> Unit = {}
-        val calls = mutableListOf<String>()
+        val calls: MutableList<String> = java.util.Collections.synchronizedList(mutableListOf())
         val aggregations = mutableListOf<ObservedAggregate>()
         val changes = mutableMapOf<String, ChangesResponse>()
         val singleRuns = mutableMapOf<String, ExerciseSessionRecord>()

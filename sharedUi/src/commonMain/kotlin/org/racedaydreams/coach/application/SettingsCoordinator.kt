@@ -38,7 +38,11 @@ class SettingsCoordinator<File>(
 
     fun exportBackup(file: File) =
         operations.submit("Backup saved to the file you selected. Keep it somewhere you trust.") {
-            org.racedaydreams.domain.diagnostics.Diagnostics.measure(org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.PERSISTENCE, "backup_export", trigger = "user") {
+            org.racedaydreams.domain.diagnostics.Diagnostics.measure(
+                org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.PERSISTENCE,
+                "backup_export",
+                trigger = "user",
+            ) {
                 platform.exportBackup(file)
             }
         }
@@ -50,7 +54,11 @@ class SettingsCoordinator<File>(
             { onFailure() },
             invalidatesExternalReads = true,
         ) {
-            org.racedaydreams.domain.diagnostics.Diagnostics.measure(org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.PERSISTENCE, "backup_restore", trigger = "user") {
+            org.racedaydreams.domain.diagnostics.Diagnostics.measure(
+                org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.PERSISTENCE,
+                "backup_restore",
+                trigger = "user",
+            ) {
                 platform.restoreBackup(file)
             }
         }
@@ -70,7 +78,11 @@ class SettingsCoordinator<File>(
             { onFailure() },
             invalidatesExternalReads = true,
         ) {
-            org.racedaydreams.domain.diagnostics.Diagnostics.measure(org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.PERSISTENCE, "local_data_reset", trigger = "user") {
+            org.racedaydreams.domain.diagnostics.Diagnostics.measure(
+                org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.PERSISTENCE,
+                "local_data_reset",
+                trigger = "user",
+            ) {
                 platform.reset()
             }
         }

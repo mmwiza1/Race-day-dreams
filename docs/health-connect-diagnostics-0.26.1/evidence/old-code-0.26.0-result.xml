@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="org.racedaydreams.health.HealthConnectGatewayTest" tests="1" failures="1" errors="0" skipped="0" time="5.544" timestamp="2026-12-15T19:58:08" hostname="localhost">
+  <properties>
+    <property name="device" value="rdd28(AVD) - 9" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="testInstantaneousHeartRateRecordNoLongerBlocksLaterRuns" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="1.363">
+    <failure>junit.framework.AssertionFailedError: expected:&lt;SUCCESS&gt; but was:&lt;FAILED&gt;
+at junit.framework.Assert.fail(Assert.java:50)
+at junit.framework.Assert.failNotEquals(Assert.java:287)
+at junit.framework.Assert.assertEquals(Assert.java:67)
+at junit.framework.Assert.assertEquals(Assert.java:74)
+at org.racedaydreams.health.HealthConnectGatewayTest$testInstantaneousHeartRateRecordNoLongerBlocksLaterRuns$1.invokeSuspend(HealthConnectGatewayTest.kt:449)
+at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+at org.racedaydreams.health.HealthConnectGatewayTest.testInstantaneousHeartRateRecordNoLongerBlocksLaterRuns(HealthConnectGatewayTest.kt:439)
+</failure>
+  </testcase>
+</testsuite>

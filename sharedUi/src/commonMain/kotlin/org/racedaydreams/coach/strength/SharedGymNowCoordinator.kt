@@ -1,8 +1,5 @@
 package org.racedaydreams.coach.strength
 
-import org.racedaydreams.domain.diagnostics.DiagnosticOutcome
-import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
-import org.racedaydreams.domain.diagnostics.Diagnostics
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.sync.Mutex
@@ -10,6 +7,9 @@ import kotlinx.coroutines.sync.withLock
 import org.racedaydreams.coach.application.applicationIoDispatcher
 import org.racedaydreams.domain.body.MassUnit
 import org.racedaydreams.domain.coaching.CoachingRepository
+import org.racedaydreams.domain.diagnostics.DiagnosticOutcome
+import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
+import org.racedaydreams.domain.diagnostics.Diagnostics
 import org.racedaydreams.domain.preparation.*
 import org.racedaydreams.domain.presentation.MassText
 import org.racedaydreams.domain.strength.*
@@ -323,7 +323,11 @@ class SharedGymNowCoordinator(
             }
         val recorded = key.sets.filter { it.actual().warmUp() }.map { it.exercise().id() }.toSet()
         val choice =
-            PreparationPreferences.resolve(stored.preference, stored.progress.override, options.levels)
+            PreparationPreferences.resolve(
+                stored.preference,
+                stored.progress.override,
+                options.levels,
+            )
         var applied = false
         mutable.update { current ->
             if (current.view?.observed()?.id() != key.id) current
@@ -361,7 +365,10 @@ class SharedGymNowCoordinator(
                     "level" to choice.level.name,
                     "visible" to choice.visible,
                     "levels" to options.levels.joinToString("|") { it.name },
-                    "items" to options.plans.entries.joinToString("|") { "${it.key.name}:${it.value.items.size}" },
+                    "items" to
+                        options.plans.entries.joinToString("|") {
+                            "${it.key.name}:${it.value.items.size}"
+                        },
                     "estimatedSeconds" to chosen.reservedSeconds + chosen.additionalSeconds,
                     "historySessions" to stored.history.size,
                     "result" to

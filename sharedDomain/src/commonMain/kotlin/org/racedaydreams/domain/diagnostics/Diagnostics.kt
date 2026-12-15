@@ -7,8 +7,8 @@ import kotlin.time.TimeSource
 /**
  * Application-wide diagnostic standard (0.26.1). Events describe meaningful subsystem boundaries
  * (an import, a generation, a save) and never carry health records, coordinates, names, tokens or
- * workout histories. Recording is best effort: a diagnostic failure never reaches the caller.
- * See docs/health-connect-diagnostics-0.26.1/DIAGNOSTIC_ARCHITECTURE.md.
+ * workout histories. Recording is best effort: a diagnostic failure never reaches the caller. See
+ * docs/health-connect-diagnostics-0.26.1/DIAGNOSTIC_ARCHITECTURE.md.
  */
 enum class DiagnosticOutcome {
     SCHEDULED,
@@ -85,8 +85,8 @@ data class DiagnosticEvent(
 }
 
 /**
- * Bounded retention. Old events age out; when the count or byte budget is exceeded the oldest
- * INFO events go first, then WARNING, so routine successes cannot overwrite recent failures.
+ * Bounded retention. Old events age out; when the count or byte budget is exceeded the oldest INFO
+ * events go first, then WARNING, so routine successes cannot overwrite recent failures.
  */
 class DiagnosticJournal(
     val maxEvents: Int = DEFAULT_MAX_EVENTS,
@@ -145,9 +145,9 @@ class DiagnosticJournal(
         while (events.size > maxEvents || bytes > maxBytes) {
             val victim =
                 events.indexOfFirst { it.severity == DiagnosticSeverity.INFO }.takeIf { it >= 0 }
-                    ?: events.indexOfFirst { it.severity == DiagnosticSeverity.WARNING }.takeIf {
-                        it >= 0
-                    }
+                    ?: events
+                        .indexOfFirst { it.severity == DiagnosticSeverity.WARNING }
+                        .takeIf { it >= 0 }
                     ?: 0
             bytes -= estimate(events.removeAt(victim))
         }
@@ -193,9 +193,8 @@ object DiagnosticSanitizer {
         listOf(
             Regex("[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}") to "<email>",
             Regex("[a-z][a-z0-9+.-]*://\\S+", RegexOption.IGNORE_CASE) to "<uri>",
-            Regex(
-                "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
-            ) to "<id>",
+            Regex("[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}") to
+                "<id>",
             Regex("(?:/[\\w.@-]+){2,}/?") to "<path>",
             Regex("-?\\d{1,3}\\.\\d{4,}") to "<number>",
             Regex("[A-Za-z0-9+/=_-]{20,}") to "<token>",
@@ -210,7 +209,8 @@ object DiagnosticSanitizer {
         return if (text.length > MAX_MESSAGE) text.take(MAX_MESSAGE - 1) + "…" else text
     }
 
-    fun exceptionType(error: Throwable?): String? = error?.let { it::class.simpleName ?: "Throwable" }
+    fun exceptionType(error: Throwable?): String? =
+        error?.let { it::class.simpleName ?: "Throwable" }
 
     /** Context values are short identifiers or counts; anything else is truncated and cleaned. */
     fun contextValue(raw: Any?): String = message(raw?.toString())?.take(80) ?: ""
@@ -286,7 +286,9 @@ object Diagnostics {
         return op
     }
 
-    /** Times [block] and records completion or failure; the block's result and errors pass through. */
+    /**
+     * Times [block] and records completion or failure; the block's result and errors pass through.
+     */
     inline fun <T> measure(
         subsystem: String,
         operation: String,
