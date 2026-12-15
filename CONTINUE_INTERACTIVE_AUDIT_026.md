@@ -7,8 +7,8 @@ Branch `audit/post-0.26-interactive-product-review` (from main `17f1f880`; produ
 | # | Scope | Status |
 |---|---|---|
 | E0 | Emulator setup and mandatory interactive gate | **Done** — gate passed (see docs/post-0.26-interactive-product-review/EMULATOR_ENVIRONMENT.md) |
-| E1 | Interactive feature inventory and previous finding reproduction | Next |
-| E2 | Running, strength, bouldering, hybrid | – |
+| E1 | Interactive feature inventory and previous finding reproduction | **Done** — PA26 reproduction table in FINDINGS_REGISTER.md |
+| E2 | Running, strength, bouldering, hybrid | **Mostly done** — evidence/observations.md; guide sweep (52 exercises) running |
 | E3 | Visual design, usability, accessibility, supporting functionality | – |
 | E4 | Nine interactive journeys | – |
 | E5 | Competitive research (sources register drafted early) | In progress |
@@ -24,8 +24,25 @@ Branch `audit/post-0.26-interactive-product-review` (from main `17f1f880`; produ
 
 ## Findings so far
 
-(none yet beyond the E0 environment limitations)
+26 new findings, UX26-001…026, in docs/post-0.26-interactive-product-review/FINDINGS_REGISTER.md. They are generated from `scripts/audit/review_findings.py`: edit the data there and re-run it.
+- **UX26-001 (High):** strength preparation never renders in live strength workouts (3/3). Root cause not established; see the source pointers in the register.
+- **UX26-002 (Medium):** a recorded run cannot be deleted or have its distance/time edited. This corrects inventory F-027.
+- UX26-003/004 (Medium): the race feasibility verdict appears only on Plan; onboarding gym days create empty "Strength routine" placeholders.
+- UX26-006 (Medium): run detail is too long.
+- Reproduced: PA26-001, 003, 007, 008 (narrowed), 009, 016, 028. Not UI-reproducible here: PA26-025/026/027/029. F26-27/28 are blocked by UX26-001.
+
+## Emulator notes learned during E1–E2
+
+- `adb shell input` launches a VM on the device and costs ~5–10 s per call under TCG. Batch key events: `input keyevent 123 67 67 …`.
+- In shell loops, redirect `adb shell` stdin from /dev/null, otherwise it consumes the loop's input.
+- A worker restart kills the emulator. Restart it without `-wipe-data` to keep the profile; the app data survived a cold boot.
+- Tap the bottom navigation by coordinates (y 2082; x 99/320/541/760/981). `ui.py tap` matches substrings.
+- Exercise library: Strength → scroll → "Exercises — Search, favourite and manage". A guide opens on Overview, which has no art; the "How to do it" tab is at (438,591).
+- A backup of the HYB profile is on the device in Downloads (`race-day-dreams-backup.json`, 246,913 bytes). Use it to reseed after `pm clear`.
 
 ## Next actions
 
-E1: walk every screen reachable from the starting path, Home, Plan, Calendar, Progress, Strength and Settings; build FEATURE_INVENTORY with interactive status; reproduce PA26-025/026/027/001/002/028/003/007/008/009/016/029 and F26-27/28 through the UI.
+1. When the guide sweep finishes (`screens/guides/g01..g52`), review the contact sheets and record per-guide notes in evidence/guide-review.md.
+2. E3: dark mode, font scale 1.3/2.0, narrow width on Home, Plan, Strength, Gym workout, guide and Progress; accessibility-tree review.
+3. E4: fresh profiles through onboarding for R1 (beginner runner), S1 (home strength) and B1 (climbing-first). Use the HYB profile and restore for R2, S2 and B2. For R3, S3 and B3, rely on seeded/restored data and say so in the journey file.
+4. E6/E7: scorecards, registers, report (MD → DOCX → PDF), final report.

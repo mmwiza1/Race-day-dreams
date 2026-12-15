@@ -111,3 +111,19 @@ Each line: screen/flow · observation · screenshot. Classified later in FINDING
 - After 3/3 target working sets the exercise does not advance; a 4th empty row is offered. No prompt to move to Bench Press.
 - Drop set: toggle chip "Drop set" applies to the next saved row; 45 × 6 saved as set 4 labelled "Drop set". 1 extra tap. Clear and correct. (e2-str-18/19)
 - Bottom of the exercise: Warm-up and effort (optional), optional rest timer (suggested 2 min 30 s), Optional warm-up, Exercise details, Pause workout, Finish and save workout, Discard unfinished workout. (e2-str-20)
+- **Emulator power-off during the workout** (the host worker restarted; the emulator was cold-booted without a snapshot — equivalent to a device power loss): after reboot the Strength dashboard showed no sign of the unfinished workout; Gym Now showed "Full body 1 · 4 recorded sets · active · Recorded evidence is safe… any interruption is kept as a gap · Review unfinished workout". All 4 sets including the drop set were intact; state "Recovered" with a banner "Your saved sets are safe. Time while the workout was interrupted isn't counted." (strong data safety; resurfacing only in Gym Now) · e2-str-21..23
+- The recovered banner uses the error-container (pink/red) colour for a reassuring message (Low, visual) · e2-str-23
+- Exercise card reads "Exercise 1 of 4 · 4 of 3 working sets" after a drop set (drop set counted toward the target) · e2-str-23
+- Finish early dialog → summary: 1 exercise, **4 working sets**, active 0:09:21, "Best 60 kg total × 5 reps", drop set row labelled · e2-str-25/26
+- **Working-set count disagrees between screens for the same session**: summary "4 Working sets" (drop set counted) vs Strength dashboard history card "Back Squat · 3 working sets · 1,110 kg volume" (volume 1,110 = 60×5+60×5+60×4+45×6 includes the drop set). One screen counts the drop set as a working set, the other does not, while both include it in volume (new, Low/Medium analytics consistency) · e2-str-26, e2-str-28-history-3sets
+- Optional mobility shortcut after a lower-body strength session opens "5-minute runner mobility" (Ankle rocks 8 each side, 1 of 4, illustration, tip, Back/Next) — good guided flow; title says "runner" after a gym session (Low wording) · e2-str-27
+
+## Exercise library (UI-executed)
+- Entry: Strength → scroll → More detail → Train → Exercises ("Search, favourite and manage"). Not reachable from Gym Now hub (Gym Now has no library entry) · e2-lib-01
+- Library: search, muscle chips All/Chest/Back/Legs/Arms…, Filters, For you / Favourites / Recent, "A few useful starting points" with thumbnails, "In your programme" tag · e2-lib-01
+- Search "RDL" → 3 matches (alias works) · "zottman" → Zottman Curl · "Q-Rope" → 14 · "rower" → Rowing machine · "carioca" → Carioca · "squatt" → **0 matches** with helpful empty-state text (no typo tolerance, Low) · e2-lib-search-*
+- Rowing machine is labelled "Quads & Glutes · Conditioning" in the list (muscle label for a full-body conditioning machine; acceptable but narrow)
+- After typing, the soft keyboard covers all but the first result; the keyboard's search action does not dismiss it (Low)
+
+## Published APK artwork packaging (automated, actual artifact)
+- The published 0.26 APK (29,576,214 bytes) contains 397 WebP resources (names obfuscated by resource shrinking). All **377/377** `guide_*.webp` files in the production source are present byte-for-byte in the APK (SHA-256 match). Combined with the previous audit's automated 382-entry catalogue sweep on the identical production source (`git diff 3ac6a252 -- app sharedDomain sharedUi` empty): 382 guides, 0 contradictions, 0 duplicate names, 0 alias collisions.

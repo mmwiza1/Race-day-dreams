@@ -480,3 +480,33 @@ reset done
 11:37:20 screenshot screens/e2-str-18-dropset.png
 11:37:46 screenshot screens/e2-str-19-dropset-saved.png
 11:38:01 screenshot screens/e2-str-20-bottom.png
+13:57:04 tap 'Wait' at 540,1244
+13:57:40 screenshot screens/e2-resume-after-restart.png
+13:57:56 screenshot screens/e2-str-21-after-poweroff.png
+13:58:09 screenshot screens/e2-str-22-gymnow-after-poweroff.png
+13:58:22 screenshot screens/e2-str-23-review-unfinished.png
+13:58:46 screenshot screens/e2-str-24-recovered-bottom.png
+13:58:58 screenshot screens/e2-str-25-finish.png
+13:59:12 screenshot screens/e2-str-26-summary.png
+13:59:27 screenshot screens/e2-str-27-mobility.png
+13:59:54 stap 'xercise' at 540,1118
+14:00:01 screenshot screens/e2-lib-01.png
+14:01:55 scroll down
+14:02:07 scroll down
+14:02:18 scroll down
+14:02:30 scroll down
+14:02:42 scroll down
+14:02:53 scroll down
+14:03:10 scroll down
+14:03:10 stap 'Search, favourite' -> NOT FOUND
+14:03:20 screenshot screens/e2-lib-01.png
+14:03:38 screenshot screens/e2-lib-01.png
+14:04:40 screenshot screens/e2-lib-search-RDL.png
+14:06:50 screenshot screens/e2-lib-search-zottman.png
+14:08:50 screenshot screens/e2-lib-search-squatt.png
+14:10:57 screenshot screens/e2-lib-search-QRope.png
+14:13:04 screenshot screens/e2-lib-search-rower.png
+14:15:07 screenshot screens/e2-lib-search-carioca.png
+14:15:58 screenshot screens/tmp-check.png
+14:17:04 screenshot screens/tmpc.png
+14:19:23 screenshot screens/tmpc.png
