@@ -554,3 +554,205 @@ reset done
 15:32:03 tap 'How to do it' at 438,593
 15:33:22 tap 'How to do it' at 438,593
 15:36:23 tap 'How to do it' at 438,593
+15:52:51 scroll down
+15:53:02 scroll down
+15:53:04 screenshot screens/e4-r2-01-home-log.png
+15:53:37 tap 'Run now' at 308,1729
+15:53:47 screenshot screens/e4-r2-02-runnow.png
+15:54:01 scroll down
+15:54:09 scroll down
+15:54:16 scroll down
+15:54:41 tap 'Free run' at 584,630
+15:54:51 screenshot screens/e4-r2-03-freerun.png
+15:55:23 tap 'Finish & save' at 840,2038
+15:55:31 screenshot screens/e4-r2-04-finish-dialog.png
+15:55:50 tap 'Keep recording' at 752,1343
+15:56:12 tap 'Workout details' at 355,1653
+15:56:24 scroll down
+15:56:33 scroll down
+15:56:41 scroll down
+15:56:51 screenshot screens/e4-r2-05-controls.png
+15:57:07 tap 'Finish & save' at 840,2038
+15:57:22 tap 'Save recorded run' at 694,1178
+15:57:36 screenshot screens/e4-r2-06-after-save.png
+15:58:02 screenshot screens/e4-r2-07-progress-after-zero-run.png
+15:58:29 screenshot screens/e4-r2-07-progress-after-zero-run.png
+15:59:13 screenshot screens/e4-r2-07-progress-after-zero-run.png
+16:00:13 scroll down
+16:00:48 scroll down
+16:00:59 scroll down
+16:01:32 stap 'Not feeling' at 272,1598
+16:01:42 screenshot screens/e4-r2-08-not-feeling.png
+16:04:29 screenshot screens/e4-r2-08-home-last-run-zero.png
+16:04:42 screenshot screens/e4-r2-09-not-feeling.png
+16:04:57 scroll down
+16:05:08 scroll down
+16:05:12 screenshot screens/e4-r2-10-review-bottom.png
+16:05:54 screenshot screens/e4-s2-01-strength.png
+16:06:11 tap 'Open session' at 269,1701
+16:06:21 screenshot screens/e4-s2-02-open-session.png
+16:06:40 screenshot screens/e4-s2-03-session-detail.png
+16:06:59 scroll down
+16:07:07 scroll down
+16:07:14 scroll down
+16:07:21 scroll down
+16:07:45 screenshot screens/e4-s2-04-session-actions.png
+16:08:06 tap 'Gym now' at 584,804
+16:08:42 tap 'Start planned workout' at 466,1553
+16:08:52 screenshot screens/e4-s2-05-planned.png
+16:09:07 tap 'Start early' at 540,1983
+16:09:19 screenshot screens/e4-s2-06-live.png
+16:09:35 tap "Start today's workout" at 667,1206
+16:09:48 screenshot screens/e4-s2-07-live.png
+16:10:30 screenshot screens/e4-s2-08-set1-entered.png
+16:14:01 screenshot screens/e4-s2-08-set1-entered.png
+16:14:16 screenshot screens/e4-s2-09-set1-saved.png
+16:14:32 screenshot screens/e4-s2-10-repeat1.png
+16:14:47 screenshot screens/e4-s2-11-set2.png
+16:14:58 screenshot screens/e4-s2-12-repeat2.png
+16:15:14 screenshot screens/e4-s2-13-set3-done.png
+16:15:29 screenshot screens/e4-s2-14-edit-set.png
+16:16:12 screenshot screens/e4-s2-15-finish-controls.png
+16:16:24 screenshot screens/e4-s2-16-finish-dialog.png
+16:16:45 screenshot screens/e4-s2-17-saved.png
+16:17:12 screenshot screens/e4-s3-01-strength-lower.png
+16:17:59 screenshot screens/e4-s3-02-strength-4wk.png
+16:18:48 screenshot screens/e4-s3-03-workout-detail.png
+16:19:06 screenshot screens/e4-s3-04-session-tap.png
+16:19:30 screenshot screens/e4-s3-05-exercise-tap.png
+16:19:47 screenshot screens/e4-s3-06-session-bottom.png
+16:20:07 screenshot screens/e4-s3-07-set-menu.png
+16:20:29 screenshot screens/e4-s3-08-tap-value.png
+16:20:57 screenshot screens/e4-s3-09-edited.png
+16:21:26 screenshot screens/e4-s3-10-after-scroll.png
+16:21:59 screenshot screens/e4-s3-11-set-saved.png
+16:22:36 screenshot screens/e4-s3-12-save-exercise.png
+16:23:10 screenshot screens/e4-s3-13-finish-edit.png
+16:23:19 screenshot screens/e4-s3-14-saved-detail.png
+16:23:33 screenshot screens/e4-s3-15-rdl-progress.png
+16:23:58 screenshot screens/e4-s3-16-progress-lower.png
+16:24:24 screenshot screens/e4-s3-17-record-log.png
+16:24:42 screenshot screens/e4-s3-18-where.png
+16:25:28 screenshot screens/e4-b2-01-bouldering-home.png
+16:25:57 tap 'Log climbs, grades and sends' at 321,1053
+16:26:07 screenshot screens/e4-b2-01-bouldering-home.png
+16:26:24 screenshot screens/e4-b3-01-log-past.png
+16:26:42 screenshot screens/e4-b3-02-add-problem.png
+16:27:09 screenshot screens/e4-b3-03-v5-project.png
+16:27:19 screenshot screens/e4-b3-04-after-add.png
+16:27:55 screenshot screens/e4-b3-05-finish-review.png
+16:28:23 screenshot screens/e4-b3-06-review-dated.png
+16:28:42 screenshot screens/e4-b3-07-saved.png
+16:29:03 screenshot screens/e4-b3-08-correct.png
+16:29:43 screenshot screens/e4-b3-09-climbing-stats.png
+16:30:13 tap '12 December 2026 · 1 h 0 min' at 510,1932
+16:30:43 tap 'Delete session' at 202,2038
+16:30:51 screenshot screens/e4-b3-10-delete-confirm.png
+16:31:09 screenshot screens/e4-b3-11-after-delete.png
+16:31:33 screenshot screens/e4-r3-01-plan.png
+16:31:57 screenshot screens/e4-r3-02-options.png
+16:32:29 screenshot screens/e4-r3-03-plan-bottom.png
+16:32:52 screenshot screens/e4-r3-04-long-run.png
+16:33:07 screenshot screens/e4-r3-05-long-run-structure.png
+16:33:34 tap 'View optional cool-down' -> NOT FOUND
+16:33:43 screenshot screens/e4-r3-06-cooldown.png
+16:34:04 tap 'Programme details' -> NOT FOUND
+16:34:13 screenshot screens/e4-r3-07-programme-details.png
+16:34:46 screenshot screens/e4-r3-07-programme-details.png
+16:35:05 screenshot screens/e4-r3-08-details-open.png
+16:35:32 screenshot screens/e4-r3-09-edit-goal-entry.png
+16:35:44 screenshot screens/e4-r3-10-edit-goal.png
+16:36:17 screenshot screens/e4-r3-11-name-mismatch.png
+16:36:28 screenshot screens/e4-r3-12-step2.png
+16:36:45 screenshot screens/e4-r3-13-step3.png
+16:37:24 screenshot screens/e4-r3-14-step4.png
+16:38:02 screenshot screens/e4-r3-15-after-create.png
+16:38:27 screenshot screens/e4-r3-16-marathon-plan.png
+16:38:53 screenshot screens/e4-r3-17-strength-after.png
+16:39:28 screenshot screens/e4-r1-01-first-launch.png
+16:39:47 screenshot screens/e4-r1-02-goal.png
+16:40:13 screenshot screens/e4-r1-03-baseline-bottom.png
+16:40:31 screenshot screens/e4-r1-04-fill-gaps.png
+16:40:39 screenshot screens/e4-r1-04b.png
+16:41:30 screenshot screens/e4-r1-05-gaps-filled.png
+16:41:57 screenshot screens/e4-r1-06-after-save.png
+16:42:22 screenshot screens/e4-r1-07-check-values.png
+16:43:02 screenshot screens/e4-r1-08-values-fixed.png
+16:43:25 tap 'Save optional baseline' -> NOT FOUND
+16:43:35 screenshot screens/e4-r1-09-saved.png
+16:43:58 screenshot screens/e4-r1-10-relaunch.png
+16:44:39 tap 'Fill gaps or correct this baseline' at 540,1642
+16:44:54 screenshot screens/e4-r1-11-a.png
+16:45:28 screenshot screens/e4-r1-12-filled.png
+16:45:53 screenshot screens/e4-r1-12-filled.png
+16:46:29 screenshot screens/e4-r1-12-filled.png
+16:47:43 tap 'Save optional baseline' -> NOT FOUND
+16:47:53 screenshot screens/e4-r1-13-saved.png
+16:48:13 screenshot screens/e4-r1-13-saved.png
+16:48:31 screenshot screens/e4-r1-14-goal.png
+16:48:58 screenshot screens/e4-r1-15-step2.png
+16:49:09 tap 'Continue' at 540,1727
+16:49:17 screenshot screens/e4-r1-16-step3.png
+16:49:50 tap 'Continue' at 540,1818
+16:50:00 screenshot screens/e4-r1-17-review.png
+16:50:13 screenshot screens/e4-r1-17b-review-bottom.png
+16:50:33 screenshot screens/e4-r1-18-home.png
+16:51:00 screenshot screens/e4-r1-19-workout-details.png
+16:51:24 screenshot screens/e4-r1-20-details-top.png
+16:51:38 screenshot screens/e4-r1-21-before-you-run.png
+16:51:58 screenshot screens/e4-r1-22-start.png
+16:52:17 screenshot screens/e4-r1-23-livecoach-lower.png
+16:52:40 screenshot screens/e4-r1-24-livecoach-bottom.png
+16:53:22 screenshot screens/e4-r1-25-permission.png
+16:54:05 screenshot screens/e4-r1-26-after-deny.png
+16:54:45 screenshot screens/e4-r1-27-after-deny-top.png
+16:55:08 screenshot screens/e4-r1-28-treadmill-link.png
+16:55:19 tap 'Log an indoor treadmill run' at 582,1897
+16:55:29 screenshot screens/e4-r1-29-treadmill-form.png
+16:55:42 screenshot screens/e4-r1-30-treadmill-fields.png
+16:56:05 screenshot screens/e4-r1-31a.png
+16:57:31 screenshot screens/e4-r1-31-treadmill-filled.png
+16:58:00 screenshot screens/e4-r1-31b.png
+16:58:23 screenshot screens/e4-r1-31-treadmill-filled.png
+16:58:34 screenshot screens/e4-r1-32.png
+16:58:50 screenshot screens/e4-r1-33-treadmill-saved.png
+16:59:11 screenshot screens/e4-r1-34-home-after.png
+16:59:27 screenshot screens/e4-r1-35-progress.png
+16:59:43 screenshot screens/e4-s1-01-strength-fresh.png
+16:59:59 screenshot screens/e4-s1-02-gymnow.png
+17:00:16 screenshot screens/e4-s1-03-design.png
+17:00:35 screenshot screens/e4-s1-04-design-db.png
+17:00:48 screenshot screens/e4-s1-05-design-bottom.png
+17:01:01 screenshot screens/e4-s1-06-design-bottom2.png
+17:01:19 screenshot screens/e4-s1-07-suggested.png
+17:01:32 screenshot screens/e4-s1-08-suggested2.png
+17:01:49 screenshot screens/e4-s1-09-replace.png
+17:02:25 screenshot screens/e4-s1-10-started.png
+17:02:47 screenshot screens/e4-s1-11-warmup.png
+17:03:18 screenshot screens/e4-s1-12-entered.png
+17:03:32 screenshot screens/e4-s1-13-set-saved.png
+17:04:21 screenshot screens/e4-s1-14-bottom.png
+17:04:43 screenshot screens/e4-s1-15-optional-warmup.png
+17:05:03 screenshot screens/e4-s1-16-finish.png
+17:05:20 screenshot screens/e4-s1-17-saved.png
+17:05:51 screenshot screens/e4-b1-01-strength-scroll.png
+17:06:05 screenshot screens/e4-b1-02.png
+17:06:21 screenshot screens/e4-b1-03.png
+17:06:43 screenshot screens/e4-b1-04.png
+17:06:59 screenshot screens/e4-b1-05-scroll.png
+17:07:09 screenshot screens/e4-b1-06-scroll.png
+17:07:20 screenshot screens/e4-b1-07-scroll.png
+17:07:34 screenshot screens/e4-b1-08-scroll.png
+17:07:43 screenshot screens/e4-b1-09-scroll.png
+17:07:51 screenshot screens/e4-b1-10-scroll.png
+17:08:00 screenshot screens/e4-b1-11-scroll.png
+17:08:16 screenshot screens/e4-b1-12-bouldering-empty.png
+17:08:33 screenshot screens/e4-b1-13-live.png
+17:08:48 screenshot screens/e4-b1-14-add-problem.png
+17:09:10 screenshot screens/e4-b1-15-after-vb.png
+17:09:44 screenshot screens/e4-b1-16-v0-notsent.png
+17:10:08 screenshot screens/e4-b1-17-review.png
+17:10:22 screenshot screens/e4-b1-18-review-bottom.png
+17:10:36 screenshot screens/e4-b1-19-saved.png
+15:49:57 tap 'Gym now' at 584,804
+15:50:25 tap 'Design a workout' at 490,1835

@@ -2,7 +2,7 @@
 
 Source: interactive execution of the published **0.26.0-test1 / 39** APK on an Android API 28 emulator (see EMULATOR_ENVIRONMENT.md). Previous PA26 identifiers are kept; new findings use **UX26-###**. The CSV next to this file has every field.
 
-Severity counts (new findings): High 1, Low 23, Medium 5
+Severity counts (new findings): High 1, Low 26, Medium 7
 
 ## New findings
 
@@ -37,6 +37,11 @@ Severity counts (new findings): High 1, Low 23, Medium 5
 | UX26-027 | Mobility guide summaries use one template sentence | Usability friction | Low | P3 | High |
 | UX26-028 | Progress and Strength tiles break words in the middle | Visual inconsistency | Medium | P2 | High |
 | UX26-029 | 'Quick workout' touch target is below 48 dp | Accessibility defect | Low | P3 | High |
+| UX26-030 | A live recording cannot be discarded; an accidental Free run is saved and counted | Confirmed functional defect | Medium | P1 | High |
+| UX26-031 | 'Not feeling 100%?' opens last week's coaching review, with no fatigue or illness option | Usability friction | Low | P2 | High |
+| UX26-032 | Saved sets cannot be corrected or removed during a live strength workout | Usability friction | Medium | P2 | High |
+| UX26-033 | Single-implement exercises are labelled 'each' (e.g. Goblet Squat '10 each') | Usability friction | Low | P3 | High |
+| UX26-034 | Onboarding progress is lost if the user leaves the app; numeric baseline fields show a text keyboard | Usability friction | Low | P3 | Medium |
 
 ## Details
 
@@ -87,12 +92,12 @@ Severity counts (new findings): High 1, Low 23, Medium 5
 - **Area / platform:** Hybrid onboarding / Plan / Strength / Shared
 - **Class / severity / priority:** Confirmed functional defect / Medium / P2
 - **Expected:** Gym days chosen in onboarding either create a usable strength plan or are not presented as planned workouts.
-- **Actual:** Plan shows 'Strength routine · View strength workout' on Mon/Wed, while Strength says 'No strength programme'. 'View strength workout' opens a blank past-workout form ('Planned strength · 16 December 2026') pre-filled with Back Squat and dated the 15th. Home's 7-day strip and TalkBack text call the gym day a 'rest day'.
+- **Actual:** Plan shows 'Strength routine · View strength workout' on Mon/Wed, while Strength says 'No strength programme'. 'View strength workout' opens a blank past-workout form ('Planned strength · 16 December 2026') pre-filled with Back Squat and dated the 15th. Until a programme is created, Home's 7-day strip and its accessibility text call the gym day a 'rest day'. Once a programme exists (R2 journey), the strip correctly announces 'Strength session planned' and credits an early-started session to its planned day.
 - **Reproduce:** Hybrid onboarding with gym Mon/Wed → Plan → week view → Strength routine → View strength workout.
 - **Source:** CalendarData.kt:112,225; SharedTrainingPlanScreen.kt:587; SharedActivityCalendarScreen.kt:85
 - **Evidence:** screens e1-hyb-11, e1-hyb-15, e2-plan-04, e2-plan-05, e2-plan-06
 - **Root cause:** Onboarding stores gym-day placeholders, but no programme is generated from them.
-- **Recommendation:** Offer 'Create a strength programme for these days' from the placeholder (pre-filled days), or generate a starter programme. Do not open a back-dated log form. Include gym days in the Home strip. (complexity: Medium)
+- **Recommendation:** Offer 'Create a strength programme for these days' from the placeholder (pre-filled days), or generate a starter programme. Do not open a back-dated log form. Show onboarding gym days in the Home strip even before a programme exists. (complexity: Medium)
 - **Regression test:** Hybrid onboarding → placeholder leads to programme creation; Home strip marks gym days.
 - **Confidence:** High
 
@@ -227,10 +232,10 @@ Severity counts (new findings): High 1, Low 23, Medium 5
 - **Area / platform:** Gym Now / Shared
 - **Class / severity / priority:** Usability friction / Low / P3
 - **Expected:** Done returns to Strength or Home.
-- **Actual:** It returns to the preview, so it is easy to start a duplicate.
+- **Actual:** It returns to the preview, so it is easy to start a duplicate. Reproduced again in journey S1: three Back taps were needed to reach Strength, and the bottom bar is hidden in this sub-flow.
 - **Reproduce:** Design a workout for me → do it → Done.
 - **Source:** Gym Now navigation
-- **Evidence:** screen e2-gym-17
+- **Evidence:** screens e2-gym-17, e4-s1-17-saved, e4-b1-01 to e4-b1-04
 - **Root cause:** The back stack keeps the preview.
 - **Recommendation:** Pop to the Gym Now hub or show the preview as completed. (complexity: Small)
 - **Regression test:** Navigation test.
@@ -381,10 +386,10 @@ Severity counts (new findings): High 1, Low 23, Medium 5
 - **Area / platform:** Bouldering logging / Shared
 - **Class / severity / priority:** Usability friction / Low / P3
 - **Expected:** With 1 attempt, the default outcome is Flash.
-- **Actual:** 'Sent' (the user can change it).
+- **Actual:** 'Sent' (the user can change it). Journey B1: VB with 1 attempt and 'Sent' gave Flashes 0, although the dialog itself says 'A flash is a send on the first attempt'.
 - **Reproduce:** Add problem → keep 1 attempt.
 - **Source:** Bouldering problem sheet
-- **Evidence:** screen e2-boulder-04
+- **Evidence:** screens e2-boulder-04, e4-b1-14 to e4-b1-19
 - **Root cause:** The default is fixed.
 - **Recommendation:** Default to Flash when attempts = 1. (complexity: Small)
 - **Regression test:** Unit test.
@@ -445,6 +450,76 @@ Severity counts (new findings): High 1, Low 23, Medium 5
 - **Recommendation:** Apply the 48 dp minimum height used elsewhere (CoachSpace.Touch). (complexity: Small)
 - **Regression test:** Touch-target assertion in the existing accessibility test.
 - **Confidence:** High
+
+### UX26-030 — A live recording cannot be discarded; an accidental Free run is saved and counted
+
+- **Area / platform:** Run now / live recorder / Android (observed); shared recorder UI
+- **Class / severity / priority:** Confirmed functional defect / Medium / P1
+- **Expected:** A user who starts a recording by mistake can discard it, and a run with no distance is not counted as a training run.
+- **Actual:** 'Free run' starts GPS recording with one tap. The Finish dialog offers only 'Save recorded run' or 'Keep recording'; nothing on the recorder discards. Saving gave a permanent 0.0 km, 2 min 39 s run. Progress then showed 'Running this week: 2 runs' and Home's 'Last run' became '0.0 km'. With UX26-002, the user has no way to remove it.
+- **Reproduce:** Home → Run now → Free run (recording starts) → Finish → the only choices are Save or Keep recording → Save → Progress and Home.
+- **Source:** Live recorder finish dialog; Progress this-week run count; Home 'Your training' card
+- **Evidence:** screens e4-r2-02 to e4-r2-08
+- **Root cause:** The recorder has no discard path, and run counts do not filter zero-distance sessions.
+- **Recommendation:** Add 'Discard recording' (with confirmation) to the Finish dialog; optionally warn when saving a run under 100 m. Delivering UX26-002 (delete) also covers this case after the fact. (complexity: Small)
+- **Regression test:** Instrumentation: start a Free run → Discard → no activity is stored; a run under 100 m prompts before saving.
+- **Confidence:** High
+
+### UX26-031 — 'Not feeling 100%?' opens last week's coaching review, with no fatigue or illness option
+
+- **Area / platform:** Home → Log and adjust / Android (observed); shared
+- **Class / severity / priority:** Usability friction / Low / P2
+- **Expected:** 'Not feeling 100%? Adjust this week safely' lets the user say they are tired, ill or sore and offers a lighter version of this week.
+- **Actual:** It opens 'Weekly coaching review — Week of 7 December 2026', which reported 0.0 km and '0 of 0 planned runs' (the prior week). The only actions are 'Keep original plan' and 'Report a training break'. A short-term 'feeling rough' adjustment is not offered.
+- **Reproduce:** Hybrid profile with a programme → Home → Log and adjust → Not feeling 100%?
+- **Source:** Home 'Log and adjust' entry; weekly coaching review screen
+- **Evidence:** screens e4-r2-09-not-feeling, e4-r2-10-review-bottom
+- **Root cause:** The entry reuses the weekly review, which reviews the last completed week.
+- **Recommendation:** Either rename the entry to what it opens or add a short 'tired / unwell / sore' choice that lightens the next 1–3 days without a full training break. (complexity: Small (rename) to Medium (new adjustment))
+- **Regression test:** UI test: the entry's destination matches its label.
+- **Confidence:** High
+
+### UX26-032 — Saved sets cannot be corrected or removed during a live strength workout
+
+- **Area / platform:** Strength / live workout logging / Android (observed); shared
+- **Class / severity / priority:** Usability friction / Medium / P2
+- **Expected:** A user who mistypes a weight or reps can tap a saved set in the live workout to correct or remove it.
+- **Actual:** Saved set rows show the values and an unlabelled check mark; tapping the row or the check does nothing. The only route to a correction is to finish the workout and edit it from history (two-level save: 'Save exercise' then 'Finish workout').
+- **Reproduce:** Gym Now or planned workout → save a set → tap the saved row or its check mark.
+- **Source:** Live strength workout set table; history editor
+- **Evidence:** screens e4-s2 series, e4-s3 series, e4-s1-13-set-saved
+- **Root cause:** The live set table renders saved sets as read-only.
+- **Recommendation:** Make saved rows editable in place (same ⋮ 'Remove set' menu as the history editor) and label the check mark for accessibility. (complexity: Small to Medium)
+- **Regression test:** UI test: edit and remove a saved set in a live workout; values propagate to the summary.
+- **Confidence:** High
+
+### UX26-033 — Single-implement exercises are labelled 'each' (e.g. Goblet Squat '10 each')
+
+- **Area / platform:** Strength / set display wording / Android (observed); shared
+- **Class / severity / priority:** Usability friction / Low / P3
+- **Expected:** A one-dumbbell exercise reads '10 kg' (or '10 kg dumbbell'), because only one implement is held.
+- **Actual:** The saved set, the workout summary ('Best 10 kg each × 8 reps') and history show '10 each' for Goblet Squat. Analytics are correct (volume 80 kg = 10 × 8), so only the wording misleads.
+- **Reproduce:** Gym Now → Design a workout (dumbbells) → Goblet Squat → save 10 × 8.
+- **Source:** SetDetailsPolicy.kt:177-183 (loadSuffix maps every EACH_IMPLEMENT basis to ' each'); StrengthSetFacts.kt singleImplement list
+- **Evidence:** screens e4-s1-13-set-saved, e4-s1-17-saved, e4-b1-05-scroll
+- **Root cause:** The suffix depends on the load basis, not on whether the exercise uses one implement.
+- **Recommendation:** Suppress or reword the suffix for single-implement exercises. (complexity: Small)
+- **Regression test:** Unit test: loadSuffix for goblet-squat is not ' each'.
+- **Confidence:** High
+
+### UX26-034 — Onboarding progress is lost if the user leaves the app; numeric baseline fields show a text keyboard
+
+- **Area / platform:** Onboarding / running baseline / Android (observed); shared
+- **Class / severity / priority:** Usability friction / Low / P3
+- **Expected:** Partly completed onboarding resumes where the user left it; number fields open the numeric keypad.
+- **Actual:** System Back during the baseline step closed the app, and relaunching restarted at 'Make today yours' with entries lost. The baseline km and runs fields opened the alphabetic keyboard. (Other numeric fields, such as treadmill distance and set kg, correctly show the numeric keypad.)
+- **Reproduce:** Fresh install → Train for a race → baseline step → system Back → relaunch.
+- **Source:** Onboarding host; baseline text fields
+- **Evidence:** screens e4-r1 series
+- **Root cause:** Onboarding state is not persisted across process exit; keyboardType not set on the baseline fields.
+- **Recommendation:** Persist the in-progress onboarding draft; set KeyboardType.Decimal/Number on baseline fields. (complexity: Small)
+- **Regression test:** UI test: relaunch resumes onboarding; field keyboard type.
+- **Confidence:** Medium
 
 ## Previous findings: interactive reproduction
 

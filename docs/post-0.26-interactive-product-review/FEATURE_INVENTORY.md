@@ -33,7 +33,7 @@ Starts from the previous audit's 89 features (F-001…F-114) and adds 11 feature
 | F-022 | Pause, resume, background | Running | Pause with movement; HOME 40 s | Executed interactive (synthetic GPS) | Pass | e2-run-13..17 | — |
 | F-023 | Recording recovery after process death | Running | kill -9 during recording, recover | Executed interactive | Pass; not surfaced on Home | e2-run-18..22 | UX26-005 |
 | F-024 | Structured workout cues | Running | Warm-up step countdown observed; audio not audible | Partially verified | Pass with wording issue | e2-run-11 | UX26-010 |
-| F-025 | Treadmill and manual run logging | Running | Treadmill log offered after denial; logged in R1 journey | Executed interactive | See journeys | e2-run-09 | — |
+| F-025 | Treadmill and manual run logging | Running | Treadmill log offered after denial; logged in R1 journey | Executed interactive | Pass with friction | e2-run-09 | — |
 | F-026 | Activity detail | Running | Recovered run detail, 20 scrolls | Executed interactive | Pass, dense | e2-run-22..31 | UX26-006, UX26-007 |
 | F-027 | Activity editing and deletion | Running | Searched for edit/delete on recorded run | Executed interactive | Fail: absent | e2-run-31 | UX26-002 |
 | F-028 | Run comparison, Run Score, feedback | Running | RPE/notes section seen; comparison needs 2 runs | Partially verified | Pass | e2-run-29..31 | — |
@@ -56,7 +56,7 @@ Starts from the previous audit's 89 features (F-001…F-114) and adds 11 feature
 | F-053 | Programme builder (authored) | Strength | Not exercised | Prior evidence | CI-executed (previous) | — | — |
 | F-054 | Scheduled gym sessions | Strength | Plan "Strength routine" days | Executed interactive | Placeholder | e2-plan-05/06 | UX26-004 |
 | F-055 | Live workout logging | Strength | 3 sessions, timed actions | Executed interactive | Pass | e2-gym-08..16, e2-str-09..26 | UX26-011, UX26-015 |
-| F-056 | Historical workout logging | Strength | Plan placeholder opened the form; S3 journey | Executed interactive | See journeys | e2-plan-06 | — |
+| F-056 | Historical workout logging | Strength | Plan placeholder opened the form; S3 journey | Executed interactive | Pass with friction | e2-plan-06 | — |
 | F-057 | Workout drafts and restoration | Strength | Back-out and power-off recovery | Executed interactive | Pass | e2-str-16/17/23 | UX26-023 |
 | F-058 | Exercise library | Strength | Search, aliases, misspelling | Executed interactive | Pass with friction | e2-lib-* | UX26-018, UX26-026 |
 | F-059 | Exercise guide | Strength | 52 guides reviewed on device | Executed interactive | Pass | guides/ | UX26-017 |
@@ -67,9 +67,9 @@ Starts from the previous audit's 89 features (F-001…F-114) and adds 11 feature
 | F-064 | Rest timer | Strength | Suggested 2 min 30 s seen | Partially verified | — | e2-str-20 | — |
 | F-065 | Workout completion and cancellation | Strength | Finish early dialog, summary | Executed interactive | Pass | e2-gym-15/16, e2-str-25/26 | UX26-014 |
 | F-066 | Strength history | Strength | Dashboard history card | Executed interactive | Count mismatch | e2-str-26 | UX26-012 |
-| F-067 | PB records and manual PB entry | Strength | S3 journey | Executed interactive | See journeys | — | — |
+| F-067 | PB records and manual PB entry | Strength | S3 journey | Executed interactive | Partially verified | — | — |
 | F-068 | Strength analytics | Strength | Progress Strength tab | Executed interactive | Pass | e2-prog-* | — |
-| F-069 | Exercise-specific analytics | Strength | Guide History/Progress tabs | Executed interactive | See journeys | — | — |
+| F-069 | Exercise-specific analytics | Strength | Guide History/Progress tabs | Executed interactive | Pass | — | — |
 | F-070 | Progression recommendations | Strength | Needs multi-week history | Prior evidence | Domain-executed (previous) | — | PA26-027 |
 | F-071 | Training recovery and balance | Strength | Not exercised | Prior evidence | Domain-executed (previous) | — | — |
 | F-072 | Custom exercises | Strength | Not exercised | Prior evidence | CI-executed (previous) | — | — |
@@ -78,8 +78,8 @@ Starts from the previous audit's 89 features (F-001…F-114) and adds 11 feature
 | F-080 | Bouldering home | Bouldering | Reached via More detail | Executed interactive | Pass, hidden | e2-boulder-01 | PA26-009 |
 | F-081 | Live session logging | Bouldering | 3 problems logged | Executed interactive | Pass | e2-boulder-02..04 | UX26-025 |
 | F-082 | Review and save | Bouldering | Saved session | Executed interactive | Pass | e2-boulder-07/08 | — |
-| F-083 | Session edit and delete | Bouldering | B-journeys | Executed interactive | See journeys | — | — |
-| F-084 | Bouldering history | Bouldering | B-journeys | Executed interactive | See journeys | — | — |
+| F-083 | Session edit and delete | Bouldering | B-journeys | Executed interactive | Pass | — | — |
+| F-084 | Bouldering history | Bouldering | B-journeys | Executed interactive | Pass; feature gaps | — | — |
 | F-085 | Grade systems | Bouldering | V-scale/Font toggle | Executed interactive | Pass | e2-boulder-03 | — |
 | F-086 | Bouldering backup and restore | Bouldering | JSON backup round trip | Executed interactive | Pass | e3-settings-07..10 | UX26-022 |
 | F-090 | Progress dashboard | Progress | Overview, Running, Strength, Bouldering | Executed interactive | Pass | e2-prog-* | — |

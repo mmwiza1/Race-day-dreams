@@ -4,7 +4,7 @@ Scores apply the rubric in AUDIT_METHODOLOGY.md: 90–100 Excellent, 80–89 Ver
 
 **N/A** means there was no evidence for that dimension (for example, accessibility values without a screen reader are a proxy from the accessibility tree; see UI review). The overall is re-normalised over the scored dimensions and the *coverage* column shows how much of the weight was actually scored.
 
-47 features are scored. Features with only prior or no evidence are not scored; they are listed at the end so that they are not mistaken for passing.
+53 features are scored. Features with only prior or no evidence are not scored; they are listed at the end so that they are not mistaken for passing.
 
 Competitive standing compares workflow and capability against the named benchmark from desk research (COMPETITIVE_MARKET_REVIEW.md); no competitor app was used hands-on.
 
@@ -36,6 +36,8 @@ Competitive standing compares workflow and capability against the named benchmar
 | F-068 | Strength analytics | 86 | 78 | 90 | 82 | 85 | 78 | 84 | 72 | **83** Very good | 100% | Competitive |
 | F-081 | Live session logging | 88 | 85 | 92 | 72 | 80 | 70 | 84 | 72 | **83** Very good | 100% | Competitive |
 | F-129 | Exercise guide tabs: Overview, How to do it, History, Progress (new) | 90 | 72 | 95 | 90 | 88 | 60 | 90 | 75 | **83** Very good | 100% | Competitive |
+| F-083 | Session edit and delete | 88 | 80 | 88 | 82 | 80 | 70 | 82 | 72 | **82** Very good | 100% | Competitive |
+| F-069 | Exercise-specific analytics | 88 | 76 | 86 | 80 | 84 | 66 | 84 | N/A | **81** Very good | 95% | Competitive |
 | F-003 | First-run welcome and starting path | 85 | 82 | 90 | 70 | 80 | 75 | 82 | 72 | **81** Very good | 100% | Adequate |
 | F-019 | Feasibility and readiness wording | 92 | 70 | 92 | 80 | 90 | 55 | 80 | 75 | **81** Very good | 100% | Leading |
 | F-050 | Strength Today dashboard | 78 | 80 | 88 | 80 | 82 | 80 | 82 | 72 | **81** Very good | 100% | Competitive |
@@ -45,11 +47,15 @@ Competitive standing compares workflow and capability against the named benchmar
 | F-052 | Programme generation | 82 | 72 | 90 | 80 | 82 | 75 | 80 | 72 | **80** Very good | 100% | Adequate |
 | F-066 | Strength history | 75 | 80 | 90 | 78 | 80 | 80 | 80 | 72 | **80** Very good | 100% | Competitive |
 | F-101 | Backup export and restore | 90 | 68 | 92 | 78 | 90 | 55 | 78 | 72 | **80** Very good | 100% | Leading |
+| F-025 | Treadmill and manual run logging | 88 | 70 | 86 | 78 | 85 | 58 | 80 | 72 | **79** Good | 100% | Adequate |
+| F-067 | PB records and manual PB entry | 84 | 74 | 84 | 70 | 80 | 72 | 82 | N/A | **79** Good | 95% | Adequate |
 | F-058 | Exercise library | 85 | 70 | 90 | 85 | 82 | 55 | 82 | 72 | **79** Good | 100% | Adequate |
+| F-056 | Historical workout logging | 86 | 66 | 84 | 78 | 82 | 70 | 80 | 70 | **78** Good | 100% | Competitive |
 | F-018 | Calendar | 75 | 80 | 90 | 65 | 72 | 85 | 80 | 75 | **78** Good | 100% | Adequate |
 | F-026 | Activity detail | 86 | 60 | 90 | 88 | 75 | 70 | 76 | 70 | **78** Good | 100% | Adequate |
 | F-121 | Location permission denial path (new) | 88 | 65 | 92 | 80 | 80 | 55 | 78 | 70 | **78** Good | 100% | Adequate |
 | F-122 | Gym Now designer: time, equipment, focus, goal, experience (new) | 62 | 85 | 88 | 78 | 80 | 85 | 82 | 72 | **78** Good | 100% | Behind established competitors |
+| F-084 | Bouldering history | 86 | 76 | 86 | 62 | 74 | 52 | 82 | 72 | **76** Good | 100% | Behind established competitors |
 | F-061 | Equipment selection and configurations | 62 | 78 | 88 | 80 | 80 | 80 | 78 | 70 | **76** Good | 100% | Adequate |
 | F-080 | Bouldering home | 86 | 75 | 90 | 70 | 75 | 40 | 82 | 72 | **76** Good | 100% | Adequate |
 | F-051 | Gym Now | 60 | 82 | 85 | 70 | 78 | 85 | 82 | 72 | **75** Good | 100% | Behind established competitors |
@@ -60,6 +66,12 @@ Competitive standing compares workflow and capability against the named benchmar
 
 ## Notes per feature
 
+- **F-025 Treadmill and manual run logging** — strongest: Completes the planned run; correct pace. Deduction: Treadmill entry is below the fold on Live Coach, not in Run now. Benchmark: Strava, Garmin manual entry.
+- **F-056 Historical workout logging** — strongest: Edits propagate to e1RM, volume and record log. Deduction: Two-level save; no in-place correction during live workouts. Benchmark: Hevy, Strong history edit.
+- **F-067 PB records and manual PB entry** — strongest: Record log with honest e1RM labelling. Deduction: Manual PB entry not exercised (partial evidence). Benchmark: Strong, Hevy records.
+- **F-069 Exercise-specific analytics** — strongest: Best set, e1RM, volume and record log per exercise. Deduction: Reached via the guide; no direct link from a saved workout. Benchmark: Hevy exercise analytics.
+- **F-083 Session edit and delete** — strongest: Correct and Delete with confirmation. Deduction: No undo after delete. Benchmark: Crimpd, KAYA logbook.
+- **F-084 Bouldering history** — strongest: Correct grade distribution and period stats. Deduction: No project tracking; not in Calendar; hard to find. Benchmark: KAYA, Crimpd, TopLogger.
 - **F-001 Bottom navigation (Home, Plan, Calendar, Progress, Strength)** — strongest: Five stable tabs; state kept across tabs. Deduction: Bouldering has no top-level entry. Benchmark: All competitors.
 - **F-003 First-run welcome and starting path** — strongest: Plain-language review of every choice. Deduction: No climbing path; no feasibility warning before Create. Benchmark: Runna, Fitbod onboarding.
 - **F-010 Home (Today)** — strongest: One clear next action with countdown. Deduction: Gym days missing from 7-day strip; interrupted sessions not surfaced. Benchmark: Runna Today, Garmin Coach.
@@ -122,7 +134,6 @@ Competitive standing compares workflow and capability against the named benchmar
 | F-017 | Availability and unavailable days | Partially verified | Days chosen in onboarding |
 | F-020 | Run Now | Executed interactive | Entry, quick targets |
 | F-024 | Structured workout cues | Partially verified | Warm-up step countdown observed; audio not audible |
-| F-025 | Treadmill and manual run logging | Executed interactive | Treadmill log offered after denial; logged in R1 journey |
 | F-028 | Run comparison, Run Score, feedback | Partially verified | RPE/notes section seen; comparison needs 2 runs |
 | F-029 | Long-run durability card | Executed interactive | Shown as "insufficient data" for 0.6 km |
 | F-030 | Link unplanned run to plan workout | Prior evidence | Not exercised |
@@ -134,16 +145,11 @@ Competitive standing compares workflow and capability against the named benchmar
 | F-040 | Live route map | Executed interactive (synthetic GPS) | Route drawn with pause gap |
 | F-041 | BLE heart-rate sensor | Unverified | No BLE on emulator |
 | F-053 | Programme builder (authored) | Prior evidence | Not exercised |
-| F-056 | Historical workout logging | Executed interactive | Plan placeholder opened the form; S3 journey |
 | F-064 | Rest timer | Partially verified | Suggested 2 min 30 s seen |
-| F-067 | PB records and manual PB entry | Executed interactive | S3 journey |
-| F-069 | Exercise-specific analytics | Executed interactive | Guide History/Progress tabs |
 | F-070 | Progression recommendations | Prior evidence | Needs multi-week history |
 | F-071 | Training recovery and balance | Prior evidence | Not exercised |
 | F-072 | Custom exercises | Prior evidence | Not exercised |
 | F-074 | Gym association | Prior evidence | Not exercised |
-| F-083 | Session edit and delete | Executed interactive | B-journeys |
-| F-084 | Bouldering history | Executed interactive | B-journeys |
 | F-086 | Bouldering backup and restore | Executed interactive | JSON backup round trip |
 | F-091 | Achievements and milestones | Partially verified | Viewed |
 | F-092 | Body measurements | Prior evidence | Not exercised |

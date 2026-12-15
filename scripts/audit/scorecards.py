@@ -23,6 +23,12 @@ WEIGHTS = [25, 20, 15, 10, 10, 10, 5, 5]
 # id: (scores per DIMS, None = N/A), competitive standing, benchmark, strongest point, main deduction
 N = None
 SCORES = {
+    "F-025": ([88, 70, 86, 78, 85, 58, 80, 72], "Adequate", "Strava, Garmin manual entry", "Completes the planned run; correct pace", "Treadmill entry is below the fold on Live Coach, not in Run now"),
+    "F-056": ([86, 66, 84, 78, 82, 70, 80, 70], "Competitive", "Hevy, Strong history edit", "Edits propagate to e1RM, volume and record log", "Two-level save; no in-place correction during live workouts"),
+    "F-067": ([84, 74, 84, 70, 80, 72, 82, None], "Adequate", "Strong, Hevy records", "Record log with honest e1RM labelling", "Manual PB entry not exercised (partial evidence)"),
+    "F-069": ([88, 76, 86, 80, 84, 66, 84, None], "Competitive", "Hevy exercise analytics", "Best set, e1RM, volume and record log per exercise", "Reached via the guide; no direct link from a saved workout"),
+    "F-083": ([88, 80, 88, 82, 80, 70, 82, 72], "Competitive", "Crimpd, KAYA logbook", "Correct and Delete with confirmation", "No undo after delete"),
+    "F-084": ([86, 76, 86, 62, 74, 52, 82, 72], "Behind established competitors", "KAYA, Crimpd, TopLogger", "Correct grade distribution and period stats", "No project tracking; not in Calendar; hard to find"),
     "F-001": ([90, 88, 92, 85, 85, 88, 85, 75], "Competitive", "All competitors", "Five stable tabs; state kept across tabs", "Bouldering has no top-level entry"),
     "F-003": ([85, 82, 90, 70, 80, 75, 82, 72], "Adequate", "Runna, Fitbod onboarding", "Plain-language review of every choice", "No climbing path; no feasibility warning before Create"),
     "F-010": ([78, 80, 88, 72, 82, 85, 84, 72], "Competitive", "Runna Today, Garmin Coach", "One clear next action with countdown", "Gym days missing from 7-day strip; interrupted sessions not surfaced"),
