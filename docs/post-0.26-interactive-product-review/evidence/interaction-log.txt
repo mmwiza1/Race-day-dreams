@@ -359,3 +359,124 @@ reset done
 11:08:57 scroll down
 11:09:04 scroll down
 11:09:09 screenshot screens/e2-run-31-end2.png
+11:10:11 back
+11:10:22 tap 'Settings' at 1003,154
+11:10:33 stap 'Data and storage' at 407,1553
+11:10:37 screenshot screens/e3-settings-04-data.png
+11:10:48 scroll down
+11:10:50 screenshot screens/e3-settings-05-backup.png
+11:11:07 scroll down
+11:11:09 screenshot screens/e3-settings-06-backup2.png
+11:11:35 tap 'Export local backup' at 551,1204
+11:11:41 screenshot screens/e3-settings-07-export.png
+11:11:53 tap 'SAVE' at 951,2070
+11:12:00 screenshot screens/e3-settings-08-exported.png
+11:12:38 tap 'Choose backup to restore' at 551,1358
+11:12:57 tap 'race-day-dreams-backup.json' at 336,959
+11:13:04 screenshot screens/e3-settings-09-restore.png
+11:13:16 tap 'Validate and replace' at 707,1415
+11:13:25 screenshot screens/e3-settings-10-restored.png
+11:13:33 back
+11:13:49 tap 'Progress' at 760,2082
+11:13:54 screenshot screens/e2-prog-01.png
+11:14:02 screenshot screens/e2-prog-01-overview.png
+11:14:12 tap 'Running' at 416,516
+11:14:17 screenshot screens/e2-prog-02-running.png
+11:14:40 tap 'Calendar' at 541,2082
+11:14:46 screenshot screens/e2-cal-01.png
+11:15:03 scroll down
+11:15:16 tap 'Recorded run' at 372,1201
+11:15:28 scroll down
+11:15:29 screenshot screens/e3-restore-run-route.png
+11:15:37 screenshot screens/e2-cal-02-list.png
+11:15:43 tap xy 540,1625
+11:15:55 scroll down
+11:15:56 screenshot screens/e3-restore-run-route.png
+11:16:09 back
+11:16:18 tap 'Plan' at 540,759
+11:16:23 screenshot screens/e2-plan-01.png
+11:16:36 tap xy 320,2082
+11:16:40 screenshot screens/e2-plan-01.png
+11:16:59 tap 'Why and your options' at 305,1411
+11:17:04 screenshot screens/e2-plan-02-why.png
+11:17:14 screenshot screens/e2-plan-02-why.png
+11:17:22 scroll down
+11:17:30 scroll down
+11:17:32 screenshot screens/e2-plan-03-week.png
+11:18:16 screenshot screens/e2-plan-04-week10.png
+11:18:31 scroll down
+11:18:39 scroll down
+11:18:41 screenshot screens/e2-plan-05-week10b.png
+11:19:06 tap xy 981,2082
+11:19:22 tap xy 320,2082
+11:19:35 scroll down
+11:19:47 scroll down
+11:19:57 stap 'View strength workout' at 574,981
+11:20:01 screenshot screens/e2-plan-06-strength-routine.png
+11:20:16 back
+11:20:31 tap xy 981,2082
+11:20:43 tap 'Create programme' at 313,1646
+11:20:47 screenshot screens/e2-prog-create-01.png
+11:21:04 tap 'Create a gym programme' at 540,957
+11:21:09 screenshot screens/e2-prog-create-02.png
+11:21:32 screenshot screens/e2-prog-create-03.png
+11:21:40 scroll down
+11:21:41 screenshot screens/e2-prog-create-04.png
+11:22:10 scroll down
+11:22:12 screenshot screens/e2-prog-create-05.png
+11:22:25 screenshot screens/e2-prog-create-05.png
+11:22:32 scroll down
+11:22:41 scroll down
+11:22:42 screenshot screens/e2-prog-create-06.png
+11:23:07 tap 'Preview six-week block' at 540,1862
+11:23:14 screenshot screens/e2-prog-create-07-preview.png
+11:23:33 screenshot screens/e2-prog-create-07-preview.png
+11:23:42 scroll down
+11:23:50 scroll down
+11:23:52 screenshot screens/e2-prog-create-08-preview.png
+11:24:17 tap 'Accept this programme' at 540,2081
+11:24:22 screenshot screens/e2-prog-create-09-accepted.png
+11:24:33 back
+11:24:37 screenshot screens/e2-str-01-with-prog.png
+11:24:51 tap 'Open session' at 269,1701
+11:24:56 screenshot screens/e2-str-02-session.png
+11:25:18 tap '16 December 2026 · Full body 1' at 425,1502
+11:25:23 screenshot screens/e2-str-03-session-detail.png
+11:25:42 scroll down
+11:25:53 scroll down
+11:26:07 scroll down
+11:26:20 scroll down
+11:26:40 scroll down
+11:26:51 scroll down
+11:27:05 scroll down
+11:27:05 stap 'Start' -> NOT FOUND
+11:27:11 screenshot screens/e2-str-04-prog-live.png
+11:27:20 back
+11:27:23 back
+11:27:35 tap 'Gym now' at 584,804
+11:27:49 tap 'Start planned workout' at 466,1553
+11:27:55 screenshot screens/e2-str-05-planned.png
+11:28:13 screenshot screens/e2-str-06-prog-live.png
+11:28:33 screenshot screens/e2-str-07-prog-live.png
+11:28:45 scroll down
+11:28:54 scroll down
+11:28:57 screenshot screens/e2-str-08-prog-live2.png
+11:29:42 scroll up
+11:29:49 scroll up
+11:30:20 screenshot screens/e2-str-09-set1.png
+11:31:46 screenshot screens/e2-str-09-set1.png
+11:32:04 screenshot screens/e2-str-10-set1-saved.png
+11:32:16 screenshot screens/e2-str-11-repeat.png
+11:32:28 screenshot screens/e2-str-12-set2.png
+11:33:04 screenshot screens/e2-str-13-dropset.png
+11:33:27 screenshot screens/e2-str-14-invalid-kg.png
+11:33:38 screenshot screens/e2-str-14-invalid-kg.png
+11:34:33 screenshot screens/e2-str-15-set3.png
+11:36:31 screenshot screens/e2-str-15-set3.png
+11:36:48 screenshot screens/e2-str-15-set3.png
+11:36:53 screenshot screens/e2-str-16-resume-card.png
+11:37:06 scroll down
+11:37:07 screenshot screens/e2-str-17-resumed.png
+11:37:20 screenshot screens/e2-str-18-dropset.png
+11:37:46 screenshot screens/e2-str-19-dropset-saved.png
+11:38:01 screenshot screens/e2-str-20-bottom.png

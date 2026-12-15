@@ -75,3 +75,39 @@ Each line: screen/flow · observation · screenshot. Classified later in FINDING
 - Completion assessment: "You completed less than prescribed. That is useful evidence, not a failure." (supportive tone) · e2-run-28
 - End of detail: shoe assignment, RPE 0–10, notes, Save. **No delete action and no edit of distance/time** for a recorded run. Source confirms: the only UI removal paths are "Remove uncounted local copy" for reviewed duplicates (`ActivityScreens.kt:120`, `SqliteActivities.kt:440-452`). An accidental or junk recording cannot be removed by the user (new, Medium; corrects previous inventory F-027 "Activity editing and deletion — Executed", which was based on repository tests, not the UI) · e2-run-30/31
 - Not executable on the emulator: poor-accuracy fixes, delayed batches and stationary drift (`geo fix` cannot set horizontal accuracy or batch delivery); screen lock was not simulated beyond HOME/background
+
+## Settings, backup and restore (UI-executed)
+- Settings groups: Training; Health and connected data; Reminders; Appearance and updates; Data and storage; Privacy/safety/licences · e3-settings-04
+- **PA26-016 reproduced**: Settings → Data and storage offers the JSON backup only ("does not include detailed GPS routes… Use Complete backup in Record a run…"). The complete backup is not in Settings · e3-settings-05/06
+- Export local backup → system file picker (Downloads, default name race-day-dreams-backup.json) → SAVE → snackbar "Backup saved to the file you selected. Keep it somewhere you trust." File 246,913 bytes written · e3-settings-07/08
+- Restore: Choose backup → file → dialog "Replace local app data from this backup? The file is validated before changes are made…" → Validate and replace. No lasting confirmation was visible 8 s later (snackbar likely missed) · e3-settings-09/10
+- After same-device restore: Progress overview still shows 1 run, 1 workout and 1 climbing session; the recorded run's route is still drawn (route samples were not removed by a JSON restore on the same device) · e2-prog-01, e3-restore-run-route
+- Merge restore is not supported (stated honestly)
+
+## Progress and Calendar (UI-executed)
+- Progress Overview: Running / Strength training / Bouldering tabs, "this week" tiles for all three disciplines, reporting period chips 4 weeks / 12 weeks / 6 months / 1 year (bouldering **is** integrated in Progress) · e2-prog-01
+- Progress Running: distance with honest comparison text "no earlier 4 weeks to compare", weekly trend Distance/Time/Pace · e2-prog-02
+- Calendar List: Strength history + Recorded runs; **no bouldering session** in the Calendar although one was saved today (PA26-008 reproduced) · e2-cal-01/02
+- Calendar shows the early-finished bodyweight workout as "Completed" while the summary called it "partially completed" (wording inconsistency, Low) · e2-cal-02
+- Run list card headline pace is elapsed pace "7:28/km elapsed average pace" · e2-cal-02
+
+## Plan tab (UI-executed)
+- Header: Half Marathon · Week 1 of 18 · Foundation · Started 15 Dec 2026 · Race day 18 April 2027 · e2-plan-01
+- **Race readiness verdict**: "Your plan can't prepare you to run a Half Marathon by race day. We don't have enough recent running history to plan distances, so every session is run/walk of up to 36 minutes." "Why and your options" lists: add recent running, choose a later race, build to 10K first, add a running day, or run/walk with professional advice (honest and actionable) · e2-plan-01/02
+- **This verdict is shown only after the programme is created and only on the Plan tab**: onboarding's Review step (e1-hyb-09) and Home give no feasibility warning before "Create my programme" (new, Medium: expectation/discoverability). The same user sees "124 days Spring Half" countdown on Home as if on track
+- Week 10 of 18 (15–21 Feb 2027): Easy 23 min ×2, Long run 27 min (key session) with 5 min warm-up and 6 min cool-down; Strength routine shown on Mon/Wed — **gym days do appear in Plan's week view** but not in Home's 7-day strip (refines the Home finding) · e2-plan-04/05
+- Week view: "No session planned · Your day, your choice" for free days; Mobility this week section · e2-plan-05
+- Week navigation with Previous/Next arrows works; tapping next 9 times needs 9 taps (no week picker) (Low)
+- **Plan "Strength routine" has no content**: Plan week shows "Strength routine · View strength workout" on the onboarding gym days, while the Strength tab says "No strength programme". "View strength workout" opens a blank historical log form "Planned strength · 16 December 2026. Log what you actually did." pre-filled with **Back Squat** (a barbell lift for a user who never chose equipment) and a session date of **15 December** (today) instead of the planned 16th. The plan promises a strength session it cannot describe (new, Medium; related to the Home strip and Strength-tab findings — one root cause: onboarding gym days create placeholder plan entries but no strength programme) · e2-plan-06
+
+## Programme workout "Full body 1" — live logging efficiency (published APK, 15 Dec 2026)
+
+- Strength preparation absent again (3/3 strength workouts: bodyweight Gym Now, dumbbell arms Gym Now, programme Full body 1 with Back Squat). The per-exercise "Optional warm-up" expander shows no suggested sets even though the preference is "Show suggestions (Standard)" and the Gym Now preview promised "Optional preparation: Standard, about 2 min". Running preparation renders, so the defect is strength-only. Root cause not established; no end-to-end test covers coordinator → live strength preparation (instrumentation tests render PreparationSection in isolation). (e2-str-07/08, e2-str-20-bottom)
+- First set: tap kg, type, tap reps, type, tap ✓ = 5 actions, 0 screen transitions, 2 mandatory fields. (e2-str-09/10)
+- "Repeat · 60 × 5" pre-fills the next row; one more ✓ tap saves it = 2 actions per repeated set. (e2-str-11/12)
+- Invalid kg input: the numeric keyboard accepts "-", "," and "." anywhere; "6034-." was accepted into the field and pressing ✓ silently did nothing — no error text, no field highlight (dump confirms no validation message). User-assisted recovery only. (e2-str-14)
+- Correcting the value required clearing the field manually; backspace from a mid-field cursor left "60-34-." (keyboard/cursor behaviour, emulator AOSP keyboard).
+- Pressing system Back with the keyboard closed leaves the live workout to Gym Now → "Planned workouts" with a "Full body 1 · 3 recorded sets · active — Continue workout / Discard unfinished workout" card. Data preserved; resumption one tap. Good. (e2-str-16, e2-str-17)
+- After 3/3 target working sets the exercise does not advance; a 4th empty row is offered. No prompt to move to Bench Press.
+- Drop set: toggle chip "Drop set" applies to the next saved row; 45 × 6 saved as set 4 labelled "Drop set". 1 extra tap. Clear and correct. (e2-str-18/19)
+- Bottom of the exercise: Warm-up and effort (optional), optional rest timer (suggested 2 min 30 s), Optional warm-up, Exercise details, Pause workout, Finish and save workout, Discard unfinished workout. (e2-str-20)
