@@ -16,10 +16,10 @@ Read this first to resume the audit without the original conversation.
 |---|---|---|
 | A1 | Baseline, previous findings, feature inventory | **Done** |
 | A2 | Running, strength, bouldering, hybrid, catalogue | **Done** (`5e93ee18`) |
-| A3 | Analytics, persistence, integrations, performance, security | **Done** (this commit) |
+| A3 | Analytics, persistence, integrations, performance, security | **Done** (`a5b32bd6`) |
 | A4 | UI/UX, accessibility, parity, architecture, CI | **Done** |
 | A5 | Nine journeys + failure scenarios | **Done** |
-| A6 | Findings register (md + csv), scorecards, remediation plan, owner acceptance, executive summary; finalise inventory outcomes | **Next** |
+| A6 | Findings register (md + csv), scorecards, remediation plan, owner acceptance, executive summary; finalise inventory outcomes | **Done** — audit complete, awaiting owner review |
 
 ## A1 evidence
 
@@ -68,7 +68,7 @@ UI evidence is the CI screenshots and instrumentation on `16c4ed25` and `3ac6a25
   - Output is in `evidence/`.
 - **A3 result:** no performance regression, no confirmed vulnerability, no High data-integrity defect.
 
-## Draft findings so far (final records are written in A6)
+## Draft findings so far (superseded: the final records are in docs/post-0.26-product-assurance/FINDINGS_REGISTER.md)
 
 | ID | Title | Class | Severity |
 |---|---|---|---|
@@ -119,6 +119,13 @@ UI evidence is the CI screenshots and instrumentation on `16c4ed25` and `3ac6a25
 - Output: `evidence/journeys-running.txt`, `journeys-strength.txt`, `journeys-persistence.txt`.
 - No step was executed through interactive UI. UI evidence is the CI screenshot renders (UI-CI).
 
+## A6 result
+
+- Final register: `docs/post-0.26-product-assurance/FINDINGS_REGISTER.md` and `.csv`, 30 findings (0 Critical, 1 High, 13 Medium, 16 Low; P1 5, P2 9, P3 16). The CSV and MD are generated together from one list by a scratch script; edit both consistently if a finding changes.
+- Scorecards: `PRODUCT_QUALITY_SCORECARD.md` (18 areas + 9 journeys). Plan: `PRIORITISED_REMEDIATION_PLAN.md` (5 groups, consolidation proposal, no version assigned). Device and owner checks: `OUTSTANDING_OWNER_ACCEPTANCE.md`. Summary: `EXECUTIVE_SUMMARY.md`. Cross-area index: `FUNCTIONAL_AUDIT.md`.
+- Feature inventory final: 89 features, 44 Executed, 26 CI-executed, 17 Inspected, 2 Unverified.
+- Final rerun of all audit tests: 21 tests, 21 passed, 0 skipped, 0 failed.
+
 ## Next actions
 
-A6: write FINDINGS_REGISTER.md and .csv (all PA26 findings with the full evidence fields), FUNCTIONAL_AUDIT, PRODUCT_QUALITY_SCORECARD (including the journey scores from JOURNEY_COMPARISON), PRIORITISED_REMEDIATION_PLAN (5 groups), OUTSTANDING_OWNER_ACCEPTANCE and EXECUTIVE_SUMMARY. Finalise the outcomes in FEATURE_INVENTORY, update this file, push, and deliver the final report. Then stop.
+The audit is complete. Stop and wait for the owner, who will combine these findings with real-world feedback. Do not start remediation, 0.27, a merge of PR #72, a version change or a release without explicit authorisation. If authorised, start with Group 1 of the remediation plan (PA26-025 first).

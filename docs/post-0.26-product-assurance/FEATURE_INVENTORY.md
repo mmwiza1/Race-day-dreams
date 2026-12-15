@@ -10,7 +10,7 @@ The inventory comes from the actual navigation graphs, not from documentation:
 
 Every feature has an explicit audit status.
 
-> **Checkpoint A1:** the Audit outcome column records the *planned* method and expected outcome. Checkpoint A6 confirms each value against the evidence actually collected, and corrects it where needed.
+> **Checkpoint A6 (final):** each Audit outcome below has been checked against the evidence actually collected in A2–A5 and updated where the journeys added evidence. A feature marked *Inspected* or *Unverified* is not counted as passing.
 
 Outcome values:
 
@@ -51,11 +51,11 @@ Outcome values:
 | ID | Feature | Purpose | Entry points | Main source | Platforms | Persistence | Tests | Audit method | Audit outcome |
 |---|---|---|---|---|---|---|---|---|---|
 | F-010 | Home (Today) | Next action, countdown, week at a glance | Tab | `HomeScreen.kt`, `SharedHomeScreen.kt` | A+I | Read-only | AT `SharedHomeScreenTest`; ST `HomeCountdownTest`, `WeekAtAGlanceTest` | Screenshots, journeys | CI-executed: pass |
-| F-011 | Race goal creation and editing | One race goal | Home, Plan, `goals` | `GoalFormScreen.kt` | A+I | `race_goal`, `user_profile` | AT `OnboardingGoalCardsTest`; ST `RaceNameDistanceCheckTest` | Journeys R1–R3 | Executed: single goal only (PA26 register) |
+| F-011 | Race goal creation and editing | One race goal | Home, Plan, `goals` | `GoalFormScreen.kt` | A+I | `race_goal`, `user_profile` | AT `OnboardingGoalCardsTest`; ST `RaceNameDistanceCheckTest` | Journeys R1–R3 | Executed (R2/R3 journeys): single goal only; post-race regeneration defect PA26-007, PA26-025 |
 | F-012 | Running plan generation | Periodised plan to race day | Plan, goal save | `OriginalTrainingPlanGenerator`, `RunningPlanCoordinator` | S | `training_plans`, `coach_plan_versions` | ST `RunningPlanGenerationContractTest`; JS `CoachingTestSuite` | Journeys R1–R3 | Executed |
 | F-013 | Plan screen (running plan and gym programme) | View and act on the plan | Tab | `PlanScreens.kt`, `SharedTrainingPlanScreen.kt` | A+I | Read-only | AT `SharedTrainingPlanScreenTest` | Screenshots | CI-executed: pass |
 | F-014 | Planned workout detail with preparation | Run session detail, preparation and start | Plan, Calendar, Home | `SharedPlannedWorkoutScreen.kt` | A+I | `planned_workouts` | AT `CoachingScreenshotTest` | Screenshots, source | CI-executed: pass |
-| F-015 | Weekly review and adaptive coaching | Weekly options such as easier week or return | Home, `weekly` | `WeeklyCoaching`, `ReviewAndWeightScreens.kt` | A+I | `coach_proposals`, `plan_adjustments` | JS `WeeklyCoachingTestSuite`; ST `AdaptiveAthleteSimulationTest` | Journeys | Executed |
+| F-015 | Weekly review and adaptive coaching | Weekly options such as easier week or return | Home, `weekly` | `WeeklyCoaching`, `ReviewAndWeightScreens.kt` | A+I | `coach_proposals`, `plan_adjustments` | JS `WeeklyCoachingTestSuite`; ST `AdaptiveAthleteSimulationTest` | Journeys | Executed (R1–R3 journeys); policy note PA26-030; headline wording PA26-029 |
 | F-016 | Session-level adjustment proposals | Adjust a session after a hard or missed run | Run detail | `AdaptiveCoaching`, `AdjustmentCard` | A only (I: not on run detail) | `coach_proposals` | JS | Source | Inspected: parity gap |
 | F-017 | Availability and unavailable days | Training days and blackouts | Goals and preferences | `availability_day` | A+I | `availability_day` | ST | Source | Inspected |
 | F-018 | Calendar (month and week) | Planned and recorded training | Tab | `CalendarScreen.kt`, `SharedActivityCalendarScreen.kt` | A+I | Read-only | AT `SharedCalendarScreenTest`, `CalendarAccessibilityTest` | Screenshots, source | CI-executed: pass (no climbing, PA26 register) |
@@ -93,7 +93,7 @@ Outcome values:
 | ID | Feature | Purpose | Entry points | Main source | Platforms | Persistence | Tests | Audit method | Audit outcome |
 |---|---|---|---|---|---|---|---|---|---|
 | F-050 | Strength Today dashboard and links | Strength hub | Tab | `StrengthTodayScreen.kt`, `SharedStrengthTodayScreen.kt` | A+I | Read-only | AT `StrengthTodayScreenTest` | Screenshots | CI-executed: pass |
-| F-051 | Gym Now (immediate workout) | Equipment, time and focus generator | Strength | `GymNowScreen.kt`, `GymNowWorkouts` | A+I | `strength_workout_preferences` | AT `GymNowScreenTest`; JS `GymNowWorkoutsTestSuite` | Journeys S1–S3, durations | Executed |
+| F-051 | Gym Now (immediate workout) | Equipment, time and focus generator | Strength | `GymNowScreen.kt`, `GymNowWorkouts` | A+I | `strength_workout_preferences` | AT `GymNowScreenTest`; JS `GymNowWorkoutsTestSuite` | Journeys S1–S3, durations | Executed (A2 sweep, S1/S2 journeys): length PA26-001/002; home replacement PA26-028 |
 | F-052 | Programme generation (templates) | Six-week blocks | Strength › Programme | `StrengthGenerationScreen.kt`, `GymProgrammeGenerator` | A+I | `strength_programme_*` | JS `GymProgrammeTestSuite`, `StrengthProgrammeTestSuite` | Journeys | Executed |
 | F-053 | Programme builder (authored) and review | Custom programmes | Strength | `StrengthProgrammeBuilderScreen.kt` | A+I | `strength_programme_drafts` | AT `StrengthProgrammeBuilderScreenTest` | Source | CI-executed: pass |
 | F-054 | Scheduled (dated) gym sessions | Planned sessions | Plan, Calendar | `GymSessionScreen`, `gym/session/{id}` | A+I | `gym_plan_versions` | AT `GymProgrammeOperationsTest` | Source | CI-executed: pass |
@@ -102,7 +102,7 @@ Outcome values:
 | F-057 | Workout drafts and restoration | Survive interruptions | Live and historical forms | `strength_user_state`, draft repositories | A+I | Drafts | AT `StrengthDraftActivationRepositoryTest`; ST | Persistence tests | Executed |
 | F-058 | Exercise library: search, filters, favourites, exclusions | Find exercises | Strength › Exercises | `ExerciseBrowseScreen.kt`, `ExerciseSearchPolicy` | A+I | `strength_exclusions` | AT `ExerciseBrowseScreenTest`; JS `ExerciseExclusionTestSuite` | Catalogue sweep | Executed |
 | F-059 | Exercise guide: text, illustration, anatomical map | Technique | Library, workout | `SharedExerciseDetail`, `MuscleMapGeometry` | A+I | – | JS `TechniqueGuidanceTestSuite`; AT `SharedExerciseDetailTest` | Catalogue sweep and visual sample | Executed (automated) + sample reviewed |
-| F-060 | Exercise replacement and substitution | Swap an exercise | Workout, programme | `ExerciseSubstitution` | A+I | Revisions | JS `ExerciseSubstitutionEngineTestSuite` (246,871 checks) | Journeys | Executed |
+| F-060 | Exercise replacement and substitution | Swap an exercise | Workout, programme | `ExerciseSubstitution` | A+I | Revisions | JS `ExerciseSubstitutionEngineTestSuite` (246,871 checks) | Journeys | Executed (S1/S2 journeys): empty list for home equipment PA26-028 |
 | F-061 | Equipment selection and configurations (including Q-Rope, rower, Overhead March) | Equipment-aware logic | Gym Now, programme, logging | `EquipmentRequirement`, `ExerciseConfigurations` | A+I | Preferences | AT `ExerciseConfigurationPickerTest` | Journeys S1–S3 | Executed |
 | F-062 | Set types: warm-up, drop set, unilateral, timed, distance, setting-only, assisted, band | Logging conventions | Workout | `SetDetailsPolicy`, `ExerciseConventions` | A+I | `strength_execution_sets` | ST `SetDetailsJsonTest`; JS | Analytics fixtures | Executed |
 | F-063 | Strength preparation and warm-up sets (`WarmUpSetPlanner`) | Progressive warm-ups | Live workout, Gym Now | `domain/preparation` | A+I | Preparation progress | ST `preparation026` | Durations | Executed |
@@ -112,7 +112,7 @@ Outcome values:
 | F-067 | PB records, progression and historical (manual) PB entry | Records | Strength › PBs | `SharedStrengthRecordsScreen.kt`, `SharedHistoricalPbScreen.kt` | A+I | `strength_sessions` (manual) | ST `HistoricalPbFormTest`; JS `StrengthRecordsTestSuite` | Fixtures | Executed |
 | F-068 | Strength analytics: dashboard, trends, muscle exposure, balance | Analytics | Strength, Progress | `StrengthAnalytics`, `SharedStrengthAnalyticsScreen.kt` | A+I | Read-only | AT `StrengthAnalyticsScreenTest`; JS `StrengthVolumeTestSuite` | Fixtures | Executed |
 | F-069 | Exercise-specific analytics (Progress tab) | Per-exercise trends | Exercise detail | `ExerciseProgress` | A+I | Read-only | AT | Fixtures | Executed (domain) |
-| F-070 | Progression recommendations | Next load or reps | Workout, programme | `StrengthTargetProgression` | A+I | `gym_progression_decisions` | JS `StrengthTargetProgressionTestSuite` | Journeys | Executed |
+| F-070 | Progression recommendations | Next load or reps | Workout, programme | `StrengthTargetProgression` | A+I | `gym_progression_decisions` | JS `StrengthTargetProgressionTestSuite` | Journeys | Executed (S1–S3 journeys): no increase at ≤9.5 kg PA26-027 |
 | F-071 | Training recovery and balance | Optional guidance and programme proposals | Strength › Recovery | `TrainingRecovery`, `TrainingRecoveryScreen.kt` | A+I | – | JS `TrainingRecoveryTestSuite`; AT | Hybrid fixtures | Executed |
 | F-072 | Custom exercises | User-defined exercises | Library | `CustomStrengthExerciseScreen.kt` | A+I | `strength_custom_exercises` | AT `CustomStrengthExerciseScreenTest` | Source | CI-executed: pass |
 | F-073 | Mobility routines and post-strength mobility shortcut | Mobility | Workout finish, routines | `RunningRoutines`, 0.26 D-6 | A+I | – | AT | Screenshots | CI-executed: pass |
@@ -123,12 +123,12 @@ Outcome values:
 | ID | Feature | Purpose | Entry points | Main source | Platforms | Persistence | Tests | Audit method | Audit outcome |
 |---|---|---|---|---|---|---|---|---|---|
 | F-080 | Bouldering home (summary, highest send, distribution, recent) | Climbing hub | Strength › Bouldering link; Progress tab (only once a session exists) | `SharedBouldering.kt`, `ClimbingAnalytics` | A+I | `climbing_sessions` | AT `SharedBoulderingScreenTest` | Journeys B1–B3, screenshots | Executed |
-| F-081 | Live session logging (timer, problems, grade, attempts, outcome) | Record a session | Bouldering home | `SharedBoulderingSession`, `SharedBoulderingCoordinator.kt` | A+I | `climbing_session_draft` | ST `BoulderingTimerTest`; ST `ClimbingContractTest` | Journeys | Executed (domain and persistence) |
+| F-081 | Live session logging (timer, problems, grade, attempts, outcome) | Record a session | Bouldering home | `SharedBoulderingSession`, `SharedBoulderingCoordinator.kt` | A+I | `climbing_session_draft` | ST `BoulderingTimerTest`; ST `ClimbingContractTest` | Journeys | Executed (B1–B3 persistence journeys); CI-executed UI |
 | F-082 | Review and save; manual past session | Save or log afterwards | Session | `SharedBoulderingReview` | A+I | `climbing_sessions` | ST `ClimbingRepositoryContract` | Journeys | Executed |
-| F-083 | Session detail, correction (edit) and deletion | Fix history | History | `SharedBoulderingDetail` | A+I | `climbing_sessions` | ST | Journeys | Executed |
+| F-083 | Session detail, correction (edit) and deletion | Fix history | History | `SharedBoulderingDetail` | A+I | `climbing_sessions` | ST | Journeys | Executed (B1–B3: edit, delete, repeated save) |
 | F-084 | Bouldering history | All sessions | Bouldering home | `SharedBoulderingHistory` | A+I | Read-only | AT | Journeys | Executed |
 | F-085 | Grade systems (V-scale and Font) with approximate conversion | Grades | Preferences | `Climbing.kt` | A+I | `climbing_preferences` | ST `ClimbingContractTest` | Journeys | Executed |
-| F-086 | Bouldering backup and restore | Portability | Backup | `AndroidClimbingBackup.kt` | A+I | Backup | ST `ClimbingRepositoryContract`, backup contracts | Journeys | Executed |
+| F-086 | Bouldering backup and restore | Portability | Backup | `AndroidClimbingBackup.kt` | A+I | Backup | ST `ClimbingRepositoryContract`, backup contracts | Journeys | Executed (B1–B3 round-trips; restore refused over unsaved draft) |
 
 ## 6. Progress, analytics and records
 
