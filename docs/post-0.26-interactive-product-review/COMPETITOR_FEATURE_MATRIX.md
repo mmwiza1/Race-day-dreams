@@ -29,7 +29,7 @@ Legend: ✔ available · ◐ partial or limited · ✘ not offered · $ paid tie
 | Exercise library with written guides | ✔ 382, all with written guides and art | ✔ | ✔ | ✔ | ✔ + video | ◐ |
 | Anatomical muscle map per exercise | ✔ 23 regions | ◐ | ✘ | ✔ | ✔ | ✔ |
 | Equipment-aware generated workouts | ✔ Gym Now | ✘ | ✘ | $ ✔ core | $ programs | $ coach workouts |
-| Warm-up set calculator | ✔ free (preparation engine) | $ | ◐ | ✔ | ? | ✘ |
+| Warm-up set calculator | ◐ built and free, but not shown in live workouts (UX26-001) | $ | ◐ | ✔ | ? | ✘ |
 | Progression recommendations | ✔ | $ | ✘ | $ ✔ | $ | ✘ |
 | Rest timer | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
 | Unlimited routines / programmes free | ✔ | ✘ (4) | ✘ (3) | ✘ | ◐ | ✘ |
@@ -65,7 +65,7 @@ Legend: ✔ available · ◐ partial or limited · ✘ not offered · $ paid tie
 | Area | Standing | Basis |
 |---|---|---|
 | Privacy, offline use, no account or subscription | **Leading** | Every benchmarked competitor needs an account and most put core features behind a paid tier |
-| Strength logging depth (conventions, drop sets, configurations, guides, muscle maps) | **Competitive** | Matches the free tiers of Hevy, Strong and StrengthLog, and offers features those apps charge for (warm-up, progression) |
+| Strength logging depth (conventions, drop sets, configurations, guides, muscle maps) | **Competitive** | Matches the free tiers of Hevy, Strong and StrengthLog, and offers features those apps charge for (warm-up ramps once UX26-001 is fixed, progression) |
 | Generated gym sessions | **Competitive** with Fitbod's paid core | Gym Now is equipment-aware; the duration-accuracy issues (PA26-001/002) remain |
 | Running race plans | **Adequate** | Comparable to free NRC/Garmin structure, but one race only and less adaptive than Runna |
 | Recording and social | **Behind** (social excluded by design) | Strava/Garmin ecosystems; RDD has no wearable or community features |

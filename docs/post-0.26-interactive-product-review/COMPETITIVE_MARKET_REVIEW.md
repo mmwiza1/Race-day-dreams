@@ -17,7 +17,7 @@ Scope: running (Runna, Strava, Garmin Connect, Nike Run Club), strength (Hevy, S
 ### Distinctive strengths
 1. **On-device, account-free, ad-free and free of charge.** Onboarding says so plainly ("No account needed… no ads, subscriptions or analytics"). No benchmarked competitor offers all four.
 2. **One app covers running, strength and climbing**, with shared recovery and weekly-load reasoning. Runna and Strava keep strength separate from running adaptation.
-3. **Free strength features that competitors charge for:** warm-up ramps and preparation, progression guidance, unlimited programmes, equipment-aware session generation.
+3. **Free strength features that competitors charge for:** progression guidance, unlimited programmes and equipment-aware session generation. Warm-up ramps and strength preparation are designed and implemented, but they did not render in any live strength workout in this review (UX26-001), so they cannot be claimed as a working advantage until that is fixed.
 4. **Exercise teaching quality:** all 382 exercises have structured written guides, illustrations and a 23-region muscle map. This matches StrengthLog and Fitbod, except that RDD has no video.
 5. **Transparent coaching copy:** thresholds are explained as "transparent product heuristics, not universal training rules".
 
