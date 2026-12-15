@@ -18,6 +18,7 @@
 ## Headline assessment
 
 Race Day Dreams is a **good, trustworthy multi-sport app** (weighted product score **73.8 / 100**). Its strengths are:
+
 - data integrity under interruption;
 - correct analytics;
 - high-quality exercise guides;
