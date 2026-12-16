@@ -68,16 +68,121 @@ suites. Tests marked **new** were added in this stage.
 
 ## 2. Comprehensive CI
 
-_Filled in when the run completes._
+### 2.1 Cycle 1: head `c06eefd3` (version bump)
+
+Android run 49636446464; Apple run 49636446460 (cancelled once superseded).
+
+| Job | Result | Cause | Classification |
+|---|---|---|---|
+| build (28), build (36) | Failed | `SupportingScreensReviewTest.reviewRefinedRunningAndSettingsScreens` waited for the label "Review basic diagnostics". The approved 0.26.1 change renamed the Settings row to "Review diagnostics". | Stale test expectation caused by approved behaviour. The test now waits for the new label; nothing else changed. |
+| build (35) | Failed (process crash) | "connection pool has been closed" from `PreparationProgressStore.clearUnless`. The `SharedCoachApplicationServicesTest` fixture closed its in-memory database straight after `scope.cancel()`, while background storage work was still finishing. | Test teardown race. Production never closes the shared database outside the user-confirmed reset. The fixture now joins the cancelled scope (20 s limit) before closing. |
+
+Both fixed tests were re-run locally on the API 28 emulator: 5 of 5 passed, none skipped (fix commit `8d92f779`).
+
+### 2.2 Cycle 2: head `8d92f779` (validated source)
+
+Android run [49646374623](https://github.com/mmwiza1/Race-day-dreams/actions/runs/49646374623); Apple run [49646374384](https://github.com/mmwiza1/Race-day-dreams/actions/runs/49646374384).
+
+| Job | Result | Tests |
+|---|---|---|
+| formatting | Pass | — |
+| guidance-completeness | Pass | — |
+| build (28) | Pass | 942 instrumentation and 25 focused tests; shared and Java suites; lint |
+| build (35) | Pass on attempt 2 | 942 instrumentation, 897 optimised-release and 25 focused tests |
+| build (36) | Pass | 942 instrumentation and 25 focused tests |
+| canonical-screenshots | Pass; pushed `e5a55794`, which changes only `docs/screenshots/` (535 files, no source) | — |
+| apple-device | Pass | Device build, unsigned |
+| apple-shared | Pass on attempt 2 | Shared Kotlin/Native tests on the simulator; launch and SQLite schema 20 startup check; 25 iOS UI tests in four groups (5 + 1 + 18 + 1), 0 failures |
+
+Retries were limited to single jobs; no run was repeated in full:
+
+- **build (35), attempt 1:** all 942 tests passed. The step then failed with `adb: unable to connect for root: closed` after `UPGRADE_CHECK seeded`, which is an emulator infrastructure failure. Only this job was re-run (job 152939173968), and it passed.
+- **apple-shared, attempt 1:** the macOS runner was slow, for example about 7 s per screenshot and over 2 minutes to install the app. As a result:
+  - The startup frame check timed out ("First-run coaching screen is not visible"). The app was running, in the foreground and had created schema 20; there was no crash.
+  - `NativeShellTests.testInteractionTourLight` passed every step it reached but went past the 5-minute XCTest limit. The same tour in dark mode passed in 188 s.
+  - The workout step then hit its 75-minute step limit.
+
+  On the iOS side, 0.26.1 changes only `Info.plist` version numbers. Only this job was re-run (job 152990226489), and it passed every step.
+- No test was removed, skipped or weakened, and no CI timeout was changed.
+
+The merged tree (`b5c3d2de`) is identical to the validated head `e5a55794`: `git diff` is empty.
 
 ## 3. Signed in-place upgrade (published 39 → candidate 40)
 
-_Filled in from the publication run._
+From `publish-test-release`, job 153106190974 (run 49683200431, attempt 3). The baseline is the APK actually published for 0.26.0-test1 / 39, downloaded from the release; the candidate is the re-signed 40.
+
+```
+SIGNED_UPGRADE both APKs are org.racedaydreams, signed by e7af758a…d929d; versionCode 39 -> 40
+SIGNED_UPGRADE baseline 39 launched, showed its window and did not crash
+UPGRADE_SNAPSHOT 1 databases, 70 tables, 45 rows, 1 preference files; integrity ok and 0 foreign-key violations
+SIGNED_UPGRADE updated in place: uid 10148 and first install 2026-12-16 02:43:51 kept
+UPGRADE_SNAPSHOT 1 databases, 70 tables, 45 rows, 1 preference files; integrity ok and 0 foreign-key violations
+UPGRADE_COMPARE identical: all 45 existing rows and every preference kept
+SIGNED_UPGRADE candidate 40 launched, showed its window and did not crash
+UPGRADE_SNAPSHOT 1 databases, 70 tables, 45 rows, 1 preference files; integrity ok and 0 foreign-key violations
+UPGRADE_COMPARE preserved: all 45 existing rows and every preference kept
+SIGNED_UPGRADE PASSED 39 -> 40
+```
+
+| Requirement | Result |
+|---|---|
+| Identity and certificate | Unchanged: `org.racedaydreams`, `e7af758a…d929d` |
+| In-place update, not reinstall | Same uid and first-install time |
+| Data, settings, imported running history | All 45 seeded rows (including runs) and every preference kept, before and after launching 40 |
+| Database integrity and foreign keys | `integrity ok`, 0 violations at every snapshot |
+| Destructive migration | None: schema 20 unchanged and no rows lost |
+| Launch | 40 launched, showed its window and did not crash |
+| Diagnostics initialise safely | Startup of 40 creates the diagnostic store; the launch did not crash. `DiagnosticExportContractTest` also passed in the API 28/35/36 matrix. |
+| Backup compatibility | The backup envelope is unchanged; the existing backup round-trip tests passed in the matrix. |
+
+Attempt 2 of this job failed before any install with `adb: unable to connect for root: closed`, immediately after the identity line above. This is the same emulator infrastructure failure seen on PR job build (35). Nothing was published in that attempt; the release still held 0.26.0 when checked. Only this job was re-run.
 
 ## 4. Merge and publication
 
-_Filled in after publication._
+| Item | Value |
+|---|---|
+| PR | #74, squash-merged at validated head `e5a55794` |
+| Merge commit | `b5c3d2de81bdcf7edb7972559b52da18640be0fd`; its tree is identical to `e5a55794` |
+| Main run | [49683200431](https://github.com/mmwiza1/Race-day-dreams/actions/runs/49683200431), attempt 3: success |
+| Release | Tag `development`, "Latest Development Build", pre-release; no stable release was created |
+
+Retries on the main run (no test was changed between attempts):
+
+- **build (28), attempt 1:** "Offline-compatible domain tests" failed when the formatter JAR download from Maven Central returned HTTP 429 three times. The `UPGRADE_COMPARE … FAILED` lines before it are the expected negative cases of `test-upgrade-snapshot.py`, which reported OK. Passed on re-run.
+- **build (36), attempt 1:** 941 of 942 passed. `CoachingScreenshotTest.capturesV3StrengthProgressionVolumeAndWorkload` did not find the "Strength progression" heading straight after switching the range to one year.
+  - The same tree passed this test on API 28, 35 and 36 in the PR run, and 0.26.1 does not change the Strength analytics UI or this test.
+  - Classified as intermittent: the test asserts while the analytics section is still loading off the UI thread (F25-33). It passed on re-run.
+  - Recorded below as a test-robustness follow-up; it was not changed in this release.
+- **publish-test-release, attempt 2:** emulator `adb` infrastructure failure (see section 3). Passed on re-run.
 
 ## 5. Published artifact verification
 
-_Filled in after publication._
+Every file was downloaded from the release and checked locally.
+
+| Check | Result |
+|---|---|
+| Version | `versionName 0.26.1-test1`, `versionCode 40` (aapt2) |
+| Package | `org.racedaydreams`, minSdk 28, targetSdk 35 |
+| Debuggable | No (`application-debuggable` absent) |
+| Signature | APK Signature Scheme v3 verified; certificate SHA-256 `e7af758a8ff6732ee5fd2e19ab34a85bad1d283ec8b277d83813d7c66afd929d`, equal to `config/android-signing-certificate.sha256` |
+| APK SHA-256 | `e1186404bb52a367c461c0374ce5178c7bb8fd391ca49d9537effd98db4a6279`, matching the published `.sha256`, `latest-update.json` and build info |
+| Latest alias | `Race-Day-Dreams-latest-test.apk` is byte-identical (`cmp`) |
+| Update manifest | `latest-update.json`: version 40, commit `b5c3d2de`, matching size, SHA-256 and certificate |
+| iOS simulator zip | `8f6a8c1c…2f31`; checksum file matches; latest alias identical |
+| iPhone unsigned zip | `94f57ff2…10e9`; checksum file matches; latest alias identical |
+| Unsigned .ipa | `b23b11e2…38ad`; checksum file matches; latest alias identical |
+
+### APK size
+
+| | Bytes |
+|---|---|
+| 0.26.0-test1 / 39 (published) | 29,576,214 |
+| 0.26.1-test1 / 40 (published) | 29,625,366 |
+| Change | +49,152 (+0.166%) |
+
+Compressed contribution by area: DEX +43,000; assets +1; resources, artwork and native libraries 0; signing metadata −4. The remainder is zip alignment and headers.
+
+## 6. Follow-ups recorded (not fixed in this release)
+
+- `CoachingScreenshotTest.capturesV3StrengthProgressionVolumeAndWorkload`: wait for the "Strength progression" section after a range change, instead of asserting straight away. This is test-only robustness, outside the 0.26.1 scope.
+- Release-pipeline resilience: the formatter JAR download (HTTP 429) and `adb root` on the CI emulator each failed once. Both were cleared by single-job retries; no CI change was made.
