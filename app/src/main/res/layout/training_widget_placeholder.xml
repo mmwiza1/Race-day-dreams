@@ -1,0 +1,12 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="8dp" android:background="@drawable/training_widget_surface">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingStart="5dp" android:paddingEnd="5dp" android:paddingBottom="5dp" android:orientation="horizontal">
+        <TextView android:id="@+id/widget_brand" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="@string/widget_brand" android:fontFamily="sans-serif-medium" android:textColor="@color/widget_secondary" android:textSize="11sp" />
+        <TextView android:id="@+id/widget_context" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:paddingStart="8dp" android:gravity="end" android:textColor="@color/widget_secondary" android:textSize="11sp" android:visibility="gone" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/widget_cards" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:paddingHorizontal="10dp" android:paddingVertical="8dp" android:background="@drawable/training_widget_card">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:textSize="17sp" android:textColor="@color/widget_text" android:maxLines="2" android:ellipsize="end" android:text="Training unavailable" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="@color/widget_secondary" android:maxLines="3" android:text="Open Race Day Dreams to refresh." />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

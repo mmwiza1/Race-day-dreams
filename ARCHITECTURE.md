@@ -1,3 +1,7 @@
+# Upcoming training widgets (0.26.2)
+
+Both platforms use a bounded, versioned display snapshot projected from the existing committed coaching state. The OS widgets render cached schedule data and use read-only links into the app. Android uses native App Widgets. The opt-in iOS WidgetKit build shares an App Group while the default unsigned IPA keeps its existing installation contract. [Architecture, validation and acceptance](docs/widgets-0.26.2/IMPLEMENTATION.md)
+
 # Diagnostics and Health Connect import resilience (0.26.1)
 
 - **Shared diagnostic standard:** `sharedDomain/.../domain/diagnostics/Diagnostics.kt` provides the event model, the bounded `DiagnosticJournal`, `DiagnosticSanitizer`, and the `Diagnostics` facade with a pluggable sink. Recording is best effort and never throws.

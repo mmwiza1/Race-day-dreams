@@ -29,9 +29,11 @@ import org.racedaydreams.coach.navigation.*
 import org.racedaydreams.coach.strength.GymNowViewModel
 import org.racedaydreams.coach.strength.StrengthProgrammeViewModel
 import org.racedaydreams.coach.theme.DisciplineAppearance
+import org.racedaydreams.coach.widgets.TrainingWidget
 import org.racedaydreams.domain.settings.ColourDiscipline
 import org.racedaydreams.domain.settings.PrimaryFocus
 import org.racedaydreams.health.HealthConnectGateway
+import org.racedaydreams.widgets.TrainingWidgets
 
 /** Modern shell; the established goal form remains an AndroidView during incremental migration. */
 class CoachActivity : ComponentActivity() {
@@ -57,6 +59,7 @@ class CoachActivity : ComponentActivity() {
     private val openUpdatesRequest = mutableStateOf(false)
     /** H22-02: the workout a tapped reminder asked for, until the app has opened it once. */
     private val reminderRequest = mutableStateOf<String?>(null)
+    private val widgetRequest = mutableStateOf<TrainingWidget.Destination?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -69,6 +72,7 @@ class CoachActivity : ComponentActivity() {
         if (savedInstanceState == null) {
             openUpdatesRequest.value = updates
             reminderRequest.value = reminder
+            widgetRequest.value = TrainingWidgets.consume(intent)
         }
         setContent {
             org.racedaydreams.coach.theme.RaceDayTheme {
@@ -80,6 +84,7 @@ class CoachActivity : ComponentActivity() {
                         { boulderingModel },
                         openUpdatesRequest,
                         reminderRequest,
+                        widgetRequest,
                     )
                 }
             }
@@ -99,6 +104,7 @@ class CoachActivity : ComponentActivity() {
         // A later unrelated intent never clears a request that has not been handled yet.
         if (intent.consumeOpenUpdates()) openUpdatesRequest.value = true
         ReminderNavigation.consume(intent)?.let { reminderRequest.value = it }
+        TrainingWidgets.consume(intent)?.let { widgetRequest.value = it }
     }
 
     override fun onStop() {
@@ -128,6 +134,7 @@ private fun CoachApp(
     boulderingModel: () -> org.racedaydreams.coach.climbing.BoulderingViewModel,
     openUpdates: MutableState<Boolean> = mutableStateOf(false),
     reminder: MutableState<String?> = mutableStateOf(null),
+    widget: MutableState<TrainingWidget.Destination?> = mutableStateOf(null),
 ) {
     val state by model.state.collectAsStateWithLifecycle()
     val nav = rememberNavController()
@@ -252,6 +259,34 @@ private fun CoachApp(
             nav.navigate("home") { launchSingleTop = true }
             reminderScope.launch { snackbars.showSnackbar(ReminderNavigation.UNAVAILABLE) }
         }
+    }
+
+    LaunchedEffect(widget.value) {
+        val request = widget.value ?: return@LaunchedEffect
+        val ready = model.state.first { !it.loading }
+        nav.currentBackStackEntryFlow.first()
+        val target = TrainingWidget.resolve(ready, request)
+        if (request.id != null && target.id == null) {
+            org.racedaydreams.domain.diagnostics.Diagnostics.record(
+                org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.WIDGETS,
+                "widget_open",
+                org.racedaydreams.domain.diagnostics.DiagnosticOutcome.PARTIAL,
+                stage = "resolve",
+                context = mapOf("discipline" to request.discipline?.name),
+            )
+        }
+        val destination =
+            when (target.discipline) {
+                TrainingWidget.Discipline.RUNNING ->
+                    target.id?.let(ReminderNavigation::workoutRoute) ?: "plan"
+                TrainingWidget.Discipline.STRENGTH ->
+                    target.id?.let { "gym/session/${Uri.encode(it)}" } ?: "strength"
+                else ->
+                    if (ready.profile == null && ready.primaryFocus == null) startDestination
+                    else "home"
+            }
+        nav.navigate(destination) { launchSingleTop = true }
+        widget.value = null
     }
 
     val backDispatcher =

@@ -1,13 +1,32 @@
+import Combine
 import RaceDayShared
 import SwiftUI
+import WidgetKit
 
 @main
 struct RaceDayDreamsApp: App {
     @UIApplicationDelegateAdaptor(RaceDayAppDelegate.self) private var appDelegate
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         // The native shell (a UIKit tab bar controller) lays out its own bars and safe areas.
-        WindowGroup { RaceDayRoot().ignoresSafeArea() }
+        WindowGroup {
+            RaceDayRoot().ignoresSafeArea().onOpenURL { url in
+                guard let link = URLComponents(url: url, resolvingAgainstBaseURL: false),
+                      link.scheme == "racedaydreams", link.host == "training-widget",
+                      link.path.isEmpty else { return }
+                AppleTrainingWidgetKt.openAppleWidget(
+                    disciplineName: link.queryItems?.first(where: { $0.name == "discipline" })?.value,
+                    activityId: link.queryItems?.first(where: { $0.name == "activity" })?.value
+                )
+            }
+            .onChange(of: scenePhase) { phase in
+                if phase == .active { AppleTrainingWidgetKt.refreshAppleWidgetClock() }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+                AppleTrainingWidgetKt.refreshAppleWidgetClock()
+            }
+        }
     }
 }
 
@@ -20,6 +39,12 @@ final class RaceDayAppDelegate: NSObject, UIApplicationDelegate {
         willFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
         AppleAppHostKt.installAppleNotificationRouting()
+        if ProcessInfo.processInfo.environment["RDD_UI_TEST_DATABASE"] == nil,
+           let extensions = Bundle.main.builtInPlugInsURL,
+           FileManager.default.fileExists(atPath: extensions.appendingPathComponent("TrainingWidget.appex").path),
+           let file = WidgetContract.fileURL {
+            AppleTrainingWidgetKt.installAppleWidgetPublisher(bridge: NativeWidgetPublisher(file: file))
+        }
         // iOS 26: the minimised recording returns through the tab bar's native bottom accessory.
         // Earlier systems (and UI tests that ask for it) keep the shared "Return to recording"
         // banner. Registered before the shell is created.
@@ -28,6 +53,32 @@ final class RaceDayAppDelegate: NSObject, UIApplicationDelegate {
             IosRecordingAccessoryKt.registerNativeRecordingAccessory(accessory: NativeRecordingAccessory())
         }
         return true
+    }
+}
+
+/// A best-effort derived cache using the system App Group container. The IPA without the optional
+/// extension never opens this container. Atomic writes allow an extension in another process to
+/// read either complete version, and identical snapshots do not spend a WidgetKit reload.
+private final class NativeWidgetPublisher: NSObject, AppleWidgetPublisher {
+    private let file: URL
+
+    init(file: URL) { self.file = file }
+
+    func publish(snapshot: String) -> Bool {
+        let data = Data(snapshot.utf8)
+        guard data.count <= WidgetContract.maxBytes else { return false }
+        do {
+            if WidgetContract.readBounded(file) == data { return true }
+            try data.write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+            var cacheFile = file
+            var values = URLResourceValues()
+            values.isExcludedFromBackup = true
+            try? cacheFile.setResourceValues(values)
+            WidgetCenter.shared.reloadTimelines(ofKind: WidgetContract.kind)
+            return true
+        } catch {
+            return false
+        }
     }
 }
 

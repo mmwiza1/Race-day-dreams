@@ -1,0 +1,12 @@
+<resources>
+    <string name="widget_small_name">Next training</string>
+    <string name="widget_medium_name">Training ahead</string>
+    <string name="widget_description">See the running and strength sessions in your programme.</string>
+    <string name="widget_brand">Race Day Dreams</string>
+    <color name="widget_surface">#F7F4FE</color>
+    <color name="widget_card">#FFFFFF</color>
+    <color name="widget_text">#201933</color>
+    <color name="widget_secondary">#534A68</color>
+    <color name="widget_running">#005F57</color>
+    <color name="widget_strength">#594695</color>
+</resources>

@@ -78,6 +78,7 @@ fun raceDayViewController(databasePath: String, bundleIdentifier: String): UIVie
             scope = IosAppRuntime.mainScope(),
         )
         .start()
+    attachAppleWidgets(runtime, shell, coordinator, IosAppRuntime.mainScope())
     shell.start()
     runtime.start()
     if (isUiTestLaunch()) simulateUiTestReminder(runtime)
