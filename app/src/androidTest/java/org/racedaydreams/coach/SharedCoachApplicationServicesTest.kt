@@ -168,6 +168,10 @@ class SharedCoachApplicationServicesTest {
             block(Fixture(root.get(), db, calls, reconciles, healthReads))
         } finally {
             instrumentation.runOnMainSync { scope.cancel() }
+            // Background storage work already inside its IO block (for example preparation
+            // cleanup) finishes its query before observing cancellation; wait for it so the
+            // borrowed database is never closed underneath it.
+            runBlocking { withTimeout(20_000) { scope.coroutineContext.job.join() } }
             raw.close()
         }
     }

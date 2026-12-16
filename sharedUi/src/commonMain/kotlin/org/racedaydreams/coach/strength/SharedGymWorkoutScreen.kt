@@ -169,6 +169,28 @@ fun SharedGymWorkoutScreen(
                     )
                 }
 
+            // 0.26.1 diagnostics (UX26-001): record why the section is or is not shown, once per
+            // workout/result change rather than per recomposition.
+            val preparationKey = state.preparation?.workoutKey
+            androidx.compose.runtime.LaunchedEffect(execution.id(), preparationKey, active) {
+                org.racedaydreams.domain.diagnostics.Diagnostics.record(
+                    org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.PREPARATION,
+                    "strength_preparation_display",
+                    org.racedaydreams.domain.diagnostics.DiagnosticOutcome.COMPLETED,
+                    context =
+                        mapOf(
+                            "shown" to (preparationKey == execution.id()),
+                            "reason" to
+                                when {
+                                    preparationKey == null -> "no-result-yet-or-not-generated"
+                                    preparationKey != execution.id() -> "result-for-other-workout"
+                                    else -> "section-rendered"
+                                },
+                            "active" to active,
+                            "status" to execution.status().name,
+                        ),
+                )
+            }
             // 0.26 Part 9E: optional preparation, collapsed. It never blocks the workout.
             state.preparation
                 ?.takeIf { it.workoutKey == execution.id() }

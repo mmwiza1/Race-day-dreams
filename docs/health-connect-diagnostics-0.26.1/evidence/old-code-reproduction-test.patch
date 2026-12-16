@@ -1,0 +1,38 @@
+diff --git a/app/src/androidTest/java/org/racedaydreams/health/HealthConnectGatewayTest.kt b/app/src/androidTest/java/org/racedaydreams/health/HealthConnectGatewayTest.kt
+index 41badfad..3781e77c 100644
+--- a/app/src/androidTest/java/org/racedaydreams/health/HealthConnectGatewayTest.kt
++++ b/app/src/androidTest/java/org/racedaydreams/health/HealthConnectGatewayTest.kt
+@@ -435,6 +435,22 @@ class HealthConnectGatewayTest : AndroidTestCase() {
+             assertEquals(setOf("pending-run"), store.rows.keys)
+         }
+ 
++    // USER-BUG-001 reproduction against unmodified 0.26.0 production code (audit-only copy).
++    fun testInstantaneousHeartRateRecordNoLongerBlocksLaterRuns() = runBlocking {
++        val provider = Provider()
++        val store = ImportStore()
++        provider.pages[null] = ReadRecordsResponse(listOf(provider.run("before", 3)), null)
++        assertEquals(HealthSyncStatus.SUCCESS, provider.gateway().sync(store).status)
++        val newRun = provider.run("after", 1)
++        val spot = provider.instantHeartRate("hr-spot", newRun.startTime.plusSeconds(600))
++        provider.changes["anchor"] =
++            feed("advanced", changes = listOf(UpsertionChange(spot), UpsertionChange(newRun)))
++        val result = provider.gateway().sync(store)
++        assertEquals(HealthSyncStatus.SUCCESS, result.status)
++        assertEquals(setOf("before", "after"), store.rows.keys)
++        assertEquals("advanced", HealthConnectRunCheckpoint.decode(store.token)!!.token)
++    }
++
+     private fun feed(next: String, changes: List<Change> = emptyList(), more: Boolean = false) =
+         ChangesResponse(changes, next, more, false)
+ 
+@@ -556,6 +572,10 @@ class HealthConnectGatewayTest : AndroidTestCase() {
+                 metadata(id, run.metadata.dataOrigin.packageName),
+             )
+ 
++        fun instantHeartRate(id: String, at: Instant, writer: String = "watch.writer") =
++            HeartRateRecord(at, ZoneOffset.UTC, at, ZoneOffset.UTC,
++                listOf(HeartRateRecord.Sample(at, 72L)), metadata(id, writer))
++
+         // Public fixture factory methods are writer-side and leave origin blank. Construct
+         // the SDK-shaped read response here without involving the installed health provider.
+         private fun metadata(id: String, writer: String): Metadata =

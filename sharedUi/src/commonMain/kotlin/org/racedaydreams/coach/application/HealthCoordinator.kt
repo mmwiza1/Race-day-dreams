@@ -9,6 +9,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.racedaydreams.coach.ActivitySyncState
+import org.racedaydreams.domain.diagnostics.DiagnosticOutcome
+import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
+import org.racedaydreams.domain.diagnostics.Diagnostics
 import org.racedaydreams.domain.health.HealthImportRepository
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.health.*
@@ -32,11 +35,13 @@ class HealthCoordinator(
     private var checkScopeAgain = false
     private var successfulScope: Set<String>? = null
     private var successElapsed = 0L
+    private var startupChecked = false
+    private var pendingTrigger: String? = null
 
     fun foregroundChanged(visible: Boolean) {
         if (foreground == visible) return
         foreground = visible
-        if (visible) requestCheck()
+        if (visible) requestCheck(trigger = if (startupChecked) "foreground" else "startup")
     }
 
     fun syncHealth() {
@@ -68,32 +73,78 @@ class HealthCoordinator(
         }
     }
 
-    private fun requestCheck(manual: Boolean = false) {
+    private fun requestCheck(
+        manual: Boolean = false,
+        trigger: String = if (manual) "manual" else "permission",
+    ) {
         val gateway = health as? ForegroundHealthGateway ?: return
+        startupChecked = true
         wantsBody = wantsBody || manual
         if (active != null) {
             checkScopeAgain = true
+            // A manual request during a running check is folded into it, not lost.
+            Diagnostics.record(
+                DiagnosticSubsystem.HEALTH_CONNECT,
+                "run_check_request",
+                DiagnosticOutcome.SKIPPED,
+                trigger = trigger,
+                context = mapOf("reason" to "already-in-progress"),
+            )
             return
         }
+        pendingTrigger = trigger
+        Diagnostics.record(
+            DiagnosticSubsystem.HEALTH_CONNECT,
+            "run_check_request",
+            DiagnosticOutcome.SCHEDULED,
+            trigger = trigger,
+        )
         active =
             scope.launch(start = CoroutineStart.LAZY) {
                 try {
                     operations.state.first { !it.loading }
                     if (operations.current.activitySync.lastChecked == null) {
                         val generation = operations.externalUpdateGeneration
-                        val last =
+                        val (last, attempt) =
                             withContext(applicationIoDispatcher()) {
-                                gateway.lastCompletedRunCheck(imports)
+                                gateway.lastCompletedRunCheck(imports) to gateway.lastSyncAttempt()
                             }
-                        if (last != null && generation == operations.externalUpdateGeneration)
-                            updateStatus { it.copy(lastChecked = last) }
+                        if (generation == operations.externalUpdateGeneration)
+                            updateStatus {
+                                // Restore a failure from before a restart so it stays visible.
+                                val failedLast =
+                                    attempt?.status == HealthSyncStatus.FAILED &&
+                                        (last == null || attempt.attemptedAt > last)
+                                it.copy(
+                                    lastChecked = last ?: it.lastChecked,
+                                    lastAttempted = attempt?.attemptedAt ?: it.lastAttempted,
+                                    result = if (failedLast) HealthSyncStatus.FAILED else it.result,
+                                    failure = if (failedLast) attempt?.failure else it.failure,
+                                )
+                            }
                     }
                     checkActivities(gateway)
                 } catch (cancelled: CancellationException) {
                     throw cancelled
-                } catch (_: Exception) {
+                } catch (error: Exception) {
                     successfulScope = null
-                    updateStatus { it.copy(result = HealthSyncStatus.FAILED) }
+                    Diagnostics.record(
+                        DiagnosticSubsystem.HEALTH_CONNECT,
+                        "run_check",
+                        DiagnosticOutcome.FAILED,
+                        trigger = pendingTrigger,
+                        stage = "coordinator",
+                        error = error,
+                        errorCategory = "UNEXPECTED",
+                        recoveryAction = "retry-next-check",
+                    )
+                    updateStatus {
+                        it.copy(
+                            result = HealthSyncStatus.FAILED,
+                            failure = HealthSyncFailure.UNEXPECTED,
+                            lastAttempted = now(),
+                        )
+                    }
                 } finally {
                     active = null
                     wantsBody = false
@@ -126,7 +177,16 @@ class HealthCoordinator(
                     healthHistoryAvailable = extendedHistory,
                 )
             }
-            if (!foreground && !wantsBody) return
+            if (!foreground && !wantsBody) {
+                Diagnostics.record(
+                    DiagnosticSubsystem.HEALTH_CONNECT,
+                    "run_check",
+                    DiagnosticOutcome.SKIPPED,
+                    trigger = pendingTrigger,
+                    context = mapOf("reason" to "app-not-in-foreground"),
+                )
+                return
+            }
             if (
                 attempt == 0 &&
                     !wantsBody &&
@@ -134,8 +194,16 @@ class HealthCoordinator(
                     grants == successfulScope &&
                     operations.current.activitySync.lastChecked != null &&
                     elapsedMillis() - successElapsed < 15_000L
-            )
+            ) {
+                Diagnostics.record(
+                    DiagnosticSubsystem.HEALTH_CONNECT,
+                    "run_check",
+                    DiagnosticOutcome.SKIPPED,
+                    trigger = pendingTrigger,
+                    context = mapOf("reason" to "checked-within-15s"),
+                )
                 return
+            }
 
             val result =
                 when {
@@ -157,13 +225,39 @@ class HealthCoordinator(
                             imports,
                             grants,
                             { updateStatus { it.copy(recovering = true) } },
+                            pendingTrigger ?: "unspecified",
                         ) { validate, write ->
-                            operations.commitExternalUpdate(generation, validate, write) { it.any }
+                            operations
+                                .commitExternalUpdate(generation, validate, write) { it.any }
+                                .also { changes ->
+                                    // Persistence finished; the read model refreshes only on
+                                    // change.
+                                    Diagnostics.record(
+                                        DiagnosticSubsystem.HEALTH_CONNECT,
+                                        "import_persisted",
+                                        DiagnosticOutcome.COMPLETED,
+                                        trigger = pendingTrigger,
+                                        context =
+                                            mapOf(
+                                                "added" to changes.added,
+                                                "edited" to changes.edited,
+                                                "removed" to changes.removed,
+                                                "dashboardRefreshed" to changes.any,
+                                            ),
+                                    )
+                                }
                         }
                     }
                 }
             if (generation != operations.externalUpdateGeneration) {
                 successfulScope = null
+                Diagnostics.record(
+                    DiagnosticSubsystem.HEALTH_CONNECT,
+                    "run_check",
+                    DiagnosticOutcome.CANCELLED,
+                    trigger = pendingTrigger,
+                    context = mapOf("reason" to "local-data-changed-during-check"),
+                )
                 return
             }
             val checked = result.status in setOf(HealthSyncStatus.SUCCESS, HealthSyncStatus.PARTIAL)
@@ -176,6 +270,9 @@ class HealthCoordinator(
                     result = result.status,
                     changes = result.changes,
                     lastChecked = if (checked) result.checkedAt ?: now() else it.lastChecked,
+                    lastAttempted = now(),
+                    failure = result.failure,
+                    metricRetries = result.metricRetries,
                 )
             }
 

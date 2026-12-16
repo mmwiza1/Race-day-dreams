@@ -1,0 +1,320 @@
+{
+  "_synthetic": "SYNTHETIC EXAMPLE generated for documentation. Not owner-device evidence. Scenario: Two previous incremental attempts failed in the change feed; the third check forces a safe, duplicate-free full re-read and recovers nine missed runs.",
+  "format": "rdd-diagnostic",
+  "version": 4,
+  "appVersion": "0.26.1-test1",
+  "versionCode": 40,
+  "schema": 20,
+  "backupEnvelope": 3,
+  "recordingArchive": 2,
+  "completePackage": 1,
+  "androidApi": 37,
+  "androidVersion": "17",
+  "deviceModel": "EXAMPLE-DEVICE",
+  "healthConnect": "AVAILABLE",
+  "healthPermissions": [
+    "READ_DISTANCE",
+    "READ_EXERCISE",
+    "READ_HEALTH_DATA_HISTORY",
+    "READ_HEART_RATE"
+  ],
+  "locationGranted": true,
+  "preciseLocationGranted": true,
+  "approximateLocationGranted": true,
+  "notificationGranted": true,
+  "notificationsEnabled": true,
+  "batterySaver": true,
+  "batteryOptimisationExempt": false,
+  "backgroundRestricted": false,
+  "locationPowerSaveMode": 0,
+  "batteryExemptionDeclined": false,
+  "locationProviderPreference": "gps",
+  "manufacturer": "example",
+  "processExits": [
+    {
+      "at": "2026-12-16T07:02:11Z",
+      "reason": 10,
+      "status": 0,
+      "importance": 400,
+      "description": null
+    }
+  ],
+  "generatedAt": "2026-12-16T09:00:00Z",
+  "healthConnectSync": {
+    "lastAttemptAt": "2026-12-16T08:59:40Z",
+    "lastAttemptStatus": "SUCCESS",
+    "lastTrigger": "startup",
+    "lastSuccessAt": "2026-12-16T08:59:40Z",
+    "lastFailureAt": "2026-12-14T07:12:00Z",
+    "lastFailureCategory": "UNEXPECTED",
+    "lastFailureStage": "run-metrics",
+    "lastFailureException": "IllegalStateException",
+    "lastFailureMessage": "Check failed.",
+    "consecutiveFailures": 0,
+    "lastReport": {
+      "operationId": "a1b2c3d4e5",
+      "trigger": "startup",
+      "startedAt": "2026-12-16T08:59:39Z",
+      "clientLibrary": "androidx.health.connect:connect-client:1.1.0",
+      "permissions": [
+        "exercise",
+        "distance",
+        "heart_rate",
+        "history"
+      ],
+      "checkpoint": "reusable",
+      "historyAccess": true,
+      "existingImported": 214,
+      "mode": "snapshot-after-repeated-failures",
+      "changePages": null,
+      "changeRecords": null,
+      "feedEndedEarly": null,
+      "counts": {
+        "sessionsSeen": 31,
+        "runningSessions": 31
+      },
+      "deferredRuns": 0,
+      "deletedByProvider": 0,
+      "runsByProvider": {
+        "samsung_health": 24,
+        "fitbit": 7
+      },
+      "stagedRuns": 31,
+      "cursorAdvanced": true,
+      "persistenceCompleted": true,
+      "imported": 9,
+      "updated": 0,
+      "removed": 0,
+      "unchangedOrDuplicate": 22,
+      "metricRetryPending": 0,
+      "durationMillis": 4120,
+      "queryWindowStart": "2026-11-16T00:00:00Z",
+      "queryWindowEnd": "2026-12-16T08:59:39Z",
+      "snapshotSessions": 31,
+      "snapshotPages": 1,
+      "rejected": {
+        "metric-invalid-interval": 1
+      }
+    },
+    "clientLibrary": "androidx.health.connect:connect-client:1.1.0",
+    "historyFeatureAvailable": true
+  },
+  "processStarts": [
+    {
+      "reason": 5,
+      "startType": 1,
+      "startupState": 2,
+      "wasForceStopped": false,
+      "launchToFirstFrameMillis": 612
+    }
+  ],
+  "recordingSummary": {
+    "retainedReports": 3,
+    "latestStartedAt": "2026-12-14T17:30:05Z",
+    "latestState": "saved",
+    "states": {
+      "saved": 3
+    }
+  },
+  "configuration": {
+    "massUnit": "KG",
+    "calendarView": "List",
+    "reminderMode": "OFF",
+    "milestonesEnabled": false,
+    "activitySyncResult": "SUCCESS",
+    "hasProfile": true,
+    "hasRunningPlan": true,
+    "hasGymProgramme": false
+  },
+  "subsystems": {
+    "health_connect": {
+      "eventCount": 5,
+      "outcomes": {
+        "FAILED": 2,
+        "SCHEDULED": 1,
+        "COMPLETED": 2
+      },
+      "lastFailureAt": "2026-12-14T07:12:00Z",
+      "recent": [
+        {
+          "at": "2026-12-13T07:10:00Z",
+          "subsystem": "health_connect",
+          "operation": "run_import",
+          "outcome": "FAILED",
+          "severity": "ERROR",
+          "operationId": "0f9e8d7c6b",
+          "trigger": "startup",
+          "stage": "run-metrics",
+          "durationMillis": 1200,
+          "errorCategory": "UNEXPECTED",
+          "exceptionType": "IllegalStateException",
+          "errorMessage": "Check failed.",
+          "context": {
+            "mode": "incremental"
+          },
+          "recoveryAction": "retry-next-check",
+          "repeat": 2,
+          "lastAt": "2026-12-14T07:12:00Z"
+        },
+        {
+          "at": "2026-12-16T08:59:39Z",
+          "subsystem": "health_connect",
+          "operation": "run_check_request",
+          "outcome": "SCHEDULED",
+          "severity": "INFO",
+          "trigger": "startup"
+        },
+        {
+          "at": "2026-12-16T08:59:40Z",
+          "subsystem": "health_connect",
+          "operation": "run_import",
+          "outcome": "COMPLETED",
+          "severity": "INFO",
+          "operationId": "a1b2c3d4e5",
+          "trigger": "startup",
+          "stage": "done",
+          "durationMillis": 4120,
+          "context": {
+            "mode": "snapshot-after-repeated-failures",
+            "imported": "9",
+            "updated": "0",
+            "removed": "0",
+            "rejected": "1",
+            "metricRetry": "0"
+          }
+        },
+        {
+          "at": "2026-12-16T08:59:44Z",
+          "subsystem": "health_connect",
+          "operation": "import_persisted",
+          "outcome": "COMPLETED",
+          "severity": "INFO",
+          "context": {
+            "added": "9",
+            "edited": "0",
+            "removed": "0",
+            "dashboardRefreshed": "true"
+          }
+        }
+      ]
+    },
+    "lifecycle": {
+      "eventCount": 1,
+      "outcomes": {
+        "COMPLETED": 1
+      },
+      "lastFailureAt": null,
+      "recent": [
+        {
+          "at": "2026-12-16T08:59:30Z",
+          "subsystem": "lifecycle",
+          "operation": "process_start",
+          "outcome": "COMPLETED",
+          "severity": "INFO",
+          "context": {
+            "sinceProcessStartMillis": "184"
+          }
+        }
+      ]
+    },
+    "recording": {
+      "eventCount": 0,
+      "outcomes": {},
+      "lastFailureAt": null,
+      "recent": []
+    },
+    "preparation": {
+      "eventCount": 0,
+      "outcomes": {},
+      "lastFailureAt": null,
+      "recent": []
+    },
+    "strength": {
+      "eventCount": 0,
+      "outcomes": {},
+      "lastFailureAt": null,
+      "recent": []
+    },
+    "coaching": {
+      "eventCount": 0,
+      "outcomes": {},
+      "lastFailureAt": null,
+      "recent": []
+    },
+    "persistence": {
+      "eventCount": 0,
+      "outcomes": {},
+      "lastFailureAt": null,
+      "recent": []
+    },
+    "performance": {
+      "eventCount": 1,
+      "outcomes": {
+        "COMPLETED": 1
+      },
+      "lastFailureAt": null,
+      "recent": [
+        {
+          "at": "2026-12-16T08:59:31Z",
+          "subsystem": "performance",
+          "operation": "initial_dashboard_load",
+          "outcome": "COMPLETED",
+          "severity": "INFO",
+          "durationMillis": 420,
+          "context": {
+            "thread": "background"
+          }
+        }
+      ]
+    },
+    "updates": {
+      "eventCount": 0,
+      "outcomes": {},
+      "lastFailureAt": null,
+      "recent": []
+    },
+    "diagnostics": {
+      "eventCount": 0,
+      "outcomes": {},
+      "lastFailureAt": null,
+      "recent": []
+    }
+  },
+  "errorHistory": [
+    {
+      "at": "2026-12-13T07:10:00Z",
+      "subsystem": "health_connect",
+      "operation": "run_import",
+      "outcome": "FAILED",
+      "severity": "ERROR",
+      "operationId": "0f9e8d7c6b",
+      "trigger": "startup",
+      "stage": "run-metrics",
+      "durationMillis": 1200,
+      "errorCategory": "UNEXPECTED",
+      "exceptionType": "IllegalStateException",
+      "errorMessage": "Check failed.",
+      "context": {
+        "mode": "incremental"
+      },
+      "recoveryAction": "retry-next-check",
+      "repeat": 2,
+      "lastAt": "2026-12-14T07:12:00Z"
+    }
+  ],
+  "diagnosticStorage": {
+    "events": 6,
+    "estimatedBytes": 1980,
+    "fileBytes": 1740,
+    "maxEvents": 500,
+    "maxBytes": 524288,
+    "maxAgeDays": 14
+  },
+  "diagnosticLimitations": [
+    "Device-local history only: nothing is uploaded; events older than 14 days or beyond 500 events / 512 KB are discarded, routine events first.",
+    "Health Connect does not expose its remaining request quota; rate limiting is inferred from the error text.",
+    "Events are recorded at subsystem boundaries, not for every user interaction.",
+    "Recording reports exclude coordinates and routes; see the separate recording troubleshooting report.",
+    "iOS does not yet persist diagnostic events."
+  ]
+}

@@ -251,24 +251,40 @@ class SharedStrengthGenerationCoordinator(
                     "Regeneration retains the original programme start."
                 }
             val candidate =
-                StrengthProgrammeGenerator()
-                    .generate(
-                        StrengthProgrammeGenerator.Request(
-                            base?.programme()?.id() ?: id(),
-                            now(),
-                            name,
-                            settings,
-                            start,
-                            weeks,
-                            templateId,
-                            focus,
-                            demanding,
-                            race,
-                            excluded,
-                            favourites,
-                            recovery,
+                org.racedaydreams.domain.diagnostics.Diagnostics.measure(
+                    org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.STRENGTH,
+                    "strength_programme_generation",
+                    trigger = if (base != null) "regenerate" else "create",
+                    context =
+                        mapOf(
+                            "weeks" to weeks,
+                            "focus" to focus.name,
+                            "template" to (templateId != null),
+                            "recovery" to recovery,
+                            "excludedExercises" to excluded.size,
+                            "demandingRunDays" to demanding.size,
+                            "raceScheduled" to (race != null),
+                        ),
+                ) {
+                    StrengthProgrammeGenerator()
+                        .generate(
+                            StrengthProgrammeGenerator.Request(
+                                base?.programme()?.id() ?: id(),
+                                now(),
+                                name,
+                                settings,
+                                start,
+                                weeks,
+                                templateId,
+                                focus,
+                                demanding,
+                                race,
+                                excluded,
+                                favourites,
+                                recovery,
+                            )
                         )
-                    )
+                }
             val proposal =
                 base?.let {
                     StrengthProgrammeEditor.replaceFuture(

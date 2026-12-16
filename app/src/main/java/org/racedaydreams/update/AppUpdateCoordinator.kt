@@ -21,6 +21,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.racedaydreams.R
+import org.racedaydreams.domain.diagnostics.DiagnosticOutcome
+import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
+import org.racedaydreams.domain.diagnostics.Diagnostics
 import org.racedaydreams.domain.update.AppUpdates
 import org.racedaydreams.domain.update.AppUpdates.Decision
 import org.racedaydreams.domain.update.AppUpdates.Incompatibility
@@ -108,7 +111,87 @@ class AppUpdateCoordinator(
         mutable.update { it.copy(preferences = updated) }
     }
 
-    private fun status(value: UpdateStatus) = mutable.update { it.copy(status = value) }
+    private fun status(value: UpdateStatus) {
+        val previous = mutable.value.status
+        mutable.update { it.copy(status = value) }
+        recordStatus(previous, value)
+    }
+
+    /**
+     * 0.26.1 diagnostics: one event per state change (download progress only once). No URLs,
+     * signed links or file paths: only state names, version codes and the shown message, which
+     * the sanitiser cleans. Handing the file to Android is not recorded as an installation.
+     */
+    private fun recordStatus(previous: UpdateStatus, value: UpdateStatus) {
+        if (value is UpdateStatus.Downloading && previous is UpdateStatus.Downloading) return
+        val (outcome, operation) =
+            when (value) {
+                UpdateStatus.Checking -> DiagnosticOutcome.STARTED to "update_check"
+                UpdateStatus.UpToDate,
+                UpdateStatus.NoRelease -> DiagnosticOutcome.COMPLETED to "update_check"
+                is UpdateStatus.Available -> DiagnosticOutcome.COMPLETED to "update_check"
+                is UpdateStatus.Incompatible -> DiagnosticOutcome.SKIPPED to "update_check"
+                is UpdateStatus.Downloading -> DiagnosticOutcome.STARTED to "update_download"
+                is UpdateStatus.Ready -> DiagnosticOutcome.COMPLETED to "update_verification"
+                is UpdateStatus.Installing -> DiagnosticOutcome.STARTED to "update_install_handoff"
+                is UpdateStatus.AwaitingApproval ->
+                    DiagnosticOutcome.SCHEDULED to "update_install_approval"
+                is UpdateStatus.NeedsInstallPermission ->
+                    DiagnosticOutcome.SKIPPED to "update_install_permission"
+                is UpdateStatus.Failed -> DiagnosticOutcome.FAILED to "update_${value.retry.name.lowercase()}"
+                else -> DiagnosticOutcome.COMPLETED to "update_idle"
+            }
+        Diagnostics.record(
+            DiagnosticSubsystem.UPDATES,
+            operation,
+            outcome,
+            context =
+                mapOf(
+                    "state" to value::class.simpleName,
+                    "from" to previous::class.simpleName,
+                    "installedVersionCode" to mutable.value.installed.versionCode,
+                    "targetVersionCode" to currentUpdate()?.versionCode,
+                ),
+            errorCategory = (value as? UpdateStatus.Failed)?.let { "update" },
+            error = (value as? UpdateStatus.Failed)?.let { IllegalStateException(it.message) },
+        )
+    }
+
+    /** Remembers the version handed to Android so the next start can confirm what happened. */
+    private fun rememberHandoff(update: AvailableUpdate) {
+        app.getSharedPreferences(HANDOFF_PREFS, Context.MODE_PRIVATE)
+            .edit()
+            .putLong("targetVersionCode", update.versionCode.toLong())
+            .putLong("fromVersionCode", mutable.value.installed.versionCode.toLong())
+            .putLong("at", System.currentTimeMillis())
+            .apply()
+    }
+
+    private fun verifyPreviousHandoff(installed: InstalledApp) {
+        val prefs = app.getSharedPreferences(HANDOFF_PREFS, Context.MODE_PRIVATE)
+        val target = prefs.getLong("targetVersionCode", -1)
+        if (target < 0) return
+        val from = prefs.getLong("fromVersionCode", -1)
+        val current = installed.versionCode.toLong()
+        val installedTarget = current >= target
+        // Still on the old version in a running process is not yet a failure: wait for the
+        // install result or a later start, but give up after a day.
+        val stale = System.currentTimeMillis() - prefs.getLong("at", 0) > 86_400_000L
+        if (!installedTarget && current == from && !stale) return
+        Diagnostics.record(
+            DiagnosticSubsystem.UPDATES,
+            "update_installed_version_check",
+            if (installedTarget) DiagnosticOutcome.COMPLETED else DiagnosticOutcome.FAILED,
+            context =
+                mapOf(
+                    "fromVersionCode" to from,
+                    "targetVersionCode" to target,
+                    "installedVersionCode" to current,
+                ),
+            errorCategory = if (installedTarget) null else "installed-version-mismatch",
+        )
+        prefs.edit().clear().apply()
+    }
 
     private fun busy(): Boolean =
         when (mutable.value.status) {
@@ -124,6 +207,7 @@ class AppUpdateCoordinator(
         scope.launch {
             val installed = installedApp()
             mutable.update { it.copy(installed = installed) }
+            runCatching { verifyPreviousHandoff(installed) }
             // After a successful update the process restarts with no update in hand, and the
             // downloaded file is no longer needed. Never remove a download that is still in use,
             // e.g. when returning from Android's approval or "Install unknown apps" screens.
@@ -290,6 +374,7 @@ class AppUpdateCoordinator(
                 }
                 try {
                     UpdateInstaller.commit(app, apk, update.apkSha256)
+                    runCatching { rememberHandoff(update) }
                 } catch (_: UpdateInstaller.ChangedAfterVerification) {
                     apk.delete()
                     status(
@@ -425,6 +510,7 @@ class AppUpdateCoordinator(
 
     companion object {
         const val CHANNEL = "app_updates"
+        private const val HANDOFF_PREFS = "update-diagnostics"
         const val NOTIFICATION_ID = 7_001
         const val EXTRA_OPEN_UPDATES = "openAppUpdates"
         const val ACTION_OPEN_UPDATES = "org.racedaydreams.OPEN_APP_UPDATES"

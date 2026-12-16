@@ -38,7 +38,13 @@ class SettingsCoordinator<File>(
 
     fun exportBackup(file: File) =
         operations.submit("Backup saved to the file you selected. Keep it somewhere you trust.") {
-            platform.exportBackup(file)
+            org.racedaydreams.domain.diagnostics.Diagnostics.measure(
+                org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.PERSISTENCE,
+                "backup_export",
+                trigger = "user",
+            ) {
+                platform.exportBackup(file)
+            }
         }
 
     fun restoreBackup(file: File, onSuccess: () -> Unit, onFailure: () -> Unit) =
@@ -48,7 +54,13 @@ class SettingsCoordinator<File>(
             { onFailure() },
             invalidatesExternalReads = true,
         ) {
-            platform.restoreBackup(file)
+            org.racedaydreams.domain.diagnostics.Diagnostics.measure(
+                org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.PERSISTENCE,
+                "backup_restore",
+                trigger = "user",
+            ) {
+                platform.restoreBackup(file)
+            }
         }
 
     fun canReset(): Boolean {
@@ -66,7 +78,13 @@ class SettingsCoordinator<File>(
             { onFailure() },
             invalidatesExternalReads = true,
         ) {
-            platform.reset()
+            org.racedaydreams.domain.diagnostics.Diagnostics.measure(
+                org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.PERSISTENCE,
+                "local_data_reset",
+                trigger = "user",
+            ) {
+                platform.reset()
+            }
         }
 
     fun setMilestonesEnabled(enabled: Boolean) =

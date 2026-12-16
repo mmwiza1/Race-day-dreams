@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="org.racedaydreams.health.HealthConnectGatewayTest" tests="36" failures="0" errors="0" skipped="0" time="26.851" timestamp="2026-12-15T20:00:54" hostname="localhost">
+  <properties>
+    <property name="device" value="rdd28(AVD) - 9" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="testAvailabilityDoesNotTouchTheApplicationStore" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.877" />
+  <testcase name="testBrokenDiagnosticSinkCannotAffectAnImport" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.582" />
+  <testcase name="testConcurrentStartupAndManualChecksImportEachRunOnce" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.38" />
+  <testcase name="testCoverageCanBeRestoredWithoutReadingHealthRecords" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.053" />
+  <testcase name="testExpiryAndRescopeRetainOmittedRowsThenReplayConfirmedDeletion" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.354" />
+  <testcase name="testExportedSyncStateContainsNoRecordIdentifiersOrCursors" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.181" />
+  <testcase name="testFailedPersistenceDoesNotAdvanceCursorOrRecordSuccess" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.332" />
+  <testcase name="testFutureSessionIsFetchedByIdAfterEndWithoutAnotherWindowRead" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.279" />
+  <testcase name="testHeightAndWeightRemainExplicitIndependentReadPermissions" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.307" />
+  <testcase name="testInstantaneousHeartRateRecordNoLongerBlocksLaterRuns" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.404" />
+  <testcase name="testMalformedCheckpointCannotAdvertiseFalseCoverage" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.078" />
+  <testcase name="testMalformedProviderRecordsAreSkippedAndCountedInsteadOfFailingTheImport" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.307" />
+  <testcase name="testMetricMoveAndDeletionRepairExactOldAndNewWindowsWithoutForeignWriter" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.631" />
+  <testcase name="testMovedSessionUpdatesItsExactBoundsWhileMissingHeartRateRetainsPreviousValue" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.459" />
+  <testcase name="testNewerCheckpointCannotBeOverwrittenByStagedFeed" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.231" />
+  <testcase name="testOneTenAndFiftyNewRunsOnlyAggregateNewExactWriterWindows" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="1.759" />
+  <testcase name="testOptionalMetricFailureImportsRunThenRetriesOnNextCheck" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.254" />
+  <testcase name="testOversizedChangeFeedFallsBackToFullReReadWithoutDuplicates" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.557" />
+  <testcase name="testPageFailurePermissionChangeCancellationAndTransactionFailureKeepLastGoodCursor" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.431" />
+  <testcase name="testPagedInitialReadAndStableFeedAvoidsProviderAndRepositoryWork" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.253" />
+  <testcase name="testPublishedCheckpointRescopesWithoutDeletingOmittedObservations" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.506" />
+  <testcase name="testRateLimitIsClassifiedSanitisedAndKeepsCursor" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.155" />
+  <testcase name="testRepeatedFeedFailuresForceSafeFullReReadAndRecordAttempts" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.483" />
+  <testcase name="testRequestedRecordsMatchImplementedReadOnlyFeatures" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.024" />
+  <testcase name="testSuccessfulFallbackReturnsToIncrementalSyncOnTheNextCheck" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.556" />
+  <testcase name="testUnavailableOrDeniedAccessCannotCommitAnImport" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.154" />
+  <testcase name="testUnknownDeletePersistsUnrepairableOlderEvidenceAcrossRestartUntilPermissionReturns" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.431" />
+  <testcase name="testUnreadableDeferredRunIsDroppedInsteadOfBlockingImports" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.303" />
+  <testcase name="testWeightPermissionIsSeparate" classname="org.racedaydreams.health.HealthConnectGatewayTest" time="0.027" />
+  <testcase name="permissionRevocationWhileWriteIsQueuedAndRestoration" classname="org.racedaydreams.coach.SharedHealthCoordinatorTest" time="3.523" />
+  <testcase name="delayedProviderKeepsLocalSavesAndPublishesBeforeOptionalBodyFailure" classname="org.racedaydreams.coach.SharedHealthCoordinatorTest" time="3.749" />
+  <testcase name="newerScopeGetsOneFollowUpBeforeOptionalBodyWork" classname="org.racedaydreams.coach.SharedHealthCoordinatorTest" time="0.505" />
+  <testcase name="unavailableFailureCancellationAndResetKeepHistoryCoherent" classname="org.racedaydreams.coach.SharedHealthCoordinatorTest" time="1.01" />
+  <testcase name="foregroundWaitsForCacheAndCoalescesManualRequests" classname="org.racedaydreams.coach.SharedHealthCoordinatorTest" time="0.907" />
+  <testcase name="eventsPersistOutsideBackupsExportSanitisedAndClearIndependently" classname="org.racedaydreams.data.DiagnosticExportContractTest" time="0.28" />
+  <testcase name="clearingDiagnosticHistoryLeavesTrainingDataAndPreferencesUntouched" classname="org.racedaydreams.data.DiagnosticExportContractTest" time="0.126" />
+</testsuite>

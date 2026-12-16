@@ -12,6 +12,23 @@ enum class HealthSyncStatus {
     FAILED,
 }
 
+/** Why a run check did not complete. Categories only; never provider payloads or messages. */
+enum class HealthSyncFailure {
+    RATE_LIMITED,
+    PROVIDER_UNAVAILABLE,
+    PROVIDER_ERROR,
+    STORAGE,
+    UNEXPECTED,
+}
+
+/** Last attempt as persisted by the provider adapter, so status survives a restart. */
+data class HealthSyncAttempt(
+    val attemptedAt: Instant,
+    val status: HealthSyncStatus,
+    val failure: HealthSyncFailure? = null,
+    val lastSuccessAt: Instant? = null,
+)
+
 data class HealthSyncResult(
     val status: HealthSyncStatus,
     val importedCount: Int = 0,
@@ -20,6 +37,9 @@ data class HealthSyncResult(
     val message: String,
     val changes: RunningImportChanges = RunningImportChanges(),
     val checkedAt: Instant? = null,
+    val failure: HealthSyncFailure? = null,
+    /** Runs imported without a distance/heart-rate value that will be retried next check. */
+    val metricRetries: Int = 0,
 )
 
 /** Presentation/import boundary. Future providers need not expose Health Connect record types. */
@@ -39,10 +59,13 @@ interface ForegroundHealthGateway : HealthGateway {
 
     fun lastCompletedRunCheck(store: HealthImportRepository): Instant? = null
 
+    fun lastSyncAttempt(): HealthSyncAttempt? = null
+
     suspend fun syncRuns(
         store: HealthImportRepository,
         permissions: Set<String>,
         onRecovery: () -> Unit,
+        trigger: String = "unspecified",
         commit: suspend (suspend () -> Unit, () -> RunningImportChanges) -> RunningImportChanges,
     ): HealthSyncResult
 }

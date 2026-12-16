@@ -52,6 +52,7 @@ class SharedHealthCoordinatorTest {
         override val exercisePermission = "exercise"
         val calls = AtomicInteger()
         val requests = Channel<Fetch>(Channel.UNLIMITED)
+        val triggers = java.util.Collections.synchronizedList(mutableListOf<String>())
         private var active = false
 
         override fun availability() = available
@@ -65,8 +66,10 @@ class SharedHealthCoordinatorTest {
             store: HealthImportRepository,
             permissions: Set<String>,
             onRecovery: () -> Unit,
+            trigger: String,
             commit: suspend (suspend () -> Unit, () -> RunningImportChanges) -> RunningImportChanges,
         ): HealthSyncResult {
+            triggers.add(trigger)
             check(!active)
             active = true
             val call = calls.incrementAndGet()
@@ -252,6 +255,9 @@ class SharedHealthCoordinatorTest {
         f.gateway.requests.receive().response.complete(Response())
         f.idle()
         assertEquals(3, f.gateway.calls.get())
+        // 0.26.1: each executed check carries its trigger into the import report.
+        assertEquals(listOf("startup", "manual", "foreground"), f.gateway.triggers.toList())
+        assertNotNull(f.runner.current.activitySync.lastAttempted)
     }
 
     @Test

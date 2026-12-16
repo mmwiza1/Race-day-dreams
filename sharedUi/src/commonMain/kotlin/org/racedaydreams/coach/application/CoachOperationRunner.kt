@@ -14,6 +14,9 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.racedaydreams.coach.CoachUiState
+import org.racedaydreams.domain.diagnostics.DiagnosticOutcome
+import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
+import org.racedaydreams.domain.diagnostics.Diagnostics
 
 /**
  * Serialises application commands across features and publishes one coherent read model.
@@ -110,6 +113,15 @@ class CoachOperationRunner(
                 }
             } catch (failure: Exception) {
                 if (failure is CancellationException) throw failure
+                Diagnostics.record(
+                    DiagnosticSubsystem.PERSISTENCE,
+                    "local_command",
+                    DiagnosticOutcome.FAILED,
+                    error = failure,
+                    errorCategory =
+                        if (failure is IllegalArgumentException) "validation" else "storage",
+                    recoveryAction = "existing-data-left-in-place",
+                )
                 val message = failureMessage(failure)
                 onFailure(message)
                 update { it.copy(loading = false, busy = false, error = message) }
@@ -159,8 +171,19 @@ class CoachOperationRunner(
         }
     }
 
+    private var snapshotsPublished = 0
+
     private suspend fun publishSnapshot() {
-        val snapshot = readSnapshot()
+        val first = snapshotsPublished == 0
+        val snapshot =
+            Diagnostics.measure(
+                DiagnosticSubsystem.PERFORMANCE,
+                if (first) "initial_dashboard_load" else "dashboard_snapshot",
+                context = mapOf("thread" to "background"),
+            ) {
+                readSnapshot()
+            }
+        snapshotsPublished++
         update {
             snapshot.copy(
                 message = it.message,
@@ -176,6 +199,14 @@ class CoachOperationRunner(
     }
 
     private fun showFailure(failure: Exception) {
+        Diagnostics.record(
+            DiagnosticSubsystem.PERSISTENCE,
+            "snapshot_read",
+            DiagnosticOutcome.FAILED,
+            error = failure,
+            errorCategory = "storage",
+            recoveryAction = "existing-data-left-in-place",
+        )
         val message = failureMessage(failure)
         update { it.copy(loading = false, busy = false, error = message) }
     }

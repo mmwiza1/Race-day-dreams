@@ -81,6 +81,17 @@ volume or recovery behaviour without an owner decision; record differences in
 `docs/strength-mobility-0.24/legacy-classification-differences.csv`. Custom exercises need no guide
 and must never receive invented targets. `BuiltInGuideCompletenessTest` enforces the standard.
 
+## Diagnostics — permanent standard (0.26.1)
+
+When you add or change a feature, record its outcomes through the shared `Diagnostics` facade (`sharedDomain/.../domain/diagnostics/`).
+
+- **Where:** at subsystem boundaries only. Record one event per operation outcome. Record skips together with their reason, and failures together with the stage that failed.
+- **What context may hold:** counts, enums, booleans and durations only.
+- **What context must never hold:** health records, record IDs, provider cursors, coordinates, names, notes, URLs or credentials.
+- **What not to claim:** an outcome that was not observed.
+
+The full rules and field reference are in [docs/health-connect-diagnostics-0.26.1/DIAGNOSTIC_ARCHITECTURE.md](docs/health-connect-diagnostics-0.26.1/DIAGNOSTIC_ARCHITECTURE.md).
+
 ## AI development sessions — permanent owner rules (24 November 2026)
 
 These rules apply to every Claude (and other AI assistant) development session on Race Day Dreams,

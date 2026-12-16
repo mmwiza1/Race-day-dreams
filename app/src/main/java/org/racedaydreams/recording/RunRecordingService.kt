@@ -96,6 +96,23 @@ class RunRecordingService : Service() {
     private val dismissedIntent by lazy { serviceIntent(NOTIFICATION_DISMISSED) }
 
     companion object {
+        private val SHARED_RECORDING_EVENTS =
+            mapOf(
+                "service_started" to org.racedaydreams.domain.diagnostics.DiagnosticOutcome.STARTED,
+                "session_saved" to org.racedaydreams.domain.diagnostics.DiagnosticOutcome.COMPLETED,
+                "empty_session_discarded" to
+                    org.racedaydreams.domain.diagnostics.DiagnosticOutcome.SKIPPED,
+                "recording_command_failed" to
+                    org.racedaydreams.domain.diagnostics.DiagnosticOutcome.FAILED,
+                "location_processing_failed" to
+                    org.racedaydreams.domain.diagnostics.DiagnosticOutcome.FAILED,
+                "device_state_receiver_failed" to
+                    org.racedaydreams.domain.diagnostics.DiagnosticOutcome.PARTIAL,
+                "wake_lock_expired" to
+                    org.racedaydreams.domain.diagnostics.DiagnosticOutcome.PARTIAL,
+                "service_destroyed_with_unfinished_run" to
+                    org.racedaydreams.domain.diagnostics.DiagnosticOutcome.PARTIAL,
+            )
         val dreamRoute = MutableStateFlow<String?>(null)
         val savedActivity = MutableStateFlow<String?>(null)
         val workoutState = MutableStateFlow<WorkoutExecutionEngine.State?>(null)
@@ -750,6 +767,16 @@ class RunRecordingService : Service() {
 
     private fun diagnosticEvent(kind: String) {
         troubleshooting?.event(kind, SystemClock.elapsedRealtime())
+        // 0.26.1: lifecycle boundaries (not per-fix events) also enter the shared diagnostic
+        // history so an exported report shows interrupted or failed recordings. No coordinates.
+        SHARED_RECORDING_EVENTS[kind]?.let { outcome ->
+            org.racedaydreams.domain.diagnostics.Diagnostics.record(
+                org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.RECORDING,
+                kind,
+                outcome,
+                context = mapOf("points" to recording?.engine?.pointCount()),
+            )
+        }
     }
 
     private fun checkpointDiagnostics(state: String, force: Boolean = false) {
