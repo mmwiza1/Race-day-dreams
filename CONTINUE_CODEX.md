@@ -15,19 +15,29 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.26.1 Health Connect reliability and diagnostics (implemented, awaiting owner review)
+## Current checkpoint — 0.26.1-test1 / 40 published and verified (awaiting owner device checks)
 
-- **Branch and PR:** `fix/0.26.1-health-connect-diagnostics`, draft PR #74, created from main `17f1f880` (the published 0.26.0 source `3ac6a252` plus documentation). Checkpoints H1–H4 are pushed with `[skip ci]`. **No version change** (the target is 0.26.1-test1 / 40), no merge, no publication and no full CI.
-- **USER-BUG-001:** the most probable root cause is an intolerant change-feed processor introduced in 0.21 (`28a75779`). For example, one valid instantaneous heart-rate record permanently failed every incremental import. The fix and evidence are in [docs/health-connect-diagnostics-0.26.1/](docs/health-connect-diagnostics-0.26.1/). **The fix has not been verified on the owner's Galaxy S24. Do not describe the issue as resolved** until [PHYSICAL_DEVICE_ACCEPTANCE.md](docs/health-connect-diagnostics-0.26.1/PHYSICAL_DEVICE_ACCEPTANCE.md) passes.
-- **Diagnostics:** shared standard plus Android sink, export format 4 and a clear-history action. The rules for adding diagnostics to new features are in DIAGNOSTIC_ARCHITECTURE.md, "Rules for future features". Follow them whenever a feature is added or changed.
-- **Validation:** see [REGRESSION_TEST_RESULTS.md](docs/health-connect-diagnostics-0.26.1/REGRESSION_TEST_RESULTS.md). The release plan is in [RELEASE_ACCEPTANCE_0.26.1.md](docs/health-connect-diagnostics-0.26.1/RELEASE_ACCEPTANCE_0.26.1.md).
+- **Published:** 0.26.1-test1 / versionCode 40 is the Latest Development Build (tag `development`, pre-release). It comes from main `b5c3d2de`, a squash of PR #74 locked to head `e5a55794`; its tree is identical to that head. The validated source is `8d92f779`; the bot commit `e5a55794` changes only `docs/screenshots`. The main publication run is 49683200431, attempt 3.
+- **Verified on the downloaded artifacts:**
+  - APK SHA-256 `e1186404…6279`, 29,625,366 bytes (+49,152, +0.166 % against 0.26.0; DEX +43,000, artwork and resources unchanged);
+  - certificate `e7af758a…d929d`; non-debuggable;
+  - latest alias byte-identical;
+  - iOS simulator zip, iPhone zip and .ipa match their checksums and aliases;
+  - authentic signed upgrade 39 → 40 passed: in place, uid and first-install time kept, 45 of 45 rows and every preference kept, integrity ok and 0 foreign-key violations, and version 40 launched without crashing.
+- **Evidence:** [FINAL_VALIDATION_0.26.1.md](docs/health-connect-diagnostics-0.26.1/FINAL_VALIDATION_0.26.1.md). It also covers the 0.26.0 reproduction (the same-time heart-rate test fails on old code and passes now), CI cycles 1–2, and the single-job retries for infrastructure failures: Apple slow runner, emulator `adb root`, Maven HTTP 429, and one intermittent Strength screenshot assertion.
+- **USER-BUG-001 stays OPEN.** The most probable root cause is the intolerant change-feed processor introduced in 0.21 (`28a75779`), where one valid instantaneous heart-rate record failed every incremental import. **It is not verified on the owner's Galaxy S24. Do not describe it as resolved** until [PHYSICAL_DEVICE_ACCEPTANCE.md](docs/health-connect-diagnostics-0.26.1/PHYSICAL_DEVICE_ACCEPTANCE.md) passes (checks 2–6 and 10–11).
+- **Diagnostics:** shared standard plus Android sink, export format 4 with a `healthConnectSync` section, and a clear-history action. The rules for new features are in DIAGNOSTIC_ARCHITECTURE.md, "Rules for future features". Follow them whenever a feature is added or changed.
+- **Limitations:** no Android 17 (API 37) emulator exists in CI, so API 37 is checked on the owner's device only. iPhone builds have no diagnostic history store yet.
+- **Follow-ups (not done):**
+  - make `CoachingScreenshotTest.capturesV3StrengthProgressionVolumeAndWorkload` wait for the section after a range change;
+  - the CI infrastructure flakes listed in FINAL_VALIDATION §6.
 - **Not done (by instruction):**
-  - UX26-001 behaviour (diagnostics only);
+  - UX26-001 behaviour;
   - PA26-001/002/003/025/026/028;
   - coaching changes;
-  - Apple Health diagnostics;
   - 0.27.
-- **Next authorised action:** none. Await owner review. The owner's single later authorisation would cover the version bump to 0.26.1-test1 / 40, one comprehensive CI cycle, the signed upgrade 39 → 40, merge and publication.
+  - Audit PRs #72 and #73 are preserved unchanged.
+- **Next authorised action:** none. Await the owner's Galaxy S24 verification before closing USER-BUG-001 or beginning 0.27. Earlier 0.25 and 0.26 owner checks remain outstanding (RELEASE_ACCEPTANCE_0.26.md).
 
 ## Previous checkpoint — 0.26.0-test1 / 39 published and verified (0.26 complete)
 

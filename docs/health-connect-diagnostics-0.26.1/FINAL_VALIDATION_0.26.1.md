@@ -109,12 +109,80 @@ The merged tree (`b5c3d2de`) is identical to the validated head `e5a55794`: `git
 
 ## 3. Signed in-place upgrade (published 39 → candidate 40)
 
-_Filled in from the publication run._
+From `publish-test-release`, job 153106190974 (run 49683200431, attempt 3). The baseline is the APK actually published for 0.26.0-test1 / 39, downloaded from the release; the candidate is the re-signed 40.
+
+```
+SIGNED_UPGRADE both APKs are org.racedaydreams, signed by e7af758a…d929d; versionCode 39 -> 40
+SIGNED_UPGRADE baseline 39 launched, showed its window and did not crash
+UPGRADE_SNAPSHOT 1 databases, 70 tables, 45 rows, 1 preference files; integrity ok and 0 foreign-key violations
+SIGNED_UPGRADE updated in place: uid 10148 and first install 2026-12-16 02:43:51 kept
+UPGRADE_SNAPSHOT 1 databases, 70 tables, 45 rows, 1 preference files; integrity ok and 0 foreign-key violations
+UPGRADE_COMPARE identical: all 45 existing rows and every preference kept
+SIGNED_UPGRADE candidate 40 launched, showed its window and did not crash
+UPGRADE_SNAPSHOT 1 databases, 70 tables, 45 rows, 1 preference files; integrity ok and 0 foreign-key violations
+UPGRADE_COMPARE preserved: all 45 existing rows and every preference kept
+SIGNED_UPGRADE PASSED 39 -> 40
+```
+
+| Requirement | Result |
+|---|---|
+| Identity and certificate | Unchanged: `org.racedaydreams`, `e7af758a…d929d` |
+| In-place update, not reinstall | Same uid and first-install time |
+| Data, settings, imported running history | All 45 seeded rows (including runs) and every preference kept, before and after launching 40 |
+| Database integrity and foreign keys | `integrity ok`, 0 violations at every snapshot |
+| Destructive migration | None: schema 20 unchanged and no rows lost |
+| Launch | 40 launched, showed its window and did not crash |
+| Diagnostics initialise safely | Startup of 40 creates the diagnostic store; the launch did not crash. `DiagnosticExportContractTest` also passed in the API 28/35/36 matrix. |
+| Backup compatibility | The backup envelope is unchanged; the existing backup round-trip tests passed in the matrix. |
+
+Attempt 2 of this job failed before any install with `adb: unable to connect for root: closed`, immediately after the identity line above. This is the same emulator infrastructure failure seen on PR job build (35). Nothing was published in that attempt; the release still held 0.26.0 when checked. Only this job was re-run.
 
 ## 4. Merge and publication
 
-_Filled in after publication._
+| Item | Value |
+|---|---|
+| PR | #74, squash-merged at validated head `e5a55794` |
+| Merge commit | `b5c3d2de81bdcf7edb7972559b52da18640be0fd`; its tree is identical to `e5a55794` |
+| Main run | [49683200431](https://github.com/mmwiza1/Race-day-dreams/actions/runs/49683200431), attempt 3: success |
+| Release | Tag `development`, "Latest Development Build", pre-release; no stable release was created |
+
+Retries on the main run (no test was changed between attempts):
+
+- **build (28), attempt 1:** "Offline-compatible domain tests" failed when the formatter JAR download from Maven Central returned HTTP 429 three times. The `UPGRADE_COMPARE … FAILED` lines before it are the expected negative cases of `test-upgrade-snapshot.py`, which reported OK. Passed on re-run.
+- **build (36), attempt 1:** 941 of 942 passed. `CoachingScreenshotTest.capturesV3StrengthProgressionVolumeAndWorkload` did not find the "Strength progression" heading straight after switching the range to one year.
+  - The same tree passed this test on API 28, 35 and 36 in the PR run, and 0.26.1 does not change the Strength analytics UI or this test.
+  - Classified as intermittent: the test asserts while the analytics section is still loading off the UI thread (F25-33). It passed on re-run.
+  - Recorded below as a test-robustness follow-up; it was not changed in this release.
+- **publish-test-release, attempt 2:** emulator `adb` infrastructure failure (see section 3). Passed on re-run.
 
 ## 5. Published artifact verification
 
-_Filled in after publication._
+Every file was downloaded from the release and checked locally.
+
+| Check | Result |
+|---|---|
+| Version | `versionName 0.26.1-test1`, `versionCode 40` (aapt2) |
+| Package | `org.racedaydreams`, minSdk 28, targetSdk 35 |
+| Debuggable | No (`application-debuggable` absent) |
+| Signature | APK Signature Scheme v3 verified; certificate SHA-256 `e7af758a8ff6732ee5fd2e19ab34a85bad1d283ec8b277d83813d7c66afd929d`, equal to `config/android-signing-certificate.sha256` |
+| APK SHA-256 | `e1186404bb52a367c461c0374ce5178c7bb8fd391ca49d9537effd98db4a6279`, matching the published `.sha256`, `latest-update.json` and build info |
+| Latest alias | `Race-Day-Dreams-latest-test.apk` is byte-identical (`cmp`) |
+| Update manifest | `latest-update.json`: version 40, commit `b5c3d2de`, matching size, SHA-256 and certificate |
+| iOS simulator zip | `8f6a8c1c…2f31`; checksum file matches; latest alias identical |
+| iPhone unsigned zip | `94f57ff2…10e9`; checksum file matches; latest alias identical |
+| Unsigned .ipa | `b23b11e2…38ad`; checksum file matches; latest alias identical |
+
+### APK size
+
+| | Bytes |
+|---|---|
+| 0.26.0-test1 / 39 (published) | 29,576,214 |
+| 0.26.1-test1 / 40 (published) | 29,625,366 |
+| Change | +49,152 (+0.166%) |
+
+Compressed contribution by area: DEX +43,000; assets +1; resources, artwork and native libraries 0; signing metadata −4. The remainder is zip alignment and headers.
+
+## 6. Follow-ups recorded (not fixed in this release)
+
+- `CoachingScreenshotTest.capturesV3StrengthProgressionVolumeAndWorkload`: wait for the "Strength progression" section after a range change, instead of asserting straight away. This is test-only robustness, outside the 0.26.1 scope.
+- Release-pipeline resilience: the formatter JAR download (HTTP 429) and `adb root` on the CI emulator each failed once. Both were cleared by single-job retries; no CI change was made.

@@ -1,7 +1,9 @@
 # Release acceptance plan: 0.26.1-test1 / 40
 
-Status: **not started.** It needs the owner's single authorisation. The version is still
-0.26.0-test1 / 39 on the branch.
+Status: **published and verified on 16 December 2026.** 0.26.1-test1 / 40 is the Latest
+Development Build (merge `b5c3d2de`, run 49683200431). Every item below passed; the evidence is
+in [FINAL_VALIDATION_0.26.1.md](FINAL_VALIDATION_0.26.1.md). Owner acceptance (items 13–14) is
+outstanding, and USER-BUG-001 stays open until the Galaxy S24 checks pass.
 
 The plan follows the consolidated approach approved for 0.25 and 0.26: one comprehensive cycle on
 the final candidate, then targeted retries, merge and publication without a further approval gate.
@@ -10,9 +12,9 @@ the final candidate, then targeted retries, merge and publication without a furt
 
 | # | Check | State on branch |
 |---|---|---|
-| 1 | Version bump to `0.26.1-test1` / 40 in Android and Apple declarations, plus release notes | Not done (by instruction) |
+| 1 | Version bump to `0.26.1-test1` / 40 in Android and Apple declarations, plus release notes | Done (`c06eefd3`) |
 | 2 | Local shared and JVM suites, Android compile, androidTest compile, iOS metadata, lint | Done; see REGRESSION_TEST_RESULTS.md |
-| 3 | Focused instrumentation on an emulator (API 28): Health Connect gateway, coordinator and diagnostic export | Done: 31/31 |
+| 3 | Focused instrumentation on an emulator (API 28): Health Connect gateway, coordinator and diagnostic export | Done: 36/36, including the 0.26.0 reproduction (fails on old code, passes now) |
 | 4 | Schema and backup formats unchanged (schema 20, backup envelope unchanged) | Confirmed by diff |
 
 ## Comprehensive validation (CI, once)
@@ -30,7 +32,10 @@ the final candidate, then targeted retries, merge and publication without a furt
    - all rows are preserved, `PRAGMA integrity_check` returns ok, and there are no foreign-key
      violations;
    - the existing Health Connect import token survives and is decoded (checkpoint version 2; the
-     new `metricRetry` field is absent and defaults to empty).
+     new `metricRetry` field is absent and defaults to empty). The CI upgrade seed has no Health
+     Connect token, so this is covered by `HealthConnectGatewayTest` (a published older checkpoint
+     is decoded and re-scoped without losing rows) and by the `emptySet()` default in
+     `HealthConnectRunCheckpoint`. The real token is checked on the owner's device.
 9. Backup compatibility: a 0.26.0 backup restores on 40. Diagnostic files are not part of the
    backup.
 10. Signing certificate `e7af758a…d929d` is unchanged, and the release is non-debuggable.

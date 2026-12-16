@@ -55,3 +55,18 @@ failures; snapshot repair; duplicates; deletions; history access) pass unchanged
 | GPS and coaching on device | Covered by the JVM suites above; nothing changed in those algorithms. |
 | Full GitHub CI | Not authorised at this checkpoint |
 | Galaxy S24 import | Owner acceptance; see PHYSICAL_DEVICE_ACCEPTANCE.md |
+
+## Release validation (CI), 16 December 2026
+
+The items above that could not run locally have since run in CI on the validated source `8d92f779`
+and on main `b5c3d2de`:
+
+- API 28, 35 and 36: 942 instrumentation tests each.
+- Optimised release (API 35): 897 tests.
+- Focused classes (28 / 35 / 36): 25 each.
+- Apple: shared Kotlin/Native simulator tests, plus 25 iOS UI tests.
+- Signed upgrade 39 → 40.
+
+All passed, some after single-job infrastructure retries. Details are in
+[FINAL_VALIDATION_0.26.1.md](FINAL_VALIDATION_0.26.1.md). API 37 and the Galaxy S24 import
+remain owner-device checks.
