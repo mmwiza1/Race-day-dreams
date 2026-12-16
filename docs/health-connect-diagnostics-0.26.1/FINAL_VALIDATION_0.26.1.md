@@ -68,7 +68,44 @@ suites. Tests marked **new** were added in this stage.
 
 ## 2. Comprehensive CI
 
-_Filled in when the run completes._
+### 2.1 Cycle 1: head `c06eefd3` (version bump)
+
+Android run 49636446464; Apple run 49636446460 (cancelled once superseded).
+
+| Job | Result | Cause | Classification |
+|---|---|---|---|
+| build (28), build (36) | Failed | `SupportingScreensReviewTest.reviewRefinedRunningAndSettingsScreens` waited for the label "Review basic diagnostics". The approved 0.26.1 change renamed the Settings row to "Review diagnostics". | Stale test expectation caused by approved behaviour. The test now waits for the new label; nothing else changed. |
+| build (35) | Failed (process crash) | "connection pool has been closed" from `PreparationProgressStore.clearUnless`. The `SharedCoachApplicationServicesTest` fixture closed its in-memory database straight after `scope.cancel()`, while background storage work was still finishing. | Test teardown race. Production never closes the shared database outside the user-confirmed reset. The fixture now joins the cancelled scope (20 s limit) before closing. |
+
+Both fixed tests were re-run locally on the API 28 emulator: 5 of 5 passed, none skipped (fix commit `8d92f779`).
+
+### 2.2 Cycle 2: head `8d92f779` (validated source)
+
+Android run [49646374623](https://github.com/mmwiza1/Race-day-dreams/actions/runs/49646374623); Apple run [49646374384](https://github.com/mmwiza1/Race-day-dreams/actions/runs/49646374384).
+
+| Job | Result | Tests |
+|---|---|---|
+| formatting | Pass | — |
+| guidance-completeness | Pass | — |
+| build (28) | Pass | 942 instrumentation and 25 focused tests; shared and Java suites; lint |
+| build (35) | Pass on attempt 2 | 942 instrumentation, 897 optimised-release and 25 focused tests |
+| build (36) | Pass | 942 instrumentation and 25 focused tests |
+| canonical-screenshots | Pass; pushed `e5a55794`, which changes only `docs/screenshots/` (535 files, no source) | — |
+| apple-device | Pass | Device build, unsigned |
+| apple-shared | Pass on attempt 2 | Shared Kotlin/Native tests on the simulator; launch and SQLite schema 20 startup check; 25 iOS UI tests in four groups (5 + 1 + 18 + 1), 0 failures |
+
+Retries were limited to single jobs; no run was repeated in full:
+
+- **build (35), attempt 1:** all 942 tests passed. The step then failed with `adb: unable to connect for root: closed` after `UPGRADE_CHECK seeded`, which is an emulator infrastructure failure. Only this job was re-run (job 152939173968), and it passed.
+- **apple-shared, attempt 1:** the macOS runner was slow, for example about 7 s per screenshot and over 2 minutes to install the app. As a result:
+  - The startup frame check timed out ("First-run coaching screen is not visible"). The app was running, in the foreground and had created schema 20; there was no crash.
+  - `NativeShellTests.testInteractionTourLight` passed every step it reached but went past the 5-minute XCTest limit. The same tour in dark mode passed in 188 s.
+  - The workout step then hit its 75-minute step limit.
+
+  On the iOS side, 0.26.1 changes only `Info.plist` version numbers. Only this job was re-run (job 152990226489), and it passed every step.
+- No test was removed, skipped or weakened, and no CI timeout was changed.
+
+The merged tree (`b5c3d2de`) is identical to the validated head `e5a55794`: `git diff` is empty.
 
 ## 3. Signed in-place upgrade (published 39 → candidate 40)
 
