@@ -22,17 +22,19 @@
             android:fontFamily="sans-serif-medium"
             android:textColor="@color/widget_secondary"
             android:textSize="11sp" />
-        <TextView
-            android:id="@+id/widget_context"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:maxLines="1"
-            android:ellipsize="end"
-            android:paddingStart="8dp"
-            android:gravity="end"
-            android:textColor="@color/widget_secondary"
-            android:textSize="11sp" />
     </LinearLayout>
+    <TextView
+        android:id="@+id/widget_context"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="5dp"
+        android:paddingEnd="5dp"
+        android:paddingBottom="4dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/widget_secondary"
+        android:textSize="12sp" />
     <LinearLayout
         android:id="@+id/widget_cards"
         android:layout_width="match_parent"

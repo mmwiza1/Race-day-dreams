@@ -8,11 +8,15 @@
     android:paddingVertical="8dp"
     android:background="@drawable/training_widget_card">
     <TextView
+        android:breakStrategy="simple"
+        android:hyphenationFrequency="none"
         android:id="@+id/widget_title"
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:fontFamily="sans-serif-medium" android:textSize="17sp"
         android:textColor="@color/widget_text" android:maxLines="2" android:ellipsize="end" />
     <TextView
+        android:breakStrategy="simple"
+        android:hyphenationFrequency="none"
         android:id="@+id/widget_detail"
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:textSize="12sp" android:textColor="@color/widget_secondary" android:maxLines="3" />

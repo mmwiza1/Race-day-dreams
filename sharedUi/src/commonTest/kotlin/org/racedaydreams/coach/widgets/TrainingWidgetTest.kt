@@ -197,6 +197,8 @@ class TrainingWidgetTest {
     fun emptyStatesDateBoundariesAndDanglingReferencesStaySafe() {
         val blank = CoachUiState(loading = false)
         assertEquals(Status.ONBOARDING, snapshot(blank).status)
+        assertEquals(Status.NO_PLAN, snapshot(blank.copy(startingPath = "record")).status)
+        assertEquals(Status.NO_UPCOMING, snapshot(blank.copy(currentPlan = plan())).status)
         assertEquals(Status.NO_PLAN, snapshot(blank.copy(profile = plan().goalSnapshot())).status)
         val tomorrow = easy("tomorrow", date.plusDays(1))
         val state = blank.copy(currentPlan = plan(tomorrow))

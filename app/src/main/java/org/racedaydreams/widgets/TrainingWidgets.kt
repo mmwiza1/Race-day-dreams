@@ -10,6 +10,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.util.AtomicFile
+import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import java.io.File
@@ -57,7 +58,13 @@ object TrainingWidgets {
     private const val OPEN_ACTION = "org.racedaydreams.widget.OPEN"
     const val ROLLOVER_ACTION = "org.racedaydreams.widget.ROLLOVER"
     private val fileLock = Any()
+    @Volatile private var needsPublication = false
     private val sources = arrayOf(SmallTrainingWidget::class.java, MediumTrainingWidget::class.java)
+
+    @JvmStatic
+    fun refreshAppearance(context: Context) {
+        worker.execute { refresh(context.applicationContext) }
+    }
 
     /** Called from the Activity's ViewModel scope. UI-only state changes need no projection. */
     suspend fun observe(context: Context, states: Flow<CoachUiState>) {
@@ -69,7 +76,8 @@ object TrainingWidgets {
             val zone = TimeZone.currentSystemDefault()
             val day = TrainingWidget.today(zone)
             if (
-                previousDay == day &&
+                !needsPublication &&
+                    previousDay == day &&
                     previousZone == zone.id &&
                     previous?.let { TrainingWidget.sameEvidence(it, current) } == true
             )
@@ -83,13 +91,11 @@ object TrainingWidgets {
                         val changed =
                             synchronized(fileLock) {
                                 val file = cache(context)
-                                if (
+                                val unchanged =
                                     runCatching { readBytes(file) }
                                         .getOrNull()
                                         ?.contentEquals(bytes) == true
-                                )
-                                    false
-                                else {
+                                if (!unchanged) {
                                     val stream = file.startWrite()
                                     try {
                                         stream.write(bytes)
@@ -98,8 +104,9 @@ object TrainingWidgets {
                                         file.failWrite(stream)
                                         throw failure
                                     }
-                                    true
                                 }
+                                needsPublication = false
+                                !unchanged
                             }
                         if (changed) {
                             Diagnostics.record(
@@ -168,6 +175,7 @@ object TrainingWidgets {
                             null
                         } ?: Day(today, Status.UNAVAILABLE)
                     } else Day(today, Status.UNAVAILABLE)
+                if (hasWidgets) needsPublication = day.status == Status.UNAVAILABLE
                 instances.forEachIndexed { index, ids ->
                     ids.forEach { id ->
                         val options = manager.getAppWidgetOptions(id)
@@ -200,6 +208,11 @@ object TrainingWidgets {
     internal fun render(context: Context, day: Day, medium: Boolean): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.training_widget)
         val cards = day.cards.take(if (medium) 2 else 1)
+        val largeText = context.resources.configuration.fontScale >= 1.5f
+        if (!medium && largeText) {
+            views.setTextViewTextSize(R.id.widget_brand, TypedValue.COMPLEX_UNIT_DIP, 13f)
+            views.setTextViewTextSize(R.id.widget_context, TypedValue.COMPLEX_UNIT_DIP, 14f)
+        }
         val contextLine =
             when {
                 day.status == Status.REST -> "Rest day"
@@ -214,20 +227,52 @@ object TrainingWidgets {
         views.removeAllViews(R.id.widget_cards)
         if (cards.isEmpty()) {
             val empty = RemoteViews(context.packageName, R.layout.training_widget_empty)
-            empty.setTextViewText(R.id.widget_title, day.status.title)
-            empty.setTextViewText(R.id.widget_detail, day.status.detail)
+            val title =
+                if (medium) day.status.title
+                else
+                    when (day.status) {
+                        Status.COMPLETE -> "Training done"
+                        Status.NO_PLAN -> "No programme"
+                        Status.NO_UPCOMING -> "Nothing scheduled"
+                        Status.ONBOARDING -> "Set up training"
+                        Status.UNAVAILABLE -> "Open to refresh"
+                        else -> day.status.title
+                    }
+            val detail =
+                if (medium) day.status.detail
+                else
+                    when (day.status) {
+                        Status.NO_UPCOMING -> "See your plan in the app."
+                        Status.NO_PLAN -> "Set up a plan in the app."
+                        Status.ONBOARDING -> "Open the app to get started."
+                        Status.UNAVAILABLE -> day.status.title
+                        else -> day.status.detail
+                    }
+            empty.setTextViewText(R.id.widget_title, title)
+            empty.setTextViewText(R.id.widget_detail, detail)
+            if (!medium && largeText) {
+                empty.setTextViewTextSize(R.id.widget_title, TypedValue.COMPLEX_UNIT_DIP, 22f)
+                empty.setTextViewTextSize(R.id.widget_detail, TypedValue.COMPLEX_UNIT_DIP, 16f)
+            }
             empty.setOnClickPendingIntent(R.id.widget_entry, open(context, Destination(null)))
             views.addView(R.id.widget_cards, empty)
         } else {
             cards.forEach { card ->
-                views.addView(R.id.widget_cards, cardView(context, card, single = cards.size == 1))
+                views.addView(
+                    R.id.widget_cards,
+                    cardView(context, card, wide = medium && cards.size == 1, largeText = largeText),
+                )
             }
         }
-        views.setOnClickPendingIntent(R.id.widget_brand, open(context, Destination(null)))
         return views
     }
 
-    private fun cardView(context: Context, card: Card, single: Boolean): RemoteViews =
+    private fun cardView(
+        context: Context,
+        card: Card,
+        wide: Boolean,
+        largeText: Boolean,
+    ): RemoteViews =
         RemoteViews(context.packageName, R.layout.training_widget_card).apply {
             val label = "${card.discipline.title} · ${card.day}"
             textOrHide(
@@ -249,7 +294,25 @@ object TrainingWidgets {
             )
             textOrHide(R.id.widget_signature, card.signature.orEmpty())
             textOrHide(R.id.widget_principal, card.principal)
-            textOrHide(R.id.widget_detail, card.detail.takeIf { single }.orEmpty())
+            val detail =
+                when {
+                    largeText && !wide -> ""
+                    !wide && card.discipline == Discipline.STRENGTH ->
+                        card.detail.substringBefore(" · ")
+                    else -> card.detail
+                }
+            textOrHide(R.id.widget_detail, detail)
+            if (largeText && !wide) {
+                // Keep the principal prescription visible in compact slots as text grows.
+                val dp = TypedValue.COMPLEX_UNIT_DIP
+                setTextViewTextSize(R.id.widget_running_label, dp, 13f)
+                setTextViewTextSize(R.id.widget_strength_label, dp, 13f)
+                setTextViewTextSize(R.id.widget_other_label, dp, 13f)
+                setTextViewTextSize(R.id.widget_title, dp, 21f)
+                setTextViewTextSize(R.id.widget_signature_label, dp, 12f)
+                setTextViewTextSize(R.id.widget_signature, dp, 16f)
+                setTextViewTextSize(R.id.widget_principal, dp, 16f)
+            }
             setContentDescription(
                 R.id.widget_entry,
                 listOfNotNull(
@@ -258,7 +321,7 @@ object TrainingWidgets {
                         card.title,
                         card.signature?.let { "Signature exercise, $it" },
                         card.principal.takeIf(String::isNotBlank),
-                        card.detail.takeIf { single && it.isNotBlank() },
+                        card.detail.takeIf(String::isNotBlank),
                     )
                     .joinToString(". "),
             )

@@ -5,8 +5,8 @@
     </LinearLayout>
     <LinearLayout android:id="@+id/widget_cards" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
         <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:paddingHorizontal="10dp" android:paddingVertical="8dp" android:background="@drawable/training_widget_card">
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:textSize="17sp" android:textColor="@color/widget_text" android:maxLines="2" android:ellipsize="end" android:text="Training unavailable" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="@color/widget_secondary" android:maxLines="3" android:text="Open Race Day Dreams to refresh." />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:textSize="17sp" android:textColor="@color/widget_text" android:maxLines="2" android:ellipsize="end" android:text="Open to refresh" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="@color/widget_secondary" android:maxLines="3" android:text="Training unavailable" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>

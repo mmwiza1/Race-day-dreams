@@ -245,10 +245,12 @@ object TrainingWidget {
                     when {
                         available.firstOrNull()?.date == date -> Status.UPCOMING
                         date in completedDates -> Status.COMPLETE
-                        state.profile == null && state.primaryFocus == null && ranges.isEmpty() ->
-                            Status.ONBOARDING
+                        state.profile == null &&
+                            state.primaryFocus == null &&
+                            state.startingPath != "record" &&
+                            ranges.isEmpty() -> Status.ONBOARDING
                         ranges.isEmpty() -> Status.NO_PLAN
-                        ranges.any { date in it } -> Status.REST
+                        available.isNotEmpty() && ranges.any { date in it } -> Status.REST
                         available.isNotEmpty() -> Status.UPCOMING
                         else -> Status.NO_UPCOMING
                     }
@@ -266,6 +268,7 @@ object TrainingWidget {
     /** Snapshots reuse exact committed collections; fast UI-only state updates are ignored. */
     fun sameEvidence(previous: CoachUiState, next: CoachUiState): Boolean =
         previous.profile === next.profile &&
+            previous.startingPath == next.startingPath &&
             previous.primaryFocus == next.primaryFocus &&
             previous.currentPlan === next.currentPlan &&
             previous.workoutDecisions === next.workoutDecisions &&

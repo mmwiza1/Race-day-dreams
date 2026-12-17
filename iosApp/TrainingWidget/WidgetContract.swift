@@ -87,10 +87,18 @@ struct WidgetSnapshot: Decodable {
               let decoded = try? JSONDecoder().decode(Self.self, from: data),
               decoded.version == 1,
               decoded.days.count == 3,
-              zip(decoded.days, decoded.days.dropFirst()).allSatisfy({ pair in pair.1.date - pair.0.date == 1 }),
+              zip(decoded.days, decoded.days.dropFirst()).allSatisfy({ pair in
+                  let (expected, overflow) = pair.0.date.addingReportingOverflow(1)
+                  return !overflow && pair.1.date == expected
+              }),
               decoded.days.allSatisfy({ day in
+                  ["UPCOMING", "REST", "COMPLETE", "NO_PLAN", "NO_UPCOMING", "ONBOARDING",
+                   "UNAVAILABLE"].contains(day.status) &&
                   day.cards.count <= 2 &&
-                  day.cards.allSatisfy { $0.date >= day.date && !$0.id.isEmpty && $0.id.count <= 256 }
+                  day.cards.allSatisfy { card in
+                      ["RUNNING", "STRENGTH", "BOULDERING"].contains(card.discipline) &&
+                      card.date >= day.date && !card.id.isEmpty && card.id.count <= 256
+                  }
               })
         else { return nil }
         return decoded

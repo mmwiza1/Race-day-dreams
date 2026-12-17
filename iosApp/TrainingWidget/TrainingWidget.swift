@@ -100,7 +100,7 @@ struct TrainingWidgetView: View {
                 HStack(spacing: 6) {
                     ForEach(cards, id: \.id) { card in
                         Link(destination: WidgetContract.link(card)) {
-                            cardContent(card, includeDetail: cards.count == 1)
+                            cardContent(card, wide: cards.count == 1)
                                 .padding(8)
                                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
                                 .background(tile, in: RoundedRectangle(cornerRadius: 12))
@@ -108,7 +108,7 @@ struct TrainingWidgetView: View {
                     }
                 }
             } else if let card = cards.first {
-                cardContent(card, includeDetail: true)
+                cardContent(card, wide: false)
                     .padding(6)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             }
@@ -117,10 +117,11 @@ struct TrainingWidgetView: View {
         .widgetURL(WidgetContract.link(medium ? nil : cards.first))
     }
 
-    private func cardContent(_ card: WidgetCard, includeDetail: Bool) -> some View {
+    private func cardContent(_ card: WidgetCard, wide: Bool) -> some View {
         let strength = card.discipline == "STRENGTH"
         let accent = strength ? (dark ? Color(red: 0.82, green: 0.74, blue: 1) : Color(red: 0.35, green: 0.27, blue: 0.58))
             : (dark ? Color(red: 0.51, green: 0.89, blue: 0.82) : Color(red: 0, green: 0.37, blue: 0.34))
+        let detail = strength && !wide ? (card.detail.components(separatedBy: " · ").first ?? "") : card.detail
         return VStack(alignment: .leading, spacing: 2) {
             Label("\(card.disciplineLabel) · \(card.day)", systemImage: strength ? "dumbbell" : "figure.run")
                 .font(.caption2.weight(.semibold))
@@ -137,8 +138,8 @@ struct TrainingWidgetView: View {
             if !card.principal.isEmpty {
                 Text(card.principal).font(.caption.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.85)
             }
-            if includeDetail && !card.detail.isEmpty {
-                Text(card.detail).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+            if !detail.isEmpty {
+                Text(detail).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
             }
         }
         .foregroundStyle(.primary)
