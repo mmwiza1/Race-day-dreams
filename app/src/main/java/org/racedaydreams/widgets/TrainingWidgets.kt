@@ -210,7 +210,7 @@ object TrainingWidgets {
         val cards = day.cards.take(if (medium) 2 else 1)
         val largeText = context.resources.configuration.fontScale >= 1.5f
         if (!medium && largeText) {
-            views.setTextViewTextSize(R.id.widget_brand, TypedValue.COMPLEX_UNIT_DIP, 11f)
+            views.setTextViewTextSize(R.id.widget_brand, TypedValue.COMPLEX_UNIT_DIP, 10f)
         }
         val contextLine =
             when (day.status) {
@@ -320,7 +320,7 @@ object TrainingWidgets {
                 setTextViewTextSize(R.id.widget_day, dp, 13f)
                 setTextViewTextSize(R.id.widget_status, dp, 12f)
                 setTextViewTextSize(R.id.widget_title, dp, if (wide) 24f else 20f)
-                setTextViewTextSize(R.id.widget_signature_label, dp, if (wide) 16f else 12f)
+                setTextViewTextSize(R.id.widget_signature_label, dp, if (wide) 13f else 12f)
                 setTextViewTextSize(R.id.widget_signature, dp, if (wide) 20f else 16f)
                 setTextViewTextSize(R.id.widget_principal, dp, if (wide) 29f else 21f)
                 setTextViewTextSize(R.id.widget_detail, dp, 14f)
