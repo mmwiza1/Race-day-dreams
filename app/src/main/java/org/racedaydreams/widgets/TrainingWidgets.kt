@@ -227,7 +227,7 @@ object TrainingWidgets {
                     when (day.status) {
                         Status.COMPLETE -> "Training done"
                         Status.NO_PLAN -> "No programme"
-                        Status.NO_UPCOMING -> "Nothing scheduled"
+                        Status.NO_UPCOMING -> "No training"
                         Status.ONBOARDING -> "Set up training"
                         Status.UNAVAILABLE -> "Open to refresh"
                         else -> day.status.title
