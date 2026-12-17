@@ -1,12 +1,16 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="8dp" android:background="@drawable/training_widget_surface">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingStart="5dp" android:paddingEnd="5dp" android:paddingBottom="5dp" android:orientation="horizontal">
-        <TextView android:id="@+id/widget_brand" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="@string/widget_brand" android:fontFamily="sans-serif-medium" android:textColor="@color/widget_secondary" android:textSize="11sp" />
-        <TextView android:id="@+id/widget_context" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:paddingStart="8dp" android:gravity="end" android:textColor="@color/widget_secondary" android:textSize="11sp" android:visibility="gone" />
-    </LinearLayout>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="4dp" android:background="@drawable/training_widget_surface">
     <LinearLayout android:id="@+id/widget_cards" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:paddingHorizontal="10dp" android:paddingVertical="8dp" android:background="@drawable/training_widget_card">
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:textSize="17sp" android:textColor="@color/widget_text" android:maxLines="2" android:ellipsize="end" android:text="Open to refresh" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="@color/widget_secondary" android:maxLines="3" android:text="Training unavailable" />
-        </LinearLayout>
+        <FrameLayout  android:id="@+id/widget_entry" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/training_widget_idle">
+    <ImageView android:layout_width="116dp" android:layout_height="116dp" android:layout_gravity="end|bottom" android:src="@drawable/training_widget_idle_trace" android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:paddingHorizontal="13dp" android:paddingVertical="10dp">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/training_widget_idle_mark" android:importantForAccessibility="no"  />
+        <TextView android:id="@+id/widget_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:textSize="20sp" android:maxLines="2" android:layout_marginTop="6dp" android:text="Open to refresh" android:includeFontPadding="false" android:breakStrategy="simple" android:hyphenationFrequency="none" android:ellipsize="end" android:textColor="@color/widget_idle_type" />
+        <TextView android:id="@+id/widget_detail" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:textSize="12sp" android:maxLines="3" android:layout_marginTop="4dp" android:text="Training unavailable" android:includeFontPadding="false" android:breakStrategy="simple" android:hyphenationFrequency="none" android:ellipsize="end" android:textColor="@color/widget_idle_accent" />
+    </LinearLayout>
+</FrameLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="6dp" android:paddingEnd="6dp" android:paddingTop="4dp" android:paddingBottom="2dp">
+        <ImageView android:layout_width="13dp" android:layout_height="13dp" android:src="@drawable/training_widget_brand_mark" android:importantForAccessibility="no"  />
+        <TextView android:id="@+id/widget_brand" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="3dp" android:text="@string/widget_brand" android:textColor="@color/widget_muted" android:textSize="10sp" android:fontFamily="sans-serif-medium" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end" />
     </LinearLayout>
 </LinearLayout>

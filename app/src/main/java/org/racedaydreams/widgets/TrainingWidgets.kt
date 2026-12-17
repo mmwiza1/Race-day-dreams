@@ -210,20 +210,14 @@ object TrainingWidgets {
         val cards = day.cards.take(if (medium) 2 else 1)
         val largeText = context.resources.configuration.fontScale >= 1.5f
         if (!medium && largeText) {
-            views.setTextViewTextSize(R.id.widget_brand, TypedValue.COMPLEX_UNIT_DIP, 13f)
-            views.setTextViewTextSize(R.id.widget_context, TypedValue.COMPLEX_UNIT_DIP, 14f)
+            views.setTextViewTextSize(R.id.widget_brand, TypedValue.COMPLEX_UNIT_DIP, 11f)
         }
         val contextLine =
-            when {
-                day.status == Status.REST -> "Rest day"
-                day.status == Status.COMPLETE -> "Done today"
+            when (day.status) {
+                Status.REST -> "Rest day"
+                Status.COMPLETE -> "Done today"
                 else -> ""
             }
-        views.setTextViewText(R.id.widget_context, contextLine)
-        views.setViewVisibility(
-            R.id.widget_context,
-            if (contextLine.isEmpty()) View.GONE else View.VISIBLE,
-        )
         views.removeAllViews(R.id.widget_cards)
         if (cards.isEmpty()) {
             val empty = RemoteViews(context.packageName, R.layout.training_widget_empty)
@@ -260,7 +254,13 @@ object TrainingWidgets {
             cards.forEach { card ->
                 views.addView(
                     R.id.widget_cards,
-                    cardView(context, card, wide = medium && cards.size == 1, largeText = largeText),
+                    cardView(
+                        context,
+                        card,
+                        wide = medium && cards.size == 1,
+                        largeText = largeText,
+                        status = contextLine,
+                    ),
                 )
             }
         }
@@ -272,50 +272,63 @@ object TrainingWidgets {
         card: Card,
         wide: Boolean,
         largeText: Boolean,
-    ): RemoteViews =
-        RemoteViews(context.packageName, R.layout.training_widget_card).apply {
-            val label = "${card.discipline.title} · ${card.day}"
-            textOrHide(
-                R.id.widget_running_label,
-                label.takeIf { card.discipline == Discipline.RUNNING }.orEmpty(),
-            )
-            textOrHide(
-                R.id.widget_strength_label,
-                label.takeIf { card.discipline == Discipline.STRENGTH }.orEmpty(),
-            )
-            textOrHide(
-                R.id.widget_other_label,
-                label.takeIf { card.discipline == Discipline.BOULDERING }.orEmpty(),
-            )
+        status: String,
+    ): RemoteViews {
+        val surface =
+            when (card.discipline) {
+                Discipline.RUNNING -> Palette.RUN
+                Discipline.STRENGTH -> Palette.GYM
+                Discipline.BOULDERING -> Palette.IDLE
+            }
+        val layout = if (wide) R.layout.training_widget_wide else R.layout.training_widget_card
+        return RemoteViews(context.packageName, layout).apply {
+            setInt(R.id.widget_entry, "setBackgroundResource", surface.background)
+            setImageViewResource(R.id.widget_mark, surface.mark)
+            setImageViewResource(R.id.widget_trace, surface.trace)
+            val accent = context.getColor(surface.accent)
+            val text = context.getColor(surface.text)
+            listOf(
+                    R.id.widget_day,
+                    R.id.widget_status,
+                    R.id.widget_signature_label,
+                    R.id.widget_principal,
+                )
+                .forEach { setTextColor(it, accent) }
+            listOf(R.id.widget_title, R.id.widget_signature, R.id.widget_detail).forEach {
+                setTextColor(it, text)
+            }
+            setTextViewText(R.id.widget_day, "${card.discipline.title} · ${card.day}")
+            textOrHide(R.id.widget_status, status)
             setTextViewText(R.id.widget_title, card.title)
             textOrHide(
                 R.id.widget_signature_label,
-                if (card.signature != null) "Signature exercise" else "",
+                if (card.signature == null) "" else "Signature exercise",
             )
             textOrHide(R.id.widget_signature, card.signature.orEmpty())
             textOrHide(R.id.widget_principal, card.principal)
-            val detail =
+            textOrHide(
+                R.id.widget_detail,
                 when {
                     largeText && !wide -> ""
                     !wide && card.discipline == Discipline.STRENGTH ->
                         card.detail.substringBefore(" · ")
                     else -> card.detail
-                }
-            textOrHide(R.id.widget_detail, detail)
-            if (largeText && !wide) {
-                // Keep the principal prescription visible in compact slots as text grows.
+                },
+            )
+            if (largeText) {
                 val dp = TypedValue.COMPLEX_UNIT_DIP
-                setTextViewTextSize(R.id.widget_running_label, dp, 13f)
-                setTextViewTextSize(R.id.widget_strength_label, dp, 13f)
-                setTextViewTextSize(R.id.widget_other_label, dp, 13f)
-                setTextViewTextSize(R.id.widget_title, dp, 21f)
-                setTextViewTextSize(R.id.widget_signature_label, dp, 12f)
-                setTextViewTextSize(R.id.widget_signature, dp, 16f)
-                setTextViewTextSize(R.id.widget_principal, dp, 16f)
+                setTextViewTextSize(R.id.widget_day, dp, 13f)
+                setTextViewTextSize(R.id.widget_status, dp, 12f)
+                setTextViewTextSize(R.id.widget_title, dp, if (wide) 24f else 20f)
+                setTextViewTextSize(R.id.widget_signature_label, dp, if (wide) 16f else 12f)
+                setTextViewTextSize(R.id.widget_signature, dp, if (wide) 20f else 16f)
+                setTextViewTextSize(R.id.widget_principal, dp, if (wide) 29f else 21f)
+                setTextViewTextSize(R.id.widget_detail, dp, 14f)
             }
             setContentDescription(
                 R.id.widget_entry,
                 listOfNotNull(
+                        status.takeIf(String::isNotBlank),
                         card.discipline.title,
                         card.day,
                         card.title,
@@ -327,6 +340,37 @@ object TrainingWidgets {
             )
             setOnClickPendingIntent(R.id.widget_entry, open(context, card.destination()))
         }
+    }
+
+    private enum class Palette(
+        val background: Int,
+        val mark: Int,
+        val trace: Int,
+        val accent: Int,
+        val text: Int,
+    ) {
+        RUN(
+            R.drawable.training_widget_run,
+            R.drawable.training_widget_run_mark,
+            R.drawable.training_widget_run_trace,
+            R.color.widget_run_accent,
+            R.color.widget_run_type,
+        ),
+        GYM(
+            R.drawable.training_widget_gym,
+            R.drawable.training_widget_gym_mark,
+            R.drawable.training_widget_gym_trace,
+            R.color.widget_gym_accent,
+            R.color.widget_gym_type,
+        ),
+        IDLE(
+            R.drawable.training_widget_idle,
+            R.drawable.training_widget_idle_mark,
+            R.drawable.training_widget_idle_trace,
+            R.color.widget_idle_accent,
+            R.color.widget_idle_type,
+        ),
+    }
 
     private fun RemoteViews.textOrHide(id: Int, text: String) {
         setTextViewText(id, text)

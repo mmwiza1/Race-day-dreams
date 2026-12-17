@@ -1,8 +1,20 @@
 <resources>
-    <color name="widget_surface">#1C1827</color>
-    <color name="widget_card">#292337</color>
-    <color name="widget_text">#FAF5FF</color>
-    <color name="widget_secondary">#D4CAE5</color>
-    <color name="widget_running">#83E2D1</color>
-    <color name="widget_strength">#D0BCFF</color>
+    <color name="widget_surface">#16172A</color>
+    <color name="widget_text">#F5F1FF</color>
+    <color name="widget_muted">#C9C7DF</color>
+    <color name="widget_run_start">#102F33</color>
+    <color name="widget_run_end">#154143</color>
+    <color name="widget_run_accent">#91F1D1</color>
+    <color name="widget_run_type">#F1FFF9</color>
+    <color name="widget_run_trace">#2D91F1D1</color>
+    <color name="widget_gym_start">#231936</color>
+    <color name="widget_gym_end">#493264</color>
+    <color name="widget_gym_accent">#E0C1FF</color>
+    <color name="widget_gym_type">#FFF7FF</color>
+    <color name="widget_gym_trace">#30D3ACFF</color>
+    <color name="widget_idle_start">#22223F</color>
+    <color name="widget_idle_end">#393C5E</color>
+    <color name="widget_idle_accent">#D4C7FF</color>
+    <color name="widget_idle_type">#F8F5FF</color>
+    <color name="widget_idle_trace">#2DCEBDFF</color>
 </resources>

@@ -56,94 +56,226 @@ struct TrainingTimeline: TimelineProvider {
 struct TrainingWidgetView: View {
     @Environment(\.widgetFamily) private var family
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.dynamicTypeSize) private var typeSize
     let entry: TrainingEntry
 
     private var medium: Bool { family == .systemMedium }
     private var dark: Bool { scheme == .dark }
-    private var surface: Color { dark ? Color(red: 0.11, green: 0.09, blue: 0.15) : Color(red: 0.97, green: 0.96, blue: 1) }
-    private var tile: Color { dark ? Color.white.opacity(0.07) : Color.white.opacity(0.9) }
+    private var surface: Color { dark ? Color(red: 0.086, green: 0.090, blue: 0.165)
+                                        : Color(red: 0.914, green: 0.918, blue: 0.957) }
 
     var body: some View {
         if #available(iOS 17.0, *) {
             content.containerBackground(for: .widget) { surface }
         } else {
-            content.padding(10).background(surface)
+            content.padding(8).background(surface)
         }
     }
 
     private var content: some View {
         let day = entry.displayDay
         let cards = Array(day.cards.prefix(medium ? 2 : 1))
-        return VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 4) {
-                Image(systemName: "flag.checkered").widgetAccentable().accessibilityHidden(true)
-                Text("Race Day Dreams").lineLimit(1)
-                if medium { Spacer(minLength: 4) }
-                if medium && ["REST", "COMPLETE"].contains(day.status) {
-                    Text(day.title).lineLimit(1)
-                }
-            }
-            .font(.caption2.weight(.semibold))
-            .foregroundStyle(.secondary)
-            if !medium && ["REST", "COMPLETE"].contains(day.status) && !cards.isEmpty {
-                Text(day.title).font(.caption2.weight(.semibold)).lineLimit(1)
-            }
+        let status = cards.isEmpty ? nil : (day.status == "REST" || day.status == "COMPLETE" ? day.title : nil)
+        return VStack(alignment: .leading, spacing: 5) {
             if cards.isEmpty {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(day.title).font(.headline)
-                    Text(day.detail).font(.caption2).foregroundStyle(.secondary)
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-                .padding(8)
-                .accessibilityElement(children: .combine)
+                emptyTile(day)
             } else if medium {
-                HStack(spacing: 6) {
+                HStack(spacing: 5) {
                     ForEach(cards, id: \.id) { card in
                         Link(destination: WidgetContract.link(card)) {
-                            cardContent(card, wide: cards.count == 1)
-                                .padding(8)
-                                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-                                .background(tile, in: RoundedRectangle(cornerRadius: 12))
+                            sessionTile(card, status: status, wide: cards.count == 1)
                         }
+                        .buttonStyle(.plain)
                     }
                 }
             } else if let card = cards.first {
-                cardContent(card, wide: false)
-                    .padding(6)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                sessionTile(card, status: status, wide: false)
             }
+            Label("Race Day Dreams", systemImage: "flag.checkered")
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .widgetURL(WidgetContract.link(medium ? nil : cards.first))
     }
 
-    private func cardContent(_ card: WidgetCard, wide: Bool) -> some View {
-        let strength = card.discipline == "STRENGTH"
-        let accent = strength ? (dark ? Color(red: 0.82, green: 0.74, blue: 1) : Color(red: 0.35, green: 0.27, blue: 0.58))
-            : (dark ? Color(red: 0.51, green: 0.89, blue: 0.82) : Color(red: 0, green: 0.37, blue: 0.34))
-        let detail = strength && !wide ? (card.detail.components(separatedBy: " · ").first ?? "") : card.detail
-        return VStack(alignment: .leading, spacing: 2) {
-            Label("\(card.disciplineLabel) · \(card.day)", systemImage: strength ? "dumbbell" : "figure.run")
+    private func sessionTile(_ card: WidgetCard, status: String?, wide: Bool) -> some View {
+        let discipline = TileDiscipline(rawValue: card.discipline) ?? .idle
+        let colours = discipline.colours(dark: dark)
+        return VStack(alignment: .leading, spacing: 5) {
+            Label("\(card.disciplineLabel) · \(card.day)", systemImage: discipline.symbol)
                 .font(.caption2.weight(.semibold))
-                .foregroundStyle(accent)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
+                .foregroundStyle(colours.accent)
+                .lineLimit(2)
                 .widgetAccentable()
-            Text(card.title).font(.headline).lineLimit(card.signature == nil ? 2 : 1)
-                .minimumScaleFactor(0.8)
-            if let signature = card.signature {
-                Text("Signature exercise").font(.caption2).foregroundStyle(.secondary)
-                Text(signature).font(.caption.weight(.semibold)).lineLimit(2).minimumScaleFactor(0.85)
+            if let status {
+                Text(status).font(.caption2.weight(.semibold)).foregroundStyle(colours.accent)
+                    .lineLimit(1)
             }
-            if !card.principal.isEmpty {
-                Text(card.principal).font(.caption.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.85)
-            }
-            if !detail.isEmpty {
-                Text(detail).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+            if wide {
+                HStack(spacing: 10) {
+                    workoutName(card, accent: colours.accent)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    prescription(card, accent: colours.accent, wide: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .frame(maxHeight: .infinity, alignment: .center)
+            } else {
+                workoutName(card, accent: colours.accent)
+                    .frame(maxHeight: .infinity, alignment: .leading)
+                prescription(card, accent: colours.accent, wide: false)
+                    .layoutPriority(1)
             }
         }
-        .foregroundStyle(.primary)
+        .foregroundStyle(colours.ink)
+        .padding(9)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .background { tileBackground(discipline, colours: colours) }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(([status, card.disciplineLabel, card.day, card.title,
+                              card.signature.map { "Signature exercise, \($0)" },
+                              card.principal, card.detail].compactMap { $0 }
+                                .filter { !$0.isEmpty }).joined(separator: ". "))
+    }
+
+    private func workoutName(_ card: WidgetCard, accent: Color) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(card.title)
+                .font(.headline)
+                .lineLimit(2)
+            if let signature = card.signature {
+                Text("Signature exercise")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(accent)
+                    .lineLimit(1)
+                Text(signature)
+                    .font(.footnote.weight(.semibold))
+                    .lineLimit(4)
+            }
+        }
+    }
+
+    private func prescription(_ card: WidgetCard, accent: Color, wide: Bool) -> some View {
+        let detail = card.signature != nil && !wide
+            ? (card.detail.components(separatedBy: " · ").first ?? "") : card.detail
+        return VStack(alignment: .leading, spacing: 2) {
+            if !card.principal.isEmpty {
+                Text(card.principal)
+                    .font((wide ? Font.title2 : .headline).weight(.bold).monospacedDigit())
+                    .foregroundStyle(accent)
+                    .lineLimit(2)
+                    .widgetAccentable()
+            }
+            if !detail.isEmpty && (wide || !typeSize.isAccessibilitySize) {
+                Text(detail).font(.caption2).lineLimit(1)
+            }
+        }
+    }
+
+    private func emptyTile(_ day: WidgetDay) -> some View {
+        let colours = TileDiscipline.idle.colours(dark: dark)
+        return VStack(alignment: .leading, spacing: 4) {
+            Image(systemName: TileDiscipline.idle.symbol)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(colours.accent)
+                .accessibilityHidden(true)
+            Text(day.title).font(.headline).lineLimit(2)
+            Text(day.detail).font(.caption2).lineLimit(3)
+        }
+        .foregroundStyle(colours.ink)
+        .padding(10)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .background { tileBackground(.idle, colours: colours) }
         .accessibilityElement(children: .combine)
+    }
+
+    private func tileBackground(_ discipline: TileDiscipline, colours: TileColours) -> some View {
+        ZStack(alignment: .topTrailing) {
+            LinearGradient(colors: [colours.start, colours.end],
+                           startPoint: .bottomLeading, endPoint: .topTrailing)
+            TileTrace(discipline: discipline)
+                .stroke(colours.accent.opacity(dark ? 0.17 : 0.19), lineWidth: 1.25)
+                .frame(width: 92, height: 92)
+                .accessibilityHidden(true)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 13))
+    }
+}
+
+private struct TileColours {
+    let start: Color
+    let end: Color
+    let accent: Color
+    let ink: Color
+}
+
+private enum TileDiscipline: String {
+    case run = "RUNNING"
+    case gym = "STRENGTH"
+    case idle
+
+    var symbol: String {
+        switch self {
+        case .run: return "figure.run"
+        case .gym: return "dumbbell"
+        case .idle: return "waveform.path"
+        }
+    }
+
+    func colours(dark: Bool) -> TileColours {
+        func colour(_ rgb: UInt32) -> Color {
+            Color(red: Double((rgb >> 16) & 255) / 255,
+                  green: Double((rgb >> 8) & 255) / 255,
+                  blue: Double(rgb & 255) / 255)
+        }
+        let values: (UInt32, UInt32, UInt32, UInt32)
+        switch self {
+        case .run: values = dark ? (0x102F33, 0x154143, 0x91F1D1, 0xF1FFF9)
+                                  : (0xD9F9EF, 0xA6E5D5, 0x075447, 0x12382F)
+        case .gym: values = dark ? (0x231936, 0x493264, 0xE0C1FF, 0xFFF7FF)
+                                  : (0xF2E9FF, 0xD9C6FF, 0x4B2D81, 0x2D184F)
+        case .idle: values = dark ? (0x22223F, 0x393C5E, 0xD4C7FF, 0xF8F5FF)
+                                   : (0xF4F2FF, 0xD9DDF7, 0x484578, 0x272643)
+        }
+        return TileColours(start: colour(values.0), end: colour(values.1),
+                           accent: colour(values.2), ink: colour(values.3))
+    }
+}
+
+private struct TileTrace: Shape {
+    let discipline: TileDiscipline
+
+    func path(in rect: CGRect) -> Path {
+        func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+            CGPoint(x: x * rect.width, y: y * rect.height)
+        }
+        var path = Path()
+        switch discipline {
+        case .run:
+            for offset in [0.0, 0.13, 0.26] as [CGFloat] {
+                path.move(to: point(0.35 + offset, 0))
+                path.addCurve(to: point(0.52 + offset, 0.79),
+                              control1: point(1.0 + offset, 0.04),
+                              control2: point(1.07 + offset, 0.84))
+                path.addQuadCurve(to: point(0.15 + offset, 1), control: point(0.24 + offset, 0.75))
+            }
+        case .gym:
+            for scale in [1.0, 0.68] as [CGFloat] {
+                let vertices: [(CGFloat, CGFloat)] = [(0, -0.29), (0.25, -0.15), (0.25, 0.15),
+                                                        (0, 0.29), (-0.25, 0.15), (-0.25, -0.15)]
+                path.addLines(vertices.map { point(0.68 + $0.0 * scale, 0.33 + $0.1 * scale) })
+                path.closeSubpath()
+            }
+        case .idle:
+            for offset in [0.0, 0.12, 0.24] as [CGFloat] {
+                path.move(to: point(0, 0.58 + offset))
+                path.addCurve(to: point(1, 0.58 + offset),
+                              control1: point(0.36, 0.86 + offset),
+                              control2: point(0.64, 0.25 + offset))
+            }
+        }
+        return path
     }
 }
 
