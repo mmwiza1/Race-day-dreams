@@ -1,18 +1,39 @@
-# Widget review and local verification
+# Widget visual review and local verification
 
-## Android
+The files below are Android framework previews from the production `RemoteViews` renderer on API 34 using Robolectric’s native graphics mode. They use synthetic schedules, Android fonts and the application’s actual resources. The single widget PNGs have transparent outer corners and were drawn at 3× density. The contact sheet arranges those captures for easy comparison.
 
-- The amended Android widgets compiled at `dcd5297dc7a4ba3d8316e86d1270240effc68964` with `:app:assembleDebug :sharedUi:testDebugUnitTest`. The test task reused the passing 71 tests from the clean run on the identical shared inputs, including seven widget tests on scheduling, prescriptions, completion, signature selection, cache rollover and missing references. The subsequent widget Kotlin formatting adjustment changes whitespace only.
-- The pinned formatter passed for all 1,291 configured source files. The modified renderer was formatted separately using the same Kotlin formatter. Static layout checks confirmed the matching header, title, prescription and signature order in the compact Android runtime and gallery layouts, and the placement of the day-status heading above the activity tiles.
-- The debug APK is 70,866,988 bytes. It retains package `org.racedaydreams`, min API 28 and `0.26.1-test1 / 40`. Its 19 named widget XML files occupy 11,500 compressed bytes. A matched release APK comparison remains a release check.
-- Earlier genuine launcher captures showed the jade/violet light hybrid view, dark strength, rest and empty states on Android 9. The 200% capture exposed a clipped per-side prescription. The amended design reorders the compact content to protect that line and caps each field’s system scaling to keep it usable. A fresh API 28 launcher capture was blocked before installation of the amended APK. The software emulator did not reach a stable home screen, and its system log reported `WATCHDOG KILLING SYSTEM PROCESS: Blocked in handler on ActivityManager` during startup.
+[Open the Android review sheet](android-preview/race-day-dreams-widget-review.png)
 
-## Capture handover
+| Preview | Evidence |
+| --- | --- |
+| [Small running, light](android-preview/android-small-running-light.png) | A running prescription leads the jade tile. |
+| [Small strength, reps](android-preview/android-small-strength-reps-light.png) | Barbell back squat is the headline, with 3 × 8 reps and lower-body workout context. |
+| [Small strength, timed, dark](android-preview/android-small-strength-timed-dark.png) | The full single-arm kettlebell suitcase hold name, its signature caption and duration per side. |
+| [Small strength, 200% text](android-preview/android-small-strength-timed-200-percent.png) | The full timed exercise and prescription in the 148 × 180 dp tile. |
+| [Restricted strength, 200% text](android-preview/android-restricted-strength-200-percent.png) · [Minimum size, 200%](android-preview/android-minimum-strength-200-percent.png) | The full timed exercise and prescription at 116 × 132 and 110 × 110 dp. Restricted tiles omit the decoration and footer to protect readable space. |
+| [Medium hybrid, light](android-preview/android-medium-hybrid-light.png) | Separate jade and violet tiles. The strength tile shows its signature name, prescribed time, exercise count and estimated duration together. |
+| [Medium strength, reps, dark](android-preview/android-medium-strength-reps-dark.png) | The rep-based signature on the left, its prescription and total workout estimate on the right. |
+| [Rest day, dark](android-preview/android-medium-rest-day-dark.png) · [No upcoming sessions, light](android-preview/android-small-no-upcoming-light.png) | A known rest day and an empty upcoming schedule have distinct headings and content. |
 
-Use a disposable emulator with both native widgets pinned to the launcher. Seed the debug app's `no_backup/training-widget.json` with synthetic schedules matching the shared snapshot contract and refresh the providers using the widget rollover broadcast. Capture light hybrid (small running and medium running plus strength), dark strength, rest, empty and strength at 200% system font size. Verify both the long signature label and the whole time-per-side prescription on the actual home screen. Save genuine PNGs here and link them in draft PR #76. The original owner-supplied image remains the before reference.
+## Validation
 
-## Apple
+- Source `9b29eea9a294e9329ea1b7c9f05798a765bfd741` assembled locally with `:app:assembleDebug`. The 71 passing shared UI tests were reused from the clean run on identical shared code, including seven widget tests on scheduling, real prescriptions, completion, signature selection, cache rollover and missing references. The modified renderer uses the repository-pinned Kotlin formatting.
+- A temporary native Android capture harness exercised all ten configurations. It checked the measured text layout and clipping bounds for the whole signature name and prescription, their relative font sizes, caption suppression at larger text and restricted sizes, and the original count and estimate in both medium strength layouts. It also checked the empty-schedule title. The harness and its dependencies are local review tooling.
+- The debug APK is 71,184,308 bytes at `0.26.1-test1 / 40`, min API 28. Its 19 named widget XML files occupy 11,502 compressed bytes. The review PNGs live under `docs/`. A matched release APK comparison remains a release check.
+- Working exercise counts and duration use the existing shared projection and established workout estimators. The earlier authored-workout test covers a calculated estimate that differs from the requested duration. Names, prescriptions, units and optional estimates are read from the snapshot.
+- The API 28 stock launcher emulator previously failed to reach a stable home screen after an Android system watchdog restart. This Linux workspace supplied off-device Android framework rendering. Launcher sizing, Android 12+ gallery rendering, physical screen-reader review, Apple compilation, iOS screenshots and App Group provisioning remain open. The Apple target includes small timed, larger Dynamic Type and medium reps preview fixtures. [WidgetKit preview fixtures](../../../iosApp/TrainingWidget/TrainingWidget.swift)
 
-The project references, plists, entitlement separation and embedding script passed static checks. Apple compilation, rendering and App Group provisioning remain open. [WidgetKit preview fixtures](../../../iosApp/TrainingWidget/TrainingWidget.swift)
+## Design acceptance
 
-[Visual references, implementation and physical-device checklist](../IMPLEMENTATION.md)
+| Criterion | Review result |
+| --- | --- |
+| Task clarity | Day and discipline are identified. Rest is distinguished from a schedule with no upcoming sessions. |
+| Visual hierarchy | The exercise name leads strength. The prescribed work leads running. |
+| Interaction efficiency | The medium hybrid view retains independent activity tap targets. Launcher interaction remains a platform check. |
+| Progressive disclosure | Medium has room for workout context. Compact and enlarged tiles give the name and prescription priority. |
+| Consistency | The fixed jade and violet accents accompany written discipline names. The strength treatment follows the approved reference and shared default. |
+| Visual quality | Light, dark, rep-based, timed, hybrid, rest and empty cases were inspected in the actual Android rendering. |
+| Accessibility | The full timed example fits at 200% in both regular and minimum test dimensions. Platform screen-reader order and Apple Dynamic Type remain physical or simulator checks. |
+| Functional integrity | Snapshot data and the existing workout estimators supply the display. The patch draws and labels them in the existing read-only widgets. |
+
+[Implementation, platform boundaries and physical-device checklist](../IMPLEMENTATION.md)

@@ -17,8 +17,8 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 
 ## Current checkpoint — 0.26.2 upcoming training widgets
 
-- Use `feature/0.26.2-home-screen-widgets` and [draft PR #76](https://github.com/mmwiza1/Race-day-dreams/pull/76). The latest design revision is `dcd5297`. Verify the live head before resuming. The base is `e749ea7f8335d3dc8b0824226ccde9dfaa883695`. [Widget implementation and acceptance](docs/widgets-0.26.2/IMPLEMENTATION.md)
-- The revised hierarchy gives the compact prescription more prominence, aligns the hybrid tiles and leads rest days with their status. The app remains at `0.26.1-test1 / 40`. Hold for owner visual review before final release gates. Apple rendering and App Group provisioning remain open. [Verification and screenshot index](docs/widgets-0.26.2/screenshots/README.md)
+- Use `feature/0.26.2-home-screen-widgets` and [draft PR #76](https://github.com/mmwiza1/Race-day-dreams/pull/76). The latest reviewed-design source is `9b29eea9a294e9329ea1b7c9f05798a765bfd741`. Verify the live head before resuming. The base is `e749ea7f8335d3dc8b0824226ccde9dfaa883695`. [Widget implementation and acceptance](docs/widgets-0.26.2/IMPLEMENTATION.md)
+- The revised hierarchy leads with the strength exercise name and protects it at large text and minimum dimensions. The app remains at `0.26.1-test1 / 40`. Hold for owner visual review before final release gates. Android framework previews are committed with their provenance. Launcher and Apple rendering and App Group provisioning remain open. [Verification and screenshot index](docs/widgets-0.26.2/screenshots/README.md)
 - USER-BUG-001 remains open pending the owner’s Galaxy S24 evidence. Preserve audit PRs #72 and #73 and the 0.27–0.31 roadmap.
 
 ## Published baseline — 0.26.1-test1 / 40 published and verified (awaiting owner device checks)
