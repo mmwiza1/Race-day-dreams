@@ -17,8 +17,9 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 
 ## Current checkpoint — 0.26.2 upcoming training widgets
 
-- Use `feature/0.26.2-home-screen-widgets`. Verify the draft head against the live remote before resuming. The base is `e749ea7f8335d3dc8b0824226ccde9dfaa883695`. [Widget implementation and acceptance](docs/widgets-0.26.2/IMPLEMENTATION.md)
+- Use `feature/0.26.2-home-screen-widgets` and [draft PR #76](https://github.com/mmwiza1/Race-day-dreams/pull/76). The redesigned source checkpoint is `2c5739c669a0de216ed9c3bd9b77d15da11d03c6`. Verify the live head before resuming. The base is `e749ea7f8335d3dc8b0824226ccde9dfaa883695`. [Widget implementation and acceptance](docs/widgets-0.26.2/IMPLEMENTATION.md)
 - The app remains at `0.26.1-test1 / 40`. The owner requested a draft for visual review before the 0.26.2 release gates. Standard iPhone packaging and the optional App Group build are described in the widget handover.
+- The redesign uses the approved running and strength concepts and draws on public Athlytic and Hevy widget examples. The Android debug build and 71 shared UI tests passed in the previous session. The temporary captures were lost on workspace restart. Recapture the installed Android widgets using synthetic schedules and attach the verified launcher images before visual review. Apple rendering and App Group provisioning remain open.
 - USER-BUG-001 remains open pending the owner’s Galaxy S24 evidence. Preserve audit PRs #72 and #73 and the 0.27–0.31 roadmap.
 
 ## Published baseline — 0.26.1-test1 / 40 published and verified (awaiting owner device checks)
