@@ -9,6 +9,9 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.TypefaceSpan
 import android.util.AtomicFile
 import android.util.TypedValue
 import android.view.View
@@ -180,7 +183,8 @@ object TrainingWidgets {
                     ids.forEach { id ->
                         val options = manager.getAppWidgetOptions(id)
                         val medium = index == 1 && isWide(options)
-                        manager.updateAppWidget(id, render(context, day, medium))
+                        val heightDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT)
+                        manager.updateAppWidget(id, render(context, day, medium, heightDp))
                     }
                 }
                 scheduleRollover(context, day.status != Status.UNAVAILABLE && hasWidgets)
@@ -205,10 +209,15 @@ object TrainingWidgets {
         alarm.set(AlarmManager.RTC, midnight, pending)
     }
 
-    internal fun render(context: Context, day: Day, medium: Boolean): RemoteViews {
+    internal fun render(context: Context, day: Day, medium: Boolean, heightDp: Int): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.training_widget)
         val cards = day.cards.take(if (medium) 2 else 1)
         val largeText = context.resources.configuration.fontScale >= 1.5f
+        val restricted = heightDp in 1..149
+        views.setViewVisibility(
+            R.id.widget_footer,
+            if (largeText || restricted) View.GONE else View.VISIBLE,
+        )
         views.capTextSize(context, R.id.widget_brand, 10f, 11f)
         val contextLine =
             when (day.status) {
@@ -227,7 +236,7 @@ object TrainingWidgets {
                     when (day.status) {
                         Status.COMPLETE -> "Training done"
                         Status.NO_PLAN -> "No programme"
-                        Status.NO_UPCOMING -> "No training"
+                        Status.NO_UPCOMING -> "No sessions scheduled"
                         Status.ONBOARDING -> "Set up training"
                         Status.UNAVAILABLE -> "Open to refresh"
                         else -> day.status.title
@@ -236,15 +245,20 @@ object TrainingWidgets {
                 if (medium) day.status.detail
                 else
                     when (day.status) {
-                        Status.NO_UPCOMING -> "See your plan in the app."
+                        Status.NO_UPCOMING -> "Open your training plan."
                         Status.NO_PLAN -> "Set up a plan in the app."
                         Status.ONBOARDING -> "Open the app to get started."
                         Status.UNAVAILABLE -> day.status.title
                         else -> day.status.detail
                     }
             empty.setTextViewText(R.id.widget_title, title)
-            empty.setTextViewText(R.id.widget_detail, detail)
-            empty.capTextSize(context, R.id.widget_title, 20f, 22f)
+            empty.textOrHide(R.id.widget_detail, if (restricted || largeText) "" else detail)
+            empty.capTextSize(
+                context,
+                R.id.widget_title,
+                if (medium) 20f else 18f,
+                if (medium) 22f else 20f,
+            )
             empty.capTextSize(context, R.id.widget_detail, 12f, 16f)
             empty.setOnClickPendingIntent(R.id.widget_entry, open(context, Destination(null)))
             views.addView(R.id.widget_cards, empty)
@@ -257,6 +271,8 @@ object TrainingWidgets {
                         card,
                         wide = medium && cards.size == 1,
                         largeText = largeText,
+                        restricted = restricted,
+                        showContext = medium && (heightDp == 0 || heightDp >= 174),
                         status = contextLine,
                     ),
                 )
@@ -270,6 +286,8 @@ object TrainingWidgets {
         card: Card,
         wide: Boolean,
         largeText: Boolean,
+        restricted: Boolean,
+        showContext: Boolean,
         status: String,
     ): RemoteViews {
         val surface =
@@ -288,50 +306,96 @@ object TrainingWidgets {
             listOf(R.id.widget_day, R.id.widget_signature_label, R.id.widget_principal).forEach {
                 setTextColor(it, accent)
             }
-            listOf(R.id.widget_title, R.id.widget_signature, R.id.widget_detail).forEach {
+            listOf(R.id.widget_title, R.id.widget_workout_context, R.id.widget_detail).forEach {
                 setTextColor(it, text)
             }
+            if (restricted) {
+                val density = context.resources.displayMetrics.density
+                val horizontal = (6 * density).toInt()
+                val vertical = (4 * density).toInt()
+                setViewPadding(R.id.widget_inner, horizontal, vertical, horizontal, vertical)
+                setViewVisibility(R.id.widget_trace, View.GONE)
+                setViewVisibility(R.id.widget_mark, View.GONE)
+            }
             val followUp = status.isNotBlank()
-            val separator = if (wide) " · " else "\n"
+            val separator = if (wide || restricted || showContext) " · " else "\n"
             val heading =
                 if (followUp) "${card.day}$separator${card.discipline.title}"
                 else "${card.discipline.title}$separator${card.day}"
+            val signature = card.signature?.takeIf(String::isNotBlank)
+            val title =
+                if (signature != null && restricted) {
+                    SpannableString(signature).apply {
+                        setSpan(
+                            TypefaceSpan("sans-serif-condensed"),
+                            0,
+                            length,
+                            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE,
+                        )
+                    }
+                } else signature ?: card.title
             setTextViewText(R.id.widget_day, heading)
-            setTextViewText(R.id.widget_title, card.title)
+            setTextViewText(R.id.widget_title, title)
+            val showSignatureContext = signature != null && !restricted && !largeText
+            val combinedContext = !wide && showContext
             textOrHide(
                 R.id.widget_signature_label,
-                if (card.signature == null) "" else "Signature exercise",
+                when {
+                    !showSignatureContext -> ""
+                    combinedContext -> "Signature · ${card.title}"
+                    else -> "Signature exercise"
+                },
             )
-            textOrHide(R.id.widget_signature, card.signature.orEmpty())
+            textOrHide(
+                R.id.widget_workout_context,
+                if (showSignatureContext && !combinedContext) card.title else "",
+            )
             textOrHide(R.id.widget_principal, card.principal)
             textOrHide(
                 R.id.widget_detail,
-                if (!wide && (largeText || followUp || card.signature != null)) "" else card.detail,
+                when {
+                    restricted || largeText -> ""
+                    wide || (signature != null && showContext) -> card.detail
+                    signature == null && !followUp -> card.detail
+                    else -> ""
+                },
             )
-            capTextSize(context, R.id.widget_day, if (wide) 11f else 10f, 13f)
-            capTextSize(context, R.id.widget_title, if (wide && !followUp) 20f else 16f, 21f)
-            capTextSize(context, R.id.widget_signature_label, 10f, 12f)
             capTextSize(
                 context,
-                R.id.widget_signature,
-                if (wide) 16f else 14f,
-                if (wide) 18f else 16f,
+                R.id.widget_day,
+                if (restricted) 9f else if (wide) 11f else 10f,
+                if (restricted) 10f else 13f,
             )
-            capTextSize(context, R.id.widget_detail, 11f, 14f)
-            when {
-                followUp -> capTextSize(context, R.id.widget_principal, 16f, 19f)
-                wide -> capTextSize(context, R.id.widget_principal, 26f, 29f)
-                else -> capTextSize(context, R.id.widget_principal, 25f, 27f)
+            if (signature != null) {
+                val nameSize = if (restricted) 15f else if (wide) 21f else 19f
+                val nameLimit = if (restricted) 16f else if (wide) 23f else 21f
+                capTextSize(context, R.id.widget_title, nameSize, nameLimit)
+                capTextSize(
+                    context,
+                    R.id.widget_principal,
+                    if (restricted) 13f else 15f,
+                    if (restricted) 14f else 17f,
+                )
+            } else {
+                capTextSize(context, R.id.widget_title, if (wide && !followUp) 20f else 16f, 21f)
+                when {
+                    followUp -> capTextSize(context, R.id.widget_principal, 16f, 19f)
+                    wide -> capTextSize(context, R.id.widget_principal, 26f, 29f)
+                    else -> capTextSize(context, R.id.widget_principal, 25f, 27f)
+                }
             }
+            capTextSize(context, R.id.widget_signature_label, 10f, 12f)
+            capTextSize(context, R.id.widget_workout_context, 11f, 13f)
+            capTextSize(context, R.id.widget_detail, 11f, 14f)
             setContentDescription(
                 R.id.widget_entry,
                 listOfNotNull(
                         status.takeIf(String::isNotBlank),
                         card.discipline.title,
                         card.day,
-                        card.title,
-                        card.signature?.let { "Signature exercise, $it" },
+                        signature?.let { "Signature exercise, $it" },
                         card.principal.takeIf(String::isNotBlank),
+                        card.title,
                         card.detail.takeIf(String::isNotBlank),
                     )
                     .joinToString(". "),

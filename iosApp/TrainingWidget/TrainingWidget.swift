@@ -11,14 +11,17 @@ struct TrainingEntry: TimelineEntry {
         return zone == .current ? day : .unavailable
     }
 
-    static func sample(_ status: String = "UPCOMING", strengthOnly: Bool = false) -> Self {
+    static func sample(_ status: String = "UPCOMING", strengthOnly: Bool = false,
+                       timedStrength: Bool = true) -> Self {
         let run = WidgetCard(discipline: "RUNNING", id: "sample-run", date: 0,
                              day: status == "REST" ? "Tomorrow" : "Today",
                              title: "Intervals", principal: "6 × 800 m", detail: "4:15–4:25 /km",
                              signature: nil)
         let strength = WidgetCard(discipline: "STRENGTH", id: "sample-gym", date: 0,
-                                  day: "Today", title: "Full body", principal: "3 × 35 s / side",
-                                  detail: "6 exercises · ~43 min", signature: "Single-arm kettlebell suitcase hold")
+                                  day: "Today", title: timedStrength ? "Full body" : "Lower body",
+                                  principal: timedStrength ? "3 × 35 s / side" : "3 × 8 reps",
+                                  detail: "6 exercises · ~43 min",
+                                  signature: timedStrength ? "Single-arm kettlebell suitcase hold" : "Barbell back squat")
         let cards = status == "NO_UPCOMING" ? [] : strengthOnly ? [strength] : status == "REST" ? [run] : [run, strength]
         return Self(date: .now, day: WidgetDay(date: 0, status: status, cards: cards))
     }
@@ -66,10 +69,15 @@ struct TrainingWidgetView: View {
 
     var body: some View {
         if #available(iOS 17.0, *) {
-            content.containerBackground(for: .widget) { surface }
+            sizedContent.containerBackground(for: .widget) { surface }
         } else {
-            content.padding(8).background(surface)
+            sizedContent.padding(8).background(surface)
         }
+    }
+
+    private var sizedContent: some View {
+        let limit: DynamicTypeSize = medium ? .xxxLarge : .xLarge
+        return content.dynamicTypeSize(...limit)
     }
 
     private var content: some View {
@@ -99,16 +107,12 @@ struct TrainingWidgetView: View {
                     sessionTile(card, status: status, wide: false)
                 }
             }
-            Group {
-                if !medium && typeSize.isAccessibilitySize {
-                    Label("Race Day Dreams", systemImage: "flag.checkered").labelStyle(.iconOnly)
-                } else {
-                    Label("Race Day Dreams", systemImage: "flag.checkered")
-                }
+            if !typeSize.isAccessibilitySize {
+                Label("Race Day Dreams", systemImage: "flag.checkered")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
             }
-            .font(.caption2.weight(.semibold))
-            .foregroundStyle(.secondary)
-            .lineLimit(1)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .widgetURL(WidgetContract.link(medium ? nil : cards.first))
@@ -118,18 +122,21 @@ struct TrainingWidgetView: View {
         let discipline = TileDiscipline(rawValue: card.discipline) ?? .idle
         let colours = discipline.colours(dark: dark)
         let followUp = status != nil
+        let signature = card.signature.flatMap { $0.isEmpty ? nil : $0 }
         let heading = followUp ? "\(card.day) · \(card.disciplineLabel)" : "\(card.disciplineLabel) · \(card.day)"
         return VStack(alignment: .leading, spacing: 4) {
             Label(heading, systemImage: discipline.symbol)
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(colours.accent)
-                .lineLimit(2, reservesSpace: medium && !wide)
+                .lineLimit(2)
                 .widgetAccentable()
             if wide {
                 HStack(spacing: 10) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        workoutTitle(card, prominent: !followUp)
-                        signature(card, accent: colours.accent)
+                    VStack(alignment: .leading, spacing: 3) {
+                        exerciseHeading(card, signature: signature, accent: colours.accent, wide: true, followUp: followUp)
+                        if signature != nil && !typeSize.isAccessibilitySize {
+                            workoutContext(card)
+                        }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     prescription(card, accent: colours.accent, wide: true, followUp: followUp)
@@ -137,10 +144,17 @@ struct TrainingWidgetView: View {
                 }
                 .frame(maxHeight: .infinity, alignment: .center)
             } else {
-                workoutTitle(card, prominent: false)
+                exerciseHeading(card, signature: signature, accent: colours.accent, wide: false, followUp: followUp)
+                    .layoutPriority(signature == nil ? 0 : 2)
                 prescription(card, accent: colours.accent, wide: false, followUp: followUp)
                     .layoutPriority(1)
-                signature(card, accent: colours.accent)
+                if signature != nil && !typeSize.isAccessibilitySize {
+                    if medium {
+                        if !card.detail.isEmpty { Text(card.detail).font(.caption2).lineLimit(2) }
+                    } else {
+                        workoutContext(card)
+                    }
+                }
             }
         }
         .foregroundStyle(colours.ink)
@@ -148,38 +162,45 @@ struct TrainingWidgetView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background { tileBackground(discipline, colours: colours) }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(([status, card.disciplineLabel, card.day, card.title,
-                              card.signature.map { "Signature exercise, \($0)" },
-                              card.principal, card.detail].compactMap { $0 }
+        .accessibilityLabel(([status, card.disciplineLabel, card.day,
+                              signature.map { "Signature exercise, \($0)" },
+                              card.principal, card.title, card.detail].compactMap { $0 }
                                 .filter { !$0.isEmpty }).joined(separator: ". "))
     }
 
-    private func workoutTitle(_ card: WidgetCard, prominent: Bool) -> some View {
-        Text(card.title)
-            .font(prominent ? .headline : .subheadline.weight(.semibold))
-            .lineLimit(2)
+    @ViewBuilder
+    private func exerciseHeading(_ card: WidgetCard, signature: String?, accent: Color, wide: Bool, followUp: Bool) -> some View {
+        if let signature {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(signature)
+                    .font((wide ? Font.title3 : .headline).weight(.semibold))
+                    .lineLimit(4)
+                    .minimumScaleFactor(0.85)
+                    .layoutPriority(2)
+                if !typeSize.isAccessibilitySize {
+                    Text(medium && !wide ? "Signature · \(card.title)" : "Signature exercise")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(accent)
+                        .lineLimit(1)
+                }
+            }
+        } else {
+            Text(card.title)
+                .font(wide && !followUp ? .headline : .subheadline.weight(.semibold))
+                .lineLimit(2)
+        }
     }
 
-    @ViewBuilder
-    private func signature(_ card: WidgetCard, accent: Color) -> some View {
-        if let signature = card.signature {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Signature exercise")
-                    .font(.caption2.weight(.semibold))
-                    .foregroundStyle(accent)
-                    .lineLimit(2)
-                Text(signature)
-                    .font(.footnote.weight(.semibold))
-                    .lineLimit(4)
-            }
-        }
+    private func workoutContext(_ card: WidgetCard) -> some View {
+        Text(card.title).font(.caption).lineLimit(1)
     }
 
     private func prescription(_ card: WidgetCard, accent: Color, wide: Bool, followUp: Bool) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             if !card.principal.isEmpty {
                 Text(card.principal)
-                    .font((followUp ? Font.subheadline : .title2).weight(.bold).monospacedDigit())
+                    .font((card.signature != nil ? Font.footnote : followUp ? .subheadline : .title2)
+                        .weight(.semibold).monospacedDigit())
                     .foregroundStyle(accent)
                     .lineLimit(wide ? 3 : 2)
                     .minimumScaleFactor(0.8)
@@ -212,10 +233,12 @@ struct TrainingWidgetView: View {
         ZStack(alignment: .topTrailing) {
             LinearGradient(colors: [colours.start, colours.end],
                            startPoint: .bottomLeading, endPoint: .topTrailing)
-            TileTrace(discipline: discipline)
-                .stroke(colours.accent.opacity(dark ? 0.13 : 0.15), lineWidth: 1.25)
-                .frame(width: 92, height: 92)
-                .accessibilityHidden(true)
+            if !typeSize.isAccessibilitySize {
+                TileTrace(discipline: discipline)
+                    .stroke(colours.accent.opacity(dark ? 0.13 : 0.15), lineWidth: 1.25)
+                    .frame(width: 92, height: 92)
+                    .accessibilityHidden(true)
+            }
         }
         .clipShape(RoundedRectangle(cornerRadius: 13))
     }
@@ -315,6 +338,11 @@ struct TrainingWidgetPreviews: PreviewProvider {
             TrainingWidgetView(entry: .sample()).previewContext(WidgetPreviewContext(family: .systemSmall))
             TrainingWidgetView(entry: .sample(strengthOnly: true))
                 .environment(\.colorScheme, .dark).previewContext(WidgetPreviewContext(family: .systemSmall))
+            TrainingWidgetView(entry: .sample(strengthOnly: true, timedStrength: false))
+                .previewContext(WidgetPreviewContext(family: .systemMedium))
+            TrainingWidgetView(entry: .sample(strengthOnly: true))
+                .dynamicTypeSize(.accessibility3)
+                .previewContext(WidgetPreviewContext(family: .systemSmall))
             TrainingWidgetView(entry: .sample("REST")).previewContext(WidgetPreviewContext(family: .systemSmall))
             TrainingWidgetView(entry: .sample()).previewContext(WidgetPreviewContext(family: .systemMedium))
             TrainingWidgetView(entry: .sample("NO_UPCOMING")).previewContext(WidgetPreviewContext(family: .systemMedium))
