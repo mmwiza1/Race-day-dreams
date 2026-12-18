@@ -79,22 +79,36 @@ struct TrainingWidgetView: View {
         return VStack(alignment: .leading, spacing: 5) {
             if cards.isEmpty {
                 emptyTile(day)
-            } else if medium {
-                HStack(spacing: 5) {
-                    ForEach(cards, id: \.id) { card in
-                        Link(destination: WidgetContract.link(card)) {
-                            sessionTile(card, status: status, wide: cards.count == 1)
-                        }
-                        .buttonStyle(.plain)
-                    }
+            } else {
+                if let status {
+                    Text(status)
+                        .font(.title2.weight(.bold))
+                        .lineLimit(2)
+                        .accessibilityHidden(true)
                 }
-            } else if let card = cards.first {
-                sessionTile(card, status: status, wide: false)
+                if medium {
+                    HStack(alignment: .top, spacing: 5) {
+                        ForEach(cards, id: \.id) { card in
+                            Link(destination: WidgetContract.link(card)) {
+                                sessionTile(card, status: status, wide: cards.count == 1)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                } else if let card = cards.first {
+                    sessionTile(card, status: status, wide: false)
+                }
             }
-            Label("Race Day Dreams", systemImage: "flag.checkered")
-                .font(.caption2.weight(.semibold))
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
+            Group {
+                if !medium && typeSize.isAccessibilitySize {
+                    Label("Race Day Dreams", systemImage: "flag.checkered").labelStyle(.iconOnly)
+                } else {
+                    Label("Race Day Dreams", systemImage: "flag.checkered")
+                }
+            }
+            .font(.caption2.weight(.semibold))
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .widgetURL(WidgetContract.link(medium ? nil : cards.first))
@@ -103,34 +117,35 @@ struct TrainingWidgetView: View {
     private func sessionTile(_ card: WidgetCard, status: String?, wide: Bool) -> some View {
         let discipline = TileDiscipline(rawValue: card.discipline) ?? .idle
         let colours = discipline.colours(dark: dark)
-        return VStack(alignment: .leading, spacing: 5) {
-            Label("\(card.disciplineLabel) · \(card.day)", systemImage: discipline.symbol)
+        let followUp = status != nil
+        let heading = followUp ? "\(card.day) · \(card.disciplineLabel)" : "\(card.disciplineLabel) · \(card.day)"
+        return VStack(alignment: .leading, spacing: 4) {
+            Label(heading, systemImage: discipline.symbol)
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(colours.accent)
-                .lineLimit(2)
+                .lineLimit(2, reservesSpace: medium && !wide)
                 .widgetAccentable()
-            if let status {
-                Text(status).font(.caption2.weight(.semibold)).foregroundStyle(colours.accent)
-                    .lineLimit(1)
-            }
             if wide {
                 HStack(spacing: 10) {
-                    workoutName(card, accent: colours.accent)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    prescription(card, accent: colours.accent, wide: true)
+                    VStack(alignment: .leading, spacing: 4) {
+                        workoutTitle(card, prominent: !followUp)
+                        signature(card, accent: colours.accent)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    prescription(card, accent: colours.accent, wide: true, followUp: followUp)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .frame(maxHeight: .infinity, alignment: .center)
             } else {
-                workoutName(card, accent: colours.accent)
-                    .frame(maxHeight: .infinity, alignment: .leading)
-                prescription(card, accent: colours.accent, wide: false)
+                workoutTitle(card, prominent: false)
+                prescription(card, accent: colours.accent, wide: false, followUp: followUp)
                     .layoutPriority(1)
+                signature(card, accent: colours.accent)
             }
         }
         .foregroundStyle(colours.ink)
         .padding(9)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background { tileBackground(discipline, colours: colours) }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(([status, card.disciplineLabel, card.day, card.title,
@@ -139,16 +154,20 @@ struct TrainingWidgetView: View {
                                 .filter { !$0.isEmpty }).joined(separator: ". "))
     }
 
-    private func workoutName(_ card: WidgetCard, accent: Color) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(card.title)
-                .font(.headline)
-                .lineLimit(2)
-            if let signature = card.signature {
+    private func workoutTitle(_ card: WidgetCard, prominent: Bool) -> some View {
+        Text(card.title)
+            .font(prominent ? .headline : .subheadline.weight(.semibold))
+            .lineLimit(2)
+    }
+
+    @ViewBuilder
+    private func signature(_ card: WidgetCard, accent: Color) -> some View {
+        if let signature = card.signature {
+            VStack(alignment: .leading, spacing: 2) {
                 Text("Signature exercise")
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(accent)
-                    .lineLimit(1)
+                    .lineLimit(2)
                 Text(signature)
                     .font(.footnote.weight(.semibold))
                     .lineLimit(4)
@@ -156,19 +175,18 @@ struct TrainingWidgetView: View {
         }
     }
 
-    private func prescription(_ card: WidgetCard, accent: Color, wide: Bool) -> some View {
-        let detail = card.signature != nil && !wide
-            ? (card.detail.components(separatedBy: " · ").first ?? "") : card.detail
-        return VStack(alignment: .leading, spacing: 2) {
+    private func prescription(_ card: WidgetCard, accent: Color, wide: Bool, followUp: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
             if !card.principal.isEmpty {
                 Text(card.principal)
-                    .font((wide ? Font.title2 : .headline).weight(.bold).monospacedDigit())
+                    .font((followUp ? Font.subheadline : .title2).weight(.bold).monospacedDigit())
                     .foregroundStyle(accent)
-                    .lineLimit(2)
+                    .lineLimit(wide ? 3 : 2)
+                    .minimumScaleFactor(0.8)
                     .widgetAccentable()
             }
-            if !detail.isEmpty && (wide || !typeSize.isAccessibilitySize) {
-                Text(detail).font(.caption2).lineLimit(1)
+            if !card.detail.isEmpty && !typeSize.isAccessibilitySize && (wide || (!followUp && card.signature == nil)) {
+                Text(card.detail).font(.caption2).lineLimit(1)
             }
         }
     }
@@ -195,7 +213,7 @@ struct TrainingWidgetView: View {
             LinearGradient(colors: [colours.start, colours.end],
                            startPoint: .bottomLeading, endPoint: .topTrailing)
             TileTrace(discipline: discipline)
-                .stroke(colours.accent.opacity(dark ? 0.17 : 0.19), lineWidth: 1.25)
+                .stroke(colours.accent.opacity(dark ? 0.13 : 0.15), lineWidth: 1.25)
                 .frame(width: 92, height: 92)
                 .accessibilityHidden(true)
         }
