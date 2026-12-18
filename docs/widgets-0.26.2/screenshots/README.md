@@ -2,9 +2,10 @@
 
 ## Android
 
-- A clean local run of `:app:assembleDebug :sharedUi:testDebugUnitTest` passed on `ce159aab9a4ab6680130afe6e2abf6a09f281c85`. The app source is `2c5739c669a0de216ed9c3bd9b77d15da11d03c6`. All 71 shared UI unit tests passed, including seven widget tests covering scheduling, actual prescriptions, completion, signature selection, substitutions, units, rollover and invalid or missing references.
-- The rebuilt debug APK is 70,631,822 bytes. It retains package `org.racedaydreams`, min API 28 and `0.26.1-test1 / 40`. Its 19 named widget XML files occupy 11,529 compressed bytes. A matched release APK comparison remains a release check.
-- Earlier genuine launcher captures showed the jade/violet light hybrid view, dark strength, rest and empty states on Android 9. The 200% capture exposed a clipped per-side prescription. The follow-up source permits another line for wide prescriptions and lets the compact signature label wrap. Temporary captures were lost on workspace restart. The replacement API 28 emulator booted and received the debug APK upload, then the cloud environment disconnected before installation and screenshot capture could be confirmed.
+- The amended Android widgets compiled at `dcd5297dc7a4ba3d8316e86d1270240effc68964` with `:app:assembleDebug :sharedUi:testDebugUnitTest`. The test task reused the passing 71 tests from the clean run on the identical shared inputs, including seven widget tests on scheduling, prescriptions, completion, signature selection, cache rollover and missing references. The subsequent widget Kotlin formatting adjustment changes whitespace only.
+- The pinned formatter passed for all 1,291 configured source files. The modified renderer was formatted separately using the same Kotlin formatter. Static layout checks confirmed the matching header, title, prescription and signature order in the compact Android runtime and gallery layouts, and the placement of the day-status heading above the activity tiles.
+- The debug APK is 70,866,988 bytes. It retains package `org.racedaydreams`, min API 28 and `0.26.1-test1 / 40`. Its 19 named widget XML files occupy 11,500 compressed bytes. A matched release APK comparison remains a release check.
+- Earlier genuine launcher captures showed the jade/violet light hybrid view, dark strength, rest and empty states on Android 9. The 200% capture exposed a clipped per-side prescription. The amended design reorders the compact content to protect that line and caps each field’s system scaling to keep it usable. The revised launcher evidence is still being verified.
 
 ## Capture handover
 

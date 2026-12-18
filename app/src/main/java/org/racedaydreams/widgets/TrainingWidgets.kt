@@ -285,8 +285,9 @@ object TrainingWidgets {
             setImageViewResource(R.id.widget_trace, surface.trace)
             val accent = context.getColor(surface.accent)
             val text = context.getColor(surface.text)
-            listOf(R.id.widget_day, R.id.widget_signature_label, R.id.widget_principal)
-                .forEach { setTextColor(it, accent) }
+            listOf(R.id.widget_day, R.id.widget_signature_label, R.id.widget_principal).forEach {
+                setTextColor(it, accent)
+            }
             listOf(R.id.widget_title, R.id.widget_signature, R.id.widget_detail).forEach {
                 setTextColor(it, text)
             }
@@ -305,13 +306,17 @@ object TrainingWidgets {
             textOrHide(R.id.widget_principal, card.principal)
             textOrHide(
                 R.id.widget_detail,
-                if (!wide && (largeText || followUp || card.signature != null)) ""
-                else card.detail,
+                if (!wide && (largeText || followUp || card.signature != null)) "" else card.detail,
             )
             capTextSize(context, R.id.widget_day, if (wide) 11f else 10f, 13f)
             capTextSize(context, R.id.widget_title, if (wide && !followUp) 20f else 16f, 21f)
             capTextSize(context, R.id.widget_signature_label, 10f, 12f)
-            capTextSize(context, R.id.widget_signature, if (wide) 16f else 14f, if (wide) 18f else 16f)
+            capTextSize(
+                context,
+                R.id.widget_signature,
+                if (wide) 16f else 14f,
+                if (wide) 18f else 16f,
+            )
             capTextSize(context, R.id.widget_detail, 11f, 14f)
             when {
                 followUp -> capTextSize(context, R.id.widget_principal, 16f, 19f)
