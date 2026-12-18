@@ -8,6 +8,8 @@ The final release checks cover Android API 28, 35 and 36, the API 35 optimised b
 
 The widget integration test checks Android provider registration, the actual RemoteViews payload after parcel transport, the full timed strength exercise and prescription in a shallow enlarged tile, the two hybrid tap targets and the strength workout estimate. The checked-in framework previews cover ten rendering scenarios using synthetic schedules. Those PNGs live under `docs/`. They are review assets.
 
+The pre-merge batch on `cdd9c87` passed all three widget integration cases on API 28 and in both API 35 builds. An unrelated legacy diagnostic export test failed against the optimised build at its 4 KB baseline report assertion. The test now clears and drains its diagnostic fixture first, preserving the privacy and size assertions. API 36 encountered a Maven HTTP 429, and GitHub could not assign a hosted runner to Apple Shared. Apple Device built the standard app packages and separately verified WidgetKit extension embedding for both the iPhone and simulator SDKs. [Android batch](https://github.com/mmwiza1/Race-day-dreams/actions/runs/50352586363) · [Apple batch](https://github.com/mmwiza1/Race-day-dreams/actions/runs/50352586302)
+
 ## Physical-device acceptance
 
 ### Android
