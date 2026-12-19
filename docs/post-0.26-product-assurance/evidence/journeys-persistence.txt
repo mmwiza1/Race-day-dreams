@@ -1,0 +1,40 @@
+=== B3 performance climber
+history sessions=612 problems=7355
+project 'Black Roof' entries=11: 2027-01-04:NOT_SENT/6 2027-01-06:NOT_SENT/6 2027-01-08:NOT_SENT/6 2027-01-09:NOT_SENT/6 2027-01-11:NOT_SENT/6 2027-01-15:NOT_SENT/6 2027-01-16:NOT_SENT/6 2027-01-18:NOT_SENT/6 2027-01-20:NOT_SENT/6 2027-01-22:NOT_SENT/6 2027-01-23:FLASH/1
+summary x9 over 612 sessions: 9.359773777777777 ms each (desktop)
+B3 12 weeks: sessions=43 minutes=6450 problems=516 attempts=1290 sends=387 flashes=129 highest={V_SCALE=V8} ungraded=0 distribution=GradeCount(grade=V6, attempted=172, sent=129), GradeCount(grade=V7, attempted=172, sent=129), GradeCount(grade=V8, attempted=172, sent=129)
+  weekly highest send: 2027-02-01:V8/36 2027-02-08:V8/27 2027-02-15:V8/36 2027-02-22:V8/36 2027-03-01:V8/27 2027-03-08:V8/36 2027-03-15:V8/27 2027-03-22:V8/36 2027-03-29:V8/27 2027-04-05:V8/36 2027-04-12:V8/27 2027-04-19:V8/36
+B3 1 year: sessions=185 minutes=27750 problems=2231 attempts=5611 sends=1666 flashes=556 highest={V_SCALE=V9} ungraded=0 distribution=GradeCount(grade=V5, attempted=568, sent=426), GradeCount(grade=V6, attempted=740, sent=555), GradeCount(grade=V7, attempted=740, sent=555), GradeCount(grade=V8, attempted=172, sent=129), GradeCount(grade=V9, attempted=11, sent=1)
+  weekly highest send: 2026-04-27:V7/36 2026-05-04:V7/27 2026-05-11:V7/36 2026-05-18:V7/27 2026-05-25:V7/36 2026-06-01:V7/27 2026-06-08:V7/36 2026-06-15:V7/36 2026-06-22:V7/27 2026-06-29:V7/36 2026-07-06:V7/27 2026-07-13:V7/36 2026-07-20:V7/27 2026-07-27:V7/36 2026-08-03:V7/27 2026-08-10:V7/36 2026-08-17:V7/36 2026-08-24:V7/27 2026-08-31:V7/36 2026-09-07:V7/27 2026-09-14:V7/36 2026-09-21:V7/27 2026-09-28:V7/36 2026-10-05:V7/27 2026-10-12:V7/36 2026-10-19:V7/36 2026-10-26:V7/27 2026-11-02:V7/36 2026-11-09:V7/27 2026-11-16:V7/36 2026-11-23:V7/27 2026-11-30:V7/36 2026-12-07:V7/27 2026-12-14:V7/36 2026-12-21:V7/36 2026-12-28:V7/27 2027-01-04:V7/36 2027-01-11:V7/27 2027-01-18:V9/37 2027-01-25:V7/27 2027-02-01:V8/36 2027-02-08:V8/27 2027-02-15:V8/36 2027-02-22:V8/36 2027-03-01:V8/27 2027-03-08:V8/36 2027-03-15:V8/27 2027-03-22:V8/36 2027-03-29:V8/27 2027-04-05:V8/36 2027-04-12:V8/27 2027-04-19:V8/36
+store read all 612: 78 ms
+after delete newest: 611
+backup bytes=762821
+restored equal=true ok fk=0 in 446ms
+
+=== S3 strength history persistence
+saved 1120 sessions in 229ms; read all in 67ms
+records before=532 working=9600
+after +100 kg edit: records=319 max bench in records=41
+after delete: workouts=1119 records=532 (edit's records removed=true)
+backup bytes=3313404
+restored equal=true (1119) records equal=true working equal=true ok fk=0 in 658ms
+
+=== B2 recreational boulderer + strength
+B2 12 weeks: sessions=28 minutes=2800 problems=280 attempts=728 sends=207 flashes=84 highest={V_SCALE=V6} ungraded=0 distribution=GradeCount(grade=V2, attempted=65, sent=57), GradeCount(grade=V3, attempted=50, sent=38), GradeCount(grade=V4, attempted=56, sent=37), GradeCount(grade=V5, attempted=94, sent=73), GradeCount(grade=V6, attempted=15, sent=2)
+  weekly highest send: 2027-01-04:V2/22 2027-01-11:V2/14 2027-01-18:V3/24 2027-01-25:V3/14 2027-02-01:V3/21 2027-02-08:V4/16 2027-02-15:V4/21 2027-02-22:-/0 2027-03-01:V5/24 2027-03-08:V5/14 2027-03-15:V5/21 2027-03-22:V6/16
+strength workouts=22 working sets=66 records=5
+backup bytes=49861
+restored: climbing equal=true strength equal=true (22) ok fk=0 in 20ms
+
+=== B1 first-time boulderer
+draft after restart: 3 problems, duration=null
+draft after finish: false
+invalid inputs: [Attempts must be between 1 and 999., A flash is a send on the first attempt., Climbing time must be between 1 minute and 24 hours., Unknown V-scale grade: V20]
+B1 4 weeks: sessions=4 minutes=300 problems=24 attempts=64 sends=16 flashes=8 highest={V_SCALE=V2} ungraded=4 distribution=GradeCount(grade=V1, attempted=6, sent=6), GradeCount(grade=V2, attempted=14, sent=10)
+  weekly highest send: 2027-02-01:V1/4 2027-02-08:V2/4 2027-02-15:V2/4 2027-02-22:V2/4
+B1 12 weeks: sessions=8 minutes=600 problems=48 attempts=128 sends=32 flashes=16 highest={V_SCALE=V2} ungraded=8 distribution=GradeCount(grade=VB, attempted=2, sent=2), GradeCount(grade=V0, attempted=9, sent=8), GradeCount(grade=V1, attempted=15, sent=12), GradeCount(grade=V2, attempted=14, sent=10)
+  weekly highest send: 2026-12-07:-/0 2026-12-14:-/0 2026-12-21:-/0 2026-12-28:-/0 2027-01-04:V0/4 2027-01-11:V0/4 2027-01-18:V1/4 2027-01-25:V1/4 2027-02-01:V1/4 2027-02-08:V2/4 2027-02-15:V2/4 2027-02-22:V2/4
+backup bytes=7080
+restored sessions equal=true gradeSystem=V_SCALE ok fk=0 in 10ms
+restore over unsaved draft: Save or discard the unsaved bouldering session before replacing app data.; draft kept=true sessions=0
+

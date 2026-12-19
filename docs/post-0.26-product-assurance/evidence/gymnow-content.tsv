@@ -1,0 +1,43 @@
+q-rope+bw	FULL_BODY	30	bodyweight-squatx3, push-upx3, prone-y-raisex3, plankx3
+q-rope+bw	FULL_BODY	75	bodyweight-squatx3, push-upx3, prone-y-raisex3, single-leg-glute-bridgex3, plankx3
+q-rope+bw	UPPER	30	push-upx3, prone-y-raisex3
+q-rope+bw	UPPER	75	push-upx3, prone-y-raisex3
+q-rope+bw	LOWER	30	bodyweight-squatx3, single-leg-glute-bridgex3, plankx3
+q-rope+bw	LOWER	75	bodyweight-squatx3, single-leg-glute-bridgex3, plankx3, single-leg-calf-raise-bodyweightx3, clamshellx3
+q-rope	FULL_BODY	30	bodyweight-squatx3, push-upx3, prone-y-raisex3, plankx3
+q-rope	FULL_BODY	75	bodyweight-squatx3, push-upx3, prone-y-raisex3, single-leg-glute-bridgex3, plankx3
+q-rope	UPPER	30	push-upx3, prone-y-raisex3
+q-rope	UPPER	75	push-upx3, prone-y-raisex3
+q-rope	LOWER	30	bodyweight-squatx3, single-leg-glute-bridgex3, plankx3
+q-rope	LOWER	75	bodyweight-squatx3, single-leg-glute-bridgex3, plankx3, single-leg-calf-raise-bodyweightx3, clamshellx3
+bodyweight	FULL_BODY	30	bodyweight-squatx3, push-upx3, prone-y-raisex3, plankx3
+bodyweight	FULL_BODY	75	bodyweight-squatx3, push-upx3, prone-y-raisex3, single-leg-glute-bridgex3, plankx3
+bodyweight	UPPER	30	push-upx3, prone-y-raisex3
+bodyweight	UPPER	75	push-upx3, prone-y-raisex3
+bodyweight	LOWER	30	bodyweight-squatx3, single-leg-glute-bridgex3, plankx3
+bodyweight	LOWER	75	bodyweight-squatx3, single-leg-glute-bridgex3, plankx3, single-leg-calf-raise-bodyweightx3, clamshellx3
+rower+bw	FULL_BODY	30	bodyweight-squatx3, push-upx3, prone-y-raisex3, plankx3
+rower+bw	FULL_BODY	75	bodyweight-squatx3, push-upx3, prone-y-raisex3, single-leg-glute-bridgex3, plankx3
+rower+bw	UPPER	30	push-upx3, prone-y-raisex3
+rower+bw	UPPER	75	push-upx3, prone-y-raisex3
+rower+bw	LOWER	30	bodyweight-squatx3, single-leg-glute-bridgex3, plankx3
+rower+bw	LOWER	75	bodyweight-squatx3, single-leg-glute-bridgex3, plankx3, single-leg-calf-raise-bodyweightx3, clamshellx3
+full gym	FULL_BODY	30	back-squatx3, bench-pressx3, seated-cable-rowx3
+full gym	FULL_BODY	75	back-squatx3, bench-pressx3, seated-cable-rowx3, hip-thrustx3, lat-pulldownx3, plankx3, overhead-pressx3
+full gym	UPPER	30	bench-pressx3, seated-cable-rowx3, lat-pulldownx3
+full gym	UPPER	75	bench-pressx3, seated-cable-rowx3, lat-pulldownx3, overhead-pressx3, lateral-raisex3, dumbbell-curlx3, triceps-pressdownx3
+full gym	LOWER	30	back-squatx3, hip-thrustx3, plankx3
+full gym	LOWER	75	back-squatx3, hip-thrustx3, single-leg-rdlx3, plankx3, standing-calf-raisex3, lateral-band-walkx3
+full gym+rope machine	FULL_BODY	30	back-squatx3, bench-pressx3, seated-cable-rowx3
+full gym+rope machine	FULL_BODY	75	back-squatx3, bench-pressx3, seated-cable-rowx3, hip-thrustx3, lat-pulldownx3, plankx3, overhead-pressx3
+full gym+rope machine	UPPER	30	bench-pressx3, seated-cable-rowx3, lat-pulldownx3
+full gym+rope machine	UPPER	75	bench-pressx3, seated-cable-rowx3, lat-pulldownx3, overhead-pressx3, lateral-raisex3, dumbbell-curlx3, triceps-pressdownx3
+full gym+rope machine	LOWER	30	back-squatx3, hip-thrustx3, plankx3
+full gym+rope machine	LOWER	75	back-squatx3, hip-thrustx3, single-leg-rdlx3, plankx3, standing-calf-raisex3, lateral-band-walkx3
+SWAP [q-rope, bodyweight] push-up -> Suggestion[exercise=StrengthExercise[id=knee-push-up, name=K, Suggestion[exercise=StrengthExercise[id=diamond-push-up, nam, Suggestion[exercise=StrengthExercise[id=q-rope-split-stance-, Suggestion[exercise=StrengthExercise[id=wide-grip-push-up, n
+SWAP [q-rope, bodyweight] prone-y-raise -> Suggestion[exercise=StrengthExercise[id=scapular-push-up, na
+SWAP [full gym, q-rope] bench-press -> Suggestion[exercise=StrengthExercise[id=dumbbell-bench-press, Suggestion[exercise=StrengthExercise[id=dumbbell-floor-press, Suggestion[exercise=StrengthExercise[id=incline-dumbbell-pre, Suggestion[exercise=StrengthExercise[id=kettlebell-floor-pre, Suggestion[exercise=StrengthExercise[id=machine-chest-press,, Suggestion[exercise=StrengthExercise[id=smith-incline-bench-
+SWAP [full gym, q-rope] seated-cable-row -> Suggestion[exercise=StrengthExercise[id=chest-supported-row,, Suggestion[exercise=StrengthExercise[id=dumbbell-row, name=D, Suggestion[exercise=StrengthExercise[id=machine-row, name=Ma, Suggestion[exercise=StrengthExercise[id=face-pull, name=Face, Suggestion[exercise=StrengthExercise[id=barbell-row, name=Ba, Suggestion[exercise=StrengthExercise[id=meadows-row, name=Me
+SWAP [full gym, q-rope] lat-pulldown -> Suggestion[exercise=StrengthExercise[id=close-grip-pulldown,, Suggestion[exercise=StrengthExercise[id=straight-arm-pulldow
+SWAP [full gym, q-rope] overhead-press -> Suggestion[exercise=StrengthExercise[id=arnold-press, name=A, Suggestion[exercise=StrengthExercise[id=dumbbell-shoulder-pr, Suggestion[exercise=StrengthExercise[id=landmine-press, name, Suggestion[exercise=StrengthExercise[id=machine-shoulder-pre, Suggestion[exercise=StrengthExercise[id=seated-barbell-press, Suggestion[exercise=StrengthExercise[id=half-kneeling-single
+SWAP [full gym, q-rope] lateral-raise -> Suggestion[exercise=StrengthExercise[id=cable-lateral-raise,, Suggestion[exercise=StrengthExercise[id=cable-rear-delt-fly,, Suggestion[exercise=StrengthExercise[id=front-raise, name=Fr, Suggestion[exercise=StrengthExercise[id=rear-delt-fly, name=, Suggestion[exercise=StrengthExercise[id=reverse-pec-deck, na, Suggestion[exercise=StrengthExercise[id=upright-row, name=Up
