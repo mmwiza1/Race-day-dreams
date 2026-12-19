@@ -16,6 +16,21 @@ Both Android widget sizes were installed concurrently on the API 28 emulator's L
 
 Final head `e529d81c85cc1e2f4542c649880564a827d674a5` passed the full Android matrix, including the 900-case optimised API 35 suite and 530 required canonical screenshots. Apple passed compilation, simulator startup, shared tests, all 25 XCTest cases and optional extension embedding on both SDKs. The historical strength case also passed. GitHub squash-merged the identical tree as `0a06aeaa995468023e14d85e558c51eeb516085b`. GitHub's default squash message inherited a CI-skip marker from development checkpoints. The documentation-only follow-up starts the normal main publication workflow from the same app source. [Final Android checks](https://github.com/mmwiza1/Race-day-dreams/actions/runs/50418730497) · [Final Apple checks](https://github.com/mmwiza1/Race-day-dreams/actions/runs/50418730500)
 
+## Published artifacts and upgrade
+
+0.26.2-test1 / 41 is the Latest Development Build. The documentation-only checkpoint [PR #77](https://github.com/mmwiza1/Race-day-dreams/pull/77) yielded publication commit `edb1123adbc6b7e08d45fe4e281c5c4a8294c4cd`. The full post-merge run passed. The only retry was Apple Device after a hosted runner lost communication. The retained Apple Shared result passed all 25 XCTest cases, including historical strength records. Android reported 945 instrumentation cases per API profile, 900 for the optimised API 35 gate and no failures. The three widget integration cases passed on each API and in the optimised gate. [Publication run](https://github.com/mmwiza1/Race-day-dreams/actions/runs/50426941990) · [Apple simulator startup evidence](https://github.com/mmwiza1/Race-day-dreams/actions/runs/50426941990/artifacts/17285363467)
+
+The release job installed authentic release-signed 0.26.1 on API 35, opened it with the existing representative fixture and installed the exact signed 0.26.2 APK in place. Package identity, signing certificate, UID and first-install time were preserved. All 45 rows and every preference survived, database integrity passed with zero foreign-key violations, and the upgraded app launched. [Signed upgrade log](https://github.com/mmwiza1/Race-day-dreams/actions/runs/50426941990/job/155621945910)
+
+| Published artifact | 0.26.1 bytes | 0.26.2 bytes | Change |
+| --- | ---: | ---: | ---: |
+| Signed APK | 29,625,366 | 29,679,735 | +54,369 (+0.184%) |
+| Standard unsigned IPA | 52,210,702 | 52,355,492 | +144,790 (+0.277%) |
+
+The main APK contributors were compressed DEX (+33,120 bytes) and Android resources, including the resource table (+17,415 bytes). The widget snapshot remains at most 24 KiB and requires no database migration, history scan or backup change. No startup latency or battery claim is based on these package sizes.
+
+The downloaded APK is non-debuggable, package `org.racedaydreams`, name `0.26.2-test1` and code `41`. SHA-256 is `fe048d555f10430d5695734ad3f89f0ecab1c3df66b97f678d0bda883dbc07c0`. The signing certificate matches the pinned SHA-256 `e7af758a8ff6732ee5fd2e19ab34a85bad1d283ec8b277d83813d7c66afd929d`. The versioned and rolling APKs match byte-for-byte and the update manifest matches the release commit, package, version, size and hash. The standard IPA contains `org.racedaydreams.ios` 0.26.2 / 41. The IPA SHA-256 is `1c198fc1e455388e819372dab9580190e90093454451adb069ea3826a5283ba3`. All three downloaded iOS packages matched their checksums and aliases. [Release page](https://github.com/mmwiza1/Race-day-dreams/releases/tag/development) · [Build information and all hashes](https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-0.26.2-test1-build-info.txt)
+
 ## Physical-device acceptance
 
 ### Android
