@@ -171,6 +171,7 @@ internal fun IosRouteScreen(
                 session,
                 route.workoutId,
                 route.strengthDate,
+                strengthId = route.strengthId,
                 startPlanned = { nav.open(IosRoute.Recording(workoutId = it)) },
                 logPlannedStrength = openDatedGym,
                 activity = openActivity,

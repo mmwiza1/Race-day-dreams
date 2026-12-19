@@ -144,8 +144,20 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         tap("Save exercise", in: app)
         tap("Finish workout", in: app)
 
-        tap("PBs & progression", in: app)
-        XCTAssertTrue(reveal("Personal bests", in: app))
+        // A newly exposed Compose label can be reported as hittable while it is still
+        // under the native tab bar. Scroll the row into the clear part of the viewport.
+        let recordsLink = control("PBs & progression", in: app)
+        for _ in 0..<8 {
+            if recordsLink.waitForExistence(timeout: 2), recordsLink.isHittable,
+               recordsLink.frame.midY < app.frame.maxY - 96 { break }
+            app.swipeUp()
+            settle()
+        }
+        XCTAssertTrue(recordsLink.isHittable && recordsLink.frame.midY < app.frame.maxY - 96,
+                      "Strength records link was not clear of the tab bar: \(app.debugDescription)")
+        recordsLink.tap()
+        XCTAssertTrue(reveal("Personal bests", in: app),
+                      "Strength records did not open: \(app.debugDescription)")
         XCTAssertTrue(reveal("Bench Press", in: app))
         attachScreenshot("ios-024-strength-records", app)
         tap("View supporting workout", in: app)

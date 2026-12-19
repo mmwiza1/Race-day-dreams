@@ -76,6 +76,7 @@ internal fun AppleCalendar(
     session: AppleCoachSession<*>,
     initialWorkout: String?,
     initialStrength: String?,
+    strengthId: String? = null,
     startPlanned: (String) -> Unit,
     logPlannedStrength: (LocalDate) -> Unit,
     activity: (String) -> Unit,
@@ -163,7 +164,9 @@ internal fun AppleCalendar(
                 if (authored != null) {
                     authored
                         .workouts()
-                        .filter { it.date() == date }
+                        .filter {
+                            it.date() == date && (strengthId == null || it.id() == strengthId)
+                        }
                         .forEach { workout ->
                             CoachCard {
                                 Text(workout.definition().title())
@@ -173,7 +176,9 @@ internal fun AppleCalendar(
                 } else {
                     state.gymProgramme
                         ?.sessions()
-                        ?.filter { it.date() == date }
+                        ?.filter {
+                            it.date() == date && (strengthId == null || it.id() == strengthId)
+                        }
                         .orEmpty()
                         .forEach { workout ->
                             CoachCard {

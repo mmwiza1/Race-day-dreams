@@ -1,0 +1,5 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="116dp" android:height="116dp" android:viewportWidth="100" android:viewportHeight="100">
+    <path android:strokeColor="@color/widget_idle_trace" android:strokeWidth="1.25" android:pathData="M0,75 C20,75 27,56 48,56 C70,56 79,74 100,74" />
+    <path android:strokeColor="@color/widget_idle_trace" android:strokeWidth="1.25" android:pathData="M6,85 C27,85 33,69 51,69 C69,69 80,86 100,86" />
+    <path android:strokeColor="@color/widget_idle_trace" android:strokeWidth="1.25" android:pathData="M14,96 C35,95 39,82 54,82 C71,82 82,96 100,96" />
+</vector>

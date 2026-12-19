@@ -14,10 +14,21 @@
 	<string>Race Day Dreams</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>org.racedaydreams.ios.training</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>racedaydreams</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleShortVersionString</key>
-	<string>0.26.1</string>
+	<string>0.26.2</string>
 	<key>CFBundleVersion</key>
-	<string>40</string>
+	<string>41</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>Race Day Dreams can record heart rate from a monitor you choose during a run.</string>
 	<key>NSHealthShareUsageDescription</key>

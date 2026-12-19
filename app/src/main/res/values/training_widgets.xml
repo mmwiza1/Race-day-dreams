@@ -1,0 +1,24 @@
+<resources>
+    <string name="widget_small_name">Next training</string>
+    <string name="widget_medium_name">Training ahead</string>
+    <string name="widget_description">See the running and strength sessions in your programme.</string>
+    <string name="widget_brand">Race Day Dreams</string>
+    <color name="widget_surface">#E9EAF4</color>
+    <color name="widget_text">#22223D</color>
+    <color name="widget_muted">#4C4D69</color>
+    <color name="widget_run_start">#D9F9EF</color>
+    <color name="widget_run_end">#A6E5D5</color>
+    <color name="widget_run_accent">#075447</color>
+    <color name="widget_run_type">#12382F</color>
+    <color name="widget_run_trace">#39756553</color>
+    <color name="widget_gym_start">#F2E9FF</color>
+    <color name="widget_gym_end">#D9C6FF</color>
+    <color name="widget_gym_accent">#4B2D81</color>
+    <color name="widget_gym_type">#2D184F</color>
+    <color name="widget_gym_trace">#30593D96</color>
+    <color name="widget_idle_start">#F4F2FF</color>
+    <color name="widget_idle_end">#D9DDF7</color>
+    <color name="widget_idle_accent">#484578</color>
+    <color name="widget_idle_type">#272643</color>
+    <color name="widget_idle_trace">#37444382</color>
+</resources>

@@ -50,6 +50,26 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="false">
+        <receiver android:name=".widgets.SmallTrainingWidget" android:exported="false"
+            android:label="@string/widget_small_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/training_widget_small" />
+        </receiver>
+        <receiver android:name=".widgets.MediumTrainingWidget" android:exported="false"
+            android:label="@string/widget_medium_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/training_widget_medium" />
+        </receiver>
         <receiver android:name=".coach.strength.GymRestAlarmReceiver" android:exported="false" />
         <service android:name=".recording.RunRecordingService" android:exported="false" android:foregroundServiceType="location|connectedDevice" />
         <activity

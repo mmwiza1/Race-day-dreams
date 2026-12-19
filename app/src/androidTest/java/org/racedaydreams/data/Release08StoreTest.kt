@@ -321,6 +321,11 @@ class Release08StoreTest : AndroidTestCase() {
     }
 
     fun testDiagnosticAllowListExcludesUserData() {
+        // This size check covers a baseline report. Earlier tests can leave a separate,
+        // bounded diagnostic history that version 4 includes in the export.
+        AndroidDiagnostics.install(context)
+        AndroidDiagnostics.clear(context)
+        AndroidDiagnostics.drain()
         val report = DiagnosticReport.build(context, "UNAVAILABLE", emptySet())
         val keys = report.keys().asSequence().toSet()
         assertFalse(
@@ -338,7 +343,8 @@ class Release08StoreTest : AndroidTestCase() {
             }
         )
         assertEquals("rdd-diagnostic", report.getString("format"))
-        assertTrue(report.toString().length < 4096)
+        val reportLength = report.toString().length
+        assertTrue("Baseline diagnostic report has $reportLength characters", reportLength < 4096)
     }
 
     fun testExplicitDiscardRemovesOnlyUnfinishedOriginAndContext() {

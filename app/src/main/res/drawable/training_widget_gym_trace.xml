@@ -1,0 +1,5 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="116dp" android:height="116dp" android:viewportWidth="100" android:viewportHeight="100">
+    <path android:strokeColor="@color/widget_gym_trace" android:strokeWidth="1.25" android:pathData="M66,1 L98,17 L98,48 L70,64 L42,48 L42,17 Z" />
+    <path android:strokeColor="@color/widget_gym_trace" android:strokeWidth="1.25" android:pathData="M66,12 L87,24 L87,42 L70,52 L54,42 L54,24 Z" />
+    <path android:strokeColor="@color/widget_gym_trace" android:strokeWidth="1.25" android:pathData="M96,61 L110,69 L110,87 L94,96 L78,87 L78,70 Z" />
+</vector>

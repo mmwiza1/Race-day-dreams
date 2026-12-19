@@ -53,6 +53,9 @@ class CoachViewModel(application: Application, private val savedState: SavedStat
     private var draftWritesSuspended = false
 
     init {
+        viewModelScope.launch {
+            org.racedaydreams.widgets.TrainingWidgets.observe(application, state)
+        }
         refresh()
     }
 

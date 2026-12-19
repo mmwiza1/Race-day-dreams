@@ -38,6 +38,7 @@ object DiagnosticSubsystem {
     const val PERFORMANCE = "performance"
     const val UPDATES = "updates"
     const val DIAGNOSTICS = "diagnostics"
+    const val WIDGETS = "widgets"
 }
 
 data class DiagnosticEvent(

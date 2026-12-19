@@ -15,7 +15,14 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.26.1-test1 / 40 published and verified (awaiting owner device checks)
+## Current checkpoint — 0.26.2 upcoming training widgets
+
+- Use `feature/0.26.2-home-screen-widgets` and [PR #76](https://github.com/mmwiza1/Race-day-dreams/pull/76), which was marked ready for final CI. The latest reviewed-design source is `9b29eea9a294e9329ea1b7c9f05798a765bfd741`. Verify the live head before resuming. The base is `e749ea7f8335d3dc8b0824226ccde9dfaa883695`. [Widget implementation and acceptance](docs/widgets-0.26.2/IMPLEMENTATION.md)
+- The owner approved the Android widget designs at `c73b8e7` and authorised conditional final verification, merge and publication of `0.26.2-test1 / 41`. Require the completed Android and Apple gates on the final source, then verify the signed 40 → 41 upgrade and published artifacts through the existing pipeline. The WidgetKit extension is optional and requires App Group provisioning. [Final validation and device checklist](docs/widgets-0.26.2/FINAL_VALIDATION.md) · [Approved review images](docs/widgets-0.26.2/screenshots/README.md)
+- The `f4665e0` batch passed Android, canonical screenshots and Apple device packaging. Apple Shared failed twice after tapping the historical strength records link. The focused XCTest adjustment scrolls the row above the native tab bar while retaining every persistence assertion. Verify the replacement exact-head batch before merging. [CI and recovery evidence](docs/widgets-0.26.2/FINAL_VALIDATION.md)
+- USER-BUG-001 remains open pending the owner’s Galaxy S24 evidence. Preserve audit PRs #72 and #73 and the 0.27–0.31 roadmap.
+
+## Published baseline — 0.26.1-test1 / 40 published and verified (awaiting owner device checks)
 
 - **Published:** 0.26.1-test1 / versionCode 40 is the Latest Development Build (tag `development`, pre-release). It comes from main `b5c3d2de`, a squash of PR #74 locked to head `e5a55794`; its tree is identical to that head. The validated source is `8d92f779`; the bot commit `e5a55794` changes only `docs/screenshots`. The main publication run is 49683200431, attempt 3.
 - **Verified on the downloaded artifacts:**

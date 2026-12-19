@@ -72,7 +72,11 @@ sealed class IosRoute(
      * strength date it is a detail pushed from the screen that opened it (Plan, Home or Strength),
      * so Back returns there instead of leaving the person on another tab.
      */
-    data class Calendar(val workoutId: String? = null, val strengthDate: String? = null) :
+    data class Calendar(
+        val workoutId: String? = null,
+        val strengthDate: String? = null,
+        val strengthId: String? = null,
+    ) :
         IosRoute(
             if (workoutId == null && strengthDate == null) "Calendar"
             else if (workoutId != null) "Planned workout" else "Strength session",
