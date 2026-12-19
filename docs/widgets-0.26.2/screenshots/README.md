@@ -4,6 +4,8 @@ The files below are Android framework previews from the production `RemoteViews`
 
 [Open the Android review sheet](android-preview/race-day-dreams-widget-review.png)
 
+[API 28 emulator home screen](android-launcher/api28-small-running-medium-hybrid.png) shows the installed small running and medium hybrid widgets together on Launcher3 using a synthetic snapshot. The launcher selects a more compact layout than the wider preview examples below.
+
 | Preview | Evidence |
 | --- | --- |
 | [Small running, light](android-preview/android-small-running-light.png) | A running prescription leads the jade tile. |
@@ -21,7 +23,7 @@ The files below are Android framework previews from the production `RemoteViews`
 - A temporary native Android capture harness exercised all ten configurations. It checked the measured text layout and clipping bounds for the whole signature name and prescription, their relative font sizes, caption suppression at larger text and restricted sizes, and the original count and estimate in both medium strength layouts. It also checked the empty-schedule title. The harness and its dependencies are local review tooling.
 - The debug APK is 71,184,308 bytes at `0.26.1-test1 / 40`, min API 28. Its 19 named widget XML files occupy 11,502 compressed bytes. The review PNGs live under `docs/`. A matched release APK comparison remains a release check.
 - Working exercise counts and duration use the existing shared projection and established workout estimators. The earlier authored-workout test covers a calculated estimate that differs from the requested duration. Names, prescriptions, units and optional estimates are read from the snapshot.
-- The API 28 stock launcher emulator previously failed to reach a stable home screen after an Android system watchdog restart. This Linux workspace supplied off-device Android framework rendering. Launcher sizing, Android 12+ gallery rendering, physical screen-reader review, Apple compilation, iOS screenshots and App Group provisioning remain open. The Apple target includes small timed, larger Dynamic Type and medium reps preview fixtures. [WidgetKit preview fixtures](../../../iosApp/TrainingWidget/TrainingWidget.swift)
+- The API 28 stock launcher recovered from a System UI stall and hosted both widgets. Android 12+ launcher previews, physical screen-reader review and iOS widget rendering remain open. Apple CI compiled and embedded the optional extension for iPhone and simulator separately from the app-only distribution packages. Physical App Group provisioning remains open. [WidgetKit preview fixtures](../../../iosApp/TrainingWidget/TrainingWidget.swift) · [Final validation](../FINAL_VALIDATION.md)
 
 ## Design acceptance
 
