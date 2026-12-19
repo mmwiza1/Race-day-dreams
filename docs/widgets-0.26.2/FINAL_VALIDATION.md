@@ -14,6 +14,8 @@ The next batch on `f4665e0` passed Android API 28, 35 and 36, the optimised API 
 
 Both Android widget sizes were installed concurrently on the API 28 emulator's Launcher3 home screen. The screenshot uses synthetic widget data and the release candidate debug APK. It shows the compact small running and medium hybrid layouts with ordinary launcher icons. The optional iOS widget has build and embedding evidence. WidgetKit rendering and App Group provisioning on a physical iPhone remain open. [Android launcher capture](screenshots/android-launcher/api28-small-running-medium-hybrid.png)
 
+Final head `e529d81c85cc1e2f4542c649880564a827d674a5` passed the full Android matrix, including the 900-case optimised API 35 suite and 530 required canonical screenshots. Apple passed compilation, simulator startup, shared tests, all 25 XCTest cases and optional extension embedding on both SDKs. The historical strength case also passed. GitHub squash-merged the identical tree as `0a06aeaa995468023e14d85e558c51eeb516085b`. GitHub's default squash message inherited a CI-skip marker from development checkpoints. The documentation-only follow-up starts the normal main publication workflow from the same app source. [Final Android checks](https://github.com/mmwiza1/Race-day-dreams/actions/runs/50418730497) · [Final Apple checks](https://github.com/mmwiza1/Race-day-dreams/actions/runs/50418730500)
+
 ## Physical-device acceptance
 
 ### Android
