@@ -15,22 +15,17 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.27.0-test1 / 42 merged, publication pending
+## Current checkpoint — 0.27.0-test1 / 42 published and verified
 
-- Owner approved release CI, merge and publication of 0.27.0-test1 / 42.
-- PR #79 passed the complete ready-PR matrix on `ccbd7f868` and was squash-merged to `main` as
-  `6aea576d`. `apple-shared` passed cleanly on its third attempt; attempts 1 and 2 each failed a
-  different single iOS UI test (`testInteractionTourLight`, then
-  `testFavouriteSurvivesRelaunchWithoutLocationPermission`), both untouched by 0.27 and passing in
-  the other runs — the known Apple CI reliability debt recorded at 0.23.
-- The squash message of #79 inherited `[skip ci]` from its checkpoint commits, so GitHub skipped the
-  push pipeline on `main`. This docs checkpoint is merged with an explicit message (no `[skip ci]`)
-  so the full `main` pipeline runs and `publish-test-release` publishes 0.27.0-test1 / 42.
-- Lesson for future releases: when squash-merging a release PR, always pass an explicit
-  `commit_message` without `[skip ci]`.
-- Next: verify the published artifacts (non-debuggable APK, pinned certificate, SHA-256, signed
-  upgrade 41 → 42, versioned and latest APK/iOS assets, update manifest), then record evidence on
-  `main` with a `[skip ci]` docs follow-up. Do not begin 0.28.
+- Published 2026-12-20 from `main` `32ddb0fc1` by run 50681465771; evidence in
+  `docs/core-correctness-0.27/PUBLICATION_EVIDENCE.md` (APK SHA-256 `6580022f…a0`, certificate
+  `e7af758a…929d`, non-debuggable, signed upgrade 41 → 42 passed with all data preserved).
+- PR #79 merged as `6aea576d`; its squash message inherited `[skip ci]`, so docs checkpoint #80
+  triggered publication. Always pass an explicit `commit_message` without `[skip ci]` when
+  squash-merging a release PR.
+- Owner items still open: physical-device checklist, USER-BUG-001, Android 17, widget device
+  acceptance, iOS widget distribution, Apple CI UI-test reliability.
+- Do not begin 0.28 without explicit owner authorisation.
 
 ## Previous checkpoint — 0.27 10A–10C complete, awaiting owner review
 
