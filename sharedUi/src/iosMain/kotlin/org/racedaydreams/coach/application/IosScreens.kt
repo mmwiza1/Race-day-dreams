@@ -611,6 +611,11 @@ private fun IosHome(
                     { KotlinxReminderCalendar.at(it, TimeZone.currentSystemDefault().id).date },
                     CalendarData::label,
                 ),
+            partlyDoneThisWeek =
+                org.racedaydreams.coach.StrengthPartialWeek.count(
+                    state,
+                    requireNotNull(state.strengthToday).weekStart(),
+                ),
         )
     } else if (state.primaryFocus == PrimaryFocus.STRENGTH) {
         CoachPage { Text(state.error ?: "Loading strength training…") }

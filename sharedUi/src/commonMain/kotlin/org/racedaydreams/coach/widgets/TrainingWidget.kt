@@ -35,6 +35,8 @@ object TrainingWidget {
         UPCOMING("Upcoming training", ""),
         REST("Rest day", ""),
         COMPLETE("Training complete", "Today's scheduled training is done."),
+        /** 0.27 UX26-013: today's workout was finished early; the calendar says the same. */
+        PARTIAL("Training partly done", "Today's workout was finished early."),
         NO_PLAN("No active programme", "Open Race Day Dreams to plan your training."),
         NO_UPCOMING("No upcoming training", "Review your schedule in Race Day Dreams."),
         ONBOARDING("Set up your training", "Open Race Day Dreams to get started."),
@@ -184,7 +186,15 @@ object TrainingWidget {
             links
                 .filter { it.actualSessionId() in actualIds }
                 .mapTo(mutableSetOf()) { it.prescribedSessionId() }
+        val partialStrength =
+            links
+                .filter {
+                    it.actualSessionId() in actualIds &&
+                        it.actualSessionId() in state.partialStrengthSessions
+                }
+                .mapTo(mutableSetOf()) { it.prescribedSessionId() }
         val completedDates = mutableSetOf<Long>()
+        val partialDates = mutableSetOf<Long>()
         val candidates = mutableListOf<Scheduled>()
         for (workout in plannedRuns) {
             val decision = decisions[workout.id()]
@@ -203,7 +213,8 @@ object TrainingWidget {
         for (workout in authored?.workouts().orEmpty()) {
             val date = workout.date().toEpochDay()
             if (date < today) continue
-            if (workout.id() in linkedStrength) completedDates += date
+            if (workout.id() in partialStrength) partialDates += date
+            else if (workout.id() in linkedStrength) completedDates += date
             else
                 candidates +=
                     Scheduled(Discipline.STRENGTH, workout.id(), date) { authoredStrength(workout) }
@@ -211,7 +222,8 @@ object TrainingWidget {
         for (workout in legacy?.sessions().orEmpty()) {
             val date = workout.date().toEpochDay()
             if (date < today) continue
-            if (workout.id() in linkedStrength) completedDates += date
+            if (workout.id() in partialStrength) partialDates += date
+            else if (workout.id() in linkedStrength) completedDates += date
             else
                 candidates +=
                     Scheduled(Discipline.STRENGTH, workout.id(), date) {
@@ -244,6 +256,8 @@ object TrainingWidget {
                 val status =
                     when {
                         available.firstOrNull()?.date == date -> Status.UPCOMING
+                        // Any workout finished early makes the day partly done, as in the calendar.
+                        date in partialDates -> Status.PARTIAL
                         date in completedDates -> Status.COMPLETE
                         state.profile == null &&
                             state.primaryFocus == null &&
@@ -278,6 +292,7 @@ object TrainingWidget {
             previous.gymProgramme === next.gymProgramme &&
             previous.gymLinks === next.gymLinks &&
             previous.strengthSessions === next.strengthSessions &&
+            previous.partialStrengthSessions == next.partialStrengthSessions &&
             previous.exercises === next.exercises
 
     fun unavailable(today: Long, zone: String): Snapshot =

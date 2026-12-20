@@ -223,6 +223,7 @@ object TrainingWidgets {
             when (day.status) {
                 Status.REST -> "Rest day"
                 Status.COMPLETE -> "Done today"
+                Status.PARTIAL -> "Partly done today"
                 else -> ""
             }
         views.textOrHide(R.id.widget_status, if (cards.isEmpty()) "" else contextLine)
@@ -235,6 +236,7 @@ object TrainingWidgets {
                 else
                     when (day.status) {
                         Status.COMPLETE -> "Training done"
+                        Status.PARTIAL -> "Partly done"
                         Status.NO_PLAN -> "No programme"
                         Status.NO_UPCOMING -> "No sessions scheduled"
                         Status.ONBOARDING -> "Set up training"

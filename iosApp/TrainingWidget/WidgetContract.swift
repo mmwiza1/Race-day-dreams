@@ -57,6 +57,7 @@ struct WidgetDay: Decodable {
         switch status {
         case "REST": "Rest day"
         case "COMPLETE": "Training complete"
+        case "PARTIAL": "Training partly done"
         case "ONBOARDING": "Set up your training"
         case "NO_PLAN": "No active programme"
         case "NO_UPCOMING": "No upcoming training"
@@ -68,6 +69,7 @@ struct WidgetDay: Decodable {
         switch status {
         case "REST": "Your schedule is clear today."
         case "COMPLETE": "Today's scheduled training is done."
+        case "PARTIAL": "Today's workout was finished early."
         case "ONBOARDING": "Open Race Day Dreams to get started."
         case "NO_PLAN": "Open Race Day Dreams to plan your training."
         case "NO_UPCOMING": "Review your schedule in Race Day Dreams."
@@ -92,7 +94,7 @@ struct WidgetSnapshot: Decodable {
                   return !overflow && pair.1.date == expected
               }),
               decoded.days.allSatisfy({ day in
-                  ["UPCOMING", "REST", "COMPLETE", "NO_PLAN", "NO_UPCOMING", "ONBOARDING",
+                  ["UPCOMING", "REST", "COMPLETE", "PARTIAL", "NO_PLAN", "NO_UPCOMING", "ONBOARDING",
                    "UNAVAILABLE"].contains(day.status) &&
                   day.cards.count <= 2 &&
                   day.cards.allSatisfy { card in

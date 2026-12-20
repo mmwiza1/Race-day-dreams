@@ -83,7 +83,7 @@ struct TrainingWidgetView: View {
     private var content: some View {
         let day = entry.displayDay
         let cards = Array(day.cards.prefix(medium ? 2 : 1))
-        let status = cards.isEmpty ? nil : (day.status == "REST" || day.status == "COMPLETE" ? day.title : nil)
+        let status = cards.isEmpty ? nil : (day.status == "REST" || day.status == "COMPLETE" || day.status == "PARTIAL" ? day.title : nil)
         return VStack(alignment: .leading, spacing: 5) {
             if cards.isEmpty {
                 emptyTile(day)
