@@ -55,6 +55,7 @@ public final class AchievementsRepositoryTest extends AndroidTestCase {
         var output = new java.io.ByteArrayOutputStream();
         backup.exportTo(output);
         var envelope = new JSONObject(output.toString("UTF-8"));
+        envelope.remove("integrity"); // backups before 0.27 and edited fixtures carry no integrity value
         assertEquals(14, envelope.getInt("version"));
         new SqliteUserPreferencesRepository(getContext()).clear();
         backup.restoreFrom(new java.io.ByteArrayInputStream(output.toByteArray()));
@@ -105,6 +106,7 @@ public final class AchievementsRepositoryTest extends AndroidTestCase {
         manager.exportTo(bytes);
         for (int mode = 0; mode < 3; mode++) {
             var envelope = new JSONObject(bytes.toString("UTF-8"));
+            envelope.remove("integrity"); // backups before 0.27 and edited fixtures carry no integrity value
             var data = envelope.getJSONObject("data");
             if (mode == 0) data.remove("achievements");
             if (mode == 1) data.put("achievements", JSONObject.NULL);

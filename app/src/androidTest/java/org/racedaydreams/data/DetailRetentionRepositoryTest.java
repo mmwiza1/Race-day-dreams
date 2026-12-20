@@ -243,6 +243,7 @@ public final class DetailRetentionRepositoryTest extends AndroidTestCase {
         assertTrue(count("preserved_best_efforts") > 0);
         assertEquals(DetailRetention.Policy.LAST_24_MONTHS, repo.preferences().policy());
         var json = new JSONObject(new String(appBackup(), StandardCharsets.UTF_8));
+        json.remove("integrity"); // backups before 0.27 and edited fixtures carry no integrity value
         assertEquals(14, json.getInt("version"));
         json.put("version", 12);
         json.getJSONObject("data").remove("detailRetention");
@@ -264,6 +265,7 @@ public final class DetailRetentionRepositoryTest extends AndroidTestCase {
         var receipt = repo.removal("safe");
         for (int kind = 0; kind < 3; kind++) {
             var invalid = new JSONObject(new String(good, StandardCharsets.UTF_8));
+            invalid.remove("integrity"); // backups before 0.27 and edited fixtures carry no integrity value
             if (kind == 0) invalid.getJSONObject("data").remove("detailRetention");
             if (kind == 1)
                 invalid.getJSONObject("data").getJSONObject("detailRetention").put("version", 2);

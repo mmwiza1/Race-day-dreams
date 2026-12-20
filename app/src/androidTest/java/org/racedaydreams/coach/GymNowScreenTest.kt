@@ -942,7 +942,12 @@ class GymNowScreenTest {
         click(requireNotNull(ExerciseCatalog.definition("bench-press")).exercise().name())
         await { execution()?.slots()?.size == 1 }
         assertTrue(execution()!!.actualSets().isEmpty())
-        click("Optional warm-up ▾")
+        // UX26-001 restored preparation, so the collapsed heading now also names the suggestion
+        // count ("Optional warm-up · 3 suggested ▾"); match its stable start.
+        compose
+            .onNodeWithText("Optional warm-up", substring = true)
+            .performScrollTo()
+            .performClick()
         // 0.26 Part 9E: the open warm-up card always states the analytics exclusion.
         compose
             .onNodeWithText(

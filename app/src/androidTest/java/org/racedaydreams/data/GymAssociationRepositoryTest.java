@@ -192,6 +192,7 @@ public final class GymAssociationRepositoryTest extends AndroidTestCase {
         settings.putSetting("sentinel", "original");
         byte[] bytes = export();
         var envelope = new JSONObject(new String(bytes, StandardCharsets.UTF_8));
+        envelope.remove("integrity"); // backups before 0.27 and edited fixtures carry no integrity value
         assertEquals(14, envelope.getInt("version"));
         assertEquals(
                 2,
@@ -201,6 +202,7 @@ public final class GymAssociationRepositoryTest extends AndroidTestCase {
         assertEquals(d, associations.current("actual"));
         assertEquals(GymExecution.Origin.FREE, gym.load("actual").execution().origin());
         var corrupt = new JSONObject(new String(bytes, StandardCharsets.UTF_8));
+        corrupt.remove("integrity"); // backups before 0.27 and edited fixtures carry no integrity value
         corrupt.getJSONObject("data")
                 .getJSONObject("strengthEngine")
                 .getJSONObject("associations")
@@ -225,6 +227,7 @@ public final class GymAssociationRepositoryTest extends AndroidTestCase {
             throws Exception {
         var bytes = export();
         var envelope = new JSONObject(new String(bytes, StandardCharsets.UTF_8));
+        envelope.remove("integrity"); // backups before 0.27 and edited fixtures carry no integrity value
         var section = envelope.getJSONObject("data").getJSONObject("strengthEngine");
         section.put("version", 1);
         section.remove("associations");
