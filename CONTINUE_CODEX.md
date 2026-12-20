@@ -15,7 +15,24 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.27 10A–10C complete, awaiting owner review
+## Current checkpoint — 0.27.0-test1 / 42 merged, publication pending
+
+- Owner approved release CI, merge and publication of 0.27.0-test1 / 42.
+- PR #79 passed the complete ready-PR matrix on `ccbd7f868` and was squash-merged to `main` as
+  `6aea576d`. `apple-shared` passed cleanly on its third attempt; attempts 1 and 2 each failed a
+  different single iOS UI test (`testInteractionTourLight`, then
+  `testFavouriteSurvivesRelaunchWithoutLocationPermission`), both untouched by 0.27 and passing in
+  the other runs — the known Apple CI reliability debt recorded at 0.23.
+- The squash message of #79 inherited `[skip ci]` from its checkpoint commits, so GitHub skipped the
+  push pipeline on `main`. This docs checkpoint is merged with an explicit message (no `[skip ci]`)
+  so the full `main` pipeline runs and `publish-test-release` publishes 0.27.0-test1 / 42.
+- Lesson for future releases: when squash-merging a release PR, always pass an explicit
+  `commit_message` without `[skip ci]`.
+- Next: verify the published artifacts (non-debuggable APK, pinned certificate, SHA-256, signed
+  upgrade 41 → 42, versioned and latest APK/iOS assets, update manifest), then record evidence on
+  `main` with a `[skip ci]` docs follow-up. Do not begin 0.28.
+
+## Previous checkpoint — 0.27 10A–10C complete, awaiting owner review
 
 - Draft [PR #79](https://github.com/mmwiza1/Race-day-dreams/pull/79), branch `feature/0.27-core-functionality-correctness`. All checkpoints pushed with `[skip ci]`. No version change, release CI, merge or publication.
 - Every allocated finding is implemented. See [docs/core-correctness-0.27/REMEDIATION_REGISTER.md](docs/core-correctness-0.27/REMEDIATION_REGISTER.md), [IMPLEMENTATION_REPORT.md](docs/core-correctness-0.27/IMPLEMENTATION_REPORT.md), [ACCEPTANCE_CHECKLISTS.md](docs/core-correctness-0.27/ACCEPTANCE_CHECKLISTS.md) and [screenshots](docs/core-correctness-0.27/screenshots/README.md).
