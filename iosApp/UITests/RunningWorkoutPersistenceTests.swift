@@ -83,7 +83,9 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
 
         tap("Timer settings ▾", in: app)
         XCTAssertTrue(reveal("Default rest when no target is prescribed", in: app))
-        tap("Optional warm-up ▾", in: app)
+        // UX26-001 restored preparation, so the heading may also name the suggestion count
+        // ("Optional warm-up · 3 suggested ▾").
+        tap("Optional warm-up", in: app, prefix: true)
         XCTAssertTrue(reveal("Enter my own warm-up", in: app))
 
         tap("Discard unfinished workout", in: app)
@@ -464,17 +466,26 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         button.tap()
     }
 
-    private func control(_ label: String, in app: XCUIApplication) -> XCUIElement {
-        app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
+    private func control(
+        _ label: String,
+        in app: XCUIApplication,
+        prefix: Bool = false
+    ) -> XCUIElement {
+        let predicate =
+            prefix
+            ? NSPredicate(format: "label BEGINSWITH %@", label)
+            : NSPredicate(format: "label == %@", label)
+        return app.descendants(matching: .any).matching(predicate).firstMatch
     }
 
     private func tap(
         _ label: String,
         in app: XCUIApplication,
+        prefix: Bool = false,
         file: StaticString = #filePath,
         line: UInt = #line
     ) {
-        let element = control(label, in: app)
+        let element = control(label, in: app, prefix: prefix)
         for attempt in 0..<8 {
             // On a loaded CI simulator the screen opened by the previous tap can take several
             // seconds to appear. Scrolling before it does swipes the old screen, or scrolls the
