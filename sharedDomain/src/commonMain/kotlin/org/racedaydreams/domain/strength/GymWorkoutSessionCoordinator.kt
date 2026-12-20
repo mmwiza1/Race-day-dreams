@@ -116,6 +116,30 @@ class GymWorkoutSessionCoordinator(repository: GymExecutionRepository?, ticks: T
             )
         }
 
+    /** 0.28 UX26-032: corrects a saved set; the same persistence and retry rules as a save. */
+    fun editSet(slotId: String?, actual: StrengthSession.SetEntry?): View =
+        monitor.locked {
+            requireReady()
+            val engine = engine!!
+            val exercise =
+                engine.snapshot().actualSets().firstOrNull { it.actual().id() == actual?.id() }?.exercise()
+                    ?: throw IllegalArgumentException("Only a saved set can be corrected.")
+            persist(
+                Operation.SAVE,
+                engine.editSet(GymExecutionSet(slotId, exercise, actual), ticks.now()),
+                accepted!!.revision(),
+            )
+        }
+
+    /** 0.28 UX26-032: removes a saved set and any drop stages that belong to it. */
+    fun removeSet(setId: String?): View =
+        monitor.locked {
+            requireReady()
+            val engine = engine!!
+            engine.removeSet(setId, ticks.now())
+            persist(Operation.SAVE, engine.snapshot(), accepted!!.revision())
+        }
+
     fun selectExercise(slotId: String?): View =
         monitor.locked {
             requireReady()

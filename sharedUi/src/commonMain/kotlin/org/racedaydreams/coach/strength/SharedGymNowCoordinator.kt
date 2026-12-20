@@ -96,6 +96,8 @@ data class GymNowState(
     val preparation: StrengthPreparationView? = null,
     /** 0.26 Part 9E: a one-line preparation estimate for the generated workout preview. */
     val generatedPreparation: String? = null,
+    /** 0.28 UX26-032: the saved set being corrected; the form holds its values. */
+    val editingSetId: String? = null,
     /** 0.28 PA26-001: the generated workout's estimated length, not the requested one. */
     val generatedEstimateMinutes: Int? = null,
 )
@@ -1131,7 +1133,9 @@ class SharedGymNowCoordinator(
         if (mutable.value.busy || mutable.value.view?.pending() != null) return
         val next = update(mutable.value.form)
         mutable.update { it.copy(form = next) }
-        selectedSlot()?.let { saveForm(formKey(it.id()), next) }
+        // A correction is not the next set's draft, so it is not retained over it.
+        if (mutable.value.editingSetId == null)
+            selectedSlot()?.let { saveForm(formKey(it.id()), next) }
     }
 
     private fun skipRunningRest() {
@@ -1199,9 +1203,106 @@ class SharedGymNowCoordinator(
         )
     }
 
+    /** 0.28 UX26-032: loads a saved set into the form for correction. */
+    fun beginEditSet(setId: String) {
+        if (mutable.value.busy || mutable.value.view?.pending() != null) return
+        val row =
+            mutable.value.view?.observed()?.actualSets()?.firstOrNull { it.actual().id() == setId }
+                ?: return
+        val set = row.actual()
+        val unit = mutable.value.massUnit
+        val profile = row.exercise().measurement()
+        mutable.update {
+            it.copy(
+                editingSetId = setId,
+                form =
+                    GymSetDraft(
+                        id = set.id(),
+                        kilograms =
+                            if (profile.usesLoad() && set.kilograms() > 0)
+                                org.racedaydreams.domain.presentation.MassText.number(
+                                    set.kilograms(),
+                                    unit,
+                                )
+                            else "",
+                        repetitions = if (profile.usesReps()) set.reps().toString() else "",
+                        seconds = set.durationSeconds()?.toString().orEmpty(),
+                        metres =
+                            set.distanceMetres()?.let {
+                                org.racedaydreams.domain.presentation.StrengthPrescriptionText
+                                    .number(it)
+                            }
+                                .orEmpty(),
+                        effort =
+                            (set.repetitionsInReserve() ?: set.rpe())?.let {
+                                org.racedaydreams.domain.presentation.StrengthPrescriptionText
+                                    .number(it)
+                            }
+                                .orEmpty(),
+                        rir = set.repetitionsInReserve() != null,
+                        warmUp = set.warmUp(),
+                        setting = set.setting().orEmpty(),
+                        dropSet = set.dropSet(),
+                        loadBasis = set.loadBasis()?.name.orEmpty(),
+                        configuration = set.configuration(),
+                    ),
+            )
+        }
+    }
+
+    /** 0.28 UX26-032: leaves correction without changing the saved set. */
+    fun cancelEditSet() {
+        val slot = selectedSlot()
+        mutable.update {
+            it.copy(
+                editingSetId = null,
+                form = slot?.let { s -> readForm(formKey(s.id())) } ?: newForm(),
+            )
+        }
+    }
+
+    /**
+     * 0.28 UX26-032: removes a saved set, and the drop stages that belong to it, after the person
+     * confirms. Counts, completion, summaries and later analytics read the remaining sets.
+     */
+    fun removeSet(setId: String) {
+        if (mutable.value.busy || mutable.value.view?.pending() != null) return
+        command(
+            onSuccess = {
+                if (mutable.value.editingSetId == setId) cancelEditSet()
+            }
+        ) {
+            coordinator.removeSet(setId)
+        }
+    }
+
     fun saveSet() {
         if (mutable.value.busy || mutable.value.view?.pending() != null) return
         val slot = selectedSlot() ?: return
+        mutable.value.editingSetId?.let { editing ->
+            val draft = mutable.value.form
+            val unit = mutable.value.massUnit
+            val original =
+                mutable.value.view?.observed()?.actualSets()?.firstOrNull {
+                    it.actual().id() == editing
+                } ?: return
+            command(
+                onSuccess = {
+                    mutable.update {
+                        it.copy(
+                            editingSetId = null,
+                            form = readForm(formKey(slot.id())),
+                        )
+                    }
+                }
+            ) {
+                coordinator.editSet(
+                    original.slotId(),
+                    gymDraftSet(original.exercise(), draft, unit, original.actual()),
+                )
+            }
+            return
+        }
         val draft = mutable.value.form
         val unit = mutable.value.massUnit
         val formKey = formKey(slot.id())
@@ -1713,7 +1814,7 @@ class SharedGymNowCoordinator(
         val selected = (retained["gym.form.selected"] as? String)
         if (selected != key) {
             if (selected != null) saveForm(selected, current)
-            mutable.update { it.copy(form = readForm(key)) }
+            mutable.update { it.copy(form = readForm(key), editingSetId = null) }
             retained["gym.form.selected"] = key
         }
     }
@@ -1817,7 +1918,7 @@ class SharedGymNowCoordinator(
                 execution.status() != GymExecution.Status.DISCARDED
 
         private fun number(value: String, label: String): Double =
-            value.trim().toDoubleOrNull()
+            org.racedaydreams.domain.presentation.EntryNumbers.decimal(value)
                 ?: throw IllegalArgumentException("Enter $label as a number.")
 
         private fun whole(value: String, label: String): Int =

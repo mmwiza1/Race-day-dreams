@@ -36,7 +36,7 @@ object MassText {
     @JvmStatic
     fun parse(text: String, unit: MassUnit, label: String = "load"): Double {
         val typed =
-            text.trim().toDoubleOrNull()
+            EntryNumbers.decimal(text)
                 ?: throw IllegalArgumentException("Enter $label as a number.")
         require(typed.isFinite() && typed >= 0) { "Enter $label as a non-negative number." }
         return unit.toKilograms(typed)

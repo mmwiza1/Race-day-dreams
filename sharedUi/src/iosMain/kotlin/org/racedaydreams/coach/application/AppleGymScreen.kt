@@ -1,5 +1,9 @@
 package org.racedaydreams.coach.application
 
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import org.racedaydreams.domain.strength.TechniqueIllustrations
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -94,6 +98,13 @@ internal fun AppleGymScreen(
                 { it.name() },
                 { slot -> appleGymTarget(slot, state.massUnit) },
                 AppleCalendarDates::label,
+                exerciseThumbnail = { exerciseId ->
+                    AppleGuidanceImage(
+                        TechniqueIllustrations.forExercise(exerciseId),
+                        Modifier.size(56.dp),
+                        decorative = true,
+                    ) {}
+                },
                 restControls = { slot, enabled ->
                     GymRestControls(
                         prefs = state.restPreferences,
@@ -161,7 +172,7 @@ private fun actual(
             exercise.measurement().usesLoad() && exercise.mode() != StrengthExercise.Mode.BODYWEIGHT
         )
             "${org.racedaydreams.domain.presentation.MassText.label(set.kilograms(), unit)}" +
-                "${org.racedaydreams.domain.strength.SetDetailsPolicy.loadSuffix(set)} · "
+                "${org.racedaydreams.domain.strength.SetDetailsPolicy.loadSuffix(set, exercise.id())} · "
         else ""
     val task =
         when {

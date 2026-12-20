@@ -158,7 +158,8 @@ object SetDetailsPolicy {
                 ExerciseConventions.Load.entries.firstOrNull { it.name == chosen } ?: catalogue
             else catalogue
         return when (basis) {
-            ExerciseConventions.Load.EACH_IMPLEMENT -> "each weight"
+            ExerciseConventions.Load.EACH_IMPLEMENT ->
+                if (singleImplement(exerciseId)) "single weight" else "each weight"
             ExerciseConventions.Load.TOTAL -> if (choice) "total" else null
             else -> null
         }
@@ -173,14 +174,26 @@ object SetDetailsPolicy {
             else -> null
         }
 
-    /** "each" or "total" for a set entered with a known basis; empty for older sets. */
+    /**
+     * "each" or "total" for a set entered with a known basis; empty for older sets. 0.28 UX26-033:
+     * with [exerciseId], a per-implement load on a one-weight exercise (a goblet squat, a
+     * single-arm row) reads "10 kg", not "10 kg each". Stored values and volume are unchanged.
+     */
     @JvmStatic
-    fun loadSuffix(set: StrengthSession.SetEntry): String =
+    @JvmOverloads
+    fun loadSuffix(set: StrengthSession.SetEntry, exerciseId: String? = null): String =
         when (set.loadBasis()) {
-            ExerciseConventions.Load.EACH_IMPLEMENT -> " each"
+            ExerciseConventions.Load.EACH_IMPLEMENT ->
+                if (exerciseId != null && singleImplement(exerciseId, set.configuration())) ""
+                else " each"
             ExerciseConventions.Load.TOTAL -> " total"
             else -> ""
         }
+
+    /** True when one implement is used per repetition (0.28 UX26-033). */
+    @JvmStatic
+    fun singleImplement(exerciseId: String?, configuration: String? = null): Boolean =
+        StrengthSetFacts.implementsPerRepetition(exerciseId, configuration) == 1
 
     /** "/side" or "/direction" for a set entered with a known count basis; empty otherwise. */
     @JvmStatic

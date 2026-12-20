@@ -219,6 +219,13 @@ class GymExecutionEngine private constructor(private var state: GymExecution) {
             )
         }
         requireActive()
+        require(
+            state.events().none {
+                it.type() == EventType.SET_REMOVED && it.actualSetId() == row.actual().id()
+            }
+        ) {
+            "A removed set's identity cannot be reused."
+        }
         require(slot(row.slotId()).exercise() == row.exercise()) {
             "Actual set must retain the exercise currently being performed."
         }
@@ -238,6 +245,78 @@ class GymExecutionEngine private constructor(private var state: GymExecution) {
                 false,
             )
         return state
+    }
+
+    /**
+     * 0.28 UX26-032: corrects a saved set in place. The identity, exercise and slot stay the same,
+     * so counts, completion and every later calculation read the corrected evidence; nothing is
+     * duplicated. Only an active workout can be corrected.
+     */
+    fun editSet(row: GymExecutionSet?, at: Tick?): GymExecution {
+        if (row == null) throw NullPointerException("corrected set")
+        requireActive()
+        val index = state.actualSets().indexOfFirst { it.actual().id() == row.actual().id() }
+        require(index >= 0) { "Only a saved set can be corrected." }
+        val saved = state.actualSets()[index]
+        require(saved.slotId() == row.slotId() && saved.exercise() == row.exercise()) {
+            "A correction keeps the set's exercise."
+        }
+        if (saved == row) return state
+        val sets = state.actualSets().toMutableList().also { it[index] = row }
+        GymExecution.actualBlocks(sets)
+        state =
+            withEvent(
+                state.status(),
+                timing(at),
+                state.selectedSlotId(),
+                state.slots(),
+                Immutable.copyList(sets),
+                EventType.SET_EDITED,
+                row.slotId(),
+                row.actual().id(),
+                null,
+                false,
+            )
+        return state
+    }
+
+    /**
+     * 0.28 UX26-032: removes a saved set. Removing a working set also removes the drop-set stages
+     * that directly follow it on the same exercise, so no stage is left without its set.
+     * Returns the identities removed.
+     */
+    fun removeSet(setId: String?, at: Tick?): List<String> {
+        if (setId == null) throw NullPointerException("set identity")
+        requireActive()
+        val sets = state.actualSets()
+        val index = sets.indexOfFirst { it.actual().id() == setId }
+        require(index >= 0) { "Only a saved set can be removed." }
+        val target = sets[index]
+        val removed = mutableListOf(target)
+        if (!target.actual().dropSet()) {
+            for (later in sets.drop(index + 1).filter { it.slotId() == target.slotId() }) {
+                if (!later.actual().dropSet() || later.actual().warmUp()) break
+                removed += later
+            }
+        }
+        GymExecution.actualBlocks(sets.filter { it !in removed })
+        val timing = timing(at)
+        for (row in removed) {
+            state =
+                withEvent(
+                    state.status(),
+                    timing,
+                    state.selectedSlotId(),
+                    state.slots(),
+                    Immutable.copyList(state.actualSets().filter { it != row }),
+                    EventType.SET_REMOVED,
+                    row.slotId(),
+                    row.actual().id(),
+                    null,
+                    false,
+                )
+        }
+        return removed.map { it.actual().id() }
     }
 
     /** Skipping preserves the target. Completion may honestly be partial. */
