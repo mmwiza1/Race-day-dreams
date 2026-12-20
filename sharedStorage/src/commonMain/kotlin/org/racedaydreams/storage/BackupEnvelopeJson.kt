@@ -25,7 +25,7 @@ object BackupEnvelopeJson {
         complexity(text)
         StoredJsonSyntax(text, 32, Int.MAX_VALUE, MAX_STRING_CHARACTERS, ::invalid).validate()
         val envelope = Json.parseToJsonElement(text) as? JsonObject ?: invalid("root object")
-        require(envelope.keys == setOf("format", "version", "createdAt", "data")) {
+        require(envelope.keys == BASE_KEYS || envelope.keys == BASE_KEYS + INTEGRITY) {
             "This backup contains missing or unsupported envelope fields."
         }
         require(envelope.string("format") == FORMAT) { "This is not a Race Day Dreams backup." }
@@ -34,6 +34,9 @@ object BackupEnvelopeJson {
             "This backup version is not supported by this app."
         }
         val data = envelope["data"] as? JsonObject ?: invalid("data object")
+        // 0.27 PA26-015: backups written from 0.27 carry a SHA-256 of their data. Older backups
+        // have none and are still accepted. A mismatch rejects the whole file: no partial restore.
+        checkIntegrity(envelope)
         for ((minimum, sections) in requiredSections) {
             if (version >= minimum)
                 for (section in sections) require(section in data) {
@@ -58,11 +61,52 @@ object BackupEnvelopeJson {
                     put("version", VERSION)
                     put("createdAt", createdAt.toString())
                     put("data", data)
+                    put(INTEGRITY, integrityOf(data.toString()))
                 }
                 .toString()
                 .encodeToByteArray(throwOnInvalidSequence = true)
         inspect(bytes, validateSnapshot)
         return bytes
+    }
+
+    const val INTEGRITY = "integrity"
+    private val BASE_KEYS = setOf("format", "version", "createdAt", "data")
+
+    /**
+     * The integrity value for a data section, from its JSON text. The text is re-read and written
+     * in one canonical form first, so Android (org.json) and shared (kotlinx) writers agree.
+     */
+    @JvmStatic
+    fun integrityOf(dataJson: String): String =
+        "sha256:" + sha256(Json.parseToJsonElement(dataJson).toString())
+
+    /** Rejects a whole document whose data no longer matches its integrity value, if it has one. */
+    @JvmStatic
+    fun checkIntegrity(documentText: String) {
+        val envelope = Json.parseToJsonElement(documentText.removePrefix("\uFEFF")) as? JsonObject
+        if (envelope != null) checkIntegrity(envelope)
+    }
+
+    private fun checkIntegrity(envelope: JsonObject) {
+        val expected = envelope[INTEGRITY] ?: return
+        val data = envelope["data"] as? JsonObject ?: invalid("data object")
+        require(
+            expected is JsonPrimitive && expected.isString &&
+                expected.content == "sha256:" + sha256(data.toString())
+        ) {
+            "This backup has been changed or damaged since it was created, so it was not restored."
+        }
+    }
+
+    private fun sha256(text: String): String {
+        val digest = archiveSha256()
+        try {
+            val bytes = text.encodeToByteArray()
+            digest.update(bytes, 0, bytes.size)
+            return digest.finish().joinToString("") { it.toUByte().toString(16).padStart(2, '0') }
+        } finally {
+            digest.close()
+        }
     }
 
     private val requiredSections =
