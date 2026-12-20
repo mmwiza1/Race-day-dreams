@@ -21,6 +21,20 @@ interface ActivityRepository : HealthImportRepository {
 
     fun deleteActivity(id: String)
 
+    /**
+     * UX26-002: the user deletes a saved run from any source. An imported run is remembered by its
+     * stable provider record ID so later imports (incremental or full-history) never restore it;
+     * nothing is deleted from the external provider. Derived records go with it.
+     */
+    fun deleteRun(id: String): Unit = throw UnsupportedOperationException("deleteRun")
+
+    /**
+     * UX26-002: corrects the distance and/or moving time of a run entered or recorded in the app.
+     * Imported runs stay as the provider reports them. Best efforts are recalculated.
+     */
+    fun correctRun(id: String, distanceMetres: Double?, movingTime: Duration?): Unit =
+        throw UnsupportedOperationException("correctRun")
+
     fun saveActivityNotes(id: String, notes: String?, rpe: Double?)
 
     fun assignShoe(activityId: String, shoeId: String?)

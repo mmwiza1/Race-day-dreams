@@ -38,6 +38,12 @@ class RunningPlanCoordinator(
             val baseline = operations.current.baseline
             val schedule = release.schedule()
             val unavailable = schedule?.unavailable ?: emptySet()
+            // PA26-025: a race the runner just completed is recovered from first.
+            val recentRace =
+                org.racedaydreams.domain.coaching.PostRaceRecovery.recent(
+                    coaching.versions(),
+                    today(),
+                )
             val candidate =
                 org.racedaydreams.domain.diagnostics.Diagnostics.measure(
                     org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.COACHING,
@@ -49,6 +55,8 @@ class RunningPlanCoordinator(
                             "maximumMinutesSet" to (schedule?.maximumMinutes != null),
                             "distribution" to (schedule?.distribution ?: "BALANCED"),
                             "hasRaceGoal" to (profile.raceGoal() != null),
+                            // 0.27: the regeneration decision, without dates or race names.
+                            "postRaceRecovery" to (recentRace?.distance?.name ?: "none"),
                         ),
                 ) {
                     OriginalTrainingPlanGenerator()
@@ -62,6 +70,7 @@ class RunningPlanCoordinator(
                                 schedule?.maximumMinutes,
                                 schedule?.distribution ?: "BALANCED",
                                 PlanRequest.recentLongestKm(activities.activities(), today()),
+                                recentRace,
                             )
                         )
                 }

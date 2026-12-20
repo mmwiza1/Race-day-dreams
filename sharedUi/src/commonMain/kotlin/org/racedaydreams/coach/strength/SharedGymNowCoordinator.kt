@@ -122,6 +122,44 @@ data class StrengthPreparationView(
         activePlan()?.items?.firstNotNullOfOrNull {
             it.warmUpSets?.takeIf { s -> s.slotId == slotId }
         }
+
+    /**
+     * UX26-020: why [warmUpFor] has nothing for [slotId], in words specific to the cause. Null when
+     * warm-up sets are suggested.
+     */
+    fun warmUpUnavailableReason(
+        slotId: String,
+        exerciseName: String? = null,
+        loaded: Boolean = true,
+        workedToday: Boolean = false,
+    ): String? {
+        if (warmUpFor(slotId) != null) return null
+        val choice = PreparationPreferences.resolve(preference, progress.override, options.levels)
+        val plan = activePlan()
+        return when {
+            progress.skipped ->
+                "You skipped preparation for this workout, so no warm-up sets are suggested."
+            !choice.visible -> "Preparation suggestions are hidden in your preparation setting."
+            choice.level == PreparationLevel.SKIP -> "Preparation is set to skip for this workout."
+            !loaded -> GymWarmupReasons.NOT_LOADED
+            workedToday -> GymWarmupReasons.ALREADY_WORKED
+            exerciseName != null &&
+                plan?.notes?.any { it.startsWith("$exerciseName follows a movement") } == true ->
+                "$exerciseName follows a movement you have already warmed up; begin its first set with control."
+            options.plans.values.any { p -> p.items.any { it.warmUpSets?.slotId == slotId } } ->
+                "Warm-up sets for this exercise are in a fuller preparation level."
+            else -> GymWarmupReasons.NOT_PLANNED
+        }
+    }
+}
+
+object GymWarmupReasons {
+    const val GENERATING = "Preparation is still being prepared for this workout."
+    const val NOT_LOADED = "This exercise doesn't use added load, so it needs no ramp-up sets."
+    const val ALREADY_WORKED =
+        "You've already done working sets of this exercise today, so it's warm."
+    const val NOT_PLANNED =
+        "This exercise is a lighter or accessory movement, so the plan doesn't include ramp-up sets for it."
 }
 
 data class GeneratedWorkoutSwap(
@@ -284,7 +322,12 @@ class SharedGymNowCoordinator(
                 mutex.withLock {
                     val history =
                         preparationHistory?.takeIf { it.first == key.id }?.second
-                            ?: recentActual(40).also { preparationHistory = key.id to it }
+                            // UX26-001: the repository serves at most 20 recent workouts; asking
+                            // for
+                            // 40 threw on every workout, so preparation was always hidden.
+                            ?: recentActual(PREPARATION_HISTORY_LIMIT).also {
+                                preparationHistory = key.id to it
+                            }
                     Stored(
                         PreparationPreferences.read(settings),
                         PreparationProgressStore.read(
@@ -1737,6 +1780,9 @@ class SharedGymNowCoordinator(
                 draft.configuration,
             )
         }
+
+        /** The most recent workouts the repository serves (`SqliteGymExecutions`: 1–20). */
+        internal const val PREPARATION_HISTORY_LIMIT = 20
 
         private fun unfinished(execution: GymExecution) =
             execution.status() != GymExecution.Status.FINISHED &&

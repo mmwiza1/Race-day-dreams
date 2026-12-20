@@ -127,6 +127,8 @@ class RunRecordingService : Service() {
         const val PAUSE = "PAUSE"
         const val RESUME = "RESUME"
         const val FINISH = "FINISH"
+        /** UX26-030: the runner confirmed discarding the run being recorded. */
+        const val DISCARD = "DISCARD"
         /** Keeps a run that never got a usable GPS route as time only (Part 1C). */
         const val SAVE_TIME_ONLY = "SAVE_TIME_ONLY"
         /** Longest Finish waits for the provider to release held observations (API 31+). */
@@ -236,6 +238,14 @@ class RunRecordingService : Service() {
                             publish()
                         }
                         FINISH -> requestFinish()
+                        DISCARD ->
+                            recording?.let {
+                                discardActive(
+                                    it,
+                                    "active_session_discarded",
+                                    "Recording discarded. Nothing was saved.",
+                                )
+                            }
                         SAVE_TIME_ONLY -> if (recording != null) finishRecording(timeOnly = true)
                         NOTIFICATION_DISMISSED -> {
                             diagnosticEvent("notification_dismissed")
@@ -544,19 +554,31 @@ class RunRecordingService : Service() {
                 message.value = SharedRecordingSessionCoordinator.NEEDS_GPS_MESSAGE
                 publish()
             }
-            SharedRecordingSessionCoordinator.FinishRequest.DISCARD_EMPTY -> {
-                stopRecordingResources()
-                withContext(io) { store.discardUnfinished(active.session.id) }
-                diagnosticEvent("empty_session_discarded")
-                diagnosticEvent("service_stopping")
-                checkpointDiagnostics("discarded", force = true)
-                message.value = SharedRecordingSessionCoordinator.DISCARDED_EMPTY_MESSAGE
-                recording = null
-                status.value = null
-                stopForeground(STOP_FOREGROUND_REMOVE)
-                stopSelf()
-            }
+            SharedRecordingSessionCoordinator.FinishRequest.DISCARD_EMPTY ->
+                discardActive(
+                    active,
+                    "empty_session_discarded",
+                    SharedRecordingSessionCoordinator.DISCARDED_EMPTY_MESSAGE,
+                )
         }
+    }
+
+    /** Stops recording and deletes the staged session; no activity is created. */
+    private suspend fun discardActive(
+        active: RecordingSessionCoordinator,
+        event: String,
+        notice: String,
+    ) {
+        stopRecordingResources()
+        withContext(io) { store.discardUnfinished(active.session.id) }
+        diagnosticEvent(event)
+        diagnosticEvent("service_stopping")
+        checkpointDiagnostics("discarded", force = true)
+        message.value = notice
+        recording = null
+        status.value = null
+        stopForeground(STOP_FOREGROUND_REMOVE)
+        stopSelf()
     }
 
     private suspend fun discardEmptyUnfinished() {

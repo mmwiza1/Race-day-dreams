@@ -15,7 +15,18 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.26.2-test1 / 41 published and verified
+## Current checkpoint — 0.27 10A–10C complete, awaiting owner review
+
+- Draft [PR #79](https://github.com/mmwiza1/Race-day-dreams/pull/79), branch `feature/0.27-core-functionality-correctness`. All checkpoints pushed with `[skip ci]`. No version change, release CI, merge or publication.
+- Every allocated finding is implemented. See [docs/core-correctness-0.27/REMEDIATION_REGISTER.md](docs/core-correctness-0.27/REMEDIATION_REGISTER.md), [IMPLEMENTATION_REPORT.md](docs/core-correctness-0.27/IMPLEMENTATION_REPORT.md), [ACCEPTANCE_CHECKLISTS.md](docs/core-correctness-0.27/ACCEPTANCE_CHECKLISTS.md) and [screenshots](docs/core-correctness-0.27/screenshots/README.md).
+- Local validation:
+  - JVM: domain 921, storage 721, sharedUi 75, all green.
+  - Targeted API 28 instrumentation green.
+  - GymNowScreenTest was inconclusive on the software-emulated device (focus timeout, Compose race). It must pass in CI.
+  - No iOS code was compiled. The file list is in the report.
+- **Next authorised action:** none. Await owner approval, then bump to 0.27.0-test1 / 42, run full release CI, do the signed 41 → 42 upgrade, merge and publish. Do not begin 0.28.
+
+## Previous checkpoint — 0.26.2-test1 / 41 published and verified
 
 - [PR #76](https://github.com/mmwiza1/Race-day-dreams/pull/76) was squash-merged as `0a06aeaa995468023e14d85e558c51eeb516085b`. Its tree equals verified head `e529d81c85cc1e2f4542c649880564a827d674a5`. The [documentation-only publication checkpoint, PR #77](https://github.com/mmwiza1/Race-day-dreams/pull/77), started the normal pipeline on `edb1123adbc6b7e08d45fe4e281c5c4a8294c4cd` with identical production and test sources.
 - The [Latest Development Build](https://github.com/mmwiza1/Race-day-dreams/releases/tag/development) is 0.26.2-test1 / 41. [CI](https://github.com/mmwiza1/Race-day-dreams/actions/runs/50426941990) passed Android API 28, 35 and 36, optimised API 35, Apple shared and all 25 XCTest cases, packaging and the authentic signed 40 → 41 upgrade. All 45 existing fixture rows and every preference survived. The downloaded APK is non-debuggable, 29,679,735 bytes, with SHA-256 `fe048d555f10430d5695734ad3f89f0ecab1c3df66b97f678d0bda883dbc07c0` and the pinned signing certificate. Versioned and latest APK and iOS pairs and the update manifest were verified.

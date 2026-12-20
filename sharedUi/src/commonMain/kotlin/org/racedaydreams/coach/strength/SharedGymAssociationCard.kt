@@ -131,7 +131,7 @@ fun SharedGymAssociationCard(
                     )
                     proposal.actual().exercises().forEach { actual ->
                         Text(
-                            "${actual.exercise().name()} · ${actual.sets().count { !it.warmUp() }} working sets"
+                            "${actual.exercise().name()} · ${actual.sets().count { it.countsAsWorkingSet() }} working sets"
                         )
                     }
                     HorizontalDivider()

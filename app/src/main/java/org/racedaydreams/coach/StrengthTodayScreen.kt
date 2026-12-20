@@ -72,5 +72,6 @@ internal fun StrengthTodayScreen(
                 ::workoutName,
             )
         },
+        StrengthPartialWeek.count(state, summary.weekStart()),
     )
 }

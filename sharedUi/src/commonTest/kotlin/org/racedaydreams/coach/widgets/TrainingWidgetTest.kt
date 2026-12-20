@@ -98,6 +98,28 @@ class TrainingWidgetTest {
             )
         assertEquals(Status.COMPLETE, snapshot(state).status)
         assertEquals(listOf("future"), snapshot(state).cards.map { it.id })
+        // 0.27 10C: an early-finished lift shows as partly done, consistent with the calendar,
+        // and the snapshot is rebuilt when only the partial status changes.
+        val partial = state.copy(partialStrengthSessions = setOf("actual"))
+        assertEquals(Status.PARTIAL, snapshot(partial).status)
+        assertEquals(listOf("future"), snapshot(partial).cards.map { it.id })
+        assertFalse(TrainingWidget.sameEvidence(state, partial))
+        val decoded =
+            TrainingWidget.decode(TrainingWidget.build(partial, date.toEpochDay(), "UTC").encode())
+        assertEquals(Status.PARTIAL, decoded.days.first().status)
+        // 0.27 10C: deleting the linked run and workout re-opens the day in the widget snapshot.
+        val deleted = state.copy(activities = emptyList(), strengthSessions = emptyList())
+        assertFalse(TrainingWidget.sameEvidence(state, deleted))
+        assertNotEquals(Status.COMPLETE, snapshot(deleted).status)
+        assertTrue(snapshot(deleted).cards.any { it.id == "linked" })
+        // The Strength screen's adherence figure counts the same partial session for its week.
+        val monday = date.minusDays((date.getDayOfWeek().getValue() - 1).toLong())
+        assertEquals(1, org.racedaydreams.coach.StrengthPartialWeek.count(partial, monday))
+        assertEquals(0, org.racedaydreams.coach.StrengthPartialWeek.count(state, monday))
+        assertEquals(
+            0,
+            org.racedaydreams.coach.StrengthPartialWeek.count(partial, monday.plusWeeks(1)),
+        )
         val unrelated =
             state.copy(
                 gymLinks =

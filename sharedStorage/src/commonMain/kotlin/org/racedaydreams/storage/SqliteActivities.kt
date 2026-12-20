@@ -250,7 +250,10 @@ class SqliteActivities(private val database: SqlDatabase, private val now: () ->
                 )
                 database.execute("DELETE FROM activities WHERE provider=? AND record_id=?", source)
             }
-            for (activity in upserts) putActivity(activity, false)
+            // UX26-002: runs the user deleted stay deleted, whatever the import window.
+            val excluded = excludedImports(provider)
+            for (activity in upserts) if (activity.source().recordId() !in excluded)
+                putActivity(activity, false)
             database.execute(
                 "INSERT OR REPLACE INTO import_checkpoints(provider,token,updated_at) VALUES(?,?,?)",
                 listOf(SqlValue.Text(provider), sqlText(nextToken), SqlValue.Text(now().toString())),
@@ -468,6 +471,76 @@ class SqliteActivities(private val database: SqlDatabase, private val now: () ->
             database.execute("DELETE FROM activities WHERE id=?", key)
         }
 
+    override fun deleteRun(id: String) =
+        database.transaction {
+            val key = listOf(SqlValue.Text(sqlRequired(id, "activity ID")))
+            val activity =
+                snapshot(false, onlyId = id).singleOrNull()
+                    ?: throw IllegalArgumentException("Run is unavailable.")
+            if (!isUserActivity(activity))
+                database.execute(
+                    "INSERT OR REPLACE INTO settings(setting_key,setting_value) VALUES(?,?)",
+                    listOf(
+                        SqlValue.Text(
+                            importExclusionKey(
+                                activity.source().provider(),
+                                activity.source().recordId(),
+                            )
+                        ),
+                        SqlValue.Text(now().toString()),
+                    ),
+                )
+            database.execute("DELETE FROM run_responses WHERE activity_id=?", key)
+            database.execute("DELETE FROM run_feedback WHERE activity_id=?", key)
+            database.execute("DELETE FROM best_efforts WHERE activity_id=?", key)
+            deleteActivity(id)
+        }
+
+    override fun correctRun(id: String, distanceMetres: Double?, movingTime: Duration?) =
+        database.transaction {
+            val activity =
+                snapshot(true, onlyId = id).singleOrNull()
+                    ?: throw IllegalArgumentException("Run is unavailable.")
+            require(isUserActivity(activity)) {
+                "Imported runs keep the values reported by their source."
+            }
+            require(distanceMetres == null || distanceMetres.isFinite() && distanceMetres > 0) {
+                "Enter a distance above zero."
+            }
+            require(movingTime == null || movingTime <= activity.elapsedTime()) {
+                "Moving time cannot exceed the run's elapsed time."
+            }
+            val quality = activity.recordingQuality()
+            require(
+                distanceMetres == null ||
+                    quality == null ||
+                    quality.level == RecordingQualityLevel.MEASURED
+            ) {
+                "This recording's GPS evidence was incomplete, so its distance stays uncounted."
+            }
+            // A corrected run no longer matches its GPS samples, so split-based best efforts are
+            // dropped; whole-run results are recalculated from the corrected values.
+            val corrected =
+                activity.copy(
+                    distanceMetres = distanceMetres ?: activity.distanceMetres(),
+                    movingTime = movingTime ?: activity.movingTime(),
+                    samples = if (distanceMetres != null) emptyList() else activity.samples(),
+                )
+            putActivity(corrected, userOwned = true, assignDefault = false)
+        }
+
+    /** Provider record IDs the user deleted; imports skip them. */
+    fun excludedImports(provider: String): Set<String> {
+        val prefix = importExclusionKey(provider, "")
+        return database
+            .query(
+                "SELECT setting_key FROM settings WHERE substr(setting_key,1,?)=?",
+                listOf(SqlValue.Integer(prefix.length.toLong()), SqlValue.Text(prefix)),
+            )
+            .map { it[0].sqlText().removePrefix(prefix) }
+            .toSet()
+    }
+
     override fun importToken(provider: String): String? =
         database
             .query(
@@ -554,3 +627,7 @@ internal fun readAnnotatedActivity(row: List<SqlValue>): ActivityRecord {
 
 internal fun isUserActivity(activity: ActivityRecord): Boolean =
     activity.source().provider() in listOf("manual", "assessment", "rdd", "gpx")
+
+/** Settings key remembering a deleted imported run (backed up with the other settings). */
+internal fun importExclusionKey(provider: String, recordId: String): String =
+    "import.excluded.$provider/$recordId"

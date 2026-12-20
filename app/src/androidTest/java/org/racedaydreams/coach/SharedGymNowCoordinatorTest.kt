@@ -248,4 +248,50 @@ class SharedGymNowCoordinatorTest {
         assertTrue(f.db.query("SELECT * FROM strength_sessions").isEmpty())
         assertTrue(f.alerts.isNotEmpty())
     }
+
+    /**
+     * UX26-001: a live workout with a loaded barbell lift must deliver preparation for that workout
+     * (the section's render condition) together with Back Squat ramp-up sets.
+     */
+    @Test
+    fun liveWorkoutDeliversStrengthPreparationWithRampUpSets() = fixture { f ->
+        val squat = ExerciseCatalog.exercises().first { it.id() == "back-squat" }
+        command(f) { f.model.refresh() }
+        // An earlier Back Squat session gives the working load the ramp-up builds towards.
+        command(f) { f.model.startFree {} }
+        command(f) { f.model.addExercise(squat) }
+        command(f) {
+            f.model.updateForm { it.copy(kilograms = "100", repetitions = "5", effort = "8") }
+        }
+        command(f) { f.model.saveSet() }
+        f.millis.addAndGet(600_000)
+        val finished = command(f) { f.model.finish(early = true) }
+        assertNull(finished.error, finished.error)
+        assertEquals(GymExecution.Status.FINISHED, finished.view?.observed()?.status())
+        // UX26-013: the early finish is visible to Calendar as partially completed.
+        assertEquals(setOf(finished.view!!.observed()!!.id()), GymPartialFinishes.ids(f.db))
+        command(f) { f.model.startFree {} }
+        command(f) { f.model.addExercise(squat) }
+        val id = f.model.state.value.view!!.observed()!!.id()
+        val slot = f.model.state.value.view!!.observed()!!.slots().single()
+        // Preparation follows the open workout: wait for the result that includes Back Squat.
+        val prepared = runBlocking {
+            withTimeoutOrNull(20000) {
+                f.model.state.first {
+                    it.preparation?.workoutKey == id &&
+                        it.preparation?.warmUpFor(slot.id())?.steps?.isNotEmpty() == true
+                }
+            }
+        }
+        val view = f.model.state.value.preparation
+        assertNotNull(
+            "Back Squat ramp-up never delivered for the open workout: key=${view?.workoutKey} " +
+                view?.options?.plans?.entries?.joinToString { (k, v) -> "$k=${v.items.size}" },
+            prepared,
+        )
+        assertTrue(prepared!!.preparation!!.activePlan()!!.items.isNotEmpty())
+        // Stays delivered after further state updates (no cancel/discard loop).
+        val later = command(f) { f.model.refresh() }
+        assertEquals(id, later.preparation?.workoutKey)
+    }
 }

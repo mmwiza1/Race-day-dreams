@@ -83,6 +83,10 @@ public final class BackupManager {
                             .put("version", VERSION)
                             .put("createdAt", clock.instant().toString())
                             .put("data", data);
+            // 0.27 PA26-015: the same integrity value the shared envelope writes and checks.
+            envelope.put(
+                    org.racedaydreams.storage.BackupEnvelopeJson.INTEGRITY,
+                    org.racedaydreams.storage.BackupEnvelopeJson.integrityOf(data.toString()));
             String json = envelope.toString(2);
             checkComplexity(json);
             byte[] bytes = json.getBytes(StandardCharsets.UTF_8);
@@ -156,7 +160,8 @@ public final class BackupManager {
                 if (!key.equals("format")
                         && !key.equals("version")
                         && !key.equals("createdAt")
-                        && !key.equals("data")) {
+                        && !key.equals("data")
+                        && !key.equals(org.racedaydreams.storage.BackupEnvelopeJson.INTEGRITY)) {
                     throw new IOException("This backup contains an unsupported envelope field.");
                 }
             }
@@ -202,9 +207,15 @@ public final class BackupManager {
                 throw new IOException(
                         "Version-nine backup is missing its programme authoring data.");
             Instant.parse(envelope.getString("createdAt"));
+            try {
+                org.racedaydreams.storage.BackupEnvelopeJson.checkIntegrity(json);
+            } catch (IllegalArgumentException changed) {
+                throw new IOException(changed.getMessage(), changed);
+            }
             store.validateSnapshot(envelope.getJSONObject("data"));
             return envelope;
         } catch (JSONException | IllegalArgumentException | DateTimeException error) {
+            org.racedaydreams.storage.BackupEnvelopeJson.reportRejected("validation");
             throw new IOException(
                     "The backup is incomplete or invalid. Your existing data was not changed.",
                     error);

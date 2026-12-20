@@ -734,7 +734,10 @@ public final class GymExecutionBackupTest extends AndroidTestCase {
     }
 
     private static JSONObject object(byte[] bytes) throws Exception {
-        return new JSONObject(new String(bytes, StandardCharsets.UTF_8));
+        var object = new JSONObject(new String(bytes, StandardCharsets.UTF_8));
+        object.remove(
+                "integrity"); // backups before 0.27 and edited fixtures carry no integrity value
+        return object;
     }
 
     private static ByteArrayInputStream input(JSONObject json) {

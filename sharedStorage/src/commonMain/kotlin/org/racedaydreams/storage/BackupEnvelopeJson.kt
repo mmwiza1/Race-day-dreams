@@ -1,5 +1,6 @@
 package org.racedaydreams.storage
 
+import kotlin.jvm.JvmStatic
 import kotlinx.serialization.json.*
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.storage.StoredJson.exactLong
@@ -25,7 +26,7 @@ object BackupEnvelopeJson {
         complexity(text)
         StoredJsonSyntax(text, 32, Int.MAX_VALUE, MAX_STRING_CHARACTERS, ::invalid).validate()
         val envelope = Json.parseToJsonElement(text) as? JsonObject ?: invalid("root object")
-        require(envelope.keys == setOf("format", "version", "createdAt", "data")) {
+        require(envelope.keys == BASE_KEYS || envelope.keys == BASE_KEYS + INTEGRITY) {
             "This backup contains missing or unsupported envelope fields."
         }
         require(envelope.string("format") == FORMAT) { "This is not a Race Day Dreams backup." }
@@ -34,6 +35,9 @@ object BackupEnvelopeJson {
             "This backup version is not supported by this app."
         }
         val data = envelope["data"] as? JsonObject ?: invalid("data object")
+        // 0.27 PA26-015: backups written from 0.27 carry a SHA-256 of their data. Older backups
+        // have none and are still accepted. A mismatch rejects the whole file: no partial restore.
+        checkIntegrity(envelope)
         for ((minimum, sections) in requiredSections) {
             if (version >= minimum)
                 for (section in sections) require(section in data) {
@@ -58,11 +62,69 @@ object BackupEnvelopeJson {
                     put("version", VERSION)
                     put("createdAt", createdAt.toString())
                     put("data", data)
+                    put(INTEGRITY, integrityOf(data.toString()))
                 }
                 .toString()
                 .encodeToByteArray(throwOnInvalidSequence = true)
         inspect(bytes, validateSnapshot)
         return bytes
+    }
+
+    const val INTEGRITY = "integrity"
+    private val BASE_KEYS = setOf("format", "version", "createdAt", "data")
+
+    /**
+     * The integrity value for a data section, from its JSON text. The text is re-read and written
+     * in one canonical form first, so Android (org.json) and shared (kotlinx) writers agree.
+     */
+    @JvmStatic
+    fun integrityOf(dataJson: String): String =
+        "sha256:" + sha256(Json.parseToJsonElement(dataJson).toString())
+
+    /** Rejects a whole document whose data no longer matches its integrity value, if it has one. */
+    @JvmStatic
+    fun checkIntegrity(documentText: String) {
+        val envelope = Json.parseToJsonElement(documentText.removePrefix("\uFEFF")) as? JsonObject
+        if (envelope != null) checkIntegrity(envelope)
+    }
+
+    private fun checkIntegrity(envelope: JsonObject) {
+        val expected = envelope[INTEGRITY] ?: return
+        val data = envelope["data"] as? JsonObject ?: invalid("data object")
+        val matches =
+            expected is JsonPrimitive &&
+                expected.isString &&
+                expected.content == "sha256:" + sha256(data.toString())
+        if (!matches) reportRejected("integrity")
+        require(matches) {
+            "This backup has been changed or damaged since it was created, so it was not restored."
+        }
+    }
+
+    /**
+     * 0.27: records that a backup was refused before anything was replaced. Only the category is
+     * kept: never file names, contents or counts. Best effort; never affects the restore result.
+     */
+    @JvmStatic
+    fun reportRejected(category: String) =
+        org.racedaydreams.domain.diagnostics.Diagnostics.record(
+            org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.PERSISTENCE,
+            "backup_validate",
+            org.racedaydreams.domain.diagnostics.DiagnosticOutcome.FAILED,
+            trigger = "user",
+            errorCategory = category,
+            recoveryAction = "existing-data-left-in-place",
+        )
+
+    private fun sha256(text: String): String {
+        val digest = archiveSha256()
+        try {
+            val bytes = text.encodeToByteArray()
+            digest.update(bytes, 0, bytes.size)
+            return digest.finish().joinToString("") { it.toUByte().toString(16).padStart(2, '0') }
+        } finally {
+            digest.close()
+        }
     }
 
     private val requiredSections =

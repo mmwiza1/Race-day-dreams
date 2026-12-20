@@ -40,6 +40,7 @@ fun sharedCalendarEntries(
             s.strengthSessions,
             s.strengthPlannedDates,
             s.workoutDecisions,
+            s.partialStrengthSessions,
         )
     val authored = s.authoredGymProgramme
     val entries =
@@ -547,7 +548,8 @@ private fun CalendarEntryRow(
         SessionDisc(entry.glyph(), entry.discipline() ?: Discipline.RECOVERY, entry.tone(), 36.dp)
         val status =
             when (entry.state()) {
-                CalendarData.State.COMPLETED -> "Completed"
+                CalendarData.State.COMPLETED ->
+                    if (entry.partial()) "Partially completed" else "Completed"
                 CalendarData.State.NOT_COMPLETED -> "Not completed"
                 CalendarData.State.SKIPPED -> "Skipped by choice"
                 CalendarData.State.MOVED -> "Moved"

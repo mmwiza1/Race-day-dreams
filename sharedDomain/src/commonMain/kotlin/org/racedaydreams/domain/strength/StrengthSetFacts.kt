@@ -327,7 +327,7 @@ object StrengthSetFacts {
                         set,
                         session,
                         index,
-                        working = strength && !set.warmUp() && !dropStage,
+                        working = strength && set.countsAsWorkingSet(),
                         dropStage = dropStage,
                         loadBasis = loadBasis,
                         countBasis = countBasis,

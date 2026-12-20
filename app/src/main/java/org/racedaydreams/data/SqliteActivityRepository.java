@@ -244,7 +244,17 @@ public final class SqliteActivityRepository extends SqliteStoreAccess
                 db.delete("preserved_best_efforts", "provider=? AND record_id=?", source);
                 db.delete("activities", "provider=? AND record_id=?", source);
             }
-            for (ActivityRecord a : upserts) putActivity(db, a, false);
+            // UX26-002: runs the user deleted stay deleted, whatever the import window.
+            java.util.Set<String> excluded = new java.util.HashSet<>();
+            String prefix = "import.excluded." + provider + "/";
+            try (Cursor c =
+                    db.rawQuery(
+                            "SELECT setting_key FROM settings WHERE substr(setting_key,1,?)=?",
+                            new String[] {Integer.toString(prefix.length()), prefix})) {
+                while (c.moveToNext()) excluded.add(c.getString(0).substring(prefix.length()));
+            }
+            for (ActivityRecord a : upserts)
+                if (!excluded.contains(a.source().recordId())) putActivity(db, a, false);
             ContentValues checkpoint = values("provider", provider);
             checkpoint.put("token", nextToken);
             checkpoint.put("updated_at", Instant.now().toString());
@@ -322,6 +332,19 @@ public final class SqliteActivityRepository extends SqliteStoreAccess
         try (Cursor c = db.rawQuery("SELECT id FROM shoes WHERE is_default=1", null)) {
             return c.moveToFirst() ? c.getString(0) : null;
         }
+    }
+
+    /** UX26-002: delete with persistent import exclusion; shared rules. */
+    @Override
+    public void deleteRun(String id) {
+        new SqliteActivities(new AndroidSqlConnection(this::write), Instant::now).deleteRun(id);
+    }
+
+    /** UX26-002: guarded distance/moving-time correction of an app-owned run; shared rules. */
+    @Override
+    public void correctRun(String id, Double distanceMetres, java.time.Duration movingTime) {
+        new SqliteActivities(new AndroidSqlConnection(this::write), Instant::now)
+                .correctRun(id, distanceMetres, movingTime);
     }
 
     public void deleteActivity(String id) {

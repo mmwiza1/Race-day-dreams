@@ -249,7 +249,16 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                 }
         taperDays = min(taperDays, max(0, days(start, end).toInt()))
         val taperStart = end.minusDays(taperDays.toLong())
-        val phases = phases(start, end, race, taperStart, established, weeks)
+        val phases =
+            phases(
+                start,
+                end,
+                race,
+                taperStart,
+                established,
+                weeks,
+                raceSpecificMinimumDays(goal.distance()),
+            )
         val workouts = mutableListOf<PlannedWorkout>()
         val logged = StrengthAnalytics.hardLowerBodyDates(request.strengthSessions())
         // Part 3: future gym days are projected from the runner's own recent logs, not assumed.
@@ -920,7 +929,10 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                 }
             }
         }
-        return TrainingPlan(id, start, end, phases, workouts)
+        return PostRaceRecovery.apply(
+            TrainingPlan(id, start, end, phases, workouts),
+            request.completedRace(),
+        )
     }
 
     companion object {
@@ -1016,6 +1028,16 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                 .firstOrNull { !before(date, it.startDate()) && !after(date, it.endDate()) }
                 ?.kind() ?: TrainingPhase.Kind.FOUNDATION
 
+        /** PA26-026: the shortest race-specific block before the taper, when time allows. */
+        internal fun raceSpecificMinimumDays(distance: RaceDistance): Int =
+            when (distance) {
+                RaceDistance.MARATHON -> 28
+                RaceDistance.HALF_MARATHON -> 21
+                RaceDistance.TEN_K,
+                RaceDistance.FIVE_K -> 14
+                RaceDistance.GENERAL_FITNESS -> 0
+            }
+
         private fun phases(
             start: LocalDate,
             end: LocalDate,
@@ -1023,8 +1045,15 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
             taper: LocalDate,
             established: Boolean,
             weeks: Int,
+            raceSpecificMinimum: Int = 0,
         ): List<TrainingPhase> {
             val result = mutableListOf<TrainingPhase>()
+            // PA26-026: the race-specific block is reserved backwards from the taper, so a plan
+            // regenerated mid-block (shorter horizon) keeps it rather than receiving only the days
+            // left after endurance. It never takes more than 60% of the days before the taper.
+            val reserved =
+                if (race == null) 0L
+                else min(raceSpecificMinimum.toLong(), (days(start, taper) * 6) / 10)
             var previous: TrainingPhase.Kind? = null
             var phaseStart = start
             val horizon = days(start, end) + 1
@@ -1048,10 +1077,23 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                             } else horizon * .3)
                     )
                         TrainingPhase.Kind.FOUNDATION
-                    else if (race == null || index < horizon * .6)
-                        TrainingPhase.Kind.ENDURANCE_DEVELOPMENT
-                    else if (index < horizon * .85) TrainingPhase.Kind.RACE_SPECIFIC
-                    else TrainingPhase.Kind.PEAK
+                    else {
+                        val proportional =
+                            if (race == null || index < horizon * .6)
+                                TrainingPhase.Kind.ENDURANCE_DEVELOPMENT
+                            else if (index < horizon * .85) TrainingPhase.Kind.RACE_SPECIFIC
+                            else TrainingPhase.Kind.PEAK
+                        // The reservation only turns endurance days into race-specific ones; the
+                        // peak days before the taper keep their own phase.
+                        if (
+                            proportional == TrainingPhase.Kind.ENDURANCE_DEVELOPMENT &&
+                                race != null &&
+                                reserved > 0 &&
+                                days(day, taper) <= reserved
+                        )
+                            TrainingPhase.Kind.RACE_SPECIFIC
+                        else proportional
+                    }
                 if (kind != previous) {
                     if (previous != null)
                         result.add(

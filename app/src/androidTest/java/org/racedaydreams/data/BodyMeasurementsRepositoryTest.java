@@ -149,6 +149,8 @@ public final class BodyMeasurementsRepositoryTest extends AndroidTestCase {
         var output = new java.io.ByteArrayOutputStream();
         manager.exportTo(output);
         var envelope = new JSONObject(output.toString("UTF-8"));
+        envelope.remove(
+                "integrity"); // backups before 0.27 and edited fixtures carry no integrity value
         assertEquals(14, envelope.getInt("version"));
         manager.restoreFrom(new java.io.ByteArrayInputStream(output.toByteArray()));
         assertEquals(before, body.heights(20, 0));

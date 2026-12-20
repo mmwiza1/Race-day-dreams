@@ -28,6 +28,8 @@ fun SharedStrengthTodayScreen(
     openSession: (String) -> Unit,
     gymNow: (() -> Unit)? = null,
     week: List<WeekDay> = emptyList(),
+    /** 0.27 10C: programmed sessions this week that were finished early (shown as "partly"). */
+    partlyDoneThisWeek: Int = 0,
 ) {
     CoachPage {
         TodayHeader(dateLabel)
@@ -174,7 +176,9 @@ fun SharedStrengthTodayScreen(
                         add(
                             Stat(
                                 "Programmed sessions done",
-                                "${summary.completedThisWeek()} / ${summary.plannedThisWeek()}",
+                                "${summary.completedThisWeek()} / ${summary.plannedThisWeek()}" +
+                                    if (partlyDoneThisWeek > 0) " · $partlyDoneThisWeek partly"
+                                    else "",
                             )
                         )
                     add(Stat("Workouts recorded", "${summary.actualWorkoutsThisWeek()}"))
@@ -222,5 +226,30 @@ private fun ExercisePreview(names: List<String>) {
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(start = 36.dp),
             )
+    }
+}
+
+/**
+ * 0.27 10C: how many programmed sessions linked this week were finished early. Counted the same way
+ * as the calendar and widget: a linked actual workout whose execution finished as partial.
+ */
+object StrengthPartialWeek {
+    fun count(state: CoachUiState, weekStart: org.racedaydreams.domain.time.LocalDate?): Int {
+        weekStart ?: return 0
+        if (state.partialStrengthSessions.isEmpty()) return 0
+        val end = weekStart.toEpochDay() + 6
+        val byId = state.strengthSessions.associateBy { it.id() }
+        return state.gymLinks.values
+            .filter { it.actualSessionId() in state.partialStrengthSessions }
+            .mapNotNull { byId[it.actualSessionId()] }
+            .count {
+                val day =
+                    org.racedaydreams.domain.time.CalendarDates.atOffset(
+                            it.startedAt(),
+                            it.offset(),
+                        )
+                        .toEpochDay()
+                day in weekStart.toEpochDay()..end
+            }
     }
 }

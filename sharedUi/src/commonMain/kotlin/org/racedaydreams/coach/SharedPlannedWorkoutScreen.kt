@@ -129,8 +129,7 @@ fun SharedPlannedWorkoutScreen(
                     version.goalSnapshot().raceGoal().distance().kilometres(),
                 )
             val upcoming =
-                workout.date().toEpochDay() >= dates.today().toEpochDay() &&
-                    state.activities.none { it.plannedWorkoutId() == workout.id() }
+                PlannedRunPreparationGate.upcoming(workout, dates.today(), state.activities)
             if (preparation != null && upcoming)
                 RunningPreparationPanel(
                     preparation,
@@ -506,4 +505,18 @@ private fun SharedCompletionForm(
             },
         )
     }
+}
+
+/**
+ * 0.27 PA26-024: whether a planned run shows the optional preparation panel (upcoming and not yet
+ * recorded) or the routine link. Pure, so both states are tested on fixed dates.
+ */
+object PlannedRunPreparationGate {
+    fun upcoming(
+        workout: PlannedWorkout,
+        today: org.racedaydreams.domain.time.LocalDate,
+        activities: List<org.racedaydreams.domain.activity.ActivityRecord>,
+    ): Boolean =
+        workout.date().toEpochDay() >= today.toEpochDay() &&
+            activities.none { it.plannedWorkoutId() == workout.id() }
 }

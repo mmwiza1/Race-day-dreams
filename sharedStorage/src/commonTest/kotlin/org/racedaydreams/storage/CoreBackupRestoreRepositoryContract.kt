@@ -28,6 +28,39 @@ abstract class CoreBackupRestoreRepositoryContract {
     }
 
     @Test
+    fun deletedImportExclusionSurvivesBackupAndRestore() = storage { source, target ->
+        val activities = SqliteActivities(source) { at }
+        val watch =
+            ActivityRecord(
+                "watch",
+                SourceIdentity("health-connect", "hc-record-1", "com.example.watch"),
+                StoredInstant.parse("2026-11-10T07:00:00Z"),
+                StoredInstant.parse("2026-11-10T07:30:00Z"),
+                Offsets.ofTotalSeconds(0),
+                null,
+                5000.0,
+                Durations.ofSeconds(1800),
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                emptyList(),
+                emptyList(),
+                null,
+                null,
+            )
+        activities.applyImport("health-connect", listOf(watch), emptyList(), "one")
+        activities.deleteRun("watch")
+        SqliteCoreBackupRestore(target).populate(SqliteCoreBackup(source).snapshot().core)
+        val restored = SqliteActivities(target) { at }
+        restored.applyImport("health-connect", listOf(watch), emptyList(), null)
+        assertTrue(restored.activities().isEmpty())
+        assertEquals(setOf("hc-record-1"), restored.excludedImports("health-connect"))
+    }
+
+    @Test
     fun previousBackupWithoutProgressKeepsExplicitGreenSettings() = storage { source, target ->
         val settings = SqliteSettings(source)
         DisciplineColours.save(settings, ColourDiscipline.SETTINGS, AccentColour.GREEN)

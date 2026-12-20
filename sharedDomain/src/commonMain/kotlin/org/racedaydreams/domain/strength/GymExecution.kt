@@ -404,7 +404,7 @@ data class GymExecution(
                     sets.count {
                         it.slotId() == slot.id() &&
                             it.exercise() == slot.exercise() &&
-                            !it.actual().warmUp()
+                            it.actual().countsAsWorkingSet()
                     }
                 if (performed < expected) return true
             }

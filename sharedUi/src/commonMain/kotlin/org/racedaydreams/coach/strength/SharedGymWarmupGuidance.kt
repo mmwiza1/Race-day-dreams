@@ -25,6 +25,8 @@ fun GymWarmupGuidanceCard(
     exerciseId: String,
     sets: WarmUpSets?,
     recorded: Boolean,
+    /** UX26-020: shown when [sets] is null, naming the actual cause. */
+    unavailableReason: String? = null,
     enabled: Boolean,
     massUnit: MassUnit,
     onUse: (WarmUpSets, WarmUpStep) -> Unit,
@@ -52,7 +54,8 @@ fun GymWarmupGuidanceCard(
         if (!open) return@SemanticCard
         if (sets == null)
             Text(
-                "No warm-up sets are suggested for this exercise now: it follows a movement you have already prepared, or preparation is skipped or hidden. You can still enter your own warm-up set.",
+                (unavailableReason ?: "No warm-up sets are suggested for this exercise now.") +
+                    " You can still enter your own warm-up set.",
                 style = MaterialTheme.typography.bodyMedium,
             )
         else {

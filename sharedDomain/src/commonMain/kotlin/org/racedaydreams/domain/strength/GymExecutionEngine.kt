@@ -284,7 +284,9 @@ class GymExecutionEngine private constructor(private var state: GymExecution) {
     fun workingSets(slotId: String?): Int {
         val selected = slot(slotId)
         return state.actualSets().count {
-            it.slotId() == slotId && it.exercise() == selected.exercise() && !it.actual().warmUp()
+            it.slotId() == slotId &&
+                it.exercise() == selected.exercise() &&
+                it.actual().countsAsWorkingSet()
         }
     }
 

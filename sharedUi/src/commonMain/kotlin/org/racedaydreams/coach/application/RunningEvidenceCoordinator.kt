@@ -60,6 +60,54 @@ class RunningEvidenceCoordinator(
             activities.reviewDuplicateRun(activityId, otherId, choice)
         }
 
+    /** UX26-002: deletes a saved run; an imported run is never re-imported. */
+    fun deleteRun(activityId: String, onSuccess: () -> Unit = {}) =
+        operations.submit(
+            "Run deleted. Weekly totals and personal bests were updated.",
+            onSuccess,
+        ) {
+            val op =
+                org.racedaydreams.domain.diagnostics.Diagnostics.begin(
+                    org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.PERSISTENCE,
+                    "run_delete",
+                    trigger = "user",
+                )
+            val provider = activities.activityDetail(activityId)?.source()?.provider()
+            try {
+                activities.deleteRun(activityId)
+                op.event(
+                    org.racedaydreams.domain.diagnostics.DiagnosticOutcome.COMPLETED,
+                    context = mapOf("provider" to provider),
+                )
+            } catch (error: Exception) {
+                op.fail(error, context = mapOf("provider" to provider), errorCategory = "storage")
+                throw error
+            }
+        }
+
+    /** UX26-002: corrects distance and/or moving time of a run entered or recorded in the app. */
+    fun correctRun(activityId: String, distanceMetres: Double?, movingTime: Duration?) =
+        operations.submit("Run corrected. Weekly totals and personal bests were updated.") {
+            val op =
+                org.racedaydreams.domain.diagnostics.Diagnostics.begin(
+                    org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.PERSISTENCE,
+                    "run_correct",
+                    trigger = "user",
+                )
+            val context =
+                mapOf("distance" to (distanceMetres != null), "time" to (movingTime != null))
+            try {
+                activities.correctRun(activityId, distanceMetres, movingTime)
+                op.event(
+                    org.racedaydreams.domain.diagnostics.DiagnosticOutcome.COMPLETED,
+                    context = context,
+                )
+            } catch (error: Exception) {
+                op.fail(error, context = context, errorCategory = "validation")
+                throw error
+            }
+        }
+
     fun removeLocalDuplicate(activityId: String, otherId: String) =
         operations.submit("Local duplicate removed.") {
             activities.deleteReviewedLocalDuplicate(activityId, otherId)

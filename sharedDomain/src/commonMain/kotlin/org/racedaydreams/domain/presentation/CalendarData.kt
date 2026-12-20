@@ -1,5 +1,6 @@
 package org.racedaydreams.domain.presentation
 
+import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 import org.racedaydreams.domain.*
 import org.racedaydreams.domain.activity.ActivityRecord
@@ -28,12 +29,16 @@ object CalendarData {
         SKIPPED,
     }
 
-    data class Entry(
+    data class Entry
+    @JvmOverloads
+    constructor(
         private val category: Category?,
         private val state: State?,
         private val label: String?,
         private val id: String?,
         private val activityId: String?,
+        /** UX26-013: a strength workout finished early (saved as partially completed). */
+        private val partial: Boolean = false,
     ) {
         fun category(): Category? = category
 
@@ -45,10 +50,14 @@ object CalendarData {
 
         fun activityId(): String? = activityId
 
-        fun description(): String = "$label: ${state!!.name.lowercase().replace('_',' ')}"
+        fun partial(): Boolean = partial
+
+        fun description(): String =
+            "$label: " +
+                if (partial) "partially completed" else state!!.name.lowercase().replace('_', ' ')
 
         override fun toString(): String =
-            "Entry[category=$category, state=$state, label=$label, id=$id, activityId=$activityId]"
+            "Entry[category=$category, state=$state, label=$label, id=$id, activityId=$activityId, partial=$partial]"
     }
 
     @JvmStatic
@@ -130,6 +139,7 @@ object CalendarData {
         date.getYear() != month.getYear() || date.getMonthValue() != month.getMonthValue()
 
     @JvmStatic
+    @JvmOverloads
     fun day(
         date: LocalDate,
         today: LocalDate,
@@ -139,6 +149,7 @@ object CalendarData {
         strength: List<StrengthSession>,
         strengthLinks: Map<String, LocalDate>,
         decisions: List<WorkoutDecision>,
+        partialStrength: Set<String> = emptySet(),
     ): List<Entry> {
         val out = mutableListOf<Entry>()
         val represented = mutableSetOf<String>()
@@ -212,6 +223,7 @@ object CalendarData {
                     else "Strength",
                     s.id(),
                     null,
+                    s.id() in partialStrength,
                 )
             )
         if (
@@ -233,6 +245,7 @@ object CalendarData {
                         "Strength · completed on ${formatGymProgrammeDate(strengthDate(s))}",
                         s.id(),
                         null,
+                        s.id() in partialStrength,
                     )
                 )
         }

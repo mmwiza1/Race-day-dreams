@@ -41,7 +41,11 @@ object RecordedWeekAggregation {
                 if (date.toEpochDay() > today.toEpochDay()) continue
                 count++
                 days.add(date)
-                val metres = activity.distanceMetres()
+                // PA26-017: an impossible imported summary still counts as a run, distance unknown.
+                val metres =
+                    activity.distanceMetres()?.takeUnless {
+                        RecordingEvidence.implausibleSummary(activity)
+                    }
                 if (metres == null) unknown++
                 else {
                     distance += metres

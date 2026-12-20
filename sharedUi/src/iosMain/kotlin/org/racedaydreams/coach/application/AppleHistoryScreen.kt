@@ -189,6 +189,16 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
                     )
                     SharedRecordedHeartRateSummary(run) { it.toString().removeSuffix(".0") }
                     AppleSavedDreamRoute(session, id)
+                    // UX26-002: delete or correct the run (shared rules and UI).
+                    org.racedaydreams.coach.SharedRunManagement(
+                        run,
+                        imperial,
+                        state.busy,
+                        { metres, moving ->
+                            session.services.runningEvidence.correctRun(run.id(), metres, moving)
+                        },
+                        { session.services.runningEvidence.deleteRun(run.id()) },
+                    )
                     if (run.source().provider() == "rdd") {
                         val mode by
                             produceState<String?>(null, id) {

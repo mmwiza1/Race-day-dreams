@@ -260,7 +260,7 @@ fun SharedGymWorkoutScreen(
                             }
                             .firstOrNull()
                     }
-                val working = currentSets.count { !it.actual().warmUp() }
+                val working = currentSets.count { it.actual().countsAsWorkingSet() }
                 val target = slot.target()
                 val countsAsStrength =
                     ExerciseCatalog.countsTowardsStrengthAnalytics(slot.exercise().id())
@@ -595,6 +595,15 @@ fun SharedGymWorkoutScreen(
                         slotId = slot.id(),
                         exerciseId = slot.exercise().id(),
                         sets = state.preparation?.warmUpFor(slot.id()),
+                        unavailableReason =
+                            state.preparation
+                                ?.takeIf { it.workoutKey == execution.id() }
+                                ?.warmUpUnavailableReason(
+                                    slot.id(),
+                                    slot.exercise().name(),
+                                    slot.exercise().measurement().usesLoad(),
+                                    currentSets.any { !it.actual().warmUp() },
+                                ) ?: GymWarmupReasons.GENERATING,
                         recorded = currentSets.any { it.actual().warmUp() },
                         enabled = canEdit,
                         massUnit = state.massUnit,
@@ -1075,7 +1084,7 @@ private fun GymCompletion(
         )
     } else {
         val sets = execution.actualSets()
-        val working = sets.count { !it.actual().warmUp() }
+        val working = sets.count { it.actual().countsAsWorkingSet() }
         val exercises = sets.map { it.exercise() }.distinct().size
         StrengthStatRow(
             listOf(

@@ -198,4 +198,59 @@ class BackupEnvelopeJsonTest {
             assertFalse(called)
         }
     }
+
+    // 0.27 PA26-015
+    @Test
+    fun exportCarriesIntegrityAndAChangedOrRenamedFieldRejectsTheWholeFile() {
+        val data = JsonObject(data(14) + mapOf("note" to JsonPrimitive("kept")))
+        val encoded = BackupEnvelopeJson.encode(data, at) {}.decodeToString()
+        assertTrue(encoded.contains("\"integrity\":\"sha256:"))
+        val renamed = encoded.replace("\"note\"", "\"notes\"")
+        val error =
+            assertFailsWith<IllegalArgumentException> { inspect(renamed.encodeToByteArray()) }
+        assertTrue(error.message!!.contains("changed or damaged"))
+        assertFailsWith<IllegalArgumentException> { BackupEnvelopeJson.checkIntegrity(renamed) }
+        BackupEnvelopeJson.checkIntegrity(encoded)
+    }
+
+    @Test
+    fun backupsWithoutIntegrityFromEarlierVersionsAreStillAccepted() {
+        assertEquals(1, inspect(bytes()).version)
+        BackupEnvelopeJson.checkIntegrity(bytes().decodeToString())
+    }
+
+    @Test
+    fun integrityIsIndependentOfWhitespaceSoAndroidPrettyPrintedBackupsVerify() {
+        val data = data(14)
+        val pretty = data.toString().replace(",", ",\n  ")
+        val doc =
+            """{"format":"race-day-dreams-backup","version":14,"createdAt":"$at","data":$pretty,""" +
+                """"integrity":"${BackupEnvelopeJson.integrityOf(pretty)}"}"""
+        assertEquals(14, inspect(doc.encodeToByteArray()).version)
+    }
+
+    @Test
+    fun aRejectedBackupIsRecordedForDiagnosticsWithoutItsContents() {
+        val events = mutableListOf<org.racedaydreams.domain.diagnostics.DiagnosticEvent>()
+        val previous = org.racedaydreams.domain.diagnostics.Diagnostics.sink
+        org.racedaydreams.domain.diagnostics.Diagnostics.sink =
+            object : org.racedaydreams.domain.diagnostics.DiagnosticSink {
+                override fun nowMillis() = 0L
+
+                override fun record(event: org.racedaydreams.domain.diagnostics.DiagnosticEvent) {
+                    events += event
+                }
+            }
+        try {
+            val encoded = BackupEnvelopeJson.encode(data(14), at) {}.decodeToString()
+            val edited = encoded.replace("\"climbing\":{}", "\"climbing\":{\"x\":1}")
+            assertFailsWith<IllegalArgumentException> { inspect(edited.encodeToByteArray()) }
+        } finally {
+            org.racedaydreams.domain.diagnostics.Diagnostics.sink = previous
+        }
+        val event = events.single()
+        assertEquals("backup_validate", event.operation)
+        assertEquals("integrity", event.errorCategory)
+        assertTrue(event.context.isEmpty())
+    }
 }
