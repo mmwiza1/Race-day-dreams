@@ -502,9 +502,11 @@ class CatalogueCorrectionsContractTest {
             points.single { it.key()!!.kind() == StrengthRecords.Kind.HEAVIEST_LOAD }.value()
         assertEquals(80.0, heaviest(rowBest))
         assertEquals(70.0, heaviest(twinBest))
-        // "row" estimated 1RM before 0.24 and still does; nothing is merged or moved.
+        // "row" estimated 1RM before 0.24 and still does; stored records are never merged or moved.
+        // 0.27 PA26-006: the visible twin now estimates too (it is the same lift), and the
+        // exercise analytics view reads both identities together (LegacyTwinAnalytics027Test).
         assertTrue(rowBest.any { it.estimated() })
-        assertTrue(twinBest.none { it.estimated() })
+        assertTrue(twinBest.any { it.estimated() })
     }
 
     @Test

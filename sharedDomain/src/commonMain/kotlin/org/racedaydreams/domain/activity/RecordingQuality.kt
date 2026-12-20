@@ -189,7 +189,28 @@ object RecordingEvidence {
         of(activity) == Evidence.PARTIAL || of(activity) == Evidence.TIME_ONLY
 
     /** Distance and everything derived from it (mileage, shoes, PBs, trends, predictions). */
-    @JvmStatic fun countsDistance(activity: ActivityRecord): Boolean = !limited(activity)
+    @JvmStatic
+    fun countsDistance(activity: ActivityRecord): Boolean =
+        !limited(activity) && !implausibleSummary(activity)
+
+    /**
+     * 0.27 PA26-017: an imported or manual summary whose whole-run average speed is above the
+     * running limit live recording already enforces (12 m/s, faster than any human running pace
+     * over any distance) cannot be a run as recorded. The run, its date and duration are kept and
+     * shown; only its distance is treated as unknown in totals, PBs, comparisons and plan inputs.
+     * App recordings are not affected: their samples are already checked against this limit.
+     */
+    @JvmStatic
+    fun implausibleSummary(activity: ActivityRecord): Boolean {
+        if (of(activity) != Evidence.EXTERNAL) return false
+        val metres = activity.distanceMetres() ?: return false
+        val seconds = activity.elapsedTime().toMillis() / 1000.0
+        if (metres <= 0 || seconds <= 0) return false
+        return metres / seconds > MAX_RUNNING_SPEED_METRES_PER_SECOND
+    }
+
+    /** The same limit as live recording's sample check. */
+    const val MAX_RUNNING_SPEED_METRES_PER_SECOND = 12.0
 
     /** Duration is genuinely measured by the clock and always counts. */
     @JvmStatic fun countsDuration(activity: ActivityRecord): Boolean = true

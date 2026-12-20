@@ -136,6 +136,9 @@ fun sharedRecordingQualityNotice(
     activity: ActivityRecord,
     formatDistance: (Double) -> String,
 ): String? {
+    if (RecordingEvidence.implausibleSummary(activity))
+        return "This imported distance is faster than any possible running pace, so it is not " +
+            "counted in distance totals, PBs or your plan. The run and its time are kept."
     val quality = activity.recordingQuality() ?: return null
     val acquisition =
         if (quality.acquisitionMillis > RecordingQualityAssessor.ACQUISITION_GRACE_MILLIS)
