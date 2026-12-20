@@ -69,6 +69,14 @@ fun ActivityDetailScreen(state: CoachUiState, model: CoachViewModel, id: String?
                 }
         }
     val activity = retained ?: state.activities.firstOrNull { it.id() == id }
+    var deleted by rememberSaveable(id) { mutableStateOf(false) }
+    if (deleted) {
+        CoachPage {
+            CoachHeading("Run deleted")
+            Text("Weekly totals, personal bests and shoe distance no longer include this run.")
+        }
+        return
+    }
     if (activity == null) {
         CoachPage {
             CoachHeading("Activity unavailable")
@@ -129,6 +137,13 @@ fun ActivityDetailScreen(state: CoachUiState, model: CoachViewModel, id: String?
             ) {
                 model.runningEvidence.shoeDiscomfort(activity.id(), it)
             }
+        SharedRunManagement(
+            activity,
+            state.profile?.preferences()?.units() == UnitSystem.IMPERIAL,
+            state.busy,
+            { metres, moving -> model.runningEvidence.correctRun(activity.id(), metres, moving) },
+            { model.runningEvidence.deleteRun(activity.id()) { deleted = true } },
+        )
         ExpressiveSection("Source and measurements", Glyph.LIST, ChartHue.TEAL) {
             activity.elevationGainMetres()?.let {
                 Text("Recorded elevation gain: ${decimal(it)} m")

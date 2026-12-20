@@ -598,7 +598,12 @@ fun SharedGymWorkoutScreen(
                         unavailableReason =
                             state.preparation
                                 ?.takeIf { it.workoutKey == execution.id() }
-                                ?.warmUpUnavailableReason(slot.id())
+                                ?.warmUpUnavailableReason(
+                                    slot.id(),
+                                    slot.exercise().name(),
+                                    slot.exercise().measurement().usesLoad(),
+                                    currentSets.any { !it.actual().warmUp() },
+                                )
                                 ?: GymWarmupReasons.GENERATING,
                         recorded = currentSets.any { it.actual().warmUp() },
                         enabled = canEdit,

@@ -465,6 +465,63 @@ abstract class ActivityRepositoryContract {
         }
 
     @Test
+    fun deletedImportedRunStaysExcludedFromIncrementalAndFullHistoryImports(): Unit =
+        storage { db, activities, _ ->
+            val watch = activity("watch", "health-connect")
+            val other = activity("other", "health-connect", CalendarDates.of(2026, 11, 14).let {
+                StoredInstant.parse("2026-11-14T09:00:00Z")
+            })
+            activities.applyImport("health-connect", listOf(watch), emptyList(), "one")
+            activities.saveActivityNotes(watch.id(), "junk", 3.0)
+            assertTrue(db.query("SELECT * FROM best_efforts").isNotEmpty())
+            activities.deleteRun(watch.id())
+            assertTrue(activities.activities().isEmpty())
+            assertTrue(db.query("SELECT * FROM best_efforts").isEmpty())
+            assertTrue(db.query("SELECT * FROM activity_annotations").isEmpty())
+            assertEquals(setOf(watch.source().recordId()), activities.excludedImports("health-connect"))
+            // Incremental re-delivery, then a full-history fallback (no token) with a new run.
+            activities.applyImport("health-connect", listOf(watch), emptyList(), "two")
+            assertTrue(activities.activities().isEmpty())
+            activities.applyImport("health-connect", listOf(watch, other), emptyList(), null)
+            assertEquals(listOf(other.id()), activities.activities().map { it.id() })
+            // Exclusion is per provider record, not per provider.
+            assertTrue(activities.excludedImports("healthkit").isEmpty())
+        }
+
+    @Test
+    fun deletingAnAppRunLeavesNoImportExclusion(): Unit = storage { db, activities, _ ->
+        val manual = activity("manual-run", "manual")
+        activities.upsertManualActivity(manual)
+        activities.deleteRun(manual.id())
+        assertTrue(activities.activities().isEmpty())
+        assertTrue(
+            db.query("SELECT * FROM settings WHERE setting_key LIKE 'import.excluded.%'").isEmpty()
+        )
+        assertFails { activities.deleteRun(manual.id()) }
+    }
+
+    @Test
+    fun correctingAnAppRunUpdatesTotalsAndBestEffortsButImportsStayAsReported(): Unit =
+        storage { db, activities, _ ->
+            val manual = activity("manual-run", "manual", sampled = false)
+            activities.upsertManualActivity(manual)
+            activities.correctRun(manual.id(), 5000.0, Durations.ofSeconds(590))
+            val corrected = activities.activityDetail(manual.id())!!
+            assertEquals(5000.0, corrected.distanceMetres())
+            assertEquals(Durations.ofSeconds(590), corrected.movingTime())
+            assertEquals("provider note", corrected.notes())
+            // Time only: distance unchanged.
+            activities.correctRun(manual.id(), null, Durations.ofSeconds(580))
+            assertEquals(5000.0, activities.activityDetail(manual.id())!!.distanceMetres())
+            assertFails { activities.correctRun(manual.id(), null, Durations.ofSeconds(601)) }
+            assertFails { activities.correctRun(manual.id(), 0.0, null) }
+            val watch = activity("watch", "health-connect")
+            activities.applyImport("health-connect", listOf(watch), emptyList(), "one")
+            assertFails { activities.correctRun(watch.id(), 4000.0, null) }
+            assertEquals(3000.0, activities.activityDetail(watch.id())!!.distanceMetres())
+        }
+
+    @Test
     fun sourceDeletionKeepsOverridesButExplicitDeletionRemovesThem(): Unit =
         storage { db, activities, _ ->
             val original = activity(provider = "healthkit")

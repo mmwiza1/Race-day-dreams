@@ -129,6 +129,16 @@ public final class FeatureStore extends SqliteStoreAccess
     }
 
     @Override
+    public void deleteRun(String id) {
+        activities.deleteRun(id);
+    }
+
+    @Override
+    public void correctRun(String id, Double distanceMetres, java.time.Duration movingTime) {
+        activities.correctRun(id, distanceMetres, movingTime);
+    }
+
+    @Override
     public void applyImport(
             String provider,
             List<ActivityRecord> upserts,

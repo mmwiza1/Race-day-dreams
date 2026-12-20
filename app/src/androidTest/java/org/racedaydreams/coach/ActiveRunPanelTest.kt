@@ -46,6 +46,36 @@ class ActiveRunPanelTest {
         compose.runOnIdle { assertEquals(listOf("PAUSE", "FINISH"), commands) }
     }
 
+    /** UX26-030: an accidental recording can be discarded, only after a second confirmation. */
+    @Test
+    fun discardNeedsConfirmationAndWarnsUnderOneHundredMetres() {
+        val commands = mutableListOf<String>()
+        compose.setContent {
+            RaceDayTheme(dynamicColour = false) {
+                ActiveRunPanel(
+                    RunMetricsEngine.Status(40.0, 159000, 159000, null, "GPS ready", false),
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    false,
+                    commands::add,
+                )
+            }
+        }
+        compose.onNodeWithText("Finish & save").performClick()
+        compose.onNodeWithText("Discard run").performClick()
+        compose.onNodeWithText("Discard this run?").assertIsDisplayed()
+        compose.onNodeWithText("Less than 100 m has been recorded.", substring = true).assertExists()
+        compose.onNodeWithText("Keep recording").performClick()
+        compose.runOnIdle { assertTrue(commands.isEmpty()) }
+        compose.onNodeWithText("Finish & save").performClick()
+        compose.onNodeWithText("Discard run").performClick()
+        compose.onAllNodesWithText("Discard run").onLast().performClick()
+        compose.runOnIdle { assertEquals(listOf("DISCARD"), commands) }
+    }
+
     @Test
     fun largeTextKeepsControlsVisibleAndDoesNotInventWeakSignalPace() {
         compose.setContent {
