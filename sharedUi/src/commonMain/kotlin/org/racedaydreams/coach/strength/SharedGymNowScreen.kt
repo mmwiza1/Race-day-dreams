@@ -849,7 +849,8 @@ private fun OneOffWorkoutPicker(
                 caption =
                     "Your workout · " +
                         exerciseCount(suggestion.definition().slots().size) +
-                        " · about $minutes min",
+                        " · about ${state.generatedEstimateMinutes ?: minutes} min" +
+                        (if (state.generatedEstimateMinutes != null && state.generatedEstimateMinutes != minutes) " estimated ($minutes requested)" else ""),
             )
         }
         FlowRow(

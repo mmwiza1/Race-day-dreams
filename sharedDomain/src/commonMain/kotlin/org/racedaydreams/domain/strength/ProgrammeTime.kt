@@ -19,13 +19,47 @@ import org.racedaydreams.domain.strength.ExerciseMetadata.Role
  * that do not fit are skipped rather than squeezed in, so a session is never padded to the minute.
  */
 internal object ProgrammeTime {
-    const val MAX_EXERCISES: Int = 8
+    /**
+     * 0.28 PA26-002: the exercise limit grows with the session instead of a fixed eight, so a
+     * 60–75-minute session is not capped at the content of a 45-minute one.
+     */
+    fun maxExercises(minutes: Int): Int =
+        when {
+            minutes <= 30 -> 6
+            minutes <= 45 -> 8
+            else -> 10
+        }
 
     /**
-     * Working sets per session never exceed 21 (seven exercises of three sets), however long the
-     * session: longer sessions gain rest and accessories, not unlimited volume.
+     * 0.28 PA26-002: working sets per session are bounded by experience and priority rather than
+     * a single 21-set cap. Heuristic product limits, informed by (not derived from) the ACSM 2009
+     * progression position stand and dose-response meta-analyses (Schoenfeld et al. 2017): newer
+     * lifters progress on modest volume, so a beginner is never filled past 16 sets; running-first
+     * athletes keep strength volume low to protect running quality.
      */
-    const val MAX_SESSION_SETS: Int = 21
+    fun maxSessionSets(experience: GymProgramme.Experience, runningFirst: Boolean): Int =
+        when {
+            runningFirst -> 16
+            experience == GymProgramme.Experience.BEGINNER -> 16
+            experience == GymProgramme.Experience.INTERMEDIATE -> 24
+            else -> 28
+        }
+
+    /**
+     * 0.28 PA26-002: the most sets the duration fill may give one exercise. Accessories stay at
+     * three below 60 minutes; main lifts, and accessories in longer sessions, may reach four for intermediate and experienced lifters.
+     */
+    fun maxSetsPerExercise(
+        experience: GymProgramme.Experience,
+        runningFirst: Boolean,
+        accessory: Boolean,
+        minutes: Int = 45,
+    ): Int =
+        when {
+            runningFirst || experience == GymProgramme.Experience.BEGINNER -> 3
+            accessory && minutes < 60 -> 3
+            else -> 4
+        }
 
     fun warmUpSeconds(minutes: Int): Int = if (minutes <= 20) 180 else 300
 
@@ -64,21 +98,39 @@ internal object ProgrammeTime {
 
     fun power(id: String): Boolean = ExerciseMetadataCatalog.find(id)?.primaryRole() == Role.POWER
 
-    fun exerciseSeconds(prescription: GymProgramme.Prescription): Int {
-        val id = prescription.exerciseId()
+    fun exerciseSeconds(prescription: GymProgramme.Prescription): Int =
+        exerciseSeconds(
+            prescription.exerciseId(),
+            prescription.sets(),
+            prescription.minimumReps(),
+            prescription.maximumReps(),
+            prescription.seconds(),
+            prescription.metres(),
+            prescription.restSeconds(),
+        )
+
+    /** The same model for any target, including a saved workout's slot (0.28 PA26-001). */
+    fun exerciseSeconds(
+        id: String,
+        sets: Int,
+        minimumReps: Int,
+        maximumReps: Int,
+        seconds: Int?,
+        metres: Double?,
+        restSeconds: Int,
+    ): Int {
         val definition = ExerciseCatalog.definition(id)
         var work =
             when {
-                prescription.seconds() != null -> prescription.seconds()!! + 15
-                prescription.metres() != null -> 60
-                else -> (prescription.minimumReps() + prescription.maximumReps()) * 3 / 2 + 15
+                seconds != null -> seconds + 15
+                metres != null -> 60
+                else -> (minimumReps + maximumReps) * 3 / 2 + 15
             }
         if (ExerciseConventions.count(id) == ExerciseConventions.Count.EACH_SIDE) work *= 2
-        val sets = prescription.sets()
         val transition = if (barbell(id)) 120 else 60
         val loaded = definition?.exercise()?.measurement()?.usesLoad() == true
         val rampUp = if (loaded && !accessory(id)) 90 else 0
-        return sets * work + (sets - 1) * prescription.restSeconds() + transition + rampUp
+        return sets * work + (sets - 1).coerceAtLeast(0) * restSeconds + transition + rampUp
     }
 
     fun sessionSeconds(minutes: Int, prescriptions: List<GymProgramme.Prescription>): Int =

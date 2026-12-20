@@ -73,7 +73,7 @@ fun SharedStrengthTodayScreen(
                 StatRow(
                     listOf(
                         Stat("Exercises", "${session.exercises().size}"),
-                        Stat("Up to", "${requireNotNull(legacyMinutes)}", "min"),
+                        Stat("About", "${session.estimatedMinutes(requireNotNull(legacyMinutes))}", "min"),
                     )
                 )
                 ExercisePreview(

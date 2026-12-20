@@ -53,6 +53,17 @@ internal object GenerationReview {
                 "Intermediate single-arm horizontal pull using one dumbbell.",
             "standing-bilateral-staggered-stance-dumbbell-row" to
                 "Intermediate bilateral horizontal pull using a matched pair.",
+            // 0.28 PA26-003: Q-Rope exercises counted as ordinary repetitions, so the generator's
+            // rep targets describe them. They need the Q-Rope selected and log a rope setting,
+            // never kg. Hand-over-hand draws, which count total pulls, stay retained.
+            "q-rope-alternating-hammer-curl" to
+                "Q-Rope biceps accessory when a Q-Rope is selected; rope setting, not kg.",
+            "q-rope-alternating-triceps-pressdown" to
+                "Q-Rope triceps accessory when a Q-Rope is selected; rope setting, not kg.",
+            "q-rope-split-stance-chest-press" to
+                "Q-Rope horizontal push when a Q-Rope is selected; rope setting, not kg.",
+            "q-rope-low-anchor-squat" to
+                "Q-Rope-resisted squat when a Q-Rope is selected; rope setting, not kg.",
         )
 
     /** Retained outside automatic generation, with the reason. */
@@ -115,7 +126,9 @@ internal object GenerationReview {
             "jumping-lunge-jump-squat-combination" to
                 "The landing sequence needs explicit impact and experience decisions.",
         ) +
-            CatalogueAdditions025.ids().filter(RopeEquipment::isSpecialistExercise).associateWith {
+            CatalogueAdditions025.ids()
+                .filter { RopeEquipment.isSpecialistExercise(it) && it !in approved }
+                .associateWith {
                 "Specialist anchor and setting-dependent targets need manual selection."
             } +
             MobilityCatalogue025.ids().associateWith {

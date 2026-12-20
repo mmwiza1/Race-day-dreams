@@ -183,10 +183,10 @@ class Generation025Test {
                 assertTrue(estimate <= 75, "${s.title()} $goal $estimate")
                 assertTrue(
                     estimate * 10 >= 75 * 7 ||
-                        programme.tradeoffs().any { it.contains("is estimated at about") },
+                        programme.tradeoffs().any { it.contains("Estimated about") },
                     "${s.title()} $goal $estimate",
                 )
-                assertTrue(s.exercises().sumOf { it.sets() } <= ProgrammeTime.MAX_SESSION_SETS)
+                assertTrue(s.exercises().sumOf { it.sets() } <= ProgrammeTime.maxSessionSets(GymProgramme.Experience.EXPERIENCED, false))
                 assertEquals(s.exercises().size, s.exercises().map { it.exerciseId() }.toSet().size)
             }
         }
@@ -254,10 +254,16 @@ class Generation025Test {
     @Test
     fun lighterWeeksAreAdaptiveNotUnconditional() {
         val base = settings()
-        fun lighter(programme: GymProgramme, index: Int) =
-            week(programme, index)
+        // 0.28: base set counts now scale with session length, so a lighter week is one set
+        // fewer than the same exercise in the first week, with the lower effort ceiling.
+        fun lighter(programme: GymProgramme, index: Int): Boolean {
+            if (index == 0) return false
+            val reference =
+                week(programme, 0).flatMap { it.exercises() }.associate { it.exerciseId() to it.sets() }
+            return week(programme, index)
                 .flatMap { it.exercises() }
-                .all { it.sets() == 2 && it.maximumRpe() == 7 }
+                .all { it.sets() == (reference[it.exerciseId()] ?: 0) - 1 && it.maximumRpe() == 7 }
+        }
         // 0.25 Part 8G (§10): continuity alone is calendar-based and no longer enough; it needs
         // sustained recorded effort (RPE 7.5+) or a demanding block.
         val comfortable = generate(base, actual = history(8, endDaysBefore = 2))

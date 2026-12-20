@@ -241,7 +241,7 @@ private fun RunningTodayScreen(
                     Glyph.DUMBBELL,
                     "Today's strength",
                     gym.title(),
-                    "${gym.exercises().size.let { if (it == 1) "1 exercise" else "$it exercises" }} · up to ${state.gymProgramme!!.settings().minutes()} min",
+                    "${gym.exercises().size.let { if (it == 1) "1 exercise" else "$it exercises" }} · about ${gym.estimatedMinutes(state.gymProgramme!!.settings().minutes())} min",
                 ) {
                     OutlinedButton(
                         onClick = { quick("strength?date=${gym.date()}") },

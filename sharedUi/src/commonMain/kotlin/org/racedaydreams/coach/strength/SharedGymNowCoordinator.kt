@@ -96,6 +96,8 @@ data class GymNowState(
     val preparation: StrengthPreparationView? = null,
     /** 0.26 Part 9E: a one-line preparation estimate for the generated workout preview. */
     val generatedPreparation: String? = null,
+    /** 0.28 PA26-001: the generated workout's estimated length, not the requested one. */
+    val generatedEstimateMinutes: Int? = null,
 )
 
 /**
@@ -1347,6 +1349,12 @@ class SharedGymNowCoordinator(
             it.copy(
                 generated = suggestion,
                 generatedPreparation = preparationEstimate(suggestion, request),
+                generatedEstimateMinutes =
+                    WorkoutDuration.estimatedMinutes(
+                        suggestion.definition().slots(),
+                        request.minutes(),
+                        preparationSeconds(suggestion, request),
+                    ),
             )
         }
     }
@@ -1359,6 +1367,24 @@ class SharedGymNowCoordinator(
         suggestion: GymNowWorkouts.Suggestion,
         request: GymNowWorkouts.Request,
     ): String? =
+        preparationPlanFor(suggestion, request)
+            ?.takeIf { it.items.isNotEmpty() }
+            ?.let { plan ->
+                "Optional preparation: ${PreparationText.level(plan.level)}, about " +
+                    PreparationText.minutes(plan.estimatedSeconds) +
+                    ", within the time this workout sets aside. You can change or skip it once you start."
+            }
+
+    /** The default preparation's seconds, or none when preparation is hidden or empty. */
+    private fun preparationSeconds(
+        suggestion: GymNowWorkouts.Suggestion,
+        request: GymNowWorkouts.Request,
+    ): Int = preparationPlanFor(suggestion, request)?.estimatedSeconds ?: 0
+
+    private fun preparationPlanFor(
+        suggestion: GymNowWorkouts.Suggestion,
+        request: GymNowWorkouts.Request,
+    ): PreparationPlan? =
         try {
             val preference = PreparationPreferences.read(settings)
             val slots = suggestion.definition().slots()
@@ -1377,15 +1403,7 @@ class SharedGymNowCoordinator(
                     )
                 )
             val choice = PreparationPreferences.resolve(preference, null, options.levels)
-            if (!choice.visible) null
-            else {
-                val plan = options.plan(choice.level)
-                if (plan.items.isEmpty()) null
-                else
-                    "Optional preparation: ${PreparationText.level(plan.level)}, about " +
-                        PreparationText.minutes(plan.estimatedSeconds) +
-                        ", within the time this workout sets aside. You can change or skip it once you start."
-            }
+            if (!choice.visible) null else options.plan(choice.level)
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {

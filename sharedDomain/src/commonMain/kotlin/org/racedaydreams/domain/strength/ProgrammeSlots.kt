@@ -299,9 +299,31 @@ internal object ProgrammeSlots {
                         )
                     }
             }
-        return if (goal == GymProgramme.Goal.MUSCLE && template == "Lower")
-            slots + slot("quadriceps", Kind.ACCESSORY, listOf("leg-extension"), Role.ISOLATION)
-        else slots
+        val withQuads =
+            if (goal == GymProgramme.Goal.MUSCLE && template == "Lower")
+                slots + slot("quadriceps", Kind.ACCESSORY, listOf("leg-extension"), Role.ISOLATION)
+            else slots
+        // 0.28 PA26-002: sessions of 60 minutes or more may add accessory slots that balance the
+        // template (upper-back work after pressing, a second row after vertical pulling, the
+        // missing hip-extension pattern, arms after a full-body session). They are tried last, so
+        // they only appear when time remains; they never add conditioning or repeat a movement.
+        if (settings.minutes() < 60 || running && template == "Lower") return withQuads
+        val extra =
+            when (template) {
+                "Push" -> listOf(slot("upper back balance", Kind.ACCESSORY, listOf("face-pull", "band-pull-apart", "prone-y-raise"), Role.SCAPULAR_CONTROL))
+                "Pull" -> listOf(slot("second row", Kind.ACCESSORY, pullHorizontal, Role.HORIZONTAL_PULL))
+                "Lower" ->
+                    listOf(
+                        if (lowerSecondary.name == "single leg")
+                            slot("hip extension", Kind.ACCESSORY, hipExtension, Role.HIP_EXTENSION)
+                        else slot("single leg", Kind.ACCESSORY, unilateral, Role.UNILATERAL)
+                    )
+                "Upper" -> listOf(coreSlot)
+                else ->
+                    if (short(settings)) emptyList()
+                    else listOfNotNull(if (goal == GymProgramme.Goal.MUSCLE) null else bicepsSlot, tricepsSlot, shoulderSlot)
+            }
+        return withQuads + extra.filter { e -> withQuads.none { it.name == e.name } }
     }
 
     /** Sessions of 30 minutes or less, which fit the main patterns plus at most one or two more. */
