@@ -234,9 +234,7 @@ object ExerciseAnalytics {
                 ids.flatMap { snapshot.history(it) }
                     // Legacy twin records join the visible exercise's record identity.
                     .map { it.copy(key = it.key()?.copy(exerciseId = exerciseId)) }
-                    .filter { point ->
-                    point.key()?.let { matches(it, selected) } == true
-                }
+                    .filter { point -> point.key()?.let { matches(it, selected) } == true }
         val best =
             StrengthRecords.best(points).filter {
                 StrengthRecords.headline(it.key()?.kind()) && !it.estimated()

@@ -124,8 +124,8 @@ data class StrengthPreparationView(
         }
 
     /**
-     * UX26-020: why [warmUpFor] has nothing for [slotId], in words specific to the cause. Null
-     * when warm-up sets are suggested.
+     * UX26-020: why [warmUpFor] has nothing for [slotId], in words specific to the cause. Null when
+     * warm-up sets are suggested.
      */
     fun warmUpUnavailableReason(
         slotId: String,
@@ -322,7 +322,8 @@ class SharedGymNowCoordinator(
                 mutex.withLock {
                     val history =
                         preparationHistory?.takeIf { it.first == key.id }?.second
-                            // UX26-001: the repository serves at most 20 recent workouts; asking for
+                            // UX26-001: the repository serves at most 20 recent workouts; asking
+                            // for
                             // 40 threw on every workout, so preparation was always hidden.
                             ?: recentActual(PREPARATION_HISTORY_LIMIT).also {
                                 preparationHistory = key.id to it

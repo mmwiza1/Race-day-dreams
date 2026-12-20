@@ -91,7 +91,8 @@ object BackupEnvelopeJson {
         val expected = envelope[INTEGRITY] ?: return
         val data = envelope["data"] as? JsonObject ?: invalid("data object")
         val matches =
-            expected is JsonPrimitive && expected.isString &&
+            expected is JsonPrimitive &&
+                expected.isString &&
                 expected.content == "sha256:" + sha256(data.toString())
         if (!matches) reportRejected("integrity")
         require(matches) {

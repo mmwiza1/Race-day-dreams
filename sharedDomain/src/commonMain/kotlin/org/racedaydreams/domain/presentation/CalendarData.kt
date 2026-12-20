@@ -51,8 +51,7 @@ object CalendarData {
 
         fun description(): String =
             "$label: " +
-                if (partial) "partially completed"
-                else state!!.name.lowercase().replace('_', ' ')
+                if (partial) "partially completed" else state!!.name.lowercase().replace('_', ' ')
 
         override fun toString(): String =
             "Entry[category=$category, state=$state, label=$label, id=$id, activityId=$activityId, partial=$partial]"

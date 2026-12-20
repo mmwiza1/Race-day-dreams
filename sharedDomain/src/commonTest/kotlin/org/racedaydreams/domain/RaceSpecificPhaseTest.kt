@@ -6,8 +6,8 @@ import org.racedaydreams.domain.coaching.*
 import org.racedaydreams.domain.time.*
 
 /**
- * PA26-026: regenerating an 18-week marathon plan mid-block (audit R3: week 8 with fewer days,
- * week 10 with a faster target) keeps a race-specific block before the taper.
+ * PA26-026: regenerating an 18-week marathon plan mid-block (audit R3: week 8 with fewer days, week
+ * 10 with a faster target) keeps a race-specific block before the taper.
  */
 class RaceSpecificPhaseTest {
     private val start = CalendarDates.of(2027, 1, 4)
@@ -16,7 +16,10 @@ class RaceSpecificPhaseTest {
     private fun baseline(at: LocalDate): RunnerBaseline {
         val instant = Instants.ofEpochSecond(at.toEpochDay() * 86400)
         return BaselineEngine.applyManualOverlay(
-            RunnerBaseline.empty(Instants.ofEpochSecond(instant.getEpochSecond() - 84 * 86400), instant),
+            RunnerBaseline.empty(
+                Instants.ofEpochSecond(instant.getEpochSecond() - 84 * 86400),
+                instant,
+            ),
             ManualBaselineInput(55.0, 5.0, 24.0, null, null, null, null, 8),
             instant,
         )
@@ -27,7 +30,13 @@ class RaceSpecificPhaseTest {
             .generate(
                 PlanRequest(
                     UserProfile(
-                        RaceGoal(RaceDistance.MARATHON, "Marathon", race, GoalMode.TARGET_TIME, target),
+                        RaceGoal(
+                            RaceDistance.MARATHON,
+                            "Marathon",
+                            race,
+                            GoalMode.TARGET_TIME,
+                            target,
+                        ),
                         TrainingPreferences(
                             TrainingStrategy.BALANCED,
                             days,
@@ -50,7 +59,8 @@ class RaceSpecificPhaseTest {
             )
 
     private fun raceSpecificDays(plan: TrainingPlan) =
-        plan.phases()
+        plan
+            .phases()
             .filter { it.kind() == TrainingPhase.Kind.RACE_SPECIFIC }
             .sumOf { it.endDate().toEpochDay() - it.startDate().toEpochDay() + 1 }
 
@@ -79,13 +89,13 @@ class RaceSpecificPhaseTest {
             val taper = p.phases().first { it.kind() == TrainingPhase.Kind.TAPER }
             assertEquals(taper.startDate().toEpochDay() - 1, specific.endDate().toEpochDay())
         }
-        val controlRacePace = control.workouts().count { it.category() == WorkoutCategory.RACE_PACE_RUN }
+        val controlRacePace =
+            control.workouts().count { it.category() == WorkoutCategory.RACE_PACE_RUN }
         if (controlRacePace > 0)
-            for (p in listOf(week8, week10))
-                assertTrue(
-                    p.workouts().any { it.category() == WorkoutCategory.RACE_PACE_RUN },
-                    "Race-pace sessions lost after regeneration",
-                )
+            for (p in listOf(week8, week10)) assertTrue(
+                p.workouts().any { it.category() == WorkoutCategory.RACE_PACE_RUN },
+                "Race-pace sessions lost after regeneration",
+            )
     }
 
     @Test

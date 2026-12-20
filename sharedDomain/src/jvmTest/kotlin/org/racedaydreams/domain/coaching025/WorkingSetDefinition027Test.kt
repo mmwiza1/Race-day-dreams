@@ -13,8 +13,8 @@ import org.racedaydreams.domain.strength.StrengthVolume
 import org.racedaydreams.domain.strength.TrainingExposure
 
 /**
- * UX26-012 (0.27): the audited workout (three working sets and a drop set, after a warm-up) reads
- * 3 working sets everywhere, not 4 on the summary and "4 of 3" on the live card.
+ * UX26-012 (0.27): the audited workout (three working sets and a drop set, after a warm-up) reads 3
+ * working sets everywhere, not 4 on the summary and "4 of 3" on the live card.
  */
 class WorkingSetDefinition027Test {
     private val workout =
@@ -73,9 +73,8 @@ class WorkingSetDefinition027Test {
         assertFalse(drop.working)
         assertTrue(drop.recordEligible, "a valid drop stage stays eligible for load/rep records")
         val asOf = Instant.parse("2027-02-01T00:00:00Z")
-        val fromDrop = StrengthRecords.progression(listOf(bench), asOf).filter {
-            it.actual()?.id() == "d"
-        }
+        val fromDrop =
+            StrengthRecords.progression(listOf(bench), asOf).filter { it.actual()?.id() == "d" }
         assertTrue(fromDrop.isNotEmpty(), "the drop stage still contributes load/rep records")
         assertTrue(fromDrop.none { it.estimated() }, "no e1RM from a drop stage")
         val week = StrengthVolume.weekly(listOf(bench), start, 1, asOf).single()

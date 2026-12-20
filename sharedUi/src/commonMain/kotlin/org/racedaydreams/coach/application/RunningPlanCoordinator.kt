@@ -40,7 +40,10 @@ class RunningPlanCoordinator(
             val unavailable = schedule?.unavailable ?: emptySet()
             // PA26-025: a race the runner just completed is recovered from first.
             val recentRace =
-                org.racedaydreams.domain.coaching.PostRaceRecovery.recent(coaching.versions(), today())
+                org.racedaydreams.domain.coaching.PostRaceRecovery.recent(
+                    coaching.versions(),
+                    today(),
+                )
             val candidate =
                 org.racedaydreams.domain.diagnostics.Diagnostics.measure(
                     org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.COACHING,

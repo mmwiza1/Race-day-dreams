@@ -230,14 +230,11 @@ private fun ExercisePreview(names: List<String>) {
 }
 
 /**
- * 0.27 10C: how many programmed sessions linked this week were finished early. Counted the same
- * way as the calendar and widget: a linked actual workout whose execution finished as partial.
+ * 0.27 10C: how many programmed sessions linked this week were finished early. Counted the same way
+ * as the calendar and widget: a linked actual workout whose execution finished as partial.
  */
 object StrengthPartialWeek {
-    fun count(
-        state: CoachUiState,
-        weekStart: org.racedaydreams.domain.time.LocalDate?,
-    ): Int {
+    fun count(state: CoachUiState, weekStart: org.racedaydreams.domain.time.LocalDate?): Int {
         weekStart ?: return 0
         if (state.partialStrengthSessions.isEmpty()) return 0
         val end = weekStart.toEpochDay() + 6
@@ -247,8 +244,10 @@ object StrengthPartialWeek {
             .mapNotNull { byId[it.actualSessionId()] }
             .count {
                 val day =
-                    org.racedaydreams.domain.time.CalendarDates
-                        .atOffset(it.startedAt(), it.offset())
+                    org.racedaydreams.domain.time.CalendarDates.atOffset(
+                            it.startedAt(),
+                            it.offset(),
+                        )
                         .toEpochDay()
                 day in weekStart.toEpochDay()..end
             }

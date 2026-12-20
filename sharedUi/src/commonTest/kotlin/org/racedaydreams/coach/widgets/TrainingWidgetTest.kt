@@ -104,7 +104,8 @@ class TrainingWidgetTest {
         assertEquals(Status.PARTIAL, snapshot(partial).status)
         assertEquals(listOf("future"), snapshot(partial).cards.map { it.id })
         assertFalse(TrainingWidget.sameEvidence(state, partial))
-        val decoded = TrainingWidget.decode(TrainingWidget.build(partial, date.toEpochDay(), "UTC").encode())
+        val decoded =
+            TrainingWidget.decode(TrainingWidget.build(partial, date.toEpochDay(), "UTC").encode())
         assertEquals(Status.PARTIAL, decoded.days.first().status)
         // 0.27 10C: deleting the linked run and workout re-opens the day in the widget snapshot.
         val deleted = state.copy(activities = emptyList(), strengthSessions = emptyList())

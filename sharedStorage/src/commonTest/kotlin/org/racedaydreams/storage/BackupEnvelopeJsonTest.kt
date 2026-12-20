@@ -209,9 +209,7 @@ class BackupEnvelopeJsonTest {
         val error =
             assertFailsWith<IllegalArgumentException> { inspect(renamed.encodeToByteArray()) }
         assertTrue(error.message!!.contains("changed or damaged"))
-        assertFailsWith<IllegalArgumentException> {
-            BackupEnvelopeJson.checkIntegrity(renamed)
-        }
+        assertFailsWith<IllegalArgumentException> { BackupEnvelopeJson.checkIntegrity(renamed) }
         BackupEnvelopeJson.checkIntegrity(encoded)
     }
 
@@ -238,6 +236,7 @@ class BackupEnvelopeJsonTest {
         org.racedaydreams.domain.diagnostics.Diagnostics.sink =
             object : org.racedaydreams.domain.diagnostics.DiagnosticSink {
                 override fun nowMillis() = 0L
+
                 override fun record(event: org.racedaydreams.domain.diagnostics.DiagnosticEvent) {
                     events += event
                 }

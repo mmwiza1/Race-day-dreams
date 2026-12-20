@@ -468,9 +468,14 @@ abstract class ActivityRepositoryContract {
     fun deletedImportedRunStaysExcludedFromIncrementalAndFullHistoryImports(): Unit =
         storage { db, activities, _ ->
             val watch = activity("watch", "health-connect")
-            val other = activity("other", "health-connect", CalendarDates.of(2026, 11, 14).let {
-                StoredInstant.parse("2026-11-14T09:00:00Z")
-            })
+            val other =
+                activity(
+                    "other",
+                    "health-connect",
+                    CalendarDates.of(2026, 11, 14).let {
+                        StoredInstant.parse("2026-11-14T09:00:00Z")
+                    },
+                )
             activities.applyImport("health-connect", listOf(watch), emptyList(), "one")
             activities.saveActivityNotes(watch.id(), "junk", 3.0)
             assertTrue(db.query("SELECT * FROM best_efforts").isNotEmpty())
@@ -478,7 +483,10 @@ abstract class ActivityRepositoryContract {
             assertTrue(activities.activities().isEmpty())
             assertTrue(db.query("SELECT * FROM best_efforts").isEmpty())
             assertTrue(db.query("SELECT * FROM activity_annotations").isEmpty())
-            assertEquals(setOf(watch.source().recordId()), activities.excludedImports("health-connect"))
+            assertEquals(
+                setOf(watch.source().recordId()),
+                activities.excludedImports("health-connect"),
+            )
             // Incremental re-delivery, then a full-history fallback (no token) with a new run.
             activities.applyImport("health-connect", listOf(watch), emptyList(), "two")
             assertTrue(activities.activities().isEmpty())

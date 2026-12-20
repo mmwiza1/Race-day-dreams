@@ -67,7 +67,9 @@ class ActiveRunPanelTest {
         compose.onNodeWithText("Finish & save").performClick()
         compose.onNodeWithText("Discard run").performClick()
         compose.onNodeWithText("Discard this run?").assertIsDisplayed()
-        compose.onNodeWithText("Less than 100 m has been recorded.", substring = true).assertExists()
+        compose
+            .onNodeWithText("Less than 100 m has been recorded.", substring = true)
+            .assertExists()
         compose.onNodeWithText("Keep recording").performClick()
         compose.runOnIdle { assertTrue(commands.isEmpty()) }
         compose.onNodeWithText("Finish & save").performClick()

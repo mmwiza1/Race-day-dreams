@@ -250,8 +250,8 @@ class SharedGymNowCoordinatorTest {
     }
 
     /**
-     * UX26-001: a live workout with a loaded barbell lift must deliver preparation for that
-     * workout (the section's render condition) together with Back Squat ramp-up sets.
+     * UX26-001: a live workout with a loaded barbell lift must deliver preparation for that workout
+     * (the section's render condition) together with Back Squat ramp-up sets.
      */
     @Test
     fun liveWorkoutDeliversStrengthPreparationWithRampUpSets() = fixture { f ->
@@ -269,10 +269,7 @@ class SharedGymNowCoordinatorTest {
         assertNull(finished.error, finished.error)
         assertEquals(GymExecution.Status.FINISHED, finished.view?.observed()?.status())
         // UX26-013: the early finish is visible to Calendar as partially completed.
-        assertEquals(
-            setOf(finished.view!!.observed()!!.id()),
-            GymPartialFinishes.ids(f.db),
-        )
+        assertEquals(setOf(finished.view!!.observed()!!.id()), GymPartialFinishes.ids(f.db))
         command(f) { f.model.startFree {} }
         command(f) { f.model.addExercise(squat) }
         val id = f.model.state.value.view!!.observed()!!.id()

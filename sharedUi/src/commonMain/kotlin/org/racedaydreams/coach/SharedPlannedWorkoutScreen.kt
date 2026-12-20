@@ -128,7 +128,8 @@ fun SharedPlannedWorkoutScreen(
                     workout.category(),
                     version.goalSnapshot().raceGoal().distance().kilometres(),
                 )
-            val upcoming = PlannedRunPreparationGate.upcoming(workout, dates.today(), state.activities)
+            val upcoming =
+                PlannedRunPreparationGate.upcoming(workout, dates.today(), state.activities)
             if (preparation != null && upcoming)
                 RunningPreparationPanel(
                     preparation,

@@ -62,7 +62,10 @@ class RunningEvidenceCoordinator(
 
     /** UX26-002: deletes a saved run; an imported run is never re-imported. */
     fun deleteRun(activityId: String, onSuccess: () -> Unit = {}) =
-        operations.submit("Run deleted. Weekly totals and personal bests were updated.", onSuccess) {
+        operations.submit(
+            "Run deleted. Weekly totals and personal bests were updated.",
+            onSuccess,
+        ) {
             val op =
                 org.racedaydreams.domain.diagnostics.Diagnostics.begin(
                     org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.PERSISTENCE,

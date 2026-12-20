@@ -54,8 +54,9 @@ fun SharedRunManagement(
             var distance by
                 rememberSaveable(activity.id()) {
                     mutableStateOf(
-                        activity.distanceMetres()?.let { RunManagementText.decimal(it / unitMetres) }
-                            ?: ""
+                        activity.distanceMetres()?.let {
+                            RunManagementText.decimal(it / unitMetres)
+                        } ?: ""
                     )
                 }
             var time by

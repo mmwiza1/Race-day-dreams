@@ -9,7 +9,6 @@ import org.racedaydreams.domain.coaching025.Fixtures025.sets
 import org.racedaydreams.domain.coaching025.Fixtures025.start
 import org.racedaydreams.domain.coaching025.Fixtures025.utc
 import org.racedaydreams.domain.strength.ExerciseAnalytics
-import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseConventions
 import org.racedaydreams.domain.strength.StrengthAnalyticsEngine
 
@@ -17,8 +16,10 @@ import org.racedaydreams.domain.strength.StrengthAnalyticsEngine
 class LegacyTwinAnalytics027Test {
     @Test
     fun visibleTwinsEstimateOneRepMax() {
-        for (id in listOf("barbell-lunge", "barbell-row", "standing-calf-raise"))
-            assertTrue(Fixtures025.exercise(id).estimateOneRepMax(), id)
+        for (id in listOf("barbell-lunge", "barbell-row", "standing-calf-raise")) assertTrue(
+            Fixtures025.exercise(id).estimateOneRepMax(),
+            id,
+        )
     }
 
     @Test
@@ -26,7 +27,8 @@ class LegacyTwinAnalytics027Test {
         val total = ExerciseConventions.Load.TOTAL
         val today = start.plusWeeks(2)
         val old = session("old", start, null, sets("row", 3, 5, 80.0, load = total))
-        val new = session("new", start.plusWeeks(1), null, sets("barbell-row", 3, 5, 70.0, load = total))
+        val new =
+            session("new", start.plusWeeks(1), null, sets("barbell-row", 3, 5, 70.0, load = total))
         val snap =
             StrengthAnalyticsEngine.snapshot(listOf(old, new), today.atTime(23, 0).toInstant(utc))
         val row = Fixtures025.exercise("barbell-row")

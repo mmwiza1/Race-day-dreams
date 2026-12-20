@@ -456,7 +456,10 @@ class CoachingScreenshotTest {
 
     private fun awaitTag(tag: String, timeoutMillis: Long = 20_000) {
         compose.waitUntil(timeoutMillis) {
-            compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+            compose
+                .onAllNodesWithTag(tag, useUnmergedTree = true)
+                .fetchSemanticsNodes()
+                .isNotEmpty()
         }
     }
 
@@ -733,7 +736,8 @@ class CoachingScreenshotTest {
         // 0.26 Part 9E: an upcoming planned run shows the optional preparation panel in place of
         // the old "Warm-up · N min" link, while a past or recorded run keeps that link. The first
         // workout of the week is upcoming or past depending on the day the suite runs, so both
-        // approved states are accepted here; PlannedRunPreparationGateTest pins both on fixed dates (PA26-024).
+        // approved states are accepted here; PlannedRunPreparationGateTest pins both on fixed dates
+        // (PA26-024).
         val panel = hasText("Optional preparation ·", substring = true)
         val link = hasText("Warm-up · ", substring = true) or hasText("✓ Warm-up", substring = true)
         compose.waitUntil(20000) {

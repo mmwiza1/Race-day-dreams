@@ -188,18 +188,18 @@ class SqliteGymExecutionRecords(private val database: SqlDatabase) {
 /** UX26-013: finished workouts whose stored snapshot records an early (partial) finish. */
 object GymPartialFinishes {
     fun ids(database: SqlDatabase): Set<String> =
-    database
-        .query(
-            "SELECT id,header FROM strength_executions WHERE state='FINISHED' AND instr(header,'\"partial\":true')>0"
-        )
-        .filter { row ->
-            runCatching {
-                    kotlinx.serialization.json.Json.parseToJsonElement(row[1].sqlText())
-                        .let { it as kotlinx.serialization.json.JsonObject }["partial"]
-                        .toString() == "true"
-                }
-                .getOrDefault(false)
-        }
-        .map { it[0].sqlText() }
-        .toSet()
+        database
+            .query(
+                "SELECT id,header FROM strength_executions WHERE state='FINISHED' AND instr(header,'\"partial\":true')>0"
+            )
+            .filter { row ->
+                runCatching {
+                        kotlinx.serialization.json.Json.parseToJsonElement(row[1].sqlText())
+                            .let { it as kotlinx.serialization.json.JsonObject }["partial"]
+                            .toString() == "true"
+                    }
+                    .getOrDefault(false)
+            }
+            .map { it[0].sqlText() }
+            .toSet()
 }

@@ -217,9 +217,7 @@ fun SharedActiveRunPanel(
                 title = { Text("Discard this run?") },
                 text = {
                     Text(
-                        (if (s.metres() < 100.0)
-                            "Less than 100 m has been recorded. "
-                        else "") +
+                        (if (s.metres() < 100.0) "Less than 100 m has been recorded. " else "") +
                             "Recording stops and nothing from this run is saved. This cannot be undone."
                     )
                 },

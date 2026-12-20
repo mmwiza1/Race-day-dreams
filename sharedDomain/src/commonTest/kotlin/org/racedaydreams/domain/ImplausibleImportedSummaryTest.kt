@@ -18,9 +18,24 @@ class ImplausibleImportedSummaryTest {
     private fun run(id: String, provider: String, metres: Double, seconds: Long): ActivityRecord {
         val start = Instants.ofEpochSecond(today.toEpochDay() * 86_400 + 7 * 3600)
         return ActivityRecord(
-            id, SourceIdentity(provider, id, null), start, Instants.ofEpochSecond(today.toEpochDay() * 86_400 + 7 * 3600 + seconds), utc, utc,
-            metres, Durations.ofSeconds(seconds), null, null, null, null, null, "",
-            emptyList(), emptyList(), null, null,
+            id,
+            SourceIdentity(provider, id, null),
+            start,
+            Instants.ofEpochSecond(today.toEpochDay() * 86_400 + 7 * 3600 + seconds),
+            utc,
+            utc,
+            metres,
+            Durations.ofSeconds(seconds),
+            null,
+            null,
+            null,
+            null,
+            null,
+            "",
+            emptyList(),
+            emptyList(),
+            null,
+            null,
         )
     }
 
@@ -30,9 +45,11 @@ class ImplausibleImportedSummaryTest {
         val real = run("y", "health_connect", 10_000.0, 3_000)
         assertTrue(RecordingEvidence.implausibleSummary(impossible))
         assertFalse(RecordingEvidence.countsDistance(impossible))
-        val week = RecordedWeekAggregation.weekly(listOf(impossible, real), today, 1) {
-            CalendarDates.atOffset(it, utc)
-        }.single()
+        val week =
+            RecordedWeekAggregation.weekly(listOf(impossible, real), today, 1) {
+                    CalendarDates.atOffset(it, utc)
+                }
+                .single()
         assertEquals(2, week.activityCount())
         assertEquals(10_000.0, week.distanceMetres())
         assertEquals(1, week.missingDistanceCount())

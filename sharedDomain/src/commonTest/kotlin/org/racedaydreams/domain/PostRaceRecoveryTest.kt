@@ -6,8 +6,8 @@ import org.racedaydreams.domain.coaching.*
 import org.racedaydreams.domain.time.*
 
 /**
- * PA26-025: a plan regenerated just after a race follows the app's own post-race advice. The
- * audit scenario: a half marathon on 25 Apr, a new half on 9 May set and regenerated on 26 Apr.
+ * PA26-025: a plan regenerated just after a race follows the app's own post-race advice. The audit
+ * scenario: a half marathon on 25 Apr, a new half on 9 May set and regenerated on 26 Apr.
  */
 class PostRaceRecoveryTest {
     private val start = CalendarDates.of(2027, 4, 26)
@@ -75,7 +75,8 @@ class PostRaceRecoveryTest {
                 )
             )
 
-    private fun since(w: PlannedWorkout, race: LocalDate) = w.date().toEpochDay() - race.toEpochDay()
+    private fun since(w: PlannedWorkout, race: LocalDate) =
+        w.date().toEpochDay() - race.toEpochDay()
 
     @Test
     fun auditScenarioWithoutTheConstraintStillPrescribesHardWorkInsideTheWindow() {
@@ -116,9 +117,13 @@ class PostRaceRecoveryTest {
                 assertTrue((w.distanceKm() ?: 0.0) <= 12.0, "Long run ${w.distanceKm()}")
         }
         // The next race itself is untouched.
-        assertTrue(generated.workouts().any { it.category() == WorkoutCategory.RACE && it.date() == next })
+        assertTrue(
+            generated.workouts().any { it.category() == WorkoutCategory.RACE && it.date() == next }
+        )
         // Explained, with the app's own advice.
-        assertTrue(window.filter { it.note()?.startsWith("Post-race recovery") == true }.isNotEmpty())
+        assertTrue(
+            window.filter { it.note()?.startsWith("Post-race recovery") == true }.isNotEmpty()
+        )
     }
 
     @Test
@@ -137,7 +142,8 @@ class PostRaceRecoveryTest {
                     start.plusWeeks(16),
                     PostRaceRecovery.CompletedRace(race, distance),
                 )
-            generated.workouts()
+            generated
+                .workouts()
                 .filter { since(it, race) in 1..noHard }
                 .forEach { assertFalse(it.category() in structured, "$distance ${it.date()}") }
         }
@@ -178,21 +184,39 @@ class PostRaceRecoveryTest {
         val versions =
             mutableListOf(
                 PlanVersion(
-                    "v1", first.id(), 1, at, "goal", profile(RaceDistance.HALF_MARATHON, race),
-                    "evidence", first,
+                    "v1",
+                    first.id(),
+                    1,
+                    at,
+                    "goal",
+                    profile(RaceDistance.HALF_MARATHON, race),
+                    "evidence",
+                    first,
                 )
             )
         for ((index, day) in listOf(start, start.plusDays(3), start.plusDays(6)).withIndex()) {
             val completed = PostRaceRecovery.recent(versions, day)
             assertEquals(race, completed?.date, "regeneration ${index + 1} on $day")
             val generated = plan(RaceDistance.HALF_MARATHON, next, completed, day)
-            generated.workouts().filter { since(it, race) in 1..10 }.forEach { w ->
-                assertFalse(w.category() in structured, "Regeneration ${index + 1}: ${w.date()} ${w.category()}")
-            }
+            generated
+                .workouts()
+                .filter { since(it, race) in 1..10 }
+                .forEach { w ->
+                    assertFalse(
+                        w.category() in structured,
+                        "Regeneration ${index + 1}: ${w.date()} ${w.category()}",
+                    )
+                }
             versions.add(
                 PlanVersion(
-                    "v${index + 2}", generated.id(), index + 2, at, "regenerated",
-                    profile(RaceDistance.HALF_MARATHON, next), "evidence", generated,
+                    "v${index + 2}",
+                    generated.id(),
+                    index + 2,
+                    at,
+                    "regenerated",
+                    profile(RaceDistance.HALF_MARATHON, next),
+                    "evidence",
+                    generated,
                 )
             )
         }
@@ -216,12 +240,16 @@ class PostRaceRecoveryTest {
         assertEquals(taper(control).startDate(), taper(generated).startDate())
         assertEquals(taper(control).endDate(), taper(generated).endDate())
         assertTrue(generated.phases().any { it.kind() == TrainingPhase.Kind.RACE_SPECIFIC })
-        generated.workouts().filter { since(it, race) in 1..10 }.forEach { w ->
-            assertFalse(w.category() in structured, "Hard session ${w.date()} ${w.category()}")
-        }
+        generated
+            .workouts()
+            .filter { since(it, race) in 1..10 }
+            .forEach { w ->
+                assertFalse(w.category() in structured, "Hard session ${w.date()} ${w.category()}")
+            }
         // Taper workouts are identical with and without the recent race.
         val inTaper = { p: TrainingPlan ->
-            p.workouts().filter { !it.date().isBefore(taper(p).startDate()) }
+            p.workouts()
+                .filter { !it.date().isBefore(taper(p).startDate()) }
                 .map { "${it.date()} ${it.category()} ${it.distanceKm()}" }
         }
         assertEquals(inTaper(control), inTaper(generated))

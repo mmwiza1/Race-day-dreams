@@ -238,7 +238,14 @@ class RunRecordingService : Service() {
                             publish()
                         }
                         FINISH -> requestFinish()
-                        DISCARD -> recording?.let { discardActive(it, "active_session_discarded", "Recording discarded. Nothing was saved.") }
+                        DISCARD ->
+                            recording?.let {
+                                discardActive(
+                                    it,
+                                    "active_session_discarded",
+                                    "Recording discarded. Nothing was saved.",
+                                )
+                            }
                         SAVE_TIME_ONLY -> if (recording != null) finishRecording(timeOnly = true)
                         NOTIFICATION_DISMISSED -> {
                             diagnosticEvent("notification_dismissed")

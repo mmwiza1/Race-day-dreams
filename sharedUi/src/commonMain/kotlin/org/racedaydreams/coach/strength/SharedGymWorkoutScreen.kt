@@ -603,8 +603,7 @@ fun SharedGymWorkoutScreen(
                                     slot.exercise().name(),
                                     slot.exercise().measurement().usesLoad(),
                                     currentSets.any { !it.actual().warmUp() },
-                                )
-                                ?: GymWarmupReasons.GENERATING,
+                                ) ?: GymWarmupReasons.GENERATING,
                         recorded = currentSets.any { it.actual().warmUp() },
                         enabled = canEdit,
                         massUnit = state.massUnit,

@@ -252,8 +252,8 @@ class SqliteActivities(private val database: SqlDatabase, private val now: () ->
             }
             // UX26-002: runs the user deleted stay deleted, whatever the import window.
             val excluded = excludedImports(provider)
-            for (activity in upserts)
-                if (activity.source().recordId() !in excluded) putActivity(activity, false)
+            for (activity in upserts) if (activity.source().recordId() !in excluded)
+                putActivity(activity, false)
             database.execute(
                 "INSERT OR REPLACE INTO import_checkpoints(provider,token,updated_at) VALUES(?,?,?)",
                 listOf(SqlValue.Text(provider), sqlText(nextToken), SqlValue.Text(now().toString())),
@@ -524,8 +524,7 @@ class SqliteActivities(private val database: SqlDatabase, private val now: () ->
                 activity.copy(
                     distanceMetres = distanceMetres ?: activity.distanceMetres(),
                     movingTime = movingTime ?: activity.movingTime(),
-                    samples =
-                        if (distanceMetres != null) emptyList() else activity.samples(),
+                    samples = if (distanceMetres != null) emptyList() else activity.samples(),
                 )
             putActivity(corrected, userOwned = true, assignDefault = false)
         }

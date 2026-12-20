@@ -4,11 +4,11 @@ import org.racedaydreams.domain.*
 import org.racedaydreams.domain.time.*
 
 /**
- * PA26-025 (0.27): a plan generated shortly after a completed race respects the app's own
- * post-race advice ([OriginalTrainingPlanGenerator.postRace]). Inside the easy-only window every
- * run is a short easy run; until the no-hard-session window ends, structured sessions become easy
- * runs and long runs are capped. The next race itself is never changed. Coaching convention;
- * individual needs vary.
+ * PA26-025 (0.27): a plan generated shortly after a completed race respects the app's own post-race
+ * advice ([OriginalTrainingPlanGenerator.postRace]). Inside the easy-only window every run is a
+ * short easy run; until the no-hard-session window ends, structured sessions become easy runs and
+ * long runs are capped. The next race itself is never changed. Coaching convention; individual
+ * needs vary.
  */
 object PostRaceRecovery {
     /** A race the runner completed before the new plan starts. */

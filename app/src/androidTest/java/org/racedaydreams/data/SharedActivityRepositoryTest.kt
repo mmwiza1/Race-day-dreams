@@ -294,10 +294,11 @@ class SharedActivityRepositoryTest {
         assertEquals(before, originalResults.results())
         assertEquals(listOf(actual), original.activities())
     }
+
     /**
-     * 0.27 10C: a run deleted through the shared repository stays excluded when the Android
-     * (Java) import path re-delivers it incrementally or in a full-history fallback, including
-     * after a fresh repository instance, as after an app restart.
+     * 0.27 10C: a run deleted through the shared repository stays excluded when the Android (Java)
+     * import path re-delivers it incrementally or in a full-history fallback, including after a
+     * fresh repository instance, as after an app restart.
      */
     @Test
     fun deletedImportStaysExcludedThroughTheAndroidImportPath() {
@@ -313,7 +314,6 @@ class SharedActivityRepositoryTest {
         assertTrue(restarted.activities().isEmpty())
         assertTrue(common.activities().isEmpty())
     }
-
 }
 
 /**
@@ -403,5 +403,4 @@ internal class AndroidSqlTestConnection(private val database: SQLiteDatabase) : 
     }
 
     override fun close() = database.close()
-
 }

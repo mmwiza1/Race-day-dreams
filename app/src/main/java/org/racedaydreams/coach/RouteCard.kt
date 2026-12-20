@@ -5,12 +5,12 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.*
@@ -34,8 +34,8 @@ private data class RecordedRouteProjection(
 fun RecordedRouteCard(
     activity: ActivityRecord,
     /**
-     * 0.27 10C: false after the user corrected this run's distance. The map is still the route
-     * they ran, but kilometre markers and kilometre paces measured from the original GPS would
+     * 0.27 10C: false after the user corrected this run's distance. The map is still the route they
+     * ran, but kilometre markers and kilometre paces measured from the original GPS would
      * contradict the corrected distance, so they are hidden and the reason is shown.
      */
     gpsDistanceStands: Boolean = true,

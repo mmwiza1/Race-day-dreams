@@ -265,9 +265,10 @@ class AppleRunRecorder(
         val discarded =
             withContext(io) {
                 repository.markRecoverable()
-                repository.recovery()?.takeIf { it.session.id == active.session.id }?.let {
-                    repository.discardRecovery(it.session)
-                } ?: false
+                repository
+                    .recovery()
+                    ?.takeIf { it.session.id == active.session.id }
+                    ?.let { repository.discardRecovery(it.session) } ?: false
             }
         troubleshooting = null
         pendingFinish = null
