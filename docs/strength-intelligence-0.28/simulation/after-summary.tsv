@@ -1,0 +1,27 @@
+label	current
+gymnow	n=725	median=0.81	below75=250 (34%)	in85to110=288 (40%)	over110=0	unexplainedBelow75=0	medianSets=15	medianExercises=5
+gymnow/full gym	n=105	median=0.83	below75=25 (24%)	in85to110=47 (45%)	over110=0	unexplainedBelow75=0	medianSets=16	medianExercises=6
+gymnow/dumbbells only	n=105	median=0.83	below75=30 (29%)	in85to110=46 (44%)	over110=0	unexplainedBelow75=0	medianSets=16	medianExercises=5
+gymnow/dumbbells+bands	n=105	median=0.86	below75=30 (29%)	in85to110=60 (57%)	over110=0	unexplainedBelow75=0	medianSets=16	medianExercises=5
+gymnow/bodyweight	n=100	median=0.59	below75=63 (63%)	in85to110=11 (11%)	over110=0	unexplainedBelow75=0	medianSets=9	medianExercises=4
+gymnow/q-rope+bodyweight	n=100	median=0.75	below75=50 (50%)	in85to110=18 (18%)	over110=0	unexplainedBelow75=0	medianSets=12	medianExercises=4
+gymnow/rower gym	n=105	median=0.83	below75=25 (24%)	in85to110=47 (45%)	over110=0	unexplainedBelow75=0	medianSets=16	medianExercises=6
+gymnow/mixed home	n=105	median=0.86	below75=27 (26%)	in85to110=59 (56%)	over110=0	unexplainedBelow75=0	medianSets=16	medianExercises=5
+gymnow/20min	n=145	median=0.76	below75=56 (39%)	in85to110=34 (23%)	over110=0	unexplainedBelow75=0	medianSets=6	medianExercises=3
+gymnow/30min	n=145	median=0.84	below75=22 (15%)	in85to110=66 (46%)	over110=0	unexplainedBelow75=0	medianSets=10	medianExercises=3
+gymnow/45min	n=145	median=0.88	below75=27 (19%)	in85to110=84 (58%)	over110=0	unexplainedBelow75=0	medianSets=16	medianExercises=5
+gymnow/60min	n=145	median=0.87	below75=61 (42%)	in85to110=74 (51%)	over110=0	unexplainedBelow75=0	medianSets=21	medianExercises=7
+gymnow/75min	n=145	median=0.69	below75=84 (58%)	in85to110=30 (21%)	over110=0	unexplainedBelow75=0	medianSets=24	medianExercises=8
+programme	n=4410	median=0.94	below75=798 (18%)	in85to110=3144 (71%)	over110=0	unexplainedBelow75=0	medianSets=15	medianExercises=5
+programme/full gym	n=630	median=0.95	below75=66 (10%)	in85to110=511 (81%)	over110=0	unexplainedBelow75=0	medianSets=15	medianExercises=5
+programme/dumbbells only	n=630	median=0.95	below75=65 (10%)	in85to110=511 (81%)	over110=0	unexplainedBelow75=0	medianSets=15	medianExercises=5
+programme/dumbbells+bands	n=630	median=0.95	below75=72 (11%)	in85to110=510 (81%)	over110=0	unexplainedBelow75=0	medianSets=15	medianExercises=5
+programme/bodyweight	n=630	median=0.79	below75=298 (47%)	in85to110=249 (40%)	over110=0	unexplainedBelow75=0	medianSets=10	medianExercises=4
+programme/q-rope+bodyweight	n=630	median=0.85	below75=161 (26%)	in85to110=331 (53%)	over110=0	unexplainedBelow75=0	medianSets=15	medianExercises=5
+programme/rower gym	n=630	median=0.95	below75=66 (10%)	in85to110=511 (81%)	over110=0	unexplainedBelow75=0	medianSets=15	medianExercises=5
+programme/mixed home	n=630	median=0.96	below75=70 (11%)	in85to110=521 (83%)	over110=0	unexplainedBelow75=0	medianSets=15	medianExercises=5
+programme/20min	n=882	median=0.95	below75=42 (5%)	in85to110=795 (90%)	over110=0	unexplainedBelow75=0	medianSets=6	medianExercises=3
+programme/30min	n=882	median=0.95	below75=48 (5%)	in85to110=753 (85%)	over110=0	unexplainedBelow75=0	medianSets=9	medianExercises=4
+programme/45min	n=882	median=0.96	below75=84 (10%)	in85to110=709 (80%)	over110=0	unexplainedBelow75=0	medianSets=15	medianExercises=5
+programme/60min	n=882	median=0.97	below75=221 (25%)	in85to110=541 (61%)	over110=0	unexplainedBelow75=0	medianSets=20	medianExercises=7
+programme/75min	n=882	median=0.79	below75=403 (46%)	in85to110=346 (39%)	over110=0	unexplainedBelow75=0	medianSets=24	medianExercises=7

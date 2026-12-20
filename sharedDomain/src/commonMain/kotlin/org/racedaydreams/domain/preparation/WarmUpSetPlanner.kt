@@ -196,6 +196,22 @@ object WarmUpSetPlanner {
         }
     }
 
+    /**
+     * 0.28 PA26-027: the smallest realistic load change for [id], shared with progression advice so
+     * a suggestion never asks for a weight the equipment cannot make. [total] is true when the
+     * recorded load is a whole bar or machine stack rather than one hand-held implement.
+     */
+    @JvmStatic
+    fun progressionStepKg(
+        id: String,
+        total: Boolean,
+        increments: LoadIncrements = LoadIncrements.UNKNOWN,
+    ): Double {
+        val label =
+            if (total) LoadLabel.TOTAL else label(id, StrengthSetFacts.LoadBasis.EACH_IMPLEMENT, null)
+        return step(id, label, MassUnit.KG, increments).first
+    }
+
     /** Loading step in kilograms for the label, plus whether it is assumed. */
     private fun step(
         id: String,

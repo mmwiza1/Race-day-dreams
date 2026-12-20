@@ -1444,10 +1444,20 @@ class SharedGymNowCoordinator(
                     )
                 else slot
             }
+        val replaced = current.copy(definition = definition.copy(slots = slots))
+        // 0.28 PA26-028: a swap can change how the exercise is measured, so preparation and the
+        // estimated length are worked out again for the workout as it now stands.
+        val request = generatedRequest
         mutable.update {
             it.copy(
-                generated = current.copy(definition = definition.copy(slots = slots)),
+                generated = replaced,
                 generatedSwap = null,
+                generatedPreparation =
+                    request?.let { r -> preparationEstimate(replaced, r) } ?: it.generatedPreparation,
+                generatedEstimateMinutes =
+                    request?.let { r ->
+                        WorkoutDuration.estimatedMinutes(slots, r.minutes(), preparationSeconds(replaced, r))
+                    } ?: it.generatedEstimateMinutes,
             )
         }
     }

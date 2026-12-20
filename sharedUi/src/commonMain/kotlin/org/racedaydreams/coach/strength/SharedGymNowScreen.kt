@@ -904,7 +904,12 @@ private fun OneOffWorkoutPicker(
                                     },
                                     enabled = enabled,
                                 ) {
-                                    Text("Use ${alternative.exercise().name()}")
+                                    Text(
+                                        "Use ${alternative.exercise().name()}" +
+                                            if (alternative.measurementChanged())
+                                                " · measured differently"
+                                            else ""
+                                    )
                                 }
                                 Text(
                                     alternative.explanation(),

@@ -94,8 +94,17 @@ public final class GymProgrammeTestSuite {
                             sets += p.sets();
                             ok(p.minimumRpe() <= p.maximumRpe(), "Valid effort range");
                         }
-                        // 0.25 Part 8D: long sessions are filled (F25-11) but capped at 21 sets.
-                        ok(sets <= 21, "Reasonable session volume");
+                        // 0.28 PA26-002: long sessions are filled within an experience-based
+                        // limit (16 beginner or running-first, 24 intermediate, 28 experienced).
+                        ok(
+                                sets
+                                        <= (settings.experience() == GymProgramme.Experience.EXPERIENCED
+                                                ? 28
+                                                : settings.experience()
+                                                                == GymProgramme.Experience.INTERMEDIATE
+                                                        ? 24
+                                                        : 16),
+                                "Reasonable session volume");
                         // 0.25 Part 8D: the shared time model bounds every session length.
                         ok(
                                 ProgrammeTime.INSTANCE.sessionMinutes(minutes, session.exercises())
@@ -233,7 +242,7 @@ public final class GymProgrammeTestSuite {
                 repeated.action() == StrengthProgressionAdvisor.Action.CONSIDER_INCREASE,
                 "Two recent comparable successes support an optional increase");
         ok(
-                repeated.suggestedKilograms() == 82.0,
+                repeated.suggestedKilograms() == 82.5, // 0.28 PA26-027: one 2.5 kg barbell step
                 "Recent successes retain the same small increase");
         ok(
                 repeated.options().contains("Keep current load"),

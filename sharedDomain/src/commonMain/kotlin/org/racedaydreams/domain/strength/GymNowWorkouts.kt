@@ -221,10 +221,13 @@ object GymNowWorkouts {
             limitations.add(
                 "No upper-body pulling exercise fits this selection. Core work is not a replacement for rows or pull-ups; review equipment or allow more time if pulling is wanted today."
             )
-        reference
-            .tradeoffs()
-            .firstOrNull { it.startsWith("$prefix ") && "Estimated about" in it }
-            ?.let { limitations.add(it.substringAfter(": ")) }
+        GymProgrammeGenerator.shortfallReason(
+                settings,
+                selected.exercises().size,
+                selected.exercises(),
+                estimateSeconds = shownEstimateSeconds(request, slots),
+            )
+            ?.let(limitations::add)
         if (request.goal() == GymProgramme.Goal.POWER)
             limitations.add(
                 "Power preparation uses the planner's controlled strength movements and movement-speed intent. It does not add Olympic lifts or maximal testing."
@@ -244,6 +247,32 @@ object GymNowWorkouts {
                 " Suitable favourite exercises were preferred within the required movement roles."
         limitations.addAll(equipmentNotes(request, selected.exercises()))
         return Suggestion(definition, explanation, limitations)
+    }
+
+    /**
+     * 0.28 PA26-001/002: the estimate a one-off preview shows by default, with Standard
+     * preparation, so the shortfall explanation uses the same figure as the preview header.
+     */
+    private fun shownEstimateSeconds(
+        request: Request,
+        slots: List<GymWorkoutDefinition.Slot>,
+    ): Int {
+        val preparation =
+            runCatching {
+                    org.racedaydreams.domain.preparation.StrengthPreparation.plan(
+                            org.racedaydreams.domain.preparation.StrengthPreparationContext(
+                                slots = slots,
+                                sessionMinutes = request.minutes(),
+                                experience = request.experience(),
+                                history = emptyList(),
+                                now = Instants.ofEpochSecond(REFERENCE_START.toEpochDay() * 86400, 0),
+                            ),
+                            org.racedaydreams.domain.preparation.PreparationLevel.STANDARD,
+                        )
+                        .estimatedSeconds
+                }
+                .getOrNull()
+        return WorkoutDuration.estimatedSeconds(slots, request.minutes(), preparation)
     }
 
     /**
@@ -419,7 +448,12 @@ object GymNowWorkouts {
         val covered = slots.map { ExerciseMetadataCatalog.require(it.exercise().id()) }
         val missing = selected.filter { group -> covered.none(group::matches) }
         val shortfall =
-            GymProgrammeGenerator.shortfallReason(settings, proposed.size, prescriptions)
+            GymProgrammeGenerator.shortfallReason(
+                settings,
+                proposed.size,
+                prescriptions,
+                estimateSeconds = shownEstimateSeconds(request, slots),
+            )
         val limits =
             listOfNotNull(
                 if (missing.isEmpty()) null
@@ -523,8 +557,10 @@ object GymNowWorkouts {
             )
             .filter {
                 val alternative = ExerciseMetadataCatalog.require(it.exercise().id())
-                it.exercise().measurement() == slot.exercise().measurement() &&
-                    groups.all { group -> group.matches(alternative) }
+                // 0.28 PA26-028: an alternative may change how the task is measured (for
+                // example a loaded row to a band row) within the same task type; the engine
+                // labels the change and the target carries no load across.
+                groups.all { group -> group.matches(alternative) }
             }
             .take(6)
     }

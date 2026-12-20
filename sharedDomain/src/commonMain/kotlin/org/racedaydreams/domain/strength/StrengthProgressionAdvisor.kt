@@ -132,7 +132,7 @@ object StrengthProgressionAdvisor {
         if (prescription.minimumReps() == 0)
             return advice(
                 Action.HOLD,
-                "Time and distance progression needs repeated task-specific evidence; retain the current prescription.",
+                "Timed and distance work progresses by a few seconds or metres at a time, once every set is completed at the intended effort; keep the current prescription until then.",
                 load,
                 null,
             )
@@ -144,40 +144,84 @@ object StrengthProgressionAdvisor {
                         (s.coachingRpe()?.let { it <= prescription.maximumRpe() }
                             ?: !effortRequired)
                 }
-        val canIncrease = load > 0 && roundedIncrease(load) > load && roundedIncrease(load) <= 1500
-        if (
-            canIncrease &&
-                observations.size >= RECORDED_EFFORT_SESSIONS &&
+        val withEffort =
+            observations.size >= RECORDED_EFFORT_SESSIONS &&
                 observations.take(RECORDED_EFFORT_SESSIONS).all {
                     topOfRange(it, effortRequired = true)
                 }
-        )
-            return advice(
-                Action.CONSIDER_INCREASE,
-                "Two recorded sessions reached the top of the rep range at the intended effort and the same load. A small increase is an option, not a requirement.",
-                load,
-                roundedIncrease(load),
-            )
         // F25-23: without recorded effort, ask for more evidence (three sessions, not two) and
         // say plainly that the suggestion rests on repetitions and load only.
-        if (
-            canIncrease &&
+        val withoutEffort =
+            !withEffort &&
                 observations.size == UNRECORDED_EFFORT_SESSIONS &&
                 observations.all { topOfRange(it, effortRequired = false) }
-        )
+        if (withEffort || withoutEffort) {
+            val basis =
+                if (withEffort)
+                    "Two recorded sessions reached the top of the rep range at the intended effort and the same load."
+                else
+                    "Effort was not recorded. Three sessions in a row reached the top of the rep range at the same load, so this rests on repetitions and load only. Keep the load if those sets felt hard."
+            // CONSIDER_INCREASE always means an optional load increase; repetition or variation
+            // progression keeps the load, so it is HOLD with the next step in its reason.
+            if (load <= 0)
+                return advice(
+                    Action.HOLD,
+                    "$basis Without external load, progress with a slightly harder variation, a slower lowering phase or one or two more repetitions per set. This is an option, not a requirement.",
+                    load,
+                    null,
+                )
+            // 0.28 PA26-027: the next load is the equipment's real step, not a percentage that
+            // rounds back to the same weight. When that step is a large jump for a light load
+            // (for example 2 kg to 4 kg), repetitions are built first instead.
+            val total =
+                latest[0].loadBasis() == ExerciseConventions.Load.TOTAL ||
+                    latest[0].loadBasis() == null &&
+                        ExerciseMetadataCatalog.find(prescription.exerciseId())
+                            ?.equipment()
+                            ?.alternatives()
+                            ?.none {
+                                ExerciseMetadata.Equipment.DUMBBELLS in it ||
+                                    ExerciseMetadata.Equipment.KETTLEBELLS in it
+                            } != false
+            val step =
+                org.racedaydreams.domain.preparation.WarmUpSetPlanner.progressionStepKg(
+                    prescription.exerciseId(),
+                    total,
+                )
+            val next = floor((load + step) * 2 + .5).toLong() / 2.0
+            if (next > 1500)
+                return advice(Action.HOLD, "Keep the current load; it is already at the logging limit.", load, null)
+            if (step / load > MAX_RELATIVE_STEP)
+                return advice(
+                    Action.HOLD,
+                    "$basis The next available weight, about ${format(next)} kg, is a large jump from ${format(load)} kg, so build repetitions first: aim for ${prescription.maximumReps() + 2} repetitions on every set, or add one set, before moving up.",
+                    load,
+                    null,
+                )
             return advice(
                 Action.CONSIDER_INCREASE,
-                "Effort was not recorded. Three sessions in a row reached the top of the rep range at the same load, so a small increase is an option, based on repetitions and load only. Keep the load if those sets felt hard.",
+                "$basis The next realistic step is ${format(next)} kg (about ${format(step)} kg more for this equipment). It is an option, not a requirement.",
                 load,
-                roundedIncrease(load),
+                next,
             )
+        }
+        val recordedEffort = latest.all { it.coachingRpe() != null }
         return advice(
             Action.HOLD,
-            "Current evidence supports repeating the load; missing effort is not assumed to be easy.",
+            if (recordedEffort)
+                "Effort was recorded. Keep ${if (load > 0) "${format(load)} kg" else "this variation"} until every set reaches ${prescription.maximumReps()} repetitions at RPE ${prescription.maximumRpe()} or easier in ${RECORDED_EFFORT_SESSIONS} sessions."
+            else
+                "Current evidence supports repeating the load; missing effort is not assumed to be easy. Recording effort lets progression be considered after two sessions instead of three.",
             load,
             null,
         )
     }
+
+    /** Above this share of the current load, the next weight is too big a jump (0.28 PA26-027). */
+    private const val MAX_RELATIVE_STEP = 0.15
+
+    private fun format(kg: Double): String =
+        if (kg == floor(kg)) kg.toLong().toString() else kg.toString()
 
     /**
      * 0.25 Part 8G (F25-23): the one evidence rule shared by programme prescriptions and saved
@@ -198,10 +242,6 @@ object StrengthProgressionAdvisor {
 
     /** Sessions needed when effort was not recorded: missing effort is never read as easy. */
     const val UNRECORDED_EFFORT_SESSIONS = 3
-
-    // Math.round's positive half-up rule, preserving the original multiply order. Set loads are
-    // validated finite and <=1500 kg, far below Long saturation or precision limits here.
-    private fun roundedIncrease(load: Double): Double = floor(load * 1.025 * 2 + .5).toLong() / 2.0
 
     private fun advice(action: Action, reason: String, prior: Double?, suggested: Double?): Advice =
         Advice(

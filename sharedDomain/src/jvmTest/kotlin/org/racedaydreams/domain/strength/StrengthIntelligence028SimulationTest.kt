@@ -253,5 +253,5 @@ class StrengthIntelligence028SimulationTest {
     /** A note that names why a session is shorter than requested. */
     private fun shortfallNote(note: String): Boolean =
         note.contains("minutes", ignoreCase = true) &&
-            (note.contains("estimated", ignoreCase = true) || note.contains("shorter"))
+            (note.contains("estimated", ignoreCase = true) || note.contains("shorter") || note.contains("may finish before"))
 }

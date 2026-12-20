@@ -15,7 +15,21 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.27.0-test1 / 42 published and verified
+## Current checkpoint — 0.28 in progress (11A done)
+
+- Draft [PR #82](https://github.com/mmwiza1/Race-day-dreams/pull/82), branch
+  `feature/0.28-strength-intelligence`, all commits `[skip ci]`. No version change, release CI,
+  merge or publication until the owner approves after 11C.
+- 11A complete: see `docs/strength-intelligence-0.28/REMEDIATION_REGISTER.md`. Rerun the duration
+  simulation with `./gradlew :sharedDomain:jvmTest --tests '*StrengthIntelligence028SimulationTest*'`
+  (output in `sharedDomain/build/strength028/`; copy to `docs/strength-intelligence-0.28/simulation/`).
+- Decisions: `CONSIDER_INCREASE` always carries a load; repetition-first advice is HOLD.
+  Authored programmes keep `StrengthWorkoutBudget` (its minutes are persisted and checked on load).
+- Next: 11B (live set edit/remove, inline validation, single-implement wording, next-exercise
+  affordance, completed-workout navigation, programme preview scroll and move picker, shared
+  equipment labels), then 11C.
+
+## Previous checkpoint — 0.27.0-test1 / 42 published and verified
 
 - Published 2026-12-20 from `main` `32ddb0fc1` by run 50681465771; evidence in
   `docs/core-correctness-0.27/PUBLICATION_EVIDENCE.md` (APK SHA-256 `6580022f…a0`, certificate

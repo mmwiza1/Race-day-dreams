@@ -708,15 +708,20 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
             candidates: Int,
             exercises: List<GymProgramme.Prescription>,
             compact: Boolean = false,
+            /** The shown estimate in seconds when it differs from the session model (one-offs). */
+            estimateSeconds: Int? = null,
         ): String? {
-            val estimate = ProgrammeTime.sessionMinutes(settings.minutes(), exercises)
-            if (estimate * 4 >= settings.minutes() * 3) return null
+            val seconds = estimateSeconds ?: ProgrammeTime.sessionSeconds(settings.minutes(), exercises)
+            if (seconds * 4 >= settings.minutes() * 60 * 3) return null
+            val estimate = maxOf(1, (seconds + 30) / 60)
             val runningFirst = settings.priority() == GymProgramme.Priority.RUNNING_FIRST
             val sets = exercises.sumOf { it.sets() }
             val cause =
                 when {
                     compact ->
                         "this is a compact session placed to protect your running or recovery"
+                    settings.minutes() <= 20 ->
+                        "20-minute sessions keep two sets per exercise so the main movements all fit"
                     sets >= ProgrammeTime.maxSessionSets(settings.experience(), runningFirst) &&
                         runningFirst ->
                         "running-first programmes keep strength volume to $sets working sets"
