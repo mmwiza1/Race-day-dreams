@@ -168,4 +168,62 @@ class PostRaceRecoveryTest {
         assertEquals(start.minusDays(1), PostRaceRecovery.recent(versions, start)?.date)
         assertNull(PostRaceRecovery.recent(versions.take(1), start))
     }
+
+    /** 10C: the constraint survives repeated regeneration, each one reading the saved history. */
+    @Test
+    fun recoveryHoldsAcrossRepeatedRegeneration() {
+        val race = CalendarDates.of(2027, 4, 25)
+        val next = CalendarDates.of(2027, 5, 23)
+        val first = plan(RaceDistance.HALF_MARATHON, race, null, start.minusWeeks(10))
+        val versions =
+            mutableListOf(
+                PlanVersion(
+                    "v1", first.id(), 1, at, "goal", profile(RaceDistance.HALF_MARATHON, race),
+                    "evidence", first,
+                )
+            )
+        for ((index, day) in listOf(start, start.plusDays(3), start.plusDays(6)).withIndex()) {
+            val completed = PostRaceRecovery.recent(versions, day)
+            assertEquals(race, completed?.date, "regeneration ${index + 1} on $day")
+            val generated = plan(RaceDistance.HALF_MARATHON, next, completed, day)
+            generated.workouts().filter { since(it, race) in 1..10 }.forEach { w ->
+                assertFalse(w.category() in structured, "Regeneration ${index + 1}: ${w.date()} ${w.category()}")
+            }
+            versions.add(
+                PlanVersion(
+                    "v${index + 2}", generated.id(), index + 2, at, "regenerated",
+                    profile(RaceDistance.HALF_MARATHON, next), "evidence", generated,
+                )
+            )
+        }
+        // Once the ten-day window has passed, regeneration is unconstrained again.
+        assertNull(PostRaceRecovery.recent(versions, race.plusDays(10)))
+    }
+
+    /** 10C: the PA26-026 marathon block never displaces the taper or post-race recovery. */
+    @Test
+    fun marathonRaceSpecificBlockYieldsToTaperAndRecovery() {
+        val race = CalendarDates.of(2027, 4, 25)
+        val marathon = start.plusWeeks(7)
+        val control = plan(RaceDistance.MARATHON, marathon, null)
+        val generated =
+            plan(
+                RaceDistance.MARATHON,
+                marathon,
+                PostRaceRecovery.CompletedRace(race, RaceDistance.HALF_MARATHON),
+            )
+        fun taper(p: TrainingPlan) = p.phases().single { it.kind() == TrainingPhase.Kind.TAPER }
+        assertEquals(taper(control).startDate(), taper(generated).startDate())
+        assertEquals(taper(control).endDate(), taper(generated).endDate())
+        assertTrue(generated.phases().any { it.kind() == TrainingPhase.Kind.RACE_SPECIFIC })
+        generated.workouts().filter { since(it, race) in 1..10 }.forEach { w ->
+            assertFalse(w.category() in structured, "Hard session ${w.date()} ${w.category()}")
+        }
+        // Taper workouts are identical with and without the recent race.
+        val inTaper = { p: TrainingPlan ->
+            p.workouts().filter { !it.date().isBefore(taper(p).startDate()) }
+                .map { "${it.date()} ${it.category()} ${it.distanceKm()}" }
+        }
+        assertEquals(inTaper(control), inTaper(generated))
+    }
 }
