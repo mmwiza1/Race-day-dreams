@@ -52,6 +52,7 @@ Applies to all AI development agents, all release plans and resumed sessions. Th
 - Fix failures with targeted reproduction before rerunning affected required gates. Never weaken tests, bypass required checks or merge red/pending CI.
 - Preserve exact-head pre-merge verification, required post-merge CI, production-signed pre-publication upgrade verification and artifact checks. These are release gates, not intermediate checkpoint tests.
 - Every implementation plan and handover must reflect this policy. A checkpoint is not a release. Only an explicit owner instruction may override this batching rule.
+- **Release merges (permanent, 0.28):** when merging a release PR, always supply an explicit, clean merge commit title and body with no CI-skip marker. Never accept the default squash message, which inherits `[skip ci]` from checkpoint commits and stops the `main` publication pipeline (this happened in 0.26.2 and 0.27). After merging, confirm that the `main` push run of the Android workflow has started before reporting the merge.
 
 ## Mandatory UI design and visual acceptance
 
