@@ -228,8 +228,15 @@ fun AppleRecordingScreen(
                 Text(
                     "${recovery.pointCount} saved GPS observations. Time after the last save is unavailable."
                 )
-                if (!working && recovery.pointCount >= 2) {
-                    CoachButton("Save retained run") {
+                // PA26-005: as on Android, fewer than two GPS points is still recoverable as time
+                // only (the shared finalisation already allows it for a recovered run).
+                val timeOnly = recovery.pointCount < 2
+                if (timeOnly)
+                    Text(
+                        "No usable GPS route was retained. Saving keeps the time only; distance and pace stay unavailable."
+                    )
+                if (!working) {
+                    CoachButton(if (timeOnly) "Save as time-only run" else "Save retained run") {
                         command { saved(recorder.saveInterrupted(recovery.session)) }
                     }
                 }

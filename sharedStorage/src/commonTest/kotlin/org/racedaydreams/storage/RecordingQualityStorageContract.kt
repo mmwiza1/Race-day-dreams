@@ -130,6 +130,35 @@ abstract class RecordingQualityStorageContract {
         )
     }
 
+    /** PA26-005: a recovered (interrupted) run with 0 or 1 GPS points saves as time only. */
+    @Test
+    fun recoveredRunWithFewerThanTwoPointsSavesAsTimeOnly() {
+        for (count in 0..1) storage { db ->
+            val staging = SqliteRecordingStaging(db)
+            staging.start("rec$count", at, 0, null, null)
+            staging.append(
+                "rec$count",
+                (0 until count).map { point(5_000, 0.0, true) },
+                emptyList(),
+                0,
+                0,
+                900_000,
+                "ACTIVE",
+                null,
+            )
+            staging.markRecoverable()
+            val recovery = assertNotNull(staging.recovery())
+            assertEquals(count.toLong(), recovery.pointCount)
+            val id =
+                SqliteRecordingFinalisation(db, { at }, { error("No ID") })
+                    .finish(recovery.session, null, true, allowTimeOnly = true)
+            val saved = SqliteActivities(db) { at }.activitySummaries().single { it.id() == id }
+            assertNull(saved.distanceMetres())
+            assertEquals(RecordingQualityLevel.TIME_ONLY, saved.recordingQuality()!!.level)
+            assertNull(staging.unfinished())
+        }
+    }
+
     @Test
     fun olderPayloadsWithoutQualityStayLegacy() {
         val legacy =
