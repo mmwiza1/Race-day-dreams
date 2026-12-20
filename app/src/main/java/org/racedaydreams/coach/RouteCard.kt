@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.nativeCanvas
@@ -30,7 +31,15 @@ private data class RecordedRouteProjection(
 )
 
 @Composable
-fun RecordedRouteCard(activity: ActivityRecord) {
+fun RecordedRouteCard(
+    activity: ActivityRecord,
+    /**
+     * 0.27 10C: false after the user corrected this run's distance. The map is still the route
+     * they ran, but kilometre markers and kilometre paces measured from the original GPS would
+     * contradict the corrected distance, so they are hidden and the reason is shown.
+     */
+    gpsDistanceStands: Boolean = true,
+) {
     if (activity.source().provider() !in listOf("rdd", "gpx")) return
     val context = LocalContext.current.applicationContext
     // One published detail snapshot prevents an initial empty derived result from being retained
@@ -79,7 +88,7 @@ fun RecordedRouteCard(activity: ActivityRecord) {
     }
     val points = prepared.points
     val xy = prepared.xy
-    val km = prepared.kilometres
+    val km = if (gpsDistanceStands) prepared.kilometres else emptyList()
     if (xy.size < 2) {
         prepared.removed?.let {
             SectionLabel("Detailed recording removed", Glyph.FLAG, ChartHue.BLUE)
@@ -93,7 +102,7 @@ fun RecordedRouteCard(activity: ActivityRecord) {
         return
     }
     val pauses = prepared.pauses
-    val story = prepared.story
+    val story = if (gpsDistanceStands) prepared.story else emptyList()
     val primary = MaterialTheme.colorScheme.primary
     val fastColour = MaterialTheme.colorScheme.tertiary
     val slowColour = MaterialTheme.colorScheme.error
@@ -222,10 +231,16 @@ fun RecordedRouteCard(activity: ActivityRecord) {
                 )
             }
         }
-        Text("● Start · ◉ Finish · dots: kilometres · Ⅱ explicit pause · arrow: direction")
-        Text(
-            "Fastest complete km: ${fastest?:"unavailable"} · Slowest complete km: ${slowest?:"unavailable"}. Colour is supplemental; gaps are left blank."
-        )
+        if (gpsDistanceStands) {
+            Text("● Start · ◉ Finish · dots: kilometres · Ⅱ explicit pause · arrow: direction")
+            Text(
+                "Fastest complete km: ${fastest?:"unavailable"} · Slowest complete km: ${slowest?:"unavailable"}. Colour is supplemental; gaps are left blank."
+            )
+        } else
+            Text(
+                "You corrected this run's distance, so kilometre markers and kilometre paces from the original GPS are not shown. The line is the route as recorded.",
+                Modifier.testTag("route-distance-corrected"),
+            )
         Text(
             "${formatDistance(activity.distanceMetres()?:0.0,CoachUiState())} · elapsed ${org.racedaydreams.domain.PaceCalculator.formatTime(activity.elapsedTime())}"
         )

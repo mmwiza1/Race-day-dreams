@@ -128,7 +128,11 @@ fun ActivityDetailScreen(state: CoachUiState, model: CoachViewModel, id: String?
             model.runningEvidence::removeLocalDuplicate,
         )
         RecordedHeartRateSummary(activity)
-        RecordedRouteCard(activity)
+        // A distance correction removes the GPS samples (UX26-002): GPS kilometres no longer apply.
+        RecordedRouteCard(
+            activity,
+            gpsDistanceStands = retained?.let { it.samples().isNotEmpty() } ?: true,
+        )
         SpontaneousAssociation(state, model, activity)
         if (activity.shoeId() != null)
             CheckRow(
