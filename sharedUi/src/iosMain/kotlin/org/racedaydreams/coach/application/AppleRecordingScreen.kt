@@ -138,6 +138,7 @@ fun AppleRecordingScreen(
                                 org.racedaydreams.recording.SharedRecordingSessionCoordinator
                                     .NEEDS_GPS_MESSAGE
                     "SAVE_TIME_ONLY" -> finish(timeOnly = true)
+                    "DISCARD" -> command { recorder.discardActive() }
                     "COMPLETE_OPEN" -> command { recorder.changeWorkoutStep(skip = false) }
                     "SKIP_STEP" -> command { recorder.changeWorkoutStep(skip = true) }
                     else -> Unit

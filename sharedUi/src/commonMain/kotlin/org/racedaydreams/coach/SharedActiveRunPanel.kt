@@ -179,6 +179,7 @@ fun SharedActiveRunPanel(
             }
         }
         var confirmFinish by rememberSaveable { mutableStateOf(false) }
+        var confirmDiscard by rememberSaveable { mutableStateOf(false) }
         LiveControls(s.paused(), largeText, send) { confirmFinish = true }
         if (confirmFinish)
             AlertDialog(
@@ -196,7 +197,44 @@ fun SharedActiveRunPanel(
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { confirmFinish = false }) { Text("Keep recording") }
+                    Row {
+                        // UX26-030: an accidental recording can be thrown away, after confirming.
+                        TextButton(
+                            onClick = {
+                                confirmFinish = false
+                                confirmDiscard = true
+                            }
+                        ) {
+                            Text("Discard run")
+                        }
+                        TextButton(onClick = { confirmFinish = false }) { Text("Keep recording") }
+                    }
+                },
+            )
+        if (confirmDiscard)
+            AlertDialog(
+                onDismissRequest = { confirmDiscard = false },
+                title = { Text("Discard this run?") },
+                text = {
+                    Text(
+                        (if (s.metres() < 100.0)
+                            "Less than 100 m has been recorded. "
+                        else "") +
+                            "Recording stops and nothing from this run is saved. This cannot be undone."
+                    )
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            confirmDiscard = false
+                            send("DISCARD")
+                        }
+                    ) {
+                        Text("Discard run")
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { confirmDiscard = false }) { Text("Keep recording") }
                 },
             )
     }

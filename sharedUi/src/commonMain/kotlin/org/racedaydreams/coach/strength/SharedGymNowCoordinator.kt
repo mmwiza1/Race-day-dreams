@@ -122,6 +122,33 @@ data class StrengthPreparationView(
         activePlan()?.items?.firstNotNullOfOrNull {
             it.warmUpSets?.takeIf { s -> s.slotId == slotId }
         }
+
+    /**
+     * UX26-020: why [warmUpFor] has nothing for [slotId], in words specific to the cause. Null
+     * when warm-up sets are suggested.
+     */
+    fun warmUpUnavailableReason(slotId: String): String? {
+        if (warmUpFor(slotId) != null) return null
+        val choice = PreparationPreferences.resolve(preference, progress.override, options.levels)
+        return when {
+            progress.skipped ->
+                "You skipped preparation for this workout, so no warm-up sets are suggested."
+            !choice.visible ->
+                "Preparation suggestions are hidden in your preparation setting."
+            choice.level == PreparationLevel.SKIP ->
+                "Preparation is set to skip for this workout."
+            options.plans.values.any { plan ->
+                plan.items.any { it.warmUpSets?.slotId == slotId }
+            } -> "Warm-up sets for this exercise are in a fuller preparation level."
+            else -> GymWarmupReasons.NOT_LOADED_OR_COVERED
+        }
+    }
+}
+
+object GymWarmupReasons {
+    const val GENERATING = "Preparation is still being prepared for this workout."
+    const val NOT_LOADED_OR_COVERED =
+        "No ramp-up sets are needed: this exercise isn't loaded, has no working load yet, or follows a movement you have already warmed up."
 }
 
 data class GeneratedWorkoutSwap(
@@ -284,7 +311,11 @@ class SharedGymNowCoordinator(
                 mutex.withLock {
                     val history =
                         preparationHistory?.takeIf { it.first == key.id }?.second
-                            ?: recentActual(40).also { preparationHistory = key.id to it }
+                            // UX26-001: the repository serves at most 20 recent workouts; asking for
+                            // 40 threw on every workout, so preparation was always hidden.
+                            ?: recentActual(PREPARATION_HISTORY_LIMIT).also {
+                                preparationHistory = key.id to it
+                            }
                     Stored(
                         PreparationPreferences.read(settings),
                         PreparationProgressStore.read(
@@ -1737,6 +1768,9 @@ class SharedGymNowCoordinator(
                 draft.configuration,
             )
         }
+
+        /** The most recent workouts the repository serves (`SqliteGymExecutions`: 1–20). */
+        internal const val PREPARATION_HISTORY_LIMIT = 20
 
         private fun unfinished(execution: GymExecution) =
             execution.status() != GymExecution.Status.FINISHED &&

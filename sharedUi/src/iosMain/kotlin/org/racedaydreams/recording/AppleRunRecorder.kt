@@ -249,6 +249,42 @@ class AppleRunRecorder(
             }
     }
 
+    /**
+     * UX26-030: the runner discards the run being recorded (after confirming). Recording stops and
+     * the staged evidence is deleted; no activity is created and nothing else changes.
+     */
+    suspend fun discardActive(): Boolean = command {
+        val active = session ?: return@command false
+        check(!finishing)
+        speech?.stop()
+        location.stop()
+        monitor?.stop()
+        ticker?.cancel()
+        ticker = null
+        troubleshooting?.event("active_session_discarded", AppleRecordingClock.monotonicMillis())
+        val discarded =
+            withContext(io) {
+                repository.markRecoverable()
+                repository.recovery()?.takeIf { it.session.id == active.session.id }?.let {
+                    repository.discardRecovery(it.session)
+                } ?: false
+            }
+        troubleshooting = null
+        pendingFinish = null
+        finalTime = null
+        session = null
+        execution = null
+        speech = null
+        mutableWorkout.value = null
+        mutableCue.value = null
+        mutableRaceContext.value = null
+        mutableStatus.value = null
+        mutableError.value = null
+        mutableHeartRate.value = null
+        mutableRecovery.value = withContext(io) { repository.recovery() }
+        discarded
+    }
+
     suspend fun pause() = command {
         val active = checkNotNull(session)
         check(!finishing)
