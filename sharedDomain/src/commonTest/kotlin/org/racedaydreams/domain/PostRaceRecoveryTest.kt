@@ -180,7 +180,7 @@ class PostRaceRecoveryTest {
     fun recoveryHoldsAcrossRepeatedRegeneration() {
         val race = CalendarDates.of(2027, 4, 25)
         val next = CalendarDates.of(2027, 5, 23)
-        val first = plan(RaceDistance.HALF_MARATHON, race, null, start.minusWeeks(10))
+        val first = plan(RaceDistance.HALF_MARATHON, race, null, start.minusDays(70))
         val versions =
             mutableListOf(
                 PlanVersion(
@@ -249,7 +249,7 @@ class PostRaceRecoveryTest {
         // Taper workouts are identical with and without the recent race.
         val inTaper = { p: TrainingPlan ->
             p.workouts()
-                .filter { !it.date().isBefore(taper(p).startDate()) }
+                .filter { it.date().toEpochDay() >= taper(p).startDate().toEpochDay() }
                 .map { "${it.date()} ${it.category()} ${it.distanceKm()}" }
         }
         assertEquals(inTaper(control), inTaper(generated))

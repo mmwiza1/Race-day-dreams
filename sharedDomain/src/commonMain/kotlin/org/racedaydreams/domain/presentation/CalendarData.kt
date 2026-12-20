@@ -1,5 +1,6 @@
 package org.racedaydreams.domain.presentation
 
+import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 import org.racedaydreams.domain.*
 import org.racedaydreams.domain.activity.ActivityRecord
@@ -28,7 +29,9 @@ object CalendarData {
         SKIPPED,
     }
 
-    data class Entry(
+    data class Entry
+    @JvmOverloads
+    constructor(
         private val category: Category?,
         private val state: State?,
         private val label: String?,
@@ -136,6 +139,7 @@ object CalendarData {
         date.getYear() != month.getYear() || date.getMonthValue() != month.getMonthValue()
 
     @JvmStatic
+    @JvmOverloads
     fun day(
         date: LocalDate,
         today: LocalDate,

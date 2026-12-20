@@ -1077,12 +1077,23 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                             } else horizon * .3)
                     )
                         TrainingPhase.Kind.FOUNDATION
-                    else if (race != null && reserved > 0 && days(day, taper) <= reserved)
-                        TrainingPhase.Kind.RACE_SPECIFIC
-                    else if (race == null || index < horizon * .6)
-                        TrainingPhase.Kind.ENDURANCE_DEVELOPMENT
-                    else if (index < horizon * .85) TrainingPhase.Kind.RACE_SPECIFIC
-                    else TrainingPhase.Kind.PEAK
+                    else {
+                        val proportional =
+                            if (race == null || index < horizon * .6)
+                                TrainingPhase.Kind.ENDURANCE_DEVELOPMENT
+                            else if (index < horizon * .85) TrainingPhase.Kind.RACE_SPECIFIC
+                            else TrainingPhase.Kind.PEAK
+                        // The reservation only turns endurance days into race-specific ones; the
+                        // peak days before the taper keep their own phase.
+                        if (
+                            proportional == TrainingPhase.Kind.ENDURANCE_DEVELOPMENT &&
+                                race != null &&
+                                reserved > 0 &&
+                                days(day, taper) <= reserved
+                        )
+                            TrainingPhase.Kind.RACE_SPECIFIC
+                        else proportional
+                    }
                 if (kind != previous) {
                     if (previous != null)
                         result.add(
