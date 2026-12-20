@@ -71,6 +71,7 @@ import org.racedaydreams.coach.chartAccent
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
 import org.racedaydreams.domain.strength.GymNowWorkouts
+import org.racedaydreams.domain.strength.EquipmentChoices
 import org.racedaydreams.domain.strength.GymProgramme
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.LocalDate
@@ -675,7 +676,7 @@ private fun OneOffWorkoutPicker(
             enabled = enabled,
         ) {
             Text(
-                if (equipment == listOf("bodyweight")) "Bodyweight only selected"
+                if (EquipmentChoices.bodyweightOnly(equipment)) "Bodyweight only selected"
                 else "No equipment / Bodyweight only"
             )
         }
@@ -685,18 +686,13 @@ private fun OneOffWorkoutPicker(
         ) {
             GYM_EQUIPMENT.forEach { value ->
                 CoachFilterChip(
-                    selected = value in equipment,
+                    selected = EquipmentChoices.selected(value, equipment),
                     onClick = {
-                        equipment = if (value in equipment) equipment - value else equipment + value
+                        equipment = EquipmentChoices.toggle(equipment, value)
                         showPreview = false
                     },
                     enabled = enabled,
-                    label = {
-                        Text(
-                            if (value == "q-rope") "Q-Rope"
-                            else value.replaceFirstChar { it.titlecase() }
-                        )
-                    },
+                    label = { Text(EquipmentChoices.label(value)) },
                 )
             }
         }

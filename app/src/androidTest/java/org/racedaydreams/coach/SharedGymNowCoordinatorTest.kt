@@ -294,4 +294,60 @@ class SharedGymNowCoordinatorTest {
         val later = command(f) { f.model.refresh() }
         assertEquals(id, later.preparation?.workoutKey)
     }
+
+    @Test
+    fun finishedGeneratedWorkoutDoesNotLeaveAnActionablePreview() = fixture { f ->
+        command(f) { f.model.refresh() }
+        val generated = command(f) {
+            f.model.generate(
+                GymNowWorkouts.Request(
+                    30,
+                    setOf("bodyweight", "dumbbells"),
+                    GymNowWorkouts.Focus.FULL_BODY,
+                    GymProgramme.Goal.GENERAL,
+                    GymProgramme.Experience.BEGINNER,
+                    GymProgramme.Priority.STRENGTH_FIRST,
+                    GymProgramme.Effort.RPE,
+                )
+            )
+        }
+        assertNotNull(generated.error, generated.generated)
+        command(f) { f.model.startGenerated(quick = false) {} }
+        f.millis.addAndGet(300_000)
+        val finished = command(f) { f.model.finish(early = true) }
+        assertEquals(GymExecution.Status.FINISHED, finished.view?.observed()?.status())
+        // UX26-014: Done returns to Gym Now without a preview that would start a duplicate.
+        assertNull(finished.generated)
+        assertNull(finished.generatedEstimateMinutes)
+    }
+
+    @Test
+    fun liveSetCorrectionEditsAndRemovesSavedSets() = fixture { f ->
+        command(f) { f.model.refresh() }
+        command(f) { f.model.startFree {} }
+        command(f) { f.model.addExercise(ExerciseCatalog.exercises().first { it.id() == "bench-press" }) }
+        command(f) { f.model.updateForm { it.copy(kilograms = "60", repetitions = "8", effort = "7") } }
+        command(f) { f.model.saveSet() }
+        command(f) { f.model.updateForm { it.copy(kilograms = "62,5", repetitions = "6", effort = "8") } }
+        val two = command(f) { f.model.saveSet() }
+        val sets = two.view!!.observed()!!.actualSets()
+        assertEquals(2, sets.size)
+        command(f) { f.model.beginEditSet(sets[0].actual().id()) }
+        assertEquals(sets[0].actual().id(), f.model.state.value.editingSetId)
+        command(f) { f.model.updateForm { it.copy(kilograms = "65", repetitions = "8") } }
+        val edited = command(f) { f.model.saveSet() }
+        assertNull(edited.error, edited.error)
+        assertNull(edited.editingSetId)
+        val after = edited.view!!.observed()!!.actualSets()
+        assertEquals(2, after.size)
+        assertEquals(65.0, after.first { it.actual().id() == sets[0].actual().id() }.actual().kilograms(), 0.001)
+        assertEquals(62.5, after.first { it.actual().id() == sets[1].actual().id() }.actual().kilograms(), 0.001)
+        val removed = command(f) { f.model.removeSet(sets[1].actual().id()) }
+        assertEquals(listOf(sets[0].actual().id()), removed.view!!.observed()!!.actualSets().map { it.actual().id() })
+        // The correction survives a reload from storage.
+        assertEquals(
+            1,
+            f.gym.load(removed.view!!.observed()!!.id())!!.execution().actualSets().size,
+        )
+    }
 }

@@ -17,6 +17,17 @@ fun friendlyDate(date: LocalDate): String =
 fun shortDate(date: LocalDate): String =
     date.format(DateTimeFormatter.ofPattern("d MMM uuuu", Locale.UK))
 
+/** 0.28 UX26-021: whether [date] may be chosen (bounds inclusive; [excluded] never). */
+internal fun selectableDate(
+    date: LocalDate,
+    earliest: LocalDate?,
+    latest: LocalDate?,
+    excluded: LocalDate?,
+): Boolean =
+    (earliest == null || date >= earliest) &&
+        (latest == null || date <= latest) &&
+        date != excluded
+
 /**
  * Date is stored as ISO in drafts; the runner only sees a natural date and a native-style picker.
  */
@@ -29,6 +40,8 @@ fun DateInput(
     optional: Boolean = false,
     latest: LocalDate? = null,
     compact: Boolean = false,
+    earliest: LocalDate? = null,
+    excluded: LocalDate? = null,
 ) {
     var open by rememberSaveable { mutableStateOf(false) }
     val parsed = runCatching { LocalDate.parse(value) }.getOrNull()
@@ -84,15 +97,23 @@ fun DateInput(
                         .toInstant()
                         .toEpochMilli(),
                 selectableDates =
-                    if (latest == null) DatePickerDefaults.AllDates
+                    if (latest == null && earliest == null && excluded == null)
+                        DatePickerDefaults.AllDates
                     else
                         object : SelectableDates {
                             override fun isSelectableDate(utcTimeMillis: Long): Boolean =
-                                Instant.ofEpochMilli(utcTimeMillis)
-                                    .atOffset(ZoneOffset.UTC)
-                                    .toLocalDate() <= latest
+                                selectableDate(
+                                    Instant.ofEpochMilli(utcTimeMillis)
+                                        .atOffset(ZoneOffset.UTC)
+                                        .toLocalDate(),
+                                    earliest,
+                                    latest,
+                                    excluded,
+                                )
 
-                            override fun isSelectableYear(year: Int): Boolean = year <= latest.year
+                            override fun isSelectableYear(year: Int): Boolean =
+                                (latest == null || year <= latest.year) &&
+                                    (earliest == null || year >= earliest.year)
                         },
             )
         DatePickerDialog(

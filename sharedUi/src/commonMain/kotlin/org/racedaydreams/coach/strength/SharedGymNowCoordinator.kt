@@ -749,7 +749,24 @@ class SharedGymNowCoordinator(
                         nearbyDemandingRunDates =
                             fresh?.nearbyDemandingRunDates ?: previous.nearbyDemandingRunDates,
                         massUnit = fresh?.massUnit ?: previous.massUnit,
-                    )
+                    ).let { next ->
+                        // 0.28 UX26-014: a finished generated workout must not leave its preview
+                        // behind as something to start again.
+                        val finished = snapshot?.accepted()?.execution()
+                        if (
+                            finished?.status() == GymExecution.Status.FINISHED &&
+                                (finished.origin() == GymExecution.Origin.GENERATED ||
+                                    finished.origin() == GymExecution.Origin.QUICK) &&
+                                next.generated != null
+                        )
+                            next.copy(
+                                generated = null,
+                                generatedSwap = null,
+                                generatedPreparation = null,
+                                generatedEstimateMinutes = null,
+                            )
+                        else next
+                    }
                 }
                 syncFormToSelection()
                 if (accepted && snapshot?.pending() == null) onSuccess()

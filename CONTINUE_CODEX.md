@@ -15,7 +15,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.28 in progress (11A done)
+## Current checkpoint — 0.28 in progress (11A and 11B done)
 
 - Draft [PR #82](https://github.com/mmwiza1/Race-day-dreams/pull/82), branch
   `feature/0.28-strength-intelligence`, all commits `[skip ci]`. No version change, release CI,
@@ -25,9 +25,10 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   (output in `sharedDomain/build/strength028/`; copy to `docs/strength-intelligence-0.28/simulation/`).
 - Decisions: `CONSIDER_INCREASE` always carries a load; repetition-first advice is HOLD.
   Authored programmes keep `StrengthWorkoutBudget` (its minutes are persisted and checked on load).
-- Next: 11B (live set edit/remove, inline validation, single-implement wording, next-exercise
-  affordance, completed-workout navigation, programme preview scroll and move picker, shared
-  equipment labels), then 11C.
+- 11B complete (UX26-011/014/015/021/024/032/033), see the register. Live corrections use new
+  `SET_EDITED`/`SET_REMOVED` execution events (no schema change). Shared equipment labels live in
+  `EquipmentChoices`. Instrumented tests added to `SharedGymNowCoordinatorTest` and `MoveDate028Test`.
+- Next: 11C (emulator batch, screenshots, report, checklists, ARCHITECTURE.md), then stop for owner review.
 
 ## Previous checkpoint — 0.27.0-test1 / 42 published and verified
 
