@@ -62,6 +62,11 @@ class RunningPlanCoordinator(
                                 schedule?.maximumMinutes,
                                 schedule?.distribution ?: "BALANCED",
                                 PlanRequest.recentLongestKm(activities.activities(), today()),
+                                // PA26-025: a race the runner just completed is recovered from first.
+                                org.racedaydreams.domain.coaching.PostRaceRecovery.recent(
+                                    coaching.versions(),
+                                    today(),
+                                ),
                             )
                         )
                 }

@@ -24,6 +24,8 @@ constructor(
      * null when none is known. Long runs grow from this rather than an older longest run.
      */
     private val recentLongestKm: Double? = null,
+    /** PA26-025: a race completed shortly before the plan starts; recovery comes first. */
+    private val completedRace: PostRaceRecovery.CompletedRace? = null,
 ) {
 
     init {
@@ -53,6 +55,8 @@ constructor(
     fun distribution(): String = distribution!!
 
     fun recentLongestKm(): Double? = recentLongestKm
+
+    fun completedRace(): PostRaceRecovery.CompletedRace? = completedRace
 
     companion object {
         /**

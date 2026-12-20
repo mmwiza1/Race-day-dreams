@@ -920,7 +920,7 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                 }
             }
         }
-        return TrainingPlan(id, start, end, phases, workouts)
+        return PostRaceRecovery.apply(TrainingPlan(id, start, end, phases, workouts), request.completedRace())
     }
 
     companion object {
