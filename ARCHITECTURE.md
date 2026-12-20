@@ -558,3 +558,29 @@ an indexed per-session proof and removes raw rows only, preserving canonical his
 service, worker, database, permission or runtime dependency. CompleteBackup1 keeps its existing
 outer shared transaction. See docs/DATA_LIFECYCLE_0_11.md for consent, restore, bounds and failure
 semantics. Existing GPS recording/execution engine behaviour is unchanged.
+
+## 0.27 core correctness contracts
+
+No schema migration and no backup version change. Additive rules, all in shared code unless noted:
+
+- **Run management.** `ActivityRepository.deleteRun` / `correctRun`. Deleting an imported record
+  writes the setting `import.excluded.<provider>/<recordId>`; both import paths (shared
+  `SqliteActivities.applyImport` and Android `SqliteActivityRepository.applyImport`) skip excluded
+  records for incremental and full-history imports. The exclusion is an ordinary setting, so it
+  survives restart and backup/restore. Imported runs are read-only; deletion has no undo.
+  Correcting an app run's distance empties its samples, so sample splits and split-based best
+  efforts are not recalculated from GPS that no longer matches; the Android route card hides GPS
+  kilometre markers for such runs.
+- **Evidence gate.** `RecordingEvidence.countsDistance` also rejects external summaries faster than
+  12 m/s (`implausibleSummary`); weekly aggregation counts the run with unknown distance.
+- **Coaching.** `PostRaceRecovery` is applied after plan generation from the saved version
+  history; the PA26-026 race-specific minimum is reserved backwards from the taper and capped at
+  60% of the remaining preparation.
+- **Working sets.** `SetEntry.countsAsWorkingSet()` is the one definition (not warm-up, not a drop
+  stage). Drop stages keep volume and load/rep records, never e1RM.
+- **Partial completion.** `GymPartialFinishes.ids` (FINISHED executions with `"partial":true`)
+  feeds `CoachUiState.partialStrengthSessions`, read by Calendar, the training widget
+  (`Status.PARTIAL`, also accepted by the iOS widget contract) and the Strength week figure.
+- **Backup integrity.** Envelope field `integrity` = `sha256:` of the canonical (kotlinx re-serialised)
+  `data` section, written by both writers and verified by both readers before validation. Files
+  without it (all pre-0.27 backups) are accepted; a mismatch refuses the whole file.
