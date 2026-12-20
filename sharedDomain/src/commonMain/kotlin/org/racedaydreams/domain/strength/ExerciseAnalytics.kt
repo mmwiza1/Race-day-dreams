@@ -190,7 +190,8 @@ object ExerciseAnalytics {
         variantId: String?,
         today: LocalDate,
     ): Model {
-        val facts = snapshot.facts.filter { it.exercise.id() == exerciseId && !it.set.warmUp() }
+        val ids = ExerciseCatalog.historyIdsOf(exerciseId)
+        val facts = snapshot.facts.filter { it.exercise.id() in ids && !it.set.warmUp() }
         val profile = profile(exercise)
         val grouped = linkedMapOf<String, MutableList<StrengthSetFacts.SetFact>>()
         val configurations = mutableMapOf<String, String?>()
@@ -230,7 +231,10 @@ object ExerciseAnalytics {
         val points =
             if (profile == Profile.MOBILITY || selected == null) emptyList()
             else
-                snapshot.history(exerciseId).filter { point ->
+                ids.flatMap { snapshot.history(it) }
+                    // Legacy twin records join the visible exercise's record identity.
+                    .map { it.copy(key = it.key()?.copy(exerciseId = exerciseId)) }
+                    .filter { point ->
                     point.key()?.let { matches(it, selected) } == true
                 }
         val best =

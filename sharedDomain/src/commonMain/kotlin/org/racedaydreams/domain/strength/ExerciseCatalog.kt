@@ -59,6 +59,11 @@ object ExerciseCatalog {
     /** The identity offered for new work instead of [id], or null when [id] is not hidden. */
     @JvmStatic fun legacyDuplicateOf(id: String?): String? = legacyDuplicates[id]
 
+    /** [id] plus every hidden legacy ID whose history belongs to it (PA26-006). */
+    @JvmStatic
+    fun historyIdsOf(id: String): Set<String> =
+        setOf(id) + legacyDuplicates.filterValues { it == id }.keys
+
     /**
      * Approved per-exercise analytics policy (0.24 Part 7C): false only for the explicit 7C
      * mobility, stretch and preparation IDs. Their sets are saved and shown in history but are
@@ -566,7 +571,7 @@ object ExerciseCatalog {
             StrengthExercise.Region.LOWER,
             StrengthExercise.Mode.WEIGHTED,
             StrengthExercise.MeasurementProfile.LOAD_REPS,
-            false,
+            true,
             listOf("Barbell Forward Lunge"),
         )
         add(
@@ -829,7 +834,7 @@ object ExerciseCatalog {
             StrengthExercise.Region.LOWER,
             StrengthExercise.Mode.WEIGHTED,
             StrengthExercise.MeasurementProfile.LOAD_REPS,
-            false,
+            true,
             listOf(),
         )
         add(
@@ -1117,7 +1122,7 @@ object ExerciseCatalog {
             StrengthExercise.Region.UPPER,
             StrengthExercise.Mode.WEIGHTED,
             StrengthExercise.MeasurementProfile.LOAD_REPS,
-            false,
+            true,
             listOf(),
         )
         add(
