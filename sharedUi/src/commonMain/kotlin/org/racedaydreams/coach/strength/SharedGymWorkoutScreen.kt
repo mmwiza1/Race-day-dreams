@@ -260,7 +260,7 @@ fun SharedGymWorkoutScreen(
                             }
                             .firstOrNull()
                     }
-                val working = currentSets.count { !it.actual().warmUp() }
+                val working = currentSets.count { it.actual().countsAsWorkingSet() }
                 val target = slot.target()
                 val countsAsStrength =
                     ExerciseCatalog.countsTowardsStrengthAnalytics(slot.exercise().id())
@@ -1085,7 +1085,7 @@ private fun GymCompletion(
         )
     } else {
         val sets = execution.actualSets()
-        val working = sets.count { !it.actual().warmUp() }
+        val working = sets.count { it.actual().countsAsWorkingSet() }
         val exercises = sets.map { it.exercise() }.distinct().size
         StrengthStatRow(
             listOf(

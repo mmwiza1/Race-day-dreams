@@ -477,7 +477,7 @@ object DashboardAnalytics {
         val eligibleSets = mutableMapOf<String, Int>()
         val exercises = mutableMapOf<String, StrengthExercise>()
         for (session in inPeriod) for (block in session.exercises()) for (set in block.sets()) {
-            if (set.warmUp() || set.dropSet()) continue
+            if (!set.countsAsWorkingSet()) continue
             if (StrengthRecordPolicy.estimatedOneRepMax(block.exercise(), set) == null) continue
             val id = block.exercise().id()
             eligibleSets[id] = (eligibleSets[id] ?: 0) + 1
@@ -503,7 +503,7 @@ object DashboardAnalytics {
                 for (block in session.exercises()) {
                     if (block.exercise().id() != trendId) continue
                     for (set in block.sets()) {
-                        if (set.warmUp() || set.dropSet()) continue
+                        if (!set.countsAsWorkingSet()) continue
                         if (
                             block.exercise().mode() == StrengthExercise.Mode.WEIGHTED &&
                                 block.exercise().measurement() ==
@@ -560,7 +560,7 @@ object DashboardAnalytics {
             val primaryGroups = meta.primaryAreas().map(::muscleGroup).toSet()
             val groups = meta.secondaryAreas().map(::muscleGroup).toSet() - primaryGroups
             if (groups.isEmpty()) continue
-            val working = block.sets().count { !it.warmUp() && !it.dropSet() }
+            val working = block.sets().count { it.countsAsWorkingSet() }
             for (group in groups) secondary[group] = (secondary[group] ?: 0) + working
         }
         val workload =

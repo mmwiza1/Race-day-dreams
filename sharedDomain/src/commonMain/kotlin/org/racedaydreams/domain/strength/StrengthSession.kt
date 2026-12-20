@@ -153,6 +153,12 @@ data class StrengthSession(
 
         fun dropSet(): Boolean = dropSet
 
+        /**
+         * UX26-012: the one definition of a working set used by every count (live card, summary,
+         * targets, dashboard and analytics): not a warm-up and not a drop-set stage.
+         */
+        fun countsAsWorkingSet(): Boolean = !warmUp && !dropSet
+
         fun countBasis(): ExerciseConventions.Count? = countBasis
 
         fun loadBasis(): ExerciseConventions.Load? = loadBasis

@@ -79,7 +79,9 @@ object GymSupersets {
         var round = Int.MAX_VALUE
         for (slot in group) {
             val saved =
-                execution.actualSets().count { it.slotId() == slot.id() && !it.actual().warmUp() }
+                execution.actualSets().count {
+                    it.slotId() == slot.id() && it.actual().countsAsWorkingSet()
+                }
             val target = slot.target()?.sets() ?: 1
             if (saved < target && saved < round) {
                 chosen = slot
