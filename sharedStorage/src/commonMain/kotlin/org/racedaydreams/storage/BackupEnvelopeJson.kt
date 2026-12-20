@@ -90,13 +90,29 @@ object BackupEnvelopeJson {
     private fun checkIntegrity(envelope: JsonObject) {
         val expected = envelope[INTEGRITY] ?: return
         val data = envelope["data"] as? JsonObject ?: invalid("data object")
-        require(
+        val matches =
             expected is JsonPrimitive && expected.isString &&
                 expected.content == "sha256:" + sha256(data.toString())
-        ) {
+        if (!matches) reportRejected("integrity")
+        require(matches) {
             "This backup has been changed or damaged since it was created, so it was not restored."
         }
     }
+
+    /**
+     * 0.27: records that a backup was refused before anything was replaced. Only the category is
+     * kept: never file names, contents or counts. Best effort; never affects the restore result.
+     */
+    @JvmStatic
+    fun reportRejected(category: String) =
+        org.racedaydreams.domain.diagnostics.Diagnostics.record(
+            org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.PERSISTENCE,
+            "backup_validate",
+            org.racedaydreams.domain.diagnostics.DiagnosticOutcome.FAILED,
+            trigger = "user",
+            errorCategory = category,
+            recoveryAction = "existing-data-left-in-place",
+        )
 
     private fun sha256(text: String): String {
         val digest = archiveSha256()

@@ -215,6 +215,7 @@ public final class BackupManager {
             store.validateSnapshot(envelope.getJSONObject("data"));
             return envelope;
         } catch (JSONException | IllegalArgumentException | DateTimeException error) {
+            org.racedaydreams.storage.BackupEnvelopeJson.reportRejected("validation");
             throw new IOException(
                     "The backup is incomplete or invalid. Your existing data was not changed.",
                     error);
