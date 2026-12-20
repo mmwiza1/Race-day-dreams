@@ -1,5 +1,6 @@
 package org.racedaydreams.storage
 
+import kotlin.jvm.JvmStatic
 import kotlinx.serialization.json.*
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.storage.StoredJson.exactLong
