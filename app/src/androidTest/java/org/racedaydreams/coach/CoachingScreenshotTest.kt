@@ -454,6 +454,12 @@ class CoachingScreenshotTest {
         SqliteUserPreferencesRepository(context).clear()
     }
 
+    private fun awaitTag(tag: String, timeoutMillis: Long = 20_000) {
+        compose.waitUntil(timeoutMillis) {
+            compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
+
     /** Real repositories and routes with a controlled four-week history for the review choices. */
     private fun seedTrainingReview(distance: RaceDistance, completedShare: Double): LocalDate {
         SqliteUserPreferencesRepository(context).clear()
@@ -4671,15 +4677,20 @@ class CoachingScreenshotTest {
             openStrength()
             // 8F.3: the names are kept for the gallery; the content is the new Strength view.
             compose.onNodeWithTag("range-TWELVE_WEEKS").performScrollTo().performClick()
-            compose.onNodeWithTag("strength-trend-chart").assertExists()
+            // 0.27: the Strength analytics are computed off the main thread. Wait for the chart
+            // state itself rather than asserting on the first frame after the range change.
+            awaitTag("strength-trend-chart")
             alignHeading("Training over time")
             capture("strength-progression-12-weeks")
             repeat(4) {
+                awaitTag("strength-trend-chart-prev")
                 compose.onNodeWithTag("strength-trend-chart-prev").performScrollTo().performClick()
+                compose.waitForIdle()
             }
             alignHeading("Training over time")
             capture("strength-progression-selected-week")
             compose.onNodeWithTag("range-ONE_YEAR").performScrollTo().performClick()
+            awaitTag("strength-trend-chart")
             alignHeading("Strength progression")
             capture("strength-progression-1-year")
             alignHeading("Muscle training")
@@ -4690,6 +4701,7 @@ class CoachingScreenshotTest {
             shell("cmd uimode night yes")
             openStrength()
             compose.onNodeWithTag("range-TWELVE_WEEKS").performScrollTo().performClick()
+            awaitTag("strength-trend-chart")
             alignHeading("Training over time")
             capture("strength-progression-dark")
             closeScenario()
@@ -4700,6 +4712,7 @@ class CoachingScreenshotTest {
             openStrength()
             alignHeading("At a glance")
             capture("strength-progression-large-font")
+            awaitTag("strength-trend-chart")
             compose.onNodeWithTag("strength-trend-chart").performScrollTo()
             compose.waitForIdle()
             capture("strength-chart-large-font")

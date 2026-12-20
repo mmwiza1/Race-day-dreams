@@ -89,10 +89,33 @@ public final class BackupManagerTest extends AndroidTestCase {
         assertEquals(Collections.singletonList(official), store.results());
     }
 
+    /** 0.27 PA26-015: Android exports verify in the shared reader; an edited one is refused. */
+    public void testAndroidExportCarriesIntegrityReadBySharedEnvelope() throws Exception {
+        store.saveShoe(shoe("integrity"));
+        java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+        manager.exportTo(out);
+        byte[] bytes = out.toByteArray();
+        String text = new String(bytes, java.nio.charset.StandardCharsets.UTF_8);
+        assertTrue(text.contains("\"integrity\""));
+        org.racedaydreams.storage.BackupEnvelopeJson.INSTANCE.inspect(bytes, data -> data);
+        JSONObject edited = new JSONObject(text);
+        edited.getJSONObject("data").put("unexpectedRename", true);
+        try {
+            manager.restoreFrom(
+                    new ByteArrayInputStream(
+                            edited.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+            fail("An edited backup must not restore");
+        } catch (java.io.IOException expected) {
+            assertTrue(expected.getMessage().contains("changed or damaged"));
+        }
+        assertEquals(1, store.shoes().size());
+    }
+
     public void testOriginalVersionOneBackupRemainsReadable() throws Exception {
         store.saveShoe(shoe("legacy"));
         JSONObject envelope = objectExport();
         envelope.put("version", 1);
+        envelope.remove("integrity"); // backups before 0.27 carry no integrity value
         envelope.getJSONObject("data").remove("coaching");
         store.saveShoe(shoe("later"));
         BackupManager.RestoreSummary summary =
@@ -128,6 +151,7 @@ public final class BackupManagerTest extends AndroidTestCase {
         coaching.saveStrength(session);
         JSONObject envelope = objectExport();
         envelope.put("version", 3);
+        envelope.remove("integrity"); // backups before 0.27 carry no integrity value
         JSONObject data = envelope.getJSONObject("data");
         data.remove("strengthState");
         data.remove("gymProgramming");
