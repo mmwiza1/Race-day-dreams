@@ -398,7 +398,8 @@ public final class StrengthProgrammingRepositoryTest extends AndroidTestCase {
         manager.exportTo(output);
         var previous =
                 new JSONObject(output.toString(java.nio.charset.StandardCharsets.UTF_8.name()));
-        previous.remove("integrity"); // backups before 0.27 and edited fixtures carry no integrity value
+        previous.remove(
+                "integrity"); // backups before 0.27 and edited fixtures carry no integrity value
         assertEquals(14, previous.getInt("version"));
         previous.put(
                 "version", 9); // Retain the explicit previous-release v9 authoring requirement.

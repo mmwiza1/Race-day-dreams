@@ -129,7 +129,8 @@ public final class GymToolsRepositoryTest extends AndroidTestCase {
         var out = new java.io.ByteArrayOutputStream();
         manager.exportTo(out);
         var envelope = new JSONObject(out.toString("UTF-8"));
-        envelope.remove("integrity"); // backups before 0.27 and edited fixtures carry no integrity value
+        envelope.remove(
+                "integrity"); // backups before 0.27 and edited fixtures carry no integrity value
         assertEquals(14, envelope.getInt("version"));
         tools.preferences(new GymRestTimer.Preferences(300, false, false, false, false));
         envelope.put("version", 10); // Retain the previous envelope's required gym-tools contract.
