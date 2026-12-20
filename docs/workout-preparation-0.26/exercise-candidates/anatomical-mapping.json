@@ -1,0 +1,108 @@
+{
+  "a-march": {
+    "side": "BOTH",
+    "primary": [
+      "hip_flexors",
+      "calves"
+    ],
+    "supporting": [
+      "glute_med",
+      "tibialis_anterior",
+      "obliques"
+    ],
+    "stretched": [],
+    "directStrengthStimulus": [],
+    "indirectStrengthStimulus": []
+  },
+  "a-skip": {
+    "side": "BOTH",
+    "primary": [
+      "hip_flexors",
+      "calves"
+    ],
+    "supporting": [
+      "glute_med",
+      "tibialis_anterior",
+      "quadriceps"
+    ],
+    "stretched": [],
+    "directStrengthStimulus": [],
+    "indirectStrengthStimulus": []
+  },
+  "b-skip": {
+    "side": "BOTH",
+    "primary": [
+      "hamstrings",
+      "hip_flexors"
+    ],
+    "supporting": [
+      "quadriceps",
+      "calves",
+      "tibialis_anterior"
+    ],
+    "stretched": [],
+    "directStrengthStimulus": [],
+    "indirectStrengthStimulus": []
+  },
+  "butt-kicks": {
+    "side": "BOTH",
+    "primary": [
+      "hamstrings",
+      "quadriceps"
+    ],
+    "supporting": [
+      "hip_flexors",
+      "calves",
+      "glute_med"
+    ],
+    "stretched": [],
+    "directStrengthStimulus": [],
+    "indirectStrengthStimulus": []
+  },
+  "carioca": {
+    "side": "BOTH",
+    "primary": [
+      "adductors",
+      "glute_med"
+    ],
+    "supporting": [
+      "obliques",
+      "calves",
+      "hip_flexors"
+    ],
+    "stretched": [],
+    "directStrengthStimulus": [],
+    "indirectStrengthStimulus": []
+  },
+  "ankling": {
+    "side": "BOTH",
+    "primary": [
+      "calves",
+      "tibialis_anterior"
+    ],
+    "supporting": [
+      "hip_flexors",
+      "glute_med"
+    ],
+    "stretched": [],
+    "directStrengthStimulus": [],
+    "indirectStrengthStimulus": []
+  },
+  "rowing-machine": {
+    "side": "BOTH",
+    "primary": [
+      "quadriceps",
+      "glute_max"
+    ],
+    "supporting": [
+      "hamstrings",
+      "latissimus",
+      "upper_back",
+      "biceps",
+      "forearm_flexors"
+    ],
+    "stretched": [],
+    "directStrengthStimulus": [],
+    "indirectStrengthStimulus": []
+  }
+}
