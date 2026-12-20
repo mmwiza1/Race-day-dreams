@@ -329,6 +329,32 @@ class PresentationProjectionContractTest {
         )
     }
 
+    /** UX26-013: a workout finished early reads "partially completed" in Calendar. */
+    @Test
+    fun earlyFinishedStrengthWorkoutIsPartiallyCompletedInCalendar() {
+        val early = actual("early", now)
+        val full = actual("full", now)
+        val entries =
+            CalendarData.day(
+                today,
+                today,
+                null,
+                emptyList(),
+                emptyList(),
+                listOf(early, full),
+                emptyMap(),
+                emptyList(),
+                setOf("early"),
+            )
+        val byId = entries.associateBy { it.id() }
+        assertTrue(byId.getValue("early").partial())
+        assertEquals(CalendarData.State.COMPLETED, byId.getValue("early").state())
+        assertTrue(byId.getValue("early").description().endsWith("partially completed"))
+        assertFalse(byId.getValue("full").partial())
+        assertTrue(byId.getValue("full").description().endsWith("completed"))
+        assertFalse(byId.getValue("full").description().contains("partially"))
+    }
+
     @Test
     fun blankCalendarDatesAreNotAutomaticallyRestDays() {
         assertTrue(

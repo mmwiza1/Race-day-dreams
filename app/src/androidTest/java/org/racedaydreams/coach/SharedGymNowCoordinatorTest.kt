@@ -268,6 +268,11 @@ class SharedGymNowCoordinatorTest {
         val finished = command(f) { f.model.finish(early = true) }
         assertNull(finished.error, finished.error)
         assertEquals(GymExecution.Status.FINISHED, finished.view?.observed()?.status())
+        // UX26-013: the early finish is visible to Calendar as partially completed.
+        assertEquals(
+            setOf(finished.view!!.observed()!!.id()),
+            GymPartialFinishes.ids(f.db),
+        )
         command(f) { f.model.startFree {} }
         command(f) { f.model.addExercise(squat) }
         val id = f.model.state.value.view!!.observed()!!.id()

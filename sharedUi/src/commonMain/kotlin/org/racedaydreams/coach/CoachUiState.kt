@@ -44,6 +44,8 @@ data class CoachUiState(
     val proposals: List<AdjustmentProposal> = emptyList(),
     val strengthPlannedDates: Map<String, LocalDate> = emptyMap(),
     val strengthSessions: List<StrengthSession> = emptyList(),
+    /** UX26-013: IDs of strength workouts saved as partially completed. */
+    val partialStrengthSessions: Set<String> = emptySet(),
     val exercises: List<StrengthExercise> = StrengthExercise.starters(),
     val runResponses: List<RunExecution> = emptyList(),
     val weights: List<BodyWeight> = emptyList(),

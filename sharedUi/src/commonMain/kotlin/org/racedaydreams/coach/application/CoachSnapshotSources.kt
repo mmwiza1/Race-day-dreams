@@ -51,6 +51,9 @@ interface CoachSnapshotSources {
 
     fun strengthLinks(): Map<String, LocalDate>
 
+    /** UX26-013: finished strength workouts saved as partially completed (finished early). */
+    fun partialStrengthSessionIds(): Set<String> = emptySet()
+
     fun gymLinks(): Map<String, StrengthTodaySummary.Association>
 
     fun gymProgramme(): GymProgramme?

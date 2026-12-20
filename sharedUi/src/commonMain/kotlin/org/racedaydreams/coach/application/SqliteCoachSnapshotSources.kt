@@ -25,7 +25,7 @@ interface CoachSnapshotPlatform {
  * binding never opens a connection; the application still owns IO and operation serialisation.
  */
 class SqliteCoachSnapshotSources(
-    database: SqlDatabase,
+    private val database: SqlDatabase,
     now: () -> Instant,
     nextId: () -> String,
     private val platform: CoachSnapshotPlatform,
@@ -68,6 +68,8 @@ class SqliteCoachSnapshotSources(
     override fun historicalStrength() = context.historical()
 
     override fun strengthLinks() = context.strengthLinks()
+
+    override fun partialStrengthSessionIds() = GymPartialFinishes.ids(database)
 
     override fun gymLinks() = context.gymLinks()
 
