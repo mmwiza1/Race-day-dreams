@@ -2673,6 +2673,10 @@ class CoachingScreenshotTest {
             }
             compose.onNodeWithTag("run-detail-compare").performScrollTo().performClick()
             await("Dream Route · ${route.name()}")
+            // Later sections start collapsed, so the page would end before the landmarks heading
+            // could reach the top of the capture. Open the next one, as a reader would.
+            compose.onNodeWithTag("run-detail-notes").performScrollTo().performClick()
+            await("Change shoe assignment")
             alignHeading("Dream Route · ${route.name()}")
         }
         val originalFont = shell("settings get system font_scale").trim()

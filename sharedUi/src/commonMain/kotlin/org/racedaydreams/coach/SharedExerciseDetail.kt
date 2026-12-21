@@ -108,7 +108,13 @@ fun SharedExerciseDetail(
                     instructions?.let {
                         Text(it.overview(), style = MaterialTheme.typography.bodyLarge)
                     }
-                    CoachButton("Steps, muscles and tips") { section = "How to do it" }
+                    // Outlined: Favourite stays the screen's one filled action.
+                    OutlinedButton(
+                        onClick = { section = "How to do it" },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = CoachSpace.Touch),
+                    ) {
+                        Text("Steps, muscles and tips")
+                    }
                 }
                 Panel {
                     Text(

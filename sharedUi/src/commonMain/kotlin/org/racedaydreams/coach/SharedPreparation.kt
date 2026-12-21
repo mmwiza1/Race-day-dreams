@@ -68,6 +68,8 @@ fun PreparationSection(
         SemanticCard(tile) {
             TextButton(
                 onClick = { open = !open },
+                // A pill's round ends would cut the first letters of a wrapped header.
+                shape = MaterialTheme.shapes.medium,
                 modifier =
                     Modifier.fillMaxWidth().heightIn(min = CoachSpace.Touch).semantics {
                         stateDescription = if (open) "Expanded" else "Collapsed"
