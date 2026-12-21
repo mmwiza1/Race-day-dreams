@@ -55,7 +55,14 @@ or a small bodyweight pool. Every one states its reason. No session exceeds 110 
 | Emulator: `SharedGymNowCoordinatorTest` (6, incl. 2 new), `MoveDate028Test` (2) | 8/8 passed |
 | Emulator: `StrengthIntelligence028ScreenshotTest` | 4/4 passed, 12 images |
 | Emulator: `GymExecutionBackupTest` | 12/12 passed |
-| Emulator: `GymNowScreenTest` + `ExerciseConfigurationPickerTest` | see "Emulator regression" below |
+| Emulator: `GymNowScreenTest` | 15/16 passed; 1 inconclusive (below) |
+| Emulator: `ExerciseConfigurationPickerTest` | 2/2 passed |
+
+**Inconclusive locally:** `GymNowScreenTest#manualRowingAndCariocaSaveOnlyTheEnteredMeasurements`
+crashed the emulator's system process three times on 0.28 (Android watchdog on the window manager,
+and a `SurfaceControl.finalize` timeout). Built from the published 0.27 baseline (`4fb862f92`), the
+same test crashed the same emulator in the same way, so this is a software-emulation limit, not a
+0.28 regression. Release CI (hardware-accelerated) must pass it.
 
 **iOS:** Kotlin/Native and Swift do not compile on Linux (`compileIosMainKotlinMetadata` is
 SKIPPED). Changed iOS files, unverified until release CI: `AppleGymScreen.kt` (guide thumbnail),

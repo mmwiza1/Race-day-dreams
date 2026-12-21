@@ -15,7 +15,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.28 in progress (11A and 11B done)
+## Current checkpoint — 0.28 11A–11C complete, awaiting owner review
 
 - Draft [PR #82](https://github.com/mmwiza1/Race-day-dreams/pull/82), branch
   `feature/0.28-strength-intelligence`, all commits `[skip ci]`. No version change, release CI,
@@ -28,7 +28,17 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 - 11B complete (UX26-011/014/015/021/024/032/033), see the register. Live corrections use new
   `SET_EDITED`/`SET_REMOVED` execution events (no schema change). Shared equipment labels live in
   `EquipmentChoices`. Instrumented tests added to `SharedGymNowCoordinatorTest` and `MoveDate028Test`.
-- Next: 11C (emulator batch, screenshots, report, checklists, ARCHITECTURE.md), then stop for owner review.
+- 11C complete: `docs/strength-intelligence-0.28/` holds IMPLEMENTATION_REPORT.md (results, simulation,
+  compatibility), POLICY_DECISIONS.md, ACCEPTANCE_CHECKLISTS.md (device + release), screenshots/
+  (12 emulator images, provenance in README). ARCHITECTURE.md has a 0.28 section.
+- Not locally verifiable: iOS compile of `AppleGymScreen.kt` and `AppleExerciseLibrary.kt` (Linux
+  skips Kotlin/Native) — release CI must cover them. Release APK size: measure in CI.
+- Emulator: the API 28 AVD runs under software emulation (`ANDROID_I_WANT_MY_TCG=yes`, `-accel off`);
+  long batches can trip the system watchdog. Run classes in small groups; keep the app installed
+  (`-Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true`) to pull screenshots.
+- **Next authorised action:** none. Await owner review. On approval: bump to 0.28.0-test1 / 43, full
+  release CI, signed 42 → 43 upgrade, merge with a clean message (no `[skip ci]`), publish, verify.
+  Do not begin 0.29.
 
 ## Previous checkpoint — 0.27.0-test1 / 42 published and verified
 

@@ -33,3 +33,14 @@ produced by `StrengthIntelligence028SimulationTest` (725 Gym Now and 4,410 progr
 | UX26-021 | Low | The Android programme preview rendered below the fold; the move picker defaulted to and offered the session's own date. | Previews (new programme and one-off change) scroll into view; the move picker starts empty, excludes the session date and past dates, and explains when no new date is chosen. | Instrumented `MoveDate028Test` | Resolved | Android-only screen (iOS uses the shared builder). |
 | UX26-024 | Low | Two label sources (wizard lower case, Gym Now title case); removing the only chip left nothing selected while the summary said bodyweight only. | `EquipmentChoices` is the single label and selection source for both screens; an empty selection is bodyweight and stays visibly selected. | `EquipmentChoices028Test` | Resolved | Screenshot check in 11C. |
 
+
+## Commits
+
+| Checkpoint | Commits |
+|---|---|
+| 11A | `6a7edc736` baseline simulation and release-merge rule; `88bc37ba9` duration-aware generation, shared estimate, Q-Rope and rower; `8037634d8` progression, home substitutions, arms preparation |
+| 11B | `43a7be16b` live set correction, validation, wording, next exercise; `9d85d174d` navigation, programme preview, move picker, equipment labels |
+| 11C | `b50ef726a` screenshots, report, policy, checklists, architecture; final handover commit |
+
+Platform coverage: all fixes are in shared Kotlin (Android and iOS) except UX26-021, which is the
+Android-only programme screen. iOS compilation is verified only by release CI.
