@@ -1,0 +1,88 @@
+# 0.28 implementation and validation report
+
+Draft PR [#82](https://github.com/mmwiza1/Race-day-dreams/pull/82), branch
+`feature/0.28-strength-intelligence`, from main `4fb862f92` (0.27.0-test1 / 42). No version change,
+release CI, merge or publication. Per-finding detail: [REMEDIATION_REGISTER.md](REMEDIATION_REGISTER.md).
+Policies: [POLICY_DECISIONS.md](POLICY_DECISIONS.md). Screenshots: [screenshots/](screenshots/README.md).
+Checklists: [ACCEPTANCE_CHECKLISTS.md](ACCEPTANCE_CHECKLISTS.md).
+
+## Outcome
+
+| Status | Findings |
+| --- | --- |
+| Resolved | PA26-001, PA26-002 (generation), PA26-027, PA26-028, UX26-011, UX26-014, UX26-015, UX26-021, UX26-024, UX26-032, UX26-033, F26-27, F26-28 |
+| Resolved / mitigated | PA26-003 (Q-Rope is intermediate-only; beginners are told why) |
+| Mitigated | PA26-004 (catalogue lacks bodyweight arms and pulling exercises; additions proposed, not built) |
+| Deferred / blocked | None |
+
+## Duration simulation (0.27 → 0.28)
+
+`StrengthIntelligence028SimulationTest`: 725 Gym Now requests and 4,410 programme sessions across
+7 equipment sets × 5 durations × experience levels. Full matrix in [simulation/](simulation/).
+
+| | Median share of requested | Below 75 % | Unexplained below 75 % | 85–110 % | Over 110 % |
+| --- | --- | --- | --- | --- | --- |
+| Gym Now | 0.63 → 0.81 | 73 % → 34 % | 530 → 0 | 12 % → 40 % | 0 → 0 |
+| Programmes | 0.86 → 0.94 | 33 % → 18 % | 216 → 0 | 53 % → 71 % | 0 → 0 |
+| Gym Now, full gym | 0.67 → 0.83 | 66 % → 24 % | 69 → 0 | 11 % → 45 % | |
+| Gym Now, 60 min | 0.50 → 0.87 | 78 % → 42 % | 113 → 0 | 11 % → 51 % | |
+| Gym Now, bodyweight | 0.43 → 0.59 | 81 % → 63 % | 81 → 0 | 3 % → 11 % | |
+| Programme, Q-Rope + bodyweight | 0.61 → 0.85 | 60 % → 26 % | 28 → 0 | 29 % → 53 % | |
+
+Remaining short sessions are deliberate: beginner 16-set limit, running-first limit, 20-minute rule,
+or a small bodyweight pool. Every one states its reason. No session exceeds 110 %.
+
+## Progression examples (`Progression028Test`)
+
+| Situation (top of rep range, moderate effort) | 0.27 (2.5 % rule, 0.5 kg rounding) | 0.28 (tested) |
+| --- | --- | --- |
+| Dumbbell 2, 5, 8 or 9.5 kg | No usable increase | Hold: build repetitions first (a 2 kg step is over 15 %) |
+| Dumbbell 20 kg | 20.5 kg | 22 kg |
+| Barbell 20 / 60 kg | 20.5 / 61.5 kg | 22.5 / 62.5 kg |
+| Machine 40 kg | 41 kg | 45 kg |
+| Effort recorded, not met | "effort missing" wording | "Effort was recorded. Keep X kg until…" |
+| Bodyweight or timed | load advice | harder variation, reps, seconds or metres |
+
+## Test results (local, 20–21 December 2026)
+
+| Suite | Result |
+| --- | --- |
+| `:sharedDomain:jvmTest` | 944 tests, all passed (includes all 028 tests and the simulation) |
+| `:sharedStorage:allTests` (JVM) | 721 passed |
+| `:sharedUi:test` | 150 passed |
+| Java domain (`scripts/test-domain.sh`) | 48 suites, all "checks passed" |
+| `:app:compileDebugKotlin`, `:app:compileDebugAndroidTestKotlin`, `:sharedUi:compileDebugKotlinAndroid` | Pass |
+| Emulator: `SharedGymNowCoordinatorTest` (6, incl. 2 new), `MoveDate028Test` (2) | 8/8 passed |
+| Emulator: `StrengthIntelligence028ScreenshotTest` | 4/4 passed, 12 images |
+| Emulator: `GymExecutionBackupTest` | 12/12 passed |
+| Emulator: `GymNowScreenTest` + `ExerciseConfigurationPickerTest` | see "Emulator regression" below |
+
+**iOS:** Kotlin/Native and Swift do not compile on Linux (`compileIosMainKotlinMetadata` is
+SKIPPED). Changed iOS files, unverified until release CI: `AppleGymScreen.kt` (guide thumbnail),
+`AppleExerciseLibrary.kt` (single-implement wording argument). All shared code they call compiles
+for Android.
+
+## Compatibility
+
+- **Database:** no schema change. Live corrections are two new `GymExecution` event types in the
+  existing execution JSON; the Android and shared readers parse event types by name. An execution
+  containing them cannot be opened by 0.27 (downgrade unsupported, as before).
+- **Backups:** format and SHA-256 integrity unchanged; all 12 backup round-trip and older-envelope
+  tests pass.
+- **Programmes, exercise ids, working weights, PBs, equipment preferences:** unchanged formats.
+  Stored authored-programme minutes are untouched.
+- **Widgets:** read the same session and estimate fields; no contract change.
+- **Diagnostics:** no new fields that contain training values; unchanged privacy.
+
+## Performance and size
+
+- Generation: the simulation's 5,135 sessions take about 4.9 s on the JVM (≈1 ms each).
+- APK size: only debug builds here (70.8 MB, not comparable). Release size to be measured by CI.
+  Added code is small Kotlin; no assets were added.
+
+## Limitations
+
+- PA26-004 remains a catalogue limitation (see POLICY_DECISIONS.md §9).
+- iOS changes unverified locally; device checks for Gym Now header, Next chip and thumbnail.
+- Imported data, superset logging and plate calculator are unchanged (out of scope).
+- Emulator is software-emulated (~10× slower than CI); its timings are not performance evidence.

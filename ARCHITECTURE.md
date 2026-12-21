@@ -584,3 +584,25 @@ No schema migration and no backup version change. Additive rules, all in shared 
 - **Backup integrity.** Envelope field `integrity` = `sha256:` of the canonical (kotlinx re-serialised)
   `data` section, written by both writers and verified by both readers before validation. Files
   without it (all pre-0.27 backups) are accepted; a mismatch refuses the whole file.
+
+## 0.28 strength intelligence contracts
+
+No schema migration and no backup version change.
+
+- **One duration estimate.** `WorkoutDuration` (built on `ProgrammeTime`) estimates a generated
+  session: working sets, repetitions or timed work, rest, transitions and ramp-ups, with the
+  reserved preparation swapped for the chosen preparation plan so nothing is counted twice. Gym
+  Now, Home, Today and the next-session note show this estimate; Gym Now also shows the requested
+  length when it differs. Authored programmes keep their persisted `StrengthWorkoutBudget` minutes.
+- **Generation limits.** `ProgrammeTime.maxExercises(minutes)`, `maxSessionSets(experience,
+  runningFirst)` and `maxSetsPerExercise(...)` replace the fixed 8/21 caps. A fill pass adds sets
+  within those limits. `GymProgrammeGenerator.shortfallReason` explains every session estimated
+  below 75 % of the request (never by blaming equipment unless the pool is exhausted).
+- **Progression step.** `WarmUpSetPlanner.progressionStepKg` gives the real equipment step; above a
+  15 % relative step the advice is to build repetitions first (HOLD, no load).
+- **Live corrections.** `GymExecution` events `SET_EDITED` and `SET_REMOVED`; a removed set id keeps
+  its save event and may not be reused, and removing a set also removes its drop stages. The
+  execution JSON is the only storage, so no migration. An older app (0.27) cannot read an
+  execution that contains these events; downgrade is not supported.
+- **Entry numbers and labels.** `EntryNumbers` parses one decimal comma and names the problem;
+  `EquipmentChoices` is the single equipment label and selection source (empty means bodyweight).
