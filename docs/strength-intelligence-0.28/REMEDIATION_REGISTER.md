@@ -1,7 +1,7 @@
 # 0.28 remediation register
 
-Draft PR [#82](https://github.com/mmwiza1/Race-day-dreams/pull/82), branch
-`feature/0.28-strength-intelligence`. Sources: technical audit PR #72 (`619465d6`), interactive
+PR [#82](https://github.com/mmwiza1/Race-day-dreams/pull/82), merged as `989a306d9` and published as
+0.28.0-test1 / 43 (see `PUBLICATION_EVIDENCE.md`). Sources: technical audit PR #72 (`619465d6`), interactive
 audit PR #73 (`ba9a1899`), 0.26 preparation findings. Status values: **Resolved**, **Mitigated**
 (a coaching or catalogue limit remains and is stated), **Open**.
 

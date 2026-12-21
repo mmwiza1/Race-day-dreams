@@ -15,7 +15,19 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.28.0-test1 / 43 release validation (owner-authorised)
+## Current checkpoint — 0.28.0-test1 / 43 published and verified
+
+- PR #82 merged as `989a306d9` (clean title, no skip marker); `main` run 50833562634 published the
+  Latest Development Build after the signed 42 → 43 upgrade passed (45 rows, every preference kept,
+  integrity ok, 0 FK violations). APK `d6d8eaa2…f2ac`, 29,728,887 bytes, certificate `e7af758a…929d`.
+  Full evidence: `docs/strength-intelligence-0.28/PUBLICATION_EVIDENCE.md`.
+- Outstanding: physical-device acceptance (`ACCEPTANCE_CHECKLISTS.md`) and all carried-over items
+  (USER-BUG-001, Android 17, GPS permission, widgets, iOS widget distribution, device accessibility
+  and performance, iOS recording recovery, Apple CI reliability debt — the dark recording UI test
+  stalled twice on `main` before passing). PA26-003 and PA26-004 stay Mitigated.
+- **Next:** await owner device checks and instructions. Do not begin 0.29 without authorisation.
+
+## Previous checkpoint — 0.28 implementation and release validation
 
 - Draft [PR #82](https://github.com/mmwiza1/Race-day-dreams/pull/82), branch
   `feature/0.28-strength-intelligence`, all commits `[skip ci]`. No version change, release CI,
@@ -45,9 +57,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   `GymExecution.setsContinue` rule and a per-execution set-row rewrite (Kotlin `SqliteGymExecutions`,
   Java `SqliteGymExecutionRepository`). Stale 0.27 load expectations (82 → 82.5, 41 → 42.5) and two
   test defects were corrected without removing assertions; see the report's "Release CI findings".
-- **Next:** PR #82 ready-for-review CI (all Android, Apple and gate jobs; the rowing/carioca Gym Now
-  test must pass), signed 42 → 43 upgrade, merge with a clean message, verify publication.
-  Do not begin 0.29.
+- Completed: release CI, merge and publication (see current checkpoint).
 
 ## Previous checkpoint — 0.27.0-test1 / 42 published and verified
 
