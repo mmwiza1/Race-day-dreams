@@ -214,7 +214,7 @@ public final class SqliteGymExecutionRepository extends SqliteStoreAccess
                     || !before.offset().equals(next.offset())
                     || next.recordedElapsedMillis() < before.recordedElapsedMillis()
                     || next.activeMillis() < before.activeMillis()
-                    || !prefix(before.actualSets(), next.actualSets())
+                    || !GymExecution.setsContinue(before, next)
                     || !prefix(before.events(), next.events())) throw conflict();
             ensureWorkout(db, next.prescription(), next.source());
             if (finish) {
@@ -231,7 +231,16 @@ public final class SqliteGymExecutionRepository extends SqliteStoreAccess
                             "id=? AND revision=?",
                             new String[] {next.id(), Long.toString(expectedRevision)});
             if (changed != 1) throw conflict();
-            appendRows(db, next, prepared, before.actualSets().size(), before.events().size());
+            // 0.28 UX26-032: a correction rewrites this execution's set rows in place.
+            boolean corrected = !prefix(before.actualSets(), next.actualSets());
+            if (corrected)
+                db.delete("strength_execution_sets", "execution_id=?", new String[] {next.id()});
+            appendRows(
+                    db,
+                    next,
+                    prepared,
+                    corrected ? 0 : before.actualSets().size(),
+                    before.events().size());
             db.setTransactionSuccessful();
             return new Stored(next, expectedRevision + 1);
         } finally {

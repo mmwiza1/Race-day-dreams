@@ -40,6 +40,11 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   progression trial after the repetition buffer, Q-Rope hammer curl and pressdown beginner-friendly,
   authored workouts display `WorkoutDuration`, correction-integrity tests (see report "Owner review").
 - Version bumped to 0.28.0-test1 / 43 (Android, iOS plist, CI artifact names, RELEASE_0_28_0.md).
+- Release CI (21 December) found a real UX26-032 defect: both storage layers refused a non-append
+  set change, so live corrections failed on the app's per-command save. Fixed by the shared
+  `GymExecution.setsContinue` rule and a per-execution set-row rewrite (Kotlin `SqliteGymExecutions`,
+  Java `SqliteGymExecutionRepository`). Stale 0.27 load expectations (82 → 82.5, 41 → 42.5) and two
+  test defects were corrected without removing assertions; see the report's "Release CI findings".
 - **Next:** PR #82 ready-for-review CI (all Android, Apple and gate jobs; the rowing/carioca Gym Now
   test must pass), signed 42 → 43 upgrade, merge with a clean message, verify publication.
   Do not begin 0.29.

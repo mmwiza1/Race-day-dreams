@@ -115,6 +115,12 @@ contain no new events and keep the 0.27 format.
   workout. Live correction is refused once finished; completed workouts use the existing history
   edit path, covered by `testExplicitActualEditRoundTripsWithoutRewritingOriginalExecution`.
 
+### Release CI findings (21 December 2026)
+
+- **UX26-032 persistence defect (fixed).** Release CI showed that live corrections were refused by both storage layers: they still required saved sets to be append-only, and the app saves after every command. The earlier local backup test saved once after all corrections, so it missed this. The fix is narrow and shared: `GymExecution.setsContinue` accepts a changed or removed set only when the same save appends that set's `SET_EDITED` / `SET_REMOVED` event; surviving sets keep their order; events stay strictly append-only. That execution's set rows are rewritten inside the same transaction. No schema change. New storage contract tests (JVM, Android, iOS) cover repeated, warm-up and removal corrections persisted per command and the rejection of an unexplained rewrite. The backup round trip now saves after every command.
+- **Stale 0.27 expectations (tests updated, behaviour intended).** PA26-027 moves barbell loads by the real 2.5 kg step: 80 → 82.5 kg, not 82; 40 → 42.5 kg, not 41. The authored progression capture also aligns the taller safeguards block and the footer separately at 200% text. No assertion was removed.
+- **UX26-014 test defect (fixed).** The new finish test finished a generated workout without any recorded set. The long-standing domain rule refuses that, so the test now records one set first.
+
 ## Performance and size
 
 - Generation: the simulation's 5,135 sessions take about 4.9 s on the JVM (≈1 ms each).

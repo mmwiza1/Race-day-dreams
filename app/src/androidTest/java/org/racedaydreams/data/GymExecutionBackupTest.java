@@ -107,15 +107,21 @@ public final class GymExecutionBackupTest extends AndroidTestCase {
                         tick(0));
         var stored = gym.start(engine.snapshot());
         var exercise = prepared.definition().slots().get(0).exercise();
+        // The app persists after every command, so each correction is saved on its own.
         engine.saveSet("slot-0", new StrengthSession.SetEntry("c1", 6, 65, 8.0, false), tick(1000));
+        stored = gym.save(engine.snapshot(), stored.revision());
         engine.saveSet("slot-0", new StrengthSession.SetEntry("c2", 6, 70, 8.0, false), tick(1100));
+        stored = gym.save(engine.snapshot(), stored.revision());
         engine.editSet(
                 new GymExecutionSet(
                         "slot-0",
                         exercise,
                         new StrengthSession.SetEntry("c1", 7, 67.5, 8.0, false)),
                 tick(1200));
+        stored = gym.save(engine.snapshot(), stored.revision());
         engine.removeSet("c2", tick(1300));
+        stored = gym.save(engine.snapshot(), stored.revision());
+        assertEquals(engine.snapshot(), gym.load("corrected-actual").execution());
         var finished =
                 gym.finish(engine.finish(tick(2000), null, "Corrected", false), stored.revision());
         byte[] bytes = export();

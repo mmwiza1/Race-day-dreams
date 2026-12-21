@@ -194,7 +194,7 @@ class SqliteGymExecutions(
                     before.offset() == next.offset() &&
                     next.recordedElapsedMillis() >= before.recordedElapsedMillis() &&
                     next.activeMillis() >= before.activeMillis() &&
-                    prefix(before.actualSets(), next.actualSets()) &&
+                    GymExecution.setsContinue(before, next) &&
                     prefix(before.events(), next.events())
             )
             sources.ensure(next.prescription(), next.source())
@@ -210,7 +210,19 @@ class SqliteGymExecutions(
                     listOf(SqlValue.Text(next.id()), SqlValue.Integer(expected)),
             )
             conflict(database.query("SELECT changes()").single().single().sqlLong() == 1L)
-            append(next, prepared, before.actualSets().size, before.events().size)
+            // 0.28 UX26-032: a correction rewrites this execution's set rows in place.
+            val corrected = !prefix(before.actualSets(), next.actualSets())
+            if (corrected)
+                database.execute(
+                    "DELETE FROM strength_execution_sets WHERE execution_id=?",
+                    listOf(SqlValue.Text(next.id())),
+                )
+            append(
+                next,
+                prepared,
+                if (corrected) 0 else before.actualSets().size,
+                before.events().size,
+            )
             Stored(next, expected + 1)
         }
     }

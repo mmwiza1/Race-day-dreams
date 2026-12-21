@@ -415,6 +415,49 @@ data class GymExecution(
     companion object {
         const val FORMAT_VERSION: Int = 1
 
+        /**
+         * 0.28 UX26-032: whether [next] may replace the stored [before] actual sets. Sets are
+         * append-only, except that a set may be replaced or removed when this save also appends its
+         * SET_EDITED or SET_REMOVED event. Surviving older sets keep their order and new sets only
+         * follow them. Events themselves stay strictly append-only (checked by the caller).
+         */
+        @JvmStatic
+        fun setsContinue(before: GymExecution, next: GymExecution): Boolean {
+            val old = before.actualSets()
+            val now = next.actualSets()
+            if (now.size >= old.size && old == now.take(old.size)) return true
+            if (next.events().size < before.events().size) return false
+            val appended = next.events().drop(before.events().size)
+            val edited =
+                appended
+                    .filter { it.type() == EventType.SET_EDITED }
+                    .mapNotNull { it.actualSetId() }
+            val removed =
+                appended
+                    .filter { it.type() == EventType.SET_REMOVED }
+                    .mapNotNull { it.actualSetId() }
+                    .toSet()
+            val oldIds = old.map { it.actual().id() }
+            val nowIds = now.map { it.actual().id() }
+            // Removed sets are gone, and only sets with a new removal event may disappear.
+            if (removed.any { it in nowIds }) return false
+            if (oldIds.filter { it !in nowIds }.toSet() != removed.intersect(oldIds.toSet()))
+                return false
+            // Surviving older sets come first, in their original order.
+            val survivors = oldIds.filter { it in nowIds }
+            if (nowIds.take(survivors.size) != survivors) return false
+            // A surviving set may differ only with a new edit event, and keeps its exercise.
+            val byId = now.associateBy { it.actual().id() }
+            for (row in old) {
+                val replaced = byId[row.actual().id()] ?: continue
+                if (replaced == row) continue
+                if (row.actual().id() !in edited) return false
+                if (replaced.slotId() != row.slotId() || replaced.exercise() != row.exercise())
+                    return false
+            }
+            return true
+        }
+
         @JvmStatic
         fun hasUnfinishedTargets(
             prescription: GymWorkoutDefinition?,

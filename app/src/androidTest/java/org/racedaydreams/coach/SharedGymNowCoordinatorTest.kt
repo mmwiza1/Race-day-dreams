@@ -313,9 +313,26 @@ class SharedGymNowCoordinatorTest {
                 )
             }
         assertNotNull(generated.error, generated.generated)
-        command(f) { f.model.startGenerated(quick = false) {} }
+        val live = command(f) { f.model.startGenerated(quick = false) {} }
+        // A workout finishes only with recorded evidence, so log one set on the first exercise.
+        val observed = live.view!!.observed()!!
+        val first = observed.slots().first { it.id() == observed.selectedSlotId() }.exercise()
+        command(f) {
+            f.model.updateForm {
+                it.copy(
+                    kilograms = if (first.measurement().usesLoad()) "10" else "",
+                    repetitions = if (first.measurement().usesReps()) "10" else "",
+                    seconds = if (first.measurement().usesDuration()) "30" else "",
+                    effort = "7",
+                )
+            }
+        }
+        val logged = command(f) { f.model.saveSet() }
+        assertNull(logged.error, logged.error)
+        assertEquals(1, logged.view!!.observed()!!.actualSets().size)
         f.millis.addAndGet(300_000)
         val finished = command(f) { f.model.finish(early = true) }
+        assertNull(finished.error, finished.error)
         assertEquals(GymExecution.Status.FINISHED, finished.view?.observed()?.status())
         // UX26-014: Done returns to Gym Now without a preview that would start a duplicate.
         assertNull(finished.generated)
