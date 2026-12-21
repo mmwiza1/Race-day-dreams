@@ -54,7 +54,7 @@ or a small bodyweight pool. Every one states its reason. No session exceeds 110 
 | `:app:compileDebugKotlin`, `:app:compileDebugAndroidTestKotlin`, `:sharedUi:compileDebugKotlinAndroid` | Pass |
 | Emulator: `SharedGymNowCoordinatorTest` (6, incl. 2 new), `MoveDate028Test` (2) | 8/8 passed |
 | Emulator: `StrengthIntelligence028ScreenshotTest` | 4/4 passed, 12 images |
-| Emulator: `GymExecutionBackupTest` | 12/12 passed |
+| Emulator: `GymExecutionBackupTest` | 13/13 passed (includes the new corrected-workout backup round trip, 21 Dec) |
 | Emulator: `GymNowScreenTest` | 15/16 passed; 1 inconclusive (below) |
 | Emulator: `ExerciseConfigurationPickerTest` | 2/2 passed |
 
