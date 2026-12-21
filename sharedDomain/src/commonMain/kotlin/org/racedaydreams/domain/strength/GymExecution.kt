@@ -55,6 +55,12 @@ data class GymExecution(
         EXERCISE_SKIPPED,
         SUPERSET_UNGROUPED,
         SET_SAVED,
+
+        /** 0.28 UX26-032: a saved set's evidence was corrected in place (same identity). */
+        SET_EDITED,
+
+        /** 0.28 UX26-032: a saved set was removed during the live workout. */
+        SET_REMOVED,
         PAUSED,
         RESUMED,
         RECOVERED_WITH_GAP,
@@ -143,8 +149,8 @@ data class GymExecution(
             if (slotId != null) GymWorkoutDefinition.requireId(slotId, "exercise slot")
             if (actualSetId != null) GymWorkoutDefinition.requireId(actualSetId, "actual set")
             require(
-                (type == EventType.SET_SAVED) == (actualSetId != null) &&
-                    !(type == EventType.SET_SAVED && slotId == null)
+                (type in SET_EVENTS) == (actualSetId != null) &&
+                    !(type in SET_EVENTS && slotId == null)
             ) {
                 "Set events require exact actual/slot identities."
             }
@@ -244,6 +250,14 @@ data class GymExecution(
         actualBlocks(actualSets!!)
         events = Immutable.copyList(events ?: throw NullPointerException())
         require(events!!.isNotEmpty() && events!!.size <= 50000) { "Invalid gym event history." }
+        // 0.28 UX26-032: removed sets keep their save event for provenance; they are the only
+        // event identities allowed outside the current actual sets.
+        val removedIds =
+            events!!
+                .filter { it.type() == EventType.SET_REMOVED }
+                .mapNotNull { it.actualSetId() }
+                .toSet()
+        require(removedIds.none { it in setIds }) { "A removed set cannot also be recorded." }
         var elapsed = 0L
         var active = 0L
         val savedEvents = mutableSetOf<String?>()
@@ -257,7 +271,9 @@ data class GymExecution(
                     event.recordedElapsedMillis() <= recordedElapsedMillis &&
                     event.activeMillis() <= activeMillis &&
                     (event.slotId() == null || event.slotId() in ids) &&
-                    (event.actualSetId() == null || event.actualSetId() in setIds)
+                    (event.actualSetId() == null ||
+                        event.actualSetId() in setIds ||
+                        event.actualSetId() in removedIds)
             ) {
                 "Corrupt gym execution events."
             }
@@ -274,17 +290,24 @@ data class GymExecution(
                 require(savedEvents.add(event.actualSetId())) {
                     "An actual set must have one save event."
                 }
-                val recorded = actualById[event.actualSetId()]
-                require(
-                    recorded != null &&
-                        recorded.slotId() == event.slotId() &&
-                        actualSets!![actualIndex++].actual().id() == event.actualSetId()
-                ) {
-                    "Actual set event and recorded exercise slot disagree."
+                if (event.actualSetId() !in removedIds) {
+                    val recorded = actualById[event.actualSetId()]
+                    require(
+                        recorded != null &&
+                            recorded.slotId() == event.slotId() &&
+                            actualSets!![actualIndex++].actual().id() == event.actualSetId()
+                    ) {
+                        "Actual set event and recorded exercise slot disagree."
+                    }
                 }
-            }
+            } else if (
+                event.type() == EventType.SET_EDITED || event.type() == EventType.SET_REMOVED
+            )
+                require(event.actualSetId() in savedEvents) {
+                    "A set can only be corrected or removed after it was saved."
+                }
         }
-        require(savedEvents == setIds) { "Actual set events are incomplete." }
+        require(savedEvents - removedIds == setIds) { "Actual set events are incomplete." }
         require(events!![0].type() == EventType.WORKOUT_STARTED) { "Missing workout start event." }
         require(status == replayed) { "Workout status disagrees with event transitions." }
         require((status == Status.FINISHED) == (completedSession != null)) {
@@ -392,6 +415,49 @@ data class GymExecution(
     companion object {
         const val FORMAT_VERSION: Int = 1
 
+        /**
+         * 0.28 UX26-032: whether [next] may replace the stored [before] actual sets. Sets are
+         * append-only, except that a set may be replaced or removed when this save also appends its
+         * SET_EDITED or SET_REMOVED event. Surviving older sets keep their order and new sets only
+         * follow them. Events themselves stay strictly append-only (checked by the caller).
+         */
+        @JvmStatic
+        fun setsContinue(before: GymExecution, next: GymExecution): Boolean {
+            val old = before.actualSets()
+            val now = next.actualSets()
+            if (now.size >= old.size && old == now.take(old.size)) return true
+            if (next.events().size < before.events().size) return false
+            val appended = next.events().drop(before.events().size)
+            val edited =
+                appended
+                    .filter { it.type() == EventType.SET_EDITED }
+                    .mapNotNull { it.actualSetId() }
+            val removed =
+                appended
+                    .filter { it.type() == EventType.SET_REMOVED }
+                    .mapNotNull { it.actualSetId() }
+                    .toSet()
+            val oldIds = old.map { it.actual().id() }
+            val nowIds = now.map { it.actual().id() }
+            // Removed sets are gone, and only sets with a new removal event may disappear.
+            if (removed.any { it in nowIds }) return false
+            if (oldIds.filter { it !in nowIds }.toSet() != removed.intersect(oldIds.toSet()))
+                return false
+            // Surviving older sets come first, in their original order.
+            val survivors = oldIds.filter { it in nowIds }
+            if (nowIds.take(survivors.size) != survivors) return false
+            // A surviving set may differ only with a new edit event, and keeps its exercise.
+            val byId = now.associateBy { it.actual().id() }
+            for (row in old) {
+                val replaced = byId[row.actual().id()] ?: continue
+                if (replaced == row) continue
+                if (row.actual().id() !in edited) return false
+                if (replaced.slotId() != row.slotId() || replaced.exercise() != row.exercise())
+                    return false
+            }
+            return true
+        }
+
         @JvmStatic
         fun hasUnfinishedTargets(
             prescription: GymWorkoutDefinition?,
@@ -410,6 +476,9 @@ data class GymExecution(
             }
             return false
         }
+
+        private val SET_EVENTS =
+            setOf(EventType.SET_SAVED, EventType.SET_EDITED, EventType.SET_REMOVED)
 
         private fun afterEvent(before: Status, type: EventType): Status {
             require(

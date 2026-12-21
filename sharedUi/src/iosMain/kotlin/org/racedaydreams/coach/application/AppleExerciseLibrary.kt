@@ -151,11 +151,16 @@ internal fun AppleExerciseLibrary(
     }
 }
 
-private fun displaySet(set: StrengthSession.SetEntry, mass: MassUnit, units: UnitSystem): String {
+private fun displaySet(
+    set: StrengthSession.SetEntry,
+    mass: MassUnit,
+    units: UnitSystem,
+    exerciseId: String? = null,
+): String {
     val prefix =
         if (set.kilograms() > 0)
             "${number(mass.fromKilograms(set.kilograms()))} ${mass.name.lowercase()}" +
-                SetDetailsPolicy.loadSuffix(set) +
+                SetDetailsPolicy.loadSuffix(set, exerciseId) +
                 " × "
         else ""
     val duration = set.durationSeconds()
@@ -214,6 +219,7 @@ internal fun AppleStrengthRecord(
                             set,
                             state.massUnit,
                             state.profile?.preferences()?.units() ?: UnitSystem.METRIC,
+                            group.exercise().id(),
                         )
                     )
                 }

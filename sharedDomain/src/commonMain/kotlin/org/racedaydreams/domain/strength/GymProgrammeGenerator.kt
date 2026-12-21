@@ -42,7 +42,7 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
             val lowerTemplate = template == "Lower" || template == "Full body"
             val ordinal = templateOrdinals.getOrElse(template) { 0 }
             templateOrdinals[template] = ordinal + 1
-            val (exercises, notes) =
+            val built =
                 prescriptions(
                     settings,
                     template,
@@ -52,7 +52,8 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                     excluded,
                     oneOffEquipment,
                 )
-            tradeoffs.addAll(notes)
+            val exercises = built.exercises
+            tradeoffs.addAll(built.notes)
             // The same session with the other main lower lift (squat <-> hinge), used when an
             // upper-emphasis day would otherwise remove a whole lower pattern from the block.
             val alternate =
@@ -67,7 +68,7 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                                     excluded,
                                     oneOffEquipment,
                                 )
-                                .first
+                                .exercises
                         }
                         .getOrNull()
                         ?.takeIf { it.isNotEmpty() }
@@ -86,7 +87,7 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                                     excluded,
                                     oneOffEquipment,
                                 )
-                                .first
+                                .exercises
                         }
                         .getOrNull()
                         ?.takeIf { it.isNotEmpty() && !lowerConflict(it) }
@@ -99,15 +100,15 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                     upperVariant,
                     if (lowerTemplate) parity else null,
                     alternate,
+                    built.candidates,
+                    built.compact,
                 )
             )
         }
         for ((index, plan) in plans.withIndex()) {
-            val estimate = ProgrammeTime.sessionMinutes(settings.minutes(), plan.exercises)
-            if (estimate * 10 < settings.minutes() * 7)
-                tradeoffs.add(
-                    "${plan.template} ${index + 1} is estimated at about $estimate of ${settings.minutes()} minutes because few suitable exercises fit the selected equipment. It is not padded with repeated movements; add equipment or keep the shorter session."
-                )
+            shortfallReason(settings, plan.candidates, plan.exercises, plan.compact)?.let {
+                tradeoffs.add("${plan.template} ${index + 1}: $it")
+            }
         }
         val history = ProgrammeAdaptation.history(actual, start)
         val races =
@@ -276,6 +277,15 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
         val upperVariant: List<GymProgramme.Prescription>?,
         val parity: Int?,
         val alternate: List<GymProgramme.Prescription>?,
+        val candidates: Int = 0,
+        val compact: Boolean = false,
+    )
+
+    internal data class Built(
+        val exercises: List<GymProgramme.Prescription>,
+        val notes: List<String>,
+        val candidates: Int,
+        val compact: Boolean,
     )
 
     private data class ConflictEvent(
@@ -584,7 +594,7 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
             favourites: Set<String>,
             excluded: Set<String>,
             oneOffEquipment: Set<Equipment>?,
-        ): Pair<List<GymProgramme.Prescription>, List<String>> {
+        ): Built {
             val selection =
                 ProgrammeSlots.select(
                     template,
@@ -598,12 +608,18 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
             require(selection.slots.isNotEmpty()) {
                 "No suitable exercise fits your equipment and exclusions. Review these preferences; existing programmes are unchanged."
             }
-            return prescriptionsForIds(
-                settings,
-                selection.slots.map { it.second },
-                favourites,
-                compact = ProgrammeSlots.compact(settings, sessionOrdinal, lowerSessionOrdinal),
-            ) to selection.notes
+            val compact = ProgrammeSlots.compact(settings, sessionOrdinal, lowerSessionOrdinal)
+            return Built(
+                prescriptionsForIds(
+                    settings,
+                    selection.slots.map { it.second },
+                    favourites,
+                    compact = compact,
+                ),
+                selection.notes,
+                selection.slots.map { it.second }.toSet().size,
+                compact,
+            )
         }
 
         /**
@@ -637,19 +653,90 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
             if (settings.minutes() <= 20 || compact) sets = minOf(sets, 2)
             val out = mutableListOf<GymProgramme.Prescription>()
             val budget =
-                (settings.minutes() * 60 * (if (conservativeTimeBudget) 0.85 else 1.0)).toInt()
+                (settings.minutes() * 60 * (if (conservativeTimeBudget) 0.95 else 1.0)).toInt()
+            val runningFirst = settings.priority() == GymProgramme.Priority.RUNNING_FIRST
+            val setCap = ProgrammeTime.maxSessionSets(settings.experience(), runningFirst)
+            val exerciseCap = ProgrammeTime.maxExercises(settings.minutes())
             var used = ProgrammeTime.warmUpSeconds(settings.minutes())
             for (id in ids.toSet()) {
-                if (out.size >= ProgrammeTime.MAX_EXERCISES) break
+                if (out.size >= exerciseCap) break
                 val prescription = prescription(settings, id, sets, favourites)
                 val cost = ProgrammeTime.exerciseSeconds(prescription)
                 if (used + cost > budget && out.isNotEmpty()) continue
-                if (out.sumOf { it.sets() } + prescription.sets() > ProgrammeTime.MAX_SESSION_SETS)
-                    break
+                if (out.sumOf { it.sets() } + prescription.sets() > setCap) break
                 used += cost
                 out.add(prescription)
             }
+            // 0.28 PA26-002: fill remaining time with extra sets of the exercises already chosen,
+            // main lifts first, within the per-exercise and per-session limits. Never adds
+            // exercises, repeats movements or conditioning, and never exceeds the requested time.
+            if (!compact && settings.minutes() > 20) {
+                var changed = true
+                while (changed) {
+                    changed = false
+                    val order =
+                        out.indices.sortedBy {
+                            if (ProgrammeTime.accessory(out[it].exerciseId())) 1 else 0
+                        }
+                    for (index in order) {
+                        val current = out[index]
+                        val limit =
+                            ProgrammeTime.maxSetsPerExercise(
+                                settings.experience(),
+                                runningFirst,
+                                ProgrammeTime.accessory(current.exerciseId()),
+                                settings.minutes(),
+                            )
+                        if (current.sets() >= limit) continue
+                        if (out.sumOf { it.sets() } + 1 > setCap) break
+                        val grown = current.copy(sets = current.sets() + 1)
+                        val extra =
+                            ProgrammeTime.exerciseSeconds(grown) -
+                                ProgrammeTime.exerciseSeconds(current)
+                        if (used + extra > budget) continue
+                        used += extra
+                        out[index] = grown
+                        changed = true
+                    }
+                }
+            }
             return Immutable.copyList(out)
+        }
+
+        /**
+         * 0.28 PA26-002: the accurate reason a session is estimated well below the requested
+         * length, or null when it fills at least 75% of it.
+         */
+        internal fun shortfallReason(
+            settings: GymProgramme.Settings,
+            candidates: Int,
+            exercises: List<GymProgramme.Prescription>,
+            compact: Boolean = false,
+            /** The shown estimate in seconds when it differs from the session model (one-offs). */
+            estimateSeconds: Int? = null,
+        ): String? {
+            val seconds =
+                estimateSeconds ?: ProgrammeTime.sessionSeconds(settings.minutes(), exercises)
+            if (seconds * 4 >= settings.minutes() * 60 * 3) return null
+            val estimate = maxOf(1, (seconds + 30) / 60)
+            val runningFirst = settings.priority() == GymProgramme.Priority.RUNNING_FIRST
+            val sets = exercises.sumOf { it.sets() }
+            val cause =
+                when {
+                    compact ->
+                        "this is a compact session placed to protect your running or recovery"
+                    settings.minutes() <= 20 ->
+                        "20-minute sessions keep two sets per exercise so the main movements all fit"
+                    sets >= ProgrammeTime.maxSessionSets(settings.experience(), runningFirst) &&
+                        runningFirst ->
+                        "running-first programmes keep strength volume to $sets working sets"
+                    sets >= ProgrammeTime.maxSessionSets(settings.experience(), runningFirst) ->
+                        "$sets working sets is the session limit for your experience level"
+                    exercises.size >= candidates ->
+                        "only ${exercises.size} suitable ${if (exercises.size == 1) "exercise fits" else "exercises fit"} your equipment, focus and experience, and each already has its full number of sets"
+                    else -> "the remaining exercises would run past the requested time"
+                }
+            return "Estimated about $estimate of ${settings.minutes()} minutes: $cause. It is not padded with repeated movements."
         }
 
         private fun prescription(

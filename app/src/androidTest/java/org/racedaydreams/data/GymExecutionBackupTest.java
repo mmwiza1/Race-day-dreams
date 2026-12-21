@@ -11,6 +11,7 @@ import org.racedaydreams.domain.coaching.Immutable;
 import org.racedaydreams.domain.strength.GymExecution;
 import org.racedaydreams.domain.strength.GymExecutionEngine;
 import org.racedaydreams.domain.strength.GymExecutionRepository;
+import org.racedaydreams.domain.strength.GymExecutionSet;
 import org.racedaydreams.domain.strength.GymProgramme;
 import org.racedaydreams.domain.strength.GymWorkoutAdapter;
 import org.racedaydreams.domain.strength.GymWorkoutDefinition;
@@ -88,6 +89,50 @@ public final class GymExecutionBackupTest extends AndroidTestCase {
         var link = new DevelopmentStore(getContext()).gymLinks().get("planned-actual");
         assertEquals("retained-programme:v1", link.versionKey());
         assertEquals("retained-session", link.prescribedSessionId());
+    }
+
+    /** 0.28 UX26-032: a workout corrected live keeps its corrections through backup and restore. */
+    public void testLiveCorrectedWorkoutRoundTripsThroughBackupWithoutDuplicates()
+            throws Exception {
+        var programme = programme();
+        new GymProgrammeStore(getContext()).save(programme);
+        var prepared = GymWorkoutAdapter.fromProgramme(programme, "retained-session");
+        var engine =
+                GymExecutionEngine.start(
+                        "corrected-actual",
+                        GymExecution.Origin.PLANNED,
+                        prepared.definition(),
+                        prepared.source(),
+                        ZoneOffset.UTC,
+                        tick(0));
+        var stored = gym.start(engine.snapshot());
+        var exercise = prepared.definition().slots().get(0).exercise();
+        // The app persists after every command, so each correction is saved on its own.
+        engine.saveSet("slot-0", new StrengthSession.SetEntry("c1", 6, 65, 8.0, false), tick(1000));
+        stored = gym.save(engine.snapshot(), stored.revision());
+        engine.saveSet("slot-0", new StrengthSession.SetEntry("c2", 6, 70, 8.0, false), tick(1100));
+        stored = gym.save(engine.snapshot(), stored.revision());
+        engine.editSet(
+                new GymExecutionSet(
+                        "slot-0",
+                        exercise,
+                        new StrengthSession.SetEntry("c1", 7, 67.5, 8.0, false)),
+                tick(1200));
+        stored = gym.save(engine.snapshot(), stored.revision());
+        engine.removeSet("c2", tick(1300));
+        stored = gym.save(engine.snapshot(), stored.revision());
+        assertEquals(engine.snapshot(), gym.load("corrected-actual").execution());
+        var finished =
+                gym.finish(engine.finish(tick(2000), null, "Corrected", false), stored.revision());
+        byte[] bytes = export();
+        manager.restoreFrom(new ByteArrayInputStream(bytes));
+        var restored = gym.load("corrected-actual").execution();
+        assertEquals(finished.execution(), restored);
+        assertEquals(1, restored.actualSets().size());
+        var sets = new CoachingStore(getContext()).strength().get(0).exercises().get(0).sets();
+        assertEquals(1, sets.size());
+        assertEquals(67.5, sets.get(0).kilograms(), 0);
+        assertEquals(7, sets.get(0).reps());
     }
 
     public void testAllOlderEnvelopesIncludingPreviousSevenRestoreWithoutGymEngineSection()

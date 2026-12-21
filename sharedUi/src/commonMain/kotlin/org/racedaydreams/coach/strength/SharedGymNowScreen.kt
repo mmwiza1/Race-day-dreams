@@ -68,6 +68,7 @@ import org.racedaydreams.coach.SemanticCard
 import org.racedaydreams.coach.Tile
 import org.racedaydreams.coach.WhyDetails
 import org.racedaydreams.coach.chartAccent
+import org.racedaydreams.domain.strength.EquipmentChoices
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
 import org.racedaydreams.domain.strength.GymNowWorkouts
@@ -284,7 +285,7 @@ fun SharedGymNowScreen(
                                     w.definition().slots().joinToString(" · ") {
                                         it.exercise().name()
                                     },
-                                    w.expectedMinutes(),
+                                    w.estimatedMinutes(),
                                     w.definition().slots().size,
                                 )
                             }
@@ -675,7 +676,7 @@ private fun OneOffWorkoutPicker(
             enabled = enabled,
         ) {
             Text(
-                if (equipment == listOf("bodyweight")) "Bodyweight only selected"
+                if (EquipmentChoices.bodyweightOnly(equipment)) "Bodyweight only selected"
                 else "No equipment / Bodyweight only"
             )
         }
@@ -685,18 +686,13 @@ private fun OneOffWorkoutPicker(
         ) {
             GYM_EQUIPMENT.forEach { value ->
                 CoachFilterChip(
-                    selected = value in equipment,
+                    selected = EquipmentChoices.selected(value, equipment),
                     onClick = {
-                        equipment = if (value in equipment) equipment - value else equipment + value
+                        equipment = EquipmentChoices.toggle(equipment, value)
                         showPreview = false
                     },
                     enabled = enabled,
-                    label = {
-                        Text(
-                            if (value == "q-rope") "Q-Rope"
-                            else value.replaceFirstChar { it.titlecase() }
-                        )
-                    },
+                    label = { Text(EquipmentChoices.label(value)) },
                 )
             }
         }
@@ -849,7 +845,13 @@ private fun OneOffWorkoutPicker(
                 caption =
                     "Your workout · " +
                         exerciseCount(suggestion.definition().slots().size) +
-                        " · about $minutes min",
+                        " · about ${state.generatedEstimateMinutes ?: minutes} min" +
+                        (if (
+                            state.generatedEstimateMinutes != null &&
+                                state.generatedEstimateMinutes != minutes
+                        )
+                            " estimated ($minutes requested)"
+                        else ""),
             )
         }
         FlowRow(
@@ -903,7 +905,12 @@ private fun OneOffWorkoutPicker(
                                     },
                                     enabled = enabled,
                                 ) {
-                                    Text("Use ${alternative.exercise().name()}")
+                                    Text(
+                                        "Use ${alternative.exercise().name()}" +
+                                            if (alternative.measurementChanged())
+                                                " · measured differently"
+                                            else ""
+                                    )
                                 }
                                 Text(
                                     alternative.explanation(),

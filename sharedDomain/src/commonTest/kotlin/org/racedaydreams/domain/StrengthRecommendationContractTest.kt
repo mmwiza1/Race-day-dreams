@@ -146,7 +146,7 @@ class StrengthRecommendationContractTest {
             assertEquals(listOf("recent", "older"), a.supportingSessionIds())
             val proposed = a.proposedTarget()!!
             if (e.measurement().usesReps() && e.measurement().usesLoad())
-                assertEquals(82.0, proposed.referenceLoadKg())
+                assertEquals(82.5, proposed.referenceLoadKg())
             else if (e.measurement().usesReps()) {
                 assertEquals(13, proposed.maximumReps())
                 assertNull(proposed.referenceLoadKg())
@@ -172,7 +172,7 @@ class StrengthRecommendationContractTest {
         val unlogged = StrengthProgressionAdvisor.review(p(), threeNoEffort, now)
         assertEquals(Action.CONSIDER_INCREASE, unlogged.action())
         assertTrue(unlogged.reason()!!.startsWith("Effort was not recorded."))
-        assertEquals(82.0, unlogged.suggestedKilograms())
+        assertEquals(82.5, unlogged.suggestedKilograms())
         val shortThird = noEffort + session("c", at = at(3), effort = null, success = false)
         assertTrue(review(shortThird).action() != Action.CONSIDER_INCREASE)
         val changedLoad = noEffort + session("c", at = at(3), load = 75.0, effort = null)
@@ -235,8 +235,9 @@ class StrengthRecommendationContractTest {
     }
 
     @Test
-    fun upperBoundsAndOriginalHalfKilogramLoadIncrementsRemainIntact() {
-        for ((load, expected) in listOf(20.0 to 20.5, 40.0 to 41.0, 80.0 to 82.0, 1500.0 to null)) {
+    fun upperBoundsAndEquipmentLoadIncrementsRemainIntact() {
+        // 0.28 PA26-027: a bench-press bar moves in 2.5 kg steps (assumed when unknown), not 2.5 %.
+        for ((load, expected) in listOf(20.0 to 22.5, 40.0 to 42.5, 80.0 to 82.5, 1500.0 to null)) {
             val h = listOf(session("a", load = load), session("b", at = at(2), load = load))
             val a = StrengthProgressionAdvisor.review(p(), h, now)
             assertEquals(

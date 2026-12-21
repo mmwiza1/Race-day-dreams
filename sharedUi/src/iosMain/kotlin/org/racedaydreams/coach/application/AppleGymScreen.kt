@@ -1,8 +1,11 @@
 package org.racedaydreams.coach.application
 
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.datetime.TimeZone
@@ -14,6 +17,7 @@ import org.racedaydreams.domain.strength.GymWorkoutDefinition
 import org.racedaydreams.domain.strength.SetDetailsPolicy
 import org.racedaydreams.domain.strength.StrengthExercise
 import org.racedaydreams.domain.strength.StrengthSession
+import org.racedaydreams.domain.strength.TechniqueIllustrations
 import org.racedaydreams.domain.time.Durations
 import org.racedaydreams.domain.time.LocalDate
 import org.racedaydreams.reminders.KotlinxReminderCalendar
@@ -94,6 +98,13 @@ internal fun AppleGymScreen(
                 { it.name() },
                 { slot -> appleGymTarget(slot, state.massUnit) },
                 AppleCalendarDates::label,
+                exerciseThumbnail = { exerciseId ->
+                    AppleGuidanceImage(
+                        TechniqueIllustrations.forExercise(exerciseId),
+                        Modifier.size(56.dp),
+                        decorative = true,
+                    ) {}
+                },
                 restControls = { slot, enabled ->
                     GymRestControls(
                         prefs = state.restPreferences,
@@ -161,7 +172,7 @@ private fun actual(
             exercise.measurement().usesLoad() && exercise.mode() != StrengthExercise.Mode.BODYWEIGHT
         )
             "${org.racedaydreams.domain.presentation.MassText.label(set.kilograms(), unit)}" +
-                "${org.racedaydreams.domain.strength.SetDetailsPolicy.loadSuffix(set)} · "
+                "${org.racedaydreams.domain.strength.SetDetailsPolicy.loadSuffix(set, exercise.id())} · "
         else ""
     val task =
         when {

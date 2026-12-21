@@ -99,7 +99,7 @@ object StrengthCoachingNotes {
                 workout.id(),
                 workout.date(),
                 workout.definition().title(),
-                workout.expectedMinutes(),
+                workout.estimatedMinutes(),
                 focusOf(slots.map { it.exercise() }, slots.map { it.target()?.sets() ?: 1 }),
                 slots.map { it.exercise().name() },
                 false,
@@ -119,7 +119,8 @@ object StrengthCoachingNotes {
                 session.id(),
                 session.date(),
                 session.title(),
-                null,
+                // 0.28 PA26-001: the generated session's estimate, as on Home and the widget.
+                session.estimatedMinutes(legacy.settings().minutes()),
                 focusOf(exercises.map { it.exercise() }, session.exercises().map { it.sets() }),
                 exercises.map { it.exercise().name() },
                 false,

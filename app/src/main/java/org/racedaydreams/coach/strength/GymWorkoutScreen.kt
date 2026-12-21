@@ -51,6 +51,7 @@ fun GymWorkoutScreen(
         { slot, enabled -> GymRestCard(state, model, slot, enabled) },
         onGuide = openExercise,
         onMobility = openRoutine,
+        exerciseThumbnail = { org.racedaydreams.coach.ExerciseLibraryThumbnail(it) },
     )
 }
 
@@ -65,7 +66,10 @@ internal fun gymActualDescription(
         )
             (if (unit == MassUnit.KG) "${gymDecimal(actual.kilograms())} kg"
             else MassText.label(actual.kilograms(), unit)) +
-                org.racedaydreams.domain.strength.SetDetailsPolicy.loadSuffix(actual) +
+                org.racedaydreams.domain.strength.SetDetailsPolicy.loadSuffix(
+                    actual,
+                    exercise.id(),
+                ) +
                 " × "
         else ""
     val measurement =

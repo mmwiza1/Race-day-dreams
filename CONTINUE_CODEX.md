@@ -15,7 +15,41 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.27.0-test1 / 42 published and verified
+## Current checkpoint — 0.28.0-test1 / 43 release validation (owner-authorised)
+
+- Draft [PR #82](https://github.com/mmwiza1/Race-day-dreams/pull/82), branch
+  `feature/0.28-strength-intelligence`, all commits `[skip ci]`. No version change, release CI,
+  merge or publication until the owner approves after 11C.
+- 11A complete: see `docs/strength-intelligence-0.28/REMEDIATION_REGISTER.md`. Rerun the duration
+  simulation with `./gradlew :sharedDomain:jvmTest --tests '*StrengthIntelligence028SimulationTest*'`
+  (output in `sharedDomain/build/strength028/`; copy to `docs/strength-intelligence-0.28/simulation/`).
+- Decisions: `CONSIDER_INCREASE` always carries a load; repetition-first advice is HOLD.
+  Authored programmes keep `StrengthWorkoutBudget` (its minutes are persisted and checked on load).
+- 11B complete (UX26-011/014/015/021/024/032/033), see the register. Live corrections use new
+  `SET_EDITED`/`SET_REMOVED` execution events (no schema change). Shared equipment labels live in
+  `EquipmentChoices`. Instrumented tests added to `SharedGymNowCoordinatorTest` and `MoveDate028Test`.
+- 11C complete: `docs/strength-intelligence-0.28/` holds IMPLEMENTATION_REPORT.md (results, simulation,
+  compatibility), POLICY_DECISIONS.md, ACCEPTANCE_CHECKLISTS.md (device + release), screenshots/
+  (12 emulator images, provenance in README). ARCHITECTURE.md has a 0.28 section.
+- Not locally verifiable: iOS compile of `AppleGymScreen.kt` and `AppleExerciseLibrary.kt` (Linux
+  skips Kotlin/Native) — release CI must cover them. Release APK size: measure in CI.
+- Emulator: the API 28 AVD runs under software emulation (`ANDROID_I_WANT_MY_TCG=yes`, `-accel off`);
+  long batches can trip the system watchdog. Run classes in small groups; keep the app installed
+  (`-Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true`) to pull screenshots.
+- Owner authorised final validation, merge and publication. Review changes done: low-load
+  progression trial after the repetition buffer, Q-Rope hammer curl and pressdown beginner-friendly,
+  authored workouts display `WorkoutDuration`, correction-integrity tests (see report "Owner review").
+- Version bumped to 0.28.0-test1 / 43 (Android, iOS plist, CI artifact names, RELEASE_0_28_0.md).
+- Release CI (21 December) found a real UX26-032 defect: both storage layers refused a non-append
+  set change, so live corrections failed on the app's per-command save. Fixed by the shared
+  `GymExecution.setsContinue` rule and a per-execution set-row rewrite (Kotlin `SqliteGymExecutions`,
+  Java `SqliteGymExecutionRepository`). Stale 0.27 load expectations (82 → 82.5, 41 → 42.5) and two
+  test defects were corrected without removing assertions; see the report's "Release CI findings".
+- **Next:** PR #82 ready-for-review CI (all Android, Apple and gate jobs; the rowing/carioca Gym Now
+  test must pass), signed 42 → 43 upgrade, merge with a clean message, verify publication.
+  Do not begin 0.29.
+
+## Previous checkpoint — 0.27.0-test1 / 42 published and verified
 
 - Published 2026-12-20 from `main` `32ddb0fc1` by run 50681465771; evidence in
   `docs/core-correctness-0.27/PUBLICATION_EVIDENCE.md` (APK SHA-256 `6580022f…a0`, certificate

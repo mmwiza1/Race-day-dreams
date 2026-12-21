@@ -39,7 +39,7 @@ fun SharedProgrammePreviewContent(
             chronological.take(limit).forEach { workout ->
                 HorizontalDivider()
                 Text(
-                    "${formatDate(workout.date())} · ${workout.definition().title()} · about ${workout.expectedMinutes()} min",
+                    "${formatDate(workout.date())} · ${workout.definition().title()} · about ${workout.estimatedMinutes()} min",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )

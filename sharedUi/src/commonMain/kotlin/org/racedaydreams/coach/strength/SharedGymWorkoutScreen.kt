@@ -2,6 +2,7 @@
 
 package org.racedaydreams.coach.strength
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -75,8 +76,11 @@ fun SharedGymWorkoutScreen(
      * the shortcut. It reuses the existing routines and makes no recovery claim.
      */
     onMobility: ((String) -> Unit)? = null,
+    /** 0.28 UX26-015: the exercise's existing guide artwork; null on platforms without it. */
+    exerciseThumbnail: (@Composable (String) -> Unit)? = null,
 ) {
     var chooseExercise by rememberSaveable { mutableStateOf(false) }
+    var confirmRemoval by rememberSaveable { mutableStateOf<String?>(null) }
     var discardConfirmation by rememberSaveable { mutableStateOf(false) }
     val execution = state.view?.observed()
     val pending = state.view?.pending() != null || state.association?.pending() != null
@@ -273,6 +277,18 @@ fun SharedGymWorkoutScreen(
                     if (execution.slots().size > 1)
                         "Exercise ${execution.slots().indexOf(slot) + 1} of ${execution.slots().size} · "
                     else ""
+                exerciseThumbnail?.let { thumbnail ->
+                    Box(
+                        Modifier.clickable(enabled = onGuide != null) {
+                                onGuide?.invoke(slot.exercise().id())
+                            }
+                            .semantics {
+                                contentDescription = "${slot.exercise().name()} guide illustration"
+                            }
+                    ) {
+                        thumbnail(slot.exercise().id())
+                    }
+                }
                 StrengthExerciseHeader(
                     slot.exercise().name(),
                     previous?.lastOrNull()?.let { formatActual(it, slot.exercise()) },
@@ -369,6 +385,22 @@ fun SharedGymWorkoutScreen(
                     canEdit,
                     update = model::updateForm,
                 )
+                val entryProblem =
+                    org.racedaydreams.domain.presentation.EntryNumbers.setProblem(
+                        slot.exercise().measurement(),
+                        hasLoad,
+                        state.form.kilograms,
+                        state.form.repetitions,
+                        state.form.seconds,
+                        state.form.metres,
+                        state.form.effort,
+                    )
+                // 0.28 UX26-032: a saved set can be corrected in place or removed.
+                val editingIndex =
+                    currentSets
+                        .indexOfFirst { it.actual().id() == state.editingSetId }
+                        .takeIf { it >= 0 }
+                val correcting = editingIndex != null
                 StrengthSetTable(
                     slot.exercise(),
                     state.massUnit,
@@ -378,9 +410,28 @@ fun SharedGymWorkoutScreen(
                         Modifier.semantics { liveRegion = LiveRegionMode.Polite }
                             .testTag("gym-set-workspace"),
                     previous = previous.orEmpty(),
+                    editing = editingIndex,
+                    onEdit =
+                        if (canEdit && !correcting)
+                            { index -> model.beginEditSet(currentSets[index].actual().id()) }
+                        else null,
+                    actions =
+                        if (canEdit && !correcting)
+                            { index ->
+                                TextButton(
+                                    onClick = { confirmRemoval = currentSets[index].actual().id() },
+                                    modifier =
+                                        Modifier.heightIn(min = CoachSpace.Touch)
+                                            .testTag("gym-remove-set-${index + 1}"),
+                                ) {
+                                    Text("Remove set ${index + 1}")
+                                }
+                            }
+                        else null,
                     entry =
                         StrengthSetEntry(
-                            number = currentSets.size + 1,
+                            replaces = editingIndex,
+                            number = (editingIndex ?: currentSets.size) + 1,
                             previous =
                                 nextPrevious?.let {
                                     strengthCompactPrevious(slot.exercise(), state.massUnit, it)
@@ -440,11 +491,78 @@ fun SharedGymWorkoutScreen(
                                         )
                                         .takeIf { profile.usesDistance() },
                                 ),
-                            commitLabel = "Save actual set",
+                            commitLabel = if (correcting) "Save correction" else "Save actual set",
                             onCommit = model::saveSet,
                             enabled = canEdit,
+                            canCommit = canEdit && entryProblem == null,
+                            problem = entryProblem,
                         ),
                 )
+                // 0.28 UX26-015: the next exercise is offered, never forced. It is the next slot
+                // in order that still has prescribed sets to do; the rest timer is unaffected.
+                if (active && !correcting) {
+                    val slots = execution.slots()
+                    val here = slots.indexOf(slot)
+                    val next =
+                        (slots.drop(here + 1) + slots.take(maxOf(0, here))).firstOrNull { other ->
+                            val done =
+                                execution.actualSets().count {
+                                    it.slotId() == other.id() && it.actual().countsAsWorkingSet()
+                                }
+                            other.id() != slot.id() && done < (other.target()?.sets() ?: 1)
+                        }
+                    if (next != null)
+                        StrengthChipAction(
+                            "Next: ${next.exercise().name()}",
+                            Glyph.CHEVRON,
+                            onClick = { model.select(next.id()) },
+                            enabled = enabled,
+                            modifier = Modifier.testTag("gym-next-exercise"),
+                        )
+                }
+                if (correcting)
+                    StrengthChipAction(
+                        "Cancel correction",
+                        Glyph.BACK,
+                        onClick = model::cancelEditSet,
+                        enabled = !state.busy,
+                    )
+                confirmRemoval?.let { removing ->
+                    val index = currentSets.indexOfFirst { it.actual().id() == removing }
+                    val stages =
+                        if (index < 0 || currentSets[index].actual().dropSet()) 0
+                        else
+                            currentSets
+                                .drop(index + 1)
+                                .takeWhile { it.actual().dropSet() && !it.actual().warmUp() }
+                                .size
+                    AlertDialog(
+                        onDismissRequest = { confirmRemoval = null },
+                        title = { Text("Remove set ${index + 1}?") },
+                        text = {
+                            Text(
+                                "The set is removed from this workout" +
+                                    (if (stages > 0)
+                                        ", with its ${if (stages == 1) "drop stage" else "$stages drop stages"}"
+                                    else "") +
+                                    ". Set counts, completion, volume and records will use the remaining sets."
+                            )
+                        },
+                        confirmButton = {
+                            TextButton(
+                                onClick = {
+                                    confirmRemoval = null
+                                    model.removeSet(removing)
+                                }
+                            ) {
+                                Text("Remove set")
+                            }
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { confirmRemoval = null }) { Text("Keep set") }
+                        },
+                    )
+                }
                 // Repeat the last saved set, or last time's matching set, with one tap.
                 val repeat = currentSets.lastOrNull()?.actual() ?: nextPrevious
                 val formEmpty =

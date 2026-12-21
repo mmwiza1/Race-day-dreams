@@ -216,4 +216,21 @@ class GymExecutionSnapshotJsonTest {
             )
         }
     }
+
+    @Test
+    fun liveCorrectionEventsRoundTripAndStayCorrected() {
+        val engine = start()
+        fun set(id: String, kg: Double, reps: Int) =
+            StrengthSession.SetEntry(id, reps, kg, 7.0, false)
+        engine.saveSet("a", set("s1", 80.0, 5), tick(1000))
+        engine.saveSet("a", set("s2", 82.5, 5), tick(2000))
+        engine.editSet(GymExecutionSet("a", bench, set("s1", 77.5, 6)), tick(3000))
+        engine.removeSet("s2", tick(4000))
+        val saved = engine.snapshot()
+        val restored = GymExecutionSnapshotJson.decode(GymExecutionSnapshotJson.encode(saved))
+        assertEquals(saved, restored)
+        assertEquals(listOf("s1"), restored.actualSets().map { it.actual().id() })
+        assertTrue(restored.events().any { it.type() == GymExecution.EventType.SET_EDITED })
+        assertTrue(restored.events().any { it.type() == GymExecution.EventType.SET_REMOVED })
+    }
 }

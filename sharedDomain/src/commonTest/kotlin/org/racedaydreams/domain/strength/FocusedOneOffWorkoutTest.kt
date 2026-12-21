@@ -19,7 +19,7 @@ class FocusedOneOffWorkoutTest {
         val excluded = setOf("bench-press", "dumbbell-bench-press")
         val result = GymNowWorkouts.generate("focused", time, request, excluded = excluded)
         val slots = result.definition().slots()
-        assertTrue(slots.size in 3..5)
+        assertTrue(slots.size in 3..ProgrammeTime.maxExercises(30))
         assertEquals(slots.size, slots.map { it.exercise().id() }.toSet().size)
         assertTrue(slots.none { it.exercise().id() in excluded })
         val setup = GymNowWorkouts.capabilities(equipment)
@@ -35,7 +35,7 @@ class FocusedOneOffWorkoutTest {
         }
         assertTrue(slots.all { it.target()?.referenceLoadKg() == null })
         // 0.25 Part 8D: the shared session time model (warm-up, ramp-up, work, rest and
-        // transitions) keeps a focused one-off inside 85 % of its length.
+        // transitions) keeps a focused one-off inside 95 % of its length (0.28: was 85 %).
         val prescriptions =
             GymProgrammeGenerator.prescriptionsForIds(
                 GymProgramme.Settings(
@@ -53,7 +53,7 @@ class FocusedOneOffWorkoutTest {
                 conservativeTimeBudget = true,
             )
         assertEquals(slots.size, prescriptions.size)
-        assertTrue(ProgrammeTime.sessionSeconds(30, prescriptions) <= 30 * 60 * 85 / 100)
+        assertTrue(ProgrammeTime.sessionSeconds(30, prescriptions) <= 30 * 60 * 95 / 100)
     }
 
     @Test

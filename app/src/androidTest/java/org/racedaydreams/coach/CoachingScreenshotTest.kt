@@ -2935,7 +2935,7 @@ class CoachingScreenshotTest {
                 val workout = programme.workouts().minBy { it.date() }
                 compose
                     .onNodeWithText(
-                        "${friendlyDate(workout.date())} · ${workout.definition().title()} · about ${workout.expectedMinutes()} min"
+                        "${friendlyDate(workout.date())} · ${workout.definition().title()} · about ${workout.estimatedMinutes()} min"
                     )
                     .performScrollTo()
                     .performClick()
@@ -3215,7 +3215,7 @@ class CoachingScreenshotTest {
                     val workout = programme.workouts().first()
                     compose
                         .onNodeWithText(
-                            "${friendlyDate(workout.date())} · ${workout.definition().title()} · about ${workout.expectedMinutes()} min"
+                            "${friendlyDate(workout.date())} · ${workout.definition().title()} · about ${workout.estimatedMinutes()} min"
                         )
                         .performScrollTo()
                         .performClick()
@@ -3264,11 +3264,17 @@ class CoachingScreenshotTest {
                         compose
                             .onNodeWithTag("progression-review")
                             .performScrollToNode(
-                                hasText("suggested new weight reference is 82 kg", substring = true)
+                                hasText(
+                                    "suggested new weight reference is 82.5 kg",
+                                    substring = true,
+                                )
                             )
                         compose
                             .onNode(
-                                hasText("suggested new weight reference is 82 kg", substring = true)
+                                hasText(
+                                    "suggested new weight reference is 82.5 kg",
+                                    substring = true,
+                                )
                             )
                             .assertIsDisplayed()
                         compose
@@ -3285,7 +3291,10 @@ class CoachingScreenshotTest {
                             .assertIsDisplayed()
                         compose
                             .onNode(
-                                hasText("suggested new weight reference is 82 kg", substring = true)
+                                hasText(
+                                    "suggested new weight reference is 82.5 kg",
+                                    substring = true,
+                                )
                             )
                             .assertIsDisplayed()
                         capture("strength-programme-progression-weight$suffix")
@@ -3368,7 +3377,7 @@ class CoachingScreenshotTest {
                         .onFirst()
                         .performScrollTo()
                         .assertIsDisplayed()
-                    compose.onNodeWithText("82 kg recorded · 6 repetitions").assertDoesNotExist()
+                    compose.onNodeWithText("82.5 kg recorded · 6 repetitions").assertDoesNotExist()
                     capture("strength-programme-progression-evidence$suffix")
                     // The evidence is one tall lazy item. Align its last actual set using
                     // measured content coordinates: scrolling to its final paragraph can
@@ -3380,7 +3389,14 @@ class CoachingScreenshotTest {
                         .onAllNodesWithText("80 kg recorded · 6 repetitions")
                         .onLast()
                         .assertIsDisplayed()
+                    // 0.28 names the real equipment step in the reason, so at 200% the last set
+                    // and the whole safeguards block no longer share one viewport. Align the
+                    // safeguards heading itself and keep every assertion.
+                    alignProgressionCapture(compose.onNodeWithText("Calculation & safeguards"))
                     compose.onNodeWithText("Calculation & safeguards").assertIsDisplayed()
+                    compose
+                        .onNode(hasText("next realistic step is 82.5 kg", substring = true))
+                        .assertIsDisplayed()
                     compose
                         .onNode(
                             hasText("Only recent exact-exercise working sets", substring = true)
@@ -3390,6 +3406,13 @@ class CoachingScreenshotTest {
                     val activationWarning =
                         compose.onNodeWithText(
                             "Saving this suggestion won't change your active programme. You can review and activate it separately."
+                        )
+                    // The safeguards item is taller at 200% in 0.28, so the footer can sit outside
+                    // the composed lazy range. Bring it into composition before aligning.
+                    compose
+                        .onNodeWithTag("progression-review")
+                        .performScrollToNode(
+                            hasText("Saving this suggestion won't change", substring = true)
                         )
                     alignProgressionCapture(activationWarning)
                     val saveAction = compose.onNodeWithText("Save this suggestion for review")

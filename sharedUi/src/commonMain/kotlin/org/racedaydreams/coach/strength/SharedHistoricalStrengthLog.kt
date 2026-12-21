@@ -462,7 +462,7 @@ internal fun historicalSetText(
     val load =
         if (set.kilograms() > 0)
             "${decimal(unit.fromKilograms(set.kilograms()))} ${unit.name.lowercase()}" +
-                SetDetailsPolicy.loadSuffix(set) +
+                SetDetailsPolicy.loadSuffix(set, exerciseId) +
                 " × "
         else ""
     val measure =

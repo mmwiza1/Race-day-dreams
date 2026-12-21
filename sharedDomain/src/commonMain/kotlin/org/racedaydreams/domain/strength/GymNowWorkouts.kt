@@ -221,6 +221,13 @@ object GymNowWorkouts {
             limitations.add(
                 "No upper-body pulling exercise fits this selection. Core work is not a replacement for rows or pull-ups; review equipment or allow more time if pulling is wanted today."
             )
+        GymProgrammeGenerator.shortfallReason(
+                settings,
+                selected.exercises().size,
+                selected.exercises(),
+                estimateSeconds = shownEstimateSeconds(request, slots),
+            )
+            ?.let(limitations::add)
         if (request.goal() == GymProgramme.Goal.POWER)
             limitations.add(
                 "Power preparation uses the planner's controlled strength movements and movement-speed intent. It does not add Olympic lifts or maximal testing."
@@ -238,7 +245,76 @@ object GymNowWorkouts {
         if (slots.any { it.exercise().id() in favourites })
             explanation +=
                 " Suitable favourite exercises were preferred within the required movement roles."
+        limitations.addAll(equipmentNotes(request, selected.exercises()))
         return Suggestion(definition, explanation, limitations)
+    }
+
+    /**
+     * 0.28 PA26-001/002: the estimate a one-off preview shows by default, with Standard
+     * preparation, so the shortfall explanation uses the same figure as the preview header.
+     */
+    private fun shownEstimateSeconds(
+        request: Request,
+        slots: List<GymWorkoutDefinition.Slot>,
+    ): Int {
+        val preparation =
+            runCatching {
+                    org.racedaydreams.domain.preparation.StrengthPreparation.plan(
+                            org.racedaydreams.domain.preparation.StrengthPreparationContext(
+                                slots = slots,
+                                sessionMinutes = request.minutes(),
+                                experience = request.experience(),
+                                history = emptyList(),
+                                now =
+                                    Instants.ofEpochSecond(REFERENCE_START.toEpochDay() * 86400, 0),
+                            ),
+                            org.racedaydreams.domain.preparation.PreparationLevel.STANDARD,
+                        )
+                        .estimatedSeconds
+                }
+                .getOrNull()
+        return WorkoutDuration.estimatedSeconds(slots, request.minutes(), preparation)
+    }
+
+    /**
+     * 0.28 PA26-003: what the selected Q-Rope or rowing machine contributed. A rower is never used
+     * for strength working sets; when time remains it is offered as clearly optional easy rowing,
+     * which is not part of the estimate. An unused Q-Rope is explained rather than silently
+     * ignored.
+     */
+    internal fun equipmentNotes(
+        request: Request,
+        exercises: List<GymProgramme.Prescription>,
+    ): List<String> {
+        val notes = mutableListOf<String>()
+        val labels = request.equipment()
+        if ("q-rope" in labels) {
+            val used =
+                exercises.any { prescription ->
+                    ExerciseMetadataCatalog.find(prescription.exerciseId())
+                        ?.equipment()
+                        ?.alternatives()
+                        ?.all { Equipment.Q_ROPE in it } == true
+                }
+            if (!used)
+                notes.add(
+                    if (request.experience() == GymProgramme.Experience.BEGINNER)
+                        "Your Q-Rope is not used today: beginners get only its two standing arm exercises (hammer curl and triceps pressdown), and this session has no arm slot for them. The rope pulls, press and squat need more setup and coordination; swap one in from the exercise menu if you are confident with it."
+                    else
+                        "Your Q-Rope is not used today because no Q-Rope exercise matches this session's movements. Rope settings are logged without kg when you choose one."
+                )
+        }
+        if ("rowing machine" in labels) {
+            val remaining =
+                request.minutes() - ProgrammeTime.sessionMinutes(request.minutes(), exercises)
+            notes.add(
+                if (remaining >= 5)
+                    "Optional, not included in the estimate: up to ${minOf(remaining, 15)} minutes of easy rowing as a cool-down if you have time. The rowing machine is used for conditioning, not strength sets, and does not count towards running distance."
+                else
+                    "The rowing machine is used only for conditioning, so it is not part of this strength session."
+            )
+        }
+        return notes
     }
 
     private val armAreas = setOf(BodyArea.BICEPS, BodyArea.TRICEPS, BodyArea.FOREARMS)
@@ -327,7 +403,7 @@ object GymNowWorkouts {
         val proposed = linkedSetOf<String>()
         val gained = mutableSetOf<MuscleGroup>()
         // Round-robin through the selected groups and fit the result once to the whole budget.
-        repeat(if (selected.size == 1) 4 else 3) { round ->
+        repeat(ProgrammeTime.maxExercises(request.minutes())) { round ->
             for (group in selected) {
                 val ordered = slotsByGroup.getValue(group)
                 if (round == 0 && group in gained || ordered.isEmpty()) continue
@@ -374,12 +450,20 @@ object GymNowWorkouts {
             }
         val covered = slots.map { ExerciseMetadataCatalog.require(it.exercise().id()) }
         val missing = selected.filter { group -> covered.none(group::matches) }
+        val shortfall =
+            GymProgrammeGenerator.shortfallReason(
+                settings,
+                proposed.size,
+                prescriptions,
+                estimateSeconds = shownEstimateSeconds(request, slots),
+            )
         val limits =
-            if (missing.isEmpty()) emptyList()
-            else
-                listOf(
-                    "No main exercise for ${missing.joinToString { it.label }} fits this session. Try more time or equipment."
-                )
+            listOfNotNull(
+                if (missing.isEmpty()) null
+                else
+                    "No main exercise for ${missing.joinToString { it.label }} fits this session. Try more time or equipment.",
+                shortfall,
+            ) + equipmentNotes(request, prescriptions)
         return Suggestion(
             GymWorkoutDefinition(
                 workoutId,
@@ -476,8 +560,10 @@ object GymNowWorkouts {
             )
             .filter {
                 val alternative = ExerciseMetadataCatalog.require(it.exercise().id())
-                it.exercise().measurement() == slot.exercise().measurement() &&
-                    groups.all { group -> group.matches(alternative) }
+                // 0.28 PA26-028: an alternative may change how the task is measured (for
+                // example a loaded row to a band row) within the same task type; the engine
+                // labels the change and the target carries no load across.
+                groups.all { group -> group.matches(alternative) }
             }
             .take(6)
     }

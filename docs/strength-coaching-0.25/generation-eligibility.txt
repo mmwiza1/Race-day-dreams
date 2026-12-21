@@ -8,15 +8,15 @@ Selected = actually chosen somewhere in the simulation matrix below.
 
 catalogue exercises: 382
 eligible before: 27
-eligible after: 263
+eligible after: 267
 
 ## By primary movement role (before -> after)
-- SQUAT: 4 -> 23
+- SQUAT: 4 -> 24
 - HINGE: 2 -> 14
 - HIP_EXTENSION: 2 -> 11
 - HIP_STABILITY: 0 -> 6
 - UNILATERAL: 2 -> 28
-- HORIZONTAL_PUSH: 4 -> 23
+- HORIZONTAL_PUSH: 4 -> 24
 - VERTICAL_PUSH: 2 -> 11
 - HORIZONTAL_PULL: 5 -> 13
 - VERTICAL_PULL: 0 -> 8
@@ -26,26 +26,26 @@ eligible after: 263
 - CARRY: 0 -> 6
 - SCAPULAR_CONTROL: 0 -> 5
 - POWER: 0 -> 24
-- ISOLATION: 1 -> 38
+- ISOLATION: 1 -> 40
 
 ## By training objective (after; before was the same list for every goal)
-- SUPPORT_RUNNING: 239
-- STRENGTH: 239
-- MUSCLE: 239
-- GENERAL: 239
-- POWER: 263
+- SUPPORT_RUNNING: 243
+- STRENGTH: 243
+- MUSCLE: 243
+- GENERAL: 243
+- POWER: 267
 
 ## By programme type (after)
-- Full body: 252
-- Upper: 98
-- Lower: 197
-- Push: 113
-- Pull: 105
+- Full body: 261
+- Upper: 136
+- Lower: 200
+- Push: 116
+- Pull: 107
 
 ## By experience (eligible and suited, after; before applied no suitability rule)
-- BEGINNER: 139
-- INTERMEDIATE: 230
-- EXPERIENCED: 263
+- BEGINNER: 141
+- INTERMEDIATE: 234
+- EXPERIENCED: 267
 
 ## By equipment (before -> after)
 - full gym: 27 -> 263
@@ -57,25 +57,25 @@ eligible after: 263
 
 ## Selected in the simulation matrix
 matrix: every goal x experience x the equipment profiles above x 2-5 sessions x 20/45/75 minutes, no running
-distinct exercises selected: 77 (before 8D the generator could select at most 27)
+distinct exercises selected: 83 (before 8D the generator could select at most 27)
 - SQUAT (8): back-squat, bodyweight-squat, front-squat, goblet-squat, leg-press, sissy-squat, squat-pulse, static-squat-hold
-- HINGE (5): back-extension-forty-five-degree, cable-pull-through, romanian-deadlift, single-leg-rdl, trap-bar-deadlift
-- HIP_EXTENSION (3): glute-bridge, hip-thrust, single-leg-glute-bridge
+- HINGE (6): back-extension-forty-five-degree, cable-pull-through, deadlift, romanian-deadlift, single-leg-rdl, trap-bar-deadlift
+- HIP_EXTENSION (4): barbell-glute-bridge, glute-bridge, hip-thrust, single-leg-glute-bridge
 - HIP_STABILITY (4): banded-clamshell, clamshell, lateral-band-walk, lateral-squat-walk
 - UNILATERAL (4): reverse-lunge, reverse-lunge-bodyweight, split-squat, stationary-split-squat
 - HORIZONTAL_PUSH (5): bench-press, dumbbell-bench-press, incline-push-up, kettlebell-floor-press, push-up
 - VERTICAL_PUSH (4): bench-dip, dumbbell-shoulder-press, overhead-press, tall-kneeling-overhead-press
-- HORIZONTAL_PULL (5): banded-row, barbell-row, dumbbell-row, seated-cable-row, standing-bilateral-staggered-stance-dumbbell-row
+- HORIZONTAL_PULL (8): banded-row, barbell-row, dumbbell-row, face-pull, inverted-row, seated-cable-row, standing-bilateral-staggered-stance-dumbbell-row, standing-single-arm-staggered-stance-dumbbell-row
 - VERTICAL_PULL (2): lat-pulldown, pull-up
 - HAMSTRING (1): seated-leg-curl
 - CALF (3): seated-calf-raise, single-leg-calf-raise-bodyweight, standing-calf-raise
 - CORE (8): bear-plank, cable-crunch, dead-bug, hanging-knee-raise, high-plank, plank, side-plank, weighted-plank
 - CARRY (2): farmers-carry, front-rack-carry
-- SCAPULAR_CONTROL (3): prone-y-raise, scapular-pull-up, scapular-push-up
+- SCAPULAR_CONTROL (4): band-pull-apart, prone-y-raise, scapular-pull-up, scapular-push-up
 - POWER (3): box-jump, kettlebell-swing, squat-jump
 - ISOLATION (17): barbell-curl, cable-curl, cable-fly, concentration-curl, dumbbell-curl, dumbbell-fly, dumbbell-overhead-extension, hammer-curl, lateral-raise, leg-extension, rear-delt-fly, reverse-nordic, rope-pressdown, side-lying-hip-abduction, single-leg-leg-extension, skull-crusher, triceps-pressdown
 
-eligible but never selected in this matrix: 186
+eligible but never selected in this matrix: 184
 
 ## Additions approved by the issue #65 review and Part 8E.3
-anchored-band-flutter-kick, anchored-band-straight-leg-hold, banded-clamshell, barbell-reverse-lunge, bodyweight-curtsy-lunge, bodyweight-deficit-reverse-lunge, bodyweight-forward-lunge, bodyweight-lateral-lunge, bodyweight-split-squat, bodyweight-tibialis-raise, cable-rear-delt-fly, clamshell, double-elevated-single-leg-hip-thrust, dumbbell-forward-lunge, dumbbell-walking-lunge, foot-elevated-single-leg-glute-bridge, half-kneeling-single-arm-press, high-plank, incline-machine-chest-press, lateral-squat-walk, medicine-ball-dead-bug, reverse-clamshell, single-leg-plank, standing-bilateral-staggered-stance-dumbbell-row, standing-single-arm-staggered-stance-dumbbell-row, stationary-split-squat, tall-kneeling-overhead-press, wall-supported-alternating-dumbbell-curl, wall-supported-dumbbell-curl, wall-supported-hammer-curl, zottman-curl
+anchored-band-flutter-kick, anchored-band-straight-leg-hold, banded-clamshell, barbell-reverse-lunge, bodyweight-curtsy-lunge, bodyweight-deficit-reverse-lunge, bodyweight-forward-lunge, bodyweight-lateral-lunge, bodyweight-split-squat, bodyweight-tibialis-raise, cable-rear-delt-fly, clamshell, double-elevated-single-leg-hip-thrust, dumbbell-forward-lunge, dumbbell-walking-lunge, foot-elevated-single-leg-glute-bridge, half-kneeling-single-arm-press, high-plank, incline-machine-chest-press, lateral-squat-walk, medicine-ball-dead-bug, q-rope-alternating-hammer-curl, q-rope-alternating-triceps-pressdown, q-rope-low-anchor-squat, q-rope-split-stance-chest-press, reverse-clamshell, single-leg-plank, standing-bilateral-staggered-stance-dumbbell-row, standing-single-arm-staggered-stance-dumbbell-row, stationary-split-squat, tall-kneeling-overhead-press, wall-supported-alternating-dumbbell-curl, wall-supported-dumbbell-curl, wall-supported-hammer-curl, zottman-curl

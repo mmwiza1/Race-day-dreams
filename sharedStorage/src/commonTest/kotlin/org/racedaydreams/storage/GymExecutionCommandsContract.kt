@@ -246,6 +246,92 @@ abstract class GymExecutionCommandsContract {
         assertTrue(db.query("SELECT id FROM strength_sessions").isEmpty())
     }
 
+    /** 0.28 UX26-032: each live correction is persisted on its own save, as the app does. */
+    @Test
+    fun liveCorrectionsPersistAfterEveryCommandWithoutDuplicatingSets(): Unit =
+        storage { db, r, _ ->
+            val e = free()
+            r.start(e.snapshot())
+            add(e)
+            e.saveSet("a", set("warm", true), tick(100))
+            e.saveSet("a", set("one"), tick(200))
+            var stored = r.save(e.snapshot(), 1)
+            e.saveSet("a", set("two"), tick(300))
+            stored = r.save(e.snapshot(), stored.revision())
+            val corrected = StrengthSession.SetEntry("one", 8, 82.5, null, false, null, null, 2.0)
+            e.editSet(GymExecutionSet("a", bench, corrected), tick(400))
+            stored = r.save(e.snapshot(), stored.revision())
+            val again = StrengthSession.SetEntry("one", 7, 85.0, null, false, null, null, 1.5)
+            e.editSet(GymExecutionSet("a", bench, again), tick(450))
+            stored = r.save(e.snapshot(), stored.revision())
+            e.editSet(
+                GymExecutionSet(
+                    "a",
+                    bench,
+                    StrengthSession.SetEntry("warm", 10, 40.0, null, true, null, null, 2.5),
+                ),
+                tick(470),
+            )
+            stored = r.save(e.snapshot(), stored.revision())
+            e.removeSet("two", tick(500))
+            stored = r.save(e.snapshot(), stored.revision())
+            e.saveSet("a", set("three"), tick(600))
+            stored = r.save(e.snapshot(), stored.revision())
+            val reloaded = r.load("execution")!!
+            assertEquals(stored, reloaded)
+            assertEquals(
+                listOf("warm", "one", "three"),
+                reloaded.execution().actualSets().map { it.actual().id() },
+            )
+            assertEquals(85.0, reloaded.execution().actualSets()[1].actual().kilograms())
+            assertEquals(40.0, reloaded.execution().actualSets()[0].actual().kilograms())
+            assertEquals(3, db.query("SELECT sequence FROM strength_execution_sets").size)
+            val ended = e.finish(tick(1000), null, "Corrected", false)
+            r.finish(ended, stored.revision())
+            val actual = r.load("execution")!!.execution().completedSession()!!
+            assertEquals(
+                listOf("one", "three"),
+                actual.exercises().flatMap { it.sets() }.filter { !it.warmUp() }.map { it.id() },
+            )
+        }
+
+    /** A rewritten set without its correction event is still a conflicting history. */
+    @Test
+    fun setRewriteWithoutCorrectionEventIsRejected(): Unit = storage { _, r, _ ->
+        val e = free()
+        r.start(e.snapshot())
+        add(e)
+        e.saveSet("a", set("first"), tick(100))
+        val saved = r.save(e.snapshot(), 1)
+        e.saveSet("a", set("second"), tick(200))
+        val honest = e.snapshot()
+        val forged =
+            honest.copy(
+                actualSets =
+                    honest.actualSets().map {
+                        if (it.actual().id() != "first") it
+                        else
+                            GymExecutionSet(
+                                "a",
+                                bench,
+                                StrengthSession.SetEntry(
+                                    "first",
+                                    9,
+                                    99.0,
+                                    null,
+                                    false,
+                                    null,
+                                    null,
+                                    2.5,
+                                ),
+                            )
+                    }
+            )
+        assertFails { r.save(forged, saved.revision()) }
+        assertEquals(saved, r.load("execution"))
+        r.save(honest, saved.revision())
+    }
+
     @Test
     fun staleAndDivergingPrefixesCannotRewriteSavedSetsOrTerminalEvidence(): Unit =
         storage { _, r, _ ->

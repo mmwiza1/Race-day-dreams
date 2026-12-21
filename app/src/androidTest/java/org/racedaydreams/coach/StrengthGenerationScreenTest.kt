@@ -174,7 +174,7 @@ class StrengthGenerationScreenTest {
         }
         val workout = model.state.value.draft!!.programme().workouts().first()
         click(
-            "${friendlyDate(workout.date())} · ${workout.definition().title()} · about ${workout.expectedMinutes()} min"
+            "${friendlyDate(workout.date())} · ${workout.definition().title()} · about ${workout.estimatedMinutes()} min"
         )
         compose
             .onNodeWithText(workout.definition().slots().first().exercise().name())
@@ -449,7 +449,7 @@ class StrengthGenerationScreenTest {
         val workout = draft.programme().workouts().first()
         val slot = workout.definition().slots().first()
         click(
-            "${friendlyDate(workout.date())} · ${workout.definition().title()} · about ${workout.expectedMinutes()} min"
+            "${friendlyDate(workout.date())} · ${workout.definition().title()} · about ${workout.estimatedMinutes()} min"
         )
         click("Swap ${slot.exercise().name()} in programme")
         await { model.state.value.swapReview != null }
@@ -730,14 +730,15 @@ class StrengthGenerationScreenTest {
         val slot = workout.definition().slots().first()
         val evidence = seedProgressionEvidence(slot)
         click(
-            "${friendlyDate(workout.date())} · ${workout.definition().title()} · about ${workout.expectedMinutes()} min"
+            "${friendlyDate(workout.date())} · ${workout.definition().title()} · about ${workout.estimatedMinutes()} min"
         )
         click("Review progression for ${slot.exercise().name()}")
         await { model.state.value.progressionReview != null }
         compose.onNodeWithText("Your workout suggestion").assertIsDisplayed()
         val advice = model.state.value.progressionReview!!.advice
         assertEquals(2, advice.supportingSessionIds().size)
-        assertEquals(82.0, advice.proposedTarget()!!.referenceLoadKg()!!, 0.0)
+        // 0.28 PA26-027: the next load is the real 2.5 kg plate step, not a rounded 2.5%.
+        assertEquals(82.5, advice.proposedTarget()!!.referenceLoadKg()!!, 0.0)
         assertEquals(
             draft,
             io { SqliteConcreteStrengthProgrammeDraftRepository(app).get(draft.id()) },
@@ -927,7 +928,8 @@ class StrengthGenerationScreenTest {
                 )
             if (profile.usesLoad())
                 assertEquals(
-                    if (profile.usesReps()) 41.0 else load,
+                    // 0.28 PA26-027: weighted pull-up moves by the real 2.5 kg plate step.
+                    if (profile.usesReps()) 42.5 else load,
                     advice.proposedTarget()!!.referenceLoadKg()!!,
                     0.0,
                 )

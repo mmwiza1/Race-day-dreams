@@ -66,6 +66,8 @@ class StrengthSetEntry(
     val canCommit: Boolean = enabled,
     val replaces: Int? = null,
     val modifier: Modifier = Modifier,
+    /** 0.28 UX26-011: why the typed set cannot be saved, shown beside the entry. */
+    val problem: String? = null,
 )
 
 private class SetColumns(val exercise: StrengthExercise, val mass: MassUnit, yards: Boolean) {
@@ -249,7 +251,10 @@ private fun SetRow(
                 effort,
             )
             .joinToString(" · ")
-    val load = columns.loadLabel?.let { columns.load(set) + SetDetailsPolicy.loadSuffix(set) }
+    val load =
+        columns.loadLabel?.let {
+            columns.load(set) + SetDetailsPolicy.loadSuffix(set, columns.exercise.id())
+        }
     val amount =
         columns.amount(set) + SetDetailsPolicy.countSuffix(set).takeIf { set.reps() > 0 }.orEmpty()
     Surface(
@@ -329,6 +334,32 @@ private fun SetRow(
 /** The set being entered: number badge, previous, inline cells and the tick that commits it. */
 @Composable
 private fun EntryRow(
+    entry: StrengthSetEntry,
+    columns: SetColumns,
+    showPrevious: Boolean,
+    table: Boolean,
+    hasActions: Boolean,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        EntryRowBody(entry, columns, showPrevious, table, hasActions)
+        // 0.28 UX26-011: a value that cannot be saved is named next to the entry, announced to
+        // screen readers, and marked with a warning symbol as well as colour.
+        entry.problem?.let { problem ->
+            Text(
+                "⚠ $problem",
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodyMedium,
+                modifier =
+                    Modifier.padding(horizontal = 8.dp)
+                        .semantics { liveRegion = LiveRegionMode.Polite }
+                        .testTag("strength-set-entry-problem"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun EntryRowBody(
     entry: StrengthSetEntry,
     columns: SetColumns,
     showPrevious: Boolean,

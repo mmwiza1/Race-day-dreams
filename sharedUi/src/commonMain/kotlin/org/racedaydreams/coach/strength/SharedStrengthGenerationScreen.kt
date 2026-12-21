@@ -291,7 +291,7 @@ fun SharedStrengthGenerationScreen(
                                     .forEach { row ->
                                         HorizontalDivider()
                                         GymTextLink(
-                                            "${presentation.formatDate(row.date())} · ${row.definition().title()} · about ${row.expectedMinutes()} min",
+                                            "${presentation.formatDate(row.date())} · ${row.definition().title()} · about ${row.estimatedMinutes()} min",
                                             enabled,
                                         ) {
                                             workoutId = row.id()
@@ -309,7 +309,7 @@ fun SharedStrengthGenerationScreen(
                             style = MaterialTheme.typography.headlineSmall,
                         )
                         Text(
-                            "${presentation.formatDate(workout.date())} · about ${workout.expectedMinutes()} min"
+                            "${presentation.formatDate(workout.date())} · about ${workout.estimatedMinutes()} min"
                         )
                         val editable =
                             !state.accepted &&
