@@ -3264,11 +3264,17 @@ class CoachingScreenshotTest {
                         compose
                             .onNodeWithTag("progression-review")
                             .performScrollToNode(
-                                hasText("suggested new weight reference is 82.5 kg", substring = true)
+                                hasText(
+                                    "suggested new weight reference is 82.5 kg",
+                                    substring = true,
+                                )
                             )
                         compose
                             .onNode(
-                                hasText("suggested new weight reference is 82.5 kg", substring = true)
+                                hasText(
+                                    "suggested new weight reference is 82.5 kg",
+                                    substring = true,
+                                )
                             )
                             .assertIsDisplayed()
                         compose
@@ -3285,7 +3291,10 @@ class CoachingScreenshotTest {
                             .assertIsDisplayed()
                         compose
                             .onNode(
-                                hasText("suggested new weight reference is 82.5 kg", substring = true)
+                                hasText(
+                                    "suggested new weight reference is 82.5 kg",
+                                    substring = true,
+                                )
                             )
                             .assertIsDisplayed()
                         capture("strength-programme-progression-weight$suffix")
