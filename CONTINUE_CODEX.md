@@ -15,7 +15,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.28 11A–11C complete, awaiting owner review
+## Current checkpoint — 0.28.0-test1 / 43 release validation (owner-authorised)
 
 - Draft [PR #82](https://github.com/mmwiza1/Race-day-dreams/pull/82), branch
   `feature/0.28-strength-intelligence`, all commits `[skip ci]`. No version change, release CI,
@@ -36,8 +36,12 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 - Emulator: the API 28 AVD runs under software emulation (`ANDROID_I_WANT_MY_TCG=yes`, `-accel off`);
   long batches can trip the system watchdog. Run classes in small groups; keep the app installed
   (`-Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true`) to pull screenshots.
-- **Next authorised action:** none. Await owner review. On approval: bump to 0.28.0-test1 / 43, full
-  release CI, signed 42 → 43 upgrade, merge with a clean message (no `[skip ci]`), publish, verify.
+- Owner authorised final validation, merge and publication. Review changes done: low-load
+  progression trial after the repetition buffer, Q-Rope hammer curl and pressdown beginner-friendly,
+  authored workouts display `WorkoutDuration`, correction-integrity tests (see report "Owner review").
+- Version bumped to 0.28.0-test1 / 43 (Android, iOS plist, CI artifact names, RELEASE_0_28_0.md).
+- **Next:** PR #82 ready-for-review CI (all Android, Apple and gate jobs; the rowing/carioca Gym Now
+  test must pass), signed 42 → 43 upgrade, merge with a clean message, verify publication.
   Do not begin 0.29.
 
 ## Previous checkpoint — 0.27.0-test1 / 42 published and verified
