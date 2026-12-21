@@ -60,6 +60,12 @@ class UserExperience029Test {
         compose.onNodeWithText(text).performScrollTo().performClick()
     }
 
+    /** Bottom-bar tabs are always in view and have no scrolling parent. */
+    private fun tab(text: String) {
+        await(text)
+        compose.onNode(hasText(text) and isSelectable()).performClick()
+    }
+
     @Test
     fun setupAnswersSurviveClosingTheAppAfterEachFieldAndCanBeRestarted() {
         launch()
@@ -85,6 +91,13 @@ class UserExperience029Test {
         await("Fill gaps or correct this baseline")
         compose.waitUntil(20_000) { setting("baseline.draft") == null }
         assertEquals(12.5, FeatureStore(context).baselineRepository().savedManualBaseline().weeklyDistanceKm()!!, 0.0)
+        // The brief "saved" message sits over the bottom of the page until it goes.
+        compose.waitUntil(40_000) {
+            compose
+                .onAllNodesWithText("Manual baseline details saved", substring = true)
+                .fetchSemanticsNodes()
+                .isEmpty()
+        }
         click("Start setup again")
         await("Make today yours")
         assertNull(setting("starting.path"))
@@ -132,8 +145,8 @@ class UserExperience029Test {
         FeatureStore(context).settingsRepository().putSetting("starting.path", "record")
         FeatureStore(context).upsertManualActivity(shortRun())
         launch()
-        click("Progress")
-        click("Run history")
+        tab("Progress")
+        click("See all")
         compose.waitUntil(40_000) { rows().fetchSemanticsNodes().isNotEmpty() }
         rows().onFirst().performScrollTo().performClick()
         compose.waitUntil(40_000) {
@@ -167,7 +180,7 @@ class UserExperience029Test {
         SqlitePrimaryFocusRepository(context)
             .save(org.racedaydreams.domain.settings.PrimaryFocus.STRENGTH)
         launch()
-        click("Strength")
+        tab("Strength")
         await("Exercises")
         capture("06-strength-library-shortcut")
         click("Exercises")
@@ -201,7 +214,7 @@ class UserExperience029Test {
         FeatureStore(context).settingsRepository().putSetting("starting.path", "record")
         launch()
         await("Run now")
-        compose.onNodeWithContentDescription("Settings").performClick()
+        compose.onNodeWithText("Settings").performClick()
         click("Data and storage")
         await("Export complete backup")
         compose.onNodeWithText("Export complete backup").performScrollTo().assertIsEnabled()

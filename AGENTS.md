@@ -54,6 +54,13 @@ Applies to all AI development agents, all release plans and resumed sessions. Th
 - Every implementation plan and handover must reflect this policy. A checkpoint is not a release. Only an explicit owner instruction may override this batching rule.
 - **Release merges (permanent, 0.28):** when merging a release PR, always supply an explicit, clean merge commit title and body with no CI-skip marker. Never accept the default squash message, which inherits `[skip ci]` from checkpoint commits and stops the `main` publication pipeline (this happened in 0.26.2 and 0.27). After merging, confirm that the `main` push run of the Android workflow has started before reporting the merge.
 
+## Multi-step workflow tests — permanent standard (0.29)
+
+Tests for multi-step editing and recording workflows must reproduce the actual sequence of user
+actions and persistence boundaries. Where the application saves after each modification, regression
+tests must also save and verify after each modification rather than batching all changes into one
+final save.
+
 ## Mandatory UI design and visual acceptance
 
 Follow [docs/UI_DESIGN_STANDARDS.md](docs/UI_DESIGN_STANDARDS.md) and consult the

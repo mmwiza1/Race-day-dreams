@@ -609,3 +609,23 @@ No schema migration and no backup version change.
   displayed; `expectedMinutes()` is the persisted planning budget and is not shown as time.
 - **Entry numbers and labels.** `EntryNumbers` parses one decimal comma and names the problem;
   `EquipmentChoices` is the single equipment label and selection source (empty means bodyweight).
+
+## 0.29 user experience contracts
+
+No schema migration and no backup format change.
+
+- **Unfinished work.** `SqliteUnfinishedWork` reads the existing recording, gym execution and climbing
+  draft records into `UnfinishedWork`. Home only displays and links; it owns no recovery state.
+- **Setup drafts.** `BaselineDraft` is JSON under a settings key, written after each edit through
+  `serialiseDraftWrite` and removed on save or restart. The race readiness acknowledgement is also a
+  settings key, tied to the goal and verdict.
+- **Readiness.** `RunningPlanCoordinator.previewFeasibility` builds the candidate plan in memory and
+  assesses it with `PlanFeasibility`; it saves nothing.
+- **Paces.** `sharedRecordedMovingPace` is null unless the run was paused and its distance counts.
+- **Preparation levels.** `PreparationOptions.choices()` groups levels whose plans are the same.
+- **Search.** `ExerciseSearch.search` falls back to similar spellings only when nothing matches;
+  `approximate` tells the interface to say so.
+- **Layout.** `wordsFit` decides whether side-by-side layouts stack. `buttonRole` names tappable
+  surfaces for screen readers. New shared components should use both.
+- **Backups.** Settings owns complete export and restore on Android. Restore detects the file type,
+  and `BackupText` holds every outcome message.

@@ -314,7 +314,8 @@ class UserExperience029LayoutTest {
         look(1f)
         compose.onAllNodes(hasClickAction()).onFirst().performClick()
         compose.waitForIdle()
-        compose.onNodeWithText("Short warm-up", substring = true).assertIsSelected()
+        compose.onNodeWithText("Optional preparation · Short warm-up", substring = true).assertExists()
+        compose.onNode(hasText("Short warm-up", substring = true) and isSelectable()).assertIsSelected()
         for (label in listOf("Quick ·", "Standard ·", "Extended ·"))
             compose.onNodeWithText(label, substring = true).assertDoesNotExist()
         assertTouchable(compose.onNodeWithText("Skip"))
@@ -333,7 +334,7 @@ class UserExperience029LayoutTest {
                 id,
                 now,
                 java.time.ZoneOffset.UTC,
-                null,
+                java.time.Duration.ofMinutes(45),
                 null,
                 "",
                 listOf(
@@ -363,7 +364,12 @@ class UserExperience029LayoutTest {
                 "",
                 emptyList(),
             )
-        val state = CoachUiState(loading = false, strengthSessions = listOf(gym("a"), gym("b")))
+        val state = 
+            CoachUiState(
+                loading = false,
+                primaryFocus = org.racedaydreams.domain.settings.PrimaryFocus.HYBRID,
+                strengthSessions = listOf(gym("a"), gym("b")),
+            )
         show {
             Surface(Modifier.fillMaxSize()) {
                 SharedProgressDashboard(

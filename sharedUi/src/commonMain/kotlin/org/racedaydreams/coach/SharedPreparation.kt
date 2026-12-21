@@ -76,7 +76,12 @@ fun PreparationSection(
                 contentPadding = PaddingValues(horizontal = 12.dp),
             ) {
                 Text(
-                    PreparationText.summary(plan, progress, recordedWarmUpExercises),
+                    PreparationText.summary(
+                        plan,
+                        progress,
+                        recordedWarmUpExercises,
+                        options.sameForEveryLevel(),
+                    ),
                     style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.weight(1f),
                 )

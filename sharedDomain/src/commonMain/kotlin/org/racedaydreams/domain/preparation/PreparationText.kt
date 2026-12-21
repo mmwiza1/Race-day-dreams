@@ -77,12 +77,16 @@ object PreparationText {
         plan: PreparationPlan,
         progress: PreparationProgress,
         recordedWarmUpExercises: Set<String>,
+        /** True when every level is the same gentle warm-up, so no level name is shown. */
+        oneChoice: Boolean = false,
     ): String {
         val status = progress.status(plan, recordedWarmUpExercises)
         if (status == PreparationStatus.SKIPPED) return "Optional preparation · Skipped"
         val done = done(plan, progress, recordedWarmUpExercises)
-        return "Optional preparation · ${level(plan.level)} · ${minutes(plan.estimatedSeconds)} · " +
-            status(status, done, plan.items.size)
+        val name =
+            if (oneChoice) gentleChip(plan)
+            else "${level(plan.level)} · ${minutes(plan.estimatedSeconds)}"
+        return "Optional preparation · $name · " + status(status, done, plan.items.size)
     }
 
     /** The title to show, after any user replacement of a catalogue exercise. */
