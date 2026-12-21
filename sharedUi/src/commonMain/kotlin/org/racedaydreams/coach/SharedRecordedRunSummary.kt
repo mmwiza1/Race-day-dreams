@@ -15,14 +15,16 @@ import org.racedaydreams.domain.activity.RecordingQualityLevel
 
 /**
  * Presentation only: source summaries retain their original distance and timing semantics. The
- * post-run view mirrors the live running computer: the distance leads, then elapsed time and pace,
- * with moving time and its explanation beneath.
+ * post-run view mirrors the live running computer: the distance leads, then time and pace. When the
+ * run was paused, moving time and moving pace lead together and elapsed time stays beneath them, so
+ * a pace is always beside the time it was worked out from (UX26-007).
  */
 @Composable
 fun SharedRecordedRunSummary(
     activity: ActivityRecord,
     formatDistance: (Double) -> String,
     elapsedPace: String?,
+    movingPace: String? = null,
 ) {
     val largeText = LocalDensity.current.fontScale >= 1.5f
     Column(
@@ -49,66 +51,75 @@ fun SharedRecordedRunSummary(
                 modifier = Modifier.testTag("run-summary-coverage"),
             )
         }
-        RunSplitFigures(
-            LiveFigure(
-                Glyph.TIMER,
-                "Elapsed time",
-                PaceCalculator.formatTime(activity.elapsedTime()),
-            ),
-            LiveFigure(Glyph.GAUGE, "Elapsed average pace", elapsedPace ?: "Pace unavailable"),
-            dim = false,
-            largeText = largeText,
-        )
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            activity.movingTime()?.let {
-                Text(
-                    "Moving time: ${PaceCalculator.formatTime(it)}",
-                    style = MaterialTheme.typography.titleSmall,
-                )
-            }
+        val moving = activity.movingTime()?.takeIf { runWasPaused(activity) }
+        if (moving != null)
+            RunSplitFigures(
+                LiveFigure(Glyph.TIMER, "Moving time", PaceCalculator.formatTime(moving)),
+                LiveFigure(Glyph.GAUGE, "Average moving pace", movingPace ?: "Pace unavailable"),
+                dim = false,
+                largeText = largeText,
+            )
+        else
+            RunSplitFigures(
+                LiveFigure(
+                    Glyph.TIMER,
+                    "Elapsed time",
+                    PaceCalculator.formatTime(activity.elapsedTime()),
+                ),
+                LiveFigure(Glyph.GAUGE, "Elapsed average pace", elapsedPace ?: "Pace unavailable"),
+                dim = false,
+                largeText = largeText,
+            )
+        if (moving != null)
             Text(
-                "Elapsed time includes pauses. Average pace uses elapsed time and distance. Moving time is shown when recorded.",
-                style = MaterialTheme.typography.bodySmall,
+                "Elapsed time, including pauses: ${PaceCalculator.formatTime(activity.elapsedTime())}" +
+                    (elapsedPace?.let { " · $it" } ?: ""),
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-        }
     }
 }
 
 /** No zone boundaries, missing values or whole-session HR streams are inferred from summaries. */
 @Composable
 fun SharedRecordedHeartRateSummary(activity: ActivityRecord, decimal: (Double) -> String) {
+    // UX26-006: nothing was recorded, so there is no section to scroll past.
+    if (activity.averageHeartRate() == null && activity.maxHeartRate() == null) return
     val largeText = LocalDensity.current.fontScale >= 1.5f
     Column(
         Modifier.fillMaxWidth().testTag("recorded-heart-rate"),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         SectionLabel("Recorded heart rate", Glyph.TREND, ChartHue.CORAL)
-        if (activity.averageHeartRate() == null && activity.maxHeartRate() == null) {
-            Text("Average and maximum heart-rate summaries are unavailable for this run.")
-        } else {
-            LiveSecondaryMetrics(
-                listOf(
-                    LiveFigure(
-                        Glyph.HEART,
-                        "Average recorded heart rate",
-                        activity.averageHeartRate()?.let { "${decimal(it)} bpm" } ?: "Unavailable",
-                    ),
-                    LiveFigure(
-                        Glyph.HEART,
-                        "Maximum recorded heart rate",
-                        activity.maxHeartRate()?.let { "${decimal(it)} bpm" } ?: "Unavailable",
-                    ),
-                ),
-                largeText,
-            )
-            Text(
-                "Source-supplied measurements. Missing heart-rate observations remain unknown.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+        LiveSecondaryMetrics(
+            listOfNotNull(
+                activity.averageHeartRate()?.let {
+                    LiveFigure(Glyph.HEART, "Average recorded heart rate", "${decimal(it)} bpm")
+                },
+                activity.maxHeartRate()?.let {
+                    LiveFigure(Glyph.HEART, "Maximum recorded heart rate", "${decimal(it)} bpm")
+                },
+            ),
+            largeText,
+        )
     }
+}
+
+/** True when a recorded moving time is at least a second shorter than the elapsed time. */
+fun runWasPaused(activity: ActivityRecord): Boolean =
+    activity.movingTime()?.let {
+        it.toMillis() > 0 && activity.elapsedTime().toMillis() - it.toMillis() >= 1000
+    } ?: false
+
+/** Average pace over moving time; null unless the run was paused and its distance counts. */
+fun sharedRecordedMovingPace(
+    activity: ActivityRecord,
+    imperial: Boolean,
+    formatPaceSeconds: (Double) -> String,
+): String? {
+    if (!runWasPaused(activity)) return null
+    val moving = activity.movingTime() ?: return null
+    return averagePace(activity, moving.toMillis(), imperial, formatPaceSeconds)
 }
 
 /** Whole-run average pace, or null when the run has no counted distance (Part 1C). */
@@ -116,11 +127,18 @@ fun sharedRecordedElapsedPace(
     activity: ActivityRecord,
     imperial: Boolean,
     formatPaceSeconds: (Double) -> String,
+): String? = averagePace(activity, activity.elapsedTime().toMillis(), imperial, formatPaceSeconds)
+
+private fun averagePace(
+    activity: ActivityRecord,
+    millis: Long,
+    imperial: Boolean,
+    formatPaceSeconds: (Double) -> String,
 ): String? {
     val metres = activity.distanceMetres()?.takeIf { it > 0 } ?: return null
     if (!RecordingEvidence.countsDistance(activity)) return null
     val unitMetres = if (imperial) 1609.344 else 1000.0
-    return "${formatPaceSeconds(activity.elapsedTime().toMillis() / 1000.0 / (metres / unitMetres))}/${if (imperial) "mi" else "km"}"
+    return "${formatPaceSeconds(millis / 1000.0 / (metres / unitMetres))}/${if (imperial) "mi" else "km"}"
 }
 
 private fun minutesText(millis: Long): String {

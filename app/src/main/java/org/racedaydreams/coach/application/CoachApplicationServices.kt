@@ -100,4 +100,8 @@ class CoachApplicationServices(app: Application, scope: CoroutineScope, savedDra
     val progress = shared.progress
     val health = shared.health
     val settings = shared.settings
+
+    suspend fun unfinishedWork() = shared.unfinishedWork()
+
+    suspend fun historyCounts() = shared.historyCounts()
 }

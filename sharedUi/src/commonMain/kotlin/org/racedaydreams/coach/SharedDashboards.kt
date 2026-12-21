@@ -892,8 +892,9 @@ fun SharedStrengthDashboard(
     val period =
         if (range == StrengthReport.Range.TWELVE_WEEKS) Period.TWELVE_WEEKS else Period.FOUR_WEEKS
 
-    // Bouldering stays separate from lifting metrics; shown only to people who climb.
-    if (StrengthLink.BOULDERING in links && (climbing.isNotEmpty() || climbingDraft)) {
+    // Bouldering stays separate from lifting metrics. The card is always here, so a first session
+    // is as easy to find as the next one (PA26-009).
+    if (StrengthLink.BOULDERING in links) {
         val climbs =
             remember(climbing, today, period, gradeSystem) {
                 org.racedaydreams.domain.climbing.ClimbingAnalytics.summary(
@@ -934,6 +935,7 @@ fun SharedStrengthDashboard(
                     )
                     Text(
                         if (climbingDraft) "Unsaved session · tap to resume"
+                        else if (climbing.isEmpty()) "Time a session and log your climbs"
                         else
                             "${plural(climbs.sessions, "session")} · ${plural(climbs.sends, "send")}" +
                                 (hardest?.let { " · hardest ${it.label}" } ?: "") +

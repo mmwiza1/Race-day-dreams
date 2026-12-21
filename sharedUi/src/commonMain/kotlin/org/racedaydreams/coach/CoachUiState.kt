@@ -79,6 +79,10 @@ data class CoachUiState(
     val eligibilityReasons: List<String> = emptyList(),
     val baselineReviewed: Boolean = false,
     val draft: String? = null,
+    /** UX26-034: running details typed during setup and not yet saved; see [BaselineDraft]. */
+    val baselineDraft: String? = null,
+    /** UX26-003: the race-readiness notice the user has already acknowledged on Home. */
+    val feasibilityAcknowledged: String? = null,
     val healthAvailability: HealthAvailability = HealthAvailability.UNAVAILABLE,
     val healthPermissions: Set<String> = emptySet(),
     val activitySync: ActivitySyncState = ActivitySyncState(),

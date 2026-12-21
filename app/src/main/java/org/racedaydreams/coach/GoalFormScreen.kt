@@ -8,6 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import kotlinx.coroutines.launch
 import org.racedaydreams.ui.OnboardingView
 
 @Composable
@@ -15,6 +16,7 @@ internal fun GoalForm(state: CoachUiState, model: CoachViewModel, onCancel: () -
     var form by remember { mutableStateOf<OnboardingView?>(null) }
     BackHandler { if (form?.navigateBack() != true) onCancel() }
     val colours = MaterialTheme.colorScheme
+    val scope = rememberCoroutineScope()
     Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.TopCenter) {
         AndroidView(
             modifier = Modifier.fillMaxHeight().widthIn(max = 840.dp).fillMaxWidth().imePadding(),
@@ -36,6 +38,21 @@ internal fun GoalForm(state: CoachUiState, model: CoachViewModel, onCancel: () -
 
                             override fun onDraftChanged(json: String) {
                                 model.saveDraft(json)
+                            }
+
+                            override fun onReview(
+                                profile: org.racedaydreams.domain.UserProfile,
+                                answer:
+                                    java.util.function.Consumer<
+                                        org.racedaydreams.domain.coaching.PlanFeasibility.Assessment
+                                    >,
+                            ) {
+                                scope.launch {
+                                    // A failed check never blocks the form; Plan shows it later.
+                                    runCatching { model.runningPlan.previewFeasibility(profile) }
+                                        .getOrNull()
+                                        ?.let(answer::accept)
+                                }
                             }
 
                             override fun onCancel() {

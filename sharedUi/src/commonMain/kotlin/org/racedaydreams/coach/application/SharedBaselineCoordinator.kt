@@ -31,6 +31,7 @@ class SharedBaselineCoordinator(
             onSuccess,
         ) {
             baseline.saveManualBaseline(input)
+            settings.removeSetting(SettingsCoordinator.BASELINE_DRAFT)
         }
 
     fun saveAssessment(

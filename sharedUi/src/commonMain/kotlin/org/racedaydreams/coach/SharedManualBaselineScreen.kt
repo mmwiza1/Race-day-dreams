@@ -1,11 +1,18 @@
 package org.racedaydreams.coach
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.racedaydreams.domain.PaceCalculator
 import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.baseline.ManualBaselineInput
@@ -17,38 +24,62 @@ fun SharedManualBaselineScreen(
     formatPaceSeconds: (Double) -> String,
     save: (ManualBaselineInput) -> Unit,
     onDone: () -> Unit,
+    /** Keeps unsaved answers across leaving, rotation and process death (UX26-034). */
+    saveDraft: (suspend (String) -> Unit)? = null,
+    discardDraft: () -> Unit = {},
 ) {
+    val draft = remember { BaselineDraft.decode(state.baselineDraft) }
     val baseline = state.baseline
     val saved = state.manualBaseline
     val imperial = state.profile?.preferences()?.units() == UnitSystem.IMPERIAL
     val kmPerUnit = if (imperial) 1.609344 else 1.0
     val unit = if (imperial) "mi" else "km"
-    var correct by rememberSaveable { mutableStateOf(false) }
+    var correct by rememberSaveable { mutableStateOf(draft?.correct ?: false) }
     var weekly by rememberSaveable {
-        mutableStateOf(saved.weeklyDistanceKm()?.let { decimal(it / kmPerUnit) } ?: "")
+        mutableStateOf(
+            draft?.weekly ?: saved.weeklyDistanceKm()?.let { decimal(it / kmPerUnit) } ?: ""
+        )
     }
-    var frequency by rememberSaveable { mutableStateOf(saved.runsPerWeek()?.let(decimal) ?: "") }
+    var frequency by rememberSaveable {
+        mutableStateOf(draft?.frequency ?: saved.runsPerWeek()?.let(decimal) ?: "")
+    }
     var longest by rememberSaveable {
-        mutableStateOf(saved.longestRunKm()?.let { decimal(it / kmPerUnit) } ?: "")
+        mutableStateOf(
+            draft?.longest ?: saved.longestRunKm()?.let { decimal(it / kmPerUnit) } ?: ""
+        )
     }
     var five by rememberSaveable {
-        mutableStateOf(saved.recent5k()?.let(PaceCalculator::formatTime) ?: "")
+        mutableStateOf(draft?.five ?: saved.recent5k()?.let(PaceCalculator::formatTime) ?: "")
     }
     var ten by rememberSaveable {
-        mutableStateOf(saved.recent10k()?.let(PaceCalculator::formatTime) ?: "")
+        mutableStateOf(draft?.ten ?: saved.recent10k()?.let(PaceCalculator::formatTime) ?: "")
     }
     var half by rememberSaveable {
-        mutableStateOf(saved.recentHalf()?.let(PaceCalculator::formatTime) ?: "")
+        mutableStateOf(draft?.half ?: saved.recentHalf()?.let(PaceCalculator::formatTime) ?: "")
     }
     var easy by rememberSaveable {
         mutableStateOf(
-            saved.easyPaceSecondsPerKm()?.let { formatPaceSeconds(it * kmPerUnit) } ?: ""
+            draft?.easy
+                ?: saved.easyPaceSecondsPerKm()?.let { formatPaceSeconds(it * kmPerUnit) }
+                ?: ""
         )
     }
-    var weeks by rememberSaveable { mutableStateOf(saved.consistentWeeks()?.toString() ?: "") }
+    var weeks by rememberSaveable {
+        mutableStateOf(draft?.weeks ?: saved.consistentWeeks()?.toString() ?: "")
+    }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
+    val current = BaselineDraft(correct, weekly, frequency, longest, five, ten, half, easy, weeks)
+    val opened = remember { current }
+    if (saveDraft != null)
+        LaunchedEffect(current) {
+            if (current != opened || draft != null) saveDraft(current.encode())
+        }
     CoachPage {
         CoachHeading("Optional current-running details")
+        if (draft != null)
+            Text(
+                "Your unsaved answers are back. Save them below, or continue without changes to discard them."
+            )
         Text(
             "We only ask for gaps by default. You can correct recorded values if they do not represent your current running. These entries are marked manual, rather than measured."
         )
@@ -73,6 +104,7 @@ fun SharedManualBaselineScreen(
                 weekly,
                 { weekly = it },
                 baseline.weeklyDistanceKm()?.let { "Recorded: ${decimal(it / kmPerUnit)} $unit" },
+                KeyboardType.Decimal,
             )
         if (correct || baseline.runsPerWeek() == null || saved.runsPerWeek() != null)
             BaselineField(
@@ -80,6 +112,7 @@ fun SharedManualBaselineScreen(
                 frequency,
                 { frequency = it },
                 baseline.runsPerWeek()?.let { "Recorded: ${decimal(it)}" },
+                KeyboardType.Decimal,
             )
         if (correct || baseline.longestRunKm() == null || saved.longestRunKm() != null)
             BaselineField(
@@ -87,6 +120,7 @@ fun SharedManualBaselineScreen(
                 longest,
                 { longest = it },
                 baseline.longestRunKm()?.let { "Recorded: ${decimal(it / kmPerUnit)} $unit" },
+                KeyboardType.Decimal,
             )
         if (correct || baseline.recent5k() == null || saved.recent5k() != null)
             BaselineField("Recent 5K result (MM:SS or H:MM:SS)", five, { five = it })
@@ -101,7 +135,12 @@ fun SharedManualBaselineScreen(
         )
             BaselineField("Approximate easy pace (MM:SS/$unit)", easy, { easy = it })
         if (correct || baseline.consistentWeeks() == null || saved.consistentWeeks() != null)
-            BaselineField("Weeks running consistently", weeks, { weeks = it })
+            BaselineField(
+                "Weeks running consistently",
+                weeks,
+                { weeks = it },
+                keyboard = KeyboardType.Number,
+            )
         Text(
             "Every field is optional. Blank fields leave recorded evidence in place; use Reset manual corrections to remove previous manual entries."
         )
@@ -139,7 +178,15 @@ fun SharedManualBaselineScreen(
         OutlinedButton(onClick = { save(ManualBaselineInput.empty()) }, enabled = !state.busy) {
             Text("Reset manual corrections")
         }
-        TextButton(onDone) { Text("Continue without changes") }
+        TextButton(
+            onClick = {
+                if (saveDraft != null) discardDraft()
+                onDone()
+            },
+            modifier = Modifier.heightIn(min = 48.dp),
+        ) {
+            Text("Continue without changes")
+        }
     }
 }
 
@@ -149,6 +196,7 @@ private fun BaselineField(
     value: String,
     change: (String) -> Unit,
     supporting: String? = null,
+    keyboard: KeyboardType = KeyboardType.Text,
 ) {
     OutlinedTextField(
         value,
@@ -157,7 +205,64 @@ private fun BaselineField(
         modifier = Modifier.fillMaxWidth(),
         supportingText = supporting?.let { text -> { Text(text) } },
         singleLine = true,
+        keyboardOptions = KeyboardOptions(keyboardType = keyboard),
     )
+}
+
+/** The baseline form's text exactly as typed, including values that would not save yet. */
+internal data class BaselineDraft(
+    val correct: Boolean = false,
+    val weekly: String = "",
+    val frequency: String = "",
+    val longest: String = "",
+    val five: String = "",
+    val ten: String = "",
+    val half: String = "",
+    val easy: String = "",
+    val weeks: String = "",
+) {
+    fun encode(): String =
+        JsonObject(
+                (mapOf("correct" to correct.toString()) + FIELDS.zip(texts())).mapValues {
+                    JsonPrimitive(it.value)
+                }
+            )
+            .toString()
+
+    private fun texts() = listOf(weekly, frequency, longest, five, ten, half, easy, weeks)
+
+    companion object {
+        private val FIELDS =
+            listOf("weekly", "frequency", "longest", "five", "ten", "half", "easy", "weeks")
+
+        /** An unreadable draft is ignored; the form then starts from the saved values. */
+        fun decode(text: String?): BaselineDraft? =
+            text?.let {
+                runCatching {
+                        val json = Json.parseToJsonElement(it).jsonObject
+                        val (weekly, frequency, longest, five, ten) =
+                            FIELDS.take(5).map { key ->
+                                json[key]?.jsonPrimitive?.content.orEmpty()
+                            }
+                        val (half, easy, weeks) =
+                            FIELDS.drop(5).map { key ->
+                                json[key]?.jsonPrimitive?.content.orEmpty()
+                            }
+                        BaselineDraft(
+                            json["correct"]?.jsonPrimitive?.content == "true",
+                            weekly,
+                            frequency,
+                            longest,
+                            five,
+                            ten,
+                            half,
+                            easy,
+                            weeks,
+                        )
+                    }
+                    .getOrNull()
+            }
+    }
 }
 
 private fun baselineNumber(value: String): Double? {

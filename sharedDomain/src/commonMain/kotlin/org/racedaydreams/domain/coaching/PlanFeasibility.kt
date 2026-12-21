@@ -55,6 +55,20 @@ object PlanFeasibility {
             "Assessment[level=$level, headline=$headline, reasons=$reasons, alternatives=$alternatives]"
     }
 
+    /**
+     * UX26-003: identifies a readiness notice, so acknowledging it lasts until the goal or the
+     * verdict changes. Holds no race name.
+     */
+    fun noticeKey(goal: RaceGoal, assessment: Assessment): String =
+        listOf(
+                goal.distance().name,
+                goal.raceDate()?.toString(),
+                goal.mode().name,
+                goal.targetTime()?.getSeconds()?.toString(),
+                assessment.level().name,
+            )
+            .joinToString("|") { it ?: "-" }
+
     const val CAVEAT =
         "This is a general guide based on your plan, not a guarantee of race-day readiness or of a finish time. Your plan won't speed up to catch up, and this isn't medical advice."
 

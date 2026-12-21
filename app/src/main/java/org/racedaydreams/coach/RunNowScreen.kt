@@ -25,6 +25,8 @@ import org.json.*
     state: CoachUiState? = null,
     preparation: org.racedaydreams.coach.application.PreparationSettingsCoordinator? = null,
     openExercise: ((String) -> Unit)? = null,
+    /** The treadmill form. It needs no location and saves time, distance and effort only. */
+    treadmill: (@Composable () -> Unit)? = null,
     start:(String?)->Unit,
 ){
     val context=LocalContext.current;val scope=rememberCoroutineScope()
@@ -44,10 +46,13 @@ import org.json.*
         ScreenHeader(Discipline.RUNNING, if(section=="Overview")Glyph.PLAY else Glyph.RUN, if(section=="Overview")"Running" else "Run now", if(section=="Overview")"Run now" else section)
         if(section!="Overview")TextButton(onClick={section="Overview"},modifier=Modifier.heightIn(min=48.dp)){Text("Back to Run Now")}
         if(section=="Overview"){
-        HeroSurface(Discipline.RUNNING, Glyph.PLAY, "No plan needed"){
+        HeroSurface(Discipline.RUNNING, Glyph.PLAY, "Outdoors · uses GPS"){
             Text("Your run, your way",style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Bold,modifier=Modifier.semantics{heading()})
             Text("No programme or target required. Spontaneous runs stay separate from planned training.",style=MaterialTheme.typography.bodyLarge)
             HeroPrimaryAction(Discipline.RUNNING,"Free run"){start(null)}
+        }
+        if(treadmill!=null)ActionGroup("Indoors",glyph=Glyph.TIMER,hue=ChartHue.BLUE){
+            ActionRow("Treadmill run","Enter time and distance · no GPS or location needed"){section="Treadmill run"}
         }
         // 0.26 Part 9E: optional easy-run preparation for an unplanned run, keyed by today's date.
         if(state!=null&&preparation!=null)RunningPreparationPanel(
@@ -67,6 +72,7 @@ import org.json.*
             ActionRow("Repeat previous workout","Run a recent structured workout again"){section="Repeat previous workout"}
         }
         }
+        if(section=="Treadmill run")treadmill?.invoke()
         if(section=="Quick run"){
         CoachHeading("Choose a target")
         FlowRow(horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip), verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip)){listOf(3,5,10).forEach{km->OutlinedButton(onClick={begin(CustomWorkout("quick","$km km quick run",listOf(CustomWorkout.Group(1,listOf(Step("$km km · run by comfortable effort",WorkoutSegment.Kind.RUN,km*1000.0,null,null,null,null))))),"quick")}){Text("$km km")}}}

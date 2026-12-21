@@ -9,7 +9,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 
 /**
- * Existing first-run focus choice, as four equal choices rather than four filled buttons. Saving
+ * Existing first-run focus choice, as equal choices rather than a stack of filled buttons. Saving
  * and routing happen in the real host after success.
  */
 @Composable
@@ -18,6 +18,7 @@ fun SharedStartingPath(
     race: () -> Unit,
     strength: () -> Unit,
     hybrid: () -> Unit,
+    bouldering: () -> Unit,
 ) = CoachPage {
     CoachHeading("Make today yours")
     Text(
@@ -38,6 +39,11 @@ fun SharedStartingPath(
         "Focus on strength",
         "Set up optional strength programming or log your own workouts. No race goal or running profile required.",
         strength,
+    )
+    StartingChoice(
+        "Go bouldering",
+        "Time a session, log problems and grades, and see your progress. No running or gym plan needed.",
+        bouldering,
     )
     StartingChoice(
         "Running + strength",

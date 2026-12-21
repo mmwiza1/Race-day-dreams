@@ -200,7 +200,7 @@ fun StorageManagementContent(
         SemanticCard(Tile.Planned) {
             Text("Back up before cleanup", style = MaterialTheme.typography.titleLarge)
             Text(
-                "Use Complete backup in Record a run to preserve app history and available raw recordings together. The ordinary JSON backup preserves summaries and removal provenance, but does not contain raw GPS detail. Keep the file somewhere you trust."
+                "Use Export complete backup in Settings → Data and storage to preserve app history and available raw recordings together. The ordinary JSON backup preserves summaries and removal provenance, but does not contain raw GPS detail. Keep the file somewhere you trust."
             )
         }
         TextButton(

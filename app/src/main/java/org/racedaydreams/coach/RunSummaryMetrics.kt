@@ -11,6 +11,7 @@ internal fun RecordedRunSummary(activity: ActivityRecord, state: CoachUiState) {
         activity,
         { formatDistance(it, state) },
         recordedElapsedPace(activity, imperial),
+        recordedMovingPace(activity, imperial),
     )
 }
 
@@ -20,3 +21,6 @@ internal fun RecordedHeartRateSummary(activity: ActivityRecord) =
 
 internal fun recordedElapsedPace(activity: ActivityRecord, imperial: Boolean): String? =
     sharedRecordedElapsedPace(activity, imperial, ::formatPaceSeconds)
+
+internal fun recordedMovingPace(activity: ActivityRecord, imperial: Boolean): String? =
+    sharedRecordedMovingPace(activity, imperial, ::formatPaceSeconds)

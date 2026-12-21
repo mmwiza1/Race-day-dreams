@@ -61,6 +61,10 @@ fun SharedHomeScreen(
     quick: (String) -> Unit,
     race: () -> Unit,
     hasRoute: (String) -> Boolean = { true },
+    /** UX26-005: unfinished training, first on the page. The strength Home shows its own. */
+    unfinished: List<org.racedaydreams.domain.presentation.UnfinishedWork> = emptyList(),
+    openUnfinished: (org.racedaydreams.domain.presentation.UnfinishedWork.Kind) -> Unit = {},
+    acknowledgeFeasibility: ((String) -> Unit)? = null,
 ) {
     if (state.primaryFocus == org.racedaydreams.domain.settings.PrimaryFocus.STRENGTH) {
         strengthContent()
@@ -79,6 +83,9 @@ fun SharedHomeScreen(
         quick,
         race,
         hasRoute,
+        unfinished,
+        openUnfinished,
+        acknowledgeFeasibility,
     )
 }
 
@@ -96,9 +103,17 @@ private fun RunningTodayScreen(
     quick: (String) -> Unit,
     race: () -> Unit,
     hasRoute: (String) -> Boolean,
+    unfinished: List<org.racedaydreams.domain.presentation.UnfinishedWork>,
+    openUnfinished: (org.racedaydreams.domain.presentation.UnfinishedWork.Kind) -> Unit,
+    acknowledgeFeasibility: ((String) -> Unit)?,
 ) = CoachPage {
     val currentDate = presentation.currentDate()
     TodayHeader(presentation.dateLabel())
+    UnfinishedWorkCard(
+        unfinished,
+        { presentation.dateOf?.invoke(it)?.let(presentation.shortDate) ?: "earlier" },
+        openUnfinished,
+    )
     val today = state.currentPlan?.plan()?.workouts()?.firstOrNull { it.date() == currentDate }
     val completed =
         today != null &&
@@ -336,6 +351,9 @@ private fun RunningTodayScreen(
             }
     }
 
+    // UX26-003: the Plan screen's readiness verdict, beside the countdown it qualifies.
+    HomeFeasibilityNotice(state, { quick("goals") }, acknowledgeFeasibility)
+
     // 4. Start something unplanned: always one tap away, never another primary button.
     Text(
         "Start something else",
@@ -377,7 +395,11 @@ private fun RunningTodayScreen(
             )
         }
 
-    val summary = org.racedaydreams.domain.presentation.HomeCoachingSummary.from(state.weeklyReview)
+    val summary =
+        org.racedaydreams.domain.presentation.HomeCoachingSummary.from(
+            state.weeklyReview,
+            state.weeklyDecision != null,
+        )
     SharedHomeCoachingCard(summary, weekly)
 
     val recent = state.activities.maxByOrNull { it.start() }

@@ -20,7 +20,8 @@ data class HomeCoachingSummary(
 
     companion object {
         @JvmStatic
-        fun from(review: WeeklyCoaching.Review?): HomeCoachingSummary {
+        @kotlin.jvm.JvmOverloads
+        fun from(review: WeeklyCoaching.Review?, decided: Boolean = false): HomeCoachingSummary {
             if (review == null)
                 return HomeCoachingSummary(
                     "Still learning your training",
@@ -38,7 +39,9 @@ data class HomeCoachingSummary(
             )
                 notes.add("${c.name()}: ${c.state()!!.name.lowercase().replace('_', ' ')}")
             return HomeCoachingSummary(
-                if (attention) "Something may need adjusting"
+                if (review.recommendation()?.startsWith("No adjustment required") == false)
+                    if (decided) "Review completed" else "An adjustment is suggested"
+                else if (attention) "Worth a look"
                 else if (known) "Training is on track" else "Still learning your training",
                 Immutable.copyList(notes),
                 review.recommendation(),

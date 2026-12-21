@@ -502,8 +502,11 @@ class SharedBoulderingScreenTest {
               }
             }
         }
-        compose.onNodeWithTag("strength-bouldering-card").assertDoesNotExist()
-        compose.onNodeWithText("Bouldering").performScrollTo().assertExists()
+        // 0.29 PA26-009: the card is here before a first climb, with no invented figures.
+        compose
+            .onNodeWithTag("strength-bouldering-card")
+            .performScrollTo()
+            .assert(hasText("Time a session and log your climbs"))
         climbing = listOf(climb)
         compose.onNodeWithTag("strength-bouldering-card").assertExists()
         compose.onNodeWithTag("strength-bouldering-card").performScrollTo()

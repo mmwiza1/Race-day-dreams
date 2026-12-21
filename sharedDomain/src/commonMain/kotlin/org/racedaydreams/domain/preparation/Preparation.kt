@@ -245,4 +245,26 @@ data class PreparationOptions(val plans: Map<PreparationLevel, PreparationPlan>)
 
     fun plan(level: PreparationLevel): PreparationPlan =
         plans[level] ?: plans[PreparationLevel.STANDARD] ?: plans.getValue(PreparationLevel.SKIP)
+
+    /**
+     * UX26-016: the levels worth choosing between, each with the levels it stands for. Levels that
+     * suggest exactly the same thing are one choice; so are all of them when every level takes the
+     * same time to the minute shown, as when the coach keeps a warm-up gentle (F26-25).
+     */
+    fun choices(): Map<PreparationLevel, List<PreparationLevel>> {
+        val offered = levels.filter { it != PreparationLevel.SKIP }
+        val times =
+            offered.map {
+                PreparationText.minutes(plan(it).estimatedSeconds) to plan(it).additionalSeconds
+            }
+        val groups =
+            if (times.distinct().size == 1) listOf(offered)
+            else offered.groupBy { plan(it).items to plan(it).additionalSeconds }.values
+        return groups.associateBy { group ->
+            group.firstOrNull { it == PreparationLevel.STANDARD } ?: group.first()
+        }
+    }
+
+    /** True when several levels were offered and all of them are one gentle choice. */
+    fun sameForEveryLevel(): Boolean = levels.size > 2 && choices().size == 1
 }

@@ -36,6 +36,8 @@ fun SharedActivityHistoryScreen(
     elapsedPace: (ActivityRecord, Boolean) -> String?,
     emptyMessage: String,
     syncStatus: (@Composable () -> Unit)? = null,
+    /** Pace over moving time for a paused run, else null (UX26-007). */
+    movingPace: (ActivityRecord, Boolean) -> String? = { _, _ -> null },
 ) {
     var page by remember { mutableIntStateOf(0) }
     var visible by remember { mutableStateOf<List<ActivityRecord>>(emptyList()) }
@@ -165,11 +167,10 @@ fun SharedActivityHistoryScreen(
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
                         )
-                        val pace =
-                            elapsedPace(
-                                activity,
-                                state.profile?.preferences()?.units() == UnitSystem.IMPERIAL,
-                            )
+                        val miles = state.profile?.preferences()?.units() == UnitSystem.IMPERIAL
+                        // The pace shown always belongs to the time shown beside it.
+                        val moving = movingPace(activity, miles)
+                        val pace = moving ?: elapsedPace(activity, miles)
                         FlowRow(
                             horizontalArrangement = Arrangement.spacedBy(16.dp),
                             verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -180,10 +181,19 @@ fun SharedActivityHistoryScreen(
                                 "distance",
                             )
                             HistoryFigure(
-                                PaceCalculator.formatTime(activity.elapsedTime()),
-                                "elapsed",
+                                PaceCalculator.formatTime(
+                                    if (moving != null) requireNotNull(activity.movingTime())
+                                    else activity.elapsedTime()
+                                ),
+                                if (moving != null) "moving" else "elapsed",
                             )
-                            pace?.let { HistoryFigure(it, "elapsed average pace") }
+                            pace?.let {
+                                HistoryFigure(
+                                    it,
+                                    if (moving != null) "moving average pace"
+                                    else "elapsed average pace",
+                                )
+                            }
                         }
                         val source =
                             org.racedaydreams.domain.activity.ActivitySources.friendly(

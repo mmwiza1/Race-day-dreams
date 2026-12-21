@@ -56,4 +56,5 @@
     <string name="draft_error">Your latest draft could not be saved. Your current entries are still on this screen.</string>
     <string name="delete_error">Your local data could not be deleted. Try again.</string>
     <string name="retry">Try again</string>
+    <string name="onboarding_change_goal">Change my goal</string>
 </resources>

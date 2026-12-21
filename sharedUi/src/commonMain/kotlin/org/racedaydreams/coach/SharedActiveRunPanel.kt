@@ -671,6 +671,14 @@ private fun LiveStepsFinished() {
     }
 }
 
+/** "4:42", or "1:02:05" from an hour: whole seconds left, never negative (UX26-010). */
+internal fun countdownClock(millis: Long): String {
+    val seconds = millis.coerceAtLeast(0) / 1000
+    val tail = (seconds % 60).toString().padStart(2, '0')
+    return if (seconds < 3600) "${seconds / 60}:$tail"
+    else "${seconds / 3600}:${(seconds / 60 % 60).toString().padStart(2, '0')}:$tail"
+}
+
 /** The structured-workout step in focus: what it is, what remains, the target and what follows. */
 @Composable
 private fun LiveWorkoutStep(
@@ -725,7 +733,7 @@ private fun LiveWorkoutStep(
                     if (imperial) "${formatDecimal(it/1609.344)} mi remaining"
                     else "${it.toInt()} m remaining"
                 }
-                    ?: w.millisRemaining()?.let { "${it/1000} sec remaining" }
+                    ?: w.millisRemaining()?.let { "${countdownClock(it)} remaining" }
                     ?: "Continue by effort",
                 style =
                     MaterialTheme.typography.headlineMedium.copy(

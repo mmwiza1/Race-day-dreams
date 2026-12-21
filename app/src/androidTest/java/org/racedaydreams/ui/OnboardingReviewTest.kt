@@ -37,7 +37,19 @@ class OnboardingReviewTest {
             }
             .toJson()
 
-    private class Calls : OnboardingView.Listener {
+    private class Calls(
+        private val verdict: org.racedaydreams.domain.coaching.PlanFeasibility.Assessment? = null
+    ) : OnboardingView.Listener {
+        override fun onReview(
+            profile: UserProfile,
+            answer:
+                java.util.function.Consumer<
+                    org.racedaydreams.domain.coaching.PlanFeasibility.Assessment
+                >,
+        ) {
+            verdict?.let(answer::accept)
+        }
+
         val saves = mutableListOf<UserProfile>()
         var drafts = 0
 
@@ -218,4 +230,27 @@ class OnboardingReviewTest {
         listOf(view) +
             if (view is ViewGroup) (0 until view.childCount).flatMap { descendants(view.getChildAt(it)) }
             else emptyList()
+
+    /** 0.29 UX26-003: the Plan screen's verdict is known before the goal is saved. */
+    @Test
+    fun reviewShowsTheReadinessCheckAndStillLetsTheRunnerSaveOrChange() {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync {
+            val calls =
+                Calls(
+                    org.racedaydreams.domain.coaching.PlanFeasibility.Assessment(
+                        org.racedaydreams.domain.coaching.PlanFeasibility.Level.NOT_SUPPORTED,
+                        "Three weeks is too short",
+                        listOf("Not enough long runs fit"),
+                        listOf("Choose a later race"),
+                    )
+                )
+            val view = OnboardingView(context, review(RaceDistance.HALF_MARATHON), null, calls)
+            assertTrue("Three weeks is too short" in texts(view))
+            assertTrue("\u2022 Choose a later race" in texts(view))
+            button(view, R.string.onboarding_save).performClick()
+            assertEquals(1, calls.saves.size)
+            button(view, R.string.onboarding_change_goal).performClick()
+            assertEquals(0, org.json.JSONObject(view.draftJson()).getInt("step"))
+        }
+    }
 }

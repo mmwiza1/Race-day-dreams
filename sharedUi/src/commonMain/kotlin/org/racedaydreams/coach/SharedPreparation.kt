@@ -118,13 +118,19 @@ private fun ColumnScope.PreparationDetails(
         verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
         modifier = Modifier.semantics { contentDescription = "Preparation level" },
     ) {
-        for (level in options.levels) {
-            if (level == PreparationLevel.SKIP) continue
+        val gentle = options.sameForEveryLevel()
+        // UX26-016: levels that would do the same thing are one choice.
+        for ((level, stands) in options.choices()) {
             CoachFilterChip(
-                selected = !skipped && plan.level == level,
+                selected = !skipped && plan.level in stands,
                 onClick = { onProgress(progress.choose(level).resume()) },
                 enabled = enabled,
-                label = { Text(PreparationText.levelChip(options.plan(level))) },
+                label = {
+                    Text(
+                        if (gentle) PreparationText.gentleChip(options.plan(level))
+                        else PreparationText.levelChip(options.plan(level))
+                    )
+                },
             )
         }
         CoachFilterChip(
@@ -134,6 +140,8 @@ private fun ColumnScope.PreparationDetails(
             label = { Text("Skip") },
         )
     }
+    if (options.sameForEveryLevel() && !skipped)
+        Text(PreparationText.GENTLE, style = MaterialTheme.typography.bodyMedium)
     extra()
     if (skipped) {
         Text(

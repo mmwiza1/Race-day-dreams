@@ -209,6 +209,8 @@ internal fun IosRouteScreen(
                     }
                 },
                 onDone = { nav.replace(IosRoute.Baseline, IosRoute.Baseline) },
+                saveDraft = session.services.settings::saveBaselineDraft,
+                discardDraft = { session.services.settings.discardBaselineDraft() },
             )
         is IosRoute.Gym ->
             Column {
@@ -568,6 +570,28 @@ private fun IosHome(
     val firstRun = !state.loading && !state.busy && state.primaryFocus == null
     LaunchedEffect(firstRun) { chrome.setSettingsAvailable(!firstRun) }
     val record = { nav.open(IosRoute.Recording()) }
+    // UX26-005: re-read when any recovery owner changes; a run being recorded now has its own bar.
+    val retained by session.recording.recovery.collectAsState()
+    val gym by session.gym.state.collectAsState()
+    val climbing by session.bouldering.state.collectAsState()
+    val unfinished =
+        rememberUnfinishedWork(
+                { session.services.unfinishedWork() },
+                state,
+                retained,
+                gym,
+                climbing,
+            )
+            .filterNot { it.live }
+    val openUnfinished: (org.racedaydreams.domain.presentation.UnfinishedWork.Kind) -> Unit = {
+        when (it) {
+            org.racedaydreams.domain.presentation.UnfinishedWork.Kind.RUN -> record()
+            org.racedaydreams.domain.presentation.UnfinishedWork.Kind.STRENGTH ->
+                nav.open(IosRoute.Gym())
+            org.racedaydreams.domain.presentation.UnfinishedWork.Kind.BOULDERING ->
+                nav.open(IosRoute.Bouldering)
+        }
+    }
     if (state.loading) {
         CoachPage { Text("Loading local training…") }
     } else if (firstRun) {
@@ -581,6 +605,11 @@ private fun IosHome(
             },
             hybrid = {
                 session.services.settings.startingPath("hybrid") { nav.open(IosRoute.Plan) }
+            },
+            bouldering = {
+                session.services.settings.primaryFocus(PrimaryFocus.STRENGTH) {
+                    nav.open(IosRoute.Bouldering)
+                }
             },
         )
     } else if (state.primaryFocus == PrimaryFocus.STRENGTH && state.strengthToday != null) {
@@ -598,6 +627,7 @@ private fun IosHome(
                         route == "exercises" || route == "strength/pbs" -> IosRoute.Exercises
                         route.startsWith("history") -> IosRoute.StrengthHistory
                         route == "strength/recovery" -> IosRoute.TrainingRecovery
+                        route == "bouldering" -> IosRoute.Bouldering
                         else -> IosRoute.Gym()
                     }
                 )
@@ -616,6 +646,8 @@ private fun IosHome(
                     state,
                     requireNotNull(state.strengthToday).weekStart(),
                 ),
+            unfinished = unfinished,
+            openUnfinished = openUnfinished,
         )
     } else if (state.primaryFocus == PrimaryFocus.STRENGTH) {
         CoachPage { Text(state.error ?: "Loading strength training…") }
@@ -633,6 +665,9 @@ private fun IosHome(
             record = record,
             quick = { route -> iosQuickRoute(state, route)?.let(nav::open) },
             race = { nav.open(IosRoute.Race) },
+            unfinished = unfinished,
+            openUnfinished = openUnfinished,
+            acknowledgeFeasibility = { session.services.settings.acknowledgeFeasibility(it) },
         )
     }
 }
@@ -647,6 +682,8 @@ internal fun iosQuickRoute(state: CoachUiState, route: String): IosRoute? =
                 IosRoute.Recording(workoutId = route.removePrefix(prefix))
             else null
         }
+        route == "goals" -> IosRoute.Plan
+        route == "bouldering" -> IosRoute.Bouldering
         route.startsWith("activity/") -> IosRoute.Activity(route.removePrefix("activity/"))
         route.startsWith("gym/session/") -> {
             val id = route.removePrefix("gym/session/")

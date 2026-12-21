@@ -18,6 +18,26 @@ data class WeeklyReviewData(
 
     fun noChange(): Boolean = noChange
 
+    /**
+     * PA26-029: one interpretation for the headline and the recommendation. An adjustment is named
+     * only when one is actually recommended; items worth noticing without a change say so.
+     */
+    fun headline(completed: Int, decided: Boolean = false): String =
+        when {
+            decided && !noChange() -> "Review completed"
+            !noChange() -> "An adjustment is suggested"
+            attention().orEmpty().isNotEmpty() -> "Worth a look"
+            completed < 2 -> "Still learning your training"
+            else -> "Training is on track"
+        }
+
+    fun recommendationTitle(decided: Boolean = false): String =
+        when {
+            noChange() -> "No adjustment required"
+            decided -> "You have made your choice"
+            else -> "Review the next step"
+        }
+
     override fun toString(): String =
         "WeeklyReviewData[positives=$positives, attention=$attention, recommendation=$recommendation, noChange=$noChange]"
 

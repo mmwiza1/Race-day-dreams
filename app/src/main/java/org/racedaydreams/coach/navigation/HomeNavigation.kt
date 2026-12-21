@@ -13,7 +13,13 @@ fun NavGraphBuilder.homeGraph(
     nav: NavHostController,
 ) {
     composable("welcome") {
-        StartingPath(model) { nav.navigate(it) { popUpTo(nav.graph.id) { inclusive = true } } }
+        StartingPath(model) {
+            nav.navigate(it) {
+                // UX26-034: Back from the first setup step returns to the choice, not out of
+                // the app. Finishing a choice that needs no setup still leaves Home alone.
+                if (it != "baseline") popUpTo(nav.graph.id) { inclusive = true }
+            }
+        }
     }
 
     composable("routines") { RoutineLibrary { nav.navigate("routine/$it") } }
@@ -27,8 +33,10 @@ fun NavGraphBuilder.homeGraph(
     composable("weekly") { WeeklyReviewScreen(readState(), model, { nav.navigate("goals") }) }
 
     composable("home") {
+        val state = readState()
+        val unfinished = rememberUnfinishedWork(model::unfinishedWork, state)
         HomeScreen(
-            readState(),
+            state,
             { nav.navigate("weekly") },
             { nav.navigate("baseline") },
             { nav.navigate("assessment") },
@@ -38,6 +46,8 @@ fun NavGraphBuilder.homeGraph(
             record = { nav.navigate("run-now") },
             quick = { nav.navigate(it) },
             race = { nav.navigate("race") },
+            unfinished = unfinished,
+            acknowledgeFeasibility = model.settings::acknowledgeFeasibility,
         )
     }
 }

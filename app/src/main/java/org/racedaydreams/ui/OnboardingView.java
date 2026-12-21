@@ -29,6 +29,7 @@ import org.racedaydreams.domain.ScheduleType;
 import org.racedaydreams.domain.TrainingStrategy;
 import org.racedaydreams.domain.UnitSystem;
 import org.racedaydreams.domain.UserProfile;
+import org.racedaydreams.domain.coaching.PlanFeasibility;
 
 import java.time.Clock;
 import java.time.DayOfWeek;
@@ -53,6 +54,12 @@ public final class OnboardingView extends ScrollView {
         void onDraftChanged(String json);
 
         void onCancel();
+
+        /**
+         * UX26-003: asks for the race-readiness check of the goal under review. The answer may
+         * arrive later; null means there is nothing to show.
+         */
+        default void onReview(UserProfile profile, Consumer<PlanFeasibility.Assessment> answer) {}
     }
 
     private final Listener listener;
@@ -584,6 +591,7 @@ public final class OnboardingView extends ScrollView {
 
     private void reviewStep() {
         text(R.string.onboarding_review_intro, 16, false);
+        readiness();
         if (draft.distance == RaceDistance.GENERAL_FITNESS)
             detail(R.string.onboarding_review_goal, draft.distance.label());
         else detail(R.string.onboarding_review_distance, distanceText(draft.distance));
@@ -645,6 +653,56 @@ public final class OnboardingView extends ScrollView {
         detail(R.string.onboarding_review_gym_days, daysSummary(draft.gymDays));
         detail(R.string.onboarding_review_schedule, draft.scheduleType.label());
         detail(R.string.onboarding_review_units, draft.units.label());
+    }
+
+    /** The Plan screen's own verdict, before the goal is saved. The runner still decides. */
+    private void readiness() {
+        LinearLayout holder = new LinearLayout(getContext());
+        holder.setOrientation(LinearLayout.VERTICAL);
+        content.addView(holder, blockParams());
+        if (saving) return;
+        UserProfile profile;
+        try {
+            profile = draft.profile();
+            OnboardingValidator.validate(profile, Clock.systemDefaultZone());
+        } catch (IllegalArgumentException incomplete) {
+            // Saving explains what is missing.
+            return;
+        }
+        listener.onReview(
+                profile,
+                assessment -> {
+                    if (assessment == null
+                            || assessment.level() == PlanFeasibility.Level.SUPPORTED
+                            || holder.getParent() == null
+                            || holder.getChildCount() > 0) return;
+                    buildInto(
+                            holder,
+                            () -> {
+                                TextView title = text(assessment.headline(), 19, true);
+                                title.setTag("onboarding-feasibility");
+                                title.setAccessibilityLiveRegion(
+                                        View.ACCESSIBILITY_LIVE_REGION_POLITE);
+                                assessment.reasons().forEach(reason -> text(reason, 16, false));
+                                if (!assessment.alternatives().isEmpty()) {
+                                    text("What you can do", 16, true);
+                                    assessment
+                                            .alternatives()
+                                            .forEach(option -> text("• " + option, 16, false));
+                                }
+                                note(assessment.caveat());
+                                note("You can still save this goal as it is.");
+                                Button change = button(R.string.onboarding_change_goal);
+                                content.addView(change, blockParams());
+                                change.setOnClickListener(
+                                        view -> {
+                                            draft.step = 0;
+                                            changed();
+                                            render();
+                                        });
+                            });
+                    applyPaletteToContent();
+                });
     }
 
     private void advance() {

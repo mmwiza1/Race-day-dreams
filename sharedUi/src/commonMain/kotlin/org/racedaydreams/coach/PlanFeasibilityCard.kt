@@ -30,10 +30,13 @@ import org.racedaydreams.domain.coaching.PlanFeasibility
  * Meaning is carried by the text, not the container colour.
  */
 @Composable
-internal fun PlanFeasibilityCard(
+fun PlanFeasibilityCard(
     assessment: PlanFeasibility.Assessment,
-    editGoal: () -> Unit,
+    /** Null while the goal is already being edited. */
+    editGoal: (() -> Unit)?,
     modifier: Modifier = Modifier,
+    /** Home only: hides the notice until the goal or verdict changes. The plan is unaffected. */
+    acknowledge: (() -> Unit)? = null,
 ) {
     if (assessment.level() == PlanFeasibility.Level.SUPPORTED) return
     var open by rememberSaveable { mutableStateOf(false) }
@@ -77,9 +80,11 @@ internal fun PlanFeasibilityCard(
                     }
                 }
                 Text(assessment.caveat(), style = MaterialTheme.typography.bodySmall)
-                TextButton(onClick = editGoal, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text("Review goal and routine")
-                }
+                if (editGoal != null)
+                    TextButton(onClick = editGoal, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Text("Review goal and routine")
+                    }
+                else Text("You can still save this goal as it is.")
             }
             TextButton(
                 onClick = { open = !open },
@@ -90,6 +95,10 @@ internal fun PlanFeasibilityCard(
             ) {
                 Text(if (open) "Hide details" else "Why and your options")
             }
+            if (acknowledge != null)
+                TextButton(onClick = acknowledge, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text("Got it, hide this on Home")
+                }
         }
     }
 }

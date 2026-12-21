@@ -42,6 +42,13 @@ object PreparationText {
             else -> "${level(plan.level)} · ${minutes(plan.estimatedSeconds)}"
         }
 
+    /** Shown when the coach deliberately offers one short warm-up (F26-25). */
+    const val GENTLE = "Kept gentle while you build up."
+
+    @JvmStatic
+    fun gentleChip(plan: PreparationPlan): String =
+        "Short warm-up · ${minutes(plan.estimatedSeconds)}"
+
     @JvmStatic
     fun status(status: PreparationStatus, done: Int, total: Int): String =
         when (status) {

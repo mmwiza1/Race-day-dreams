@@ -94,6 +94,41 @@ private fun AppleGoalForm(session: AppleCoachSession<*>, state: CoachUiState, ba
     var units by remember { mutableStateOf(prior?.units() ?: UnitSystem.METRIC) }
     var validation by remember { mutableStateOf<String?>(null) }
 
+    /** The profile these answers describe; throws a readable message while they are incomplete. */
+    fun entered(): UserProfile {
+        val hasRace = distance != RaceDistance.GENERAL_FITNESS
+        val selectedMode = if (hasRace) mode else GoalMode.FINISH
+        return UserProfile(
+            RaceGoal(
+                distance,
+                name.takeIf { hasRace },
+                date.takeIf { hasRace && it.isNotBlank() }?.let(AppleCalendarDates::parse),
+                selectedMode,
+                if (selectedMode == GoalMode.TARGET_TIME) PaceCalculator.parseTime(target) else null,
+            ),
+            TrainingPreferences(strategy, days, runs.toInt(), longDay, gym, schedule, units),
+            state.performanceEligible,
+        )
+    }
+    // UX26-003: the Plan screen's readiness check, shown before the goal is saved.
+    val readiness by
+        produceState<org.racedaydreams.domain.coaching.PlanFeasibility.Assessment?>(
+            null,
+            listOf(distance, date, mode, target, strategy, days, longDay, runs, gym, schedule),
+        ) {
+            value = null
+            kotlinx.coroutines.delay(400)
+            value =
+                try {
+                    session.services.runningPlan.previewFeasibility(entered())
+                } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    // Incomplete answers have no verdict yet; saving explains what is missing.
+                    null
+                }
+        }
+
     CoachPage {
         CoachHeading("Goal and availability")
         options("Distance", RaceDistance.entries, distance, { it.label() }) { distance = it }
@@ -157,38 +192,14 @@ private fun AppleGoalForm(session: AppleCoachSession<*>, state: CoachUiState, ba
         }
         options("Schedule", ScheduleType.entries, schedule, { it.label() }) { schedule = it }
         options("Units", UnitSystem.entries, units, { it.label() }) { units = it }
+        readiness?.let { PlanFeasibilityCard(it, editGoal = null) }
         (validation ?: state.error)?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         Button(
             enabled = !state.busy,
             onClick = {
                 try {
                     validation = null
-                    val hasRace = distance != RaceDistance.GENERAL_FITNESS
-                    val selectedMode = if (hasRace) mode else GoalMode.FINISH
-                    val updated =
-                        UserProfile(
-                            RaceGoal(
-                                distance,
-                                name.takeIf { hasRace },
-                                date
-                                    .takeIf { hasRace && it.isNotBlank() }
-                                    ?.let(AppleCalendarDates::parse),
-                                selectedMode,
-                                if (selectedMode == GoalMode.TARGET_TIME)
-                                    PaceCalculator.parseTime(target)
-                                else null,
-                            ),
-                            TrainingPreferences(
-                                strategy,
-                                days,
-                                runs.toInt(),
-                                longDay,
-                                gym,
-                                schedule,
-                                units,
-                            ),
-                            state.performanceEligible,
-                        )
+                    val updated = entered()
                     session.services.operations.submit(
                         message = "Your goal and routine are saved on this device.",
                         onSuccess = back,

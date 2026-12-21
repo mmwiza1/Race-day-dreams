@@ -32,6 +32,11 @@ fun NavGraphBuilder.runningGraph(
             readState(),
             model.preparation,
             { nav.navigate("exercise/${Uri.encode(it)}") },
+            treadmill = {
+                AndroidTreadmillEntry(model, null, null, startOpen = true) {
+                    nav.openSavedActivity("run-now", it)
+                }
+            },
         ) { snapshot ->
             startSpontaneous(snapshot)
         }
@@ -96,6 +101,11 @@ fun NavGraphBuilder.runningGraph(
                     }
                 }
             },
+            onRestart = {
+                model.restartSetup {
+                    nav.navigate("welcome") { popUpTo(nav.graph.id) { inclusive = true } }
+                }
+            },
         )
     }
 
@@ -107,9 +117,12 @@ fun NavGraphBuilder.runningGraph(
 
     composable("goals") {
         GoalForm(readState(), model) {
-            model.cancelGoalEditing()
-            if (readState().profile == null) nav.navigate("baseline")
-            else nav.navigate("home") { launchSingleTop = true }
+            // First-time setup keeps its answers on Back; editing a saved goal discards them.
+            if (readState().profile == null) nav.navigate("baseline") { launchSingleTop = true }
+            else {
+                model.cancelGoalEditing()
+                nav.navigate("home") { launchSingleTop = true }
+            }
         }
     }
 

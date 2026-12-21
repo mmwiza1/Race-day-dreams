@@ -29,6 +29,7 @@ class SharedStartingPathTest {
                         { actions.add("race") },
                         { actions.add("strength") },
                         { actions.add("hybrid") },
+                        { actions.add("bouldering") },
                     )
                 }
             }
@@ -46,8 +47,11 @@ class SharedStartingPathTest {
                 "Train for a race",
                 "Focus on strength",
                 "Running + strength",
+                "Go bouldering",
             )) compose.onNodeWithText(label).performScrollTo().performClick()
-        compose.runOnIdle { assertEquals(listOf("record", "race", "strength", "hybrid"), actions) }
+        compose.runOnIdle {
+            assertEquals(listOf("record", "race", "strength", "hybrid", "bouldering"), actions)
+        }
     }
 
     @Test
