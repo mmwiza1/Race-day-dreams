@@ -3389,7 +3389,14 @@ class CoachingScreenshotTest {
                         .onAllNodesWithText("80 kg recorded · 6 repetitions")
                         .onLast()
                         .assertIsDisplayed()
+                    // 0.28 names the real equipment step in the reason, so at 200% the last set
+                    // and the whole safeguards block no longer share one viewport. Align the
+                    // safeguards heading itself and keep every assertion.
+                    alignProgressionCapture(compose.onNodeWithText("Calculation & safeguards"))
                     compose.onNodeWithText("Calculation & safeguards").assertIsDisplayed()
+                    compose
+                        .onNode(hasText("next realistic step is 82.5 kg", substring = true))
+                        .assertIsDisplayed()
                     compose
                         .onNode(
                             hasText("Only recent exact-exercise working sets", substring = true)
@@ -3399,6 +3406,13 @@ class CoachingScreenshotTest {
                     val activationWarning =
                         compose.onNodeWithText(
                             "Saving this suggestion won't change your active programme. You can review and activate it separately."
+                        )
+                    // The safeguards item is taller at 200% in 0.28, so the footer can sit outside
+                    // the composed lazy range. Bring it into composition before aligning.
+                    compose
+                        .onNodeWithTag("progression-review")
+                        .performScrollToNode(
+                            hasText("Saving this suggestion won't change", substring = true)
                         )
                     alignProgressionCapture(activationWarning)
                     val saveAction = compose.onNodeWithText("Save this suggestion for review")
