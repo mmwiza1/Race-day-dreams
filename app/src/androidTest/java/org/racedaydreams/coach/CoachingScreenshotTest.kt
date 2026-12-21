@@ -2935,7 +2935,7 @@ class CoachingScreenshotTest {
                 val workout = programme.workouts().minBy { it.date() }
                 compose
                     .onNodeWithText(
-                        "${friendlyDate(workout.date())} · ${workout.definition().title()} · about ${workout.expectedMinutes()} min"
+                        "${friendlyDate(workout.date())} · ${workout.definition().title()} · about ${workout.estimatedMinutes()} min"
                     )
                     .performScrollTo()
                     .performClick()
@@ -3215,7 +3215,7 @@ class CoachingScreenshotTest {
                     val workout = programme.workouts().first()
                     compose
                         .onNodeWithText(
-                            "${friendlyDate(workout.date())} · ${workout.definition().title()} · about ${workout.expectedMinutes()} min"
+                            "${friendlyDate(workout.date())} · ${workout.definition().title()} · about ${workout.estimatedMinutes()} min"
                         )
                         .performScrollTo()
                         .performClick()
