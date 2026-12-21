@@ -24,9 +24,7 @@ internal fun selectableDate(
     latest: LocalDate?,
     excluded: LocalDate?,
 ): Boolean =
-    (earliest == null || date >= earliest) &&
-        (latest == null || date <= latest) &&
-        date != excluded
+    (earliest == null || date >= earliest) && (latest == null || date <= latest) && date != excluded
 
 /**
  * Date is stored as ISO in drafts; the runner only sees a natural date and a native-style picker.

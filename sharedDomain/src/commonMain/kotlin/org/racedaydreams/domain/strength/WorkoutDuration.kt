@@ -26,8 +26,10 @@ object WorkoutDuration {
         val generalWarmUp = ProgrammeTime.warmUpSeconds(minutes)
         if (preparationSeconds == null) return generalWarmUp + work
         val reservedRampUps =
-            org.racedaydreams.domain.preparation.StrengthPreparation.reservedSeconds(slots, minutes) -
-                generalWarmUp
+            org.racedaydreams.domain.preparation.StrengthPreparation.reservedSeconds(
+                slots,
+                minutes,
+            ) - generalWarmUp
         return maxOf(0, work - reservedRampUps) + preparationSeconds
     }
 

@@ -122,7 +122,11 @@ class GymWorkoutSessionCoordinator(repository: GymExecutionRepository?, ticks: T
             requireReady()
             val engine = engine!!
             val exercise =
-                engine.snapshot().actualSets().firstOrNull { it.actual().id() == actual?.id() }?.exercise()
+                engine
+                    .snapshot()
+                    .actualSets()
+                    .firstOrNull { it.actual().id() == actual?.id() }
+                    ?.exercise()
                     ?: throw IllegalArgumentException("Only a saved set can be corrected.")
             persist(
                 Operation.SAVE,

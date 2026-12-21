@@ -127,7 +127,7 @@ fun SharedProgrammeHistoryContent(
                             style = MaterialTheme.typography.titleLarge,
                         )
                         Text(
-                            "${formatDate(workout.date())} · about ${workout.expectedMinutes()} min"
+                            "${formatDate(workout.date())} · about ${workout.estimatedMinutes()} min"
                         )
                         workout.notes()?.let { WhyDetails(it, "Workout guidance") }
                     }

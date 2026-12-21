@@ -266,7 +266,7 @@ private fun RunningTodayScreen(
                     Glyph.DUMBBELL,
                     "Today's strength",
                     gym.definition().title(),
-                    "${gym.definition().slots().size.let { if (it == 1) "1 exercise" else "$it exercises" }} · about ${gym.expectedMinutes()} min",
+                    "${gym.definition().slots().size.let { if (it == 1) "1 exercise" else "$it exercises" }} · about ${gym.estimatedMinutes()} min",
                 ) {
                     if (today == null) CoachButton("Start strength workout") { quick("gym-now") }
                     else

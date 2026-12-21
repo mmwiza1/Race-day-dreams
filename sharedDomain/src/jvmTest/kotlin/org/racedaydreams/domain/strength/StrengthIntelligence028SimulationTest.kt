@@ -16,9 +16,9 @@ import org.racedaydreams.domain.time.Instant
  * experience scenarios. Uses the production generators and the production duration estimate.
  *
  * Writes TSV rows and an aggregate summary to `build/strength028/`; set the system property
- * `strength028.label` to name the run (for example `before` or `after`). It asserts nothing:
- * policy is enforced by the focused tests. Re-run with
- * `./gradlew :sharedDomain:jvmTest --tests '*StrengthIntelligence028SimulationTest*'`.
+ * `strength028.label` to name the run (for example `before` or `after`). It asserts nothing: policy
+ * is enforced by the focused tests. Re-run with `./gradlew :sharedDomain:jvmTest --tests
+ * '*StrengthIntelligence028SimulationTest*'`.
  */
 class StrengthIntelligence028SimulationTest {
     private val now = Instant.parse("2026-12-15T09:00:00Z")
@@ -146,7 +146,8 @@ class StrengthIntelligence028SimulationTest {
             val explained = estimate >= minutes * 0.75 || notes.any { shortfallNote(it) }
             val rope = p.count { uses(it.exerciseId(), Equipment.Q_ROPE) }
             val rower = p.count { uses(it.exerciseId(), Equipment.ROWER) }
-            rows += Row("gymnow", eqName, minutes, estimate, explained, p.sumOf { it.sets() }, p.size)
+            rows +=
+                Row("gymnow", eqName, minutes, estimate, explained, p.sumOf { it.sets() }, p.size)
             tsv.appendLine(
                 "gymnow\t$eqName\t$fName\t$exp\t$minutes\t${p.size}\t${p.sumOf { it.sets() }}\t$q\t$s\t${"%.1f".format(estimate)}\t${"%.2f".format(estimate / minutes)}\t$rope\t$rower\t$explained\t${notes.joinToString(" | ").replace('\t', ' ')}"
             )
@@ -156,7 +157,12 @@ class StrengthIntelligence028SimulationTest {
                 2 to setOf(DayOfWeek.MONDAY, DayOfWeek.THURSDAY),
                 3 to setOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY),
                 4 to
-                    setOf(DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.THURSDAY, DayOfWeek.FRIDAY),
+                    setOf(
+                        DayOfWeek.MONDAY,
+                        DayOfWeek.TUESDAY,
+                        DayOfWeek.THURSDAY,
+                        DayOfWeek.FRIDAY,
+                    ),
                 5 to
                     setOf(
                         DayOfWeek.MONDAY,
@@ -171,8 +177,8 @@ class StrengthIntelligence028SimulationTest {
                 GymProgramme.Goal.STRENGTH,
                 GymProgramme.Goal.GENERAL,
                 GymProgramme.Goal.SUPPORT_RUNNING,
-            )) for (exp in GymProgramme.Experience.entries) for ((n, days) in dayOptions) for (
-            minutes in minutesOptions) {
+            )) for (exp in GymProgramme.Experience.entries) for ((n, days) in
+            dayOptions) for (minutes in minutesOptions) {
             val programme =
                 try {
                     GymProgrammeGenerator()
@@ -239,10 +245,14 @@ class StrengthIntelligence028SimulationTest {
         for (surface in listOf("gymnow", "programme")) {
             val bySurface = rows.filter { it.surface == surface }
             aggregate(surface, bySurface)
-            for (eqName in equipmentSets.keys)
-                aggregate("$surface/$eqName", bySurface.filter { it.equipment == eqName })
-            for (minutes in minutesOptions)
-                aggregate("$surface/${minutes}min", bySurface.filter { it.minutes == minutes })
+            for (eqName in equipmentSets.keys) aggregate(
+                "$surface/$eqName",
+                bySurface.filter { it.equipment == eqName },
+            )
+            for (minutes in minutesOptions) aggregate(
+                "$surface/${minutes}min",
+                bySurface.filter { it.minutes == minutes },
+            )
         }
         val dir = File("build/strength028").apply { mkdirs() }
         File(dir, "$label-matrix.tsv").writeText(tsv.toString())
@@ -253,5 +263,7 @@ class StrengthIntelligence028SimulationTest {
     /** A note that names why a session is shorter than requested. */
     private fun shortfallNote(note: String): Boolean =
         note.contains("minutes", ignoreCase = true) &&
-            (note.contains("estimated", ignoreCase = true) || note.contains("shorter") || note.contains("may finish before"))
+            (note.contains("estimated", ignoreCase = true) ||
+                note.contains("shorter") ||
+                note.contains("may finish before"))
 }

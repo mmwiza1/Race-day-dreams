@@ -68,10 +68,10 @@ import org.racedaydreams.coach.SemanticCard
 import org.racedaydreams.coach.Tile
 import org.racedaydreams.coach.WhyDetails
 import org.racedaydreams.coach.chartAccent
+import org.racedaydreams.domain.strength.EquipmentChoices
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
 import org.racedaydreams.domain.strength.GymNowWorkouts
-import org.racedaydreams.domain.strength.EquipmentChoices
 import org.racedaydreams.domain.strength.GymProgramme
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.LocalDate
@@ -285,7 +285,7 @@ fun SharedGymNowScreen(
                                     w.definition().slots().joinToString(" · ") {
                                         it.exercise().name()
                                     },
-                                    w.expectedMinutes(),
+                                    w.estimatedMinutes(),
                                     w.definition().slots().size,
                                 )
                             }
@@ -846,7 +846,12 @@ private fun OneOffWorkoutPicker(
                     "Your workout · " +
                         exerciseCount(suggestion.definition().slots().size) +
                         " · about ${state.generatedEstimateMinutes ?: minutes} min" +
-                        (if (state.generatedEstimateMinutes != null && state.generatedEstimateMinutes != minutes) " estimated ($minutes requested)" else ""),
+                        (if (
+                            state.generatedEstimateMinutes != null &&
+                                state.generatedEstimateMinutes != minutes
+                        )
+                            " estimated ($minutes requested)"
+                        else ""),
             )
         }
         FlowRow(

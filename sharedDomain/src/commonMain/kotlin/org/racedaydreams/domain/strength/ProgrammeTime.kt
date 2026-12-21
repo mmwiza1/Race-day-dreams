@@ -31,8 +31,8 @@ internal object ProgrammeTime {
         }
 
     /**
-     * 0.28 PA26-002: working sets per session are bounded by experience and priority rather than
-     * a single 21-set cap. Heuristic product limits, informed by (not derived from) the ACSM 2009
+     * 0.28 PA26-002: working sets per session are bounded by experience and priority rather than a
+     * single 21-set cap. Heuristic product limits, informed by (not derived from) the ACSM 2009
      * progression position stand and dose-response meta-analyses (Schoenfeld et al. 2017): newer
      * lifters progress on modest volume, so a beginner is never filled past 16 sets; running-first
      * athletes keep strength volume low to protect running quality.
@@ -47,7 +47,8 @@ internal object ProgrammeTime {
 
     /**
      * 0.28 PA26-002: the most sets the duration fill may give one exercise. Accessories stay at
-     * three below 60 minutes; main lifts, and accessories in longer sessions, may reach four for intermediate and experienced lifters.
+     * three below 60 minutes; main lifts, and accessories in longer sessions, may reach four for
+     * intermediate and experienced lifters.
      */
     fun maxSetsPerExercise(
         experience: GymProgramme.Experience,

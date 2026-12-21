@@ -17,12 +17,12 @@ Checklists: [ACCEPTANCE_CHECKLISTS.md](ACCEPTANCE_CHECKLISTS.md).
 
 ## Duration simulation (0.27 → 0.28)
 
-`StrengthIntelligence028SimulationTest`: 725 Gym Now requests and 4,410 programme sessions across
+`StrengthIntelligence028SimulationTest`: 725 (0.27) and 730 (0.28) Gym Now requests and 4,410 programme sessions across
 7 equipment sets × 5 durations × experience levels. Full matrix in [simulation/](simulation/).
 
 | | Median share of requested | Below 75 % | Unexplained below 75 % | 85–110 % | Over 110 % |
 | --- | --- | --- | --- | --- | --- |
-| Gym Now | 0.63 → 0.81 | 73 % → 34 % | 530 → 0 | 12 % → 40 % | 0 → 0 |
+| Gym Now | 0.63 → 0.81 | 73 % → 35 % | 530 → 0 | 12 % → 39 % | 0 → 0 |
 | Programmes | 0.86 → 0.94 | 33 % → 18 % | 216 → 0 | 53 % → 71 % | 0 → 0 |
 | Gym Now, full gym | 0.67 → 0.83 | 66 % → 24 % | 69 → 0 | 11 % → 45 % | |
 | Gym Now, 60 min | 0.50 → 0.87 | 78 % → 42 % | 113 → 0 | 11 % → 51 % | |
@@ -72,14 +72,48 @@ for Android.
 ## Compatibility
 
 - **Database:** no schema change. Live corrections are two new `GymExecution` event types in the
-  existing execution JSON; the Android and shared readers parse event types by name. An execution
-  containing them cannot be opened by 0.27 (downgrade unsupported, as before).
+  existing execution JSON.
+
+**Downgrade (precise).** 0.28 adds execution events `SET_EDITED` and `SET_REMOVED`. 0.27 and
+earlier parse event types with `Enum.valueOf` (Android `GymJsonSupport.choice`, shared
+`GymStoredJson.choice`) and throw on an unknown value, so they cannot read any workout that was
+corrected live in 0.28. Android itself refuses an in-place install of a lower version code (43 → 42);
+the only ways back are uninstalling (which deletes app data) or restoring a 0.28 backup into 0.27, and
+such a backup is refused as a whole when it contains a corrected workout (existing data is left as it
+was). Older versions are therefore **not compatible** with corrected workouts. Workouts never corrected
+contain no new events and keep the 0.27 format.
+
 - **Backups:** format and SHA-256 integrity unchanged; all 12 backup round-trip and older-envelope
   tests pass.
 - **Programmes, exercise ids, working weights, PBs, equipment preferences:** unchanged formats.
   Stored authored-programme minutes are untouched.
 - **Widgets:** read the same session and estimate fields; no contract change.
 - **Diagnostics:** no new fields that contain training values; unchanged privacy.
+
+## Owner review changes (final validation)
+
+- **Low-load progression.** The 15 % safeguard no longer dead-ends. Once the qualifying sessions
+  (two with recorded effort, three without) reach the top of the range *plus two repetitions* on
+  every set at the intended effort, the advisor offers a trial of the next available weight at the
+  bottom of the range, with a return-to-previous-load rule. It is still one equipment step, never
+  more, and hard sets (RPE above the range) never trigger it. `LowLoadProgression028Test` simulates a
+  goblet squat from 8 kg: HOLD at 12 reps, trial of 10 kg at 8 reps after 14-rep sessions, then
+  progress continues at 10 kg; the same without effort (three sessions) and two negative cases.
+- **Q-Rope eligibility.** All eight Q-Rope exercises were tagged intermediate, by equipment type.
+  Comparable band and cable curls, rows and pressdowns are beginner-friendly. The hammer curl and
+  triceps pressdown (standing, single-joint, low mount, low setting) are now beginner-friendly. The
+  hand-over-hand pulls, rows, split-stance press and loaded squat stay intermediate: they add
+  continuous-loop coordination, return-strand management near the feet and balance demands.
+- **Duration consistency.** Authored programme workouts now show `WorkoutDuration` (the same estimator
+  as Gym Now) on Home, Today, programme previews, history, Gym Now's programme list, the next-session
+  note and the widget. The stored `expectedMinutes` remains the persisted planning budget (validated
+  on load) and is no longer displayed as time. Calendar shows no strength duration.
+  `DurationConsistency028Test`.
+- **Correction integrity.** Added: repeated corrections, removal after correction (volume and
+  personal bests use only surviving corrected sets), interruption and recovery (a removed id stays
+  retired), shared snapshot JSON round trip, and an Android backup/restore test of a corrected
+  workout. Live correction is refused once finished; completed workouts use the existing history
+  edit path, covered by `testExplicitActualEditRoundTripsWithoutRewritingOriginalExecution`.
 
 ## Performance and size
 

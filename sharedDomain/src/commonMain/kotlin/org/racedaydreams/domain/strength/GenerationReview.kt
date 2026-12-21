@@ -129,8 +129,8 @@ internal object GenerationReview {
             CatalogueAdditions025.ids()
                 .filter { RopeEquipment.isSpecialistExercise(it) && it !in approved }
                 .associateWith {
-                "Specialist anchor and setting-dependent targets need manual selection."
-            } +
+                    "Specialist anchor and setting-dependent targets need manual selection."
+                } +
             MobilityCatalogue025.ids().associateWith {
                 "Mobility is deliberately selected and kept out of strength slots."
             } +

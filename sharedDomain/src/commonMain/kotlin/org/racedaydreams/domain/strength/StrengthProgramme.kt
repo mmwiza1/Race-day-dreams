@@ -102,7 +102,16 @@ data class StrengthProgramme(
 
         fun date(): LocalDate = date!!
 
+        /**
+         * The stored planning budget (`StrengthWorkoutBudget`), checked on load; not shown as time.
+         */
         fun expectedMinutes(): Int = expectedMinutes
+
+        /**
+         * 0.28 PA26-001: the estimated execution time shown everywhere, from the one estimator
+         * ([WorkoutDuration]). Open exercises without targets use its defaults.
+         */
+        fun estimatedMinutes(): Int = WorkoutDuration.estimatedMinutes(definition().slots())
 
         fun definition(): GymWorkoutDefinition = definition!!
 

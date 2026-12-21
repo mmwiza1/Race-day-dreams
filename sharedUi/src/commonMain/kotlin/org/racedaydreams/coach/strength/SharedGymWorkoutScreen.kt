@@ -397,7 +397,8 @@ fun SharedGymWorkoutScreen(
                     )
                 // 0.28 UX26-032: a saved set can be corrected in place or removed.
                 val editingIndex =
-                    currentSets.indexOfFirst { it.actual().id() == state.editingSetId }
+                    currentSets
+                        .indexOfFirst { it.actual().id() == state.editingSetId }
                         .takeIf { it >= 0 }
                 val correcting = editingIndex != null
                 StrengthSetTable(

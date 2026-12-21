@@ -66,7 +66,10 @@ internal fun gymActualDescription(
         )
             (if (unit == MassUnit.KG) "${gymDecimal(actual.kilograms())} kg"
             else MassText.label(actual.kilograms(), unit)) +
-                org.racedaydreams.domain.strength.SetDetailsPolicy.loadSuffix(actual, exercise.id()) +
+                org.racedaydreams.domain.strength.SetDetailsPolicy.loadSuffix(
+                    actual,
+                    exercise.id(),
+                ) +
                 " × "
         else ""
     val measurement =

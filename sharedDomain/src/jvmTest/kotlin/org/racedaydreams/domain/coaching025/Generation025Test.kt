@@ -186,7 +186,10 @@ class Generation025Test {
                         programme.tradeoffs().any { it.contains("Estimated about") },
                     "${s.title()} $goal $estimate",
                 )
-                assertTrue(s.exercises().sumOf { it.sets() } <= ProgrammeTime.maxSessionSets(GymProgramme.Experience.EXPERIENCED, false))
+                assertTrue(
+                    s.exercises().sumOf { it.sets() } <=
+                        ProgrammeTime.maxSessionSets(GymProgramme.Experience.EXPERIENCED, false)
+                )
                 assertEquals(s.exercises().size, s.exercises().map { it.exerciseId() }.toSet().size)
             }
         }
@@ -259,7 +262,9 @@ class Generation025Test {
         fun lighter(programme: GymProgramme, index: Int): Boolean {
             if (index == 0) return false
             val reference =
-                week(programme, 0).flatMap { it.exercises() }.associate { it.exerciseId() to it.sets() }
+                week(programme, 0)
+                    .flatMap { it.exercises() }
+                    .associate { it.exerciseId() to it.sets() }
             return week(programme, index)
                 .flatMap { it.exercises() }
                 .all { it.sets() == (reference[it.exerciseId()] ?: 0) - 1 && it.maximumRpe() == 7 }

@@ -265,7 +265,8 @@ object GymNowWorkouts {
                                 sessionMinutes = request.minutes(),
                                 experience = request.experience(),
                                 history = emptyList(),
-                                now = Instants.ofEpochSecond(REFERENCE_START.toEpochDay() * 86400, 0),
+                                now =
+                                    Instants.ofEpochSecond(REFERENCE_START.toEpochDay() * 86400, 0),
                             ),
                             org.racedaydreams.domain.preparation.PreparationLevel.STANDARD,
                         )
@@ -278,7 +279,8 @@ object GymNowWorkouts {
     /**
      * 0.28 PA26-003: what the selected Q-Rope or rowing machine contributed. A rower is never used
      * for strength working sets; when time remains it is offered as clearly optional easy rowing,
-     * which is not part of the estimate. An unused Q-Rope is explained rather than silently ignored.
+     * which is not part of the estimate. An unused Q-Rope is explained rather than silently
+     * ignored.
      */
     internal fun equipmentNotes(
         request: Request,
@@ -297,13 +299,14 @@ object GymNowWorkouts {
             if (!used)
                 notes.add(
                     if (request.experience() == GymProgramme.Experience.BEGINNER)
-                        "Your Q-Rope is not used today: its exercises are intermediate variations, so the generator keeps to simpler options for your experience. Swap one in from the exercise menu if you are confident with it."
+                        "Your Q-Rope is not used today: beginners get only its two standing arm exercises (hammer curl and triceps pressdown), and this session has no arm slot for them. The rope pulls, press and squat need more setup and coordination; swap one in from the exercise menu if you are confident with it."
                     else
                         "Your Q-Rope is not used today because no Q-Rope exercise matches this session's movements. Rope settings are logged without kg when you choose one."
                 )
         }
         if ("rowing machine" in labels) {
-            val remaining = request.minutes() - ProgrammeTime.sessionMinutes(request.minutes(), exercises)
+            val remaining =
+                request.minutes() - ProgrammeTime.sessionMinutes(request.minutes(), exercises)
             notes.add(
                 if (remaining >= 5)
                     "Optional, not included in the estimate: up to ${minOf(remaining, 15)} minutes of easy rowing as a cool-down if you have time. The rowing machine is used for conditioning, not strength sets, and does not count towards running distance."

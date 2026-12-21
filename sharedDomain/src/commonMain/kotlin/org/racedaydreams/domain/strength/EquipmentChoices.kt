@@ -3,9 +3,9 @@ package org.racedaydreams.domain.strength
 import kotlin.jvm.JvmStatic
 
 /**
- * 0.28 UX26-024: the single source for equipment chip labels and selection state, shared by
- * Gym Now and the programme wizard. Bodyweight is always available, so an otherwise empty
- * selection is shown — and kept — as "Bodyweight" selected rather than nothing.
+ * 0.28 UX26-024: the single source for equipment chip labels and selection state, shared by Gym Now
+ * and the programme wizard. Bodyweight is always available, so an otherwise empty selection is
+ * shown — and kept — as "Bodyweight" selected rather than nothing.
  */
 object EquipmentChoices {
     const val BODYWEIGHT = "bodyweight"
@@ -24,7 +24,8 @@ object EquipmentChoices {
         if (selection.isEmpty()) listOf(BODYWEIGHT) else selection.distinct()
 
     @JvmStatic
-    fun selected(value: String, selection: Collection<String>): Boolean = value in effective(selection)
+    fun selected(value: String, selection: Collection<String>): Boolean =
+        value in effective(selection)
 
     /** Toggles [value]; removing the last item leaves bodyweight selected, matching the summary. */
     @JvmStatic
@@ -34,5 +35,6 @@ object EquipmentChoices {
     }
 
     @JvmStatic
-    fun bodyweightOnly(selection: Collection<String>): Boolean = effective(selection) == listOf(BODYWEIGHT)
+    fun bodyweightOnly(selection: Collection<String>): Boolean =
+        effective(selection) == listOf(BODYWEIGHT)
 }

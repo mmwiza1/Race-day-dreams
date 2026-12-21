@@ -251,7 +251,10 @@ private fun SetRow(
                 effort,
             )
             .joinToString(" · ")
-    val load = columns.loadLabel?.let { columns.load(set) + SetDetailsPolicy.loadSuffix(set, columns.exercise.id()) }
+    val load =
+        columns.loadLabel?.let {
+            columns.load(set) + SetDetailsPolicy.loadSuffix(set, columns.exercise.id())
+        }
     val amount =
         columns.amount(set) + SetDetailsPolicy.countSuffix(set).takeIf { set.reps() > 0 }.orEmpty()
     Surface(

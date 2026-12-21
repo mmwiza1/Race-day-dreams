@@ -63,8 +63,7 @@ public final class StrengthTargetProgressionTestSuite {
                 check(
                         // 0.28 PA26-027: one realistic equipment step (2.5 kg on a bar or
                         // weighted pull-up), replacing the 2.5 % rule that stalled light loads.
-                        advice.proposedTarget().referenceLoadKg() == 42.5,
-                        "equipment load step");
+                        advice.proposedTarget().referenceLoadKg() == 42.5, "equipment load step");
             else check(advice.proposedTarget().maximumReps() == 13, "bodyweight repetition option");
             check(
                     StrengthTargetProgression.review(slot, List.of(recent), NOW).action()

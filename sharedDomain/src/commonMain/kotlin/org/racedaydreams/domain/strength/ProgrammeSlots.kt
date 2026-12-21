@@ -310,8 +310,17 @@ internal object ProgrammeSlots {
         if (settings.minutes() < 60 || running && template == "Lower") return withQuads
         val extra =
             when (template) {
-                "Push" -> listOf(slot("upper back balance", Kind.ACCESSORY, listOf("face-pull", "band-pull-apart", "prone-y-raise"), Role.SCAPULAR_CONTROL))
-                "Pull" -> listOf(slot("second row", Kind.ACCESSORY, pullHorizontal, Role.HORIZONTAL_PULL))
+                "Push" ->
+                    listOf(
+                        slot(
+                            "upper back balance",
+                            Kind.ACCESSORY,
+                            listOf("face-pull", "band-pull-apart", "prone-y-raise"),
+                            Role.SCAPULAR_CONTROL,
+                        )
+                    )
+                "Pull" ->
+                    listOf(slot("second row", Kind.ACCESSORY, pullHorizontal, Role.HORIZONTAL_PULL))
                 "Lower" ->
                     listOf(
                         if (lowerSecondary.name == "single leg")
@@ -321,7 +330,12 @@ internal object ProgrammeSlots {
                 "Upper" -> listOf(coreSlot)
                 else ->
                     if (short(settings)) emptyList()
-                    else listOfNotNull(if (goal == GymProgramme.Goal.MUSCLE) null else bicepsSlot, tricepsSlot, shoulderSlot)
+                    else
+                        listOfNotNull(
+                            if (goal == GymProgramme.Goal.MUSCLE) null else bicepsSlot,
+                            tricepsSlot,
+                            shoulderSlot,
+                        )
             }
         return withQuads + extra.filter { e -> withQuads.none { it.name == e.name } }
     }

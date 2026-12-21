@@ -282,8 +282,8 @@ class GymExecutionEngine private constructor(private var state: GymExecution) {
 
     /**
      * 0.28 UX26-032: removes a saved set. Removing a working set also removes the drop-set stages
-     * that directly follow it on the same exercise, so no stage is left without its set.
-     * Returns the identities removed.
+     * that directly follow it on the same exercise, so no stage is left without its set. Returns
+     * the identities removed.
      */
     fun removeSet(setId: String?, at: Tick?): List<String> {
         if (setId == null) throw NullPointerException("set identity")

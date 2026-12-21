@@ -60,7 +60,7 @@ fun SharedAuthoredProgrammeOverview(
                     GymSessionLink(
                         formatDate(workout.date()),
                         workout.definition().title(),
-                        "${exerciseCount(workout.definition().slots().size)} · about ${workout.expectedMinutes()} min",
+                        "${exerciseCount(workout.definition().slots().size)} · about ${workout.estimatedMinutes()} min",
                     ) {
                         open(workout.id())
                     }
@@ -97,7 +97,7 @@ fun SharedAuthoredProgrammeWorkout(
         } else {
             CoachHeading(workout.definition().title())
             Text("${formatDate(workout.date())} · revision ${programme.revision()}")
-            Text("About ${workout.expectedMinutes()} min · planned, not recorded")
+            Text("About ${workout.estimatedMinutes()} min · planned, not recorded")
             workout.definition().slots().forEach { slot ->
                 SemanticCard(Tile.Strength) {
                     Text(slot.exercise().name(), style = MaterialTheme.typography.titleLarge)

@@ -39,10 +39,13 @@ class Accessibility7eContractTest {
             }
         // 0.28 UX26-033: single-implement exercises say "single weight".
         all.firstOrNull {
-            ExerciseConventions.load(it.id()) == ExerciseConventions.Load.EACH_IMPLEMENT &&
-                !SetDetailsPolicy.loadBasisChoice(it.id()) &&
-                SetDetailsPolicy.singleImplement(it.id())
-        }?.let { assertEquals("single weight", SetDetailsPolicy.loadEntryQualifier(it.id(), "")) }
+                ExerciseConventions.load(it.id()) == ExerciseConventions.Load.EACH_IMPLEMENT &&
+                    !SetDetailsPolicy.loadBasisChoice(it.id()) &&
+                    SetDetailsPolicy.singleImplement(it.id())
+            }
+            ?.let {
+                assertEquals("single weight", SetDetailsPolicy.loadEntryQualifier(it.id(), ""))
+            }
         assertEquals("each weight", SetDetailsPolicy.loadEntryQualifier(perWeight.id(), ""))
         val choice = all.firstOrNull { SetDetailsPolicy.loadBasisChoice(it.id()) }
         if (choice != null)

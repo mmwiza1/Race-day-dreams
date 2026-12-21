@@ -98,10 +98,12 @@ public final class GymProgrammeTestSuite {
                         // limit (16 beginner or running-first, 24 intermediate, 28 experienced).
                         ok(
                                 sets
-                                        <= (settings.experience() == GymProgramme.Experience.EXPERIENCED
+                                        <= (settings.experience()
+                                                        == GymProgramme.Experience.EXPERIENCED
                                                 ? 28
                                                 : settings.experience()
-                                                                == GymProgramme.Experience.INTERMEDIATE
+                                                                == GymProgramme.Experience
+                                                                        .INTERMEDIATE
                                                         ? 24
                                                         : 16),
                                 "Reasonable session volume");

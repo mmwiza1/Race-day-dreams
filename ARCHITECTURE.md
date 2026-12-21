@@ -602,7 +602,10 @@ No schema migration and no backup version change.
   15 % relative step the advice is to build repetitions first (HOLD, no load).
 - **Live corrections.** `GymExecution` events `SET_EDITED` and `SET_REMOVED`; a removed set id keeps
   its save event and may not be reused, and removing a set also removes its drop stages. The
-  execution JSON is the only storage, so no migration. An older app (0.27) cannot read an
-  execution that contains these events; downgrade is not supported.
+  execution JSON is the only storage, so no migration. 0.27 and earlier throw on these unknown
+  event types, so they cannot read a corrected workout, and a 0.28 backup containing one is refused
+  by them as a whole. Downgrade is not supported.
+- **Authored durations.** `StrengthProgramme.Workout.estimatedMinutes()` (`WorkoutDuration`) is
+  displayed; `expectedMinutes()` is the persisted planning budget and is not shown as time.
 - **Entry numbers and labels.** `EntryNumbers` parses one decimal comma and names the problem;
   `EquipmentChoices` is the single equipment label and selection source (empty means bodyweight).

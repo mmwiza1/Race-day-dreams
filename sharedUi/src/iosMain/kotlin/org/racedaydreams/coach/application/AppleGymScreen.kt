@@ -1,12 +1,11 @@
 package org.racedaydreams.coach.application
 
 import androidx.compose.foundation.layout.size
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import org.racedaydreams.domain.strength.TechniqueIllustrations
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.datetime.TimeZone
@@ -18,6 +17,7 @@ import org.racedaydreams.domain.strength.GymWorkoutDefinition
 import org.racedaydreams.domain.strength.SetDetailsPolicy
 import org.racedaydreams.domain.strength.StrengthExercise
 import org.racedaydreams.domain.strength.StrengthSession
+import org.racedaydreams.domain.strength.TechniqueIllustrations
 import org.racedaydreams.domain.time.Durations
 import org.racedaydreams.domain.time.LocalDate
 import org.racedaydreams.reminders.KotlinxReminderCalendar

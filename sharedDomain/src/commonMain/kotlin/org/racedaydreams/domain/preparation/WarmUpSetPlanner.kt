@@ -208,7 +208,8 @@ object WarmUpSetPlanner {
         increments: LoadIncrements = LoadIncrements.UNKNOWN,
     ): Double {
         val label =
-            if (total) LoadLabel.TOTAL else label(id, StrengthSetFacts.LoadBasis.EACH_IMPLEMENT, null)
+            if (total) LoadLabel.TOTAL
+            else label(id, StrengthSetFacts.LoadBasis.EACH_IMPLEMENT, null)
         return step(id, label, MassUnit.KG, increments).first
     }
 

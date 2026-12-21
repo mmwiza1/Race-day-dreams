@@ -99,7 +99,7 @@ object StrengthCoachingNotes {
                 workout.id(),
                 workout.date(),
                 workout.definition().title(),
-                workout.expectedMinutes(),
+                workout.estimatedMinutes(),
                 focusOf(slots.map { it.exercise() }, slots.map { it.target()?.sets() ?: 1 }),
                 slots.map { it.exercise().name() },
                 false,

@@ -47,7 +47,7 @@ fun SharedStrengthTodayScreen(
                 StatRow(
                     listOf(
                         Stat("Exercises", "${authored.definition().slots().size}"),
-                        Stat("About", "${authored.expectedMinutes()}", "min"),
+                        Stat("About", "${authored.estimatedMinutes()}", "min"),
                     )
                 )
                 ExercisePreview(authored.definition().slots().map { it.exercise().name() })
@@ -73,7 +73,11 @@ fun SharedStrengthTodayScreen(
                 StatRow(
                     listOf(
                         Stat("Exercises", "${session.exercises().size}"),
-                        Stat("About", "${session.estimatedMinutes(requireNotNull(legacyMinutes))}", "min"),
+                        Stat(
+                            "About",
+                            "${session.estimatedMinutes(requireNotNull(legacyMinutes))}",
+                            "min",
+                        ),
                     )
                 )
                 ExercisePreview(

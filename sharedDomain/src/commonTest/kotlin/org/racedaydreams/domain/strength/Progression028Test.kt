@@ -33,13 +33,28 @@ class Progression028Test {
                 StrengthSession.ExerciseSets(
                     e,
                     (0 until sets).map {
-                        StrengthSession.SetEntry("s$n-$it", reps, load, effort, false, seconds, null, null)
+                        StrengthSession.SetEntry(
+                            "s$n-$it",
+                            reps,
+                            load,
+                            effort,
+                            false,
+                            seconds,
+                            null,
+                            null,
+                        )
                     },
                 )
             ),
         )
 
-    private fun review(id: String, load: Double, effort: Double? = 7.0, sessions: Int = 2, reps: Int = 12) =
+    private fun review(
+        id: String,
+        load: Double,
+        effort: Double? = 7.0,
+        sessions: Int = 2,
+        reps: Int = 12,
+    ) =
         StrengthProgressionAdvisor.review(
             p(id),
             (1..sessions).map { session(it, ex(id), load, reps, effort) },
@@ -63,8 +78,10 @@ class Progression028Test {
         val bench = review("bench-press", 20.0)
         assertEquals(22.5, bench.suggestedKilograms())
         assertTrue("next realistic step is 22.5 kg" in bench.reason()!!)
-        for (load in listOf(40.0, 60.0, 100.0))
-            assertEquals(load + 2.5, review("bench-press", load).suggestedKilograms())
+        for (load in listOf(40.0, 60.0, 100.0)) assertEquals(
+            load + 2.5,
+            review("bench-press", load).suggestedKilograms(),
+        )
     }
 
     @Test
@@ -102,8 +119,14 @@ class Progression028Test {
     @Test
     fun interruptedSessionHolds() {
         val history =
-            listOf(session(1, ex("bench-press"), 60.0, sets = 1), session(2, ex("bench-press"), 60.0))
-        assertEquals(Action.HOLD, StrengthProgressionAdvisor.review(p("bench-press"), history, now).action())
+            listOf(
+                session(1, ex("bench-press"), 60.0, sets = 1),
+                session(2, ex("bench-press"), 60.0),
+            )
+        assertEquals(
+            Action.HOLD,
+            StrengthProgressionAdvisor.review(p("bench-press"), history, now).action(),
+        )
     }
 
     @Test
@@ -116,7 +139,10 @@ class Progression028Test {
         val timed =
             StrengthProgressionAdvisor.review(
                 GymProgramme.Prescription("plank", 2, 0, 0, 30, null, 6, 8, 60, "test"),
-                listOf(session(1, plank, 0.0, reps = 0, seconds = 30), session(2, plank, 0.0, reps = 0, seconds = 30)),
+                listOf(
+                    session(1, plank, 0.0, reps = 0, seconds = 30),
+                    session(2, plank, 0.0, reps = 0, seconds = 30),
+                ),
                 now,
             )
         assertEquals(Action.HOLD, timed.action())
@@ -125,12 +151,16 @@ class Progression028Test {
 
     @Test
     fun assistedMachineWorkUsesTheMachineStep() {
-        val machine = ExerciseCatalog.definitions().map { it.exercise() }.first {
-            it.measurement() == StrengthExercise.MeasurementProfile.LOAD_REPS &&
-                ExerciseMetadataCatalog.find(it.id())?.equipment()?.alternatives()?.all { set ->
-                    set.any { e -> e.group() == ExerciseMetadata.EquipmentGroup.MACHINES }
-                } == true
-        }
+        val machine =
+            ExerciseCatalog.definitions()
+                .map { it.exercise() }
+                .first {
+                    it.measurement() == StrengthExercise.MeasurementProfile.LOAD_REPS &&
+                        ExerciseMetadataCatalog.find(it.id())?.equipment()?.alternatives()?.all {
+                            set ->
+                            set.any { e -> e.group() == ExerciseMetadata.EquipmentGroup.MACHINES }
+                        } == true
+                }
         assertEquals(45.0, review(machine.id(), 40.0).suggestedKilograms())
     }
 }

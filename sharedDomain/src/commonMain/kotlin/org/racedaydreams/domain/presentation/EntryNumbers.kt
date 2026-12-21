@@ -4,10 +4,10 @@ import kotlin.jvm.JvmStatic
 import org.racedaydreams.domain.strength.StrengthExercise
 
 /**
- * 0.28 UX26-011: one reading of typed numbers for set entry, and the message shown beside the
- * entry when a value cannot be saved. A comma decimal ("82,5") is read as 82.5; nothing is
- * silently rounded, converted or clamped, and no limit is added beyond those the stored set
- * already enforces.
+ * 0.28 UX26-011: one reading of typed numbers for set entry, and the message shown beside the entry
+ * when a value cannot be saved. A comma decimal ("82,5") is read as 82.5; nothing is silently
+ * rounded, converted or clamped, and no limit is added beyond those the stored set already
+ * enforces.
  */
 object EntryNumbers {
     /** The typed decimal, or null when it is not a number. Accepts one comma as the separator. */

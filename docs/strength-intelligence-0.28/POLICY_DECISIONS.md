@@ -14,11 +14,15 @@ Material decisions made while implementing 0.28. Each is conservative and revers
 4. **Equipment step progression.** The next load is one real equipment step (bar 2.5 kg, dumbbell
    2 kg, kettlebell 4 kg, machine 5 kg, or the user's own increments). If that step is more than 15 %
    of the current load, the advice is to add repetitions or a set first, and no load is suggested.
-   A recommended increase always names a load.
+   After the top of the range plus two repetitions on every set at the intended effort, a trial of
+   the next weight at the bottom of the range is offered, with a return rule if the first set is
+   harder than intended. A recommended increase always names a load.
 5. **Effort wording.** "Effort was recorded" and "effort was missing" are separate reasons;
    missing effort never justifies an increase.
 6. **Q-Rope and rower.** Four rep-counted Q-Rope exercises (setting, never kilograms) are
-   generated for intermediate and experienced users. The rower is never used for strength sets;
+   generated. The standing hammer curl and triceps pressdown are beginner-friendly; the chest press
+   and squat, and all hand-over-hand pulls, stay intermediate (loop coordination, return strand near
+   the feet, split-stance balance). The rower is never used for strength sets;
    when time remains, an optional easy row is suggested outside the estimate.
 7. **Home alternatives.** A substitute may change how it is measured (for example reps with a band
    instead of a loaded row). It is labelled "measured differently" and no load is carried over.

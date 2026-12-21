@@ -43,7 +43,7 @@ eligible after: 267
 - Pull: 107
 
 ## By experience (eligible and suited, after; before applied no suitability rule)
-- BEGINNER: 139
+- BEGINNER: 141
 - INTERMEDIATE: 234
 - EXPERIENCED: 267
 

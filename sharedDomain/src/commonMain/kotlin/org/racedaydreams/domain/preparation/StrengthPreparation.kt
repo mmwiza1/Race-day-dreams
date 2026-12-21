@@ -224,11 +224,15 @@ object StrengthPreparation {
         // 0.28 F26-27: elbow-flexor and -extensor work is prepared through the joints it crosses
         // (shoulders and forearms), so an arms-only session still finds preparation movements.
         val sessionAreas =
-            infos.filter { !it.mobility }.flatMap { it.primary }.toSet().let { areas ->
-                if (areas.any { it == BodyArea.BICEPS || it == BodyArea.TRICEPS })
-                    areas + BodyArea.SHOULDERS + BodyArea.FOREARMS
-                else areas
-            }
+            infos
+                .filter { !it.mobility }
+                .flatMap { it.primary }
+                .toSet()
+                .let { areas ->
+                    if (areas.any { it == BodyArea.BICEPS || it == BodyArea.TRICEPS })
+                        areas + BodyArea.SHOULDERS + BodyArea.FOREARMS
+                    else areas
+                }
 
         // Warm-up sets: pattern by pattern.
         val ramps = ArrayList<PreparationItem>()

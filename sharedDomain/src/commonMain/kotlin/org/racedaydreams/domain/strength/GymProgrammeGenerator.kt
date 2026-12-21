@@ -675,7 +675,9 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                 while (changed) {
                     changed = false
                     val order =
-                        out.indices.sortedBy { if (ProgrammeTime.accessory(out[it].exerciseId())) 1 else 0 }
+                        out.indices.sortedBy {
+                            if (ProgrammeTime.accessory(out[it].exerciseId())) 1 else 0
+                        }
                     for (index in order) {
                         val current = out[index]
                         val limit =
@@ -688,7 +690,9 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                         if (current.sets() >= limit) continue
                         if (out.sumOf { it.sets() } + 1 > setCap) break
                         val grown = current.copy(sets = current.sets() + 1)
-                        val extra = ProgrammeTime.exerciseSeconds(grown) - ProgrammeTime.exerciseSeconds(current)
+                        val extra =
+                            ProgrammeTime.exerciseSeconds(grown) -
+                                ProgrammeTime.exerciseSeconds(current)
                         if (used + extra > budget) continue
                         used += extra
                         out[index] = grown
@@ -711,7 +715,8 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
             /** The shown estimate in seconds when it differs from the session model (one-offs). */
             estimateSeconds: Int? = null,
         ): String? {
-            val seconds = estimateSeconds ?: ProgrammeTime.sessionSeconds(settings.minutes(), exercises)
+            val seconds =
+                estimateSeconds ?: ProgrammeTime.sessionSeconds(settings.minutes(), exercises)
             if (seconds * 4 >= settings.minutes() * 60 * 3) return null
             val estimate = maxOf(1, (seconds + 30) / 60)
             val runningFirst = settings.priority() == GymProgramme.Priority.RUNNING_FIRST

@@ -720,53 +720,60 @@ class SharedGymNowCoordinator(
                 val snapshot = view
                 savedRest = fresh?.restTimer
                 mutable.update { previous ->
-                    previous.copy(
-                        restPreferences = fresh?.restPreferences ?: previous.restPreferences,
-                        restTimer = savedRest?.observe(restNow()),
-                        loading = false,
-                        // Acknowledgement callbacks still own form cleanup. Keep input disabled
-                        // until syncFormToSelection/onSuccess finish; finally publishes idle.
-                        busy = true,
-                        error = failure,
-                        programme = if (fresh != null) fresh!!.programme else previous.programme,
-                        authoredProgramme =
-                            if (fresh != null) fresh!!.authoredProgramme
-                            else previous.authoredProgramme,
-                        unfinished = fresh?.unfinished ?: previous.unfinished,
-                        favourites = fresh?.favourites ?: previous.favourites,
-                        hasMoreFavourites = fresh?.hasMore ?: previous.hasMoreFavourites,
-                        recent = fresh?.recent ?: previous.recent,
-                        exercises = fresh?.exercises ?: previous.exercises,
-                        favouriteExerciseIds = fresh?.favouriteIds ?: previous.favouriteExerciseIds,
-                        archivedExerciseIds = fresh?.archivedIds ?: previous.archivedExerciseIds,
-                        excludedExerciseIds = fresh?.excludedIds ?: previous.excludedExerciseIds,
-                        view = snapshot,
-                        association = associations.view(),
-                        nativeRecentIds = fresh?.nativeRecentIds ?: previous.nativeRecentIds,
-                        completedProgrammeSessions =
-                            fresh?.completedProgrammeSessions
-                                ?: previous.completedProgrammeSessions,
-                        nearbyDemandingRunDates =
-                            fresh?.nearbyDemandingRunDates ?: previous.nearbyDemandingRunDates,
-                        massUnit = fresh?.massUnit ?: previous.massUnit,
-                    ).let { next ->
-                        // 0.28 UX26-014: a finished generated workout must not leave its preview
-                        // behind as something to start again.
-                        val finished = snapshot?.accepted()?.execution()
-                        if (
-                            finished?.status() == GymExecution.Status.FINISHED &&
-                                (finished.origin() == GymExecution.Origin.GENERATED ||
-                                    finished.origin() == GymExecution.Origin.QUICK) &&
-                                next.generated != null
+                    previous
+                        .copy(
+                            restPreferences = fresh?.restPreferences ?: previous.restPreferences,
+                            restTimer = savedRest?.observe(restNow()),
+                            loading = false,
+                            // Acknowledgement callbacks still own form cleanup. Keep input disabled
+                            // until syncFormToSelection/onSuccess finish; finally publishes idle.
+                            busy = true,
+                            error = failure,
+                            programme =
+                                if (fresh != null) fresh!!.programme else previous.programme,
+                            authoredProgramme =
+                                if (fresh != null) fresh!!.authoredProgramme
+                                else previous.authoredProgramme,
+                            unfinished = fresh?.unfinished ?: previous.unfinished,
+                            favourites = fresh?.favourites ?: previous.favourites,
+                            hasMoreFavourites = fresh?.hasMore ?: previous.hasMoreFavourites,
+                            recent = fresh?.recent ?: previous.recent,
+                            exercises = fresh?.exercises ?: previous.exercises,
+                            favouriteExerciseIds =
+                                fresh?.favouriteIds ?: previous.favouriteExerciseIds,
+                            archivedExerciseIds =
+                                fresh?.archivedIds ?: previous.archivedExerciseIds,
+                            excludedExerciseIds =
+                                fresh?.excludedIds ?: previous.excludedExerciseIds,
+                            view = snapshot,
+                            association = associations.view(),
+                            nativeRecentIds = fresh?.nativeRecentIds ?: previous.nativeRecentIds,
+                            completedProgrammeSessions =
+                                fresh?.completedProgrammeSessions
+                                    ?: previous.completedProgrammeSessions,
+                            nearbyDemandingRunDates =
+                                fresh?.nearbyDemandingRunDates ?: previous.nearbyDemandingRunDates,
+                            massUnit = fresh?.massUnit ?: previous.massUnit,
                         )
-                            next.copy(
-                                generated = null,
-                                generatedSwap = null,
-                                generatedPreparation = null,
-                                generatedEstimateMinutes = null,
+                        .let { next ->
+                            // 0.28 UX26-014: a finished generated workout must not leave its
+                            // preview
+                            // behind as something to start again.
+                            val finished = snapshot?.accepted()?.execution()
+                            if (
+                                finished?.status() == GymExecution.Status.FINISHED &&
+                                    (finished.origin() == GymExecution.Origin.GENERATED ||
+                                        finished.origin() == GymExecution.Origin.QUICK) &&
+                                    next.generated != null
                             )
-                        else next
-                    }
+                                next.copy(
+                                    generated = null,
+                                    generatedSwap = null,
+                                    generatedPreparation = null,
+                                    generatedEstimateMinutes = null,
+                                )
+                            else next
+                        }
                 }
                 syncFormToSelection()
                 if (accepted && snapshot?.pending() == null) onSuccess()
@@ -1245,16 +1252,18 @@ class SharedGymNowCoordinator(
                         repetitions = if (profile.usesReps()) set.reps().toString() else "",
                         seconds = set.durationSeconds()?.toString().orEmpty(),
                         metres =
-                            set.distanceMetres()?.let {
-                                org.racedaydreams.domain.presentation.StrengthPrescriptionText
-                                    .number(it)
-                            }
+                            set.distanceMetres()
+                                ?.let {
+                                    org.racedaydreams.domain.presentation.StrengthPrescriptionText
+                                        .number(it)
+                                }
                                 .orEmpty(),
                         effort =
-                            (set.repetitionsInReserve() ?: set.rpe())?.let {
-                                org.racedaydreams.domain.presentation.StrengthPrescriptionText
-                                    .number(it)
-                            }
+                            (set.repetitionsInReserve() ?: set.rpe())
+                                ?.let {
+                                    org.racedaydreams.domain.presentation.StrengthPrescriptionText
+                                        .number(it)
+                                }
                                 .orEmpty(),
                         rir = set.repetitionsInReserve() != null,
                         warmUp = set.warmUp(),
@@ -1284,11 +1293,7 @@ class SharedGymNowCoordinator(
      */
     fun removeSet(setId: String) {
         if (mutable.value.busy || mutable.value.view?.pending() != null) return
-        command(
-            onSuccess = {
-                if (mutable.value.editingSetId == setId) cancelEditSet()
-            }
-        ) {
+        command(onSuccess = { if (mutable.value.editingSetId == setId) cancelEditSet() }) {
             coordinator.removeSet(setId)
         }
     }
@@ -1306,10 +1311,7 @@ class SharedGymNowCoordinator(
             command(
                 onSuccess = {
                     mutable.update {
-                        it.copy(
-                            editingSetId = null,
-                            form = readForm(formKey(slot.id())),
-                        )
+                        it.copy(editingSetId = null, form = readForm(formKey(slot.id())))
                     }
                 }
             ) {
@@ -1571,10 +1573,15 @@ class SharedGymNowCoordinator(
                 generated = replaced,
                 generatedSwap = null,
                 generatedPreparation =
-                    request?.let { r -> preparationEstimate(replaced, r) } ?: it.generatedPreparation,
+                    request?.let { r -> preparationEstimate(replaced, r) }
+                        ?: it.generatedPreparation,
                 generatedEstimateMinutes =
                     request?.let { r ->
-                        WorkoutDuration.estimatedMinutes(slots, r.minutes(), preparationSeconds(replaced, r))
+                        WorkoutDuration.estimatedMinutes(
+                            slots,
+                            r.minutes(),
+                            preparationSeconds(replaced, r),
+                        )
                     } ?: it.generatedEstimateMinutes,
             )
         }

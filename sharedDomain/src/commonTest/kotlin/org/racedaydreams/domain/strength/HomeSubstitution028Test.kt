@@ -25,7 +25,8 @@ class HomeSubstitution028Test {
         val definition = suggestion.definition()
         var changed = 0
         for (slot in definition.slots()) {
-            val options = GymNowWorkouts.alternatives(request, definition, slot, emptySet(), emptySet())
+            val options =
+                GymNowWorkouts.alternatives(request, definition, slot, emptySet(), emptySet())
             for (option in options) {
                 assertTrue(
                     ExerciseSubstitutionEngine.compatibleTask(
@@ -49,9 +50,9 @@ class ArmsPreparation028Test {
     @Test
     fun armsOnlyQuickPreparationIsNeverEmpty() {
         val now = Instants.ofEpochSecond(1793188800, 0)
-        for (equipment in listOf(setOf("full gym"), setOf("dumbbells"), setOf("bodyweight")))
-        for (experience in GymProgramme.Experience.entries)
-        for (minutes in listOf(20, 30, 45)) {
+        for (equipment in
+            listOf(setOf("full gym"), setOf("dumbbells"), setOf("bodyweight"))) for (experience in
+            GymProgramme.Experience.entries) for (minutes in listOf(20, 30, 45)) {
             val request =
                 GymNowWorkouts.Request(
                     minutes,
@@ -63,7 +64,8 @@ class ArmsPreparation028Test {
                     GymProgramme.Effort.RPE,
                     setOf(GymNowWorkouts.MuscleGroup.ARMS),
                 )
-            val suggestion = runCatching { GymNowWorkouts.generate("w", now, request) }.getOrNull() ?: continue
+            val suggestion =
+                runCatching { GymNowWorkouts.generate("w", now, request) }.getOrNull() ?: continue
             val quick =
                 org.racedaydreams.domain.preparation.StrengthPreparation.plan(
                     org.racedaydreams.domain.preparation.StrengthPreparationContext(

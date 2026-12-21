@@ -21,10 +21,14 @@ class EntryNumbers028Test {
         val p = MeasurementProfile.LOAD_REPS
         assertEquals(null, EntryNumbers.setProblem(p, true, "22,5", "8", "", "", ""))
         assertTrue(EntryNumbers.setProblem(p, true, "22kg", "8", "", "", "")!!.startsWith("Load"))
-        assertTrue(EntryNumbers.setProblem(p, true, "20", "8.5", "", "", "")!!.startsWith("Repetitions"))
+        assertTrue(
+            EntryNumbers.setProblem(p, true, "20", "8.5", "", "", "")!!.startsWith("Repetitions")
+        )
         assertTrue(EntryNumbers.setProblem(p, true, "20", "8", "", "", "11")!!.startsWith("Effort"))
         assertNull(EntryNumbers.setProblem(p, true, "20", "", "", "", ""))
-        assertNotNull(EntryNumbers.setProblem(p, true, "20", "", "", "", "", requireComplete = true))
+        assertNotNull(
+            EntryNumbers.setProblem(p, true, "20", "", "", "", "", requireComplete = true)
+        )
         assertNull(EntryNumbers.setProblem(p, true, "350", "1", "", "", ""))
         assertTrue(
             EntryNumbers.setProblem(MeasurementProfile.DURATION, false, "", "", "0", "", "")!!

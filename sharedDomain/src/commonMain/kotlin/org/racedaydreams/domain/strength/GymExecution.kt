@@ -253,7 +253,10 @@ data class GymExecution(
         // 0.28 UX26-032: removed sets keep their save event for provenance; they are the only
         // event identities allowed outside the current actual sets.
         val removedIds =
-            events!!.filter { it.type() == EventType.SET_REMOVED }.mapNotNull { it.actualSetId() }.toSet()
+            events!!
+                .filter { it.type() == EventType.SET_REMOVED }
+                .mapNotNull { it.actualSetId() }
+                .toSet()
         require(removedIds.none { it in setIds }) { "A removed set cannot also be recorded." }
         var elapsed = 0L
         var active = 0L

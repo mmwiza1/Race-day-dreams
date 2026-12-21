@@ -190,11 +190,31 @@ object StrengthProgressionAdvisor {
                 )
             val next = floor((load + step) * 2 + .5).toLong() / 2.0
             if (next > 1500)
-                return advice(Action.HOLD, "Keep the current load; it is already at the logging limit.", load, null)
+                return advice(
+                    Action.HOLD,
+                    "Keep the current load; it is already at the logging limit.",
+                    load,
+                    null,
+                )
+            // 0.28 owner review: the repetition buffer is a step, not a dead end. Once the same
+            // qualifying sessions also reached the extra repetitions on every set, a controlled
+            // trial of the next weight at the bottom of the range is offered.
+            val bufferReps = prescription.maximumReps() + REPETITION_BUFFER
+            val bufferEarned =
+                step / load > MAX_RELATIVE_STEP &&
+                    (if (withEffort) observations.take(RECORDED_EFFORT_SESSIONS) else observations)
+                        .all { sets -> sets.all { it.reps() >= bufferReps } }
+            if (bufferEarned)
+                return advice(
+                    Action.CONSIDER_INCREASE,
+                    "$basis Every set also reached $bufferReps repetitions, so a trial of the next available weight, ${format(next)} kg, is reasonable: aim for ${prescription.minimumReps()} repetitions per set. If the first set is harder than RPE ${prescription.maximumRpe()}, go back to ${format(load)} kg. It is an option, not a requirement.",
+                    load,
+                    next,
+                )
             if (step / load > MAX_RELATIVE_STEP)
                 return advice(
                     Action.HOLD,
-                    "$basis The next available weight, about ${format(next)} kg, is a large jump from ${format(load)} kg, so build repetitions first: aim for ${prescription.maximumReps() + 2} repetitions on every set, or add one set, before moving up.",
+                    "$basis The next available weight, about ${format(next)} kg, is a large jump from ${format(load)} kg, so build repetitions first: aim for ${prescription.maximumReps() + REPETITION_BUFFER} repetitions on every set, or add one set, before moving up.",
                     load,
                     null,
                 )
@@ -219,6 +239,9 @@ object StrengthProgressionAdvisor {
 
     /** Above this share of the current load, the next weight is too big a jump (0.28 PA26-027). */
     private const val MAX_RELATIVE_STEP = 0.15
+
+    /** Repetitions beyond the range that earn a trial of a large equipment step. */
+    const val REPETITION_BUFFER = 2
 
     private fun format(kg: Double): String =
         if (kg == floor(kg)) kg.toLong().toString() else kg.toString()
