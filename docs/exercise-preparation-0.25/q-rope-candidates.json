@@ -1,0 +1,623 @@
+[
+  {
+    "id": "q-rope-tall-kneeling-pull",
+    "name": "Q-Rope Tall-Kneeling Pull",
+    "family": "q-rope",
+    "group": "upper",
+    "aliases": [
+      "QRope Tall-Kneeling Pull",
+      "Q Rope Tall-Kneeling Pull"
+    ],
+    "equipment": "Q-Rope, load-rated mount and clear return-strand space, kneeling pad",
+    "configuration": "Vertical high anchor",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "total hand draws",
+      "load": "NONE",
+      "setting": "Q-Rope device and indexed setting"
+    },
+    "metadata": {
+      "movementPattern": "kneeling vertical pull",
+      "primary": [
+        "latissimus"
+      ],
+      "secondary": [
+        "biceps",
+        "forearm_flexors"
+      ],
+      "stabilising": [
+        "rectus_abdominis",
+        "glute_max"
+      ],
+      "stretched": [],
+      "side": "match sides",
+      "proposedStimulus": "Technique and friction-resisted local endurance or strength, dose dependent",
+      "proposedRecoveryDemand": "Unassigned pending Parts 8A–8D",
+      "programmeSuitability": "Manual only until selected equipment and coaching eligibility are approved"
+    },
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/f6fc773852e34fae8a11a8f85ecdc074/f6fc773852e34fae8a11a8f85ecdc074.HD-1080p-2.5Mbps-89400351.mp4"
+    ],
+    "evidence": "S1 00:04–00:08",
+    "guide": {
+      "overview": "Q-Rope Tall-Kneeling Pull uses the portable rope for kneeling vertical pull.",
+      "equipment": "Q-Rope, load-rated mount and clear return-strand space, kneeling pad",
+      "setup": "Kneel on a pad facing the high-mounted device. Stack your hips over your knees, with room for the rope to pass clear of the pad.",
+      "steps": [
+        "Reach one hand up the near working strand.",
+        "Pull that hand down towards your ribs, then exchange grips to continue.",
+        "Keep your torso upright as each elbow draws down."
+      ],
+      "breathing": "Exhale through the working pull, press or stand. Keep breathing through continuous exchanges.",
+      "cues": "Avoid sitting back to gain leverage or wrapping fingers in the loop.",
+      "commonMistakes": "Avoid sitting back to gain leverage or wrapping fingers in the loop.",
+      "safety": "Confirm the mount and keep feet, clothing and hands clear of the loose return loop and housing. Start at a low setting.",
+      "logging": "Count completed pulls total; duration optional",
+      "unilateral": "Match sides or stance duration when performing alternating or unilateral sets.",
+      "relatedExercises": [
+        "standing-rope-pull",
+        "seated-rope-pull"
+      ],
+      "panelDescriptions": [
+        "High reach on the working strand",
+        "hand drawn down as the opposite hand prepares to reach."
+      ],
+      "accessibleImageDescription": "Q-Rope Tall-Kneeling Pull. High reach on the working strand; hand drawn down as the opposite hand prepares to reach."
+    },
+    "guideStatus": "author draft, visual review available",
+    "artwork": "artwork/q-rope/guide_q_rope_tall_kneeling_pull.webp",
+    "status": "author accepted pending owner approval"
+  },
+  {
+    "id": "q-rope-half-kneeling-diagonal-pull",
+    "name": "Q-Rope Half-Kneeling Diagonal Pull",
+    "family": "q-rope",
+    "group": "core-conditioning",
+    "aliases": [
+      "QRope Half-Kneeling Diagonal Pull",
+      "Q Rope Half-Kneeling Diagonal Pull"
+    ],
+    "equipment": "Q-Rope, load-rated mount and clear return-strand space, kneeling pad",
+    "configuration": "High front/diagonal; stable mount",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "total completed hand draws per stance",
+      "load": "NONE",
+      "setting": "Q-Rope device and indexed setting"
+    },
+    "metadata": {
+      "movementPattern": "half-kneeling diagonal pull",
+      "primary": [
+        "latissimus",
+        "upper_back"
+      ],
+      "secondary": [
+        "biceps",
+        "forearm_flexors"
+      ],
+      "stabilising": [
+        "obliques",
+        "glute_med"
+      ],
+      "stretched": [],
+      "side": "match sides",
+      "proposedStimulus": "Technique and friction-resisted local endurance or strength, dose dependent",
+      "proposedRecoveryDemand": "Unassigned pending Parts 8A–8D",
+      "programmeSuitability": "Manual only until selected equipment and coaching eligibility are approved"
+    },
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/7e59c11454064bc5b717b9f852456ecd/7e59c11454064bc5b717b9f852456ecd.HD-1080p-7.2Mbps-104533934.mp4"
+    ],
+    "evidence": "S3 00:16–00:19",
+    "guide": {
+      "overview": "Q-Rope Half-Kneeling Diagonal Pull uses the portable rope for half-kneeling diagonal pull.",
+      "equipment": "Q-Rope, load-rated mount and clear return-strand space, kneeling pad",
+      "setup": "Set a high anchor in front. Place one foot flat ahead and the opposite knee on a pad, facing the anchor.",
+      "steps": [
+        "Reach forwards and up along the working strand.",
+        "Pull back towards your ribs and trade hands.",
+        "Keep your hips level, then repeat the round with the opposite leg forward."
+      ],
+      "breathing": "Exhale through the working pull, press or stand. Keep breathing through continuous exchanges.",
+      "cues": "Avoid turning the torso or shifting the front foot as your hands alternate.",
+      "commonMistakes": "Avoid turning the torso or shifting the front foot as your hands alternate.",
+      "safety": "Confirm the mount and keep feet, clothing and hands clear of the loose return loop and housing. Start at a low setting.",
+      "logging": "Completed hand pulls in each stance; record setting",
+      "unilateral": "Match sides or stance duration when performing alternating or unilateral sets.",
+      "relatedExercises": [
+        "standing-incline-rope-pull",
+        "Q-Rope Tall-Kneeling Pull"
+      ],
+      "panelDescriptions": [
+        "Fixed half-kneel with raised reach",
+        "opposite hand draws the diagonal strand towards the ribs."
+      ],
+      "accessibleImageDescription": "Q-Rope Half-Kneeling Diagonal Pull. Fixed half-kneel with raised reach; opposite hand draws the diagonal strand towards the ribs."
+    },
+    "guideStatus": "author draft, visual review available",
+    "artwork": "artwork/q-rope/guide_q_rope_half_kneeling_diagonal_pull.webp",
+    "status": "author accepted pending owner approval"
+  },
+  {
+    "id": "q-rope-alternating-hammer-curl",
+    "name": "Q-Rope Alternating Hammer Curl",
+    "family": "q-rope",
+    "group": "upper",
+    "aliases": [
+      "QRope Alternating Hammer Curl",
+      "Q Rope Alternating Hammer Curl"
+    ],
+    "equipment": "Q-Rope, load-rated mount and clear return-strand space",
+    "configuration": "Low anchor; working strand rises",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "completed reps per side",
+      "load": "NONE",
+      "setting": "Q-Rope device and indexed setting"
+    },
+    "metadata": {
+      "movementPattern": "neutral-grip alternating elbow flexion",
+      "primary": [
+        "biceps",
+        "forearm_extensors"
+      ],
+      "secondary": [
+        "forearm_flexors"
+      ],
+      "stabilising": [
+        "obliques"
+      ],
+      "stretched": [],
+      "side": "match sides",
+      "proposedStimulus": "Technique and friction-resisted local endurance or strength, dose dependent",
+      "proposedRecoveryDemand": "Unassigned pending Parts 8A–8D",
+      "programmeSuitability": "Manual only until selected equipment and coaching eligibility are approved"
+    },
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4"
+    ],
+    "evidence": "S2 00:13–00:16",
+    "guide": {
+      "overview": "Q-Rope Alternating Hammer Curl uses the portable rope for neutral-grip alternating elbow flexion.",
+      "equipment": "Q-Rope, load-rated mount and clear return-strand space",
+      "setup": "Use a secure low mount in front with the return clear of your feet. Stand tall and hold the working strand with the thumb side of the working hand uppermost.",
+      "steps": [
+        "Bend one elbow to bring that hand toward your shoulder.",
+        "Lower or release only as the other hand takes control of the strand.",
+        "Alternate without raising the elbows."
+      ],
+      "breathing": "Exhale through the working pull, press or stand. Keep breathing through continuous exchanges.",
+      "cues": "Avoid squeezing near the housing, leaning back or turning this into a row.",
+      "commonMistakes": "Avoid squeezing near the housing, leaning back or turning this into a row.",
+      "safety": "Confirm the mount and keep feet, clothing and hands clear of the loose return loop and housing. Start at a low setting.",
+      "logging": "Completed curls per arm; resistance setting",
+      "unilateral": "Match sides or stance duration when performing alternating or unilateral sets.",
+      "relatedExercises": [
+        "hammer-curl"
+      ],
+      "panelDescriptions": [
+        "Neutral low reach",
+        "one elbow flexed beside the trunk with the other hand ready lower."
+      ],
+      "accessibleImageDescription": "Q-Rope Alternating Hammer Curl. Neutral low reach; one elbow flexed beside the trunk with the other hand ready lower."
+    },
+    "guideStatus": "author draft, visual review available",
+    "artwork": "artwork/q-rope/guide_q_rope_alternating_hammer_curl.webp",
+    "status": "author accepted pending owner approval"
+  },
+  {
+    "id": "q-rope-alternating-triceps-pressdown",
+    "name": "Q-Rope Alternating Triceps Pressdown",
+    "family": "q-rope",
+    "group": "upper",
+    "aliases": [
+      "QRope Alternating Triceps Pressdown",
+      "Q Rope Alternating Triceps Pressdown"
+    ],
+    "equipment": "Q-Rope, load-rated mount and clear return-strand space",
+    "configuration": "Overhead mount; vertical",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "completed reps per side",
+      "load": "NONE",
+      "setting": "Q-Rope device and indexed setting"
+    },
+    "metadata": {
+      "movementPattern": "alternating elbow extension",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [
+        "forearm_flexors"
+      ],
+      "stabilising": [
+        "rectus_abdominis"
+      ],
+      "stretched": [],
+      "side": "match sides",
+      "proposedStimulus": "Technique and friction-resisted local endurance or strength, dose dependent",
+      "proposedRecoveryDemand": "Unassigned pending Parts 8A–8D",
+      "programmeSuitability": "Manual only until selected equipment and coaching eligibility are approved"
+    },
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4"
+    ],
+    "evidence": "S2 00:16–00:18.5",
+    "guide": {
+      "overview": "Q-Rope Alternating Triceps Pressdown uses the portable rope for alternating elbow extension.",
+      "equipment": "Q-Rope, load-rated mount and clear return-strand space",
+      "setup": "Face the high-mounted unit, take a staggered stance if useful and grasp the working strand with one elbow bent beside your ribs.",
+      "steps": [
+        "Press that hand down towards your thigh by straightening the elbow.",
+        "Exchange hands in control and repeat.",
+        "Keep both shoulders low."
+      ],
+      "breathing": "Exhale through the working pull, press or stand. Keep breathing through continuous exchanges.",
+      "cues": "Avoid rocking, moving the elbow forward or allowing the rope to run between your feet.",
+      "commonMistakes": "Avoid rocking, moving the elbow forward or allowing the rope to run between your feet.",
+      "safety": "Confirm the mount and keep feet, clothing and hands clear of the loose return loop and housing. Start at a low setting.",
+      "logging": "Completed extensions per arm; resistance setting",
+      "unilateral": "Match sides or stance duration when performing alternating or unilateral sets.",
+      "relatedExercises": [
+        "cable-triceps-pushdown"
+      ],
+      "panelDescriptions": [
+        "Bent elbow with low chest-height grip",
+        "hand pressed down beside the thigh."
+      ],
+      "accessibleImageDescription": "Q-Rope Alternating Triceps Pressdown. Bent elbow with low chest-height grip; hand pressed down beside the thigh."
+    },
+    "guideStatus": "author draft, visual review available",
+    "artwork": "artwork/q-rope/guide_q_rope_alternating_triceps_pressdown.webp",
+    "status": "author accepted pending owner approval"
+  },
+  {
+    "id": "q-rope-alternating-overhead-triceps-extension",
+    "name": "Q-Rope Alternating Overhead Triceps Extension",
+    "family": "q-rope",
+    "group": "upper",
+    "aliases": [
+      "QRope Alternating Overhead Triceps Extension",
+      "Q Rope Alternating Overhead Triceps Extension"
+    ],
+    "equipment": "Q-Rope, load-rated mount and clear return-strand space",
+    "configuration": "Observed high forward mount. Lateral offset, working line and transfer path unverified.",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "completed reps per side",
+      "load": "NONE",
+      "setting": "Q-Rope device and indexed setting"
+    },
+    "metadata": {
+      "movementPattern": "overhead alternating elbow extension",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [
+        "forearm_flexors"
+      ],
+      "stabilising": [
+        "deltoid_anterior",
+        "obliques"
+      ],
+      "stretched": [],
+      "side": "match sides",
+      "proposedStimulus": "Technique and friction-resisted local endurance or strength, dose dependent",
+      "proposedRecoveryDemand": "Unassigned pending Parts 8A–8D",
+      "programmeSuitability": "Manual only until selected equipment and coaching eligibility are approved"
+    },
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4",
+      "https://qropeusa.com/pages/q-rope",
+      "https://cdn.shopify.com/videos/c/o/v/0772442c07264d99a7bb74adf73c6f8f.mp4",
+      "https://cdn.shopify.com/videos/c/o/v/eecf1788bcd64d3293fbd7a4123430a2.mp4"
+    ],
+    "evidence": "S2 00:20.2–00:23.2 and manufacturer launch clips. See Q_ROPE_RESEARCH.md follow-up.",
+    "guide": {
+      "overview": "Q-Rope Alternating Overhead Triceps Extension uses the portable rope for overhead alternating elbow extension.",
+      "equipment": "Q-Rope, load-rated mount and clear return-strand space",
+      "setup": "Use a stable forward anchor around head height. Set a rope line that stays clear of the head and neck. Raise the working upper arm beside your head and bend that elbow.",
+      "steps": [
+        "Straighten the working elbow without moving the shoulder.",
+        "Exchange hands under control before repeating.",
+        "Keep your ribs settled and stop if the rope path comes near your face."
+      ],
+      "breathing": "Exhale through the working pull, press or stand. Keep breathing through continuous exchanges.",
+      "cues": "Avoid arching, bringing the arm into the rope, or assuming every rack supports this setup.",
+      "commonMistakes": "Avoid arching, bringing the arm into the rope, or assuming every rack supports this setup.",
+      "safety": "Confirm the mount and keep feet, clothing and hands clear of the loose return loop and housing. Start at a low setting.",
+      "logging": "Completed extensions per arm; resistance setting",
+      "unilateral": "Match sides or stance duration when performing alternating or unilateral sets.",
+      "relatedExercises": [
+        "overhead-cable-extension"
+      ],
+      "panelDescriptions": [
+        "Raised upper arm with bent elbow",
+        "elbow extends on the clear working line."
+      ],
+      "accessibleImageDescription": "Q-Rope Alternating Overhead Triceps Extension. Raised upper arm with bent elbow; elbow extends on the clear working line."
+    },
+    "guideStatus": "unverified hypothesis retained for review, not for exercise instruction",
+    "artwork": null,
+    "status": "blocked pending clear offset rope and elbow demonstration",
+    "knownLimitations": [
+      "Manufacturer comparison establishes extension but does not show the near/far rope offsets clearly. Every generated candidate leaves a material rope-path or shoulder-mechanics ambiguity.",
+      "High forward mount is visible, but working-strand lateral offset and independent elbow action are unconfirmed. The shorter alternate clips do not resolve either question."
+    ]
+  },
+  {
+    "id": "q-rope-split-stance-chest-press",
+    "name": "Q-Rope Split-Stance Chest Press",
+    "family": "q-rope",
+    "group": "upper",
+    "aliases": [
+      "QRope Split-Stance Chest Press",
+      "Q Rope Split-Stance Chest Press"
+    ],
+    "equipment": "Q-Rope, load-rated mount and clear return-strand space",
+    "configuration": "High rear mount; rope travels forward",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "completed reps per side",
+      "load": "NONE",
+      "setting": "Q-Rope device and indexed setting"
+    },
+    "metadata": {
+      "movementPattern": "split-stance forward press",
+      "primary": [
+        "pectorals",
+        "triceps"
+      ],
+      "secondary": [
+        "deltoid_anterior"
+      ],
+      "stabilising": [
+        "obliques"
+      ],
+      "stretched": [],
+      "side": "match sides",
+      "proposedStimulus": "Technique and friction-resisted local endurance or strength, dose dependent",
+      "proposedRecoveryDemand": "Unassigned pending Parts 8A–8D",
+      "programmeSuitability": "Manual only until selected equipment and coaching eligibility are approved"
+    },
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4"
+    ],
+    "evidence": "S2 00:11–00:13 and 00:23–00:24",
+    "guide": {
+      "overview": "Q-Rope Split-Stance Chest Press uses the portable rope for split-stance forward press.",
+      "equipment": "Q-Rope, load-rated mount and clear return-strand space",
+      "setup": "Mount the device behind you at upper-chest height. Face away in a split stance and arrange the working line beside the shoulder, clear of your neck.",
+      "steps": [
+        "Grip at chest height with a bent elbow.",
+        "Press forwards without shifting your stance, then return or trade hands smoothly.",
+        "Match sides with the chosen one-sided setup."
+      ],
+      "breathing": "Exhale through the working pull, press or stand. Keep breathing through continuous exchanges.",
+      "cues": "Avoid pressing if the line crosses your neck, shrugging or leaning into a press you cannot control.",
+      "commonMistakes": "Avoid pressing if the line crosses your neck, shrugging or leaning into a press you cannot control.",
+      "safety": "Confirm the mount and keep feet, clothing and hands clear of the loose return loop and housing. Start at a low setting.",
+      "logging": "Count each completed press; per-side for the alternating configuration",
+      "unilateral": "Match sides or stance duration when performing alternating or unilateral sets.",
+      "relatedExercises": [
+        "cable-chest-press"
+      ],
+      "panelDescriptions": [
+        "Chest-height grip in split stance",
+        "arm pressed forwards with both feet still planted."
+      ],
+      "accessibleImageDescription": "Q-Rope Split-Stance Chest Press. Chest-height grip in split stance; arm pressed forwards with both feet still planted."
+    },
+    "guideStatus": "author draft, visual review available",
+    "artwork": "artwork/q-rope/guide_q_rope_split_stance_chest_press.webp",
+    "status": "author accepted pending owner approval"
+  },
+  {
+    "id": "q-rope-low-anchor-squat",
+    "name": "Q-Rope Low-Anchor Squat",
+    "family": "q-rope",
+    "group": "lower",
+    "aliases": [
+      "QRope Low-Anchor Squat",
+      "Q Rope Low-Anchor Squat"
+    ],
+    "equipment": "Q-Rope, load-rated mount and clear return-strand space",
+    "configuration": "Rack anchor near floor; strand diagonally forward and downward from hands",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "one squat and stand per rep",
+      "load": "NONE",
+      "setting": "Q-Rope device and indexed setting"
+    },
+    "metadata": {
+      "movementPattern": "low-anchor squat",
+      "primary": [
+        "quadriceps",
+        "glute_max"
+      ],
+      "secondary": [
+        "adductors"
+      ],
+      "stabilising": [
+        "obliques",
+        "forearm_flexors"
+      ],
+      "stretched": [],
+      "side": "both",
+      "proposedStimulus": "Technique and friction-resisted local endurance or strength, dose dependent",
+      "proposedRecoveryDemand": "Unassigned pending Parts 8A–8D",
+      "programmeSuitability": "Manual only until selected equipment and coaching eligibility are approved"
+    },
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4"
+    ],
+    "evidence": "S2 00:05–00:08",
+    "guide": {
+      "overview": "Q-Rope Low-Anchor Squat uses the portable rope for low-anchor squat.",
+      "equipment": "Q-Rope, load-rated mount and clear return-strand space",
+      "setup": "Face a secure low anchor and take a two-handed grip on the working strand. Stand with feet about shoulder-width apart and the return loop in clear space.",
+      "steps": [
+        "Bend your knees and hips together, keeping the soles planted.",
+        "Stand tall by extending hips and knees and keeping the arms long.",
+        "Reset with controlled rope travel before repeating."
+      ],
+      "breathing": "Exhale through the working pull, press or stand. Keep breathing through continuous exchanges.",
+      "cues": "Avoid yanking with the arms, leaning back at the top or letting the knees drop inward.",
+      "commonMistakes": "Avoid yanking with the arms, leaning back at the top or letting the knees drop inward.",
+      "safety": "Confirm the mount and keep feet, clothing and hands clear of the loose return loop and housing. Start at a low setting.",
+      "logging": "One rep per complete squat and stand; record setting",
+      "unilateral": "Match sides or stance duration when performing alternating or unilateral sets.",
+      "relatedExercises": [
+        "bodyweight-squat"
+      ],
+      "panelDescriptions": [
+        "Hips lowered facing low anchor",
+        "return to standing with arms long and the rope line low in front."
+      ],
+      "accessibleImageDescription": "Q-Rope Low-Anchor Squat. Hips lowered facing low anchor; return to standing with arms long and the rope line low in front."
+    },
+    "guideStatus": "author draft, visual review available",
+    "artwork": "artwork/q-rope/guide_q_rope_low_anchor_squat.webp",
+    "status": "author accepted pending owner approval"
+  },
+  {
+    "id": "q-rope-seated-horizontal-row",
+    "name": "Q-Rope Seated Horizontal Row",
+    "family": "q-rope",
+    "group": "upper",
+    "aliases": [
+      "QRope Seated Horizontal Row",
+      "Q Rope Seated Horizontal Row"
+    ],
+    "equipment": "Q-Rope, load-rated mount and clear return-strand space",
+    "configuration": "Low forward; horizontal near seated height",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "total hand draws",
+      "load": "NONE",
+      "setting": "Q-Rope device and indexed setting"
+    },
+    "metadata": {
+      "movementPattern": "seated horizontal pull",
+      "primary": [
+        "upper_back",
+        "latissimus"
+      ],
+      "secondary": [
+        "biceps",
+        "forearm_flexors"
+      ],
+      "stabilising": [
+        "obliques",
+        "lower_back"
+      ],
+      "stretched": [],
+      "side": "match sides",
+      "proposedStimulus": "Technique and friction-resisted local endurance or strength, dose dependent",
+      "proposedRecoveryDemand": "Unassigned pending Parts 8A–8D",
+      "programmeSuitability": "Manual only until selected equipment and coaching eligibility are approved"
+    },
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4"
+    ],
+    "evidence": "S2 00:00–00:02",
+    "guide": {
+      "overview": "Q-Rope Seated Horizontal Row uses the portable rope for seated horizontal pull.",
+      "equipment": "Q-Rope, load-rated mount and clear return-strand space",
+      "setup": "Sit facing a low forward anchor, with both heels supported and knees softly bent. Take the working strand at about lower-chest height.",
+      "steps": [
+        "Reach forward along the rope, then draw one elbow back towards the ribs.",
+        "Exchange hands evenly, keeping your torso upright."
+      ],
+      "breathing": "Exhale through the working pull, press or stand. Keep breathing through continuous exchanges.",
+      "cues": "Avoid lifting the heels to get leverage or leaning backwards as you pull.",
+      "commonMistakes": "Avoid lifting the heels to get leverage or leaning backwards as you pull.",
+      "safety": "Confirm the mount and keep feet, clothing and hands clear of the loose return loop and housing. Start at a low setting.",
+      "logging": "Count each completed draw and record mount/setting",
+      "unilateral": "Match sides or stance duration when performing alternating or unilateral sets.",
+      "relatedExercises": [
+        "seated-incline-rope-pull",
+        "seated-cable-row"
+      ],
+      "panelDescriptions": [
+        "Seated with forward reach",
+        "draw along a low horizontal rope line with the chest tall."
+      ],
+      "accessibleImageDescription": "Q-Rope Seated Horizontal Row. Seated with forward reach; draw along a low horizontal rope line with the chest tall."
+    },
+    "guideStatus": "author draft, visual review available",
+    "artwork": "artwork/q-rope/guide_q_rope_seated_horizontal_row.webp",
+    "status": "author accepted pending owner approval"
+  },
+  {
+    "id": "q-rope-squat-hold-row",
+    "name": "Q-Rope Squat-Hold Row",
+    "family": "q-rope",
+    "group": "lower",
+    "aliases": [
+      "QRope Squat-Hold Row",
+      "Q Rope Squat-Hold Row"
+    ],
+    "equipment": "Q-Rope, load-rated mount and clear return-strand space",
+    "configuration": "Low forward; horizontal near squat hand height",
+    "logging": {
+      "measurement": "REPS_ONLY",
+      "count": "total hand draws",
+      "load": "NONE",
+      "setting": "Q-Rope device and indexed setting"
+    },
+    "metadata": {
+      "movementPattern": "isometric squat with alternating horizontal pull",
+      "primary": [
+        "upper_back",
+        "latissimus",
+        "quadriceps"
+      ],
+      "secondary": [
+        "biceps",
+        "glute_max",
+        "forearm_flexors"
+      ],
+      "stabilising": [
+        "obliques"
+      ],
+      "stretched": [],
+      "side": "match sides",
+      "proposedStimulus": "Technique and friction-resisted local endurance or strength, dose dependent",
+      "proposedRecoveryDemand": "Unassigned pending Parts 8A–8D",
+      "programmeSuitability": "Manual only until selected equipment and coaching eligibility are approved"
+    },
+    "sources": [
+      "https://qropeusa.com/cdn/shop/videos/c/vp/6eaef39492964aab872b848c775510fb/6eaef39492964aab872b848c775510fb.SD-480p-1.5Mbps-87218225.mp4"
+    ],
+    "evidence": "S2 00:18–00:20",
+    "guide": {
+      "overview": "Q-Rope Squat-Hold Row uses the portable rope for isometric squat with alternating horizontal pull.",
+      "equipment": "Q-Rope, load-rated mount and clear return-strand space",
+      "setup": "Face a low anchor and settle into a squat you can hold with your feet flat. The working strand should run forward just below your chest.",
+      "steps": [
+        "Hold your squat depth as you draw one elbow towards the ribs.",
+        "Advance your other hand to exchange grips and repeat.",
+        "Stand when the set is over."
+      ],
+      "breathing": "Exhale through the working pull, press or stand. Keep breathing through continuous exchanges.",
+      "cues": "Avoid bouncing up to assist a row or letting the loaded line travel under your feet.",
+      "commonMistakes": "Avoid bouncing up to assist a row or letting the loaded line travel under your feet.",
+      "safety": "Confirm the mount and keep feet, clothing and hands clear of the loose return loop and housing. Start at a low setting.",
+      "logging": "Count hand draws or log interval seconds; keep stance consistent",
+      "unilateral": "Match sides or stance duration when performing alternating or unilateral sets.",
+      "relatedExercises": [
+        "standing-horizontal-rope-pull",
+        "deep-squat-hold"
+      ],
+      "panelDescriptions": [
+        "Both scenes retain squat depth",
+        "reaching and pulling arms alternate."
+      ],
+      "accessibleImageDescription": "Q-Rope Squat-Hold Row. Both scenes retain squat depth; reaching and pulling arms alternate."
+    },
+    "guideStatus": "author draft, visual review available",
+    "artwork": "artwork/q-rope/guide_q_rope_squat_hold_row.webp",
+    "status": "author accepted pending owner approval"
+  }
+]
