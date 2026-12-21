@@ -46,10 +46,14 @@ class RunSummaryPresentationTest {
                 }
             }
         }
-        compose.onNodeWithText("Elapsed time").assertExists()
-        compose.onNodeWithText("0:10:00").assertExists()
-        compose.onNodeWithText("10:00/km").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Moving time: 0:08:20").performScrollTo().assertIsDisplayed()
+        // 0.29 UX26-007: a paused run leads with moving time and its own pace; elapsed is labelled.
+        compose.onNodeWithText("Moving time").assertExists()
+        compose.onNodeWithText("0:08:20").assertExists()
+        compose.onNodeWithText("8:20/km").performScrollTo().assertIsDisplayed()
+        compose
+            .onNodeWithText("Elapsed time, including pauses: 0:10:00 · 10:00/km")
+            .performScrollTo()
+            .assertIsDisplayed()
         compose.onNodeWithText("Average recorded heart rate").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("140.0 bpm").assertExists()
         compose.onNodeWithText("Maximum recorded heart rate").performScrollTo().assertIsDisplayed()
@@ -107,7 +111,8 @@ class RunSummaryPresentationTest {
             }
         }
         compose.onNodeWithText("10.2 km").assertExists()
-        compose.onNodeWithText("0:52:41").assertExists()
+        compose.onNodeWithText("0:51:58").assertExists()
+        compose.onNodeWithText("0:52:41", substring = true).assertExists()
         compose.reviewRootCapture(
             androidx.test.core.app.ApplicationProvider.getApplicationContext(),
             "run-summary",

@@ -137,6 +137,7 @@ fun ExerciseDetail(
     formatNumber = ::decimal,
     displaySet = StrengthMeasurements::display,
     technique = { TechniqueSection(it) },
+    illustration = { exercise -> exerciseArtwork(exercise)?.let { art -> { IllustratedMovement(art) } } },
     customMetadata = customMetadata,
     initialSection = section,
     today = java.time.LocalDate.now(),

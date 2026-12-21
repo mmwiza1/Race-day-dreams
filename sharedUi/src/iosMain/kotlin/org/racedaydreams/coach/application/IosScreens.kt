@@ -239,6 +239,7 @@ internal fun IosRouteScreen(
                             route.date,
                             openExercise = { nav.open(IosRoute.ExerciseProgress(it, "Overview")) },
                             openRoutine = { nav.open(IosRoute.Routine(it)) },
+                            openLibrary = { nav.open(IosRoute.Exercises) },
                         ) {
                             nav.back()
                         }

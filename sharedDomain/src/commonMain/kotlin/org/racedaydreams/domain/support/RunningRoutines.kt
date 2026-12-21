@@ -279,7 +279,7 @@ object RunningRoutines {
             ),
             routine(
                 "mobility-five",
-                "5-minute runner mobility",
+                "5-minute mobility",
                 "A flexible way to support comfortable movement.",
                 5,
                 "ankle",
@@ -289,7 +289,7 @@ object RunningRoutines {
             ),
             routine(
                 "mobility-ten",
-                "10-minute runner mobility",
+                "10-minute mobility",
                 "Short general movement practice.",
                 10,
                 "march",

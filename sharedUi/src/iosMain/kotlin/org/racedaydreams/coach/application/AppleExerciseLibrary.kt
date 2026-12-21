@@ -106,6 +106,11 @@ internal fun AppleExerciseLibrary(
                                 }
                             },
                             customMetadata = metadata?.get(id),
+                            illustration = { exercise ->
+                                TechniqueIllustrations.forExercise(exercise)?.let { art ->
+                                    { AppleGuidanceArtwork(art) }
+                                }
+                            },
                         )
                 }
             }

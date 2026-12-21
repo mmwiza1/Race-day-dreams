@@ -245,7 +245,7 @@ class CoachingInteractionTest {
         await("Log strength workout")
         compose.onNodeWithText("Log strength workout").performClick()
 
-        val reuse = compose.onNodeWithText("Use previous sets")
+        val reuse = compose.onNodeWithText("Copy all sets from last time")
         if (context.resources.configuration.fontScale >= 1.5f) reuse.performScrollTo()
         reuse.assertIsDisplayed()
         compose.onNodeWithText("Back Squat").assertExists()
@@ -256,7 +256,7 @@ class CoachingInteractionTest {
         compose.onNodeWithText("Add set").performScrollTo().performClick()
         compose.onNodeWithText("Enter a number for each set measurement.").performScrollTo().assertIsDisplayed()
         compose.reviewRootCapture(context, "strength-entry-error")
-        compose.onNodeWithText("Use last working set values").performScrollTo().performClick()
+        compose.onNodeWithText("Fill in last working weight and reps").performScrollTo().performClick()
         compose.onNodeWithTag("strength-set-draft-1").assertDoesNotExist()
         compose.onNodeWithText("Clear set entry").performScrollTo().performClick()
         reuse.performScrollTo().performClick()

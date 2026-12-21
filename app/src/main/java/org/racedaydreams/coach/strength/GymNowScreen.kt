@@ -16,6 +16,7 @@ fun GymNowScreen(
     onBuild: () -> Unit,
     onBack: () -> Unit,
     plannedDate: LocalDate? = null,
+    openLibrary: (() -> Unit)? = null,
 ) {
     val state by model.state.collectAsStateWithLifecycle()
     SharedGymNowScreen(
@@ -33,6 +34,7 @@ fun GymNowScreen(
         // The Android shell's app bar Back leaves Gym Now, so the overview shows no second Back.
         appBarBack = true,
         exerciseThumbnail = { org.racedaydreams.coach.ExerciseLibraryThumbnail(it) },
+        openLibrary = openLibrary,
     )
 }
 

@@ -3,6 +3,7 @@ package org.racedaydreams.coach
 import android.content.Context
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -52,7 +53,10 @@ class UserExperience029Test {
         }
 
     private fun click(text: String) {
-        await(text)
+        // Buttons are disabled while the previous step saves.
+        compose.waitUntil(40_000) {
+            compose.onAllNodes(hasText(text) and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+        }
         compose.onNodeWithText(text).performScrollTo().performClick()
     }
 
@@ -76,6 +80,7 @@ class UserExperience029Test {
         launch()
         click("Continue your unsaved details")
         await("12.5")
+        capture("03-setup-draft-restored")
         click("Save optional baseline")
         await("Fill gaps or correct this baseline")
         compose.waitUntil(20_000) { setting("baseline.draft") == null }
@@ -89,6 +94,8 @@ class UserExperience029Test {
     @Test
     fun climbersStartFromTheFirstScreenAndHomeShowsTheirUnfinishedSessionUntilItIsGone() {
         launch()
+        await("Go bouldering")
+        capture("01-starting-choices")
         click("Go bouldering")
         await("Bouldering")
         val climbs = SqliteClimbing(AndroidSqlConnection.forApplication(context.applicationContext as android.app.Application))
@@ -97,6 +104,7 @@ class UserExperience029Test {
         launch()
         await("Unfinished bouldering session")
         compose.onNodeWithTag("unfinished-work").assertIsDisplayed()
+        capture("02-home-unfinished-session")
         compose.onNodeWithText("Review session").performClick()
         await("Bouldering")
         climbs.clearDraft()
@@ -108,12 +116,147 @@ class UserExperience029Test {
 
     @Test
     fun runNowOffersTheTreadmillFormWithoutLocation() {
-        SqlitePrimaryFocusRepository(context).save(org.racedaydreams.domain.settings.PrimaryFocus.RUNNING)
+        FeatureStore(context).settingsRepository().putSetting("starting.path", "record")
         launch()
         click("Run now")
+        await("Treadmill run")
+        capture("05-run-now-treadmill")
         click("Treadmill run")
         await("Indoor treadmill run")
         compose.onNodeWithText("Save treadmill run").performScrollTo().assertIsDisplayed()
+    }
+
+    /** UX26-006: a 0.6 km run is a short page; everything else is still there, one tap away. */
+    @Test
+    fun aShortRunIsAShortPageWithItsOtherSectionsOneTapAway() {
+        FeatureStore(context).settingsRepository().putSetting("starting.path", "record")
+        FeatureStore(context).upsertManualActivity(shortRun())
+        launch()
+        click("Progress")
+        click("Run history")
+        compose.waitUntil(40_000) { rows().fetchSemanticsNodes().isNotEmpty() }
+        rows().onFirst().performScrollTo().performClick()
+        compose.waitUntil(40_000) {
+            compose.onAllNodesWithTag("run-summary-metrics").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.waitForIdle()
+        capture("04-run-detail-short-run")
+        compose.onNodeWithText("Average moving pace").assertIsDisplayed()
+        compose.onNodeWithText("Elapsed time, including pauses", substring = true).assertExists()
+        val page =
+            compose
+                .onAllNodes(
+                    SemanticsMatcher.keyIsDefined(
+                        androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange
+                    )
+                )
+                .onFirst()
+                .fetchSemanticsNode()
+        val range =
+            page.config[
+                    androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange]
+        val screens = 1 + range.maxValue() / page.size.height
+        android.util.Log.i("RDD029", "short run detail height: $screens screens")
+        assertTrue("$screens screens", screens < 4)
+        for (tag in listOf("run-detail-compare", "run-detail-notes", "run-detail-manage"))
+            compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun theLibraryIsOneTapFromStrengthAndReachableFromGymNowWithoutStartingAWorkout() {
+        SqlitePrimaryFocusRepository(context)
+            .save(org.racedaydreams.domain.settings.PrimaryFocus.STRENGTH)
+        launch()
+        click("Strength")
+        await("Exercises")
+        capture("06-strength-library-shortcut")
+        click("Exercises")
+        compose.waitUntil(40_000) {
+            compose.onAllNodesWithTag("exercise-search").fetchSemanticsNodes().isNotEmpty()
+        }
+        scenario!!.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        click("Gym now")
+        await("Exercise library")
+        // UX26-029: every Gym Now choice is a full-size, named control.
+        for (choice in listOf("Quick workout", "Exercise library"))
+            compose
+                .onNodeWithText(choice)
+                .performScrollTo()
+                .assertHeightIsAtLeast(48.dp)
+                .assert(
+                    SemanticsMatcher.expectValue(
+                        androidx.compose.ui.semantics.SemanticsProperties.Role,
+                        androidx.compose.ui.semantics.Role.Button,
+                    )
+                )
+        click("Exercise library")
+        compose.waitUntil(40_000) {
+            compose.onAllNodesWithTag("exercise-search").fetchSemanticsNodes().isNotEmpty()
+        }
+        assertEquals(0, unfinishedWorkouts())
+    }
+
+    @Test
+    fun settingsExportsAndRestoresCompleteBackups() {
+        FeatureStore(context).settingsRepository().putSetting("starting.path", "record")
+        launch()
+        await("Run now")
+        compose.onNodeWithContentDescription("Settings").performClick()
+        click("Data and storage")
+        await("Export complete backup")
+        compose.onNodeWithText("Export complete backup").performScrollTo().assertIsEnabled()
+        compose.onNodeWithText("Choose backup to restore").performScrollTo().assertIsEnabled()
+        capture("09-backup-in-settings")
+    }
+
+    private fun unfinishedWorkouts(): Int {
+        val app = context.applicationContext as android.app.Application
+        return org.racedaydreams.storage.SqliteUnfinishedWork(AndroidSqlConnection.forApplication(app)) { false }
+            .read()
+            .size
+    }
+
+    private fun rows() =
+        compose.onAllNodes(hasText("0.6 km", substring = true) and hasClickAction())
+
+    private fun shortRun(): org.racedaydreams.domain.activity.ActivityRecord {
+        val start = Instant.now().minusSeconds(7_200)
+        return org.racedaydreams.domain.activity.ActivityRecord(
+            "ux029-short",
+            org.racedaydreams.domain.activity.SourceIdentity("manual", "ux029-short", null),
+            start,
+            start.plusSeconds(269),
+            java.time.ZoneOffset.UTC,
+            java.time.ZoneOffset.UTC,
+            600.0,
+            java.time.Duration.ofSeconds(220),
+            132.0,
+            148.0,
+            null,
+            null,
+            null,
+            null,
+            emptyList(),
+            emptyList(),
+            null,
+            null,
+        )
+    }
+
+    /** The whole device screen, so the evidence shows what a person sees. */
+    private fun capture(name: String) {
+        compose.waitForIdle()
+        val image =
+            androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
+                .uiAutomation
+                .takeScreenshot() ?: return
+        val folder =
+            java.io.File(context.getExternalFilesDir(null), "user-experience-0.29").apply {
+                mkdirs()
+            }
+        java.io.File(folder, "$name.png").outputStream().use {
+            image.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
+        }
     }
 
     private fun setting(key: String): String? =

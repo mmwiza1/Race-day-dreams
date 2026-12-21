@@ -34,6 +34,7 @@ internal fun AppleGymScreen(
     plannedDate: LocalDate? = null,
     openExercise: ((String) -> Unit)? = null,
     openRoutine: ((String) -> Unit)? = null,
+    openLibrary: (() -> Unit)? = null,
     back: () -> Unit,
 ) {
     val model = session.gym
@@ -67,6 +68,7 @@ internal fun AppleGymScreen(
                 plannedDate = plannedDate,
                 appBarBack = org.racedaydreams.coach.LocalHostProvidesNavigation.current,
                 backHandler = { _, _ -> },
+                openLibrary = openLibrary,
             )
         GymPage.BUILDER ->
             SharedGymWorkoutBuilderScreen(

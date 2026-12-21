@@ -132,7 +132,7 @@ fun RecordedWorkoutRow(
         onClick = onClick,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         shape = RoundedCornerShape(24.dp),
-        modifier = modifier.fillMaxWidth().heightIn(min = 64.dp),
+        modifier = modifier.fillMaxWidth().heightIn(min = 64.dp).buttonRole(),
     ) {
         Row(
             Modifier.padding(horizontal = 16.dp, vertical = 14.dp),

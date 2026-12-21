@@ -996,7 +996,7 @@ class CoachingScreenshotTest {
         compose.waitForIdle()
         await("Log strength workout")
         click("Log strength workout")
-        compose.onNodeWithText("Use previous sets").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Copy all sets from last time").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Last time").assertIsDisplayed()
         compose.onNode(hasText("Log strength workout") and isHeading()).assertIsDisplayed()
         capture("strength-log-previous")

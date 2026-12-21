@@ -552,35 +552,61 @@ private fun SplitSummary(
     // One borderless panel holds both disciplines at the same depth, as Home's hybrid day does:
     // the same glyph disc, label, figure and last date for each, in its discipline colour.
     // Side by side on phones; stacked at very large text so neither figure is squeezed.
-    val stacked = LocalDensity.current.fontScale >= 1.5f
+    val large = LocalDensity.current.fontScale >= 1.5f
+    val figures =
+        listOfNotNull(
+            if (week.runs == 0) "No runs" else plural(week.runs, "run"),
+            if (workouts == 0) "None yet" else plural(workouts, "workout"),
+            (if (climbedThisWeek == 0) "None yet" else plural(climbedThisWeek, "session")).takeIf {
+                bouldering != null
+            },
+        )
     Panel(
         Modifier.testTag("progress-hybrid-summary"),
         contentPadding = PaddingValues(vertical = 20.dp),
     ) {
-        if (stacked) {
-            running(Modifier.fillMaxWidth())
-            HorizontalDivider(
-                Modifier.padding(horizontal = 20.dp),
-                color = MaterialTheme.colorScheme.outlineVariant,
-            )
-            strength(Modifier.fillMaxWidth())
-            if (bouldering != null) {
-                HorizontalDivider(
-                    Modifier.padding(horizontal = 20.dp),
-                    color = MaterialTheme.colorScheme.outlineVariant,
-                )
-                bouldering(Modifier.fillMaxWidth())
-            }
-        } else
-            Row(Modifier.height(IntrinsicSize.Min)) {
-                running(Modifier.weight(1f))
-                VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                strength(Modifier.weight(1f))
-                if (bouldering != null) {
-                    VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                    bouldering(Modifier.weight(1f))
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            // The words that must stay whole are the count, its unit and the discipline.
+            val column = maxWidth / figures.size - (if (figures.size > 2) 24.dp else 40.dp) - 1.dp
+            val whole =
+                wordsFit(
+                    column,
+                    MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                    figures,
+                ) &&
+                    wordsFit(
+                        column,
+                        MaterialTheme.typography.labelLarge,
+                        listOf("Running", "Strength") +
+                            if (figures.size > 2) listOf("Climbing") else emptyList(),
+                    )
+            if (large || !whole)
+                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    running(Modifier.fillMaxWidth())
+                    HorizontalDivider(
+                        Modifier.padding(horizontal = 20.dp),
+                        color = MaterialTheme.colorScheme.outlineVariant,
+                    )
+                    strength(Modifier.fillMaxWidth())
+                    if (bouldering != null) {
+                        HorizontalDivider(
+                            Modifier.padding(horizontal = 20.dp),
+                            color = MaterialTheme.colorScheme.outlineVariant,
+                        )
+                        bouldering(Modifier.fillMaxWidth())
+                    }
                 }
-            }
+            else
+                Row(Modifier.height(IntrinsicSize.Min)) {
+                    running(Modifier.weight(1f))
+                    VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    strength(Modifier.weight(1f))
+                    if (bouldering != null) {
+                        VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                        bouldering(Modifier.weight(1f))
+                    }
+                }
+        }
     }
 }
 
@@ -831,7 +857,8 @@ fun SharedStrengthDashboard(
                 StrengthLink.GYM_NOW.title to { open(StrengthLink.GYM_NOW) }
             else null,
         secondary =
-            listOf(StrengthLink.LOG, StrengthLink.PROGRAMME)
+            // UX26-026: the exercise library is one tap away, beside the programme.
+            listOf(StrengthLink.LOG, StrengthLink.PROGRAMME, StrengthLink.EXERCISES)
                 .filter { it in links }
                 .map { link -> link.title to { open(link) } },
     )
@@ -953,7 +980,7 @@ fun SharedStrengthDashboard(
 
     MoreDetail(
         listOf(
-                "Train" to listOf(StrengthLink.EXERCISES, StrengthLink.BOULDERING),
+                "Train" to listOf(StrengthLink.BOULDERING),
                 "Records & trends" to
                     listOf(StrengthLink.ANALYTICS, StrengthLink.PBS, StrengthLink.MILESTONES),
                 "Recovery" to listOf(StrengthLink.RECOVERY),
@@ -1017,11 +1044,20 @@ internal class Kpi(
 internal fun KpiGrid(tiles: List<Kpi>) {
     val large = LocalDensity.current.fontScale >= 1.5f
     BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val figure =
+            MaterialTheme.typography.headlineMedium.copy(
+                fontFeatureSettings = "tnum",
+                fontWeight = FontWeight.Bold,
+            )
+        val whole: @Composable (Int) -> Boolean = { count ->
+            wordsFit((maxWidth - 12.dp * (count - 1)) / count, figure, tiles.map { it.value })
+        }
         val columns =
             when {
                 large -> 1
-                maxWidth >= 600.dp -> 4
-                else -> 2
+                maxWidth >= 600.dp && whole(4) -> 4
+                whole(2) -> 2
+                else -> 1
             }
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             for (row in tiles.chunked(columns)) Row(
@@ -1072,7 +1108,7 @@ private fun KpiTile(tile: Kpi, modifier: Modifier) {
     if (click != null)
         Surface(
             onClick = click,
-            modifier = tagged.heightIn(min = 48.dp),
+            modifier = tagged.heightIn(min = 48.dp).buttonRole(),
             color = Color.Transparent,
         ) {
             content()
@@ -1173,7 +1209,7 @@ private fun <T> MoreDetail(
             for (link in links) Surface(
                 onClick = { open(link) },
                 color = Color.Transparent,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().buttonRole(),
             ) {
                 Row(
                     Modifier.fillMaxWidth()
@@ -1187,7 +1223,8 @@ private fun <T> MoreDetail(
                         Text(
                             summary(link),
                             style = MaterialTheme.typography.bodySmall,
-                            maxLines = 2,
+                            maxLines =
+                                if (LocalDensity.current.fontScale > 1f) Int.MAX_VALUE else 2,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }

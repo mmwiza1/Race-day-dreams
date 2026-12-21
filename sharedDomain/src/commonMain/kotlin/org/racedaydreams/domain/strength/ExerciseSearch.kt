@@ -14,7 +14,9 @@ object ExerciseSearch {
         archived: Set<String>,
     ): List<StrengthExercise> {
         val q = normal(query)
-        val found = exercises.filter { it.id() !in archived && rank(it, q) < 7 }
+        val available = exercises.filter { it.id() !in archived }
+        val found = available.filter { rank(it, q) < 7 }
+        if (found.isEmpty() && q.isNotEmpty()) return similar(available, q, favourites)
         return Immutable.copyList(
             found.sortedWith(
                 compareBy<StrengthExercise> { rank(it, q) }
@@ -27,6 +29,88 @@ object ExerciseSearch {
                     .thenBy { it.id() }
             )
         )
+    }
+
+    /**
+     * True when nothing matches [query] directly, so any results are similar spellings. A direct
+     * match always wins: similar names are never mixed in with it (0.29, UX26-018).
+     */
+    @JvmStatic
+    fun approximate(exercises: List<StrengthExercise>, query: String?): Boolean {
+        val q = normal(query)
+        return q.isNotEmpty() && exercises.none { rank(it, q) < 7 }
+    }
+
+    /** Names and aliases in which every query word is present, allowing a typing slip. */
+    private fun similar(
+        exercises: List<StrengthExercise>,
+        query: String,
+        favourites: Set<String>,
+    ): List<StrengthExercise> {
+        val wanted = words(query)
+        if (wanted.isEmpty()) return emptyList()
+        return Immutable.copyList(
+            exercises
+                .mapNotNull { exercise -> slips(exercise, wanted)?.let { exercise to it } }
+                .sortedWith(
+                    compareBy<Pair<StrengthExercise, Int>> { it.second }
+                        .thenBy { if (it.first.id() in favourites) 0 else 1 }
+                        .thenBy { if (it.first.estimateOneRepMax()) 0 else 1 }
+                        .thenBy { it.first.name() }
+                        .thenBy { it.first.id() }
+                )
+                .map { it.first }
+        )
+    }
+
+    /** Fewest slips needed for any one of the exercise's names, or null when none is close. */
+    private fun slips(exercise: StrengthExercise, wanted: List<String>): Int? {
+        val names =
+            listOf(exercise.name()) + ExerciseCatalog.definition(exercise.id())?.aliases().orEmpty()
+        return names
+            .mapNotNull { name ->
+                val present = words(normal(name))
+                var total = 0
+                for (word in wanted) total +=
+                    present.mapNotNull { distance(word, it) }.minOrNull() ?: return@mapNotNull null
+                total
+            }
+            .minOrNull()
+    }
+
+    private fun words(text: String): List<String> =
+        text.split(' ', '-', '/', '(', ')', ',').filter { it.isNotEmpty() }
+
+    /**
+     * Typing slips between a query word and a name word, or null when too far apart. Short words
+     * must match exactly and the first letter must agree, so "row" never finds "raise" and a slip
+     * cannot turn one movement into another. A partly typed word is compared with the same length
+     * of the name.
+     */
+    private fun distance(query: String, word: String): Int? {
+        if (word.startsWith(query)) return 0
+        val allowed =
+            when {
+                query.length < 4 -> return null
+                query.length < 8 -> 1
+                else -> 2
+            }
+        if (query[0] != word[0]) return null
+        return listOf(word, word.take(query.length))
+            .minOf { edits(query, it) }
+            .takeIf { it <= allowed }
+    }
+
+    /** Insertions, deletions, substitutions and swaps of neighbouring letters. */
+    private fun edits(a: String, b: String): Int {
+        val d = Array(a.length + 1) { i -> IntArray(b.length + 1) { j -> if (i == 0) j else i } }
+        for (i in 1..a.length) for (j in 1..b.length) {
+            val same = if (a[i - 1] == b[j - 1]) 0 else 1
+            d[i][j] = minOf(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + same)
+            if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1])
+                d[i][j] = minOf(d[i][j], d[i - 2][j - 2] + 1)
+        }
+        return d[a.length][b.length]
     }
 
     private fun normal(value: String?): String =
