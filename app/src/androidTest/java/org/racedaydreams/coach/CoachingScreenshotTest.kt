@@ -3264,11 +3264,11 @@ class CoachingScreenshotTest {
                         compose
                             .onNodeWithTag("progression-review")
                             .performScrollToNode(
-                                hasText("suggested new weight reference is 82 kg", substring = true)
+                                hasText("suggested new weight reference is 82.5 kg", substring = true)
                             )
                         compose
                             .onNode(
-                                hasText("suggested new weight reference is 82 kg", substring = true)
+                                hasText("suggested new weight reference is 82.5 kg", substring = true)
                             )
                             .assertIsDisplayed()
                         compose
@@ -3285,7 +3285,7 @@ class CoachingScreenshotTest {
                             .assertIsDisplayed()
                         compose
                             .onNode(
-                                hasText("suggested new weight reference is 82 kg", substring = true)
+                                hasText("suggested new weight reference is 82.5 kg", substring = true)
                             )
                             .assertIsDisplayed()
                         capture("strength-programme-progression-weight$suffix")
@@ -3368,7 +3368,7 @@ class CoachingScreenshotTest {
                         .onFirst()
                         .performScrollTo()
                         .assertIsDisplayed()
-                    compose.onNodeWithText("82 kg recorded · 6 repetitions").assertDoesNotExist()
+                    compose.onNodeWithText("82.5 kg recorded · 6 repetitions").assertDoesNotExist()
                     capture("strength-programme-progression-evidence$suffix")
                     // The evidence is one tall lazy item. Align its last actual set using
                     // measured content coordinates: scrolling to its final paragraph can
