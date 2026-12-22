@@ -84,6 +84,7 @@ class FeatureNavigationTest {
                 "welcome",
                 "home",
                 "weekly",
+                "check-in",
                 "routines",
                 "routine/{id}?related={related}",
                 "run-now",
