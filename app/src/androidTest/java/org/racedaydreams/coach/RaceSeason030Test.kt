@@ -74,7 +74,7 @@ class RaceSeason030Test {
         compose.onNodeWithText("How did Past go?").assertExists()
         compose.onNodeWithText("Hard, close to my best").performScrollTo().performClick()
         compose.onNodeWithText("I ran it").performScrollTo().performClick()
-        assertEquals(RaceState.COMPLETED to RaceEffort.HARD, saved.last().run { state to effort })
+        assertEquals(RaceState.COMPLETED to RaceEffort.HARD, saved.last().let { it.state to it.effort })
         compose.onNodeWithText("Two main goals close together").assertExists()
         compose.onAllNodesWithText("Edit race")[0].performScrollTo().performClick()
         compose.onNodeWithText("B · Important").performScrollTo().performClick()
