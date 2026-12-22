@@ -29,6 +29,7 @@ reliability debt, PA26-003 and PA26-004 catalogue and equipment limits, and the 
 - [ ] Version 0.29.0-test1 / 44 in one commit, with `docs/RELEASE_0_29_0.md`.
 - [ ] Full release CI green on the exact PR head: Android API 28/35/36, optimised build, canonical
       screenshots, Apple device compile, shared tests and simulator UI tests.
+- [ ] The four locally inconclusive tests named in the implementation report pass.
 - [ ] iOS sources changed here compile: `AppleHistoryScreen`, `AppleRecordingScreen`,
       `AppleRunningPlan`, `IosScreens`, `AppleGymScreen`, `AppleExerciseLibrary`.
 - [ ] Signed in-place upgrade from the published 0.28.0-test1 / 43 APK keeps every row and setting.

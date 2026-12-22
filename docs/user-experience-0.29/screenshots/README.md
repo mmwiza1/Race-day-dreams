@@ -11,7 +11,7 @@ and pulled with adb. Data is synthetic. These are not physical-device or iOS ren
 | File | Kind | Finding | Shows |
 | --- | --- | --- | --- |
 | `00-run-detail-0.28-baseline` | Screen | UX26-006, 007 | **Before:** the same run on the 0.28 source, elapsed time first |
-| `01-starting-choices` | Screen | PA26-009 | Four starting choices, including Go bouldering |
+| `01-starting-choices` | Screen | PA26-009 | Starting choices, including Go bouldering (the fifth is below the fold) |
 | `02-home-unfinished-session` | Screen | UX26-005 | Home after a relaunch with an unfinished climb |
 | `03-setup-draft-restored` | Screen | UX26-034 | Setup answers restored after a relaunch |
 | `04-run-detail-short-run` | Screen | UX26-006, 007 | A paused 0.6 km run, summary first, moving pace |

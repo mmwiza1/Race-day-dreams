@@ -2675,7 +2675,9 @@ class CoachingScreenshotTest {
             await("Dream Route · ${route.name()}")
             // Later sections start collapsed, so the page would end before the landmarks heading
             // could reach the top of the capture. Open the next one, as a reader would.
-            compose.onNodeWithTag("run-detail-notes").performScrollTo().performClick()
+            compose
+                .onNodeWithTag("run-detail-notes")
+                .performSemanticsAction(SemanticsActions.OnClick)
             await("Change shoe assignment")
             alignHeading("Dream Route · ${route.name()}")
         }
