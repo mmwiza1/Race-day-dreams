@@ -222,5 +222,229 @@
     "source_bytes": 1228948,
     "source_sha256": "7cfe65c0a29ef2cbca6040b17926f02332416b0877f078978910397e1781cfaa",
     "provenance": "OpenAI ImageGen exec-02247de8-b041-43de-a906-7c559ade51b8.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "plank-dumbbell-pull-through",
+    "name": "Plank dumbbell pull-through",
+    "batch": "C-stability",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Dumbbell moves across the floor from outside one palm to the opposite side while the planted palm and both feet remain visible. Removed a reversed arrow.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 94,
+    "asset": "assets/guide_plank_dumbbell_pull_through.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 40158,
+    "sha256": "6e1dd79cab0c596aab8354d696d4e6e4808ced4446decbade90fcb630223a12b",
+    "source": "source/plank-dumbbell-pull-through.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1604085,
+    "source_sha256": "882155cef9f87361c9d101c3b1cf4a834d19eb5f3ef3f75654913d8f5c86cf7c",
+    "provenance": "OpenAI ImageGen exec-5b26042f-7086-4f5e-a1e0-d36c2bb5a81a.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "bear-plank-shoulder-tap",
+    "name": "Bear plank shoulder taps",
+    "batch": "C-stability",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Clear bent-knee hover and contralateral shoulder touch, with the other palm grounded. The guide specifies alternating sides.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 94,
+    "asset": "assets/guide_bear_plank_shoulder_tap.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 32132,
+    "sha256": "aad62d7e31c0a020bda7bb19383cf6aa3cc99291b752af9dee3363eaa9a09a0c",
+    "source": "source/bear-plank-shoulder-tap.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1585842,
+    "source_sha256": "2cb301efd7034566ac82effbd5a49f4df8c5f45f6cd099d2174320ba8a14938f",
+    "provenance": "OpenAI ImageGen exec-ad8dd90e-3c1e-4b44-9346-0000eebef88b.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "lateral-bear-crawl",
+    "name": "Lateral bear crawl",
+    "batch": "C-stability",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Front-oblique progression moves laterally without pivoting torso direction. Arrows mark sideways travel and guide cues the opposite pair.",
+    "scores": {
+      "anatomy": 23,
+      "rendering": 19,
+      "consistency": 18,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 92,
+    "asset": "assets/guide_lateral_bear_crawl.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 42776,
+    "sha256": "0cfd2e7d37b49180a0bdb2081ea70c79b7ed932d80520461aafecf6a36fab105",
+    "source": "source/lateral-bear-crawl.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1568936,
+    "source_sha256": "703ecf50a9cd8eda613d981245f89afaf085c06503f97b98e67abd80c9523f5f",
+    "provenance": "OpenAI ImageGen exec-902947b6-f05d-42f7-9ea8-73602854cc6a.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "half-kneeling-pallof-press",
+    "name": "Half-kneeling Pallof press",
+    "batch": "C-stability",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Revised camera shows the sideways cable and clear forward extension. One knee remains on the pad and torso square.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 20,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 95,
+    "asset": "assets/guide_half_kneeling_pallof_press.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 47230,
+    "sha256": "b4d1195a6c56d61b7411b0215d2618c978e40914ad1b31ba39857cb271307ebd",
+    "source": "source/half-kneeling-pallof-press.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1590593,
+    "source_sha256": "69e4d90f2ce640e2e78fea612da612ffbe87c72f6fe893d5f2c45cb27680acf4",
+    "provenance": "OpenAI ImageGen exec-e36f09ea-5c93-4aa6-9eea-0318d4700c80.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "pallof-press-overhead-reach",
+    "name": "Pallof press with overhead reach",
+    "batch": "C-stability",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Three phases preserve one anchor height and one D handle, with a controlled diagonal line on the overhead finish.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 20,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 95,
+    "asset": "assets/guide_pallof_press_overhead_reach.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 53968,
+    "sha256": "379aed4e1f5d626b653cdb7255728fe2dd798c8d9b7e19a63e7074de251c7ec5",
+    "source": "source/pallof-press-overhead-reach.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1373824,
+    "source_sha256": "f303e045cb9d970d8226916a1a7fdeea1c44def55ce51ca18bb8cd16e7c7d3a2",
+    "provenance": "OpenAI ImageGen exec-5220e44a-7f8c-4736-8ca0-275f45312683.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "stability-ball-plank-knee-tuck",
+    "name": "Stability ball plank knee tuck",
+    "batch": "C-stability",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Both shins use the ball and both palms stay planted. Knees flex under the hips without turning the finish into a pike.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 94,
+    "asset": "assets/guide_stability_ball_plank_knee_tuck.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 36188,
+    "sha256": "6a0564cfc8603a1e7ef01addb0e1352b0ae310833ae3d771aedfa33f3d5cb79e",
+    "source": "source/stability-ball-plank-knee-tuck.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1508166,
+    "source_sha256": "425c8969432bef3133df9a240efe6f7397493fdc3149f5e661a0cd0d9cf955ea",
+    "provenance": "OpenAI ImageGen exec-a3a782d8-e0a8-4a8d-bd4e-30f37f3e88b9.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "side-plank-reach-through",
+    "name": "Side plank reach-through",
+    "batch": "C-stability",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Supporting forearm and feet remain fixed and hips raised while the free arm passes below the trunk.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 94,
+    "asset": "assets/guide_side_plank_reach_through.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 33442,
+    "sha256": "df1aadc4fa18f3add484c69306424f432d8cca2a9f4372088150c665f455b3cd",
+    "source": "source/side-plank-reach-through.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1511134,
+    "source_sha256": "53eb5d27ebab735237761aea678d51a29d46e50edb7215a6dfff81e3c313b8e5",
+    "provenance": "OpenAI ImageGen exec-9de95fc4-0ad2-4e63-b6ca-d40607ac6902.png with approved Bulgarian split squat and athlete sheet"
   }
 ]

@@ -18,7 +18,7 @@ number	group	request	disposition	existing_ids	proposed_id	rationale
 17	C	Plank dumbbell pull-through	new	plank-shoulder-tap,dumbbell-row	plank-dumbbell-pull-through	Closed-chain three-point support while dragging across the floor. No row.
 18	C	High plank shoulder taps	equivalent	plank-shoulder-tap		Already explicitly named in search aliases, guide and illustration. Preserve reps and ID.
 19	C	Bear plank shoulder taps	new	bear-plank,plank-shoulder-tap	bear-plank-shoulder-tap	Quadruped hover and reduced base differ from tall-plank taps.
-20	C	Bear crawl	covered	bear-crawl		Existing low alternating forward crawl, conditioning duration and art.
+20	C	Bear crawl	covered	bear-crawl		Existing low alternating forward crawl, distance profile and art.
 21	C	Lateral bear crawl	new	bear-crawl	lateral-bear-crawl	Low lateral travel with hand and foot coordination and explicit sets per direction.
 22	C	Half-kneeling Pallof press	new	pallof-press,banded-pallof-press	half-kneeling-pallof-press	Half-kneeling base changes pelvic control. Adopt chest-height cable for the initial configuration.
 23	C	Pallof press with overhead reach	new	pallof-press	pallof-press-overhead-reach	Chest press continues into a vertical arm reach without cable-driven rotation or lumbar extension.

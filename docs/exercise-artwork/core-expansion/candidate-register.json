@@ -23,6 +23,14 @@
           "BENCH",
           "DUMBBELLS"
         ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "BENCH",
+              "DUMBBELLS"
+            ]
+          }
+        ],
         "training_purposes": [
           "horizontal pull",
           "anti-rotation"
@@ -42,7 +50,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
         },
         "measurement": {
           "profile": "LOAD_REPS",
@@ -56,10 +65,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "candidate only after controlled unloaded diagonal support",
+        "automatic_generation": "candidate_after_integration_validation",
         "analytics": {
           "comparable_pb": "configuration-specific load/reps",
           "comparable_weighted_volume": true,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "One arm rows while the opposite leg extends to challenge pelvic control.",
@@ -104,6 +115,13 @@
         "equipment": [
           "KETTLEBELLS"
         ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "KETTLEBELLS"
+            ]
+          }
+        ],
         "training_purposes": [
           "hinge"
         ],
@@ -123,7 +141,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "LOAD_REPS",
@@ -137,10 +156,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "candidate general strength accessory",
+        "automatic_generation": "candidate_after_integration_validation",
         "analytics": {
           "comparable_pb": "configuration-specific load/reps",
           "comparable_weighted_volume": true,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A wide-stance deadlift with a single kettlebell centred between the feet.",
@@ -186,6 +207,13 @@
         "equipment": [
           "RESISTANCE_BAND"
         ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "RESISTANCE_BAND"
+            ]
+          }
+        ],
         "training_purposes": [
           "squat"
         ],
@@ -204,7 +232,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -218,10 +247,12 @@
         },
         "recovery_demand": "low",
         "programme_suitability": "candidate low-load accessory",
+        "automatic_generation": "candidate_after_integration_validation",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A mini-loop increases the demand to keep the knees tracking throughout a paused squat.",
@@ -267,6 +298,14 @@
           "BENCH",
           "DUMBBELLS"
         ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "BENCH",
+              "DUMBBELLS"
+            ]
+          }
+        ],
         "training_purposes": [
           "horizontal push",
           "anti-rotation"
@@ -285,7 +324,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
         },
         "measurement": {
           "profile": "LOAD_REPS",
@@ -299,10 +339,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "candidate strength accessory after stable bench control",
+        "automatic_generation": "candidate_after_integration_validation",
         "analytics": {
           "comparable_pb": "configuration-specific load/reps",
           "comparable_weighted_volume": true,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A flat press with one dumbbell and a stable square torso.",
@@ -345,6 +387,11 @@
         "category": "Strength",
         "region": "FULL",
         "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
         "training_purposes": [
           "anti-extension",
           "anti-rotation"
@@ -363,7 +410,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -377,10 +425,12 @@
         },
         "recovery_demand": "low",
         "programme_suitability": "candidate after stable forearm plank",
+        "automatic_generation": "candidate_after_integration_validation",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "Small repeated hip extensions during a stable forearm plank.",
@@ -424,6 +474,11 @@
         "category": "Strength",
         "region": "FULL",
         "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
         "training_purposes": [
           "lateral flexion",
           "hip flexion"
@@ -441,7 +496,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -455,10 +511,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "manual until athlete controls short range",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A side-lying curl bringing both legs and the ribcage toward each other around the bottom hip.",
@@ -503,6 +561,13 @@
         "equipment": [
           "DUMBBELLS"
         ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "DUMBBELLS"
+            ]
+          }
+        ],
         "training_purposes": [
           "vertical push",
           "anti-extension"
@@ -522,7 +587,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "LOAD_REPS",
@@ -536,10 +602,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "candidate after controlled overhead rotation",
+        "automatic_generation": "candidate_after_integration_validation",
         "analytics": {
           "comparable_pb": "configuration-specific load/reps",
           "comparable_weighted_volume": true,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A standing press that rotates both forearms as the dumbbells rise.",
@@ -585,6 +653,13 @@
         "equipment": [
           "WEIGHT_PLATE"
         ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "WEIGHT_PLATE"
+            ]
+          }
+        ],
         "training_purposes": [
           "anti-extension",
           "hip flexion control"
@@ -603,7 +678,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
         },
         "measurement": {
           "profile": "LOAD_REPS",
@@ -617,10 +693,12 @@
         },
         "recovery_demand": "low",
         "programme_suitability": "manual until stable plate hold demonstrated",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A stationary two-hand plate hold with alternating leg reaches and head supported.",
@@ -663,6 +741,11 @@
         "category": "Strength",
         "region": "FULL",
         "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
         "training_purposes": [
           "anti-extension"
         ],
@@ -680,7 +763,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -694,10 +778,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "manual until static hollow shape is controlled",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A small rocking movement in which the rib-to-pelvis shape stays set.",
@@ -785,6 +871,13 @@
         "equipment": [
           "AB_WHEEL"
         ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "AB_WHEEL"
+            ]
+          }
+        ],
         "training_purposes": [
           "anti-extension"
         ],
@@ -802,7 +895,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -816,10 +910,12 @@
         },
         "recovery_demand": "high",
         "programme_suitability": "manual only, after full controlled kneeling rollout",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A feet-supported rollout with a long lever from toes to hands.",
@@ -890,6 +986,11 @@
         "category": "Strength",
         "region": "FULL",
         "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
         "training_purposes": [
           "anti-extension"
         ],
@@ -907,7 +1008,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "DURATION",
@@ -921,10 +1023,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "candidate only after conventional plank",
+        "automatic_generation": "candidate_after_integration_validation",
         "analytics": {
           "comparable_pb": "exercise-specific repetitions or hold duration only after form and equipment are comparable",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A forearm hold with elbows placed in front of the shoulders to lengthen the lever.",
@@ -998,6 +1102,14 @@
           "SLIDERS",
           "SLIDING_SURFACE"
         ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "SLIDERS",
+              "SLIDING_SURFACE"
+            ]
+          }
+        ],
         "training_purposes": [
           "anti-extension"
         ],
@@ -1015,7 +1127,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -1029,10 +1142,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "manual until plank control is demonstrated",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A forearm plank that translates back and forward on foot sliders.",
@@ -1105,6 +1220,13 @@
         "equipment": [
           "EXERCISE_BALL"
         ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "EXERCISE_BALL"
+            ]
+          }
+        ],
         "training_purposes": [
           "anti-extension",
           "anti-rotation"
@@ -1123,7 +1245,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -1137,10 +1260,12 @@
         },
         "recovery_demand": "high",
         "programme_suitability": "manual only after stable ball plank",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "Small circles with both forearms supported on a stability ball while the trunk stays still.",
@@ -1213,6 +1338,13 @@
         "equipment": [
           "EXERCISE_BALL"
         ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "EXERCISE_BALL"
+            ]
+          }
+        ],
         "training_purposes": [
           "anti-extension"
         ],
@@ -1230,7 +1362,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -1244,10 +1377,12 @@
         },
         "recovery_demand": "low",
         "programme_suitability": "candidate with ball and short controlled range",
+        "automatic_generation": "candidate_after_integration_validation",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A kneeling forearm rollout on a stability ball with a scalable lever.",
@@ -1318,6 +1453,11 @@
         "category": "Strength",
         "region": "FULL",
         "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
         "training_purposes": [
           "anti-extension",
           "integrated stability"
@@ -1336,7 +1476,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -1350,10 +1491,12 @@
         },
         "recovery_demand": "low",
         "programme_suitability": "candidate after stable high plank",
+        "automatic_generation": "candidate_after_integration_validation",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A stationary hand walk from standing into high plank and back.",
@@ -1427,6 +1570,13 @@
         "equipment": [
           "DUMBBELLS"
         ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "DUMBBELLS"
+            ]
+          }
+        ],
         "training_purposes": [
           "anti-rotation",
           "anti-extension"
@@ -1446,7 +1596,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
         },
         "measurement": {
           "profile": "LOAD_REPS",
@@ -1460,10 +1611,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "manual after high plank control",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A cross-body drag under a high plank, with the weight kept on the floor.",
@@ -1484,7 +1637,36 @@
         }
       },
       "artwork": {
-        "status": "candidate generation or visual review pending"
+        "id": "plank-dumbbell-pull-through",
+        "name": "Plank dumbbell pull-through",
+        "batch": "C-stability",
+        "status": "author-reviewed; owner approval pending",
+        "review": "Dumbbell moves across the floor from outside one palm to the opposite side while the planted palm and both feet remain visible. Removed a reversed arrow.",
+        "scores": {
+          "anatomy": 24,
+          "rendering": 19,
+          "consistency": 19,
+          "mechanics": 19,
+          "identity": 9,
+          "composition": 4
+        },
+        "score_total": 94,
+        "asset": "assets/guide_plank_dumbbell_pull_through.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "webp_quality": 84,
+        "bytes": 40158,
+        "sha256": "6e1dd79cab0c596aab8354d696d4e6e4808ced4446decbade90fcb630223a12b",
+        "source": "source/plank-dumbbell-pull-through.png",
+        "source_dimensions": [
+          1536,
+          1024
+        ],
+        "source_bytes": 1604085,
+        "source_sha256": "882155cef9f87361c9d101c3b1cf4a834d19eb5f3ef3f75654913d8f5c86cf7c",
+        "provenance": "OpenAI ImageGen exec-5b26042f-7086-4f5e-a1e0-d36c2bb5a81a.png with approved Bulgarian split squat and athlete sheet"
       }
     },
     {
@@ -1521,6 +1703,11 @@
         "category": "Strength",
         "region": "FULL",
         "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
         "training_purposes": [
           "anti-rotation",
           "integrated stability"
@@ -1540,7 +1727,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -1554,10 +1742,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "manual until knee hover is stable",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "An alternating shoulder touch in a compact knee hover.",
@@ -1578,7 +1768,36 @@
         }
       },
       "artwork": {
-        "status": "candidate generation or visual review pending"
+        "id": "bear-plank-shoulder-tap",
+        "name": "Bear plank shoulder taps",
+        "batch": "C-stability",
+        "status": "author-reviewed; owner approval pending",
+        "review": "Clear bent-knee hover and contralateral shoulder touch, with the other palm grounded. The guide specifies alternating sides.",
+        "scores": {
+          "anatomy": 24,
+          "rendering": 19,
+          "consistency": 19,
+          "mechanics": 19,
+          "identity": 9,
+          "composition": 4
+        },
+        "score_total": 94,
+        "asset": "assets/guide_bear_plank_shoulder_tap.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "webp_quality": 84,
+        "bytes": 32132,
+        "sha256": "aad62d7e31c0a020bda7bb19383cf6aa3cc99291b752af9dee3363eaa9a09a0c",
+        "source": "source/bear-plank-shoulder-tap.png",
+        "source_dimensions": [
+          1536,
+          1024
+        ],
+        "source_bytes": 1585842,
+        "source_sha256": "2cb301efd7034566ac82effbd5a49f4df8c5f45f6cd099d2174320ba8a14938f",
+        "provenance": "OpenAI ImageGen exec-ad8dd90e-3c1e-4b44-9346-0000eebef88b.png with approved Bulgarian split squat and athlete sheet"
       }
     },
     {
@@ -1590,7 +1809,7 @@
         "bear-crawl"
       ],
       "proposed_id": "",
-      "rationale": "Existing low alternating forward crawl, conditioning duration and art.",
+      "rationale": "Existing low alternating forward crawl, distance profile and art.",
       "artwork": {
         "status": "existing reuse",
         "asset": "../../../app/src/main/res/drawable-nodpi/guide_bear_crawl.webp"
@@ -1614,6 +1833,11 @@
         "category": "Conditioning",
         "region": "FULL",
         "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
         "training_purposes": [
           "anti-rotation",
           "integrated stability"
@@ -1634,7 +1858,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
         },
         "measurement": {
           "profile": "DISTANCE",
@@ -1648,10 +1873,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "manual until local space and competence known",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "exclude_conditioning"
         },
         "guide": {
           "overview": "A low lateral crawl that moves hand and opposite foot in small coordinated steps.",
@@ -1672,7 +1899,36 @@
         }
       },
       "artwork": {
-        "status": "candidate generation or visual review pending"
+        "id": "lateral-bear-crawl",
+        "name": "Lateral bear crawl",
+        "batch": "C-stability",
+        "status": "author-reviewed; owner approval pending",
+        "review": "Front-oblique progression moves laterally without pivoting torso direction. Arrows mark sideways travel and guide cues the opposite pair.",
+        "scores": {
+          "anatomy": 23,
+          "rendering": 19,
+          "consistency": 18,
+          "mechanics": 19,
+          "identity": 9,
+          "composition": 4
+        },
+        "score_total": 92,
+        "asset": "assets/guide_lateral_bear_crawl.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "webp_quality": 84,
+        "bytes": 42776,
+        "sha256": "0cfd2e7d37b49180a0bdb2081ea70c79b7ed932d80520461aafecf6a36fab105",
+        "source": "source/lateral-bear-crawl.png",
+        "source_dimensions": [
+          1536,
+          1024
+        ],
+        "source_bytes": 1568936,
+        "source_sha256": "703ecf50a9cd8eda613d981245f89afaf085c06503f97b98e67abd80c9523f5f",
+        "provenance": "OpenAI ImageGen exec-902947b6-f05d-42f7-9ea8-73602854cc6a.png with approved Bulgarian split squat and athlete sheet"
       }
     },
     {
@@ -1697,6 +1953,14 @@
           "CABLE_STATION",
           "CABLE_HANDLE"
         ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "CABLE_STATION",
+              "CABLE_HANDLE"
+            ]
+          }
+        ],
         "training_purposes": [
           "anti-rotation"
         ],
@@ -1714,7 +1978,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
         },
         "measurement": {
           "profile": "LOAD_REPS",
@@ -1728,10 +1993,12 @@
         },
         "recovery_demand": "low",
         "programme_suitability": "candidate if cable and stable stance available",
+        "automatic_generation": "candidate_after_integration_validation",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A chest-height anti-rotation press from one knee and the opposite front foot.",
@@ -1752,7 +2019,36 @@
         }
       },
       "artwork": {
-        "status": "candidate generation or visual review pending"
+        "id": "half-kneeling-pallof-press",
+        "name": "Half-kneeling Pallof press",
+        "batch": "C-stability",
+        "status": "author-reviewed; owner approval pending",
+        "review": "Revised camera shows the sideways cable and clear forward extension. One knee remains on the pad and torso square.",
+        "scores": {
+          "anatomy": 24,
+          "rendering": 19,
+          "consistency": 19,
+          "mechanics": 20,
+          "identity": 9,
+          "composition": 4
+        },
+        "score_total": 95,
+        "asset": "assets/guide_half_kneeling_pallof_press.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "webp_quality": 84,
+        "bytes": 47230,
+        "sha256": "b4d1195a6c56d61b7411b0215d2618c978e40914ad1b31ba39857cb271307ebd",
+        "source": "source/half-kneeling-pallof-press.png",
+        "source_dimensions": [
+          1536,
+          1024
+        ],
+        "source_bytes": 1590593,
+        "source_sha256": "69e4d90f2ce640e2e78fea612da612ffbe87c72f6fe893d5f2c45cb27680acf4",
+        "provenance": "OpenAI ImageGen exec-e36f09ea-5c93-4aa6-9eea-0318d4700c80.png with approved Bulgarian split squat and athlete sheet"
       }
     },
     {
@@ -1776,6 +2072,14 @@
           "CABLE_STATION",
           "CABLE_HANDLE"
         ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "CABLE_STATION",
+              "CABLE_HANDLE"
+            ]
+          }
+        ],
         "training_purposes": [
           "anti-rotation",
           "anti-extension"
@@ -1794,7 +2098,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
         },
         "measurement": {
           "profile": "LOAD_REPS",
@@ -1808,10 +2113,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "manual until Pallof and overhead control demonstrated",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A resisted front press followed by an overhead reach while facing away from the cable's pull direction.",
@@ -1832,7 +2139,36 @@
         }
       },
       "artwork": {
-        "status": "candidate generation or visual review pending"
+        "id": "pallof-press-overhead-reach",
+        "name": "Pallof press with overhead reach",
+        "batch": "C-stability",
+        "status": "author-reviewed; owner approval pending",
+        "review": "Three phases preserve one anchor height and one D handle, with a controlled diagonal line on the overhead finish.",
+        "scores": {
+          "anatomy": 24,
+          "rendering": 19,
+          "consistency": 19,
+          "mechanics": 20,
+          "identity": 9,
+          "composition": 4
+        },
+        "score_total": 95,
+        "asset": "assets/guide_pallof_press_overhead_reach.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "webp_quality": 84,
+        "bytes": 53968,
+        "sha256": "379aed4e1f5d626b653cdb7255728fe2dd798c8d9b7e19a63e7074de251c7ec5",
+        "source": "source/pallof-press-overhead-reach.png",
+        "source_dimensions": [
+          1536,
+          1024
+        ],
+        "source_bytes": 1373824,
+        "source_sha256": "f303e045cb9d970d8226916a1a7fdeea1c44def55ce51ca18bb8cd16e7c7d3a2",
+        "provenance": "OpenAI ImageGen exec-5220e44a-7f8c-4736-8ca0-275f45312683.png with approved Bulgarian split squat and athlete sheet"
       }
     },
     {
@@ -1856,6 +2192,13 @@
         "equipment": [
           "EXERCISE_BALL"
         ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "EXERCISE_BALL"
+            ]
+          }
+        ],
         "training_purposes": [
           "hip flexion",
           "anti-extension"
@@ -1875,7 +2218,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -1889,10 +2233,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "manual after stability ball plank control",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A prone hand-supported plank where both knees roll toward the chest on a ball.",
@@ -1913,7 +2259,36 @@
         }
       },
       "artwork": {
-        "status": "candidate generation or visual review pending"
+        "id": "stability-ball-plank-knee-tuck",
+        "name": "Stability ball plank knee tuck",
+        "batch": "C-stability",
+        "status": "author-reviewed; owner approval pending",
+        "review": "Both shins use the ball and both palms stay planted. Knees flex under the hips without turning the finish into a pike.",
+        "scores": {
+          "anatomy": 24,
+          "rendering": 19,
+          "consistency": 19,
+          "mechanics": 19,
+          "identity": 9,
+          "composition": 4
+        },
+        "score_total": 94,
+        "asset": "assets/guide_stability_ball_plank_knee_tuck.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "webp_quality": 84,
+        "bytes": 36188,
+        "sha256": "6a0564cfc8603a1e7ef01addb0e1352b0ae310833ae3d771aedfa33f3d5cb79e",
+        "source": "source/stability-ball-plank-knee-tuck.png",
+        "source_dimensions": [
+          1536,
+          1024
+        ],
+        "source_bytes": 1508166,
+        "source_sha256": "425c8969432bef3133df9a240efe6f7397493fdc3149f5e661a0cd0d9cf955ea",
+        "provenance": "OpenAI ImageGen exec-a3a782d8-e0a8-4a8d-bd4e-30f37f3e88b9.png with approved Bulgarian split squat and athlete sheet"
       }
     },
     {
@@ -1977,6 +2352,11 @@
         "category": "Strength",
         "region": "FULL",
         "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
         "training_purposes": [
           "trunk rotation",
           "anti-lateral flexion"
@@ -1995,7 +2375,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -2009,10 +2390,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "manual until static side plank is controlled",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A forearm side plank with a controlled reach under the chest.",
@@ -2033,7 +2416,36 @@
         }
       },
       "artwork": {
-        "status": "candidate generation or visual review pending"
+        "id": "side-plank-reach-through",
+        "name": "Side plank reach-through",
+        "batch": "C-stability",
+        "status": "author-reviewed; owner approval pending",
+        "review": "Supporting forearm and feet remain fixed and hips raised while the free arm passes below the trunk.",
+        "scores": {
+          "anatomy": 24,
+          "rendering": 19,
+          "consistency": 19,
+          "mechanics": 19,
+          "identity": 9,
+          "composition": 4
+        },
+        "score_total": 94,
+        "asset": "assets/guide_side_plank_reach_through.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "webp_quality": 84,
+        "bytes": 33442,
+        "sha256": "df1aadc4fa18f3add484c69306424f432d8cca2a9f4372088150c665f455b3cd",
+        "source": "source/side-plank-reach-through.png",
+        "source_dimensions": [
+          1536,
+          1024
+        ],
+        "source_bytes": 1511134,
+        "source_sha256": "53eb5d27ebab735237761aea678d51a29d46e50edb7215a6dfff81e3c313b8e5",
+        "provenance": "OpenAI ImageGen exec-9de95fc4-0ad2-4e63-b6ca-d40607ac6902.png with approved Bulgarian split squat and athlete sheet"
       }
     },
     {
@@ -2055,6 +2467,11 @@
         "category": "Strength",
         "region": "FULL",
         "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
         "training_purposes": [
           "anti-lateral flexion",
           "hip abduction"
@@ -2073,7 +2490,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -2087,10 +2505,12 @@
         },
         "recovery_demand": "high",
         "programme_suitability": "manual until stable forearm side plank",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "Repeated top-leg abduction while the trunk stays raised in a forearm side plank.",
@@ -2133,6 +2553,11 @@
         "category": "Strength",
         "region": "FULL",
         "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
         "training_purposes": [
           "anti-lateral flexion",
           "hip abduction"
@@ -2152,7 +2577,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
         },
         "measurement": {
           "profile": "DURATION",
@@ -2166,10 +2592,12 @@
         },
         "recovery_demand": "high",
         "programme_suitability": "manual only, shoulder and hip control required",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "exercise-specific repetitions or hold duration only after form and equipment are comparable",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A static five-point visual star with the top arm and top leg raised on one hand and one foot.",
@@ -2215,6 +2643,14 @@
           "CABLE_STATION",
           "CABLE_HANDLE"
         ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "CABLE_STATION",
+              "CABLE_HANDLE"
+            ]
+          }
+        ],
         "training_purposes": [
           "trunk rotation"
         ],
@@ -2233,7 +2669,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
         },
         "measurement": {
           "profile": "LOAD_REPS",
@@ -2247,10 +2684,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "manual after resisted rotation control",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "Controlled high-to-low diagonal rotation from both knees.",
@@ -2296,6 +2735,14 @@
           "CABLE_STATION",
           "CABLE_HANDLE"
         ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "CABLE_STATION",
+              "CABLE_HANDLE"
+            ]
+          }
+        ],
         "training_purposes": [
           "trunk rotation",
           "integrated stability"
@@ -2314,7 +2761,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
         },
         "measurement": {
           "profile": "LOAD_REPS",
@@ -2328,10 +2776,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "manual until controlled pivot",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A standing diagonal cable lift from the stack-side hip toward the opposite shoulder or above.",
@@ -2376,6 +2826,13 @@
         "equipment": [
           "DUMBBELLS"
         ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "DUMBBELLS"
+            ]
+          }
+        ],
         "training_purposes": [
           "lateral flexion"
         ],
@@ -2392,7 +2849,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
         },
         "measurement": {
           "profile": "LOAD_REPS",
@@ -2406,10 +2864,12 @@
         },
         "recovery_demand": "low",
         "programme_suitability": "candidate low-load accessory with controlled range",
+        "automatic_generation": "candidate_after_integration_validation",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A small controlled side bend from standing with one dumbbell.",
@@ -2451,6 +2911,11 @@
         "category": "Strength",
         "region": "FULL",
         "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
         "training_purposes": [
           "trunk rotation"
         ],
@@ -2467,7 +2932,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -2481,10 +2947,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "manual until dead bug and rotation control",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "An airborne-knee rotational drill distinct from resting both feet on the floor.",
@@ -2554,6 +3022,11 @@
         "category": "Strength",
         "region": "FULL",
         "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
         "training_purposes": [
           "anti-extension",
           "hip flexion"
@@ -2572,7 +3045,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -2586,10 +3060,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "manual until pelvis stays quiet",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "Small alternating vertical kicks with long legs and a quiet trunk.",
@@ -2632,6 +3108,11 @@
         "category": "Strength",
         "region": "FULL",
         "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
         "training_purposes": [
           "anti-extension",
           "hip flexion control"
@@ -2651,7 +3132,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -2665,10 +3147,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "manual until stable leg hover",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "Horizontal open-and-cross leg action from a supine hover.",
@@ -2710,6 +3194,11 @@
         "category": "Strength",
         "region": "FULL",
         "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
         "training_purposes": [
           "trunk flexion",
           "hip flexion"
@@ -2727,7 +3216,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -2741,10 +3231,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "candidate after balanced seated tuck",
+        "automatic_generation": "candidate_after_integration_validation",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A seated balance that alternates a long-leg reach and a two-knee tuck.",
@@ -2786,6 +3278,11 @@
         "category": "Strength",
         "region": "FULL",
         "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
         "training_purposes": [
           "trunk flexion"
         ],
@@ -2802,7 +3299,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -2816,10 +3314,12 @@
         },
         "recovery_demand": "low",
         "programme_suitability": "candidate bodyweight accessory",
+        "automatic_generation": "candidate_after_integration_validation",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A short crunch reaching up toward nearly vertical feet.",
@@ -2864,6 +3364,13 @@
         "equipment": [
           "WEIGHT_PLATE"
         ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "WEIGHT_PLATE"
+            ]
+          }
+        ],
         "training_purposes": [
           "trunk flexion"
         ],
@@ -2879,7 +3386,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "LOAD_REPS",
@@ -2893,10 +3401,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "manual configuration after unloaded crunch control",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A short floor crunch with a plate held against the chest and feet grounded.",
@@ -2916,6 +3426,7 @@
           "regression": "Use unloaded floor crunch"
         }
       },
+      "configuration_dependency": "Exercise-level measurement profiles cannot currently switch between loaded and unloaded configurations. Preserve floor-crunch history and validate a configuration-aware profile or revisit the catalogue decision before shipping.",
       "artwork": {
         "status": "candidate generation or visual review pending"
       }
@@ -2955,6 +3466,13 @@
         "equipment": [
           "PULL_UP_BAR"
         ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "PULL_UP_BAR"
+            ]
+          }
+        ],
         "training_purposes": [
           "trunk rotation",
           "hip flexion"
@@ -2974,7 +3492,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -2988,10 +3507,12 @@
         },
         "recovery_demand": "high",
         "programme_suitability": "manual only with adequate hanging grip",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A hanging knee raise that adds a controlled pelvic curl toward alternating sides.",
@@ -3036,6 +3557,13 @@
         "equipment": [
           "PARALLEL_BARS"
         ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "PARALLEL_BARS"
+            ]
+          }
+        ],
         "training_purposes": [
           "hip flexion",
           "anti-extension"
@@ -3055,7 +3583,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "DURATION",
@@ -3069,10 +3598,12 @@
         },
         "recovery_demand": "high",
         "programme_suitability": "manual only after tuck and single-leg support control",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "exercise-specific repetitions or hold duration only after form and equipment are comparable",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "An isometric straight-leg seat on parallel bars with feet unsupported.",
@@ -3116,6 +3647,13 @@
         "equipment": [
           "PARALLEL_BARS"
         ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "PARALLEL_BARS"
+            ]
+          }
+        ],
         "training_purposes": [
           "hip flexion",
           "anti-extension"
@@ -3134,7 +3672,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "DURATION",
@@ -3148,10 +3687,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "manual or supervised progression",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "exercise-specific repetitions or hold duration only after form and equipment are comparable",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A bent-knee support hold that shortens the lever of an L-sit.",
@@ -3221,6 +3762,11 @@
         "category": "Strength",
         "region": "FULL",
         "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
         "training_purposes": [
           "posterior trunk endurance"
         ],
@@ -3237,7 +3783,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -3251,10 +3798,12 @@
         },
         "recovery_demand": "low",
         "programme_suitability": "candidate low-load accessory",
+        "automatic_generation": "candidate_after_integration_validation",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A small unloaded chest lift with legs and pelvis supported.",
@@ -3297,6 +3846,11 @@
         "category": "Strength",
         "region": "FULL",
         "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
         "training_purposes": [
           "posterior trunk endurance",
           "integrated stability"
@@ -3315,7 +3869,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -3329,10 +3884,12 @@
         },
         "recovery_demand": "low",
         "programme_suitability": "candidate low-range accessory",
+        "automatic_generation": "candidate_after_integration_validation",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A small alternating opposite-arm and leg lift with the trunk resting prone.",
@@ -3377,6 +3934,14 @@
           "BENCH",
           "SECURE_FOOT_ANCHOR"
         ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "BENCH",
+              "SECURE_FOOT_ANCHOR"
+            ]
+          }
+        ],
         "training_purposes": [
           "posterior trunk endurance"
         ],
@@ -3393,7 +3958,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "DURATION",
@@ -3407,10 +3973,12 @@
         },
         "recovery_demand": "high",
         "programme_suitability": "manual only with verified secure setup",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "exercise-specific repetitions or hold duration only after form and equipment are comparable",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "Horizontal torso hold with pelvis supported and feet securely stabilised.",
@@ -3470,6 +4038,13 @@
         "equipment": [
           "RESISTANCE_BAND"
         ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "RESISTANCE_BAND"
+            ]
+          }
+        ],
         "training_purposes": [
           "anti-rotation",
           "integrated stability"
@@ -3488,7 +4063,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -3502,10 +4078,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "manual until unloaded bird dog is stable",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "Opposite arm and leg extend against a long band linking the working hand and foot.",
@@ -3548,6 +4126,11 @@
         "category": "Strength",
         "region": "FULL",
         "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
         "training_purposes": [
           "posterior trunk endurance",
           "shoulder control"
@@ -3566,7 +4149,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -3580,10 +4164,12 @@
         },
         "recovery_demand": "low",
         "programme_suitability": "candidate light shoulder accessory",
+        "automatic_generation": "candidate_after_integration_validation",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A slow prone arm sweep from overhead to the hips while legs and pelvis remain supported.",
@@ -3626,6 +4212,11 @@
         "category": "Strength",
         "region": "UPPER",
         "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
         "training_purposes": [
           "vertical push"
         ],
@@ -3644,7 +4235,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -3658,10 +4250,12 @@
         },
         "recovery_demand": "moderate",
         "programme_suitability": "candidate only after stable basic push-up",
+        "automatic_generation": "candidate_after_integration_validation",
         "analytics": {
           "comparable_pb": "exercise-specific repetitions or hold duration only after form and equipment are comparable",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "An inverted-V press that challenges a more vertical pressing pattern without external equipment.",
@@ -3719,6 +4313,11 @@
         "category": "Strength",
         "region": "UPPER",
         "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
         "training_purposes": [
           "horizontal pull"
         ],
@@ -3737,7 +4336,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -3751,10 +4351,12 @@
         },
         "recovery_demand": "low",
         "programme_suitability": "manual only, secure structural support cannot be inferred",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A light bilateral leaning row against a verified rigid doorway support.",
@@ -3798,6 +4400,11 @@
         "category": "Strength",
         "region": "UPPER",
         "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
         "training_purposes": [
           "elbow extension"
         ],
@@ -3814,7 +4421,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "REPS_ONLY",
@@ -3828,10 +4436,12 @@
         },
         "recovery_demand": "low",
         "programme_suitability": "manual until secure support is explicitly available",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "exercise-specific repetitions or hold duration only after form and equipment are comparable",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A hands-supported elbow-extension exercise using body angle instead of weights.",
@@ -3874,6 +4484,11 @@
         "category": "Strength",
         "region": "UPPER",
         "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
         "training_purposes": [
           "elbow flexion isometric"
         ],
@@ -3890,7 +4505,8 @@
           "sides": [
             "LEFT",
             "RIGHT"
-          ]
+          ],
+          "side_behavior": "Display both sides."
         },
         "measurement": {
           "profile": "DURATION",
@@ -3904,10 +4520,12 @@
         },
         "recovery_demand": "low",
         "programme_suitability": "manual household accessory only",
+        "automatic_generation": "manual_only",
         "analytics": {
           "comparable_pb": "progress history only",
           "comparable_weighted_volume": false,
-          "estimated_1rm": false
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
         },
         "guide": {
           "overview": "A voluntary elbow-flexion isometric against a nonelastic towel held under the feet.",
