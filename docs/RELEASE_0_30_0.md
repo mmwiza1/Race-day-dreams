@@ -16,8 +16,13 @@ One programme for several races, training that fits around your other sports, an
 - A strength day without a programme now says so and helps you create one.
 - After 7 to 13 days without running, the weekly review can offer an easier way back. If you said you were unwell or in pain, it waits until you say you are better.
 - Long runs take a smaller share of the week for people who run three days.
-- Adding an easy running day no longer removes your weekly faster session.
 - One successful try on a new problem starts as a flash. You can change it.
+
+## Fixes
+
+- Adding an easy running day no longer removes your weekly faster session.
+- Bouldering now appears on Home and in the calendar with your other training.
+- A strength day no longer looks like a rest day when it has no programme.
 
 ## Your data
 
