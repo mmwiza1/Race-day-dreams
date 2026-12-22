@@ -5,6 +5,7 @@ import androidx.compose.runtime.*
 import kotlinx.datetime.TimeZone
 import org.racedaydreams.coach.*
 import org.racedaydreams.domain.UnitSystem
+import org.racedaydreams.domain.coaching.goalFor
 import org.racedaydreams.domain.presentation.CalendarData
 import org.racedaydreams.domain.presentation.StrengthPrescriptionText
 import org.racedaydreams.domain.time.CalendarDates
@@ -125,7 +126,7 @@ internal fun AppleCalendar(
                         org.racedaydreams.coach.RunningPreparationPanel(
                             session.services.preparation,
                             workout,
-                            plan.goalSnapshot().raceGoal().distance().kilometres(),
+                            plan.goalFor(workout, state.races).distance().kilometres(),
                             state.activities,
                             state.strengthSessions,
                             onGuide = openExercise,

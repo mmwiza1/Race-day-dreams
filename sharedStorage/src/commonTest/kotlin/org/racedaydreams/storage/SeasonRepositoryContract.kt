@@ -145,11 +145,8 @@ abstract class SeasonRepositoryContract {
     @Test
     fun backupRoundTripsAndOlderBackupsKeepTheirOneRace() = storage { season, _ ->
         season.saveRace(
-            race("done", day(2, 7)).copy(
-                state = RaceState.COMPLETED,
-                activityId = "rdd:1",
-                effort = RaceEffort.HARD,
-            ),
+            race("done", day(2, 7))
+                .copy(state = RaceState.COMPLETED, activityId = "rdd:1", effort = RaceEffort.HARD),
             today,
         )
         season.saveRace(race("next", day(5, 16), RacePriority.B), today)
@@ -171,9 +168,7 @@ abstract class SeasonRepositoryContract {
         season.replaceFromBackup(SeasonArchiveJson.decode(saved), null)
         assertEquals(saved, SeasonArchiveJson.element(season.snapshot()))
         // A field from a newer format is refused, not dropped.
-        assertFails {
-            SeasonArchiveJson.decode(JsonObject(saved + ("future" to JsonPrimitive(1))))
-        }
+        assertFails { SeasonArchiveJson.decode(JsonObject(saved + ("future" to JsonPrimitive(1)))) }
         season.replaceFromBackup(null, profile(goal(RaceDistance.TEN_K, day(4, 18), "Only")))
         val only = season.season().races.single()
         assertEquals("Only", only.title)

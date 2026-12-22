@@ -122,6 +122,13 @@ sealed class IosRoute(
 
     data object Race : IosRoute("Race day", ColourDiscipline.RUNNING, "RACE")
 
+    /** 0.30: Race Day for one chosen race. */
+    data class RaceDay(val raceId: String) :
+        IosRoute("Race day", ColourDiscipline.RUNNING, "RACE_DAY")
+
+    /** 0.30: the race season. */
+    data object Races : IosRoute("Your races", ColourDiscipline.RUNNING, "RACES")
+
     data object RunningTrends :
         IosRoute("Training trends", ColourDiscipline.PROGRESS, "RUNNING_TRENDS")
 
@@ -255,6 +262,9 @@ sealed class IosRoute(
                 "ACTIVITY",
                 "SETTINGS",
                 "SHOES",
+                // 0.30 additions, with no former page.
+                "RACE_DAY",
+                "RACES",
             )
 
         /** One representative route per former page (arguments are sample values). */
@@ -298,6 +308,8 @@ sealed class IosRoute(
                 Activity("run"),
                 Settings,
                 Shoes,
+                RaceDay("race"),
+                Races,
             )
     }
 }

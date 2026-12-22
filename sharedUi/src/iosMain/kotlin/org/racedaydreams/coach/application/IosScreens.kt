@@ -187,7 +187,18 @@ internal fun IosRouteScreen(
                 session,
                 openWorkout = { nav.open(IosRoute.Calendar(workoutId = it)) },
                 openStrength = { nav.open(IosRoute.Calendar(strengthDate = it.toString())) },
+                openRaces = { nav.open(IosRoute.Races) },
             )
+        IosRoute.Races ->
+            SharedRaceSeason(
+                state,
+                AppleCalendarDates,
+                remember(session) { RaceSeasonActions(session.services.runningPlan) },
+                openRaceDay = { nav.open(IosRoute.RaceDay(it)) },
+                setUpGoal = { nav.open(IosRoute.Plan) },
+            ) { label, value, change ->
+                AppleDateField(label, "$label (YYYY-MM-DD)", value, change)
+            }
         IosRoute.Weekly -> AppleWeeklyReview(session, state) { nav.open(IosRoute.Plan) }
         IosRoute.Baseline ->
             AppleBaselineSummary(
@@ -427,7 +438,8 @@ internal fun IosRouteScreen(
                 back = { nav.back() },
                 openRun = openActivity,
             )
-        IosRoute.Race ->
+        IosRoute.Race,
+        is IosRoute.RaceDay ->
             SharedRaceDay(
                 state,
                 AppleCalendarDates.today(),
@@ -444,6 +456,8 @@ internal fun IosRouteScreen(
                 routine = { nav.open(IosRoute.Routine(it)) },
                 preparation = session.services.preparation,
                 openExercise = { nav.open(IosRoute.ExerciseProgress(it, "Overview")) },
+                raceId = (route as? IosRoute.RaceDay)?.raceId,
+                allRaces = { nav.open(IosRoute.Races) },
                 checklist = { goal ->
                     SharedRaceChecklist(
                         goal,
@@ -698,6 +712,7 @@ internal fun iosQuickRoute(state: CoachUiState, route: String): IosRoute? =
             else null
         }
         route == "goals" -> IosRoute.Plan
+        route == "races" -> IosRoute.Races
         route == "bouldering" -> IosRoute.Bouldering
         route.startsWith("activity/") -> IosRoute.Activity(route.removePrefix("activity/"))
         route.startsWith("gym/session/") -> {

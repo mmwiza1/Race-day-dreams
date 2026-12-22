@@ -11,6 +11,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.racedaydreams.domain.PaceCalculator
 import org.racedaydreams.domain.RaceGoal
+import org.racedaydreams.domain.coaching.goalFor
 import org.racedaydreams.domain.presentation.CalendarData
 import org.racedaydreams.domain.race.RacePredictionEngine
 import org.racedaydreams.domain.race.RaceStrategyEngine
@@ -79,6 +80,14 @@ internal fun closingPaceForTarget(
     return if (kilometres > 0 && remaining > 0) remaining / kilometres else null
 }
 
+/** The chosen race, else the next one, else the last one still without an outcome. */
+internal fun raceDayRace(state: CoachUiState, today: LocalDate, id: String?) =
+    state.season.let { season ->
+        season.races.firstOrNull { it.id == id }
+            ?: season.next(today)
+            ?: season.unresolved(today).lastOrNull()
+    }
+
 @Composable
 fun SharedRaceDay(
     state: CoachUiState,
@@ -92,14 +101,17 @@ fun SharedRaceDay(
     checklist: @Composable (RaceGoal) -> Unit = {},
     preparation: org.racedaydreams.coach.application.PreparationSettingsCoordinator? = null,
     openExercise: ((String) -> Unit)? = null,
+    /** 0.30: the race to show; null means the next one. */
+    raceId: String? = null,
+    allRaces: (() -> Unit)? = null,
 ) = CoachPage {
-    val goal = state.profile?.raceGoal()
+    val selected = raceDayRace(state, today, raceId)
+    val goal = selected?.goal ?: state.profile?.raceGoal()
     val raceDate = goal?.raceDate()
     if (goal == null || raceDate == null) {
         ScreenHeader(Discipline.RUNNING, Glyph.FLAG, "Your race", "Race Day")
-        QuietNote(
-            "Add a dated race goal in Settings to prepare for an event. Recording works without a race."
-        )
+        QuietNote("Add a race with a date to prepare for an event. Recording works without a race.")
+        allRaces?.let { CoachButton("Your races", it) }
         return@CoachPage
     }
     val metres = goal.distance().kilometres() * 1000
@@ -223,24 +235,27 @@ fun SharedRaceDay(
     }
     val race =
         state.currentPlan?.plan()?.workouts()?.firstOrNull {
-            it.category() == org.racedaydreams.domain.WorkoutCategory.RACE
+            it.category() == org.racedaydreams.domain.WorkoutCategory.RACE &&
+                it.date() == raceDate &&
+                it.distanceKm() == goal.distance().kilometres()
         }
-    if (race != null && state.currentPlan?.goalSnapshot()?.raceGoal() == goal)
+    // The recording follows this race's own target, so an outdated programme cannot start it.
+    val linked = race != null && state.currentPlan?.goalFor(race, state.races) == goal
+    if (linked)
         HeroPrimaryAction(Discipline.RUNNING, "Prepare / start race") {
-            start(state.currentPlan!!.id(), race.id(), hilly)
+            start(state.currentPlan!!.id(), race!!.id(), hilly)
         }
     else
         QuietNote(
-            "Create or explicitly rebuild the programme for this goal before linking Race Day. Free recording remains available from Home; no goal is changed automatically."
+            "This race is not in your programme yet. Update the programme in Your races to link Race Day. You can still record a run from Home."
         )
     // 0.26 Part 9E: the linked race gets the same optional preparation as any planned run. A
     // recorded warm-up jog stays its own activity and never counts toward the race result.
     val preparedRace =
-        race != null &&
+        linked &&
             preparation != null &&
-            state.currentPlan?.goalSnapshot()?.raceGoal() == goal &&
             days >= 0 &&
-            state.activities.none { it.plannedWorkoutId() == race.id() }
+            state.activities.none { it.plannedWorkoutId() == race!!.id() }
     if (preparedRace)
         RunningPreparationPanel(
             preparation!!,
@@ -261,6 +276,9 @@ fun SharedRaceDay(
                 )
             }
         ActionRow("Add or view official result", onClick = results)
+        allRaces?.let { open ->
+            ActionRow("Your races", "Add, edit or reprioritise races", onClick = open)
+        }
     }
     if (days in 0L..7L) {
         checklist(goal)

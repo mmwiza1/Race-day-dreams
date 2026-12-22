@@ -15,7 +15,17 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.29.0-test1 / 44 published and verified
+## Current checkpoint — 0.30 hybrid coaching and bouldering (in progress)
+
+- Branch `feature/0.30-hybrid-coaching-bouldering`, one draft PR, every commit `[skip ci]`. No version
+  change, release CI, merge or publication until the owner approves after 13C.
+- 13A done: races, season planner, running policies, schema 21, backup 15, `Your races` screen.
+  Docs: `docs/hybrid-coaching-0.30/` (REMEDIATION_REGISTER, POLICY_DECISIONS, ARCHITECTURE_NOTES, simulation/).
+- 13B next: hybrid coordination, check-in, bouldering on Home/Calendar, projects, flash, gym days.
+  Storage for these already exists in `SqliteSeason`. 13C: validation, screenshots, report, then stop.
+- Android instrumented tests added in 13A compile but have not run yet.
+
+## Previous checkpoint — 0.29.0-test1 / 44 published and verified
 
 - PR #84 merged as `54ca736b9` (clean title, no skip marker); `main` run 50999568459 published the Latest
   Development Build after the signed 43 → 44 upgrade passed (65 rows, every preference and 6 diagnostic

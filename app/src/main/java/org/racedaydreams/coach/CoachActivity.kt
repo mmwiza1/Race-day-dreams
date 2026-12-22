@@ -470,6 +470,7 @@ private fun routeDiscipline(route: String?): ColourDiscipline? {
                 "spontaneous-run",
                 "run-now",
                 "race",
+                "races",
                 "race-run",
                 "baseline",
                 "assessment",

@@ -11,6 +11,7 @@ import org.racedaydreams.domain.PlannedWorkout
 import org.racedaydreams.domain.WorkoutCategory
 import org.racedaydreams.domain.WorkoutSegment
 import org.racedaydreams.domain.coaching.WorkoutDecision
+import org.racedaydreams.domain.coaching.goalFor
 import org.racedaydreams.domain.presentation.CalendarData
 import org.racedaydreams.domain.presentation.StrengthPrescriptionText
 import org.racedaydreams.domain.strength.*
@@ -205,7 +206,7 @@ object TrainingWidget {
                         running(
                             workout,
                             DisplayUnits.imperial(state),
-                            run?.goalSnapshot()?.raceGoal()?.distance()?.label(),
+                            run?.goalFor(workout, state.races)?.distance()?.label(),
                         )
                     }
             }

@@ -333,16 +333,36 @@ private fun RunningTodayScreen(
 
     // 3. The race the plan builds towards: a milestone, high enough to motivate.
     state.profile?.raceGoal()?.let { goal ->
-        val raceDate = goal.raceDate()
+        // 0.30: the next race, or one that has passed and still needs its outcome.
+        val next =
+            state.season.let { season ->
+                season.unresolved(currentDate).lastOrNull() ?: season.next(currentDate)
+            }
+        val main = state.season.primary(currentDate)
+        val raceDate = next?.date ?: goal.raceDate()
         if (raceDate != null) {
             val days = raceDate.toEpochDay() - currentDate.toEpochDay()
             CountdownCard(
                 days,
                 homeRaceCountdownLabel(days),
-                goal.raceName().ifBlank { goal.distance().label() },
+                next?.title ?: goal.raceName().ifBlank { goal.distance().label() },
                 presentation.friendlyDate(raceDate),
-                race,
+                if (days < 0 && next != null && hasRoute("races")) ({ quick("races") }) else race,
             )
+            if (state.races.size > 1 && hasRoute("races"))
+                ActionGroup(null) {
+                    ActionRow(
+                        "Your races",
+                        main
+                            ?.takeIf { it.id != next?.id }
+                            ?.let {
+                                "Main race: ${it.title} · ${daysAway(it.date.toEpochDay() - currentDate.toEpochDay()).lowercase()}"
+                            } ?: "${state.season.ahead(currentDate).size} coming up",
+                        tag = "home-races",
+                    ) {
+                        quick("races")
+                    }
+                }
         } else
             Panel {
                 Text("Current goal", style = MaterialTheme.typography.labelLarge)
@@ -352,7 +372,7 @@ private fun RunningTodayScreen(
     }
 
     // UX26-003: the Plan screen's readiness verdict, beside the countdown it qualifies.
-    HomeFeasibilityNotice(state, { quick("goals") }, acknowledgeFeasibility)
+    HomeFeasibilityNotice(state, currentDate, { quick("goals") }, acknowledgeFeasibility)
 
     // 4. Start something unplanned: always one tap away, never another primary button.
     Text(

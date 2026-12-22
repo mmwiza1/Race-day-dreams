@@ -50,6 +50,8 @@ fun SharedTrainingPlanScreen(
     routine: (String, String?) -> Unit,
     warmup: @Composable (String, String, () -> Unit) -> Unit,
     mobility: @Composable () -> Unit,
+    /** 0.30: opens the race season. */
+    races: (() -> Unit)? = null,
 ) {
     var confirm by rememberSaveable { mutableStateOf(false) }
     var details by rememberSaveable { mutableStateOf(false) }
@@ -76,7 +78,7 @@ fun SharedTrainingPlanScreen(
             CoachButton("Edit goal and routine", editGoal)
         } else {
             val plan = version.plan()
-            val goal = version.goalSnapshot().raceGoal()
+            val goal = version.goalAt(today, state.races)
             val startWeek = dates.weekStart(plan.startDate())
             val endWeek = dates.weekStart(plan.endDate())
             val currentWeek = dates.weekStart(today)
@@ -126,6 +128,7 @@ fun SharedTrainingPlanScreen(
                     )
                 }
             feasibility?.let { PlanFeasibilityCard(it, editGoal) }
+            races?.let { open -> SeasonRow(state, today, open) }
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 SectionLabel(
                     "This week",
@@ -160,7 +163,10 @@ fun SharedTrainingPlanScreen(
                                 val warm =
                                     org.racedaydreams.domain.support.RunningRoutines.warmup(
                                         workout.category(),
-                                        goal.distance().kilometres(),
+                                        version
+                                            .goalFor(workout, state.races)
+                                            .distance()
+                                            .kilometres(),
                                     )
                                 warmup(warm, workout.id()) { routine(warm, workout.id()) }
                                 if (
@@ -295,6 +301,33 @@ fun SharedTrainingPlanScreen(
                 TextButton(onClick = { confirm = false }) { Text("Keep current plan") }
             },
         )
+}
+
+/** One line on the season, and whether the programme still needs to catch up with it. */
+@Composable
+private fun SeasonRow(state: CoachUiState, today: LocalDate, open: () -> Unit) {
+    val season = remember(state.races) { state.season }
+    val version = state.currentPlan
+    val pending =
+        remember(version, season, today) {
+            version != null &&
+                RaceSeasonPlanner.update(version, season, today) != RaceSeasonPlanner.Update.None
+        }
+    val ahead = season.ahead(today).size
+    ActionGroup(null) {
+        ActionRow(
+            "Your races",
+            when {
+                season.unresolved(today).isNotEmpty() -> "Tell us how your race went"
+                pending -> "Your races have changed. Review your programme"
+                ahead == 0 -> "Add a race to train for"
+                ahead == 1 -> "1 race coming up. Add another any time"
+                else -> "$ahead races coming up"
+            },
+            tag = "plan-races",
+            onClick = open,
+        )
+    }
 }
 
 /** The selected week as a tonal pill: previous and next as 48 dp targets around its dates. */

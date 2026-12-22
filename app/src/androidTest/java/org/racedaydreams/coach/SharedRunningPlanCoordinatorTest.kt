@@ -20,6 +20,7 @@ import org.racedaydreams.domain.*
 import org.racedaydreams.domain.activity.*
 import org.racedaydreams.domain.baseline.BaselineEngine
 import org.racedaydreams.domain.coaching.*
+import org.racedaydreams.domain.race.*
 import org.racedaydreams.storage.*
 
 /**
@@ -265,6 +266,48 @@ class SharedRunningPlanCoordinatorTest {
             assertEquals(response, f.coaching.responses().single())
             assertEquals(f.actual, f.activities.activities().single())
             assertEquals(draft, f.profiles.loadDraft())
+        }
+
+    @Test
+    fun addingASmallRaceKeepsTheProgrammeAndLosingTheMainRaceAsksForARebuild() =
+        fixture(forGeneratedRebuild = true) { f ->
+            val season = org.racedaydreams.storage.SqliteSeason(f.db)
+            fun race(id: String, days: Long, priority: RacePriority) =
+                SeasonRace(
+                    id,
+                    RaceGoal(RaceDistance.TEN_K, id, today.plusDays(days), GoalMode.FINISH, null),
+                    priority,
+                )
+            assertNull(execute(f) { f.service.saveRace(race("main", 70, RacePriority.A)) }.error)
+            assertNull(execute(f) { f.service.generatePlan() }.error)
+            val first = f.coaching.current()!!
+            assertEquals("main", first.goalSnapshot().raceGoal().raceName())
+            // Saving a race is not a programme change until the runner asks for it.
+            assertNull(execute(f) { f.service.saveRace(race("small", 35, RacePriority.C)) }.error)
+            assertEquals(first, f.coaching.current())
+            assertNull(execute(f) { f.service.updateForRaces() }.error)
+            val updated = f.coaching.current()!!
+            assertEquals(first.planId(), updated.planId())
+            assertEquals(first.version() + 1, updated.version())
+            assertEquals(
+                2,
+                updated.plan().workouts().count { it.category() == WorkoutCategory.RACE },
+            )
+            assertEquals(
+                first.plan().workouts().filter { it.date() < today.plusDays(28) },
+                updated.plan().workouts().filter { it.date() < today.plusDays(28) },
+            )
+            assertNull(
+                execute(f) {
+                        f.service.saveRace(
+                            race("main", 70, RacePriority.A).copy(state = RaceState.CANCELLED)
+                        )
+                    }
+                    .error
+            )
+            assertTrue(execute(f) { f.service.updateForRaces() }.error!!.contains("Rebuild"))
+            assertEquals(updated, f.coaching.current())
+            assertEquals(listOf("small", "main"), season.season().races.map { it.id })
         }
 
     @Test

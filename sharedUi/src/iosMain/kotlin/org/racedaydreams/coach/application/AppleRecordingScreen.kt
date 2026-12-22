@@ -545,7 +545,12 @@ fun AppleRecordingScreen(
                                 require(raceVersion == null || raceVersion == version.id()) {
                                     "The plan changed. Open Race Day again."
                                 }
-                                PlannedRecordingExecution(version, it, hilly)
+                                PlannedRecordingExecution(
+                                    version,
+                                    it,
+                                    hilly,
+                                    session.services.operations.current.races,
+                                )
                             }
                         recorder.start(planned, imperial, spokenCues, monitorId, hilly)
                     }

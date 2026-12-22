@@ -64,7 +64,7 @@ fun NavGraphBuilder.runningGraph(
         )
     }
 
-    composable("race") {
+    composable("race?id={id}") { d ->
         RaceScreen(
             readState(),
             { v, w, h -> nav.navigate("race-run/${Uri.encode(v)}/${Uri.encode(w)}/$h") },
@@ -72,6 +72,17 @@ fun NavGraphBuilder.runningGraph(
             { r -> nav.navigate("routine/$r") },
             model.preparation,
             { nav.navigate("exercise/${Uri.encode(it)}") },
+            d.arguments?.getString("id"),
+            { nav.navigate("races") { launchSingleTop = true } },
+        )
+    }
+
+    composable("races") {
+        RaceSeasonScreen(
+            readState(),
+            model,
+            { nav.navigate("race?id=${Uri.encode(it)}") },
+            { nav.navigate("goals") },
         )
     }
 
@@ -214,5 +225,6 @@ private fun RunningPlanDestination(
         { id, related ->
             nav.navigate("routine/${Uri.encode(id)}?related=${Uri.encode(related?:"")}")
         },
+        { nav.navigate("races") },
     )
 }
