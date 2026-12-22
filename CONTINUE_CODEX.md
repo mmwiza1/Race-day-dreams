@@ -15,19 +15,21 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.29.0-test1 / 44 release validation (13C)
+## Current checkpoint — 0.29.0-test1 / 44 published and verified
 
-- Owner approved validation, merge of [PR #84](https://github.com/mmwiza1/Race-day-dreams/pull/84) and
-  publication, with no further routine approval if every mandatory check passes. Branch
-  `feature/0.29-user-experience-accessibility`.
-- UX26-034 (iOS goal answers) and UX26-022 (restore result) are complete. The GPS run comparison found and
-  fixed a 0.27 defect: corrected runs regained their old splits. See "Release preparation" in
-  `docs/user-experience-0.29/IMPLEMENTATION_REPORT.md`.
-- **Next:** full release CI on the PR head; merge with an explicit clean title and body (no skip
-  marker); `main` runs the signed 43 → 44 upgrade before publishing; verify the published files; record
-  evidence on `main`. Stop there. Do not begin 0.30.
+- PR #84 merged as `54ca736b9` (clean title, no skip marker); `main` run 50999568459 published the Latest
+  Development Build after the signed 43 → 44 upgrade passed (65 rows, every preference and 6 diagnostic
+  events kept, 0 FK violations). APK `28469741…d466`, 29,778,039 bytes, certificate `e7af758a…929d`.
+  Full evidence: `docs/user-experience-0.29/PUBLICATION_EVIDENCE.md`.
+- UX26-034 and UX26-022 are resolved. A 0.27 defect (corrected GPS runs regained old splits) is also fixed.
+- Outstanding: physical-device acceptance (`docs/user-experience-0.29/ACCEPTANCE_CHECKLISTS.md`) and all
+  carried-over items (USER-BUG-001, Android 17, GPS permission, widgets, iOS widget distribution, device
+  accessibility and performance, iOS recording recovery, Apple CI reliability debt). PA26-003 and
+  PA26-004 stay Mitigated.
+- iOS UI tests scroll with `scrollOn` (a drag that ends at rest): a tap straight after a flick can be lost.
 - Emulator notes: four long tests lock up Android's display process locally and must pass in CI. Use a
   fresh emulator per small group, `wm size 540x1200`, `wm density 210`, and do not compile meanwhile.
+- **Next:** await owner device checks and instructions. Do not begin 0.30 without authorisation.
 
 ## Previous checkpoint — 0.28.0-test1 / 43 published and verified
 

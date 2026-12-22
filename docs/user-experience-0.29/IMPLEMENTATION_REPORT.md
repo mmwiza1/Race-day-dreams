@@ -143,6 +143,10 @@ Second full run on `ff4e50d49` (runs 50975939015 and 50975939008):
   Corrected and passed locally on API 28.
 - **Android 28** did not reach its tests: the formatter download was refused with HTTP 429 three times.
 
+Third full run on `491d3c2df` (runs 50987241203 and 50987241289): every mandatory check passed. This
+supersedes the "unverified" iOS, API 35/36 and size notes elsewhere in this report. Merge, signed upgrade,
+sizes and published files: [PUBLICATION_EVIDENCE.md](PUBLICATION_EVIDENCE.md).
+
 ## Regression scope
 
 Apart from corrected GPS runs (above), no calculation, coaching, recovery, marathon, Health Connect,

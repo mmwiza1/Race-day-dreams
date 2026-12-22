@@ -1,13 +1,12 @@
 # 0.29 remediation register
 
-Draft PR [#84](https://github.com/mmwiza1/Race-day-dreams/pull/84), branch
+Published in 0.29.0-test1 / 44 (see [PUBLICATION_EVIDENCE.md](PUBLICATION_EVIDENCE.md)). PR [#84](https://github.com/mmwiza1/Race-day-dreams/pull/84), branch
 `feature/0.29-user-experience-accessibility`. Sources: technical audit PR #72 (`619465d6`) and
 interactive audit PR #73 (`ba9a1899`), whose wording takes precedence. Dispositions: **Resolved**,
 **Already resolved**, **Mitigated**, **Partially resolved**, **Deferred**, **Blocked**.
 
 "Resolved" means implemented and tested in software. Nothing here has been checked on a physical
-device, and iOS changes are **not compiled** until release CI (Linux cannot build Kotlin/Native for
-iOS). Screenshot numbers refer to [screenshots/README.md](screenshots/README.md).
+device. iOS changes compiled and passed the simulator tests in release CI. Screenshot numbers refer to [screenshots/README.md](screenshots/README.md).
 
 ## 12A: navigation, onboarding and running
 
