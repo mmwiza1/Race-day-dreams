@@ -186,13 +186,10 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
         // Part 3: the long run never takes more than this share of the week, even to hold a long
         // run the runner already does, so the other runs keep useful distance (it grows back as
         // the week grows). Two days legitimately concentrate the most.
-        val concentration =
-            when {
-                frequency <= 2 -> .7
-                frequency == 3 -> .6
-                frequency == 4 -> .5
-                else -> .45
-            }
+        // 0.30 (PA26-011): the limit follows the race as well as the running days, and it also
+        // applies to a long run the runner already does. The audit found three-day 10K plans
+        // holding 54–70% of the week in one run.
+        val concentration = longRunShareLimit(frequency, goal.distance(), base)
         // A minimum useful long run for the race may take up to 45% of the week when the share
         // alone would leave it short (Part 3): a guide for growth, never beyond the 30-day guide.
         val usefulLong =
@@ -229,13 +226,15 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                     request.recentLongestKm()?.takeIf { it > 0 } ?: longestEvidence,
                 )
         val longBase = if (established) min(longestNow, base * .7) else 0.0
-        // Part 3 (owner decision): a long run above the growth limit is only held when recent
-        // reliable evidence shows it is tolerated now: a counted run at least that long in the last
-        // 30 days, or a recently confirmed manual baseline. Never for a returning runner on the
-        // strength of historical mileage.
+        // Part 3 (owner decision), narrowed in 0.30 (PA26-011): a long run above the share limit is
+        // only held for a half marathon or marathon, whose long run is the key session, and only
+        // when recent reliable evidence shows it is tolerated now: a counted run at least that long
+        // in the last 30 days, or a recently confirmed manual baseline. Never for a returning
+        // runner on the strength of historical mileage.
         val demonstratedLong =
             established &&
                 reentry == null &&
+                goal.distance() in listOf(RaceDistance.HALF_MARATHON, RaceDistance.MARATHON) &&
                 (manualCurrent || (request.recentLongestKm() ?: 0.0) >= longBase - .05)
         val distance = goal.distance().kilometres()
         var taperDays =
@@ -452,6 +451,8 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                 // (existing foundation safeguard): the real build starts closer to the race.
                 if (distantFoundation) level = min(level, base + 6)
             }
+            // A week with one or two running days left (a part week) concentrates like two days.
+            val shareLimit = if (selectedDays.size <= 2) .7 else concentration
             val build = if (cutback) level * .8 else level
             val raceWeek = race != null && days(from, race) < 7
             // Part 3: the marathon's three-week taper steps down to about 80%, 65% and then 45%
@@ -503,23 +504,25 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
             var longKm =
                 min(
                     max(minOf(longCap, phaseLongCap, durationCap), heldLong),
-                    // Growth stops at the concentration limit. A long run the runner already does
-                    // is
-                    // held within the 70% safeguard (Piece 3) only when recent reliable evidence
-                    // shows it is tolerated now (owner decision, Part 3).
+                    // Growth stops at the concentration limit. Holding a long run the runner
+                    // already does may use up to 60% of the week for the longer races (0.30,
+                    // PA26-011; previously 70% for every race).
                     min(
                         progressionLimit,
                         max(
-                            min(guided, weekly * concentration),
-                            min(heldLong, weekly * (if (demonstratedLong) .7 else concentration)),
+                            min(guided, weekly * shareLimit),
+                            min(
+                                heldLong,
+                                weekly * (if (demonstratedLong) max(.6, shareLimit) else shareLimit),
+                            ),
                         ),
                     ),
                 )
             longKm = min(longKm, longCap)
             val concentrated =
-                max(guided, heldLong) > weekly * concentration + .05 &&
-                    (!demonstratedLong || heldLong <= weekly * concentration) &&
-                    longKm >= weekly * concentration - .05
+                max(guided, heldLong) > weekly * shareLimit + .05 &&
+                    longKm <= weekly * shareLimit + .05 &&
+                    longKm >= weekly * shareLimit - .05
             val durationLimited = durationCap < weekly * longShare && longKm >= durationCap - .05
             // General-fitness maintenance also holds the long run at the runner's own level.
             // After an interruption it rebuilds towards the earlier long run (Part 2), still within
@@ -594,6 +597,41 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                         km = min(km, kotlin.math.floor(budgetKm * 10) / 10)
                     plannedKm[day] = km
                 }
+            // 0.30 (PA26-012): the same weekly distance over more days leaves each day shorter, so
+            // the week's one structured session silently disappeared. Its day may take distance
+            // from the other easy runs; the week's total and the number of sessions do not grow.
+            val sessionDay = effectiveQuality
+            if (
+                established &&
+                    sessionDay != null &&
+                    readiness >= QualityWorkouts.Readiness.CONTROLLED
+            ) {
+                val others = ordered.filter { it != effectiveLong && it != sessionDay }
+                val now = plannedKm.getValue(sessionDay)
+                val template =
+                    if (!sessionWindow) QualityWorkouts.Template.PROGRESSION
+                    else QualityWorkouts.template(goal.distance(), phase, index)
+                val ceiling = minOf(sessionCap, budgetKm ?: Double.MAX_VALUE, weekly * .3)
+                fun shared(target: Double, floorKm: Double): Double? {
+                    if (target <= now || others.isEmpty() || target > ceiling) return null
+                    val each = (target - now) / others.size
+                    return each.takeIf {
+                        others.all { d -> plannedKm.getValue(d) - each >= floorKm }
+                    }
+                }
+                for ((target, floorKm) in
+                    listOf(
+                        QualityWorkouts.minimumKm(template) to 3.0,
+                        QualityWorkouts.minimumKm(QualityWorkouts.Template.THRESHOLD) to 2.0,
+                    )) {
+                    if (template == QualityWorkouts.Template.PROGRESSION && floorKm < 3.0) break
+                    if (now >= target) break
+                    val each = shared(target, floorKm) ?: continue
+                    others.forEach { plannedKm[it] = rounded(plannedKm.getValue(it) - each) }
+                    plannedKm[sessionDay] = target
+                    break
+                }
+            }
             val plannedTotal = plannedKm.values.sum()
             val shortfall = if (established) weekly - plannedTotal else 0.0
             val capacityNote =
@@ -865,7 +903,7 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                 }
                 if (isLong && concentrated)
                     reason +=
-                        " This long run is kept to about ${(concentration * 100).toInt()}% of this week's distance so your other runs keep enough distance; it grows as your weekly running grows. "
+                        " This long run is kept to about ${(shareLimit * 100).toInt()}% of this week's distance so your other runs keep enough distance; it grows as your weekly running grows. "
                 if (isLong && durationLimited)
                     reason +=
                         " Long runs are kept to about $longMinutes minutes at your usual easy pace for this race distance. "
@@ -1027,6 +1065,30 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
             phases
                 .firstOrNull { !before(date, it.startDate()) && !after(date, it.endDate()) }
                 ?.kind() ?: TrainingPhase.Kind.FOUNDATION
+
+        /**
+         * 0.30 (PA26-011): the largest part of a week one long run may take. Common coaching
+         * guidance is 25–30% on high-frequency plans and up to about half on three days; it is a
+         * convention, not a physiological limit. Exceptions: two running days, and small weeks
+         * (under 20 km), where half the week would be too short to be a useful long run.
+         */
+        internal fun longRunShareLimit(
+            frequency: Int,
+            distance: RaceDistance,
+            weeklyKm: Double,
+        ): Double =
+            when {
+                frequency <= 2 -> .7
+                frequency == 3 && weeklyKm < 20 -> .6
+                frequency == 3 ->
+                    when (distance) {
+                        RaceDistance.MARATHON -> .6
+                        RaceDistance.HALF_MARATHON -> .55
+                        else -> .5
+                    }
+                frequency == 4 -> if (distance == RaceDistance.MARATHON) .5 else .45
+                else -> .45
+            }
 
         /** PA26-026: the shortest race-specific block before the taper, when time allows. */
         internal fun raceSpecificMinimumDays(distance: RaceDistance): Int =

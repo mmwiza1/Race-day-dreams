@@ -539,6 +539,28 @@ object WeeklyCoaching {
                 "Consider a three-week return bridge: reduced easy running, rebuild frequency, then reassess quality. Previous fitness still matters; this is not medical clearance."
             choices.add(Choice("return", RETURN_LABEL, returnBridge))
         }
+        // 0.30 (PA26-030): a break of 7–13 days, or a week mostly missed, repeats the last
+        // completed
+        // load instead of progressing from training that did not happen.
+        val shortBreak =
+            if (gap >= 14 || strain && freshSignals > 0) null
+            else
+                ShortBreakReturn.assess(
+                    version,
+                    reviewedWorkouts,
+                    physicalRuns,
+                    history,
+                    interruption,
+                    today,
+                )
+        if (shortBreak != null) {
+            observations.add(shortBreak.explanation)
+            val changes = repeated(version, end, today, shortBreak, actual.keys)
+            if (changes.isNotEmpty()) {
+                recommendation = shortBreak.recommendation
+                choices.add(Choice("repeat", REPEAT_LABEL, changes))
+            }
+        }
         // Piece 5A: reassess the coming block from actual recorded running. Holding, reducing and
         // the return bridge above take priority; otherwise one rebuild or cautious progression
         // may be offered, and nothing changes unless the runner accepts it.
@@ -552,7 +574,7 @@ object WeeklyCoaching {
                     end,
                 ),
                 end,
-                strain || rising || hard >= 3 || faded >= 2 || gap >= 14,
+                strain || rising || hard >= 3 || faded >= 2 || gap >= 14 || shortBreak != null,
                 difficult.values.any { it.size >= 3 },
                 original,
             )
@@ -617,6 +639,45 @@ object WeeklyCoaching {
 
     private fun timeBased(workouts: List<PlannedWorkout>) =
         workouts.isNotEmpty() && workouts.all { it.distanceKm() == null && it.duration() != null }
+
+    /** 0.30: also used to recognise an accepted repeat in history. */
+    const val REPEAT_LABEL = "Repeat your last completed week"
+
+    /**
+     * 0.30 (PA26-030): the current week at the last completed load, then the usual gradual rebuild.
+     * Only reduces; sessions already done or in the past are never touched.
+     */
+    private fun repeated(
+        v: PlanVersion,
+        monday: LocalDate,
+        today: LocalDate,
+        returning: ShortBreakReturn.Assessment,
+        done: Set<String>,
+    ): List<PlannedWorkout> {
+        val out = mutableListOf<PlannedWorkout>()
+        val week = weekOf(v, monday)
+        val minutes = timeBased(week)
+        val total = total(week, minutes)
+        val reference = if (minutes) returning.minutes else returning.kilometres
+        if (total <= 0 || reference <= 0) return emptyList()
+        val factor = min(1.0, reference * returning.share / total)
+        for (w in week) {
+            val easier = returning.easyOnly && AdaptiveCoaching.isQuality(w.category())
+            if (factor > .999 && !easier) continue
+            out.add(
+                if (easier) resize(w, factor, true)
+                else
+                    BlockReassessment.scale(
+                        w,
+                        factor,
+                        "Repeats your last completed load after a short break; missed sessions are not made up.",
+                        roundDistanceDown = true,
+                    )
+            )
+        }
+        ramp(v, monday.plusWeeks(1), total * factor, minutes, out)
+        return out.filter { !coachingBefore(it.date(), today) && it.id() !in done }
+    }
 
     /** Part 3: weekly-review labels, also used to recognise earlier choices in plan history. */
     const val HOLD_LABEL = "Hold volume for two weeks"
