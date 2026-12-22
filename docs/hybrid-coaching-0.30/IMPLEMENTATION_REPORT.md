@@ -47,7 +47,12 @@ The app also explains that 16 May falls in the recovery from 9 May. It never mov
 
 | Class | Result |
 | --- | --- |
-| In progress | Recorded at the final pass |
+| `HybridCoaching030Test` (app journeys with relaunches), `HybridCoaching030LayoutTest`, `RaceSeason030Test` | Recorded at the final pass |
+| `SharedRunningPlanCoordinatorTest`, `SharedTrainingPlanScreenTest` | 5 of 5, 6 of 6 |
+| `SharedHomeScreenTest`, `SharedCalendarScreenTest`, `SharedBoulderingScreenTest` | 10 of 10, 3 of 3, 4 of 4 |
+| `FeatureNavigationTest`, `BackupRestoreFeedbackTest`, `TrainingWidgetIntegrationTest` | 2 of 2, 4 of 4, 3 of 3 |
+| Whole `data` package except one test | 418 of 418 |
+| `GymExecutionBackupTest#testBoundedRetainedStrengthHistoryAboveOldEightMiBLimitRoundTrips` | Recorded at the final pass |
 
 Classes ran in groups over the day, not in one pass. Later app edits after a class ran were limited to the
 colour of the race note.
@@ -58,6 +63,9 @@ colour of the race note.
   or the wrong calendar day, and wording for a different conflict.
 - App gap, fixed: Home did not name a chosen strength day when a run or climb was also planned.
 - Contract list not updated in 13B, corrected: the `check-in` route in `FeatureNavigationTest`.
+- Fixtures not updated in 13A, corrected: tests that build an old database by removing newer tables did not
+  remove the five new ones, and one test's "future" backup version was 15, now the current one. The
+  migration itself was not at fault.
 - Emulator: `SharedBoulderingScreenTest` hung twice on worn emulator storage, then failed once behind
   Android's own "System UI isn't responding" dialog. It passed 4 of 4 once both were cleared, with no
   change to the test or the climbing code.
