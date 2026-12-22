@@ -45,6 +45,17 @@ Half and marathon runners on three days keep up to 60%, because long races need 
 **Notes.** "Keep" quiets only a repeated weekly clash. Over 72 athletes, every note about a race, recovery
 after one or a week without an easier day still reached Home before its day (`HybridSeason030Test`).
 
+## Release CI history
+
+| Commit | Result | Cause and fix |
+| --- | --- | --- |
+| `98735325d` | Apple shared tests did not compile; Android cancelled by the next push | A new test used `minusWeeks`, which the iOS date type does not have. The test now uses days. |
+| `309c004bf` | Same 4 of 1,004 Android tests failed on API 28, 35 and 36; Apple device build and Apple shared tests passed | One test expected backup format 14 (now 15). Three expected a single "Today" on Home, where a same-day coordination note can carry the same label; they now check the page title. |
+
+On both commits GitHub first cancelled the Apple shared job after 15 minutes because no macOS runner was
+free. No test ran in those attempts; the job was run again on the same commit. No test was removed, skipped
+or given a longer timeout. The final run is recorded in `PUBLICATION_EVIDENCE.md`.
+
 ## Three half marathons: 9 May (B), 16 May (A), 30 May (B)
 
 **Before:** the profile held one race, and the programme ended there. **Now**, one programme (km):
