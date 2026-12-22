@@ -5747,7 +5747,8 @@ class CoachingScreenshotTest {
                     .fetchSemanticsNodes()
                     .isNotEmpty()
         }
-        compose.onNodeWithText("Today").assertIsDisplayed()
+        // The page title: a coordination note for the same day is also labelled "Today" (0.30).
+        compose.onNode(hasText("Today") and isHeading()).assertIsDisplayed()
         compose
             .onNodeWithText(if (strength) "Your strength training" else "How am I doing?")
             .assertExists()
