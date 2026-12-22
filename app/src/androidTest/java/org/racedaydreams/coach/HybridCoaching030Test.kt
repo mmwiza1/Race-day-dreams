@@ -231,6 +231,8 @@ class HybridCoaching030Test {
         // Every sport shares the calendar.
         launch()
         tab("Calendar")
+        // The calendar lists the selected day; the climb is tomorrow.
+        clickTag("calendar-day-${today.plusDays(1)}")
         await("Bouldering", substring = true)
         compose.onAllNodesWithText("Bouldering", substring = true).onFirst().bring()
         capture("15-calendar-three-sports")
