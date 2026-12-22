@@ -15,15 +15,20 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.30 hybrid coaching and bouldering (in progress)
+## Current checkpoint — 0.30 implemented, awaiting owner review
 
-- Branch `feature/0.30-hybrid-coaching-bouldering`, one draft PR, every commit `[skip ci]`. No version
-  change, release CI, merge or publication until the owner approves after 13C.
-- 13A done: races, season planner, running policies, schema 21, backup 15, `Your races` screen.
-  Docs: `docs/hybrid-coaching-0.30/` (REMEDIATION_REGISTER, POLICY_DECISIONS, ARCHITECTURE_NOTES, simulation/).
-- 13B done: hybrid notes, check-in with reversible changes, bouldering on Home/Calendar, projects, flash
-  rule, gym days. iOS Kotlin type-checks locally (Kotlin/Native 2.1.21 on Linux, SQLite interop stubbed); not run.
-- 13C in progress: emulator tests, screenshots, measurements, report, then stop.
+- Draft [PR #86](https://github.com/mmwiza1/Race-day-dreams/pull/86), branch
+  `feature/0.30-hybrid-coaching-bouldering`, every commit `[skip ci]`. 13A, 13B and 13C are complete. No
+  version change, release CI, merge or publication until the owner approves.
+- Start with `docs/hybrid-coaching-0.30/IMPLEMENTATION_REPORT.md`; the register, policy decisions,
+  architecture notes, simulations, measurements, screenshots and acceptance checklists sit beside it.
+- Schema 21 and backup 15. Local tests pass. iOS Kotlin type-checks on Linux (Kotlin/Native 2.1.21,
+  SQLite interop stubbed) but has not been linked or run. Nothing has been checked on a physical device.
+- A schema or coaching-policy change needs the Android `data` package, the Java suites and
+  `scripts/test-android-gate.py` run as well: each caught something here that the JVM tests did not.
+- **Next:** on approval, follow the release section of ACCEPTANCE_CHECKLISTS.md for 0.30.0-test1 / 45,
+  with the authentic signed 44 → 45 upgrade and a clean merge title and body without skip markers.
+  Do not begin 0.31.
 
 ## Previous checkpoint — 0.29.0-test1 / 44 published and verified
 

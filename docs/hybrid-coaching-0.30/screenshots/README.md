@@ -10,13 +10,12 @@ pulled with adb. Data is synthetic. These are not physical-device or iOS renders
 
 | File | Kind | Finding | Shows |
 | --- | --- | --- | --- |
-| `01-home-hybrid-day` | Screen | UX26-004 | Home with a run and a chosen strength day |
-| `02-home-intended-strength-day` | Screen | UX26-004 | "No programme yet" with a way to create one |
+| `02-home-intended-strength-day` | Screen | UX26-004 | Home with a run and a chosen strength day, and a way to create a programme |
 | `03-check-in` | Screen | UX26-031 | How do you feel? |
 | `04-check-in-suggestions` | Screen | UX26-031 | Choices offered; nothing has changed yet |
 | `05-check-in-accepted` | Screen | UX26-031 | The accepted change, with Undo |
 | `06-home-after-change` | Screen | UX26-031 | Home after a restart, naming the change |
-| `07-races` | Screen | PA26-007 | Your races: three races and their priorities |
+| `07-races` | Screen | PA26-007 | Your races, scrolled to the main race and a later one |
 | `08-race-conflict` | Screen | PA26-007 | A race inside another's recovery, explained |
 | `09-edit-race-priority` | Screen | PA26-007 | Editing a race and its priority |
 | `10-new-project` | Screen | PA26-010 | Creating a climbing project |
@@ -24,7 +23,7 @@ pulled with adb. Data is synthetic. These are not physical-device or iOS renders
 | `12-flash-by-default` | Screen | UX26-025 | One successful try starts as a flash |
 | `13-send-of-a-known-project` | Screen | UX26-025 | A project tried before cannot be a flash |
 | `14-project-history` | Screen | PA26-010 | Attempts and sessions of a sent project |
-| `15-calendar-three-sports` | Screen | PA26-008 | Calendar with a run and a climb on one day |
+| `15-calendar-three-sports` | Screen | PA26-008 | Calendar week with running, strength and climbing |
 | `16-plan-race-week` | Component | PA26-007 | Plan with three races, the week of the first |
 | `17-plan-recovery-between-races` | Component | PA26-007 | The easy week after that race |
 | `18-races-dark-130-text` | Component | PA26-007 | Your races in dark at ×1.3 text |

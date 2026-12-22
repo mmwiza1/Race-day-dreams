@@ -252,7 +252,6 @@ class HybridCoaching030Test {
         await("Nothing changes unless you change it.")
         compose.onNodeWithText("Nothing changes unless you change it.").bring()
         capture("08-race-conflict")
-        click("Your options")
         compose.onAllNodesWithText("Edit race").onLast().bring()
         capture("07-races")
         compose.onAllNodesWithText("Edit race").onFirst().bring()
