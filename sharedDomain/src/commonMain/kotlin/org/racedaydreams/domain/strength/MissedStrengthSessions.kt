@@ -43,6 +43,8 @@ object MissedStrengthSessions {
         actual: List<StrengthSession>,
         runs: List<PlannedWorkout>,
         today: LocalDate,
+        /** 0.30: sessions left out by choice after a check-in are not missed. */
+        chosenRest: Set<String> = emptySet(),
     ): Advice? {
         val weekStart = coachingMonday(today)
         val weekEnd = weekStart.plusDays(6)
@@ -55,6 +57,7 @@ object MissedStrengthSessions {
             week.filter {
                 it.date().toEpochDay() < today.toEpochDay() &&
                     it.id() !in completedIds &&
+                    it.id() !in chosenRest &&
                     it.date() !in loggedDays
             }
         if (missed.isEmpty()) return null

@@ -11,3 +11,17 @@
 - **Goal of a workout:** use `PlanVersion.goalFor(workout, races)` or `goalAt(date, races)`, never
   `goalSnapshot().raceGoal()`, when a programme may contain several races.
 - **Diagnostics:** counts and enums only (`racesAhead`, `raceConflicts`, `race_season_update`).
+- **Coordination:** `HybridCoordination` turns sessions of every sport into one list with demand
+  categories and returns explained notes. It is pure and changes nothing. `TrainingSessions.kt` builds
+  the list from `CoachUiState`. Add a sport there, not in each screen.
+- **Check-in:** `CheckInGuidance` decides what may be offered; `CheckInCoordinator` is the only writer.
+  A run change is a new plan version, a strength change a forward programme revision, a climb a state
+  change. `AcceptedAdjustment.restoresFrom` names the version that holds the original, so undo needs no copy.
+  Undo is refused if the programme changed since. Rebuilding a plan replaces accepted changes.
+- **Kept notes:** setting `coaching.kept.notes` (latest 20 keys). It travels in backups like every setting.
+- **Gym days:** `intendedStrengthDay` is the only source for "Strength day · no programme yet" on Home,
+  Plan, Calendar and the widget.
+- **Projects:** `SqliteSeason` stores projects and links by session and problem id;
+  `reconcileClimbing` removes links whose problem is gone. Attempts are always counted from sessions.
+- **Tests:** `Hybrid030Test` runs the coordinators over real SQLite on the JVM (`JdbcDatabase`), so
+  persistence is covered without an emulator.

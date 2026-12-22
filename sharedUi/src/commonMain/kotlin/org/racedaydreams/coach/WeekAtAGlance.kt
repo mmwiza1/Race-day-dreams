@@ -2,8 +2,10 @@ package org.racedaydreams.coach
 
 import org.racedaydreams.domain.WorkoutCategory
 import org.racedaydreams.domain.activity.ActivityDates
+import org.racedaydreams.domain.climbing.PlannedClimb
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.LocalDate
+import org.racedaydreams.domain.wellbeing.AcceptedAdjustment
 
 /**
  * Builds the days for Home's strip from existing records only: the running plan, the gym schedule
@@ -84,6 +86,11 @@ object WeekAtAGlance {
                     state.runResponses.mapNotNull { it.plannedWorkoutId() })
                 .toSet()
         val gym = programmeSchedule(state)
+        val rested =
+            state.adjustments
+                .filter { !it.reversed && it.option == AcceptedAdjustment.Option.REST }
+                .map { it.targetId }
+                .toSet()
         // One chip per physical run (B-07): another source's copy of a run is not a second run,
         // and a copy of a run linked to a planned workout is already shown by that workout.
         val unplannedRuns =
@@ -130,7 +137,7 @@ object WeekAtAGlance {
             }
             gym?.let { (scheduled, completed) ->
                 for ((id, date) in scheduled.distinctBy { it.first }) {
-                    if (date != day) continue
+                    if (date != day || id in rested) continue
                     val done = id in completed
                     sessions +=
                         DaySession(
@@ -143,6 +150,24 @@ object WeekAtAGlance {
                             "Strength session",
                         )
                 }
+            }
+            if (state.intendedStrengthDay(day, today) && sessions.none { it.strength })
+                sessions +=
+                    DaySession(
+                        Discipline.STRENGTH,
+                        SessionMark.PLANNED,
+                        INTENDED_STRENGTH,
+                        intended = true,
+                    )
+            repeat(state.climbingSessions.count { it.date() == day }) {
+                sessions += DaySession(Discipline.BOULDERING, SessionMark.DONE, "Bouldering")
+            }
+            repeat(
+                state.plannedClimbs.count {
+                    it.date == day && it.state == PlannedClimb.State.PLANNED
+                }
+            ) {
+                sessions += DaySession(Discipline.BOULDERING, SessionMark.PLANNED, "Bouldering")
             }
             if (dateOf != null) {
                 val recorded =
@@ -166,11 +191,20 @@ object WeekAtAGlance {
     fun summary(days: List<WeekDay>): String? {
         val sessions = days.flatMap { it.sessions }
         if (sessions.isEmpty()) return null
-        val planned = sessions.filter { it.mark == SessionMark.PLANNED }
+        // A chosen strength day without a programme is not a planned session.
+        val planned = sessions.filter { it.mark == SessionMark.PLANNED && !it.intended }
         val runs = planned.count { it.discipline == Discipline.RUNNING }
         val strength = planned.count { it.discipline == Discipline.STRENGTH }
         return when {
             planned.isEmpty() -> "Nothing else planned"
+            planned.size > runs + strength ->
+                "${planned.size} planned: " +
+                    listOfNotNull(
+                            plural(runs, "run").takeIf { runs > 0 },
+                            "$strength strength".takeIf { strength > 0 },
+                            "${planned.size - runs - strength} climbing",
+                        )
+                        .joinToString()
             strength == 0 -> "${plural(runs, "run")} planned"
             runs == 0 ->
                 "$strength strength ${if (strength == 1) "session" else "sessions"} planned"

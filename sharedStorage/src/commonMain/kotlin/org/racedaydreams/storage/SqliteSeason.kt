@@ -200,10 +200,13 @@ class SqliteSeason(private val database: SqlDatabase) {
      * After a session is deleted or corrected: links to climbs that no longer exist go, and a plan
      * completed by a deleted session is open again.
      */
-    fun reconcileClimbing(sessions: List<ClimbingSession>) =
+    fun reconcileClimbing(sessions: List<ClimbingSession>, draft: ClimbingDraft? = null) =
         database.transaction {
             val known =
-                sessions.flatMap { s -> s.problems.map { ClimbingProblemRef(s.id, it.id) } }.toSet()
+                (sessions.flatMap { s -> s.problems.map { ClimbingProblemRef(s.id, it.id) } } +
+                        // The unsaved session keeps its links until it is saved or discarded.
+                        draft?.problems.orEmpty().map { ClimbingProblemRef(draft!!.id, it.id) })
+                    .toSet()
             for (project in projects()) {
                 val kept = project.problems.filter { it in known }
                 if (kept.size != project.problems.size)

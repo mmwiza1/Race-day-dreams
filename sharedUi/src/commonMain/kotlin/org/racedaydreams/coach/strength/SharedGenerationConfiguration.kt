@@ -30,6 +30,8 @@ fun ColumnScope.SharedGenerationConfiguration(
     weekday: (Int) -> DayOfWeek,
     weekdayLabel: (DayOfWeek) -> String,
     formatLabel: (String) -> String,
+    /** UX26-004: strength days chosen during setup; empty when none were. */
+    chosenDays: Set<DayOfWeek> = emptySet(),
     generate: (String, LocalDate, Int, StrengthProgramme.Settings, Boolean) -> Unit,
 ) {
     val template =
@@ -67,7 +69,12 @@ fun ColumnScope.SharedGenerationConfiguration(
         }
     var frequency by
         rememberSaveable(templateId, initial?.id()) {
-            mutableStateOf(initial?.settings()?.frequency() ?: template?.frequency() ?: 3)
+            mutableStateOf(
+                initial?.settings()?.frequency()
+                    ?: template?.frequency()
+                    ?: chosenDays.size.takeIf { it in 1..6 }
+                    ?: 3
+            )
         }
     var minutes by
         rememberSaveable(templateId, initial?.id()) {
@@ -79,7 +86,13 @@ fun ColumnScope.SharedGenerationConfiguration(
     var days by
         rememberSaveable(templateId, initial?.id()) {
             mutableStateOf(
-                (initial?.settings()?.days() ?: DayOfWeek.values().toSet()).map { it.getValue() }
+                (initial?.settings()?.days()
+                        // A template that needs more days than were chosen keeps every day open.
+                        ?: chosenDays.takeIf {
+                            it.isNotEmpty() && it.size >= (template?.frequency() ?: 1)
+                        }
+                        ?: DayOfWeek.values().toSet())
+                    .map { it.getValue() }
             )
         }
     var equipment by
@@ -175,6 +188,11 @@ fun ColumnScope.SharedGenerationConfiguration(
     } else Text("${template.frequency()} workouts per programme week · template structure")
     GenerationField(minutes, { minutes = it }, "Usual session length · minutes", enabled, true)
     Text("Available days · choose at least $frequency")
+    if (initial == null && chosenDays.isNotEmpty())
+        Text(
+            "Starts from the strength days you chose during setup. Change them here if you like.",
+            style = MaterialTheme.typography.bodySmall,
+        )
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
         verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),

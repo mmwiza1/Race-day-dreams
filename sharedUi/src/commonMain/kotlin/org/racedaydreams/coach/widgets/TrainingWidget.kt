@@ -7,9 +7,11 @@ import kotlinx.datetime.toLocalDateTime
 import kotlinx.serialization.json.*
 import org.racedaydreams.coach.CoachUiState
 import org.racedaydreams.coach.DisplayUnits
+import org.racedaydreams.coach.intendedStrengthDay
 import org.racedaydreams.domain.PlannedWorkout
 import org.racedaydreams.domain.WorkoutCategory
 import org.racedaydreams.domain.WorkoutSegment
+import org.racedaydreams.domain.climbing.PlannedClimb
 import org.racedaydreams.domain.coaching.WorkoutDecision
 import org.racedaydreams.domain.coaching.goalFor
 import org.racedaydreams.domain.presentation.CalendarData
@@ -18,6 +20,7 @@ import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.strength.ExerciseMetadata.Role
 import org.racedaydreams.domain.time.CalendarDates
 import org.racedaydreams.domain.time.LocalDate
+import org.racedaydreams.domain.wellbeing.AcceptedAdjustment
 
 /** A display-only projection of the committed app state. Activity IDs are opaque routing keys. */
 object TrainingWidget {
@@ -211,9 +214,18 @@ object TrainingWidget {
                     }
             }
         }
+        // 0.30: a strength session left out after a check-in is not shown as still to do.
+        val rested =
+            state.adjustments
+                .filter {
+                    !it.reversed &&
+                        it.option == AcceptedAdjustment.Option.REST &&
+                        it.targetDate.toEpochDay() >= today
+                }
+                .mapTo(mutableSetOf()) { it.targetId }
         for (workout in authored?.workouts().orEmpty()) {
             val date = workout.date().toEpochDay()
-            if (date < today) continue
+            if (date < today || workout.id() in rested) continue
             if (workout.id() in partialStrength) partialDates += date
             else if (workout.id() in linkedStrength) completedDates += date
             else
@@ -222,7 +234,7 @@ object TrainingWidget {
         }
         for (workout in legacy?.sessions().orEmpty()) {
             val date = workout.date().toEpochDay()
-            if (date < today) continue
+            if (date < today || workout.id() in rested) continue
             if (workout.id() in partialStrength) partialDates += date
             else if (workout.id() in linkedStrength) completedDates += date
             else
@@ -265,7 +277,10 @@ object TrainingWidget {
                             state.startingPath != "record" &&
                             ranges.isEmpty() -> Status.ONBOARDING
                         ranges.isEmpty() -> Status.NO_PLAN
-                        available.isNotEmpty() && ranges.any { date in it } -> Status.REST
+                        // A planned climb or chosen strength day is not a rest day.
+                        available.isNotEmpty() &&
+                            ranges.any { date in it } &&
+                            !otherTraining(state, date, today) -> Status.REST
                         available.isNotEmpty() -> Status.UPCOMING
                         else -> Status.NO_UPCOMING
                     }
@@ -278,6 +293,13 @@ object TrainingWidget {
                 )
             },
         )
+    }
+
+    private fun otherTraining(state: CoachUiState, date: Long, today: Long): Boolean {
+        val day = CalendarDates.ofEpochDay(date)
+        return state.plannedClimbs.any {
+            it.date == day && it.state == PlannedClimb.State.PLANNED
+        } || state.intendedStrengthDay(day, CalendarDates.ofEpochDay(today))
     }
 
     /** Snapshots reuse exact committed collections; fast UI-only state updates are ignored. */
@@ -294,6 +316,8 @@ object TrainingWidget {
             previous.gymLinks === next.gymLinks &&
             previous.strengthSessions === next.strengthSessions &&
             previous.partialStrengthSessions == next.partialStrengthSessions &&
+            previous.plannedClimbs == next.plannedClimbs &&
+            previous.adjustments == next.adjustments &&
             previous.exercises === next.exercises
 
     fun unavailable(today: Long, zone: String): Snapshot =

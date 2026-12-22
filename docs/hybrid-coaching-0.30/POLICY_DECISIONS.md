@@ -26,3 +26,37 @@ through published abstracts and summaries. Nothing here claims physiological acc
 | PA26-012: adding easy days no longer removes the weekly session. Its distance comes from other easy runs; week total and number of sessions do not grow | Product |
 | PA26-030: 7–9 days without running offers a repeat of the last completed week; 10–13 days or illness offers 85%, all easy | Little fitness is lost in this time: limited ([Mujika 2000](https://pubmed.ncbi.nlm.nih.gov/10966148/)). Figures: product |
 | Breaks of 14 days or more keep the existing return bridge | Unchanged |
+
+## Several sports together
+
+| Decision | Basis |
+| --- | --- |
+| Sessions are described by what they ask of the body (legs, upper body, grip, high intensity). There is no combined fatigue score; kilometres, kilograms and attempts are never added together | Product |
+| Running and lifting can share a week or a day. The app comments on order and spacing; it does not forbid | Concurrent training costs little strength or muscle overall: strong ([Wilson/Eddens 2018](https://pubmed.ncbi.nlm.nih.gov/28917030/), [Schumann 2022](https://link.springer.com/article/10.1007/s40279-021-01426-9), [Huiberts 2023](https://doi.org/10.1007/s40279-023-01943-9)) |
+| Leg work the day before a quality or long run is worth a note | Limited; the one-day limit is product |
+| Climbing and pulling work on neighbouring days are worth a note | Grip fatigue is measurable but no recovery time is established: limited ([climbing review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9362893/)); one day is product |
+| Climbing grade is never read as effort. Missing effort is reported as "not recorded", never as readiness | Product |
+| Someone who does one sport and has no race gets no notes | Product |
+| Home shows one note, for the next three days. "Keep" on set training days covers that weekly pattern | Product. In simulation the first version could show a note on up to 110 of 112 days; it is now at most 15 |
+| Main races ease strength for 7 days, B races 3, C races 2, plus the easy-only days after a race. Strength sessions are kept with fewer sets | Extends the 0.25 policy; product |
+
+## Check-in
+
+| Decision | Basis |
+| --- | --- |
+| One question with five answers; factors are optional | Self-report is a sound signal: strong ([Saw 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4789708/)) |
+| Mild tiredness offers changes to today's demanding sessions only. Significant tiredness covers today and tomorrow. Unwell or pain offers rest only, with medical advice | Product, cautious |
+| Nothing changes until a choice is accepted. Each choice can be undone until its day. No catch-up training | Product |
+| An answer expires; expiry means "unknown", not "recovered" | Product |
+| A race is never changed by a check-in | Product |
+| While a low answer is current, the weekly review asks the runner to follow it first | Product |
+
+## Climbing projects and flash
+
+| Decision | Basis |
+| --- | --- |
+| Projects exist only when the climber makes one. Problems with the same name or grade are never merged | Product |
+| One successful attempt on a problem not known to have been tried defaults to Flash; the climber can choose Sent. A project with earlier attempts can never be a flash | Common climbing use: practice |
+| "Flash" means flashed as recorded. The app cannot know about attempts made elsewhere and says so | Product |
+| Existing records are not reclassified | Product |
+| Deleting a project or removing a link never deletes a session | Product |

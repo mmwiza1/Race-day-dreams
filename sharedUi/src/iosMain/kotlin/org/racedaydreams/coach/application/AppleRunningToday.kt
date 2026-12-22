@@ -63,6 +63,7 @@ internal fun AppleWeeklyReview(
                     .joinToString(" · ")
             },
             DisplayUnits.imperial(state),
+            state.recentCheckInNote(AppleCalendarDates.today()),
         )
     }
     state.error?.let { Text(it) }

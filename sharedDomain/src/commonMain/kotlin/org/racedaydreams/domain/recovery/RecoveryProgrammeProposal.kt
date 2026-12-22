@@ -98,6 +98,125 @@ object RecoveryProgrammeProposal {
         )
     }
 
+    /** 0.30 check-in: one fewer working set per exercise (minimum one) in one coming session. */
+    fun fewerSets(
+        previous: StrengthProgramme,
+        workoutId: String,
+        today: LocalDate,
+        now: Instant,
+        protectedIds: Set<String>,
+    ): StrengthProgrammeEditor.Proposal {
+        val w = changeable(previous, workoutId, today, protectedIds)
+        val slots =
+            w.definition().slots().map { slot ->
+                val t = slot.target()
+                if (t == null || t.sets() <= 1) slot
+                else
+                    GymWorkoutDefinition.Slot(
+                        slot.id(),
+                        slot.exercise(),
+                        GymWorkoutDefinition.Target(
+                            t.sets() - 1,
+                            t.minimumReps(),
+                            t.maximumReps(),
+                            t.seconds(),
+                            t.metres(),
+                            t.effort(),
+                            t.restSeconds(),
+                            t.referenceLoadKg(),
+                        ),
+                        slot.supersetGroup(),
+                    )
+            }
+        require(slots != w.definition().slots()) { "This session already has the fewest sets." }
+        return replaceDefinition(
+            previous,
+            w,
+            slots,
+            StrengthWorkoutBudget.workoutMinutes(slots),
+            today,
+            now,
+            protectedIds,
+            "Athlete chose fewer sets for one session after a check-in. Later sessions are unchanged.",
+        )
+    }
+
+    /** Puts back the exercises and sets [original] had before [fewerSets]. */
+    fun restore(
+        previous: StrengthProgramme,
+        original: StrengthProgramme.Workout,
+        today: LocalDate,
+        now: Instant,
+        protectedIds: Set<String>,
+    ): StrengthProgrammeEditor.Proposal {
+        val w = changeable(previous, original.id(), today, protectedIds)
+        val wanted = original.definition().slots()
+        require(
+            w.definition().slots().map { it.id() to it.exercise().id() } ==
+                wanted.map { it.id() to it.exercise().id() }
+        ) {
+            "This session has been edited since, so there is nothing to undo."
+        }
+        return replaceDefinition(
+            previous,
+            w,
+            wanted,
+            StrengthWorkoutBudget.workoutMinutes(wanted),
+            today,
+            now,
+            protectedIds,
+            "Athlete undid the change made after a check-in.",
+        )
+    }
+
+    private fun changeable(
+        p: StrengthProgramme,
+        workoutId: String,
+        today: LocalDate,
+        protectedIds: Set<String>,
+    ): StrengthProgramme.Workout {
+        val w = find(p, workoutId)
+        require(
+            w.id() !in protectedIds &&
+                w.date().toEpochDay() >= today.toEpochDay() &&
+                w.date().toEpochDay() >= p.effectiveFrom().toEpochDay()
+        ) {
+            "This session is finished, started or in the past, so it stays as it is."
+        }
+        return w
+    }
+
+    private fun replaceDefinition(
+        previous: StrengthProgramme,
+        w: StrengthProgramme.Workout,
+        slots: List<GymWorkoutDefinition.Slot>,
+        minutes: Int,
+        today: LocalDate,
+        now: Instant,
+        protectedIds: Set<String>,
+        reason: String,
+    ): StrengthProgrammeEditor.Proposal {
+        val definition =
+            GymWorkoutDefinition(
+                w.definition().id(),
+                nextConcreteRevision(w.definition().revision()),
+                now,
+                w.definition().title(),
+                slots,
+            )
+        val changed = StrengthProgramme.Workout(w.id(), w.date(), minutes, definition, w.notes())
+        return proposal(
+            previous,
+            previous.blocks().map { block ->
+                copy(block, block.workouts().map { if (it.id() == w.id()) changed else it })
+            },
+            today,
+            now,
+            protectedIds,
+            reason,
+        )
+    }
+
     @JvmStatic
     fun alternatives(
         p: StrengthProgramme,

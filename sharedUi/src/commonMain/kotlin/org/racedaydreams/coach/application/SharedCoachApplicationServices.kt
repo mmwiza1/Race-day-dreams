@@ -118,6 +118,19 @@ class SharedCoachApplicationServices<File>(
             platform.shortDate,
             season,
         )
+    /** 0.30: check-ins, the changes accepted after them, and planned climbs. */
+    val checkIns =
+        CheckInCoordinator(
+            operations,
+            season,
+            repositories.coaching,
+            repositories.programming,
+            context,
+            repositories.settings,
+            now,
+            today,
+            newId,
+        )
     val runningEvidence =
         RunningEvidenceCoordinator(
             support,

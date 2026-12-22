@@ -221,6 +221,7 @@ internal fun SessionDisc(glyph: Glyph, discipline: Discipline, tone: DiscTone, s
 internal fun CalendarData.Entry.discipline(): Discipline? =
     when (category()) {
         CalendarData.Category.STRENGTH -> Discipline.STRENGTH
+        CalendarData.Category.CLIMB -> Discipline.BOULDERING
         CalendarData.Category.REST -> null
         else -> Discipline.RUNNING
     }
@@ -228,6 +229,7 @@ internal fun CalendarData.Entry.discipline(): Discipline? =
 internal fun CalendarData.Entry.glyph(): Glyph =
     when (category()) {
         CalendarData.Category.STRENGTH -> Glyph.DUMBBELL
+        CalendarData.Category.CLIMB -> Glyph.PEAK
         CalendarData.Category.RACE -> Glyph.FLAG
         CalendarData.Category.REST -> Glyph.SPARK
         else -> Glyph.RUN

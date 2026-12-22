@@ -126,6 +126,9 @@ sealed class IosRoute(
     data class RaceDay(val raceId: String) :
         IosRoute("Race day", ColourDiscipline.RUNNING, "RACE_DAY")
 
+    /** 0.30: how the runner feels, and changes for the next day or two. */
+    data object CheckIn : IosRoute("Check in", ColourDiscipline.RUNNING, "CHECK_IN")
+
     /** 0.30: the race season. */
     data object Races : IosRoute("Your races", ColourDiscipline.RUNNING, "RACES")
 
@@ -197,6 +200,13 @@ sealed class IosRoute(
     // Bouldering.
     data object Bouldering : IosRoute("Bouldering", ColourDiscipline.BOULDERING, "BOULDERING")
 
+    /** 0.30: problems followed across sessions. */
+    data object ClimbingProjects :
+        IosRoute("Projects", ColourDiscipline.BOULDERING, "CLIMBING_PROJECTS")
+
+    data class ClimbingProject(val projectId: String) :
+        IosRoute("Project", ColourDiscipline.BOULDERING, "CLIMBING_PROJECT")
+
     data object BoulderingSession :
         IosRoute("Bouldering session", ColourDiscipline.BOULDERING, "BOULDERING_SESSION")
 
@@ -265,6 +275,9 @@ sealed class IosRoute(
                 // 0.30 additions, with no former page.
                 "RACE_DAY",
                 "RACES",
+                "CHECK_IN",
+                "CLIMBING_PROJECTS",
+                "CLIMBING_PROJECT",
             )
 
         /** One representative route per former page (arguments are sample values). */
@@ -310,6 +323,9 @@ sealed class IosRoute(
                 Shoes,
                 RaceDay("race"),
                 Races,
+                CheckIn,
+                ClimbingProjects,
+                ClimbingProject("project"),
             )
     }
 }

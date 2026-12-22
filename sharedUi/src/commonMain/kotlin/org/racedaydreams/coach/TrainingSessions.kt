@@ -1,0 +1,116 @@
+package org.racedaydreams.coach
+
+import org.racedaydreams.domain.activity.ActivityDates
+import org.racedaydreams.domain.climbing.PlannedClimb
+import org.racedaydreams.domain.recovery.HybridCoordination
+import org.racedaydreams.domain.recovery.HybridCoordination.Session
+import org.racedaydreams.domain.time.DayOfWeek
+import org.racedaydreams.domain.time.LocalDate
+import org.racedaydreams.domain.wellbeing.AcceptedAdjustment
+import org.racedaydreams.domain.wellbeing.CheckInGuidance
+import org.racedaydreams.domain.wellbeing.Feeling
+
+/** Every session from two days ago to a week ahead, whatever the sport (0.30). */
+internal fun CoachUiState.trainingSessions(today: LocalDate): List<Session> {
+    fun near(date: LocalDate) = date.toEpochDay() - today.toEpochDay() in -2..7
+    val doneRuns =
+        (activities.mapNotNull { it.plannedWorkoutId() } +
+                runResponses.mapNotNull { it.plannedWorkoutId() })
+            .toSet()
+    val resting = activeAdjustments(today).filter { it.option == AcceptedAdjustment.Option.REST }
+    val rested = resting.map { it.targetId }.toSet()
+    fun ahead(date: LocalDate) = near(date) && date.toEpochDay() >= today.toEpochDay()
+    return buildList {
+        currentPlan?.plan()?.workouts().orEmpty().forEach {
+            if (ahead(it.date()) && it.id() !in doneRuns) add(HybridCoordination.run(it))
+        }
+        activities.forEach {
+            val date = ActivityDates.localDate(it)
+            if (near(date) && date.toEpochDay() <= today.toEpochDay())
+                add(HybridCoordination.run(it, date))
+        }
+        val doneStrength = programmeSchedule(this@trainingSessions)?.second.orEmpty() + rested
+        authoredGymProgramme?.workouts()?.forEach {
+            if (ahead(it.date()) && it.id() !in doneStrength) add(HybridCoordination.strength(it))
+        }
+        gymProgramme?.sessions()?.forEach {
+            if (ahead(it.date()) && it.id() !in doneStrength) add(HybridCoordination.strength(it))
+        }
+        strengthSessions.forEach {
+            val session = HybridCoordination.strength(it)
+            if (near(session.date)) add(session)
+        }
+        climbingSessions.forEach { if (near(it.date())) add(HybridCoordination.climb(it)) }
+        plannedClimbs.forEach {
+            if (it.state == PlannedClimb.State.PLANNED && ahead(it.date))
+                add(HybridCoordination.climb(it))
+        }
+    }
+}
+
+/** Notes about sessions that sit badly together, without those already kept as planned. */
+internal fun CoachUiState.hybridAdvice(today: LocalDate): List<HybridCoordination.Advice> =
+    HybridCoordination.review(trainingSessions(today), season, today).filter {
+        it.key !in keptNotes &&
+            it.date.toEpochDay() - today.toEpochDay() < HybridCoordination.HOME_DAYS
+    }
+
+internal fun CoachUiState.activeAdjustments(today: LocalDate): List<AcceptedAdjustment> =
+    adjustments.filter { it.isActive(today) }
+
+/** What the runner may choose now, limited to what this device can really change. */
+internal fun CoachUiState.checkInGuidance(today: LocalDate): CheckInGuidance.Guidance? {
+    val current = CheckInGuidance.current(checkIns, today) ?: return null
+    val changed = activeAdjustments(today).map { it.targetId }.toSet()
+    val guidance = CheckInGuidance.review(current, trainingSessions(today), today)
+    return guidance.copy(
+        proposals =
+            guidance.proposals
+                .filter { it.session.id !in changed }
+                .map { proposal ->
+                    proposal.copy(
+                        options =
+                            proposal.options.map {
+                                // Programmes made before 0.24 keep their sets; this is a reminder.
+                                if (
+                                    it == AcceptedAdjustment.Option.FEWER_SETS &&
+                                        authoredGymProgramme == null
+                                )
+                                    AcceptedAdjustment.Option.LIGHTER
+                                else it
+                            }
+                    )
+                }
+    )
+}
+
+/**
+ * The weekly review looks back at a whole week, so it says when a more recent check-in matters
+ * more.
+ */
+fun CoachUiState.recentCheckInNote(today: LocalDate): String? =
+    CheckInGuidance.current(checkIns, today)
+        ?.takeIf { it.feeling != Feeling.GOOD && it.feeling != Feeling.MILD }
+        ?.let {
+            "You checked in recently and did not feel ready to train as usual. Follow that advice first. This review only covers last week."
+        }
+
+/**
+ * UX26-004: a day the runner chose for strength during setup, with no strength programme behind it
+ * yet. It is an intention, not a workout, and never a rest day. Past days show nothing.
+ */
+fun CoachUiState.intendedStrengthDay(date: LocalDate, today: LocalDate): Boolean {
+    if (date.toEpochDay() < today.toEpochDay()) return false
+    val end =
+        authoredGymProgramme?.let { it.start() to it.end() }
+            ?: gymProgramme?.let { it.start() to it.end() }
+    if (end != null && date.toEpochDay() <= end.second.toEpochDay()) return false
+    if (date.getDayOfWeek() !in strengthDays()) return false
+    return strengthPlannedDates.values.none { it == date } &&
+        strengthSessions.none { HybridCoordination.strength(it).date == date }
+}
+
+internal fun CoachUiState.strengthDays(): Set<DayOfWeek> =
+    profile?.preferences()?.gymDays().orEmpty()
+
+internal const val INTENDED_STRENGTH = "Strength day · no programme yet"

@@ -21,9 +21,9 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   change, release CI, merge or publication until the owner approves after 13C.
 - 13A done: races, season planner, running policies, schema 21, backup 15, `Your races` screen.
   Docs: `docs/hybrid-coaching-0.30/` (REMEDIATION_REGISTER, POLICY_DECISIONS, ARCHITECTURE_NOTES, simulation/).
-- 13B next: hybrid coordination, check-in, bouldering on Home/Calendar, projects, flash, gym days.
-  Storage for these already exists in `SqliteSeason`. 13C: validation, screenshots, report, then stop.
-- Android instrumented tests added in 13A compile but have not run yet.
+- 13B done: hybrid notes, check-in with reversible changes, bouldering on Home/Calendar, projects, flash
+  rule, gym days. iOS wiring is written but cannot be compiled here.
+- 13C in progress: emulator tests, screenshots, measurements, report, then stop.
 
 ## Previous checkpoint — 0.29.0-test1 / 44 published and verified
 

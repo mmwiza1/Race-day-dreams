@@ -41,6 +41,7 @@ class CoachViewModel(application: Application, private val savedState: SavedStat
     private val operations = services.operations
     val state = operations.state
     val runningPlan = services.runningPlan
+    val checkIns = services.checkIns
     val runningEvidence = services.runningEvidence
     val preparation = services.preparation
     val strength = services.strength

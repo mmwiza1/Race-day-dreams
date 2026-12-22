@@ -82,6 +82,9 @@ internal fun AppleCalendar(
     logPlannedStrength: (LocalDate) -> Unit,
     activity: (String) -> Unit,
     openExercise: ((String) -> Unit)? = null,
+    climb: (String?) -> Unit = {},
+    createStrength: () -> Unit = {},
+    openRaces: () -> Unit = {},
 ) {
     val state by session.services.operations.state.collectAsState()
     val imperial = state.profile?.preferences()?.units() == UnitSystem.IMPERIAL
@@ -205,6 +208,9 @@ internal fun AppleCalendar(
                 dates = AppleCalendarDates,
                 distanceLabel = { distanceLabel(it, imperial) },
                 strengthAction = "View workout",
+                climb = climb,
+                createStrength = createStrength,
+                openRaces = openRaces,
                 history = { AppleHistoryScreen(session, open = activity) },
             )
     }

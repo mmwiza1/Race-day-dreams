@@ -181,6 +181,9 @@ internal fun IosRouteScreen(
                 logPlannedStrength = openDatedGym,
                 activity = openActivity,
                 openExercise = { nav.open(IosRoute.ExerciseProgress(it, "Overview")) },
+                climb = { nav.open(it?.let(IosRoute::BoulderingDetail) ?: IosRoute.Bouldering) },
+                createStrength = { nav.open(IosRoute.Programmes) },
+                openRaces = { nav.open(IosRoute.Races) },
             )
         IosRoute.Plan ->
             AppleRunningPlan(
@@ -188,6 +191,7 @@ internal fun IosRouteScreen(
                 openWorkout = { nav.open(IosRoute.Calendar(workoutId = it)) },
                 openStrength = { nav.open(IosRoute.Calendar(strengthDate = it.toString())) },
                 openRaces = { nav.open(IosRoute.Races) },
+                createStrength = { nav.open(IosRoute.Programmes) },
             )
         IosRoute.Races ->
             SharedRaceSeason(
@@ -198,6 +202,10 @@ internal fun IosRouteScreen(
                 setUpGoal = { nav.open(IosRoute.Plan) },
             ) { label, value, change ->
                 AppleDateField(label, "$label (YYYY-MM-DD)", value, change)
+            }
+        IosRoute.CheckIn ->
+            SharedCheckIn(state, AppleCalendarDates, session.services.checkIns) {
+                nav.open(IosRoute.Weekly)
             }
         IosRoute.Weekly -> AppleWeeklyReview(session, state) { nav.open(IosRoute.Plan) }
         IosRoute.Baseline ->
@@ -393,6 +401,24 @@ internal fun IosRouteScreen(
                 openSession = { nav.open(IosRoute.BoulderingSession) },
                 openDetail = { nav.open(IosRoute.BoulderingDetail(it)) },
                 openHistory = { nav.open(IosRoute.BoulderingHistory) },
+                appBarBack = true,
+                openProjects = { nav.open(IosRoute.ClimbingProjects) },
+                openProject = { nav.open(IosRoute.ClimbingProject(it)) },
+            )
+        IosRoute.ClimbingProjects ->
+            org.racedaydreams.coach.climbing.SharedClimbingProjects(
+                session.bouldering,
+                onBack = { nav.back() },
+                openProject = { nav.open(IosRoute.ClimbingProject(it)) },
+                appBarBack = true,
+            )
+        is IosRoute.ClimbingProject ->
+            org.racedaydreams.coach.climbing.SharedClimbingProject(
+                session.bouldering,
+                route.projectId,
+                AppleCalendarDates::label,
+                onBack = { nav.back() },
+                openDetail = { nav.open(IosRoute.BoulderingDetail(it)) },
                 appBarBack = true,
             )
         IosRoute.BoulderingSession ->
@@ -670,6 +696,14 @@ private fun IosHome(
                     { KotlinxReminderCalendar.at(it, TimeZone.currentSystemDefault().id).date },
                     CalendarData::label,
                 ),
+            notes = {
+                StrengthHomeNotes(
+                    state,
+                    today,
+                    { route -> iosQuickRoute(state, route)?.let(nav::open) },
+                    { session.services.checkIns.keepAsPlanned(it) },
+                )
+            },
             partlyDoneThisWeek =
                 org.racedaydreams.coach.StrengthPartialWeek.count(
                     state,
@@ -697,6 +731,7 @@ private fun IosHome(
             unfinished = unfinished,
             openUnfinished = openUnfinished,
             acknowledgeFeasibility = { session.services.settings.acknowledgeFeasibility(it) },
+            keepNote = { session.services.checkIns.keepAsPlanned(it) },
         )
     }
 }
@@ -713,6 +748,9 @@ internal fun iosQuickRoute(state: CoachUiState, route: String): IosRoute? =
         }
         route == "goals" -> IosRoute.Plan
         route == "races" -> IosRoute.Races
+        route == "check-in" -> IosRoute.CheckIn
+        route == "calendar" -> IosRoute.Calendar()
+        route == "gym-programme-templates" -> IosRoute.Programmes
         route == "bouldering" -> IosRoute.Bouldering
         route.startsWith("activity/") -> IosRoute.Activity(route.removePrefix("activity/"))
         route.startsWith("gym/session/") -> {

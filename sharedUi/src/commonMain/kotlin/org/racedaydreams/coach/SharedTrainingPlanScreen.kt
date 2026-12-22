@@ -52,6 +52,8 @@ fun SharedTrainingPlanScreen(
     mobility: @Composable () -> Unit,
     /** 0.30: opens the race season. */
     races: (() -> Unit)? = null,
+    /** UX26-004: sets up strength training for the chosen days. */
+    createStrength: () -> Unit = {},
 ) {
     var confirm by rememberSaveable { mutableStateOf(false) }
     var details by rememberSaveable { mutableStateOf(false) }
@@ -200,6 +202,8 @@ fun SharedTrainingPlanScreen(
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         )
                                     }
+                                entry.label() == INTENDED_STRENGTH ->
+                                    StrengthSession(entry, "Create a programme", createStrength)
                                 entry.category() == CalendarData.Category.STRENGTH ->
                                     StrengthSession(entry) { strength(day) }
                                 else ->
@@ -595,7 +599,11 @@ private fun RunSession(
 
 /** A strength session: opens the day's strength workout, recorded or planned. */
 @Composable
-private fun StrengthSession(entry: CalendarData.Entry, onClick: () -> Unit) {
+private fun StrengthSession(
+    entry: CalendarData.Entry,
+    action: String? = null,
+    onClick: () -> Unit,
+) {
     val done = entry.state() == CalendarData.State.COMPLETED
     Row(
         Modifier.fillMaxWidth(),
@@ -617,7 +625,7 @@ private fun StrengthSession(entry: CalendarData.Entry, onClick: () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Text(
-                    if (done) "Recorded · View strength" else "View strength workout",
+                    action ?: if (done) "Recorded · View strength" else "View strength workout",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

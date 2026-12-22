@@ -39,9 +39,10 @@ import org.racedaydreams.domain.strength.*
             Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){org.racedaydreams.domain.body.MassUnit.entries.forEach{u->CoachFilterChip(selected=state.massUnit==u,onClick={model.settings.setting("mass.unit",u.name)},label={Text(u.name.lowercase())})}}
         if(plannedDate!=null)Text("Planned strength · ${friendlyDate(plannedDate)}. Log what you actually did.")
         if(section=="log" && !logging) {
+            // UX26-004: a chosen weekday is not a workout, so it is never offered as one to log.
             val today=LocalDate.now()
-            val upcoming=(0L..6L).map{today.plusDays(it)}.firstOrNull { day -> state.profile?.preferences()?.gymDays()?.contains(day.dayOfWeek)==true && state.strengthSessions.none{it.startedAt().atOffset(it.offset()).toLocalDate()==day} && state.strengthPlannedDates.values.none{it==day} }
-            upcoming?.let { day -> CoachCard { Text("Next routine strength · ${friendlyDate(day)}");Text("From your normal strength days; actual exercises and effort have not been recorded.");OutlinedButton(onClick={routineDate=day.toString();logging=true},modifier=Modifier.heightIn(min=48.dp)){Text("Log planned strength")}} }
+            val upcoming=(0L..6L).map{today.plusDays(it)}.firstOrNull { state.intendedStrengthDay(it, today) }
+            upcoming?.let { day -> CoachCard { Text("Next strength day · ${friendlyDate(day)}");Text("You chose this day during setup, but there is no programme yet. Create one from the Strength page, or log what you do below.") } }
         }
         if(section=="log"){
         if (logging) {

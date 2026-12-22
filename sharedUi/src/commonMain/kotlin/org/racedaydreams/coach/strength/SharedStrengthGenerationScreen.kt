@@ -212,6 +212,7 @@ fun SharedStrengthGenerationScreen(
                     enabled,
                     state.draft?.programme(),
                     state.error,
+                    state.chosenDays,
                 ) { name, start, weeks, settings, recovery ->
                     val compatibleTemplate =
                         templateId?.takeIf {
@@ -565,6 +566,7 @@ private fun ColumnScope.GenerationConfiguration(
     enabled: Boolean,
     initial: StrengthProgramme?,
     externalError: String?,
+    chosenDays: Set<org.racedaydreams.domain.time.DayOfWeek>,
     generate: (String, LocalDate, Int, StrengthProgramme.Settings, Boolean) -> Unit,
 ) =
     SharedGenerationConfiguration(
@@ -578,5 +580,6 @@ private fun ColumnScope.GenerationConfiguration(
         weekday = presentation.weekday,
         weekdayLabel = { presentation.weekdayLabel(it, true) },
         formatLabel = ::programmeLabel,
+        chosenDays = chosenDays,
         generate = generate,
     )

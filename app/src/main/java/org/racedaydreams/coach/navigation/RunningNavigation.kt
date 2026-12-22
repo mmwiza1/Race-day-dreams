@@ -198,6 +198,13 @@ fun NavGraphBuilder.runningGraph(
             },
             activity = { nav.navigate("activity/${Uri.encode(it)}") },
             allStrength = { nav.navigate("history?kind=STRENGTH") },
+            climb = {
+                nav.navigate(
+                    it?.let { id -> "bouldering/detail/${Uri.encode(id)}" } ?: "bouldering"
+                )
+            },
+            createStrength = { nav.navigate("gym-programme-templates") },
+            openRaces = { nav.navigate("races") },
         )
     }
 
@@ -226,5 +233,6 @@ private fun RunningPlanDestination(
             nav.navigate("routine/${Uri.encode(id)}?related=${Uri.encode(related?:"")}")
         },
         { nav.navigate("races") },
+        { nav.navigate("gym-programme-templates") },
     )
 }

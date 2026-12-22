@@ -52,7 +52,7 @@ data class AcceptedAdjustment(
     val targetId: String,
     val targetDate: LocalDate,
     val option: Option,
-    /** The plan version holding the original run; null for strength and climbing. */
+    /** The saved version holding the original session; null when nothing was rewritten. */
     val originalVersionId: String? = null,
     val reversed: Boolean = false,
 ) {
@@ -67,7 +67,6 @@ data class AcceptedAdjustment(
         SHORTER("Do a shorter version"),
         LIGHTER("Keep it light"),
         FEWER_SETS("Do fewer sets"),
-        MOVE("Move it"),
         REST("Rest instead"),
     }
 
