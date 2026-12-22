@@ -268,7 +268,7 @@ abstract class ApplicationBackupRestoreRepositoryContract {
         )
     }
 
-    private fun envelope(data: JsonObject, version: Int = 14) =
+    private fun envelope(data: JsonObject, version: Int = 15) =
         buildJsonObject {
                 put("format", BackupEnvelopeJson.FORMAT)
                 put("version", version)
@@ -308,7 +308,7 @@ abstract class ApplicationBackupRestoreRepositoryContract {
         val other = LocalBackupOperations(target, { at }, { error("Unexpected replacement") })
         val reviewed = owner.reviewApp(bytes(source))
         SqliteSettings(target).putSetting("old", "retain until confirmation")
-        assertEquals(14, reviewed.version)
+        assertEquals(15, reviewed.version)
         assertEquals("retain until confirmation", SqliteSettings(target).getSetting("old"))
         assertFailsWith<IllegalArgumentException> { other.restoreReviewed(reviewed) }
         owner.writeApp {
@@ -338,6 +338,7 @@ abstract class ApplicationBackupRestoreRepositoryContract {
                     "bodyMeasurements" to 12,
                     "detailRetention" to 13,
                     "climbing" to 14,
+                    "season" to 15,
                 )
             val old =
                 JsonObject(
@@ -373,8 +374,9 @@ abstract class ApplicationBackupRestoreRepositoryContract {
             val bad =
                 listOf(
                     "{".encodeToByteArray(),
-                    envelope(data, 15),
+                    envelope(data, 16),
                     envelope(JsonObject(data - "climbing")),
+                    envelope(JsonObject(data - "season")),
                     envelope(JsonObject(data - "gymTools")),
                     envelope(
                         JsonObject(

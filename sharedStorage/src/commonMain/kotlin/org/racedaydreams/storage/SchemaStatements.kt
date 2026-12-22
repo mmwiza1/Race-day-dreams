@@ -136,5 +136,14 @@ internal object SchemaStatements {
                 "CREATE TABLE climbing_session_draft (id INTEGER PRIMARY KEY CHECK(id=1), payload TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 262144))",
                 "CREATE TABLE climbing_preferences (id INTEGER PRIMARY KEY CHECK(id=1), grade_system TEXT NOT NULL CHECK(grade_system IN ('V_SCALE','FONTAINEBLEAU')))",
             ),
+            listOf(
+                "CREATE TABLE season_races (id TEXT PRIMARY KEY NOT NULL, distance TEXT NOT NULL CHECK(distance IN ('FIVE_K','TEN_K','HALF_MARATHON','MARATHON')), race_name TEXT NOT NULL CHECK(length(race_name) <= 200), race_date TEXT NOT NULL, goal_mode TEXT NOT NULL, target_seconds INTEGER, priority TEXT NOT NULL CHECK(priority IN ('A','B','C')), state TEXT NOT NULL CHECK(state IN ('UPCOMING','COMPLETED','CANCELLED','MISSED')), activity_id TEXT, effort TEXT NOT NULL CHECK(effort IN ('UNKNOWN','EASY','HARD','VERY_HARD')))",
+                "CREATE UNIQUE INDEX season_races_one_a_day ON season_races(race_date) WHERE state <> 'CANCELLED'",
+                "INSERT INTO season_races SELECT 'first-race',distance,race_name,race_date,goal_mode,target_seconds,'A','UPCOMING',NULL,'UNKNOWN' FROM race_goal WHERE user_id=1 AND race_date IS NOT NULL AND distance <> 'GENERAL_FITNESS'",
+                "CREATE TABLE climbing_projects (id TEXT PRIMARY KEY NOT NULL, payload TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 1048576))",
+                "CREATE TABLE planned_climbs (id TEXT PRIMARY KEY NOT NULL, climb_date TEXT NOT NULL, payload TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 8192))",
+                "CREATE TABLE wellbeing_check_ins (id TEXT PRIMARY KEY NOT NULL, at_seconds INTEGER NOT NULL, payload TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 8192))",
+                "CREATE TABLE wellbeing_adjustments (id TEXT PRIMARY KEY NOT NULL, check_in_id TEXT NOT NULL REFERENCES wellbeing_check_ins(id) ON DELETE CASCADE, payload TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 8192))",
+            ),
         )
 }

@@ -89,6 +89,14 @@ public final class SqliteUserPreferencesRepository
         }
     }
 
+    /** The goal saved now, or null before the first save. */
+    private static RaceGoal savedGoal(SQLiteDatabase db) {
+        try (Cursor row = db.rawQuery("SELECT 1 FROM race_goal WHERE user_id = 1", null)) {
+            if (!row.moveToFirst()) return null;
+        }
+        return readGoal(db);
+    }
+
     private static RaceGoal readGoal(SQLiteDatabase db) {
         try (Cursor goal = db.rawQuery(
                 "SELECT distance, race_name, race_date, goal_mode, target_seconds "
@@ -152,6 +160,7 @@ public final class SqliteUserPreferencesRepository
 
     /** Used by atomic backup restore on the same database transaction. */
     static void writeProfile(SQLiteDatabase db, UserProfile profile) {
+        RaceGoal before = savedGoal(db);
         db.delete("user_profile", "id = 1", null);
         ContentValues user = new ContentValues();
         user.put("id", 1);
@@ -160,6 +169,8 @@ public final class SqliteUserPreferencesRepository
         saveGoal(db, profile.raceGoal());
         savePreferences(db, profile.preferences());
         db.delete("onboarding_draft", null, null);
+        // 0.30: the same race, or a further one, in the season.
+        AndroidSeasonBackup.goalSaved(db, before, profile.raceGoal());
     }
 
     private static void saveGoal(SQLiteDatabase db, RaceGoal goal) {

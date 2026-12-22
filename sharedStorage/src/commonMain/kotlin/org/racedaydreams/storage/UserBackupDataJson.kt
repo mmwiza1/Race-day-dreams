@@ -26,6 +26,8 @@ object UserBackupDataJson {
         val retention: DetailRetentionArchiveJson.Snapshot,
         /** Bouldering (root 14+); older backups restore with no climbing history. */
         val climbing: ClimbingArchiveJson.Snapshot,
+        /** Races, climbing projects and check-ins (root 15+); null for an older backup. */
+        val season: SeasonArchiveJson.Snapshot?,
         internal val payload: JsonObject,
     ) {
         val programming =
@@ -94,6 +96,7 @@ object UserBackupDataJson {
         val retention = DetailRetentionArchiveJson.decode(section("detailRetention"))
         CoreBackupDataJson.validateRetention(core, retention)
         val climbing = ClimbingArchiveJson.decode(section("climbing"))
+        val season = section("season")?.let { SeasonArchiveJson.decode(it) }
         val support = section("support")?.let { SupportArchiveJson.decode(it) }
         val release = section("release08")?.let { Release08ArchiveJson.decode(it) }
         // Protect original optional fields, payload strings, fingerprints and retained row
@@ -113,6 +116,7 @@ object UserBackupDataJson {
             body,
             retention,
             climbing,
+            season,
             Json.parseToJsonElement(data.toString()).jsonObject,
         )
     }
@@ -214,11 +218,15 @@ object UserBackupDataJson {
             DetailRetentionArchiveJson.element(DetailRetentionArchiveJson.decode(null))
         }
         fill("climbing") { ClimbingArchiveJson.element(ClimbingArchiveJson.Snapshot.empty()) }
+        // An older backup had one race: it is carried over, never dropped or marked as run.
+        fill("season") {
+            SeasonArchiveJson.element(SeasonArchiveJson.fromProfile(snapshot.core.profile))
+        }
         return JsonObject(values)
     }
 
     /**
-     * Full v14 write validation; no database replacement, raw-detail restore or pruning command.
+     * Full v15 write validation; no database replacement, raw-detail restore or pruning command.
      */
     fun encodeCurrent(snapshot: Snapshot, createdAt: Instant): ByteArray =
         BackupEnvelopeJson.encode(currentElement(snapshot), createdAt) { decode(it) }
