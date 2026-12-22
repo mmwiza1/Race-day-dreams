@@ -152,7 +152,7 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         for _ in 0..<8 {
             if recordsLink.waitForExistence(timeout: 2), recordsLink.isHittable,
                recordsLink.frame.midY < app.frame.maxY - 96 { break }
-            app.swipeUp()
+            scrollOn(app)
             settle()
         }
         XCTAssertTrue(recordsLink.isHittable && recordsLink.frame.midY < app.frame.maxY - 96,
@@ -424,13 +424,22 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         add(attachment)
     }
 
+    /// Scrolls towards later content and stops there. A flick leaves the page gliding, and Compose
+    /// uses the next tap only to stop the glide: in run 50964812626 all seven lost taps were the
+    /// first tap after a flick, and none of the 369 other taps was lost.
+    private func scrollOn(_ app: XCUIApplication) {
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.68))
+        let finish = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.26))
+        start.press(forDuration: 0.05, thenDragTo: finish, withVelocity: 500, thenHoldForDuration: 0.2)
+    }
+
     /// Expanded content can open below the visible area, and iOS exposes only on-screen Compose
     /// elements, so scroll gently until the control appears.
     private func reveal(_ label: String, in app: XCUIApplication) -> Bool {
         let element = control(label, in: app)
         if element.waitForExistence(timeout: 15) { return true }
-        for _ in 0..<4 {
-            app.swipeUp()
+        for _ in 0..<8 {
+            scrollOn(app)
             settle()
             if element.waitForExistence(timeout: 3) { return true }
         }
@@ -486,7 +495,7 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         line: UInt = #line
     ) {
         let element = control(label, in: app, prefix: prefix)
-        for attempt in 0..<8 {
+        for attempt in 0..<14 {
             // On a loaded CI simulator the screen opened by the previous tap can take several
             // seconds to appear. Scrolling before it does swipes the old screen, or scrolls the
             // new screen's control out of view, so allow the first look to wait for the transition.
@@ -494,7 +503,7 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
                 element.tap()
                 return
             }
-            app.swipeUp()
+            scrollOn(app)
             settle()
         }
         // Evidence for the job log: what the screen offered instead.

@@ -934,11 +934,20 @@ final class NativeShellTests: XCTestCase {
         add(attachment)
     }
 
+    /// Scrolls towards later content and stops there. A flick leaves the page gliding, and Compose
+    /// uses the next tap only to stop the glide: in run 50964812626 all seven lost taps were the
+    /// first tap after a flick, and none of the 369 other taps was lost.
+    private func scrollOn(_ app: XCUIApplication) {
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.68))
+        let finish = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.26))
+        start.press(forDuration: 0.05, thenDragTo: finish, withVelocity: 500, thenHoldForDuration: 0.2)
+    }
+
     private func reveal(_ label: String, in app: XCUIApplication) -> Bool {
         let element = control(label, in: app)
         if element.waitForExistence(timeout: 15) { return true }
-        for _ in 0..<4 {
-            app.swipeUp()
+        for _ in 0..<8 {
+            scrollOn(app)
             settle()
             if element.waitForExistence(timeout: 3) { return true }
         }
@@ -970,12 +979,12 @@ final class NativeShellTests: XCTestCase {
         line: UInt = #line
     ) {
         let element = control(label, in: app)
-        for attempt in 0..<8 {
+        for attempt in 0..<14 {
             if element.waitForExistence(timeout: attempt == 0 ? 10 : 2), element.isHittable {
                 element.tap()
                 return
             }
-            app.swipeUp()
+            scrollOn(app)
             settle()
         }
         // Evidence for the job log: what the screen offered instead.

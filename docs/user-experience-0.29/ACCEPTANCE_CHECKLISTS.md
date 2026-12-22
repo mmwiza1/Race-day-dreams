@@ -10,6 +10,8 @@
 - [ ] Run now → Treadmill run saves without a location request.
 - [ ] Deny location: the notice is at the top and each choice works.
 - [ ] A short paused run opens with distance, moving time and moving pace on the first screen.
+- [ ] iPhone: flick a long page (Gym now, the goal form, Settings) and tap a button as it comes to rest: a tap
+      made once the page has stopped works first time.
 - [ ] iPhone: change goal answers in setup, close the app from the app switcher, reopen: the form returns
       with the answers. Discard them, reopen: Home opens.
 - [ ] Settings → Data and storage (both platforms): export a complete backup, restore it, check the counts shown.

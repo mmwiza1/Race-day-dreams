@@ -40,3 +40,12 @@ Images: `19-` and `20-gps-run-detail`.
 **Word splitting.** `UserExperience029LayoutTest` checks every visible word at 320, 360 and 411 dp and
 text ×1, ×1.3, ×1.6 and ×2 for the Strength header, and at four of those combinations for the weekly
 figures. No split words remain in those components. Other screens were not measured.
+
+## Performance spot checks
+
+Shared code on a development computer's JVM, not a phone; use them only to spot a large regression.
+
+| Operation | Median |
+| --- | --- |
+| Library search over 382 exercises | 0.6 ms (1.25 ms with a typing error) |
+| Reading a one-hour GPS run (3,600 points) | 13.7 ms (95th percentile 19.9 ms) |

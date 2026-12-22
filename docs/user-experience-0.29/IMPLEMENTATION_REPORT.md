@@ -114,6 +114,25 @@ fixture stored a distance their points did not reach; they now agree, with the s
 workout with an edited and a removed set, an unfinished workout, an onboarding draft, the import state
 and the diagnostic history. Placed launcher widgets belong to the launcher and are not demonstrated.
 
+### Release CI findings (22 December 2026)
+
+First full run on `1ee8debee` (runs 50964812626 and 50964812788). No assertion was removed and no time
+limit was raised.
+
+- **Android 28/35/36.** The four tests that were inconclusive locally, and the previously unexecuted
+  related test, passed on all three levels. Three older tests failed because they still followed 0.28
+  screens (bouldering entry, durability card without data, exercise library entry). Corrected.
+- **Apple device build and shared Apple tests** passed, as did the new goal-answer and successful-restore
+  simulator tests.
+- **Apple simulator UI: eight failures.** In seven, the last tap had no effect. All seven were the first
+  tap after a flick scroll; none of the other 369 taps in the run was lost. The same loss appears in 0.27
+  and 0.28 runs that failed (for example 50654105406 and 50833562634). The page-scrolling code and the
+  libraries are unchanged since 0.28. The likely cause is that the page was still gliding, so the tap
+  only stopped it. The test helpers now scroll with a drag that ends at rest. This cause is inferred
+  from the logs, so tapping soon after a flick is also on the physical iPhone checklist.
+- **The eighth**, minimising a recording, used up its five minutes because XCTest waited 60 seconds for
+  "idle" several times. The same stall is in the 0.27 and 0.28 runs. It remains Apple CI reliability debt.
+
 ## Regression scope
 
 Apart from corrected GPS runs (above), no calculation, coaching, recovery, marathon, Health Connect,
@@ -125,7 +144,7 @@ shared and Java suites above pass. Device interaction for those areas was not re
 - No schema change or migration. New state uses existing settings rows (`baseline.draft`, the
   readiness acknowledgement). Older backups restore as before, covered by the storage suites.
 - No new dependency or image. Release APK size has not been measured; release CI will give it.
-- No performance claim is made: the emulator runs on software CPU emulation.
+- Performance: see MEASUREMENTS. The emulator runs on software CPU emulation, so no device claim is made.
 
 ## Defects found during validation
 
