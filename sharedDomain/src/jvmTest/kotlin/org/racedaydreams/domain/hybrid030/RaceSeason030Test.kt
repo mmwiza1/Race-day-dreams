@@ -143,6 +143,13 @@ class RaceSeason030Test {
         assertTrue(between.all { (it.distanceKm() ?: 0.0) <= 12.0 })
         assertEquals("16 May", seasonA.primary(start)!!.id)
         assertEquals(2, RaceSeasonPlanner.conflicts(seasonA, start).size)
+        assertTrue(RaceSeasonPlanner.conflicts(seasonA, start).first().inRecovery)
+        val monthApart =
+            listOf(
+                race("first", RaceDistance.HALF_MARATHON, day(5, 9), RacePriority.A),
+                race("second", RaceDistance.HALF_MARATHON, day(6, 6), RacePriority.B),
+            )
+        assertFalse(RaceSeasonPlanner.conflicts(RaceSeason(monthApart), start).single().inRecovery)
         show(
             "A. Three half marathons: 9 May (B), 16 May (A), 30 May (B)",
             planA.plan,

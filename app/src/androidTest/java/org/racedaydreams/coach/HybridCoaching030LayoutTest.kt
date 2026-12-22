@@ -195,9 +195,10 @@ class HybridCoaching030LayoutTest {
             )
         }
         look(1f)
+        compose.onAllNodesWithContentDescription("28", substring = true).onLast().performScrollTo()
         capture("16-plan-race-week")
         compose.onNodeWithContentDescription("Next week", substring = true).performScrollTo().performClick()
-        compose.onAllNodesWithText("Rest Day").onLast().performScrollTo()
+        compose.onAllNodesWithContentDescription("Sunday", substring = true).onLast().performScrollTo()
         capture("17-plan-recovery-between-races")
         for (size in listOf(1.3f, 2f)) {
             look(size, columns = 360)

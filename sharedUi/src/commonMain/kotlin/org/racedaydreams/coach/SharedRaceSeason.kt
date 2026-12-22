@@ -219,7 +219,8 @@ private fun UpdateText(title: String, text: String) {
 
 @Composable
 private fun ConflictCard(conflict: RaceSeasonPlanner.Conflict) =
-    SemanticCard(Tile.Warning) {
+    // Close races are a planning choice; only one inside another's recovery is a warning.
+    SemanticCard(if (conflict.inRecovery) Tile.Warning else Tile.Insight) {
         UpdateText(conflict.headline, conflict.tradeOff)
         WhyDetails("Your options") {
             conflict.alternatives.forEach { Text("• $it") }

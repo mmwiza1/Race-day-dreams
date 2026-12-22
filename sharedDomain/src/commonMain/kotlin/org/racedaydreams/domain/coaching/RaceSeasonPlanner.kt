@@ -39,6 +39,8 @@ object RaceSeasonPlanner {
         val headline: String,
         val tradeOff: String,
         val alternatives: List<String>,
+        /** The later race falls inside the recovery from the earlier one. */
+        val inRecovery: Boolean,
     )
 
     /** Usual whole preparation for a distance; a B race this far ahead gets its own build. */
@@ -627,7 +629,7 @@ object RaceSeasonPlanner {
                 add("Treat ${a.title} as a C race and run it as training.")
             add("Choose a different date or distance for one of them.")
         }
-        return Conflict(a, b, gap, headline, tradeOff, alternatives)
+        return Conflict(a, b, gap, headline, tradeOff, alternatives, gap <= recovery)
     }
 
     // ---- Helpers ----
