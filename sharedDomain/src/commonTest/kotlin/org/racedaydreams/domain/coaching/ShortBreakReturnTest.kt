@@ -13,7 +13,7 @@ class ShortBreakReturnTest {
     private val days = setOf(DayOfWeek.TUESDAY, DayOfWeek.THURSDAY, DayOfWeek.SUNDAY)
 
     private fun version(race: LocalDate = monday.plusWeeks(14).minusDays(1)): PlanVersion {
-        val start = monday.minusWeeks(5)
+        val start = monday.minusDays(35)
         val profile =
             CoachingFixtures.profile(
                 RaceDistance.HALF_MARATHON,
@@ -76,7 +76,7 @@ class ShortBreakReturnTest {
     fun sevenTenAndThirteenDaysOfferAReturnFromCompletedTraining() {
         val v = version()
         val lastRun = monday.minusDays(8) // Sunday, a completed week
-        val completed = weekKm(v.plan(), monday.minusWeeks(2))
+        val completed = weekKm(v.plan(), monday.minusDays(14))
         for ((gap, share) in listOf(8L to 1.0, 10L to .85, 13L to .85)) {
             val today = lastRun.plusDays(gap)
             val review = review(v, recorded(v, lastRun), today)
