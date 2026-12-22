@@ -426,10 +426,17 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
 
     /// Scrolls towards later content and stops there. A flick leaves the page gliding, and Compose
     /// uses the next tap only to stop the glide: in run 50964812626 all seven lost taps were the
-    /// first tap after a flick, and none of the 369 other taps was lost.
+    /// first tap after a flick, and none of the 369 other taps was lost. An open keyboard covers the
+    /// usual starting point, so the drag then starts above it, in the margin beside the fields.
     private func scrollOn(_ app: XCUIApplication) {
-        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.68))
-        let finish = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.26))
+        var start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.68))
+        var finish = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.26))
+        let keyboard = app.keyboards.firstMatch
+        if keyboard.exists, keyboard.frame.minY < app.frame.maxY {
+            let top = Double(keyboard.frame.minY / app.frame.height)
+            start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: top - 0.04))
+            finish = app.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.26))
+        }
         start.press(forDuration: 0.05, thenDragTo: finish, withVelocity: 500, thenHoldForDuration: 0.2)
     }
 

@@ -133,6 +133,16 @@ limit was raised.
 - **The eighth**, minimising a recording, used up its five minutes because XCTest waited 60 seconds for
   "idle" several times. The same stall is in the 0.27 and 0.28 runs. It remains Apple CI reliability debt.
 
+Second full run on `ff4e50d49` (runs 50975939015 and 50975939008):
+
+- **Apple simulator UI: 27 of 28 passed**, including the damaged-backup check, every test that had lost a
+  tap and both minimise-recording tests. The other failure came from the new drag: it started on the open
+  number pad. It now starts above an open keyboard.
+- **Android 35 and 36:** all 996 tests passed (one skipped by design). The upgrade check on 35 then failed because the
+  new assertion compared the setup draft with an `Optional` holding the same text. The data had survived.
+  Corrected and passed locally on API 28.
+- **Android 28** did not reach its tests: the formatter download was refused with HTTP 429 three times.
+
 ## Regression scope
 
 Apart from corrected GPS runs (above), no calculation, coaching, recovery, marathon, Health Connect,
