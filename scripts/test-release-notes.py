@@ -32,6 +32,12 @@ class ReleaseNotesTest(unittest.TestCase):
         self.sha = 'a' * 40
         self.url = 'https://github.com/mmwiza1/Race-day-dreams/actions/runs/123'
 
+    def test_the_current_release_notes_can_be_published(self):
+        # The maintained notes themselves, so a missing section fails here and not while publishing.
+        root = Path(__file__).resolve().parents[1]
+        result = notes.render(root, self.sha, self.url, development=True, signing_certificate='b' * 64)
+        self.assertIn('Latest Development Build', result)
+
     def test_permanent_release_retains_sections_and_honest_signing(self):
         result = notes.render(self.root, self.sha, self.url, tag='v0.8.1-test1')
         for text in (
