@@ -638,5 +638,261 @@
     "source_bytes": 1795123,
     "source_sha256": "6a72e3ef199d2362bb2c61dea7da21e49ec811980ac5fda7fdaa193a1c924298",
     "provenance": "OpenAI ImageGen exec-f5e6e08b-2984-4cec-9c32-aaa7d44f4985.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "flutter-kick",
+    "name": "Flutter kicks",
+    "batch": "E-flexion",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Near thigh is higher in the top frame and far thigh is higher in the bottom. The guide matches the slight hollow-body lift shown. A head-down attempt repeated the same leg and was held back.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 18,
+      "mechanics": 20,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 94,
+    "asset": "assets/guide_flutter_kick.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 62700,
+    "sha256": "e7e85b382f21452ff86e191cf9db1e4f97902ebba2e4c555f56b006c5dc68d1a",
+    "source": "source/flutter-kick.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1816664,
+    "source_sha256": "b0f5e157e52d0691ff9a91c288defa527b45d7d2792f54f4187e4a9bc22e8080",
+    "provenance": "OpenAI ImageGen exec-462a4fd0-c4a1-4f43-ae6e-c9e75eeef7e6.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "scissor-kick",
+    "name": "Scissor kicks",
+    "batch": "E-flexion",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Revised overhead view proves horizontal opening and crossing at the shins, distinct from the vertical flutter.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 20,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 95,
+    "asset": "assets/guide_scissor_kick.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 53252,
+    "sha256": "203a58c35e14be65e6328ef56e95c94c20a21bdbf4649ac3be8b246298a3f5a9",
+    "source": "source/scissor-kick.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 2022994,
+    "source_sha256": "47ddc5d9afe58043d7dd30be9cf1bceeafbf95af31127a03468117d163033446",
+    "provenance": "OpenAI ImageGen exec-366288ea-1b6b-4162-94f0-637e41871e7c.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "seated-knee-tuck",
+    "name": "Seated knee tucks",
+    "batch": "E-flexion",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Both feet stay off the mat and hands lightly support the seated tuck. Leg length and contact points read at card size.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 94,
+    "asset": "assets/guide_seated_knee_tuck.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 37922,
+    "sha256": "a31feafec67799a737b89013a95ade0e2b688ceef6de8c7308f723361848781a",
+    "source": "source/seated-knee-tuck.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1405095,
+    "source_sha256": "254a787373c5467b761def4c407ee93a8fb8dd2e8e5713eefbcc3f0c4ddece6e",
+    "provenance": "OpenAI ImageGen exec-dcab6383-57f6-4756-a8e3-7779ba8c9ee6.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "toe-touch-crunch",
+    "name": "Toe-touch crunch",
+    "batch": "E-flexion",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Both raised legs stay fixed while the shoulder blades and hands lift. Feet and both arms are present despite profile overlap.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 94,
+    "asset": "assets/guide_toe_touch_crunch.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 27268,
+    "sha256": "0e91fdff3188167fe9b9caa9a5e27e706caa6effb9f4f41dd548c285c1c5228a",
+    "source": "source/toe-touch-crunch.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1420372,
+    "source_sha256": "01d84d7dcdae727e420a94ab1ab0c8252672e56da391709fe445da3649a97193",
+    "provenance": "OpenAI ImageGen exec-47f177d4-3843-4b21-b1a2-41f0f80de387.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "weighted-floor-crunch",
+    "name": "Weighted floor crunch",
+    "batch": "E-flexion",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Single small plate stays on the chest and feet remain planted through a short curl. Leg and support align with the unloaded guide.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 20,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 95,
+    "asset": "assets/guide_weighted_floor_crunch.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 61054,
+    "sha256": "84fc66fab47d54ef3b2be31c7c6d3e2e3e1b91c0a682f492bba77014f8518b77",
+    "source": "source/weighted-floor-crunch.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1917736,
+    "source_sha256": "b21e7200c09591bf1aa3447f0c9f2e770f7aecc10d0d4f5642dd9e2e567a84f0",
+    "provenance": "OpenAI ImageGen exec-187ec695-7801-40fc-a471-033b24d50761.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "hanging-rotational-knee-raise",
+    "name": "Hanging knee raise with rotation",
+    "batch": "E-flexion",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Secure bar grip, free feet and paired knees moving diagonally distinguish this from the standard forward raise.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 94,
+    "asset": "assets/guide_hanging_rotational_knee_raise.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 45408,
+    "sha256": "c10383d3bfeccbd5b79ad22a98d61dcf9f2c11aadaa8c4e8415542aca991933c",
+    "source": "source/hanging-rotational-knee-raise.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1564051,
+    "source_sha256": "4166c50f02cfbeea51491abf122dd08dc9dd00efff376f0e573edef63c108502",
+    "provenance": "OpenAI ImageGen exec-171edcb1-1188-4632-94dd-585600d41881.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "l-sit",
+    "name": "L-sit",
+    "batch": "E-flexion",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Both straight legs are held horizontal and clear of the floor. The two stable parallettes show the contrasting support points.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 20,
+      "identity": 9,
+      "composition": 5
+    },
+    "score_total": 96,
+    "asset": "assets/guide_l_sit.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 34470,
+    "sha256": "c7d218f7dbe184f2b1fb62e71c8290c158d001cf4faf1ab4f2efcb9ae7e85fff",
+    "source": "source/l-sit.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1120123,
+    "source_sha256": "8a61c197c7b1323c6df4d910a4e90cb94f8d17e8cb0e6ba525b3ed83993aedfe",
+    "provenance": "OpenAI ImageGen exec-e7f77be4-5c04-4706-a7da-257f9418749b.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "tuck-l-sit",
+    "name": "Tuck L-sit",
+    "batch": "E-flexion",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Both feet hang clear and both arms bear weight through the bars. The compressed knees distinguish it from full L-sit.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 20,
+      "identity": 9,
+      "composition": 5
+    },
+    "score_total": 96,
+    "asset": "assets/guide_tuck_l_sit.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 33458,
+    "sha256": "9dfdcbeec23cbd3d90485d46794f780d139b5408f1bf55d0d4e36bf1fcb8bc23",
+    "source": "source/tuck-l-sit.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1233199,
+    "source_sha256": "319bbf217c277abf2a7c0e6ea2c2cea5b41e190121bef37384dda8ffa364f4b3",
+    "provenance": "OpenAI ImageGen exec-d65270db-8570-4fa2-8448-d98fba131a7c.png with approved Bulgarian split squat and athlete sheet"
   }
 ]
