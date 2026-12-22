@@ -290,6 +290,23 @@ private fun RunningTodayScreen(
                 }
             }
 
+        // UX26-004: the same honest strength day beside a run or a climb.
+        if (intended && (today != null || climbing) && hasRoute("gym-programme-templates"))
+            CompanionSession(
+                Discipline.STRENGTH,
+                Glyph.DUMBBELL,
+                "Strength day",
+                "No programme yet",
+                null,
+            ) {
+                TextButton(
+                    onClick = { quick("gym-programme-templates") },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Text("Create a strength programme")
+                }
+            }
+
         // Hybrid days: today's strength sits inside the day, secondary to the run.
         if (today != null && hybrid)
             gymToday?.let { gym ->
