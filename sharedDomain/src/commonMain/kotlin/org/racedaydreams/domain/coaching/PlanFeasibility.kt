@@ -113,7 +113,11 @@ object PlanFeasibility {
         val race = goal.raceDate() ?: return null
         val ref = reference(goal.distance()) ?: return null
         val label = goal.distance().label()
-        val training = plan.workouts().filter { it.category() != WorkoutCategory.RACE }
+        // 0.30: in a season with several races, only training before this one prepares for it.
+        val training =
+            plan.workouts().filter {
+                it.category() != WorkoutCategory.RACE && it.date().toEpochDay() <= race.toEpochDay()
+            }
         val distances = training.mapNotNull { it.distanceKm() }
         val timeOnly = distances.isEmpty()
         val longestKm = distances.maxOrNull() ?: 0.0

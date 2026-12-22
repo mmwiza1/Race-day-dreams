@@ -342,7 +342,9 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
         val evidenceNote =
             if (!established) ""
             else
-                (if (manualCurrent)
+                (if (request.seasonWeeks() != null)
+                    "Starting weekly distance: ${rounded(base)} km, a cautious estimate from the training planned before your previous race; review it then. "
+                else if (manualCurrent)
                     "Starting weekly distance: ${rounded(base)} km, from the recent running you confirmed in the last ${MANUAL_REVIEW_DAYS} days. "
                 else if (weeklyProvenance == BaselineProvenance.MANUAL)
                     "Starting weekly distance: ${rounded(base)} km, from running you entered more than ${MANUAL_REVIEW_DAYS} days ago. If it is still accurate, confirm it on your running baseline; if not, update it. "
@@ -357,6 +359,7 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
             if (established || !recent) 0
             else
                 baseline.typicalRunMinutes()?.let { ((it - 15) / 2).toInt().coerceIn(0, 7) * 2 }
+                    ?: request.seasonWeeks()
                     ?: 0
         var previousDemanding: LocalDate? = null
         val easyPaceForLong = baseline.easyPaceSecondsPerKm()

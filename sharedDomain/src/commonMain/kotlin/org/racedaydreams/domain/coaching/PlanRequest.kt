@@ -26,6 +26,11 @@ constructor(
     private val recentLongestKm: Double? = null,
     /** PA26-025: a race completed shortly before the plan starts; recovery comes first. */
     private val completedRace: PostRaceRecovery.CompletedRace? = null,
+    /**
+     * 0.30: whole weeks of the same season's programme before this block, or null for a programme
+     * that starts from the runner's own evidence. The baseline is then a cautious projection.
+     */
+    private val seasonWeeks: Int? = null,
 ) {
 
     init {
@@ -57,6 +62,8 @@ constructor(
     fun recentLongestKm(): Double? = recentLongestKm
 
     fun completedRace(): PostRaceRecovery.CompletedRace? = completedRace
+
+    fun seasonWeeks(): Int? = seasonWeeks
 
     companion object {
         /**

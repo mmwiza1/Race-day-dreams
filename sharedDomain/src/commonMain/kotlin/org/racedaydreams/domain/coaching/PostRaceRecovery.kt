@@ -1,6 +1,7 @@
 package org.racedaydreams.domain.coaching
 
 import org.racedaydreams.domain.*
+import org.racedaydreams.domain.race.*
 import org.racedaydreams.domain.time.*
 
 /**
@@ -12,7 +13,13 @@ import org.racedaydreams.domain.time.*
  */
 object PostRaceRecovery {
     /** A race the runner completed before the new plan starts. */
-    data class CompletedRace(val date: LocalDate, val distance: RaceDistance)
+    data class CompletedRace(
+        val date: LocalDate,
+        val distance: RaceDistance,
+        val effort: RaceEffort = RaceEffort.UNKNOWN,
+        /** False when the date has passed but the runner has not said whether they raced. */
+        val confirmed: Boolean = true,
+    )
 
     data class Window(
         /** Days after the race with easy running only (no long run, no structure). */
@@ -33,6 +40,55 @@ object PostRaceRecovery {
             RaceDistance.FIVE_K -> Window(3, 3, 8.0, 12.0)
             RaceDistance.GENERAL_FITNESS -> null
         }
+
+    /**
+     * 0.30: the window adjusted by reported effort. A harder race extends it; an easy one shortens
+     * only the 5K and 10K windows. Unknown effort is not assumed to be easy. Product policy.
+     */
+    fun window(race: CompletedRace): Window? {
+        val base = window(race.distance) ?: return null
+        val long = race.distance.kilometres() > 10
+        return when (race.effort) {
+            RaceEffort.UNKNOWN,
+            RaceEffort.HARD -> base
+            RaceEffort.VERY_HARD ->
+                if (long)
+                    base.copy(
+                        easyOnlyDays = base.easyOnlyDays + 2,
+                        noHardDays = base.noHardDays + 3,
+                    )
+                else
+                    base.copy(
+                        easyOnlyDays = base.easyOnlyDays + 1,
+                        noHardDays = base.noHardDays + 2,
+                    )
+            RaceEffort.EASY ->
+                if (long) base
+                else base.copy(easyOnlyDays = 2, noHardDays = if (base.noHardDays > 3) 3 else 2)
+        }
+    }
+
+    /**
+     * 0.30: the most recent race still being recovered from, from the season first. A race marked
+     * missed or cancelled needs no recovery; one the runner has not resolved is protected in case
+     * it was run. Goals of plans made before the season existed are used as before.
+     */
+    fun recent(season: RaceSeason, versions: List<PlanVersion>, start: LocalDate): CompletedRace? {
+        val known = season.races.map { it.date }.toSet()
+        val fromSeason =
+            season.races
+                .filter { it.state == RaceState.COMPLETED || it.isUnresolved(start) }
+                .map {
+                    CompletedRace(it.date, it.distance, it.effort, it.state == RaceState.COMPLETED)
+                }
+        val older =
+            recent(versions.filter { it.goalSnapshot().raceGoal().raceDate() !in known }, start)
+        return (fromSeason + listOfNotNull(older))
+            .filter {
+                start.toEpochDay() - it.date.toEpochDay() in 0 until (window(it)?.noHardDays ?: 0)
+            }
+            .maxByOrNull { it.date.toEpochDay() }
+    }
 
     /**
      * The most recent race (goal of an earlier plan version) completed within its recovery window
@@ -62,7 +118,7 @@ object PostRaceRecovery {
 
     fun apply(plan: TrainingPlan, race: CompletedRace?): TrainingPlan {
         race ?: return plan
-        val window = window(race.distance) ?: return plan
+        val window = window(race) ?: return plan
         val workouts =
             plan.workouts().map { workout ->
                 val since = workout.date().toEpochDay() - race.date.toEpochDay()
@@ -91,7 +147,7 @@ object PostRaceRecovery {
             segments().any { it.kind() != WorkoutSegment.Kind.RUN }
 
     private fun note(since: Long, race: CompletedRace) =
-        "Post-race recovery: ${race.distance.label()} ${if (since == 1L) "yesterday" else "$since days ago"}. " +
+        "${if (race.confirmed) "Post-race recovery" else "In case you raced"}: ${race.distance.label()} ${if (since == 1L) "the day before" else "$since days earlier"}. " +
             OriginalTrainingPlanGenerator.postRace(race.distance)
 
     private fun easy(
