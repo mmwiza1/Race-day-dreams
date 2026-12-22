@@ -2531,7 +2531,36 @@
         }
       },
       "artwork": {
-        "status": "candidate generation or visual review pending"
+        "id": "side-plank-leg-raise",
+        "name": "Side plank with dynamic leg raise",
+        "batch": "D-lateral-rotation",
+        "status": "author-reviewed; owner approval pending",
+        "review": "Stacked start and elevated top leg show repeated hip abduction. Supporting forearm, lower foot and pelvis remain stable.",
+        "scores": {
+          "anatomy": 24,
+          "rendering": 19,
+          "consistency": 19,
+          "mechanics": 20,
+          "identity": 9,
+          "composition": 4
+        },
+        "score_total": 95,
+        "asset": "assets/guide_side_plank_leg_raise.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "webp_quality": 84,
+        "bytes": 43090,
+        "sha256": "57914d68a89e719718894bc97010bb3a3bcc6ae9a22c8f7bdcf6a9b7b80826c5",
+        "source": "source/side-plank-leg-raise.png",
+        "source_dimensions": [
+          1536,
+          1024
+        ],
+        "source_bytes": 1511620,
+        "source_sha256": "ebdec67b150b3f9e90eb5a54125ecb7a6a04396139cc7e2b3c943c2e9e5d02c1",
+        "provenance": "OpenAI ImageGen exec-678ed26e-15c3-4940-a40e-5c9f863794b2.png with approved Bulgarian split squat and athlete sheet"
       }
     },
     {
@@ -2618,7 +2647,36 @@
         }
       },
       "artwork": {
-        "status": "candidate generation or visual review pending"
+        "id": "star-side-plank",
+        "name": "Star side plank",
+        "batch": "D-lateral-rotation",
+        "status": "author-reviewed; owner approval pending",
+        "review": "One still full body shows the straight-arm base and raised upper arm and leg. Distinct from the dynamic forearm variation.",
+        "scores": {
+          "anatomy": 24,
+          "rendering": 19,
+          "consistency": 19,
+          "mechanics": 19,
+          "identity": 9,
+          "composition": 5
+        },
+        "score_total": 95,
+        "asset": "assets/guide_star_side_plank.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "webp_quality": 84,
+        "bytes": 32416,
+        "sha256": "4d003b73d767f94ddada3cbe6b0af5ed9940d8c17f11663b1fd4553a80126c57",
+        "source": "source/star-side-plank.png",
+        "source_dimensions": [
+          1536,
+          1024
+        ],
+        "source_bytes": 1560360,
+        "source_sha256": "6963f4bc2d4b117746a146dc7089375218fdbf582d8c9fab40ea33abf2f31ddc",
+        "provenance": "OpenAI ImageGen exec-8a5a7b19-aa58-4a5f-acc7-25a94e06df6e.png with approved Bulgarian split squat and athlete sheet"
       }
     },
     {
@@ -2710,7 +2768,36 @@
         }
       },
       "artwork": {
-        "status": "candidate generation or visual review pending"
+        "id": "kneeling-cable-woodchop",
+        "name": "Kneeling cable woodchop",
+        "batch": "D-lateral-rotation",
+        "status": "author-reviewed; owner approval pending",
+        "review": "The high pulley and two-hand cable line remain consistent while the hands move to the far hip. Both knees stay grounded.",
+        "scores": {
+          "anatomy": 24,
+          "rendering": 19,
+          "consistency": 19,
+          "mechanics": 19,
+          "identity": 9,
+          "composition": 4
+        },
+        "score_total": 94,
+        "asset": "assets/guide_kneeling_cable_woodchop.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "webp_quality": 84,
+        "bytes": 52992,
+        "sha256": "c97613d45ff8f0ed0270450c5c397568e1e1f7131b280e293dfaa6c0530d2823",
+        "source": "source/kneeling-cable-woodchop.png",
+        "source_dimensions": [
+          1536,
+          1024
+        ],
+        "source_bytes": 1744433,
+        "source_sha256": "609cbc2bffdabd450a16433870990b728953d3ec3a5ef488e6890f5500c3874d",
+        "provenance": "OpenAI ImageGen exec-eee5fb7d-9080-492c-91c3-991e77c56319.png with approved Bulgarian split squat and athlete sheet"
       }
     },
     {
@@ -2802,7 +2889,36 @@
         }
       },
       "artwork": {
-        "status": "candidate generation or visual review pending"
+        "id": "low-to-high-cable-lift",
+        "name": "Low-to-high cable lift",
+        "batch": "D-lateral-rotation",
+        "status": "author-reviewed; owner approval pending",
+        "review": "The cable stays connected to the low pulley as the reach rises across the body. Foot pivot is subtle and the pelvis remains controlled.",
+        "scores": {
+          "anatomy": 24,
+          "rendering": 19,
+          "consistency": 18,
+          "mechanics": 19,
+          "identity": 9,
+          "composition": 4
+        },
+        "score_total": 93,
+        "asset": "assets/guide_low_to_high_cable_lift.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "webp_quality": 84,
+        "bytes": 49280,
+        "sha256": "fdcdf977d6e0890f4946a9010be7e82391c077651a8f7d3da287aa08ac8dff58",
+        "source": "source/low-to-high-cable-lift.png",
+        "source_dimensions": [
+          1536,
+          1024
+        ],
+        "source_bytes": 1252288,
+        "source_sha256": "fd5974203ea3147b058733799ddd58178b4db6c9b4feca0ba0b8da6eaf71296f",
+        "provenance": "OpenAI ImageGen exec-ce906fc4-75ff-4dc3-9e71-c82770e252f1.png with approved Bulgarian split squat and athlete sheet"
       }
     },
     {
@@ -2890,7 +3006,36 @@
         }
       },
       "artwork": {
-        "status": "candidate generation or visual review pending"
+        "id": "dumbbell-side-bend",
+        "name": "Dumbbell side bend",
+        "batch": "D-lateral-rotation",
+        "status": "author-reviewed; owner approval pending",
+        "review": "Replaced a mirrored draft. The dumbbell is now in the same hand, lowered by a small visible side bend. Each body fills its own panel.",
+        "scores": {
+          "anatomy": 24,
+          "rendering": 19,
+          "consistency": 19,
+          "mechanics": 20,
+          "identity": 9,
+          "composition": 5
+        },
+        "score_total": 96,
+        "asset": "assets/guide_dumbbell_side_bend.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "webp_quality": 84,
+        "bytes": 37818,
+        "sha256": "5c3ec6ebaa539d48835d7e1eb9926c570e1e52684d87a02bb8ec5357ce1e3fba",
+        "source": "source/dumbbell-side-bend.png",
+        "source_dimensions": [
+          1536,
+          1024
+        ],
+        "source_bytes": 1126664,
+        "source_sha256": "a9b91e659efbab16ab6070564f98950ef60d2cad6720be51f2e1389b7fbf530d",
+        "provenance": "OpenAI ImageGen exec-a1cff16a-3f70-499e-bc02-de4ecbeca344.png with approved Bulgarian split squat and athlete sheet"
       }
     },
     {
@@ -2973,7 +3118,36 @@
         }
       },
       "artwork": {
-        "status": "candidate generation or visual review pending"
+        "id": "supine-windshield-wiper-strength",
+        "name": "Supine windshield wipers",
+        "batch": "D-lateral-rotation",
+        "status": "author-reviewed; owner approval pending",
+        "review": "Changed to a lengthwise view that shows lateral knee travel, hovering feet and fully supported shoulders. Distinct from feet-down mobility wipers.",
+        "scores": {
+          "anatomy": 23,
+          "rendering": 19,
+          "consistency": 19,
+          "mechanics": 19,
+          "identity": 9,
+          "composition": 4
+        },
+        "score_total": 93,
+        "asset": "assets/guide_supine_windshield_wiper_strength.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "webp_quality": 84,
+        "bytes": 37888,
+        "sha256": "245f918f2bd22f5b262e17189bd2a4abc3e6afb524929e89d2c5e19a02792cfe",
+        "source": "source/supine-windshield-wiper-strength.png",
+        "source_dimensions": [
+          1536,
+          1024
+        ],
+        "source_bytes": 1795123,
+        "source_sha256": "6a72e3ef199d2362bb2c61dea7da21e49ec811980ac5fda7fdaa193a1c924298",
+        "provenance": "OpenAI ImageGen exec-f5e6e08b-2984-4cec-9c32-aaa7d44f4985.png with approved Bulgarian split squat and athlete sheet"
       }
     },
     {
