@@ -36,6 +36,8 @@ fun SharedExerciseDetail(
     today: org.racedaydreams.domain.time.LocalDate? = null,
     asOf: org.racedaydreams.domain.time.Instant? = null,
     shortDate: ((org.racedaydreams.domain.time.LocalDate) -> String)? = null,
+    /** The exercise's artwork, or null where it has none; shown when the page opens. */
+    illustration: (@Composable (String) -> (@Composable () -> Unit)?)? = null,
 ) {
     val e = state.exercises.firstOrNull { it.id() == id } ?: return
     var section by
@@ -60,7 +62,7 @@ fun SharedExerciseDetail(
         ScreenHeader(
             discipline = Discipline.STRENGTH,
             glyph = Glyph.DUMBBELL,
-            eyebrow = "Strength exercise",
+            eyebrow = exerciseEyebrow(e.id()),
             title = e.name(),
         ) {
             IconButton(
@@ -98,6 +100,22 @@ fun SharedExerciseDetail(
             }
         when (section) {
             "Overview" -> {
+                // UX26-017: what the movement is, at a glance, before the reference details.
+                val picture = illustration?.invoke(e.id())
+                val instructions = ExerciseInstructionCatalog.find(e.id())
+                picture?.invoke()
+                if (instructions != null || picture != null) {
+                    instructions?.let {
+                        Text(it.overview(), style = MaterialTheme.typography.bodyLarge)
+                    }
+                    // Outlined: Favourite stays the screen's one filled action.
+                    OutlinedButton(
+                        onClick = { section = "How to do it" },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = CoachSpace.Touch),
+                    ) {
+                        Text("Steps, muscles and tips")
+                    }
+                }
                 Panel {
                     Text(
                         ExerciseCatalog.definition(e.id())?.category() ?: "Custom exercise",
@@ -344,3 +362,15 @@ fun SharedExerciseDetail(
 }
 
 internal val exerciseSections = listOf("Overview", "How to do it", "History", "Progress")
+
+/** Names the kind of movement, so a mobility drill is not headed as a strength exercise. */
+internal fun exerciseEyebrow(id: String): String {
+    val roles = ExerciseMetadataCatalog.find(id)?.roles().orEmpty()
+    return when {
+        ExerciseMetadata.Role.STATIC_STRETCH in roles ||
+            ExerciseMetadata.Role.DYNAMIC_MOBILITY in roles ||
+            ExerciseCatalog.definition(id)?.category() == "Mobility" -> "Mobility exercise"
+        ExerciseMetadata.Role.ACTIVATION in roles -> "Activation exercise"
+        else -> "Strength exercise"
+    }
+}

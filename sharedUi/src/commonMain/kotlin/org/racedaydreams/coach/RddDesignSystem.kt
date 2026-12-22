@@ -222,15 +222,57 @@ fun StatBlock(stat: Stat, modifier: Modifier = Modifier, large: Boolean = false)
     }
 }
 
+/** Announces a tappable surface as a button; Material's clickable `Surface` sets no role. */
+internal fun Modifier.buttonRole(): Modifier = semantics {
+    role = androidx.compose.ui.semantics.Role.Button
+}
+
+/**
+ * Whether every word of [texts] fits a column of [width] on one line. Side-by-side layouts stack
+ * when this is false, so a narrow column wraps between words and never inside one (UX26-028).
+ */
+@Composable
+internal fun wordsFit(
+    width: androidx.compose.ui.unit.Dp,
+    style: androidx.compose.ui.text.TextStyle,
+    texts: List<String>,
+): Boolean {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val available = with(LocalDensity.current) { width.toPx() }
+    val density = LocalDensity.current
+    return androidx.compose.runtime.remember(available, style, texts, density, measurer) {
+        texts
+            .flatMap { it.split(' ') }
+            .filter { it.isNotEmpty() }
+            .all {
+                measurer
+                    .measure(it, style, softWrap = false, maxLines = 1, density = density)
+                    .size
+                    .width <= available
+            }
+    }
+}
+
 /**
  * Up to three figures side by side, separated by space rather than boxes; stacked at very large
- * text so nothing truncates.
+ * text, or when a word would not fit its column, so nothing truncates or splits.
  */
 @Composable
 fun StatRow(stats: List<Stat>, modifier: Modifier = Modifier) {
     if (stats.isEmpty()) return
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        if (LocalDensity.current.fontScale >= 1.5f || maxWidth < 320.dp && stats.size > 2) {
+        val column = (maxWidth - CoachSpace.Inset * (stats.size - 1)) / stats.size
+        val figure =
+            MaterialTheme.typography.headlineMedium.copy(
+                fontFeatureSettings = "tnum",
+                fontWeight = FontWeight.Bold,
+            )
+        val whole =
+            wordsFit(column, figure, stats.map { it.value }) &&
+                wordsFit(column, MaterialTheme.typography.labelLarge, stats.map { it.label })
+        if (
+            LocalDensity.current.fontScale >= 1.5f || maxWidth < 320.dp && stats.size > 2 || !whole
+        ) {
             Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Card)) {
                 stats.forEach { StatBlock(it) }
             }
@@ -692,7 +734,7 @@ fun CountdownCard(
             onClick = onClick,
             shape = shape,
             color = colour,
-            modifier = Modifier.fillMaxWidth().testTag("race-countdown"),
+            modifier = Modifier.fillMaxWidth().buttonRole().testTag("race-countdown"),
         ) {
             content()
         }

@@ -281,7 +281,7 @@ fun HeroSecondaryActions(actions: List<Pair<String, () -> Unit>>) {
             onClick = action,
             color = MaterialTheme.colorScheme.surface.copy(alpha = 0.72f),
             shape = RoundedCornerShape(20.dp),
-            modifier = m.heightIn(min = CoachSpace.Touch),
+            modifier = m.heightIn(min = CoachSpace.Touch).buttonRole(),
         ) {
             Row(
                 Modifier.padding(horizontal = CoachSpace.Inset, vertical = CoachSpace.Card),
@@ -297,15 +297,23 @@ fun HeroSecondaryActions(actions: List<Pair<String, () -> Unit>>) {
             }
         }
     }
-    // Side by side only when both labels are short enough not to wrap in half the width.
-    if (large || actions.size != 2 || actions.any { it.first.length > 14 })
+    // Two per row only when every word fits half the width beside the chevron and padding;
+    // otherwise full width. An odd last action takes the whole row.
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val label = (maxWidth - 8.dp) / 2 - CoachSpace.Inset * 2 - 16.dp
+        val paired =
+            !large &&
+                actions.size > 1 &&
+                actions.none { it.first.length > 14 } &&
+                wordsFit(label, MaterialTheme.typography.labelLarge, actions.map { it.first })
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            actions.forEach { content(it, Modifier.fillMaxWidth()) }
+            actions.chunked(if (paired) 2 else 1).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach { content(it, Modifier.weight(1f)) }
+                }
+            }
         }
-    else
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            actions.forEach { content(it, Modifier.weight(1f)) }
-        }
+    }
 }
 
 /**
@@ -399,7 +407,7 @@ fun QuickStartTiles(actions: List<QuickStart>) {
             color = action.discipline.container(),
             contentColor = action.discipline.onContainer(),
             shape = RoundedCornerShape(24.dp),
-            modifier = m.heightIn(min = 64.dp),
+            modifier = m.heightIn(min = 64.dp).buttonRole(),
         ) {
             Row(
                 Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
@@ -420,14 +428,19 @@ fun QuickStartTiles(actions: List<QuickStart>) {
             }
         }
     }
-    if (large || actions.size == 1)
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            actions.forEach { tile(it, Modifier.fillMaxWidth()) }
-        }
-    else
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            actions.forEach { tile(it, Modifier.weight(1f)) }
-        }
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        // 36 dp glyph, 12 dp gap and 16 dp padding each side leave this much for the words.
+        val label = (maxWidth - 10.dp * (actions.size - 1)) / actions.size - 80.dp
+        val style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold)
+        if (large || actions.size == 1 || !wordsFit(label, style, actions.map { it.label }))
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                actions.forEach { tile(it, Modifier.fillMaxWidth()) }
+            }
+        else
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                actions.forEach { tile(it, Modifier.weight(1f)) }
+            }
+    }
 }
 
 class QuickStart(

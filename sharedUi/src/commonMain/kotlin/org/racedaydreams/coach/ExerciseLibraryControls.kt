@@ -111,6 +111,7 @@ fun LibraryMovementIcon() {
 @Composable
 fun CoachExerciseSearch(query: String, change: (String) -> Unit) {
     val keyboard = LocalSoftwareKeyboardController.current
+    val focus = androidx.compose.ui.platform.LocalFocusManager.current
     OutlinedTextField(
         value = query,
         onValueChange = change,
@@ -129,6 +130,13 @@ fun CoachExerciseSearch(query: String, change: (String) -> Unit) {
                 unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
             ),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-        keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }),
+        keyboardActions =
+            KeyboardActions(
+                onSearch = {
+                    // Leaving the field keeps the keyboard from returning over the results.
+                    focus.clearFocus()
+                    keyboard?.hide()
+                }
+            ),
     )
 }

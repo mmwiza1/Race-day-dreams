@@ -93,6 +93,8 @@ fun SharedGymNowScreen(
     appBarBack: Boolean = false,
     /** Exercise artwork where the platform has it; a numbered tile otherwise. */
     exerciseThumbnail: (@Composable (String) -> Unit)? = null,
+    /** Opens the exercise library without starting a workout (UX26-026). */
+    openLibrary: (() -> Unit)? = null,
 ) {
     LaunchedEffect(model) { model.refresh() }
     var section by
@@ -255,6 +257,14 @@ fun SharedGymNowScreen(
                     ) {
                         section = "Repeat previous workout"
                     }
+                    if (openLibrary != null)
+                        GymOptionTile(
+                            "Exercise library",
+                            "Look up a movement without starting a workout",
+                            Glyph.LIST,
+                            true,
+                            openLibrary,
+                        )
                 }
             }
             "Planned workouts" -> {

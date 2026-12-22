@@ -22,6 +22,14 @@ internal fun AppleRunningPlan(
     val imperial = state.profile?.preferences()?.units() == UnitSystem.IMPERIAL
     var editing by rememberSaveable { mutableStateOf(false) }
     var routineId by rememberSaveable { mutableStateOf<String?>(null) }
+    // Decided once, when the saved state is known, so closing the form keeps it closed.
+    var resumeChecked by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(state.loading) {
+        if (!state.loading && !resumeChecked) {
+            resumeChecked = true
+            if (state.goalSetupUnfinished()) editing = true
+        }
+    }
     val routine = routineId
     if (editing) {
         AppleGoalForm(session, state) { editing = false }
@@ -76,26 +84,101 @@ private fun AppleGoalForm(session: AppleCoachSession<*>, state: CoachUiState, ba
     val profile = state.profile
     val goal = profile?.raceGoal()
     val prior = profile?.preferences()
-    var distance by remember { mutableStateOf(goal?.distance() ?: RaceDistance.GENERAL_FITNESS) }
-    var name by rememberSaveable { mutableStateOf(goal?.raceName().orEmpty()) }
-    var date by rememberSaveable { mutableStateOf(goal?.raceDate()?.toString().orEmpty()) }
-    var mode by remember { mutableStateOf(goal?.mode() ?: GoalMode.FINISH) }
-    var target by rememberSaveable {
-        mutableStateOf(goal?.targetTime()?.let(PaceCalculator::formatTime).orEmpty())
+    val restored = remember { GoalFormDraft.decode(state.draft) }
+    // Every answer comes from one place: the unsaved draft, else the saved goal, else defaults.
+    val start = remember {
+        restored
+            ?: GoalFormDraft(
+                distance = goal?.distance() ?: RaceDistance.GENERAL_FITNESS,
+                raceName = goal?.raceName().orEmpty(),
+                raceDate = goal?.raceDate()?.toString().orEmpty(),
+                mode = goal?.mode() ?: GoalMode.FINISH,
+                targetTime = goal?.targetTime()?.let(PaceCalculator::formatTime).orEmpty(),
+                strategy = prior?.strategy() ?: TrainingStrategy.DISTANCE_FIRST,
+                runningDays = prior?.runningDays().orEmpty(),
+                runsPerWeek = prior?.runsPerWeek()?.toString() ?: "3",
+                longRunDay = prior?.longRunDay(),
+                gymDays = prior?.gymDays().orEmpty(),
+                schedule = prior?.scheduleType() ?: ScheduleType.FLEXIBLE,
+                units = prior?.units() ?: UnitSystem.METRIC,
+            )
     }
-    var strategy by remember {
-        mutableStateOf(prior?.strategy() ?: TrainingStrategy.DISTANCE_FIRST)
-    }
-    var days by remember { mutableStateOf(prior?.runningDays().orEmpty()) }
-    var gym by remember { mutableStateOf(prior?.gymDays().orEmpty()) }
-    var longDay by remember { mutableStateOf(prior?.longRunDay()) }
-    var runs by rememberSaveable { mutableStateOf(prior?.runsPerWeek()?.toString() ?: "3") }
-    var schedule by remember { mutableStateOf(prior?.scheduleType() ?: ScheduleType.FLEXIBLE) }
-    var units by remember { mutableStateOf(prior?.units() ?: UnitSystem.METRIC) }
+    var distance by remember { mutableStateOf(start.distance) }
+    var name by remember { mutableStateOf(start.raceName) }
+    var date by remember { mutableStateOf(start.raceDate) }
+    var mode by remember { mutableStateOf(start.mode) }
+    var target by remember { mutableStateOf(start.targetTime) }
+    var strategy by remember { mutableStateOf(start.strategy) }
+    var days by remember { mutableStateOf(start.runningDays) }
+    var gym by remember { mutableStateOf(start.gymDays) }
+    var longDay by remember { mutableStateOf(start.longRunDay) }
+    var runs by remember { mutableStateOf(start.runsPerWeek) }
+    var schedule by remember { mutableStateOf(start.schedule) }
+    var units by remember { mutableStateOf(start.units) }
     var validation by remember { mutableStateOf<String?>(null) }
+    val current =
+        GoalFormDraft(
+            distance,
+            name,
+            date,
+            mode,
+            target,
+            strategy,
+            days,
+            runs,
+            longDay,
+            gym,
+            schedule,
+            units,
+        )
+    // UX26-034: kept after each change; opening the form without changing it keeps nothing.
+    LaunchedEffect(current) {
+        if (current != start || restored != null) session.goalDraft.changed(current.encode())
+    }
+
+    /** The profile these answers describe; throws a readable message while they are incomplete. */
+    fun entered(): UserProfile {
+        val hasRace = distance != RaceDistance.GENERAL_FITNESS
+        val selectedMode = if (hasRace) mode else GoalMode.FINISH
+        return UserProfile(
+            RaceGoal(
+                distance,
+                name.takeIf { hasRace },
+                date.takeIf { hasRace && it.isNotBlank() }?.let(AppleCalendarDates::parse),
+                selectedMode,
+                if (selectedMode == GoalMode.TARGET_TIME) PaceCalculator.parseTime(target) else null,
+            ),
+            TrainingPreferences(strategy, days, runs.toInt(), longDay, gym, schedule, units),
+            state.performanceEligible,
+        )
+    }
+    // UX26-003: the Plan screen's readiness check, shown before the goal is saved.
+    val readiness by
+        produceState<org.racedaydreams.domain.coaching.PlanFeasibility.Assessment?>(
+            null,
+            listOf(distance, date, mode, target, strategy, days, longDay, runs, gym, schedule),
+        ) {
+            value = null
+            kotlinx.coroutines.delay(400)
+            value =
+                try {
+                    session.services.runningPlan.previewFeasibility(entered())
+                } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    // Incomplete answers have no verdict yet; saving explains what is missing.
+                    null
+                }
+        }
 
     CoachPage {
         CoachHeading("Goal and availability")
+        if (restored != null) {
+            Text("Your unsaved answers are back. Save them below, or discard them.")
+            TextButton(onClick = { session.goalDraft.discard(back) }, enabled = !state.busy) {
+                Text("Discard these answers")
+            }
+        }
         options("Distance", RaceDistance.entries, distance, { it.label() }) { distance = it }
         if (distance != RaceDistance.GENERAL_FITNESS) {
             field("Race name (optional)", name) { name = it }
@@ -157,44 +240,15 @@ private fun AppleGoalForm(session: AppleCoachSession<*>, state: CoachUiState, ba
         }
         options("Schedule", ScheduleType.entries, schedule, { it.label() }) { schedule = it }
         options("Units", UnitSystem.entries, units, { it.label() }) { units = it }
+        readiness?.let { PlanFeasibilityCard(it, editGoal = null) }
         (validation ?: state.error)?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         Button(
             enabled = !state.busy,
             onClick = {
                 try {
                     validation = null
-                    val hasRace = distance != RaceDistance.GENERAL_FITNESS
-                    val selectedMode = if (hasRace) mode else GoalMode.FINISH
-                    val updated =
-                        UserProfile(
-                            RaceGoal(
-                                distance,
-                                name.takeIf { hasRace },
-                                date
-                                    .takeIf { hasRace && it.isNotBlank() }
-                                    ?.let(AppleCalendarDates::parse),
-                                selectedMode,
-                                if (selectedMode == GoalMode.TARGET_TIME)
-                                    PaceCalculator.parseTime(target)
-                                else null,
-                            ),
-                            TrainingPreferences(
-                                strategy,
-                                days,
-                                runs.toInt(),
-                                longDay,
-                                gym,
-                                schedule,
-                                units,
-                            ),
-                            state.performanceEligible,
-                        )
-                    session.services.operations.submit(
-                        message = "Your goal and routine are saved on this device.",
-                        onSuccess = back,
-                    ) {
-                        session.services.profile.save(updated, state.performanceEligible)
-                    }
+                    val updated = entered()
+                    session.goalDraft.save(updated, state.performanceEligible, onSuccess = back)
                 } catch (failure: IllegalArgumentException) {
                     validation = failure.message ?: "Check the goal and availability."
                 }
@@ -202,7 +256,13 @@ private fun AppleGoalForm(session: AppleCoachSession<*>, state: CoachUiState, ba
         ) {
             Text("Save goal")
         }
-        TextButton(onClick = back, enabled = !state.busy) { Text("Back to plan") }
+        // First-time setup keeps its answers on Back; editing a saved goal discards them.
+        TextButton(
+            onClick = { if (profile == null) back() else session.goalDraft.discard(back) },
+            enabled = !state.busy,
+        ) {
+            Text("Back to plan")
+        }
     }
 }
 

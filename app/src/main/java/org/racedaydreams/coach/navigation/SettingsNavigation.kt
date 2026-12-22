@@ -14,6 +14,7 @@ fun NavGraphBuilder.settingsGraph(
     providerUpdate: () -> Unit,
     providerSettings: () -> Unit,
     exportBackup: () -> Unit,
+    exportComplete: () -> Unit,
     restoreBackup: () -> Unit,
     requestReset: () -> Unit,
     requestWeightPermission: () -> Unit,
@@ -42,6 +43,7 @@ fun NavGraphBuilder.settingsGraph(
             requestWeightPermission,
             { nav.navigate("health-intelligence") },
             { nav.navigate("settings/storage") },
+            exportComplete,
         )
     }
 }

@@ -216,7 +216,7 @@ class PresentationProjectionContractTest {
                 emptyList(),
             )
         val home = HomeCoachingSummary.from(review)
-        assertEquals("Something may need adjusting", home.title())
+        assertEquals("An adjustment is suggested", home.title())
         assertEquals(
             listOf(
                 "2 / 3 planned runs completed",

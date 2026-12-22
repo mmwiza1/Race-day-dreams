@@ -5,7 +5,13 @@ import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.*
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
@@ -21,6 +27,8 @@ import org.racedaydreams.data.RecordingStore
     androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME){if(recovery==permissionWarning&&context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED)recovery=null}
     fun send(action:String){recovery=null;try{val i=Intent(context,RunRecordingService::class.java).setAction(action).putExtra("planVersion",versionId).putExtra("workoutId",workoutId).putExtra("hilly",hilly).putExtra("customSnapshot",customSnapshot);if(action==RunRecordingService.START)context.startForegroundService(i)else context.startService(i)}catch(_:Exception){recovery="The recording command was not accepted. Review location permissions and keep the app visible when starting. Retained recordings are unchanged."}}
     val permission=rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()){r->if(r[Manifest.permission.ACCESS_FINE_LOCATION]==true)send(RunRecordingService.START)else recovery=permissionWarning}
+    fun requestLocation()=permission.launch((listOf(Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION)+if(android.os.Build.VERSION.SDK_INT>=33)listOf(Manifest.permission.POST_NOTIFICATIONS)else emptyList()).toTypedArray())
+    var treadmillOpen by androidx.compose.runtime.saveable.rememberSaveable{mutableStateOf(false)}
     LaunchedEffect(status==null){if(status==null)model.refresh();unfinished=withContext(Dispatchers.IO){RecordingStore(context).unfinished()};checked=true}
     LaunchedEffect(checked){if(checked&&startWhenPermitted&&!attempted&&unfinished==null&&!RunRecordingService.running.value&&context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED){attempted=true;send(RunRecordingService.START)}}
     val retainedSummary by produceState<RecordingStore.RecoverySummary?>(null,unfinished) {
@@ -48,6 +56,18 @@ import org.racedaydreams.data.RecordingStore
     }
     CoachPage {
     ScreenHeader(Discipline.RUNNING, Glyph.RUN, "Running", if(workoutId!=null)"Live Coach"else "Record a run")
+    // UX26-009: the reason a recording could not start sits above everything else, with every way
+    // forward: grant, settings, an indoor run, or dismiss.
+    if (recovery == permissionWarning)
+        LocationPermissionNotice(
+            grant = ::requestLocation,
+            settings = {
+                context.startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    android.net.Uri.fromParts("package", context.packageName, null)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            },
+            treadmill = if (unfinished == null) ({ treadmillOpen = true }) else null,
+            dismiss = { recovery = null },
+        )
     if(running&&status==null)Text("Preparing recording…")
     if(!running&&status==null&&unfinished==null)
         SharedRunStartCard(
@@ -56,22 +76,21 @@ import org.racedaydreams.data.RecordingStore
             else "Distance, pace and route are recorded on this device, even with the screen locked.",
             "Start GPS recording",
         ) {
-            if(context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED)send(RunRecordingService.START)else permission.launch((listOf(Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION)+if(android.os.Build.VERSION.SDK_INT>=33)listOf(Manifest.permission.POST_NOTIFICATIONS)else emptyList()).toTypedArray())
+            if(context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED)send(RunRecordingService.START)else requestLocation()
         }
     if(!running&&status==null&&unfinished==null)RecordingReadiness()
     if(workoutId!=null&&status==null)Text("This uses the preserved workout version. Starting does not change your race goal or recurring availability. Finish early or skip a step whenever needed.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
     if(status==null)WhyDetails("Phone GPS stays active with the screen locked. No route leaves your device. Elapsed time includes pauses; moving time excludes manual pauses. Poor fixes and gaps are excluded from distance.","Recording and privacy")
     if (checked && !running && unfinished == null) {
-        val state by model.state.collectAsState()
-        SharedTreadmillEntry(
-            state,
-            model.runningEvidence,
-            AndroidCoachCalendarDates,
-            { java.time.LocalTime.parse(it).toString() },
-            versionId?.takeIf { workoutId != null },
-            workoutId?.takeIf { versionId != null },
-            onSaved,
-        ) { label, value, change, decimal -> CoachInput(label, value, change, decimal) }
+        key(treadmillOpen) {
+            AndroidTreadmillEntry(
+                model,
+                versionId?.takeIf { workoutId != null },
+                workoutId?.takeIf { versionId != null },
+                startOpen = treadmillOpen,
+                done = onSaved,
+            )
+        }
     }
     if(!running&&status==null&&unfinished!=null) {
         GuidanceCard {
@@ -98,7 +117,7 @@ import org.racedaydreams.data.RecordingStore
     if(!running&&status==null&&unfinished!=null)TextButton(onClick={discard=true}){Text("Discard unfinished recording…")}
     if(discard)AlertDialog(onDismissRequest={discard=false},title={Text("Discard recorded evidence?")},text={Text("This permanently deletes the unfinished run. Export the raw recording archive first if you want to retain it.")},confirmButton={TextButton(onClick={discard=false;scope.launch{withContext(Dispatchers.IO){RecordingStore(context).discardUnfinished(unfinished!!.id)};unfinished=null}}){Text("Discard")}},dismissButton={TextButton(onClick={discard=false}){Text("Keep recording")}})
     saved?.let{id->TextButton(onClick={model.refresh();onSaved(id)}){Text("View last saved run")}}
-    notice?.let{Text(it)};recovery?.let{Text(it)}
+    notice?.let{Text(it)};recovery?.takeIf{it!=permissionWarning}?.let{Text(it)}
     if(!running){
         val settings=remember{context.getSharedPreferences("live-coach",android.content.Context.MODE_PRIVATE)}
         var speech by remember{mutableStateOf(settings.getBoolean("speech",false))};var haptics by remember{mutableStateOf(settings.getBoolean("haptics",true))};var gentle by remember{mutableStateOf(settings.getLong("sustained",45000)==60000L)}
@@ -116,3 +135,55 @@ import org.racedaydreams.data.RecordingStore
     }
 }
 }
+
+/** The shared treadmill form with Android's date and text inputs. It never asks for location. */
+@Composable
+internal fun AndroidTreadmillEntry(
+    model: CoachViewModel,
+    versionId: String?,
+    workoutId: String?,
+    startOpen: Boolean = false,
+    done: (String) -> Unit,
+) {
+    val state by model.state.collectAsState()
+    SharedTreadmillEntry(
+        state,
+        model.runningEvidence,
+        AndroidCoachCalendarDates,
+        { java.time.LocalTime.parse(it).toString() },
+        versionId,
+        workoutId,
+        done,
+        startOpen,
+    ) { label, value, change, decimal -> CoachInput(label, value, change, decimal) }
+}
+
+@Composable
+internal fun LocationPermissionNotice(
+    grant: () -> Unit,
+    settings: () -> Unit,
+    treadmill: (() -> Unit)?,
+    dismiss: () -> Unit,
+) =
+    Card(
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.errorContainer,
+            contentColor = MaterialTheme.colorScheme.onErrorContainer,
+        ),
+        modifier = Modifier.fillMaxWidth().testTag("location-permission-notice")
+            .semantics { liveRegion = LiveRegionMode.Assertive },
+    ) {
+        Column(Modifier.padding(CoachSpace.Inset), verticalArrangement = Arrangement.spacedBy(CoachSpace.Related)) {
+            Text(
+                "Location is off for this app",
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.semantics { heading() },
+            )
+            Text("Precise location is needed to measure an outdoor run. Everything else still works, including indoor runs.")
+            Button(grant, Modifier.fillMaxWidth().heightIn(min = CoachSpace.Touch)) { Text("Allow location") }
+            OutlinedButton(settings, Modifier.fillMaxWidth().heightIn(min = CoachSpace.Touch)) { Text("Open app settings") }
+            if (treadmill != null)
+                OutlinedButton(treadmill, Modifier.fillMaxWidth().heightIn(min = CoachSpace.Touch)) { Text("Log an indoor run instead") }
+            TextButton(dismiss, Modifier.heightIn(min = CoachSpace.Touch)) { Text("Not now") }
+        }
+    }

@@ -21,6 +21,8 @@ fun SharedRunDurabilityCard(
 ) {
     val durability = remember(activity) { DurabilityData.of(activity) }
     val evidence = checkNotNull(durability.evidence())
+    // UX26-006: halves are only compared for a run long and detailed enough to compare.
+    if (!evidence.sufficient()) return
     ExpressiveSection("Long-run durability", Glyph.TREND, ChartHue.VIOLET) {
         durability.status()?.let {
             Text(it, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)

@@ -136,11 +136,11 @@ class SharedDashboardScreenTest {
         compose.onNodeWithTag("kpi-Working sets").assert(hasText("8"))
         compose.onNodeWithTag("kpi-Workouts").assert(hasText("3"))
         // This week began on Monday 16 November: yesterday's and today's workouts only.
-        compose.onNodeWithTag("range-WEEK").performClick()
+        compose.onNodeWithTag("range-WEEK").performScrollTo().performClick()
         compose.onNodeWithTag("range-WEEK").assertIsSelected()
         compose.onNodeWithTag("kpi-Working sets").assert(hasText("7"))
         compose.onNodeWithTag("kpi-Workouts").assert(hasText("2"))
-        compose.onNodeWithTag("range-FOUR_WEEKS").performClick()
+        compose.onNodeWithTag("range-FOUR_WEEKS").performScrollTo().performClick()
 
         // No programme: the next-session card offers only the programme action, because Gym
         // now and Log workout already lead the hero.

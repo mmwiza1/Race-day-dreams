@@ -390,7 +390,7 @@ internal fun StrengthForm(
                 )
                 if (previous != null)
                     org.racedaydreams.coach.strength.StrengthChipAction(
-                        "Use previous sets",
+                        "Copy all sets from last time",
                         Glyph.LIST,
                         onClick = { if (sets.isEmpty() && !dirty) reuse() else confirmReuse = true },
                     )
@@ -577,7 +577,7 @@ internal fun StrengthForm(
             } else {
                 if (sets.isEmpty() && previousWorking != null)
                     org.racedaydreams.coach.strength.StrengthChipAction(
-                        "Use last working set values",
+                        "Fill in last working weight and reps",
                         Glyph.PLUS,
                         onClick = { readIntoEntry(previousWorking) },
                     )

@@ -19,6 +19,25 @@ class SettingsCoordinator<File>(
             focus.save(requireNotNull(PrimaryFocus.fromLegacyStartingPath(path)))
         }
 
+    /** UX26-034: keeps unsaved setup answers without refreshing the form being typed into. */
+    suspend fun saveBaselineDraft(draft: String) =
+        operations.serialiseDraftWrite { settings.putSetting(BASELINE_DRAFT, draft) }
+
+    fun discardBaselineDraft(onSuccess: () -> Unit = {}) =
+        operations.submit(onSuccess = onSuccess) { settings.removeSetting(BASELINE_DRAFT) }
+
+    /** Forgets how far first-time setup got. Recorded training and a saved baseline stay. */
+    fun restartSetup(clearGoalDraft: () -> Unit, onSuccess: () -> Unit) =
+        operations.submit(onSuccess = onSuccess) {
+            clearGoalDraft()
+            settings.removeSetting(BASELINE_DRAFT)
+            settings.removeSetting("starting.path")
+            settings.removeSetting("baseline.reviewed")
+        }
+
+    fun acknowledgeFeasibility(key: String) =
+        operations.submit { settings.putSetting(FEASIBILITY_ACKNOWLEDGED, key) }
+
     fun primaryFocus(selected: PrimaryFocus, onSuccess: () -> Unit = {}) =
         operations.submit(onSuccess = onSuccess) { focus.save(selected) }
 
@@ -37,7 +56,7 @@ class SettingsCoordinator<File>(
         }
 
     fun exportBackup(file: File) =
-        operations.submit("Backup saved to the file you selected. Keep it somewhere you trust.") {
+        operations.submit(org.racedaydreams.domain.presentation.BackupText.EXPORTED) {
             org.racedaydreams.domain.diagnostics.Diagnostics.measure(
                 org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.PERSISTENCE,
                 "backup_export",
@@ -47,11 +66,38 @@ class SettingsCoordinator<File>(
             }
         }
 
-    fun restoreBackup(file: File, onSuccess: () -> Unit, onFailure: () -> Unit) =
+    /** PA26-016: app history and detailed recordings in one file. */
+    fun exportCompleteBackup(file: File) {
+        if (recordingActive()) {
+            operations.update {
+                it.copy(error = "Finish the current run before making a complete backup.")
+            }
+            return
+        }
+        operations.submit(org.racedaydreams.domain.presentation.BackupText.COMPLETE_EXPORTED) {
+            org.racedaydreams.domain.diagnostics.Diagnostics.measure(
+                org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.PERSISTENCE,
+                "complete_backup_export",
+                trigger = "user",
+            ) {
+                platform.exportCompleteBackup(file)
+            }
+        }
+    }
+
+    fun restoreBackup(
+        file: File,
+        onSuccess: () -> Unit,
+        onFailure: () -> Unit,
+        onFailureReason: (String) -> Unit = {},
+    ) =
         operations.submit(
             platform.restoredMessage,
             onSuccess,
-            { onFailure() },
+            {
+                onFailure()
+                onFailureReason(it)
+            },
             invalidatesExternalReads = true,
         ) {
             org.racedaydreams.domain.diagnostics.Diagnostics.measure(
@@ -90,6 +136,11 @@ class SettingsCoordinator<File>(
     fun setMilestonesEnabled(enabled: Boolean) =
         operations.submit { settings.putSetting("milestones.enabled", enabled.toString()) }
 
+    companion object {
+        const val BASELINE_DRAFT = "baseline.draft"
+        const val FEASIBILITY_ACKNOWLEDGED = "feasibility.acknowledged"
+    }
+
     fun saveReminderPreferences(preferences: ReminderSettings) =
         operations.submit(
             "Reminder preferences saved. Reminders only apply to actual scheduled workouts."
@@ -103,6 +154,10 @@ interface SettingsPlatform<File> {
     val restoredMessage: String
 
     fun exportBackup(file: File)
+
+    /** Platforms with their own document flow for complete backups do not use this. */
+    fun exportCompleteBackup(file: File): Unit =
+        throw IllegalArgumentException("Complete backup is not available here.")
 
     fun restoreBackup(file: File)
 

@@ -77,6 +77,16 @@ class SharedCoachApplicationServices<File>(
             today,
             snapshotReads = SqliteCoachSnapshotReads(database, now),
         )
+    /** UX26-005: unfinished runs, workouts and climbs. Reads storage: call off the main thread. */
+    private val counts = SqliteHistoryCounts(database)
+    private val unfinished = SqliteUnfinishedWork(database, platform.recordingActive)
+
+    suspend fun unfinishedWork(): List<org.racedaydreams.domain.presentation.UnfinishedWork> =
+        kotlinx.coroutines.withContext(applicationIoDispatcher()) { unfinished.read() }
+
+    suspend fun historyCounts(): org.racedaydreams.domain.presentation.BackupText.Counts =
+        kotlinx.coroutines.withContext(applicationIoDispatcher()) { counts.read() }
+
     private val deferredHealthAccess = platform.healthGateway is ForegroundHealthGateway
     val operations =
         CoachOperationRunner(

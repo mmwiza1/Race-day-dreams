@@ -19,11 +19,20 @@ internal fun HomeScreen(
     record: () -> Unit = {},
     quick: (String) -> Unit = {},
     race: () -> Unit = {},
+    unfinished: List<org.racedaydreams.domain.presentation.UnfinishedWork> = emptyList(),
+    acknowledgeFeasibility: ((String) -> Unit)? = null,
 ) =
     SharedHomeScreen(
         state,
         androidHomePresentation(state),
-        { StrengthTodayScreen(state, quick, gymNow = { quick("gym-now") }) },
+        {
+            StrengthTodayScreen(
+                state,
+                quick,
+                gymNow = { quick("gym-now") },
+                unfinished = unfinished,
+            )
+        },
         weekly,
         baseline,
         assessment,
@@ -33,7 +42,19 @@ internal fun HomeScreen(
         record,
         quick,
         race,
+        unfinished = unfinished,
+        openUnfinished = { quick(unfinishedRoute(it)) },
+        acknowledgeFeasibility = acknowledgeFeasibility,
     )
+
+internal fun unfinishedRoute(
+    kind: org.racedaydreams.domain.presentation.UnfinishedWork.Kind
+): String =
+    when (kind) {
+        org.racedaydreams.domain.presentation.UnfinishedWork.Kind.RUN -> "record-run"
+        org.racedaydreams.domain.presentation.UnfinishedWork.Kind.STRENGTH -> "gym-now"
+        org.racedaydreams.domain.presentation.UnfinishedWork.Kind.BOULDERING -> "bouldering"
+    }
 
 internal fun androidHomePresentation(state: CoachUiState) =
     HomePresentation(

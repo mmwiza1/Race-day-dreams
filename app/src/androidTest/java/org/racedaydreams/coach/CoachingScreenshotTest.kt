@@ -812,6 +812,13 @@ class CoachingScreenshotTest {
         capture("activity-detail")
         alignHeading("Your recorded route")
         capture("post-run-route")
+        compose.onNodeWithTag("run-detail-compare").performScrollTo().performClick()
+        compose.waitUntil(20000) {
+            compose
+                .onAllNodes(hasText("Dream Route ·", substring = true))
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
         val dreamHeading =
             compose
                 .onNode(hasText("Dream Route ·", substring = true))
@@ -989,7 +996,7 @@ class CoachingScreenshotTest {
         compose.waitForIdle()
         await("Log strength workout")
         click("Log strength workout")
-        compose.onNodeWithText("Use previous sets").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Copy all sets from last time").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Last time").assertIsDisplayed()
         compose.onNode(hasText("Log strength workout") and isHeading()).assertIsDisplayed()
         capture("strength-log-previous")
@@ -1355,12 +1362,16 @@ class CoachingScreenshotTest {
         try {
             shell("settings put system font_scale 1.0")
             shell("cmd uimode night no")
-            // New climber: reached from the Strength tab's More detail list.
+            // New climber: reached from the Strength tab's Bouldering tile.
             scenario = ActivityScenario.launch(CoachActivity::class.java)
             await("Strength")
             click("Strength")
             await("Next strength session")
-            compose.onNodeWithText("Bouldering").performScrollTo().performClick()
+            // 0.29: the bouldering card with the same heading is always shown below this tile.
+            compose
+                .onNode(hasText("Bouldering") and hasClickAction())
+                .performScrollTo()
+                .performClick()
             await("Start bouldering session")
             capture("bouldering-empty")
             closeScenario()
@@ -2664,6 +2675,14 @@ class CoachingScreenshotTest {
                     failure,
                 )
             }
+            compose.onNodeWithTag("run-detail-compare").performScrollTo().performClick()
+            await("Dream Route · ${route.name()}")
+            // Later sections start collapsed, so the page would end before the landmarks heading
+            // could reach the top of the capture. Open the next one, as a reader would.
+            compose
+                .onNodeWithTag("run-detail-notes")
+                .performSemanticsAction(SemanticsActions.OnClick)
+            await("Change shoe assignment")
             alignHeading("Dream Route · ${route.name()}")
         }
         val originalFont = shell("settings get system font_scale").trim()
@@ -4131,7 +4150,7 @@ class CoachingScreenshotTest {
                         .performScrollTo()
                         .performClick()
                     compose
-                        .onNodeWithText("Complete backup (app + recordings)", substring = true)
+                        .onNodeWithText("choose Export complete backup", substring = true)
                         .performScrollTo()
                         .assertExists()
                     alignHeading("App updates")
@@ -4156,7 +4175,7 @@ class CoachingScreenshotTest {
             compose.onNodeWithText("Choose backup to restore").performScrollTo().assertIsDisplayed()
             compose
                 .onNodeWithText(
-                    "Restore validates the file before replacing local app data. Merge restore is not currently supported."
+                    "Choose either kind of backup. The file is checked before anything is replaced, and restoring replaces your current app data."
                 )
                 .performScrollTo()
                 .assertIsDisplayed()

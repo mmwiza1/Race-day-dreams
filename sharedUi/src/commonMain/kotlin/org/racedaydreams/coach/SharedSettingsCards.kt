@@ -98,7 +98,7 @@ fun SharedBackupSettings(
             Text("Choose backup to restore")
         }
         Text(
-            "Restore validates the file before replacing local app data. Merge restore is not currently supported."
+            "Choose either kind of backup. The file is checked before anything is replaced, and restoring replaces your current app data."
         )
     }
 }

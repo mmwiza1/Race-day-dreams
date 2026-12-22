@@ -10,7 +10,7 @@
 #   2. BASELINE is installed, seeded with representative user data (FIXTURE: the data directory
 #      written by the seeding upgrade test) and launched once;
 #   3. CANDIDATE is installed with `adb install -r` (no uninstall): same uid, same first-install
-#      time, new versionCode, and every database row and preference is byte-for-byte unchanged;
+#      time, new versionCode, and every database row, preference and diagnostic event unchanged;
 #   4. CANDIDATE launches without a crash, and afterwards every existing row and preference is
 #      still present and unchanged, with integrity_check ok and no foreign-key violation.
 # Root is used only to read and seed the app's private data on the emulator.
@@ -59,7 +59,7 @@ data=/data/data/$pkg
 mkdir -p "$work/fixture"
 tar -xzf "$fixture" -C "$work/fixture"
 adb shell am force-stop "$pkg"
-for part in databases shared_prefs files; do
+for part in databases shared_prefs files no_backup; do
     if [ -d "$work/fixture/$part" ]; then
         adb shell rm -rf "$data/$part"
         adb push "$work/fixture/$part" "$data/" >/dev/null
@@ -68,9 +68,10 @@ done
 uid=$(adb shell stat -c %u "$data" | tr -d '\r')
 context=$(adb shell ls -Zd "$data" | tr -d '\r' | awk '{print $1}')
 adb shell chown -R "$uid:$uid" "$data/databases" "$data/shared_prefs"
-adb shell "if [ -d $data/files ]; then chown -R $uid:$uid $data/files; fi"
+for part in files no_backup; do
+    adb shell "if [ -d $data/$part ]; then chown -R $uid:$uid $data/$part && chcon -R $context $data/$part; fi"
+done
 adb shell chcon -R "$context" "$data/databases" "$data/shared_prefs"
-adb shell "if [ -d $data/files ]; then chcon -R $context $data/files; fi"
 
 activity=$(adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER "$pkg" |
     tr -d '\r' | tail -n 1)
@@ -97,6 +98,7 @@ pull() { # name
     mkdir -p "$work/$1"
     adb pull "$data/databases" "$work/$1/" >/dev/null
     adb pull "$data/shared_prefs" "$work/$1/" >/dev/null 2>&1 || mkdir -p "$work/$1/shared_prefs"
+    adb pull "$data/no_backup" "$work/$1/" >/dev/null
     python3 "$root/scripts/upgrade-snapshot.py" snapshot "$work/$1" "$work/$1.json"
 }
 # One field of `dumpsys package`: the value runs to the next field (first-install times contain a space).

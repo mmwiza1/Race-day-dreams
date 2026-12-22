@@ -2,6 +2,7 @@
 
 package org.racedaydreams.coach.strength
 
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -248,8 +249,19 @@ fun SharedExerciseBrowseScreen(
         }
     val hasFilters = shortcut != "For you" || query.isNotBlank() || metadataFilter || showArchived
 
+    val approximate =
+        remember(rows, query, state.exercises) {
+            rows.isNotEmpty() && ExerciseSearch.approximate(state.exercises, query)
+        }
+    // Scrolling to the results puts the keyboard away, so it never covers them (UX26-018).
+    val list = androidx.compose.foundation.lazy.rememberLazyListState()
+    val focus = androidx.compose.ui.platform.LocalFocusManager.current
+    val dragged by list.interactionSource.collectIsDraggedAsState()
+    androidx.compose.runtime.LaunchedEffect(dragged) { if (dragged) focus.clearFocus() }
+
     LazyColumn(
         Modifier.fillMaxSize().testTag("exercise-browser-list"),
+        state = list,
         contentPadding = PaddingValues(CoachSpace.Screen),
         verticalArrangement = Arrangement.spacedBy(CoachSpace.Card),
     ) {
@@ -579,7 +591,7 @@ fun SharedExerciseBrowseScreen(
                         if (shortcut == "For you" && query.isBlank() && !metadataFilter)
                             "A few useful starting points"
                         else
-                            "${rows.size} matching ${if (rows.size == 1) "exercise" else "exercises"}",
+                            "${rows.size} ${if (approximate) "similar" else "matching"} ${if (rows.size == 1) "exercise" else "exercises"}",
                     glyph = Glyph.LIST,
                     hue = ChartHue.PLUM,
                 )
@@ -599,6 +611,12 @@ fun SharedExerciseBrowseScreen(
                     ) {
                         Text("Reset browsing")
                     }
+                if (approximate)
+                    Text(
+                        "Nothing is spelled exactly like that. These names are close.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 if (rows.isEmpty())
                     Text(
                         style = MaterialTheme.typography.bodyMedium,

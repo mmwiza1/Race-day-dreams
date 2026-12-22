@@ -27,7 +27,8 @@ import java.util.Locale
 @Composable
 fun BaselineScreen(state: CoachUiState, model: CoachViewModel, historyAvailable: Boolean,
                    connect: (Boolean, Boolean) -> Unit, providerUpdate: () -> Unit,
-                   onManual: () -> Unit, onAssessment: () -> Unit, onContinue: () -> Unit) = CoachPage {
+                   onManual: () -> Unit, onAssessment: () -> Unit, onContinue: () -> Unit,
+                   onRestart: (() -> Unit)? = null) = CoachPage {
     CoachHeading("Start with the running you already do")
     WhyDetails("Compatible apps can share existing runs through Health Connect. Your data stays on this device.","How does this work?")
     HealthConnectionCard(state, model, historyAvailable, connect, providerUpdate)
@@ -41,15 +42,17 @@ fun BaselineScreen(state: CoachUiState, model: CoachViewModel, historyAvailable:
     )
     WhyDetails(baseline.explanations().joinToString("\n"),"About your baseline")
     if (state.eligibilityReasons.isNotEmpty()) CoachCard {
-        Text("Performance-focused training", style = MaterialTheme.typography.titleMedium)
+        Text(if (state.profile == null) "What shapes your first plan" else "Performance-focused training", style = MaterialTheme.typography.titleMedium)
         WhyDetails(state.eligibilityReasons.joinToString("\n"),"Why this status?")
     }
     Button(onClick = onContinue, enabled = !state.busy,
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
         Text(if (state.profile == null) "Looks right / continue to my goals" else "Confirm baseline")
     }
-    OutlinedButton(onManual, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Fill gaps or correct this baseline") }
+    OutlinedButton(onManual, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(if (state.baselineDraft != null) "Continue your unsaved details" else "Fill gaps or correct this baseline") }
     OutlinedButton(onAssessment, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Optional baseline assessment") }
+    if (state.profile == null && onRestart != null)
+        TextButton(onRestart, Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = !state.busy) { Text("Start setup again") }
     Text("Your future goal, race date and availability are still your decisions. Recorded history cannot tell us your intentions.")
 }
 
@@ -83,7 +86,8 @@ fun HealthConnectionCard(state: CoachUiState, model: CoachViewModel, historyAvai
 
 @Composable
 fun ManualBaselineScreen(state: CoachUiState, model: CoachViewModel, onDone: () -> Unit) =
-    SharedManualBaselineScreen(state, ::decimal, ::formatPaceSeconds, { model.baseline.saveManualBaseline(it, onDone) }, onDone)
+    SharedManualBaselineScreen(state, ::decimal, ::formatPaceSeconds, { model.baseline.saveManualBaseline(it, onDone) }, onDone,
+        saveDraft = model.settings::saveBaselineDraft, discardDraft = { model.settings.discardBaselineDraft() })
 
 @Composable
 fun AssessmentScreen(state: CoachUiState, model: CoachViewModel, onDone: () -> Unit) {

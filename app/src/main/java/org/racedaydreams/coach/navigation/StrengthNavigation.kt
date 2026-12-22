@@ -90,6 +90,7 @@ fun NavGraphBuilder.strengthGraph(
                 model.refresh()
                 nav.popBackStack()
             },
+            openLibrary = { nav.navigate("exercises") },
         )
     }
 

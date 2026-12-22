@@ -348,7 +348,10 @@ class IosNavigationCoordinatorTest {
         coordinator.open(tab(IosTab.STRENGTH), IosRoute.Exercises)
         coordinator.open(tab(IosTab.HOME), IosRoute.Settings)
         val before = shell.stack(IosTab.HOME).list.first().id
-        coordinator.resetAfterRestore()
+        // The restore result is shown after Settings has gone, on the rebuilt screens.
+        var shownOver: Any? = "not called"
+        coordinator.resetAfterRestore { shownOver = shell.settingsStack }
+        assertNull(shownOver)
         assertNull(shell.settingsStack)
         assertEquals(listOf<IosRoute>(IosRoute.Home), shell.stack(IosTab.HOME).routes)
         assertEquals(listOf<IosRoute>(IosRoute.StrengthHome), shell.stack(IosTab.STRENGTH).routes)

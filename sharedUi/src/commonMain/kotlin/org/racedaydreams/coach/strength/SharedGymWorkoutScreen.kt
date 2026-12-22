@@ -167,7 +167,8 @@ fun SharedGymWorkoutScreen(
                 },
             )
             if (execution.status() == GymExecution.Status.RECOVERY_REQUIRED)
-                SemanticCard(Tile.Warning) {
+            // Reassurance, not an error (UX26-023).
+            SemanticCard(Tile.Progress) {
                     Text(
                         "Your saved sets are safe. Time while the workout was interrupted isn't counted. Resume when you're ready."
                     )

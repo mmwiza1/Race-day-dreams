@@ -30,9 +30,13 @@ fun SharedStrengthTodayScreen(
     week: List<WeekDay> = emptyList(),
     /** 0.27 10C: programmed sessions this week that were finished early (shown as "partly"). */
     partlyDoneThisWeek: Int = 0,
+    unfinished: List<org.racedaydreams.domain.presentation.UnfinishedWork> = emptyList(),
+    startedOn: (org.racedaydreams.domain.time.Instant) -> String = { dateLabel },
+    openUnfinished: (org.racedaydreams.domain.presentation.UnfinishedWork.Kind) -> Unit = {},
 ) {
     CoachPage {
         TodayHeader(dateLabel)
+        UnfinishedWorkCard(unfinished, startedOn, openUnfinished)
         // One hero answers what, how long and how to start; logging after the fact is secondary.
         HeroSurface(
             Discipline.STRENGTH,
@@ -130,7 +134,9 @@ fun SharedStrengthTodayScreen(
                 else
                     QuickStart("Log a spontaneous workout", Glyph.LIST, Discipline.STRENGTH) {
                         open("strength/log")
-                    }
+                    },
+                // PA26-009: climbers reach a session, history and progress from Home in one tap.
+                QuickStart("Bouldering", Glyph.PEAK, Discipline.BOULDERING) { open("bouldering") },
             )
         )
         Text(

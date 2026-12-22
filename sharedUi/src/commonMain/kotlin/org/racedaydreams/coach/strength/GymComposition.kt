@@ -44,6 +44,7 @@ import org.racedaydreams.coach.Eyebrow
 import org.racedaydreams.coach.Glyph
 import org.racedaydreams.coach.GlyphIcon
 import org.racedaydreams.coach.accent
+import org.racedaydreams.coach.buttonRole
 import org.racedaydreams.coach.chartAccent
 import org.racedaydreams.coach.container
 import org.racedaydreams.coach.onAccent
@@ -134,7 +135,7 @@ internal fun GymOptionTile(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         contentColor = MaterialTheme.colorScheme.onSurface,
         shape = RoundedCornerShape(24.dp),
-        modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp).buttonRole(),
     ) {
         Row(
             Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
@@ -199,7 +200,7 @@ internal fun GymSessionLink(date: String, title: String, detail: String?, onClic
         color = androidx.compose.ui.graphics.Color.Transparent,
         contentColor = MaterialTheme.colorScheme.onSurface,
         shape = RoundedCornerShape(16.dp),
-        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).buttonRole(),
     ) {
         Row(
             Modifier.padding(vertical = 6.dp),

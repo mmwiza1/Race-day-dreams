@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
@@ -54,6 +55,7 @@ fun ActivityHistoryScreen(
         { formatDistance(it, state) },
         ::recordedElapsedPace,
         "No completed runs have been added. Connect Health Connect or enter an optional completed assessment to begin your history.",
+        movingPace = ::recordedMovingPace,
         syncStatus = refreshHealth?.let { refresh -> { HealthActivityStatus(state, refresh) } },
     )
 }
@@ -117,15 +119,13 @@ fun ActivityDetailScreen(state: CoachUiState, model: CoachViewModel, id: String?
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+        // UX26-006: the figures people open a run for come first; everything else is one tap
+        // away and nothing has been removed.
         RecordedRunSummary(activity, state)
-        SharedRunComparison(
-            activity,
-            state.activities,
-            imperial,
-            state.busy,
-            { localStartLabel(it.start(), context) },
-            model.runningEvidence::reviewDuplicate,
-            model.runningEvidence::removeLocalDuplicate,
+        Text(
+            "Source: ${org.racedaydreams.domain.activity.ActivitySources.friendly(activity.source())}",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         RecordedHeartRateSummary(activity)
         // A distance correction removes the GPS samples (UX26-002): GPS kilometres no longer apply.
@@ -133,65 +133,11 @@ fun ActivityDetailScreen(state: CoachUiState, model: CoachViewModel, id: String?
             activity,
             gpsDistanceStands = retained?.let { it.samples().isNotEmpty() } ?: true,
         )
-        SpontaneousAssociation(state, model, activity)
-        if (activity.shoeId() != null)
-            CheckRow(
-                "I noted discomfort while wearing this shoe (no cause inferred)",
-                activity.id() in state.shoeDiscomfort,
-            ) {
-                model.runningEvidence.shoeDiscomfort(activity.id(), it)
-            }
-        SharedRunManagement(
-            activity,
-            state.profile?.preferences()?.units() == UnitSystem.IMPERIAL,
-            state.busy,
-            { metres, moving -> model.runningEvidence.correctRun(activity.id(), metres, moving) },
-            { model.runningEvidence.deleteRun(activity.id()) { deleted = true } },
-        )
-        ExpressiveSection("Source and measurements", Glyph.LIST, ChartHue.TEAL) {
-            activity.elevationGainMetres()?.let {
-                Text("Recorded elevation gain: ${decimal(it)} m")
-            }
-            activity.cadence()?.let { Text("Recorded cadence: ${decimal(it)} steps/min") }
-            activity.rpe()?.let { Text("Manually entered effort: ${decimal(it)}/10") }
-            Text(
-                "Source: ${org.racedaydreams.domain.activity.ActivitySources.friendly(activity.source())}",
-                style = MaterialTheme.typography.titleSmall,
-            )
-            WhyDetails(
-                "Provider: ${activity.source().provider()}\nOrigin: ${activity.source().originPackage() ?: "Unavailable"}\nRecord: ${activity.source().recordId()}",
-                "Technical data source",
-            )
-
-            Text(
-                "Values absent from the source remain unavailable. Elapsed time is not presented as moving time.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        SharedRunDurabilityCard(
-            activity,
-            state.profile?.preferences()?.units() == org.racedaydreams.domain.UnitSystem.IMPERIAL,
-            ::formatPaceSeconds,
-            ::decimal,
-        )
-        StructuredRunSection(state, model, activity)
-        DreamRouteSection(activity)
-        RunComparisonSection(state, activity)
-        RunFeedbackSection(state, model, activity)
-        assessmentSummary?.let { summary ->
-            ExpressiveSection("What this assessment tells us", Glyph.SPARK, ChartHue.BLUE) {
-                Text("Mode: ${assessment!!.assessment().mode().name.lowercase().replace('_', ' ')}")
-                summary.confidence()?.let { Text("Baseline confidence: ${it.name.lowercase()}") }
-                summary.findings().forEach { Text(it) }
-            }
-        }
-        SectionLabel("Distance splits", Glyph.VOLUME, ChartHue.VIOLET)
-        Text(
-            "See the time and pace for each completed kilometre or mile. A final shorter section is shown separately when recorded."
-        )
-        CheckRow("Show mile splits instead of kilometre splits", imperial) { imperial = it }
+        // UX26-006: a run with no usable samples has one line here, not an empty chart.
         val splitAnalysis = analysis
+        SectionLabel("Distance splits", Glyph.VOLUME, ChartHue.VIOLET)
+        if (splitAnalysis?.splits()?.isNotEmpty() == true)
+            CheckRow("Show mile splits instead of kilometre splits", imperial) { imperial = it }
         if (splitAnalysis == null) Text("Analysing retained samples…")
         else {
             if (splitAnalysis.splits().isEmpty())
@@ -241,12 +187,8 @@ fun ActivityDetailScreen(state: CoachUiState, model: CoachViewModel, id: String?
                 }
             }
         }
-        SectionLabel("Recorded laps / intervals", Glyph.LIST, ChartHue.TEAL)
-        if (activity.laps().isEmpty())
-            Text(
-                "No actual laps were supplied. Planned repetitions are never substituted for completed laps."
-            )
-        else
+        if (activity.laps().isNotEmpty()) {
+            SectionLabel("Recorded laps / intervals", Glyph.LIST, ChartHue.TEAL)
             Panel {
                 activity.laps().forEachIndexed { index, lap ->
                     if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.surface)
@@ -264,6 +206,8 @@ fun ActivityDetailScreen(state: CoachUiState, model: CoachViewModel, id: String?
                     }
                 }
             }
+        }
+        StructuredRunSection(state, model, activity)
         val response = state.runResponses.firstOrNull { it.activityId() == activity.id() }
         val planned =
             state.planVersions
@@ -272,15 +216,14 @@ fun ActivityDetailScreen(state: CoachUiState, model: CoachViewModel, id: String?
                 ?.workouts()
                 ?.firstOrNull { it.id() == response?.plannedWorkoutId() }
                 ?: state.plannedWorkouts.firstOrNull { it.id() == activity.plannedWorkoutId() }
-        SectionLabel("Planned and actual", Glyph.FLAG, ChartHue.BLUE)
-        if (planned == null)
-            Text(
-                if (activity.plannedWorkoutId() == null)
-                    "No planned workout is linked to this activity."
-                else
+        if (planned != null || activity.plannedWorkoutId() != null)
+            SectionLabel("Planned and actual", Glyph.FLAG, ChartHue.BLUE)
+        if (planned == null) {
+            if (activity.plannedWorkoutId() != null)
+                Text(
                     "The linked planned workout is not currently available. The actual result remains retained."
-            )
-        else
+                )
+        } else
             Panel {
                 Text(
                     "Planned: ${workoutName(planned.category())}",
@@ -324,23 +267,105 @@ fun ActivityDetailScreen(state: CoachUiState, model: CoachViewModel, id: String?
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-        val shoe = state.shoes.firstOrNull { it.id() == activity.shoeId() }
-        ExpressiveSection("Shoe and your notes", Glyph.LIST, ChartHue.BLUE) {
-            Text(
-                shoe?.let {
-                    "Shoe: ${it.brand()} ${it.model()}${if (it.retired()) " · retired" else ""}"
-                } ?: "No shoe assigned",
-                style = MaterialTheme.typography.titleMedium,
-            )
-            OutlinedButton(
-                onClick = { chooseShoe = true },
-                enabled = !state.busy,
-                modifier = Modifier.heightIn(min = 48.dp),
-            ) {
-                Text("Change shoe assignment")
+        SharedRunComparison(
+            activity,
+            state.activities,
+            imperial,
+            state.busy,
+            { localStartLabel(it.start(), context) },
+            model.runningEvidence::reviewDuplicate,
+            model.runningEvidence::removeLocalDuplicate,
+        )
+        SpontaneousAssociation(state, model, activity)
+        RunFeedbackSection(state, model, activity)
+        assessmentSummary?.let { summary ->
+            ExpressiveSection("What this assessment tells us", Glyph.SPARK, ChartHue.BLUE) {
+                Text("Mode: ${assessment!!.assessment().mode().name.lowercase().replace('_', ' ')}")
+                summary.confidence()?.let { Text("Baseline confidence: ${it.name.lowercase()}") }
+                summary.findings().forEach { Text(it) }
             }
-            org.racedaydreams.coach.activity.SharedRunNotes(activity, state.busy) { notes, effort ->
-                model.runningEvidence.saveNotes(activity.id(), notes, effort)
+        }
+        SharedRunDurabilityCard(
+            activity,
+            state.profile?.preferences()?.units() == org.racedaydreams.domain.UnitSystem.IMPERIAL,
+            ::formatPaceSeconds,
+            ::decimal,
+        )
+        ExpandableSection(
+            "Compare and look back",
+            "Similar runs and your Dream Route",
+            "run-detail-compare",
+            glyph = Glyph.TREND,
+        ) {
+            RunComparisonSection(state, activity)
+            DreamRouteSection(activity)
+        }
+        ExpandableSection(
+            "Shoe and your notes",
+            "Shoe, comfort, effort and notes",
+            "run-detail-notes",
+            glyph = Glyph.LIST,
+        ) {
+            val shoe = state.shoes.firstOrNull { it.id() == activity.shoeId() }
+            ExpressiveSection("Shoe and your notes", Glyph.LIST, ChartHue.BLUE) {
+                Text(
+                    shoe?.let {
+                        "Shoe: ${it.brand()} ${it.model()}${if (it.retired()) " · retired" else ""}"
+                    } ?: "No shoe assigned",
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                OutlinedButton(
+                    onClick = { chooseShoe = true },
+                    enabled = !state.busy,
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Text("Change shoe assignment")
+                }
+                org.racedaydreams.coach.activity.SharedRunNotes(activity, state.busy) {
+                    notes,
+                    effort ->
+                    model.runningEvidence.saveNotes(activity.id(), notes, effort)
+                }
+            }
+            if (activity.shoeId() != null)
+                CheckRow(
+                    "I noted discomfort while wearing this shoe (no cause inferred)",
+                    activity.id() in state.shoeDiscomfort,
+                ) {
+                    model.runningEvidence.shoeDiscomfort(activity.id(), it)
+                }
+        }
+        ExpandableSection(
+            "Manage and source",
+            "Correct or delete, and where this run came from",
+            "run-detail-manage",
+            glyph = Glyph.TUNE,
+        ) {
+            SharedRunManagement(
+                activity,
+                state.profile?.preferences()?.units() == UnitSystem.IMPERIAL,
+                state.busy,
+                { metres, moving ->
+                    model.runningEvidence.correctRun(activity.id(), metres, moving)
+                },
+                { model.runningEvidence.deleteRun(activity.id()) { deleted = true } },
+            )
+            ExpressiveSection("Source and measurements", Glyph.LIST, ChartHue.TEAL) {
+                activity.elevationGainMetres()?.let {
+                    Text("Recorded elevation gain: ${decimal(it)} m")
+                }
+                activity.cadence()?.let { Text("Recorded cadence: ${decimal(it)} steps/min") }
+                activity.rpe()?.let { Text("Manually entered effort: ${decimal(it)}/10") }
+                WhyDetails(
+                    "Provider: ${activity.source().provider()}\nOrigin: ${activity.source().originPackage() ?: "Unavailable"}\nRecord: ${activity.source().recordId()}",
+                    "Technical data source",
+                )
+
+                Text(
+                    "Values absent from the source remain unavailable. Elapsed time is not presented as moving time.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }
@@ -408,6 +433,7 @@ private fun SplitRow(
                 .heightIn(min = 48.dp)
                 .testTag("run-split-${split.number()}")
                 .semantics {
+                    role = androidx.compose.ui.semantics.Role.Button
                     stateDescription = if (selected) "Selected split" else "Recorded split"
                 },
     ) {

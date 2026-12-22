@@ -156,6 +156,12 @@ private fun CoachApp(
         ) {
             if (it != null) model.exportBackup(it)
         }
+    val exportComplete =
+        rememberLauncherForActivityResult(
+            ActivityResultContracts.CreateDocument("application/zip")
+        ) {
+            if (it != null) model.exportCompleteBackup(it)
+        }
     val restore =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) {
             restoreUri = it?.toString()
@@ -224,7 +230,9 @@ private fun CoachApp(
             state.primaryFocus == PrimaryFocus.STRENGTH -> "home"
             state.profile != null -> "home"
             state.startingPath == "record" -> "home"
-            state.baselineReviewed -> "goals"
+            // UX26-034: setup resumes at the step that was left, with its answers.
+            state.draft != null || state.baselineReviewed -> "goals"
+            state.startingPath in listOf("race", "hybrid") -> "baseline"
             else -> "welcome"
         }
     }
@@ -352,9 +360,13 @@ private fun CoachApp(
                         providerUpdate,
                         providerSettings,
                         exportBackup = { export.launch("race-day-dreams-backup.json") },
+                        exportComplete = {
+                            exportComplete.launch("race-day-dreams-complete-backup.zip")
+                        },
                         restoreBackup = {
                             restore.launch(
                                 arrayOf(
+                                    "application/zip",
                                     "application/json",
                                     "text/plain",
                                     "application/octet-stream",
@@ -391,13 +403,26 @@ private fun CoachApp(
             },
             dismissButton = { TextButton(onClick = { resetDialog = false }) { Text("Cancel") } },
         )
+    val restoreOutcome by model.restoreOutcome.collectAsState()
+    restoreOutcome?.let { outcome ->
+        AlertDialog(
+            // UX26-022: a stray tap beside the result must not hide it; OK and Back close it.
+            properties = androidx.compose.ui.window.DialogProperties(dismissOnClickOutside = false),
+            onDismissRequest = { model.dismissRestoreOutcome() },
+            title = { Text(outcome.title) },
+            text = { Text(outcome.detail) },
+            confirmButton = {
+                TextButton(onClick = { model.dismissRestoreOutcome() }) { Text("OK") }
+            },
+        )
+    }
     if (restoreUri != null)
         AlertDialog(
             onDismissRequest = { restoreUri = null },
             title = { Text("Replace local app data from this backup?") },
             text = {
                 Text(
-                    "The file is validated before changes are made. A successful restore replaces this app’s current local data. Health Connect records can be imported again. Export your current data first if you want to keep it."
+                    "The file is checked before anything changes. A successful restore replaces this app’s current local data; a complete backup also adds its detailed recordings. Health Connect records can be imported again. Export your current data first if you want to keep it."
                 )
             },
             confirmButton = {

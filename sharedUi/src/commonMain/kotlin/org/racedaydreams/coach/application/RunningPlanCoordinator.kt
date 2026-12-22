@@ -30,6 +30,54 @@ class RunningPlanCoordinator(
     private val newId: () -> String,
     private val formatScheduleDate: (LocalDate) -> String,
 ) {
+    /**
+     * UX26-003: the race-readiness check for a goal that is not saved yet. It builds the same
+     * candidate programme as [generatePlan] and discards it; nothing is stored or activated. Null
+     * means there is no race to assess.
+     */
+    suspend fun previewFeasibility(
+        profile: org.racedaydreams.domain.UserProfile
+    ): org.racedaydreams.domain.coaching.PlanFeasibility.Assessment? =
+        kotlinx.coroutines.withContext(applicationIoDispatcher()) {
+            val baseline = operations.current.baseline
+            org.racedaydreams.domain.coaching.PlanFeasibility.assess(
+                OriginalTrainingPlanGenerator()
+                    .generate(
+                        request(
+                            profile,
+                            baseline,
+                            org.racedaydreams.domain.coaching.PostRaceRecovery.recent(
+                                coaching.versions(),
+                                today(),
+                            ),
+                        )
+                    ),
+                profile.raceGoal(),
+                profile.preferences(),
+                baseline,
+            )
+        }
+
+    /** The one set of generator inputs, so a preview and the created programme cannot differ. */
+    private fun request(
+        profile: org.racedaydreams.domain.UserProfile,
+        baseline: org.racedaydreams.domain.baseline.RunnerBaseline,
+        recentRace: org.racedaydreams.domain.coaching.PostRaceRecovery.CompletedRace?,
+    ): PlanRequest {
+        val schedule = release.schedule()
+        return PlanRequest(
+            profile,
+            baseline,
+            today(),
+            schedule?.unavailable ?: emptySet(),
+            coaching.strength(),
+            schedule?.maximumMinutes,
+            schedule?.distribution ?: "BALANCED",
+            PlanRequest.recentLongestKm(activities.activities(), today()),
+            recentRace,
+        )
+    }
+
     fun generatePlan() =
         operations.submit {
             val profile =
@@ -59,20 +107,7 @@ class RunningPlanCoordinator(
                             "postRaceRecovery" to (recentRace?.distance?.name ?: "none"),
                         ),
                 ) {
-                    OriginalTrainingPlanGenerator()
-                        .generate(
-                            PlanRequest(
-                                profile,
-                                baseline,
-                                today(),
-                                unavailable,
-                                coaching.strength(),
-                                schedule?.maximumMinutes,
-                                schedule?.distribution ?: "BALANCED",
-                                PlanRequest.recentLongestKm(activities.activities(), today()),
-                                recentRace,
-                            )
-                        )
+                    OriginalTrainingPlanGenerator().generate(request(profile, baseline, recentRace))
                 }
             val versions = coaching.versions()
             val responses = coaching.responses().associateBy { it.activityId() }

@@ -128,13 +128,52 @@ class CoachViewModel(application: Application, private val savedState: SavedStat
         operations.submit { services.profile.clearDraft() }
     }
 
+    /** UX26-022: the restore outcome stays until the person closes it. */
+    val restoreOutcome =
+        kotlinx.coroutines.flow.MutableStateFlow<
+            org.racedaydreams.domain.presentation.BackupText.Outcome?
+        >(
+            null
+        )
+
     fun restoreBackup(uri: Uri) {
         suspendDraftWrites()
         settings.restoreBackup(
             uri,
-            onSuccess = { clearRetainedDraft() },
+            onSuccess = {
+                clearRetainedDraft()
+                viewModelScope.launch {
+                    restoreOutcome.value =
+                        org.racedaydreams.domain.presentation.BackupText.restored(
+                            runCatching { services.historyCounts() }.getOrNull()
+                        )
+                }
+            },
             onFailure = { draftWritesSuspended = false },
+            onFailureReason = {
+                restoreOutcome.value =
+                    org.racedaydreams.domain.presentation.BackupText.restoreFailed(it)
+            },
         )
+    }
+
+    /**
+     * A refused backup left the data alone, so its message must not stay behind as if that data
+     * could not be loaded, with an offer to delete it. A real loading problem reappears here.
+     */
+    fun dismissRestoreOutcome() {
+        restoreOutcome.value = null
+        refresh()
+    }
+
+    /** Unfinished runs, workouts and climbs, read from the existing recovery stores. */
+    suspend fun unfinishedWork() = services.unfinishedWork()
+
+    /** UX26-034: starts first-time setup again; recorded training is untouched. */
+    fun restartSetup(onDone: () -> Unit) {
+        draftJob?.cancel()
+        savedState.remove<String>("goalDraft")
+        settings.restartSetup({ services.profile.clearDraft() }, onDone)
     }
 
     fun reset() {
@@ -290,6 +329,8 @@ class CoachViewModel(application: Application, private val savedState: SavedStat
     fun setting(key: String, value: String) = settings.setting(key, value)
 
     fun exportBackup(uri: Uri) = settings.exportBackup(uri)
+
+    fun exportCompleteBackup(uri: Uri) = settings.exportCompleteBackup(uri)
 
     fun setMilestonesEnabled(enabled: Boolean) = settings.setMilestonesEnabled(enabled)
 

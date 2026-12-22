@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import java.time.LocalTime
@@ -42,6 +43,7 @@ fun SettingsScreen(
     weightPermissions: () -> Unit = {},
     healthContext: () -> Unit = {},
     storage: (() -> Unit)? = null,
+    exportComplete: (() -> Unit)? = null,
 ) = CoachPage {
     // Settings keeps its amber identity from the route's theme: a compact title with its mark.
     Row(
@@ -178,7 +180,19 @@ fun SettingsScreen(
         lastOpened = model.settingsSection,
         glyph = Glyph.LIST,
     ) {
-        SharedBackupSettings(state.busy, export, restore)
+        val recording by org.racedaydreams.recording.RunRecordingService.running.collectAsState()
+        SharedBackupSettings(state.busy || recording, export, restore, exportComplete)
+        if (recording) Text("Finish the current run before backing up or restoring.")
+        state.message
+            ?.takeIf { it.contains("backup", ignoreCase = true) }
+            ?.let {
+                Text(
+                    it,
+                    Modifier.semantics {
+                        liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite
+                    },
+                )
+            }
         storage?.let {
             OutlinedButton(it, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text("Storage & recording detail")

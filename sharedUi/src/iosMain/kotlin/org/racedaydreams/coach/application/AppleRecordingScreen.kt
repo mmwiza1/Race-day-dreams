@@ -313,7 +313,9 @@ fun AppleRecordingScreen(
             }
 
             if (!authorized) {
-                Text("Allow location access to record your outdoor route.")
+                Text(
+                    "Outdoor runs need location access. If you declined it, turn it on for this app in iPhone Settings. You can log an indoor treadmill run above without it."
+                )
                 CoachButton("Allow location access") { recorder.requestLocationPermission() }
             } else {
                 Row(verticalAlignment = Alignment.CenterVertically) {

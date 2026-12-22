@@ -44,6 +44,7 @@ private constructor(
     val raceChecklist: SqliteRaceChecklist,
     val runningSupport: SqliteRunningSupportArchives,
     val bouldering: org.racedaydreams.coach.climbing.SharedBoulderingCoordinator,
+    val goalDraft: GoalDraftCoordinator,
 ) {
     private var closed = false
 
@@ -64,7 +65,6 @@ private constructor(
             readWindow: () -> BodyReadWindow,
             selectedWorkouts: () -> Boolean,
             selectedBodyMetrics: () -> Set<BodyMetric>,
-            savedDraft: () -> String?,
             documents: (LocalBackupOperations) -> SettingsPlatform<File>,
             shortDate: (LocalDate) -> String,
         ): AppleCoachSession<File> {
@@ -200,11 +200,12 @@ private constructor(
                         },
                         newId,
                     )
+                var goalDraft: GoalDraftCoordinator? = null
                 val services =
                     SharedCoachApplicationServices(
                         database,
                         scope,
-                        savedDraft,
+                        { goalDraft?.retained },
                         CoachRepositories(
                             activities,
                             SqliteResults(database),
@@ -220,6 +221,8 @@ private constructor(
                         today,
                         newId,
                     )
+                val draft = GoalDraftCoordinator(scope, services.operations, services.profile)
+                goalDraft = draft
                 recording.restoreInterrupted()
                 services.operations.refresh()
                 return AppleCoachSession(
@@ -258,6 +261,7 @@ private constructor(
                         newId,
                         io,
                     ),
+                    draft,
                 )
             } catch (failure: Throwable) {
                 withContext(NonCancellable) {

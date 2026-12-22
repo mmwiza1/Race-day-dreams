@@ -1083,6 +1083,7 @@ internal fun VolumeByExerciseCard(
             if (openExercise != null)
                 Surface(
                     onClick = { openExercise(exercise.exerciseId) },
+                    modifier = Modifier.buttonRole(),
                     color = androidx.compose.ui.graphics.Color.Transparent,
                 ) {
                     row()

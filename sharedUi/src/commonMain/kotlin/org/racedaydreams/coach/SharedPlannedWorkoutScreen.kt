@@ -339,9 +339,10 @@ fun SharedTreadmillEntry(
     versionId: String?,
     workoutId: String?,
     done: (String) -> Unit,
+    startOpen: Boolean = false,
     input: @Composable (String, String, (String) -> Unit, Boolean) -> Unit,
 ) {
-    var open by rememberSaveable(versionId, workoutId) { mutableStateOf(false) }
+    var open by rememberSaveable(versionId, workoutId) { mutableStateOf(startOpen) }
     // An indoor run is the alternative to GPS recording: an outlined pill with the timer glyph,
     // quieter than Start, that opens the form in place.
     OutlinedButton(

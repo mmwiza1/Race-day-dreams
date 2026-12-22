@@ -28,7 +28,7 @@ internal object MobilityCatalogue025 {
                 "hip rotation",
                 guide(
                     "ninety-ninety-hip-switch",
-                    "90/90 Hip Switch uses controlled range to practise hip rotation.",
+                    "Sit with both knees bent and sweep them from side to side to turn your hips in and out.",
                     "bodyweight (mat)",
                     "Seated, both knees bent 90 degrees to the same side (front shin across, back shin out to the side), torso tall",
                     listOf(
@@ -77,7 +77,7 @@ internal object MobilityCatalogue025 {
                 "controlled hip circumduction",
                 guide(
                     "standing-hip-cars",
-                    "Standing Hip CARs uses controlled range to practise controlled hip circumduction.",
+                    "Stand on one leg and draw a slow, controlled circle with the other knee to explore how far your hip moves.",
                     "bodyweight (+support)",
                     "Standing tall on one leg, hand on a wall, working knee lifted to hip height in front",
                     listOf(
@@ -127,7 +127,7 @@ internal object MobilityCatalogue025 {
                 "hip external rotation stretch",
                 guide(
                     "pigeon-stretch",
-                    "Pigeon Stretch uses controlled range to practise hip external rotation stretch.",
+                    "Fold over a bent front leg to stretch the outside of your hip and your glutes.",
                     "bodyweight (mat)",
                     "Front shin across the mat, back leg extended straight behind, hands either side of the front knee",
                     listOf(
@@ -180,7 +180,7 @@ internal object MobilityCatalogue025 {
                 "hip adduction range stretch",
                 guide(
                     "butterfly-stretch",
-                    "Butterfly Stretch uses controlled range to practise hip adduction range stretch.",
+                    "Sit with the soles of your feet together and let your knees open to stretch your inner thighs.",
                     "bodyweight",
                     "Seated tall, soles of the feet together, knees falling out",
                     listOf(
@@ -229,7 +229,7 @@ internal object MobilityCatalogue025 {
                 "hip external rotation stretch",
                 guide(
                     "supine-figure-four-stretch",
-                    "Supine Figure-Four Stretch uses controlled range to practise hip external rotation stretch.",
+                    "Lie on your back with one ankle across the other knee and draw your legs in to stretch your glutes.",
                     "bodyweight (mat)",
                     "Lying on the back, one ankle crossed over the opposite bent knee",
                     listOf(
@@ -278,7 +278,7 @@ internal object MobilityCatalogue025 {
                 "supine hip rotation",
                 guide(
                     "lying-windshield-wipers",
-                    "Lying Windshield Wipers uses controlled range to practise supine hip rotation.",
+                    "Lie on your back and let your bent knees rock from side to side to loosen your hips.",
                     "bodyweight (mat)",
                     "Lying on the back, knees bent 90 degrees and feet wide on the floor, arms out",
                     listOf(
@@ -327,7 +327,7 @@ internal object MobilityCatalogue025 {
                 "unloaded hip hinge",
                 guide(
                     "bodyweight-good-morning",
-                    "Bodyweight Good Morning uses controlled range to practise unloaded hip hinge.",
+                    "Push your hips back and stand tall again to rehearse the hip hinge without any weight.",
                     "bodyweight",
                     "Standing, feet hip-width, hands lightly behind the head or crossed on the chest, soft knees",
                     listOf(
@@ -376,7 +376,7 @@ internal object MobilityCatalogue025 {
                 "standing hamstring stretch",
                 guide(
                     "standing-hamstring-stretch",
-                    "Standing Hamstring Stretch uses controlled range to practise standing hamstring stretch.",
+                    "Hinge forwards over a straight front leg to stretch the back of your thigh.",
                     "low step (optional)",
                     "Standing, one heel forward on the floor with toes up, hands on the hips",
                     listOf(
@@ -425,7 +425,7 @@ internal object MobilityCatalogue025 {
                 "seated hamstring stretch",
                 guide(
                     "seated-hamstring-stretch",
-                    "Seated Hamstring Stretch uses controlled range to practise seated hamstring stretch.",
+                    "Sit with a leg straight and lean forwards from your hips to stretch the back of your thigh.",
                     "bodyweight (mat)",
                     "Seated, one leg straight, other foot against the inner thigh",
                     listOf(
@@ -474,7 +474,7 @@ internal object MobilityCatalogue025 {
                 "dynamic hinge and reach",
                 guide(
                     "hamstring-sweep",
-                    "Hamstring Sweep uses controlled range to practise dynamic hinge and reach.",
+                    "Step, hinge and sweep your hands past your front foot to warm up the backs of your legs.",
                     "bodyweight",
                     "Standing, one heel forward with toes up, arms overhead",
                     listOf(
@@ -527,7 +527,7 @@ internal object MobilityCatalogue025 {
                 "kneeling quadriceps and hip flexor stretch",
                 guide(
                     "couch-stretch",
-                    "Couch Stretch uses controlled range to practise kneeling quadriceps and hip flexor stretch.",
+                    "Kneel with your back foot raised behind you to stretch the front of your thigh and hip.",
                     "wall or bench + mat",
                     "Back knee on a mat against a wall or couch, shin vertical up the surface, front foot planted in a lunge",
                     listOf(
@@ -580,7 +580,7 @@ internal object MobilityCatalogue025 {
                 "lateral hip rockback",
                 guide(
                     "adductor-rockback",
-                    "Adductor Rockback uses controlled range to practise lateral hip rockback.",
+                    "Kneel with one leg out to the side and rock your hips back to stretch your inner thigh.",
                     "bodyweight (mat)",
                     "Quadruped with one leg extended straight out to the side, foot flat",
                     listOf(
@@ -629,7 +629,7 @@ internal object MobilityCatalogue025 {
                 "bilateral adductor stretch",
                 guide(
                     "frog-stretch",
-                    "Frog Stretch uses controlled range to practise bilateral adductor stretch.",
+                    "Rest on your forearms with your knees wide to stretch both inner thighs together.",
                     "bodyweight (mat)",
                     "On forearms and knees, knees wide, shins parallel, feet in line with knees",
                     listOf(
@@ -678,7 +678,7 @@ internal object MobilityCatalogue025 {
                 "spinal flexion and extension",
                 guide(
                     "cat-cow",
-                    "Cat-Cow uses controlled range to practise spinal flexion and extension.",
+                    "On your hands and knees, round and arch your back slowly to get your whole spine moving.",
                     "bodyweight (mat)",
                     "Quadruped, hands under shoulders, knees under hips, neutral spine",
                     listOf(
@@ -728,7 +728,7 @@ internal object MobilityCatalogue025 {
                 "thoracic rotation",
                 guide(
                     "quadruped-thoracic-rotation",
-                    "Quadruped Thoracic Rotation uses controlled range to practise thoracic rotation.",
+                    "On your hands and knees, turn one elbow towards the ceiling to loosen your upper back.",
                     "bodyweight (mat)",
                     "Quadruped, one hand behind the head",
                     listOf(
@@ -777,7 +777,7 @@ internal object MobilityCatalogue025 {
                 "side-lying thoracic rotation",
                 guide(
                     "open-book-rotation",
-                    "Open Book Rotation uses controlled range to practise side-lying thoracic rotation.",
+                    "Lie on your side and open your top arm across your body to turn your upper back.",
                     "bodyweight (mat)",
                     "Side-lying, knees bent and stacked, arms together straight out in front",
                     listOf(
@@ -826,7 +826,7 @@ internal object MobilityCatalogue025 {
                 "hip flexion and shoulder reach stretch",
                 guide(
                     "childs-pose",
-                    "Child's Pose uses controlled range to practise hip flexion and shoulder reach stretch.",
+                    "Sit back towards your heels with your arms reaching forwards to stretch your back, hips and shoulders.",
                     "bodyweight (mat)",
                     "Start on hands and knees, with your hands grounded in front of you.",
                     listOf(
@@ -875,7 +875,7 @@ internal object MobilityCatalogue025 {
                 "supine trunk rotation stretch",
                 guide(
                     "supine-spinal-twist",
-                    "Supine Spinal Twist uses controlled range to practise supine trunk rotation stretch.",
+                    "Lie on your back and let your knees drop to one side for a gentle twist through your trunk.",
                     "bodyweight (mat)",
                     "Lying on the back, one knee drawn up and across the body",
                     listOf(
@@ -924,7 +924,7 @@ internal object MobilityCatalogue025 {
                 "supported thoracic extension stretch",
                 guide(
                     "kneeling-thoracic-extension",
-                    "Kneeling Thoracic Extension uses controlled range to practise supported thoracic extension stretch.",
+                    "Kneel with your elbows on a bench and sink your chest to open your upper back and shoulders.",
                     "bench + mat",
                     "Kneeling facing a bench, elbows on the bench, hands together",
                     listOf(
@@ -973,7 +973,7 @@ internal object MobilityCatalogue025 {
                 "squat and thoracic rotation",
                 guide(
                     "deep-squat-rotation",
-                    "Deep Squat Rotation uses controlled range to practise squat and thoracic rotation.",
+                    "Sit in a deep squat and reach one arm up at a time to open your hips and upper back.",
                     "bodyweight",
                     "Deep bodyweight squat, hands together in front",
                     listOf(
@@ -1022,7 +1022,7 @@ internal object MobilityCatalogue025 {
                 "deep squat mobility hold",
                 guide(
                     "deep-squat-hold",
-                    "Deep Squat Hold uses controlled range to practise deep squat mobility hold.",
+                    "Settle into a deep squat and stay there to get comfortable through your ankles, knees and hips.",
                     "Bodyweight",
                     "Deep relaxed bodyweight squat, heels down, arms inside the knees",
                     listOf(
@@ -1072,7 +1072,7 @@ internal object MobilityCatalogue025 {
                 "lunge with thoracic rotation",
                 guide(
                     "worlds-greatest-stretch",
-                    "World's Greatest Stretch uses controlled range to practise lunge with thoracic rotation.",
+                    "Step into a long lunge and turn your chest open to work your hips, hamstrings and upper back in one movement.",
                     "bodyweight",
                     "Long forward lunge, opposite hand on the floor inside the front foot",
                     listOf(
@@ -1122,7 +1122,7 @@ internal object MobilityCatalogue025 {
                 "hinge to plank and return",
                 guide(
                     "inchworm",
-                    "Inchworm uses controlled range to practise hinge to plank and return.",
+                    "Walk your hands out to a plank and back to standing to warm up your hamstrings, shoulders and trunk.",
                     "bodyweight",
                     "Standing, hinged forward with hands on the floor",
                     listOf(
@@ -1172,7 +1172,7 @@ internal object MobilityCatalogue025 {
                 "supported posterior-chain stretch",
                 guide(
                     "downward-facing-dog",
-                    "Downward-Facing Dog uses controlled range to practise supported posterior-chain stretch.",
+                    "Push your hips up and back from your hands and feet to stretch your calves, hamstrings and shoulders.",
                     "bodyweight (mat)",
                     "Begin in a high plank with your hands under your shoulders and toes tucked.",
                     listOf(
@@ -1221,7 +1221,7 @@ internal object MobilityCatalogue025 {
                 "ankle dorsiflexion stretch with bent knee",
                 guide(
                     "bent-knee-calf-stretch",
-                    "Bent-Knee Calf Stretch uses controlled range to practise ankle dorsiflexion stretch with bent knee.",
+                    "Lean towards a wall with your back knee bent to stretch the lower part of your calf.",
                     "wall",
                     "Hands on a wall, lunge stance with back foot flat",
                     listOf(
@@ -1270,7 +1270,7 @@ internal object MobilityCatalogue025 {
                 "toe dissociation",
                 guide(
                     "toe-yoga",
-                    "Toe Yoga uses controlled range to practise toe dissociation.",
+                    "Lift your big toe and your smaller toes separately to improve control of your feet.",
                     "bodyweight",
                     "Seated or standing barefoot, foot flat",
                     listOf(
@@ -1323,7 +1323,7 @@ internal object MobilityCatalogue025 {
                 "foot arch activation hold",
                 guide(
                     "short-foot-exercise",
-                    "Short Foot Exercise uses controlled range to practise foot arch activation hold.",
+                    "Draw the ball of your foot towards your heel, without curling your toes, to work your arch.",
                     "Bodyweight, barefoot on a stable floor",
                     "Stand barefoot with your heel and the base of your big and little toes on the floor.",
                     listOf(
@@ -1372,7 +1372,7 @@ internal object MobilityCatalogue025 {
                 "plantar tissue stretch",
                 guide(
                     "plantar-fascia-stretch",
-                    "Plantar Fascia Stretch uses controlled range to practise plantar tissue stretch.",
+                    "Pull your toes gently back to stretch the sole of your foot.",
                     "Stable chair or bench",
                     "Sit on a stable chair and cross one ankle over the other thigh.",
                     listOf(
@@ -1421,7 +1421,7 @@ internal object MobilityCatalogue025 {
                 "ankle inversion and eversion",
                 guide(
                     "ankle-inversion-eversion",
-                    "Ankle Inversion and Eversion uses controlled range to practise ankle inversion and eversion.",
+                    "Turn the sole of your foot in and out to move your ankle from side to side.",
                     "bodyweight (seated)",
                     "Seated with the leg extended, foot relaxed",
                     listOf(
@@ -1471,7 +1471,7 @@ internal object MobilityCatalogue025 {
                 "shoulder circumduction",
                 guide(
                     "arm-circles",
-                    "Arm Circles uses controlled range to practise shoulder circumduction.",
+                    "Circle your arms smoothly to warm up your shoulders.",
                     "bodyweight",
                     "Standing, arms straight out to the sides",
                     listOf(
@@ -1520,7 +1520,7 @@ internal object MobilityCatalogue025 {
                 "wall-supported shoulder elevation",
                 guide(
                     "wall-slide",
-                    "Wall Slide uses controlled range to practise wall-supported shoulder elevation.",
+                    "Slide your forearms up and down a wall to practise reaching overhead with control.",
                     "wall",
                     "Back, head and arms against a wall, elbows bent 90 degrees in a W",
                     listOf(
@@ -1569,7 +1569,7 @@ internal object MobilityCatalogue025 {
                 "bilateral shoulder overhead rotation",
                 guide(
                     "shoulder-pass-through",
-                    "Shoulder Pass-Through uses controlled range to practise bilateral shoulder overhead rotation.",
+                    "Take a band or stick over your head and behind you with straight arms to open your shoulders and chest.",
                     "resistance band (or dowel)",
                     "Standing, holding a band or dowel wide in front at hip height",
                     listOf(
@@ -1619,7 +1619,7 @@ internal object MobilityCatalogue025 {
                 "supported pectoral stretch",
                 guide(
                     "doorway-chest-stretch",
-                    "Doorway Chest Stretch uses controlled range to practise supported pectoral stretch.",
+                    "Rest your forearm on a door frame and lean through to stretch the front of your chest and shoulder.",
                     "doorway or upright",
                     "Forearm on a door frame, elbow at shoulder height",
                     listOf(
@@ -1668,7 +1668,7 @@ internal object MobilityCatalogue025 {
                 "bench-supported unilateral shoulder flexion stretch",
                 guide(
                     "overhead-lat-stretch",
-                    "Overhead Lat Stretch uses controlled range to practise bench-supported unilateral shoulder flexion stretch.",
+                    "Hold a bench with your arm overhead and sink back to stretch the side of your back.",
                     "Bench and optional mat",
                     "Kneeling facing a bench, one forearm on it",
                     listOf(
@@ -1717,7 +1717,7 @@ internal object MobilityCatalogue025 {
                 "controlled shoulder circumduction",
                 guide(
                     "shoulder-cars",
-                    "Shoulder CARs uses controlled range to practise controlled shoulder circumduction.",
+                    "Draw a slow, controlled circle with a straight arm to explore how far your shoulder moves.",
                     "bodyweight",
                     "Standing tall, one arm at the side, fist clenched",
                     listOf(
@@ -1772,7 +1772,7 @@ internal object MobilityCatalogue025 {
                 "shoulder horizontal adduction stretch",
                 guide(
                     "cross-body-shoulder-stretch",
-                    "Cross-Body Shoulder Stretch uses controlled range to practise shoulder horizontal adduction stretch.",
+                    "Draw one arm across your chest to stretch the back of your shoulder.",
                     "bodyweight",
                     "Standing, one arm straight across the chest",
                     listOf(
@@ -1821,7 +1821,7 @@ internal object MobilityCatalogue025 {
                 "supported shoulder internal rotation stretch",
                 guide(
                     "sleeper-stretch",
-                    "Sleeper Stretch uses controlled range to practise supported shoulder internal rotation stretch.",
+                    "Lie on your side and ease your forearm towards the floor to stretch the back of your shoulder.",
                     "bodyweight (mat)",
                     "Side-lying on the working shoulder, upper arm out at 90 degrees, elbow bent 90 degrees",
                     listOf(
@@ -1870,7 +1870,7 @@ internal object MobilityCatalogue025 {
                 "wrist circumduction",
                 guide(
                     "wrist-circles",
-                    "Wrist Circles uses controlled range to practise wrist circumduction.",
+                    "Circle your wrists slowly to prepare them for gripping, pressing or climbing.",
                     "bodyweight",
                     "Standing, forearms forward, fists loosely closed",
                     listOf(
@@ -1919,7 +1919,7 @@ internal object MobilityCatalogue025 {
                 "wrist extension stretch",
                 guide(
                     "wrist-flexor-stretch",
-                    "Wrist Flexor Stretch uses controlled range to practise wrist extension stretch.",
+                    "Draw your fingers back with your palm facing away to stretch the inside of your forearm.",
                     "bodyweight",
                     "Reach one arm straight forwards at shoulder height with your palm facing up.",
                     listOf(
@@ -1968,7 +1968,7 @@ internal object MobilityCatalogue025 {
                 "wrist flexion stretch",
                 guide(
                     "wrist-extensor-stretch",
-                    "Wrist Extensor Stretch uses controlled range to practise wrist flexion stretch.",
+                    "Bend your wrist with your palm facing you to stretch the back of your forearm.",
                     "bodyweight",
                     "Arm straight forward, palm down",
                     listOf(
@@ -2017,7 +2017,7 @@ internal object MobilityCatalogue025 {
                 "cervical rotation",
                 guide(
                     "neck-rotation",
-                    "Neck Rotation uses controlled range to practise cervical rotation.",
+                    "Turn your head slowly to look over each shoulder and ease a stiff neck.",
                     "Stable chair or bench",
                     "Sit tall with shoulders relaxed and your gaze straight ahead.",
                     listOf(
@@ -2067,7 +2067,7 @@ internal object MobilityCatalogue025 {
                 "cervical lateral flexion",
                 guide(
                     "neck-side-bend",
-                    "Neck Side Bend uses controlled range to practise cervical lateral flexion.",
+                    "Tip your ear towards your shoulder to move your neck gently from side to side.",
                     "bodyweight",
                     "Sit tall with relaxed shoulders and keep your nose pointing forwards.",
                     listOf(
@@ -2117,7 +2117,7 @@ internal object MobilityCatalogue025 {
                 "cervical retraction",
                 guide(
                     "chin-tuck",
-                    "Chin Tuck uses controlled range to practise cervical retraction.",
+                    "Glide your chin straight back to practise a tall, stacked neck position.",
                     "bodyweight",
                     "Seated or standing tall, looking forward",
                     listOf(
@@ -2166,7 +2166,7 @@ internal object MobilityCatalogue025 {
                 "lateral neck stretch",
                 guide(
                     "upper-trapezius-stretch",
-                    "Upper Trapezius Stretch uses controlled range to practise lateral neck stretch.",
+                    "Tip your head to one side and hold to stretch the side of your neck.",
                     "Stable chair or bench",
                     "Seated, one hand holding the seat edge",
                     listOf(
@@ -2215,7 +2215,7 @@ internal object MobilityCatalogue025 {
                 "diagonal neck stretch",
                 guide(
                     "levator-scapulae-stretch",
-                    "Levator Scapulae Stretch uses controlled range to practise diagonal neck stretch.",
+                    "Look down towards one armpit and hold to stretch the back corner of your neck.",
                     "Stable chair or bench",
                     "Seated, one hand holding the seat edge",
                     listOf(
@@ -2264,7 +2264,7 @@ internal object MobilityCatalogue025 {
                 "dynamic frontal-plane hip swing",
                 guide(
                     "lateral-leg-swing",
-                    "Lateral Leg Swing uses controlled range to practise dynamic frontal-plane hip swing.",
+                    "Swing one leg across your body and out again to loosen your inner and outer hips.",
                     "rail or wall",
                     "Standing facing a wall, hands on it, one leg lifted slightly",
                     listOf(
@@ -2313,7 +2313,7 @@ internal object MobilityCatalogue025 {
                 "walking single-leg hip flexion",
                 guide(
                     "walking-knee-hug",
-                    "Walking Knee Hug uses controlled range to practise walking single-leg hip flexion.",
+                    "Hug one knee towards your chest with each step to warm up your hips and balance.",
                     "bodyweight",
                     "Stand tall at the start of a clear, flat walking space with feet hip-width apart.",
                     listOf(
@@ -2362,7 +2362,7 @@ internal object MobilityCatalogue025 {
                 "walking quadriceps stretch",
                 guide(
                     "walking-quad-stretch",
-                    "Walking Quad Stretch uses controlled range to practise walking quadriceps stretch.",
+                    "Hold one foot behind you with each step to stretch the front of your thigh.",
                     "bodyweight",
                     "Stand tall on a clear, level surface and prepare to take a small step.",
                     listOf(
@@ -2411,7 +2411,7 @@ internal object MobilityCatalogue025 {
                 "pelvic circumduction",
                 guide(
                     "standing-pelvic-circle",
-                    "Standing Pelvic Circles uses controlled range to practise pelvic circumduction.",
+                    "Circle your hips slowly in both directions to loosen your lower back and hips.",
                     "Bodyweight",
                     "Standing, feet hip-width, hands on the hips, soft knees",
                     listOf(

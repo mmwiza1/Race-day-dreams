@@ -85,6 +85,7 @@ fun AppleHistoryScreen(
                     "$pace/${if (miles) "mi" else "km"}"
                 }
         },
+        movingPace = { activity, miles -> sharedRecordedMovingPace(activity, miles, ::paceLabel) },
         emptyMessage =
             "No completed runs yet. Record a run or import selected workouts from Apple Health.",
     )
@@ -177,129 +178,10 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
                             val rounded = kotlin.math.round(seconds).toLong()
                             "${rounded / 60}:${(rounded % 60).toString().padStart(2, '0')}"
                         },
+                        sharedRecordedMovingPace(run, imperial, ::paceLabel),
                     )
-                    SharedRunComparison(
-                        run,
-                        state.activities,
-                        imperial,
-                        state.busy,
-                        ::comparisonDate,
-                        session.services.runningEvidence::reviewDuplicate,
-                        session.services.runningEvidence::removeLocalDuplicate,
-                    )
+                    // UX26-006: the key figures first, as on Android; the rest is one tap away.
                     SharedRecordedHeartRateSummary(run) { it.toString().removeSuffix(".0") }
-                    AppleSavedDreamRoute(session, id)
-                    // UX26-002: delete or correct the run (shared rules and UI).
-                    org.racedaydreams.coach.SharedRunManagement(
-                        run,
-                        imperial,
-                        state.busy,
-                        { metres, moving ->
-                            session.services.runningEvidence.correctRun(run.id(), metres, moving)
-                        },
-                        { session.services.runningEvidence.deleteRun(run.id()) },
-                    )
-                    if (run.source().provider() == "rdd") {
-                        val mode by
-                            produceState<String?>(null, id) {
-                                value =
-                                    withContext(applicationIoDispatcher()) {
-                                        runCatching {
-                                                session.runningSupport.recordingMode(
-                                                    run.source().recordId()
-                                                )
-                                            }
-                                            .getOrNull()
-                                    }
-                            }
-                        mode?.let {
-                            SharedSpontaneousAssociation(
-                                state,
-                                run,
-                                it,
-                                KotlinxReminderCalendar.at(
-                                        run.start(),
-                                        TimeZone.currentSystemDefault().id,
-                                    )
-                                    .date,
-                                AppleCalendarDates.today(),
-                                AppleCalendarDates::label,
-                                session.services.runningPlan::chooseEasy,
-                                { activity, version, workout ->
-                                    session.services.runningEvidence.linkRun(
-                                        activity,
-                                        version,
-                                        workout,
-                                    )
-                                },
-                            )
-                        }
-                    }
-                    Text("Source: ${ActivitySources.friendly(run.source())}")
-                    val current = state.activities.firstOrNull { it.id() == id } ?: run
-                    val shoeId = current.shoeId()
-                    val shoe = state.shoes.firstOrNull { it.id() == shoeId }
-                    Text(
-                        shoe?.let { "Shoes: ${"${it.brand()} ${it.model()}".trim()}" }
-                            ?: "No shoes assigned"
-                    )
-                    if (state.shoes.isNotEmpty()) {
-                        TextButton(
-                            onClick = { editingShoes = !editingShoes },
-                            enabled = !state.busy,
-                        ) {
-                            Text(if (editingShoes) "Close shoe choices" else "Assign shoes")
-                        }
-                        if (editingShoes) {
-                            TextButton(
-                                onClick = {
-                                    session.services.runningEvidence.assignShoe(id, null)
-                                    editingShoes = false
-                                },
-                                enabled = !state.busy,
-                            ) {
-                                Text("No shoes")
-                            }
-                            state.shoes.forEach { choice ->
-                                TextButton(
-                                    onClick = {
-                                        session.services.runningEvidence.assignShoe(id, choice.id())
-                                        editingShoes = false
-                                    },
-                                    enabled = !state.busy,
-                                ) {
-                                    Text(
-                                        "${choice.brand()} ${choice.model()}".trim() +
-                                            if (choice.retired()) " (retired)" else ""
-                                    )
-                                }
-                            }
-                        }
-                    }
-                    if (shoe != null) {
-                        val noted = id in state.shoeDiscomfort
-                        Row(
-                            Modifier.heightIn(min = 48.dp)
-                                .toggleable(
-                                    value = noted,
-                                    enabled = !state.busy,
-                                    role = Role.Checkbox,
-                                    onValueChange = {
-                                        session.services.runningEvidence.shoeDiscomfort(id, it)
-                                    },
-                                ),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Checkbox(checked = noted, onCheckedChange = null, enabled = !state.busy)
-                            Text("I noted discomfort while wearing this shoe (no cause inferred)")
-                        }
-                    }
-                    SharedRunNotes(current, state.busy) { notes, effort ->
-                        session.services.runningEvidence.saveNotes(id, notes, effort)
-                    }
-                    // D-4: the shared comparison and read-only feedback cards, in Android's order
-                    // and with the same inputs. Proposals and manual plan linking stay elsewhere.
-                    AppleRunComparisonAndFeedback(state, run, imperial)
                     (state.error ?: state.message)?.let { Text(it) }
                     TextButton(onClick = { showRoute = !showRoute }) {
                         Text(if (showRoute) "Hide route" else "View recorded route")
@@ -373,6 +255,154 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
                                 "${split.number()} · ${distanceLabel(split.distanceMetres(), imperial)} · ${PaceCalculator.formatTime(split.duration())}"
                             )
                         }
+                    }
+                    SharedRunComparison(
+                        run,
+                        state.activities,
+                        imperial,
+                        state.busy,
+                        ::comparisonDate,
+                        session.services.runningEvidence::reviewDuplicate,
+                        session.services.runningEvidence::removeLocalDuplicate,
+                    )
+                    if (run.source().provider() == "rdd") {
+                        val mode by
+                            produceState<String?>(null, id) {
+                                value =
+                                    withContext(applicationIoDispatcher()) {
+                                        runCatching {
+                                                session.runningSupport.recordingMode(
+                                                    run.source().recordId()
+                                                )
+                                            }
+                                            .getOrNull()
+                                    }
+                            }
+                        mode?.let {
+                            SharedSpontaneousAssociation(
+                                state,
+                                run,
+                                it,
+                                KotlinxReminderCalendar.at(
+                                        run.start(),
+                                        TimeZone.currentSystemDefault().id,
+                                    )
+                                    .date,
+                                AppleCalendarDates.today(),
+                                AppleCalendarDates::label,
+                                session.services.runningPlan::chooseEasy,
+                                { activity, version, workout ->
+                                    session.services.runningEvidence.linkRun(
+                                        activity,
+                                        version,
+                                        workout,
+                                    )
+                                },
+                            )
+                        }
+                    }
+                    // D-4: the shared comparison and read-only feedback cards, in Android's order
+                    // and with the same inputs. Proposals and manual plan linking stay elsewhere.
+                    AppleRunComparisonAndFeedback(state, run, imperial)
+                    ExpandableSection(
+                        "Shoe and your notes",
+                        "Shoe, comfort, effort and notes",
+                        "run-detail-notes",
+                        glyph = Glyph.LIST,
+                    ) {
+                        val current = state.activities.firstOrNull { it.id() == id } ?: run
+                        val shoeId = current.shoeId()
+                        val shoe = state.shoes.firstOrNull { it.id() == shoeId }
+                        Text(
+                            shoe?.let { "Shoes: ${"${it.brand()} ${it.model()}".trim()}" }
+                                ?: "No shoes assigned"
+                        )
+                        if (state.shoes.isNotEmpty()) {
+                            TextButton(
+                                onClick = { editingShoes = !editingShoes },
+                                enabled = !state.busy,
+                            ) {
+                                Text(if (editingShoes) "Close shoe choices" else "Assign shoes")
+                            }
+                            if (editingShoes) {
+                                TextButton(
+                                    onClick = {
+                                        session.services.runningEvidence.assignShoe(id, null)
+                                        editingShoes = false
+                                    },
+                                    enabled = !state.busy,
+                                ) {
+                                    Text("No shoes")
+                                }
+                                state.shoes.forEach { choice ->
+                                    TextButton(
+                                        onClick = {
+                                            session.services.runningEvidence.assignShoe(
+                                                id,
+                                                choice.id(),
+                                            )
+                                            editingShoes = false
+                                        },
+                                        enabled = !state.busy,
+                                    ) {
+                                        Text(
+                                            "${choice.brand()} ${choice.model()}".trim() +
+                                                if (choice.retired()) " (retired)" else ""
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                        if (shoe != null) {
+                            val noted = id in state.shoeDiscomfort
+                            Row(
+                                Modifier.heightIn(min = 48.dp)
+                                    .toggleable(
+                                        value = noted,
+                                        enabled = !state.busy,
+                                        role = Role.Checkbox,
+                                        onValueChange = {
+                                            session.services.runningEvidence.shoeDiscomfort(id, it)
+                                        },
+                                    ),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Checkbox(
+                                    checked = noted,
+                                    onCheckedChange = null,
+                                    enabled = !state.busy,
+                                )
+                                Text(
+                                    "I noted discomfort while wearing this shoe (no cause inferred)"
+                                )
+                            }
+                        }
+                        SharedRunNotes(current, state.busy) { notes, effort ->
+                            session.services.runningEvidence.saveNotes(id, notes, effort)
+                        }
+                    }
+                    ExpandableSection(
+                        "Manage and source",
+                        "Correct or delete, and where this run came from",
+                        "run-detail-manage",
+                        glyph = Glyph.TUNE,
+                    ) {
+                        AppleSavedDreamRoute(session, id)
+                        // UX26-002: delete or correct the run (shared rules and UI).
+                        org.racedaydreams.coach.SharedRunManagement(
+                            run,
+                            imperial,
+                            state.busy,
+                            { metres, moving ->
+                                session.services.runningEvidence.correctRun(
+                                    run.id(),
+                                    metres,
+                                    moving,
+                                )
+                            },
+                            { session.services.runningEvidence.deleteRun(run.id()) },
+                        )
+                        Text("Source: ${ActivitySources.friendly(run.source())}")
                     }
                 }
         }

@@ -15,6 +15,7 @@ internal fun StrengthTodayScreen(
     state: CoachUiState,
     open: (String) -> Unit,
     gymNow: (() -> Unit)? = null,
+    unfinished: List<org.racedaydreams.domain.presentation.UnfinishedWork> = emptyList(),
 ) {
     val today = LocalDate.now()
     // Production snapshots prepare this projection on IO, including PB/history analysis.
@@ -73,5 +74,8 @@ internal fun StrengthTodayScreen(
             )
         },
         StrengthPartialWeek.count(state, summary.weekStart()),
+        unfinished,
+        { shortDate(it.atZone(java.time.ZoneId.systemDefault()).toLocalDate()) },
+        { open(unfinishedRoute(it)) },
     )
 }

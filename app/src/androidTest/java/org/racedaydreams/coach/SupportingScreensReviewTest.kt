@@ -145,9 +145,12 @@ class SupportingScreensReviewTest {
         compose.onNode(hasText("Back") and hasClickAction()).performClick()
 
         tab("Strength")
-        await("More detail")
-        compose.onNodeWithText("More detail").performScrollTo().performClick()
-        compose.onNodeWithText("Search, favourite and manage").performScrollTo().performClick()
+        // UX26-026: the library opens from the Strength header, no longer from More detail.
+        await("Exercises")
+        compose
+            .onNode(hasText("Exercises") and hasClickAction())
+            .performScrollTo()
+            .performClick()
         await("Exercise Library")
         compose.reviewRootCapture(context, "exercise-library")
     }

@@ -196,6 +196,12 @@ class SharedCoachSnapshotReader(
                     eligibilityReasons = eligibility.reasons(),
                     baselineReviewed = settings.getSetting("baseline.reviewed") == "true",
                     draft = savedDraft() ?: sources.profileDraft(),
+                    baselineDraft =
+                        settings.getSetting(SettingsCoordinator.BASELINE_DRAFT)?.takeIf {
+                            it.isNotEmpty()
+                        },
+                    feasibilityAcknowledged =
+                        settings.getSetting(SettingsCoordinator.FEASIBILITY_ACKNOWLEDGED),
                     healthAvailability =
                         if (readHealthAccess) sources.healthAvailability()
                         else HealthAvailability.UNAVAILABLE,

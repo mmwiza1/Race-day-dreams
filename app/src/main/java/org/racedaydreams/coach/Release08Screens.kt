@@ -47,6 +47,8 @@ fun SpontaneousAssociation(state: CoachUiState, model: CoachViewModel, activity:
     // Strength focus lands on Home in the tabbed shell (C-05); its hero opens the gym programme.
     {model.settings.primaryFocus(PrimaryFocus.STRENGTH){choose("home")}},
     {model.settings.startingPath("hybrid"){choose("baseline")}},
+    // PA26-009: climbing needs no running or gym setup; Home then keeps Bouldering one tap away.
+    {model.settings.primaryFocus(PrimaryFocus.STRENGTH){choose("home");choose("bouldering")}},
 )
 
 @Composable

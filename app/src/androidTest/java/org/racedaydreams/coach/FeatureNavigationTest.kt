@@ -148,7 +148,19 @@ class FeatureNavigationTest {
                         runningGraph({ state }, model, nav, { null }, {}, { _, _ -> }, {})
                         strengthGraph({ state }, model, nav)
                         progressGraph({ state }, model, nav)
-                        settingsGraph({ state }, model, nav, { _, _ -> }, {}, {}, {}, {}, {}, {})
+                        settingsGraph(
+                            { state },
+                            model,
+                            nav,
+                            { _, _ -> },
+                            {},
+                            {},
+                            {},
+                            {},
+                            {},
+                            {},
+                            {},
+                        )
                     }
                 assertEquals(expected, graph.map { it.route }.toSet())
                 assertEquals("home", graph.startDestinationRoute)

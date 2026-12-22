@@ -89,13 +89,27 @@ fun SharedRunManagement(
             Button(
                 onClick = {
                     val metres =
-                        if (!distanceEditable || distance.isBlank()) null
+                        if (
+                            !distanceEditable ||
+                                distance.isBlank() ||
+                                !RunManagementText.distanceEdited(
+                                    distance,
+                                    activity.distanceMetres(),
+                                    unitMetres,
+                                )
+                        )
+                            null
                         else distance.trim().replace(',', '.').toDoubleOrNull()?.times(unitMetres)
                     val moving = if (time.isBlank()) null else RunManagementText.parseClock(time)
                     problem =
                         when {
                             distanceEditable &&
                                 distance.isNotBlank() &&
+                                RunManagementText.distanceEdited(
+                                    distance,
+                                    activity.distanceMetres(),
+                                    unitMetres,
+                                ) &&
                                 (metres == null || metres <= 0) -> "Enter a distance above zero."
                             time.isNotBlank() && moving == null ->
                                 "Enter moving time as h:mm:ss or mm:ss."
@@ -154,6 +168,13 @@ object RunManagementText {
         val hundredths = kotlin.math.round(value * 100).toLong()
         return "${hundredths / 100}.${(hundredths % 100).toString().padStart(2, '0')}"
     }
+
+    /**
+     * The form shows a rounded distance. Left as shown, it isn't a correction, so a time-only
+     * change keeps the measured distance and its splits.
+     */
+    fun distanceEdited(text: String, storedMetres: Double?, unitMetres: Double): Boolean =
+        text.trim().replace(',', '.') != storedMetres?.let { decimal(it / unitMetres) }
 
     fun clock(duration: Duration): String {
         val total = duration.getSeconds()

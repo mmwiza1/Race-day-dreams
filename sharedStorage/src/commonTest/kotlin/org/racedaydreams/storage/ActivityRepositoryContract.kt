@@ -530,6 +530,44 @@ abstract class ActivityRepositoryContract {
         }
 
     @Test
+    fun aCorrectedRecordingDoesNotRegainItsOldGpsSplits(): Unit = storage { db, activities, _ ->
+        val run = activity("recorded", "rdd", sampled = false)
+        activities.upsertManualActivity(run)
+        db.execute(
+            "INSERT INTO recording_sessions VALUES('run','FINISHED',?,0,600000,?)",
+            listOf(SqlValue.Text(run.start().toString()), SqlValue.Text(run.id())),
+        )
+        (0..60).forEach {
+            val at = Instants.ofEpochSecond(run.start().getEpochSecond() + it * 10L)
+            val fix = Fix(at, it * 10_000L, 51.5 + it * .00045, -.12, 4.0, null, null, null)
+            val point = Point(fix, it * 50.0, it * 10_000L, 0, false, null, null)
+            db.execute(
+                "INSERT INTO recording_points VALUES('run',?,?)",
+                listOf(
+                    SqlValue.Integer(it.toLong()),
+                    SqlValue.Text(RecordingPointJson.encode(point)),
+                ),
+            )
+        }
+        fun everyRead() =
+            listOf(
+                activities.activityDetail(run.id())!!,
+                activities.recordedRunDetail(run.id())!!.activity,
+                activities.activities().single(),
+                activities.coachingActivities(today).single(),
+            )
+        assertTrue(everyRead().all { it.samples().size == 61 })
+        // A time-only correction, and the form's rounding, keep the measured splits.
+        activities.correctRun(run.id(), null, Durations.ofSeconds(580))
+        assertTrue(everyRead().all { it.samples().size == 61 })
+        activities.correctRun(run.id(), 3004.0, null)
+        assertTrue(everyRead().all { it.samples().size == 61 })
+        activities.correctRun(run.id(), 4000.0, null)
+        assertTrue(everyRead().all { it.samples().isEmpty() && it.distanceMetres() == 4000.0 })
+        assertEquals(61, db.query("SELECT 1 FROM recording_points").size)
+    }
+
+    @Test
     fun sourceDeletionKeepsOverridesButExplicitDeletionRemovesThem(): Unit =
         storage { db, activities, _ ->
             val original = activity(provider = "healthkit")
@@ -592,7 +630,8 @@ abstract class ActivityRepositoryContract {
     @Test
     fun nativeSummariesNeverDecodeRawPointsAndHydrationPreservesTotalsAndGaps(): Unit =
         storage { db, activities, _ ->
-            val original = activity(provider = "rdd")
+            // The points end at 2,550 m; the stored total is kept, not recomputed from them.
+            val original = activity(provider = "rdd").copy(distanceMetres = 2553.0)
             activities.upsertManualActivity(original)
             val points = (0..510).map { point(original, it) }
             stage(db, original, points.map { RecordingPointJson.encode(it) })
@@ -628,7 +667,7 @@ abstract class ActivityRepositoryContract {
         val base = StoredInstant.parse("2026-11-15T09:00:00Z")
         for (index in 0..12) {
             val start = Instants.ofEpochSecond(base.getEpochSecond() - index * 3600)
-            val value = activity("run-$index", "rdd", start, false)
+            val value = activity("run-$index", "rdd", start, false).copy(distanceMetres = 5.0)
             activities.upsertManualActivity(value)
             stage(
                 db,

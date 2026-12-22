@@ -216,6 +216,26 @@ class AppleBackupDocuments(
             exports.importGpx(AppleGpxDecoder.decode(bytes))
         }
 
+    /** UI tests only: a real app backup of this data, optionally changed after it was made. */
+    internal suspend fun stageForUiTest(damaged: Boolean): NSURL =
+        withContext(io) {
+            val staged =
+                stage(Kind.APP.filename) { _, write ->
+                    exports.writeApp { bytes ->
+                        // Still well-formed, so only the integrity check can refuse it.
+                        if (damaged)
+                            write(
+                                bytes
+                                    .decodeToString()
+                                    .replaceFirst("sha256:", "sha256:0")
+                                    .encodeToByteArray()
+                            )
+                        else write(bytes)
+                    }
+                }
+            NSURL.fileURLWithPath(staged.path)
+        }
+
     suspend fun review(url: NSURL): ReviewedBackup {
         var reviewed: ReviewedBackup? = null
         try {

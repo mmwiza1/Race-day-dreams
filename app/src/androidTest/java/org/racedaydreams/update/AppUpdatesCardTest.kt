@@ -128,8 +128,8 @@ class AppUpdatesCardTest {
         state = state.copy(status = UpdateStatus.Incompatible(update, AppUpdates.Incompatibility.SIGNING))
         compose.onNodeWithTag("app-updates-status").assert(hasText("can't install it as an update", substring = true))
         compose.onNodeWithText("How to move to the update-ready version safely").performClick()
-        compose.onNodeWithText("Complete backup (app + recordings)", substring = true).assertExists()
-        compose.onNodeWithText("Validate and restore", substring = true).assertExists()
+        compose.onNodeWithText("choose Export complete backup", substring = true).assertExists()
+        compose.onNodeWithText("Validate and replace", substring = true).assertExists()
         compose.onNodeWithText("Open the release page").performScrollTo().performClick()
         assertEquals("release", calls.last())
         // Never offers a download it cannot install.

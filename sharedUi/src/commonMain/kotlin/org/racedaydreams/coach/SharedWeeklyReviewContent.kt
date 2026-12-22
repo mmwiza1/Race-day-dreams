@@ -56,9 +56,7 @@ fun SharedWeeklyReviewContent(
     )
     Panel {
         Text(
-            if (!presentation.noChange() || attention.isNotEmpty()) "Something may need adjusting"
-            else if (review.completed() < 2) "Still learning your training"
-            else "Training is on track",
+            presentation.headline(review.completed(), decision != null),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
         )
@@ -97,7 +95,7 @@ fun SharedWeeklyReviewContent(
     )
     ExpressiveSection("Recommendation", Glyph.SPARK, ChartHue.TEAL) {
         Text(
-            if (presentation.noChange()) "No adjustment required" else "Review the next step",
+            presentation.recommendationTitle(decision != null),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
         )

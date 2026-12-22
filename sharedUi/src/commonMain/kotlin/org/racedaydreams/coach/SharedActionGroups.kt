@@ -61,10 +61,12 @@ fun ActionRow(
     onClick: () -> Unit,
 ) {
     val largeText = LocalDensity.current.fontScale >= 1.5f
+    val enlarged = LocalDensity.current.fontScale > 1f
     Surface(
         onClick = onClick,
         color = Color.Transparent,
-        modifier = Modifier.fillMaxWidth().let { if (tag != null) it.testTag(tag) else it },
+        modifier =
+            Modifier.fillMaxWidth().buttonRole().let { if (tag != null) it.testTag(tag) else it },
     ) {
         Row(
             Modifier.fillMaxWidth()
@@ -81,7 +83,7 @@ fun ActionRow(
                         supporting,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = if (largeText) Int.MAX_VALUE else 2,
+                        maxLines = if (enlarged) Int.MAX_VALUE else 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 if (largeText && value != null)
@@ -159,6 +161,7 @@ fun ExpandableSection(
                 else MaterialTheme.colorScheme.onSurface,
             modifier =
                 Modifier.fillMaxWidth().testTag(tag).semantics {
+                    role = androidx.compose.ui.semantics.Role.Button
                     stateDescription = if (expanded) "Expanded" else "Collapsed"
                 },
         ) {
