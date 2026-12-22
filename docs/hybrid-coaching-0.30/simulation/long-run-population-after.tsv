@@ -1,0 +1,17 @@
+runner	days	distance	weeks	share min	share median	share max	weeks over 50%	mean week km	peak week km	longest km	mean other run km
+intermediate 22 km	3	FIVE_K	29	35%	38%	45%	0	24.7	28.6	10.0	7.6
+intermediate 22 km	3	TEN_K	29	45%	45%	50%	0	25.3	29.8	13.4	6.8
+intermediate 22 km	3	HALF_MARATHON	29	47%	50%	50%	0	26.8	34.0	16.0	6.8
+intermediate 22 km	3	MARATHON	29	50%	52%	52%	26	27.9	39.6	20.6	6.7
+intermediate 22 km	5	FIVE_K	29	31%	37%	45%	0	26.2	32.1	10.0	4.2
+intermediate 22 km	5	TEN_K	29	33%	44%	45%	0	27.9	39.5	13.1	4.2
+intermediate 22 km	5	HALF_MARATHON	29	40%	45%	46%	0	27.9	39.7	16.0	3.9
+intermediate 22 km	5	MARATHON	29	44%	45%	46%	0	27.9	39.4	17.8	3.8
+experienced 55 km	3	FIVE_K	29	50%	50%	50%	0	37.1	42.9	21.5	9.3
+experienced 55 km	3	TEN_K	29	50%	50%	50%	0	37.1	42.9	21.5	9.3
+experienced 55 km	3	HALF_MARATHON	29	54%	58%	60%	29	37.1	42.9	23.1	7.8
+experienced 55 km	3	MARATHON	29	52%	57%	60%	29	39.0	46.7	24.3	8.6
+experienced 55 km	5	FIVE_K	29	34%	38%	43%	0	61.0	71.6	24.0	9.5
+experienced 55 km	5	TEN_K	29	34%	38%	43%	0	61.0	71.6	24.0	9.5
+experienced 55 km	5	HALF_MARATHON	29	34%	38%	43%	0	61.0	71.6	24.0	9.5
+experienced 55 km	5	MARATHON	29	40%	44%	45%	0	61.3	71.4	28.6	8.7

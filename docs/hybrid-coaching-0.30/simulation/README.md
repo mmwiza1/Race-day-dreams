@@ -3,6 +3,8 @@
 Synthetic athletes; deterministic. Useful for comparing policies, not for predicting fitness.
 
 - `running-matrix-before.tsv` / `running-matrix-after.tsv`: long-run share and quality sessions.
+- `long-run-population-before.tsv` / `-after.tsv`: PA26-011 on the audit's own runners (0.29 against 0.30).
+- `season-review.md`: three half marathons for runners at 22, 32 and 43 km a week, with strength.
 - `season-scenarios.md`: the brief's season scenarios A–H.
 - `hybrid-matrix.tsv`, `hybrid-examples.md`: 72 athletes over 16 weeks (level, 3–4 runs, 0–3 strength,
   0–2 climbing, one or three races). Each day is checked against the coordination rules.

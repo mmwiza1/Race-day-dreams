@@ -130,7 +130,7 @@ object ShortBreakReturn {
             else "Less than half of last week's planned running was recorded. ") +
                 "Your last completed week was $amount.",
             if (reduced)
-                "Consider an easier week at about 85% of your last completed week, all easy running, then rebuild gradually. Missed running is not made up. If you were ill or injured, return only when you feel ready, and ask a health professional if you are unsure."
+                "Consider an easier week at about 85% of your last completed week, all easy running, then rebuild gradually. Missed running is not made up. If you were ill or injured, return only when you feel ready, and ask a health professional if you are unsure. This is a suggestion, not medical clearance."
             else
                 "Consider repeating your last completed week before building again. One missed week does not undo your training, and missed running is not made up.",
         )

@@ -158,7 +158,7 @@ class HybridSeason030Test {
                             emptySet(),
                             false,
                             races.dropLast(1).associate {
-                                it.date to if (it.priority == RacePriority.B) 3L else 2L
+                                it.date to if (it.priority == RacePriority.B) 4L else 2L
                             },
                             recovery,
                         )
@@ -241,6 +241,74 @@ class HybridSeason030Test {
         File("build/hybrid030/hybrid-examples.md").writeText(examples.toString())
     }
 
+    /**
+     * "Keep" on set training days quiets only that repeated clash. Notes about a race, the days
+     * after one and a week without an easier day still reach Home, each before its day.
+     */
+    @Test
+    fun keepingAWeeklyPatternHidesNoRaceOrRecoveryNote() {
+        val weekly = setOf(Kind.LEGS_AND_RUN, Kind.GRIP_AND_PULL)
+        var raised = 0
+        for (a in athletes) {
+            val world = build(a)
+            val kept = mutableSetOf<String>()
+            val shown = mutableSetOf<String>()
+            val due = mutableSetOf<String>()
+            for (d in 0 until weeks * 7) {
+                val today = start.plusDays(d.toLong())
+                val ahead =
+                    HybridCoordination.review(mark(world.sessions, today), world.season, today)
+                        .filter {
+                            it.date.toEpochDay() - today.toEpochDay() < HybridCoordination.HOME_DAYS
+                        }
+                assertTrue(ahead.none { it.weekly != (it.kind in weekly) })
+                due += ahead.filter { !it.weekly && it.date == today }.map { it.key }
+                // The next note appears as soon as one is answered.
+                while (true) {
+                    val home = ahead.firstOrNull { it.key !in kept } ?: break
+                    shown += home.key
+                    kept += home.key
+                }
+            }
+            raised += due.size
+            assertTrue(shown.containsAll(due), "${a.name}: ${due - shown}")
+        }
+        assertTrue(raised > 100, "$raised")
+    }
+
+    /**
+     * Other sports, races, frequency and experience never bring extra demanding runs: at most one
+     * structured run a week, never next to the long run's day before, and none after a race.
+     */
+    @Test
+    fun demandingRunsStayWithinOneSessionAndALongRunAWeek() {
+        for (a in athletes) {
+            val plan = build(a).plan
+            assertEquals(plan, build(a.copy(lifts = 0, climbs = 0)).plan, a.name)
+            val hard = { w: PlannedWorkout ->
+                AdaptiveCoaching.isQuality(w.category()) && w.category() != WorkoutCategory.RACE
+            }
+            val byWeek =
+                plan.workouts().groupBy {
+                    it.date().toEpochDay() - it.date().getDayOfWeek().getValue()
+                }
+            for (week in byWeek.values) {
+                assertTrue(week.count(hard) <= 1, "${a.name} ${week.first().date()}")
+                assertTrue(week.size <= a.runs)
+            }
+            val demanding =
+                plan.workouts().filter {
+                    hard(it) ||
+                        it.category() == WorkoutCategory.LONG_RUN ||
+                        it.category() == WorkoutCategory.RACE
+                }
+            for ((x, y) in demanding.zipWithNext()) assertTrue(
+                y.date().toEpochDay() - x.date().toEpochDay() >= 2,
+                "${a.name} ${x.date()} ${y.date()}",
+            )
+        }
+    }
+
     /** Races ease the lifting near them and never remove it (0.25's policy, over a season). */
     private fun strengthHolds(a: Athlete, world: World) {
         val workouts = world.strength?.workouts() ?: return
@@ -250,7 +318,7 @@ class HybridSeason030Test {
         val near = { w: StrengthProgramme.Workout ->
             world.season.races.any {
                 it.date.toEpochDay() - w.date().toEpochDay() in
-                    0..(if (it.priority == RacePriority.A) 7 else 3)
+                    0..(if (it.priority == RacePriority.A) 7 else 4)
             }
         }
         val usual = workouts.filterNot(near).map(::sets).average()

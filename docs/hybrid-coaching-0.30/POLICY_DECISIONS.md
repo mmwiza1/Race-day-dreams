@@ -14,6 +14,7 @@ through published abstracts and summaries. Nothing here claims physiological acc
 | Two main races closer than recovery + taper + 21 days get recovery and easy running, not a second build | Product |
 | The next build starts from 85% of the level planned before the last race | Product |
 | A secondary race replaces that week's long run and eases 2 (C) or 3–7 (B) days before it | Practice ([Runners Connect](https://runnersconnect.net/coach-corner/incorporating-races-into-your-training/)) |
+| A race counts towards its week: when a secondary race would make the week bigger than each of the four training weeks before it, that week has no hard session and its runs shorten, to 60% at the least | Product |
 | A race in the past is unresolved until the runner says what happened. Until then recovery is protected in case it was run | Product |
 | Effort "Harder than expected" lengthens recovery; "Easy" shortens it only for races up to 10K; unknown keeps the standard | Product. Self-report is a sound signal: strong ([Saw 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4789708/)) |
 | Saving a race never changes the programme; the runner chooses Update or Rebuild | Product |
@@ -25,6 +26,7 @@ through published abstracts and summaries. Nothing here claims physiological acc
 | PA26-011: the long run's share of the week is limited by distance and number of runs (45–60%; 70% only with two runs) | Practice ([Strength Running](https://strengthrunning.com/2016/02/how-long-should-my-long-run-be-relative-to-my-weekly-mileage/)) |
 | PA26-012: adding easy days no longer removes the weekly session. Its distance comes from other easy runs; week total and number of sessions do not grow | Product |
 | PA26-030: 7–9 days without running offers a repeat of the last completed week; 10–13 days or illness offers 85%, all easy | Little fitness is lost in this time: limited ([Mujika 2000](https://pubmed.ncbi.nlm.nih.gov/10966148/)). Figures: product |
+| Days passing is not recovery: after "unwell" or "pain", no return, rebuild or progression is offered until the runner answers again, reports a return or records a run | Product, cautious |
 | Breaks of 14 days or more keep the existing return bridge | Unchanged |
 
 ## Several sports together
@@ -38,7 +40,7 @@ through published abstracts and summaries. Nothing here claims physiological acc
 | Climbing grade is never read as effort. Missing effort is reported as "not recorded", never as readiness | Product |
 | Someone who does one sport and has no race gets no notes | Product |
 | Home shows one note, for the next three days. "Keep" on set training days covers that weekly pattern | Product. In simulation the first version could show a note on up to 110 of 112 days; it is now at most 15 |
-| Main races ease strength for 7 days, B races 3, C races 2, plus the easy-only days after a race. Strength sessions are kept with fewer sets | Extends the 0.25 policy; product |
+| Main races ease strength for 7 days, B races as many as the running eases (3, or 4 for a half marathon), C races 2, plus the easy-only days after a race. Strength sessions are kept with fewer sets | Extends the 0.25 policy; product |
 
 ## Check-in
 
@@ -47,6 +49,7 @@ through published abstracts and summaries. Nothing here claims physiological acc
 | One question with five answers; factors are optional | Self-report is a sound signal: strong ([Saw 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4789708/)) |
 | Mild tiredness offers changes to today's demanding sessions only. Significant tiredness covers today and tomorrow. Unwell or pain offers rest only, with medical advice | Product, cautious |
 | Nothing changes until a choice is accepted. Each choice can be undone until its day. No catch-up training | Product |
+| A rebuilt programme keeps accepted easier days. A changed session gets the same kind of choice, explained and reversible; a session that is gone is named; a race is never changed | Product |
 | An answer expires; expiry means "unknown", not "recovered" | Product |
 | A race is never changed by a check-in | Product |
 | While a low answer is current, the weekly review asks the runner to follow it first | Product |

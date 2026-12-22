@@ -6,6 +6,7 @@ import org.racedaydreams.coach.application.applicationIoDispatcher
 import org.racedaydreams.domain.WorkoutCategory
 import org.racedaydreams.domain.coaching.CoachingRepository
 import org.racedaydreams.domain.coaching.PostRaceRecovery
+import org.racedaydreams.domain.coaching.RaceSeasonPlanner
 import org.racedaydreams.domain.race.RacePriority
 import org.racedaydreams.domain.race.RaceSeason
 import org.racedaydreams.domain.race.RaceState
@@ -243,7 +244,7 @@ class SharedStrengthGenerationCoordinator(
                         it.date to
                             when (it.priority) {
                                 RacePriority.A -> 7L
-                                RacePriority.B -> 3L
+                                RacePriority.B -> RaceSeasonPlanner.easingDays(it)
                                 RacePriority.C -> 2L
                             }
                     }

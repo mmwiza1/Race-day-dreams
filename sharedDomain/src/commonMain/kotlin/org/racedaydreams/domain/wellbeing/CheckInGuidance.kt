@@ -152,6 +152,24 @@ object CheckInGuidance {
     fun current(checkIns: List<CheckIn>, today: LocalDate): CheckIn? =
         checkIns.maxByOrNull { it.at }?.takeIf { it.isCurrent(today) }
 
+    /**
+     * The runner's last word was that they are unwell or in pain. Time alone never ends this; a new
+     * answer, a reported return on a later day or a run recorded since does.
+     */
+    fun stillUnwell(
+        checkIns: List<CheckIn>,
+        today: LocalDate,
+        returned: LocalDate?,
+        lastRun: LocalDate?,
+    ): Boolean {
+        val last = checkIns.maxByOrNull { it.at } ?: return false
+        if (last.feeling != Feeling.UNWELL && last.feeling != Feeling.PAIN) return false
+        if (last.isCurrent(today)) return true
+        return listOfNotNull(returned, lastRun).none {
+            it.toEpochDay() > last.date.toEpochDay() && it.toEpochDay() <= today.toEpochDay()
+        }
+    }
+
     /** A low answer that ran out in the last week: worth asking again, once, quietly. */
     fun worthAsking(checkIns: List<CheckIn>, today: LocalDate): CheckIn? =
         checkIns

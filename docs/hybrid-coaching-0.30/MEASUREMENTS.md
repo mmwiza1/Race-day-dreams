@@ -7,8 +7,14 @@ limit; useful only to spot a large regression. Source: `HybridSeason030Test.timi
 
 | Operation | Median |
 | --- | --- |
-| Three-race season, strength programme and climbs for 16 weeks | 20.86 ms |
-| Hybrid notes over 121 sessions | 0.10 ms |
+| Three-race season, strength programme and climbs for 16 weeks | 22.01 ms |
+| Hybrid notes over 121 sessions | 0.01 ms |
+| Hybrid notes with 3,000 runs and 800 climbing sessions stored | 1.06 ms |
+| Check-in suggestions, same history | 0.74 ms |
+| One month of the calendar, same history | 36.84 ms |
+| Project history over 800 sessions | 0.33 ms |
+
+The last four come from `Timings030Test`.
 
 **Recalculation.** A season is built only when the runner creates, updates or rebuilds the programme.
 Screens keep the season comparison, check-in guidance and hybrid notes in `remember`, keyed by the app

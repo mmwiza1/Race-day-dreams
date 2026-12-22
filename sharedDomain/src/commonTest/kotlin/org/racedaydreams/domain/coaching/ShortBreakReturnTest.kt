@@ -4,6 +4,7 @@ import kotlin.test.*
 import org.racedaydreams.domain.*
 import org.racedaydreams.domain.activity.ActivityRecord
 import org.racedaydreams.domain.time.*
+import org.racedaydreams.domain.wellbeing.*
 
 /** 0.30 (PA26-030): returning after 7–13 days, from running that was actually recorded. */
 class ShortBreakReturnTest {
@@ -159,6 +160,40 @@ class ShortBreakReturnTest {
             }
         )
         assertTrue(review.recommendation()!!.contains("health professional"))
+    }
+
+    @Test
+    fun someoneStillUnwellIsOfferedNoReturnHoweverManyDaysPass() {
+        val v = version()
+        val last = monday.minusDays(8)
+        fun answer(date: LocalDate, feeling: Feeling, at: Int = 0) =
+            CheckIn("c$date$at", CoachingFixtures.instant(date, 8 + at), date, feeling)
+        val ill = answer(last.plusDays(1), Feeling.UNWELL)
+        for (days in listOf(8L, 10L, 13L, 20L)) {
+            val today = last.plusDays(days)
+            val review = review(v, recorded(v, last), today)
+            assertTrue(review.choices().size > 1, "nothing to withhold after $days days")
+            assertTrue(CheckInGuidance.stillUnwell(listOf(ill), today, null, last))
+            val held = WeeklyCoaching.whileUnwell(review)
+            assertEquals(listOf("keep"), held.choices().map { it.id() })
+            assertNotEquals(review.id(), held.id())
+            assertFalse(held.recommendation()!!.contains("85%"))
+        }
+        val today = last.plusDays(10)
+        // Only the runner says it has passed: a new answer, a reported return or a later run.
+        assertFalse(
+            CheckInGuidance.stillUnwell(listOf(ill, answer(today, Feeling.GOOD)), today, null, last)
+        )
+        assertFalse(CheckInGuidance.stillUnwell(listOf(ill), today, today, last))
+        assertFalse(CheckInGuidance.stillUnwell(listOf(ill), today, null, today))
+        // A return planned before falling ill, or a run on a day they feel ill, does not.
+        assertTrue(CheckInGuidance.stillUnwell(listOf(ill), today, last, last))
+        assertTrue(
+            CheckInGuidance.stillUnwell(listOf(answer(today, Feeling.PAIN)), today, today, today)
+        )
+        assertFalse(
+            CheckInGuidance.stillUnwell(listOf(answer(today, Feeling.MILD)), today, null, last)
+        )
     }
 
     @Test

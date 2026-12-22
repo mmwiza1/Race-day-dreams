@@ -304,6 +304,10 @@ class UpgradePathTest {
             listOf(ClimbingProblemRef("upgrade-climb", "p3")),
             season.projects().single().problems,
         )
+        val goal = season.season().races.single { it.priority == RacePriority.A }.goal
+        assertEquals(GoalMode.TARGET_TIME to 7199L, goal.mode() to goal.targetTime()!!.seconds)
+        assertEquals(goal, SqliteUserPreferencesRepository(context).load().orElseThrow().raceGoal())
+        assertEquals("upgrade-race-run", FeatureStore(context).results().single { it.id() == "upgrade-race-result" }.activityId())
         assertEquals("upgrade-planned-climb", season.climbs().single().id)
         assertEquals("upgrade-check-in", season.adjustments().single().checkInId)
         assertEquals(Feeling.MILD, season.checkIns().single().feeling)
@@ -354,6 +358,15 @@ class UpgradePathTest {
         ))
         coaching.saveResponse(RunExecution(runId, done.id(), "upgrade-original", null, null, "Retained response"))
         SupportStore(context).dream(runId, 7000.0)
+        // A race already run, recorded the way 0.29 knows it: a run with a result.
+        val raced = today.minusWeeks(3)
+        val gun = raced.atTime(10, 0).toInstant(ZoneOffset.UTC)
+        store.upsertManualActivity(ActivityRecord(
+            "upgrade-race-run", SourceIdentity("manual", "upgrade-race-run", null), gun, gun.plusSeconds(3120), ZoneOffset.UTC, ZoneOffset.UTC,
+            10000.0, null, null, null, null, null, 8.0, "Synthetic upgrade race", emptyList(), emptyList(), null, null,
+        ))
+        store.saveResult(RecordedResult("upgrade-race-result", PerformanceDistance.TEN_K, Duration.ofSeconds(3120), raced,
+            "Upgrade 10K", ResultSource.MANUAL, "upgrade-race-run", null))
         for (id in listOf("upgrade-legacy-decided", "upgrade-legacy-open")) {
             val review = WeeklyCoaching.Review(id, "upgrade-active", today.minusDays(7), 2, 1, 7.0, 0, 7.0,
                 emptyList(), emptyList(), "Legacy recommendation", listOf(WeeklyCoaching.Choice("keep", "Keep original plan", emptyList())))

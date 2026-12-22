@@ -179,6 +179,9 @@ class HybridCoaching030Test {
             )
     }
 
+    private fun PlannedWorkout.withDistance(km: Double) =
+        PlannedWorkout(id(), date(), category(), km, duration(), segments(), note() ?: "")
+
     private fun runs() = CoachingStore(context).current()!!.plan().workouts()
 
     private fun seedThreeRacesAndAClimb() {
@@ -227,11 +230,35 @@ class HybridCoaching030Test {
         await("Changed after your check-in")
         compose.onNodeWithText("See or undo").bring()
         capture("06-home-after-change")
+
+        // A programme rebuilt with a different session that day keeps today easy and says so.
+        val rebuilt = before.map { if (it.id() == "a") it.withDistance(9.0) else it }
+        val store = CoachingStore(context)
+        val current = store.current()!!
+        store.saveCurrent(
+            PlanVersion(
+                "rebuilt", current.planId(), current.version() + 1, Instant.now(), "Rebuilt",
+                current.goalSnapshot(), "Synthetic",
+                TrainingPlan(
+                    current.planId(), current.plan().startDate(), current.plan().endDate(),
+                    emptyList(), rebuilt,
+                ),
+            )
+        )
+        launch()
+        await("Changed after your check-in")
+        waitFor { runs().first { it.id() == "a" }.category() == WorkoutCategory.EASY_RUN }
         click("See or undo")
+        await("Your programme changed", substring = true)
+        compose.onNodeWithTag("check-in-undo").bring()
+        capture("20-change-kept-after-a-new-programme")
         clickTag("check-in-undo")
         waitFor { season.adjustments().single().reversed }
-        assertEquals(before, runs())
-
+        waitFor {
+            compose.onAllNodesWithTag("check-in-undo").fetchSemanticsNodes().isEmpty()
+        }
+        capture("21-change-undone")
+        assertEquals(rebuilt, runs())
     }
 
     @Test

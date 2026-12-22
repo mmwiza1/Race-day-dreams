@@ -7,6 +7,9 @@
 - [ ] Add two more races, change a priority, update the programme: only the days around races change.
 - [ ] After a race, answer how it went: easy days follow. Say nothing: the race stays unresolved.
 - [ ] Not feeling 100%? → choose an easier option, close the app, reopen, undo: the original is back.
+- [ ] Make today easier, then update or rebuild the programme: today stays easy and the check-in page says
+      why. Undo brings back the new session.
+- [ ] Say you are unwell; a week later the weekly review does not suggest starting again until you answer.
 - [ ] Home, Calendar and the widget agree for a day with a run, a strength day and a climb.
 - [ ] Log a climb for a project in two sessions: attempts add up and the send is not a flash.
 - [ ] Export a backup, restore it: races, projects, planned climbs and accepted changes return.

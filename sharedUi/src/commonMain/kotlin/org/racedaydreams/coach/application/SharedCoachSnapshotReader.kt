@@ -3,6 +3,7 @@ package org.racedaydreams.coach.application
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import org.racedaydreams.coach.CoachUiState
+import org.racedaydreams.domain.activity.ActivityDates
 import org.racedaydreams.domain.activity.ActivityRepository
 import org.racedaydreams.domain.activity.PhysicalRunSessions
 import org.racedaydreams.domain.activity.ResultRepository
@@ -16,6 +17,7 @@ import org.racedaydreams.domain.coaching.CoachingRepository
 import org.racedaydreams.domain.coaching.PlannedWorkoutRepository
 import org.racedaydreams.domain.coaching.WeeklyCoaching
 import org.racedaydreams.domain.time.*
+import org.racedaydreams.domain.wellbeing.CheckInGuidance
 import org.racedaydreams.health.HealthAvailability
 import org.racedaydreams.storage.SqliteCoachSnapshotReads
 
@@ -96,21 +98,36 @@ class SharedCoachSnapshotReader(
                 }
                 val history = plans?.versions ?: coaching.versions()
                 val review =
-                    currentPlan?.let {
-                        WeeklyCoaching.review(
-                            it,
-                            history,
-                            activities,
-                            responses,
-                            strength,
-                            results,
-                            today,
-                            sources.interruption(),
-                            decisions,
-                            baseline.confidence(),
-                            assessments,
-                        )
-                    }
+                    currentPlan
+                        ?.let {
+                            WeeklyCoaching.review(
+                                it,
+                                history,
+                                activities,
+                                responses,
+                                strength,
+                                results,
+                                today,
+                                sources.interruption(),
+                                decisions,
+                                baseline.confidence(),
+                                assessments,
+                            )
+                        }
+                        ?.let {
+                            if (
+                                CheckInGuidance.stillUnwell(
+                                    sources.checkIns(),
+                                    today,
+                                    sources.interruption()?.returned(),
+                                    activities
+                                        .map { a -> ActivityDates.localDate(a) }
+                                        .maxByOrNull { d -> d.toEpochDay() },
+                                )
+                            )
+                                WeeklyCoaching.whileUnwell(it)
+                            else it
+                        }
                 if (review != null && !sources.reviewKnown(requireNotNull(review.id())))
                     sources.saveReview(review)
                 sources.reconcileReminders()

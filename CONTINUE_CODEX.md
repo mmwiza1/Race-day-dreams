@@ -15,18 +15,19 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.30 implemented, awaiting owner review
+## Current checkpoint — 0.30.0-test1 / 45 approved, release validation in progress
 
 - Draft [PR #86](https://github.com/mmwiza1/Race-day-dreams/pull/86), branch
-  `feature/0.30-hybrid-coaching-bouldering`, every commit `[skip ci]`. 13A, 13B and 13C are complete. No
-  version change, release CI, merge or publication until the owner approves.
+  `feature/0.30-hybrid-coaching-bouldering`, every commit `[skip ci]`. 13A, 13B and 13C are complete. The
+  owner conditionally approved validation, merge and publication with a final review; its fixes are in
+  the register under "Final review".
 - Start with `docs/hybrid-coaching-0.30/IMPLEMENTATION_REPORT.md`; the register, policy decisions,
   architecture notes, simulations, measurements, screenshots and acceptance checklists sit beside it.
 - Schema 21 and backup 15. Local tests pass. iOS Kotlin type-checks on Linux (Kotlin/Native 2.1.21,
   SQLite interop stubbed) but has not been linked or run. Nothing has been checked on a physical device.
 - A schema or coaching-policy change needs the Android `data` package, the Java suites and
   `scripts/test-android-gate.py` run as well: each caught something here that the JVM tests did not.
-- **Next:** on approval, follow the release section of ACCEPTANCE_CHECKLISTS.md for 0.30.0-test1 / 45,
+- **Next:** follow the release section of ACCEPTANCE_CHECKLISTS.md for 0.30.0-test1 / 45,
   with the authentic signed 44 → 45 upgrade and a clean merge title and body without skip markers.
   Do not begin 0.31.
 

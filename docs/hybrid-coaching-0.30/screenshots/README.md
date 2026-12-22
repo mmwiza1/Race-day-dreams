@@ -27,4 +27,6 @@ pulled with adb. Data is synthetic. These are not physical-device or iOS renders
 | `16-plan-race-week` | Component | PA26-007 | Plan with three races, the week of the first |
 | `17-plan-recovery-between-races` | Component | PA26-007 | The easy week after that race |
 | `18-races-dark-130-text` | Component | PA26-007 | Your races in dark at ×1.3 text |
+| `20-change-kept-after-a-new-programme` | Screen | Final review | An accepted change kept after a rebuild, explained |
+| `21-change-undone` | Screen | Final review | The same page after Undo |
 | `19-strength-day-without-programme` | Component | UX26-004 | The Strength page on a chosen strength day |

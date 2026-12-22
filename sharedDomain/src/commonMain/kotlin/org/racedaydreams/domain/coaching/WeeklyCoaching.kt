@@ -617,6 +617,34 @@ object WeeklyCoaching {
         )
     }
 
+    /** Choices that never add or resume training. */
+    private val RESTFUL = setOf("keep", "hold", "reduce", "easy-week")
+
+    /**
+     * 0.30: while the runner has said they are unwell or in pain, and nothing says that has passed,
+     * the review offers no return, rebuild or progression. Days going by are not recovery.
+     */
+    fun whileUnwell(review: Review): Review {
+        val choices = review.choices().filter { it.id() in RESTFUL }
+        return Review(
+            StrengthProgrammeEditor.nameUuid("unwell" + review.id()),
+            review.baseVersionId(),
+            review.week(),
+            review.planned(),
+            review.completed(),
+            review.kilometres(),
+            review.strengthSessions(),
+            review.longestKm(),
+            review.observations(),
+            review.channels(),
+            UNWELL_ADVICE,
+            choices,
+        )
+    }
+
+    const val UNWELL_ADVICE =
+        "You last said you were unwell or in pain. Rest and do not start training again because of the date. When you feel well, check in again and this review will suggest a gentle way back. Get medical advice for chest pain, trouble breathing, fever, or symptoms or pain that do not improve."
+
     /** Part 3: the label of the return-bridge choice, also used to recognise it in history. */
     const val RETURN_LABEL = "Use a three-week return bridge"
 

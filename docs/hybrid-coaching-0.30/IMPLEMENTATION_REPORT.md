@@ -1,8 +1,8 @@
 # 0.30 implementation and validation report
 
 Draft PR [#86](https://github.com/mmwiza1/Race-day-dreams/pull/86), branch
-`feature/0.30-hybrid-coaching-bouldering`, from 0.29.0-test1 / 44. No version change, release CI, merge
-or publication. Per finding: [REMEDIATION_REGISTER.md](REMEDIATION_REGISTER.md). Policy and sources:
+`feature/0.30-hybrid-coaching-bouldering`, from 0.29.0-test1 / 44. Release candidate 0.30.0-test1 / 45;
+publication results are recorded in `PUBLICATION_EVIDENCE.md` once it is published. Per finding: [REMEDIATION_REGISTER.md](REMEDIATION_REGISTER.md). Policy and sources:
 [POLICY_DECISIONS.md](POLICY_DECISIONS.md). Data: [ARCHITECTURE_NOTES.md](ARCHITECTURE_NOTES.md).
 Simulations: [simulation/README.md](simulation/README.md). Figures: [MEASUREMENTS.md](MEASUREMENTS.md).
 Renders: [screenshots/README.md](screenshots/README.md). Device and release checks:
@@ -15,6 +15,35 @@ Renders: [screenshots/README.md](screenshots/README.md). Device and release chec
 | Resolved in software | PA26-007, 008, 010, 011, 012, 030; UX26-004, 025, 031 |
 | Preserved | PA26-025 |
 | Deferred or blocked | None |
+
+## Final review results
+
+Five defects or gaps were found and fixed before release: see "Final review" in the
+[register](REMEDIATION_REGISTER.md).
+
+**Three close halves, three athletes** ([simulation/season-review.md](simulation/season-review.md)). Each
+athlete has 12 recorded weeks, available days as listed, and aims to finish.
+
+| Athlete | Longest run planned | Biggest training week | Week of 9 May (training + race) | Week of 16 May | Week of 30 May |
+| --- | --- | --- | --- | --- | --- |
+| 22 km a week, 3 runs | 16.0 km | 34.0 km | 12.8 + 21.1, all easy | 5.7 + 21.1 | 10.8 + 21.1 |
+| 32 km a week, 4 runs | 16.0 km | 41.5 km | 18.6 + 21.1, one race-pace session on Tuesday | 5.2 + 21.1 | 10.2 + 21.1 |
+| 43 km a week, 4 runs | 21.0 km | 55.8 km | 25.2 + 21.1, one race-pace session on Tuesday | 7.0 + 21.1 | 13.8 + 21.1 |
+
+- *Race-pace session, week of 3 May:* Tuesday, five days before the B race and twelve before the A race. It
+  stays only when that week, race included, is no bigger than a recent training week.
+- *Taper:* the two days after it are shorter and easy. *Recovery:* no hard or long run from 10 to 29 May.
+- *Strength:* fewer sets from four days before a B half, seven before the A race, and for seven days after
+  each. No session is removed.
+- These races are closer than usual practice. The app says so for both pairs and gives alternatives.
+
+**Long runs (PA26-011).** On the audit's own runners, an experienced three-day 5K or 10K runner had
+58% of the week in the long run at the median and 70% at most, over 50% in 29 of 29 weeks. Now it is 50% at
+most, in 0 of 29. Weekly distance is the same (37.1 km mean); the other runs grew from 7.5 to 9.3 km.
+Half and marathon runners on three days keep up to 60%, because long races need the long run.
+
+**Notes.** "Keep" quiets only a repeated weekly clash. Over 72 athletes, every note about a race, recovery
+after one or a week without an easier day still reached Home before its day (`HybridSeason030Test`).
 
 ## Three half marathons: 9 May (B), 16 May (A), 30 May (B)
 
@@ -36,7 +65,7 @@ The app also explains that 16 May falls in the recovery from 9 May. It never mov
 
 | Check | Result |
 | --- | --- |
-| `:sharedDomain`, `:sharedStorage`, `:sharedUi` JVM tests | 981, 735 and 94 passed; none failed |
+| `:sharedDomain`, `:sharedStorage`, `:sharedUi` JVM tests | 988, 736 and 105 passed; none failed |
 | Java suites | 48 of 48 |
 | Android debug and test APKs | Built |
 | Formatting, schema, upgrade-snapshot and Android gate scripts | Passed |
@@ -53,6 +82,9 @@ The app also explains that 16 May falls in the recovery from 9 May. It never mov
 | `FeatureNavigationTest`, `BackupRestoreFeedbackTest`, `TrainingWidgetIntegrationTest` | 2 of 2, 4 of 4, 3 of 3 |
 | Whole `data` package except one test | 418 of 418 |
 | `GymExecutionBackupTest#testBoundedRetainedStrengthHistoryAboveOldEightMiBLimitRoundTrips` | Passed alone in 287 s; an earlier run was stopped after about 3 minutes |
+
+The final review re-ran `HybridCoaching030Test` (3 of 3, with a rebuilt programme added to the check-in
+journey). Everything else above ran before the final review and is repeated by release CI.
 
 Classes ran in groups over the day, not in one pass. Later app edits after a class ran were limited to the
 colour of the race note.

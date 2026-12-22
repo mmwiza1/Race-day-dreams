@@ -28,6 +28,16 @@ PA26-025 (0.27) is preserved: its rules run for every race in the season, in `Ra
 | Saved plans in the Java suite were not updated with 13A | Every changed week read, then five fixtures updated (`simulation/README.md`) |
 | The signed upgrade check would have opened a schema 21 seed in the published schema 20 app | The seed is first returned to the published schema; the check now also requires the saved race to reach the season |
 
+## Final review, before publication
+
+| Issue | Change | Tests |
+| --- | --- | --- |
+| A rebuilt programme silently dropped accepted check-in changes | Changes are kept, reapplied or explained, with undo (ARCHITECTURE_NOTES) | `CarryOver030Test` (database file reopened after each action), `Hybrid030Test`, `HybridCoaching030Test` |
+| After a race date passed, the single goal still named that race although another was ahead, and editing it could add a second race | The goal is worked out from the season on every read | `SeasonRepositoryContract` on JVM and Apple |
+| The weekly review could suggest a return at 85% to someone whose last answer was unwell or in pain | No return or progression until they say it has passed | `ShortBreakReturnTest` |
+| At about 22 km a week, a half marathon plus that week's training exceeded any training week (36.4 against 34.0 km) and kept a race-pace session | The race week stays within the biggest recent week and is easy | `SeasonReview030Test` |
+| Strength was at full volume four days before a B half marathon, while running was already easing | Both now ease for the same days | `SeasonReview030Test`, `HybridSeason030Test` |
+
 ## Still open, unchanged by 0.30
 
 USER-BUG-001, Android 17, physical GPS permission, Android widget device acceptance, iOS widget

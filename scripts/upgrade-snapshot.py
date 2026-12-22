@@ -185,17 +185,32 @@ def match_schema(fixture, baseline):
             new.close()
 
 
+GOAL_FIELDS = ('distance', 'race_name', 'race_date', 'goal_mode', 'target_seconds')
+
+
+def _fields(table, names):
+    columns = [table['columns'].index(name) for name in names]
+    return [[json.loads(row)[column] for column in columns] for row in table['rows']]
+
+
 def _race_moved(old, new):
-    """0.30 copies the one dated race goal into the new season table."""
+    """0.30 copies the one dated race goal, with its objective, into the new season table."""
     if 'race_goal' not in old['tables'] or 'season_races' in old['tables']:
         return True
     if 'season_races' not in new['tables']:
         return True
-    column = old['tables']['race_goal']['columns'].index('race_date')
-    dates = [json.loads(row)[column] for row in old['tables']['race_goal']['rows']]
-    column = new['tables']['season_races']['columns'].index('race_date')
-    season = [json.loads(row)[column] for row in new['tables']['season_races']['rows']]
-    return season == [date for date in dates if date]
+    goals = _fields(old['tables']['race_goal'], GOAL_FIELDS)
+    wanted = [goal for goal in goals if goal[2] and goal[0] != 'GENERAL_FITNESS']
+    return _fields(new['tables']['season_races'], GOAL_FIELDS) == wanted
+
+
+def _invented(old, new):
+    """Tables that must start empty: nothing recorded before 0.30 says what belongs in them."""
+    return [
+        name for name in
+        ('climbing_projects', 'planned_climbs', 'wellbeing_check_ins', 'wellbeing_adjustments')
+        if name not in old['tables'] and new['tables'].get(name, {}).get('rows')
+    ]
 
 
 def compare(before, after, mode):
@@ -212,6 +227,8 @@ def compare(before, after, mode):
         if mode == 'preserved':
             if not _race_moved(old, new):
                 problems.append(f'{name}: the saved race was not carried into season_races')
+            for table in _invented(old, new):
+                problems.append(f'{name}.{table} has rows nobody entered')
             for table in sorted(set(new['tables']) - set(old['tables'])):
                 added.append(f'{name}.{table} new, {len(new["tables"][table]["rows"])} rows')
         for table, rows in old['tables'].items():

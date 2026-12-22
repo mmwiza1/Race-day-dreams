@@ -7,6 +7,7 @@ import java.time.ZoneOffset
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.test.*
 import kotlinx.coroutines.*
+import org.racedaydreams.coach.application.CheckInCarryOver
 import org.racedaydreams.coach.application.CheckInCoordinator
 import org.racedaydreams.coach.application.CoachOperationRunner
 import org.racedaydreams.coach.climbing.SharedBoulderingCoordinator
@@ -57,7 +58,9 @@ class Hybrid030Test {
                         .orEmpty(),
             )
 
-        val runner = CoachOperationRunner(scope, { read() }, Dispatchers.Unconfined)
+        val carry = CheckInCarryOver(season, coaching, programming, context, ::tick, { day }, ::id)
+        val runner =
+            CoachOperationRunner(scope, { read() }, Dispatchers.Unconfined, repair = carry::repair)
         val checkIns =
             CheckInCoordinator(
                 runner,
@@ -238,6 +241,40 @@ class Hybrid030Test {
         assertFalse(state.trainingSessions(today).any { it.id == "w1" })
     }
 
+    @Test
+    fun fewerSetsAndARestedClimbSurviveARebuiltProgramme() = world {
+        programming.activate(programme(listOf(workout("w1", 0))), null, id(), emptyList())
+        boulders.planClimb(today, "")
+        runner.refresh()
+        ok { checkIns.checkIn(Feeling.SIGNIFICANT, emptySet()) }
+        ok { checkIns.accept("w1", Option.FEWER_SETS) }
+        ok { checkIns.accept(state.plannedClimbs.single().id, Option.REST) }
+        fun sets() =
+            state.authoredGymProgramme!!.workouts().map {
+                it.definition().slots().single().target()!!.sets()
+            }
+        fun choice() = state.adjustments.single { it.target == AcceptedAdjustment.Target.STRENGTH }
+        // A newly generated programme with another session on the same day.
+        val current = programming.currentReference()!!
+        programming.activate(
+            programme(listOf(workout("new", 0), workout("later", 3)), "rebuilt"),
+            current,
+            id(),
+            emptyList(),
+        )
+        ok { runner.refresh() }
+        assertEquals(listOf(3, 4), sets())
+        assertEquals("new", choice().targetId)
+        assertEquals(AcceptedAdjustment.Status.REAPPLIED, choice().status)
+        ok { runner.refresh() }
+        assertEquals(listOf(3, 4), sets())
+        assertEquals(PlannedClimb.State.CANCELLED, state.plannedClimbs.single().state)
+        ok { checkIns.undo(choice().id) }
+        assertEquals(listOf(4, 4), sets())
+        ok { runner.refresh() }
+        assertEquals(listOf(4, 4), sets())
+    }
+
     private fun workout(id: String, days: Long): StrengthProgramme.Workout {
         val slots =
             listOf(
@@ -257,9 +294,9 @@ class Hybrid030Test {
         )
     }
 
-    private fun programme(workouts: List<StrengthProgramme.Workout>) =
+    private fun programme(workouts: List<StrengthProgramme.Workout>, id: String = "strength") =
         StrengthProgramme(
-            "strength",
+            id,
             1,
             0,
             now,
@@ -386,6 +423,33 @@ class Hybrid030Test {
         assertEquals(listOf("p"), season.projects().single().problems.map { it.problemId })
         boulders.discardDraft()
         assertEquals(emptyList(), season.projects().single().problems)
+    }
+
+    @Test
+    fun aClimberWithoutAnyProgrammeKeepsAnArchivedProjectAndItsHistoryThroughABackup() = world {
+        boulders.refresh()
+        val project = boulders.createProject("Blue arete", null, "Gym", "")
+        log(today.minusDays(5), 3, ClimbOutcome.NOT_SENT, project)
+        log(today.minusDays(2), 2, ClimbOutcome.SEND, project)
+        boulders.planClimb(today, "Easy")
+        boulders.saveProject(season.projects().single().copy(archived = true))
+        runner.refresh()
+        assertNull(state.currentPlan)
+        assertEquals(1, state.trainingSessions(today).count { !it.done })
+        assertEquals(emptyList(), state.hybridAdvice(today))
+        val saved = season.projects().single()
+        val sessions = climbing.sessions()
+        assertTrue(saved.archived)
+        assertEquals(project, saved.id)
+        val bytes = SqliteApplicationBackup(db).encode(now)
+        boulders.deleteProject(project)
+        boulders.delete(sessions.first().id)
+        SqliteDataLifecycle(db, System.getProperty("java.io.tmpdir"), { "epoch" }, ::id)
+            .restoreApplication(bytes)
+        assertEquals(saved, season.projects().single())
+        assertEquals(sessions, climbing.sessions())
+        val history = ClimbingProjectHistory.summary(saved, climbing.sessions())
+        assertEquals(listOf(5, 5), listOf(history.attempts, history.attemptsToSend))
     }
 
     @Test

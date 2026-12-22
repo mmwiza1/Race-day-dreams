@@ -70,6 +70,15 @@ fun SharedCheckIn(
     val guidance = remember(state, today) { state.checkInGuidance(today) }
     CoachPage {
         ScreenHeader(Discipline.RUNNING, Glyph.SPARK, "Check in", "How do you feel?")
+        // Before anything else that can be chosen, so "See or undo" finds it at once.
+        val changes: @Composable () -> Unit = {
+            val changed = state.currentAdjustments(today)
+            if (changed.isNotEmpty()) {
+                SectionLabel("Changes you made", Glyph.LIST, ChartHue.TEAL)
+                changed.forEach { AcceptedChange(it, state, dates, actions) }
+            }
+        }
+        if (answering || guidance == null) changes()
         if (answering) {
             Panel(contentPadding = PaddingValues(vertical = 8.dp)) {
                 Column(Modifier.selectableGroup()) {
@@ -138,6 +147,7 @@ fun SharedCheckIn(
                 Text(guidance.message)
                 guidance.medical?.let { Text(it) }
             }
+            changes()
             if (guidance.proposals.isNotEmpty())
                 SectionLabel("Your choices", Glyph.CALENDAR, ChartHue.BLUE)
             guidance.proposals.forEach { proposal ->
@@ -169,11 +179,6 @@ fun SharedCheckIn(
             QuietNote(
                 "This answer counts for ${CheckIn.VALID_DAYS} days. After that the app asks nothing and assumes nothing."
             )
-        }
-        val changed = state.currentAdjustments(today)
-        if (changed.isNotEmpty()) {
-            SectionLabel("Changes you made", Glyph.LIST, ChartHue.TEAL)
-            changed.forEach { AcceptedChange(it, state, dates, actions) }
         }
         TextButton(weekly, Modifier.heightIn(min = 48.dp)) { Text("Weekly coaching review") }
     }

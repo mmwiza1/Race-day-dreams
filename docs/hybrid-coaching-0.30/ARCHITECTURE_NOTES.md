@@ -1,7 +1,12 @@
 # 0.30 architecture notes
 
-- **Races:** table `season_races` (schema 21). `race_goal` stays and mirrors the race the programme
-  builds towards next, so older readers keep working. `SqliteSeason` is the only writer of both.
+- **Races, one source:** `season_races` (schema 21) is the only source. The older single `race_goal` row
+  stays for the profile and older backup formats, but its race is never read directly: both stores
+  (`SqliteAthleteProfile`, Android `SqliteUserPreferencesRepository`) return `SqliteSeason.currentGoal`,
+  worked out from the season for today. So a passed, completed, missed, cancelled or deleted race cannot
+  come back as the goal, even from a stale row. Goal setup edits the race it showed, never another.
+  Home, Race Day, strength, widgets and backups read through these.
+  *Debt:* the row and the single `raceGoal()` field can go once backups before format 15 are dropped.
 - **Migration 20 → 21:** adds five tables and copies a dated saved race as `first-race`, priority A,
   upcoming. Nothing is altered or deleted; a failure leaves schema 20 untouched. No project is invented.
 - **Backup 15:** a strict `season` section. Backups 1–14 restore with their one race. Newer formats,
@@ -17,7 +22,15 @@
 - **Check-in:** `CheckInGuidance` decides what may be offered; `CheckInCoordinator` is the only writer.
   A run change is a new plan version, a strength change a forward programme revision, a climb a state
   change. `AcceptedAdjustment.restoresFrom` names the version that holds the original, so undo needs no copy.
-  Undo is refused if the programme changed since. Rebuilding a plan replaces accepted changes.
+  Undo is refused if the programme changed since.
+- **Changes that outlive a rebuild:** `CheckInCarryOver` runs whenever a plan is saved (rebuild, race
+  update, move, skip) in the same transaction, and before each refresh, which repairs work interrupted by
+  an older or outside route. `AdjustmentReview` compares the choice with the new session: same session,
+  kept; different session, the choice is applied to it and explained; none, or a race, a reminder with no
+  undo. Harder sessions a new plan puts inside the easier days are eased, shown and reversible. A choice
+  the runner undid is never applied again. The new original is saved as its own version, so undo returns it.
+- **Still unwell:** `CheckInGuidance.stillUnwell` stays true until the runner answers again, reports a
+  return or records a later run. `WeeklyCoaching.whileUnwell` then removes every return or progression.
 - **Kept notes:** setting `coaching.kept.notes` (latest 20 keys). It travels in backups like every setting.
 - **Gym days:** `intendedStrengthDay` is the only source for "Strength day · no programme yet" on Home,
   Plan, Calendar and the widget.

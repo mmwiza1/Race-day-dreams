@@ -307,11 +307,49 @@ object RaceSeasonPlanner {
                     else -> w
                 }
             }
-        val all = (changed + raceWorkout(plan.id(), race)).sortedBy { it.date().toEpochDay() }
+        val all =
+            (withinUsualWeek(plan, changed, race, monday) + raceWorkout(plan.id(), race)).sortedBy {
+                it.date().toEpochDay()
+            }
         return PostRaceRecovery.apply(
             TrainingPlan(plan.id(), plan.startDate(), plan.endDate(), plan.phases(), all),
             PostRaceRecovery.CompletedRace(race.date, race.distance),
         )
+    }
+
+    /**
+     * The race is part of its week's running. When it would make the week bigger than any of the
+     * four training weeks before it, which happens to runners with fewer kilometres, that week has
+     * no hard session and its runs shorten, to 60% at the least.
+     */
+    private fun withinUsualWeek(
+        plan: TrainingPlan,
+        workouts: List<PlannedWorkout>,
+        race: SeasonRace,
+        monday: Long,
+    ): List<PlannedWorkout> {
+        fun PlannedWorkout.inWeek(from: Long) =
+            category() != WorkoutCategory.RACE && date().toEpochDay() in from..from + 6
+        val most =
+            (1L..4L).maxOf { back ->
+                plan
+                    .workouts()
+                    .filter { it.inWeek(monday - 7 * back) }
+                    .sumOf { it.distanceKm() ?: 0.0 }
+            }
+        val training = workouts.filter { it.inWeek(monday) }.sumOf { it.distanceKm() ?: 0.0 }
+        val over = training + race.distance.kilometres() - most
+        if (most <= 0 || training <= 0 || over <= 0) return workouts
+        val factor = maxOf(.6, (training - over) / training)
+        return workouts.map { w ->
+            if (!w.inWeek(monday) || w.date().toEpochDay() > race.date.toEpochDay()) w
+            else
+                eased(
+                    w,
+                    factor,
+                    "Easy and shorter: the race itself is most of this week's running.",
+                )
+        }
     }
 
     /** Rest straight after each race, and never more runs in a week than the runner allows. */
@@ -352,7 +390,8 @@ object RaceSeasonPlanner {
                 PostRaceRecovery.CompletedRace(race.date, race.distance, race.effort),
             )
 
-    private fun easingDays(race: SeasonRace): Long =
+    /** Days before a secondary race with easier training; strength before a B race uses it too. */
+    fun easingDays(race: SeasonRace): Long =
         when {
             race.priority == RacePriority.C -> 2
             race.distance == RaceDistance.MARATHON -> 7

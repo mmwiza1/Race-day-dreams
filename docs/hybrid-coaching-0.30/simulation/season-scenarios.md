@@ -103,7 +103,7 @@ Roles: tune WITHIN_TRAINING, main KEY
 
 | Week from | Runs |
 | --- | --- |
-| 2027-04-12 | TUE tempo threshold run 7.6; THU easy run 6.0; SAT easy run 4.5; SUN race 21.0975 |
+| 2027-04-12 | TUE easy run 7.4; THU easy run 5.8; SAT easy run 4.4; SUN race 21.0975 |
 | 2027-04-19 | THU easy run 6.1; SAT easy run 6.1; SUN easy run 8.0 |
 | 2027-04-26 | TUE easy run 8.0; THU easy run 8.5; SAT easy run 8.5; SUN long run 16.0 |
 | 2027-05-03 | TUE race pace run 8.5; THU easy run 8.5; SAT easy run 8.5; SUN long run 16.0 |
