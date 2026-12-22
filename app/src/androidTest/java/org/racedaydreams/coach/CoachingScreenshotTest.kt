@@ -1362,12 +1362,16 @@ class CoachingScreenshotTest {
         try {
             shell("settings put system font_scale 1.0")
             shell("cmd uimode night no")
-            // New climber: reached from the Strength tab's More detail list.
+            // New climber: reached from the Strength tab's Bouldering tile.
             scenario = ActivityScenario.launch(CoachActivity::class.java)
             await("Strength")
             click("Strength")
             await("Next strength session")
-            compose.onNodeWithText("Bouldering").performScrollTo().performClick()
+            // 0.29: the bouldering card with the same heading is always shown below this tile.
+            compose
+                .onNode(hasText("Bouldering") and hasClickAction())
+                .performScrollTo()
+                .performClick()
             await("Start bouldering session")
             capture("bouldering-empty")
             closeScenario()

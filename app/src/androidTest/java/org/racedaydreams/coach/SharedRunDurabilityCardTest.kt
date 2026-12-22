@@ -70,11 +70,11 @@ class SharedRunDurabilityCardTest {
                 }
             }
         }
-        compose.onNodeWithText("Insufficient detailed run data").assertIsDisplayed()
+        // UX26-006: with nothing to compare, the section is left out rather than shown empty.
+        compose.onNodeWithText("Long-run durability").assertDoesNotExist()
+        compose.onNodeWithText("Durability details").assertDoesNotExist()
         compose.onNodeWithText("First half:", substring = true).assertDoesNotExist()
         compose.onNodeWithText("Second half:", substring = true).assertDoesNotExist()
-        compose.onNodeWithText("Durability details").performScrollTo().performClick()
-        compose.onNodeWithText("HR context unavailable.", substring = true).assertExists()
     }
 
     @Test
