@@ -211,13 +211,17 @@ class HybridCoaching030Test {
         assertEquals(WorkoutCategory.EASY_RUN, runs().first { it.id() == "a" }.category())
         assertEquals(before.drop(1), runs().drop(1))
         awaitTag("check-in-undo")
+        waitFor {
+            compose.onAllNodesWithText("Changed. You can undo", substring = true)
+                .fetchSemanticsNodes().isEmpty()
+        }
         compose.onNodeWithTag("check-in-undo").bring()
         capture("05-check-in-accepted")
 
         // The choice is there after a restart, named on Home, and can be taken back.
         launch()
         await("Changed after your check-in")
-        compose.onNodeWithText("Changed after your check-in").bring()
+        compose.onNodeWithText("See or undo").bring()
         capture("06-home-after-change")
         click("See or undo")
         clickTag("check-in-undo")
@@ -225,6 +229,7 @@ class HybridCoaching030Test {
         assertEquals(before, runs())
 
         // Every sport shares the calendar.
+        launch()
         tab("Calendar")
         await("Bouldering", substring = true)
         compose.onAllNodesWithText("Bouldering", substring = true).onFirst().bring()
