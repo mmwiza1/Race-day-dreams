@@ -272,7 +272,7 @@ class UpgradePathTest {
         val events = workout.events().map { it.type() }
         assertTrue("$events", GymExecution.EventType.SET_EDITED in events && GymExecution.EventType.SET_REMOVED in events)
         assertEquals(listOf("upgrade-unfinished-workout"), executions.unfinished().map { it.id() })
-        assertEquals(ONBOARDING_DRAFT, SqliteUserPreferencesRepository(context).loadDraft())
+        assertEquals(ONBOARDING_DRAFT, SqliteUserPreferencesRepository(context).loadDraft().orElse(null))
         val state = PreferencesHealthSyncStateStore.read(context)
         assertEquals("upgrade-fixture" to 2, state.lastTrigger to state.consecutiveFailures)
         assertTrue(AndroidDiagnostics.events().any { it.operation == "upgrade_fixture" })
