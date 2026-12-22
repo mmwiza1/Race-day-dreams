@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline tests for scripts/upgrade-snapshot.py (the signed upgrade check's data comparison)."""
 import importlib.util
+import json
 import sqlite3
 import tempfile
 import unittest
@@ -53,6 +54,70 @@ class UpgradeSnapshotTest(unittest.TestCase):
         output = self.root / f'{name}.json'
         snapshot.snapshot(directory, output)
         return output
+
+    def database(self, name, *statements, version=20):
+        directory = self.root / name / 'databases'
+        directory.mkdir(parents=True)
+        db = sqlite3.connect(directory / 'coach.db')
+        for statement in statements:
+            db.execute(statement)
+        db.execute(f'PRAGMA user_version = {version}')
+        db.commit()
+        db.close()
+        return self.root / name
+
+    GOAL = 'CREATE TABLE race_goal (user_id INTEGER PRIMARY KEY, race_date TEXT)'
+    SEASON = 'CREATE TABLE season_races (id TEXT PRIMARY KEY, race_date TEXT)'
+
+    def test_a_newer_seed_becomes_data_the_published_app_could_have_written(self):
+        seed = self.database(
+            'seed', self.GOAL, self.SEASON, 'CREATE INDEX season_date ON season_races(race_date)',
+            "INSERT INTO race_goal VALUES (1, '2027-02-10')",
+            "INSERT INTO season_races VALUES ('a', '2027-02-10')", version=21,
+        )
+        published = self.database('published', self.GOAL)
+        snapshot.match_schema(seed, published)
+        db = sqlite3.connect(seed / 'databases' / 'coach.db')
+        self.assertEqual(20, db.execute('PRAGMA user_version').fetchone()[0])
+        self.assertEqual([('race_goal',)], db.execute('SELECT name FROM sqlite_master').fetchall())
+        self.assertEqual([(1, '2027-02-10')], db.execute('SELECT * FROM race_goal').fetchall())
+        db.close()
+
+    def test_a_changed_shared_table_is_refused(self):
+        seed = self.database('seed', self.GOAL.replace('TEXT', 'TEXT, extra TEXT'), version=21)
+        with self.assertRaises(SystemExit):
+            snapshot.match_schema(seed, self.database('published', self.GOAL))
+
+    def test_the_saved_race_must_reach_the_season_with_its_objective(self):
+        columns = ['id', 'distance', 'race_name', 'race_date', 'goal_mode', 'target_seconds']
+
+        def tables(**rows):
+            return {
+                'tables': {
+                    name: {'columns': columns, 'rows': [json.dumps(value) for value in values]}
+                    for name, values in rows.items()
+                }
+            }
+
+        race = ['HALF_MARATHON', 'Upgrade Half', '2027-02-10', 'TARGET_TIME', 7199]
+        old = tables(race_goal=[[1, *race]])
+        moved = lambda *values: snapshot._race_moved(
+            old, tables(race_goal=[], season_races=[['first-race', *value] for value in values]))
+        self.assertTrue(moved(race))
+        self.assertFalse(moved())
+        self.assertFalse(moved(race, race))
+        for i, other in enumerate(['TEN_K', 'Other', '2027-02-11', 'FINISH', None]):
+            self.assertFalse(moved(race[:i] + [other] + race[i + 1:]))
+        undated = tables(race_goal=[[1, 'HALF_MARATHON', '', None, 'FINISH', None]])
+        self.assertTrue(snapshot._race_moved(undated, tables(season_races=[])))
+
+    def test_an_upgrade_invents_no_projects_or_check_ins(self):
+        old = {'tables': {'climbing_sessions': {'columns': ['id'], 'rows': ['["a"]']}}}
+        new = {'tables': {'climbing_projects': {'columns': ['id'], 'rows': []}}}
+        self.assertEqual([], snapshot._invented(old, new))
+        new['tables']['climbing_projects']['rows'] = ['["p"]']
+        self.assertEqual(['climbing_projects'], snapshot._invented(old, new))
+        self.assertEqual([], snapshot._invented(new, new))
 
     def test_identical_data_passes_both_modes(self):
         before = self.device('before', [('r1', 'p1', 5.0)])

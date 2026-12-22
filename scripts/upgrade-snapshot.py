@@ -7,6 +7,11 @@ PRAGMA foreign_key_check, and fails if a database is damaged or has a foreign-ke
 Device-local files in DIR/no_backup are included: the diagnostic history event by event, any other
 file (the widget's prepared content, which the app rewrites when it runs) as a checksum.
 
+`match-schema FIXTURE BASELINE` prepares seeded data for an older published app. When the seed was
+written with a newer schema than BASELINE's own database, the tables BASELINE does not have are
+dropped and user_version is set back, so the published app opens data it could have written itself.
+Every shared table must be defined identically; anything else is refused.
+
 `compare BEFORE AFTER --mode identical|preserved` compares two snapshots:
   identical  every table and preference file is exactly the same (before the new version runs);
   preserved  every row and preference key that existed before still exists unchanged (after the
@@ -134,6 +139,80 @@ def snapshot(directory, output):
         raise SystemExit(1)
 
 
+def _definitions(connection):
+    return {
+        (kind, name): (table, ' '.join((sql or '').split()))
+        for kind, name, table, sql in connection.execute(
+            "SELECT type,name,tbl_name,sql FROM sqlite_master "
+            "WHERE name NOT LIKE 'sqlite_%' AND name<>'android_metadata'"
+        )
+    }
+
+
+def match_schema(fixture, baseline):
+    for path in sorted((Path(fixture) / 'databases').glob('*')):
+        if not path.is_file() or path.name.endswith(('-wal', '-shm', '-journal')):
+            continue
+        reference = Path(baseline) / 'databases' / path.name
+        if not reference.is_file():
+            raise SystemExit(f'UPGRADE_SCHEMA the published app has no {path.name}')
+        old = sqlite3.connect(reference)
+        new = sqlite3.connect(path)
+        try:
+            version = old.execute('PRAGMA user_version').fetchone()[0]
+            seeded = new.execute('PRAGMA user_version').fetchone()[0]
+            if seeded <= version:
+                print(f'UPGRADE_SCHEMA {path.name}: seed {seeded}, published {version}; unchanged')
+                continue
+            wanted, found = _definitions(old), _definitions(new)
+            extra = {key for key in found if key not in wanted}
+            dropped = {name for kind, name in extra if kind == 'table'}
+            differs = [key for key in wanted if found.get(key) != wanted[key]]
+            differs += [key for key in extra if key[0] != 'table' and found[key][0] not in dropped]
+            if differs:
+                raise SystemExit(f'UPGRADE_SCHEMA {path.name}: shared definitions differ: {differs}')
+            new.execute('PRAGMA foreign_keys = OFF')
+            for name in sorted(dropped):
+                new.execute(f'DROP TABLE "{name}"')
+            new.execute(f'PRAGMA user_version = {version}')
+            new.commit()
+            if _definitions(new) != wanted or new.execute('PRAGMA foreign_key_check').fetchall():
+                raise SystemExit(f'UPGRADE_SCHEMA {path.name}: could not match the published schema')
+            print(f'UPGRADE_SCHEMA {path.name}: seed {seeded} -> published {version}, '
+                  f'without {", ".join(sorted(dropped))}')
+        finally:
+            old.close()
+            new.close()
+
+
+GOAL_FIELDS = ('distance', 'race_name', 'race_date', 'goal_mode', 'target_seconds')
+
+
+def _fields(table, names):
+    columns = [table['columns'].index(name) for name in names]
+    return [[json.loads(row)[column] for column in columns] for row in table['rows']]
+
+
+def _race_moved(old, new):
+    """0.30 copies the one dated race goal, with its objective, into the new season table."""
+    if 'race_goal' not in old['tables'] or 'season_races' in old['tables']:
+        return True
+    if 'season_races' not in new['tables']:
+        return True
+    goals = _fields(old['tables']['race_goal'], GOAL_FIELDS)
+    wanted = [goal for goal in goals if goal[2] and goal[0] != 'GENERAL_FITNESS']
+    return _fields(new['tables']['season_races'], GOAL_FIELDS) == wanted
+
+
+def _invented(old, new):
+    """Tables that must start empty: nothing recorded before 0.30 says what belongs in them."""
+    return [
+        name for name in
+        ('climbing_projects', 'planned_climbs', 'wellbeing_check_ins', 'wellbeing_adjustments')
+        if name not in old['tables'] and new['tables'].get(name, {}).get('rows')
+    ]
+
+
 def compare(before, after, mode):
     before = json.loads(Path(before).read_text())
     after = json.loads(Path(after).read_text())
@@ -145,6 +224,13 @@ def compare(before, after, mode):
             continue
         if new['user_version'] != old['user_version'] and mode == 'identical':
             problems.append(f'{name} user_version {old["user_version"]} -> {new["user_version"]}')
+        if mode == 'preserved':
+            if not _race_moved(old, new):
+                problems.append(f'{name}: the saved race was not carried into season_races')
+            for table in _invented(old, new):
+                problems.append(f'{name}.{table} has rows nobody entered')
+            for table in sorted(set(new['tables']) - set(old['tables'])):
+                added.append(f'{name}.{table} new, {len(new["tables"][table]["rows"])} rows')
         for table, rows in old['tables'].items():
             current = new['tables'].get(table)
             if current is None:
@@ -203,6 +289,9 @@ def main(argv):
     take = commands.add_parser('snapshot')
     take.add_argument('directory')
     take.add_argument('output')
+    match = commands.add_parser('match-schema')
+    match.add_argument('fixture')
+    match.add_argument('baseline')
     check = commands.add_parser('compare')
     check.add_argument('before')
     check.add_argument('after')
@@ -210,6 +299,8 @@ def main(argv):
     args = parser.parse_args(argv)
     if args.command == 'snapshot':
         snapshot(args.directory, args.output)
+    elif args.command == 'match-schema':
+        match_schema(args.fixture, args.baseline)
     else:
         compare(args.before, args.after, args.mode)
 

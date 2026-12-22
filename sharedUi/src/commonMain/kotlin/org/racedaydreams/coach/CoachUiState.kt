@@ -34,6 +34,16 @@ data class CoachUiState(
     val shoeDiscomfort: Set<String> = emptySet(),
     val busy: Boolean = false,
     val profile: UserProfile? = null,
+    /** 0.30: every race the runner has saved, oldest first; see [season]. */
+    val races: List<org.racedaydreams.domain.race.SeasonRace> = emptyList(),
+    /** 0.30: how the runner said they feel, newest first, and the changes they accepted. */
+    val checkIns: List<org.racedaydreams.domain.wellbeing.CheckIn> = emptyList(),
+    val adjustments: List<org.racedaydreams.domain.wellbeing.AcceptedAdjustment> = emptyList(),
+    /** 0.30: climbing beside the other training; bouldering screens keep their own state. */
+    val climbingSessions: List<org.racedaydreams.domain.climbing.ClimbingSession> = emptyList(),
+    val plannedClimbs: List<org.racedaydreams.domain.climbing.PlannedClimb> = emptyList(),
+    /** Coordination notes the runner chose to keep as planned. */
+    val keptNotes: Set<String> = emptySet(),
     val activities: List<ActivityRecord> = emptyList(),
     val results: List<RecordedResult> = emptyList(),
     val shoes: List<Shoe> = emptyList(),
@@ -97,6 +107,9 @@ data class CoachUiState(
         > =
         emptyMap(),
 )
+
+val CoachUiState.season: org.racedaydreams.domain.race.RaceSeason
+    get() = org.racedaydreams.domain.race.RaceSeason(races)
 
 // Preserve the original empty 84-day presentation window. This is not recorded health evidence.
 private fun emptyPresentationBaseline(): RunnerBaseline {

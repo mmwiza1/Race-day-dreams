@@ -11,7 +11,9 @@ import org.racedaydreams.domain.time.*
  * Original bounded programming heuristics. No load is invented and no programme is applied here.
  */
 class StrengthProgrammeGenerator {
-    data class Request(
+    data class Request
+    @kotlin.jvm.JvmOverloads
+    constructor(
         private val id: String?,
         private val at: Instant?,
         private val name: String?,
@@ -25,6 +27,10 @@ class StrengthProgrammeGenerator {
         private var exclusions: Set<String>?,
         private var favourites: Set<String>?,
         private val recoveryAssessment: Boolean,
+        /** 0.30: further races, each with the days before it that use fewer working sets. */
+        val otherRaces: Map<LocalDate, Long> = emptyMap(),
+        /** 0.30: days still inside a race's easy-only window. */
+        val recoveryDays: Set<LocalDate> = emptySet(),
     ) {
         init {
             GymWorkoutDefinition.requireId(id, "programme")
@@ -148,13 +154,22 @@ class StrengthProgrammeGenerator {
                     val slots = mutableListOf<GymWorkoutDefinition.Slot>()
                     val seen = mutableSetOf<String>()
                     var minutes = 4
-                    val race = request.raceDate()
+                    // A main race eases the week before it; a smaller one only the last three days.
+                    fun before(race: LocalDate, days: Long) =
+                        date.toEpochDay() <= race.toEpochDay() &&
+                            date.toEpochDay() >= race.minusDays(days).toEpochDay()
+                    val recovering =
+                        request.focus() != PrimaryFocus.STRENGTH && date in request.recoveryDays
                     val raceWeek =
                         request.focus() != PrimaryFocus.STRENGTH &&
-                            race != null &&
-                            date.toEpochDay() <= race.toEpochDay() &&
-                            date.toEpochDay() >= race.minusDays(7).toEpochDay()
-                    if (raceWeek)
+                            (request.raceDate()?.let { before(it, 7) } == true ||
+                                request.otherRaces.any { (race, days) -> before(race, days) } ||
+                                recovering)
+                    if (recovering)
+                        tradeoffs.add(
+                            "Sessions soon after a race use fewer working sets while you recover."
+                        )
+                    else if (raceWeek)
                         tradeoffs.add(
                             "Race-week previews use fewer working sets; activation is your choice and the running plan stays unchanged."
                         )

@@ -32,6 +32,12 @@ fun NavGraphBuilder.homeGraph(
 
     composable("weekly") { WeeklyReviewScreen(readState(), model, { nav.navigate("goals") }) }
 
+    composable("check-in") {
+        SharedCheckIn(readState(), AndroidCoachCalendarDates, model.checkIns) {
+            nav.navigate("weekly")
+        }
+    }
+
     composable("home") {
         val state = readState()
         val unfinished = rememberUnfinishedWork(model::unfinishedWork, state)
@@ -48,6 +54,7 @@ fun NavGraphBuilder.homeGraph(
             race = { nav.navigate("race") },
             unfinished = unfinished,
             acknowledgeFeasibility = model.settings::acknowledgeFeasibility,
+            keepNote = { model.checkIns.keepAsPlanned(it) },
         )
     }
 }

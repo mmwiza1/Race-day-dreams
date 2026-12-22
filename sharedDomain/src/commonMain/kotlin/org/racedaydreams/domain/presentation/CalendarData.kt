@@ -19,6 +19,7 @@ object CalendarData {
         RACE,
         REST,
         RUN,
+        CLIMB,
     }
 
     enum class State {

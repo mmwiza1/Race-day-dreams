@@ -25,6 +25,7 @@ import org.racedaydreams.domain.body.MassUnit
             model.runningPlan::weeklyDecision, ::friendlyDate, ::shortDate, ::decimal,
             { workoutSummary(it, s) },
             DisplayUnits.imperial(s),
+            s.recentCheckInNote(AndroidCoachCalendarDates.today()),
         )
     }
     var report by rememberSaveable{mutableStateOf(false)}

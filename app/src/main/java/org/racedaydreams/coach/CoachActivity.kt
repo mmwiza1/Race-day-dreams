@@ -42,6 +42,7 @@ class CoachActivity : ComponentActivity() {
     private val gymModel by lazy { ViewModelProvider(this)[GymNowViewModel::class.java] }
     private val boulderingModel by lazy {
         ViewModelProvider(this)[org.racedaydreams.coach.climbing.BoulderingViewModel::class.java]
+            .also { it.coordinator.onChanged = model::refresh }
     }
     private val programmeModel by lazy {
         ViewModelProvider(this)[StrengthProgrammeViewModel::class.java]
@@ -470,6 +471,7 @@ private fun routeDiscipline(route: String?): ColourDiscipline? {
                 "spontaneous-run",
                 "run-now",
                 "race",
+                "races",
                 "race-run",
                 "baseline",
                 "assessment",

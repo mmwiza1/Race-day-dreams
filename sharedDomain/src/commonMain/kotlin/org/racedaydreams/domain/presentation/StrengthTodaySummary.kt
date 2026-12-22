@@ -86,6 +86,7 @@ constructor(
             today: LocalDate,
             asOf: Instant,
             runs: List<org.racedaydreams.domain.PlannedWorkout> = emptyList(),
+            chosenRest: Set<String> = emptySet(),
         ): StrengthTodaySummary {
             val actual = history.filter { !it.startedAt().isAfter(asOf) }
             val actualIds = actual.map { it.id() }.toSet()
@@ -134,7 +135,9 @@ constructor(
                 recentPbs,
                 recommendation(programme, actual, today, asOf),
                 null,
-                programme?.let { MissedStrengthSessions.review(it, completed, actual, runs, today) },
+                programme?.let {
+                    MissedStrengthSessions.review(it, completed, actual, runs, today, chosenRest)
+                },
             )
         }
 

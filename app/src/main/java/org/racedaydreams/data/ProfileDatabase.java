@@ -9,7 +9,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 /** Owns the local schema. Future versions must supply explicit, non-destructive migrations. */
 final class ProfileDatabase extends SQLiteOpenHelper {
     static final String NAME = "racedaydreams.db";
-    static final int VERSION = 20;
+    static final int VERSION = 21;
     private static ProfileDatabase shared;
 
     /** A shared helper ensures confirmed reset closes every repository's connection pool. */
@@ -61,6 +61,7 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         migrateSeventeenToEighteen(db);
         migrateEighteenToNineteen(db);
         migrateNineteenToTwenty(db);
+        migrateTwentyToTwentyOne(db);
         // Only truly new databases receive the new-install default. Upgrades stay protected.
         db.execSQL(
                 "UPDATE detail_retention_preferences SET policy='LAST_24_MONTHS',"
@@ -595,10 +596,48 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         // V20_SCHEMA_END
     }
 
+    private static void migrateTwentyToTwentyOne(SQLiteDatabase db) {
+        // V21_SCHEMA_BEGIN - race season, climbing projects and plans, check-ins; the one saved
+        // race
+        // is copied as the season's main goal and race_goal itself is unchanged.
+        db.execSQL(
+                "CREATE TABLE season_races (id TEXT PRIMARY KEY NOT NULL, distance TEXT NOT NULL"
+                    + " CHECK(distance IN ('FIVE_K','TEN_K','HALF_MARATHON','MARATHON')), race_name"
+                    + " TEXT NOT NULL CHECK(length(race_name) <= 200), race_date TEXT NOT NULL,"
+                    + " goal_mode TEXT NOT NULL, target_seconds INTEGER, priority TEXT NOT NULL"
+                    + " CHECK(priority IN ('A','B','C')), state TEXT NOT NULL CHECK(state IN"
+                    + " ('UPCOMING','COMPLETED','CANCELLED','MISSED')), activity_id TEXT, effort"
+                    + " TEXT NOT NULL CHECK(effort IN ('UNKNOWN','EASY','HARD','VERY_HARD')))");
+        db.execSQL(
+                "CREATE UNIQUE INDEX season_races_one_a_day ON season_races(race_date) WHERE state"
+                        + " <> 'CANCELLED'");
+        db.execSQL(
+                "INSERT INTO season_races SELECT"
+                    + " 'first-race',distance,race_name,race_date,goal_mode,target_seconds,'A','UPCOMING',NULL,'UNKNOWN'"
+                    + " FROM race_goal WHERE user_id=1 AND race_date IS NOT NULL AND distance <>"
+                    + " 'GENERAL_FITNESS'");
+        db.execSQL(
+                "CREATE TABLE climbing_projects (id TEXT PRIMARY KEY NOT NULL, payload TEXT NOT"
+                        + " NULL CHECK(length(CAST(payload AS BLOB)) <= 1048576))");
+        db.execSQL(
+                "CREATE TABLE planned_climbs (id TEXT PRIMARY KEY NOT NULL, climb_date TEXT NOT"
+                        + " NULL, payload TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <="
+                        + " 8192))");
+        db.execSQL(
+                "CREATE TABLE wellbeing_check_ins (id TEXT PRIMARY KEY NOT NULL, at_seconds"
+                        + " INTEGER NOT NULL, payload TEXT NOT NULL CHECK(length(CAST(payload AS"
+                        + " BLOB)) <= 8192))");
+        db.execSQL(
+                "CREATE TABLE wellbeing_adjustments (id TEXT PRIMARY KEY NOT NULL, check_in_id"
+                        + " TEXT NOT NULL REFERENCES wellbeing_check_ins(id) ON DELETE CASCADE,"
+                        + " payload TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 8192))");
+        // V21_SCHEMA_END
+    }
+
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         // Reject unsupported paths before executing any DDL or touching existing rows.
-        if (newVersion != VERSION || (oldVersion < 1 || oldVersion > 19)) {
+        if (newVersion != VERSION || (oldVersion < 1 || oldVersion > 20)) {
             throw new SQLiteException(
                     "An explicit migration is required from schema "
                             + oldVersion
@@ -624,6 +663,7 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         if (oldVersion <= 16) migrateSixteenToSeventeen(db);
         if (oldVersion <= 17) migrateSeventeenToEighteen(db);
         if (oldVersion <= 18) migrateEighteenToNineteen(db);
-        migrateNineteenToTwenty(db);
+        if (oldVersion <= 19) migrateNineteenToTwenty(db);
+        migrateTwentyToTwentyOne(db);
     }
 }

@@ -41,6 +41,9 @@ fun ActivityCalendarScreen(
     strength: (String) -> Unit,
     activity: (String) -> Unit,
     allStrength: () -> Unit = {},
+    climb: (String?) -> Unit = {},
+    createStrength: () -> Unit = {},
+    openRaces: () -> Unit = {},
 ) =
     SharedActivityCalendarScreen(
         state = state,
@@ -50,6 +53,9 @@ fun ActivityCalendarScreen(
         activity = activity,
         dates = AndroidCoachCalendarDates,
         distanceLabel = { formatDistance(it, state) },
+        climb = climb,
+        createStrength = createStrength,
+        openRaces = openRaces,
         history = {
             ActivityHistoryScreen(state, activity, allStrength, refreshHealth = model::syncHealth)
         },

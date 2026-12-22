@@ -1,0 +1,335 @@
+package org.racedaydreams.coach.application
+
+import org.racedaydreams.coach.hybridAdvice
+import org.racedaydreams.coach.trainingSessions
+import org.racedaydreams.domain.TrainingPlan
+import org.racedaydreams.domain.climbing.PlannedClimb
+import org.racedaydreams.domain.coaching.*
+import org.racedaydreams.domain.diagnostics.DiagnosticOutcome
+import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
+import org.racedaydreams.domain.diagnostics.Diagnostics
+import org.racedaydreams.domain.recovery.HybridCoordination.Session
+import org.racedaydreams.domain.recovery.HybridCoordination.Sport
+import org.racedaydreams.domain.recovery.RecoveryProgrammeProposal
+import org.racedaydreams.domain.settings.SettingsRepository
+import org.racedaydreams.domain.strength.StrengthProgrammeEditor
+import org.racedaydreams.domain.strength.StrengthProgrammingRepository
+import org.racedaydreams.domain.time.Instant
+import org.racedaydreams.domain.time.LocalDate
+import org.racedaydreams.domain.wellbeing.*
+import org.racedaydreams.domain.wellbeing.AcceptedAdjustment.Option
+import org.racedaydreams.domain.wellbeing.AcceptedAdjustment.Target
+import org.racedaydreams.storage.SqliteCoachingContext
+import org.racedaydreams.storage.SqliteSeason
+
+/**
+ * UX26-031: how the runner feels, and the changes they choose after it. An answer alone changes
+ * nothing. An accepted change rewrites only that one future session, as a new saved version, so the
+ * original can be put back until the session is done or its day has passed.
+ */
+class CheckInCoordinator(
+    private val operations: CoachOperationRunner,
+    private val season: SqliteSeason,
+    private val coaching: CoachingRepository,
+    private val programming: StrengthProgrammingRepository,
+    private val context: SqliteCoachingContext,
+    private val settings: SettingsRepository,
+    private val now: () -> Instant,
+    private val today: () -> LocalDate,
+    private val newId: () -> String,
+) {
+    fun checkIn(feeling: Feeling, factors: Set<FeelingFactor>, onSaved: () -> Unit = {}) =
+        operations.submit(onSuccess = onSaved) {
+            season.saveCheckIn(
+                CheckIn(
+                    newId(),
+                    now(),
+                    today(),
+                    feeling,
+                    if (feeling == Feeling.GOOD) emptySet() else factors,
+                )
+            )
+            // The answer itself is health information, so only the event is recorded.
+            Diagnostics.record(
+                DiagnosticSubsystem.COACHING,
+                "check_in",
+                DiagnosticOutcome.COMPLETED,
+                stage = "saved",
+                context = mapOf("hybridNotes" to operations.current.hybridAdvice(today()).size),
+            )
+        }
+
+    fun accept(sessionId: String, option: Option) =
+        operations.submit("Changed. You can undo this until the session.") {
+            val state = operations.current
+            val checkIn =
+                requireNotNull(CheckInGuidance.current(season.checkIns(), today())) {
+                    "Check in again first: your last answer has expired."
+                }
+            val session =
+                requireNotNull(
+                    state.trainingSessions(today()).firstOrNull { it.id == sessionId && !it.done }
+                ) {
+                    "This session has changed. Look at it again first."
+                }
+            require(
+                season.adjustments().none { it.targetId == sessionId && it.isActive(today()) }
+            ) {
+                "You have already changed this session. Undo that first."
+            }
+            measured("accept", option) {
+                coaching.transaction(
+                    object : CoachingTransaction {
+                        override fun run() {
+                            // A choice waiting for this day is replaced by the new one.
+                            season
+                                .adjustments()
+                                .filter {
+                                    it.target == session.target() &&
+                                        it.targetDate == session.date &&
+                                        it.isCurrent(today())
+                                }
+                                .forEach { season.saveAdjustment(it.copy(reversed = true)) }
+                            season.saveAdjustment(
+                                AcceptedAdjustment(
+                                    newId(),
+                                    checkIn.id,
+                                    now(),
+                                    session.target(),
+                                    session.id,
+                                    session.date,
+                                    option,
+                                    change(session, option),
+                                )
+                            )
+                        }
+                    }
+                )
+            }
+        }
+
+    /** Applies the change and names the version that holds the original. */
+    private fun change(session: Session, option: Option): String? =
+        when (session.sport) {
+            Sport.RUN -> changeRun(session, option)
+            Sport.STRENGTH ->
+                if (option == Option.FEWER_SETS)
+                    revise { programme, protected ->
+                        RecoveryProgrammeProposal.fewerSets(
+                            programme,
+                            session.id,
+                            today(),
+                            now(),
+                            protected,
+                        )
+                    }
+                else null
+            Sport.CLIMB -> {
+                if (option == Option.REST)
+                    climb(session.id)?.let {
+                        season.saveClimb(it.copy(state = PlannedClimb.State.CANCELLED))
+                    }
+                null
+            }
+        }
+
+    private fun climb(id: String) = season.climbs().firstOrNull { it.id == id }
+
+    private fun changeRun(session: Session, option: Option): String {
+        val current = requireNotNull(coaching.current()) { "No current plan." }
+        val original = current.plan().workouts().first { it.id() == session.id }
+        requireOpen(original.id())
+        val changed = CheckInGuidance.apply(original, option)
+        saveRuns(
+            current,
+            current.plan().workouts().mapNotNull { if (it.id() == original.id()) changed else it },
+            "Runner chose \"${option.label}\" after a check-in",
+        )
+        if (changed == null) decide(original.id(), current.id(), original.date(), null)
+        return current.id()
+    }
+
+    private fun requireOpen(workoutId: String) =
+        require(
+            coaching.responses().none { it.plannedWorkoutId() == workoutId } &&
+                operations.current.activities.none { it.plannedWorkoutId() == workoutId }
+        ) {
+            "Completed sessions cannot be changed."
+        }
+
+    private fun decide(workoutId: String, version: String, date: LocalDate, movedTo: LocalDate?) =
+        context.saveSessionDecision(
+            WorkoutDecision(
+                newId(),
+                workoutId,
+                version,
+                date,
+                movedTo,
+                if (movedTo == null) WorkoutDecision.Kind.SKIPPED else WorkoutDecision.Kind.MOVED,
+                now(),
+            )
+        )
+
+    private fun saveRuns(
+        current: PlanVersion,
+        workouts: List<org.racedaydreams.domain.PlannedWorkout>,
+        reason: String,
+    ) {
+        val plan = current.plan()
+        coaching.saveCurrent(
+            PlanVersion(
+                newId(),
+                current.planId(),
+                current.version() + 1,
+                now(),
+                reason,
+                current.goalSnapshot(),
+                current.evidenceSnapshot(),
+                TrainingPlan(
+                    plan.id(),
+                    plan.startDate(),
+                    plan.endDate(),
+                    plan.phases(),
+                    workouts.sortedBy { it.date().toEpochDay() },
+                ),
+            )
+        )
+    }
+
+    /** Saves a forward revision of the strength programme; returns the revision before it. */
+    private fun revise(
+        proposal:
+            (
+                org.racedaydreams.domain.strength.StrengthProgramme, Set<String>,
+            ) -> StrengthProgrammeEditor.Proposal
+    ): String {
+        val reference = programming.currentReference()
+        require(
+            reference != null && reference.owner() == StrengthProgrammingRepository.Owner.AUTHORED
+        ) {
+            "This programme cannot be changed here."
+        }
+        val review = programming.reviewRevision(reference)
+        programming.activate(
+            proposal(review.programme(), review.completedWorkoutIds()).proposed(),
+            reference,
+            newId(),
+            emptyList(),
+        )
+        return reference.key()
+    }
+
+    fun undo(adjustmentId: String) =
+        operations.submit("Your original session is back.") {
+            val saved =
+                requireNotNull(season.adjustments().firstOrNull { it.id == adjustmentId }) {
+                    "This change is no longer saved."
+                }
+            require(saved.isActive(today())) { "This change can no longer be undone." }
+            measured("undo", saved.option) {
+                coaching.transaction(
+                    object : CoachingTransaction {
+                        override fun run() {
+                            restore(saved)
+                            season.saveAdjustment(saved.copy(reversed = true))
+                        }
+                    }
+                )
+            }
+        }
+
+    private fun restore(saved: AcceptedAdjustment) {
+        when (saved.target) {
+            Target.RUN -> restoreRun(saved)
+            Target.STRENGTH ->
+                if (saved.option == Option.FEWER_SETS) {
+                    val key = requireNotNull(saved.originalVersionId)
+                    val original =
+                        programming
+                            .programme(
+                                key.substringBeforeLast(":v"),
+                                key.substringAfterLast(":v").toInt(),
+                            )
+                            ?.workouts()
+                            ?.firstOrNull { it.id() == saved.targetId }
+                    requireNotNull(original) { "The original session is no longer saved." }
+                    revise { programme, protected ->
+                        RecoveryProgrammeProposal.restore(
+                            programme,
+                            original,
+                            today(),
+                            now(),
+                            protected,
+                        )
+                    }
+                }
+            Target.CLIMB ->
+                if (saved.option == Option.REST)
+                    climb(saved.targetId)
+                        ?.takeIf { it.state == PlannedClimb.State.CANCELLED }
+                        ?.let { season.saveClimb(it.copy(state = PlannedClimb.State.PLANNED)) }
+        }
+    }
+
+    private fun restoreRun(saved: AcceptedAdjustment) {
+        val current = requireNotNull(coaching.current()) { "No current plan." }
+        val original =
+            coaching
+                .versions()
+                .firstOrNull { it.id() == saved.originalVersionId }
+                ?.plan()
+                ?.workouts()
+                ?.firstOrNull { it.id() == saved.targetId }
+        requireNotNull(original) { "The original session is no longer saved." }
+        requireOpen(original.id())
+        val others = current.plan().workouts().filter { it.id() != original.id() }
+        val shown = current.plan().workouts().firstOrNull { it.id() == original.id() }
+        require(
+            if (saved.option == Option.REST)
+                shown == null && others.none { it.date() == original.date() }
+            else shown == CheckInGuidance.apply(original, saved.option)
+        ) {
+            "Your programme has changed since, so there is nothing to undo."
+        }
+        saveRuns(current, others + original, "Runner undid a change made after a check-in")
+        // A later decision that keeps the original day replaces the earlier "skipped" one.
+        if (saved.option == Option.REST)
+            decide(original.id(), current.id(), original.date(), original.date())
+    }
+
+    /** Remembers "keep as planned", so the same note is not shown again. */
+    fun keepAsPlanned(key: String) =
+        operations.submit {
+            val kept =
+                settings.getSetting(KEPT_NOTES)?.split('\n')?.filter { it.isNotEmpty() }.orEmpty()
+            settings.putSetting(KEPT_NOTES, (kept - key + key).takeLast(20).joinToString("\n"))
+            Diagnostics.record(
+                DiagnosticSubsystem.COACHING,
+                "hybrid_advice",
+                DiagnosticOutcome.COMPLETED,
+                stage = "kept",
+                context = mapOf("kind" to key.substringBefore(':')),
+            )
+        }
+
+    private fun <T> measured(action: String, option: Option, work: () -> T): T =
+        Diagnostics.measure(
+            DiagnosticSubsystem.COACHING,
+            "check_in_change",
+            trigger = "user",
+            context = mapOf("action" to action, "option" to option.name),
+        ) {
+            work()
+        }
+
+    companion object {
+        const val KEPT_NOTES = "coaching.kept.notes"
+    }
+}
+
+private fun Session.target(): Target =
+    when (sport) {
+        Sport.RUN -> Target.RUN
+        Sport.STRENGTH -> Target.STRENGTH
+        Sport.CLIMB -> Target.CLIMB
+    }

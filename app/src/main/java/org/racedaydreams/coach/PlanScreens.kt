@@ -16,6 +16,8 @@ fun TrainingPlanScreen(
     strength: (LocalDate) -> Unit = {},
     routines: () -> Unit = {},
     routine: (String, String?) -> Unit = { _, _ -> },
+    races: (() -> Unit)? = null,
+    createStrength: () -> Unit = {},
 ) =
     SharedTrainingPlanScreen(
         state,
@@ -32,6 +34,8 @@ fun TrainingPlanScreen(
         routine,
         { id, related, action -> WarmupSupportLink(id, related, action) },
         { MobilitySupportCard(routines) },
+        races,
+        createStrength,
     )
 
 @Composable

@@ -11,6 +11,8 @@ fun RaceScreen(
     routine: (String) -> Unit,
     preparation: org.racedaydreams.coach.application.PreparationSettingsCoordinator? = null,
     openExercise: ((String) -> Unit)? = null,
+    raceId: String? = null,
+    allRaces: (() -> Unit)? = null,
 ) =
     SharedRaceDay(
         state,
@@ -24,4 +26,23 @@ fun RaceScreen(
         checklist = { RaceWeekChecklist(it) },
         preparation = preparation,
         openExercise = openExercise,
+        raceId = raceId,
+        allRaces = allRaces,
     )
+
+@Composable
+fun RaceSeasonScreen(
+    state: CoachUiState,
+    model: CoachViewModel,
+    openRaceDay: (String) -> Unit,
+    setUpGoal: () -> Unit,
+) =
+    SharedRaceSeason(
+        state,
+        AndroidCoachCalendarDates,
+        androidx.compose.runtime.remember(model) { RaceSeasonActions(model.runningPlan) },
+        openRaceDay,
+        setUpGoal,
+    ) { label, value, change ->
+        DateInput(label, value, change)
+    }

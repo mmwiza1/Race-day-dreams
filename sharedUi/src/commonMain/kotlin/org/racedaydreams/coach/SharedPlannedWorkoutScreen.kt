@@ -79,6 +79,7 @@ fun SharedPlannedWorkoutScreen(
                 "The current programme no longer contains this workout. Completed prescriptions remain linked to their preserved version."
             )
         } else {
+            val goal = version.goalFor(workout, state.races)
             val target =
                 workout.distanceKm()?.let { presentation.distance(it * 1000) }
                     ?: workout.duration()?.let { "${it.getSeconds() / 60} min" }
@@ -126,7 +127,7 @@ fun SharedPlannedWorkoutScreen(
             val warm =
                 org.racedaydreams.domain.support.RunningRoutines.warmup(
                     workout.category(),
-                    version.goalSnapshot().raceGoal().distance().kilometres(),
+                    goal.distance().kilometres(),
                 )
             val upcoming =
                 PlannedRunPreparationGate.upcoming(workout, dates.today(), state.activities)
@@ -134,7 +135,7 @@ fun SharedPlannedWorkoutScreen(
                 RunningPreparationPanel(
                     preparation,
                     workout,
-                    version.goalSnapshot().raceGoal().distance().kilometres(),
+                    goal.distance().kilometres(),
                     state.activities,
                     state.strengthSessions,
                     onGuide = openExercise,
@@ -244,9 +245,7 @@ fun SharedPlannedWorkoutScreen(
                 }
             }
             WhyDetails(workout.note() ?: "No explanation was recorded.", "Why this workout?")
-            Text(
-                "Goal: ${version.goalSnapshot().raceGoal().distance().label()} · ${version.goalSnapshot().raceGoal().mode().label()}"
-            )
+            Text("Goal: ${goal.distance().label()} · ${goal.mode().label()}")
             Text(
                 "You can run a different workout, take it easy or rest. Record what actually happened; your original prescription is retained. No session is blocked by a recommendation."
             )

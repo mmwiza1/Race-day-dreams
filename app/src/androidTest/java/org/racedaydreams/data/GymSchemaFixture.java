@@ -26,7 +26,19 @@ final class GymSchemaFixture {
         }
     }
 
+    static void removeVersionTwentyOneTables(SQLiteDatabase db) {
+        for (String table :
+                new String[] {
+                    "wellbeing_adjustments",
+                    "wellbeing_check_ins",
+                    "planned_climbs",
+                    "climbing_projects",
+                    "season_races"
+                }) db.execSQL("DROP TABLE " + table);
+    }
+
     static void removeVersionTwentyTables(SQLiteDatabase db) {
+        removeVersionTwentyOneTables(db);
         db.execSQL("DROP TABLE climbing_preferences");
         db.execSQL("DROP TABLE climbing_session_draft");
         db.execSQL("DROP TABLE climbing_sessions");

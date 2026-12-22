@@ -294,7 +294,16 @@ enum class SessionMark {
     MISSED,
 }
 
-class DaySession(val discipline: Discipline, val mark: SessionMark, val title: String)
+class DaySession(
+    val discipline: Discipline,
+    val mark: SessionMark,
+    val title: String,
+    /** A chosen day with nothing set up for it yet (UX26-004). */
+    val intended: Boolean = false,
+) {
+    val strength: Boolean
+        get() = discipline == Discipline.STRENGTH
+}
 
 class WeekDay(val date: LocalDate, val weekday: String, val sessions: List<DaySession>)
 
@@ -366,7 +375,10 @@ private fun daySemantics(day: WeekDay, isToday: Boolean, isSelected: Boolean, to
                 (if (isToday) ", today" else "") +
                 ": " +
                 if (day.sessions.isEmpty()) "rest day, nothing scheduled"
-                else day.sessions.joinToString("; ") { "${it.title} ${markText(it.mark)}" }
+                else
+                    day.sessions.joinToString("; ") {
+                        if (it.intended) it.title else "${it.title} ${markText(it.mark)}"
+                    }
         selected = isSelected
         role = Role.Tab
         onClick(label = if (isSelected) "Hide sessions" else "Show sessions") {
@@ -500,7 +512,9 @@ private fun DayDetail(day: WeekDay, isToday: Boolean) {
             ) {
                 SessionDot(session)
                 Text(
-                    "${session.title} · ${markText(session.mark).replaceFirstChar { it.uppercase() }}",
+                    if (session.intended) session.title
+                    else
+                        "${session.title} · ${markText(session.mark).replaceFirstChar { it.uppercase() }}",
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }

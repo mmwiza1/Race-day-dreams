@@ -43,6 +43,8 @@ fun SharedWeeklyReviewContent(
     workoutSummary: (PlannedWorkout) -> String,
     /** The user's distance unit; the review's figures are stored in km (B-04). */
     imperial: Boolean = false,
+    /** Set while a recent check-in should be followed before this review (0.30). */
+    checkInNote: String? = null,
 ) {
     val presentation = WeeklyReviewData.of(review)
     val attention = requireNotNull(presentation.attention())
@@ -99,6 +101,7 @@ fun SharedWeeklyReviewContent(
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
         )
+        checkInNote?.let { Text(it, fontWeight = FontWeight.SemiBold) }
         Text(
             if (presentation.noChange()) {
                 if (review.completed() >= 2)

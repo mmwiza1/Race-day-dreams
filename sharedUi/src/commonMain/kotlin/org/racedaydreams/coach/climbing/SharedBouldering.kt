@@ -50,12 +50,12 @@ private fun gradeText(grade: ClimbingGrade?, preferred: GradeSystem): String =
     }
 
 @Composable
-private fun BackRow(onBack: () -> Unit) {
+internal fun BackRow(onBack: () -> Unit) {
     TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) { Text("Back") }
 }
 
 @Composable
-private fun Feedback(state: BoulderingState) {
+internal fun Feedback(state: BoulderingState) {
     val error = state.error
     val message = error ?: state.message ?: return
     val colours = MaterialTheme.colorScheme
@@ -86,6 +86,8 @@ fun SharedBoulderingHome(
     openHistory: () -> Unit,
     /** Android shows Back in its app bar; iOS has none, so the page shows its own. */
     appBarBack: Boolean = false,
+    openProjects: () -> Unit = {},
+    openProject: (String) -> Unit = {},
 ) = CoachPage {
     val state by model.state.collectAsState()
     LaunchedEffect(model) { model.refresh() }
@@ -134,6 +136,21 @@ fun SharedBoulderingHome(
             else emptyList(),
     )
     Feedback(state)
+
+    PlannedClimbs(model, state, today, friendlyDate, openSession)
+    SectionLabel(
+        "Projects",
+        Glyph.PEAK,
+        ChartHue.PLUM,
+        trailing = {
+            TextButton(onClick = openProjects) {
+                Text(if (state.projects.isEmpty()) "Start one" else "See all")
+            }
+        },
+    )
+    val active = state.projects.filterNot { it.archived }.sortedByDescending { it.createdAt }
+    if (active.isEmpty()) Panel { Text("Follow one problem across sessions until you send it.") }
+    else ProjectRows(active.take(3), state, openProject)
 
     ExpressiveSection(
         "Recent sessions",
@@ -236,7 +253,7 @@ fun SharedBoulderingHome(
         )
         Explainer(
             "How bouldering is counted",
-            "Bouldering is recorded separately from weightlifting. Problems are never counted as working sets, used for estimated 1RM or lifting records, or added to muscle-group workload. A send includes flashes; a flash is a send on the first attempt of the session.",
+            "Bouldering is recorded separately from weightlifting. Problems are never counted as working sets, used for estimated 1RM or lifting records, or added to muscle-group workload. A send includes flashes; a flash is one successful try at a problem you had not tried before. The app only knows the tries you record: if you tried it another day, choose Sent. Projects never add extra attempts or sends, and problems are never joined because their names or grades match.",
         )
     }
 }
@@ -790,8 +807,15 @@ fun SharedBoulderingSession(
             initial = shown,
             preferred = state.gradeSystem,
             newId = model::newProblemId,
-            save = {
-                model.saveProblem(it)
+            projects =
+                state.projects.filter {
+                    !it.archived ||
+                        it.id == shown?.let { p -> state.projectOf(target.id, p.id) }?.id
+                },
+            initialProject = shown?.let { state.projectOf(target.id, it.id)?.id },
+            triedBefore = { state.triedBefore(it, shown?.id) },
+            save = { problem, project ->
+                model.saveProblem(problem, project)
                 adding = false
                 editingProblem = null
             },
@@ -809,20 +833,61 @@ fun SharedBoulderingSession(
         )
 }
 
+@Composable
+internal fun GradePicker(
+    system: GradeSystem,
+    grade: String?,
+    choose: (GradeSystem, String?) -> Unit,
+) {
+    Text("Grade", style = MaterialTheme.typography.labelLarge)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        for (s in GradeSystem.values()) CoachFilterChip(
+            selected = s == system,
+            onClick = { if (s != system) choose(s, null) },
+            label = { Text(s.label) },
+            modifier = Modifier.heightIn(min = 48.dp),
+        )
+    }
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        CoachFilterChip(
+            selected = grade == null,
+            onClick = { choose(system, null) },
+            label = { Text("Ungraded") },
+            modifier = Modifier.heightIn(min = 48.dp),
+        )
+        for (label in ClimbingGrade.labels(system)) CoachFilterChip(
+            selected = grade == label,
+            onClick = { choose(system, label) },
+            label = { Text(label) },
+            modifier = Modifier.testTag("grade-$label"),
+        )
+    }
+}
+
 /** Accessible problem editor: grade (or ungraded), attempts and outcome, with validation. */
 @Composable
 private fun ProblemEditor(
     initial: ClimbingProblem?,
     preferred: GradeSystem,
     newId: () -> String,
-    save: (ClimbingProblem) -> Unit,
+    projects: List<ClimbingProject>,
+    initialProject: String?,
+    triedBefore: (String) -> Boolean,
+    save: (ClimbingProblem, String?) -> Unit,
     remove: (() -> Unit)?,
     dismiss: () -> Unit,
 ) {
     var system by rememberSaveable { mutableStateOf(initial?.grade?.system ?: preferred) }
     var grade by rememberSaveable { mutableStateOf(initial?.grade?.label) }
     var attempts by rememberSaveable { mutableStateOf(initial?.attempts ?: 1) }
-    var outcome by rememberSaveable { mutableStateOf(initial?.outcome ?: ClimbOutcome.SEND) }
+    // UX26-025: null until chosen, so one successful try at a new problem starts as a flash.
+    var chosen by rememberSaveable { mutableStateOf(initial?.outcome) }
+    var project by rememberSaveable { mutableStateOf(initialProject) }
+    val known = project?.let(triedBefore) == true
+    val outcome = climbOutcome(chosen, attempts, known)
     var name by rememberSaveable { mutableStateOf(initial?.name ?: "") }
     AlertDialog(
         onDismissRequest = dismiss,
@@ -856,36 +921,9 @@ private fun ProblemEditor(
                         )
                     }
                 }
-                Text("Grade", style = MaterialTheme.typography.labelLarge)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    for (s in GradeSystem.values()) CoachFilterChip(
-                        selected = s == system,
-                        onClick = {
-                            if (s != system) {
-                                system = s
-                                grade = null
-                            }
-                        },
-                        label = { Text(s.label) },
-                        modifier = Modifier.heightIn(min = 48.dp),
-                    )
-                }
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
-                ) {
-                    CoachFilterChip(
-                        selected = grade == null,
-                        onClick = { grade = null },
-                        label = { Text("Ungraded") },
-                        modifier = Modifier.heightIn(min = 48.dp),
-                    )
-                    for (label in ClimbingGrade.labels(system)) CoachFilterChip(
-                        selected = grade == label,
-                        onClick = { grade = label },
-                        label = { Text(label) },
-                        modifier = Modifier.testTag("grade-$label"),
-                    )
+                GradePicker(system, grade) { s, g ->
+                    system = s
+                    grade = g
                 }
                 Row(
                     Modifier.fillMaxWidth(),
@@ -917,10 +955,7 @@ private fun ProblemEditor(
                             },
                     )
                     FilledTonalButton(
-                        onClick = {
-                            attempts += 1
-                            if (outcome == ClimbOutcome.FLASH) outcome = ClimbOutcome.SEND
-                        },
+                        onClick = { attempts += 1 },
                         enabled = attempts < ClimbingProblem.MAX_ATTEMPTS,
                         shape = RoundedCornerShape(50),
                         contentPadding = PaddingValues(0.dp),
@@ -939,11 +974,11 @@ private fun ProblemEditor(
                             for (o in ClimbOutcome.values()) OutcomeOption(
                                 o,
                                 selected = o == outcome,
-                                enabled = o != ClimbOutcome.FLASH || attempts == 1,
+                                enabled = o != ClimbOutcome.FLASH || (attempts == 1 && !known),
                                 compact = true,
                                 modifier = Modifier.weight(1f),
                             ) {
-                                outcome = o
+                                chosen = o
                             }
                         }
                     else
@@ -951,17 +986,20 @@ private fun ProblemEditor(
                             for (o in ClimbOutcome.values()) OutcomeOption(
                                 o,
                                 selected = o == outcome,
-                                enabled = o != ClimbOutcome.FLASH || attempts == 1,
+                                enabled = o != ClimbOutcome.FLASH || (attempts == 1 && !known),
                             ) {
-                                outcome = o
+                                chosen = o
                             }
                         }
                 }
-                if (attempts > 1)
-                    Text(
-                        "A flash is a send on the first attempt.",
-                        style = MaterialTheme.typography.bodySmall,
-                    )
+                val hint =
+                    when {
+                        known -> "You have tried this project before, so a send is not a flash."
+                        attempts > 1 -> "A flash is a send on the first attempt."
+                        outcome == ClimbOutcome.FLASH -> "Tried it before today? Choose Sent."
+                        else -> null
+                    }
+                hint?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
                 OutlinedTextField(
                     name,
                     { if (it.length <= ClimbingProblem.MAX_NAME) name = it },
@@ -969,6 +1007,27 @@ private fun ProblemEditor(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
+                if (projects.isNotEmpty()) {
+                    Text("Project (optional)", style = MaterialTheme.typography.labelLarge)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        CoachFilterChip(project == null, { project = null }, { Text("None") })
+                        projects.forEach { p ->
+                            CoachFilterChip(
+                                project == p.id,
+                                {
+                                    project = p.id
+                                    if (grade == null && initial == null)
+                                        p.grade?.let {
+                                            system = it.system
+                                            grade = it.label
+                                        }
+                                },
+                                { Text(p.title) },
+                                modifier = Modifier.testTag("problem-project-${p.id}"),
+                            )
+                        }
+                    }
+                }
             }
         },
         confirmButton = {
@@ -981,7 +1040,8 @@ private fun ProblemEditor(
                             attempts,
                             outcome,
                             name.trim(),
-                        )
+                        ),
+                        project,
                     )
                 },
                 modifier =
@@ -998,6 +1058,15 @@ private fun ProblemEditor(
         },
     )
 }
+
+/**
+ * One successful attempt at a problem not known from earlier is a flash unless the climber says
+ * otherwise. More attempts, or a project already tried, can only be a send.
+ */
+internal fun climbOutcome(chosen: ClimbOutcome?, attempts: Int, known: Boolean): ClimbOutcome =
+    (chosen ?: ClimbOutcome.FLASH).let {
+        if (it == ClimbOutcome.FLASH && (attempts > 1 || known)) ClimbOutcome.SEND else it
+    }
 
 /** Review and correct date, time, location and notes before saving. */
 @Composable

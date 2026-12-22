@@ -17,6 +17,8 @@ internal fun AppleRunningPlan(
     session: AppleCoachSession<*>,
     openWorkout: (String) -> Unit,
     openStrength: (LocalDate) -> Unit,
+    openRaces: () -> Unit,
+    createStrength: () -> Unit,
 ) {
     val state by session.services.operations.state.collectAsState()
     val imperial = state.profile?.preferences()?.units() == UnitSystem.IMPERIAL
@@ -75,6 +77,8 @@ internal fun AppleRunningPlan(
                 }
             }
         },
+        races = openRaces,
+        createStrength = createStrength,
     )
 }
 

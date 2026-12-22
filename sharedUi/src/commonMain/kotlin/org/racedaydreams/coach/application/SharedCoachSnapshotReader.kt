@@ -3,6 +3,7 @@ package org.racedaydreams.coach.application
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import org.racedaydreams.coach.CoachUiState
+import org.racedaydreams.domain.activity.ActivityDates
 import org.racedaydreams.domain.activity.ActivityRepository
 import org.racedaydreams.domain.activity.PhysicalRunSessions
 import org.racedaydreams.domain.activity.ResultRepository
@@ -16,6 +17,7 @@ import org.racedaydreams.domain.coaching.CoachingRepository
 import org.racedaydreams.domain.coaching.PlannedWorkoutRepository
 import org.racedaydreams.domain.coaching.WeeklyCoaching
 import org.racedaydreams.domain.time.*
+import org.racedaydreams.domain.wellbeing.CheckInGuidance
 import org.racedaydreams.health.HealthAvailability
 import org.racedaydreams.storage.SqliteCoachSnapshotReads
 
@@ -96,21 +98,36 @@ class SharedCoachSnapshotReader(
                 }
                 val history = plans?.versions ?: coaching.versions()
                 val review =
-                    currentPlan?.let {
-                        WeeklyCoaching.review(
-                            it,
-                            history,
-                            activities,
-                            responses,
-                            strength,
-                            results,
-                            today,
-                            sources.interruption(),
-                            decisions,
-                            baseline.confidence(),
-                            assessments,
-                        )
-                    }
+                    currentPlan
+                        ?.let {
+                            WeeklyCoaching.review(
+                                it,
+                                history,
+                                activities,
+                                responses,
+                                strength,
+                                results,
+                                today,
+                                sources.interruption(),
+                                decisions,
+                                baseline.confidence(),
+                                assessments,
+                            )
+                        }
+                        ?.let {
+                            if (
+                                CheckInGuidance.stillUnwell(
+                                    sources.checkIns(),
+                                    today,
+                                    sources.interruption()?.returned(),
+                                    activities
+                                        .map { a -> ActivityDates.localDate(a) }
+                                        .maxByOrNull { d -> d.toEpochDay() },
+                                )
+                            )
+                                WeeklyCoaching.whileUnwell(it)
+                            else it
+                        }
                 if (review != null && !sources.reviewKnown(requireNotNull(review.id())))
                     sources.saveReview(review)
                 sources.reconcileReminders()
@@ -130,6 +147,7 @@ class SharedCoachSnapshotReader(
                     if (authoredGymProgramme == null) sources.gymProgramme() else null
                 val gymLinks = sources.gymLinks()
                 val associations = gymLinks.values.toList()
+                val adjustments = sources.adjustments()
                 val strengthToday =
                     if (authoredGymProgramme != null)
                         org.racedaydreams.domain.presentation.StrengthTodaySummary.fromAuthored(
@@ -147,6 +165,16 @@ class SharedCoachSnapshotReader(
                             today,
                             now,
                             currentPlan?.plan()?.workouts().orEmpty(),
+                            adjustments
+                                .filter {
+                                    !it.reversed &&
+                                        it.option ==
+                                            org.racedaydreams.domain.wellbeing.AcceptedAdjustment
+                                                .Option
+                                                .REST
+                                }
+                                .map { it.targetId }
+                                .toSet(),
                         )
                 CoachUiState(
                     loading = false,
@@ -156,6 +184,18 @@ class SharedCoachSnapshotReader(
                     primaryFocus = sources.primaryFocus(),
                     shoeDiscomfort = sources.shoeDiscomfort(),
                     profile = profile,
+                    races = sources.races(),
+                    checkIns = sources.checkIns(),
+                    adjustments = adjustments,
+                    climbingSessions = sources.climbingSessions(),
+                    plannedClimbs = sources.plannedClimbs(),
+                    keptNotes =
+                        settings
+                            .getSetting(CheckInCoordinator.KEPT_NOTES)
+                            ?.split('\n')
+                            ?.filter { it.isNotEmpty() }
+                            ?.toSet()
+                            .orEmpty(),
                     activities = activities,
                     results = results,
                     shoes = shoesRepository.shoes(),

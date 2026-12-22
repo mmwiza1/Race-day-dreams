@@ -6,7 +6,10 @@ import org.racedaydreams.domain.settings.SettingsRepository
 import org.racedaydreams.domain.time.*
 
 /** Same normalised profile tables and atomic replacement as Android, without SDK/Optional types. */
-class SqliteAthleteProfile(private val database: SqlDatabase) {
+class SqliteAthleteProfile(
+    private val database: SqlDatabase,
+    private val today: () -> LocalDate = { SqliteSeason(database).deviceToday() },
+) {
     /** Retain the exact app-owned form input, including unknown fields and interior whitespace. */
     fun loadDraft(): String? =
         database
@@ -46,12 +49,7 @@ class SqliteAthleteProfile(private val database: SqlDatabase) {
                 check(eligible == 0L || eligible == 1L) {
                     "Saved eligibility is invalid; data was retained."
                 }
-                val goal =
-                    database
-                        .query(
-                            "SELECT distance,race_name,race_date,goal_mode,target_seconds FROM race_goal WHERE user_id=1"
-                        )
-                        .single()
+                val goal = checkNotNull(savedGoal())
                 val preferences =
                     database
                         .query(
@@ -59,13 +57,7 @@ class SqliteAthleteProfile(private val database: SqlDatabase) {
                         )
                         .single()
                 UserProfile(
-                    RaceGoal(
-                        RaceDistance.valueOf(goal.text(0)),
-                        goal.text(1),
-                        goal.nullableText(2)?.let { date(it) },
-                        GoalMode.valueOf(goal.text(3)),
-                        goal.nullableInteger(4)?.let { Durations.ofSeconds(it) },
-                    ),
+                    goal,
                     TrainingPreferences(
                         TrainingStrategy.valueOf(preferences.text(0)),
                         days("RUN"),
@@ -80,8 +72,26 @@ class SqliteAthleteProfile(private val database: SqlDatabase) {
             }
         }
 
+    private fun savedGoal(): RaceGoal? =
+        database
+            .query(
+                "SELECT distance,race_name,race_date,goal_mode,target_seconds FROM race_goal WHERE user_id=1"
+            )
+            .singleOrNull()
+            ?.let { SqliteSeason(database).currentGoal(goal(it), today()) }
+
+    private fun goal(row: List<SqlValue>) =
+        RaceGoal(
+            RaceDistance.valueOf(row.text(0)),
+            row.text(1),
+            row.nullableText(2)?.let { date(it) },
+            GoalMode.valueOf(row.text(3)),
+            row.nullableInteger(4)?.let { Durations.ofSeconds(it) },
+        )
+
     fun save(profile: UserProfile) =
         database.transaction {
+            val before = savedGoal()
             // Cascade only the normalised profile children, never workout/programme history.
             database.execute("DELETE FROM user_profile WHERE id=1")
             database.execute(
@@ -118,6 +128,7 @@ class SqliteAthleteProfile(private val database: SqlDatabase) {
                 )
             }
             database.execute("DELETE FROM onboarding_draft")
+            SqliteSeason(database).goalSaved(before, goal, today())
         }
 
     private fun days(kind: String): Set<DayOfWeek> =

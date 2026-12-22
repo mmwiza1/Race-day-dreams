@@ -65,6 +65,8 @@ fun SharedHomeScreen(
     unfinished: List<org.racedaydreams.domain.presentation.UnfinishedWork> = emptyList(),
     openUnfinished: (org.racedaydreams.domain.presentation.UnfinishedWork.Kind) -> Unit = {},
     acknowledgeFeasibility: ((String) -> Unit)? = null,
+    /** 0.30: remembers "keep as planned" for one coordination note. */
+    keepNote: ((String) -> Unit)? = null,
 ) {
     if (state.primaryFocus == org.racedaydreams.domain.settings.PrimaryFocus.STRENGTH) {
         strengthContent()
@@ -86,6 +88,7 @@ fun SharedHomeScreen(
         unfinished,
         openUnfinished,
         acknowledgeFeasibility,
+        keepNote,
     )
 }
 
@@ -106,6 +109,7 @@ private fun RunningTodayScreen(
     unfinished: List<org.racedaydreams.domain.presentation.UnfinishedWork>,
     openUnfinished: (org.racedaydreams.domain.presentation.UnfinishedWork.Kind) -> Unit,
     acknowledgeFeasibility: ((String) -> Unit)?,
+    keepNote: ((String) -> Unit)?,
 ) = CoachPage {
     val currentDate = presentation.currentDate()
     TodayHeader(presentation.dateLabel())
@@ -141,6 +145,16 @@ private fun RunningTodayScreen(
     val gymToday = state.gymProgramme?.sessions()?.firstOrNull { it.date() == currentDate }
     val authoredToday =
         state.authoredGymProgramme?.workouts()?.firstOrNull { it.date() == currentDate }
+
+    val climbed = state.climbingSessions.any { it.date() == currentDate }
+    val plannedClimb =
+        state.plannedClimbs.firstOrNull {
+            it.date == currentDate &&
+                it.state == org.racedaydreams.domain.climbing.PlannedClimb.State.PLANNED
+        }
+    val climbing = (climbed || plannedClimb != null) && hasRoute("bouldering")
+    val intended = state.intendedStrengthDay(currentDate, currentDate)
+    val advice = remember(state, currentDate) { state.hybridAdvice(currentDate).firstOrNull() }
 
     // 1. Today: one hero with the day's training, its one primary action and, on hybrid days,
     // today's strength nested inside so both disciplines read as one day.
@@ -217,12 +231,24 @@ private fun RunningTodayScreen(
                         }
                 )
             )
-        } else {
-            HeroTitle("Your day, your choice")
+        } else if (intended && !climbing) {
+            // UX26-004: chosen for strength, but nothing is set up for it yet.
+            HeroTitle("Strength day")
             Text(
-                "Rest, or start a run or workout below.",
+                "You chose this day for strength. Create a programme to know what to do.",
                 style = MaterialTheme.typography.bodyLarge,
             )
+            if (hasRoute("gym-programme-templates"))
+                HeroPrimaryAction(Discipline.STRENGTH, "Create a strength programme") {
+                    quick("gym-programme-templates")
+                }
+        } else {
+            HeroTitle(if (climbing) "Climbing day" else "Your day, your choice")
+            if (!climbing)
+                Text(
+                    "Rest, or start a run or workout below.",
+                    style = MaterialTheme.typography.bodyLarge,
+                )
             upcoming.firstOrNull()?.let { next ->
                 HeroSecondaryActions(
                     listOf(
@@ -247,6 +273,39 @@ private fun RunningTodayScreen(
                 }
             }
         }
+
+        if (climbing)
+            CompanionSession(
+                Discipline.BOULDERING,
+                Glyph.PEAK,
+                if (climbed) "Climbed today" else "Today's climbing",
+                "Bouldering",
+                plannedClimb?.note?.ifBlank { null },
+            ) {
+                TextButton(
+                    onClick = { quick("bouldering") },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Text("Open bouldering")
+                }
+            }
+
+        // UX26-004: the same honest strength day beside a run or a climb.
+        if (intended && (today != null || climbing) && hasRoute("gym-programme-templates"))
+            CompanionSession(
+                Discipline.STRENGTH,
+                Glyph.DUMBBELL,
+                "Strength day",
+                "No programme yet",
+                null,
+            ) {
+                TextButton(
+                    onClick = { quick("gym-programme-templates") },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Text("Create a strength programme")
+                }
+            }
 
         // Hybrid days: today's strength sits inside the day, secondary to the run.
         if (today != null && hybrid)
@@ -303,6 +362,17 @@ private fun RunningTodayScreen(
             }
     }
 
+    if (hasRoute("check-in")) HomeCheckInCard(state, currentDate) { quick("check-in") }
+    // 0.30: at most one note about sessions that sit badly together; the plan never moves itself.
+    advice?.let { note ->
+        HybridAdviceCard(
+            note,
+            currentDate,
+            if (hasRoute("calendar")) ({ quick("calendar") }) else null,
+            keepNote?.let { keep -> { keep(note.key) } },
+        )
+    }
+
     // 2. The days ahead: the rolling strip, then the next sessions in detail.
     if (week.any { it.sessions.isNotEmpty() }) {
         SectionLabel("Your next 7 days", Glyph.CALENDAR, ChartHue.BLUE, WeekAtAGlance.summary(week))
@@ -333,16 +403,36 @@ private fun RunningTodayScreen(
 
     // 3. The race the plan builds towards: a milestone, high enough to motivate.
     state.profile?.raceGoal()?.let { goal ->
-        val raceDate = goal.raceDate()
+        // 0.30: the next race, or one that has passed and still needs its outcome.
+        val next =
+            state.season.let { season ->
+                season.unresolved(currentDate).lastOrNull() ?: season.next(currentDate)
+            }
+        val main = state.season.primary(currentDate)
+        val raceDate = next?.date ?: goal.raceDate()
         if (raceDate != null) {
             val days = raceDate.toEpochDay() - currentDate.toEpochDay()
             CountdownCard(
                 days,
                 homeRaceCountdownLabel(days),
-                goal.raceName().ifBlank { goal.distance().label() },
+                next?.title ?: goal.raceName().ifBlank { goal.distance().label() },
                 presentation.friendlyDate(raceDate),
-                race,
+                if (days < 0 && next != null && hasRoute("races")) ({ quick("races") }) else race,
             )
+            if (state.races.size > 1 && hasRoute("races"))
+                ActionGroup(null) {
+                    ActionRow(
+                        "Your races",
+                        main
+                            ?.takeIf { it.id != next?.id }
+                            ?.let {
+                                "Main race: ${it.title} · ${daysAway(it.date.toEpochDay() - currentDate.toEpochDay()).lowercase()}"
+                            } ?: "${state.season.ahead(currentDate).size} coming up",
+                        tag = "home-races",
+                    ) {
+                        quick("races")
+                    }
+                }
         } else
             Panel {
                 Text("Current goal", style = MaterialTheme.typography.labelLarge)
@@ -352,7 +442,7 @@ private fun RunningTodayScreen(
     }
 
     // UX26-003: the Plan screen's readiness verdict, beside the countdown it qualifies.
-    HomeFeasibilityNotice(state, { quick("goals") }, acknowledgeFeasibility)
+    HomeFeasibilityNotice(state, currentDate, { quick("goals") }, acknowledgeFeasibility)
 
     // 4. Start something unplanned: always one tap away, never another primary button.
     Text(
@@ -366,6 +456,12 @@ private fun RunningTodayScreen(
             add(QuickStart("Run now", Glyph.RUN, Discipline.RUNNING, record))
             if (hasRoute("gym-now"))
                 add(QuickStart("Gym now", Glyph.DUMBBELL, Discipline.STRENGTH) { quick("gym-now") })
+            // Shown once climbing is part of the training; the Strength tab always offers it.
+            if (
+                (state.climbingSessions.isNotEmpty() || state.plannedClimbs.isNotEmpty()) &&
+                    hasRoute("bouldering")
+            )
+                add(QuickStart("Climb", Glyph.PEAK, Discipline.BOULDERING) { quick("bouldering") })
         }
     )
 
@@ -425,7 +521,9 @@ private fun RunningTodayScreen(
     ActionGroup("Log and adjust", glyph = Glyph.LIST, hue = ChartHue.TEAL) {
         ActionRow("Log strength", "Record a gym session you did") { quick("strength/log") }
         if (hasRoute("progress/weight")) ActionRow("Add weight") { quick("progress/weight") }
-        ActionRow("Not feeling 100%?", "Adjust this week safely", null, onClick = weekly)
+        ActionRow("Not feeling 100%?", "Check in and make the next day or two easier") {
+            if (hasRoute("check-in")) quick("check-in") else weekly()
+        }
         ActionRow("Review running baseline", null, null, onClick = baseline)
     }
 }

@@ -15,12 +15,15 @@ import org.racedaydreams.domain.activity.*
 import org.racedaydreams.domain.baseline.*
 import org.racedaydreams.domain.climbing.*
 import org.racedaydreams.domain.coaching.*
+import org.racedaydreams.domain.race.*
 import org.racedaydreams.domain.strength.*
+import org.racedaydreams.domain.wellbeing.*
 import org.racedaydreams.domain.diagnostics.*
 import org.racedaydreams.health.HealthSyncState
 import org.racedaydreams.health.PreferencesHealthSyncStateStore
 import org.racedaydreams.storage.SqliteActivities
 import org.racedaydreams.storage.SqliteClimbing
+import org.racedaydreams.storage.SqliteSeason
 import org.racedaydreams.update.ApkVerifier
 import org.racedaydreams.update.InstalledApp
 import org.racedaydreams.domain.update.AppUpdates
@@ -79,6 +82,7 @@ class UpgradePathTest {
             coaching.strength().map { it.id() }.toSet(),
         )
         assertCorrectionsAndUnfinishedWork()
+        assertSeason()
         assertNotNull(GymProgrammeStore(context).current())
         assertTrue(SupportStore.exportData(ProfileDatabase.get(context).readableDatabase).toString().contains("upgrade-running"))
         assertNotNull(SqliteUserPreferencesRepository(context).load())
@@ -188,6 +192,7 @@ class UpgradePathTest {
         )
         climbing.gradeSystem(GradeSystem.FONTAINEBLEAU)
         seedCorrectionsAndUnfinishedWork(today)
+        seedSeason(today)
         context
             .getSharedPreferences(org.racedaydreams.coach.theme.APPEARANCE_PREFERENCES, 0)
             .edit()
@@ -259,6 +264,55 @@ class UpgradePathTest {
         AndroidDiagnostics.drain()
     }
 
+    /** 0.30 races, climbing project, planned climb, check-in and accepted change. */
+    private fun seedSeason(today: LocalDate) {
+        val season = SqliteSeason(AndroidSqlConnection.forApplication(context))
+        fun race(id: String, weeks: Long, priority: RacePriority) =
+            SeasonRace(
+                id,
+                RaceGoal(RaceDistance.TEN_K, id, today.plusWeeks(weeks), GoalMode.FINISH, null),
+                priority,
+            )
+        // The saved goal is already the season's main race.
+        assertEquals("Upgrade Half", season.season().races.single().title)
+        season.saveRace(race("upgrade-tune-up", 6, RacePriority.C), today)
+        season.saveProject(
+            ClimbingProject(
+                "upgrade-project", "North wall slab", null, "North wall", "",
+                today.atTime(18, 0).toInstant(ZoneOffset.UTC), false,
+                listOf(ClimbingProblemRef("upgrade-climb", "p3")),
+            )
+        )
+        season.saveClimb(PlannedClimb("upgrade-planned-climb", today.plusDays(3), "Easy"))
+        val at = today.atTime(9, 0).toInstant(ZoneOffset.UTC)
+        season.saveCheckIn(CheckIn("upgrade-check-in", at, today, Feeling.MILD, setOf(FeelingFactor.GRIP)))
+        season.saveAdjustment(
+            AcceptedAdjustment(
+                "upgrade-adjustment", "upgrade-check-in", at, AcceptedAdjustment.Target.CLIMB,
+                "upgrade-planned-climb", today.plusDays(3), AcceptedAdjustment.Option.LIGHTER, null,
+            )
+        )
+    }
+
+    private fun assertSeason() {
+        val season = SqliteSeason(AndroidSqlConnection.forApplication(context))
+        assertEquals(
+            setOf("Upgrade Half" to RacePriority.A, "upgrade-tune-up" to RacePriority.C),
+            season.season().races.map { it.title to it.priority }.toSet(),
+        )
+        assertEquals(
+            listOf(ClimbingProblemRef("upgrade-climb", "p3")),
+            season.projects().single().problems,
+        )
+        val goal = season.season().races.single { it.priority == RacePriority.A }.goal
+        assertEquals(GoalMode.TARGET_TIME to 7199L, goal.mode() to goal.targetTime()!!.seconds)
+        assertEquals(goal, SqliteUserPreferencesRepository(context).load().orElseThrow().raceGoal())
+        assertEquals("upgrade-race-run", FeatureStore(context).results().single { it.id() == "upgrade-race-result" }.activityId())
+        assertEquals("upgrade-planned-climb", season.climbs().single().id)
+        assertEquals("upgrade-check-in", season.adjustments().single().checkInId)
+        assertEquals(Feeling.MILD, season.checkIns().single().feeling)
+    }
+
     private fun assertCorrectionsAndUnfinishedWork() {
         val activities = SqliteActivities(AndroidSqlConnection.forApplication(context), Instant::now)
         val corrected = FeatureStore(context).activities().single { it.id() == "upgrade-corrected" }
@@ -304,6 +358,15 @@ class UpgradePathTest {
         ))
         coaching.saveResponse(RunExecution(runId, done.id(), "upgrade-original", null, null, "Retained response"))
         SupportStore(context).dream(runId, 7000.0)
+        // A race already run, recorded the way 0.29 knows it: a run with a result.
+        val raced = today.minusWeeks(3)
+        val gun = raced.atTime(10, 0).toInstant(ZoneOffset.UTC)
+        store.upsertManualActivity(ActivityRecord(
+            "upgrade-race-run", SourceIdentity("manual", "upgrade-race-run", null), gun, gun.plusSeconds(3120), ZoneOffset.UTC, ZoneOffset.UTC,
+            10000.0, null, null, null, null, null, 8.0, "Synthetic upgrade race", emptyList(), emptyList(), null, null,
+        ))
+        store.saveResult(RecordedResult("upgrade-race-result", PerformanceDistance.TEN_K, Duration.ofSeconds(3120), raced,
+            "Upgrade 10K", ResultSource.MANUAL, "upgrade-race-run", null))
         for (id in listOf("upgrade-legacy-decided", "upgrade-legacy-open")) {
             val review = WeeklyCoaching.Review(id, "upgrade-active", today.minusDays(7), 2, 1, 7.0, 0, 7.0,
                 emptyList(), emptyList(), "Legacy recommendation", listOf(WeeklyCoaching.Choice("keep", "Keep original plan", emptyList())))

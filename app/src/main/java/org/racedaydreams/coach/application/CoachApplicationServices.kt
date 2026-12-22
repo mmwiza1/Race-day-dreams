@@ -94,6 +94,7 @@ class CoachApplicationServices(app: Application, scope: CoroutineScope, savedDra
     val profile = shared.profile
     val baseline = BaselineCoordinator(shared.baseline)
     val runningPlan = shared.runningPlan
+    val checkIns = shared.checkIns
     val runningEvidence = shared.runningEvidence
     val preparation = shared.preparation
     val strength = shared.strength

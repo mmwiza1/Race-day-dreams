@@ -7,7 +7,7 @@
 # manifest by the caller); CANDIDATE is the exact production-signed file that will be published.
 # Neither APK is modified, re-signed or made debuggable. On a connected rootable emulator:
 #   1. both APKs are the same package, signed by the pinned certificate, and the version rises;
-#   2. BASELINE is installed, seeded with representative user data (FIXTURE: the data directory
+#   2. BASELINE is installed and launched empty to learn its database schema, then seeded with representative user data (FIXTURE: the data directory
 #      written by the seeding upgrade test) and launched once;
 #   3. CANDIDATE is installed with `adb install -r` (no uninstall): same uid, same first-install
 #      time, new versionCode, and every database row, preference and diagnostic event unchanged;
@@ -56,22 +56,6 @@ test "$(adb shell id -u | tr -d '\r')" = 0 || fail 'the emulator does not provid
 adb uninstall "$pkg" >/dev/null 2>&1 || true
 adb install "$baseline" | grep -q Success || fail 'the baseline did not install'
 data=/data/data/$pkg
-mkdir -p "$work/fixture"
-tar -xzf "$fixture" -C "$work/fixture"
-adb shell am force-stop "$pkg"
-for part in databases shared_prefs files no_backup; do
-    if [ -d "$work/fixture/$part" ]; then
-        adb shell rm -rf "$data/$part"
-        adb push "$work/fixture/$part" "$data/" >/dev/null
-    fi
-done
-uid=$(adb shell stat -c %u "$data" | tr -d '\r')
-context=$(adb shell ls -Zd "$data" | tr -d '\r' | awk '{print $1}')
-adb shell chown -R "$uid:$uid" "$data/databases" "$data/shared_prefs"
-for part in files no_backup; do
-    adb shell "if [ -d $data/$part ]; then chown -R $uid:$uid $data/$part && chcon -R $context $data/$part; fi"
-done
-adb shell chcon -R "$context" "$data/databases" "$data/shared_prefs"
 
 activity=$(adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER "$pkg" |
     tr -d '\r' | tail -n 1)
@@ -106,6 +90,27 @@ package_field() {
     adb shell dumpsys package "$pkg" | tr -d '\r' |
         sed -n "s/^ *$1=\(.*\)$/\1/p" | sed 's/ [a-zA-Z]*=.*//' | head -n 1
 }
+
+# The seed is written by this source, which may use a newer schema than the published app. Give the
+# published app data in its own schema, so the candidate's real migration is what gets tested.
+launch "empty baseline $old_code"
+mkdir -p "$work/empty" "$work/fixture"
+adb pull "$data/databases" "$work/empty/" >/dev/null
+tar -xzf "$fixture" -C "$work/fixture"
+python3 "$root/scripts/upgrade-snapshot.py" match-schema "$work/fixture" "$work/empty"
+for part in databases shared_prefs files no_backup; do
+    if [ -d "$work/fixture/$part" ]; then
+        adb shell rm -rf "$data/$part"
+        adb push "$work/fixture/$part" "$data/" >/dev/null
+    fi
+done
+uid=$(adb shell stat -c %u "$data" | tr -d '\r')
+context=$(adb shell ls -Zd "$data" | tr -d '\r' | awk '{print $1}')
+adb shell chown -R "$uid:$uid" "$data/databases" "$data/shared_prefs"
+for part in files no_backup; do
+    adb shell "if [ -d $data/$part ]; then chown -R $uid:$uid $data/$part && chcon -R $context $data/$part; fi"
+done
+adb shell chcon -R "$context" "$data/databases" "$data/shared_prefs"
 
 launch "baseline $old_code"
 pull baseline

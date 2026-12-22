@@ -244,23 +244,25 @@ private constructor(
                     backupDocuments,
                     SqliteRaceChecklist(database),
                     runningSupport,
-                    org.racedaydreams.coach.climbing.SharedBoulderingCoordinator(
-                        database,
-                        scope,
-                        now,
-                        { at ->
-                            val instant =
-                                kotlinx.datetime.Instant.fromEpochSeconds(
-                                    at.getEpochSecond(),
-                                    at.getNano(),
+                    org.racedaydreams.coach.climbing
+                        .SharedBoulderingCoordinator(
+                            database,
+                            scope,
+                            now,
+                            { at ->
+                                val instant =
+                                    kotlinx.datetime.Instant.fromEpochSeconds(
+                                        at.getEpochSecond(),
+                                        at.getNano(),
+                                    )
+                                Offsets.ofTotalSeconds(
+                                    TimeZone.currentSystemDefault().offsetAt(instant).totalSeconds
                                 )
-                            Offsets.ofTotalSeconds(
-                                TimeZone.currentSystemDefault().offsetAt(instant).totalSeconds
-                            )
-                        },
-                        newId,
-                        io,
-                    ),
+                            },
+                            newId,
+                            io,
+                        )
+                        .also { it.onChanged = { services.operations.refresh() } },
                     draft,
                 )
             } catch (failure: Throwable) {

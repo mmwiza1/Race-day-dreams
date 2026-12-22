@@ -124,6 +124,22 @@ internal object QualityWorkouts {
             Template.PROGRESSION -> Shape(1.0, 0, 2, 3, 4, 5.0, WorkoutCategory.PROGRESSION_RUN)
         }
 
+    /** 0.30: the shortest day on which [template]'s smallest dose fits, in km. */
+    fun minimumKm(template: Template): Double =
+        when (template) {
+            Template.THRESHOLD -> 4.1
+            Template.PROGRESSION -> 6.0
+            else -> {
+                val s = shape(template)
+                val recoveries = if (template == Template.MARATHON_PACE) 0 else s.minReps - 1
+                val km =
+                    2.5 +
+                        s.minReps * s.repKm +
+                        recoveries * s.recoverySeconds * RECOVERY_KM_PER_SECOND
+                kotlin.math.ceil(km * 10) / 10
+            }
+        }
+
     /** About how far a recovery jog covers, for fitting a session into its planned distance. */
     private const val RECOVERY_KM_PER_SECOND = .18 / 60
 

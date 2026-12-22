@@ -33,10 +33,13 @@ fun SharedStrengthTodayScreen(
     unfinished: List<org.racedaydreams.domain.presentation.UnfinishedWork> = emptyList(),
     startedOn: (org.racedaydreams.domain.time.Instant) -> String = { dateLabel },
     openUnfinished: (org.racedaydreams.domain.presentation.UnfinishedWork.Kind) -> Unit = {},
+    /** 0.30: check-in changes, climbing and coordination notes, as on the running Home. */
+    notes: @Composable () -> Unit = {},
 ) {
     CoachPage {
         TodayHeader(dateLabel)
         UnfinishedWorkCard(unfinished, startedOn, openUnfinished)
+        notes()
         // One hero answers what, how long and how to start; logging after the fact is secondary.
         HeroSurface(
             Discipline.STRENGTH,

@@ -30,6 +30,8 @@ class CoachOperationRunner(
     private val readSnapshot: suspend () -> CoachUiState,
     private val ioDispatcher: CoroutineDispatcher = applicationIoDispatcher(),
     private val preserveHealthAccess: Boolean = false,
+    /** Puts saved data right before it is shown; true when the snapshot must be read again. */
+    private val repair: (CoachUiState) -> Boolean = { false },
 ) {
     private val mutex = Mutex()
     private val externalGeneration = MutableStateFlow(0L)
@@ -181,7 +183,8 @@ class CoachOperationRunner(
                 if (first) "initial_dashboard_load" else "dashboard_snapshot",
                 context = mapOf("thread" to "background"),
             ) {
-                readSnapshot()
+                val read = readSnapshot()
+                if (withContext(ioDispatcher) { repair(read) }) readSnapshot() else read
             }
         snapshotsPublished++
         update {

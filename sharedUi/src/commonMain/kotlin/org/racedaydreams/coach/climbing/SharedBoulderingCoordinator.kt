@@ -4,12 +4,15 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import org.racedaydreams.coach.application.applicationIoDispatcher
 import org.racedaydreams.domain.climbing.*
+import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
+import org.racedaydreams.domain.diagnostics.Diagnostics
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.Instants
 import org.racedaydreams.domain.time.LocalDate
 import org.racedaydreams.domain.time.ZoneOffset
 import org.racedaydreams.storage.SqlDatabase
 import org.racedaydreams.storage.SqliteClimbing
+import org.racedaydreams.storage.SqliteSeason
 
 data class BoulderingState(
     val loading: Boolean = true,
@@ -19,12 +22,35 @@ data class BoulderingState(
     val gradeSystem: GradeSystem = GradeSystem.V_SCALE,
     /** A saved session being corrected; kept in memory until saved or cancelled. */
     val editing: ClimbingDraft? = null,
+    /** 0.30: problems followed across sessions, and climbing days planned ahead. */
+    val projects: List<ClimbingProject> = emptyList(),
+    val planned: List<PlannedClimb> = emptyList(),
+    /** Project choices made while correcting a saved session; written only when it is saved. */
+    val pendingLinks: Map<String, String?> = emptyMap(),
     val busy: Boolean = false,
     val message: String? = null,
     val error: String? = null,
 ) {
     /** What the session and review screens edit. */
     fun target(): ClimbingDraft? = editing ?: draft
+
+    fun projectOf(sessionId: String, problemId: String): ClimbingProject? =
+        if (sessionId == editing?.id && problemId in pendingLinks)
+            projects.firstOrNull { it.id == pendingLinks[problemId] }
+        else {
+            val ref = ClimbingProblemRef(sessionId, problemId)
+            projects.firstOrNull { ref in it.problems }
+        }
+
+    /** Whether [projectId] has a recorded try before this problem, so it cannot be a flash. */
+    fun triedBefore(projectId: String, problemId: String?): Boolean {
+        val target = target() ?: return false
+        val project = projects.firstOrNull { it.id == projectId } ?: return false
+        return target.problems
+            .takeWhile { it.id != problemId }
+            .any { projectOf(target.id, it.id)?.id == projectId } ||
+            ClimbingProjectHistory.triedBefore(project, sessions, target.startedAt, target.id)
+    }
 }
 
 /**
@@ -47,6 +73,10 @@ class SharedBoulderingCoordinator(
     private val io: CoroutineDispatcher = applicationIoDispatcher(),
 ) {
     private val repository = SqliteClimbing(database)
+    private val season = SqliteSeason(database)
+
+    /** Told after saved climbing changes, so Home and Calendar show them. */
+    var onChanged: () -> Unit = {}
     private val mutable = MutableStateFlow(BoulderingState())
     val state: StateFlow<BoulderingState> = mutable.asStateFlow()
     private var persistJob: Job? = null
@@ -66,6 +96,7 @@ class SharedBoulderingCoordinator(
                     withContext(io) {
                         Triple(repository.sessions(), repository.draft(), repository.gradeSystem())
                     }
+                val (projects, planned) = withContext(io) { season.projects() to season.climbs() }
                 if (generation != started) {
                     // Something changed while reading: read again rather than overwrite it.
                     refresh()
@@ -77,6 +108,8 @@ class SharedBoulderingCoordinator(
                         sessions = loaded.first,
                         draft = loaded.second,
                         gradeSystem = loaded.third,
+                        projects = projects,
+                        planned = planned,
                         error = null,
                     )
                 }
@@ -129,10 +162,13 @@ class SharedBoulderingCoordinator(
     /** Opens a saved session for correction without touching any unsaved draft. */
     fun edit(sessionId: String) {
         val session = mutable.value.sessions.firstOrNull { it.id == sessionId } ?: return
-        mutable.update { it.copy(editing = ClimbingDraft.from(session), error = null) }
+        mutable.update {
+            it.copy(editing = ClimbingDraft.from(session), pendingLinks = emptyMap(), error = null)
+        }
     }
 
-    fun cancelEdit() = mutable.update { it.copy(editing = null, error = null) }
+    fun cancelEdit() =
+        mutable.update { it.copy(editing = null, pendingLinks = emptyMap(), error = null) }
 
     fun setLocation(value: String) = change(debounce = true) { it.copy(location = value) }
 
@@ -144,6 +180,117 @@ class SharedBoulderingCoordinator(
             problems =
                 if (replaced.any { it.id == problem.id }) replaced else draft.problems + problem
         )
+    }
+
+    /** Saves the problem and which project it belongs to; null means none. */
+    fun saveProblem(problem: ClimbingProblem, projectId: String?) {
+        saveProblem(problem)
+        val current = mutable.value
+        val target = current.target()?.takeIf { t -> t.problems.any { it.id == problem.id } }
+        if (target == null || current.projectOf(target.id, problem.id)?.id == projectId) return
+        if (current.editing != null)
+            mutable.update { it.copy(pendingLinks = it.pendingLinks + (problem.id to projectId)) }
+        else store("link") { link(target.id, problem.id, projectId) }
+    }
+
+    private fun link(sessionId: String, problemId: String, projectId: String?) {
+        val ref = ClimbingProblemRef(sessionId, problemId)
+        val projects = season.projects()
+        // Saving into one project takes the climb out of any other.
+        val to = projects.firstOrNull { it.id == projectId }
+        if (to != null) {
+            if (ref !in to.problems) season.saveProject(to.copy(problems = to.problems + ref))
+        } else
+            projects
+                .firstOrNull { ref in it.problems }
+                ?.let { season.saveProject(it.copy(problems = it.problems - ref)) }
+    }
+
+    /** The session keeps the climb; only the project lets go of it. */
+    fun unlink(projectId: String, sessionId: String, problemId: String) =
+        store("unlink") {
+            season
+                .projects()
+                .firstOrNull { it.id == projectId }
+                ?.let {
+                    season.saveProject(
+                        it.copy(problems = it.problems - ClimbingProblemRef(sessionId, problemId))
+                    )
+                }
+        }
+
+    fun createProject(name: String, grade: ClimbingGrade?, venue: String, notes: String): String {
+        val id = newId()
+        val at = now()
+        saveProject(ClimbingProject(id, name, grade, venue, notes, at, false, emptyList()))
+        return id
+    }
+
+    fun saveProject(project: ClimbingProject) =
+        store("save_project") {
+            // The stored links win: they may have changed since this copy was read.
+            val links = season.projects().firstOrNull { it.id == project.id }?.problems
+            season.saveProject(project.copy(problems = links ?: project.problems))
+        }
+
+    fun deleteProject(id: String) = store("delete_project") { season.deleteProject(id) }
+
+    fun planClimb(date: LocalDate, note: String) =
+        store("plan_climb") { season.saveClimb(PlannedClimb(newId(), date, note)) }
+
+    fun saveClimb(climb: PlannedClimb) = store("plan_climb") { season.saveClimb(climb) }
+
+    fun removeClimb(id: String) = store("plan_climb") { season.deleteClimb(id) }
+
+    /** Writes one project or plan change, then shows what is stored. */
+    private fun store(action: String, work: () -> Unit) {
+        generation++
+        mutable.update { it.copy(busy = true, error = null) }
+        scope.launch {
+            try {
+                withContext(io) {
+                    Diagnostics.measure(
+                        DiagnosticSubsystem.PERSISTENCE,
+                        "climbing_project",
+                        trigger = "user",
+                        context = mapOf("action" to action),
+                    ) {
+                        work()
+                    }
+                }
+                showSeason()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                mutable.update {
+                    it.copy(
+                        busy = false,
+                        error =
+                            (error as? IllegalArgumentException)?.message
+                                ?: "This was not saved. Try again.",
+                    )
+                }
+            }
+        }
+    }
+
+    private suspend fun showSeason() {
+        val (projects, planned) = withContext(io) { season.projects() to season.climbs() }
+        mutable.update { it.copy(busy = false, projects = projects, planned = planned) }
+        onChanged()
+    }
+
+    /** After a new session: a single climb planned for that day is done. */
+    private fun completePlanned(session: ClimbingSession) {
+        season
+            .climbs()
+            .filter { it.date == session.date() && it.state == PlannedClimb.State.PLANNED }
+            .singleOrNull()
+            ?.let {
+                season.saveClimb(
+                    it.copy(state = PlannedClimb.State.COMPLETED, sessionId = session.id)
+                )
+            }
     }
 
     fun removeProblem(id: String) = change { draft ->
@@ -235,6 +382,13 @@ class SharedBoulderingCoordinator(
                 withContext(io) {
                     if (current.editing != null) repository.update(session)
                     else repository.finish(session)
+                    if (current.editing != null)
+                        current.pendingLinks.forEach { (problem, project) ->
+                            if (session.problems.any { it.id == problem })
+                                link(session.id, problem, project)
+                        }
+                    else completePlanned(session)
+                    season.reconcileClimbing(repository.sessions(), repository.draft())
                 }
                 val sessions = withContext(io) { repository.sessions() }
                 mutable.update {
@@ -243,11 +397,13 @@ class SharedBoulderingCoordinator(
                         sessions = sessions,
                         draft = if (current.editing != null) it.draft else null,
                         editing = null,
+                        pendingLinks = emptyMap(),
                         message =
                             if (current.editing != null) "Session corrected."
                             else "Bouldering session saved.",
                     )
                 }
+                showSeason()
                 saved(session.id)
             } catch (cancelled: CancellationException) {
                 throw cancelled
@@ -266,8 +422,12 @@ class SharedBoulderingCoordinator(
         generation++
         scope.launch {
             persistJob?.cancelAndJoin()
-            withContext(io) { repository.clearDraft() }
+            withContext(io) {
+                repository.clearDraft()
+                season.reconcileClimbing(repository.sessions(), null)
+            }
             mutable.update { it.copy(draft = null, message = "Unsaved session discarded.") }
+            showSeason()
         }
     }
 
@@ -275,11 +435,15 @@ class SharedBoulderingCoordinator(
         generation++
         scope.launch {
             try {
-                withContext(io) { repository.delete(sessionId) }
+                withContext(io) {
+                    repository.delete(sessionId)
+                    season.reconcileClimbing(repository.sessions(), repository.draft())
+                }
                 val sessions = withContext(io) { repository.sessions() }
                 mutable.update {
                     it.copy(sessions = sessions, editing = null, message = "Session deleted.")
                 }
+                showSeason()
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {

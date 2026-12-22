@@ -24,6 +24,26 @@ fun NavGraphBuilder.boulderingGraph(
             openSession = { nav.navigate("bouldering/session") },
             openDetail = { nav.navigate("bouldering/detail/${Uri.encode(it)}") },
             openHistory = { nav.navigate("bouldering/history") },
+            openProjects = { nav.navigate("bouldering/projects") },
+            openProject = { nav.navigate("bouldering/project/${Uri.encode(it)}") },
+        )
+    }
+    composable("bouldering/projects") {
+        SharedClimbingProjects(
+            model(),
+            onBack = { nav.popBackStack() },
+            openProject = { nav.navigate("bouldering/project/${Uri.encode(it)}") },
+            appBarBack = true,
+        )
+    }
+    composable("bouldering/project/{id}") { entry ->
+        SharedClimbingProject(
+            model(),
+            entry.arguments?.getString("id").orEmpty(),
+            ::friendlyDate,
+            onBack = { nav.popBackStack() },
+            openDetail = { nav.navigate("bouldering/detail/${Uri.encode(it)}") },
+            appBarBack = true,
         )
     }
     composable("bouldering/session") {

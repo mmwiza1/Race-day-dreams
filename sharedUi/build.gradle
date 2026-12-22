@@ -28,6 +28,8 @@ kotlin {
             api compose.material3
         }
         commonTest.dependencies { implementation kotlin('test') }
+        // Coordinators are tested against real SQLite on the JVM; test only, never shipped.
+        androidUnitTest.dependencies { implementation 'org.xerial:sqlite-jdbc:3.46.1.3' }
     }
 }
 

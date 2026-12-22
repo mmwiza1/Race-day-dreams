@@ -62,7 +62,7 @@ public final class GymExecutionBackupTest extends AndroidTestCase {
         settings.putSetting("retained", "before export");
         byte[] bytes = export();
         JSONObject envelope = object(bytes);
-        assertEquals(14, envelope.getInt("version"));
+        assertEquals(15, envelope.getInt("version"));
         assertEquals(
                 2,
                 envelope.getJSONObject("data").getJSONObject("strengthEngine").getInt("version"));

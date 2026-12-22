@@ -145,7 +145,7 @@ class SharedBackupEnvelopeTest {
         manifest.verify(receipts)
         val parent =
             org.racedaydreams.storage.UserBackupDataJson.inspect(entries.getValue("app.json"))
-        assertEquals(14, parent.version)
+        assertEquals(15, parent.version)
         assertTrue(parent.snapshot.engine!!.executions.isEmpty())
         val inspectedPackage =
             org.racedaydreams.storage.InspectedBackupPackage.inspect(
@@ -990,6 +990,7 @@ class SharedBackupEnvelopeTest {
             "bodyMeasurements" to 12,
             "detailRetention" to 13,
             "climbing" to 14,
+            "season" to 15,
         )
 
     @Before
@@ -1026,7 +1027,7 @@ class SharedBackupEnvelopeTest {
     fun originalOldCurrentAndSharedExportsPassTheSameCompleteSnapshotValidator() {
         val source = repository.exportUserData()
         assertCoreCaptureMatchesOriginal(source)
-        for (version in 1..14) {
+        for (version in 1..15) {
             val data = JSONObject(source.toString())
             for ((section, minimum) in introduced) if (version < minimum) data.remove(section)
             val bytes = envelope(data, version)
@@ -1116,10 +1117,11 @@ class SharedBackupEnvelopeTest {
         val badRows = JSONObject(before).put("settings", JSONObject().put("invalid", 42))
         val bad =
             listOf(
-                envelope(JSONObject(before), 15),
-                envelope(badRows, 14),
-                envelope(JSONObject(before).apply { remove("detailRetention") }, 14),
-                envelope(JSONObject(before).apply { remove("climbing") }, 14),
+                envelope(JSONObject(before), 16),
+                envelope(badRows, 15),
+                envelope(JSONObject(before).apply { remove("detailRetention") }, 15),
+                envelope(JSONObject(before).apply { remove("climbing") }, 15),
+                envelope(JSONObject(before).apply { remove("season") }, 15),
             )
         for (bytes in bad) {
             assertTrue(runCatching { original.inspect(ByteArrayInputStream(bytes)) }.isFailure)

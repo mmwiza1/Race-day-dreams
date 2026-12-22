@@ -21,6 +21,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import kotlinx.coroutines.CancellationException
 import org.racedaydreams.domain.coaching.PlanFeasibility
+import org.racedaydreams.domain.coaching.goalAt
 import org.racedaydreams.domain.presentation.UnfinishedWork
 import org.racedaydreams.domain.time.Instant
 
@@ -99,13 +100,14 @@ fun UnfinishedWorkCard(
 @Composable
 internal fun HomeFeasibilityNotice(
     state: CoachUiState,
+    today: org.racedaydreams.domain.time.LocalDate,
     editGoal: () -> Unit,
     acknowledge: ((String) -> Unit)?,
 ) {
     val version = state.currentPlan ?: return
-    val goal = version.goalSnapshot().raceGoal()
+    val goal = version.goalAt(today, state.races)
     val assessment =
-        remember(version, state.baseline) {
+        remember(version, state.baseline, goal) {
             PlanFeasibility.assess(
                 version.plan(),
                 goal,

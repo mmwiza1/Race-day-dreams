@@ -181,13 +181,32 @@ internal fun IosRouteScreen(
                 logPlannedStrength = openDatedGym,
                 activity = openActivity,
                 openExercise = { nav.open(IosRoute.ExerciseProgress(it, "Overview")) },
+                climb = { nav.open(it?.let(IosRoute::BoulderingDetail) ?: IosRoute.Bouldering) },
+                createStrength = { nav.open(IosRoute.Programmes) },
+                openRaces = { nav.open(IosRoute.Races) },
             )
         IosRoute.Plan ->
             AppleRunningPlan(
                 session,
                 openWorkout = { nav.open(IosRoute.Calendar(workoutId = it)) },
                 openStrength = { nav.open(IosRoute.Calendar(strengthDate = it.toString())) },
+                openRaces = { nav.open(IosRoute.Races) },
+                createStrength = { nav.open(IosRoute.Programmes) },
             )
+        IosRoute.Races ->
+            SharedRaceSeason(
+                state,
+                AppleCalendarDates,
+                remember(session) { RaceSeasonActions(session.services.runningPlan) },
+                openRaceDay = { nav.open(IosRoute.RaceDay(it)) },
+                setUpGoal = { nav.open(IosRoute.Plan) },
+            ) { label, value, change ->
+                AppleDateField(label, "$label (YYYY-MM-DD)", value, change)
+            }
+        IosRoute.CheckIn ->
+            SharedCheckIn(state, AppleCalendarDates, session.services.checkIns) {
+                nav.open(IosRoute.Weekly)
+            }
         IosRoute.Weekly -> AppleWeeklyReview(session, state) { nav.open(IosRoute.Plan) }
         IosRoute.Baseline ->
             AppleBaselineSummary(
@@ -383,6 +402,24 @@ internal fun IosRouteScreen(
                 openDetail = { nav.open(IosRoute.BoulderingDetail(it)) },
                 openHistory = { nav.open(IosRoute.BoulderingHistory) },
                 appBarBack = true,
+                openProjects = { nav.open(IosRoute.ClimbingProjects) },
+                openProject = { nav.open(IosRoute.ClimbingProject(it)) },
+            )
+        IosRoute.ClimbingProjects ->
+            org.racedaydreams.coach.climbing.SharedClimbingProjects(
+                session.bouldering,
+                onBack = { nav.back() },
+                openProject = { nav.open(IosRoute.ClimbingProject(it)) },
+                appBarBack = true,
+            )
+        is IosRoute.ClimbingProject ->
+            org.racedaydreams.coach.climbing.SharedClimbingProject(
+                session.bouldering,
+                route.projectId,
+                AppleCalendarDates::label,
+                onBack = { nav.back() },
+                openDetail = { nav.open(IosRoute.BoulderingDetail(it)) },
+                appBarBack = true,
             )
         IosRoute.BoulderingSession ->
             org.racedaydreams.coach.climbing.SharedBoulderingSession(
@@ -427,7 +464,8 @@ internal fun IosRouteScreen(
                 back = { nav.back() },
                 openRun = openActivity,
             )
-        IosRoute.Race ->
+        IosRoute.Race,
+        is IosRoute.RaceDay ->
             SharedRaceDay(
                 state,
                 AppleCalendarDates.today(),
@@ -444,6 +482,8 @@ internal fun IosRouteScreen(
                 routine = { nav.open(IosRoute.Routine(it)) },
                 preparation = session.services.preparation,
                 openExercise = { nav.open(IosRoute.ExerciseProgress(it, "Overview")) },
+                raceId = (route as? IosRoute.RaceDay)?.raceId,
+                allRaces = { nav.open(IosRoute.Races) },
                 checklist = { goal ->
                     SharedRaceChecklist(
                         goal,
@@ -656,6 +696,14 @@ private fun IosHome(
                     { KotlinxReminderCalendar.at(it, TimeZone.currentSystemDefault().id).date },
                     CalendarData::label,
                 ),
+            notes = {
+                StrengthHomeNotes(
+                    state,
+                    today,
+                    { route -> iosQuickRoute(state, route)?.let(nav::open) },
+                    { session.services.checkIns.keepAsPlanned(it) },
+                )
+            },
             partlyDoneThisWeek =
                 org.racedaydreams.coach.StrengthPartialWeek.count(
                     state,
@@ -683,6 +731,7 @@ private fun IosHome(
             unfinished = unfinished,
             openUnfinished = openUnfinished,
             acknowledgeFeasibility = { session.services.settings.acknowledgeFeasibility(it) },
+            keepNote = { session.services.checkIns.keepAsPlanned(it) },
         )
     }
 }
@@ -698,6 +747,10 @@ internal fun iosQuickRoute(state: CoachUiState, route: String): IosRoute? =
             else null
         }
         route == "goals" -> IosRoute.Plan
+        route == "races" -> IosRoute.Races
+        route == "check-in" -> IosRoute.CheckIn
+        route == "calendar" -> IosRoute.Calendar()
+        route == "gym-programme-templates" -> IosRoute.Programmes
         route == "bouldering" -> IosRoute.Bouldering
         route.startsWith("activity/") -> IosRoute.Activity(route.removePrefix("activity/"))
         route.startsWith("gym/session/") -> {

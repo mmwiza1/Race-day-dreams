@@ -4,11 +4,13 @@ import kotlinx.serialization.json.*
 import org.racedaydreams.domain.WorkoutCategory
 import org.racedaydreams.domain.WorkoutSegment
 import org.racedaydreams.domain.coaching.PlanVersion
+import org.racedaydreams.domain.coaching.goalFor
 import org.racedaydreams.domain.execution.RecordingCueCoordinator
 import org.racedaydreams.domain.execution.WorkoutExecutionCoordinator
 import org.racedaydreams.domain.execution.WorkoutExecutionEngine
 import org.racedaydreams.domain.polish.CustomWorkout
 import org.racedaydreams.domain.race.RaceStrategyEngine
+import org.racedaydreams.domain.race.SeasonRace
 import org.racedaydreams.storage.PlannedWorkoutJson
 import org.racedaydreams.storage.SupportArchiveJson
 
@@ -21,12 +23,16 @@ interface RecordingExecution {
 }
 
 /** Existing support payload and step engine for an explicitly selected retained prescription. */
-class PlannedRecordingExecution(version: PlanVersion, workoutId: String, hilly: Boolean = false) :
-    RecordingExecution {
+class PlannedRecordingExecution(
+    version: PlanVersion,
+    workoutId: String,
+    hilly: Boolean = false,
+    races: List<SeasonRace> = emptyList(),
+) : RecordingExecution {
     private val workout =
         version.plan().workouts().firstOrNull { it.id() == workoutId }
             ?: throw IllegalArgumentException("This workout is no longer in the selected plan.")
-    private val goal = version.goalSnapshot().raceGoal()
+    private val goal = version.goalFor(workout, races)
     private val race = workout.category() == WorkoutCategory.RACE
     private val steps =
         if (race) {

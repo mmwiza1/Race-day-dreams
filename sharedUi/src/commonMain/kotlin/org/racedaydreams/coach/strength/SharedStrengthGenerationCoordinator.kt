@@ -5,6 +5,11 @@ import kotlinx.coroutines.flow.*
 import org.racedaydreams.coach.application.applicationIoDispatcher
 import org.racedaydreams.domain.WorkoutCategory
 import org.racedaydreams.domain.coaching.CoachingRepository
+import org.racedaydreams.domain.coaching.PostRaceRecovery
+import org.racedaydreams.domain.coaching.RaceSeasonPlanner
+import org.racedaydreams.domain.race.RacePriority
+import org.racedaydreams.domain.race.RaceSeason
+import org.racedaydreams.domain.race.RaceState
 import org.racedaydreams.domain.settings.PrimaryFocus
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.*
@@ -32,6 +37,7 @@ class SharedStrengthGenerationCoordinator(
     private val user = SqliteStrengthChoices(database)
     private val exclusions = SqliteExerciseExclusions(database)
     private val profiles = SqliteAthleteProfile(database)
+    private val season = SqliteSeason(database)
     private val settings = SqliteSettings(database)
     private val focus = SqlitePrimaryFocus(settings)
     private val mutable = MutableStateFlow(StrengthGenerationState())
@@ -74,6 +80,7 @@ class SharedStrengthGenerationCoordinator(
                 coaching.exercises().filter {
                     ExerciseCatalog.definition(it.id()) != null || it.id() in custom
                 },
+            chosenDays = profiles.load()?.preferences()?.gymDays().orEmpty(),
             favourites =
                 choices.filter { it.favourite() && !it.archived() }.map { it.exerciseId() }.toSet(),
             archived = choices.filter { it.archived() }.map { it.exerciseId() }.toSet(),
@@ -223,9 +230,40 @@ class SharedStrengthGenerationCoordinator(
                     WorkoutCategory.ZONE_2_RUN,
                 )
             val demanding = running.filter { it.category() !in easy }.map { it.date() }.toSet()
+            // 0.30: every race ahead eases the lifting before it, by its priority.
+            val season =
+                if (focus == PrimaryFocus.STRENGTH) RaceSeason(emptyList()) else season.season()
             val race =
                 if (focus == PrimaryFocus.STRENGTH) null
                 else profiles.load()?.raceGoal()?.raceDate()
+            val otherRaces =
+                season
+                    .ahead(today())
+                    .filter { it.date != race }
+                    .associate {
+                        it.date to
+                            when (it.priority) {
+                                RacePriority.A -> 7L
+                                RacePriority.B -> RaceSeasonPlanner.easingDays(it)
+                                RacePriority.C -> 2L
+                            }
+                    }
+            val recoveryDays =
+                season.races
+                    .filter { it.isAhead(today()) || it.state == RaceState.COMPLETED }
+                    .flatMap { finished ->
+                        val days =
+                            PostRaceRecovery.window(
+                                    PostRaceRecovery.CompletedRace(
+                                        finished.date,
+                                        finished.distance,
+                                        finished.effort,
+                                    )
+                                )
+                                ?.easyOnlyDays ?: 0
+                        (1..days).map { finished.date.plusDays(it.toLong()) }
+                    }
+                    .toSet()
             val excluded =
                 exclusions.exclusions().map { it.exerciseId() }.toSet() +
                     user.choices().filter { it.archived() }.map { it.exerciseId() }
@@ -282,6 +320,8 @@ class SharedStrengthGenerationCoordinator(
                                 excluded,
                                 favourites,
                                 recovery,
+                                otherRaces,
+                                recoveryDays,
                             )
                         )
                 }

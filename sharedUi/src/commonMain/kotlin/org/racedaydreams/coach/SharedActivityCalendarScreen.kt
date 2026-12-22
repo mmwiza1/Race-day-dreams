@@ -22,8 +22,11 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import org.racedaydreams.coach.climbing.climbingTime
+import org.racedaydreams.domain.climbing.PlannedClimb
 import org.racedaydreams.domain.presentation.CalendarData
 import org.racedaydreams.domain.time.*
+import org.racedaydreams.domain.wellbeing.AcceptedAdjustment
 
 fun sharedCalendarEntries(
     s: CoachUiState,
@@ -71,23 +74,78 @@ fun sharedCalendarEntries(
                     .associate { it.prescribedSessionId() to it.actualSessionId() }
             CalendarData.withAuthoredGym(d, today, base, authored, links)
         }
-    return if (
-        s.gymProgramme == null &&
-            s.authoredGymProgramme == null &&
-            s.currentPlan == null &&
-            s.profile?.preferences()?.gymDays()?.contains(d.getDayOfWeek()) == true &&
-            entries.none { it.category() == CalendarData.Category.STRENGTH } &&
-            s.strengthPlannedDates.values.none { it == d }
+    return withSeason(s, d, today, entries)
+}
+
+/** 0.30: climbing, races outside the programme, chosen strength days and rested sessions. */
+private fun withSeason(
+    s: CoachUiState,
+    d: LocalDate,
+    today: LocalDate,
+    entries: List<CalendarData.Entry>,
+): List<CalendarData.Entry> {
+    val rested =
+        s.adjustments
+            .filter { !it.reversed && it.option == AcceptedAdjustment.Option.REST }
+            .map { it.targetId }
+            .toSet()
+    val out =
+        entries
+            // UX26-004: a weekday chosen in setup is an intention, never a recorded or due workout.
+            .filterNot { it.label() == "Strength routine" }
+            .map {
+                if (
+                    it.category() == CalendarData.Category.STRENGTH &&
+                        it.id() in rested &&
+                        it.state() != CalendarData.State.COMPLETED
+                )
+                    it.copy(state = CalendarData.State.SKIPPED)
+                else it
+            }
+            .toMutableList()
+    fun add(
+        category: CalendarData.Category,
+        state: CalendarData.State,
+        label: String,
+        id: String? = null,
+    ) {
+        out.removeAll { it.category() == CalendarData.Category.REST }
+        out += CalendarData.Entry(category, state, label, id, null)
+    }
+    if (
+        s.intendedStrengthDay(d, today) &&
+            out.none { it.category() == CalendarData.Category.STRENGTH }
     )
-        entries +
-            CalendarData.Entry(
-                CalendarData.Category.STRENGTH,
-                CalendarData.State.PLANNED,
-                "Strength routine",
-                null,
-                null,
+        add(CalendarData.Category.STRENGTH, CalendarData.State.PLANNED, INTENDED_STRENGTH)
+    s.climbingSessions
+        .filter { it.date() == d }
+        .forEach {
+            add(
+                CalendarData.Category.CLIMB,
+                CalendarData.State.COMPLETED,
+                "Bouldering · ${climbingTime(it.durationSeconds)}",
+                it.id,
             )
-    else entries
+        }
+    s.plannedClimbs
+        .filter { it.date == d && it.state != PlannedClimb.State.COMPLETED }
+        .forEach {
+            add(
+                CalendarData.Category.CLIMB,
+                when {
+                    it.state == PlannedClimb.State.CANCELLED -> CalendarData.State.SKIPPED
+                    d.toEpochDay() < today.toEpochDay() -> CalendarData.State.NOT_COMPLETED
+                    else -> CalendarData.State.PLANNED
+                },
+                "Bouldering",
+            )
+        }
+    if (out.none { it.category() == CalendarData.Category.RACE })
+        s.season
+            .ahead(today)
+            .filter { it.date == d }
+            .forEach { add(CalendarData.Category.RACE, CalendarData.State.PLANNED, it.title) }
+    return out
 }
 
 private fun markerLetter(c: CalendarData.Category) =
@@ -100,6 +158,7 @@ private fun markerLetter(c: CalendarData.Category) =
 private fun markerName(c: CalendarData.Category) =
     when (c) {
         CalendarData.Category.RUN -> "Unclassified run"
+        CalendarData.Category.CLIMB -> "Climbing"
         else -> c.name.lowercase().replaceFirstChar { it.uppercase() }
     }
 
@@ -165,7 +224,7 @@ fun CalendarLegend() {
                 style = MaterialTheme.typography.labelMedium,
             )
             Text(
-                "Running sessions use the running colour and strength sessions the strength colour.",
+                "Running, strength and climbing sessions each use their own colour.",
                 style = MaterialTheme.typography.labelSmall,
             )
             Text(
@@ -187,12 +246,18 @@ fun SharedActivityCalendarScreen(
     dates: CoachCalendarDates,
     distanceLabel: (Double) -> String,
     strengthAction: String = "Log workout",
+    /** 0.30: opens a saved climb, or the bouldering page when the climb is only planned. */
+    climb: (String?) -> Unit = {},
+    /** UX26-004: sets up strength training for the chosen days. */
+    createStrength: () -> Unit = {},
+    openRaces: () -> Unit = {},
     history: @Composable () -> Unit,
 ) {
     var focus by rememberSaveable { mutableStateOf(dates.today().toString()) }
     var showDay by rememberSaveable { mutableStateOf(false) }
     val day = dates.parse(focus)
     val month = state.calendarView == "Month"
+    val open = CalendarLinks(workout, strength, activity, climb, createStrength, openRaces)
     Column(Modifier.fillMaxSize()) {
         ViewSelector(
             listOf("List" to Glyph.LIST, "Week" to Glyph.VOLUME, "Month" to Glyph.CALENDAR),
@@ -258,9 +323,7 @@ fun SharedActivityCalendarScreen(
                                 state,
                                 day,
                                 entries[day].orEmpty(),
-                                workout,
-                                strength,
-                                activity,
+                                open,
                                 dates,
                                 distanceLabel,
                                 strengthAction,
@@ -274,9 +337,7 @@ fun SharedActivityCalendarScreen(
                         state,
                         d,
                         entries[d].orEmpty(),
-                        workout,
-                        strength,
-                        activity,
+                        open,
                         dates,
                         distanceLabel,
                         strengthAction,
@@ -465,14 +526,22 @@ private fun MonthGrid(
     }
 }
 
+/** Where each kind of calendar entry leads. */
+private class CalendarLinks(
+    val workout: (String) -> Unit,
+    val strength: (String) -> Unit,
+    val activity: (String) -> Unit,
+    val climb: (String?) -> Unit,
+    val createStrength: () -> Unit,
+    val races: () -> Unit,
+)
+
 @Composable
 private fun CalendarDay(
     s: CoachUiState,
     d: LocalDate,
     entries: List<CalendarData.Entry>,
-    workout: (String) -> Unit,
-    strength: (String) -> Unit,
-    activity: (String) -> Unit,
+    open: CalendarLinks,
     dates: CoachCalendarDates,
     distanceLabel: (Double) -> String,
     strengthAction: String,
@@ -515,16 +584,7 @@ private fun CalendarDay(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             entries.forEach { entry ->
-                CalendarEntryRow(
-                    s,
-                    d,
-                    entry,
-                    workout,
-                    strength,
-                    activity,
-                    distanceLabel,
-                    strengthAction,
-                )
+                CalendarEntryRow(s, d, entry, open, distanceLabel, strengthAction)
             }
         }
     }
@@ -535,9 +595,7 @@ private fun CalendarEntryRow(
     s: CoachUiState,
     d: LocalDate,
     entry: CalendarData.Entry,
-    workout: (String) -> Unit,
-    strength: (String) -> Unit,
-    activity: (String) -> Unit,
+    open: CalendarLinks,
     distanceLabel: (Double) -> String,
     strengthAction: String,
 ) {
@@ -558,6 +616,7 @@ private fun CalendarEntryRow(
         val volume =
             if (
                 entry.category() == CalendarData.Category.STRENGTH ||
+                    entry.category() == CalendarData.Category.CLIMB ||
                     entry.category() == CalendarData.Category.REST
             )
                 null
@@ -611,13 +670,19 @@ private fun CalendarEntryRow(
         }
         when {
             entry.activityId() != null ->
-                action({ activity(requireNotNull(entry.activityId())) }, text)
+                action({ open.activity(requireNotNull(entry.activityId())) }, text)
+            entry.label() == INTENDED_STRENGTH ->
+                action(open.createStrength, "$INTENDED_STRENGTH · Create one")
+            entry.category() == CalendarData.Category.CLIMB ->
+                action({ open.climb(entry.id()) }, text)
+            entry.category() == CalendarData.Category.RACE && entry.id() == null ->
+                action(open.races, text)
             entry.category() == CalendarData.Category.STRENGTH &&
                 entry.state() == CalendarData.State.PLANNED ->
-                action({ strength(d.toString()) }, "$text · $strengthAction")
+                action({ open.strength(d.toString()) }, "$text · $strengthAction")
             entry.category() == CalendarData.Category.STRENGTH -> plain()
             entry.id() != null && entry.state() != CalendarData.State.SKIPPED ->
-                action({ workout(requireNotNull(entry.id())) }, text)
+                action({ open.workout(requireNotNull(entry.id())) }, text)
             else -> plain()
         }
     }
