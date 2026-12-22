@@ -16,6 +16,10 @@ import org.racedaydreams.domain.baseline.*
 import org.racedaydreams.domain.climbing.*
 import org.racedaydreams.domain.coaching.*
 import org.racedaydreams.domain.strength.*
+import org.racedaydreams.domain.diagnostics.*
+import org.racedaydreams.health.HealthSyncState
+import org.racedaydreams.health.PreferencesHealthSyncStateStore
+import org.racedaydreams.storage.SqliteActivities
 import org.racedaydreams.storage.SqliteClimbing
 import org.racedaydreams.update.ApkVerifier
 import org.racedaydreams.update.InstalledApp
@@ -70,7 +74,11 @@ class UpgradePathTest {
         assertEquals("keep", development.reviewDecision("upgrade-legacy-decided"))
         assertTrue(development.reviewKnown("upgrade-legacy-open"))
         assertEquals(WorkoutDecision.Kind.SKIPPED, development.sessionDecisions().single().kind())
-        assertEquals("upgrade-strength", coaching.strength().single().id())
+        assertEquals(
+            setOf("upgrade-strength", "upgrade-corrected-workout"),
+            coaching.strength().map { it.id() }.toSet(),
+        )
+        assertCorrectionsAndUnfinishedWork()
         assertNotNull(GymProgrammeStore(context).current())
         assertTrue(SupportStore.exportData(ProfileDatabase.get(context).readableDatabase).toString().contains("upgrade-running"))
         assertNotNull(SqliteUserPreferencesRepository(context).load())
@@ -179,11 +187,101 @@ class UpgradePathTest {
             )
         )
         climbing.gradeSystem(GradeSystem.FONTAINEBLEAU)
+        seedCorrectionsAndUnfinishedWork(today)
         context
             .getSharedPreferences(org.racedaydreams.coach.theme.APPEARANCE_PREFERENCES, 0)
             .edit()
             .putBoolean(org.racedaydreams.coach.theme.DYNAMIC_COLOUR, false)
             .commit()
+    }
+
+    /** 0.27/0.28 corrections and exclusions, plus state that only this device holds. */
+    private fun seedCorrectionsAndUnfinishedWork(today: LocalDate) {
+        val database = AndroidSqlConnection.forApplication(context)
+        val start = today.minusDays(5).atTime(7, 0).toInstant(ZoneOffset.UTC)
+        fun run(id: String, provider: String) =
+            ActivityRecord(
+                id, SourceIdentity(provider, "record-$id", null), start, start.plusSeconds(1800),
+                ZoneOffset.UTC, ZoneOffset.UTC, 5000.0, Duration.ofSeconds(1800), null, null, null,
+                null, null, "Synthetic upgrade run", emptyList(), emptyList(), null, null,
+            )
+        val activities = SqliteActivities(database, Instant::now)
+        FeatureStore(context).upsertManualActivity(run("upgrade-corrected", "manual"))
+        activities.correctRun("upgrade-corrected", 5200.0, Duration.ofSeconds(1750))
+        SqliteActivityRepository(context)
+            .applyImport("health-connect", listOf(run("upgrade-deleted-import", "health-connect")), emptyList(), "upgrade-token")
+        activities.deleteRun("upgrade-deleted-import")
+
+        val executions = SqliteGymExecutionRepository(context)
+        val exercise = ExerciseCatalog.definition("bench-press")!!.exercise()
+        fun tick(minutes: Long) =
+            GymExecution.Tick("upgrade-boot", 1_000L + minutes * 60_000, start.plusSeconds(minutes * 60))
+        fun engine(id: String, first: Long) =
+            GymExecutionEngine.start(id, GymExecution.Origin.FREE, null, null, ZoneOffset.UTC, tick(first))
+        fun set(id: String, reps: Int) = StrengthSession.SetEntry(id, reps, 60.0, null, false)
+        val slot = listOf(GymWorkoutDefinition.Slot("bench", exercise, null, null))
+        val corrected = engine("upgrade-corrected-workout", 0)
+        val stored = executions.start(corrected.snapshot())
+        corrected.addExercises(slot, tick(1))
+        corrected.saveSet("bench", set("upgrade-edited-set", 5), tick(2))
+        corrected.saveSet("bench", set("upgrade-removed-set", 9), tick(3))
+        corrected.editSet(GymExecutionSet("bench", exercise, set("upgrade-edited-set", 8)), tick(4))
+        corrected.removeSet("upgrade-removed-set", tick(5))
+        executions.finish(corrected.finish(tick(6), null, "Corrected upgrade workout", true), stored!!.revision())
+        val unfinished = engine("upgrade-unfinished-workout", 10)
+        val open = executions.start(unfinished.snapshot())
+        unfinished.addExercises(slot, tick(11))
+        unfinished.saveSet("bench", set("upgrade-unfinished-set", 6), tick(12))
+        executions.save(unfinished.snapshot(), open!!.revision())
+
+        SqliteUserPreferencesRepository(context).saveDraft(ONBOARDING_DRAFT)
+        val attempt = Instant.now().minusSeconds(7200)
+        PreferencesHealthSyncStateStore(context)
+            .write(
+                HealthSyncState(
+                    lastAttemptAt = attempt,
+                    lastAttemptStatus = "FAILED",
+                    lastTrigger = "upgrade-fixture",
+                    lastSuccessAt = attempt.minusSeconds(86400),
+                    lastFailureAt = attempt,
+                    lastFailureStage = "read-changes",
+                    consecutiveFailures = 2,
+                )
+            )
+        // The preference write is asynchronous; a synchronous commit on the same file waits for it.
+        context.getSharedPreferences(PreferencesHealthSyncStateStore.NAME, 0).edit().commit()
+        Diagnostics.record(
+            DiagnosticSubsystem.HEALTH_CONNECT,
+            "upgrade_fixture",
+            DiagnosticOutcome.FAILED,
+            trigger = "upgrade-fixture",
+        )
+        AndroidDiagnostics.drain()
+    }
+
+    private fun assertCorrectionsAndUnfinishedWork() {
+        val activities = SqliteActivities(AndroidSqlConnection.forApplication(context), Instant::now)
+        val corrected = FeatureStore(context).activities().single { it.id() == "upgrade-corrected" }
+        assertEquals(5200.0, corrected.distanceMetres()!!, 0.0)
+        assertEquals(Duration.ofSeconds(1750), corrected.movingTime())
+        assertEquals(setOf("record-upgrade-deleted-import"), activities.excludedImports("health-connect"))
+        assertEquals("upgrade-token", FeatureStore(context).importToken("health-connect"))
+        val executions = SqliteGymExecutionRepository(context)
+        val workout = executions.load("upgrade-corrected-workout")!!.execution()
+        assertEquals(listOf("upgrade-edited-set" to 8), workout.actualSets().map { it.actual().id() to it.actual().reps() })
+        val events = workout.events().map { it.type() }
+        assertTrue("$events", GymExecution.EventType.SET_EDITED in events && GymExecution.EventType.SET_REMOVED in events)
+        assertEquals(listOf("upgrade-unfinished-workout"), executions.unfinished().map { it.id() })
+        assertEquals(ONBOARDING_DRAFT, SqliteUserPreferencesRepository(context).loadDraft())
+        val state = PreferencesHealthSyncStateStore.read(context)
+        assertEquals("upgrade-fixture" to 2, state.lastTrigger to state.consecutiveFailures)
+        assertTrue(AndroidDiagnostics.events().any { it.operation == "upgrade_fixture" })
+    }
+
+    private companion object {
+        /** The document the goal form writes. */
+        const val ONBOARDING_DRAFT =
+            """{"version":1,"step":2,"distance":"TEN_K","event":false,"raceName":"","raceDate":null,"goalMode":"FINISH","targetTime":"","strategy":"BALANCED","runningDays":["TUESDAY","THURSDAY","SATURDAY"],"runsPerWeek":3,"longRunDay":"SATURDAY","gymDays":[],"scheduleType":"FLEXIBLE","units":"METRIC"}"""
     }
 
     private fun seedTrainingHistory(today: LocalDate, store: FeatureStore, development: DevelopmentStore) {

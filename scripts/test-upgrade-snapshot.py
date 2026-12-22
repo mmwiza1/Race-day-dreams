@@ -29,7 +29,7 @@ class UpgradeSnapshotTest(unittest.TestCase):
     def tearDown(self):
         self.work.cleanup()
 
-    def device(self, name, rows, units='metric', extra='', violate=False):
+    def device(self, name, rows, units='metric', extra='', violate=False, events=(), widget='{}'):
         directory = self.root / name
         (directory / 'databases').mkdir(parents=True)
         (directory / 'shared_prefs').mkdir()
@@ -47,6 +47,9 @@ class UpgradeSnapshotTest(unittest.TestCase):
         (directory / 'shared_prefs' / 'settings.xml').write_text(
             PREFS.format(units=units, extra=extra)
         )
+        (directory / 'no_backup' / 'diagnostics').mkdir(parents=True)
+        (directory / 'no_backup' / 'diagnostics' / 'events.jsonl').write_text('\n'.join(events))
+        (directory / 'no_backup' / 'training-widget.json').write_text(widget)
         output = self.root / f'{name}.json'
         snapshot.snapshot(directory, output)
         return output
@@ -79,6 +82,18 @@ class UpgradeSnapshotTest(unittest.TestCase):
         for after in (changed, removed):
             with self.assertRaises(SystemExit):
                 snapshot.compare(before, after, 'preserved')
+
+    def test_diagnostic_events_are_kept_while_repeats_and_new_events_are_allowed(self):
+        kept = '{"at": "2026-12-01T09:00:00Z", "operation": "run_check"}'
+        repeated = kept[:-1] + ', "repeat": 2, "lastAt": "2026-12-02T09:00:00Z"}'
+        started = '{"at": "2026-12-02T09:00:00Z", "operation": "process_start"}'
+        before = self.device('before', [], events=[kept])
+        after = self.device('after', [], events=[repeated, started], widget='{"day": 2}')
+        snapshot.compare(before, after, 'preserved')
+        lost = self.device('lost', [], events=[started])
+        for changed, mode in ((after, 'identical'), (lost, 'preserved')):
+            with self.assertRaises(SystemExit):
+                snapshot.compare(before, changed, mode)
 
     def test_a_foreign_key_violation_fails_the_snapshot(self):
         with self.assertRaises(SystemExit):

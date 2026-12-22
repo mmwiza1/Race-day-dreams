@@ -24,4 +24,7 @@ and pulled with adb. Data is synthetic. These are not physical-device or iOS ren
 | `12-` and `13-race-readiness` | Component | UX26-003 | Readiness card, and at ×2 text |
 | `14-location-off` | Component | UX26-009 | Denied-location notice |
 | `15-` and `16-beginner-warm-up` | Component | UX26-016 | One warm-up choice; ×1.6 text in dark |
+| `19-gps-run-detail-0.28-baseline` | Screens, side by side | UX26-006, 007 | **Before:** a GPS run on the 0.28 source, top to bottom |
+| `20-gps-run-detail` | Screens, side by side | UX26-006, 007 | The same run on 0.29 |
+| `21-gps-run-detail-200-dark` | Screens, side by side | UX26-006 | The same run at ×2 text in dark |
 | `17-` and `18-progress-week` | Component | UX26-028 | Weekly figures side by side, and stacked at 360 dp and ×1.3 |

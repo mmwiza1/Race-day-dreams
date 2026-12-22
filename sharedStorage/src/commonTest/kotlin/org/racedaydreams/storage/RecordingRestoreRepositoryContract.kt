@@ -60,7 +60,7 @@ abstract class RecordingRestoreRepositoryContract {
                         null,
                         null,
                     ),
-                    i * 100.0,
+                    i * 200.0,
                     i * 20000L,
                     0,
                     false,

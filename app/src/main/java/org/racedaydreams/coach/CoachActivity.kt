@@ -406,11 +406,13 @@ private fun CoachApp(
     val restoreOutcome by model.restoreOutcome.collectAsState()
     restoreOutcome?.let { outcome ->
         AlertDialog(
-            onDismissRequest = { model.restoreOutcome.value = null },
+            // UX26-022: a stray tap beside the result must not hide it; OK and Back close it.
+            properties = androidx.compose.ui.window.DialogProperties(dismissOnClickOutside = false),
+            onDismissRequest = { model.dismissRestoreOutcome() },
             title = { Text(outcome.title) },
             text = { Text(outcome.detail) },
             confirmButton = {
-                TextButton(onClick = { model.restoreOutcome.value = null }) { Text("OK") }
+                TextButton(onClick = { model.dismissRestoreOutcome() }) { Text("OK") }
             },
         )
     }

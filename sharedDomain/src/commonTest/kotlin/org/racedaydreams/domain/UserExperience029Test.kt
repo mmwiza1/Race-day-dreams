@@ -101,6 +101,12 @@ class UserExperience029Test {
             assertTrue(failed.detail.endsWith(BackupText.UNCHANGED), failed.detail)
         }
         assertTrue("integrity" in BackupText.restoreFailed("Backup checksum mismatch").detail)
+        // Android's reader already says that nothing changed; it is said once.
+        assertEquals(
+            "This backup is damaged. ${BackupText.UNCHANGED}",
+            BackupText.restoreFailed("This backup is damaged. Your existing data was not changed.")
+                .detail,
+        )
         assertTrue(
             "Update the app" in
                 BackupText.restoreFailed("This backup version is not supported by this app.").detail

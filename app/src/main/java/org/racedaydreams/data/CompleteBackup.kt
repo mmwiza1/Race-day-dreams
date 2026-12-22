@@ -95,7 +95,8 @@ class CompleteBackup(private val context: Context) {
                     }
                     manifest = JSONObject(bytes.toString("UTF-8"))
                 } else {
-                    val f = files[e.name] ?: error("Unsupported backup entry")
+                    val f =
+                        files[e.name] ?: throw IllegalArgumentException("Unsupported backup entry")
                     val limit =
                         if (e.name == "app.json") BackupManager.MAX_BYTES.toLong()
                         else RecordingArchive.MAX_BYTES + 1024 * 1024
@@ -113,7 +114,7 @@ class CompleteBackup(private val context: Context) {
                 }
                 zip.closeEntry()
             }
-            val m = manifest ?: error("Missing backup manifest")
+            val m = manifest ?: throw IllegalArgumentException("Unsupported/incomplete backup")
             require(
                 m.getString("format") == "rdd-complete-backup" &&
                     m.get("version") is Int &&

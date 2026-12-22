@@ -30,7 +30,17 @@ import org.racedaydreams.domain.storage.DetailRetention
 import org.racedaydreams.recording.AppleRecordingDiagnostics
 import org.racedaydreams.storage.LocalBackupOperations.ReviewedBackup
 import org.racedaydreams.storage.SqliteRecordingInventory
+import platform.Foundation.NSProcessInfo
+import platform.Foundation.NSURL
 import platform.UIKit.UIViewController
+
+/**
+ * UI tests only: `RDD_UI_TEST_BACKUP` (`valid` or `damaged`) stands in for a file chosen in the
+ * system picker. Reviewing, confirming and restoring it are the real steps.
+ */
+private fun uiTestBackup(): String? =
+    if (isUiTestLaunch()) NSProcessInfo.processInfo.environment["RDD_UI_TEST_BACKUP"] as? String
+    else null
 
 /** iOS settings content wired to the real session and system document picker. */
 @Composable
@@ -38,6 +48,7 @@ fun AppleSettingsScreen(
     session: AppleCoachSession<*>,
     presenter: UIViewController,
     onRestore: (ReviewedBackup) -> Unit,
+    onRestoreFailed: (String?) -> Unit,
     lastOpened: MutableState<String?>? = null,
     health: @Composable () -> Unit = {},
 ) {
@@ -104,7 +115,15 @@ fun AppleSettingsScreen(
         importing = true
         message = null
         try {
-            session.backupDocuments.chooseBackup(presenter) { url ->
+            val choose: ((NSURL?) -> Unit) -> Unit = { selected ->
+                val prepared = uiTestBackup()
+                if (prepared == null) session.backupDocuments.chooseBackup(presenter, selected)
+                else
+                    scope.launch {
+                        selected(session.backupDocuments.stageForUiTest(prepared == "damaged"))
+                    }
+            }
+            choose { url ->
                 if (url == null) importing = false
                 else
                     scope.launch {
@@ -113,7 +132,12 @@ fun AppleSettingsScreen(
                         } catch (cancelled: CancellationException) {
                             throw cancelled
                         } catch (failure: Exception) {
-                            message = failure.message ?: "Could not read the backup."
+                            // A parser's position and token text means nothing to a person.
+                            onRestoreFailed(
+                                failure.message.takeUnless {
+                                    failure is kotlinx.serialization.SerializationException
+                                }
+                            )
                         } finally {
                             importing = false
                         }

@@ -23,6 +23,7 @@ import org.racedaydreams.coach.strength.SharedStrengthRecordsScreen
 import org.racedaydreams.coach.strength.SharedTrainingRecoveryContent
 import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.presentation.AthleteLanguage
+import org.racedaydreams.domain.presentation.BackupText
 import org.racedaydreams.domain.presentation.CalendarData
 import org.racedaydreams.domain.settings.PrimaryFocus
 import org.racedaydreams.domain.strength.StrengthMeasurementPolicy
@@ -56,9 +57,13 @@ internal class IosShellServices(
     val preferences: NSUserDefaults,
     /** The last opened Settings section, for this app session only (as in 0.22). */
     val settingsSection: MutableState<String?>,
-    /** The last failed restore's message, shown in Settings. */
-    val restoreError: MutableState<String?>,
 ) {
+    /** Shows what a restore did in a native alert that stays until it is dismissed (UX26-022). */
+    var restoreOutcome: (BackupText.Outcome) -> Unit = {}
+
+    /** UX26-034: whether this process has already looked for a setup left part-way. */
+    var setupResumeChecked = false
+
     /** Restores a reviewed backup (set by the app host once the runtime exists). */
     var restore: (ReviewedBackup) -> Unit = { runCatching { it.close() } }
 
@@ -103,11 +108,11 @@ internal fun IosRouteScreen(
     val openActivity: (String) -> Unit = { nav.open(IosRoute.Activity(it)) }
     when (route) {
         IosRoute.Settings -> {
-            services.restoreError.value?.let { Text(it, Modifier.padding(horizontal = 12.dp)) }
             AppleSettingsScreen(
                 session,
                 presenter,
                 services.restore,
+                onRestoreFailed = { services.restoreOutcome(BackupText.restoreFailed(it)) },
                 lastOpened = services.settingsSection,
             ) {
                 CoachButton("Body measurements and protein") { nav.open(IosRoute.Body) }
@@ -556,7 +561,7 @@ internal fun IosRouteScreen(
                 }
         }
         is IosRoute.Activity -> AppleRunDetails(session, route.activityId, presenter)
-        IosRoute.Home -> IosHome(session, state, nav, chrome)
+        IosRoute.Home -> IosHome(session, state, nav, chrome, services)
     }
 }
 
@@ -566,7 +571,16 @@ private fun IosHome(
     state: CoachUiState,
     nav: IosScreenNavigator,
     chrome: IosChrome,
+    services: IosShellServices,
 ) {
+    // UX26-034: a launch returns to the setup step that was left, as Android's start screen does.
+    LaunchedEffect(state.loading) {
+        if (!state.loading && !services.setupResumeChecked) {
+            services.setupResumeChecked = true
+            if (state.goalSetupUnfinished() && session.recording.status.value == null)
+                nav.open(IosRoute.Plan)
+        }
+    }
     // No Settings while choosing a first focus (as on Android).
     val firstRun = !state.loading && !state.busy && state.primaryFocus == null
     LaunchedEffect(firstRun) { chrome.setSettingsAvailable(!firstRun) }

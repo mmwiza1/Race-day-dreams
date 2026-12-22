@@ -1,0 +1,2013 @@
+{
+  "format": "race-day-dreams-backup",
+  "version": 14,
+  "createdAt": "2026-12-22T02:54:35.845Z",
+  "data": {
+    "storeVersion": 1,
+    "profile": {
+      "goal": {
+        "distance": "HALF_MARATHON",
+        "raceName": "Upgrade Half",
+        "raceDate": "2027-02-10",
+        "mode": "TARGET_TIME",
+        "targetTime": "PT1H59M59S"
+      },
+      "preferences": {
+        "strategy": "BALANCED",
+        "runningDays": [
+          "MONDAY",
+          "TUESDAY",
+          "WEDNESDAY",
+          "THURSDAY",
+          "FRIDAY",
+          "SATURDAY",
+          "SUNDAY"
+        ],
+        "runsPerWeek": 4,
+        "longRunDay": "SUNDAY",
+        "gymDays": [
+          "TUESDAY",
+          "FRIDAY"
+        ],
+        "scheduleType": "FLEXIBLE",
+        "units": "METRIC"
+      },
+      "performanceEligible": false
+    },
+    "draft": "{\"version\":1,\"step\":2,\"distance\":\"TEN_K\",\"event\":false,\"raceName\":\"\",\"raceDate\":null,\"goalMode\":\"FINISH\",\"targetTime\":\"\",\"strategy\":\"BALANCED\",\"runningDays\":[\"TUESDAY\",\"THURSDAY\",\"SATURDAY\"],\"runsPerWeek\":3,\"longRunDay\":\"SATURDAY\",\"gymDays\":[],\"scheduleType\":\"FLEXIBLE\",\"units\":\"METRIC\"}",
+    "manualBaseline": {
+      "weeklyDistanceKm": 25,
+      "runsPerWeek": 4,
+      "longestRunKm": 12,
+      "recent5k": "PT27M",
+      "recent10k": null,
+      "recentHalf": null,
+      "easyPaceSecondsPerKm": 390,
+      "consistentWeeks": 8
+    },
+    "manualBaselineRecordedAt": "2026-12-22T02:54:19.985Z",
+    "activities": [
+      {
+        "id": "upgrade-running",
+        "source": {
+          "provider": "manual",
+          "recordId": "upgrade-running",
+          "originPackage": null
+        },
+        "start": "2026-11-15T09:00:00Z",
+        "end": "2026-11-15T09:45:00Z",
+        "startOffset": "Z",
+        "endOffset": "Z",
+        "distanceMetres": 7000,
+        "movingTime": null,
+        "averageHeartRate": null,
+        "maxHeartRate": null,
+        "elevationGainMetres": null,
+        "cadence": null,
+        "rpe": 3,
+        "notes": "Synthetic upgrade run",
+        "samples": [],
+        "laps": [],
+        "plannedWorkoutId": "upgrade-completed",
+        "shoeId": "upgrade-shoe"
+      },
+      {
+        "id": "upgrade-corrected",
+        "source": {
+          "provider": "manual",
+          "recordId": "record-upgrade-corrected",
+          "originPackage": null
+        },
+        "start": "2026-11-13T07:00:00Z",
+        "end": "2026-11-13T07:30:00Z",
+        "startOffset": "Z",
+        "endOffset": "Z",
+        "distanceMetres": 5200,
+        "movingTime": "PT29M10S",
+        "averageHeartRate": null,
+        "maxHeartRate": null,
+        "elevationGainMetres": null,
+        "cadence": null,
+        "rpe": null,
+        "notes": "Synthetic upgrade run",
+        "samples": [],
+        "laps": [],
+        "plannedWorkoutId": null,
+        "shoeId": "upgrade-shoe"
+      }
+    ],
+    "shoes": [
+      {
+        "id": "upgrade-shoe",
+        "brand": "Upgrade test shoe",
+        "model": "Daily trainer",
+        "purchaseDate": "2026-08-30",
+        "startingDistanceMetres": 120000,
+        "retired": false,
+        "notes": "Synthetic upgrade fixture",
+        "defaultShoe": true
+      }
+    ],
+    "results": [],
+    "bestEfforts": [],
+    "annotations": [
+      {
+        "provider": "manual",
+        "recordId": "record-upgrade-corrected",
+        "notes": "Synthetic upgrade run",
+        "rpe": null,
+        "shoeId": "upgrade-shoe"
+      },
+      {
+        "provider": "manual",
+        "recordId": "upgrade-running",
+        "notes": "Synthetic upgrade run",
+        "rpe": 3,
+        "shoeId": "upgrade-shoe"
+      }
+    ],
+    "settings": {
+      "baseline.reviewed": "true",
+      "import.excluded.health-connect\/record-upgrade-deleted-import": "2026-12-22T02:54:32.713Z"
+    },
+    "plannedWorkouts": [
+      {
+        "workout": {
+          "id": "upgrade-completed",
+          "date": "2026-11-15",
+          "category": "EASY_RUN",
+          "distanceKm": 7,
+          "duration": null,
+          "segments": [],
+          "note": "Completed prescription"
+        },
+        "revision": 1
+      },
+      {
+        "workout": {
+          "id": "upgrade-future",
+          "date": "2026-11-20",
+          "category": "LONG_RUN",
+          "distanceKm": 8,
+          "duration": null,
+          "segments": [],
+          "note": "Current prescription"
+        },
+        "revision": 2
+      }
+    ],
+    "assessments": [],
+    "trainingPlans": [],
+    "planAdjustments": [],
+    "coaching": {
+      "version": 1,
+      "run_feedback": [],
+      "run_responses": [
+        {
+          "activity_id": "upgrade-running",
+          "planned_workout_id": "upgrade-completed",
+          "plan_version_id": "upgrade-original",
+          "payload": "{\"activityId\":\"upgrade-running\",\"plannedWorkoutId\":\"upgrade-completed\",\"planVersionId\":\"upgrade-original\",\"completedReps\":null,\"recoveriesCompleted\":null,\"notes\":\"Retained response\",\"steps\":[]}"
+        }
+      ],
+      "coach_proposals": [],
+      "coach_current_plan": [
+        {
+          "id": "1",
+          "version_id": "upgrade-active"
+        }
+      ],
+      "coach_plan_versions": [
+        {
+          "id": "upgrade-original",
+          "plan_id": "upgrade-plan",
+          "version": "1",
+          "payload": "{\"id\":\"upgrade-original\",\"planId\":\"upgrade-plan\",\"version\":1,\"createdAt\":\"2026-11-17T12:00:00Z\",\"reason\":\"Original\",\"goal\":{\"goal\":{\"distance\":\"HALF_MARATHON\",\"raceName\":\"Upgrade Half\",\"raceDate\":\"2027-02-10\",\"mode\":\"TARGET_TIME\",\"targetTime\":\"PT1H59M59S\"},\"preferences\":{\"strategy\":\"BALANCED\",\"runningDays\":[\"MONDAY\",\"TUESDAY\",\"WEDNESDAY\",\"THURSDAY\",\"FRIDAY\",\"SATURDAY\",\"SUNDAY\"],\"runsPerWeek\":4,\"longRunDay\":\"SUNDAY\",\"gymDays\":[\"TUESDAY\",\"FRIDAY\"],\"scheduleType\":\"FLEXIBLE\",\"units\":\"METRIC\"},\"performanceEligible\":false},\"evidence\":\"Fixture\",\"start\":\"2026-11-11\",\"end\":\"2027-02-10\",\"phases\":[],\"workouts\":[{\"id\":\"upgrade-completed\",\"date\":\"2026-11-15\",\"category\":\"EASY_RUN\",\"distanceKm\":7.0,\"duration\":null,\"segments\":[],\"note\":\"Completed prescription\"},{\"id\":\"upgrade-skipped\",\"date\":\"2026-11-17\",\"category\":\"EASY_RUN\",\"distanceKm\":5.0,\"duration\":null,\"segments\":[],\"note\":\"Skipped prescription\"},{\"id\":\"upgrade-future\",\"date\":\"2026-11-20\",\"category\":\"LONG_RUN\",\"distanceKm\":9.0,\"duration\":null,\"segments\":[],\"note\":\"Current prescription\"}]}"
+        },
+        {
+          "id": "upgrade-active",
+          "plan_id": "upgrade-plan",
+          "version": "2",
+          "payload": "{\"id\":\"upgrade-active\",\"planId\":\"upgrade-plan\",\"version\":2,\"createdAt\":\"2026-11-18T12:00:00Z\",\"reason\":\"Edited future workout\",\"goal\":{\"goal\":{\"distance\":\"HALF_MARATHON\",\"raceName\":\"Upgrade Half\",\"raceDate\":\"2027-02-10\",\"mode\":\"TARGET_TIME\",\"targetTime\":\"PT1H59M59S\"},\"preferences\":{\"strategy\":\"BALANCED\",\"runningDays\":[\"MONDAY\",\"TUESDAY\",\"WEDNESDAY\",\"THURSDAY\",\"FRIDAY\",\"SATURDAY\",\"SUNDAY\"],\"runsPerWeek\":4,\"longRunDay\":\"SUNDAY\",\"gymDays\":[\"TUESDAY\",\"FRIDAY\"],\"scheduleType\":\"FLEXIBLE\",\"units\":\"METRIC\"},\"performanceEligible\":false},\"evidence\":\"Fixture\",\"start\":\"2026-11-11\",\"end\":\"2027-02-10\",\"phases\":[],\"workouts\":[{\"id\":\"upgrade-completed\",\"date\":\"2026-11-15\",\"category\":\"EASY_RUN\",\"distanceKm\":7.0,\"duration\":null,\"segments\":[],\"note\":\"Completed prescription\"},{\"id\":\"upgrade-future\",\"date\":\"2026-11-20\",\"category\":\"LONG_RUN\",\"distanceKm\":8.0,\"duration\":null,\"segments\":[],\"note\":\"Current prescription\"}]}"
+        }
+      ],
+      "strength_sessions": [
+        {
+          "id": "upgrade-strength",
+          "started_at": "2026-11-18T12:00:00Z",
+          "payload": "{\"id\":\"upgrade-strength\",\"startedAt\":\"2026-11-18T12:00:00Z\",\"offset\":\"Z\",\"duration\":\"PT45M\",\"rpe\":6.0,\"notes\":\"Retained gym session\",\"exercises\":[{\"exercise\":{\"id\":\"back-squat\",\"name\":\"Back Squat\",\"region\":\"LOWER\",\"mode\":\"WEIGHTED\",\"estimate\":true,\"measurement\":\"LOAD_REPS\"},\"sets\":[{\"id\":\"upgrade-set\",\"reps\":5,\"kg\":40.0,\"rpe\":6.0,\"warmUp\":false,\"seconds\":null,\"metres\":null,\"rir\":null}]}]}"
+        },
+        {
+          "id": "upgrade-corrected-workout",
+          "started_at": "2026-11-13T07:00:00Z",
+          "payload": "{\"id\":\"upgrade-corrected-workout\",\"startedAt\":\"2026-11-13T07:00:00Z\",\"offset\":\"Z\",\"duration\":\"PT6M\",\"rpe\":null,\"notes\":\"Corrected upgrade workout\",\"exercises\":[{\"exercise\":{\"id\":\"bench-press\",\"name\":\"Bench Press\",\"region\":\"UPPER\",\"mode\":\"WEIGHTED\",\"estimate\":true,\"measurement\":\"LOAD_REPS\"},\"sets\":[{\"id\":\"upgrade-edited-set\",\"reps\":8,\"kg\":60,\"rpe\":null,\"warmUp\":false,\"seconds\":null,\"metres\":null,\"rir\":null}]}]}"
+        }
+      ],
+      "strength_exercises": [
+        {
+          "id": "custom-upgrade-press",
+          "payload": "{\"id\":\"custom-upgrade-press\",\"name\":\"Upgrade fixture press\",\"region\":\"UPPER\",\"mode\":\"WEIGHTED\",\"estimate\":false,\"measurement\":\"LOAD_REPS\"}"
+        }
+      ]
+    },
+    "development": {
+      "version": 1,
+      "records": [
+        {
+          "kind": "HISTORICAL_PB",
+          "id": "upgrade-historical",
+          "payload": {
+            "id": "upgrade-historical",
+            "exercise": {
+              "id": "back-squat",
+              "name": "Back Squat",
+              "region": "LOWER",
+              "mode": "WEIGHTED",
+              "estimate": true,
+              "measurement": "LOAD_REPS"
+            },
+            "kg": 80,
+            "reps": 5,
+            "date": null,
+            "precision": "UNKNOWN",
+            "notes": "Synthetic upgrade fixture",
+            "seconds": null,
+            "metres": null
+          }
+        },
+        {
+          "kind": "REVIEW_DECISION",
+          "id": "upgrade-legacy-decided",
+          "payload": {
+            "id": "upgrade-legacy-decided",
+            "base": "upgrade-active",
+            "choice": "keep",
+            "result": "upgrade-active"
+          }
+        },
+        {
+          "kind": "SESSION_DECISION",
+          "id": "upgrade-skip",
+          "payload": {
+            "id": "upgrade-skip",
+            "workoutId": "upgrade-skipped",
+            "versionId": "upgrade-active",
+            "originalDate": "2026-11-17",
+            "movedTo": null,
+            "kind": "SKIPPED",
+            "at": "2026-11-18T12:00:00Z"
+          }
+        },
+        {
+          "kind": "WEEKLY_REVIEW",
+          "id": "upgrade-legacy-decided",
+          "payload": {
+            "id": "upgrade-legacy-decided",
+            "base": "upgrade-active",
+            "week": "2026-11-11",
+            "planned": 2,
+            "completed": 1,
+            "km": 7,
+            "strength": 0,
+            "longest": 7,
+            "observations": [],
+            "channels": [],
+            "recommendation": "Legacy recommendation",
+            "choices": [
+              {
+                "id": "keep",
+                "label": "Keep original plan",
+                "replacements": []
+              }
+            ]
+          }
+        },
+        {
+          "kind": "WEEKLY_REVIEW",
+          "id": "upgrade-legacy-open",
+          "payload": {
+            "id": "upgrade-legacy-open",
+            "base": "upgrade-active",
+            "week": "2026-11-11",
+            "planned": 2,
+            "completed": 1,
+            "km": 7,
+            "strength": 0,
+            "longest": 7,
+            "observations": [],
+            "channels": [],
+            "recommendation": "Legacy recommendation",
+            "choices": [
+              {
+                "id": "keep",
+                "label": "Keep original plan",
+                "replacements": []
+              }
+            ]
+          }
+        },
+        {
+          "kind": "WEIGHT",
+          "id": "upgrade-weight-0",
+          "payload": {
+            "id": "upgrade-weight-0",
+            "kg": 72,
+            "at": "2026-11-18T12:00:00Z",
+            "offset": "Z",
+            "provider": "manual",
+            "sourceId": "upgrade-weight-0",
+            "origin": null
+          }
+        },
+        {
+          "kind": "WEIGHT",
+          "id": "upgrade-weight-1",
+          "payload": {
+            "id": "upgrade-weight-1",
+            "kg": 72.2,
+            "at": "2026-11-11T12:00:00Z",
+            "offset": "Z",
+            "provider": "manual",
+            "sourceId": "upgrade-weight-1",
+            "origin": null
+          }
+        },
+        {
+          "kind": "WEIGHT",
+          "id": "upgrade-weight-2",
+          "payload": {
+            "id": "upgrade-weight-2",
+            "kg": 72.4,
+            "at": "2026-11-04T12:00:00Z",
+            "offset": "Z",
+            "provider": "manual",
+            "sourceId": "upgrade-weight-2",
+            "origin": null
+          }
+        },
+        {
+          "kind": "WEIGHT",
+          "id": "upgrade-weight-3",
+          "payload": {
+            "id": "upgrade-weight-3",
+            "kg": 72.6,
+            "at": "2026-10-28T12:00:00Z",
+            "offset": "Z",
+            "provider": "manual",
+            "sourceId": "upgrade-weight-3",
+            "origin": null
+          }
+        }
+      ]
+    },
+    "strengthState": {
+      "version": 2,
+      "choices": [],
+      "acknowledged": [],
+      "exclusions": {
+        "version": 1,
+        "entries": []
+      }
+    },
+    "gymProgramming": {
+      "version": 1,
+      "versions": [
+        {
+          "id": "upgrade-gym",
+          "version": 1,
+          "createdAt": "2026-11-18T12:00:00Z",
+          "reason": "Upgrade fixture",
+          "goal": "SUPPORT_RUNNING",
+          "priority": "RUNNING_FIRST",
+          "experience": "INTERMEDIATE",
+          "days": [
+            "TUESDAY",
+            "FRIDAY"
+          ],
+          "frequency": 2,
+          "equipment": [
+            "full gym"
+          ],
+          "minutes": 45,
+          "effort": "RPE",
+          "start": "2026-11-18",
+          "end": "2026-12-29",
+          "sessions": [
+            {
+              "id": "upgrade-gym-v1-2026-11-20",
+              "date": "2026-11-20",
+              "title": "Full body 1 (upper emphasis)",
+              "exercises": [
+                {
+                  "exerciseId": "bench-press",
+                  "sets": 3,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "seated-cable-row",
+                  "sets": 3,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "lat-pulldown",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "overhead-press",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "lateral-raise",
+                  "sets": 2,
+                  "minReps": 8,
+                  "maxReps": 12,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "dumbbell-curl",
+                  "sets": 2,
+                  "minReps": 8,
+                  "maxReps": 12,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "triceps-pressdown",
+                  "sets": 2,
+                  "minReps": 8,
+                  "maxReps": 12,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                }
+              ],
+              "explanation": "Stable six-week block. This session includes horizontal push, upper-body pull, overhead push, raise, curl, extension work. Selected work supports your running plan. Scheduling uses your available days and running first priority."
+            },
+            {
+              "id": "upgrade-gym-v1-2026-11-24",
+              "date": "2026-11-24",
+              "title": "Full body 2",
+              "exercises": [
+                {
+                  "exerciseId": "romanian-deadlift",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "overhead-press",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "lat-pulldown",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "split-squat",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "single-leg-calf-raise-bodyweight",
+                  "sets": 2,
+                  "minReps": 8,
+                  "maxReps": 12,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "dead-bug",
+                  "sets": 2,
+                  "minReps": 8,
+                  "maxReps": 12,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "seated-cable-row",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                }
+              ],
+              "explanation": "Stable six-week block. This session includes hinge, overhead push, upper-body pull, unilateral, calf, trunk work. Selected work supports your running plan. Scheduling uses your available days and running first priority."
+            },
+            {
+              "id": "upgrade-gym-v1-2026-11-27",
+              "date": "2026-11-27",
+              "title": "Full body 1",
+              "exercises": [
+                {
+                  "exerciseId": "back-squat",
+                  "sets": 3,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "bench-press",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "seated-cable-row",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "split-squat",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "standing-calf-raise",
+                  "sets": 2,
+                  "minReps": 8,
+                  "maxReps": 12,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "plank",
+                  "sets": 2,
+                  "minReps": 0,
+                  "maxReps": 0,
+                  "seconds": 30,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "lat-pulldown",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                }
+              ],
+              "explanation": "Stable six-week block. This session includes squat, horizontal push, upper-body pull, unilateral, calf, trunk work. Selected work supports your running plan. Scheduling uses your available days and running first priority."
+            },
+            {
+              "id": "upgrade-gym-v1-2026-12-01",
+              "date": "2026-12-01",
+              "title": "Full body 2",
+              "exercises": [
+                {
+                  "exerciseId": "romanian-deadlift",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "overhead-press",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "lat-pulldown",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "split-squat",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "single-leg-calf-raise-bodyweight",
+                  "sets": 2,
+                  "minReps": 8,
+                  "maxReps": 12,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "dead-bug",
+                  "sets": 2,
+                  "minReps": 8,
+                  "maxReps": 12,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "seated-cable-row",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                }
+              ],
+              "explanation": "Stable six-week block. This session includes hinge, overhead push, upper-body pull, unilateral, calf, trunk work. Selected work supports your running plan. Scheduling uses your available days and running first priority."
+            },
+            {
+              "id": "upgrade-gym-v1-2026-12-04",
+              "date": "2026-12-04",
+              "title": "Full body 1",
+              "exercises": [
+                {
+                  "exerciseId": "back-squat",
+                  "sets": 3,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "bench-press",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "seated-cable-row",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "split-squat",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "standing-calf-raise",
+                  "sets": 2,
+                  "minReps": 8,
+                  "maxReps": 12,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "plank",
+                  "sets": 2,
+                  "minReps": 0,
+                  "maxReps": 0,
+                  "seconds": 30,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "lat-pulldown",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                }
+              ],
+              "explanation": "Stable six-week block. This session includes squat, horizontal push, upper-body pull, unilateral, calf, trunk work. Selected work supports your running plan. Scheduling uses your available days and running first priority."
+            },
+            {
+              "id": "upgrade-gym-v1-2026-12-08",
+              "date": "2026-12-08",
+              "title": "Full body 2",
+              "exercises": [
+                {
+                  "exerciseId": "romanian-deadlift",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "overhead-press",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "lat-pulldown",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "split-squat",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "single-leg-calf-raise-bodyweight",
+                  "sets": 2,
+                  "minReps": 8,
+                  "maxReps": 12,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "dead-bug",
+                  "sets": 2,
+                  "minReps": 8,
+                  "maxReps": 12,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "seated-cable-row",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                }
+              ],
+              "explanation": "Stable six-week block. This session includes hinge, overhead push, upper-body pull, unilateral, calf, trunk work. Selected work supports your running plan. Scheduling uses your available days and running first priority."
+            },
+            {
+              "id": "upgrade-gym-v1-2026-12-11",
+              "date": "2026-12-11",
+              "title": "Full body 1",
+              "exercises": [
+                {
+                  "exerciseId": "back-squat",
+                  "sets": 3,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "bench-press",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "seated-cable-row",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "split-squat",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "standing-calf-raise",
+                  "sets": 2,
+                  "minReps": 8,
+                  "maxReps": 12,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "plank",
+                  "sets": 2,
+                  "minReps": 0,
+                  "maxReps": 0,
+                  "seconds": 30,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "lat-pulldown",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                }
+              ],
+              "explanation": "Stable six-week block. This session includes squat, horizontal push, upper-body pull, unilateral, calf, trunk work. Selected work supports your running plan. Scheduling uses your available days and running first priority."
+            },
+            {
+              "id": "upgrade-gym-v1-2026-12-15",
+              "date": "2026-12-15",
+              "title": "Full body 2",
+              "exercises": [
+                {
+                  "exerciseId": "romanian-deadlift",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "overhead-press",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "lat-pulldown",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "split-squat",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "single-leg-calf-raise-bodyweight",
+                  "sets": 2,
+                  "minReps": 8,
+                  "maxReps": 12,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "dead-bug",
+                  "sets": 2,
+                  "minReps": 8,
+                  "maxReps": 12,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "seated-cable-row",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                }
+              ],
+              "explanation": "Stable six-week block. This session includes hinge, overhead push, upper-body pull, unilateral, calf, trunk work. Selected work supports your running plan. Scheduling uses your available days and running first priority."
+            },
+            {
+              "id": "upgrade-gym-v1-2026-12-18",
+              "date": "2026-12-18",
+              "title": "Full body 1",
+              "exercises": [
+                {
+                  "exerciseId": "back-squat",
+                  "sets": 3,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "bench-press",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "seated-cable-row",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "split-squat",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "standing-calf-raise",
+                  "sets": 2,
+                  "minReps": 8,
+                  "maxReps": 12,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "plank",
+                  "sets": 2,
+                  "minReps": 0,
+                  "maxReps": 0,
+                  "seconds": 30,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "lat-pulldown",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                }
+              ],
+              "explanation": "Stable six-week block. This session includes squat, horizontal push, upper-body pull, unilateral, calf, trunk work. Selected work supports your running plan. Scheduling uses your available days and running first priority."
+            },
+            {
+              "id": "upgrade-gym-v1-2026-12-22",
+              "date": "2026-12-22",
+              "title": "Full body 2",
+              "exercises": [
+                {
+                  "exerciseId": "romanian-deadlift",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "overhead-press",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "lat-pulldown",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "split-squat",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "single-leg-calf-raise-bodyweight",
+                  "sets": 2,
+                  "minReps": 8,
+                  "maxReps": 12,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "dead-bug",
+                  "sets": 2,
+                  "minReps": 8,
+                  "maxReps": 12,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "seated-cable-row",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                }
+              ],
+              "explanation": "Stable six-week block. This session includes hinge, overhead push, upper-body pull, unilateral, calf, trunk work. Selected work supports your running plan. Scheduling uses your available days and running first priority."
+            },
+            {
+              "id": "upgrade-gym-v1-2026-12-25",
+              "date": "2026-12-25",
+              "title": "Full body 1",
+              "exercises": [
+                {
+                  "exerciseId": "back-squat",
+                  "sets": 3,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "bench-press",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "seated-cable-row",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "split-squat",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "standing-calf-raise",
+                  "sets": 2,
+                  "minReps": 8,
+                  "maxReps": 12,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "plank",
+                  "sets": 2,
+                  "minReps": 0,
+                  "maxReps": 0,
+                  "seconds": 30,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "lat-pulldown",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                }
+              ],
+              "explanation": "Stable six-week block. This session includes squat, horizontal push, upper-body pull, unilateral, calf, trunk work. Selected work supports your running plan. Scheduling uses your available days and running first priority."
+            },
+            {
+              "id": "upgrade-gym-v1-2026-12-29",
+              "date": "2026-12-29",
+              "title": "Full body 2",
+              "exercises": [
+                {
+                  "exerciseId": "romanian-deadlift",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "overhead-press",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "lat-pulldown",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "split-squat",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "single-leg-calf-raise-bodyweight",
+                  "sets": 2,
+                  "minReps": 8,
+                  "maxReps": 12,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "dead-bug",
+                  "sets": 2,
+                  "minReps": 8,
+                  "maxReps": 12,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 60,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                },
+                {
+                  "exerciseId": "seated-cable-row",
+                  "sets": 2,
+                  "minReps": 6,
+                  "maxReps": 10,
+                  "seconds": null,
+                  "metres": null,
+                  "minRpe": 6,
+                  "maxRpe": 7,
+                  "rest": 90,
+                  "intent": "Choose a manageable load or variation within the effort range; progression is optional.",
+                  "referenceKg": null
+                }
+              ],
+              "explanation": "Stable six-week block. This session includes hinge, overhead push, upper-body pull, unilateral, calf, trunk work. Selected work supports your running plan. Scheduling uses your available days and running first priority."
+            }
+          ],
+          "tradeoffs": [
+            "The Friday session uses an upper-body emphasis in week 1 because it is the same day as long run on Friday. Lower-body work stays in your other sessions."
+          ]
+        }
+      ],
+      "current": "upgrade-gym:v1",
+      "decisions": []
+    },
+    "support": {
+      "version": 1,
+      "rows": [
+        {
+          "kind": "dream",
+          "id": "upgrade-running",
+          "payload": {
+            "version": 1,
+            "route": "berlin-2014-geo-v1",
+            "start": 17321.234150678145,
+            "distance": 7000,
+            "assignedAt": "2026-12-22T02:54:23.699Z"
+          }
+        }
+      ]
+    },
+    "release08": {
+      "version": 1,
+      "rows": []
+    },
+    "strengthEngine": {
+      "version": 2,
+      "workouts": [],
+      "preferences": [],
+      "executions": [
+        {
+          "revision": 2,
+          "snapshot": {
+            "version": 1,
+            "id": "upgrade-corrected-workout",
+            "origin": "FREE",
+            "prescription": null,
+            "source": null,
+            "startedAt": "2026-11-13T07:00:00Z",
+            "offset": "Z",
+            "status": "FINISHED",
+            "lastTick": {
+              "continuityId": "upgrade-boot",
+              "monotonicMillis": 361000,
+              "wallTime": "2026-11-13T07:06:00Z"
+            },
+            "recordedElapsedMillis": 360000,
+            "activeMillis": 360000,
+            "selectedSlotId": "bench",
+            "slots": [
+              {
+                "id": "bench",
+                "exercise": {
+                  "id": "bench-press",
+                  "name": "Bench Press",
+                  "region": "UPPER",
+                  "mode": "WEIGHTED",
+                  "estimateOneRepMax": true,
+                  "measurement": "LOAD_REPS"
+                },
+                "target": null,
+                "supersetGroup": null
+              }
+            ],
+            "actualSets": [
+              {
+                "slotId": "bench",
+                "exercise": {
+                  "id": "bench-press",
+                  "name": "Bench Press",
+                  "region": "UPPER",
+                  "mode": "WEIGHTED",
+                  "estimateOneRepMax": true,
+                  "measurement": "LOAD_REPS"
+                },
+                "actual": {
+                  "id": "upgrade-edited-set",
+                  "reps": 8,
+                  "kilograms": 60,
+                  "rpe": null,
+                  "warmUp": false,
+                  "durationSeconds": null,
+                  "distanceMetres": null,
+                  "repetitionsInReserve": null
+                }
+              }
+            ],
+            "events": [
+              {
+                "sequence": 0,
+                "type": "WORKOUT_STARTED",
+                "slotId": null,
+                "actualSetId": null,
+                "recordedElapsedMillis": 0,
+                "activeMillis": 0,
+                "observedAt": "2026-11-13T07:00:00Z"
+              },
+              {
+                "sequence": 1,
+                "type": "EXERCISES_ADDED",
+                "slotId": "bench",
+                "actualSetId": null,
+                "recordedElapsedMillis": 60000,
+                "activeMillis": 60000,
+                "observedAt": "2026-11-13T07:01:00Z"
+              },
+              {
+                "sequence": 2,
+                "type": "SET_SAVED",
+                "slotId": "bench",
+                "actualSetId": "upgrade-edited-set",
+                "recordedElapsedMillis": 120000,
+                "activeMillis": 120000,
+                "observedAt": "2026-11-13T07:02:00Z"
+              },
+              {
+                "sequence": 3,
+                "type": "SET_SAVED",
+                "slotId": "bench",
+                "actualSetId": "upgrade-removed-set",
+                "recordedElapsedMillis": 180000,
+                "activeMillis": 180000,
+                "observedAt": "2026-11-13T07:03:00Z"
+              },
+              {
+                "sequence": 4,
+                "type": "SET_EDITED",
+                "slotId": "bench",
+                "actualSetId": "upgrade-edited-set",
+                "recordedElapsedMillis": 240000,
+                "activeMillis": 240000,
+                "observedAt": "2026-11-13T07:04:00Z"
+              },
+              {
+                "sequence": 5,
+                "type": "SET_REMOVED",
+                "slotId": "bench",
+                "actualSetId": "upgrade-removed-set",
+                "recordedElapsedMillis": 300000,
+                "activeMillis": 300000,
+                "observedAt": "2026-11-13T07:05:00Z"
+              },
+              {
+                "sequence": 6,
+                "type": "WORKOUT_FINISHED_EARLY",
+                "slotId": "bench",
+                "actualSetId": null,
+                "recordedElapsedMillis": 360000,
+                "activeMillis": 360000,
+                "observedAt": "2026-11-13T07:06:00Z"
+              }
+            ],
+            "completedSession": {
+              "id": "upgrade-corrected-workout",
+              "startedAt": "2026-11-13T07:00:00Z",
+              "offset": "Z",
+              "durationMillis": 360000,
+              "rpe": null,
+              "notes": "Corrected upgrade workout",
+              "exercises": [
+                {
+                  "exercise": {
+                    "id": "bench-press",
+                    "name": "Bench Press",
+                    "region": "UPPER",
+                    "mode": "WEIGHTED",
+                    "estimateOneRepMax": true,
+                    "measurement": "LOAD_REPS"
+                  },
+                  "sets": [
+                    {
+                      "id": "upgrade-edited-set",
+                      "reps": 8,
+                      "kilograms": 60,
+                      "rpe": null,
+                      "warmUp": false,
+                      "durationSeconds": null,
+                      "distanceMetres": null,
+                      "repetitionsInReserve": null
+                    }
+                  ]
+                }
+              ]
+            },
+            "partial": true
+          },
+          "currentActual": {
+            "id": "upgrade-corrected-workout",
+            "startedAt": "2026-11-13T07:00:00Z",
+            "offset": "Z",
+            "duration": "PT6M",
+            "rpe": null,
+            "notes": "Corrected upgrade workout",
+            "exercises": [
+              {
+                "exercise": {
+                  "id": "bench-press",
+                  "name": "Bench Press",
+                  "region": "UPPER",
+                  "mode": "WEIGHTED",
+                  "estimate": true,
+                  "measurement": "LOAD_REPS"
+                },
+                "sets": [
+                  {
+                    "id": "upgrade-edited-set",
+                    "reps": 8,
+                    "kg": 60,
+                    "rpe": null,
+                    "warmUp": false,
+                    "seconds": null,
+                    "metres": null,
+                    "rir": null
+                  }
+                ]
+              }
+            ]
+          },
+          "actualEditedAt": null
+        },
+        {
+          "revision": 2,
+          "snapshot": {
+            "version": 1,
+            "id": "upgrade-unfinished-workout",
+            "origin": "FREE",
+            "prescription": null,
+            "source": null,
+            "startedAt": "2026-11-13T07:10:00Z",
+            "offset": "Z",
+            "status": "ACTIVE",
+            "lastTick": {
+              "continuityId": "upgrade-boot",
+              "monotonicMillis": 721000,
+              "wallTime": "2026-11-13T07:12:00Z"
+            },
+            "recordedElapsedMillis": 120000,
+            "activeMillis": 120000,
+            "selectedSlotId": "bench",
+            "slots": [
+              {
+                "id": "bench",
+                "exercise": {
+                  "id": "bench-press",
+                  "name": "Bench Press",
+                  "region": "UPPER",
+                  "mode": "WEIGHTED",
+                  "estimateOneRepMax": true,
+                  "measurement": "LOAD_REPS"
+                },
+                "target": null,
+                "supersetGroup": null
+              }
+            ],
+            "actualSets": [
+              {
+                "slotId": "bench",
+                "exercise": {
+                  "id": "bench-press",
+                  "name": "Bench Press",
+                  "region": "UPPER",
+                  "mode": "WEIGHTED",
+                  "estimateOneRepMax": true,
+                  "measurement": "LOAD_REPS"
+                },
+                "actual": {
+                  "id": "upgrade-unfinished-set",
+                  "reps": 6,
+                  "kilograms": 60,
+                  "rpe": null,
+                  "warmUp": false,
+                  "durationSeconds": null,
+                  "distanceMetres": null,
+                  "repetitionsInReserve": null
+                }
+              }
+            ],
+            "events": [
+              {
+                "sequence": 0,
+                "type": "WORKOUT_STARTED",
+                "slotId": null,
+                "actualSetId": null,
+                "recordedElapsedMillis": 0,
+                "activeMillis": 0,
+                "observedAt": "2026-11-13T07:10:00Z"
+              },
+              {
+                "sequence": 1,
+                "type": "EXERCISES_ADDED",
+                "slotId": "bench",
+                "actualSetId": null,
+                "recordedElapsedMillis": 60000,
+                "activeMillis": 60000,
+                "observedAt": "2026-11-13T07:11:00Z"
+              },
+              {
+                "sequence": 2,
+                "type": "SET_SAVED",
+                "slotId": "bench",
+                "actualSetId": "upgrade-unfinished-set",
+                "recordedElapsedMillis": 120000,
+                "activeMillis": 120000,
+                "observedAt": "2026-11-13T07:12:00Z"
+              }
+            ],
+            "completedSession": null,
+            "partial": false
+          },
+          "currentActual": null,
+          "actualEditedAt": null
+        }
+      ],
+      "associations": {
+        "version": 1,
+        "decisions": [],
+        "current": []
+      }
+    },
+    "strengthProgramming": {
+      "version": 2,
+      "programmes": [],
+      "drafts": [],
+      "concreteDrafts": [],
+      "customExercises": [
+        {
+          "version": 1,
+          "kind": "custom",
+          "exercise": {
+            "id": "custom-upgrade-press",
+            "name": "Upgrade fixture press",
+            "region": "UPPER",
+            "mode": "WEIGHTED",
+            "estimateOneRepMax": false,
+            "measurement": "LOAD_REPS"
+          },
+          "bodyArea": "CHEST",
+          "role": "HORIZONTAL_PUSH",
+          "equipmentAlternatives": [
+            [
+              "DUMBBELLS"
+            ]
+          ],
+          "notes": "Retained custom exercise notes"
+        }
+      ],
+      "decisions": [],
+      "current": null
+    },
+    "gymTools": {
+      "version": 1,
+      "preferences": {
+        "defaultSeconds": 90,
+        "suggestAfterSet": true,
+        "notifications": false,
+        "vibration": false,
+        "audio": false
+      },
+      "timers": []
+    },
+    "achievements": {
+      "version": 1,
+      "celebrations": false,
+      "awards": []
+    },
+    "bodyMeasurements": {
+      "version": 1,
+      "heights": [],
+      "preferences": {
+        "proteinEnabled": false,
+        "heightUnit": "CENTIMETRES",
+        "basis": null
+      }
+    },
+    "detailRetention": {
+      "version": 1,
+      "policy": "LAST_24_MONTHS",
+      "choice": "NEW_INSTALL_DEFAULT",
+      "chosenAt": "2026-12-22T02:54:19.759Z",
+      "choiceId": "4ed217f4-29a8-43bd-9f75-a41ba442c51a",
+      "removals": []
+    },
+    "climbing": {
+      "version": 1,
+      "gradeSystem": "FONTAINEBLEAU",
+      "sessions": [
+        {
+          "version": 1,
+          "id": "upgrade-climb",
+          "startedAt": "2026-11-18T18:00:00Z",
+          "offset": "Z",
+          "durationSeconds": 5400,
+          "location": "North wall",
+          "notes": "Synthetic upgrade fixture",
+          "problems": [
+            {
+              "id": "p1",
+              "system": "FONTAINEBLEAU",
+              "grade": "6C+",
+              "attempts": 1,
+              "outcome": "FLASH",
+              "name": ""
+            },
+            {
+              "id": "p2",
+              "system": "V_SCALE",
+              "grade": "V5",
+              "attempts": 4,
+              "outcome": "SEND",
+              "name": ""
+            },
+            {
+              "id": "p3",
+              "system": null,
+              "grade": null,
+              "attempts": 2,
+              "outcome": "NOT_SENT",
+              "name": ""
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "integrity": "sha256:6db71b4651436b9c9687f7694d6176ea56de8bcf8c7ce3dc7b7199aee421810d"
+}

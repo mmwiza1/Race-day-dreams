@@ -622,6 +622,8 @@ No schema migration and no backup format change.
 - **Readiness.** `RunningPlanCoordinator.previewFeasibility` builds the candidate plan in memory and
   assesses it with `PlanFeasibility`; it saves nothing.
 - **Paces.** `sharedRecordedMovingPace` is null unless the run was paused and its distance counts.
+- **Corrected runs.** A recording's stored distance is its last point's. `RecordedDistance` treats a
+  larger difference as the user's correction, and no read may attach the raw samples to such a run.
 - **Preparation levels.** `PreparationOptions.choices()` groups levels whose plans are the same.
 - **Search.** `ExerciseSearch.search` falls back to similar spellings only when nothing matches;
   `approximate` tells the interface to say so.

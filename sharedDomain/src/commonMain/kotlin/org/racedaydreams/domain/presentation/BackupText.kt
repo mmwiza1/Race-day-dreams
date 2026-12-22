@@ -42,7 +42,10 @@ object BackupText {
                 "Unsupported" in text ->
                     "This file is not a complete Race Day Dreams backup, or a newer version of the app made it."
                 text.isBlank() -> "The file could not be read as a backup."
-                else -> text.removeSuffix(" Your existing data was not replaced.")
+                else ->
+                    text
+                        .removeSuffix(" Your existing data was not replaced.")
+                        .removeSuffix(" Your existing data was not changed.")
             }
         return Outcome(false, "Backup not restored", "${detail.replace("..", ".")} $UNCHANGED")
     }

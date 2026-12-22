@@ -1,10 +1,12 @@
 package org.racedaydreams.coach.application
 
 import androidx.compose.runtime.mutableStateOf
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.datetime.Instant
 import org.racedaydreams.coach.reminders.AppleNotificationRouting
+import org.racedaydreams.domain.presentation.BackupText
 import org.racedaydreams.domain.reminders.ReminderSettings
 import org.racedaydreams.health.body.BodyReadWindow
 import org.racedaydreams.recording.AppleRecordingClock
@@ -27,7 +29,6 @@ fun raceDayViewController(databasePath: String, bundleIdentifier: String): UIVie
         IosShellServices(
             preferences = NSUserDefaults.standardUserDefaults,
             settingsSection = mutableStateOf(null),
-            restoreError = mutableStateOf(null),
         )
     val runtime =
         processRuntime
@@ -41,8 +42,8 @@ fun raceDayViewController(databasePath: String, bundleIdentifier: String): UIVie
         IosNavigationCoordinator(shell) { runtime.session?.recording?.status?.value != null }
     shell.coordinator = coordinator
     IosShellHolder.shell = shell
+    services.restoreOutcome = { shell.presentNotice(it.title, it.detail) }
     services.restore = { reviewed ->
-        services.restoreError.value = null
         val recorder = runtime.session?.recording
         // A restore replaces the database under a run being recorded or saved (6D): refused until
         // the run is saved or discarded, so it can never race the finish commit.
@@ -61,11 +62,16 @@ fun raceDayViewController(databasePath: String, bundleIdentifier: String): UIVie
                             runCatching { reviewed.close() }
                         }
                     },
-                    onError = { services.restoreError.value = it },
-                    // Every screen is rebuilt on the new session; no screen keeps the closed one.
-                    onReplaced = coordinator::resetAfterRestore,
+                    onError = { services.restoreOutcome(BackupText.restoreFailed(it)) },
+                    onReplaced = {
+                        // Every screen is rebuilt on the new session; none keeps the closed one.
+                        coordinator.resetAfterRestore {
+                            runtime.session?.let { confirmRestored(it, services) }
+                        }
+                    },
                 )
-        if (recordingInProgress) services.restoreError.value = RESTORE_DURING_RECORDING
+        if (recordingInProgress)
+            services.restoreOutcome(BackupText.restoreFailed(RESTORE_DURING_RECORDING))
         if (!started) runCatching { reviewed.close() }
     }
     IosReminderDelivery(
@@ -83,6 +89,24 @@ fun raceDayViewController(databasePath: String, bundleIdentifier: String): UIVie
     runtime.start()
     if (isUiTestLaunch()) simulateUiTestReminder(runtime)
     return shell.root
+}
+
+/**
+ * Says what the device now holds. Called only with an open session: if the restored data could not
+ * be reopened, the shell shows that failure and no success is claimed.
+ */
+private fun confirmRestored(session: AppleCoachSession<Unit>, services: IosShellServices) {
+    IosAppRuntime.mainScope().launch {
+        val counts =
+            try {
+                session.services.historyCounts()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                null
+            }
+        services.restoreOutcome(BackupText.restored(counts))
+    }
 }
 
 /**
@@ -150,7 +174,6 @@ private suspend fun openAppleSession(
         },
         selectedWorkouts = { preferences.boolForKey(services.workoutKey) },
         selectedBodyMetrics = services.metrics,
-        savedDraft = { null },
         documents = {
             object : SettingsPlatform<Unit> {
                 override val restoredMessage = ""

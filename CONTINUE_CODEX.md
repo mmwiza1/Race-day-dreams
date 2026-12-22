@@ -15,26 +15,19 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.29 12A–12C complete, awaiting owner review
+## Current checkpoint — 0.29.0-test1 / 44 release validation (13C)
 
-- Draft [PR #84](https://github.com/mmwiza1/Race-day-dreams/pull/84), branch
-  `feature/0.29-user-experience-accessibility`, all commits `[skip ci]`. No version change, release
-  CI, merge or publication until the owner approves.
-- Everything is in `docs/user-experience-0.29/`: IMPLEMENTATION_REPORT (results and what was not
-  run), REMEDIATION_REGISTER (per finding), DESIGN_AND_ACCESSIBILITY_DECISIONS, MEASUREMENTS,
-  ACCEPTANCE_CHECKLISTS (device and release), screenshots/. ARCHITECTURE.md has a 0.29 section and
-  AGENTS.md the multi-step workflow test standard.
-- Partial: UX26-022 (restore dialog has no instrumented test), UX26-034 (iOS goal answers are lost on
-  termination). UX26-029 was a measurement artefact.
-- iOS sources changed but **uncompiled**: `AppleExerciseLibrary`, `AppleGymScreen`,
-  `AppleHistoryScreen`, `AppleRecordingScreen`, `AppleRunningPlan`, `IosScreens`.
-- Emulator: four long tests lock up Android's display process locally (listed in the report; three do
-  the same on earlier source) and must pass in release CI. Use a fresh emulator per small group and
-  CI's screen, `wm size 540x1200` and `wm density 210`. `performScrollTo()` on a tab inside a
-  scrollable tab row does not scroll the page.
-- **Next authorised action:** none. After owner approval: bump to 0.29.0-test1 / 44, full release CI,
-  signed 43 → 44 upgrade, merge with an explicit clean title and body (no skip marker), publish and
-  verify. Do not begin 0.30.
+- Owner approved validation, merge of [PR #84](https://github.com/mmwiza1/Race-day-dreams/pull/84) and
+  publication, with no further routine approval if every mandatory check passes. Branch
+  `feature/0.29-user-experience-accessibility`.
+- UX26-034 (iOS goal answers) and UX26-022 (restore result) are complete. The GPS run comparison found and
+  fixed a 0.27 defect: corrected runs regained their old splits. See "Release preparation" in
+  `docs/user-experience-0.29/IMPLEMENTATION_REPORT.md`.
+- **Next:** full release CI on the PR head; merge with an explicit clean title and body (no skip
+  marker); `main` runs the signed 43 → 44 upgrade before publishing; verify the published files; record
+  evidence on `main`. Stop there. Do not begin 0.30.
+- Emulator notes: four long tests lock up Android's display process locally and must pass in CI. Use a
+  fresh emulator per small group, `wm size 540x1200`, `wm density 210`, and do not compile meanwhile.
 
 ## Previous checkpoint — 0.28.0-test1 / 43 published and verified
 

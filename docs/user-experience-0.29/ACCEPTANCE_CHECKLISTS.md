@@ -10,7 +10,9 @@
 - [ ] Run now → Treadmill run saves without a location request.
 - [ ] Deny location: the notice is at the top and each choice works.
 - [ ] A short paused run opens with distance, moving time and moving pace on the first screen.
-- [ ] Settings → Data and storage: export a complete backup, restore it, check the counts shown.
+- [ ] iPhone: change goal answers in setup, close the app from the app switcher, reopen: the form returns
+      with the answers. Discard them, reopen: Home opens.
+- [ ] Settings → Data and storage (both platforms): export a complete backup, restore it, check the counts shown.
       Try a damaged file: the reason is shown and nothing changes.
 - [ ] Search "squatt"; scroll: the keyboard goes away and squats are listed as similar.
 - [ ] **TalkBack:** on Home, Strength, Gym Now and an exercise guide, each action is announced once,

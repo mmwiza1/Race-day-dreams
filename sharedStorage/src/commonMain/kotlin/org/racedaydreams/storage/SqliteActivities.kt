@@ -124,7 +124,11 @@ class SqliteActivities(private val database: SqlDatabase, private val now: () ->
         )
     }
 
-    /** Hydrate normalized evidence in bounded SQL pages; stored totals/laps remain unchanged. */
+    /**
+     * Hydrate normalized evidence in bounded SQL pages; stored totals/laps remain unchanged. A run
+     * whose distance the user corrected keeps its raw recording, but its samples no longer describe
+     * that distance, so they are not reattached.
+     */
     internal fun withRetainedSamples(activity: ActivityRecord): ActivityRecord {
         if (
             activity.samples().isNotEmpty() ||
@@ -155,7 +159,8 @@ class SqliteActivities(private val database: SqlDatabase, private val now: () ->
                 )
             )
         }
-        return activity.copy(samples = samples)
+        return if (RecordedDistance.wasCorrected(activity, samples)) activity
+        else activity.copy(samples = samples)
     }
 
     data class RecordedRunDetail(val activity: ActivityRecord, val detailRemoved: Boolean)

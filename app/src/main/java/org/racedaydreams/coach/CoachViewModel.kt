@@ -157,6 +157,15 @@ class CoachViewModel(application: Application, private val savedState: SavedStat
         )
     }
 
+    /**
+     * A refused backup left the data alone, so its message must not stay behind as if that data
+     * could not be loaded, with an offer to delete it. A real loading problem reappears here.
+     */
+    fun dismissRestoreOutcome() {
+        restoreOutcome.value = null
+        refresh()
+    }
+
     /** Unfinished runs, workouts and climbs, read from the existing recovery stores. */
     suspend fun unfinishedWork() = services.unfinishedWork()
 

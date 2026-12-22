@@ -177,7 +177,7 @@ class SharedActivityRepositoryTest {
                         null,
                         null,
                     ),
-                    index * 50.0,
+                    index * 1499.0,
                     index * 10000L,
                     index,
                     index > 0,
@@ -198,7 +198,7 @@ class SharedActivityRepositoryTest {
         assertEquals(original.activityDetail("actual"), common.activityDetail("actual"))
         assertEquals(3000.0, common.activityDetail("actual")!!.distanceMetres()!!, 0.0)
         assertEquals(
-            100.0,
+            2998.0,
             common.activityDetail("actual")!!.samples().last().distanceMetres(),
             0.0,
         )

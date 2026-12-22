@@ -4,13 +4,18 @@
 `snapshot DIR OUT` reads every SQLite database in DIR/databases (with its WAL, if any) and the
 preference files in DIR/shared_prefs. It records each table's rows, PRAGMA integrity_check and
 PRAGMA foreign_key_check, and fails if a database is damaged or has a foreign-key violation.
+Device-local files in DIR/no_backup are included: the diagnostic history event by event, any other
+file (the widget's prepared content, which the app rewrites when it runs) as a checksum.
 
 `compare BEFORE AFTER --mode identical|preserved` compares two snapshots:
   identical  every table and preference file is exactly the same (before the new version runs);
   preserved  every row and preference key that existed before still exists unchanged (after the
-             new version has run, which may add rows, for example its weekly review).
+             new version has run, which may add rows, for example its weekly review). The same
+             holds for diagnostic events, whose repeat count may rise; other device-local files
+             are only compared in identical mode.
 """
 import argparse
+import hashlib
 import json
 import shutil
 import sqlite3
@@ -77,6 +82,27 @@ def _preferences(path):
     return entries
 
 
+def _event(line):
+    # A repeated event is merged into the earlier one, which only moves its count and last time.
+    event = json.loads(line)
+    event.pop('repeat', None)
+    event.pop('lastAt', None)
+    return json.dumps(event, sort_keys=True, ensure_ascii=False)
+
+
+def _device_files(directory):
+    events, others = [], {}
+    for path in sorted(directory.rglob('*')) if directory.is_dir() else ():
+        if not path.is_file():
+            continue
+        name = path.relative_to(directory).as_posix()
+        if name == 'diagnostics/events.jsonl':
+            events = [_event(line) for line in path.read_text().splitlines() if line.strip()]
+        else:
+            others[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return {'events': events, 'others': others}
+
+
 def snapshot(directory, output):
     directory = Path(directory)
     databases = {}
@@ -86,6 +112,7 @@ def snapshot(directory, output):
     preferences = {
         path.name: _preferences(path) for path in sorted((directory / 'shared_prefs').glob('*.xml'))
     }
+    device = _device_files(directory / 'no_backup')
     if not databases:
         raise SystemExit(f'UPGRADE_SNAPSHOT no database in {directory}')
     problems = [
@@ -93,12 +120,13 @@ def snapshot(directory, output):
         for name, db in databases.items()
         if db['integrity'] != ['ok'] or db['foreign_key_violations']
     ]
-    Path(output).write_text(json.dumps({'databases': databases, 'preferences': preferences}))
+    Path(output).write_text(json.dumps({'databases': databases, 'preferences': preferences, 'device': device}))
     rows = sum(len(t['rows']) for db in databases.values() for t in db['tables'].values())
     tables = sum(len(db['tables']) for db in databases.values())
     print(
         f'UPGRADE_SNAPSHOT {len(databases)} databases, {tables} tables, {rows} rows, '
-        f'{len(preferences)} preference files; integrity ok and 0 foreign-key violations'
+        f'{len(preferences)} preference files, {len(device["events"])} diagnostic events; '
+        'integrity ok and 0 foreign-key violations'
         if not problems
         else 'UPGRADE_SNAPSHOT ' + '; '.join(problems)
     )
@@ -149,12 +177,24 @@ def compare(before, after, mode):
                 problems.append(f'preference {name}:{key} changed or removed')
         if mode == 'identical' and set(current) != set(entries):
             problems.append(f'preferences {name} gained keys before launch')
+    remaining = list(after['device']['events'])
+    lost = 0
+    for event in before['device']['events']:
+        if event in remaining:
+            remaining.remove(event)
+        else:
+            lost += 1
+    if lost:
+        problems.append(f'{lost} diagnostic events changed or removed')
+    if mode == 'identical' and (remaining or before['device']['others'] != after['device']['others']):
+        problems.append('device-local files changed before launch')
     if problems:
         print('UPGRADE_COMPARE ' + mode + ' FAILED: ' + '; '.join(problems))
         raise SystemExit(1)
     rows = sum(len(t['rows']) for db in before['databases'].values() for t in db['tables'].values())
     detail = f'; added: {", ".join(added)}' if added else ''
-    print(f'UPGRADE_COMPARE {mode}: all {rows} existing rows and every preference kept{detail}')
+    print(f'UPGRADE_COMPARE {mode}: all {rows} existing rows, every preference and '
+          f'{len(before["device"]["events"])} diagnostic events kept{detail}')
 
 
 def main(argv):

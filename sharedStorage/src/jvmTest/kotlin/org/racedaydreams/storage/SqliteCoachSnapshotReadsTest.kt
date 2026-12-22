@@ -116,7 +116,7 @@ class SqliteCoachSnapshotReadsTest {
             val source = SqliteActivities(db) { now }
             val detail = SqliteCoachSnapshotReads(db) { now }
             for (id in listOf("a", "b")) {
-                val activity = run(id, "rdd")
+                val activity = run(id, "rdd").copy(distanceMetres = 17.0)
                 source.upsertManualActivity(activity)
                 db.execute(
                     "INSERT INTO recording_sessions VALUES(?,?,?,?,?,?)",

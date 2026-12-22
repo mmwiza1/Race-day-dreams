@@ -392,8 +392,25 @@ internal class IosShell(
         // would then drop the alert, so it waits for the shell to appear.
         root.whenVisible {
             IosShellDiagnostics.noticesPresented.incrementAndGet()
-            presenter().presentViewController(alert, animated = true, completion = null)
+            presentWhenSettled(alert)
         }
+    }
+
+    /**
+     * UIKit drops an alert shown on a screen that is closing. A file picker or a confirmation can
+     * still be closing when the work it started has already finished, so wait for it to go.
+     */
+    private fun presentWhenSettled(alert: UIAlertController) {
+        val top = presenter()
+        if (!top.isBeingDismissed() && top !is UIDocumentPickerViewController)
+            top.presentViewController(alert, animated = true, completion = null)
+        else
+            dispatch_after(
+                dispatch_time(DISPATCH_TIME_NOW, 100 * NSEC_PER_MSEC.toLong()),
+                dispatch_get_main_queue(),
+            ) {
+                presentWhenSettled(alert)
+            }
     }
 
     // Hosting.

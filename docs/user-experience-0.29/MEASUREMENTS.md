@@ -19,7 +19,23 @@ performance.
 
 **About the run height.** The interactive audit reported "about 20 screen-heights" for a 0.6 km run.
 That was a GPS recording with route, splits and durability sections, so it is not comparable with
-the manual run above. A GPS run on 0.29 has not been measured.
+the manual run above. The comparison below uses a GPS recording.
+
+## One GPS run, before and after
+
+The same synthetic 3.1 km recording (route, heart rate, one two-minute pause) on the 0.28 source and on
+0.29, same API 28 emulator at 540 × 1200, `GpsRunDetailTest`. Positions are in screens from the top.
+Images: `19-` and `20-gps-run-detail`.
+
+| | 0.28 | 0.29 |
+| --- | --- | --- |
+| Page height | 6.7 screens | 4.0 screens |
+| First time and pace shown | Elapsed, 6:32/km | Moving, 5:54/km; elapsed on its own line below |
+| Heart rate | 0.57 | 0.56 |
+| Route | 0.80 | 0.74 |
+| Splits | 4.78 | 1.96 |
+| Shoe and notes | 6.22, open | 3.75, one tap to open |
+| Technical source | 2.37 | In "Manage and source", one tap |
 
 **Word splitting.** `UserExperience029LayoutTest` checks every visible word at 320, 360 and 411 dp and
 text ×1, ×1.3, ×1.6 and ×2 for the Strength header, and at four of those combinations for the weekly

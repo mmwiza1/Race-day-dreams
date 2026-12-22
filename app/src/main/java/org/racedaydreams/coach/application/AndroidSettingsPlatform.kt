@@ -4,7 +4,12 @@ import android.app.Application
 import android.net.Uri
 import java.io.BufferedInputStream
 import java.io.ByteArrayOutputStream
+import java.io.EOFException
 import java.io.File
+import java.io.FileNotFoundException
+import java.io.IOException
+import java.util.zip.ZipException
+import org.json.JSONException
 import org.racedaydreams.data.BackupRepository
 import org.racedaydreams.data.CompleteBackup
 import org.racedaydreams.data.SqliteUserPreferencesRepository
@@ -53,7 +58,7 @@ class AndroidSettingsPlatform(
         try {
             val input =
                 app.contentResolver.openInputStream(file)
-                    ?: throw IllegalArgumentException("The selected backup could not be opened.")
+                    ?: throw IllegalArgumentException(COULD_NOT_OPEN)
             BufferedInputStream(input).use {
                 it.mark(2)
                 val zip = it.read() == 'P'.code && it.read() == 'K'.code
@@ -61,10 +66,32 @@ class AndroidSettingsPlatform(
                 if (zip) CompleteBackup(app).restoreFrom(it)
                 else BackupManager(app, backups).restoreFrom(it)
             }
+        } catch (failure: Exception) {
+            throw explained(failure)
         } finally {
             // Invalid backups retain the old plan; its alarms must also be reconciled.
             reminders.reconcile()
         }
+    }
+
+    /**
+     * UX26-022: a refused file is a problem with the file, not with this device's storage. The
+     * readers say what is wrong in an [IOException]; platform ZIP and JSON errors are not readable.
+     * Database failures keep their own handling.
+     */
+    private fun explained(failure: Exception): Exception =
+        when (failure) {
+            is FileNotFoundException -> IllegalArgumentException(COULD_NOT_OPEN, failure)
+            is ZipException,
+            is EOFException,
+            is JSONException -> IllegalArgumentException(UNREADABLE, failure)
+            is IOException -> IllegalArgumentException(failure.message ?: UNREADABLE, failure)
+            else -> failure
+        }
+
+    private companion object {
+        const val COULD_NOT_OPEN = "The selected backup could not be opened."
+        const val UNREADABLE = "This backup is incomplete or damaged, so it was not restored."
     }
 
     override fun reset() {

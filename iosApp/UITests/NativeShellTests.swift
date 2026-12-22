@@ -672,6 +672,109 @@ final class NativeShellTests: XCTestCase {
         XCTAssertEqual(diagnostics(app)["sessions"], 1)
     }
 
+    /// UX26-034: unfinished goal answers come back after Back and after the app ends, at the form that
+    /// was left. Saving clears them, so the next launch opens Home and no second goal is offered.
+    func testGoalAnswersSurviveEndingTheAppUntilTheyAreSaved() {
+        let app = freshApp()
+        let restored = control("Your unsaved answers are back. Save them below, or discard them.", in: app)
+        tap("Train for a race", in: app)
+        tap("Generate my programme", in: app)
+        XCTAssertFalse(restored.exists)
+        tap("10K", in: app)
+        tap("Race name (optional)", in: app)
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
+        app.typeText("Spring run")
+        tapBarButton("Hide keyboard", in: app)
+        settle()
+
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(restored.waitForExistence(timeout: 30), "The goal form did not reopen: \(app.debugDescription)")
+        XCTAssertTrue(hasValue("Spring run", in: app))
+        attachScreenshot("ios-029-goal-answers-restored", app)
+        for day in ["Monday", "Wednesday", "Friday"] {
+            // Available running days precede the long-run and gym choices with the same names.
+            guard tapVisible(app.buttons.matching(NSPredicate(format: "label == %@", day)).firstMatch, in: app)
+            else { return }
+            settle()
+        }
+        tap("Back to plan", in: app)
+        tap("Generate my programme", in: app)
+        XCTAssertTrue(restored.waitForExistence(timeout: 15), "Back lost the answers")
+
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(restored.waitForExistence(timeout: 30))
+        // A named race needs a date, so save without the race. The three days chosen before the app
+        // ended are needed too: without them saving is refused.
+        tap("General Fitness / Zone 2", in: app)
+        tap("Save goal", in: app)
+        XCTAssertTrue(control("Generate my programme", in: app).waitForExistence(timeout: 20))
+
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.tabBars.buttons["Home"].waitForExistence(timeout: 30))
+        settle()
+        XCTAssertTrue(app.tabBars.buttons["Home"].isSelected, "A saved goal reopened the form")
+        selectTab("Plan", in: app)
+        XCTAssertTrue(control("Generate my programme", in: app).waitForExistence(timeout: 15))
+        XCTAssertFalse(restored.exists)
+    }
+
+    /// UX26-022: a restore says what is on the device now, stays until OK, and runs once.
+    func testASuccessfulRestoreIsConfirmedUntilDismissed() {
+        let app = freshApp(backup: "valid")
+        restoreBackup(in: app)
+        let alert = app.alerts["Backup restored"]
+        XCTAssertTrue(alert.waitForExistence(timeout: 30), "No confirmation: \(app.debugDescription)")
+        XCTAssertTrue(
+            alert.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "This device now has 0 runs"))
+                .firstMatch.exists)
+        attachScreenshot("ios-029-backup-restored", app)
+        Thread.sleep(forTimeInterval: 5)
+        XCTAssertTrue(alert.exists, "The confirmation closed by itself")
+        alert.buttons["OK"].tap()
+        XCTAssertTrue(waitForAbsence(alert))
+        settle()
+        XCTAssertFalse(alert.exists)
+        let values = diagnostics(app)
+        XCTAssertEqual(values["closed"], 1, "Dismissing the confirmation restored again")
+        XCTAssertEqual(values["notices"], 1)
+    }
+
+    /// A changed file is refused with the reason, and the open data is not replaced.
+    func testADamagedBackupIsExplainedAndNothingIsReplaced() {
+        let app = freshApp(backup: "damaged")
+        restoreBackup(in: app, expectingReview: false)
+        let alert = app.alerts["Backup not restored"]
+        XCTAssertTrue(alert.waitForExistence(timeout: 30), "No explanation: \(app.debugDescription)")
+        for part in ["changed or damaged", "Nothing was replaced"] {
+            XCTAssertTrue(
+                alert.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch.exists,
+                "The alert does not say: \(part)")
+        }
+        attachScreenshot("ios-029-backup-not-restored", app)
+        alert.buttons["OK"].tap()
+        XCTAssertTrue(waitForAbsence(alert))
+        XCTAssertTrue(app.navigationBars["Settings"].exists)
+        app.navigationBars["Settings"].buttons["Done"].tap()
+        let values = diagnostics(app)
+        XCTAssertEqual(values["sessions"], 1)
+        XCTAssertEqual(values["closed"], 0)
+    }
+
+    private func restoreBackup(in app: XCUIApplication, expectingReview: Bool = true) {
+        selectTab("Progress", in: app)
+        XCTAssertTrue(control("No runs yet", in: app).waitForExistence(timeout: 15))
+        tapBarButton("Settings", in: app)
+        tap("Data and storage", in: app)
+        tap("Choose backup to restore", in: app)
+        guard expectingReview else { return }
+        let confirm = app.alerts["Replace app data?"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 20))
+        confirm.buttons["Replace app data"].tap()
+    }
+
     private func openRaceGoal(in app: XCUIApplication) {
         tap("Train for a race", in: app)
         tap("Generate my programme", in: app)
@@ -742,13 +845,15 @@ final class NativeShellTests: XCTestCase {
         resettingLocation: Bool = false,
         appearance: String = "light",
         reminder: String? = nil,
-        returnControl: String? = nil
+        returnControl: String? = nil,
+        backup: String? = nil
     ) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchEnvironment["RDD_UI_TEST_DATABASE"] = "uitest-\(UUID().uuidString).sqlite"
         app.launchEnvironment["RDD_UI_TEST_APPEARANCE"] = appearance
         if let reminder { app.launchEnvironment["RDD_UI_TEST_REMINDER"] = reminder }
         if let returnControl { app.launchEnvironment["RDD_UI_TEST_RETURN_CONTROL"] = returnControl }
+        if let backup { app.launchEnvironment["RDD_UI_TEST_BACKUP"] = backup }
         if resettingLocation { app.resetAuthorizationStatus(for: .location) }
         app.launch()
         XCTAssertTrue(

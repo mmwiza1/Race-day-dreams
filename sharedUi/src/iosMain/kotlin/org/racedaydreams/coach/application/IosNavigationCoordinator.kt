@@ -186,11 +186,15 @@ class IosNavigationCoordinator(
         return true
     }
 
-    /** After a restore replaced the session: every screen is rebuilt on the new session. */
-    fun resetAfterRestore() {
+    /**
+     * After a restore replaced the session: every screen is rebuilt on the new session. [then] runs
+     * once Settings has closed, so an alert it shows is not closed with it.
+     */
+    fun resetAfterRestore(then: () -> Unit = {}) {
         val reset = {
             if (shell.recording != null) shell.closeRecording()
             for (tab in shell.createdTabs) shell.stack(tab).reset(entry(tab.root))
+            then()
         }
         if (shell.settings != null) shell.dismissSettings(reset) else reset()
     }

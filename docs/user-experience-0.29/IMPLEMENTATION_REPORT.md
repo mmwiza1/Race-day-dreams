@@ -12,8 +12,8 @@ checks: [ACCEPTANCE_CHECKLISTS.md](ACCEPTANCE_CHECKLISTS.md).
 
 | Status | Findings |
 | --- | --- |
-| Resolved | PA26-009, 016, 020, 029; UX26-003, 005, 006, 007, 009, 010, 016, 017, 018, 019, 023, 026, 027, 028; treadmill entry |
-| Partially resolved | UX26-022 (dialog not tested end to end), UX26-034 (iOS goal answers not kept across termination) |
+| Resolved | PA26-009, 016, 020, 029; UX26-003, 005, 006, 007, 009, 010, 016, 017, 018, 019, 022, 023, 026, 027, 028, 034; treadmill entry |
+| Partially resolved | None (UX26-022 and UX26-034 were completed at 13A, below) |
 | Already resolved | UX26-029 (the audit measured a tile cut off by the screen edge) |
 | Deferred or blocked | None |
 
@@ -67,14 +67,57 @@ bouldering card always shown, a fifth starting choice, and the new backup wordin
 ### Not executed
 
 - **iOS:** `AppleExerciseLibrary`, `AppleGymScreen`, `AppleHistoryScreen`, `AppleRecordingScreen`,
-  `AppleRunningPlan` and `IosScreens` changed and are **not compiled**. Linux cannot build
-  Kotlin/Native for iOS. Release CI must compile them and run the shared and simulator tests.
+  `AppleRunningPlan`, `IosScreens` and the 13A files changed. They were type-checked on Linux, which
+  cannot build or run Kotlin/Native for iOS. Release CI must compile them and run the shared and
+  simulator tests.
 - **Android API 35 and 36, the optimised build and the canonical screenshots:** release CI.
 - **Signed 0.28 → 0.29 upgrade:** release step.
 
+## Release preparation (13A and 13B)
+
+**UX26-034, iOS goal answers.** The form writes the existing shared `onboarding_draft` record after
+every change, in the document Android already uses, so no new store or schema was added. An unfinished
+setup reopens the form with its answers. Saving removes the draft in the same transaction as the goal;
+"Discard these answers" removes it without saving. A second tap while saving is ignored, and saving a
+goal does not create a programme.
+
+**UX26-022, restore result.** End-to-end tests found two defects, both fixed:
+
+- **Android:** a changed or wrong file was reported as a storage fault that suggested resetting local
+  data. The file's own problem is now shown. No data was changed by the old behaviour.
+- **iOS:** a successful restore gave no confirmation. Both results now use one alert.
+
+The Android result no longer closes on a tap beside it. Closing a refused restore also no longer
+leaves "Delete local data" on screen on a phone without a profile. Backup formats are unchanged.
+
+| Step | Android | iOS |
+| --- | --- | --- |
+| Find it | Settings → Data and storage | Same |
+| Choose a file | System document picker | System document picker |
+| Before replacing | One confirmation; file checked afterwards | File checked first, then one confirmation |
+| Success | Counts of runs, workouts and climbs; stays until OK | Same |
+| Refused | Reason, and that nothing was replaced | Same |
+
+**GPS run detail.** See MEASUREMENTS. `GpsRunDetailTest` covers order, collapsed sections, a corrected
+run and ×2 dark text.
+
+**Corrected GPS runs (defect present since 0.27, fixed).** Correcting a recorded run's distance removed
+its splits, but the next read attached the raw recording again, so the old splits, kilometre markers and
+coaching samples returned beside the new distance on both platforms. The earlier test used a manual run,
+which has no recording. Reads now leave the recording detached when the stored distance differs from its
+own last point by more than the form's rounding (`RecordedDistance`). The recording itself is kept, and
+runs corrected in 0.27 or 0.28 are repaired without a migration. The form also no longer treats its own
+rounded distance as a correction when only the time is changed. Five shared fixtures and one Android
+fixture stored a distance their points did not reach; they now agree, with the same assertions.
+
+**Upgrade fixture.** The signed upgrade check now also carries a corrected run, a deleted import, a
+workout with an edited and a removed set, an unfinished workout, an onboarding draft, the import state
+and the diagnostic history. Placed launcher widgets belong to the launcher and are not demonstrated.
+
 ## Regression scope
 
-No calculation, coaching, recovery, marathon, Health Connect, widget or analytics rule changed. Their
+Apart from corrected GPS runs (above), no calculation, coaching, recovery, marathon, Health Connect,
+widget or analytics rule changed. Their
 shared and Java suites above pass. Device interaction for those areas was not repeated.
 
 ## Compatibility and size

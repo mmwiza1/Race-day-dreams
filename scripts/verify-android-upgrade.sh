@@ -105,7 +105,7 @@ if [ -n "$seed_out" ]; then
     adb shell am force-stop "$pkg"
     rm -rf "$work/seed"
     mkdir -p "$work/seed" "$(dirname "$seed_out")"
-    for part in databases shared_prefs files; do
+    for part in databases shared_prefs files no_backup; do
         if adb shell "[ -d /data/data/$pkg/$part ]"; then
             adb pull "/data/data/$pkg/$part" "$work/seed/" >/dev/null
         fi
