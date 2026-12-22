@@ -73,14 +73,18 @@ class HybridCoaching030Test {
             compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
         }
 
+    /** The control named [text]: its own label, or the innermost row that holds it. */
     private fun click(text: String) {
+        val own = hasText(text) and hasClickAction() and isEnabled()
+        val row = hasAnyDescendant(hasText(text)) and hasClickAction() and isEnabled()
         compose.waitUntil(60_000) {
-            compose
-                .onAllNodes(hasText(text) and hasClickAction() and isEnabled())
-                .fetchSemanticsNodes()
-                .isNotEmpty()
+            compose.onAllNodes(own or row).fetchSemanticsNodes().isNotEmpty()
         }
-        compose.onAllNodes(hasText(text) and hasClickAction()).onFirst().bring().performClick()
+        val named = compose.onAllNodes(own)
+        val target =
+            if (named.fetchSemanticsNodes().isNotEmpty()) named.onFirst()
+            else compose.onAllNodes(row).onLast()
+        target.bring().performClick()
     }
 
     private fun clickTag(tag: String) {

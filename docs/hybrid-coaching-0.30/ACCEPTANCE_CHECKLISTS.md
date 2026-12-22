@@ -12,6 +12,9 @@
 - [ ] Export a backup, restore it: races, projects, planned climbs and accepted changes return.
       Restore a 0.29 backup: it works and keeps its race.
 - [ ] TalkBack and VoiceOver: Your races, check-in answers and suggestions, project history.
+- [ ] TalkBack and VoiceOver on action rows such as "Not feeling 100%?": the row's button and its text
+      are separate accessibility nodes (unchanged since before 0.30, seen in a 0.30 test). Confirm the
+      button is announced with its name.
 - [ ] Largest text size on the same screens.
 - [ ] iPhone: every item above. No iOS code from 0.30 has run yet.
 
