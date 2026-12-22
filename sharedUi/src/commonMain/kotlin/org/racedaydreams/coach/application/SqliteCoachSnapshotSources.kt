@@ -36,11 +36,14 @@ class SqliteCoachSnapshotSources(
     private val gym = SqliteLegacyGymProgrammes(database, now, nextId)
     private val choices = SqliteStrengthChoices(database)
     private val exclusions = SqliteExerciseExclusions(database)
+    private val season = org.racedaydreams.storage.SqliteSeason(database)
     private val support = SqliteRunningSupportArchives(database)
 
     override fun primaryFocus() = focus.load()
 
     override fun profile() = profiles.load()
+
+    override fun races() = season.season().races
 
     override fun profileDraft() = profiles.loadDraft()
 

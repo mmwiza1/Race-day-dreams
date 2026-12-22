@@ -156,6 +156,7 @@ class SharedCoachSnapshotReader(
                     primaryFocus = sources.primaryFocus(),
                     shoeDiscomfort = sources.shoeDiscomfort(),
                     profile = profile,
+                    races = sources.races(),
                     activities = activities,
                     results = results,
                     shoes = shoesRepository.shoes(),

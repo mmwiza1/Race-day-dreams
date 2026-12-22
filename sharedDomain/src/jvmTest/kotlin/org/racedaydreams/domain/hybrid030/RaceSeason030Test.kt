@@ -222,9 +222,8 @@ class RaceSeason030Test {
         val original = RaceSeasonPlanner.build(request(start, main), RaceSeason(listOf(main))).plan
         val added = race("added", RaceDistance.TEN_K, day(4, 18), RacePriority.C)
         val seasonE = RaceSeason(listOf(main, added))
-        assertTrue(RaceSeasonPlanner.fits(original, added, seasonE, day(3, 20)))
         assertFalse(RaceSeasonPlanner.matches(original, seasonE, day(3, 20)))
-        val withAdded = RaceSeasonPlanner.include(original, added, prefs)
+        val withAdded = RaceSeasonPlanner.adjust(original, seasonE, prefs, day(3, 20))!!
         check(withAdded, seasonE.races)
         assertTrue(RaceSeasonPlanner.matches(withAdded, seasonE, day(3, 20)))
         assertEquals(original.id(), withAdded.id())
@@ -244,6 +243,14 @@ class RaceSeason030Test {
         assertEquals(listOf("main"), cancelled.ahead(start).map { it.id })
         assertFalse(RaceSeasonPlanner.matches(withAdded, cancelled, day(3, 20)))
         assertTrue(RaceSeasonPlanner.matches(original, cancelled, day(3, 20)))
+        val without = RaceSeasonPlanner.adjust(withAdded, cancelled, prefs, day(3, 20))!!
+        assertTrue(RaceSeasonPlanner.matches(without, cancelled, day(3, 20)))
+        // Losing or gaining a race the programme builds towards needs a rebuild instead.
+        for (races in
+            listOf(
+                listOf(main.copy(state = RaceState.CANCELLED), added),
+                listOf(main, race("later", RaceDistance.TEN_K, day(8, 1), RacePriority.A)),
+            )) assertNull(RaceSeasonPlanner.adjust(withAdded, RaceSeason(races), prefs, day(3, 20)))
         val moved =
             RaceSeason(
                 listOf(

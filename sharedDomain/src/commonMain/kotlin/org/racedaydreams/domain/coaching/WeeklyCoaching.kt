@@ -345,14 +345,12 @@ object WeeklyCoaching {
             )
         observations.add("$completed / $planned planned runs completed in the reviewed week.")
         // Part 3: after the race, recovery comes before any new build.
-        version.goalSnapshot().raceGoal().raceDate()?.let { race ->
+        version.lastRaceBefore(today)?.let { (race, distance) ->
             val since = today.toEpochDay() - race.toEpochDay()
             if (since in 1..21)
                 observations.add(
                     "Your race was ${if (since == 1L) "yesterday" else "$since days ago"}. " +
-                        OriginalTrainingPlanGenerator.postRace(
-                            version.goalSnapshot().raceGoal().distance()
-                        ) +
+                        OriginalTrainingPlanGenerator.postRace(distance) +
                         " Nothing in your plan has been changed."
                 )
         }
@@ -504,7 +502,7 @@ object WeeklyCoaching {
                 recommendation =
                     "Strain is still being reported after an earlier adjustment. Consider an easy week or rest, then rebuild gradually; reducing further is also an option. If you have pain or illness, rest and seek advice from a qualified health professional."
                 // Part 3 (owner decision): repeated reductions close to race day affect readiness.
-                val race = version.goalSnapshot().raceGoal().raceDate()
+                val race = version.goalAt(today).raceDate()
                 val toRace = race?.let { it.toEpochDay() - today.toEpochDay() }
                 if (toRace != null && toRace in 0..56) {
                     observations.add(
@@ -881,7 +879,7 @@ object WeeklyCoaching {
                 AdaptiveCoaching.isQuality(w.category()) &&
                 (w.category() != WorkoutCategory.RACE_PACE_RUN ||
                     evidenceMetres >=
-                        min(10000.0, v.goalSnapshot().raceGoal().distance().kilometres() * 500))
+                        min(10000.0, v.goalAt(w.date()).distance().kilometres() * 500))
         ) {
             val segments = mutableListOf<WorkoutSegment>()
             var changed = false

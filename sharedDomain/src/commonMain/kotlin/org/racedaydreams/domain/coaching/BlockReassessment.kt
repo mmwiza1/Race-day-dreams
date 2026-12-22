@@ -136,7 +136,7 @@ internal object BlockReassessment {
         original: Map<String, PlannedWorkout> = emptyMap(),
     ): Result {
         val observations = mutableListOf<String>()
-        val goal = version.goalSnapshot().raceGoal()
+        val goal = version.goalAt(end)
         val prefs = version.goalSnapshot().preferences()
         val race = goal.raceDate()
         val daysToRace = race?.let { it.toEpochDay() - end.toEpochDay() }
@@ -481,7 +481,8 @@ internal object BlockReassessment {
 
     /** Whether the rebuilt plan lowers the race-readiness rating; judged as a finish goal. */
     internal fun realism(version: PlanVersion, replacements: List<PlannedWorkout>): String? {
-        val goal = version.goalSnapshot().raceGoal()
+        val from = replacements.minOfOrNull { it.date().toEpochDay() } ?: return null
+        val goal = version.goalAt(org.racedaydreams.domain.time.CalendarDates.ofEpochDay(from))
         if (goal.raceDate() == null) return null
         val finish =
             RaceGoal(goal.distance(), goal.raceName(), goal.raceDate(), GoalMode.FINISH, null)

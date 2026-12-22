@@ -150,14 +150,93 @@ object RaceSeasonPlanner {
         if (w.category() == WorkoutCategory.RACE) "$planId:race:${w.date()}"
         else "$planId:${w.date()}"
 
-    /** Whether [race] can be fitted into [plan] without rebuilding it. */
-    fun fits(plan: TrainingPlan, race: SeasonRace, season: RaceSeason, today: LocalDate): Boolean {
+    /**
+     * The same programme with only its secondary races brought up to date, or null when a race it
+     * builds towards has changed and the remaining training needs a rebuild. Everything else keeps
+     * its place, so a small race never restarts a preparation.
+     */
+    fun adjust(
+        plan: TrainingPlan,
+        season: RaceSeason,
+        prefs: TrainingPreferences,
+        today: LocalDate,
+        /** The first day whose session may still change. */
+        editableFrom: LocalDate = today,
+    ): TrainingPlan? {
         val races = ahead(season, today)
-        return race.isAhead(today) &&
-            race !in keyRaces(races) &&
-            race.date.toEpochDay() <= plan.endDate().toEpochDay() &&
-            races.all { it.id == race.id || plan.hasRace(it) }
+        val built =
+            plan
+                .phases()
+                .filter {
+                    it.kind() == TrainingPhase.Kind.RACE &&
+                        it.startDate().toEpochDay() >= today.toEpochDay()
+                }
+                .map { it.startDate() }
+        val keys = keyRaces(races)
+        if (keys.map { it.date } != built || keys.any { !plan.hasRace(it) }) return null
+        val kept =
+            plan.workouts().filter { w ->
+                w.category() != WorkoutCategory.RACE ||
+                    w.date().toEpochDay() < today.toEpochDay() ||
+                    races.any { it.isPlannedBy(w) }
+            }
+        val current = TrainingPlan(plan.id(), plan.startDate(), plan.endDate(), plan.phases(), kept)
+        return races
+            .filter { !current.hasRace(it) }
+            .fold(current) { result, race ->
+                onlyFrom(editableFrom, result, include(result, race, prefs))
+            }
     }
+
+    sealed interface Update {
+        /** The programme already reflects every race. */
+        data object None : Update
+
+        /** Only the days around one or more smaller races, or after a hard one, change. */
+        class Adjust(val plan: TrainingPlan) : Update
+
+        /** A race the programme builds towards has changed. */
+        data object Rebuild : Update
+    }
+
+    /** What the programme needs after the runner changed their races. Nothing is applied here. */
+    fun update(
+        version: PlanVersion,
+        season: RaceSeason,
+        today: LocalDate,
+        editableFrom: LocalDate = today,
+    ): Update {
+        val goal = version.goalSnapshot().raceGoal()
+        val focus = focus(season, today)
+        if (
+            focus != null &&
+                goal.raceDate() == focus.date &&
+                (goal.mode() != focus.goal.mode() || goal.targetTime() != focus.goal.targetTime())
+        )
+            return Update.Rebuild
+        val prefs = version.goalSnapshot().preferences()
+        val adjusted =
+            adjust(version.plan(), season, prefs, today, editableFrom) ?: return Update.Rebuild
+        val recovered =
+            season.races
+                .filter { it.effort == RaceEffort.VERY_HARD }
+                .fold(adjusted) { plan, race ->
+                    onlyFrom(editableFrom, plan, afterRace(plan, race))
+                }
+        return if (recovered.workouts() == version.plan().workouts()) Update.None
+        else Update.Adjust(recovered)
+    }
+
+    /** Days already past keep their prescriptions. */
+    private fun onlyFrom(today: LocalDate, before: TrainingPlan, after: TrainingPlan) =
+        TrainingPlan(
+            before.id(),
+            before.startDate(),
+            before.endDate(),
+            before.phases(),
+            before.workouts().filter { it.date().toEpochDay() < today.toEpochDay() } +
+                after.workouts().filter { it.date().toEpochDay() >= today.toEpochDay() },
+        )
 
     /** Whether the plan's races still ahead are exactly the season's. */
     fun matches(plan: TrainingPlan, season: RaceSeason, today: LocalDate): Boolean {
@@ -170,12 +249,12 @@ object RaceSeasonPlanner {
         return planned.size == races.size && races.all { plan.hasRace(it) }
     }
 
-    private fun TrainingPlan.hasRace(race: SeasonRace) =
-        workouts().any {
-            it.category() == WorkoutCategory.RACE &&
-                it.date() == race.date &&
-                it.distanceKm() == race.distance.kilometres()
-        }
+    private fun TrainingPlan.hasRace(race: SeasonRace) = workouts().any { race.isPlannedBy(it) }
+
+    private fun SeasonRace.isPlannedBy(w: PlannedWorkout) =
+        w.category() == WorkoutCategory.RACE &&
+            w.date() == date &&
+            w.distanceKm() == distance.kilometres()
 
     /**
      * A secondary race inside the training for a later one. It replaces a run rather than adding

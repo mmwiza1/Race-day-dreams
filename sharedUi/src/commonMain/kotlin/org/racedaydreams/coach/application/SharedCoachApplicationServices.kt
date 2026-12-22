@@ -61,6 +61,7 @@ class SharedCoachApplicationServices<File>(
     private val profiles = SqliteAthleteProfile(database)
     private val context = SqliteCoachingContext(database, now, newId)
     private val support = SqliteRunningSupportArchives(database)
+    private val season = org.racedaydreams.storage.SqliteSeason(database)
     private val snapshot =
         SharedCoachSnapshotReader(
             repositories.activities,
@@ -115,6 +116,7 @@ class SharedCoachApplicationServices<File>(
             today,
             newId,
             platform.shortDate,
+            season,
         )
     val runningEvidence =
         RunningEvidenceCoordinator(

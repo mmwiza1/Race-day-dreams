@@ -1,6 +1,7 @@
 package org.racedaydreams.coach.application
 
 import org.racedaydreams.domain.PlannedWorkout
+import org.racedaydreams.domain.UserProfile
 import org.racedaydreams.domain.activity.ActivityRepository
 import org.racedaydreams.domain.coaching.AdjustmentProposal
 import org.racedaydreams.domain.coaching.CoachingRepository
@@ -9,13 +10,19 @@ import org.racedaydreams.domain.coaching.OriginalTrainingPlanGenerator
 import org.racedaydreams.domain.coaching.PlanPreservation
 import org.racedaydreams.domain.coaching.PlanRequest
 import org.racedaydreams.domain.coaching.PlanVersion
+import org.racedaydreams.domain.coaching.PostRaceRecovery
+import org.racedaydreams.domain.coaching.RaceSeasonPlanner
 import org.racedaydreams.domain.coaching.WeeklyCoaching
 import org.racedaydreams.domain.coaching.WorkoutDecision
+import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
+import org.racedaydreams.domain.diagnostics.Diagnostics
+import org.racedaydreams.domain.race.SeasonRace
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.LocalDate
 import org.racedaydreams.storage.SqliteAthleteProfile
 import org.racedaydreams.storage.SqliteCoachingContext
 import org.racedaydreams.storage.SqliteRunningSupportArchives
+import org.racedaydreams.storage.SqliteSeason
 
 /** Version-preserving running programme commands and explicit athlete decisions. */
 class RunningPlanCoordinator(
@@ -29,6 +36,7 @@ class RunningPlanCoordinator(
     private val today: () -> LocalDate,
     private val newId: () -> String,
     private val formatScheduleDate: (LocalDate) -> String,
+    private val races: SqliteSeason,
 ) {
     /**
      * UX26-003: the race-readiness check for a goal that is not saved yet. It builds the same
@@ -46,10 +54,7 @@ class RunningPlanCoordinator(
                         request(
                             profile,
                             baseline,
-                            org.racedaydreams.domain.coaching.PostRaceRecovery.recent(
-                                coaching.versions(),
-                                today(),
-                            ),
+                            PostRaceRecovery.recent(races.season(), coaching.versions(), today()),
                         )
                     ),
                 profile.raceGoal(),
@@ -80,18 +85,20 @@ class RunningPlanCoordinator(
 
     fun generatePlan() =
         operations.submit {
-            val profile =
+            val saved =
                 profiles.load()
                     ?: throw IllegalArgumentException("Save your goal and availability first.")
+            // 0.30: the programme covers every race ahead and builds first towards this one.
+            val season = races.season()
+            val profile =
+                RaceSeasonPlanner.focus(season, today())?.let {
+                    UserProfile(it.goal, saved.preferences(), saved.performanceEligible())
+                } ?: saved
             val baseline = operations.current.baseline
             val schedule = release.schedule()
             val unavailable = schedule?.unavailable ?: emptySet()
             // PA26-025: a race the runner just completed is recovered from first.
-            val recentRace =
-                org.racedaydreams.domain.coaching.PostRaceRecovery.recent(
-                    coaching.versions(),
-                    today(),
-                )
+            val recentRace = PostRaceRecovery.recent(season, coaching.versions(), today())
             val candidate =
                 org.racedaydreams.domain.diagnostics.Diagnostics.measure(
                     org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.COACHING,
@@ -105,9 +112,12 @@ class RunningPlanCoordinator(
                             "hasRaceGoal" to (profile.raceGoal() != null),
                             // 0.27: the regeneration decision, without dates or race names.
                             "postRaceRecovery" to (recentRace?.distance?.name ?: "none"),
+                            // 0.30: counts only.
+                            "racesAhead" to season.ahead(today()).size,
+                            "raceConflicts" to RaceSeasonPlanner.conflicts(season, today()).size,
                         ),
                 ) {
-                    OriginalTrainingPlanGenerator().generate(request(profile, baseline, recentRace))
+                    RaceSeasonPlanner.build(request(profile, baseline, recentRace), season).plan
                 }
             val versions = coaching.versions()
             val responses = coaching.responses().associateBy { it.activityId() }
@@ -156,6 +166,63 @@ class RunningPlanCoordinator(
                     generated,
                 )
             )
+        }
+
+    /**
+     * 0.30: adds or changes one race. The programme is not touched: the season screen then offers
+     * [updateForRaces], so the runner decides when training changes.
+     */
+    fun saveRace(race: SeasonRace, onSaved: () -> Unit = {}, onFailure: (String) -> Unit = {}) =
+        operations.submit(onSuccess = onSaved, onFailure = onFailure) {
+            races.saveRace(race, today())
+        }
+
+    fun removeRace(id: String, onRemoved: () -> Unit = {}) =
+        operations.submit("Race removed. Your other races are unchanged.", onRemoved) {
+            races.deleteRace(id, today())
+        }
+
+    fun newRaceId(): String = newId()
+
+    /** Fits smaller races into the current programme; other changes need [generatePlan]. */
+    fun updateForRaces() =
+        operations.submit("Your programme now includes your races.") {
+            val current = coaching.current() ?: throw IllegalArgumentException("No current plan.")
+            val done =
+                coaching.responses().mapNotNull { it.plannedWorkoutId() }.toSet() +
+                    activities.activities().mapNotNull { it.plannedWorkoutId() }
+            val finishedToday =
+                current.plan().workouts().any { it.date() == today() && it.id() in done }
+            val update =
+                Diagnostics.measure(
+                    DiagnosticSubsystem.COACHING,
+                    "race_season_update",
+                    trigger = "user",
+                    context = mapOf("racesAhead" to races.season().ahead(today()).size),
+                ) {
+                    RaceSeasonPlanner.update(
+                        current,
+                        races.season(),
+                        today(),
+                        if (finishedToday) today().plusDays(1) else today(),
+                    )
+                }
+            require(update !is RaceSeasonPlanner.Update.Rebuild) {
+                "One of your main races has changed. Rebuild the programme to include it."
+            }
+            if (update is RaceSeasonPlanner.Update.Adjust)
+                coaching.saveCurrent(
+                    PlanVersion(
+                        newId(),
+                        current.planId(),
+                        current.version() + 1,
+                        now(),
+                        "Runner updated the programme for their races",
+                        current.goalSnapshot(),
+                        current.evidenceSnapshot(),
+                        update.plan,
+                    )
+                )
         }
 
     fun decide(proposal: AdjustmentProposal, optionId: String) =
@@ -237,7 +304,7 @@ class RunningPlanCoordinator(
                 current.plan().workouts().firstOrNull { it.id() == workoutId }
                     ?: throw IllegalArgumentException("Workout not found.")
             require(workout.category() != org.racedaydreams.domain.WorkoutCategory.RACE) {
-                "Change your race date through goal setup."
+                "Change your race date in Your races."
             }
             require(
                 coaching.responses().none { it.plannedWorkoutId() == workoutId } &&

@@ -209,6 +209,7 @@ class SharedRunningPlanCoordinatorTest {
                     { today },
                     next,
                     ::shortDate,
+                    org.racedaydreams.storage.SqliteSeason(db),
                 )
             block(
                 Fixture(

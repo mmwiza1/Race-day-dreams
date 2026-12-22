@@ -27,6 +27,9 @@ interface CoachSnapshotSources {
 
     fun profileDraft(): String?
 
+    /** 0.30: every race, past and ahead. */
+    fun races(): List<org.racedaydreams.domain.race.SeasonRace> = emptyList()
+
     fun importWindow(): Pair<Instant, Instant>?
 
     fun shoeDiscomfort(): Set<String>
