@@ -181,16 +181,20 @@ class HybridCoaching030Test {
 
     private fun runs() = CoachingStore(context).current()!!.plan().workouts()
 
-    @Test
-    fun aRunnerWithThreeRacesChecksInChangesTodayAndTakesItBack() {
-        val races =
+    private fun seedThreeRacesAndAClimb() {
+        seed(
             listOf(
                 race("Spring", 8, RacePriority.B),
                 race("City", 9, RacePriority.A),
                 race("Coast", 16, RacePriority.B),
             )
-        seed(races)
+        )
         season.saveClimb(PlannedClimb("climb", today.plusDays(1)))
+    }
+
+    @Test
+    fun aRunnerWithThreeRacesChecksInChangesTodayAndTakesItBack() {
+        seedThreeRacesAndAClimb()
         launch()
         await("Not feeling 100%?")
         capture("01-home-hybrid-day")
@@ -228,11 +232,14 @@ class HybridCoaching030Test {
         waitFor { season.adjustments().single().reversed }
         assertEquals(before, runs())
 
-        // Every sport shares the calendar.
+    }
+
+    @Test
+    fun everySportSharesTheCalendarAndEveryRaceIsInOnePlace() {
+        seedThreeRacesAndAClimb()
         launch()
         tab("Calendar")
-        // The calendar lists the selected day; the climb is tomorrow.
-        clickTag("calendar-day-${today.plusDays(1)}")
+        click("Week")
         await("Bouldering", substring = true)
         compose.onAllNodesWithText("Bouldering", substring = true).onFirst().bring()
         capture("15-calendar-three-sports")
