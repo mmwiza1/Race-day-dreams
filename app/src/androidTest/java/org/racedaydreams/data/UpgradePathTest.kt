@@ -273,14 +273,8 @@ class UpgradePathTest {
                 RaceGoal(RaceDistance.TEN_K, id, today.plusWeeks(weeks), GoalMode.FINISH, null),
                 priority,
             )
-        season.saveRace(
-            SeasonRace(
-                "upgrade-main",
-                SqliteUserPreferencesRepository(context).load().get().raceGoal(),
-                RacePriority.A,
-            ),
-            today,
-        )
+        // The saved goal is already the season's main race.
+        assertEquals("Upgrade Half", season.season().races.single().title)
         season.saveRace(race("upgrade-tune-up", 6, RacePriority.C), today)
         season.saveProject(
             ClimbingProject(
@@ -303,8 +297,8 @@ class UpgradePathTest {
     private fun assertSeason() {
         val season = SqliteSeason(AndroidSqlConnection.forApplication(context))
         assertEquals(
-            setOf("upgrade-main" to RacePriority.A, "upgrade-tune-up" to RacePriority.C),
-            season.season().races.map { it.id to it.priority }.toSet(),
+            setOf("Upgrade Half" to RacePriority.A, "upgrade-tune-up" to RacePriority.C),
+            season.season().races.map { it.title to it.priority }.toSet(),
         )
         assertEquals(
             listOf(ClimbingProblemRef("upgrade-climb", "p3")),

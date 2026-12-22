@@ -137,7 +137,9 @@ class HybridCoaching030Test {
                 false,
             )
         SqliteUserPreferencesRepository(context).save(profile)
-        races.forEach { season.saveRace(it, today) }
+        // Saving the goal already created its race; the others are added to the season.
+        val saved = season.season().races.single()
+        races.forEach { season.saveRace(if (it.id == main.id) it.copy(id = saved.id) else it, today) }
         fun run(id: String, days: Long, kind: WorkoutCategory, km: Double) =
             PlannedWorkout(id, today.plusDays(days), kind, km, null, emptyList(), "Planned")
         val runs =
@@ -294,6 +296,7 @@ class HybridCoaching030Test {
 
         launch()
         click("Review session")
+        click("Resume session")
         click("Finish and review")
         awaitTag("climbing-save-session")
         compose.onNodeWithTag("climbing-minutes").bring().performTextReplacement("60")
@@ -327,6 +330,8 @@ class HybridCoaching030Test {
 
     private fun capture(name: String) {
         compose.waitForIdle()
+        // The slow emulator draws the last frame after Compose is idle.
+        Thread.sleep(800)
         val image =
             androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
                 .uiAutomation
