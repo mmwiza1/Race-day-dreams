@@ -26,3 +26,21 @@ state and the day, so redrawing does not repeat them. This was read from the cod
 
 Details: [simulation/README.md](simulation/README.md). These compare policies; they do not predict
 fitness or injury.
+
+## Upgrade rehearsal from the published 0.29
+
+On the API 28 emulator, 22 December 2026. The published 0.29.0-test1 / 44 APK and a debug build of this
+source numbered 45 were both re-signed with one throwaway key, because the release key is not available
+here. The data came from `UpgradePathTest`, returned to schema 20 by `match-schema`.
+
+- 44 → 45 updated in place; the user id and first-install time were kept.
+- All 65 rows, every preference and 4 diagnostic events were kept. Integrity ok, 0 foreign-key violations.
+- The five new tables were added and the saved race was copied into the season.
+
+One allowance: this emulator exceeds Android's 10-second start limit, so a local copy of the script
+accepted a slow start. It still required the window, a live process, no crash and identical data. The
+release script is unchanged and strict. The authentic, production-signed upgrade remains a release step.
+
+`verify-android-upgrade.sh` (same source, 9000 → 9001) also kept identical data, including races,
+projects, planned climbs and check-ins, and Android refused a differently signed and an older build. Its
+last step, the signed check on debug builds, stopped at the same 10-second limit.
