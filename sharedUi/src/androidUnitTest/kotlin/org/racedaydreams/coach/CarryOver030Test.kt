@@ -1,0 +1,387 @@
+package org.racedaydreams.coach
+
+import java.io.File
+import java.time.DayOfWeek
+import java.time.Instant
+import java.time.LocalDate
+import java.util.concurrent.atomic.AtomicInteger
+import kotlin.test.*
+import kotlinx.coroutines.*
+import org.racedaydreams.coach.application.*
+import org.racedaydreams.domain.*
+import org.racedaydreams.domain.baseline.RunnerBaseline
+import org.racedaydreams.domain.coaching.*
+import org.racedaydreams.domain.race.*
+import org.racedaydreams.domain.wellbeing.*
+import org.racedaydreams.domain.wellbeing.AcceptedAdjustment.Option
+import org.racedaydreams.domain.wellbeing.AcceptedAdjustment.Status
+import org.racedaydreams.storage.*
+
+/**
+ * 0.30 review: a change accepted after a check-in survives every way the programme can change. The
+ * real commands run over a database file, which is closed and opened again after each action.
+ */
+class CarryOver030Test {
+    private val monday = LocalDate.of(2027, 3, 1)
+    private val now = Instant.parse("2027-03-01T09:00:00Z")
+    private val ids = AtomicInteger()
+
+    private fun tick() = now.plusSeconds(ids.incrementAndGet().toLong())
+
+    private fun id() = "id-${ids.incrementAndGet()}"
+
+    private inner class App(val db: SqlDatabase, val day: LocalDate, scope: CoroutineScope) {
+        val season = SqliteSeason(db)
+        val profiles = SqliteAthleteProfile(db) { day }
+        val context = SqliteCoachingContext(db, ::tick, ::id)
+        val coaching = SqliteCoachingRepository(db, ::tick, ::id, PortableLegacyStrengthFingerprint)
+        val programming = SqliteStrengthProgramming(db, ::tick, { day })
+        val activities = SqliteActivities(db, ::tick)
+
+        fun read() =
+            CoachUiState(
+                loading = false,
+                profile = profiles.load(),
+                baseline =
+                    RunnerBaseline.empty(now.minusSeconds(84L * 86400), now)
+                        .copy(
+                            weeklyDistanceKm = 32.0,
+                            runsPerWeek = 4.0,
+                            longestRunKm = 14.0,
+                            consistentWeeks = 10,
+                            manualRecordedAt = now,
+                        ),
+                currentPlan = coaching.current(),
+                planVersions = coaching.versions(),
+                workoutDecisions = context.sessionDecisions(),
+                checkIns = season.checkIns(),
+                adjustments = season.adjustments(),
+                races = season.season().races,
+            )
+
+        val carry = CheckInCarryOver(season, coaching, programming, context, ::tick, { day }, ::id)
+        val runner =
+            CoachOperationRunner(scope, { read() }, Dispatchers.Unconfined, repair = carry::repair)
+        val plans =
+            RunningPlanCoordinator(
+                SqliteRunningSupportArchives(db),
+                runner,
+                activities,
+                profiles,
+                coaching,
+                context,
+                ::tick,
+                { day },
+                ::id,
+                { it.toString() },
+                season,
+                carry,
+            )
+        val checkIns =
+            CheckInCoordinator(
+                runner,
+                season,
+                coaching,
+                programming,
+                context,
+                SqliteSettings(db),
+                ::tick,
+                { day },
+                ::id,
+            )
+        val state
+            get() = runner.current
+
+        fun workouts() = coaching.current()!!.plan().workouts()
+
+        fun on(date: LocalDate) = workouts().firstOrNull { it.date() == date }
+
+        fun ok(work: () -> Unit) {
+            work()
+            assertNull(state.error)
+        }
+    }
+
+    private val file = File.createTempFile("carry", ".db")
+
+    @AfterTest fun clean() = file.delete().let {}
+
+    /** One launch of the app: every value is read from the file again. */
+    private fun launch(day: LocalDate = monday, block: App.() -> Unit) {
+        val db = JdbcDatabase("jdbc:sqlite:${file.path}")
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+        try {
+            ApplicationSchema.open(db) {
+                ApplicationSchema.NewInstallation(now.toString(), "carry")
+            }
+            App(db, day, scope).apply {
+                runner.refresh()
+                block()
+            }
+        } finally {
+            scope.cancel()
+            db.close()
+        }
+    }
+
+    private fun goal(name: String, date: LocalDate) =
+        RaceGoal(RaceDistance.HALF_MARATHON, name, date, GoalMode.FINISH, null)
+
+    private fun race(id: String, date: LocalDate, priority: RacePriority = RacePriority.B) =
+        SeasonRace(id, goal(id, date), priority)
+
+    private val main = LocalDate.of(2027, 5, 30)
+
+    private fun profile(vararg days: DayOfWeek) =
+        UserProfile(
+            goal("Main", main),
+            TrainingPreferences(
+                TrainingStrategy.BALANCED,
+                days.toSet(),
+                days.size,
+                DayOfWeek.SUNDAY,
+                emptySet(),
+                ScheduleType.FIXED,
+                UnitSystem.METRIC,
+            ),
+            false,
+        )
+
+    private val usual =
+        arrayOf(DayOfWeek.TUESDAY, DayOfWeek.THURSDAY, DayOfWeek.SATURDAY, DayOfWeek.SUNDAY)
+
+    /** A generated programme, and the first day with a structured run in it. */
+    private fun programme(): LocalDate {
+        var hard: LocalDate? = null
+        launch {
+            profiles.save(profile(*usual))
+            ok { plans.generatePlan() }
+            hard = workouts().first { it.category() in structured }.date()
+        }
+        return hard!!
+    }
+
+    private val structured =
+        setOf(
+            WorkoutCategory.TEMPO_THRESHOLD_RUN,
+            WorkoutCategory.INTERVALS,
+            WorkoutCategory.RACE_PACE_RUN,
+        )
+
+    private fun accept(day: LocalDate, option: Option, feeling: Feeling = Feeling.SIGNIFICANT) =
+        launch(day) {
+            ok { checkIns.checkIn(feeling, emptySet()) }
+            ok { checkIns.accept(on(day)!!.id(), option) }
+        }
+
+    @Test
+    fun addingARaceAndRebuildingKeepTheEasierDayAndItsUndo() {
+        val day = programme()
+        accept(day, Option.EASY_INSTEAD)
+        launch(day) {
+            assertEquals(WorkoutCategory.EASY_RUN, on(day)!!.category())
+            ok { plans.saveRace(race("Extra", day.plusDays(26))) }
+        }
+        launch(day) {
+            assertEquals(WorkoutCategory.EASY_RUN, on(day)!!.category())
+            ok { plans.updateForRaces() }
+        }
+        launch(day) {
+            assertEquals(WorkoutCategory.EASY_RUN, on(day)!!.category())
+            assertTrue(
+                workouts().any { it.category() == WorkoutCategory.RACE && it.date() != main }
+            )
+            assertTrue(state.adjustments.single().isActive(day))
+            ok { plans.generatePlan() }
+        }
+        launch(day) {
+            assertEquals(WorkoutCategory.EASY_RUN, on(day)!!.category())
+            val versions = coaching.versions().size
+            // Opening the app again changes nothing more.
+            ok { runner.refresh() }
+            assertEquals(versions, coaching.versions().size)
+            ok { checkIns.undo(state.adjustments.single().id) }
+        }
+        launch(day) {
+            assertTrue(on(day)!!.category() in structured)
+            // Undone is the runner's decision, so a later rebuild does not ease it again.
+            ok { plans.generatePlan() }
+            assertTrue(on(day)!!.category() in structured)
+        }
+    }
+
+    @Test
+    fun aChosenRestDayStaysFreeThroughARebuildAndACancelledRace() {
+        val day = programme()
+        launch(day) { ok { plans.saveRace(race("Other", main.minusDays(28), RacePriority.A)) } }
+        launch(day) { ok { plans.generatePlan() } }
+        launch(day) {
+            ok { checkIns.checkIn(Feeling.UNWELL, emptySet()) }
+            ok { checkIns.accept(on(day)!!.id(), Option.REST) }
+        }
+        launch(day) {
+            val other = season.season().races.first { it.id == "Other" }
+            ok { plans.saveRace(other.copy(state = RaceState.CANCELLED)) }
+        }
+        launch(day) {
+            assertNull(on(day))
+            ok { plans.generatePlan() }
+        }
+        launch(day) {
+            assertNull(on(day))
+            assertTrue(state.adjustments.single { it.targetDate == day }.isActive(day))
+            ok { checkIns.undo(state.adjustments.single { it.targetDate == day }.id) }
+            assertNotNull(on(day))
+        }
+    }
+
+    @Test
+    fun aMovedSessionKeepsItsChoiceAndASkippedOneSaysSo() {
+        val day = programme()
+        accept(day, Option.EASY_INSTEAD)
+        var free = day
+        launch(day) {
+            free = (1L..5L).map { day.plusDays(it) }.first { on(it) == null }
+            ok { plans.changeWorkout(on(day)!!.id(), free) }
+        }
+        launch(day) {
+            assertEquals(WorkoutCategory.EASY_RUN, on(free)!!.category())
+            assertEquals(free, state.adjustments.single().targetDate)
+            ok { checkIns.undo(state.adjustments.single().id) }
+            assertTrue(on(free)!!.category() in structured)
+            assertNull(on(day))
+            ok { checkIns.accept(on(free)!!.id(), Option.EASY_INSTEAD) }
+        }
+    }
+
+    @Test
+    fun aSessionTheNewProgrammeDropsIsExplainedAndHarderTrainingIsNotBroughtInQuietly() {
+        val day = programme()
+        accept(day, Option.EASY_INSTEAD)
+        launch(day) {
+            // Different days: nothing falls on the day any more, and tomorrow is a running day.
+            val next = day.plusDays(1).dayOfWeek
+            val days =
+                (listOf(next) + DayOfWeek.values().filter { it != day.dayOfWeek && it != next })
+                    .take(3)
+            profiles.save(profile(*days.toTypedArray(), DayOfWeek.SUNDAY))
+            ok { plans.generatePlan() }
+        }
+        launch(day) {
+            val gone = state.adjustments.first { it.targetDate == day }
+            assertEquals(Status.NOT_PLANNED, gone.status)
+            assertFalse(gone.isActive(day))
+            assertNull(on(day))
+            assertFalse(on(day.plusDays(1))?.category() in structured)
+            // A reminder cannot be undone, and coming back to the old days applies it again.
+            checkIns.undo(gone.id)
+            assertNotNull(state.error)
+            profiles.save(profile(*usual))
+            ok { plans.generatePlan() }
+        }
+        launch(day) {
+            assertFalse(on(day)!!.category() in structured)
+            assertTrue(state.adjustments.any { it.targetDate == day && it.isCurrent(day) })
+        }
+    }
+
+    @Test
+    fun aRaceOnTheDayIsNeverChangedAndCancellingItProtectsTheDayAgain() {
+        val day = programme()
+        accept(day, Option.EASY_INSTEAD)
+        launch(day) {
+            ok { plans.saveRace(race("Today", day, RacePriority.C)) }
+            ok { plans.updateForRaces() }
+        }
+        launch(day) {
+            assertEquals(WorkoutCategory.RACE, on(day)!!.category())
+            assertEquals(Status.RACE_DAY, state.adjustments.single().status)
+            val race = season.season().races.first { it.id == "Today" }
+            ok { plans.saveRace(race.copy(state = RaceState.CANCELLED)) }
+            ok { plans.generatePlan() }
+        }
+        launch(day) {
+            assertEquals(WorkoutCategory.EASY_RUN, on(day)!!.category())
+            assertTrue(state.adjustments.single().isActive(day))
+        }
+    }
+
+    @Test
+    fun anExpiredChoiceDoesNotReachIntoLaterTraining() {
+        val day = programme()
+        accept(day, Option.EASY_INSTEAD)
+        val later = day.plusDays(1)
+        launch(later) {
+            ok { plans.generatePlan() }
+            assertEquals(Status.AS_CHOSEN, state.adjustments.single().status)
+            assertFalse(state.adjustments.single().isActive(later))
+            assertTrue(workouts().any { it.category() in structured })
+        }
+    }
+
+    @Test
+    fun workInterruptedAfterAPlanWasSavedIsPutRightOnTheNextLaunch() {
+        val day = programme()
+        accept(day, Option.EASY_INSTEAD)
+        launch(day) {
+            // As any older or outside route would leave it: a newer plan without the choice.
+            val current = coaching.current()!!
+            val original =
+                coaching.versions().first {
+                    it.id() == state.adjustments.single().originalVersionId
+                }
+            coaching.saveCurrent(
+                PlanVersion(
+                    id(),
+                    current.planId(),
+                    current.version() + 1,
+                    tick(),
+                    "Other change",
+                    current.goalSnapshot(),
+                    "Evidence",
+                    original.plan(),
+                )
+            )
+        }
+        launch(day) {
+            assertEquals(WorkoutCategory.EASY_RUN, on(day)!!.category())
+            assertTrue(state.adjustments.single().isActive(day))
+        }
+        // A failure while saving leaves both the plan and the choice as they were.
+        launch(day) {
+            val plan = coaching.current()
+            val choice = season.adjustments()
+            db.execute(
+                "CREATE TRIGGER broken BEFORE INSERT ON wellbeing_adjustments BEGIN SELECT RAISE(ABORT,'stop'); END"
+            )
+            plans.generatePlan()
+            assertNotNull(state.error)
+            assertEquals(plan, coaching.current())
+            assertEquals(choice, season.adjustments())
+            db.execute("DROP TRIGGER broken")
+            ok { plans.generatePlan() }
+            assertEquals(WorkoutCategory.EASY_RUN, on(day)!!.category())
+        }
+    }
+
+    @Test
+    fun aBackupBringsBackTheChoiceAndItsUndo() {
+        val day = programme()
+        accept(day, Option.EASY_INSTEAD)
+        launch(day) {
+            ok { plans.generatePlan() }
+            val bytes = SqliteApplicationBackup(db).encode(tick())
+            val saved = season.adjustments()
+            val plan = coaching.current()
+            ok { checkIns.undo(state.adjustments.single().id) }
+            SqliteDataLifecycle(db, file.parent, { "restored" }, ::id).restoreApplication(bytes)
+            ok { runner.refresh() }
+            assertEquals(saved, season.adjustments())
+            assertEquals(plan, coaching.current())
+        }
+        launch(day) {
+            ok { checkIns.undo(state.adjustments.single().id) }
+            assertTrue(on(day)!!.category() in structured)
+        }
+    }
+}

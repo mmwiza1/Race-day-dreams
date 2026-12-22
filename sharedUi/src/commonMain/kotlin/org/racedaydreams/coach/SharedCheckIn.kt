@@ -17,6 +17,7 @@ import org.racedaydreams.domain.recovery.HybridCoordination.Sport
 import org.racedaydreams.domain.time.LocalDate
 import org.racedaydreams.domain.wellbeing.*
 import org.racedaydreams.domain.wellbeing.AcceptedAdjustment.Option
+import org.racedaydreams.domain.wellbeing.AcceptedAdjustment.Status
 
 private fun Sport.discipline(): Discipline =
     when (this) {
@@ -169,7 +170,7 @@ fun SharedCheckIn(
                 "This answer counts for ${CheckIn.VALID_DAYS} days. After that the app asks nothing and assumes nothing."
             )
         }
-        val changed = state.activeAdjustments(today)
+        val changed = state.currentAdjustments(today)
         if (changed.isNotEmpty()) {
             SectionLabel("Changes you made", Glyph.LIST, ChartHue.TEAL)
             changed.forEach { AcceptedChange(it, state, dates, actions) }
@@ -211,15 +212,40 @@ private fun AcceptedChange(
         } + " · ${dayName(change.targetDate, dates.today(), dates)}",
         style = MaterialTheme.typography.titleMedium,
     )
-    Text(change.option.changed())
-    OutlinedButton(
-        onClick = { actions.undo(change.id) },
-        enabled = !state.busy,
-        modifier = Modifier.heightIn(min = 48.dp).testTag("check-in-undo"),
-    ) {
-        Text("Undo and keep the original")
-    }
+    Text(change.outcome())
+    change.explanation()?.let { QuietNote(it) }
+    if (!change.status.dormant)
+        OutlinedButton(
+            onClick = { actions.undo(change.id) },
+            enabled = !state.busy,
+            modifier = Modifier.heightIn(min = 48.dp).testTag("check-in-undo"),
+        ) {
+            Text("Undo and keep the original")
+        }
 }
+
+private fun AcceptedAdjustment.outcome(): String =
+    when (status) {
+        Status.NOT_PLANNED -> "No session is planned now"
+        Status.RACE_DAY -> "This is now your race day"
+        Status.ALREADY_EASIER -> "Your programme is already easier here"
+        else -> option.changed()
+    }
+
+/** Said only when the programme changed under an accepted choice. */
+private fun AcceptedAdjustment.explanation(): String? =
+    when (status) {
+        Status.AS_CHOSEN -> null
+        Status.REAPPLIED ->
+            "Your programme changed and planned a different session here, so your choice was applied to it. Undo brings back the new session."
+        Status.ADDED ->
+            "Your new programme planned harder training here while you are taking it easier, so it was eased too. Undo brings it back."
+        Status.ALREADY_EASIER -> "Your programme changed, so your choice is no longer needed."
+        Status.NOT_PLANNED ->
+            "Your programme changed and the session you made easier is no longer in it."
+        Status.RACE_DAY ->
+            "The app does not change a race. Decide on the day, and it is fine not to start."
+    }
 
 private fun Option.changed(): String =
     when (this) {
@@ -234,7 +260,7 @@ private fun Option.changed(): String =
 @Composable
 internal fun HomeCheckInCard(state: CoachUiState, today: LocalDate, open: () -> Unit) {
     val changed =
-        state.activeAdjustments(today).filter {
+        state.currentAdjustments(today).filter {
             it.targetDate.toEpochDay() - today.toEpochDay() <= 1
         }
     if (changed.isNotEmpty())
@@ -243,7 +269,7 @@ internal fun HomeCheckInCard(state: CoachUiState, today: LocalDate, open: () -> 
             changed.forEach {
                 Text(
                     (if (it.targetDate == today) "Today" else "Tomorrow") +
-                        ": ${it.option.changed().replaceFirstChar { c -> c.lowercase() }}"
+                        ": ${it.outcome().replaceFirstChar { c -> c.lowercase() }}"
                 )
             }
             TextButton(open, Modifier.heightIn(min = 48.dp)) { Text("See or undo") }

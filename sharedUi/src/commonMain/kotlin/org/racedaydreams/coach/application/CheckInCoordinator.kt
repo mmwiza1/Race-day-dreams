@@ -81,6 +81,15 @@ class CheckInCoordinator(
                 coaching.transaction(
                     object : CoachingTransaction {
                         override fun run() {
+                            // A choice waiting for this day is replaced by the new one.
+                            season
+                                .adjustments()
+                                .filter {
+                                    it.target == session.target() &&
+                                        it.targetDate == session.date &&
+                                        it.isCurrent(today())
+                                }
+                                .forEach { season.saveAdjustment(it.copy(reversed = true)) }
                             season.saveAdjustment(
                                 AcceptedAdjustment(
                                     newId(),

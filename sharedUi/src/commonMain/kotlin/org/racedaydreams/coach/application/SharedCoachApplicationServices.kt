@@ -89,11 +89,23 @@ class SharedCoachApplicationServices<File>(
         kotlinx.coroutines.withContext(applicationIoDispatcher()) { counts.read() }
 
     private val deferredHealthAccess = platform.healthGateway is ForegroundHealthGateway
+    /** 0.30: changes accepted after a check-in survive a rebuilt or edited programme. */
+    private val carryOver =
+        CheckInCarryOver(
+            season,
+            repositories.coaching,
+            repositories.programming,
+            context,
+            now,
+            today,
+            newId,
+        )
     val operations =
         CoachOperationRunner(
             scope,
             { snapshot.read(readHealthAccess = !deferredHealthAccess) },
             preserveHealthAccess = deferredHealthAccess,
+            repair = carryOver::repair,
         )
     val profile = ProfileOperations(profiles, repositories.settings)
     val baseline =
@@ -117,6 +129,7 @@ class SharedCoachApplicationServices<File>(
             newId,
             platform.shortDate,
             season,
+            carryOver,
         )
     /** 0.30: check-ins, the changes accepted after them, and planned climbs. */
     val checkIns =

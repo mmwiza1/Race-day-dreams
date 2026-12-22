@@ -78,7 +78,7 @@ class SqliteAthleteProfile(
                 "SELECT distance,race_name,race_date,goal_mode,target_seconds FROM race_goal WHERE user_id=1"
             )
             .singleOrNull()
-            ?.let { goal(it) }
+            ?.let { SqliteSeason(database).currentGoal(goal(it), today()) }
 
     private fun goal(row: List<SqlValue>) =
         RaceGoal(

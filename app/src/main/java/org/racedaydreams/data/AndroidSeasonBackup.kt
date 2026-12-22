@@ -20,6 +20,11 @@ object AndroidSeasonBackup {
     fun goalSaved(db: SQLiteDatabase, before: RaceGoal?, goal: RaceGoal) =
         season(db).run { goalSaved(before, goal, deviceToday()) }
 
+    /** 0.30: the single goal older screens read, always worked out from the season. */
+    @JvmStatic
+    fun currentGoal(db: SQLiteDatabase, stored: RaceGoal): RaceGoal =
+        season(db).run { currentGoal(stored, deviceToday()) }
+
     @JvmStatic
     fun exportData(db: SQLiteDatabase): JSONObject =
         JSONObject(SeasonArchiveJson.element(season(db).snapshot()).toString())

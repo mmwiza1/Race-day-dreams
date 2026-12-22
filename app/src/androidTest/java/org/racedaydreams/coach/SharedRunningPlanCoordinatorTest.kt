@@ -211,6 +211,15 @@ class SharedRunningPlanCoordinatorTest {
                     next,
                     ::shortDate,
                     org.racedaydreams.storage.SqliteSeason(db),
+                    org.racedaydreams.coach.application.CheckInCarryOver(
+                        org.racedaydreams.storage.SqliteSeason(db),
+                        coaching,
+                        org.racedaydreams.storage.SqliteStrengthProgramming(db, { now }, { today }),
+                        context,
+                        { now },
+                        { today },
+                        next,
+                    ),
                 )
             block(
                 Fixture(

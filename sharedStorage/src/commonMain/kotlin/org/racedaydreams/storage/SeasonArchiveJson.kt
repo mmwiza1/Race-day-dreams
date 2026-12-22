@@ -249,6 +249,7 @@ object SeasonArchiveJson {
         put("option", value.option.name)
         put("originalVersionId", nullable(value.originalVersionId))
         put("reversed", value.reversed)
+        put("status", value.status.name)
     }
 
     fun adjustment(r: JsonObject): AcceptedAdjustment {
@@ -264,6 +265,7 @@ object SeasonArchiveJson {
             "option",
             "originalVersionId",
             "reversed",
+            "status",
         )
         version(r, 1)
         return AcceptedAdjustment(
@@ -276,6 +278,7 @@ object SeasonArchiveJson {
             choice<AcceptedAdjustment.Option>(r, "option"),
             nullableText(r, "originalVersionId", 256),
             bool(r, "reversed"),
+            choice<AcceptedAdjustment.Status>(r, "status"),
         )
     }
 }

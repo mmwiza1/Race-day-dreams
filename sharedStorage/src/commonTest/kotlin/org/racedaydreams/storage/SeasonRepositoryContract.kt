@@ -103,6 +103,39 @@ abstract class SeasonRepositoryContract {
     }
 
     @Test
+    fun theSingleGoalAlwaysFollowsTheSeasonAndNeverBringsARaceBack() = storage { season, db ->
+        fun on(date: LocalDate) = SqliteAthleteProfile(db) { date }
+        on(today).save(profile(goal(RaceDistance.TEN_K, day(4, 18), "Spring")))
+        val spring = season.season().races.single()
+        season.saveRace(race("autumn", day(9, 12)), today)
+        assertEquals("Spring", on(day(4, 18)).load()!!.raceGoal().raceName())
+        // Nothing was saved when the date passed, and the next race is still the goal.
+        assertEquals("autumn", on(day(4, 19)).load()!!.raceGoal().raceName())
+        // Editing the goal shown then changes that race, not the one that has passed.
+        on(day(4, 19)).save(profile(goal(RaceDistance.HALF_MARATHON, day(9, 19), "Autumn moved")))
+        assertEquals(listOf(spring.id, "autumn"), season.season().races.map { it.id })
+        assertEquals(day(9, 19), season.season().races.last().date)
+        // Completed on its own day: not today's goal any more, before or after a restart.
+        season.saveRace(spring.copy(state = RaceState.COMPLETED), day(4, 18))
+        season.saveRace(season.season().races.last().copy(state = RaceState.CANCELLED), day(4, 18))
+        val left = on(day(4, 18)).load()!!
+        assertNull(left.raceGoal().raceDate())
+        // Saving other answers with that goal adds no race and revives none.
+        on(day(4, 18)).save(left)
+        assertEquals(
+            listOf(RaceState.COMPLETED, RaceState.CANCELLED),
+            season.season().races.map { it.state },
+        )
+        // A stale stored row, as an interrupted or older write could leave, decides nothing.
+        db.execute("UPDATE race_goal SET distance='HALF_MARATHON',race_date='2027-09-19'")
+        assertNull(on(day(4, 20)).load()!!.raceGoal().raceDate())
+        val restored = season.snapshot()
+        season.replaceFromBackup(restored, null)
+        assertNull(on(day(4, 20)).load()!!.raceGoal().raceDate())
+        assertEquals(restored.races, season.season().races)
+    }
+
+    @Test
     fun projectsShareNoClimbAndSurviveTheirSessions() = storage { season, _ ->
         val a = ClimbingProblemRef("s1", "p1")
         val b = ClimbingProblemRef("s2", "p1")
@@ -140,6 +173,11 @@ abstract class SeasonRepositoryContract {
         assertEquals(listOf(change), season.adjustments())
         season.saveAdjustment(change.copy(reversed = true))
         assertTrue(season.adjustments().single().reversed)
+        for (status in AcceptedAdjustment.Status.entries) {
+            season.saveAdjustment(change.copy(status = status))
+            val copy = SeasonArchiveJson.decode(SeasonArchiveJson.element(season.snapshot()))
+            assertEquals(status, copy.adjustments.single().status)
+        }
     }
 
     @Test

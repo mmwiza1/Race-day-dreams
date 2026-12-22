@@ -19,6 +19,7 @@ import org.racedaydreams.domain.diagnostics.Diagnostics
 import org.racedaydreams.domain.race.SeasonRace
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.LocalDate
+import org.racedaydreams.domain.wellbeing.AcceptedAdjustment
 import org.racedaydreams.storage.SqliteAthleteProfile
 import org.racedaydreams.storage.SqliteCoachingContext
 import org.racedaydreams.storage.SqliteRunningSupportArchives
@@ -37,7 +38,44 @@ class RunningPlanCoordinator(
     private val newId: () -> String,
     private val formatScheduleDate: (LocalDate) -> String,
     private val races: SqliteSeason,
+    private val carryOver: CheckInCarryOver,
 ) {
+    private fun save(version: PlanVersion, before: org.racedaydreams.domain.TrainingPlan?) {
+        val done =
+            coaching.responses().mapNotNull { it.plannedWorkoutId() }.toSet() +
+                activities.activities().mapNotNull { it.plannedWorkoutId() }
+        coaching.transaction(
+            object : CoachingTransaction {
+                override fun run() {
+                    coaching.saveCurrent(version)
+                    kept =
+                        carryOver.reapply(done, before).count {
+                            it.status != AcceptedAdjustment.Status.AS_CHOSEN
+                        }
+                }
+            }
+        )
+    }
+
+    /** Accepted check-in changes that needed attention in the last save. */
+    private var kept = 0
+
+    /** Says what happened to accepted changes; nothing is said when there were none. */
+    private fun announceKept(message: String?) {
+        if (kept > 0)
+            operations.update {
+                it.copy(
+                    message =
+                        listOfNotNull(
+                                message,
+                                "See how your check-in changes fit the new plan on Home.",
+                            )
+                            .joinToString(" ")
+                )
+            }
+        else if (message != null) operations.update { it.copy(message = message) }
+    }
+
     /**
      * UX26-003: the race-readiness check for a goal that is not saved yet. It builds the same
      * candidate programme as [generatePlan] and discards it; nothing is stored or activated. Null
@@ -84,7 +122,8 @@ class RunningPlanCoordinator(
     }
 
     fun generatePlan() =
-        operations.submit {
+        operations.submit(onSuccess = { announceKept(null) }) {
+            kept = 0
             val saved =
                 profiles.load()
                     ?: throw IllegalArgumentException("Save your goal and availability first.")
@@ -150,7 +189,7 @@ class RunningPlanCoordinator(
                     "weekly km ${baseline.weeklyDistanceKm() ?: "unknown"}; longest km ${baseline.longestRunKm() ?: "unknown"}; " +
                     "consistent weeks ${baseline.consistentWeeks() ?: "unknown"}; sources ${baseline.provenance()}. " +
                     "History, manual inputs and assessment evidence remain distinct. No race prediction is inferred. Schedule preferences: ${schedule?.let{"${it.maximumMinutes} minute usual budget; ${it.distribution.lowercase().replace('_',' ')}; one-off unavailable dates: ${unavailable.sortedBy{ it.toEpochDay() }.joinToString{d->formatScheduleDate(d)}}"}?:"defaults"}."
-            coaching.saveCurrent(
+            save(
                 PlanVersion(
                     newId(),
                     generated.id(),
@@ -164,7 +203,8 @@ class RunningPlanCoordinator(
                     profile,
                     evidence,
                     generated,
-                )
+                ),
+                oldCurrent?.plan(),
             )
         }
 
@@ -186,13 +226,16 @@ class RunningPlanCoordinator(
 
     /** Fits smaller races into the current programme; other changes need [generatePlan]. */
     fun updateForRaces() =
-        operations.submit("Your programme now includes your races.") {
+        operations.submit(onSuccess = { announceKept("Your programme now includes your races.") }) {
+            kept = 0
             val current = coaching.current() ?: throw IllegalArgumentException("No current plan.")
             val done =
                 coaching.responses().mapNotNull { it.plannedWorkoutId() }.toSet() +
                     activities.activities().mapNotNull { it.plannedWorkoutId() }
             val finishedToday =
                 current.plan().workouts().any { it.date() == today() && it.id() in done }
+            // Worked out from the runner's own sessions; accepted changes go back on top.
+            val base = current.withPlan(carryOver.originals(current, done))
             val update =
                 Diagnostics.measure(
                     DiagnosticSubsystem.COACHING,
@@ -201,7 +244,7 @@ class RunningPlanCoordinator(
                     context = mapOf("racesAhead" to races.season().ahead(today()).size),
                 ) {
                     RaceSeasonPlanner.update(
-                        current,
+                        base,
                         races.season(),
                         today(),
                         if (finishedToday) today().plusDays(1) else today(),
@@ -211,7 +254,7 @@ class RunningPlanCoordinator(
                 "One of your main races has changed. Rebuild the programme to include it."
             }
             if (update is RaceSeasonPlanner.Update.Adjust)
-                coaching.saveCurrent(
+                save(
                     PlanVersion(
                         newId(),
                         current.planId(),
@@ -221,7 +264,8 @@ class RunningPlanCoordinator(
                         current.goalSnapshot(),
                         current.evidenceSnapshot(),
                         update.plan,
-                    )
+                    ),
+                    current.plan(),
                 )
         }
 
@@ -335,10 +379,13 @@ class RunningPlanCoordinator(
                     "This move would exceed your maximum runs/week."
                 }
             }
+            val shown = current.plan().workouts().map { it.id() }.toSet()
             val workouts =
-                current
-                    .plan()
+                carryOver
+                    .originals(current, emptySet())
                     .workouts()
+                    // A run moved onto a day left free after a check-in takes that day.
+                    .filter { it.id() == workoutId || it.id() in shown || it.date() != movedTo }
                     .mapNotNull { w ->
                         if (w.id() != workoutId) w
                         else if (movedTo == null) null
@@ -374,7 +421,9 @@ class RunningPlanCoordinator(
             coaching.transaction(
                 object : CoachingTransaction {
                     override fun run() {
+                        if (movedTo != null) carryOver.release(movedTo, workoutId)
                         coaching.saveCurrent(next)
+                        carryOver.reapply(emptySet())
                         development.saveSessionDecision(
                             WorkoutDecision(
                                 newId(),
@@ -392,3 +441,15 @@ class RunningPlanCoordinator(
             )
         }
 }
+
+private fun PlanVersion.withPlan(plan: org.racedaydreams.domain.TrainingPlan) =
+    PlanVersion(
+        id(),
+        planId(),
+        version(),
+        createdAt(),
+        reason(),
+        goalSnapshot(),
+        evidenceSnapshot(),
+        plan,
+    )

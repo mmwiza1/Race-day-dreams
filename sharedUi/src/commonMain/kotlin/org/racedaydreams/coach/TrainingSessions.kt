@@ -58,6 +58,10 @@ internal fun CoachUiState.hybridAdvice(today: LocalDate): List<HybridCoordinatio
 internal fun CoachUiState.activeAdjustments(today: LocalDate): List<AcceptedAdjustment> =
     adjustments.filter { it.isActive(today) }
 
+/** Accepted changes to show, including those the programme no longer needs, with the reason. */
+internal fun CoachUiState.currentAdjustments(today: LocalDate): List<AcceptedAdjustment> =
+    adjustments.filter { it.isCurrent(today) }
+
 /** What the runner may choose now, limited to what this device can really change. */
 internal fun CoachUiState.checkInGuidance(today: LocalDate): CheckInGuidance.Guidance? {
     val current = CheckInGuidance.current(checkIns, today) ?: return null

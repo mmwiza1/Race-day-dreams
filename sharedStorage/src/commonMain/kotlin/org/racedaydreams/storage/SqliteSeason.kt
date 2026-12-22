@@ -12,8 +12,8 @@ import org.racedaydreams.domain.wellbeing.*
  * Storage for schema 21: the race season, climbing projects, planned climbs, check-ins and accepted
  * changes. Shared by Android and iOS.
  *
- * `season_races` holds the races. The older single `race_goal` row keeps working for everything
- * that reads one race: it mirrors the race the programme currently builds towards.
+ * `season_races` is the only source of races. The older single `race_goal` row is a copy, kept for
+ * the profile and older backups, and is always read through [currentGoal].
  */
 class SqliteSeason(private val database: SqlDatabase) {
     /** Today on this device, from SQLite's own clock and time zone. */
@@ -56,9 +56,8 @@ class SqliteSeason(private val database: SqlDatabase) {
 
     fun deleteRace(id: String, today: LocalDate) =
         database.transaction {
-            val removed = season().races.firstOrNull { it.id == id } ?: return@transaction
             database.execute("DELETE FROM season_races WHERE id=?", listOf(SqlValue.Text(id)))
-            mirror(today, removed)
+            mirror(today)
         }
 
     /**
@@ -112,32 +111,41 @@ class SqliteSeason(private val database: SqlDatabase) {
             ),
         )
 
-    /** Keeps the single race goal equal to the race the programme builds towards. */
-    private fun mirror(today: LocalDate, removed: SeasonRace? = null) {
+    /**
+     * The one race older readers see. It is always worked out from the season: the race the
+     * programme builds towards today. Without one, a passed race still waiting for its outcome
+     * stays and a completed, missed, cancelled or removed race leaves only its distance. The stored
+     * `race_goal` row is a copy for older formats and never decides anything by itself.
+     */
+    fun currentGoal(stored: RaceGoal, today: LocalDate): RaceGoal {
+        val season = season()
+        RaceSeasonPlanner.focus(season, today)?.let {
+            return it.goal
+        }
+        val date = stored.raceDate() ?: return stored
+        if (stored.distance() == RaceDistance.GENERAL_FITNESS) return stored
+        return season.on(date)?.takeIf { it.state == RaceState.UPCOMING }?.goal
+            ?: RaceGoal(stored.distance(), "", null, GoalMode.FINISH, null)
+    }
+
+    /** Copies [currentGoal] to the stored row after a race changes. */
+    private fun mirror(today: LocalDate) {
         val row =
             database
-                .query("SELECT distance,race_date FROM race_goal WHERE user_id=1")
+                .query(
+                    "SELECT distance,race_name,race_date,goal_mode,target_seconds FROM race_goal WHERE user_id=1"
+                )
                 .singleOrNull() ?: return
-        val season = season()
-        val focus = RaceSeasonPlanner.focus(season, today)
-        val goal =
-            focus?.goal
-                ?: run {
-                    // Without a race ahead, a past race stays the goal until the runner sets a new
-                    // one; a cancelled or removed race leaves only its distance.
-                    val date = (row[1] as? SqlValue.Text)?.value ?: return
-                    val dropped =
-                        removed?.date?.toString() == date ||
-                            season.on(StoredDate.parse(date)) == null
-                    if (!dropped) return
-                    RaceGoal(
-                        RaceDistance.valueOf(row[0].sqlText()),
-                        "",
-                        null,
-                        GoalMode.FINISH,
-                        null,
-                    )
-                }
+        val stored =
+            RaceGoal(
+                RaceDistance.valueOf(row[0].sqlText()),
+                row[1].sqlText(),
+                (row[2] as? SqlValue.Text)?.let { StoredDate.parse(it.value) },
+                GoalMode.valueOf(row[3].sqlText()),
+                (row[4] as? SqlValue.Integer)?.let { Durations.ofSeconds(it.value) },
+            )
+        val goal = currentGoal(stored, today)
+        if (goal == stored) return
         database.execute(
             "UPDATE race_goal SET distance=?,race_name=?,race_date=?,goal_mode=?,target_seconds=? WHERE user_id=1",
             listOf(

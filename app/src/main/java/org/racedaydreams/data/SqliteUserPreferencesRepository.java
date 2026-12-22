@@ -102,12 +102,12 @@ public final class SqliteUserPreferencesRepository
                 "SELECT distance, race_name, race_date, goal_mode, target_seconds "
                         + "FROM race_goal WHERE user_id = 1", null)) {
             requireRow(goal, "race goal");
-            return new RaceGoal(
+            return AndroidSeasonBackup.currentGoal(db, new RaceGoal(
                     RaceDistance.valueOf(goal.getString(0)),
                     goal.getString(1),
                     goal.isNull(2) ? null : LocalDate.parse(goal.getString(2)),
                     GoalMode.valueOf(goal.getString(3)),
-                    goal.isNull(4) ? null : Duration.ofSeconds(goal.getLong(4)));
+                    goal.isNull(4) ? null : Duration.ofSeconds(goal.getLong(4))));
         }
     }
 

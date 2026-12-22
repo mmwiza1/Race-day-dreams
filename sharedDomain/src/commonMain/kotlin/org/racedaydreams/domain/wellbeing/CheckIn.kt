@@ -55,7 +55,25 @@ data class AcceptedAdjustment(
     /** The saved version holding the original session; null when nothing was rewritten. */
     val originalVersionId: String? = null,
     val reversed: Boolean = false,
+    val status: Status = Status.AS_CHOSEN,
 ) {
+    /** What became of the choice when the programme around it changed. */
+    enum class Status(
+        /** Nothing is changed in the programme for it now, but the runner is told why. */
+        val dormant: Boolean = false
+    ) {
+        AS_CHOSEN,
+        /** The rebuilt session was different, so the choice was applied again to the new one. */
+        REAPPLIED,
+        /** A rebuild placed harder training inside the easier days; it was eased too. */
+        ADDED,
+        /** The programme now plans something at least as easy. */
+        ALREADY_EASIER(true),
+        NOT_PLANNED(true),
+        /** The day is now a race, which the app never changes. */
+        RACE_DAY(true),
+    }
+
     enum class Target {
         RUN,
         STRENGTH,
@@ -76,7 +94,10 @@ data class AcceptedAdjustment(
         }
     }
 
-    /** It applies only up to its own day, unless reversed. */
-    fun isActive(today: LocalDate): Boolean =
+    /** Shown to the runner up to its own day, unless reversed. */
+    fun isCurrent(today: LocalDate): Boolean =
         !reversed && today.toEpochDay() <= targetDate.toEpochDay()
+
+    /** It changes a session now, and can be undone. */
+    fun isActive(today: LocalDate): Boolean = isCurrent(today) && !status.dormant
 }
