@@ -9,18 +9,24 @@ PHASE RACE 2027-01-17..2027-01-17
   RUN|3.0 km|null|RPE 3.0|pace null..null
 2026-11-01|LONG_RUN|9.0 km|null
   RUN|9.0 km|null|RPE 3.0|pace null..null
-2026-11-03|EASY_RUN|3.2 km|null
-  RUN|2.8 km|null|RPE 3.0|pace null..null
-  RUN|0.4 km|null|RPE 5.0|pace null..null
-2026-11-05|EASY_RUN|3.2 km|null
-  RUN|3.2 km|null|RPE 3.0|pace null..null
+2026-11-03|TEMPO_THRESHOLD_RUN|4.1 km|null
+  WARM_UP|1.0 km|null|RPE 3.0|pace null..null
+  RUN|1.0 km|null|RPE 6.0|pace null..null
+  RECOVERY|null km|PT1M30S|RPE 2.0|pace null..null
+  RUN|1.0 km|null|RPE 6.0|pace null..null
+  COOL_DOWN|0.8 km|null|RPE 2.0|pace null..null
+2026-11-05|EASY_RUN|2.3 km|null
+  RUN|2.3 km|null|RPE 3.0|pace null..null
 2026-11-08|LONG_RUN|9.6 km|null
   RUN|9.6 km|null|RPE 3.0|pace null..null
-2026-11-10|EASY_RUN|3.6 km|null
-  RUN|3.2 km|null|RPE 3.0|pace null..null
-  RUN|0.4 km|null|RPE 5.0|pace null..null
-2026-11-12|EASY_RUN|3.6 km|null
-  RUN|3.6 km|null|RPE 3.0|pace null..null
+2026-11-10|TEMPO_THRESHOLD_RUN|4.1 km|null
+  WARM_UP|1.0 km|null|RPE 3.0|pace null..null
+  RUN|1.0 km|null|RPE 6.0|pace null..null
+  RECOVERY|null km|PT1M30S|RPE 2.0|pace null..null
+  RUN|1.0 km|null|RPE 6.0|pace null..null
+  COOL_DOWN|0.8 km|null|RPE 2.0|pace null..null
+2026-11-12|EASY_RUN|3.1 km|null
+  RUN|3.1 km|null|RPE 3.0|pace null..null
 2026-11-15|LONG_RUN|10.0 km|null
   RUN|10.0 km|null|RPE 3.0|pace null..null
 2026-11-17|EASY_RUN|2.9 km|null
@@ -79,14 +85,14 @@ PHASE RACE 2027-01-17..2027-01-17
   RUN|5.6 km|null|RPE 3.0|pace null..null
 2026-12-27|LONG_RUN|11.3 km|null
   RUN|11.3 km|null|RPE 3.0|pace null..null
-2026-12-29|TEMPO_THRESHOLD_RUN|6.0 km|null
-  WARM_UP|1.4 km|null|RPE 3.0|pace null..null
-  RUN|1.6 km|null|RPE 6.0|pace null..null
+2026-12-29|RACE_PACE_RUN|6.9 km|null
+  WARM_UP|1.5 km|null|RPE 3.0|pace null..null
+  RUN|2.0 km|null|RPE 7.0|pace null..null
   RECOVERY|null km|PT2M|RPE 2.0|pace null..null
-  RUN|1.6 km|null|RPE 6.0|pace null..null
+  RUN|2.0 km|null|RPE 7.0|pace null..null
   COOL_DOWN|1.0 km|null|RPE 2.0|pace null..null
-2026-12-31|EASY_RUN|6.0 km|null
-  RUN|6.0 km|null|RPE 3.0|pace null..null
+2026-12-31|EASY_RUN|5.1 km|null
+  RUN|5.1 km|null|RPE 3.0|pace null..null
 2027-01-03|LONG_RUN|12.0 km|null
   RUN|12.0 km|null|RPE 3.0|pace null..null
 2027-01-05|TEMPO_THRESHOLD_RUN|6.0 km|null

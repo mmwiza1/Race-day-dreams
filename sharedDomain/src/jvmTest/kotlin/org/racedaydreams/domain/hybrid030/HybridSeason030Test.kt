@@ -393,4 +393,29 @@ class HybridSeason030Test {
         assertTrue(demands.any { Demand.GRIP in it && Demand.LOWER_BODY !in it }, "$demands")
         assertTrue(demands.any { Demand.LOWER_BODY in it && Demand.GRIP !in it }, "$demands")
     }
+
+    /** Spot check on a development JVM, recorded with the evidence; not a phone and not a limit. */
+    @Test
+    fun timings() {
+        val a = athletes.last { it.races.size == 3 }
+        val world = build(a)
+        fun median(work: () -> Unit): Double {
+            repeat(30) { work() }
+            return List(51) {
+                    val from = System.nanoTime()
+                    work()
+                    (System.nanoTime() - from) / 1e6
+                }
+                .sorted()[25]
+        }
+        val build = median { build(a) }
+        val notes = median { HybridCoordination.review(world.sessions, world.season, start) }
+        File("build/hybrid030").mkdirs()
+        File("build/hybrid030/timings.txt")
+            .writeText(
+                "Season, strength programme and climbs for 16 weeks: ${"%.2f".format(build)} ms\n" +
+                    "Hybrid notes over ${world.sessions.size} sessions: ${"%.3f".format(notes)} ms\n"
+            )
+        assertTrue(notes < 1_000)
+    }
 }

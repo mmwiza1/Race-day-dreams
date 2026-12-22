@@ -631,3 +631,21 @@ No schema migration and no backup format change.
   surfaces for screen readers. New shared components should use both.
 - **Backups.** Settings owns complete export and restore on Android. Restore detects the file type,
   and `BackupText` holds every outcome message.
+
+## 0.30 hybrid coaching contracts
+
+Schema 21 (five added tables, no altered ones) and backup format 15 (a strict `season` section).
+Detail: `docs/hybrid-coaching-0.30/ARCHITECTURE_NOTES.md`.
+
+- **Season.** `SqliteSeason` is the only writer of `season_races` and keeps `race_goal` equal to the race
+  the programme builds towards. A race's state changes only by the runner's choice, never by date.
+- **One programme.** `RaceSeasonPlanner` builds and updates one programme for all races. Read a
+  workout's goal with `PlanVersion.goalFor(workout, races)`.
+- **Several sports.** `HybridCoordination.review` is the only place that compares sports. It returns
+  notes and never changes a plan. There is no combined fatigue score, by policy.
+- **Check-in.** `CheckInGuidance` decides what is offered; `CheckInCoordinator` applies one accepted
+  choice as a new version and undoes it from the version it names. Races are never changed.
+- **Climbing projects.** Links from a project to recorded problems. Attempts are counted from sessions,
+  so nothing is stored twice.
+- **Upgrade check.** `upgrade-snapshot.py match-schema` returns a newer seed to the published app's
+  schema before the signed upgrade runs. Extend `UpgradePathTest` whenever a table is added.
