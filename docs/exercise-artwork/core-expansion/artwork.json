@@ -1,0 +1,226 @@
+[
+  {
+    "id": "hollow-body-rock",
+    "name": "Hollow body rocks",
+    "batch": "B-anterior",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Whole-body rock with a short diagonal and unchanged long limbs. Read rocking direction together with the ordered captions.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 18,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 93,
+    "asset": "assets/guide_hollow_body_rock.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 46936,
+    "sha256": "7addc30c3e784adbd7ab1217a0f4c66bdcabee61ac1020dde189333c817cff1e",
+    "source": "source/hollow-body-rock.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1647348,
+    "source_sha256": "f3607a56804e90c1547e5adc68cc1cb90855ac2675a53fd60a4e96471c3f0634",
+    "provenance": "OpenAI ImageGen exec-608d649e-517e-40a6-813a-4a4c5077f281.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "standing-ab-wheel-rollout",
+    "name": "Standing ab wheel rollout",
+    "batch": "B-anterior",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Both poses remain feet-supported and the extended reach keeps the roller on the floor. The guide cues the return before spinal control is lost.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 18,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 93,
+    "asset": "assets/guide_standing_ab_wheel_rollout.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 35278,
+    "sha256": "d5a116558a19e582600bb6e7fcafd8823dd5144a43ebfd353afde899c27df348",
+    "source": "source/standing-ab-wheel-rollout.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1629449,
+    "source_sha256": "74ecfc24de5e3c0f25986e495fe717882f3cc500c5e93bcad1ba6152796bc3db",
+    "provenance": "OpenAI ImageGen exec-ce845d02-6e81-4bc1-8147-e58e8f5616cc.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "long-lever-plank",
+    "name": "Long-lever plank",
+    "batch": "B-anterior",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Revised illustration places both elbows ahead of the shoulders and retains toe and forearm contact.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 20,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 95,
+    "asset": "assets/guide_long_lever_plank.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 23016,
+    "sha256": "ca62922944a444068ed413769348cc06157441118a12eebfaf217f76da334e6f",
+    "source": "source/long-lever-plank.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 958769,
+    "source_sha256": "a35d7ed3b9a2e50b757a4525278f717d185b28a178ba4b8822b12b0f539958a5",
+    "provenance": "OpenAI ImageGen exec-d70abbaa-3134-4c61-9225-4c24f515f312.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "body-saw-plank",
+    "name": "Body saw plank",
+    "batch": "B-anterior",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Revised side view fixes the elbow reference and shows slider travel and a backward shoulder shift. The guide completes the return.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 18,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 93,
+    "asset": "assets/guide_body_saw_plank.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 43942,
+    "sha256": "be1dbc910bbb0bbf17386e0c0db3089ea11d080362a9ae15ed25bc706db68371",
+    "source": "source/body-saw-plank.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1637231,
+    "source_sha256": "d11ff567d510e5c0c7f5ad6fac9d0aa4a0c3795616d6d591d9a9978a84fef50b",
+    "provenance": "OpenAI ImageGen exec-05195704-15bb-4ac6-af85-9ba382e73bee.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "stability-ball-stir-the-pot",
+    "name": "Stability ball stir-the-pot",
+    "batch": "B-anterior",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Wide planted feet and both forearms remain clear. The small arrow denotes a circular movement rather than prescribing a large excursion.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 18,
+      "mechanics": 18,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 92,
+    "asset": "assets/guide_stability_ball_stir_the_pot.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 38606,
+    "sha256": "bdf8bf1aa878807849cb8194f0d1db26b3879bb6d7552e83c8dddd1269f7ee3c",
+    "source": "source/stability-ball-stir-the-pot.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1536396,
+    "source_sha256": "deeb049ff91a017de9ea050fbbdf1b469375d971749762a42583f4dd3a4d3efa",
+    "provenance": "OpenAI ImageGen exec-ab90386b-eb9e-4772-8806-ded9e3aeb9fd.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "stability-ball-rollout",
+    "name": "Stability ball rollout",
+    "batch": "B-anterior",
+    "status": "author-reviewed; owner approval pending",
+    "review": "The knees remain grounded while the ball moves away from the hips. Both forearms support the extended setup.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 94,
+    "asset": "assets/guide_stability_ball_rollout.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 36938,
+    "sha256": "bc378fb41ec38c198d3cb83a068759ab3df62e97d7423bb4e7f728e3f2f346f9",
+    "source": "source/stability-ball-rollout.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1531541,
+    "source_sha256": "87e98cd8342073f0f3920666ca3ef0da3485f05db9bbeef79532b58e33e28c52",
+    "provenance": "OpenAI ImageGen exec-e0fa5e87-cab6-48f4-8004-826b4e4e7d5d.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "plank-walkout",
+    "name": "Plank walkout",
+    "batch": "B-anterior",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Three positions show hand travel from hinge to high plank. The captions specify stationary feet and reversing the hand sequence.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 18,
+      "mechanics": 18,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 92,
+    "asset": "assets/guide_plank_walkout.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 33054,
+    "sha256": "c54e08e3600293573b491cc7f6011ee7f40c4093de8a51777a593892a196fe23",
+    "source": "source/plank-walkout.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1228948,
+    "source_sha256": "7cfe65c0a29ef2cbca6040b17926f02332416b0877f078978910397e1781cfaa",
+    "provenance": "OpenAI ImageGen exec-02247de8-b041-43de-a906-7c559ade51b8.png with approved Bulgarian split squat and athlete sheet"
+  }
+]

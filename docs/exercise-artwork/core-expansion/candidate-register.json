@@ -1,0 +1,3968 @@
+{
+  "base_commit": "c5d11637f540b52052123b40279abbf38f729169",
+  "entries": [
+    {
+      "number": 1,
+      "group": "A",
+      "request": "Bench bird dog row",
+      "disposition": "new",
+      "existing_ids": [
+        "bird-dog",
+        "dumbbell-row"
+      ],
+      "proposed_id": "bench-bird-dog-row",
+      "rationale": "One hand and opposite-side support pairing on a bench under unilateral load. Group A asset retained.",
+      "specification": {
+        "display_name": "Bench Bird Dog Row",
+        "aliases": [
+          "Contralateral Bench Row"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [
+          "BENCH",
+          "DUMBBELLS"
+        ],
+        "training_purposes": [
+          "horizontal pull",
+          "anti-rotation"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "latissimus",
+            "upper_back"
+          ],
+          "secondary": [
+            "biceps",
+            "obliques",
+            "glute_max"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "LOAD_REPS",
+          "count": "EACH_SIDE",
+          "load": "TOTAL",
+          "resistance_setting": false,
+          "mode": "WEIGHTED",
+          "simultaneous_implements": 1,
+          "count_definition": "Record repetitions per side, use equal counts for each side.",
+          "load_definition": "Enter the total external load or the single implement weight, excluding bodyweight."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "candidate only after controlled unloaded diagonal support",
+        "analytics": {
+          "comparable_pb": "configuration-specific load/reps",
+          "comparable_weighted_volume": true,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "One arm rows while the opposite leg extends to challenge pelvic control.",
+          "setup": "Set one palm and the other-side knee relative to that palm on a stable bench. Hold one dumbbell on the knee's side.",
+          "steps": [
+            "Extend the leg opposite the rowing hand.",
+            "Pull one dumbbell toward the ribs without rolling your pelvis.",
+            "Lower fully and repeat, then swap sides."
+          ],
+          "breathing": "Exhale on the row and breathe in on the way down.",
+          "cues_and_errors": [
+            "Keep the loaded arm's same-side knee planted.",
+            "Avoid pitching sideways or hiking the free leg."
+          ],
+          "safety": "Start beside a clear floor and keep the bench from shifting.",
+          "progression": "Increase dumbbell by one manageable step",
+          "regression": "Use an unloaded bench bird dog"
+        }
+      },
+      "artwork": {
+        "status": "prior author pass, pending owner review",
+        "asset": "../variant-review/assets/guide_bench_bird_dog_row.webp"
+      }
+    },
+    {
+      "number": 2,
+      "group": "A",
+      "request": "Kettlebell sumo deadlift",
+      "disposition": "new",
+      "existing_ids": [
+        "sumo-deadlift"
+      ],
+      "proposed_id": "kettlebell-sumo-deadlift",
+      "rationale": "Central single handle, floor height and grip differ materially from the barbell. Group A asset retained.",
+      "specification": {
+        "display_name": "Kettlebell Sumo Deadlift",
+        "aliases": [
+          "Wide-Stance Kettlebell Deadlift"
+        ],
+        "category": "Strength",
+        "region": "LOWER",
+        "equipment": [
+          "KETTLEBELLS"
+        ],
+        "training_purposes": [
+          "hinge"
+        ],
+        "difficulty": "beginner",
+        "muscle_map": {
+          "primary": [
+            "glute_max",
+            "adductors",
+            "quadriceps"
+          ],
+          "secondary": [
+            "hamstrings",
+            "lower_back",
+            "forearm_flexors"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "LOAD_REPS",
+          "count": "STANDARD",
+          "load": "TOTAL",
+          "resistance_setting": false,
+          "mode": "WEIGHTED",
+          "simultaneous_implements": 1,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "Enter the total external load or the single implement weight, excluding bodyweight."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "candidate general strength accessory",
+        "analytics": {
+          "comparable_pb": "configuration-specific load/reps",
+          "comparable_weighted_volume": true,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A wide-stance deadlift with a single kettlebell centred between the feet.",
+          "setup": "Stand wider than hip width with toes gently out. Put the bell between your feet and grip with both hands inside the knees.",
+          "steps": [
+            "Bend hips and knees and brace before lifting.",
+            "Press the floor away and stand tall with arms long.",
+            "Lower the bell between your feet and reset."
+          ],
+          "breathing": "Breathe in to brace before lifting and breathe out as you finish.",
+          "cues_and_errors": [
+            "Keep knees in line with toes.",
+            "Avoid shrugging or leaning back."
+          ],
+          "safety": "Choose a stance and depth that allow stable foot contact and neutral trunk position.",
+          "progression": "Increase load while preserving stance and control",
+          "regression": "Raise the bell on a stable block if floor setup is too deep"
+        }
+      },
+      "artwork": {
+        "status": "prior author pass, pending owner review",
+        "asset": "../variant-review/assets/guide_kettlebell_sumo_deadlift.webp"
+      }
+    },
+    {
+      "number": 3,
+      "group": "A",
+      "request": "Banded pause squat",
+      "disposition": "new",
+      "existing_ids": [
+        "pause-squat",
+        "lateral-band-walk"
+      ],
+      "proposed_id": "banded-pause-squat",
+      "rationale": "Pause squat is a barbell prescription. Mini-loop records resistance setting rather than lifted mass. Group A asset retained.",
+      "specification": {
+        "display_name": "Banded Pause Squat",
+        "aliases": [
+          "Mini-Loop Pause Squat"
+        ],
+        "category": "Strength",
+        "region": "LOWER",
+        "equipment": [
+          "RESISTANCE_BAND"
+        ],
+        "training_purposes": [
+          "squat"
+        ],
+        "difficulty": "beginner",
+        "muscle_map": {
+          "primary": [
+            "quadriceps",
+            "glute_max"
+          ],
+          "secondary": [
+            "glute_med",
+            "adductors",
+            "obliques"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": true,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "Optional named band setting, never kg."
+        },
+        "recovery_demand": "low",
+        "programme_suitability": "candidate low-load accessory",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A mini-loop increases the demand to keep the knees tracking throughout a paused squat.",
+          "setup": "Place a closed mini-loop just above both knees. Stand with feet about shoulder-width.",
+          "steps": [
+            "Sit down between your hips and keep heels grounded.",
+            "Hold the bottom briefly without relaxing or letting knees collapse.",
+            "Stand smoothly while maintaining light outward tension."
+          ],
+          "breathing": "Inhale down and exhale as you stand.",
+          "cues_and_errors": [
+            "Keep knees tracking over toes.",
+            "Avoid bouncing or forcing the knees far outward."
+          ],
+          "safety": "Check the loop for damage and use a range you can pause in.",
+          "progression": "Use a firmer loop or a slightly longer pause",
+          "regression": "Use an unbanded bodyweight squat"
+        }
+      },
+      "artwork": {
+        "status": "prior author pass, pending owner review",
+        "asset": "../variant-review/assets/guide_banded_pause_squat.webp"
+      }
+    },
+    {
+      "number": 4,
+      "group": "A",
+      "request": "Single-arm dumbbell bench press",
+      "disposition": "new",
+      "existing_ids": [
+        "dumbbell-bench-press"
+      ],
+      "proposed_id": "single-arm-dumbbell-bench-press",
+      "rationale": "Unilateral balance and per-side work differ from two simultaneous implements. Group A asset retained.",
+      "specification": {
+        "display_name": "Single-Arm Dumbbell Bench Press",
+        "aliases": [
+          "One-Arm Flat Dumbbell Press"
+        ],
+        "category": "Strength",
+        "region": "UPPER",
+        "equipment": [
+          "BENCH",
+          "DUMBBELLS"
+        ],
+        "training_purposes": [
+          "horizontal push",
+          "anti-rotation"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "pectorals",
+            "triceps"
+          ],
+          "secondary": [
+            "deltoid_anterior",
+            "obliques"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "LOAD_REPS",
+          "count": "EACH_SIDE",
+          "load": "TOTAL",
+          "resistance_setting": false,
+          "mode": "WEIGHTED",
+          "simultaneous_implements": 1,
+          "count_definition": "Record repetitions per side, use equal counts for each side.",
+          "load_definition": "Enter the total external load or the single implement weight, excluding bodyweight."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "candidate strength accessory after stable bench control",
+        "analytics": {
+          "comparable_pb": "configuration-specific load/reps",
+          "comparable_weighted_volume": true,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A flat press with one dumbbell and a stable square torso.",
+          "setup": "Lie on a stable bench with both feet planted. Hold one dumbbell above the working shoulder and keep the free hand near the trunk.",
+          "steps": [
+            "Lower to the outside of the chest with the forearm nearly vertical.",
+            "Press back over the shoulder without lifting the opposite hip.",
+            "Finish both sides with the same controlled range."
+          ],
+          "breathing": "Breathe in down and out up.",
+          "cues_and_errors": [
+            "Keep wrist over forearm.",
+            "Avoid twisting or flaring the elbow directly sideways."
+          ],
+          "safety": "Use help to position heavier loads and keep the lowering path clear.",
+          "progression": "Increase load after matched controlled sides",
+          "regression": "Use lighter dumbbell or bilateral press"
+        }
+      },
+      "artwork": {
+        "status": "prior author pass, pending owner review",
+        "asset": "../variant-review/assets/guide_single_arm_dumbbell_bench_press.webp"
+      }
+    },
+    {
+      "number": 5,
+      "group": "A",
+      "request": "Dynamic plank leg raises",
+      "disposition": "new",
+      "existing_ids": [
+        "single-leg-plank"
+      ],
+      "proposed_id": "dynamic-plank-leg-raise",
+      "rationale": "Repetition-based forearm plank. Grounded and raised positions already shown. The existing timer-based hold remains separate.",
+      "specification": {
+        "display_name": "Dynamic Plank Leg Raise",
+        "aliases": [
+          "Alternating Forearm Plank Foot Lift"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [],
+        "training_purposes": [
+          "anti-extension",
+          "anti-rotation"
+        ],
+        "difficulty": "beginner",
+        "muscle_map": {
+          "primary": [
+            "rectus_abdominis",
+            "obliques"
+          ],
+          "secondary": [
+            "glute_max",
+            "deltoid_anterior"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "EACH_SIDE",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record repetitions per side, use equal counts for each side.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "low",
+        "programme_suitability": "candidate after stable forearm plank",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "Small repeated hip extensions during a stable forearm plank.",
+          "setup": "Place elbows under shoulders and extend legs with toes on the floor. Brace before shifting weight.",
+          "steps": [
+            "Raise one straight leg a few centimetres from the hip.",
+            "Set that foot down smoothly.",
+            "Alternate and count equal completed lifts on each side."
+          ],
+          "breathing": "Breathe continuously.",
+          "cues_and_errors": [
+            "Keep hips level and ribs quiet.",
+            "Avoid leg height that arches your back."
+          ],
+          "safety": "End the set when you lose the plank line.",
+          "progression": "Slow down the lowering phase",
+          "regression": "Use a wider toe stance and smaller lift"
+        }
+      },
+      "artwork": {
+        "status": "existing reuse",
+        "asset": "../../../app/src/main/res/drawable-nodpi/guide_single_leg_plank.webp"
+      }
+    },
+    {
+      "number": 6,
+      "group": "A",
+      "request": "Side V-ups",
+      "disposition": "new",
+      "existing_ids": [
+        "side-plank-hip-lift",
+        "oblique-crunch"
+      ],
+      "proposed_id": "side-v-up",
+      "rationale": "Lateral flexion and bilateral leg lift around the grounded lower hip. Group A asset retained.",
+      "specification": {
+        "display_name": "Side V-Up",
+        "aliases": [
+          "Side-Lying V Crunch"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [],
+        "training_purposes": [
+          "lateral flexion",
+          "hip flexion"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "obliques",
+            "rectus_abdominis"
+          ],
+          "secondary": [
+            "hip_flexors"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "EACH_SIDE",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record repetitions per side, use equal counts for each side.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "manual until athlete controls short range",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A side-lying curl bringing both legs and the ribcage toward each other around the bottom hip.",
+          "setup": "Lie on your side with legs together, lower palm lightly on the floor and upper fingers near the temple.",
+          "steps": [
+            "Raise both legs together as your ribs curl sideways toward them.",
+            "Lower with control and reset without rolling back.",
+            "Repeat on the other side."
+          ],
+          "breathing": "Exhale on the curl.",
+          "cues_and_errors": [
+            "Meet in the middle rather than yanking your neck.",
+            "Avoid splitting legs or pivoting to a sit-up."
+          ],
+          "safety": "Use a mat and shorten the lift if hip contact becomes uncomfortable.",
+          "progression": "Reduce reliance on lower palm without rolling",
+          "regression": "Bend knees or lift only the upper leg to practise"
+        }
+      },
+      "artwork": {
+        "status": "prior author pass, pending owner review",
+        "asset": "../variant-review/assets/guide_side_v_ups.webp"
+      }
+    },
+    {
+      "number": 7,
+      "group": "A",
+      "request": "Standing bilateral dumbbell Arnold press",
+      "disposition": "new",
+      "existing_ids": [
+        "arnold-press"
+      ],
+      "proposed_id": "standing-dumbbell-arnold-press",
+      "rationale": "The existing guide specifically requires seated back support. Unsupported stance introduces distinct trunk demand and a separate performance context. Same load basis.",
+      "specification": {
+        "display_name": "Standing Dumbbell Arnold Press",
+        "aliases": [
+          "Unsupported Bilateral Arnold Press"
+        ],
+        "category": "Strength",
+        "region": "UPPER",
+        "equipment": [
+          "DUMBBELLS"
+        ],
+        "training_purposes": [
+          "vertical push",
+          "anti-extension"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "deltoid_anterior",
+            "triceps"
+          ],
+          "secondary": [
+            "deltoid_lateral",
+            "trapezius_upper",
+            "rectus_abdominis"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "LOAD_REPS",
+          "count": "STANDARD",
+          "load": "EACH_IMPLEMENT",
+          "resistance_setting": false,
+          "mode": "WEIGHTED",
+          "simultaneous_implements": 2,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "Enter the weight of one of the two simultaneously held implements."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "candidate after controlled overhead rotation",
+        "analytics": {
+          "comparable_pb": "configuration-specific load/reps",
+          "comparable_weighted_volume": true,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A standing press that rotates both forearms as the dumbbells rise.",
+          "setup": "Stand with soft knees and both dumbbells in front of shoulders, palms facing you.",
+          "steps": [
+            "Press while opening elbows and turning palms forward.",
+            "Finish overhead with hands above shoulders.",
+            "Reverse both the press and rotation as you lower."
+          ],
+          "breathing": "Exhale on the press and inhale down.",
+          "cues_and_errors": [
+            "Keep ribs over pelvis.",
+            "Avoid a leg drive or leaning back."
+          ],
+          "safety": "Choose a load and rotation range that both shoulders tolerate.",
+          "progression": "Increase weight per dumbbell conservatively",
+          "regression": "Use lighter bells or the seated Arnold press"
+        }
+      },
+      "artwork": {
+        "status": "prior author pass, pending owner review",
+        "asset": "../variant-review/assets/guide_standing_bilateral_dumbbell_arnold_press.webp"
+      }
+    },
+    {
+      "number": 8,
+      "group": "A",
+      "request": "Plate-weighted dead bug",
+      "disposition": "new",
+      "existing_ids": [
+        "dead-bug",
+        "medicine-ball-dead-bug"
+      ],
+      "proposed_id": "plate-weighted-dead-bug",
+      "rationale": "Existing stationary-ball variant is reps-only. Plate-specific grip and optional measurable external load need a distinct convention. Group A asset retained.",
+      "specification": {
+        "display_name": "Plate-Weighted Dead Bug",
+        "aliases": [
+          "Stationary Plate Dead Bug"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [
+          "WEIGHT_PLATE"
+        ],
+        "training_purposes": [
+          "anti-extension",
+          "hip flexion control"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "rectus_abdominis",
+            "obliques"
+          ],
+          "secondary": [
+            "hip_flexors",
+            "deltoid_anterior"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "LOAD_REPS",
+          "count": "EACH_SIDE",
+          "load": "TOTAL",
+          "resistance_setting": false,
+          "mode": "WEIGHTED_BODYWEIGHT",
+          "simultaneous_implements": 1,
+          "count_definition": "Record repetitions per side, use equal counts for each side.",
+          "load_definition": "Enter the total external load or the single implement weight, excluding bodyweight."
+        },
+        "recovery_demand": "low",
+        "programme_suitability": "manual until stable plate hold demonstrated",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A stationary two-hand plate hold with alternating leg reaches and head supported.",
+          "setup": "Lie with head resting on a mat and both thighs vertical. Hold one light plate securely above your chest with both arms extended.",
+          "steps": [
+            "Extend one leg close to the floor without shifting the plate.",
+            "Return to tabletop before changing sides.",
+            "Count each side separately and stop before the back arches."
+          ],
+          "breathing": "Exhale on the reach and inhale back.",
+          "cues_and_errors": [
+            "Keep both hands on the plate and the other thigh still.",
+            "Avoid moving the plate toward the face or lifting the head."
+          ],
+          "safety": "Use a plate you can grip securely and put it down after both feet return.",
+          "progression": "Lengthen the reach before adding plate load",
+          "regression": "Unloaded dead bug or shorter bent-knee reach"
+        }
+      },
+      "artwork": {
+        "status": "prior author pass, pending owner review",
+        "asset": "../variant-review/assets/guide_weighted_dead_bug_plate.webp"
+      }
+    },
+    {
+      "number": 9,
+      "group": "B",
+      "request": "Hollow body rocks",
+      "disposition": "new",
+      "existing_ids": [
+        "anchored-band-straight-leg-hold"
+      ],
+      "proposed_id": "hollow-body-rock",
+      "rationale": "Unloaded, repeated rolling of a fixed hollow shape rather than an anchored hold.",
+      "specification": {
+        "display_name": "Hollow Body Rock",
+        "aliases": [
+          "Hollow Rock"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [],
+        "training_purposes": [
+          "anti-extension"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "rectus_abdominis",
+            "obliques"
+          ],
+          "secondary": [
+            "hip_flexors",
+            "quadriceps"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "manual until static hollow shape is controlled",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A small rocking movement in which the rib-to-pelvis shape stays set.",
+          "setup": "Lie on a mat, lift shoulders and heels, and bring the lower back gently to the floor. Reach arms comfortably overhead.",
+          "steps": [
+            "Rock a short distance toward upper back and toward pelvis without changing your shape.",
+            "Return to the original end to count a full rock.",
+            "Keep the range small and repeat."
+          ],
+          "breathing": "Breathe lightly without losing abdominal tension.",
+          "cues_and_errors": [
+            "Keep knees and rib angle steady.",
+            "Avoid swinging limbs or rocking onto the neck."
+          ],
+          "safety": "Use a mat and stop before back contact or neck control is lost.",
+          "progression": "Move arms closer to ears or straighten knees further",
+          "regression": "Hold a tucked hollow position"
+        }
+      },
+      "artwork": {
+        "id": "hollow-body-rock",
+        "name": "Hollow body rocks",
+        "batch": "B-anterior",
+        "status": "author-reviewed; owner approval pending",
+        "review": "Whole-body rock with a short diagonal and unchanged long limbs. Read rocking direction together with the ordered captions.",
+        "scores": {
+          "anatomy": 24,
+          "rendering": 19,
+          "consistency": 18,
+          "mechanics": 19,
+          "identity": 9,
+          "composition": 4
+        },
+        "score_total": 93,
+        "asset": "assets/guide_hollow_body_rock.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "webp_quality": 84,
+        "bytes": 46936,
+        "sha256": "7addc30c3e784adbd7ab1217a0f4c66bdcabee61ac1020dde189333c817cff1e",
+        "source": "source/hollow-body-rock.png",
+        "source_dimensions": [
+          1536,
+          1024
+        ],
+        "source_bytes": 1647348,
+        "source_sha256": "f3607a56804e90c1547e5adc68cc1cb90855ac2675a53fd60a4e96471c3f0634",
+        "provenance": "OpenAI ImageGen exec-608d649e-517e-40a6-813a-4a4c5077f281.png with approved Bulgarian split squat and athlete sheet"
+      }
+    },
+    {
+      "number": 10,
+      "group": "B",
+      "request": "Kneeling ab wheel rollout",
+      "disposition": "equivalent",
+      "existing_ids": [
+        "ab-wheel"
+      ],
+      "proposed_id": "",
+      "rationale": "Existing guide starts on knees and uses an ab wheel. Retain ID, art and reps. Add descriptive search alias.",
+      "artwork": {
+        "status": "existing reuse",
+        "asset": "../../../app/src/main/res/drawable-nodpi/guide_ab_wheel.webp"
+      }
+    },
+    {
+      "number": 11,
+      "group": "B",
+      "request": "Standing ab wheel rollout",
+      "disposition": "new",
+      "existing_ids": [
+        "ab-wheel"
+      ],
+      "proposed_id": "standing-ab-wheel-rollout",
+      "rationale": "Feet remain supported and knees stay off the floor. Distinct difficulty and much longer lever.",
+      "specification": {
+        "display_name": "Standing Ab Wheel Rollout",
+        "aliases": [
+          "Feet-Supported Ab Wheel Rollout"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [
+          "AB_WHEEL"
+        ],
+        "training_purposes": [
+          "anti-extension"
+        ],
+        "difficulty": "advanced",
+        "muscle_map": {
+          "primary": [
+            "rectus_abdominis",
+            "obliques"
+          ],
+          "secondary": [
+            "latissimus",
+            "deltoid_anterior"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "high",
+        "programme_suitability": "manual only, after full controlled kneeling rollout",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A feet-supported rollout with a long lever from toes to hands.",
+          "setup": "Hinge toward a wheel placed on a clear nonslip floor. Grip both handles with the wheel close in front of the feet.",
+          "steps": [
+            "Roll slowly forward with toes anchored and knees off the floor.",
+            "Stop before the spine arches or wheel control fades.",
+            "Draw the wheel back and reset at the hinge."
+          ],
+          "breathing": "Inhale and brace before rolling, then exhale through the return.",
+          "cues_and_errors": [
+            "Keep ribs and pelvis moving together.",
+            "Avoid dropping hips or pulling only from the low back."
+          ],
+          "safety": "Clear the wheel path, begin at a short range and keep hands centred on both handles.",
+          "progression": "Gradually extend the controlled reach",
+          "regression": "Use kneeling rollouts or a short stop against a wall"
+        }
+      },
+      "artwork": {
+        "id": "standing-ab-wheel-rollout",
+        "name": "Standing ab wheel rollout",
+        "batch": "B-anterior",
+        "status": "author-reviewed; owner approval pending",
+        "review": "Both poses remain feet-supported and the extended reach keeps the roller on the floor. The guide cues the return before spinal control is lost.",
+        "scores": {
+          "anatomy": 24,
+          "rendering": 19,
+          "consistency": 18,
+          "mechanics": 19,
+          "identity": 9,
+          "composition": 4
+        },
+        "score_total": 93,
+        "asset": "assets/guide_standing_ab_wheel_rollout.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "webp_quality": 84,
+        "bytes": 35278,
+        "sha256": "d5a116558a19e582600bb6e7fcafd8823dd5144a43ebfd353afde899c27df348",
+        "source": "source/standing-ab-wheel-rollout.png",
+        "source_dimensions": [
+          1536,
+          1024
+        ],
+        "source_bytes": 1629449,
+        "source_sha256": "74ecfc24de5e3c0f25986e495fe717882f3cc500c5e93bcad1ba6152796bc3db",
+        "provenance": "OpenAI ImageGen exec-ce845d02-6e81-4bc1-8147-e58e8f5616cc.png with approved Bulgarian split squat and athlete sheet"
+      }
+    },
+    {
+      "number": 12,
+      "group": "B",
+      "request": "Long-lever plank",
+      "disposition": "new",
+      "existing_ids": [
+        "plank"
+      ],
+      "proposed_id": "long-lever-plank",
+      "rationale": "Elbows placed in front of shoulders for a different static loading position.",
+      "specification": {
+        "display_name": "Long-Lever Plank",
+        "aliases": [
+          "Extended-Elbow Forearm Plank"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [],
+        "training_purposes": [
+          "anti-extension"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "rectus_abdominis",
+            "obliques"
+          ],
+          "secondary": [
+            "deltoid_anterior",
+            "quadriceps"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "DURATION",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "candidate only after conventional plank",
+        "analytics": {
+          "comparable_pb": "exercise-specific repetitions or hold duration only after form and equipment are comparable",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A forearm hold with elbows placed in front of the shoulders to lengthen the lever.",
+          "setup": "Use a mat. Set parallel forearms with elbows slightly ahead of shoulders and step back onto toes.",
+          "steps": [
+            "Lift knees and form a line through shoulders, hips and ankles.",
+            "Hold while breathing and keeping the pelvis quiet.",
+            "Lower knees under control."
+          ],
+          "breathing": "Take steady small breaths.",
+          "cues_and_errors": [
+            "Keep forearms planted and ribs stacked.",
+            "Avoid pushing hips high or sagging low."
+          ],
+          "safety": "Move elbows back or end the hold before shoulder or back discomfort develops.",
+          "progression": "Move the elbows gradually further forward",
+          "regression": "Set elbows directly under shoulders"
+        }
+      },
+      "artwork": {
+        "id": "long-lever-plank",
+        "name": "Long-lever plank",
+        "batch": "B-anterior",
+        "status": "author-reviewed; owner approval pending",
+        "review": "Revised illustration places both elbows ahead of the shoulders and retains toe and forearm contact.",
+        "scores": {
+          "anatomy": 24,
+          "rendering": 19,
+          "consistency": 19,
+          "mechanics": 20,
+          "identity": 9,
+          "composition": 4
+        },
+        "score_total": 95,
+        "asset": "assets/guide_long_lever_plank.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "webp_quality": 84,
+        "bytes": 23016,
+        "sha256": "ca62922944a444068ed413769348cc06157441118a12eebfaf217f76da334e6f",
+        "source": "source/long-lever-plank.png",
+        "source_dimensions": [
+          1536,
+          1024
+        ],
+        "source_bytes": 958769,
+        "source_sha256": "a35d7ed3b9a2e50b757a4525278f717d185b28a178ba4b8822b12b0f539958a5",
+        "provenance": "OpenAI ImageGen exec-d70abbaa-3134-4c61-9225-4c24f515f312.png with approved Bulgarian split squat and athlete sheet"
+      }
+    },
+    {
+      "number": 13,
+      "group": "B",
+      "request": "Body saw plank",
+      "disposition": "new",
+      "existing_ids": [
+        "plank"
+      ],
+      "proposed_id": "body-saw-plank",
+      "rationale": "Repeated forearm-plank translation using foot sliders, with fixed elbows.",
+      "specification": {
+        "display_name": "Body Saw Plank",
+        "aliases": [
+          "Slider Forearm Body Saw"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [
+          "SLIDERS",
+          "SLIDING_SURFACE"
+        ],
+        "training_purposes": [
+          "anti-extension"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "rectus_abdominis",
+            "obliques"
+          ],
+          "secondary": [
+            "deltoid_anterior",
+            "latissimus"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "manual until plank control is demonstrated",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A forearm plank that translates back and forward on foot sliders.",
+          "setup": "Put toes on sliders on a suitable floor and forearms on a grippy mat. Start with shoulders above elbows.",
+          "steps": [
+            "Move your whole plank a short distance back while elbows stay fixed.",
+            "Pull your shoulders forward over elbows and return the sliders.",
+            "Count each complete out-and-back."
+          ],
+          "breathing": "Breathe in as you slide back and out as you return.",
+          "cues_and_errors": [
+            "Keep hips in the same line and feet level.",
+            "Avoid bouncing or hinging at the waist."
+          ],
+          "safety": "Check the sliding surface and leave clear space behind your feet.",
+          "progression": "Increase excursion slightly",
+          "regression": "Shorten the slide or use a static plank"
+        }
+      },
+      "artwork": {
+        "id": "body-saw-plank",
+        "name": "Body saw plank",
+        "batch": "B-anterior",
+        "status": "author-reviewed; owner approval pending",
+        "review": "Revised side view fixes the elbow reference and shows slider travel and a backward shoulder shift. The guide completes the return.",
+        "scores": {
+          "anatomy": 24,
+          "rendering": 19,
+          "consistency": 18,
+          "mechanics": 19,
+          "identity": 9,
+          "composition": 4
+        },
+        "score_total": 93,
+        "asset": "assets/guide_body_saw_plank.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "webp_quality": 84,
+        "bytes": 43942,
+        "sha256": "be1dbc910bbb0bbf17386e0c0db3089ea11d080362a9ae15ed25bc706db68371",
+        "source": "source/body-saw-plank.png",
+        "source_dimensions": [
+          1536,
+          1024
+        ],
+        "source_bytes": 1637231,
+        "source_sha256": "d11ff567d510e5c0c7f5ad6fac9d0aa4a0c3795616d6d591d9a9978a84fef50b",
+        "provenance": "OpenAI ImageGen exec-05195704-15bb-4ac6-af85-9ba382e73bee.png with approved Bulgarian split squat and athlete sheet"
+      }
+    },
+    {
+      "number": 14,
+      "group": "B",
+      "request": "Stability ball stir-the-pot",
+      "disposition": "new",
+      "existing_ids": [
+        "plank"
+      ],
+      "proposed_id": "stability-ball-stir-the-pot",
+      "rationale": "Circular forearm motion on the ball, with feet anchored.",
+      "specification": {
+        "display_name": "Stability Ball Stir-the-Pot",
+        "aliases": [
+          "Ball Forearm Plank Circles"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [
+          "EXERCISE_BALL"
+        ],
+        "training_purposes": [
+          "anti-extension",
+          "anti-rotation"
+        ],
+        "difficulty": "advanced",
+        "muscle_map": {
+          "primary": [
+            "rectus_abdominis",
+            "obliques"
+          ],
+          "secondary": [
+            "deltoid_anterior",
+            "glute_max"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "EACH_DIRECTION",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Count complete circles per direction.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "high",
+        "programme_suitability": "manual only after stable ball plank",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "Small circles with both forearms supported on a stability ball while the trunk stays still.",
+          "setup": "Press both forearms into a grippy stability ball, walk feet back and spread toes for balance.",
+          "steps": [
+            "Trace one small circle with both forearms moving the ball under your shoulders.",
+            "Keep both feet stationary and return to the start of each circle.",
+            "Count complete circles in each direction."
+          ],
+          "breathing": "Breathe steadily throughout.",
+          "cues_and_errors": [
+            "Keep circles small and pressure balanced.",
+            "Avoid rotating hips or collapsing into the ball."
+          ],
+          "safety": "Use an intact ball and a clear, grippy area. Stop if it rolls away from you.",
+          "progression": "Increase circle diameter modestly",
+          "regression": "Use feet wider or forearms on floor"
+        }
+      },
+      "artwork": {
+        "id": "stability-ball-stir-the-pot",
+        "name": "Stability ball stir-the-pot",
+        "batch": "B-anterior",
+        "status": "author-reviewed; owner approval pending",
+        "review": "Wide planted feet and both forearms remain clear. The small arrow denotes a circular movement rather than prescribing a large excursion.",
+        "scores": {
+          "anatomy": 24,
+          "rendering": 19,
+          "consistency": 18,
+          "mechanics": 18,
+          "identity": 9,
+          "composition": 4
+        },
+        "score_total": 92,
+        "asset": "assets/guide_stability_ball_stir_the_pot.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "webp_quality": 84,
+        "bytes": 38606,
+        "sha256": "bdf8bf1aa878807849cb8194f0d1db26b3879bb6d7552e83c8dddd1269f7ee3c",
+        "source": "source/stability-ball-stir-the-pot.png",
+        "source_dimensions": [
+          1536,
+          1024
+        ],
+        "source_bytes": 1536396,
+        "source_sha256": "deeb049ff91a017de9ea050fbbdf1b469375d971749762a42583f4dd3a4d3efa",
+        "provenance": "OpenAI ImageGen exec-ab90386b-eb9e-4772-8806-ded9e3aeb9fd.png with approved Bulgarian split squat and athlete sheet"
+      }
+    },
+    {
+      "number": 15,
+      "group": "B",
+      "request": "Stability ball rollout",
+      "disposition": "new",
+      "existing_ids": [
+        "ab-wheel"
+      ],
+      "proposed_id": "stability-ball-rollout",
+      "rationale": "Kneeling forearms roll the ball straight forward and back. Different implement and contacts.",
+      "specification": {
+        "display_name": "Stability Ball Rollout",
+        "aliases": [
+          "Kneeling Ball Rollout"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [
+          "EXERCISE_BALL"
+        ],
+        "training_purposes": [
+          "anti-extension"
+        ],
+        "difficulty": "beginner",
+        "muscle_map": {
+          "primary": [
+            "rectus_abdominis",
+            "obliques"
+          ],
+          "secondary": [
+            "latissimus",
+            "deltoid_anterior"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "low",
+        "programme_suitability": "candidate with ball and short controlled range",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A kneeling forearm rollout on a stability ball with a scalable lever.",
+          "setup": "Kneel on a mat, forearms on top of the ball and hips over knees.",
+          "steps": [
+            "Roll the ball away on your forearms while your hips follow.",
+            "Stop at the last controlled point before arching the back.",
+            "Pull the ball back as you return to the kneeling start."
+          ],
+          "breathing": "Inhale into the brace and exhale back.",
+          "cues_and_errors": [
+            "Roll shoulders and hips together.",
+            "Avoid sitting back first or letting elbows slide off."
+          ],
+          "safety": "Use a ball that fits the start position and a floor where it can roll freely without slipping.",
+          "progression": "Reach farther while leaving knees planted",
+          "regression": "Use a larger ball or shorter reach"
+        }
+      },
+      "artwork": {
+        "id": "stability-ball-rollout",
+        "name": "Stability ball rollout",
+        "batch": "B-anterior",
+        "status": "author-reviewed; owner approval pending",
+        "review": "The knees remain grounded while the ball moves away from the hips. Both forearms support the extended setup.",
+        "scores": {
+          "anatomy": 24,
+          "rendering": 19,
+          "consistency": 19,
+          "mechanics": 19,
+          "identity": 9,
+          "composition": 4
+        },
+        "score_total": 94,
+        "asset": "assets/guide_stability_ball_rollout.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "webp_quality": 84,
+        "bytes": 36938,
+        "sha256": "bc378fb41ec38c198d3cb83a068759ab3df62e97d7423bb4e7f728e3f2f346f9",
+        "source": "source/stability-ball-rollout.png",
+        "source_dimensions": [
+          1536,
+          1024
+        ],
+        "source_bytes": 1531541,
+        "source_sha256": "87e98cd8342073f0f3920666ca3ef0da3485f05db9bbeef79532b58e33e28c52",
+        "provenance": "OpenAI ImageGen exec-e0fa5e87-cab6-48f4-8004-826b4e4e7d5d.png with approved Bulgarian split squat and athlete sheet"
+      }
+    },
+    {
+      "number": 16,
+      "group": "B",
+      "request": "Plank walkout",
+      "disposition": "new",
+      "existing_ids": [
+        "inchworm"
+      ],
+      "proposed_id": "plank-walkout",
+      "rationale": "Hands walk out and back while feet stay fixed. Existing inchworm advances feet to finish.",
+      "specification": {
+        "display_name": "Plank Walkout",
+        "aliases": [
+          "Stationary Hand Walkout"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [],
+        "training_purposes": [
+          "anti-extension",
+          "integrated stability"
+        ],
+        "difficulty": "beginner",
+        "muscle_map": {
+          "primary": [
+            "rectus_abdominis",
+            "deltoid_anterior"
+          ],
+          "secondary": [
+            "obliques",
+            "triceps"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "low",
+        "programme_suitability": "candidate after stable high plank",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A stationary hand walk from standing into high plank and back.",
+          "setup": "Stand on a clear nonslip floor and hinge to reach your hands down with knees as soft as needed.",
+          "steps": [
+            "Walk your hands ahead one at a time until shoulders are over wrists.",
+            "Brace in high plank without shifting your feet.",
+            "Walk hands back and stand. One whole sequence counts once."
+          ],
+          "breathing": "Breathe continuously and exhale as you reach plank.",
+          "cues_and_errors": [
+            "Keep steps small and weight controlled.",
+            "Avoid moving feet forward or letting the pelvis sag."
+          ],
+          "safety": "Use a shorter range if wrist comfort or floor reach limits control.",
+          "progression": "Add a short controlled pause in high plank",
+          "regression": "Bend knees in the hinge or start from elevated hands"
+        }
+      },
+      "artwork": {
+        "id": "plank-walkout",
+        "name": "Plank walkout",
+        "batch": "B-anterior",
+        "status": "author-reviewed; owner approval pending",
+        "review": "Three positions show hand travel from hinge to high plank. The captions specify stationary feet and reversing the hand sequence.",
+        "scores": {
+          "anatomy": 24,
+          "rendering": 19,
+          "consistency": 18,
+          "mechanics": 18,
+          "identity": 9,
+          "composition": 4
+        },
+        "score_total": 92,
+        "asset": "assets/guide_plank_walkout.webp",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "webp_quality": 84,
+        "bytes": 33054,
+        "sha256": "c54e08e3600293573b491cc7f6011ee7f40c4093de8a51777a593892a196fe23",
+        "source": "source/plank-walkout.png",
+        "source_dimensions": [
+          1536,
+          1024
+        ],
+        "source_bytes": 1228948,
+        "source_sha256": "7cfe65c0a29ef2cbca6040b17926f02332416b0877f078978910397e1781cfaa",
+        "provenance": "OpenAI ImageGen exec-02247de8-b041-43de-a906-7c559ade51b8.png with approved Bulgarian split squat and athlete sheet"
+      }
+    },
+    {
+      "number": 17,
+      "group": "C",
+      "request": "Plank dumbbell pull-through",
+      "disposition": "new",
+      "existing_ids": [
+        "plank-shoulder-tap",
+        "dumbbell-row"
+      ],
+      "proposed_id": "plank-dumbbell-pull-through",
+      "rationale": "Closed-chain three-point support while dragging across the floor. No row.",
+      "specification": {
+        "display_name": "Plank Dumbbell Pull-Through",
+        "aliases": [
+          "Cross-Body Plank Dumbbell Drag"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [
+          "DUMBBELLS"
+        ],
+        "training_purposes": [
+          "anti-rotation",
+          "anti-extension"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "obliques",
+            "rectus_abdominis"
+          ],
+          "secondary": [
+            "deltoid_anterior",
+            "triceps",
+            "latissimus"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "LOAD_REPS",
+          "count": "EACH_SIDE",
+          "load": "TOTAL",
+          "resistance_setting": false,
+          "mode": "WEIGHTED_BODYWEIGHT",
+          "simultaneous_implements": 1,
+          "count_definition": "Record repetitions per side, use equal counts for each side.",
+          "load_definition": "Enter the total external load or the single implement weight, excluding bodyweight."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "manual after high plank control",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A cross-body drag under a high plank, with the weight kept on the floor.",
+          "setup": "Start with wide feet and hands beneath shoulders. Set one hex dumbbell just outside one hand.",
+          "steps": [
+            "Reach across with the opposite hand and drag the bell to your own side without lifting it.",
+            "Reset the palm before changing sides.",
+            "Count each drag for the hand that moved it."
+          ],
+          "breathing": "Exhale while dragging.",
+          "cues_and_errors": [
+            "Keep hips facing the floor.",
+            "Avoid rolling a round bell or lifting it into a row."
+          ],
+          "safety": "Check floor grip and keep fingers clear of the moving bell.",
+          "progression": "Use a slightly heavier non-rolling bell after stable reps",
+          "regression": "Elevate hands or use a wider stance"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 18,
+      "group": "C",
+      "request": "High plank shoulder taps",
+      "disposition": "equivalent",
+      "existing_ids": [
+        "plank-shoulder-tap"
+      ],
+      "proposed_id": "",
+      "rationale": "Already explicitly named in search aliases, guide and illustration. Preserve reps and ID.",
+      "artwork": {
+        "status": "existing reuse",
+        "asset": "../../../app/src/main/res/drawable-nodpi/guide_plank_shoulder_tap.webp"
+      }
+    },
+    {
+      "number": 19,
+      "group": "C",
+      "request": "Bear plank shoulder taps",
+      "disposition": "new",
+      "existing_ids": [
+        "bear-plank",
+        "plank-shoulder-tap"
+      ],
+      "proposed_id": "bear-plank-shoulder-tap",
+      "rationale": "Quadruped hover and reduced base differ from tall-plank taps.",
+      "specification": {
+        "display_name": "Bear Plank Shoulder Tap",
+        "aliases": [
+          "Hovering Bear Shoulder Tap"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [],
+        "training_purposes": [
+          "anti-rotation",
+          "integrated stability"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "obliques",
+            "rectus_abdominis"
+          ],
+          "secondary": [
+            "deltoid_anterior",
+            "triceps",
+            "quadriceps"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "EACH_SIDE",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record repetitions per side, use equal counts for each side.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "manual until knee hover is stable",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "An alternating shoulder touch in a compact knee hover.",
+          "setup": "Set hands under shoulders, knees under hips with toes tucked. Lift both knees slightly.",
+          "steps": [
+            "Lift one hand and touch the opposite shoulder without shifting the hips.",
+            "Replant the palm softly before switching.",
+            "Count touches per working hand."
+          ],
+          "breathing": "Exhale on each touch and inhale on the reset.",
+          "cues_and_errors": [
+            "Keep both knees low and feet still.",
+            "Avoid rolling over the supporting wrist."
+          ],
+          "safety": "Shorten the hover or stop if the shoulder cannot support a stable touch.",
+          "progression": "Slow the tap and return",
+          "regression": "Use shoulder taps with knees supported"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 20,
+      "group": "C",
+      "request": "Bear crawl",
+      "disposition": "covered",
+      "existing_ids": [
+        "bear-crawl"
+      ],
+      "proposed_id": "",
+      "rationale": "Existing low alternating forward crawl, conditioning duration and art.",
+      "artwork": {
+        "status": "existing reuse",
+        "asset": "../../../app/src/main/res/drawable-nodpi/guide_bear_crawl.webp"
+      }
+    },
+    {
+      "number": 21,
+      "group": "C",
+      "request": "Lateral bear crawl",
+      "disposition": "new",
+      "existing_ids": [
+        "bear-crawl"
+      ],
+      "proposed_id": "lateral-bear-crawl",
+      "rationale": "Low lateral travel with hand and foot coordination and explicit sets per direction.",
+      "specification": {
+        "display_name": "Lateral Bear Crawl",
+        "aliases": [
+          "Sideways Bear Crawl"
+        ],
+        "category": "Conditioning",
+        "region": "FULL",
+        "equipment": [],
+        "training_purposes": [
+          "anti-rotation",
+          "integrated stability"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "obliques",
+            "rectus_abdominis",
+            "deltoid_anterior"
+          ],
+          "secondary": [
+            "quadriceps",
+            "triceps",
+            "glute_med"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "DISTANCE",
+          "count": "EACH_DIRECTION",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record completed metres per direction.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "manual until local space and competence known",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A low lateral crawl that moves hand and opposite foot in small coordinated steps.",
+          "setup": "In an unobstructed lane, set palms below shoulders and toes beneath hips with knees bent and hovering.",
+          "steps": [
+            "Move one hand and the opposite foot a short distance sideways, then follow with the other pair.",
+            "Keep shoulders and hips facing down instead of twisting.",
+            "Repeat in the opposite direction."
+          ],
+          "breathing": "Breathe quietly as you travel.",
+          "cues_and_errors": [
+            "Keep knee clearance low and consistent.",
+            "Avoid crossing hands or taking long reaches."
+          ],
+          "safety": "Measure actual lateral distance and verify the floor is grippy.",
+          "progression": "Increase measured metres in both directions",
+          "regression": "Practise one slow lateral step from a bear hover"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 22,
+      "group": "C",
+      "request": "Half-kneeling Pallof press",
+      "disposition": "new",
+      "existing_ids": [
+        "pallof-press",
+        "banded-pallof-press"
+      ],
+      "proposed_id": "half-kneeling-pallof-press",
+      "rationale": "Half-kneeling base changes pelvic control. Adopt chest-height cable for the initial configuration.",
+      "specification": {
+        "display_name": "Half-Kneeling Pallof Press",
+        "aliases": [
+          "Split-Kneeling Cable Anti-Rotation Press"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [
+          "CABLE_STATION",
+          "CABLE_HANDLE"
+        ],
+        "training_purposes": [
+          "anti-rotation"
+        ],
+        "difficulty": "beginner",
+        "muscle_map": {
+          "primary": [
+            "obliques",
+            "rectus_abdominis"
+          ],
+          "secondary": [
+            "deltoid_anterior",
+            "glute_med"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "LOAD_REPS",
+          "count": "EACH_SIDE",
+          "load": "TOTAL",
+          "resistance_setting": false,
+          "mode": "WEIGHTED",
+          "simultaneous_implements": 1,
+          "count_definition": "Record repetitions per side, use equal counts for each side.",
+          "load_definition": "Enter the total external load or the single implement weight, excluding bodyweight."
+        },
+        "recovery_demand": "low",
+        "programme_suitability": "candidate if cable and stable stance available",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A chest-height anti-rotation press from one knee and the opposite front foot.",
+          "setup": "Set a cable to chest height in half kneeling. Turn side-on and grip one handle with both hands at sternum.",
+          "steps": [
+            "Press straight forward without letting the torso turn toward the stack.",
+            "Bring the handle back to the sternum.",
+            "Switch your orientation and kneeling leg for equal reps."
+          ],
+          "breathing": "Exhale as the arms extend.",
+          "cues_and_errors": [
+            "Keep sternum facing ahead and pelvis level.",
+            "Avoid leaning away from the stack."
+          ],
+          "safety": "Pad the knee and leave space between the front foot and the cable.",
+          "progression": "Increase load conservatively or narrow the stance slightly",
+          "regression": "Use standing band Pallof and lighter resistance"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 23,
+      "group": "C",
+      "request": "Pallof press with overhead reach",
+      "disposition": "new",
+      "existing_ids": [
+        "pallof-press"
+      ],
+      "proposed_id": "pallof-press-overhead-reach",
+      "rationale": "Chest press continues into a vertical arm reach without cable-driven rotation or lumbar extension.",
+      "specification": {
+        "display_name": "Pallof Press with Overhead Reach",
+        "aliases": [
+          "Cable Pallof Press to Reach"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [
+          "CABLE_STATION",
+          "CABLE_HANDLE"
+        ],
+        "training_purposes": [
+          "anti-rotation",
+          "anti-extension"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "obliques",
+            "rectus_abdominis"
+          ],
+          "secondary": [
+            "deltoid_anterior",
+            "glute_med"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "LOAD_REPS",
+          "count": "EACH_SIDE",
+          "load": "TOTAL",
+          "resistance_setting": false,
+          "mode": "WEIGHTED",
+          "simultaneous_implements": 1,
+          "count_definition": "Record repetitions per side, use equal counts for each side.",
+          "load_definition": "Enter the total external load or the single implement weight, excluding bodyweight."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "manual until Pallof and overhead control demonstrated",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A resisted front press followed by an overhead reach while facing away from the cable's pull direction.",
+          "setup": "Stand side-on to a chest-height cable, feet stable and handle at sternum in both hands.",
+          "steps": [
+            "Press straight forward.",
+            "Raise both arms in front toward overhead within comfortable range while maintaining square ribs.",
+            "Lower to forward reach then return to chest. Repeat both orientations."
+          ],
+          "breathing": "Exhale through the reach and breathe in returning.",
+          "cues_and_errors": [
+            "Keep ribs down and shoulders free to rotate upwards.",
+            "Avoid arching or letting the cable pull the hands sideways."
+          ],
+          "safety": "Use a smooth load and keep the cable path clear of the face and body.",
+          "progression": "Lengthen the reach without changing cable setting",
+          "regression": "Use chest-height Pallof press without overhead reach"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 24,
+      "group": "C",
+      "request": "Stability ball plank knee tuck",
+      "disposition": "new",
+      "existing_ids": [
+        "swiss-ball-leg-curl",
+        "high-plank"
+      ],
+      "proposed_id": "stability-ball-plank-knee-tuck",
+      "rationale": "Prone hand support and knee tuck on ball differ from supine hamstring curl.",
+      "specification": {
+        "display_name": "Stability Ball Plank Knee Tuck",
+        "aliases": [
+          "Prone Swiss Ball Knee Tuck"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [
+          "EXERCISE_BALL"
+        ],
+        "training_purposes": [
+          "hip flexion",
+          "anti-extension"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "rectus_abdominis",
+            "hip_flexors"
+          ],
+          "secondary": [
+            "deltoid_anterior",
+            "obliques",
+            "triceps"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "manual after stability ball plank control",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A prone hand-supported plank where both knees roll toward the chest on a ball.",
+          "setup": "Place both palms under shoulders and lower shins on a grippy ball. Start with legs long and hips level.",
+          "steps": [
+            "Bend knees and hips to roll the ball toward your hands with both legs together.",
+            "Stop before shoulders lose stack or hips roll.",
+            "Extend slowly to straight legs to complete the repetition."
+          ],
+          "breathing": "Exhale as your knees come forward.",
+          "cues_and_errors": [
+            "Keep hands fixed and roll evenly.",
+            "Avoid a pike or letting one leg slip."
+          ],
+          "safety": "Use a clear space around the ball and dismount slowly.",
+          "progression": "Increase tuck range without raising hips into a pike",
+          "regression": "Place the ball nearer thighs and use a short tuck"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 25,
+      "group": "C",
+      "request": "Bear plank",
+      "disposition": "covered",
+      "existing_ids": [
+        "bear-plank"
+      ],
+      "proposed_id": "",
+      "rationale": "Existing static knee-hover guide and duration profile match the owner specification.",
+      "artwork": {
+        "status": "existing reuse",
+        "asset": "../../../app/src/main/res/drawable-nodpi/guide_bear_plank.webp"
+      }
+    },
+    {
+      "number": 26,
+      "group": "C",
+      "request": "Medicine ball squeeze bear plank",
+      "disposition": "clarify",
+      "existing_ids": [
+        "bear-plank"
+      ],
+      "proposed_id": "medicine-ball-squeeze-bear-plank",
+      "rationale": "Squeeze and hover are confirmed. Knee versus distal-thigh ball position and suitable diameter need confirmation before art.",
+      "specification_reference": "OWNER_QUESTIONS.md"
+    },
+    {
+      "number": 27,
+      "group": "D",
+      "request": "Side plank hip dips",
+      "disposition": "equivalent",
+      "existing_ids": [
+        "side-plank-hip-lift"
+      ],
+      "proposed_id": "",
+      "rationale": "Existing side plank hip lift covers dip-and-return. Add exact alias distinct from bilateral forearm plank hip dip.",
+      "artwork": {
+        "status": "existing reuse",
+        "asset": "../../../app/src/main/res/drawable-nodpi/guide_side_plank_hip_lift.webp"
+      }
+    },
+    {
+      "number": 28,
+      "group": "D",
+      "request": "Side plank reach-through",
+      "disposition": "new",
+      "existing_ids": [
+        "side-plank",
+        "plank-hip-dip"
+      ],
+      "proposed_id": "side-plank-reach-through",
+      "rationale": "Controlled thoracic rotation with upper arm passing under torso.",
+      "specification": {
+        "display_name": "Side Plank Reach-Through",
+        "aliases": [
+          "Rotating Forearm Side Plank Reach"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [],
+        "training_purposes": [
+          "trunk rotation",
+          "anti-lateral flexion"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "obliques"
+          ],
+          "secondary": [
+            "glute_med",
+            "deltoid_anterior",
+            "rectus_abdominis"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "EACH_SIDE",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record repetitions per side, use equal counts for each side.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "manual until static side plank is controlled",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A forearm side plank with a controlled reach under the chest.",
+          "setup": "Place bottom elbow beneath shoulder on a mat. Stack or stagger feet and hold the top arm up.",
+          "steps": [
+            "Reach the upper arm beneath your ribs while rotating your upper chest toward the floor.",
+            "Open back to the start without dropping your hips.",
+            "Repeat for equal reps on the other side."
+          ],
+          "breathing": "Exhale during the reach.",
+          "cues_and_errors": [
+            "Turn from upper torso and keep the support forearm down.",
+            "Avoid collapsing at the shoulder."
+          ],
+          "safety": "Use a comfortable reach and make the support base wider if needed.",
+          "progression": "Increase thoracic range without losing pelvic height",
+          "regression": "Use a bent-knee side plank and shorter reach"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 29,
+      "group": "D",
+      "request": "Side plank with dynamic leg raise",
+      "disposition": "new",
+      "existing_ids": [
+        "side-plank",
+        "side-plank-hip-lift"
+      ],
+      "proposed_id": "side-plank-leg-raise",
+      "rationale": "Top-leg abduction and repeated return with stable pelvis, distinct from static star.",
+      "specification": {
+        "display_name": "Side Plank Leg Raise",
+        "aliases": [
+          "Dynamic Side Plank Hip Abduction"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [],
+        "training_purposes": [
+          "anti-lateral flexion",
+          "hip abduction"
+        ],
+        "difficulty": "advanced",
+        "muscle_map": {
+          "primary": [
+            "glute_med",
+            "obliques"
+          ],
+          "secondary": [
+            "deltoid_anterior",
+            "glute_max"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "EACH_SIDE",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record repetitions per side, use equal counts for each side.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "high",
+        "programme_suitability": "manual until stable forearm side plank",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "Repeated top-leg abduction while the trunk stays raised in a forearm side plank.",
+          "setup": "Start with your bottom elbow beneath the shoulder and both legs extended and stacked.",
+          "steps": [
+            "Lift the top leg a short distance from the hip, toes aimed roughly forward.",
+            "Lower to the stacked position without dropping the pelvis.",
+            "Repeat on both sides."
+          ],
+          "breathing": "Exhale as the leg lifts.",
+          "cues_and_errors": [
+            "Keep hips stacked and top hip facing forward.",
+            "Avoid rolling back or turning toes upward to gain height."
+          ],
+          "safety": "Stop if shoulder or hip position starts to collapse.",
+          "progression": "Pause at the top and lower slowly",
+          "regression": "Support the bent lower knee and lift top leg a little"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 30,
+      "group": "D",
+      "request": "Star side plank",
+      "disposition": "new",
+      "existing_ids": [
+        "side-plank",
+        "side-plank-hip-lift"
+      ],
+      "proposed_id": "star-side-plank",
+      "rationale": "Static X-shaped position with top leg raised on straight support arm. Separate duration prescription. A forearm version of 29 uses reps.",
+      "specification": {
+        "display_name": "Star Side Plank",
+        "aliases": [
+          "Straight-Arm Star Plank Hold"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [],
+        "training_purposes": [
+          "anti-lateral flexion",
+          "hip abduction"
+        ],
+        "difficulty": "advanced",
+        "muscle_map": {
+          "primary": [
+            "obliques",
+            "glute_med"
+          ],
+          "secondary": [
+            "deltoid_anterior",
+            "deltoid_lateral",
+            "triceps"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "DURATION",
+          "count": "EACH_SIDE",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record the completed hold duration per side.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "high",
+        "programme_suitability": "manual only, shoulder and hip control required",
+        "analytics": {
+          "comparable_pb": "exercise-specific repetitions or hold duration only after form and equipment are comparable",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A static five-point visual star with the top arm and top leg raised on one hand and one foot.",
+          "setup": "Set your lower palm directly under the shoulder. Stack the legs and lift your hips into a straight-arm side plank.",
+          "steps": [
+            "Reach the free arm up and separate the top leg without rotating the pelvis.",
+            "Hold the same angle while breathing.",
+            "Set the top leg down and lower carefully, then swap sides."
+          ],
+          "breathing": "Breathe steadily.",
+          "cues_and_errors": [
+            "Keep bottom shoulder above wrist.",
+            "Avoid collapsing hips or reaching behind your body."
+          ],
+          "safety": "Use a non-slip surface and regress if straight-arm support is uncomfortable.",
+          "progression": "Extend hold time while maintaining the star shape",
+          "regression": "Use a regular side plank, then small dynamic raises"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 31,
+      "group": "D",
+      "request": "Kneeling cable woodchop",
+      "disposition": "new",
+      "existing_ids": [
+        "pallof-press",
+        "russian-twist"
+      ],
+      "proposed_id": "kneeling-cable-woodchop",
+      "rationale": "Tall-kneeling controlled high-to-low diagonal cable motion, allowing measured torso rotation.",
+      "specification": {
+        "display_name": "Kneeling Cable Woodchop",
+        "aliases": [
+          "Tall-Kneeling High-to-Low Cable Chop"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [
+          "CABLE_STATION",
+          "CABLE_HANDLE"
+        ],
+        "training_purposes": [
+          "trunk rotation"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "obliques",
+            "rectus_abdominis"
+          ],
+          "secondary": [
+            "deltoid_anterior",
+            "latissimus",
+            "glute_max"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "LOAD_REPS",
+          "count": "EACH_SIDE",
+          "load": "TOTAL",
+          "resistance_setting": false,
+          "mode": "WEIGHTED",
+          "simultaneous_implements": 1,
+          "count_definition": "Record repetitions per side, use equal counts for each side.",
+          "load_definition": "Enter the total external load or the single implement weight, excluding bodyweight."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "manual after resisted rotation control",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "Controlled high-to-low diagonal rotation from both knees.",
+          "setup": "Kneel side-on to a high cable with knees about hip-width. Grip one handle with both hands high on the stack side.",
+          "steps": [
+            "Draw the handle diagonally to the far hip as your upper trunk turns smoothly.",
+            "Return the same way under control and reset.",
+            "Change sides after equal reps."
+          ],
+          "breathing": "Exhale on the chop.",
+          "cues_and_errors": [
+            "Keep knees grounded and hips tall.",
+            "Avoid yanking the cable or forcing neck rotation."
+          ],
+          "safety": "Pad both knees and leave room for the handle to travel clear of the body.",
+          "progression": "Add cable load only after a smooth return",
+          "regression": "Use a lighter band or standing Pallof press"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 32,
+      "group": "D",
+      "request": "Low-to-high cable lift",
+      "disposition": "new",
+      "existing_ids": [
+        "pallof-press",
+        "russian-twist"
+      ],
+      "proposed_id": "low-to-high-cable-lift",
+      "rationale": "Standing diagonal low-to-high movement with hip pivot and cross-body reach. Different direction and base from 31.",
+      "specification": {
+        "display_name": "Low-to-High Cable Lift",
+        "aliases": [
+          "Standing Diagonal Cable Lift"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [
+          "CABLE_STATION",
+          "CABLE_HANDLE"
+        ],
+        "training_purposes": [
+          "trunk rotation",
+          "integrated stability"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "obliques"
+          ],
+          "secondary": [
+            "deltoid_anterior",
+            "glute_max",
+            "rectus_abdominis"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "LOAD_REPS",
+          "count": "EACH_SIDE",
+          "load": "TOTAL",
+          "resistance_setting": false,
+          "mode": "WEIGHTED",
+          "simultaneous_implements": 1,
+          "count_definition": "Record repetitions per side, use equal counts for each side.",
+          "load_definition": "Enter the total external load or the single implement weight, excluding bodyweight."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "manual until controlled pivot",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A standing diagonal cable lift from the stack-side hip toward the opposite shoulder or above.",
+          "setup": "Stand side-on to a low cable with soft knees. Hold one handle with both hands near the stack-side hip.",
+          "steps": [
+            "Drive the reach diagonally across and upward, allowing feet and hips to pivot naturally.",
+            "Return to the low start without letting the stack snap back.",
+            "Do equal reps in both orientations."
+          ],
+          "breathing": "Exhale as you lift.",
+          "cues_and_errors": [
+            "Let the planted feet pivot rather than locking knees against rotation.",
+            "Avoid extending the low back to reach higher."
+          ],
+          "safety": "Use space around the cable and keep a manageable range for both shoulders.",
+          "progression": "Progress load after clean diagonal reach",
+          "regression": "Use light band or shorter diagonal range"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 33,
+      "group": "D",
+      "request": "Dumbbell side bend",
+      "disposition": "new",
+      "existing_ids": [
+        "suitcase-carry",
+        "heel-touch-crunch"
+      ],
+      "proposed_id": "dumbbell-side-bend",
+      "rationale": "Standing controlled lateral flexion against a single load, distinct from resisting lateral flexion.",
+      "specification": {
+        "display_name": "Dumbbell Side Bend",
+        "aliases": [
+          "Standing One-Dumbbell Lateral Flexion"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [
+          "DUMBBELLS"
+        ],
+        "training_purposes": [
+          "lateral flexion"
+        ],
+        "difficulty": "beginner",
+        "muscle_map": {
+          "primary": [
+            "obliques"
+          ],
+          "secondary": [
+            "lower_back",
+            "forearm_flexors"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "LOAD_REPS",
+          "count": "EACH_SIDE",
+          "load": "TOTAL",
+          "resistance_setting": false,
+          "mode": "WEIGHTED",
+          "simultaneous_implements": 1,
+          "count_definition": "Record repetitions per side, use equal counts for each side.",
+          "load_definition": "Enter the total external load or the single implement weight, excluding bodyweight."
+        },
+        "recovery_demand": "low",
+        "programme_suitability": "candidate low-load accessory with controlled range",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A small controlled side bend from standing with one dumbbell.",
+          "setup": "Stand tall with feet even and one dumbbell beside your thigh. Let the free hand rest near the opposite hip.",
+          "steps": [
+            "Lower the dumbbell side toward your knee in a small arc without rotating or leaning forward.",
+            "Return to upright against the load.",
+            "Change hands after the same number of reps."
+          ],
+          "breathing": "Inhale down and exhale back to upright.",
+          "cues_and_errors": [
+            "Keep hips centred and shoulders facing ahead.",
+            "Avoid two bells cancelling the load or bouncing."
+          ],
+          "safety": "Stay within comfortable trunk range with a weight you can keep still.",
+          "progression": "Increase external load modestly",
+          "regression": "Remove weight or use suitcase holds for anti-lateral work"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 34,
+      "group": "D",
+      "request": "Supine windshield wipers",
+      "disposition": "new",
+      "existing_ids": [
+        "lying-windshield-wipers"
+      ],
+      "proposed_id": "supine-windshield-wiper-strength",
+      "rationale": "Proposed bent-knee airborne pair for controlled trunk rotation. Existing mobility exercise keeps both feet on the floor.",
+      "specification": {
+        "display_name": "Supine Windshield Wiper Strength",
+        "aliases": [
+          "Airborne Bent-Knee Windshield Wiper"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [],
+        "training_purposes": [
+          "trunk rotation"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "obliques",
+            "rectus_abdominis"
+          ],
+          "secondary": [
+            "hip_flexors"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "EACH_SIDE",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record repetitions per side, use equal counts for each side.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "manual until dead bug and rotation control",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "An airborne-knee rotational drill distinct from resting both feet on the floor.",
+          "setup": "Lie on your back with arms to the sides and hips and knees bent about 90 degrees, feet off floor.",
+          "steps": [
+            "Lower both knees together a short distance to one side while shoulders stay down.",
+            "Return them above the hips before alternating.",
+            "Count each controlled reach to a side separately."
+          ],
+          "breathing": "Exhale as knees return to centre.",
+          "cues_and_errors": [
+            "Keep knees together and shorten the arc if shoulders lift.",
+            "Avoid using momentum."
+          ],
+          "safety": "Stop before uncontrolled contact with the floor or painful rotation.",
+          "progression": "Increase the rotation range before lengthening legs",
+          "regression": "Use feet-down mobility windshield wipers"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 35,
+      "group": "E",
+      "request": "Single-leg raises",
+      "disposition": "clarify",
+      "existing_ids": [
+        "hanging-leg-raise",
+        "dead-bug"
+      ],
+      "proposed_id": "supine-single-leg-raise",
+      "rationale": "Prepare floor-based sagittal candidate. Confirm which leg and whether contralateral leg is straight or bent before art.",
+      "specification_reference": "OWNER_QUESTIONS.md"
+    },
+    {
+      "number": 36,
+      "group": "E",
+      "request": "Reverse crunch",
+      "disposition": "covered",
+      "existing_ids": [
+        "reverse-crunch"
+      ],
+      "proposed_id": "",
+      "rationale": "Existing pelvis curls off the floor. Preserve supplied guide, art and reps.",
+      "artwork": {
+        "status": "existing reuse",
+        "asset": "../../../app/src/main/res/drawable-nodpi/guide_reverse_crunch.webp"
+      }
+    },
+    {
+      "number": 37,
+      "group": "E",
+      "request": "Flutter kicks",
+      "disposition": "new",
+      "existing_ids": [
+        "anchored-band-flutter-kick"
+      ],
+      "proposed_id": "flutter-kick",
+      "rationale": "Bodyweight alternating vertical leg kicks with no band or anchor, a genuine home option.",
+      "specification": {
+        "display_name": "Flutter Kick",
+        "aliases": [
+          "Unbanded Vertical Flutter Kicks"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [],
+        "training_purposes": [
+          "anti-extension",
+          "hip flexion"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "hip_flexors",
+            "rectus_abdominis"
+          ],
+          "secondary": [
+            "obliques",
+            "quadriceps"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "manual until pelvis stays quiet",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "Small alternating vertical kicks with long legs and a quiet trunk.",
+          "setup": "Lie on a mat, rest head and place arms alongside. Raise both heels a comfortable distance above the floor.",
+          "steps": [
+            "Lift one leg slightly as the other drops without touching down.",
+            "Reverse smoothly without bending the knees substantially.",
+            "Count one cycle after each leg has lifted once."
+          ],
+          "breathing": "Breathe continuously.",
+          "cues_and_errors": [
+            "Keep strokes small and back controlled.",
+            "Avoid going lower than you can hold."
+          ],
+          "safety": "Stop before hip or back control deteriorates.",
+          "progression": "Extend levers progressively by lowering heels",
+          "regression": "Lift feet higher or bend knees slightly"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 38,
+      "group": "E",
+      "request": "Scissor kicks",
+      "disposition": "new",
+      "existing_ids": [
+        "anchored-band-flutter-kick",
+        "dead-bug"
+      ],
+      "proposed_id": "scissor-kick",
+      "rationale": "Horizontal open-and-cross action, alternating which straight leg crosses on top.",
+      "specification": {
+        "display_name": "Scissor Kick",
+        "aliases": [
+          "Horizontal Criss-Cross Leg Kick"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [],
+        "training_purposes": [
+          "anti-extension",
+          "hip flexion control"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "rectus_abdominis",
+            "hip_flexors",
+            "adductors"
+          ],
+          "secondary": [
+            "obliques",
+            "quadriceps"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "manual until stable leg hover",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "Horizontal open-and-cross leg action from a supine hover.",
+          "setup": "Lie on a mat with head supported and long legs raised just within a controlled range.",
+          "steps": [
+            "Open both legs laterally.",
+            "Cross over at the midline without relaxing the trunk.",
+            "Open again and cross with the other leg above. Both crossings make one cycle."
+          ],
+          "breathing": "Breathe evenly.",
+          "cues_and_errors": [
+            "Keep the cross small and controlled.",
+            "Avoid vertical flutter or rolling the pelvis."
+          ],
+          "safety": "Maintain clearance between shoes. Shorten the lever if the back arches.",
+          "progression": "Increase the horizontal arc slightly",
+          "regression": "Raise legs higher or bend knees a little"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 39,
+      "group": "E",
+      "request": "Seated knee tucks",
+      "disposition": "new",
+      "existing_ids": [
+        "reverse-crunch"
+      ],
+      "proposed_id": "seated-knee-tuck",
+      "rationale": "Seated balance with hip and knee flexion and controlled leg extension. No supine pelvic curl.",
+      "specification": {
+        "display_name": "Seated Knee Tuck",
+        "aliases": [
+          "Seated In-and-Out Knee Tuck"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [],
+        "training_purposes": [
+          "trunk flexion",
+          "hip flexion"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "rectus_abdominis",
+            "hip_flexors"
+          ],
+          "secondary": [
+            "obliques"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "candidate after balanced seated tuck",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A seated balance that alternates a long-leg reach and a two-knee tuck.",
+          "setup": "Sit near the front of your seated balance, fingertips lightly on the floor beside hips, torso slightly reclined and heels floating.",
+          "steps": [
+            "Draw both knees toward the ribs as the torso comes slightly forward.",
+            "Extend both legs under control as the torso reclines a little.",
+            "Return without touching heels to complete the next repetition."
+          ],
+          "breathing": "Exhale on the tuck and inhale on the reach.",
+          "cues_and_errors": [
+            "Balance on sit bones and keep shoulders relaxed.",
+            "Avoid rocking forcefully or dumping into the low back."
+          ],
+          "safety": "Keep hands supported or shorten the reach if the position is unstable.",
+          "progression": "Use less hand support",
+          "regression": "Keep fingertips down or shorten the extension"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 40,
+      "group": "E",
+      "request": "Toe-touch crunch",
+      "disposition": "new",
+      "existing_ids": [
+        "floor-crunch"
+      ],
+      "proposed_id": "toe-touch-crunch",
+      "rationale": "Vertical raised-leg position and short upward reach distinguish it from the feet-down crunch.",
+      "specification": {
+        "display_name": "Toe-Touch Crunch",
+        "aliases": [
+          "Supine Vertical Leg Toe Reach"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [],
+        "training_purposes": [
+          "trunk flexion"
+        ],
+        "difficulty": "beginner",
+        "muscle_map": {
+          "primary": [
+            "rectus_abdominis"
+          ],
+          "secondary": [
+            "obliques",
+            "hip_flexors"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "low",
+        "programme_suitability": "candidate bodyweight accessory",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A short crunch reaching up toward nearly vertical feet.",
+          "setup": "Lie on a mat with both legs raised toward vertical and knees soft. Reach hands up without pulling on your neck.",
+          "steps": [
+            "Curl shoulder blades off the floor and reach toward your toes.",
+            "Pause within comfortable range without swinging the legs.",
+            "Lower shoulders gently and repeat."
+          ],
+          "breathing": "Exhale on the curl.",
+          "cues_and_errors": [
+            "Reach upwards instead of sitting onto your hips.",
+            "Avoid jerking the head or using leg momentum."
+          ],
+          "safety": "Bend knees more if hamstring tension stops you holding the legs steady.",
+          "progression": "Hold the top for a beat",
+          "regression": "Use floor crunch with feet planted"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 41,
+      "group": "E",
+      "request": "Weighted crunch",
+      "disposition": "configuration",
+      "existing_ids": [
+        "floor-crunch",
+        "weighted-sit-up"
+      ],
+      "proposed_id": "",
+      "rationale": "Chest-held plate configuration for short-range floor crunch. Preserve historical unloaded records and their reps profile.",
+      "specification": {
+        "display_name": "Weighted Crunch",
+        "aliases": [
+          "Plate Floor Crunch"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [
+          "WEIGHT_PLATE"
+        ],
+        "training_purposes": [
+          "trunk flexion"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "rectus_abdominis"
+          ],
+          "secondary": [
+            "obliques"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "LOAD_REPS",
+          "count": "STANDARD",
+          "load": "TOTAL",
+          "resistance_setting": false,
+          "mode": "WEIGHTED_BODYWEIGHT",
+          "simultaneous_implements": 1,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "Enter the total external load or the single implement weight, excluding bodyweight."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "manual configuration after unloaded crunch control",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A short floor crunch with a plate held against the chest and feet grounded.",
+          "setup": "Lie on a mat with bent knees and feet flat. Secure one small weight plate to the chest with both hands.",
+          "steps": [
+            "Curl shoulders a short distance off the floor while keeping the plate against the sternum.",
+            "Lower shoulder blades fully under control.",
+            "Repeat without rising into a sit-up."
+          ],
+          "breathing": "Exhale upward and inhale down.",
+          "cues_and_errors": [
+            "Keep pelvis down and neck relaxed.",
+            "Avoid swinging the plate or pulling your head forward."
+          ],
+          "safety": "Set the plate aside after lowering completely and use a grip that cannot slip.",
+          "progression": "Increase the chest-held plate only modestly",
+          "regression": "Use unloaded floor crunch"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 42,
+      "group": "E",
+      "request": "Cable crunch",
+      "disposition": "covered",
+      "existing_ids": [
+        "cable-crunch"
+      ],
+      "proposed_id": "",
+      "rationale": "Existing kneeling high-cable rope crunch demonstrates both positions.",
+      "artwork": {
+        "status": "existing reuse",
+        "asset": "../../../app/src/main/res/drawable-nodpi/guide_cable_crunch.webp"
+      }
+    },
+    {
+      "number": 43,
+      "group": "E",
+      "request": "Hanging knee raise with rotation",
+      "disposition": "new",
+      "existing_ids": [
+        "hanging-knee-raise"
+      ],
+      "proposed_id": "hanging-rotational-knee-raise",
+      "rationale": "Add side-specific controlled pelvic rotation to bent-knee hanging lift.",
+      "specification": {
+        "display_name": "Hanging Rotational Knee Raise",
+        "aliases": [
+          "Hanging Knee Raise with Rotation"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [
+          "PULL_UP_BAR"
+        ],
+        "training_purposes": [
+          "trunk rotation",
+          "hip flexion"
+        ],
+        "difficulty": "advanced",
+        "muscle_map": {
+          "primary": [
+            "hip_flexors",
+            "obliques"
+          ],
+          "secondary": [
+            "rectus_abdominis",
+            "forearm_flexors",
+            "latissimus"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "EACH_SIDE",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record repetitions per side, use equal counts for each side.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "high",
+        "programme_suitability": "manual only with adequate hanging grip",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A hanging knee raise that adds a controlled pelvic curl toward alternating sides.",
+          "setup": "Grip a secure bar with straight arms and settle to a still hang. Leave clearance below the feet.",
+          "steps": [
+            "Raise bent knees together and curl the pelvis slightly toward one side.",
+            "Lower with control to a settled hang.",
+            "Repeat toward the other side and count per side."
+          ],
+          "breathing": "Exhale as you raise and inhale through the reset.",
+          "cues_and_errors": [
+            "Keep both shoulders quiet and rotate modestly.",
+            "Avoid swinging or twisting a single knee up."
+          ],
+          "safety": "Discontinue when grip slips or shoulder control fades.",
+          "progression": "Increase the small controlled side curl",
+          "regression": "Use regular hanging knee raises"
+        },
+        "demand_notes": "Use task-specific grip, shoulder or lumbar endurance checks rather than the broad muscle map as a proxy."
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 44,
+      "group": "E",
+      "request": "L-sit",
+      "disposition": "new",
+      "existing_ids": [
+        "hanging-leg-raise"
+      ],
+      "proposed_id": "l-sit",
+      "rationale": "Hands support a static parallel-bar seat with legs extended. Distinct loading from hanging.",
+      "specification": {
+        "display_name": "L-Sit",
+        "aliases": [
+          "Parallel-Bar L-Sit Hold"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [
+          "PARALLEL_BARS"
+        ],
+        "training_purposes": [
+          "hip flexion",
+          "anti-extension"
+        ],
+        "difficulty": "advanced",
+        "muscle_map": {
+          "primary": [
+            "hip_flexors",
+            "rectus_abdominis"
+          ],
+          "secondary": [
+            "triceps",
+            "deltoid_anterior",
+            "quadriceps"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "DURATION",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "high",
+        "programme_suitability": "manual only after tuck and single-leg support control",
+        "analytics": {
+          "comparable_pb": "exercise-specific repetitions or hold duration only after form and equipment are comparable",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "An isometric straight-leg seat on parallel bars with feet unsupported.",
+          "setup": "Set stable bars at a comfortable spacing. Grip the bars and press the shoulders down with elbows straight.",
+          "steps": [
+            "Raise both legs together until nearly horizontal, knees long.",
+            "Hold without leaning back or lowering the shoulders.",
+            "Bend knees and place feet down to exit."
+          ],
+          "breathing": "Breathe steadily during the hold.",
+          "cues_and_errors": [
+            "Press down and keep toes away from the floor.",
+            "Avoid jerking into position or softening elbows."
+          ],
+          "safety": "Confirm both bars are stable and leave clear space below.",
+          "progression": "Extend quality hold time",
+          "regression": "Use tuck L-sit"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 45,
+      "group": "E",
+      "request": "Tuck L-sit",
+      "disposition": "new",
+      "existing_ids": [
+        "hanging-knee-raise"
+      ],
+      "proposed_id": "tuck-l-sit",
+      "rationale": "Same support but knees bent, a meaningful duration progression stage with different difficulty.",
+      "specification": {
+        "display_name": "Tuck L-Sit",
+        "aliases": [
+          "Parallel-Bar Tucked Support Hold"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [
+          "PARALLEL_BARS"
+        ],
+        "training_purposes": [
+          "hip flexion",
+          "anti-extension"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "hip_flexors",
+            "rectus_abdominis"
+          ],
+          "secondary": [
+            "triceps",
+            "deltoid_anterior"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "DURATION",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "manual or supervised progression",
+        "analytics": {
+          "comparable_pb": "exercise-specific repetitions or hold duration only after form and equipment are comparable",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A bent-knee support hold that shortens the lever of an L-sit.",
+          "setup": "Grip a stable pair of parallel bars and press tall through straight arms with feet initially on the floor.",
+          "steps": [
+            "Lift both feet and draw knees toward the chest without resting legs on supports.",
+            "Hold with shoulders pushed down and elbows straight.",
+            "Put both feet down smoothly."
+          ],
+          "breathing": "Breathe continuously.",
+          "cues_and_errors": [
+            "Keep elbows straight and toes clear.",
+            "Avoid swinging or sinking into the shoulders."
+          ],
+          "safety": "Use stable bars at a height that allows a controlled exit.",
+          "progression": "Extend one leg while maintaining support",
+          "regression": "Practise a feet-assisted support hold"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 46,
+      "group": "E",
+      "request": "Strict toes-to-bar",
+      "disposition": "discoverability",
+      "existing_ids": [
+        "toes-to-bar"
+      ],
+      "proposed_id": "",
+      "rationale": "Current guide uses a straight-arm hang, controlled curl and reset. Add strict wording/alias and explicit no kip, no new ID or illustration.",
+      "artwork": {
+        "status": "existing reuse",
+        "asset": "../../../app/src/main/res/drawable-nodpi/guide_toes_to_bar.webp"
+      }
+    },
+    {
+      "number": 47,
+      "group": "E",
+      "request": "Alternating Cross-Body Medicine Ball Hollow Press",
+      "disposition": "clarify",
+      "existing_ids": [
+        "medicine-ball-dead-bug",
+        "oblique-crunch"
+      ],
+      "proposed_id": "alternating-cross-body-medicine-ball-hollow-press",
+      "rationale": "Head elevated and opposite contact confirmed. Free limb trajectory and ball hand-off remain ambiguous. Specification only until verified.",
+      "specification_reference": "OWNER_QUESTIONS.md"
+    },
+    {
+      "number": 48,
+      "group": "F",
+      "request": "Prone trunk extension",
+      "disposition": "new",
+      "existing_ids": [
+        "back-extension-forty-five-degree"
+      ],
+      "proposed_id": "prone-trunk-extension",
+      "rationale": "Small prone floor lift through trunk with pelvis and legs supported, distinct from bench hip extension.",
+      "specification": {
+        "display_name": "Prone Trunk Extension",
+        "aliases": [
+          "Prone Floor Chest Lift"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [],
+        "training_purposes": [
+          "posterior trunk endurance"
+        ],
+        "difficulty": "beginner",
+        "muscle_map": {
+          "primary": [
+            "lower_back"
+          ],
+          "secondary": [
+            "upper_back",
+            "glute_max"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "low",
+        "programme_suitability": "candidate low-load accessory",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A small unloaded chest lift with legs and pelvis supported.",
+          "setup": "Lie face down on a mat with feet down and fingers lightly beside the temples, elbows relaxed.",
+          "steps": [
+            "Lift sternum a short distance with a long neck and pelvis grounded.",
+            "Pause without raising legs.",
+            "Lower chest slowly and repeat."
+          ],
+          "breathing": "Exhale as the chest lifts.",
+          "cues_and_errors": [
+            "Look toward the floor and keep legs quiet.",
+            "Avoid throwing your head back or lifting into an extreme arch."
+          ],
+          "safety": "Work in a small comfortable range.",
+          "progression": "Pause briefly at a modest top range",
+          "regression": "Slide arms closer to sides and lift less"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 49,
+      "group": "F",
+      "request": "Alternating superman",
+      "disposition": "new",
+      "existing_ids": [
+        "bird-dog",
+        "back-extension-forty-five-degree"
+      ],
+      "proposed_id": "alternating-superman",
+      "rationale": "Prone contralateral arm and leg lifts, pelvis supports body on floor.",
+      "specification": {
+        "display_name": "Alternating Superman",
+        "aliases": [
+          "Prone Opposite Arm and Leg Lift"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [],
+        "training_purposes": [
+          "posterior trunk endurance",
+          "integrated stability"
+        ],
+        "difficulty": "beginner",
+        "muscle_map": {
+          "primary": [
+            "lower_back",
+            "glute_max"
+          ],
+          "secondary": [
+            "deltoid_anterior",
+            "hamstrings"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "EACH_SIDE",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record repetitions per side, use equal counts for each side.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "low",
+        "programme_suitability": "candidate low-range accessory",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A small alternating opposite-arm and leg lift with the trunk resting prone.",
+          "setup": "Lie face down with arms long overhead and legs long. Keep gaze down and pelvis quiet.",
+          "steps": [
+            "Lift one arm and opposite leg a small distance.",
+            "Lower both before swapping to the other diagonal.",
+            "Count reps by the arm lifted."
+          ],
+          "breathing": "Exhale on each lift.",
+          "cues_and_errors": [
+            "Reach long before lifting high.",
+            "Avoid moving the same-side pair or lifting the head."
+          ],
+          "safety": "Use short range if shoulders or lower back are uncomfortable.",
+          "progression": "Use a brief controlled pause",
+          "regression": "Lift only one limb or try bird dog"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 50,
+      "group": "F",
+      "request": "Sorensen hold",
+      "disposition": "new",
+      "existing_ids": [
+        "back-extension-forty-five-degree"
+      ],
+      "proposed_id": "sorensen-hold",
+      "rationale": "Static horizontal trunk endurance with secured feet and pelvis on a horizontal support.",
+      "specification": {
+        "display_name": "Sorensen Hold",
+        "aliases": [
+          "Horizontal Trunk Endurance Hold"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [
+          "BENCH",
+          "SECURE_FOOT_ANCHOR"
+        ],
+        "training_purposes": [
+          "posterior trunk endurance"
+        ],
+        "difficulty": "advanced",
+        "muscle_map": {
+          "primary": [
+            "lower_back"
+          ],
+          "secondary": [
+            "glute_max",
+            "hamstrings"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "DURATION",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "high",
+        "programme_suitability": "manual only with verified secure setup",
+        "analytics": {
+          "comparable_pb": "exercise-specific repetitions or hold duration only after form and equipment are comparable",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "Horizontal torso hold with pelvis supported and feet securely stabilised.",
+          "setup": "Use a purpose-built horizontal bench or supervised secure setup. Support the pelvis on the front edge and secure ankles before bringing torso horizontal.",
+          "steps": [
+            "Cross arms over chest and establish a line through torso and lower body.",
+            "Hold horizontal without lifting higher.",
+            "Lower the torso under control and release ankles only after the body is supported."
+          ],
+          "breathing": "Breathe steadily.",
+          "cues_and_errors": [
+            "Keep neck long and pad at hips.",
+            "Avoid an improvised anchor or extension above horizontal."
+          ],
+          "safety": "Use verified stable support and assistance getting into and out of position.",
+          "progression": "Extend hold gradually at the same angle",
+          "regression": "Use short supported prone extension holds"
+        },
+        "demand_notes": "Use task-specific grip, shoulder or lumbar endurance checks rather than the broad muscle map as a proxy."
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 51,
+      "group": "F",
+      "request": "Reverse hyperextension",
+      "disposition": "covered",
+      "existing_ids": [
+        "reverse-hyperextension"
+      ],
+      "proposed_id": "",
+      "rationale": "Existing machine guide raises legs while torso stays supported. Preserve ID, guide, and controlled limit at torso line.",
+      "artwork": {
+        "status": "existing reuse",
+        "asset": "../../../app/src/main/res/drawable-nodpi/guide_reverse_hyperextension.webp"
+      }
+    },
+    {
+      "number": 52,
+      "group": "F",
+      "request": "Resistance band bird dog",
+      "disposition": "new",
+      "existing_ids": [
+        "bird-dog"
+      ],
+      "proposed_id": "banded-bird-dog",
+      "rationale": "Contractile loading from a long band between one hand and opposite foot. Setting only, independent of bodyweight reference.",
+      "specification": {
+        "display_name": "Banded Bird Dog",
+        "aliases": [
+          "Hand-to-Opposite-Foot Bird Dog"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [
+          "RESISTANCE_BAND"
+        ],
+        "training_purposes": [
+          "anti-rotation",
+          "integrated stability"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "obliques",
+            "glute_max"
+          ],
+          "secondary": [
+            "rectus_abdominis",
+            "deltoid_anterior"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "EACH_SIDE",
+          "load": "NONE",
+          "resistance_setting": true,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record repetitions per side, use equal counts for each side.",
+          "load_definition": "Optional named band setting, never kg."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "manual until unloaded bird dog is stable",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "Opposite arm and leg extend against a long band linking the working hand and foot.",
+          "setup": "Set up on hands and knees with a secure long band loop around one foot and gripped in the opposite hand. Pre-check that it cannot slip.",
+          "steps": [
+            "Reach the banded foot back and opposite hand forward as the other palm and knee support you.",
+            "Pause with hips level and lower deliberately.",
+            "Repeat the other diagonal for equal reps."
+          ],
+          "breathing": "Exhale during the reach.",
+          "cues_and_errors": [
+            "Keep the band taut and the spine still.",
+            "Avoid pulling the band toward your face or twisting the hips."
+          ],
+          "safety": "Use light tension and confirm the loop stays securely centred on the shoe.",
+          "progression": "Use a slightly firmer band after clear control",
+          "regression": "Use unloaded bird dog"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 53,
+      "group": "F",
+      "request": "Prone swimmer",
+      "disposition": "new",
+      "existing_ids": [
+        "prone-y-raise",
+        "quadruped-thoracic-rotation"
+      ],
+      "proposed_id": "prone-swimmer",
+      "rationale": "Prone arm sweep through an arc, legs and pelvis down. Distinct from alternating arm and leg lift.",
+      "specification": {
+        "display_name": "Prone Swimmer",
+        "aliases": [
+          "Prone Straight-Arm Swimming Sweep"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [],
+        "training_purposes": [
+          "posterior trunk endurance",
+          "shoulder control"
+        ],
+        "difficulty": "beginner",
+        "muscle_map": {
+          "primary": [
+            "deltoid_posterior",
+            "upper_back"
+          ],
+          "secondary": [
+            "lower_back",
+            "latissimus"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "low",
+        "programme_suitability": "candidate light shoulder accessory",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A slow prone arm sweep from overhead to the hips while legs and pelvis remain supported.",
+          "setup": "Lie prone with arms overhead, legs extended and head low. Raise hands a small amount off the floor.",
+          "steps": [
+            "Sweep both long arms out and around toward the hips within comfortable range.",
+            "Return in the same arc without raising your head.",
+            "Count one out-and-back sweep."
+          ],
+          "breathing": "Breathe steadily.",
+          "cues_and_errors": [
+            "Keep the sweep slow and neck long.",
+            "Avoid kicking the feet or forcing a restricted shoulder arc."
+          ],
+          "safety": "Reduce range or rest hands between repetitions.",
+          "progression": "Add a small pause without lifting torso higher",
+          "regression": "Use a shorter sweep or alternate single arms"
+        }
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 54,
+      "group": "G",
+      "request": "Pike push-up",
+      "disposition": "new",
+      "existing_ids": [
+        "push-up",
+        "dumbbell-shoulder-press"
+      ],
+      "proposed_id": "pike-push-up",
+      "rationale": "Inverted-V floor press adds a no-equipment vertical push progression.",
+      "specification": {
+        "display_name": "Pike Push-Up",
+        "aliases": [
+          "Bodyweight Pike Press"
+        ],
+        "category": "Strength",
+        "region": "UPPER",
+        "equipment": [],
+        "training_purposes": [
+          "vertical push"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "deltoid_anterior",
+            "triceps"
+          ],
+          "secondary": [
+            "deltoid_lateral",
+            "pectorals",
+            "rectus_abdominis"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "candidate only after stable basic push-up",
+        "analytics": {
+          "comparable_pb": "exercise-specific repetitions or hold duration only after form and equipment are comparable",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "An inverted-V press that challenges a more vertical pressing pattern without external equipment.",
+          "setup": "Place hands shoulder-width on nonslip floor and lift hips into a steady pike with knees soft.",
+          "steps": [
+            "Bend elbows and lower the crown of the head towards a point just in front of the hands.",
+            "Press back into the same pike without a hip swing.",
+            "Reset with pressure even through both palms."
+          ],
+          "breathing": "Inhale down and exhale up.",
+          "cues_and_errors": [
+            "Send head forward and down between hands, keeping shoulders controlled.",
+            "Avoid turning it into a standard horizontal push-up."
+          ],
+          "safety": "Do not bear weight through the head. Keep range within shoulder and wrist comfort.",
+          "progression": "Elevate feet on a secure support after floor control",
+          "regression": "Use hands on a stable high counter and shorter range"
+        },
+        "demand_notes": "Use task-specific grip, shoulder or lumbar endurance checks rather than the broad muscle map as a proxy."
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 55,
+      "group": "G",
+      "request": "Bench or chair dip",
+      "disposition": "equivalent",
+      "existing_ids": [
+        "bench-dip"
+      ],
+      "proposed_id": "",
+      "rationale": "Bench dip already uses a stable surface. A secured chair can be specified as an equipment alternative if guide clearance and stability are adequate.",
+      "artwork": {
+        "status": "existing reuse",
+        "asset": "../../../app/src/main/res/drawable-nodpi/guide_bench_dip.webp"
+      }
+    },
+    {
+      "number": 56,
+      "group": "G",
+      "request": "Doorframe or towel row",
+      "disposition": "new",
+      "existing_ids": [
+        "inverted-row"
+      ],
+      "proposed_id": "doorframe-row",
+      "rationale": "Select secure doorframe lean row as supported, shallow-range household pull. Defer towel rig and ordinary moving door.",
+      "specification": {
+        "display_name": "Doorframe Row",
+        "aliases": [
+          "Fixed Door Jamb Lean Row"
+        ],
+        "category": "Strength",
+        "region": "UPPER",
+        "equipment": [],
+        "training_purposes": [
+          "horizontal pull"
+        ],
+        "difficulty": "beginner",
+        "muscle_map": {
+          "primary": [
+            "latissimus",
+            "upper_back"
+          ],
+          "secondary": [
+            "biceps",
+            "forearm_flexors",
+            "obliques"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "low",
+        "programme_suitability": "manual only, secure structural support cannot be inferred",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A light bilateral leaning row against a verified rigid doorway support.",
+          "setup": "Use a structurally secure fixed doorway opening, not the door or trim. Grip opposite stable inside surfaces at chest height and place feet where they cannot slip.",
+          "steps": [
+            "Lean back slightly with arms long and body braced.",
+            "Draw your chest toward the opening without thrusting hips.",
+            "Extend slowly and reset."
+          ],
+          "breathing": "Exhale on the pull and inhale back.",
+          "cues_and_errors": [
+            "Keep an even grip and short lean.",
+            "Avoid pulling on a moving door or detachable trim."
+          ],
+          "safety": "This needs a dedicated verified fixed-handhold equipment classification. Do not equate any ordinary doorframe with a rated bar.",
+          "progression": "Lean back slightly farther without foot slip",
+          "regression": "Stand more upright and decrease lean"
+        },
+        "equipment_dependency": "Verified fixed pulling handhold or rated frame. Existing SECURE_LOW_BAR is a related but distinct option. Explicit availability is required before implementation."
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 57,
+      "group": "G",
+      "request": "Bodyweight triceps extension",
+      "disposition": "new",
+      "existing_ids": [
+        "overhead-cable-extension",
+        "push-up"
+      ],
+      "proposed_id": "bodyweight-triceps-extension",
+      "rationale": "Stable counter or wall extension supplies elbow-extension work without cables or load. Entry uses a fixed stable support.",
+      "specification": {
+        "display_name": "Bodyweight Triceps Extension",
+        "aliases": [
+          "Counter Bodyweight Triceps Press"
+        ],
+        "category": "Strength",
+        "region": "UPPER",
+        "equipment": [],
+        "training_purposes": [
+          "elbow extension"
+        ],
+        "difficulty": "beginner",
+        "muscle_map": {
+          "primary": [
+            "triceps"
+          ],
+          "secondary": [
+            "deltoid_anterior",
+            "rectus_abdominis"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "low",
+        "programme_suitability": "manual until secure support is explicitly available",
+        "analytics": {
+          "comparable_pb": "exercise-specific repetitions or hold duration only after form and equipment are comparable",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A hands-supported elbow-extension exercise using body angle instead of weights.",
+          "setup": "Place palms on an immovable counter, not a freestanding chair. Step back into an aligned lean.",
+          "steps": [
+            "Bend elbows so your forehead approaches the support and elbows stay narrow.",
+            "Straighten the elbows to push back without changing trunk alignment.",
+            "Reset with a quiet shoulder position."
+          ],
+          "breathing": "Inhale down and exhale as elbows extend.",
+          "cues_and_errors": [
+            "Make the elbow motion visible and keep the body long.",
+            "Avoid flaring elbows or making it a full push-up."
+          ],
+          "safety": "Catalogue integration needs explicit stable support metadata. Do not autogenerate from bodyweight availability alone.",
+          "progression": "Use a lower fixed support for more leverage",
+          "regression": "Use a wall and stand closer"
+        },
+        "equipment_dependency": "An immovable wall or counter. WALL is the existing regression equipment. A fixed counter support needs capability metadata before the pictured variation can be offered."
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 58,
+      "group": "G",
+      "request": "Isometric towel curl",
+      "disposition": "new",
+      "existing_ids": [
+        "dumbbell-curl"
+      ],
+      "proposed_id": "isometric-towel-curl",
+      "rationale": "Foot-anchored voluntary elbow-flexion isometric. Record time only. No inferred force or load.",
+      "specification": {
+        "display_name": "Isometric Towel Curl",
+        "aliases": [
+          "Self-Resisted Towel Curl Hold"
+        ],
+        "category": "Strength",
+        "region": "UPPER",
+        "equipment": [],
+        "training_purposes": [
+          "elbow flexion isometric"
+        ],
+        "difficulty": "beginner",
+        "muscle_map": {
+          "primary": [
+            "biceps"
+          ],
+          "secondary": [
+            "forearm_flexors",
+            "forearm_extensors"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ]
+        },
+        "measurement": {
+          "profile": "DURATION",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Record one count for each complete movement or the actual elapsed hold time, according to profile.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "low",
+        "programme_suitability": "manual household accessory only",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false
+        },
+        "guide": {
+          "overview": "A voluntary elbow-flexion isometric against a nonelastic towel held under the feet.",
+          "setup": "Stand on the middle of an intact towel. Hold the ends with palms up, elbows near your sides and bent around 90 degrees.",
+          "steps": [
+            "Pull up gently until the towel is taut without moving elbows.",
+            "Hold with steady breathing and knees soft.",
+            "Release gradually before stepping off the towel."
+          ],
+          "breathing": "Keep breathing during the pull.",
+          "cues_and_errors": [
+            "Tension depends on effort, not a measured weight.",
+            "Avoid wrenching shoulders or leaning backward."
+          ],
+          "safety": "Use a grippy surface and intact textile. No dynamic pulling or suspended anchor.",
+          "progression": "Increase voluntary effort gently at the same angle",
+          "regression": "Hold gently at the same angle for less time"
+        },
+        "equipment_dependency": "Intact nonelastic towel under feet. Equipment model may keep this manual-only with guidance or introduce an explicit household accessory."
+      },
+      "artwork": {
+        "status": "candidate generation or visual review pending"
+      }
+    },
+    {
+      "number": 59,
+      "group": "H",
+      "request": "Weighted Push-Up equipment",
+      "disposition": "configuration",
+      "existing_ids": [
+        "weighted-push-up"
+      ],
+      "proposed_id": "",
+      "rationale": "Preserve one ID. Existing vest artwork may be reused if mechanically sound. Add supervised plate art and distinct performance histories.",
+      "artwork": {
+        "status": "existing reuse",
+        "asset": "../../../app/src/main/res/drawable-nodpi/guide_weighted_push_up.webp"
+      },
+      "specification_reference": "ENHANCEMENTS.md"
+    },
+    {
+      "number": 60,
+      "group": "H",
+      "request": "SkiErg measurement",
+      "disposition": "configuration",
+      "existing_ids": [
+        "ski-erg"
+      ],
+      "proposed_id": "",
+      "rationale": "Measurement enhancement to existing conditioning definition, not new equipment or artwork.",
+      "artwork": {
+        "status": "existing reuse",
+        "asset": "../../../app/src/main/res/drawable-nodpi/guide_ski_erg.webp"
+      },
+      "specification_reference": "ENHANCEMENTS.md"
+    }
+  ]
+}
