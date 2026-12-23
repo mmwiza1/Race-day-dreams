@@ -38,3 +38,4 @@
     - A second merge was needed for that, so the published commit is `1608f3f6b`.
     - Most upgrade test data planned for 14E was not added.
     - Text in widgets grows by less than the phone's setting, so it is not full 200% scaling.
+    - One sentence on the release page about the iPhone tests is wrong and needs the owner to edit it: PUBLICATION_EVIDENCE.md.

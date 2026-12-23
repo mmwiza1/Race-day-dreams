@@ -69,8 +69,12 @@ change in 0.31, so the update does not alter these tables; their storage tests p
 - **No previews, research or test data** in any file. The growth is new code: widgets, the plate calculator, training
   words, gym grades and the iPhone features. No library was added.
 
-**Corrected after publication:** the page said the iPhone tests passed "in the same run". They passed on `c2dc39ead`. The
-page and the script that writes it now say so.
+**One wrong sentence on the release page.** Under "Build information" it says the iPhone tests passed "in the same run".
+They passed on `c2dc39ead`, before the merge. The script that writes the page is fixed for later releases. The live page
+is not: development sessions may not edit releases, so the owner has to. Replace the last bullet with:
+
+> iOS: the unsigned iPhone builds were made and checked in this run. The simulator tests passed on commit c2dc39ead,
+> before the merge; no iOS source or test changed afterwards. iOS builds are unsigned and untested on physical iPhones.
 
 ## Still open
 
