@@ -1,7 +1,7 @@
 # Apple Health and recording reliability (0.31, 14B)
 
-Nothing here has run on a real iPhone or in the simulator. The rules are shared code tested on the JVM; the
-iPhone parts are type-checked.
+Nothing here has run on a real iPhone. The shared rules pass on the JVM and the iPhone simulator, and Xcode builds the
+iPhone parts. Real Apple Health records, GPS and interruptions still need an iPhone.
 
 ## Apple Health: defects fixed
 

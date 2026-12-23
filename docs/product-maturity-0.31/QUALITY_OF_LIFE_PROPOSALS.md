@@ -53,5 +53,5 @@ Q-Rope pulls and rower as strength sets (PA26-003), and more bodyweight exercise
 ## Checks
 
 Shared tests: `GymScalesContractTest`, `PlateCalculatorTest`, `TrainingGlossaryTest`, `ClimbingRepositoryContract`,
-the backup round trip, `GymGrades031Test`. To run in 14E: `QualityOfLife031Test` (Android 28, 35 and 36, with
+the backup round trip, `GymGrades031Test`. Passed in 14E: `QualityOfLife031Test` (Android 28, 35 and 36, with
 normal and doubled text) and `testTrainingWordsOpenFromSettings` (iPhone simulator).

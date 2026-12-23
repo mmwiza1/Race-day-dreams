@@ -15,7 +15,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.31 Product Maturity, 14D done, 14E in progress
+## Current checkpoint — 0.31 Product Maturity, release candidate passed
 
 - The owner approved 14C.2, 14D and 14E together, with merge and publication of 0.31.0-test1 / 46 once every release
   condition passes. No stop between checkpoints. Commits use `[skip ci]` until 14E.
@@ -23,9 +23,9 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 - Never rename `SmallTrainingWidget`, `MediumTrainingWidget` or the iPhone kind `RaceDayDreamsTraining`.
 - Page rules exist in Kotlin and Swift. Change both, then regenerate the shared cases (see the document).
 - `tools/widget-preview/run.sh` draws the app's own widget code and compares it with the approved sheets.
-- **Not yet run:** the Android emulator tests, any Xcode build, the iPhone tests. All in 14E.
+- **Passed on `c2dc39ead`:** Android 9, 15 and 16, the optimised release, both iPhone files, 36 iPhone tests.
 - 14D is built: `docs/product-maturity-0.31/QUALITY_OF_LIFE_PROPOSALS.md` (plate calculator, training words, gym grades).
-- **Next:** 14E: versions, CI repairs, full validation, merge, publication, evidence on `main`.
+- **Next:** merge PR #90, watch the `main` run (signed upgrade 45 → 46, publication), verify the files, evidence on `main`.
 
 ### Checking iPhone code without a Mac
 
@@ -42,8 +42,7 @@ in 14E a shared test used a JVM-only call and only CI found it.
 - Draft [PR #90](https://github.com/mmwiza1/Race-day-dreams/pull/90), branch `feature/0.31-product-maturity`, one PR
   for 14A to 14E, all commits `[skip ci]`. Version, schema (21) and backup format (15) unchanged.
 - Read `docs/product-maturity-0.31/`: `CHECKPOINT_14B_REPORT.md` first, then `IMPLEMENTATION_PLAN.md`.
-- **iPhone code since 0.30 has only been type-checked on Linux.** The first real Apple build is in 14E; expect to
-  fix things there. `testHistoricalStrengthWorkoutFeedsRecordsAndCanBeEditedAndDeleted` was rewritten unrun.
+- On iPhone a text field needs `contentDescription` to have a spoken name; `text` semantics are ignored there.
 - Shared now, so fix once: diagnostic storage (`DiagnosticStore`), the past-workout form
   (`HistoricalStrengthForm` rules, `SharedHistoricalStrengthForm` screen), run-detail sections
   (`SharedRunDetailSections`, `SharedStructuredRun`), live gym saving and session matching.

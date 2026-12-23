@@ -16,7 +16,7 @@ iPhone behaviour has been run only in the simulator.
 | Widget | Same six widgets and three styles; on iPhone only in the experimental IPA | Signing needs a real iPhone |
 | App updates inside the app | Platform restriction: iPhone apps cannot install themselves | None |
 | Setting up widgets | Android: per placed widget. iPhone: named setups, iOS 17 | Platform restriction |
-| Plate calculator, training words, gym grades | Same shared code on both | Simulator run in 14E |
+| Plate calculator, training words, gym grades | Same shared code on both | Shared tests pass on the simulator; the words also in an on-screen test |
 | Onboarding screens differ | Deliberate; same choices | None |
 | Run now is part of the Record page | Deliberate | None |
 | Background GPS, locked screen, recovery after iOS ends the app | Requires physical-device verification | Owner |
