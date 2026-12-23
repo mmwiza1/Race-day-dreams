@@ -14,7 +14,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  release-ready:
+    # Cheap checks first: a version that differs somewhere or release notes that cannot be published
+    # stop the run here, before any emulator or Mac is used.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check the version, release notes and publishing scripts
+        run: |
+          python3 scripts/app-version.py --check
+          python3 scripts/test-release-tools.py
+          python3 scripts/test-release-notes.py
+          python3 scripts/test-development-assets.py
+          python3 scripts/test-android-gate.py
+          python3 scripts/test-upgrade-snapshot.py
+
   build:
+    needs: release-ready
     # Draft PRs use the focused shared Android/iOS checks in multiplatform.yml. Ready PRs (every
     # new commit), merged main and version tags always run this complete unfiltered matrix.
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
@@ -34,8 +51,11 @@ jobs:
           packages: platform-tools
           log-accepted-android-sdk-licenses: false
       - uses: gradle/actions/setup-gradle@v4
+      - name: Fetch Gradle
+        shell: bash
+        run: sh scripts/retry.sh 3 ./gradlew --version
       - name: Install compile SDK
-        run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+        run: sh scripts/retry.sh 3 sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
       - name: Require current canonical screenshots on main and release tags
         # Ready same-repository PRs capture and commit canonical screenshots below; main must match.
         if: github.event_name != 'pull_request'
@@ -127,22 +147,22 @@ jobs:
       - name: Prepare named test APKs
         run: |
           mkdir -p build/distributions
-          cp app/build/outputs/apk/debug/app-debug.apk build/distributions/Race-Day-Dreams-0.30.0-test1-debug.apk
-          cp app/build/outputs/apk/release/app-release-unsigned.apk build/distributions/Race-Day-Dreams-0.30.0-test1-release-unsigned.apk
+          cp app/build/outputs/apk/debug/app-debug.apk build/distributions/app-debug.apk
+          cp app/build/outputs/apk/release/app-release-unsigned.apk build/distributions/app-release-unsigned.apk
           stat --format='APK_BYTES=%s' app/build/outputs/apk/debug/app-debug.apk
           stat --format='RELEASE_APK_BYTES=%s' app/build/outputs/apk/release/app-release-unsigned.apk
       - name: Upload verified debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: Race-Day-Dreams-0.30.0-test1-debug-api-${{ matrix.api-level }}
-          path: build/distributions/Race-Day-Dreams-0.30.0-test1-debug.apk
+          name: Race-Day-Dreams-debug-api-${{ matrix.api-level }}
+          path: build/distributions/app-debug.apk
       - name: Upload non-debuggable distribution APK
         # Built from the same checkout as the gated debug APK in this job; only API 35's is published.
         if: matrix.api-level == 35
         uses: actions/upload-artifact@v4
         with:
-          name: Race-Day-Dreams-0.30.0-test1-release-api-35
-          path: build/distributions/Race-Day-Dreams-0.30.0-test1-release-unsigned.apk
+          name: Race-Day-Dreams-release-api-35
+          path: build/distributions/app-release-unsigned.apk
           if-no-files-found: error
       - name: Upload the seeded user data for the signed upgrade check
         if: matrix.api-level == 35
@@ -156,7 +176,7 @@ jobs:
         if: matrix.api-level == 35
         uses: actions/upload-artifact@v4
         with:
-          name: Race-Day-Dreams-0.30.0-test1-release-mapping-api-35
+          name: Race-Day-Dreams-release-mapping-api-35
           path: app/build/outputs/mapping/release/mapping.txt
           if-no-files-found: error
       - name: Upload actual-build screenshots
@@ -217,6 +237,7 @@ jobs:
           PYFORMAT
 
   guidance-completeness:
+    needs: release-ready
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     steps:
@@ -232,8 +253,11 @@ jobs:
           packages: platform-tools
           log-accepted-android-sdk-licenses: false
       - uses: gradle/actions/setup-gradle@v4
+      - name: Fetch Gradle
+        shell: bash
+        run: sh scripts/retry.sh 3 ./gradlew --version
       - name: Install compile SDK
-        run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+        run: sh scripts/retry.sh 3 sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
       - name: Compile and verify Android-independent guidance
         run: sh scripts/test-domain.sh
       - name: Require every canonical exercise and routine illustration
@@ -312,6 +336,7 @@ jobs:
           if-no-files-found: error
 
   apple:
+    needs: release-ready
     # main/tags: run the shared iOS simulator, UI and device jobs inside THIS run so publication can
     # require Android and iOS verification of the same commit. Pull requests run multiplatform.yml
     # directly instead.
@@ -345,7 +370,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           # The non-debuggable release build from the gated API 35 job (audit D-3), never the debug APK.
-          name: Race-Day-Dreams-0.30.0-test1-release-api-35
+          name: Race-Day-Dreams-release-api-35
           path: build/verified-apk
       - uses: actions/download-artifact@v4
         with:
@@ -457,7 +482,6 @@ jobs:
             # An older successful workflow must not overwrite a newer main build.
             live=$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)
             if [ "$live" != "$BUILD_SHA" ]; then exit 0; fi
-            python3 scripts/release-notes.py --commit "$BUILD_SHA" --run-url "$BUILD_URL" --development "${signing_args[@]}" --output build/release-notes.md
             alias='Race-Day-Dreams-latest-test.apk'
             python3 scripts/development-assets.py --prepare "$apk" --version "$version" --directory build/public-assets
             if [ "$SIGNING_MODE" = signed ]; then
@@ -472,10 +496,10 @@ jobs:
             fi
             # Unsigned iOS developer/test builds from the same run: each must carry this exact commit,
             # bundle version and build number before it can replace the rolling iOS downloads.
-            for kind in ios-simulator iphoneos-unsigned ipa; do
-              # The .ipa comes from the same verified unsigned iPhone build artifact.
+            for kind in ios-simulator iphoneos-unsigned ipa ipa-widgets; do
+              # Both .ipa files come from the same verified iPhone build artifact.
               source_dir="build/verified-ios/$kind"
-              if [ "$kind" = ipa ]; then source_dir=build/verified-ios/iphoneos-unsigned; fi
+              case "$kind" in ipa|ipa-widgets) source_dir=build/verified-ios/iphoneos-unsigned ;; esac
               python3 scripts/development-assets.py --prepare-ios "$source_dir" --kind "$kind" \
                 --version "$version" --version-code "$code" --commit "$BUILD_SHA" --directory build/public-assets
             done
@@ -493,6 +517,11 @@ jobs:
           (out / f'Race-Day-Dreams-{version}-build-info.txt').write_text(text)
           (out / assets.BUILD_INFO_ALIAS).write_text(text)
           PYINFO
+            # The download page shows real sizes, and the change from the version being replaced.
+            gh release view development --json assets > build/live-assets.json 2>/dev/null || echo '{"assets":[]}' > build/live-assets.json
+            python3 scripts/release-notes.py --commit "$BUILD_SHA" --run-url "$BUILD_URL" --development "${signing_args[@]}" \
+              --assets build/public-assets --live-assets build/live-assets.json \
+              --live-manifest build/upgrade-baseline/Race-Day-Dreams-latest-update.json --output build/release-notes.md
             # Preserve the last verified version and any owner-managed release assets.
             # Both aliases and versioned files come from this same gated API35 APK.
             live=$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)
@@ -513,7 +542,7 @@ jobs:
             gh release download development --pattern "$apk" --pattern "$apk.sha256" --pattern "$alias" --pattern "$alias.sha256" --dir build/published-check --clobber
             expected=$(sha256sum "$apk" | cut -d ' ' -f1)
             python3 scripts/development-assets.py --verify --version "$version" --directory build/published-check --expected-sha "$expected"
-            for kind in ios-simulator iphoneos-unsigned ipa; do
+            for kind in ios-simulator iphoneos-unsigned ipa ipa-widgets; do
               read -r versioned_ios latest_ios < <(python3 scripts/development-assets.py --ios-names --kind "$kind" \
                 --version "$version" --directory build/published-check)
               gh release download development --pattern "$versioned_ios*" \
@@ -531,6 +560,9 @@ jobs:
               python3 -c "import importlib.util,sys; s=importlib.util.spec_from_file_location('a','scripts/development-assets.py'); a=importlib.util.module_from_spec(s); s.loader.exec_module(a); a.verify_update_manifest(open(sys.argv[1]).read(), sys.argv[2], sys.argv[3])" \
                 build/published-check/Race-Day-Dreams-latest-update.json "build/published-check/$apk" "$certificate"
             fi
+            # The sizes GitHub reports must be the sizes on the page.
+            gh release view development --json assets > build/published-assets.json
+            python3 scripts/development-assets.py --verify-sizes build/published-assets.json --version "$version" --directory build/public-assets
             live=$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)
             if [ "$live" != "$BUILD_SHA" ]; then exit 0; fi
             gh api --method PATCH "repos/$GH_REPO/git/refs/tags/development" -f sha="$BUILD_SHA" -F force=true

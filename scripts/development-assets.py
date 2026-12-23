@@ -56,14 +56,15 @@ def verify(directory, version, expected):
 
 
 # Unsigned iOS developer/test builds. Not signed, not App Store/TestFlight packages.
-IOS_KINDS = ('ios-simulator', 'iphoneos-unsigned', 'ipa')
+IOS_KINDS = ('ios-simulator', 'iphoneos-unsigned', 'ipa', 'ipa-widgets')
 # CI artifact file for each kind, and the published suffix after "Race-Day-Dreams-<version|latest>-".
 # The .ipa is the same unsigned iPhone app in the standard Payload/ layout, for re-signing tools.
 IOS_SOURCES = {'ios-simulator': 'RaceDayDreams-simulator-universal.zip',
                'iphoneos-unsigned': 'RaceDayDreams-iphoneos-unsigned.zip',
-               'ipa': 'RaceDayDreams-unsigned.ipa'}
+               'ipa': 'RaceDayDreams-unsigned.ipa',
+               'ipa-widgets': 'RaceDayDreams-widgets-unsigned.ipa'}
 IOS_SUFFIXES = {'ios-simulator': 'ios-simulator.zip', 'iphoneos-unsigned': 'iphoneos-unsigned.zip',
-                'ipa': 'unsigned.ipa'}
+                'ipa': 'unsigned.ipa', 'ipa-widgets': 'widgets-experimental-unsigned.ipa'}
 BUILD_INFO_ALIAS = 'Race-Day-Dreams-latest-build-info.txt'
 
 
@@ -93,8 +94,8 @@ def check_ios_source(source, version, code, commit, kind):
     recorded = (source / (zip_name + '.sha256')).read_text().split()
     if not recorded or recorded[0] != expected:
         raise ValueError(f'{kind} checksum does not match its archive')
-    if kind == 'ipa':
-        check_ipa(archive)
+    if kind in ('ipa', 'ipa-widgets'):
+        check_ipa(archive, widgets=kind == 'ipa-widgets')
     if not re.fullmatch(r'[0-9a-f]{40}', commit):
         raise ValueError('Full commit SHA required')
     fields = {
@@ -108,8 +109,10 @@ def check_ios_source(source, version, code, commit, kind):
     return archive, expected
 
 
-def check_ipa(archive):
-    """An .ipa must hold exactly one app at Payload/RaceDayDreams.app with its executable and plist."""
+def check_ipa(archive, widgets=False):
+    """An .ipa must hold exactly one app at Payload/RaceDayDreams.app with its executable and plist.
+
+    Only the file named for widgets may hold an extension, and it must hold exactly that one."""
     import zipfile
     with zipfile.ZipFile(archive) as ipa:
         names = set(ipa.namelist())
@@ -118,6 +121,14 @@ def check_ipa(archive):
     for required in ('Payload/RaceDayDreams.app/RaceDayDreams', 'Payload/RaceDayDreams.app/Info.plist'):
         if required not in names:
             raise ValueError(f'The .ipa is missing {required}')
+    app = 'Payload/RaceDayDreams.app/'
+    plugins = {n[len(app):].split('/')[1] for n in names if n.startswith(app + 'PlugIns/')} - {''}
+    if plugins != ({'TrainingWidget.appex'} if widgets else set()):
+        raise ValueError('The standard .ipa must have no extension; the widget .ipa must have only the widget')
+    if widgets:
+        for required in ('TrainingWidget', 'Info.plist'):
+            if app + 'PlugIns/TrainingWidget.appex/' + required not in names:
+                raise ValueError(f'The widget .ipa is missing the widget {required}')
 
 
 def prepare_ios(source, version, code, commit, kind, destination):
@@ -292,6 +303,19 @@ def verify_update_manifest(manifest_text, apk, certificate):
     return data
 
 
+def verify_sizes(listing_text, directory):
+    """Every prepared file must be on the release with the same number of bytes."""
+    import json
+    live = {asset['name']: int(asset['size']) for asset in json.loads(listing_text)['assets']}
+    files = [path for path in Path(directory).iterdir() if path.is_file()]
+    if not files:
+        raise ValueError('No prepared files to compare')
+    for path in files:
+        if live.get(path.name) != path.stat().st_size:
+            raise ValueError(f'{path.name}: GitHub has {live.get(path.name)} bytes, expected {path.stat().st_size}')
+    return len(files)
+
+
 def build_info(version, code, commit, run_url, digests, android_certificate=None):
     names(version)
     if not re.fullmatch(r'[0-9a-f]{40}', commit):
@@ -314,7 +338,8 @@ def build_info(version, code, commit, run_url, digests, android_certificate=None
                         f'{android_certificate}; contents identical to the verified test build)'),
         'ios-simulator': 'iOS Simulator app, universal arm64 + x86_64 (UNSIGNED developer/test build)',
         'iphoneos-unsigned': 'iPhone arm64 app (UNSIGNED; requires your own signing and provisioning)',
-        'ipa': 'iPhone .ipa, the same app (UNSIGNED; re-sign with your own Apple ID before installing)',
+        'ipa': 'iPhone .ipa, the same app without widgets (UNSIGNED; re-sign with your own Apple ID before installing)',
+        'ipa-widgets': 'iPhone .ipa with widgets, EXPERIMENTAL (UNSIGNED: ad-hoc only; re-sign the app and its widget)',
     }
     for key in ('android-apk',) + IOS_KINDS:
         value = digests[key]
@@ -334,6 +359,7 @@ if __name__ == '__main__':
     parser.add_argument('--expected-sha')
     mode.add_argument('--prepare-ios', type=Path, help='CI artifact directory for --kind')
     mode.add_argument('--verify-ios', action='store_true')
+    mode.add_argument('--verify-sizes', type=Path, help='release asset listing to compare with --directory')
     mode.add_argument('--ios-names', action='store_true', help='print the versioned and latest names for --kind')
     mode.add_argument('--signed-check', type=Path, help='re-signed APK to compare with --verified-apk')
     mode.add_argument('--identity-check', type=Path, help='scratch-signed APK; prints its public fingerprint')
@@ -348,6 +374,9 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if args.ios_names:
         print(*ios_names(args.version, args.kind)[0::2])
+        raise SystemExit(0)
+    if args.verify_sizes:
+        print(f'{verify_sizes(args.verify_sizes.read_text(), args.directory)} published sizes match')
         raise SystemExit(0)
     if args.identity_check:
         actual = certificate_sha256(args.apksigner_output.read_text())

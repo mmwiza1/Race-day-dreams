@@ -5,7 +5,7 @@ import kotlinx.serialization.json.*
 /** Explicit compatible value types: absent/null is unknown, never a coerced zero or boolean. */
 internal object StoredJson {
     fun objectValue(text: String): JsonObject =
-        Json.parseToJsonElement(text) as? JsonObject
+        Json.parseToJsonElement(JsonDepth.check(text)) as? JsonObject
             ?: throw IllegalArgumentException("Expected one complete JSON object.")
 
     fun JsonObject.text(key: String): String? {

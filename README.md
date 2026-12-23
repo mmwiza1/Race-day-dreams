@@ -19,6 +19,8 @@ what works for you.
 Development/test build for **Android 9 (API 28) or newer**, not a Play Store or stable production release.
 [Checksum](https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-latest-test.apk.sha256) · [Version, release notes and versioned APK](https://github.com/mmwiza1/Race-day-dreams/releases/tag/development)
 
+File sizes, and how they changed, are on the [release page](https://github.com/mmwiza1/Race-day-dreams/releases/tag/development).
+
 The download always points to the last verified development build. It may lag behind work in
 progress. No account or Internet connection is required to use the app. Builds signed with the
 release key can optionally check GitHub for updates in Settings › App updates; see
@@ -35,6 +37,8 @@ installable consumer apps** — there is no App Store or TestFlight version.
   [Checksum](https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-latest-iphoneos-unsigned.zip.sha256) — needs your own Apple signing and provisioning
 - **[Unsigned iPhone .ipa](https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-latest-unsigned.ipa)** ·
   [Checksum](https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-latest-unsigned.ipa.sha256) — the same app as an `.ipa` for sideloading tools (AltStore, Sideloadly) that re-sign it with your own Apple ID; not installable as-is
+- **[Unsigned iPhone .ipa with widgets (experimental)](https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-latest-widgets-experimental-unsigned.ipa)** ·
+  [Checksum](https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-latest-widgets-experimental-unsigned.ipa.sha256) — the same app plus its home-screen widgets. Your signing tool must also sign the widget; if it does not install, use the standard file
 - [Build information](https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-latest-build-info.txt) — version, source commit and SHA-256 of
   every binary. Android and iOS downloads always come from the same verified commit.
 

@@ -17,6 +17,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -213,7 +214,7 @@ internal fun AndroidWidgetPreview(preview: WidgetPreview) {
     BoxWithConstraints(contentAlignment = androidx.compose.ui.Alignment.Center) {
         val width = minOf(preview.size.width, maxWidth.value.toInt())
         val drawn =
-            remember(preview, width, context.resources.configuration) {
+            remember(preview, width, LocalConfiguration.current) {
                 TrainingWidgets.preview(
                     context,
                     preview.snapshot,

@@ -2,6 +2,7 @@ package org.racedaydreams.coach.widgets
 
 import kotlinx.serialization.json.*
 import org.racedaydreams.domain.settings.SettingsRepository
+import org.racedaydreams.storage.JsonDepth
 
 /** The pages a widget can show. Names are stored and shared with the iPhone extension. */
 enum class WidgetPage(val label: String) {
@@ -178,7 +179,8 @@ data class WidgetSetups(
 
         fun decode(text: String?): WidgetSetups =
             runCatching {
-                    val root = Json.parseToJsonElement(requireNotNull(text)).jsonObject
+                    val root =
+                        Json.parseToJsonElement(JsonDepth.check(requireNotNull(text))).jsonObject
                     of(root)
                 }
                 .getOrDefault(WidgetSetups())

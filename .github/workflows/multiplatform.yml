@@ -45,7 +45,10 @@ jobs:
         with:
           packages: platform-tools
       - uses: gradle/actions/setup-gradle@v4
-      - run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+      - name: Fetch Gradle
+        shell: bash
+        run: sh scripts/retry.sh 3 ./gradlew --version
+      - run: sh scripts/retry.sh 3 sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
       - name: Shared JVM and retained domain regression suites
         # 0.25 Part 8H: :sharedUi:compileIosMainKotlinMetadata type-checks common and iOS sources on
         # Linux, so draft pushes catch Kotlin/Native-only errors (F25-35, a JVM-only implicit import)
@@ -56,7 +59,10 @@ jobs:
           python3 scripts/test-schema.py
           python3 scripts/shared-schema.py --check
           # Cheap draft-time release/guidance checks from PR #23; ready PRs rerun them in android.yml.
+          python3 scripts/app-version.py --check
+          python3 scripts/test-release-tools.py
           python3 scripts/test-release-notes.py
+          python3 scripts/test-development-assets.py
           python3 scripts/test-android-gate.py
           cmp THIRD_PARTY.md app/src/main/assets/third_party.md
           java -cp domain/build/offline-tests scripts/ExerciseGuidanceAudit.java
@@ -136,6 +142,9 @@ jobs:
       # once stalled for 45 minutes with no log. Fail such a hung runner in minutes instead.
       - uses: gradle/actions/setup-gradle@v4
         timeout-minutes: 10
+      - name: Fetch Gradle
+        shell: bash
+        run: sh scripts/retry.sh 3 ./gradlew --version
       - name: Decide whether this run needs the iOS launch and UI suite
         id: ios_scope
         # Ready PRs, main and manual runs: always. Drafts: only when native iOS code changes or the
@@ -448,7 +457,16 @@ jobs:
               -parallel-testing-enabled NO -derivedDataPath "$RUNNER_TEMP/rdd-ios-ui" \
               -test-timeouts-enabled YES -maximum-test-execution-time-allowance "$allowance" \
               "$@" -resultBundlePath "$RUNNER_TEMP/rdd-ios-$name.xcresult" \
-              2>&1 | tee "$RUNNER_TEMP/rdd-ios-$name.log"
+              2>&1 | tee "$RUNNER_TEMP/rdd-ios-$name.log" && return 0
+            local failed=$?
+            # What the simulator showed when a case failed or stalled (dark recording, 0.28). The result
+            # stays a failure; no case is run again.
+            local seen="$RUNNER_TEMP/rdd-ios-workout-failures/$name-simulator"
+            mkdir -p "$seen"
+            xcrun simctl io "$RDD_IOS_UI_SIMULATOR" screenshot "$seen/screen.png" || true
+            xcrun simctl spawn "$RDD_IOS_UI_SIMULATOR" log show --last 10m --style compact \
+              --predicate 'process == "RaceDayDreams"' > "$seen/app.log" 2>&1 || true
+            return "$failed"
           }
           # This case changes location authorisation, relaunches several times and took 324 s
           # in run 47072815457. Run it in a separate XCTest invocation. All other cases
@@ -573,6 +591,9 @@ jobs:
       # once stalled for 45 minutes with no log. Fail such a hung runner in minutes instead.
       - uses: gradle/actions/setup-gradle@v4
         timeout-minutes: 10
+      - name: Fetch Gradle
+        shell: bash
+        run: sh scripts/retry.sh 3 ./gradlew --version
       - name: Build for a physical iPhone without signing
         shell: bash
         run: |
@@ -672,6 +693,31 @@ jobs:
             test "$(plutil -extract NSExtension.NSExtensionPointIdentifier raw "$extension/Info.plist")" = com.apple.widgetkit-extension
             test "$(plutil -extract CFBundleShortVersionString raw "$extension/Info.plist")" = "$version"
             test "$(plutil -extract CFBundleVersion raw "$extension/Info.plist")" = "$build"
+            if [ "$sdk" = iphoneos ]; then
+              # The experimental iPhone file with widgets. Re-signing tools read the App Group from the
+              # entitlements inside each program, so record them with an ad-hoc signature. That names no
+              # Apple account and does not make the file installable: it must still be re-signed.
+              if [ -d "$app/Frameworks" ]; then
+                find "$app/Frameworks" -mindepth 1 -maxdepth 1 -exec codesign --force --sign - {} \;
+              fi
+              codesign --force --sign - --generate-entitlement-der \
+                --entitlements iosApp/TrainingWidget/TrainingWidget.entitlements "$extension"
+              codesign --force --sign - --generate-entitlement-der \
+                --entitlements iosApp/RaceDayDreamsWidgets.entitlements "$app"
+              codesign --verify --deep --strict "$app"
+              for program in "$extension" "$app"; do
+                codesign --display --entitlements - --xml "$program" 2>/dev/null |
+                  grep -q 'group.org.racedaydreams.ios.training'
+              done
+              ipa_root="$RUNNER_TEMP/rdd-widget-ipa"
+              rm -rf "$ipa_root"; mkdir -p "$ipa_root/Payload"
+              ditto "$app" "$ipa_root/Payload/RaceDayDreams.app"
+              ipa="$PWD/iosApp/build/device/RaceDayDreams-widgets-unsigned.ipa"
+              (cd "$ipa_root" && ditto -c -k --keepParent Payload "$ipa")
+              (cd "$(dirname "$ipa")" && shasum -a 256 "$(basename "$ipa")" > "$(basename "$ipa").sha256")
+              stat -f 'WIDGET_IPA_BYTES=%z' "$ipa"
+              stat -f 'IPA_BYTES=%z' iosApp/build/device/RaceDayDreams-unsigned.ipa
+            fi
             echo "WIDGET_PACKAGING $sdk $version/$build: optional extension embedded; standard app-only bundle preserved"
           done
       - uses: actions/upload-artifact@v4
@@ -682,6 +728,8 @@ jobs:
             iosApp/build/device/RaceDayDreams-iphoneos-unsigned.zip.sha256
             iosApp/build/device/RaceDayDreams-unsigned.ipa
             iosApp/build/device/RaceDayDreams-unsigned.ipa.sha256
+            iosApp/build/device/RaceDayDreams-widgets-unsigned.ipa
+            iosApp/build/device/RaceDayDreams-widgets-unsigned.ipa.sha256
             iosApp/build/device/source-commit.txt
             iosApp/build/device/bundle-version.txt
             iosApp/build/device/bundle-build.txt

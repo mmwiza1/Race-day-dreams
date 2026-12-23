@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline release-note validation; never calls GitHub or publishes."""
 import importlib.util
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -35,8 +36,25 @@ class ReleaseNotesTest(unittest.TestCase):
     def test_the_current_release_notes_can_be_published(self):
         # The maintained notes themselves, so a missing section fails here and not while publishing.
         root = Path(__file__).resolve().parents[1]
-        result = notes.render(root, self.sha, self.url, development=True, signing_certificate='b' * 64)
+        result = notes.render(root, self.sha, self.url, development=True, signing_certificate='b' * 64,
+                              sizes={'apk': 1, 'ipa': 2, 'ipa-widgets': 3})
         self.assertIn('Latest Development Build', result)
+
+    def test_downloads_show_real_sizes_and_the_change(self):
+        version, sizes = '0.8.1-test1', {'apk': 30_000_000, 'ipa': 53_380_371, 'ipa-widgets': 54_000_000}
+        for kind, size in sizes.items():
+            with (self.root / notes.file_name(version, kind)).open('wb') as file:
+                file.truncate(size)
+        self.assertEqual(sizes, notes.prepared_sizes(self.root, version))
+        listing = json.dumps({'assets': [{'name': 'Race-Day-Dreams-0.8.0-test1.apk', 'size': 29_974_647}]})
+        before, previous = notes.previous_sizes(listing, json.dumps({'versionName': '0.8.0-test1'}), version)
+        result = notes.render(self.root, self.sha, self.url, development=True, sizes=sizes, before=before, previous=previous)
+        self.assertIn('28.6 MB (30,000,000 bytes) | +0.0 MB |', result)
+        self.assertIn('50.9 MB (53,380,371 bytes) | – |', result)
+        self.assertIn('iPhone with widgets (experimental)', result)
+        self.assertLess(result.index('28.6 MB'), result.index('## Installation'))
+        # Publishing the same version again has nothing to compare with.
+        self.assertEqual((None, {}), notes.previous_sizes(listing, json.dumps({'versionName': version}), version))
 
     def test_permanent_release_retains_sections_and_honest_signing(self):
         result = notes.render(self.root, self.sha, self.url, tag='v0.8.1-test1')
