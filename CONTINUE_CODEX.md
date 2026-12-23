@@ -10,6 +10,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 
 Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs/DEVELOPMENT_WORKFLOW.md. Historical checkpoint instructions requiring repeat full CI are not standing policy. Record applicable tests, successful source-bound evidence, equivalence after merge, outstanding release checks and limitations; do not repeat successful equivalent tests or run native iOS simulator tests without iOS functional impact. Existing enforced gates remain until safely migrated.
 
+
 ## Mandatory first steps — every resumed session
 
 1. Read `AGENTS.md`, this file, the current user request, and relevant architecture/test/release documentation.
@@ -19,7 +20,16 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.31 Product Maturity, release candidate passed
+## Current checkpoint — 0.31.0-test1 / 46 published and verified
+
+- PR #90 merged as `4e55bf27d`; PR #93 (test evidence reuse, no app code) as `1608f3f6b`, **the published commit**. Run
+  51389030750. The signed 45 → 46 update kept all 156 rows. `docs/product-maturity-0.31/PUBLICATION_EVIDENCE.md`.
+- **Next: nothing is authorised.** The owner does the checks in `PHYSICAL_DEVICE_ACCEPTANCE.md`. Do not start 0.32 or the
+  catalogue work (PR #87, PR #91) without explicit approval. Start new work from `main`.
+- **Permanent:** a merge alone does not invalidate a passed test (`docs/DEVELOPMENT_WORKFLOW.md`, "Reusing test evidence").
+- Before the next database change, seed the missing upgrade data (TD-11).
+
+### How 0.31 was built
 
 - The owner approved 14C.2, 14D and 14E together, with merge and publication of 0.31.0-test1 / 46 once every release
   condition passes. No stop between checkpoints. Commits use `[skip ci]` until 14E.
@@ -29,7 +39,6 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 - `tools/widget-preview/run.sh` draws the app's own widget code and compares it with the approved sheets.
 - **Passed on `c2dc39ead`:** Android 9, 15 and 16, the optimised release, both iPhone files, 36 iPhone tests.
 - 14D is built: `docs/product-maturity-0.31/QUALITY_OF_LIFE_PROPOSALS.md` (plate calculator, training words, gym grades).
-- **Next:** merge PR #90, watch the `main` run (signed upgrade 45 → 46, publication), verify the files, evidence on `main`.
 
 ### Checking iPhone code without a Mac
 
