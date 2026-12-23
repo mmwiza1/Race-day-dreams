@@ -27,3 +27,7 @@ Subsequent panels use the manifest crop from a lossless 1536 × 1024 master. Eac
 ### Sandbags
 
 [Cards](sheets/sandbags-card.webp) · [Full](sheets/sandbags-full.webp). 11 guides. Running total 33 WebPs, 1,134,964 bytes. 87 rows pending.
+
+### Jumps
+
+[Cards](sheets/jumps-card.webp) · [Full](sheets/jumps-full.webp). 11 guides. Running total 44 WebPs, 1,581,518 bytes. 76 rows pending.
