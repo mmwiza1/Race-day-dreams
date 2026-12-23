@@ -1,0 +1,171 @@
+number	source	file	exercise	disposition	anatomy	rendering	consistency	mechanics	identity	composition	total	result	release	defect_found	note	width	bytes	source_sha256
+1	PR #87	guide_banded_pause_squat.webp	banded-pause-squat	new	24	19	19	19	9	5	95	accepted	integrate			1200	34584	dd42b9e051413389332ec6237af15d3742cf7dd598a6ade5c7b5b5e3d9a57a70
+2	PR #87	guide_bench_bird_dog_row.webp	bench-bird-dog-row	new	24	19	19	19	9	5	95	accepted	integrate			1200	37214	9a7489ac21b8d9f27d7d95e5468f742e6209396be4b115c260eca84f2dfebef7
+3	PR #87	guide_kettlebell_sumo_deadlift.webp	kettlebell-sumo-deadlift	new	24	19	19	19	9	5	95	accepted	integrate			1200	39420	2341d4bfb53e3c9e3e4b7ed2d294ecac3b7f2932b095e611af1e8312c4a3c68d
+4	PR #87	guide_side_v_ups.webp	side-v-up	new	24	19	19	19	9	5	95	accepted	integrate			1200	55708	f40be7909a98466e052024fa351175b046d2332fc39cc5b982158019f820dafc
+5	PR #87	guide_single_arm_dumbbell_bench_press.webp	single-arm-dumbbell-bench-press	new	24	19	19	19	9	5	95	accepted	integrate			1200	39578	fb56291616d056969a35d1fa25bdfb6dddd28b1fdedebc5ae58964aa78e513ae
+6	PR #87	guide_standing_bilateral_dumbbell_arnold_press.webp	standing-dumbbell-arnold-press	new	24	19	19	19	9	5	95	accepted	integrate		Palm rotation is visible across the three phases.	1200	45980	77a72b94077b7060973badd8559131ac3f3b0f8849517439abfe8106f9ad88a0
+7	PR #87	guide_weighted_dead_bug_plate.webp	plate-weighted-dead-bug	new	24	19	19	19	9	5	95	accepted	integrate			1200	33428	b4355756fc98ae49a4328e71c9999c8a5dcfde8706cbc362bb8c5c04d653df07
+8	PR #87	guide_alternating_cross_body_medicine_ball_hollow_press.webp	alternating-cross-body-medicine-ball-hollow-press	new	24	19	19	19	9	5	95	accepted	integrate			1200	59780	560308ab481c188f75a96b7eae16206ce447e746e59fe3c119d8baf5d89c7b8c
+9	PR #87	guide_alternating_superman.webp	alternating-superman	new	24	19	19	19	9	5	95	accepted	integrate			1200	51710	25836f36e20f33519d80aa199cf95487a44637a0d27899bfd32b4e622020356e
+10	PR #87	guide_banded_bird_dog.webp	banded-bird-dog	new	24	19	19	19	9	5	95	accepted	integrate			1200	41962	f00208e3389f065e4442f4cde8a3a5400e04ab49d4235c0759719afb8726a94c
+11	PR #87	guide_bear_plank_shoulder_tap.webp	bear-plank-shoulder-tap	new	24	19	19	19	9	5	95	accepted	integrate			1200	32132	aad62d7e31c0a020bda7bb19383cf6aa3cc99291b752af9dee3363eaa9a09a0c
+12	PR #87	guide_body_saw_plank.webp	body-saw-plank	new	24	19	19	19	9	5	95	accepted	integrate			1200	43942	be1dbc910bbb0bbf17386e0c0db3089ea11d080362a9ae15ed25bc706db68371
+13	PR #87	guide_bodyweight_triceps_extension.webp	bodyweight-triceps-extension	new	24	19	19	19	9	5	95	accepted	integrate			1200	28438	9cf4c8e8762eed382ef651626799965b4212d77c85b36c72c280442d611f7b65
+14	PR #87	guide_doorframe_row.webp	doorframe-row	new	24	19	19	19	9	5	95	accepted	integrate			1200	38162	dac0ec8c9c1c9bb0c87b6f4d53f3d9876cb1a90dad8e405159fb06a3ac0594ad
+15	PR #87	guide_dumbbell_side_bend.webp	dumbbell-side-bend	new	24	19	19	19	9	5	95	accepted	integrate			1200	37818	5c3ec6ebaa539d48835d7e1eb9926c570e1e52684d87a02bb8ec5357ce1e3fba
+16	PR #87	guide_flutter_kick.webp	flutter-kick	new	24	19	19	19	9	5	95	accepted	integrate			1200	62700	e7e85b382f21452ff86e191cf9db1e4f97902ebba2e4c555f56b006c5dc68d1a
+17	PR #87	guide_foot_elevated_single_leg_glute_bridge_dumbbell.webp	foot-elevated-single-leg-glute-bridge	configuration	24	19	19	19	9	5	95	accepted	integrate		Dumbbell sits across the hip crease and the shoulders stay on the floor.	1200	32278	2e7889bf863a4f6798bacaf643236cbf79d20f1efc41943780a42cc75f2153ea
+18	PR #87	guide_half_kneeling_pallof_press.webp	half-kneeling-pallof-press	new	24	19	19	19	9	5	95	accepted	integrate			1200	47230	b4d1195a6c56d61b7411b0215d2618c978e40914ad1b31ba39857cb271307ebd
+19	PR #87	guide_hanging_rotational_knee_raise.webp	hanging-rotational-knee-raise	new	24	19	19	19	9	5	95	accepted	integrate			1200	45408	c10383d3bfeccbd5b79ad22a98d61dcf9f2c11aadaa8c4e8415542aca991933c
+20	PR #87	guide_hollow_body_rock.webp	hollow-body-rock	new	24	19	19	19	9	5	95	accepted	integrate			1200	46936	7addc30c3e784adbd7ab1217a0f4c66bdcabee61ac1020dde189333c817cff1e
+21	PR #87	guide_isometric_towel_curl.webp	isometric-towel-curl	new	24	19	19	19	9	5	95	accepted	integrate			1200	38186	71d5322e537492ca005b31fc0cfdbf3867d791734c7716207fd2fee8fee4bb7b
+22	PR #87	guide_kneeling_cable_woodchop.webp	kneeling-cable-woodchop	new	24	19	19	19	9	5	95	accepted	integrate			1200	52992	c97613d45ff8f0ed0270450c5c397568e1e1f7131b280e293dfaa6c0530d2823
+23	PR #87	guide_l_sit.webp	l-sit	new	24	19	19	19	9	5	95	accepted	integrate			1200	34470	c7d218f7dbe184f2b1fb62e71c8290c158d001cf4faf1ab4f2efcb9ae7e85fff
+24	PR #87	guide_lateral_bear_crawl.webp	lateral-bear-crawl	new	24	19	19	19	9	5	95	accepted	integrate			1200	42776	0cfd2e7d37b49180a0bdb2081ea70c79b7ed932d80520461aafecf6a36fab105
+25	PR #87	guide_long_lever_plank.webp	long-lever-plank	new	24	19	19	19	9	5	95	accepted	integrate			1200	23016	ca62922944a444068ed413769348cc06157441118a12eebfaf217f76da334e6f
+26	PR #87	guide_low_to_high_cable_lift.webp	low-to-high-cable-lift	new	24	19	19	19	9	5	95	accepted	integrate			1200	49280	fdcdf977d6e0890f4946a9010be7e82391c077651a8f7d3da287aa08ac8dff58
+27	PR #87	guide_medicine_ball_squeeze_bear_plank.webp	medicine-ball-squeeze-bear-plank	new	24	19	19	19	9	5	95	accepted	integrate			1200	55916	b9e02e91ff6cb26a4e19b97c23cbaa03dfb98a1aa0139d3b6c60ef7a2f4c8243
+28	PR #87	guide_pallof_press_overhead_reach.webp	pallof-press-overhead-reach	new	24	19	19	19	9	5	95	accepted	integrate			1200	53968	379aed4e1f5d626b653cdb7255728fe2dd798c8d9b7e19a63e7074de251c7ec5
+29	PR #87	guide_pike_push_up.webp	pike-push-up	new	24	19	19	19	9	5	95	accepted	integrate			1200	33006	e8fb9f1ecca83946078d218423cbb6d3a36fff33a19930e948ebeb2d1cedc0fe
+30	PR #87	guide_plank_dumbbell_pull_through.webp	plank-dumbbell-pull-through	new	24	19	19	19	9	5	95	accepted	integrate			1200	40158	6e1dd79cab0c596aab8354d696d4e6e4808ced4446decbade90fcb630223a12b
+31	PR #87	guide_plank_walkout.webp	plank-walkout	new	24	19	19	19	9	5	95	accepted	integrate			1200	33054	c54e08e3600293573b491cc7f6011ee7f40c4093de8a51777a593892a196fe23
+32	PR #87	guide_plate_push_up.webp	weighted-push-up	configuration	24	19	18	19	9	5	94	accepted	integrate		A second person loads the plate; same style, one extra figure.	1200	51584	df11ce74ba818577e39d094be79bf1aa26edb1234d1d7dc6375c0792f0d969fc
+33	PR #87	guide_prone_swimmer.webp	prone-swimmer	new	24	19	19	19	9	5	95	accepted	integrate			1200	59766	5ffc6f79875b50de6a42a554325c9c41eae9f648300529b8c495f90888880f23
+34	PR #87	guide_prone_trunk_extension.webp	prone-trunk-extension	new	24	19	19	19	9	5	95	accepted	integrate			1200	49232	628e9e8e0af33ed9074120d92fe1ded11af85d60a42e7e69bd36cdc47fc1925e
+35	PR #87	guide_scissor_kick.webp	scissor-kick	new	24	19	19	19	9	5	95	accepted	integrate			1200	53252	203a58c35e14be65e6328ef56e95c94c20a21bdbf4649ac3be8b246298a3f5a9
+36	PR #87	guide_seated_knee_tuck.webp	seated-knee-tuck	new	24	19	19	19	9	5	95	accepted	integrate			1200	37922	a31feafec67799a737b89013a95ade0e2b688ceef6de8c7308f723361848781a
+37	PR #87	guide_side_plank_leg_raise.webp	side-plank-leg-raise	new	24	19	19	19	9	5	95	accepted	integrate			1200	43090	57914d68a89e719718894bc97010bb3a3bcc6ae9a22c8f7bdcf6a9b7b80826c5
+38	PR #87	guide_side_plank_reach_through.webp	side-plank-reach-through	new	24	19	19	19	9	5	95	accepted	integrate			1200	33442	df1aadc4fa18f3add484c69306424f432d8cca2a9f4372088150c665f455b3cd
+39	PR #87	guide_single_arm_kettlebell_gorilla_row.webp	single-arm-kettlebell-gorilla-row	new	24	19	19	19	9	5	95	accepted	integrate		Wide stance, flat back, one bell drawn to the lower ribs.	1200	48734	fe9e6864c0dfccb844431193f0e646ce9ecf6643c6bc4063c6b5ff91eca4b1d7
+40	PR #87	guide_sorensen_hold.webp	sorensen-hold	new	24	19	19	19	9	5	95	accepted	integrate			1200	28254	5256822b6f6214749eba9217cbe1d9877f5a36e48d4038abe5557fded50aa793
+41	PR #87	guide_stability_ball_plank_knee_tuck.webp	stability-ball-plank-knee-tuck	new	24	19	19	19	9	5	95	accepted	integrate			1200	36188	6a0564cfc8603a1e7ef01addb0e1352b0ae310833ae3d771aedfa33f3d5cb79e
+42	PR #87	guide_stability_ball_rollout.webp	stability-ball-rollout	new	24	19	19	19	9	5	95	accepted	integrate			1200	36938	bc378fb41ec38c198d3cb83a068759ab3df62e97d7423bb4e7f728e3f2f346f9
+43	PR #87	guide_stability_ball_stir_the_pot.webp	stability-ball-stir-the-pot	new	24	19	19	19	9	5	95	accepted	integrate			1200	38606	bdf8bf1aa878807849cb8194f0d1db26b3879bb6d7552e83c8dddd1269f7ee3c
+44	PR #87	guide_standing_ab_wheel_rollout.webp	standing-ab-wheel-rollout	new	24	19	19	19	9	5	95	accepted	integrate			1200	35278	d5a116558a19e582600bb6e7fcafd8823dd5144a43ebfd353afde899c27df348
+45	PR #87	guide_star_side_plank.webp	star-side-plank	new	24	19	19	19	9	5	95	accepted	integrate			1200	32416	4d003b73d767f94ddada3cbe6b0af5ed9940d8c17f11663b1fd4553a80126c57
+46	PR #87	guide_supine_single_leg_raise.webp	supine-single-leg-raise	new	24	19	19	19	9	5	95	accepted	integrate			1200	48042	d20667bf59ffcdb8ad62a7250e616b0c67eadc4d0e63ed2d887d406a7068c416
+47	PR #87	guide_supine_windshield_wiper_strength.webp	supine-windshield-wiper-strength	new	24	19	19	19	9	5	95	accepted	integrate			1200	37888	245f918f2bd22f5b262e17189bd2a4abc3e6afb524929e89d2c5e19a02792cfe
+48	PR #87	guide_toe_touch_crunch.webp	toe-touch-crunch	new	24	19	19	19	9	5	95	accepted	integrate			1200	27268	0e91fdff3188167fe9b9caa9a5e27e706caa6effb9f4f41dd548c285c1c5228a
+49	PR #87	guide_tuck_l_sit.webp	tuck-l-sit	new	24	19	19	19	9	5	95	accepted	integrate			1200	33458	9dfdcbeec23cbd3d90485d46794f780d139b5408f1bf55d0d4e36bf1fcb8bc23
+50	PR #87	guide_v_up.webp	v-up	new	24	19	19	19	9	5	95	accepted	integrate			1200	35816	2383ad3a0c7d0b5ce4010d6b004d19c743f26e63d85e878001e84d5c7fd0e523
+51	PR #87	guide_weighted_floor_crunch.webp	floor-crunch	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	61054	84fc66fab47d54ef3b2be31c7c6d3e2e3e1b91c0a682f492bba77014f8518b77
+52	PR #91	guide_sled_rope_pull.webp	sled-rope-pull	new	24	19	19	19	9	5	95	accepted	integrate			1200	35604	b0693de8e9bfdeec522eca7bbec5f05ed51214946c8386dfcee670bbdfe783df
+53	PR #91	guide_farmers_carry_kettlebells.webp	farmers-carry	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	43960	3a3235e0948cc6d499cb74074a63ade8ace4ce387a22245992384647d5fd3b50
+54	PR #91	guide_sandbag_walking_lunge.webp	sandbag-walking-lunge	new	24	19	19	19	9	5	95	accepted	integrate			1200	42400	f48087b3bf4598e1f07d69471753ee8de0f258f32476f7421bf1b188c72ad06b
+55	PR #91	guide_burpee_broad_jump.webp	burpee-broad-jump	new	24	19	19	19	9	5	95	accepted	integrate			1200	50580	a5ee204b2c1ae9060424fe1de27999304699c2398d57cabd50faa4babe54686f
+56	PR #91	guide_003_harness_sled_drag.webp	harness-sled-drag	new	24	19	19	19	9	5	95	accepted	integrate			1200	31972	28b691bba7fa0baf6662582d1fd57dccf09d0c26c0ea22cbb4d7bd65134d2b3e
+57	PR #91	guide_008_sled_sprint.webp	sled-sprint	new	24	19	19	19	9	5	95	accepted	integrate			1200	36206	84bafb6aa79b6d6c6d70cd9c385712cfc0976c1e261b4614b1a6ec36da2e36c5
+58	PR #91	guide_009_seated_sled_rope_pull.webp	seated-sled-rope-pull	new	24	19	19	19	9	5	95	accepted	integrate			1200	37850	582a3e0ebcbbbf8a2cc1909f7efbb5ebaa37be20905907b1ed3d295a86522fdf
+59	PR #91	guide_005_sled_rope_pull.webp	sled-rope-pull	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	33234	c8f50aab09c74be11e7659b876571a5dfb7a0003c73cad26828267c7700ca809
+60	PR #91	guide_006_sled_push.webp	sled-push	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	32280	4b7a5bcfd899b709ac3e02256a055f25675a630594993daff85be2d98244f46e
+61	PR #91	guide_010_sled_pull.webp	sled-pull	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	32880	eed9c2b0dbad391b6c439d123bed15a5553cfcbcd16eabc30f888b8bcd0c6d50
+62	PR #91	guide_004_lateral_sled_drag.webp	lateral-sled-drag	new	24	19	19	19	9	5	95	accepted	integrate			1200	31704	afbbe8e98756ec9b1c606794c33e84c732d7806ce344723e276dff1ecb6c8b69
+63	PR #91	guide_012_farmers_carry.webp	farmers-carry	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	31394	c423a9c56444dd5e85c0b9a5142bc84f4f15e37449385e5fb3307d6d6925b03d
+64	PR #91	guide_013_suitcase_carry.webp	suitcase-carry	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	23756	4706067cf1ac3d2586da4c219ad8cb30c67bbdfdf014ee75de5b4bad4a00f104
+65	PR #91	guide_015_single_arm_front_rack_carry.webp	single-arm-front-rack-carry	new	24	19	19	19	9	5	95	accepted	integrate			1200	22538	a690a938ecee533f215e53408a3c8d0154092b08e9bdfdb00eebc7eec88680cb
+66	PR #91	guide_016_overhead_dumbbell_carry.webp	overhead-dumbbell-carry	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	21436	3be9dfad119c51a06faf799db6c34b028082afa552b1bdf8df83075f0e25f671
+67	PR #91	guide_020_sandbag_front_rack_carry.webp	sandbag-front-rack-carry	new	24	19	19	19	9	5	95	accepted	integrate			1200	22610	c4e6064181230c7776d1f91c0e554d7cb9e3bb0dfb05e3069c2febb77551224a
+68	PR #91	guide_021_zercher_carry.webp	zercher-carry	new	24	19	19	19	9	5	95	accepted	integrate			1200	26574	e43612507f62869e193468a5a42ec0b7b735d55278250c56d67bc81f1c8d98bf
+69	PR #91	guide_022_plate_pinch_carry.webp	plate-pinch-carry	new	24	19	19	19	9	5	95	accepted	integrate			1200	25274	bd257f7b7f1b0e1ec562fbd805c337c590bf9e1ac731d962be9b3d7ba5ea6e43
+70	PR #91	guide_019_sandbag_shoulder_carry.webp	sandbag-shoulder-carry	new	24	19	19	19	9	5	95	accepted	integrate			1200	20458	0c385bce58eb232bcffbfe491e58d3ca07de1051c237bc7e7755cf05067bffe0
+71	PR #91	guide_024_yoke_carry.webp	yoke-carry	new	24	19	19	19	9	5	95	accepted	integrate			1200	33212	babe8ed035ee717b83c5dc17a448f87cf4e1c822efaacae46cdb48f3556a5c2b
+72	PR #91	guide_141_farmers_hold.webp	farmers-hold	new	24	19	19	19	9	5	95	accepted	integrate			1200	21606	549b5d210b0f18b23f2a5063031a0defd07a4b2b46471d27306c04f309f2bc7c
+73	PR #91	guide_143_suitcase_march.webp	suitcase-march	new	24	19	19	19	9	5	95	accepted	integrate			1200	22556	0b10ad93775abac0390f004fc6ba65f10ac04503e941fe8472893f44d396e0ea
+74	PR #91	guide_026_reverse_lunge.webp	reverse-lunge	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	42882	ca72653a4642c06819a94f80a6c3843ae9b315448d9114f7c5005930d7162c6f
+75	PR #91	guide_027_lateral_lunge.webp	lateral-lunge	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	35812	32318b43c8a4990610d5357ce7965564aeebf19656931d00e2e9d8489932f1d2
+76	PR #91	guide_028_sandbag_front_squat.webp	sandbag-front-squat	new	24	19	19	19	9	5	95	accepted	integrate			1200	38524	81513ded19438b4a29238150c8e6a80d8acbe3d66e6f21977ba0214f5d7061f0
+77	PR #91	guide_029_sandbag_front_squat.webp	sandbag-front-squat	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	39598	c2da2ac3665a402488302b542f05c75e394312bec854e9ee2a754ed0979323bd
+78	PR #91	guide_030_sandbag_shoulder_squat.webp	sandbag-shoulder-squat	new	24	19	19	19	9	5	95	accepted	integrate			1200	37666	5ee208ef3d2e03d0fdc9c840a94e072fad6ce8fc33c3aeccc1f43d9eae7f6484
+79	PR #91	guide_033_sandbag_deadlift.webp	sandbag-deadlift	new	24	19	19	19	9	5	95	accepted	integrate			1200	36244	9d60731636d23d1d8680b4a976bfbb3fdd065c4f910fef830b529161bd2a5cff
+80	PR #91	guide_034_sandbag_row.webp	sandbag-row	new	24	19	19	19	9	5	95	accepted	integrate			1200	41438	d23415ab6f272fa098e0eda17edb8c910ad955c771d666c9a7676086d57bc956
+81	PR #91	guide_099_step_up.webp	step-up	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	30942	2c0ea2589da8b2a9109b0a8da4eae03693b4a149875e498db18b1394a82ea879
+82	PR #91	guide_031_sandbag_to_shoulder.webp	sandbag-to-shoulder	new	24	19	19	19	9	5	95	accepted	integrate			1200	51390	5799bf585fc547c3af65dbd79b870f4b418fc1a77af901225bc2082eeb828fc4
+83	PR #91	guide_032_sandbag_clean_press.webp	sandbag-clean-press	new	24	19	19	19	9	5	95	accepted	integrate			1200	48878	2a31263454e1824e6a5a070f0cd78c2a087a38944647ae9c1073a52612bc4edc
+84	PR #91	guide_035_sandbag_over_shoulder.webp	sandbag-over-shoulder	new	24	19	19	19	9	5	95	accepted	integrate			1200	51506	1c1eddcfa88566e63e2ae721b6502d2ee389186541895505b5a472369fed3330
+85	PR #91	guide_145_plank_dumbbell_pull_through.webp	plank-dumbbell-pull-through	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	41302	3b844c6a3918887f93990dec052adf91881cc1813104a1d0eb32bea7f3873147
+86	PR #91	guide_038_standing_broad_jump.webp	standing-broad-jump	new	24	19	19	19	9	5	95	accepted	integrate			1200	43932	70a203d2d3776f5e33099efd451b0927928400e90d3aba5ecd8639d860694fa7
+87	PR #91	guide_046_lateral_bound.webp	lateral-bound	new	24	19	19	19	9	5	95	accepted	integrate			1200	35808	c903cef87a582436bf4822db3976133f40cae601f7ef224832b1f5615cfcdaaf
+88	PR #91	guide_048_tuck_jump.webp	tuck-jump	new	24	19	19	18	9	5	94	accepted	integrate		Arrow curves downwards for an upward jump.	1200	34932	84fd6a0ba13592e4a8acc687dbcdeb4615f0a5f46b06f4a1fbfc396f32f06cb6
+89	PR #91	guide_049_jumping_lunge.webp	jumping-lunge	configuration	24	19	19	18	9	5	94	accepted	integrate		Arrow curves downwards for an upward jump.	1200	37704	972e4067a121d83ff5b331febf85bc9a470f37478c43ffdd554453da2f7943ee
+90	PR #91	guide_119_pogo_jump.webp	pogo-jump	new	24	19	19	18	9	5	94	accepted	integrate		Arrow curves downwards for an upward jump.	1200	30488	e440d7de1f41128c377a00a857d179ea0131c7b3abe5a20a6f44381398cebcf5
+91	PR #91	guide_117_hurdle_hop.webp	hurdle-hop	new	24	18	19	18	9	5	93	accepted after correction	integrate	Hurdle lay along the direction of travel.	Hurdle redrawn across the direction of travel.	1200	47356	8ed4b52e3c5867f15c7422ce66a4d1f1f4c2aa76a504d23198fc9f6138416b4d
+92	PR #91	guide_112_forward_hop.webp	forward-hop	new	24	19	19	19	9	5	95	accepted	integrate			1200	43378	47d26c9c1ffc6aace1599f6227e6f8b5ebee7d8083b6d77c8d604a677a7fa5b1
+93	PR #91	guide_113_lateral_hop.webp	lateral-hop	new	24	18	19	18	9	5	93	accepted after correction	integrate	Line lay along the direction of travel.	Line redrawn so each hop crosses it.	1200	43182	4bde270523724f9f56f3cab3680fad82ec84a01697992fc69fa68356838eb42e
+94	PR #91	guide_114_single_leg_broad_jump.webp	single-leg-broad-jump	new	24	19	19	19	9	5	95	accepted	integrate			1200	43350	c5bb9cf548b6a236b44d28d24e110530471478d4e6e983f60d45020d5514b421
+95	PR #91	guide_118_hurdle_hop.webp	hurdle-hop	configuration	24	18	19	18	9	5	93	accepted after correction	integrate	Hurdle lay along the direction of travel.	Hurdle redrawn across the direction of travel.	1200	45122	aa43f6bcc1115c409b7d90dd03d5e960cd00704a395423e523ef10f33e95bcb3
+96	PR #91	guide_044_burpee.webp	burpee	new	24	19	19	19	9	5	95	accepted	integrate			1200	29660	bbaf7373b8f64dbba86a3aaa0b033f9e62277f119da1e99fae1291bb763a2d7e
+97	PR #91	guide_040_line_burpee.webp	line-burpee	new	24	18	19	18	9	5	93	accepted after correction	integrate	Line lay along the direction of travel and floated above its shadow.	Line redrawn on the floor, across the jump.	1200	30510	3cbb65b61a01104036f373b8da89d60d51a4563464f13b974a1c99fcc6644f02
+98	PR #91	guide_102_burpee.webp	burpee	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	31792	68af3e6454750407c67e9dddc58499c90807f146457e14d5a12421cc0b5c3a4a
+99	PR #91	guide_103_squat_thrust.webp	squat-thrust	new	24	19	19	19	9	5	95	accepted	integrate			1200	36504	545152628ffc6376817233d6f8a08f1f1adbd7b98e063773ca8c10637ab7d920
+100	PR #91	guide_101_burpee.webp	burpee	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	32938	62d8add5e8883b3bdbdbd0f1fa305cbba44f391e532a4700fc484a37fc5d0fb5
+101	PR #91	guide_104_burpee.webp	burpee	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	30354	a6face85f24d95ea3076013db79b840ce52c44aeb69a2254ab4f0124a8bf039d
+102	PR #91	guide_105_mountain_climber.webp	mountain-climber	new	24	19	19	19	9	5	95	accepted	integrate			1200	31128	b9c5573fc775bc34fa91d88188cbfa04d45d63f87b0581d9a2a63c2d4f88880e
+103	PR #91	guide_043_line_burpee.webp	line-burpee	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	42446	a525acb714182de9403904b9c881505c7c53887180c68d41b2dd278e4636fe2a
+104	PR #91	guide_041_box_burpee.webp	box-burpee	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	35242	658efdc44da230decef4241624c7e44bda7546f62f7d12ab48a88967a3002344
+105	PR #91	guide_042_box_burpee.webp	box-burpee	new	24	18	19	18	9	5	93	accepted	integrate		The box is drawn a little smaller in the second phase than in the third.	1200	31042	affc2a513445de46e9738f2e92b28150062057366fe125218bc5f46285b62fea
+106	PR #91	guide_100_lateral_box_step_over.webp	lateral-box-step-over	new	24	19	19	19	9	5	95	accepted	integrate			1200	36822	21023662928d60ad6ca90f5f78bd876708e1969122b3b55702851619be7f4b05
+107	PR #91	guide_115_depth_jump.webp	depth-jump	new	24	19	19	19	9	5	95	accepted	integrate			1200	33410	477a5a490ba786a39964d115a7deae103f0933d2b3a8f805facf7686b17d32c3
+108	PR #91	guide_116_box_jump.webp	box-jump	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	35928	ba840df5847a5c76485a453899749a1625f14c727afbc580e22c76e97573bb6c
+109	PR #91	guide_109_jumping_jack.webp	jumping-jack	new	24	19	19	19	9	5	95	accepted	integrate			1200	28920	b2d53e71994ed168bee977955d571010febf47ec151055f82c64625444c18ad7
+110	PR #91	guide_110_step_jack.webp	step-jack	new	24	19	19	19	9	5	95	accepted	integrate			1200	30302	71bfb5b28eeacf8b710dc87d14877f0c42732f19254ad4313e7875396b882af5
+111	PR #91	guide_107_standing_cross_knee_drive.webp	standing-cross-knee-drive	new	24	19	19	19	9	5	95	accepted	integrate			1200	22454	1cd2b7d9a27a624e665dc9407829063d1df7da3cd470f48fdee17806a4bb5641
+112	PR #91	guide_036_rotational_sandbag_clean.webp	rotational-sandbag-clean	new	24	19	19	19	9	5	95	accepted	integrate			1200	44166	d94f7da5efc34116cdfa9bfafa6978f66757c7a58ce939370aecd4ef94201fb0
+113	PR #91	guide_051_medicine_ball_thruster.webp	medicine-ball-thruster	new	24	19	19	19	9	5	95	accepted	integrate			1200	32724	f2d8e5cdcd70283171e2b114814eb23f41fca2ef9ba13767050f7360cd4b68d0
+114	PR #91	guide_054_single_arm_dumbbell_thruster.webp	single-arm-dumbbell-thruster	new	24	19	19	19	9	5	95	accepted	integrate			1200	31870	a71c6e9f7b92e179ab94e611c73a0fd7f303207a77b04eb2f0c609d7e6bb2fed
+115	PR #91	guide_056_goblet_squat.webp	goblet-squat	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	36644	60f4669da661c34f5a5fd3e9613f5a18f58417b635f61c94c0ac2c2d9b896438
+116	PR #91	guide_057_wall_ball.webp	wall-ball	guide	24	19	19	19	9	5	95	accepted	integrate			1200	48938	0903be0ec72e2ad40e0a57a6ce3a26e1e310ff120438c3c57af013c54e0e947d
+117	PR #91	guide_058_rotational_wall_throw.webp	rotational-wall-throw	new	24	19	19	19	9	5	95	accepted	integrate			1200	37304	6a7744b7a766b9a93cd26f555083d81d4c7832077efb5e7f79c0ce4700b27172
+118	PR #91	guide_059_medicine_ball_overhead_throw.webp	medicine-ball-overhead-throw	new	24	19	19	19	9	5	95	accepted	integrate			1200	35172	d4c06b9fc926c879137a807e37bf2f788ec145c0531fe5835e2ced8d33feeb2b
+119	PR #91	guide_060_medicine_ball_chest_pass.webp	medicine-ball-chest-pass	new	24	19	19	19	9	5	95	accepted	integrate			1200	37010	38a80cdf6cd3dcc2a738772b3510946bbba0fd628005bb4123e8b71138b0daca
+120	PR #91	guide_061_medicine_ball_scoop_toss.webp	medicine-ball-scoop-toss	new	24	19	19	19	9	5	95	accepted	integrate			1200	37828	ce779b429b35f509617a1208fd819230368bd68d80a71dce42dbf15da81fee83
+121	PR #91	guide_142_seated_shadow_boxing.webp	seated-shadow-boxing	new	24	19	19	19	9	5	95	accepted	integrate			1200	29102	5bc3a7d66ee98e737e1a0aebc40d754fce3e046c880f5bdb093d72172e8f4376
+122	PR #91	guide_140_band_thruster.webp	band-thruster	new	24	19	19	19	9	5	95	accepted	integrate			1200	38078	f3b63c4ade156720ba333b5326c5832c261cf36e5bacf5871ac2418b1c37fef4
+123	PR #91	guide_063_kettlebell_clean_press.webp	kettlebell-clean-press	new	24	19	19	19	9	5	95	accepted	integrate			1200	44838	fe74ffb22327ca040432ad82f87aa8b60348b664e0269de008a74779c545f0ac
+124	PR #91	guide_064_kettlebell_clean.webp	kettlebell-clean	configuration	24	19	19	19	9	5	95	accepted	deferred		Two bells logged under the existing one-bell exercise would record half the load and mix its records.	1200	47140	004a0e1154612026ac27e293837be39c25400419c629c0f5acf9c978d5aa51bf
+125	PR #91	guide_065_kettlebell_swing.webp	kettlebell-swing	configuration	24	19	19	19	9	5	95	accepted	deferred		Two bells logged under the existing one-bell exercise would record half the load and mix its records.	1200	50004	e4f60578d601810c82d27978bc34ff2e5a9148ed058e3ffaaf7809a818be2779
+126	PR #91	guide_068_kettlebell_high_pull.webp	kettlebell-high-pull	new	24	19	19	19	9	5	95	accepted	integrate			1200	50798	200b54d1cce882db4198a8db0a2a160dbeafc8389c6dc3e7746df1f23415a776
+127	PR #91	guide_069_kettlebell_clean_jerk.webp	kettlebell-clean-jerk	new	24	19	19	19	9	5	95	accepted	integrate			1200	54950	5ae27751346627ec3e283901ac5f6800cdadea413a4c4e2a00ecf90a402961c6
+128	PR #91	guide_070_kettlebell_clean_jerk.webp	kettlebell-clean-jerk	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	57406	750d28f8ba3c8bb39b393050c72af73510e6c7d5a0703cddcd1327fdde0c4583
+129	PR #91	guide_075_dumbbell_push_jerk.webp	dumbbell-push-jerk	new	24	19	19	19	9	5	95	accepted	integrate			1200	43950	96aba8dd63262c576aa816075524f2c10effa4e5bbaaac6e23ba58f8c5623978
+130	PR #91	guide_074_dumbbell_clean_press.webp	dumbbell-clean-press	new	24	19	19	19	9	5	95	accepted	integrate			1200	43896	b91857d7ba06bcdeb31a3681d1397490d351d1cca7ead5bb86ac25bc698b3a45
+131	PR #91	guide_072_dumbbell_hang_clean.webp	dumbbell-hang-clean	new	24	19	19	19	9	5	95	accepted	integrate			1200	56016	fee3a21576c5629f001b5d14a7749625850bf7cc4a3ba819d66814acbcd06382
+132	PR #91	guide_129_rotational_kettlebell_swing.webp	rotational-kettlebell-swing	new	24	19	19	19	9	5	95	accepted	integrate			1200	42510	30d943e113e6a9ccb3f072bc0173fefbbe34a8288ef7716d4ff08cfb55cbe431
+133	PR #91	guide_130_tactical_lunge.webp	tactical-lunge	new	24	19	19	19	9	5	95	accepted	integrate			1200	39592	8c8847c291a79dcaa5d8d6ee9d2b262f5c1d3b870ed67f0d96a403a955b60b7b
+134	PR #91	guide_062_rotational_ball_slam.webp	rotational-ball-slam	new	24	19	19	18	9	5	94	accepted	integrate		The wind-up phase shows little rotation; the release phase does.	1200	40152	8d0510a471404f7e1fd718565a570b338ef1a85f4b315aa3c52252112c7457ea
+135	PR #91	guide_077_ski_erg.webp	ski-erg	configuration	24	18	19	18	9	5	93	accepted after correction	integrate	Three hands: an empty near fist plus two on the handles.	Surplus hand removed; far forearm completed; near fist holds its handle and cable.	1200	46228	1b32bcf287d7292ce4ef586af76304ba4332a74ddb255db36104a2c75fbf9650
+136	PR #91	guide_078_ski_erg.webp	ski-erg	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	42524	5a6ebdebcb37c56f7f8f0458a49c87c24fba550350ba20125c60339676ae3d17
+137	PR #91	guide_080_air_bike.webp	air-bike	configuration	24	19	19	19	9	5	95	accepted	integrate		Feet rest on the fixed pegs while the arms drive.	1200	63842	8dabd6200fd6346f7aec7175d7d5c05bd99fc1f29b6ecee0f34362bd94f7c231
+138	PR #91	guide_081_air_bike.webp	air-bike	configuration	24	19	19	18	9	5	94	accepted	integrate		Hands rest on the static grips, close to the moving levers.	1200	66756	2467793ae6b7894fde163e64ac4a1ec9f155bb79d9ddd41d0e781295e4a30af7
+139	PR #91	guide_082_stationary_bike.webp	stationary-bike	new	24	19	19	19	9	5	95	accepted	integrate			1200	31392	20c212567829058d4fd2e8cd3c2c4e14f3d5848595c20b182d4b36f1c6bc39c1
+140	PR #91	guide_083_stair_climber.webp	stair-climber	new	24	19	19	19	9	5	95	accepted	integrate			1200	36142	53a0540e37de976ed099027ff4f5a740e23ea9eddc1abe1b464426a33972e002
+141	PR #91	guide_084_curved_treadmill.webp	curved-treadmill	new	24	19	19	19	9	5	95	accepted	integrate			1200	37640	b7360f903dd82270b9ced7ed680a555b31511dccf259fc2c4a302fef90e0f5dd
+142	PR #91	guide_085_vertical_climber.webp	vertical-climber	new	24	19	19	19	9	5	95	accepted	integrate			1200	31912	a250e13156478feae073a1ae654811496d4173ebb1aaa0453181f6b16e9484ff
+143	PR #91	guide_086_arm_ergometer.webp	arm-ergometer	new	24	19	19	19	9	5	95	accepted	integrate			1200	38712	a58bc0a1b745724b31d0769220b31672525b56e2252e1ea7938f91e340742bc4
+144	PR #91	guide_090_band_sprint.webp	band-sprint	new	24	19	19	19	9	5	95	accepted	integrate			1200	33782	022e1ae692b9040dae96f5546ce35a9d6d59c2a0b64e67900b675f22274ff9e3
+145	PR #91	guide_091_band_shuffle.webp	band-shuffle	new	24	19	19	19	9	5	95	accepted	integrate			1200	29360	9c16ff5121642e021b2dafdb406ce58ebefdb6e22fc415f090d529e8091296fb
+146	PR #91	guide_106_cross_body_mountain_climber.webp	cross-body-mountain-climber	new	24	19	19	19	9	5	95	accepted	integrate			1200	38492	609110ae97888e8992bdd8c14956260429185ee297227e63a3e4779872380661
+147	PR #91	guide_092_battle_rope_alternating_waves.webp	battle-rope-alternating-waves	new	24	19	19	19	9	5	95	accepted	integrate			1200	41998	cb2ce82479adb33caf4b83284beab6cd9cd5219a02ba761bb9ab9ee18b765a81
+148	PR #91	guide_093_battle_rope_double_waves.webp	battle-rope-double-waves	new	24	19	19	19	9	5	95	accepted	integrate			1200	42156	c1e97d0a7146d640ce44f5d80c5dceaf00f7a1b740a21ce7a8a91620c320ff2c
+149	PR #91	guide_094_battle_rope_slam.webp	battle-rope-slam	new	24	18	19	18	9	5	93	accepted after correction	integrate	The near rope stopped at the floor.	Near rope continued along the floor.	1200	43650	d618b059708f2dd32cfff11c01e6656b953163f801214972b494f30fc298e5c3
+150	PR #91	guide_095_battle_rope_lateral_waves.webp	battle-rope-lateral-waves	new	24	19	19	19	9	5	95	accepted	integrate			1200	30136	339f5469197a14cd97e07b737f06264bd91b79cd414e2e41443abf205b3f9ff0
+151	PR #91	guide_096_battle_rope_jacks.webp	battle-rope-jacks	new	24	19	19	19	9	5	95	accepted	integrate			1200	29186	71fba63f1389b77243cf472c231089ea2260961ddc21be9d44d70a858350346a
+152	PR #91	guide_097_battle_rope_circles.webp	battle-rope-circles	new	24	19	19	19	9	5	95	accepted	integrate			1200	34072	0c07eadac6e2e821a8aa3fd341ef019a1dceacd53e4bf3b176308af65c870ebd
+153	PR #91	guide_131_jump_rope_single_under.webp	jump-rope-single-under	new	24	19	19	19	9	5	95	accepted	integrate			1200	21976	4ed667e8e6de0d911b57592de13dd79103b6187f1356c695b54d9e4989fb5fc0
+154	PR #91	guide_132_jump_rope_double_under.webp	jump-rope-double-under	new	24	19	19	19	9	5	95	accepted	integrate			1200	22242	7144fe17228cce323d8e08959eeda808a85564b741696697f3184caf66059290
+155	PR #91	guide_133_alternating_rope_skip.webp	alternating-rope-skip	new	24	19	19	19	9	5	95	accepted	integrate			1200	23314	c47b64e60fd9adf8174d0286e4f796f01503c2d06414e1255fb7198bd90ad511
+156	PR #91	guide_134_jump_rope_single_under.webp	jump-rope-single-under	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	24292	39405303ce55e57d412c6cadc62740823370fe2f7819bb04f0e6705b35127317
+157	PR #91	guide_088_lateral_shuttle.webp	lateral-shuttle	new	24	19	19	19	9	5	95	accepted	integrate			1200	24422	76709c00633b066843d6365c9d4a7cd9c2cfba9cc403a13293fd1ac0ab495aa5
+158	PR #91	guide_087_shuttle_run.webp	shuttle-run	new	24	19	19	19	9	5	95	accepted	integrate			1200	44682	4a6c39f5f76a70ee2137c43fea7bd3f13bfa2708b8bf24166f92953259347a68
+159	PR #91	guide_089_forward_backward_shuttle.webp	forward-backward-shuttle	new	24	19	19	19	9	5	95	accepted	integrate			1200	42222	c3199990e67eca9666680bb69f1b6dc35d4dd672b028716fff80ef0913faef82
+160	PR #91	guide_135_rope_climb.webp	rope-climb	new	24	19	19	19	9	5	95	accepted	integrate		The rope is pinched between the feet below the hips.	1200	25630	578c126203898aa04c2602c0e09eb74f441aacf5f2f81fce9b5b961eb9fd8489
+161	PR #91	guide_136_seated_start_fixed_rope_climb.webp	seated-start-fixed-rope-climb	new	24	19	19	19	9	5	95	accepted	integrate		Legless pull from a seated start; mat and rope shown.	1200	45176	3a01b9d573c8ce1531a636014eeaa5bc0dae5eb2befbc504f139e8e06aeee95b
+162	PR #91	guide_137_squat_jump.webp	squat-jump	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	41410	8e88ae2afc95a024d3bb52c78694a14f21eccf92a25265d6ee905e739d1c0dc8
+163	PR #91	guide_139_suspension_sprinter_start.webp	suspension-sprinter-start	new	24	18	19	18	9	5	93	accepted after correction	integrate	The right strap ran over the hair and then dissolved.	Strap passes behind the head and reaches the handle.	1200	25760	62154a2fe568f58477f847c3f45fd39a41f4db7a25daa35ebdf3aadf0b4801ff
+164	PR #91	guide_144_suspension_fallout.webp	suspension-fallout	new	24	19	19	19	9	5	95	accepted	integrate			1200	26732	a16c4b0bf11100eeb98c1183b09568661d5ddc4e2757c2bba87873a34366827c
+165	PR #91	guide_138_mountain_climber.webp	mountain-climber	configuration	24	19	19	19	9	5	95	accepted	integrate			1200	30950	0bfd906c02dd0a9c90e8e70e8ccd5c9cbd7c10867653c5cdffe988d71192b547
+166	PR #91	guide_076_dumbbell_man_maker.webp	dumbbell-man-maker	new	24	19	19	19	9	4	94	accepted	integrate		Four phases make the figures the smallest in the set; still readable on a card.	1200	36664	fa327397a938e898b64be67cea0d06f266861a1b9018be677c27d6618ffc2c57
+167	PR #91	guide_126_landmine_thruster.webp	landmine-thruster	new	24	18	19	18	9	5	93	accepted after correction	integrate	The bar was twice as long in the second phase as in the first.	First phase redrawn with the same bar length, its own full pivot and a matching shallower angle.	1200	44740	7c8d096523342ef2c0c9409ed198ba32a0d00255137d9ac912472fefd6b63d8b
+168	PR #91	guide_127_landmine_rotational_press.webp	landmine-rotational-press	new	24	19	19	19	9	5	95	accepted	integrate		Bar length, plate and pivot agree with the pressing angle.	1200	32944	b5dbfee97e86525f8b79371c3d8929d5cf5b3590bb5e7eb591fc2c4e37152f65
+169	PR #91	guide_128_landmine_clean_press.webp	landmine-clean-press	new	23	14	18	10	8	4	77	rejected	deferred		Bar length differs in all three phases, the first pivot is cut off and the second bar ends behind a foot with no pivot. A sound repair would mean repainting a leg, so the exercise waits for a new picture.	1200	55146	6c926db2c8517e65cd25fdba6c8d9d22a07c83411b90a261384e43d3d1ed2179
+170	PR #91	guide_123_hang_clean.webp	hang-clean	configuration	24	19	19	19	9	5	95	accepted	integrate		Shallow catch, bar on the shoulders and elbows forward.	1200	56732	6ce8245d154447439ba751d35cc9cafe8259906f1e0fcf6117adf42648a35694
