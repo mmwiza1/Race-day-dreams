@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "base_commit": "c5d11637f540b52052123b40279abbf38f729169",
+  "images": [
+    {
+      "name": "Bench bird dog row",
+      "status": "author-reviewed; owner approval pending",
+      "asset": "docs/exercise-artwork/variant-review/assets/guide_bench_bird_dog_row.webp",
+      "source": "docs/exercise-artwork/variant-review/source/bench_bird_dog_row.png",
+      "source_dimensions": [
+        1536,
+        1024
+      ],
+      "source_bytes": 1175929,
+      "source_sha256": "b2796d62cb5fe26a45a38b54ba8d659755307e5d12553995bc6ac0c192e08cdf",
+      "provenance": "OpenAI ImageGen, exec-c2f01de7-6294-4658-acbf-9394de0e5a72.png",
+      "webp_quality": 84,
+      "score": {
+        "anatomy": 24,
+        "rendering": 19,
+        "consistency": 19,
+        "mechanics": 20,
+        "identity": 9,
+        "composition": 4
+      },
+      "score_total": 95,
+      "dimensions": [
+        1200,
+        800
+      ],
+      "bytes": 37214,
+      "sha256": "9a7489ac21b8d9f27d7d95e5468f742e6209396be4b115c260eca84f2dfebef7"
+    },
+    {
+      "name": "Kettlebell sumo deadlift",
+      "status": "author-reviewed; owner approval pending",
+      "asset": "docs/exercise-artwork/variant-review/assets/guide_kettlebell_sumo_deadlift.webp",
+      "source": "docs/exercise-artwork/variant-review/source/kettlebell_sumo_deadlift.png",
+      "source_dimensions": [
+        1536,
+        1024
+      ],
+      "source_bytes": 1245790,
+      "source_sha256": "2c9a30293301aad5aecc8286d8b356decb8f160501d9c7d7f5772887528cfe9a",
+      "provenance": "OpenAI ImageGen, exec-74dde20f-f22d-4f7c-bdd2-3a225958eceb.png",
+      "webp_quality": 84,
+      "score": {
+        "anatomy": 24,
+        "rendering": 19,
+        "consistency": 18,
+        "mechanics": 19,
+        "identity": 10,
+        "composition": 5
+      },
+      "score_total": 95,
+      "dimensions": [
+        1200,
+        800
+      ],
+      "bytes": 39420,
+      "sha256": "2341d4bfb53e3c9e3e4b7ed2d294ecac3b7f2932b095e611af1e8312c4a3c68d"
+    },
+    {
+      "name": "Banded pause squat",
+      "status": "author-reviewed; owner approval pending",
+      "asset": "docs/exercise-artwork/variant-review/assets/guide_banded_pause_squat.webp",
+      "source": "docs/exercise-artwork/variant-review/source/banded_pause_squat.png",
+      "source_dimensions": [
+        1536,
+        1024
+      ],
+      "source_bytes": 1310855,
+      "source_sha256": "513613871727ffae21e3870558f0496e67a8917d6c67ea9180552f8d12018538",
+      "provenance": "OpenAI ImageGen, exec-37303bb9-e164-49b1-990d-a4384211dd21.png",
+      "webp_quality": 84,
+      "score": {
+        "anatomy": 24,
+        "rendering": 19,
+        "consistency": 19,
+        "mechanics": 19,
+        "identity": 10,
+        "composition": 5
+      },
+      "score_total": 96,
+      "dimensions": [
+        1200,
+        800
+      ],
+      "bytes": 34584,
+      "sha256": "dd42b9e051413389332ec6237af15d3742cf7dd598a6ade5c7b5b5e3d9a57a70"
+    },
+    {
+      "name": "Single-arm dumbbell bench press",
+      "status": "author-reviewed; owner approval pending",
+      "asset": "docs/exercise-artwork/variant-review/assets/guide_single_arm_dumbbell_bench_press.webp",
+      "source": "docs/exercise-artwork/variant-review/source/single_arm_dumbbell_bench_press.png",
+      "source_dimensions": [
+        1536,
+        1024
+      ],
+      "source_bytes": 1656918,
+      "source_sha256": "2c98ea51cb7fb7f1179c605ea142b39d48d1c8ea6d1a6bfc86416dd011d585c6",
+      "provenance": "OpenAI ImageGen, exec-b0ea23bb-5883-4e39-9696-9bfd1d220294.png",
+      "webp_quality": 84,
+      "score": {
+        "anatomy": 24,
+        "rendering": 19,
+        "consistency": 19,
+        "mechanics": 19,
+        "identity": 10,
+        "composition": 5
+      },
+      "score_total": 96,
+      "dimensions": [
+        1200,
+        800
+      ],
+      "bytes": 39578,
+      "sha256": "fb56291616d056969a35d1fa25bdfb6dddd28b1fdedebc5ae58964aa78e513ae"
+    },
+    {
+      "name": "Dynamic plank leg raises",
+      "status": "reuse proposed; owner approval pending",
+      "asset": "app/src/main/res/drawable-nodpi/guide_single_leg_plank.webp",
+      "provenance": "existing approved single-leg plank artwork; reuse byte-for-byte",
+      "dimensions": [
+        1200,
+        800
+      ],
+      "bytes": 48036,
+      "sha256": "c055fa1c70c26e7565fb602edc00553b976ce002477b9094bb14094f1e22995e"
+    },
+    {
+      "name": "Side V-ups",
+      "status": "author-reviewed; owner approval pending",
+      "asset": "docs/exercise-artwork/variant-review/assets/guide_side_v_ups.webp",
+      "source": "docs/exercise-artwork/variant-review/source/side_v_ups.png",
+      "source_dimensions": [
+        1536,
+        1024
+      ],
+      "source_bytes": 1847851,
+      "source_sha256": "3b4ba94f022d8e80bed7494d6254493ab42eb8853a871f301c7ab606434e8aa4",
+      "provenance": "OpenAI ImageGen, exec-97354fec-d264-4754-99da-4390e1cef5a2.png",
+      "webp_quality": 84,
+      "score": {
+        "anatomy": 23,
+        "rendering": 19,
+        "consistency": 19,
+        "mechanics": 19,
+        "identity": 9,
+        "composition": 5
+      },
+      "score_total": 94,
+      "dimensions": [
+        1200,
+        800
+      ],
+      "bytes": 55708,
+      "sha256": "f40be7909a98466e052024fa351175b046d2332fc39cc5b982158019f820dafc"
+    },
+    {
+      "name": "Standing bilateral dumbbell Arnold press",
+      "status": "author-reviewed; owner approval pending",
+      "asset": "docs/exercise-artwork/variant-review/assets/guide_standing_bilateral_dumbbell_arnold_press.webp",
+      "source": "docs/exercise-artwork/variant-review/source/standing_bilateral_dumbbell_arnold_press.png",
+      "source_dimensions": [
+        1536,
+        1024
+      ],
+      "source_bytes": 1572820,
+      "source_sha256": "9aa6f637b308aab0ecdd1879b05357f7c4bbdfc40af23ef9a8d1718d084f01ea",
+      "provenance": "OpenAI ImageGen, exec-04d65999-1962-4e37-946a-4af4bf880f49.png",
+      "webp_quality": 84,
+      "score": {
+        "anatomy": 24,
+        "rendering": 19,
+        "consistency": 19,
+        "mechanics": 19,
+        "identity": 10,
+        "composition": 5
+      },
+      "score_total": 96,
+      "dimensions": [
+        1200,
+        800
+      ],
+      "bytes": 45980,
+      "sha256": "77a72b94077b7060973badd8559131ac3f3b0f8849517439abfe8106f9ad88a0"
+    },
+    {
+      "name": "Weighted dead bug (plate)",
+      "status": "author-reviewed; owner approval pending",
+      "asset": "docs/exercise-artwork/variant-review/assets/guide_weighted_dead_bug_plate.webp",
+      "source": "docs/exercise-artwork/variant-review/source/weighted_dead_bug_plate.png",
+      "source_dimensions": [
+        1536,
+        1024
+      ],
+      "source_bytes": 1108926,
+      "source_sha256": "a030c7383b3db52b9f57d92b05fdc2a0aceb32685cbaa8a6c2517ce0ccd63014",
+      "provenance": "OpenAI ImageGen, exec-1bfd37d0-4bd3-448f-8d6d-284314070b27.png",
+      "webp_quality": 84,
+      "score": {
+        "anatomy": 24,
+        "rendering": 19,
+        "consistency": 19,
+        "mechanics": 20,
+        "identity": 10,
+        "composition": 4
+      },
+      "score_total": 96,
+      "dimensions": [
+        1200,
+        800
+      ],
+      "bytes": 33428,
+      "sha256": "b4355756fc98ae49a4328e71c9999c8a5dcfde8706cbc362bb8c5c04d653df07"
+    }
+  ],
+  "added_webp_bytes": 285912,
+  "lossless_source_bytes": 9919089
+}
