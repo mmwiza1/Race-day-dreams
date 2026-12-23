@@ -45,7 +45,7 @@ Candidate numbers resolve through the register. Select only approved entries at 
 | Grip and carry | 11–24, 135, 141, 143 |
 | Core | 105–107, 138, 144–145 and PR #87 |
 | Bodyweight | 38, 44, 46, 101–103, 105–110 |
-| Kettlebell | 11, 13–16, 53–55 excluding 54, 63–71, 129–130 |
+| Kettlebell | 11, 13–16, 53, 55, 63–71, 129–130 |
 | Dumbbell | 17, 45, 52, 54, 72–76, 141, 143 |
 | Sandbag | 18–20, 25–36, 145 |
 | Band | 90–91 with rated restraint, 140 and existing band rows |

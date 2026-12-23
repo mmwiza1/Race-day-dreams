@@ -41,3 +41,19 @@ Extend StrengthSetFacts normalisation, StrengthRecords.Key and StrengthAnalytics
 StrengthRecordPolicy remains authoritative. No new estimated 1RM, kg-distance tonnage, calorie-based training volume or conditioning set credit. Keep legitimate logged strength work on its current path. A directly recorded deadlift single at 180 kg or squat 100 kg × 10 can support maximum load and load-at-reps goals respectively. Require actual successful lifts with matching depth and equipment. Strict pull-ups use verified reps, 50 consecutive push-ups need continuity, a three-minute plank requires a continuous timed hold. Conditioning consistency uses distinct completed sessions within a chosen period. These are compatibility proposals only.
 
 Regression fixtures for later implementation should include incomplete 999 m against 1000, unknown versus zero stops, mixed team versus single, changed wall height, per-hand versus total mass, a hand-switched lift, a linked run imported twice, changed sled turf, a blank monitor and a legacy duration-only row.
+
+## Compatibility gates for configurations
+
+ExerciseConventions currently derives EACH_SIDE from the UNILATERAL role and EACH_IMPLEMENT from the presence of dumbbells or kettlebells among alternatives unless an explicit override applies. Do not simply union equipment into a parent. Keep the original profile and identity for all past sets. New configurations need verified round trips for the selected count basis, implement count and external load basis before use. If the current model cannot distinguish two records, keep the option manual and unranked outside production until supported.
+
+| Candidates | Required separation |
+|---|---|
+| 11–13, 16 | Paired bells per implement, suitcase per working hand, loaded trap bar total. Do not derive plate mass from a bar label. |
+| 25–27, 56, 99, 145 | Bag or ball total replaces any inherited per-dumbbell default. Walking lunge distance spans the whole lane. Reverse, lateral, step-up and drag use each side. |
+| 39, 47, 49, 116, 118 | Series and landing strategy remain configuration-specific. Never rank linked jumps as single attempts or rebounds against a step-down. |
+| 64–65, 67, 70–71, 73 | Two implements moving together give one bilateral count. Alternating snatches preserve each-side history. Long cycle uses one clean per jerk and records interruptions. |
+| 77–78, 80–81 | Seat, working limb and drive source partition machine history. Manufacturer-approved restraints and clearance take precedence over schematics. |
+| 123, 126–128 | Hang height, catch depth, anchor, sleeve position and added load matter. Do not infer effective load or Olympic max from a partial or angled bar. |
+| 134, 137–140 | Record rope/handle mass, assistance angle or band setting as context. Never treat these as body mass or added free-weight kg. |
+
+Any row marked history only overrides the generic PB table. Advanced technique and fall-risk exercises prioritise competent completion. No speed leaderboard for ascents or reactive jumps. The goal profile describes what can be observed, independently of PB eligibility.

@@ -30,3 +30,20 @@ Base 24f510c7, ExerciseCatalog and all six addAll sources, ExerciseMetadataCatal
 | Wall ball 100 | wall-ball, retain squat and release sequence. Supplement reception and missed-touch guidance. | Start tall. Hips below knees, strike designated zone. Cushion catch into next squat or let ball fall and reset standing. Never count a bounce straight into another squat. |
 
 Distance, time and comparable execution require the separate effort contract. A generic diagram cannot certify judging, lane or target compliance.
+
+### Judging and exceptions
+
+Singles §8.1 permits a dynamic lift from the platform during the pull provided the athlete lands back on it without touching the floor. Ski and row start with damper 6 adjustable, row footplates initially at 4. Do not infer actual settings. At the pull avoid standing on either solid boundary of the box while holding the rope. Carry with extended arms. At wall balls a digital count is advisory. Physical contact, correct movement and the judge control validity. Doubles arrive and leave together, choose work splits and keep the resting partner in the designated area under the wall-ball rig.
+
+Adaptive §9.8, printed page 41, shows why even the rep goal must be versioned. Examples in female/male order follow. Confirm the athlete's actual classification and permitted technique before selecting any movement.
+
+| Class | Wall-ball reps | kg | m |
+|---|---:|---|---|
+| Lower limb major | 100 | 2/4 | 2.70/3.00 |
+| Short stature | 50 | 2/4 | 2.00/2.30 |
+| Neuro moderate | 100 | 4/6 | 2.00/2.30 |
+| Seated with hip function | 85 | 2/4 | 2.00/2.30 |
+| Seated without hip function | 75 | 2/4 | 2.00/2.30 |
+| Seated without core function | 65 | 2/4 | 2.00/2.30 |
+
+This is a source register and training audit. Never derive an adaptive prescription from this sample. Refer to §9.1–9.8 for each station's class-specific movement and equipment.

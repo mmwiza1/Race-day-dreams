@@ -18,7 +18,22 @@
     ],
     "total": 92,
     "review": "Staggered stance, staggered grip and distinct free tail. Single pull phase. Alternate the reaching arm in practice.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1394860,
+    "source_sha256": "0247b4c0aa1438a3b61770338b35ddbe72c837150288b0cd98c26fb8097328e5",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 84,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "farmers-carry-kettlebells",
@@ -39,7 +54,22 @@
     ],
     "total": 94,
     "review": "Two equal bells stay beside thighs through visible heel lift and stride.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1384854,
+    "source_sha256": "6b50550bd9fa43db61d42d8c38bdac7b39b49535f32d3d1483ce1501a873c05e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 84,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "sandbag-walking-lunge",
@@ -60,7 +90,22 @@
     ],
     "total": 92,
     "review": "Rear knee contact and bag across both shoulders. Right panel shows pass-through, not a required high knee. Stand fully between lunges.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1329377,
+    "source_sha256": "cdaae242b71a228eaf9e8530886441530cf3d7611cc0160f462bed26d0a0641d",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 84,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "burpee-broad-jump",
@@ -81,7 +126,22 @@
     ],
     "total": 92,
     "review": "Read across then down. Floor contact, gather, forward flight and two-foot landing visible. Side angle superimposes feet.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1587738,
+    "source_sha256": "9f4a25c35372d800b0c2a8329422ebdaa40189031525189abe85f16b6174cd7c",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 84,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "003-harness-sled-drag",
@@ -103,7 +163,22 @@
     ],
     "total": 92,
     "review": "Belt tension and heel strike show travel. Hand crosses strap in projection.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1445356,
+    "source_sha256": "fda80b2133b2d0b11a86b0c5fb1c11b0842f951701565c3bb382e2022eb73841",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "008-sled-sprint",
@@ -125,7 +200,22 @@
     ],
     "total": 94,
     "review": "Clear knee drive and rear attachment. Accelerate only after tension.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1445356,
+    "source_sha256": "fda80b2133b2d0b11a86b0c5fb1c11b0842f951701565c3bb382e2022eb73841",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "009-seated-sled-rope-pull",
@@ -147,7 +237,22 @@
     ],
     "total": 92,
     "review": "Supported seat, extended reach and tail clear of heels.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1445356,
+    "source_sha256": "fda80b2133b2d0b11a86b0c5fb1c11b0842f951701565c3bb382e2022eb73841",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "005-sled-rope-pull",
@@ -169,7 +274,22 @@
     ],
     "total": 90,
     "review": "Single working grip. Tail partly occluded so reinforce management in text.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1323198,
+    "source_sha256": "ab236f1b18eaf0138db626f276a35990e0c255851dd95eea52c5bcbf3786e486",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "006-sled-push",
@@ -191,7 +311,22 @@
     ],
     "total": 94,
     "review": "Both hands low and firm with visible low drive.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1323198,
+    "source_sha256": "ab236f1b18eaf0138db626f276a35990e0c255851dd95eea52c5bcbf3786e486",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "010-sled-pull",
@@ -213,7 +348,22 @@
     ],
     "total": 92,
     "review": "Extended arms, backward arrow and long rope distinguish the drag.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1323198,
+    "source_sha256": "ab236f1b18eaf0138db626f276a35990e0c255851dd95eea52c5bcbf3786e486",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "004-lateral-sled-drag",
@@ -235,7 +385,22 @@
     ],
     "total": 94,
     "review": "Belt connection continuous, lateral step and travel arrow clear.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1323198,
+    "source_sha256": "ab236f1b18eaf0138db626f276a35990e0c255851dd95eea52c5bcbf3786e486",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "012-farmers-carry",
@@ -257,7 +422,22 @@
     ],
     "total": 92,
     "review": "Hex frame clears legs, grips on raised handles. Use shorter steps under load.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1220530,
+    "source_sha256": "4c893333d96bc3e4822cb7ecb9cc88166d4f9edcac839f8e85f5e9e343db2890",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "013-suitcase-carry",
@@ -279,7 +459,22 @@
     ],
     "total": 94,
     "review": "One bell hangs by thigh and opposite arm swings.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1220530,
+    "source_sha256": "4c893333d96bc3e4822cb7ecb9cc88166d4f9edcac839f8e85f5e9e343db2890",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "015-single-arm-front-rack-carry",
@@ -301,7 +496,22 @@
     ],
     "total": 92,
     "review": "Close rack, tucked elbow and clear stride.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1220530,
+    "source_sha256": "4c893333d96bc3e4822cb7ecb9cc88166d4f9edcac839f8e85f5e9e343db2890",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "016-overhead-dumbbell-carry",
@@ -323,7 +533,22 @@
     ],
     "total": 90,
     "review": "Both wrists above shoulders. Tight upper margin, full handles visible.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1220530,
+    "source_sha256": "4c893333d96bc3e4822cb7ecb9cc88166d4f9edcac839f8e85f5e9e343db2890",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "020-sandbag-front-rack-carry",
@@ -345,7 +570,22 @@
     ],
     "total": 92,
     "review": "Front horizontal position and two handles visible. Keep elbows forward.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1173732,
+    "source_sha256": "c062757ed2f6378a4bd2a703f4bbd66b999d1348092e668142170f04dd49e235",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "021-zercher-carry",
@@ -367,7 +607,22 @@
     ],
     "total": 94,
     "review": "Bar sits at elbow creases, hands closed above.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1173732,
+    "source_sha256": "c062757ed2f6378a4bd2a703f4bbd66b999d1348092e668142170f04dd49e235",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "022-plate-pinch-carry",
@@ -389,7 +644,22 @@
     ],
     "total": 92,
     "review": "Vertical plates supported at rim rather than centre holes.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1173732,
+    "source_sha256": "c062757ed2f6378a4bd2a703f4bbd66b999d1348092e668142170f04dd49e235",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "019-sandbag-shoulder-carry",
@@ -411,7 +681,22 @@
     ],
     "total": 94,
     "review": "Asymmetric bag and two hands clear from front.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1161160,
+    "source_sha256": "86f3a3d5a900cfc4d0e00d02faa7fa0a42ffab7aca6f6ababe7a8c58f4594522",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "024-yoke-carry",
@@ -433,7 +718,22 @@
     ],
     "total": 92,
     "review": "Both uprights held, short stride and visible skid clearance.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1161160,
+    "source_sha256": "86f3a3d5a900cfc4d0e00d02faa7fa0a42ffab7aca6f6ababe7a8c58f4594522",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "141-farmers-hold",
@@ -455,7 +755,22 @@
     ],
     "total": 94,
     "review": "Planted feet and paired weights show a hold.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1161160,
+    "source_sha256": "86f3a3d5a900cfc4d0e00d02faa7fa0a42ffab7aca6f6ababe7a8c58f4594522",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "143-suitcase-march",
@@ -477,7 +792,22 @@
     ],
     "total": 92,
     "review": "Raised knee arrow and single load, far arm obscured.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1161160,
+    "source_sha256": "86f3a3d5a900cfc4d0e00d02faa7fa0a42ffab7aca6f6ababe7a8c58f4594522",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "026-reverse-lunge",
@@ -499,7 +829,22 @@
     ],
     "total": 94,
     "review": "Clear rear step arrow and stable shoulder support.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1665384,
+    "source_sha256": "46bcc29f673a334faf14572417c83e46bdfbf7cfa0c4a94200ed05886f12036b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "027-lateral-lunge",
@@ -521,7 +866,22 @@
     ],
     "total": 92,
     "review": "Lateral loading and straight trailing leg visible.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1665384,
+    "source_sha256": "46bcc29f673a334faf14572417c83e46bdfbf7cfa0c4a94200ed05886f12036b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "028-sandbag-front-squat",
@@ -543,7 +903,22 @@
     ],
     "total": 94,
     "review": "Horizontal front rack held through descent.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1665384,
+    "source_sha256": "46bcc29f673a334faf14572417c83e46bdfbf7cfa0c4a94200ed05886f12036b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "029-sandbag-front-squat",
@@ -565,7 +940,22 @@
     ],
     "total": 94,
     "review": "Upright bag with enclosing arms and clear knee spacing.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1665384,
+    "source_sha256": "46bcc29f673a334faf14572417c83e46bdfbf7cfa0c4a94200ed05886f12036b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "030-sandbag-shoulder-squat",
@@ -587,7 +977,22 @@
     ],
     "total": 94,
     "review": "One shoulder remains unloaded in both views.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1656499,
+    "source_sha256": "9b2d9f881f130eab73ad83b409cc27306c0332f6c447596192a9031382724939",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "033-sandbag-deadlift",
@@ -609,7 +1014,22 @@
     ],
     "total": 92,
     "review": "Bag close to legs, long arms and upright finish.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1656499,
+    "source_sha256": "9b2d9f881f130eab73ad83b409cc27306c0332f6c447596192a9031382724939",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "034-sandbag-row",
@@ -631,7 +1051,22 @@
     ],
     "total": 94,
     "review": "Hinge retained with elbows behind on pull.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1656499,
+    "source_sha256": "9b2d9f881f130eab73ad83b409cc27306c0332f6c447596192a9031382724939",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "099-step-up",
@@ -653,7 +1088,22 @@
     ],
     "total": 92,
     "review": "Whole foot planted then standing tall. Small top margin.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1656499,
+    "source_sha256": "9b2d9f881f130eab73ad83b409cc27306c0332f6c447596192a9031382724939",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "031-sandbag-to-shoulder",
@@ -675,7 +1125,22 @@
     ],
     "total": 92,
     "review": "Lap regrip before unilateral finish.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1781993,
+    "source_sha256": "21f833f05a19bdd8d42759aed1e20c54e4fe6a7fa7e6c19ad2a1599e63a3c90f",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "032-sandbag-clean-press",
@@ -697,7 +1162,22 @@
     ],
     "total": 92,
     "review": "Floor, rack and overhead stages in order.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1781993,
+    "source_sha256": "21f833f05a19bdd8d42759aed1e20c54e4fe6a7fa7e6c19ad2a1599e63a3c90f",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "035-sandbag-over-shoulder",
@@ -719,7 +1199,22 @@
     ],
     "total": 90,
     "review": "Release travels behind. Check clear lane, bag size less consistent in flight.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1781993,
+    "source_sha256": "21f833f05a19bdd8d42759aed1e20c54e4fe6a7fa7e6c19ad2a1599e63a3c90f",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "145-plank-dumbbell-pull-through",
@@ -741,7 +1236,22 @@
     ],
     "total": 92,
     "review": "Wide stance, supporting palm and cross-body reach. Move bag away from support hand before reset.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1658532,
+    "source_sha256": "a4beaefaba51a73ad9a0f403883ac80516fd3e736018225b2b4a847cc7a82561",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "038-standing-broad-jump",
@@ -763,7 +1273,22 @@
     ],
     "total": 94,
     "review": "Backswing, flight and two-foot absorption read left to right.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1658532,
+    "source_sha256": "a4beaefaba51a73ad9a0f403883ac80516fd3e736018225b2b4a847cc7a82561",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "046-lateral-bound",
@@ -785,7 +1310,22 @@
     ],
     "total": 94,
     "review": "Opposite foot receives each bound, trailing leg visible.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1658532,
+    "source_sha256": "a4beaefaba51a73ad9a0f403883ac80516fd3e736018225b2b4a847cc7a82561",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "048-tuck-jump",
@@ -807,7 +1347,22 @@
     ],
     "total": 92,
     "review": "Both knees lift in flight. Read arrow as sequence only.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1611999,
+    "source_sha256": "fd25e1fa0b4730b794e97f161a07ff7779498b1b6e30c574098c8db6bcaad73a",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "049-jumping-lunge",
@@ -829,7 +1384,22 @@
     ],
     "total": 92,
     "review": "Same split shown in flight. Return to original stance.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1611999,
+    "source_sha256": "fd25e1fa0b4730b794e97f161a07ff7779498b1b6e30c574098c8db6bcaad73a",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "119-pogo-jump",
@@ -851,7 +1421,22 @@
     ],
     "total": 92,
     "review": "Low ankle bounce and soft knees, arrow indicates frame order.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1611999,
+    "source_sha256": "fd25e1fa0b4730b794e97f161a07ff7779498b1b6e30c574098c8db6bcaad73a",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "117-hurdle-hop",
@@ -873,7 +1458,22 @@
     ],
     "total": 92,
     "review": "Two feet clear low barrier and land together.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1611999,
+    "source_sha256": "fd25e1fa0b4730b794e97f161a07ff7779498b1b6e30c574098c8db6bcaad73a",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "112-forward-hop",
@@ -895,7 +1495,22 @@
     ],
     "total": 94,
     "review": "Same supporting foot on either side of flight.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1730004,
+    "source_sha256": "6bc00c670254c125498f9033beddc45592bdb91cfdad9b9179eeee98a48ece00",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "113-lateral-hop",
@@ -917,7 +1532,22 @@
     ],
     "total": 94,
     "review": "Floor marker changes sides relative to support foot.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1730004,
+    "source_sha256": "6bc00c670254c125498f9033beddc45592bdb91cfdad9b9179eeee98a48ece00",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "114-single-leg-broad-jump",
@@ -939,7 +1569,22 @@
     ],
     "total": 90,
     "review": "Single foot landing. Confirm same-side takeoff in text as side view overlaps legs.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1730004,
+    "source_sha256": "6bc00c670254c125498f9033beddc45592bdb91cfdad9b9179eeee98a48ece00",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "118-hurdle-hop",
@@ -961,7 +1606,22 @@
     ],
     "total": 94,
     "review": "Side travel over barrier with paired takeoff and landing.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1730004,
+    "source_sha256": "6bc00c670254c125498f9033beddc45592bdb91cfdad9b9179eeee98a48ece00",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "044-burpee",
@@ -983,7 +1643,22 @@
     ],
     "total": 94,
     "review": "Chest contact, feet in and vertical jump visible.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1517568,
+    "source_sha256": "88d7f8f1e9df2e27d8353411aeb695548754017697a20e99e7e60fa41ccf262b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "040-line-burpee",
@@ -1005,7 +1680,22 @@
     ],
     "total": 92,
     "review": "Line under airborne feet, forward direction indicated by facing.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1517568,
+    "source_sha256": "88d7f8f1e9df2e27d8353411aeb695548754017697a20e99e7e60fa41ccf262b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "102-burpee",
@@ -1027,7 +1717,22 @@
     ],
     "total": 94,
     "review": "Standing finish with feet planted.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1517568,
+    "source_sha256": "88d7f8f1e9df2e27d8353411aeb695548754017697a20e99e7e60fa41ccf262b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "103-squat-thrust",
@@ -1049,7 +1754,22 @@
     ],
     "total": 94,
     "review": "Long straight-arm plank, gather and standing without chest contact.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1677379,
+    "source_sha256": "ec99a19545860c3467c49c01dabf90a56d3fcb6636dd09fbe1b782bd88110018",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "101-burpee",
@@ -1071,7 +1791,22 @@
     ],
     "total": 92,
     "review": "One leg reaches behind before chest contact. Step back in before standing.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1568996,
+    "source_sha256": "8ea29fd112f69b1312c45221ef712969c407a1f406a076b8036659407bd449c3",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "104-burpee",
@@ -1093,7 +1828,22 @@
     ],
     "total": 94,
     "review": "Block supports both palms through walkout.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1568996,
+    "source_sha256": "8ea29fd112f69b1312c45221ef712969c407a1f406a076b8036659407bd449c3",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "105-mountain-climber",
@@ -1115,7 +1865,22 @@
     ],
     "total": 92,
     "review": "Vertical supporting arms and sagittal drive. Alternate after returning to plank.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1568996,
+    "source_sha256": "8ea29fd112f69b1312c45221ef712969c407a1f406a076b8036659407bd449c3",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "043-line-burpee",
@@ -1137,7 +1902,22 @@
     ],
     "total": 92,
     "review": "Consistent frontal orientation, line marker and lateral arrow.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1459815,
+    "source_sha256": "2241d47adca87542a464d06f994bf8e4653916b550f8a61eb8f309ae14287d53",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "041-box-burpee",
@@ -1159,7 +1939,22 @@
     ],
     "total": 92,
     "review": "Chest down then foot on low support and walking exit. Step across before leaving.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1568726,
+    "source_sha256": "9fe67ff7feac7efd9feb9a46553b6cdad2a27e1201c53079205bef54a347098d",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "042-box-burpee",
@@ -1181,7 +1976,22 @@
     ],
     "total": 92,
     "review": "Floor, jump and controlled landing. Turn and step off after stabilising.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1568726,
+    "source_sha256": "9fe67ff7feac7efd9feb9a46553b6cdad2a27e1201c53079205bef54a347098d",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "100-lateral-box-step-over",
@@ -1203,7 +2013,22 @@
     ],
     "total": 90,
     "review": "Feet clear of edges on top. Use the written lateral step order.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1568726,
+    "source_sha256": "9fe67ff7feac7efd9feb9a46553b6cdad2a27e1201c53079205bef54a347098d",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "115-depth-jump",
@@ -1225,7 +2050,22 @@
     ],
     "total": 92,
     "review": "Box to bilateral contact and vertical jump. Fingers close to top.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1364513,
+    "source_sha256": "639f9f1a0107c34e355515c75b0459a12d9c41002f6f2d0db15fae841a63929e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "116-box-jump",
@@ -1247,7 +2087,22 @@
     ],
     "total": 90,
     "review": "Floor rebound to two-foot return. Panels show the same box at successive times. Use one box and clear landing space.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1364513,
+    "source_sha256": "639f9f1a0107c34e355515c75b0459a12d9c41002f6f2d0db15fae841a63929e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "109-jumping-jack",
@@ -1269,7 +2124,22 @@
     ],
     "total": 94,
     "review": "Distinct feet off ground and overhead spread.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1364513,
+    "source_sha256": "639f9f1a0107c34e355515c75b0459a12d9c41002f6f2d0db15fae841a63929e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "110-step-jack",
@@ -1291,7 +2161,22 @@
     ],
     "total": 94,
     "review": "Planted support foot and single foot out.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1364513,
+    "source_sha256": "639f9f1a0107c34e355515c75b0459a12d9c41002f6f2d0db15fae841a63929e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "107-standing-cross-knee-drive",
@@ -1313,7 +2198,22 @@
     ],
     "total": 92,
     "review": "Opposite hand and raised knee meet without neck pulling.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1611302,
+    "source_sha256": "3cb9bb05b0b48b64f2c374f8001a16de2cd5f28594232308562c542df7fd3c3f",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "036-rotational-sandbag-clean",
@@ -1335,7 +2235,22 @@
     ],
     "total": 90,
     "review": "Offset grip near one foot and front catch. Pivot and drive between frames under supervision.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1611302,
+    "source_sha256": "3cb9bb05b0b48b64f2c374f8001a16de2cd5f28594232308562c542df7fd3c3f",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "051-medicine-ball-thruster",
@@ -1357,7 +2272,22 @@
     ],
     "total": 94,
     "review": "Ball retained through overhead extension.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1643792,
+    "source_sha256": "35dd2935296223dffd6b6da65b218b1060e98e2c177275b58be0f2aa1ea94516",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "054-single-arm-dumbbell-thruster",
@@ -1379,7 +2309,22 @@
     ],
     "total": 94,
     "review": "One bell above same shoulder with other arm free.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1643792,
+    "source_sha256": "35dd2935296223dffd6b6da65b218b1060e98e2c177275b58be0f2aa1ea94516",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "056-goblet-squat",
@@ -1401,7 +2346,22 @@
     ],
     "total": 92,
     "review": "Large soft ball stays at chest with no release.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1643792,
+    "source_sha256": "35dd2935296223dffd6b6da65b218b1060e98e2c177275b58be0f2aa1ea94516",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "057-wall-ball",
@@ -1423,7 +2383,22 @@
     ],
     "total": 92,
     "review": "Target throw and soft catch shown. Target is schematic, not to scale.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1643792,
+    "source_sha256": "35dd2935296223dffd6b6da65b218b1060e98e2c177275b58be0f2aa1ea94516",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "058-rotational-wall-throw",
@@ -1445,7 +2420,22 @@
     ],
     "total": 92,
     "review": "Rear foot pivots on diagonal release. Receiving wall is beyond frame.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1737583,
+    "source_sha256": "8e8c1cf5c9691e5a70400ebee8f41cbe15a81bf3642e867c4e7b7f16fcb4df62",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "059-medicine-ball-overhead-throw",
@@ -1467,7 +2457,22 @@
     ],
     "total": 92,
     "review": "Release above head with clear forward path.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1737583,
+    "source_sha256": "8e8c1cf5c9691e5a70400ebee8f41cbe15a81bf3642e867c4e7b7f16fcb4df62",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "060-medicine-ball-chest-pass",
@@ -1489,7 +2494,22 @@
     ],
     "total": 94,
     "review": "Two-hand drive at chest level and step.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1737583,
+    "source_sha256": "8e8c1cf5c9691e5a70400ebee8f41cbe15a81bf3642e867c4e7b7f16fcb4df62",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "061-medicine-ball-scoop-toss",
@@ -1511,7 +2531,22 @@
     ],
     "total": 94,
     "review": "Underhand low start with forward release.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1737583,
+    "source_sha256": "8e8c1cf5c9691e5a70400ebee8f41cbe15a81bf3642e867c4e7b7f16fcb4df62",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "142-seated-shadow-boxing",
@@ -1533,7 +2568,22 @@
     ],
     "total": 92,
     "review": "Stable chair, planted feet, guard hand retained.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1425082,
+    "source_sha256": "d334486e645967125ec62ce396f1a2baa956796969545629f9f81406bd352e90",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "140-band-thruster",
@@ -1555,7 +2605,22 @@
     ],
     "total": 92,
     "review": "Band passes under both feet and extends to lockout.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1425082,
+    "source_sha256": "d334486e645967125ec62ce396f1a2baa956796969545629f9f81406bd352e90",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "063-kettlebell-clean-press",
@@ -1577,7 +2642,22 @@
     ],
     "total": 92,
     "review": "One arm through rack and press. Free arm hidden in hinge.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1678229,
+    "source_sha256": "c6874332dd448ede2d14246151c3a37ab3b34001a8ff08a9d0dcb430f701945e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "064-kettlebell-clean",
@@ -1599,7 +2679,22 @@
     ],
     "total": 94,
     "review": "Paired handles clear in wide stance, rack close.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1678229,
+    "source_sha256": "c6874332dd448ede2d14246151c3a37ab3b34001a8ff08a9d0dcb430f701945e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "065-kettlebell-swing",
@@ -1621,7 +2716,22 @@
     ],
     "total": 92,
     "review": "Both bells visible through hip drive. Keep clearance between loads.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1678229,
+    "source_sha256": "c6874332dd448ede2d14246151c3a37ab3b34001a8ff08a9d0dcb430f701945e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "068-kettlebell-high-pull",
@@ -1643,7 +2753,22 @@
     ],
     "total": 92,
     "review": "Elbow leads bell back. Keep below painful range.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1678229,
+    "source_sha256": "c6874332dd448ede2d14246151c3a37ab3b34001a8ff08a9d0dcb430f701945e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "069-kettlebell-clean-jerk",
@@ -1665,7 +2790,22 @@
     ],
     "total": 92,
     "review": "Bent knee catch and final stand distinct. Keep free hand unloaded.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1806683,
+    "source_sha256": "9db7e889ee42919e6450477f450aa7033770174b15e26b681d434921723862e3",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "070-kettlebell-clean-jerk",
@@ -1687,7 +2827,22 @@
     ],
     "total": 94,
     "review": "Double rack and paired overhead catch before standing.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1806683,
+    "source_sha256": "9db7e889ee42919e6450477f450aa7033770174b15e26b681d434921723862e3",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "075-dumbbell-push-jerk",
@@ -1709,7 +2864,22 @@
     ],
     "total": 94,
     "review": "Clear second dip with elbows extended.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1806683,
+    "source_sha256": "9db7e889ee42919e6450477f450aa7033770174b15e26b681d434921723862e3",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "074-dumbbell-clean-press",
@@ -1731,7 +2901,22 @@
     ],
     "total": 94,
     "review": "Floor to settled rack to overhead extension.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1806683,
+    "source_sha256": "9db7e889ee42919e6450477f450aa7033770174b15e26b681d434921723862e3",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "072-dumbbell-hang-clean",
@@ -1753,7 +2938,22 @@
     ],
     "total": 92,
     "review": "Knee hang, extension and squat catch. Stand tall after catch.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1492006,
+    "source_sha256": "9d6fcc79a5a35a90ada7ce319187af89778e73b3227bbd80add809213f108bba",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "129-rotational-kettlebell-swing",
@@ -1775,7 +2975,22 @@
     ],
     "total": 92,
     "review": "Offset swing and rear pivot with two-hand grip.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1492006,
+    "source_sha256": "9d6fcc79a5a35a90ada7ce319187af89778e73b3227bbd80add809213f108bba",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "130-tactical-lunge",
@@ -1797,7 +3012,22 @@
     ],
     "total": 94,
     "review": "Both hands share handle below front thigh.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1492006,
+    "source_sha256": "9d6fcc79a5a35a90ada7ce319187af89778e73b3227bbd80add809213f108bba",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "062-rotational-ball-slam",
@@ -1819,7 +3049,22 @@
     ],
     "total": 92,
     "review": "Ball clear of feet and hands, outward path and rotated finish.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1492006,
+    "source_sha256": "9d6fcc79a5a35a90ada7ce319187af89778e73b3227bbd80add809213f108bba",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "077-ski-erg",
@@ -1841,7 +3086,22 @@
     ],
     "total": 92,
     "review": "Seat and dual handles visible. Secure seat before use.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1856495,
+    "source_sha256": "ad3a42f341926ce8ecb424f27249984e109783ba13bbb1bfb68abf10d69eb0dc",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "078-ski-erg",
@@ -1863,7 +3123,22 @@
     ],
     "total": 94,
     "review": "Free hand on hip with second handle parked.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1856495,
+    "source_sha256": "ad3a42f341926ce8ecb424f27249984e109783ba13bbb1bfb68abf10d69eb0dc",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "080-air-bike",
@@ -1885,7 +3160,22 @@
     ],
     "total": 90,
     "review": "Feet forward on supports. Only use manufacturer fixed rests, confirm model.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1856495,
+    "source_sha256": "ad3a42f341926ce8ecb424f27249984e109783ba13bbb1bfb68abf10d69eb0dc",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "081-air-bike",
@@ -1907,7 +3197,22 @@
     ],
     "total": 90,
     "review": "Hands on short centre grips away from long levers. Verify stationary handles before use.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1856495,
+    "source_sha256": "ad3a42f341926ce8ecb424f27249984e109783ba13bbb1bfb68abf10d69eb0dc",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "082-stationary-bike",
@@ -1929,7 +3234,22 @@
     ],
     "total": 94,
     "review": "Foot straps, soft knee and seated contact visible.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1686125,
+    "source_sha256": "a7abf9c5632fc7f1b1db11b54707e7a825166976db672f11093a99c838e01a9e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "083-stair-climber",
@@ -1951,7 +3271,22 @@
     ],
     "total": 92,
     "review": "Whole foot and rails shown, practise adjacent steps.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1686125,
+    "source_sha256": "a7abf9c5632fc7f1b1db11b54707e7a825166976db672f11093a99c838e01a9e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "084-curved-treadmill",
@@ -1973,7 +3308,22 @@
     ],
     "total": 92,
     "review": "Visible curve and unsupported arm swing. Avoid reaching forward for belt.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1686125,
+    "source_sha256": "a7abf9c5632fc7f1b1db11b54707e7a825166976db672f11093a99c838e01a9e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "085-vertical-climber",
@@ -1995,7 +3345,22 @@
     ],
     "total": 92,
     "review": "Staggered grips and steps, minimal top margin.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1686125,
+    "source_sha256": "a7abf9c5632fc7f1b1db11b54707e7a825166976db672f11093a99c838e01a9e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "086-arm-ergometer",
@@ -2017,7 +3382,22 @@
     ],
     "total": 92,
     "review": "Mounted crank and seated base. Check device reach.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1568843,
+    "source_sha256": "33d413a7ac7fd2b1691dd3ae5255af4439b832c06f28bfec9b172b618ab58386",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "090-band-sprint",
@@ -2039,7 +3419,22 @@
     ],
     "total": 94,
     "review": "Rear belt and tension clear of stride.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1568843,
+    "source_sha256": "33d413a7ac7fd2b1691dd3ae5255af4439b832c06f28bfec9b172b618ab58386",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "091-band-shuffle",
@@ -2061,7 +3456,22 @@
     ],
     "total": 94,
     "review": "Side attachment, low step and lateral cue.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1568843,
+    "source_sha256": "33d413a7ac7fd2b1691dd3ae5255af4439b832c06f28bfec9b172b618ab58386",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "106-cross-body-mountain-climber",
@@ -2083,7 +3493,22 @@
     ],
     "total": 90,
     "review": "Knee travels under torso toward opposite support. Oblique angle limits endpoint visibility, use diagonal cue.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1568843,
+    "source_sha256": "33d413a7ac7fd2b1691dd3ae5255af4439b832c06f28bfec9b172b618ab58386",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "092-battle-rope-alternating-waves",
@@ -2105,7 +3530,22 @@
     ],
     "total": 94,
     "review": "Opposing hands and displaced wave peaks.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1823339,
+    "source_sha256": "59f87756045e319988bbc8ea98089bb1e6d47c15235179fa18c057a4b9c80e4b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "093-battle-rope-double-waves",
@@ -2127,7 +3567,22 @@
     ],
     "total": 94,
     "review": "Matched crest timing and hand heights.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1823339,
+    "source_sha256": "59f87756045e319988bbc8ea98089bb1e6d47c15235179fa18c057a4b9c80e4b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "094-battle-rope-slam",
@@ -2149,7 +3604,22 @@
     ],
     "total": 92,
     "review": "Forceful hinge and paired impact arrows. Begin overhead.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1823339,
+    "source_sha256": "59f87756045e319988bbc8ea98089bb1e6d47c15235179fa18c057a4b9c80e4b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "095-battle-rope-lateral-waves",
@@ -2171,7 +3641,22 @@
     ],
     "total": 92,
     "review": "Overhead floor path shows lateral snakes. Arrow follows propagation.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1534504,
+    "source_sha256": "dba84eb9d9ca2061dd20a7957d7eedcdfa2f83e91e903e8130cad0360692246b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "096-battle-rope-jacks",
@@ -2193,7 +3678,22 @@
     ],
     "total": 92,
     "review": "Airborne spread with separate rope ends leading forward.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1534504,
+    "source_sha256": "dba84eb9d9ca2061dd20a7957d7eedcdfa2f83e91e903e8130cad0360692246b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "097-battle-rope-circles",
@@ -2215,7 +3715,22 @@
     ],
     "total": 92,
     "review": "Two circular cues at the grips. Avoid crossing arcs.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1534504,
+    "source_sha256": "dba84eb9d9ca2061dd20a7957d7eedcdfa2f83e91e903e8130cad0360692246b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "131-jump-rope-single-under",
@@ -2237,7 +3752,22 @@
     ],
     "total": 92,
     "review": "One thin cord clears both feet. One pass per bounce.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1534504,
+    "source_sha256": "dba84eb9d9ca2061dd20a7957d7eedcdfa2f83e91e903e8130cad0360692246b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "132-jump-rope-double-under",
@@ -2259,7 +3789,22 @@
     ],
     "total": 92,
     "review": "High clearance and wrist cues. Count two passes in one jump.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1480193,
+    "source_sha256": "9227601442a75eb80a63a70ff72cd15c9d347bf90241cd2157cb2c8b1286ce03",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "133-alternating-rope-skip",
@@ -2281,7 +3826,22 @@
     ],
     "total": 92,
     "review": "Opposite knee lifted with low supporting skip.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1480193,
+    "source_sha256": "9227601442a75eb80a63a70ff72cd15c9d347bf90241cd2157cb2c8b1286ce03",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "134-jump-rope-single-under",
@@ -2303,7 +3863,22 @@
     ],
     "total": 94,
     "review": "Heavy handles, thicker rope and paired landing.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1480193,
+    "source_sha256": "9227601442a75eb80a63a70ff72cd15c9d347bf90241cd2157cb2c8b1286ce03",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "088-lateral-shuttle",
@@ -2325,7 +3900,22 @@
     ],
     "total": 92,
     "review": "Side facing stance, markers and bidirectional travel cue.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1480193,
+    "source_sha256": "9227601442a75eb80a63a70ff72cd15c9d347bf90241cd2157cb2c8b1286ce03",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "087-shuttle-run",
@@ -2347,7 +3937,22 @@
     ],
     "total": 94,
     "review": "Cone and turn arrow. Touch only when protocol requires.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1619101,
+    "source_sha256": "d55fba2e6765d043402739b14a48fd607ca0eff52bf56ec2a32f5ce0bf2f72b3",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "089-forward-backward-shuttle",
@@ -2369,7 +3974,22 @@
     ],
     "total": 92,
     "review": "Right panel outbound, left panel backpedal. Orientation stays fixed.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1619101,
+    "source_sha256": "d55fba2e6765d043402739b14a48fd607ca0eff52bf56ec2a32f5ce0bf2f72b3",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "135-rope-climb",
@@ -2391,7 +4011,22 @@
     ],
     "total": 90,
     "review": "Hands stacked and knees gathered. Instructor must verify foot lock, hidden by shoes.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1619101,
+    "source_sha256": "d55fba2e6765d043402739b14a48fd607ca0eff52bf56ec2a32f5ce0bf2f72b3",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "136-seated-start-fixed-rope-climb",
@@ -2413,7 +4048,22 @@
     ],
     "total": 92,
     "review": "Feet remain free in seated ascent. Low practice range only.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1619101,
+    "source_sha256": "d55fba2e6765d043402739b14a48fd607ca0eff52bf56ec2a32f5ce0bf2f72b3",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "137-squat-jump",
@@ -2435,7 +4085,22 @@
     ],
     "total": 92,
     "review": "Taut lines in squat and airborne phase. Check anchor above frame.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1676483,
+    "source_sha256": "a3108c331047b7866d126e7814d2cae759121db90a29789f1b7fca35f3fd6434",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "139-suspension-sprinter-start",
@@ -2457,7 +4122,22 @@
     ],
     "total": 92,
     "review": "Rear view makes forward drive and shoulder handles clear.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1676483,
+    "source_sha256": "a3108c331047b7866d126e7814d2cae759121db90a29789f1b7fca35f3fd6434",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "144-suspension-fallout",
@@ -2479,7 +4159,22 @@
     ],
     "total": 92,
     "review": "Long braced reach. Keep ribs down and shorten as needed.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1676483,
+    "source_sha256": "a3108c331047b7866d126e7814d2cae759121db90a29789f1b7fca35f3fd6434",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "138-mountain-climber",
@@ -2501,7 +4196,22 @@
     ],
     "total": 92,
     "review": "Two continuous straps and individual cradles visible.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1754416,
+    "source_sha256": "2c5df557e6df14a98278740680c0022249274a6ec154cac043fa03e0d5a96a69",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "076-dumbbell-man-maker",
@@ -2523,7 +4233,22 @@
     ],
     "total": 92,
     "review": "Left top to bottom then right across. Repeat row opposite side before stepping in. Use full view for grip.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1754416,
+    "source_sha256": "2c5df557e6df14a98278740680c0022249274a6ec154cac043fa03e0d5a96a69",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "126-landmine-thruster",
@@ -2545,7 +4270,22 @@
     ],
     "total": 92,
     "review": "Deep rack to diagonal press. Bar lengths schematic. Keep anchor fixed.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1720176,
+    "source_sha256": "ebd9845cab2383906543991ea9ee311738b7692e71ab5ad86f7eef600743f837",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "127-landmine-rotational-press",
@@ -2567,7 +4307,22 @@
     ],
     "total": 92,
     "review": "Visible pivot with heel raised and sleeve in one hand.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1720176,
+    "source_sha256": "ebd9845cab2383906543991ea9ee311738b7692e71ab5ad86f7eef600743f837",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "128-landmine-clean-press",
@@ -2589,7 +4344,22 @@
     ],
     "total": 90,
     "review": "Low grip to rack and press. Middle anchor obscured by next frame, verify hardware separately.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1720176,
+    "source_sha256": "ebd9845cab2383906543991ea9ee311738b7692e71ab5ad86f7eef600743f837",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   },
   {
     "key": "123-hang-clean",
@@ -2611,6 +4381,21 @@
     ],
     "total": 94,
     "review": "Replaces low catch. Hang, extension and clear above-parallel rack visible.",
-    "status": "provisional owner review pending"
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1720176,
+    "source_sha256": "ebd9845cab2383906543991ea9ee311738b7692e71ab5ad86f7eef600743f837",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
   }
 ]
