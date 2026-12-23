@@ -10,13 +10,13 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.racedaydreams.domain.strength.*;
+import org.racedaydreams.storage.SqliteGymAssociations;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
-import java.util.Set;
 
 /**
  * One shared SQLite transaction owns choice history, indexed targets and the coaching projection.
@@ -24,200 +24,33 @@ import java.util.Set;
 public final class SqliteGymAssociationRepository extends SqliteStoreAccess
         implements GymAssociationRepository {
     static final int ROW_BYTES = 524288;
-    private final SqliteGymExecutionRepository executions;
-    private final GymProgrammeStore programmes;
+
+    /** The athlete's choices are proposed, checked and saved by shared code (PA26-018). */
+    private final SqliteGymAssociations shared =
+            new SqliteGymAssociations(new AndroidSqlConnection(this::write), Instant::now);
 
     public SqliteGymAssociationRepository(Context context) {
         super(context);
-        executions = new SqliteGymExecutionRepository(context);
-        programmes = new GymProgrammeStore(context);
     }
 
     @Override
     public List<GymWorkoutAssociation.Proposal> proposals(String actualId, Instant at) {
-        var db = read();
-        db.beginTransactionNonExclusive();
-        try {
-            var stored = executions.load(required(actualId, "actual workout"));
-            if (stored == null
-                    || stored.execution().status() != GymExecution.Status.FINISHED
-                    || linked(db, actualId)) return java.util.Collections.emptyList();
-            var reference = SqliteStrengthProgrammingRepository.current(db);
-            if (reference != null
-                    && reference.owner() == StrengthProgrammingRepository.Owner.AUTHORED) {
-                var authored =
-                        SqliteStrengthProgrammingRepository.load(
-                                db, reference.id(), reference.revision());
-                return GymWorkoutAssociation.authoredProposals(
-                        actual(db, actualId),
-                        stored.execution().origin(),
-                        authored,
-                        occupied(db, reference.key(), actualId),
-                        at);
-            }
-            var plan = programmes.current();
-            return GymWorkoutAssociation.proposals(
-                    actual(db, actualId),
-                    stored.execution().origin(),
-                    plan,
-                    plan == null
-                            ? java.util.Collections.emptySet()
-                            : occupied(db, GymProgrammeStore.key(plan), actualId),
-                    at);
-        } finally {
-            db.endTransaction();
-        }
+        return shared.proposals(actualId, at);
     }
 
     @Override
     public GymWorkoutAssociation.Decision current(String actualId) {
-        try (var c =
-                read().rawQuery(
-                                "SELECT d.payload FROM strength_association_targets t JOIN"
-                                        + " strength_association_decisions d ON t.decision_id=d.id"
-                                        + " WHERE t.actual_id=?",
-                                new String[] {required(actualId, "actual workout")})) {
-            return c.moveToFirst() ? GymAssociationJson.read(c.getString(0)) : null;
-        }
+        return shared.current(actualId);
     }
 
     @Override
     public GymWorkoutAssociation.Proposal reviewCurrent(String actualId, Instant at) {
-        var db = read();
-        db.beginTransactionNonExclusive();
-        try {
-            var d = current(actualId);
-            if (d == null) return null;
-            var stored = executions.load(actualId);
-            if (stored == null || stored.execution().status() != GymExecution.Status.FINISHED)
-                throw conflict();
-            var p = d.proposal();
-            var review = p.reviewed(actual(db, actualId), stored.execution().origin(), at);
-            if (review.authored()) {
-                GymWorkoutAssociation.validateAuthoredRetainedEvidence(
-                        review,
-                        review.actual(),
-                        stored.execution().origin(),
-                        SqliteStrengthProgrammingRepository.load(
-                                db, p.programmeId(), p.programmeRevision()));
-            } else {
-                GymWorkoutAssociation.validateRetainedEvidence(
-                        review,
-                        review.actual(),
-                        stored.execution().origin(),
-                        programmes.version(p.programmeId(), p.programmeRevision()));
-            }
-            return review;
-        } finally {
-            db.endTransaction();
-        }
+        return shared.reviewCurrent(actualId, at);
     }
 
     @Override
     public GymWorkoutAssociation.Decision decide(GymWorkoutAssociation.Decision decision) {
-        Objects.requireNonNull(decision);
-        String payload = bounded(decision);
-        var db = write();
-        db.beginTransaction();
-        try {
-            try (var c =
-                    db.rawQuery(
-                            "SELECT payload FROM strength_association_decisions WHERE id=?",
-                            new String[] {decision.id()})) {
-                if (c.moveToFirst()) {
-                    var previous = GymAssociationJson.read(c.getString(0));
-                    if (!previous.equals(decision)
-                            || !decision.equals(current(decision.proposal().actual().id())))
-                        throw conflict();
-                    db.setTransactionSuccessful();
-                    return previous;
-                }
-            }
-            var p = decision.proposal();
-            String id = p.actual().id();
-            var stored = executions.load(id);
-            if (stored == null || stored.execution().status() != GymExecution.Status.FINISHED)
-                throw conflict();
-            if (decision.decidedAt().isAfter(Instant.now())) throw conflict();
-            if (decision.choice() == GymWorkoutAssociation.Choice.KEEP_EXTRA && linked(db, id)) {
-                try (var c =
-                        db.rawQuery(
-                                "SELECT programme_key,session_id FROM strength_association_targets"
-                                        + " WHERE actual_id=?",
-                                new String[] {id})) {
-                    if (!c.moveToFirst()
-                            || !key(p).equals(c.getString(0))
-                            || !p.sessionId().equals(c.getString(1))) throw conflict();
-                }
-            }
-            if (p.authored()) {
-                if (decision.choice() == GymWorkoutAssociation.Choice.COUNT_TOWARD_SESSION) {
-                    var reference = SqliteStrengthProgrammingRepository.current(db);
-                    if (reference == null
-                            || reference.owner() != StrengthProgrammingRepository.Owner.AUTHORED
-                            || !key(p).equals(reference.key())) throw conflict();
-                }
-                var plan =
-                        SqliteStrengthProgrammingRepository.load(
-                                db, p.programmeId(), p.programmeRevision());
-                if (decision.choice() == GymWorkoutAssociation.Choice.KEEP_EXTRA)
-                    GymWorkoutAssociation.validateAuthoredRetainedEvidence(
-                            p, actual(db, id), stored.execution().origin(), plan);
-                else
-                    GymWorkoutAssociation.validateAuthoredForAcceptance(
-                            p,
-                            actual(db, id),
-                            stored.execution().origin(),
-                            plan,
-                            occupied(db, key(p), id),
-                            linked(db, id));
-            } else {
-                var plan =
-                        decision.choice() == GymWorkoutAssociation.Choice.COUNT_TOWARD_SESSION
-                                ? programmes.current()
-                                : programmes.version(p.programmeId(), p.programmeRevision());
-                if (decision.choice() == GymWorkoutAssociation.Choice.KEEP_EXTRA)
-                    GymWorkoutAssociation.validateRetainedEvidence(
-                            p, actual(db, id), stored.execution().origin(), plan);
-                else
-                    GymWorkoutAssociation.validateForAcceptance(
-                            p,
-                            actual(db, id),
-                            stored.execution().origin(),
-                            plan,
-                            occupied(db, key(p), id),
-                            linked(db, id));
-            }
-            var row = new ContentValues();
-            row.put("id", decision.id());
-            row.put("actual_id", id);
-            row.put("decided_at", decision.decidedAt().toString());
-            row.put("payload", payload);
-            db.insertOrThrow("strength_association_decisions", null, row);
-            if (decision.choice() == GymWorkoutAssociation.Choice.COUNT_TOWARD_SESSION) {
-                var link =
-                        object(
-                                "id",
-                                id,
-                                "plannedDate",
-                                p.date().toString(),
-                                "gymVersion",
-                                key(p),
-                                "gymSession",
-                                p.sessionId());
-                row = new ContentValues();
-                row.put("kind", "STRENGTH_LINK");
-                row.put("id", id);
-                row.put("payload", link.toString());
-                db.insertWithOnConflict(
-                        "coach_evidence", null, row, SQLiteDatabase.CONFLICT_REPLACE);
-            } else db.delete("coach_evidence", "kind='STRENGTH_LINK' AND id=?", new String[] {id});
-            setCurrent(db, decision);
-            db.setTransactionSuccessful();
-            return decision;
-        } finally {
-            db.endTransaction();
-        }
+        return shared.decide(decision);
     }
 
     private static String key(GymWorkoutAssociation.Proposal p) {
@@ -236,37 +69,6 @@ public final class SqliteGymAssociationRepository extends SqliteStoreAccess
                     "This association snapshot exceeds the supported size. Actual training was"
                             + " preserved.");
         return value;
-    }
-
-    private static StrengthSession actual(SQLiteDatabase db, String id) {
-        try (var c =
-                db.rawQuery(
-                        "SELECT payload FROM strength_sessions WHERE id=?", new String[] {id})) {
-            if (!c.moveToFirst()) throw conflict();
-            try {
-                return CoachingJson.strength(FeatureJson.object(c.getString(0)));
-            } catch (JSONException invalid) {
-                throw FeatureJson.invalid(invalid);
-            }
-        }
-    }
-
-    private static boolean linked(SQLiteDatabase db, String id) {
-        try (var c =
-                db.rawQuery(
-                        "SELECT 1 FROM strength_association_targets WHERE actual_id=? AND"
-                                + " planned_date IS NOT NULL",
-                        new String[] {id})) {
-            return c.moveToFirst();
-        }
-    }
-
-    private static Set<String> occupied(SQLiteDatabase db, String key, String except) {
-        int revisionMarker = key.lastIndexOf(":v");
-        return org.racedaydreams.storage.SqliteGymAssociationsKt.completedGymSessions(
-                new AndroidSqlConnection(() -> db),
-                revisionMarker < 0 ? key : key.substring(0, revisionMarker),
-                except);
     }
 
     private static void setCurrent(SQLiteDatabase db, GymWorkoutAssociation.Decision d) {
@@ -325,23 +127,6 @@ public final class SqliteGymAssociationRepository extends SqliteStoreAccess
                         "SELECT id,payload FROM coach_evidence WHERE kind='STRENGTH_LINK'", null)) {
             while (c.moveToNext()) project(db, c.getString(0), FeatureJson.object(c.getString(1)));
         }
-    }
-
-    static void deleteActual(SQLiteDatabase db, String id) {
-        db.delete("strength_association_targets", "actual_id=?", new String[] {id});
-        db.delete("strength_association_decisions", "actual_id=?", new String[] {id});
-    }
-
-    static void removeLegacyLink(SQLiteDatabase db, String id) {
-        try (var c =
-                db.rawQuery(
-                        "SELECT decision_id FROM strength_association_targets WHERE actual_id=?",
-                        new String[] {id})) {
-            if (c.moveToFirst() && !c.isNull(0))
-                throw new IllegalArgumentException(
-                        "Review the explicit association choice before removing it.");
-        }
-        db.delete("strength_association_targets", "actual_id=?", new String[] {id});
     }
 
     static void clear(SQLiteDatabase db) {

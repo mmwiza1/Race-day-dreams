@@ -1,7 +1,6 @@
 package org.racedaydreams.data;
 
 import static org.racedaydreams.data.GymJsonSupport.*;
-import static org.racedaydreams.storage.SqliteGymAssociationsKt.completedGymSessions;
 
 import android.content.ContentValues;
 import android.content.Context;
@@ -11,7 +10,6 @@ import android.database.sqlite.SQLiteDatabase;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-import org.racedaydreams.domain.coaching.Immutable;
 import org.racedaydreams.domain.strength.GymExecution;
 import org.racedaydreams.domain.strength.GymExecutionRepository;
 import org.racedaydreams.domain.strength.GymProgramme;
@@ -19,6 +17,9 @@ import org.racedaydreams.domain.strength.GymWorkoutDefinition;
 import org.racedaydreams.domain.strength.GymWorkoutSourceValidator;
 import org.racedaydreams.domain.strength.StrengthExercise;
 import org.racedaydreams.domain.strength.StrengthSession;
+import org.racedaydreams.storage.PortableLegacyStrengthFingerprint;
+import org.racedaydreams.storage.SqliteGymExecutionRecords;
+import org.racedaydreams.storage.SqliteGymExecutions;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -30,6 +31,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * Typed gym staging on the shared SQLite connection. Set/event rows are append-only; a list query
@@ -39,7 +41,6 @@ public final class SqliteGymExecutionRepository extends SqliteStoreAccess
         implements GymExecutionRepository {
     public static final int BACKUP_VERSION = 2;
     public static final int MAX_ROW_BYTES = 256 * 1024;
-    private static final String UNFINISHED = "state IN ('ACTIVE','PAUSED','RECOVERY_REQUIRED')";
 
     private record WorkoutKey(String id, int revision) {}
 
@@ -52,223 +53,63 @@ public final class SqliteGymExecutionRepository extends SqliteStoreAccess
 
     private record BlockKey(String slotId, StrengthExercise exercise) {}
 
+    /**
+     * The live workout is staged, finished and read by the same shared code as on iPhone
+     * (PA26-018). This class adds only the IO-thread check and the frozen JSON backup boundary
+     * below.
+     */
+    private final SqliteGymExecutions shared =
+            new SqliteGymExecutions(
+                    new AndroidSqlConnection(this::write),
+                    Instant::now,
+                    PortableLegacyStrengthFingerprint.INSTANCE);
+
     public SqliteGymExecutionRepository(Context context) {
         super(context);
     }
 
     @Override
     public Stored start(GymExecution initial) {
-        Objects.requireNonNull(initial, "initial gym execution");
-        if (initial.status() != GymExecution.Status.ACTIVE
-                || !initial.actualSets().isEmpty()
-                || initial.events().size() != 1
-                || initial.recordedElapsedMillis() != 0
-                || initial.activeMillis() != 0) {
-            throw new IllegalArgumentException("Start with an empty, active gym execution.");
-        }
-        if (initial.source() != null
-                && initial.source().kind() == GymExecution.SourceKind.ACTUAL_SESSION
-                && initial.id().equals(initial.source().id()))
-            throw new IllegalArgumentException("A gym execution cannot repeat itself.");
-        Parts prepared = parts(initial);
-        SQLiteDatabase db = write();
-        db.beginTransaction();
-        try {
-            try (Cursor actual =
-                    db.rawQuery(
-                            "SELECT 1 FROM strength_sessions WHERE id=?",
-                            new String[] {initial.id()})) {
-                if (actual.moveToFirst())
-                    throw new IllegalArgumentException(
-                            "This gym identity already belongs to a completed strength workout.");
-            }
-            Stored existing = load(db, initial.id());
-            if (existing != null) {
-                if (!existing.execution().equals(initial)) throw conflict();
-                db.setTransactionSuccessful();
-                return existing;
-            }
-            if (hasUnfinished(db))
-                throw new IllegalArgumentException(
-                        "Finish or recover the unfinished gym workout before starting another.");
-            if (initial.origin() == GymExecution.Origin.PLANNED)
-                requireUncompleted(db, initial.source(), initial.id());
-            ensureWorkout(db, initial.prescription(), initial.source());
-            insertExecution(db, initial, 1, prepared);
-            db.setTransactionSuccessful();
-            return new Stored(initial, 1);
-        } finally {
-            db.endTransaction();
-        }
+        return shared.start(initial);
     }
 
     @Override
     public Stored load(String id) {
-        SQLiteDatabase db = read();
-        db.beginTransactionNonExclusive();
-        try {
-            Stored stored = load(db, validId(id));
-            db.setTransactionSuccessful();
-            return stored;
-        } finally {
-            db.endTransaction();
-        }
+        return shared.load(id);
     }
 
     /** Bounded membership lookup for recent actual cards; does not hydrate execution evidence. */
-    public java.util.Set<String> finishedActualIds(java.util.List<String> candidates) {
-        if (candidates.size() > 20)
-            throw new IllegalArgumentException("Use a bounded recent page.");
-        var out = new java.util.HashSet<String>();
-        if (candidates.isEmpty()) return out;
-        String placeholders =
-                String.join(",", java.util.Collections.nCopies(candidates.size(), "?"));
-        try (var c =
-                read().rawQuery(
-                                "SELECT id FROM strength_executions WHERE state='FINISHED' AND id"
-                                        + " IN ("
-                                        + placeholders
-                                        + ")",
-                                candidates.toArray(new String[0]))) {
-            while (c.moveToNext()) out.add(c.getString(0));
-        }
-        return java.util.Collections.unmodifiableSet(out);
+    public Set<String> finishedActualIds(List<String> candidates) {
+        return shared.finishedActualIds(candidates);
     }
 
     @Override
     public List<Summary> unfinished() {
-        var out = new ArrayList<Summary>();
-        try (Cursor c =
-                read().rawQuery(
-                                "SELECT"
-                                    + " id,origin,state,title,started_at,recorded_elapsed,active_millis,set_count,revision"
-                                    + " FROM strength_executions WHERE "
-                                        + UNFINISHED
-                                        + " ORDER BY started_at DESC,id",
-                                null)) {
-            while (c.moveToNext())
-                out.add(
-                        new Summary(
-                                c.getString(0),
-                                GymExecution.Origin.valueOf(c.getString(1)),
-                                GymExecution.Status.valueOf(c.getString(2)),
-                                c.getString(3),
-                                Instant.parse(c.getString(4)),
-                                c.getLong(5),
-                                c.getLong(6),
-                                c.getInt(7),
-                                c.getLong(8)));
-        }
-        return Immutable.copyList(out);
+        return shared.unfinished();
     }
 
     public static boolean hasUnfinished(SQLiteDatabase db) {
-        try (Cursor c =
-                db.rawQuery(
-                        "SELECT 1 FROM strength_executions WHERE " + UNFINISHED + " LIMIT 1",
-                        null)) {
-            return c.moveToFirst();
-        }
+        return new SqliteGymExecutionRecords(new AndroidSqlConnection(() -> db)).hasUnfinished();
     }
 
     @Override
     public Stored save(GymExecution snapshot, long expectedRevision) {
-        if (snapshot.status() == GymExecution.Status.FINISHED)
-            throw new IllegalArgumentException("Final gym evidence must use atomic finalisation.");
-        return persist(snapshot, expectedRevision, false);
+        return shared.save(snapshot, expectedRevision);
     }
 
     @Override
     public Stored finish(GymExecution finished, long expectedRevision) {
-        if (finished.status() != GymExecution.Status.FINISHED)
-            throw new IllegalArgumentException(
-                    "Finish the gym execution before finalising its actual evidence.");
-        return persist(finished, expectedRevision, true);
-    }
-
-    private Stored persist(GymExecution next, long expectedRevision, boolean finish) {
-        Objects.requireNonNull(next, "gym execution");
-        if (expectedRevision < 1 || expectedRevision == Long.MAX_VALUE) throw conflict();
-        Parts prepared = parts(next);
-        String actualPayload =
-                finish ? bounded(CoachingJson.strength(next.completedSession())) : null;
-        SQLiteDatabase db = write();
-        db.beginTransaction();
-        try {
-            Stored previous = load(db, next.id());
-            if (previous == null)
-                throw new IllegalArgumentException("The staged gym workout is missing.");
-            if (previous.execution().equals(next)) {
-                if (finish) verifyCompleted(db, next);
-                db.setTransactionSuccessful();
-                return previous;
-            }
-            if (previous.revision() != expectedRevision) throw conflict();
-            GymExecution before = previous.execution();
-            if (before.status() == GymExecution.Status.FINISHED
-                    || before.status() == GymExecution.Status.DISCARDED
-                    || !before.origin().equals(next.origin())
-                    || !Objects.equals(before.prescription(), next.prescription())
-                    || !Objects.equals(before.source(), next.source())
-                    || !before.startedAt().equals(next.startedAt())
-                    || !before.offset().equals(next.offset())
-                    || next.recordedElapsedMillis() < before.recordedElapsedMillis()
-                    || next.activeMillis() < before.activeMillis()
-                    || !GymExecution.setsContinue(before, next)
-                    || !prefix(before.events(), next.events())) throw conflict();
-            ensureWorkout(db, next.prescription(), next.source());
-            if (finish) {
-                if (next.startedAt().isAfter(Instant.now()))
-                    throw new IllegalArgumentException(
-                            "A completed strength session cannot be in the future.");
-                saveActualAndAssociation(db, next, actualPayload);
-            }
-            ContentValues summary = summary(next, expectedRevision + 1, prepared.header());
-            int changed =
-                    db.update(
-                            "strength_executions",
-                            summary,
-                            "id=? AND revision=?",
-                            new String[] {next.id(), Long.toString(expectedRevision)});
-            if (changed != 1) throw conflict();
-            // 0.28 UX26-032: a correction rewrites this execution's set rows in place.
-            boolean corrected = !prefix(before.actualSets(), next.actualSets());
-            if (corrected)
-                db.delete("strength_execution_sets", "execution_id=?", new String[] {next.id()});
-            appendRows(
-                    db,
-                    next,
-                    prepared,
-                    corrected ? 0 : before.actualSets().size(),
-                    before.events().size());
-            db.setTransactionSuccessful();
-            return new Stored(next, expectedRevision + 1);
-        } finally {
-            db.endTransaction();
-        }
-    }
-
-    private static boolean prefix(List<?> before, List<?> after) {
-        return after.size() >= before.size() && before.equals(after.subList(0, before.size()));
+        return shared.finish(finished, expectedRevision);
     }
 
     @Override
     public void saveWorkout(GymWorkoutDefinition workout, GymExecution.SourceReference source) {
-        Objects.requireNonNull(workout, "workout");
-        SQLiteDatabase db = write();
-        db.beginTransaction();
-        try {
-            ensureWorkout(db, workout, source);
-            db.setTransactionSuccessful();
-        } finally {
-            db.endTransaction();
-        }
+        shared.saveWorkout(workout, source);
     }
 
     @Override
     public GymWorkoutDefinition workout(String id, int revision) {
-        WorkoutRow row = workoutRow(read(), validId(id), revision);
-        return row == null ? null : row.definition();
+        return shared.workout(id, revision);
     }
 
     /** Bounded favourite definitions for selection; execution/set/event histories stay unloaded. */
@@ -277,141 +118,22 @@ public final class SqliteGymExecutionRepository extends SqliteStoreAccess
     }
 
     public List<GymWorkoutDefinition> favouriteWorkouts(int limit, int offset) {
-        if (limit < 1 || limit > 50 || offset < 0 || offset > 10000)
-            throw new IllegalArgumentException("Choose a bounded saved-workout page.");
-        var out = new ArrayList<GymWorkoutDefinition>();
-        try (Cursor c =
-                read().rawQuery(
-                                "SELECT w.payload FROM strength_workout_preferences p JOIN"
-                                    + " strength_workout_versions w ON w.workout_id=p.workout_id"
-                                    + " AND w.revision=p.current_revision WHERE p.favourite=1 ORDER"
-                                    + " BY p.workout_id LIMIT ? OFFSET ?",
-                                new String[] {Integer.toString(limit), Integer.toString(offset)})) {
-            while (c.moveToNext())
-                out.add(workoutRow(GymJsonSupport.read(c.getString(0))).definition());
-        }
-        return Immutable.copyList(out);
+        return shared.favourites(limit, offset);
     }
 
-    /**
-     * Explicit repeat selection needs a few actuals, never the athlete's entire workout history.
-     */
+    /** Explicit repeat selection needs a few actuals, never the athlete's entire history. */
     public List<StrengthSession> recentActual(int limit) {
-        if (limit < 1 || limit > 20)
-            throw new IllegalArgumentException("Choose 1–20 recent actual workouts.");
-        var out = new ArrayList<StrengthSession>();
-        String epoch = "CAST(ROUND((julianday(started_at)-2440587.5)*86400000) AS INTEGER)";
-        try (Cursor c =
-                read().rawQuery(
-                                "SELECT payload FROM strength_sessions WHERE "
-                                        + epoch
-                                        + "<=? ORDER BY "
-                                        + epoch
-                                        + " DESC,id LIMIT ?",
-                                new String[] {
-                                    Long.toString(Instant.now().toEpochMilli()),
-                                    Integer.toString(limit)
-                                })) {
-            while (c.moveToNext())
-                out.add(CoachingJson.strength(FeatureJson.object(c.getString(0))));
-        } catch (JSONException invalid) {
-            throw FeatureJson.invalid(invalid);
-        }
-        return Immutable.copyList(out);
+        return shared.recentActual(limit);
     }
 
     @Override
     public List<Preference> preferences() {
-        var out = new ArrayList<Preference>();
-        try (Cursor c =
-                read().rawQuery(
-                                "SELECT workout_id,current_revision,favourite FROM "
-                                        + "strength_workout_preferences ORDER BY workout_id",
-                                null)) {
-            while (c.moveToNext())
-                out.add(new Preference(c.getString(0), c.getInt(1), c.getInt(2) == 1));
-        }
-        return Immutable.copyList(out);
+        return shared.preferences();
     }
 
     @Override
     public void savePreference(Preference preference) {
-        Objects.requireNonNull(preference, "workout preference");
-        SQLiteDatabase db = write();
-        db.beginTransaction();
-        try {
-            if (workoutRow(db, preference.workoutId(), preference.currentRevision()) == null)
-                throw new IllegalArgumentException("The saved workout revision is missing.");
-            ContentValues row = new ContentValues();
-            row.put("workout_id", preference.workoutId());
-            row.put("current_revision", preference.currentRevision());
-            row.put("favourite", preference.favourite() ? 1 : 0);
-            if (db.update(
-                            "strength_workout_preferences",
-                            row,
-                            "workout_id=?",
-                            new String[] {preference.workoutId()})
-                    == 0) db.insertOrThrow("strength_workout_preferences", null, row);
-            db.setTransactionSuccessful();
-        } finally {
-            db.endTransaction();
-        }
-    }
-
-    /** Explicit deletion removes only this terminal execution; repeat templates remain retained. */
-    public void deleteCompleted(String id) {
-        SQLiteDatabase db = write();
-        db.beginTransaction();
-        try {
-            deleteCompleted(db, validId(id));
-            db.delete("strength_sessions", "id=?", new String[] {id});
-            db.delete("coach_evidence", "kind='STRENGTH_LINK' AND id=?", new String[] {id});
-            db.setTransactionSuccessful();
-        } finally {
-            db.endTransaction();
-        }
-    }
-
-    static void deleteCompleted(SQLiteDatabase db, String id) {
-        try (Cursor c =
-                db.rawQuery(
-                        "SELECT state FROM strength_executions WHERE id=?",
-                        new String[] {validId(id)})) {
-            if (c.moveToFirst()
-                    && !c.getString(0).equals("FINISHED")
-                    && !c.getString(0).equals("DISCARDED"))
-                throw new IllegalArgumentException(
-                        "Finish or discard the unfinished gym workout first.");
-        }
-        acknowledgeSourceChange(db, id, null, Instant.now());
-        db.delete("strength_executions", "id=?", new String[] {id});
-    }
-
-    /** Called in the same transaction as an explicitly accepted edit to the completed actual. */
-    static void recordActualEdit(SQLiteDatabase db, StrengthSession edited, Instant at) {
-        Objects.requireNonNull(edited, "edited actual workout");
-        Objects.requireNonNull(at, "edit observation time");
-        boolean staged = false;
-        try (Cursor c =
-                db.rawQuery(
-                        "SELECT state,accepted_actual FROM strength_executions WHERE id=?",
-                        new String[] {edited.id()})) {
-            if (c.moveToFirst()) {
-                staged = true;
-                if (!c.getString(0).equals("FINISHED"))
-                    throw new IllegalArgumentException(
-                            "An unfinished gym execution cannot be replaced by a completed"
-                                    + " workout.");
-                if (!GymAcceptedActualJson.read(FeatureJson.object(c.getString(1)))
-                        .equals(actual(db, edited.id()))) throw conflict();
-            }
-        }
-        acknowledgeSourceChange(db, edited.id(), edited, at);
-        if (!staged) return;
-        ContentValues values = new ContentValues();
-        values.put("accepted_actual", bounded(CoachingJson.strength(edited)));
-        values.put("actual_edited_at", at.toString());
-        db.update("strength_executions", values, "id=?", new String[] {edited.id()});
+        shared.savePreference(preference);
     }
 
     private static Stored load(SQLiteDatabase db, String id) {
@@ -593,26 +315,6 @@ public final class SqliteGymExecutionRepository extends SqliteStoreAccess
         }
     }
 
-    private static WorkoutRow workoutRow(SQLiteDatabase db, String id, int revision) {
-        try (Cursor c =
-                db.rawQuery(
-                        "SELECT payload,source_kind,source_id FROM strength_workout_versions WHERE "
-                                + "workout_id=? AND revision=?",
-                        new String[] {id, Integer.toString(revision)})) {
-            if (!c.moveToFirst()) return null;
-            WorkoutRow row = workoutRow(GymJsonSupport.read(c.getString(0)));
-            if (!row.definition().id().equals(id)
-                    || row.definition().revision() != revision
-                    || !Objects.equals(
-                            row.source() == null ? null : row.source().kind().name(),
-                            c.isNull(1) ? null : c.getString(1))
-                    || !Objects.equals(
-                            row.source() == null ? null : row.source().id(),
-                            c.isNull(2) ? null : c.getString(2))) throw conflict();
-            return row;
-        }
-    }
-
     private static WorkoutRow workoutRow(JSONObject json) {
         fields(json, "definition", "source", "sourceSnapshot");
         var definition = GymWorkoutJson.decode(child(json, "definition"));
@@ -677,44 +379,6 @@ public final class SqliteGymExecutionRepository extends SqliteStoreAccess
                 nullableText(json, "sessionId", 256));
     }
 
-    private static void ensureWorkout(
-            SQLiteDatabase db,
-            GymWorkoutDefinition definition,
-            GymExecution.SourceReference source) {
-        if (definition == null) {
-            if (source != null)
-                throw new IllegalArgumentException("A workout source requires its prescription.");
-            return;
-        }
-        WorkoutRow existing = workoutRow(db, definition.id(), definition.revision());
-        if (existing != null) {
-            if (!existing.definition().equals(definition)) throw conflict();
-            if (source != null && source.kind() == GymExecution.SourceKind.SAVED_WORKOUT) {
-                GymWorkoutSourceValidator.savedWorkout(definition, source, existing.definition());
-            } else if (!Objects.equals(existing.source(), source)) throw conflict();
-            validateProgrammeSource(db, existing);
-            if (existing.source() != null
-                    && existing.source().kind() == GymExecution.SourceKind.ACTUAL_SESSION)
-                validateAvailableSource(
-                        existing,
-                        actual(db, existing.source().id()),
-                        execution(db, existing.source().id()));
-            return;
-        }
-        JSONObject proof = null;
-        if (source != null) {
-            if (source.kind() == GymExecution.SourceKind.SAVED_WORKOUT)
-                throw new IllegalArgumentException("The saved workout revision is missing.");
-            if (source.kind() == GymExecution.SourceKind.PROGRAMME) {
-                programmeDate(db, definition, source);
-            } else {
-                proof = actualSourceProof(db, definition, source);
-            }
-        }
-        WorkoutRow row = new WorkoutRow(definition, source, proof);
-        insertWorkout(db, row);
-    }
-
     private static void insertWorkout(SQLiteDatabase db, WorkoutRow row) {
         ContentValues values = new ContentValues();
         values.put("workout_id", row.definition().id());
@@ -723,60 +387,6 @@ public final class SqliteGymExecutionRepository extends SqliteStoreAccess
         values.put("source_id", row.source() == null ? null : row.source().id());
         values.put("payload", bounded(workoutJson(row)));
         db.insertOrThrow("strength_workout_versions", null, values);
-    }
-
-    private static JSONObject actualSourceProof(
-            SQLiteDatabase db,
-            GymWorkoutDefinition definition,
-            GymExecution.SourceReference source) {
-        StrengthSession actual = actual(db, source.id());
-        if (actual == null)
-            throw new IllegalArgumentException("The actual repeat source is missing.");
-        Stored prior = load(db, source.id());
-        if (prior != null && prior.execution().status() == GymExecution.Status.FINISHED) {
-            try {
-                GymWorkoutSourceValidator.repeatedExecution(definition, source, prior.execution());
-                return repeatProof(
-                        definition, source, "EXECUTION", prior.execution().slots(), actual);
-            } catch (IllegalArgumentException notExecutionStructure) {
-                // An explicit repeat of its actual working exercise list is also supported.
-            }
-        }
-        GymWorkoutSourceValidator.repeatedActual(definition, source, actual);
-        return repeatProof(definition, source, "ACTUAL", definition.slots(), actual);
-    }
-
-    private static GymExecution execution(SQLiteDatabase db, String id) {
-        Stored row = load(db, id);
-        return row == null ? null : row.execution();
-    }
-
-    private static JSONObject repeatProof(
-            GymWorkoutDefinition definition,
-            GymExecution.SourceReference source,
-            String kind,
-            List<GymWorkoutDefinition.Slot> slots,
-            StrengthSession actual) {
-        String fingerprint = fingerprint(actual);
-        return object(
-                "kind",
-                "REPEATED_TEMPLATE",
-                "actualSessionId",
-                source.id(),
-                "definition",
-                GymWorkoutJson.encode(definition),
-                "templateKind",
-                kind,
-                "originalSourceSlots",
-                GymWorkoutJson.slots(slots),
-                "originalSourceFingerprint",
-                fingerprint,
-                "currentSourceFingerprint",
-                fingerprint,
-                "sourceEditedAt",
-                null,
-                "sourceDeletedAt",
-                null);
     }
 
     private static void validateFrozenRepeat(GymWorkoutDefinition definition, JSONObject proof) {
@@ -837,45 +447,6 @@ public final class SqliteGymExecutionRepository extends SqliteStoreAccess
         }
     }
 
-    private static void acknowledgeSourceChange(
-            SQLiteDatabase db, String id, StrengthSession changed, Instant at) {
-        var rows = new ArrayList<WorkoutRow>();
-        try (Cursor c =
-                db.rawQuery(
-                        "SELECT payload FROM strength_workout_versions WHERE"
-                                + " source_kind='ACTUAL_SESSION' AND source_id=?",
-                        new String[] {id})) {
-            while (c.moveToNext()) rows.add(workoutRow(GymJsonSupport.read(c.getString(0))));
-        }
-        if (rows.isEmpty()) return;
-        StrengthSession before = actual(db, id);
-        GymExecution original = execution(db, id);
-        for (WorkoutRow row : rows) {
-            validateAvailableSource(row, before, original);
-            JSONObject proof = row.sourceSnapshot();
-            if (changed == null && !isNull(proof, "sourceDeletedAt")) continue;
-            try {
-                if (changed == null)
-                    proof.put("sourceDeletedAt", at.toString())
-                            .put("currentSourceFingerprint", JSONObject.NULL);
-                else
-                    proof.put("sourceEditedAt", at.toString())
-                            .put("currentSourceFingerprint", fingerprint(changed));
-            } catch (JSONException invalid) {
-                throw FeatureJson.invalid(invalid);
-            }
-            ContentValues values = new ContentValues();
-            values.put("payload", bounded(workoutJson(row)));
-            db.update(
-                    "strength_workout_versions",
-                    values,
-                    "workout_id=? AND revision=?",
-                    new String[] {
-                        row.definition().id(), Integer.toString(row.definition().revision())
-                    });
-        }
-    }
-
     private static String fingerprint(StrengthSession actual) {
         try {
             byte[] digest =
@@ -896,112 +467,6 @@ public final class SqliteGymExecutionRepository extends SqliteStoreAccess
 
     private static void requireFingerprint(String fingerprint) {
         if (!fingerprint.matches("[0-9a-f]{64}")) throw conflict();
-    }
-
-    private static GymProgramme programme(SQLiteDatabase db, GymExecution.SourceReference source) {
-        try (Cursor c =
-                db.rawQuery(
-                        "SELECT payload FROM gym_plan_versions WHERE version_id=?",
-                        new String[] {source.id() + ":v" + source.revision()})) {
-            if (!c.moveToFirst())
-                throw new IllegalArgumentException("The retained programme revision is missing.");
-            return GymProgrammeStore.parse(FeatureJson.object(c.getString(0)));
-        }
-    }
-
-    private static java.time.LocalDate programmeDate(
-            SQLiteDatabase db, GymWorkoutDefinition workout, GymExecution.SourceReference source) {
-        var authored = SqliteStrengthProgrammingRepository.load(db, source.id(), source.revision());
-        if (authored != null)
-            return GymWorkoutSourceValidator.authoredProgramme(workout, source, authored).date();
-        return GymWorkoutSourceValidator.programme(workout, source, programme(db, source)).date();
-    }
-
-    private static void validateProgrammeSource(SQLiteDatabase db, WorkoutRow row) {
-        if (row.source() != null && row.source().kind() == GymExecution.SourceKind.PROGRAMME)
-            programmeDate(db, row.definition(), row.source());
-    }
-
-    private static StrengthSession actual(SQLiteDatabase db, String id) {
-        try (Cursor c =
-                db.rawQuery(
-                        "SELECT payload FROM strength_sessions WHERE id=?", new String[] {id})) {
-            if (!c.moveToFirst()) return null;
-            try {
-                return CoachingJson.strength(FeatureJson.object(c.getString(0)));
-            } catch (JSONException invalid) {
-                throw FeatureJson.invalid(invalid);
-            }
-        }
-    }
-
-    private static void requireUncompleted(
-            SQLiteDatabase db, GymExecution.SourceReference source, String actualId) {
-        if (completedGymSessions(new AndroidSqlConnection(() -> db), source.id(), actualId)
-                .contains(source.sessionId()))
-            throw new IllegalArgumentException("This programmed session is already completed.");
-    }
-
-    private static void saveActualAndAssociation(
-            SQLiteDatabase db, GymExecution finished, String payload) {
-        var source = finished.plannedAssociation();
-        if (source != null) requireUncompleted(db, source, finished.id());
-        StrengthSession existing = actual(db, finished.id());
-        if (existing != null && !existing.equals(finished.completedSession())) throw conflict();
-        if (existing == null) {
-            ContentValues row = new ContentValues();
-            row.put("id", finished.id());
-            row.put("started_at", finished.startedAt().toString());
-            row.put("payload", payload);
-            db.insertOrThrow("strength_sessions", null, row);
-        }
-        if (source != null) {
-            var date = programmeDate(db, finished.prescription(), source);
-            JSONObject expected =
-                    object(
-                            "id",
-                            finished.id(),
-                            "plannedDate",
-                            date.toString(),
-                            "gymVersion",
-                            source.id() + ":v" + source.revision(),
-                            "gymSession",
-                            source.sessionId());
-            try (Cursor c =
-                    db.rawQuery(
-                            "SELECT payload FROM coach_evidence WHERE kind='STRENGTH_LINK' AND"
-                                    + " id=?",
-                            new String[] {finished.id()})) {
-                if (c.moveToFirst()) {
-                    if (!sameLink(FeatureJson.object(c.getString(0)), expected)) throw conflict();
-                    SqliteGymAssociationRepository.project(db, finished.id(), expected);
-                    return;
-                }
-            }
-            ContentValues row = new ContentValues();
-            row.put("kind", "STRENGTH_LINK");
-            row.put("id", finished.id());
-            row.put("payload", bounded(expected));
-            db.insertOrThrow("coach_evidence", null, row);
-            SqliteGymAssociationRepository.project(db, finished.id(), expected);
-        }
-    }
-
-    private static void verifyCompleted(SQLiteDatabase db, GymExecution finished) {
-        if (!finished.completedSession().equals(actual(db, finished.id()))) throw conflict();
-        if (finished.plannedAssociation() != null) {
-            try (Cursor c =
-                    db.rawQuery(
-                            "SELECT payload FROM coach_evidence WHERE kind='STRENGTH_LINK' AND"
-                                    + " id=?",
-                            new String[] {finished.id()})) {
-                if (!c.moveToFirst()) throw conflict();
-                checkLink(
-                        finished,
-                        FeatureJson.object(c.getString(0)),
-                        programmeDate(db, finished.prescription(), finished.source()));
-            }
-        }
     }
 
     private static void checkLink(
@@ -1306,12 +771,6 @@ public final class SqliteGymExecutionRepository extends SqliteStoreAccess
         else if (source == BACKUP_VERSION)
             fields(data, "version", "workouts", "preferences", "executions", "associations");
         else throw new IllegalArgumentException("Unsupported strength engine backup version.");
-    }
-
-    private static String validId(String id) {
-        if (id == null || id.trim().isEmpty() || id.length() > 256)
-            throw new IllegalArgumentException("A stable gym ID is required.");
-        return id;
     }
 
     private static IllegalArgumentException conflict() {
