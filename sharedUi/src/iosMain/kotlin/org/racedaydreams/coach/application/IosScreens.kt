@@ -119,12 +119,28 @@ internal fun IosRouteScreen(
                 services.restore,
                 onRestoreFailed = { services.restoreOutcome(BackupText.restoreFailed(it)) },
                 lastOpened = services.settingsSection,
+                openWidgets = { nav.open(IosRoute.Widgets) },
             ) {
                 CoachButton("Body measurements and protein") { nav.open(IosRoute.Body) }
                 CoachButton("Your shoes") { nav.open(IosRoute.Shoes) }
                 IosHealthControls(session, services, bodyOnly = false)
             }
         }
+        IosRoute.Widgets ->
+            AppleWidgetSettings(state, { nav.open(IosRoute.WidgetSetup(it)) }) {
+                session.services.settings.widgetSetups(
+                    state.widgetSetups.copy(
+                        standard = org.racedaydreams.coach.widgets.WidgetSetup.STANDARD
+                    )
+                ) {}
+            }
+        is IosRoute.WidgetSetup ->
+            AppleWidgetEditor(
+                state,
+                route.id,
+                save = { setups, saved -> session.services.settings.widgetSetups(setups, saved) },
+                back = nav::back,
+            )
         IosRoute.Shoes ->
             SharedShoesScreen(
                 state = state,

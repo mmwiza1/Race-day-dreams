@@ -55,6 +55,12 @@ class SettingsCoordinator<File>(
             org.racedaydreams.domain.settings.DisciplineColours.save(settings, discipline, colour)
         }
 
+    /** 0.31: the standard widget setup and the iPhone's named ones. */
+    fun widgetSetups(setups: org.racedaydreams.coach.widgets.WidgetSetups, onSuccess: () -> Unit) =
+        operations.submit(onSuccess = onSuccess) {
+            org.racedaydreams.coach.widgets.WidgetSetups.save(settings, setups)
+        }
+
     fun exportBackup(file: File) =
         operations.submit(org.racedaydreams.domain.presentation.BackupText.EXPORTED) {
             org.racedaydreams.domain.diagnostics.Diagnostics.measure(

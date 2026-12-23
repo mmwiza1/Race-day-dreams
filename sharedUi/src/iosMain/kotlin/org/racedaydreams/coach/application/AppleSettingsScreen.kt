@@ -51,6 +51,7 @@ fun AppleSettingsScreen(
     onRestore: (ReviewedBackup) -> Unit,
     onRestoreFailed: (String?) -> Unit,
     lastOpened: MutableState<String?>? = null,
+    openWidgets: () -> Unit = {},
     health: @Composable () -> Unit = {},
 ) {
     val state by session.services.operations.state.collectAsState()
@@ -230,6 +231,14 @@ fun AppleSettingsScreen(
                 state.disciplineColours,
                 state.busy,
                 session.services.settings::colour,
+            )
+        }
+        org.racedaydreams.coach.ActionGroup(null) {
+            org.racedaydreams.coach.ActionRow(
+                "Widgets",
+                "What your Home Screen shows, and how it looks",
+                tag = "settings-widgets",
+                onClick = openWidgets,
             )
         }
         ExpandableSection(

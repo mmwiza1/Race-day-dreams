@@ -3,7 +3,7 @@ package org.racedaydreams.coach
 import java.io.File
 import java.time.*
 import kotlin.test.*
-import org.racedaydreams.coach.widgets.TrainingWidget
+import org.racedaydreams.coach.widgets.WidgetSnapshot
 import org.racedaydreams.domain.*
 import org.racedaydreams.domain.activity.*
 import org.racedaydreams.domain.climbing.*
@@ -174,7 +174,7 @@ class Timings031Test {
                 "Calendar month grid (42 days)" to median(2, 5) { grid(state, month) },
                 "Widget snapshot" to
                     median(10, 15) {
-                        TrainingWidget.build(state, today.toEpochDay(), "UTC").encode()
+                        WidgetSnapshot.build(state, today.toEpochDay(), "UTC").encode()
                     },
                 "Strength analytics snapshot" to
                     median(5, 9) { StrengthAnalyticsEngine.snapshot(strength, now) },

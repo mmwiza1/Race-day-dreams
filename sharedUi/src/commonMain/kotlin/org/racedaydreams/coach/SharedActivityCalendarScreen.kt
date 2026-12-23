@@ -50,32 +50,8 @@ fun sharedCalendarEntries(
     val authored = s.authoredGymProgramme
     val entries =
         if (authored == null)
-            CalendarData.withGym(
-                d,
-                today,
-                base,
-                s.gymProgramme,
-                s.gymLinks.values.associate { it.prescribedSessionId() to it.actualSessionId() },
-            )
-        else {
-            val actualIds = s.strengthSessions.map { it.id() }.toSet()
-            val prefix = authored.id() + ":v"
-            val links =
-                s.gymLinks.values
-                    .filter { link ->
-                        val version =
-                            link
-                                .versionKey()
-                                .takeIf { it.startsWith(prefix) }
-                                ?.removePrefix(prefix)
-                                ?.toIntOrNull()
-                        link.actualSessionId() in actualIds &&
-                            version != null &&
-                            version in 1..authored.revision()
-                    }
-                    .associate { it.prescribedSessionId() to it.actualSessionId() }
-            CalendarData.withAuthoredGym(d, today, base, authored, links)
-        }
+            CalendarData.withGym(d, today, base, s.gymProgramme, programmeLinks(s))
+        else CalendarData.withAuthoredGym(d, today, base, authored, programmeLinks(s))
     return withSeason(s, d, today, entries)
 }
 

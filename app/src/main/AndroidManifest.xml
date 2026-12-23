@@ -70,6 +70,47 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/training_widget_medium" />
         </receiver>
+        <receiver android:name=".widgets.DynamicWidget" android:exported="false"
+            android:label="@string/widget_dynamic_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/training_widget_dynamic" />
+        </receiver>
+        <receiver android:name=".widgets.RaceWidget" android:exported="false"
+            android:label="@string/widget_race_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/training_widget_race" />
+        </receiver>
+        <receiver android:name=".widgets.WeekWidget" android:exported="false"
+            android:label="@string/widget_week_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/training_widget_week" />
+        </receiver>
+        <receiver android:name=".widgets.WeekPlanWidget" android:exported="false"
+            android:label="@string/widget_plan_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/training_widget_plan" />
+        </receiver>
+        <receiver android:name=".widgets.BoulderingWidget" android:exported="false"
+            android:label="@string/widget_climb_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/training_widget_climb" />
+        </receiver>
+        <!-- Only the launcher opens this, with a widget number the system has checked. -->
+        <activity android:name=".widgets.WidgetConfigureActivity" android:exported="true" android:theme="@style/AppTheme">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
         <receiver android:name=".coach.strength.GymRestAlarmReceiver" android:exported="false" />
         <service android:name=".recording.RunRecordingService" android:exported="false" android:foregroundServiceType="location|connectedDevice" />
         <activity

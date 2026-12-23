@@ -189,6 +189,8 @@ class SharedCoachSnapshotReader(
                     adjustments = adjustments,
                     climbingSessions = sources.climbingSessions(),
                     plannedClimbs = sources.plannedClimbs(),
+                    climbingProjects = sources.climbingProjects(),
+                    widgetSetups = org.racedaydreams.coach.widgets.WidgetSetups.read(settings),
                     keptNotes =
                         settings
                             .getSetting(CheckInCoordinator.KEPT_NOTES)

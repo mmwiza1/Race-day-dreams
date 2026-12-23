@@ -54,6 +54,8 @@ class SqliteCoachSnapshotSources(
 
     override fun plannedClimbs() = season.climbs()
 
+    override fun climbingProjects() = season.projects()
+
     override fun profileDraft() = profiles.loadDraft()
 
     override fun importWindow() = platform.importWindow()

@@ -43,6 +43,7 @@ fun SettingsScreen(
     weightPermissions: () -> Unit = {},
     healthContext: () -> Unit = {},
     storage: (() -> Unit)? = null,
+    widgets: () -> Unit = {},
     exportComplete: (() -> Unit)? = null,
 ) = CoachPage {
     // Settings keeps its amber identity from the route's theme: a compact title with its mark.
@@ -171,6 +172,15 @@ fun SettingsScreen(
             model.settings::colour,
         )
         AppUpdatesSettings(effects = false)
+    }
+
+    ActionGroup(null) {
+        ActionRow(
+            "Widgets",
+            "What your home screen shows, and how it looks",
+            tag = "settings-widgets",
+            onClick = widgets,
+        )
     }
 
     ExpandableSection(

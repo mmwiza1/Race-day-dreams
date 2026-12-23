@@ -1,1 +1,0 @@
-<TextView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/v" android:includeFontPadding="false" android:ellipsize="end" android:hyphenationFrequency="none" android:breakStrategy="simple" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/>
