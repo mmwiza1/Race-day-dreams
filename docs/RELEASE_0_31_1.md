@@ -18,6 +18,8 @@
 
 ## Fixes
 
+- **Gym programmes that would not open.** With some settings, "Create a gym programme" saved a programme that the app could not open again, and backups failed too. The programme itself was saved correctly, so it opens after this update.
+- Workout explanations no longer use long technical phrases for some exercises.
 - Imported runs with an impossible distance were left out of the weekly chart but still counted in the total. They are now left out of both, and the page says so.
 - In a small widget with no room for a second session, the heading now says how many more there are.
 

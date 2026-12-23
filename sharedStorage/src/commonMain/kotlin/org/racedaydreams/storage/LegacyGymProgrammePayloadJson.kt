@@ -7,6 +7,7 @@ import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.storage.StoredJson.array
 import org.racedaydreams.storage.StoredJson.integer
 import org.racedaydreams.storage.StoredJson.number
+import org.racedaydreams.storage.StoredJson.prose
 import org.racedaydreams.storage.StoredJson.required
 import org.racedaydreams.storage.StoredJson.requiredInteger
 import org.racedaydreams.storage.StoredJson.row
@@ -116,7 +117,7 @@ object LegacyGymProgrammePayloadJson {
                             p.requiredInteger("minRpe"),
                             p.requiredInteger("maxRpe"),
                             p.requiredInteger("rest"),
-                            p.required("intent"),
+                            p.prose("intent"),
                             p.number("referenceKg"),
                         )
                     }
@@ -125,7 +126,7 @@ object LegacyGymProgrammePayloadJson {
                     StoredDate.parse(session.required("date")),
                     session.required("title"),
                     exercises,
-                    session.required("explanation"),
+                    session.prose("explanation"),
                 )
             }
         return GymProgramme(

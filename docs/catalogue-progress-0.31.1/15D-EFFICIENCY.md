@@ -13,7 +13,9 @@ Other savings, none of which removes a check:
 | Device-independent tests run in one Android job | Ran three times with the same answer |
 | Lint and the release build run in one Android job | Ran three times |
 | The publish job relies on the guide check it already requires | Ran it again |
-| iPhone packaging on Apple silicon | Intel; 42 minutes, the slowest job |
+
+**Tried and undone:** iPhone packaging on Apple silicon. It needed the same scarce Macs as the iPhone tests, and GitHub
+cancelled it before it started, twice. It is back on Intel, where it takes about 42 minutes alongside the other jobs.
 
 **A gap closed:** ready pull requests did not run the shared Kotlin tests on the JVM, including the coaching simulations. Only
 the draft check did, and checkpoint pushes skip that. They are now part of the required Android suite.

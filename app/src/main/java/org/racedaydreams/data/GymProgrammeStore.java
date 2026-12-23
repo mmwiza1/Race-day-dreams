@@ -328,7 +328,7 @@ public final class GymProgrammeStore {
                                     FeatureJson.requiredInteger(e, "minRpe"),
                                     FeatureJson.requiredInteger(e, "maxRpe"),
                                     FeatureJson.requiredInteger(e, "rest"),
-                                    FeatureJson.required(e, "intent"),
+                                    FeatureJson.prose(e, "intent"),
                                     FeatureJson.number(e, "referenceKg")));
                 }
                 sessions.add(
@@ -337,7 +337,7 @@ public final class GymProgrammeStore {
                                 LocalDate.parse(FeatureJson.required(row, "date")),
                                 FeatureJson.required(row, "title"),
                                 exercises,
-                                FeatureJson.required(row, "explanation")));
+                                FeatureJson.prose(row, "explanation")));
             }
             var tradeoffs = new ArrayList<String>();
             a = j.getJSONArray("tradeoffs");

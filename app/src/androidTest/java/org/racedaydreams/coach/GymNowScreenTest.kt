@@ -523,6 +523,11 @@ class GymNowScreenTest {
             enter("Actual load · kg", "82.5")
             compose.onNodeWithTag("strength-set-entry").performScrollTo().assertIsDisplayed()
             reviewCapture("large-workout-current-set")
+            // The keyboard closing and the PB marks arriving both move the list, so settle them
+            // first. Every saved set must then be reachable.
+            androidx.test.espresso.Espresso.closeSoftKeyboard()
+            await { model.state.value.recognised.any { it.exerciseId() == "back-squat" } }
+            compose.waitForIdle()
             (1..4).forEach {
                 // Only the selected exercise's sets are listed; earlier ones may repeat a number.
                 compose

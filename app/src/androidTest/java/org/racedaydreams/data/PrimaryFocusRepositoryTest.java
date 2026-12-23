@@ -106,6 +106,41 @@ public final class PrimaryFocusRepositoryTest extends AndroidTestCase {
         assertEquals("record", settings.getSetting("starting.path"));
     }
 
+    /** Versions up to 0.31 saved a longer explanation than they could read back. */
+    public void testProgrammeWithALongExplanationOpensAndBacksUp() throws Exception {
+        GymProgramme base = programme();
+        var first = base.sessions().get(0);
+        var sessions = new java.util.ArrayList<>(base.sessions());
+        sessions.set(
+                0,
+                new GymProgramme.Session(
+                        first.id(),
+                        first.date(),
+                        first.title(),
+                        first.exercises(),
+                        "word ".repeat(100)));
+        GymProgramme programme =
+                new GymProgramme(
+                        base.id(),
+                        base.version(),
+                        base.createdAt(),
+                        base.reason(),
+                        base.settings(),
+                        base.start(),
+                        base.end(),
+                        sessions,
+                        base.tradeoffs());
+        GymProgrammeStore gym = new GymProgrammeStore(getContext());
+        gym.save(programme);
+        assertEquals(programme, gym.current());
+        BackupManager manager = new BackupManager(getContext(), store);
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        manager.exportTo(output);
+        gym.disable();
+        manager.restoreFrom(new ByteArrayInputStream(output.toByteArray()));
+        assertEquals(programme, gym.current());
+    }
+
     public void testBackupWithoutExplicitFocusRestoresLegacyChoiceInsteadOfKeepingNewerFocus()
             throws Exception {
         settings.putSetting("starting.path", "hybrid");

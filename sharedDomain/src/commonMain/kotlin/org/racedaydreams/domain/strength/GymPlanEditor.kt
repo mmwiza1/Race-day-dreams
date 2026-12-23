@@ -5,6 +5,8 @@ import org.racedaydreams.domain.time.*
 
 /** Runner-requested edits create a new immutable version, leaving regular availability intact. */
 object GymPlanEditor {
+    private const val CHOSEN = "Runner chose this alternative. "
+
     @JvmStatic
     fun move(
         original: GymProgramme,
@@ -98,7 +100,7 @@ object GymPlanEditor {
                         found = true
                         e.copy(
                             exerciseId = replacement,
-                            intent = "Runner chose this alternative. " + e.intent(),
+                            intent = CHOSEN + e.intent().removePrefix(CHOSEN),
                             referenceLoadKg = null,
                         )
                     } else e

@@ -77,6 +77,12 @@ final class FeatureJson {
         if (value == null || value.trim().isEmpty() || value.length() > 256) throw new IllegalArgumentException("Invalid " + key);
         return value;
     }
+    /** App-written sentences, which are longer than the 256 characters allowed for names and IDs. */
+    static String prose(JSONObject j, String key) throws JSONException {
+        String value = text(j, key);
+        if (value == null || value.trim().isEmpty() || value.length() > 10000) throw new IllegalArgumentException("Invalid " + key);
+        return value;
+    }
     static IllegalArgumentException invalid(Exception e) { return new IllegalArgumentException("Stored or backup data is invalid. No data was replaced.", e); }
 
     static JSONObject activity(ActivityRecord a) {
