@@ -1,8 +1,8 @@
 # 0.30 implementation and validation report
 
-Draft PR [#86](https://github.com/mmwiza1/Race-day-dreams/pull/86), branch
-`feature/0.30-hybrid-coaching-bouldering`, from 0.29.0-test1 / 44. Release candidate 0.30.0-test1 / 45;
-publication results are recorded in `PUBLICATION_EVIDENCE.md` once it is published. Per finding: [REMEDIATION_REGISTER.md](REMEDIATION_REGISTER.md). Policy and sources:
+PR [#86](https://github.com/mmwiza1/Race-day-dreams/pull/86), branch
+`feature/0.30-hybrid-coaching-bouldering`, from 0.29.0-test1 / 44. Published as 0.30.0-test1 / 45:
+[PUBLICATION_EVIDENCE.md](PUBLICATION_EVIDENCE.md). Per finding: [REMEDIATION_REGISTER.md](REMEDIATION_REGISTER.md). Policy and sources:
 [POLICY_DECISIONS.md](POLICY_DECISIONS.md). Data: [ARCHITECTURE_NOTES.md](ARCHITECTURE_NOTES.md).
 Simulations: [simulation/README.md](simulation/README.md). Figures: [MEASUREMENTS.md](MEASUREMENTS.md).
 Renders: [screenshots/README.md](screenshots/README.md). Device and release checks:
@@ -120,7 +120,10 @@ colour of the race note.
 **Existing tests changed.** None was removed or loosened. Five retained plans changed with the running
 policy; each changed week was read first ([simulation/README.md](simulation/README.md)).
 
-### Not executed
+### Not executed locally
+
+Release CI and the publication run later covered the first three; see PUBLICATION_EVIDENCE.md. Physical
+devices remain.
 
 - **iOS:** nothing was linked or run. Release CI must build it and run the simulator tests.
 - **Release CI:** API 35 and 36, the optimised build and canonical screenshots.

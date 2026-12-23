@@ -1,9 +1,9 @@
 # 0.30 remediation register
 
-Draft PR [#86](https://github.com/mmwiza1/Race-day-dreams/pull/86). Sources: technical audit PR #72
+Published in 0.30.0-test1 / 45 ([evidence](PUBLICATION_EVIDENCE.md)). PR [#86](https://github.com/mmwiza1/Race-day-dreams/pull/86). Sources: technical audit PR #72
 (`619465d6`) and interactive audit PR #73 (`ba9a1899`). "Resolved" means implemented and tested in
-software. Nothing here has been checked on a physical device. The shared iOS Kotlin type-checks locally
-for `ios_arm64`; it has **not been linked or run**, which needs release CI.
+software. Release CI compiled and linked the iOS app and ran its shared and simulator tests. Nothing here
+has been checked on a physical device.
 Shot numbers refer to [screenshots/README.md](screenshots/README.md).
 
 | Ref | Sev. | Reproduced in 0.29; root cause | Change and why | Tests | Commits | Platform | Shots | Disposition | Limits and device checks |
@@ -42,4 +42,4 @@ PA26-025 (0.27) is preserved: its rules run for every race in the season, in `Ra
 
 USER-BUG-001, Android 17, physical GPS permission, Android widget device acceptance, iOS widget
 distribution, physical TalkBack and VoiceOver, physical performance, iOS recording recovery, Apple CI
-reliability debt, PA26-003 and PA26-004 residual limits, and the exercise and conditioning backlog.
+reliability debt, the Android test isolation debt (PUBLICATION_EVIDENCE), PA26-003 and PA26-004 residual limits, and the exercise and conditioning backlog.

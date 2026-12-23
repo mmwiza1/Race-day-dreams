@@ -15,21 +15,26 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.30.0-test1 / 45 approved, release validation in progress
+## Current checkpoint — 0.30.0-test1 / 45 published and verified
 
-- Draft [PR #86](https://github.com/mmwiza1/Race-day-dreams/pull/86), branch
-  `feature/0.30-hybrid-coaching-bouldering`, every commit `[skip ci]`. 13A, 13B and 13C are complete. The
-  owner conditionally approved validation, merge and publication with a final review; its fixes are in
-  the register under "Final review".
-- Start with `docs/hybrid-coaching-0.30/IMPLEMENTATION_REPORT.md`; the register, policy decisions,
-  architecture notes, simulations, measurements, screenshots and acceptance checklists sit beside it.
-- Schema 21 and backup 15. Local tests pass. iOS Kotlin type-checks on Linux (Kotlin/Native 2.1.21,
-  SQLite interop stubbed) but has not been linked or run. Nothing has been checked on a physical device.
+- PR #86 merged as `25adabc31`; PR #88 (release notes only) as `07faa8469`, the published commit. `main` run
+  51191177861 published the Latest Development Build after the signed 44 → 45 upgrade passed (68 rows, every
+  preference and 2 diagnostic events kept, schema 20 → 21, 0 FK violations). APK `5fcaf77f…4bb0`,
+  29,974,647 bytes, certificate `e7af758a…929d`. Full evidence:
+  `docs/hybrid-coaching-0.30/PUBLICATION_EVIDENCE.md`; the report, register, policy decisions, architecture
+  notes and simulations sit beside it.
+- Outstanding: physical-device acceptance (`docs/hybrid-coaching-0.30/ACCEPTANCE_CHECKLISTS.md`) and all
+  carried-over items (USER-BUG-001, Android 17, GPS permission, widgets, iOS widget distribution, device
+  accessibility and performance, iOS recording recovery, Apple CI reliability debt). PA26-003 and PA26-004
+  stay Mitigated.
+- Test debt: 23 Android test files delete the database file directly, so a late background read can crash the
+  next test. Clear through the shared database instead.
+- Before merging a release, run `python3 scripts/test-release-notes.py`: it renders the current notes.
 - A schema or coaching-policy change needs the Android `data` package, the Java suites and
   `scripts/test-android-gate.py` run as well: each caught something here that the JVM tests did not.
-- **Next:** follow the release section of ACCEPTANCE_CHECKLISTS.md for 0.30.0-test1 / 45,
-  with the authentic signed 44 → 45 upgrade and a clean merge title and body without skip markers.
-  Do not begin 0.31.
+- GitHub often has no free macOS runner; an Apple job cancelled with "not acquired by Runner" is re-run on the
+  same commit.
+- **Next:** await owner device checks and instructions. Do not begin 0.31 without authorisation.
 
 ## Previous checkpoint — 0.29.0-test1 / 44 published and verified
 

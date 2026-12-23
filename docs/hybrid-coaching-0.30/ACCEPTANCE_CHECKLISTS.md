@@ -19,22 +19,24 @@
       are separate accessibility nodes (unchanged since before 0.30, seen in a 0.30 test). Confirm the
       button is announced with its name.
 - [ ] Largest text size on the same screens.
-- [ ] iPhone: every item above. No iOS code from 0.30 has run yet.
+- [ ] iPhone: every item above. 0.30 has run only in the iOS simulator.
 
 Carried over: every item listed under "Still open" in the remediation register, and the 0.28 and
 0.29 device checks.
 
-## Proposed release acceptance (after owner approval)
+## Release acceptance (completed 23 December 2026)
 
-- [ ] Version 0.30.0-test1 / 45 in one commit, with `docs/RELEASE_0_30_0.md`.
-- [ ] Full release CI green on the exact head: Android API 28/35/36, optimised build, canonical
+Evidence: [PUBLICATION_EVIDENCE.md](PUBLICATION_EVIDENCE.md).
+
+- [x] Version 0.30.0-test1 / 45 in one commit, with `docs/RELEASE_0_30_0.md`.
+- [x] Full release CI green on the exact head: Android API 28/35/36, optimised build, canonical
       screenshots, Apple device compile, shared tests (including `AppleSeasonRepositoryTest`) and
       simulator UI tests.
-- [ ] Every iOS source changed here builds and links in Xcode (type-checked locally only): `IosRoute`, `IosScreens`, `AppleCalendar`,
+- [x] Every iOS source changed here builds and links in Xcode (type-checked locally only): `IosRoute`, `IosScreens`, `AppleCalendar`,
       `AppleRunningPlan`, `AppleRunningToday`, `AppleCoachSession`.
-- [ ] Signed in-place upgrade from the published 0.29.0-test1 / 44 APK: schema 20 → 21, every row and
+- [x] Signed in-place upgrade from the published 0.29.0-test1 / 44 APK: schema 20 → 21, every row and
       setting kept, the saved race copied into the season, 0 foreign-key violations.
-- [ ] A 0.29 backup restores on 45; a 0.30 backup round-trips; a failed restore changes nothing.
-- [ ] Canonical screenshots changed by 0.30 are reviewed one by one before they are accepted.
-- [ ] Merge with an explicit clean title and body and no CI-skip marker; confirm publication starts.
-- [ ] Published APK, IPA, checksums, certificate and update manifest verified; sizes compared to 44.
+- [x] A format 14 backup (the 0.29 format; the test file was written by 0.28) restores on 45; a 0.30 backup round-trips; a failed restore changes nothing.
+- [x] Canonical screenshots changed by 0.30 are reviewed one by one before they are accepted.
+- [x] Merge with an explicit clean title and body and no CI-skip marker; confirm publication starts.
+- [x] Published APK, IPA, checksums, certificate and update manifest verified; sizes compared to 44.
