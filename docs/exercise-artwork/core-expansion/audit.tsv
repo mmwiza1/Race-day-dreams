@@ -24,7 +24,7 @@ number	group	request	disposition	existing_ids	proposed_id	rationale
 23	C	Pallof press with overhead reach	new	pallof-press	pallof-press-overhead-reach	Chest press continues into a vertical arm reach without cable-driven rotation or lumbar extension.
 24	C	Stability ball plank knee tuck	new	swiss-ball-leg-curl,high-plank	stability-ball-plank-knee-tuck	Prone hand support and knee tuck on ball differ from supine hamstring curl.
 25	C	Bear plank	covered	bear-plank		Existing static knee-hover guide and duration profile match the owner specification.
-26	C	Medicine ball squeeze bear plank	clarify	bear-plank	medicine-ball-squeeze-bear-plank	Squeeze and hover are confirmed. Knee versus distal-thigh ball position and suitable diameter need confirmation before art.
+26	C	Medicine ball squeeze bear plank	new	bear-plank	medicine-ball-squeeze-bear-plank	Sustained knee adduction adds a distinct task to the hover.
 27	D	Side plank hip dips	equivalent	side-plank-hip-lift		Existing side plank hip lift covers dip-and-return. Add exact alias distinct from bilateral forearm plank hip dip.
 28	D	Side plank reach-through	new	side-plank,plank-hip-dip	side-plank-reach-through	Controlled thoracic rotation with upper arm passing under torso.
 29	D	Side plank with dynamic leg raise	new	side-plank,side-plank-hip-lift	side-plank-leg-raise	Top-leg abduction and repeated return with stable pelvis, distinct from static star.
@@ -33,7 +33,7 @@ number	group	request	disposition	existing_ids	proposed_id	rationale
 32	D	Low-to-high cable lift	new	pallof-press,russian-twist	low-to-high-cable-lift	Standing diagonal low-to-high movement with hip pivot and cross-body reach. Different direction and base from 31.
 33	D	Dumbbell side bend	new	suitcase-carry,heel-touch-crunch	dumbbell-side-bend	Standing controlled lateral flexion against a single load, distinct from resisting lateral flexion.
 34	D	Supine windshield wipers	new	lying-windshield-wipers	supine-windshield-wiper-strength	Proposed bent-knee airborne pair for controlled trunk rotation. Existing mobility exercise keeps both feet on the floor.
-35	E	Single-leg raises	clarify	hanging-leg-raise,dead-bug	supine-single-leg-raise	Prepare floor-based sagittal candidate. Confirm which leg and whether contralateral leg is straight or bent before art.
+35	E	Single-leg raises	new	hanging-leg-raise,dead-bug	supine-single-leg-raise	Floor support and a stationary extended leg distinguish this from hanging and alternating kicks.
 36	E	Reverse crunch	covered	reverse-crunch		Existing pelvis curls off the floor. Preserve supplied guide, art and reps.
 37	E	Flutter kicks	new	anchored-band-flutter-kick	flutter-kick	Bodyweight alternating vertical leg kicks with no band or anchor, a genuine home option.
 38	E	Scissor kicks	new	anchored-band-flutter-kick,dead-bug	scissor-kick	Horizontal open-and-cross action, alternating which straight leg crosses on top.
@@ -45,7 +45,7 @@ number	group	request	disposition	existing_ids	proposed_id	rationale
 44	E	L-sit	new	hanging-leg-raise	l-sit	Hands support a static parallel-bar seat with legs extended. Distinct loading from hanging.
 45	E	Tuck L-sit	new	hanging-knee-raise	tuck-l-sit	Same support but knees bent, a meaningful duration progression stage with different difficulty.
 46	E	Strict toes-to-bar	discoverability	toes-to-bar		Current guide uses a straight-arm hang, controlled curl and reset. Add strict wording/alias and explicit no kip, no new ID or illustration.
-47	E	Alternating Cross-Body Medicine Ball Hollow Press	clarify	medicine-ball-dead-bug,oblique-crunch	alternating-cross-body-medicine-ball-hollow-press	Head elevated and opposite contact confirmed. Free limb trajectory and ball hand-off remain ambiguous. Specification only until verified.
+47	E	Alternating Cross-Body Medicine Ball Hollow Press	new	medicine-ball-dead-bug,oblique-crunch	alternating-cross-body-medicine-ball-hollow-press	Continuous diagonal handoff under sustained trunk flexion differs from a stationary dead bug.
 48	F	Prone trunk extension	new	back-extension-forty-five-degree	prone-trunk-extension	Small prone floor lift through trunk with pelvis and legs supported, distinct from bench hip extension.
 49	F	Alternating superman	new	bird-dog,back-extension-forty-five-degree	alternating-superman	Prone contralateral arm and leg lifts, pelvis supports body on floor.
 50	F	Sorensen hold	new	back-extension-forty-five-degree	sorensen-hold	Static horizontal trunk endurance with secured feet and pelvis on a horizontal support.

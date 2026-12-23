@@ -2390,13 +2390,93 @@
       "number": 26,
       "group": "C",
       "request": "Medicine ball squeeze bear plank",
-      "disposition": "clarify",
+      "disposition": "new",
       "existing_ids": [
         "bear-plank"
       ],
       "proposed_id": "medicine-ball-squeeze-bear-plank",
-      "rationale": "Squeeze and hover are confirmed. Knee versus distal-thigh ball position and suitable diameter need confirmation before art.",
-      "specification_reference": "OWNER_QUESTIONS.md"
+      "rationale": "Sustained knee adduction adds a distinct task to the hover.",
+      "specification_reference": "OWNER_QUESTIONS.md",
+      "specification": {
+        "display_name": "Medicine Ball Squeeze Bear Plank",
+        "aliases": [
+          "Bear Hover with Ball Squeeze"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [
+          "MEDICINE_BALL"
+        ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "MEDICINE_BALL"
+            ]
+          }
+        ],
+        "training_purposes": [
+          "isometric anti-extension",
+          "hip adduction"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "obliques",
+            "rectus_abdominis",
+            "adductors"
+          ],
+          "secondary": [
+            "deltoid_anterior",
+            "triceps",
+            "quadriceps"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
+        },
+        "measurement": {
+          "profile": "DURATION",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "Time the continuous hover in seconds.",
+          "load_definition": "No logged load."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "Manual after control of regression. Lower immediately if the ball slips or knee or wrist discomfort develops.",
+        "automatic_generation": "manual_only",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
+        },
+        "guide": {
+          "overview": "Isometric anti-extension and hip adduction.",
+          "setup": "On hands and knees, stack shoulders over palms and hips over knees. Tuck toes. Fit a manageable medicine ball between the knees without forcing the hips apart. No fixed mass or diameter.",
+          "steps": [
+            "Squeeze inward and push through hands and toes.",
+            "Hover both knees just clear of the floor with the ball suspended and trunk neutral.",
+            "Maintain pressure until the timed hold ends. Lower the knees before removing the ball."
+          ],
+          "breathing": "Breathe evenly behind the brace.",
+          "cues_and_errors": [
+            "Avoid thigh placement, high hips or resting on the ball."
+          ],
+          "safety": "Lower immediately if the ball slips or knee or wrist discomfort develops.",
+          "progression": "Extend the clean hold.",
+          "regression": "Practise an unloaded bear hover."
+        }
+      },
+      "artwork": {
+        "asset": "assets/guide_medicine_ball_squeeze_bear_plank.webp",
+        "status": "author-reviewed; owner approval pending"
+      }
     },
     {
       "number": 27,
@@ -3275,14 +3355,88 @@
       "number": 35,
       "group": "E",
       "request": "Single-leg raises",
-      "disposition": "clarify",
+      "disposition": "new",
       "existing_ids": [
         "hanging-leg-raise",
         "dead-bug"
       ],
       "proposed_id": "supine-single-leg-raise",
-      "rationale": "Prepare floor-based sagittal candidate. Confirm which leg and whether contralateral leg is straight or bent before art.",
-      "specification_reference": "OWNER_QUESTIONS.md"
+      "rationale": "Floor support and a stationary extended leg distinguish this from hanging and alternating kicks.",
+      "specification_reference": "OWNER_QUESTIONS.md",
+      "specification": {
+        "display_name": "Supine Single-Leg Raise",
+        "aliases": [
+          "Lying Single Leg Raise"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
+        "training_purposes": [
+          "controlled hip flexion",
+          "pelvic stability"
+        ],
+        "difficulty": "beginner",
+        "muscle_map": {
+          "primary": [
+            "hip_flexors"
+          ],
+          "secondary": [
+            "rectus_abdominis",
+            "quadriceps",
+            "obliques"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "EACH_SIDE",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "EACH_SIDE. Count complete lifts per leg even when alternating.",
+          "load_definition": "No logged load."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "Manual after control of regression. Stop short of hip pinching or loss of pelvic control.",
+        "automatic_generation": "manual_only",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
+        },
+        "guide": {
+          "overview": "Controlled hip flexion and pelvic stability.",
+          "setup": "Lie face up with arms alongside the body, head supported and both legs long on the floor.",
+          "steps": [
+            "Keep one heel down with its leg extended.",
+            "Lift the other comfortably straight leg from the hip until the pelvis would start to move.",
+            "Lower slowly to the floor. Repeat on that side or alternate after each return."
+          ],
+          "breathing": "Exhale lifting and inhale lowering.",
+          "cues_and_errors": [
+            "Avoid locking the knee, arching the back or fluttering the feet."
+          ],
+          "safety": "Stop short of hip pinching or loss of pelvic control.",
+          "progression": "Slow the descent.",
+          "regression": "Use a smaller lift."
+        }
+      },
+      "artwork": {
+        "asset": "assets/guide_supine_single_leg_raise.webp",
+        "status": "author-reviewed; owner approval pending"
+      }
     },
     {
       "number": 36,
@@ -4308,14 +4462,93 @@
       "number": 47,
       "group": "E",
       "request": "Alternating Cross-Body Medicine Ball Hollow Press",
-      "disposition": "clarify",
+      "disposition": "new",
       "existing_ids": [
         "medicine-ball-dead-bug",
         "oblique-crunch"
       ],
       "proposed_id": "alternating-cross-body-medicine-ball-hollow-press",
-      "rationale": "Head elevated and opposite contact confirmed. Free limb trajectory and ball hand-off remain ambiguous. Specification only until verified.",
-      "specification_reference": "OWNER_QUESTIONS.md"
+      "rationale": "Continuous diagonal handoff under sustained trunk flexion differs from a stationary dead bug.",
+      "specification_reference": "OWNER_QUESTIONS.md",
+      "specification": {
+        "display_name": "Alternating Cross-Body Medicine Ball Hollow Press",
+        "aliases": [
+          "Cross Body Ball Hollow Press"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [
+          "MEDICINE_BALL"
+        ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "MEDICINE_BALL"
+            ]
+          }
+        ],
+        "training_purposes": [
+          "anti-extension",
+          "anti-rotation"
+        ],
+        "difficulty": "advanced",
+        "muscle_map": {
+          "primary": [
+            "rectus_abdominis",
+            "obliques"
+          ],
+          "secondary": [
+            "hip_flexors",
+            "pectorals",
+            "deltoid_anterior"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ],
+          "side_behavior": "Display both sides for the complete exercise. State the working side or diagonal in the phase cues."
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "One press is one total rep. Sixteen total means eight each. No separate side entry.",
+          "load_definition": "Optional ball mass as context only."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "Manual after control of regression. Shorten the reach if the back arches. Secure the ball and stop for neck strain.",
+        "automatic_generation": "manual_only",
+        "analytics": {
+          "comparable_pb": "progress history only",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
+        },
+        "guide": {
+          "overview": "Anti-extension and anti-rotation.",
+          "setup": "Lie face up. Bring knees in and cradle the ball against the thighs. Curl head and shoulders up and maintain that position.",
+          "steps": [
+            "Press right palm and left upper thigh into the ball while extending left arm overhead and right leg away.",
+            "Keep pressure as left hand and right thigh join. Establish their grip before releasing the original pair in one continuous motion.",
+            "Press left palm into right thigh through the ball. Extend right arm and left leg. Alternate without dropping the shoulders."
+          ],
+          "breathing": "Exhale into each press and inhale through the exchange.",
+          "cues_and_errors": [
+            "Avoid twisting, pausing, throwing or rolling the ball."
+          ],
+          "safety": "Shorten the reach if the back arches. Secure the ball and stop for neck strain.",
+          "progression": "Lengthen the free leg reach with ribs controlled.",
+          "regression": "Practise a short-lever hollow hold without the ball."
+        }
+      },
+      "artwork": {
+        "asset": "assets/guide_alternating_cross_body_medicine_ball_hollow_press.webp",
+        "status": "author-reviewed; owner approval pending"
+      }
     },
     {
       "number": 48,

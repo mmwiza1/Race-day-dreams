@@ -1,15 +1,15 @@
-# Movement specifications awaiting confirmation
+# Owner decisions resolved
 
-## Medicine ball squeeze bear plank
+All three definitions confirmed. Visual approval remains open.
 
-Start in a bear plank with hands under shoulders, toes grounded and knees bent around 90 degrees hovering slightly above the floor. Squeeze a suitably small ball actively between the inner legs. Neither knees nor bodyweight rest on the ball. Hold with a neutral trunk and steady breathing. Lower knees and remove the ball safely to exit. Proposed static duration, no external load-based analytics. Direct targets are `obliques`, `rectus_abdominis` and `adductors`. Supporting regions are `deltoid_anterior`, `triceps` and `quadriceps`. Manual setting after unweighted bear plank competence. Confirm whether contact is between the knees or between the lower thighs and the approximate ball diameter. That changes whether both knees can hover without floor contact, so there is no final artwork.
+## [Medicine Ball Squeeze Bear Plank](assets/guide_medicine_ball_squeeze_bear_plank.webp)
 
-## Alternating Cross-Body Medicine Ball Hollow Press
+On hands and knees, stack shoulders over palms and hips over knees. Tuck toes. Fit a manageable medicine ball between the knees without forcing the hips apart. No fixed mass or diameter. Squeeze inward and push through hands and toes. Hover both knees just clear of the floor with the ball suspended and trunk neutral. Maintain pressure until the timed hold ends. Lower the knees before removing the ball. Time the continuous hover in seconds. Single hold.
 
-Confirmed end contacts are left palm pressing the ball into right upper thigh and right palm pressing it into left upper thigh. The athlete's head and shoulders stay elevated through alternation. Keep rib-to-pelvis control and a comfortable reach. The proposed three-frame layout needs one view of each contact and one transition, from a high three-quarter angle that reveals all four limbs. Confirm where the unused hand and free leg extend and whether the ball is held by both hands, rolls, or stays in one hand momentarily during transfer. No moving-ball path or transitional posture is drawn until established.
+## [Supine Single-Leg Raise](assets/guide_supine_single_leg_raise.webp)
 
-Recommend one completed contralateral pressure as one total rep. If 16 is total, show eight contacts per side. Confirm whether the owner's 16 meant total or per side. Optional recorded ball mass is context only, with no 1RM or weighted tonnage. The proposed map highlights bilateral `rectus_abdominis` and `obliques` overall and supporting `hip_flexors` and `pectorals`. Manual-only until the transition and repeatable range are specified. Regression is an unweighted short-lever hollow hold or the separately defined stationary-ball dead bug.
+Lie face up with arms alongside the body, head supported and both legs long on the floor. Keep one heel down with its leg extended. Lift the other comfortably straight leg from the hip until the pelvis would start to move. Lower slowly to the floor. Repeat on that side or alternate after each return. EACH_SIDE. Count complete lifts per leg even when alternating. Bottom to top and back.
 
-## Single-leg raises
+## [Alternating Cross-Body Medicine Ball Hollow Press](assets/guide_alternating_cross_body_medicine_ball_hollow_press.webp)
 
-Candidate **Supine Single-Leg Raise**. Lie with head and pelvis supported. One leg performs a controlled sagittal raise without a pelvic curl. A reasonable initial proposal is nonworking knee bent, foot grounded and working leg nearly straight. Raise the working leg only to the last controlled hip-flexion angle and lower slowly. Exhale during the lift. Avoid forcing the knee or lifting the lower back. Regression is a shorter lever and a small supported range. Proposed reps per side without external load. Primary `hip_flexors`, supporting `rectus_abdominis` and `quadriceps`. Confirm the floor setup, nonworking leg position and whether the knee should bend. This differs from a hanging raise, side-lying hip abduction and a dead bug with tabletop support. No final artwork.
+Lie face up. Bring knees in and cradle the ball against the thighs. Curl head and shoulders up and maintain that position. Press right palm and left upper thigh into the ball while extending left arm overhead and right leg away. Keep pressure as left hand and right thigh join. Establish their grip before releasing the original pair in one continuous motion. Press left palm into right thigh through the ball. Extend right arm and left leg. Alternate without dropping the shoulders. One press is one total rep. Sixteen total means eight each. No separate side entry. Left to right.

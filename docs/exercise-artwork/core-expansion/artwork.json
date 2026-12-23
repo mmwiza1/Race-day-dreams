@@ -1439,5 +1439,122 @@
       "Lower the whole body with elbows bent while the plate remains secure."
     ],
     "accessible_description": "Hold straight-arm plank with one plate resting flat across the upper back while a helper steadies it. Lower the whole body with elbows bent while the plate remains secure."
+  },
+  {
+    "id": "medicine-ball-squeeze-bear-plank",
+    "name": "Medicine Ball Squeeze Bear Plank",
+    "batch": "I-resolved",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Knee-level contact and floor clearance remain distinct at card size. Far shin partly hidden.",
+    "scores": {
+      "anatomy": 23,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 93,
+    "asset": "assets/guide_medicine_ball_squeeze_bear_plank.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 55916,
+    "sha256": "b9e02e91ff6cb26a4e19b97c23cbaa03dfb98a1aa0139d3b6c60ef7a2f4c8243",
+    "source": "source/medicine-ball-squeeze-bear-plank.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1859055,
+    "source_sha256": "023a95375f511f4af3359c1f7df94a71ae2f5faeb5b551838fc284ddf0fbf02a",
+    "provenance": "OpenAI ImageGen exec-55e7e776-5a88-4138-b5ab-7239dfe032c0.png using Bulgarian split squat likeness",
+    "reading_order": "Single hold",
+    "phase_captions": [
+      "Squeeze inward and push through hands and toes.",
+      "Hover both knees just clear of the floor with the ball suspended and trunk neutral.",
+      "Maintain pressure until the timed hold ends. Lower the knees before removing the ball."
+    ],
+    "accessible_description": "On hands and knees, stack shoulders over palms and hips over knees. Tuck toes. Fit a manageable medicine ball between the knees without forcing the hips apart. No fixed mass or diameter. Squeeze inward and push through hands and toes. Hover both knees just clear of the floor with the ball suspended and trunk neutral. Maintain pressure until the timed hold ends. Lower the knees before removing the ball."
+  },
+  {
+    "id": "supine-single-leg-raise",
+    "name": "Supine Single-Leg Raise",
+    "batch": "I-resolved",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Both heels start down. The lower leg stays long and grounded through the lift. Side view overlaps the far arm.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 94,
+    "asset": "assets/guide_supine_single_leg_raise.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 48042,
+    "sha256": "d20667bf59ffcdb8ad62a7250e616b0c67eadc4d0e63ed2d887d406a7068c416",
+    "source": "source/supine-single-leg-raise.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1447037,
+    "source_sha256": "b39e7a8722d9e9a4d247bf4f385601df639de747562e004ca6b3d0d3bdf88198",
+    "provenance": "OpenAI ImageGen exec-b01d5354-f28c-4aa2-b0e6-feb304b6b45c.png using Bulgarian split squat likeness",
+    "reading_order": "Bottom to top and back",
+    "phase_captions": [
+      "Keep one heel down with its leg extended.",
+      "Lift the other comfortably straight leg from the hip until the pelvis would start to move.",
+      "Lower slowly to the floor. Repeat on that side or alternate after each return."
+    ],
+    "accessible_description": "Lie face up with arms alongside the body, head supported and both legs long on the floor. Keep one heel down with its leg extended. Lift the other comfortably straight leg from the hip until the pelvis would start to move. Lower slowly to the floor. Repeat on that side or alternate after each return."
+  },
+  {
+    "id": "alternating-cross-body-medicine-ball-hollow-press",
+    "name": "Alternating Cross-Body Medicine Ball Hollow Press",
+    "batch": "I-resolved",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Opposite contacts reverse around a shared contact frame. Overhead view shows the handoff better than shoulder elevation. Cue elevation in text.",
+    "scores": {
+      "anatomy": 23,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 18,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 92,
+    "asset": "assets/guide_alternating_cross_body_medicine_ball_hollow_press.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 59780,
+    "sha256": "560308ab481c188f75a96b7eae16206ce447e746e59fe3c119d8baf5d89c7b8c",
+    "source": "source/alternating-cross-body-medicine-ball-hollow-press.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1756648,
+    "source_sha256": "232d2be755567ba0b9c47247561d4bd65cb53c43e4cdd908c53d68cd00a16c9e",
+    "provenance": "OpenAI ImageGen exec-22797968-900e-4b51-989b-d62549fb4ba0.png using Bulgarian split squat likeness",
+    "reading_order": "Left to right",
+    "phase_captions": [
+      "Press right palm and left upper thigh into the ball while extending left arm overhead and right leg away.",
+      "Keep pressure as left hand and right thigh join. Establish their grip before releasing the original pair in one continuous motion.",
+      "Press left palm into right thigh through the ball. Extend right arm and left leg. Alternate without dropping the shoulders."
+    ],
+    "accessible_description": "Lie face up. Bring knees in and cradle the ball against the thighs. Curl head and shoulders up and maintain that position. Press right palm and left upper thigh into the ball while extending left arm overhead and right leg away. Keep pressure as left hand and right thigh join. Establish their grip before releasing the original pair in one continuous motion. Press left palm into right thigh through the ball. Extend right arm and left leg. Alternate without dropping the shoulders."
   }
 ]

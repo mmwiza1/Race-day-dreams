@@ -11,6 +11,7 @@ All illustrations in this expansion are author-reviewed candidates. Owner visual
 | Posterior core and home strength | 8 | [328 × 219 tiles](batches/FG-posterior-home-card.webp) | [Full-resolution tiles](batches/FG-posterior-home-full.webp) |
 | Towel curl and plate push-up | 2 | [328 × 219 tiles](batches/H-equipment-card.webp) | [Full-resolution tiles](batches/H-equipment-full.webp) |
 | Existing illustrations selected for reuse | 0 | [328 × 219 tiles](batches/reuse-card.webp) | [Full-resolution tiles](batches/reuse-full.webp) |
+| Owner resolutions | 3 | [Cards](batches/I-resolved-card.webp) | [Full](batches/I-resolved-full.webp) |
 | Original variant batch | 7 prepared earlier | [Card](../variant-review/contact-sheet-card.webp) | [Full](../variant-review/contact-sheet-full.webp) |
 
 The new contact sheets use the approved Bulgarian split squat as the style reference. The reuse sheet preserves current art, including earlier catalogue styles. Card-size tiles are file previews at 328 × 219 pixels. Native application rendering is deferred to integration.
@@ -60,13 +61,19 @@ Scores use anatomy /25, rendering /20, consistency /20, mechanics /20, identity 
 | [Isometric towel curl](assets/guide_isometric_towel_curl.webp) | 38,186 | 96 | Both soles pin one nonelastic towel, palms face up and elbows hold their angle. No load or band resistance is implied. |
 | [Weighted push-up (plate)](assets/guide_plate_push_up.webp) | 51,584 | 93 | Corrected the plate position toward upper back and kept a visible helper at the rim. Both phases show stable foot and hand support. Safe loading and removal remain in the guide. |
 
+## Owner resolutions
+
+- [Medicine Ball Squeeze Bear Plank](assets/guide_medicine_ball_squeeze_bear_plank.webp) — 55,916 bytes, 93/100. Knee-level contact and floor clearance remain distinct at card size. Far shin partly hidden.
+- [Supine Single-Leg Raise](assets/guide_supine_single_leg_raise.webp) — 48,042 bytes, 94/100. Both heels start down. The lower leg stays long and grounded through the lift. Side view overlaps the far arm.
+- [Alternating Cross-Body Medicine Ball Hollow Press](assets/guide_alternating_cross_body_medicine_ball_hollow_press.webp) — 59,780 bytes, 92/100. Opposite contacts reverse around a shared contact frame. Overhead view shows the handoff better than shoulder elevation. Cue elevation in text.
+
 ## Asset footprint
 
 | Scope | Guide assets | WebP bytes | Mean WebP bytes | Lossless master bytes |
 | --- | ---: | ---: | ---: | ---: |
-| This expansion | 38 | 1,572,980 | 41,394 | 58,434,181 |
-| Entire PR including Group A | 45 | 1,858,892 | 41,309 | 68,353,270 |
+| This expansion | 41 | 1,736,718 | 42,359 | 63,496,921 |
+| Entire PR including Group A | 48 | 2,022,630 | 42,138 | 73,416,010 |
 
-The expansion review sheets contribute 3,857,780 development-only bytes. Reused production files add zero bytes. Integration would add roughly 1.86 MB of WebP payload to each of the APK and IPA before packaging overhead, or 1.57 MB beyond Group A. These are byte estimates from the files, with no builds or measured package-size changes. Development masters and review sheets remain outside production resources.
+The expansion review sheets contribute 4,984,462 development-only bytes. Reused production files add zero bytes. Integration would add roughly 2.02 MB of WebP payload to each of the APK and IPA before packaging overhead, or 1.74 MB beyond Group A. These are byte estimates from the files, with no builds or measured package-size changes. Development masters and review sheets remain outside production resources.
 
 [Candidate register](candidate-register.json) · [Artwork sizes, hashes and provenance](artwork.json) · [Handover](HANDOVER.md)

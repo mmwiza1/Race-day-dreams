@@ -2239,3 +2239,7 @@ Consult it only when an older decision or SHA is needed; it is not an active tas
 ## End-of-session handoff
 
 Summarise what changed, file paths, branch/PR/commit, tests actually run and their results, remaining work, and any real-device checks still needed. If interrupted by a usage limit, leave a concise accurate checkpoint above so the one-line resume prompt works without guessing.
+
+## Draft artwork PR #87 follow-up
+
+All three movement definitions are resolved. See [batch I and integration notes](docs/exercise-artwork/core-expansion/HANDOVER.md). The draft proposes 47 additions with 48 new guide images. Visual approval remains pending.
