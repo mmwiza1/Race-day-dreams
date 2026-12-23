@@ -82,5 +82,159 @@
     "total": 92,
     "review": "Read across then down. Floor contact, gather, forward flight and two-foot landing visible. Side angle superimposes feet.",
     "status": "provisional owner review pending"
+  },
+  {
+    "key": "003-harness-sled-drag",
+    "candidate": 3,
+    "batch": "sleds",
+    "source": "source/sleds-57bd.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-57bd2b20-20ea-4085-aec6-bf2f2b3c4007.png",
+    "asset": "assets/guide_003_harness_sled_drag.webp",
+    "bytes": 31972,
+    "sha256": "28b691bba7fa0baf6662582d1fd57dccf09d0c26c0ea22cbb4d7bd65134d2b3e",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Belt tension and heel strike show travel. Hand crosses strap in projection.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "008-sled-sprint",
+    "candidate": 8,
+    "batch": "sleds",
+    "source": "source/sleds-57bd.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-57bd2b20-20ea-4085-aec6-bf2f2b3c4007.png",
+    "asset": "assets/guide_008_sled_sprint.webp",
+    "bytes": 36206,
+    "sha256": "84bafb6aa79b6d6c6d70cd9c385712cfc0976c1e261b4614b1a6ec36da2e36c5",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Clear knee drive and rear attachment. Accelerate only after tension.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "009-seated-sled-rope-pull",
+    "candidate": 9,
+    "batch": "sleds",
+    "source": "source/sleds-57bd.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-57bd2b20-20ea-4085-aec6-bf2f2b3c4007.png",
+    "asset": "assets/guide_009_seated_sled_rope_pull.webp",
+    "bytes": 37850,
+    "sha256": "582a3e0ebcbbbf8a2cc1909f7efbb5ebaa37be20905907b1ed3d295a86522fdf",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Supported seat, extended reach and tail clear of heels.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "005-sled-rope-pull",
+    "candidate": 5,
+    "batch": "sleds",
+    "source": "source/sleds-fdea.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-fdeaea21-d6c1-4f8f-84ba-d526075fb38c.png",
+    "asset": "assets/guide_005_sled_rope_pull.webp",
+    "bytes": 33234,
+    "sha256": "c8f50aab09c74be11e7659b876571a5dfb7a0003c73cad26828267c7700ca809",
+    "scores": [
+      23,
+      18,
+      18,
+      18,
+      9,
+      4
+    ],
+    "total": 90,
+    "review": "Single working grip. Tail partly occluded so reinforce management in text.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "006-sled-push",
+    "candidate": 6,
+    "batch": "sleds",
+    "source": "source/sleds-fdea.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-fdeaea21-d6c1-4f8f-84ba-d526075fb38c.png",
+    "asset": "assets/guide_006_sled_push.webp",
+    "bytes": 32280,
+    "sha256": "4b7a5bcfd899b709ac3e02256a055f25675a630594993daff85be2d98244f46e",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Both hands low and firm with visible low drive.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "010-sled-pull",
+    "candidate": 10,
+    "batch": "sleds",
+    "source": "source/sleds-fdea.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-fdeaea21-d6c1-4f8f-84ba-d526075fb38c.png",
+    "asset": "assets/guide_010_sled_pull.webp",
+    "bytes": 32880,
+    "sha256": "eed9c2b0dbad391b6c439d123bed15a5553cfcbcd16eabc30f888b8bcd0c6d50",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Extended arms, backward arrow and long rope distinguish the drag.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "004-lateral-sled-drag",
+    "candidate": 4,
+    "batch": "sleds",
+    "source": "source/sleds-fdea.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-fdeaea21-d6c1-4f8f-84ba-d526075fb38c.png",
+    "asset": "assets/guide_004_lateral_sled_drag.webp",
+    "bytes": 31704,
+    "sha256": "afbbe8e98756ec9b1c606794c33e84c732d7806ce344723e276dff1ecb6c8b69",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Belt connection continuous, lateral step and travel arrow clear.",
+    "status": "provisional owner review pending"
   }
 ]

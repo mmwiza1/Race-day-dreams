@@ -13,3 +13,9 @@ Static extraction found 220 original IDs and 28 focused, 54 additions 024, 9 mob
 Integrate only after owner approval. Recheck catalogue, metadata, normalised aliases, equipment alternatives, side and load conventions and IDs against both branches. Confirm each approved fine map agrees with coarse targets. ExerciseCatalog additions must feed existing lookup and shared guide paths. Test old saves and backups, configuration round trips, search ambiguity, Android and iOS cards and full detail, exclusions, record comparability and packages in a later authorised integration. Never package the research folder.
 
 [Effort and goal contracts](EFFORTS.md) and [selection, progressions and coverage](PROGRAMMES.md) accompany every register row. All comparisons are proposed only. Next review queue is pending rows grouped by equipment.
+
+Subsequent panels use the manifest crop from a lossless 1536 × 1024 master. Each 768 × 512 panel is exported at 1200 × 800. Scaling adds no native detail. Only listed crops are candidates. Unlisted panels are rejected or unused, including the disconnected lateral tether in master 57bd. Single key positions rely on the ordered guide for setup and exit.
+
+### Sleds
+
+[Cards](sheets/sleds-card.webp) · [Full](sheets/sleds-full.webp). 7 guides. Running total 11 WebPs, 408,670 bytes. 109 rows pending.
