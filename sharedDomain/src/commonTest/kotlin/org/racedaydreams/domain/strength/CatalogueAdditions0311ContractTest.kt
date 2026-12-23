@@ -5,7 +5,6 @@ import org.racedaydreams.domain.strength.StrengthSession.SetEntry
 import org.racedaydreams.domain.time.CalendarDates
 import org.racedaydreams.domain.time.DayOfWeek
 import org.racedaydreams.domain.time.Durations
-import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.Instants
 import org.racedaydreams.domain.time.Offsets
 
@@ -131,7 +130,7 @@ class CatalogueAdditions0311ContractTest {
             StrengthExercise.MeasurementProfile.REPS_ONLY,
         )
     private val current = ExerciseCatalog.definition("medicine-ball-slam")!!.exercise()
-    private val at = Instant.parse("2026-12-01T09:00:00Z")
+    private val at = Instants.ofEpochSecond(1_796_115_600)
 
     private fun workout(id: String, day: Long, exercise: StrengthExercise, set: SetEntry) =
         StrengthSession(

@@ -576,6 +576,14 @@ public final class GymProgrammeAllocationTestSuite {
                     !explanation.contains(label) || labels.contains(label),
                     "Explanation only claims retained " + label + " work");
         }
+        for (var exercise : session.exercises()) {
+            var guide = TechniqueGuide.forExercise(exercise.exerciseId());
+            ok(
+                    guide == null
+                            || guide.pattern().split(" ").length < 4
+                            || !explanation.contains(guide.pattern()),
+                    "A guide's descriptive phrase is not shown as a kind of work");
+        }
         for (var label : labels) {
             ok(explanation.contains(label), "Retained " + label + " work informs the explanation");
         }
@@ -596,6 +604,22 @@ public final class GymProgrammeAllocationTestSuite {
             case "overhead" -> "overhead push";
             case "row", "pull" -> "upper-body pull";
             case "core", "plank" -> "trunk";
+            // 0.31.1: other guides describe a pattern in a phrase, so the structured role decides.
+            default -> roleLabel(exerciseId);
+        };
+    }
+
+    private static String roleLabel(String exerciseId) {
+        return switch (ExerciseMetadataCatalog.require(exerciseId).primaryRole()) {
+            case SQUAT -> "squat";
+            case HINGE -> "hinge";
+            case UNILATERAL -> "unilateral";
+            case HIP_EXTENSION -> "hip extension";
+            case CALF -> "calf";
+            case HORIZONTAL_PUSH -> "horizontal push";
+            case VERTICAL_PUSH -> "overhead push";
+            case HORIZONTAL_PULL, VERTICAL_PULL -> "upper-body pull";
+            case CORE -> "trunk";
             default -> "";
         };
     }

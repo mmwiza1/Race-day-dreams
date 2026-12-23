@@ -36,6 +36,8 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
   About text and topics cannot be changed from an agent session; the owner has the wording.
 - **15F, next:** make the PR ready, let the full Android and iPhone suites pass on one commit, merge with a clean title and body,
   watch `main` reuse the evidence, sign, prove 46 → 47 and publish. Then write `PUBLICATION_EVIDENCE.md`.
+- **Before pushing shared changes, run all three:** the shared Gradle tests, `sh scripts/test-domain.sh` (48 older suites that
+  Gradle does not run) and the iPhone compile of `commonTest`. The first 0.31.1 candidate failed because the last two were missed.
 - Not in scope: 0.32 health import, 0.33 strength goals, 0.34 circuits and multi-metric logging, 0.35 HYROX coaching.
 
 ## Previous checkpoint — 0.31.0-test1 / 46 published and verified
