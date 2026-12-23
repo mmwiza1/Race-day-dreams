@@ -241,6 +241,7 @@ fun AppleSettingsScreen(
                 onClick = openWidgets,
             )
         }
+        org.racedaydreams.coach.GlossarySettingsRow()
         ExpandableSection(
             "Data and storage",
             "Backup, restore, GPX import, recording storage and diagnostics",

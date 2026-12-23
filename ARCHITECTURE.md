@@ -663,5 +663,8 @@ Detail: `docs/hybrid-coaching-0.30/ARCHITECTURE_NOTES.md`.
   `SqliteGymAssociationRepository` pass calls to them and keep only Android's backup reading and writing.
 - **Calendar.** `CalendarData.RecordedRuns` reads the run history once; `sharedCalendarDays` serves any run
   of days from it.
+- **Gym grades and plates.** Both are settings (`climbing.gym_scales`, `strength.plates`). A climb keeps its own copy of a
+  gym grade; only records with one use payload version 2. Gym grades are never converted.
+- **Training words.** `TrainingGlossary` is the only place a training term is defined.
 - **Upgrade data.** `scripts/upgrade-fixture.json` names every table as seeded, or not and why. The upgrade
   check and `test-upgrade-snapshot.py` fail for a table that is missing from it.

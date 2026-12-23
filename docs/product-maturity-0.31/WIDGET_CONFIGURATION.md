@@ -5,7 +5,7 @@
 | | Android | iPhone |
 | --- | --- | --- |
 | Standard setup | Used by every new widget | Used by every widget without a named setup |
-| Different widgets | Each placed widget is listed and can differ; also from the launcher's own edit control | Up to a fixed number of named setups, picked by holding a Training widget and choosing Edit Widget (iOS 17) |
+| Different widgets | Each placed widget is listed and can differ; also from the launcher's own edit control | Up to 12 named setups, picked by holding a Training widget and choosing Edit Widget (iOS 17) |
 | Arrows | Yes | iOS 17 and later |
 | iOS 16 | – | Standard setup, no arrows |
 | Keep one page | Yes, until undone | Make a named setup with one page |

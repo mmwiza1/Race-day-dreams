@@ -65,6 +65,9 @@ data class CoachUiState(
     val weights: List<BodyWeight> = emptyList(),
     val historicalStrength: List<HistoricalStrengthRecord> = emptyList(),
     val massUnit: MassUnit = MassUnit.KG,
+    /** 0.31: the bar and plates of the plate calculator. */
+    val plates: org.racedaydreams.domain.strength.PlateSetups =
+        org.racedaydreams.domain.strength.PlateSetups(),
     val calendarView: String = "List",
     val gymLinks:
         Map<String, org.racedaydreams.domain.presentation.StrengthTodaySummary.Association> =

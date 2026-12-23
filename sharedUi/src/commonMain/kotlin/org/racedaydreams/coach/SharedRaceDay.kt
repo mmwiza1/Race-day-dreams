@@ -289,6 +289,10 @@ fun SharedRaceDay(
                         it.date().toEpochDay() < raceDate.toEpochDay()
                 }
             if (taper.isNullOrEmpty()) QuietNote("No planned sessions remain before the race.")
+            GlossaryLink(
+                listOf(org.racedaydreams.domain.presentation.TrainingGlossary.Term.TAPER),
+                "What is a taper?",
+            )
             taper?.forEach {
                 Text(
                     "${dateLabel(it.date())} · ${CalendarData.label(it.category())}",

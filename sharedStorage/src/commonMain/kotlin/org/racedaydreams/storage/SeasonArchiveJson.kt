@@ -138,11 +138,12 @@ object SeasonArchiveJson {
     }
 
     fun project(value: ClimbingProject): JsonObject = buildJsonObject {
-        put("version", 1)
+        put("version", if (value.gym == null) 1 else 2)
         put("id", value.id)
         put("name", value.name)
         put("system", nullable(value.grade?.system?.name))
         put("grade", nullable(value.grade?.label))
+        if (value.gym != null) put("gym", ClimbingArchiveJson.gym(value.gym))
         put("venue", value.venue)
         put("notes", value.notes)
         put("createdAt", value.createdAt.toString())
@@ -161,8 +162,10 @@ object SeasonArchiveJson {
     }
 
     fun project(r: JsonObject): ClimbingProject {
+        val version = ClimbingArchiveJson.version(r)
         fields(
             r,
+            *(if (version == 1) emptyArray() else arrayOf("gym")),
             "version",
             "id",
             "name",
@@ -174,7 +177,6 @@ object SeasonArchiveJson {
             "archived",
             "problems",
         )
-        version(r, 1)
         return ClimbingProject(
             text(r, "id", 256),
             text(r, "name", ClimbingProblem.MAX_NAME),
@@ -189,6 +191,7 @@ object SeasonArchiveJson {
                 fields(link, "session", "problem")
                 ClimbingProblemRef(text(link, "session", 256), text(link, "problem", 256))
             },
+            if (version == 1) null else ClimbingArchiveJson.gym(r),
         )
     }
 

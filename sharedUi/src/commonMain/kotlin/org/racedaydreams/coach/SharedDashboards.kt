@@ -70,6 +70,8 @@ fun SharedProgressDashboard(
     climbing: List<org.racedaydreams.domain.climbing.ClimbingSession> = emptyList(),
     climbingGradeSystem: org.racedaydreams.domain.climbing.GradeSystem =
         org.racedaydreams.domain.climbing.GradeSystem.V_SCALE,
+    climbingScales: org.racedaydreams.domain.climbing.GymScales =
+        org.racedaydreams.domain.climbing.GymScales(),
     openBouldering: (() -> Unit)? = null,
     /** Opens an exercise's Progress page; null hides those links. */
     openExercise: ((String) -> Unit)? = null,
@@ -381,6 +383,7 @@ fun SharedProgressDashboard(
                     today,
                     period,
                     climbingGradeSystem,
+                    climbingScales,
                     presentation.shortDate,
                     presentation.friendlyDate,
                     openBouldering,
@@ -409,6 +412,7 @@ fun SharedProgressDashboard(
                 today,
                 period,
                 climbingGradeSystem,
+                climbingScales,
                 presentation.shortDate,
                 presentation.friendlyDate,
                 openBouldering,
@@ -810,6 +814,8 @@ fun SharedStrengthDashboard(
     climbingDraft: Boolean = false,
     gradeSystem: org.racedaydreams.domain.climbing.GradeSystem =
         org.racedaydreams.domain.climbing.GradeSystem.V_SCALE,
+    climbingScales: org.racedaydreams.domain.climbing.GymScales =
+        org.racedaydreams.domain.climbing.GymScales(),
     /** Opens an exercise's Progress page; null hides those links. */
     openExercise: ((String) -> Unit)? = null,
 ) = CoachPage {
@@ -935,7 +941,17 @@ fun SharedStrengthDashboard(
                     gradeSystem,
                 )
             }
-        val hardest = climbs.highestSend[gradeSystem] ?: climbs.highestSend.values.firstOrNull()
+        val hardest =
+            remember(climbs, climbing, climbingScales) {
+                org.racedaydreams.domain.climbing.ClimbingAnalytics.report(
+                        climbing,
+                        climbs,
+                        climbingScales.preferred,
+                    )
+                    .hardest
+                    ?: (climbs.highestSend[gradeSystem] ?: climbs.highestSend.values.firstOrNull())
+                        ?.label
+            }
         Card(
             onClick = { open(StrengthLink.BOULDERING) },
             colors =
@@ -969,7 +985,7 @@ fun SharedStrengthDashboard(
                         else if (climbing.isEmpty()) "Time a session and log your climbs"
                         else
                             "${plural(climbs.sessions, "session")} · ${plural(climbs.sends, "send")}" +
-                                (hardest?.let { " · hardest ${it.label}" } ?: "") +
+                                (hardest?.let { " · hardest $it" } ?: "") +
                                 " · ${period.label}",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,

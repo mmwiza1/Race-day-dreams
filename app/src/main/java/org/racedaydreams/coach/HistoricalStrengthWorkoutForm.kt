@@ -44,6 +44,7 @@ internal fun StrengthForm(
         },
         setUnit = { model.settings.setting("mass.unit", it.name) },
         save = { model.strength.saveStrength(it, done, plannedDate) },
+        savePlates = model.settings::plates,
         onChanged = onDraftChanged,
         onLeave = onLeave,
         backHandler = { enabled, ask -> BackHandler(enabled, ask) },

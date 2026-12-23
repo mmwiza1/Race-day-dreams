@@ -352,6 +352,7 @@ internal fun IosRouteScreen(
                 openWorkout = { nav.open(IosRoute.StrengthRecord(it)) },
                 climbing = climbingState.sessions,
                 climbingGradeSystem = climbingState.gradeSystem,
+                climbingScales = climbingState.scales,
                 openBouldering = { nav.open(IosRoute.Bouldering) },
                 openExercise = { nav.open(IosRoute.ExerciseProgress(it)) },
             ) { link ->
@@ -410,6 +411,7 @@ internal fun IosRouteScreen(
                 climbing = climbingState.sessions,
                 climbingDraft = climbingState.draft != null,
                 gradeSystem = climbingState.gradeSystem,
+                climbingScales = climbingState.scales,
                 openExercise = { nav.open(IosRoute.ExerciseProgress(it)) },
             )
         }
@@ -609,6 +611,7 @@ internal fun IosRouteScreen(
                                 )
                             },
                             setUnit = { session.services.settings.setting("mass.unit", it.name) },
+                            savePlates = session.services.settings::plates,
                             save = { workout ->
                                 // A workout logged for a planned day stays with that day when
                                 // edited.

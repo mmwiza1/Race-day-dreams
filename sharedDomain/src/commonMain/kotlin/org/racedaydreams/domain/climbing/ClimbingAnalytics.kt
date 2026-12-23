@@ -10,7 +10,7 @@ import org.racedaydreams.domain.time.LocalDate
  *
  * Grade statistics use each problem's original grade. Distribution and progression cover the chosen
  * [GradeSystem]; problems graded in the other system or left ungraded are counted separately rather
- * than converted, so no difficulty is inferred.
+ * than converted, so no difficulty is inferred. A gym's own grades have their own [GradeReport].
  */
 object ClimbingAnalytics {
     data class GradeCount(val grade: ClimbingGrade, val attempted: Int, val sent: Int)
@@ -39,6 +39,8 @@ object ClimbingAnalytics {
         val distribution: List<GradeCount>,
         val otherSystemProblems: Int,
         val ungradedProblems: Int,
+        /** Problems with a gym's own grade, in any gym scale. */
+        val gymProblems: Int,
         /** One point per week of the period; the last week is still in progress. */
         val progression: List<WeekPoint>,
         /** The three most recent sessions overall, newest first. */
@@ -69,9 +71,11 @@ object ClimbingAnalytics {
         val counts = mutableMapOf<String, Pair<Int, Int>>()
         var other = 0
         var ungraded = 0
+        var gym = 0
         for (problem in problems) {
             val grade = problem.grade
             when {
+                problem.gym != null -> gym++
                 grade == null -> ungraded++
                 grade.system != system -> other++
                 else -> {
@@ -119,6 +123,7 @@ object ClimbingAnalytics {
             distribution = distribution,
             otherSystemProblems = other,
             ungradedProblems = ungraded,
+            gymProblems = gym,
             progression = progression,
             recent =
                 unique
@@ -128,4 +133,94 @@ object ClimbingAnalytics {
                     .take(3),
         )
     }
+
+    /** One bar of the grade distribution. */
+    data class GradeRow(
+        val label: String,
+        val colour: GymColour?,
+        val attempted: Int,
+        val sent: Int,
+    )
+
+    /** The hardest send of one week, as a place in [GradeReport.ladder]. */
+    data class WeekRank(val weekStart: LocalDate, val rank: Int?)
+
+    /** What the grade charts show: one grading system, or one gym's own scale. */
+    data class GradeReport(
+        val label: String,
+        /** Every grade of the scale, easiest first. */
+        val ladder: List<String>,
+        val hardest: String?,
+        val rows: List<GradeRow>,
+        val weeks: List<WeekRank>,
+        /** Climbs left out of the charts, in words such as "2 ungraded problems". */
+        val leftOut: List<String>,
+    )
+
+    /** The charts for the preferred gym scale when there is one, otherwise for [Summary.system]. */
+    fun report(
+        sessions: List<ClimbingSession>,
+        summary: Summary,
+        scale: GymScale? = null,
+    ): GradeReport {
+        val other = GradeSystem.entries.first { it != summary.system }
+        val ungraded = counted(summary.ungradedProblems, "ungraded problem")
+        if (scale == null)
+            return GradeReport(
+                summary.system.label,
+                ClimbingGrade.labels(summary.system),
+                summary.highestSend[summary.system]?.label,
+                summary.distribution.map { GradeRow(it.grade.label, null, it.attempted, it.sent) },
+                summary.progression.map { WeekRank(it.weekStart, it.highestSend?.rank) },
+                listOfNotNull(
+                    counted(summary.otherSystemProblems, "problem")?.let {
+                        "$it graded in ${other.label}"
+                    },
+                    counted(summary.gymProblems, "problem")?.let { "$it with a gym grade" },
+                    ungraded,
+                ),
+            )
+        val inPeriod = sessions.distinctBy { it.id }.filter { summary.window.contains(it.date()) }
+        val graded = inPeriod.flatMap { it.problems }.filter { it.gym?.scaleId == scale.id }
+        fun hardest(problems: List<ClimbingProblem>): Int? =
+            problems.filter { it.sent() }.mapNotNull { p -> p.gym?.let(scale::rank) }.maxOrNull()
+        val byGrade = graded.groupBy { it.gym!!.grade.id }
+        val standard = summary.problems - summary.gymProblems - summary.ungradedProblems
+        return GradeReport(
+            scale.name,
+            scale.grades.map { it.name },
+            hardest(graded)?.let { scale.grades[it].name },
+            // Grades taken out of the scale since have no place in the order, so they come last.
+            (scale.grades.map { it to byGrade[it.id].orEmpty() } +
+                    byGrade
+                        .filterKeys { scale.grade(it) == null }
+                        .values
+                        .map { it.first().gym!!.grade to it })
+                .filter { it.second.isNotEmpty() }
+                .map { (grade, problems) ->
+                    GradeRow(grade.name, grade.colour, problems.size, problems.count { it.sent() })
+                },
+            summary.progression.map { week ->
+                val start = week.weekStart.toEpochDay()
+                WeekRank(
+                    week.weekStart,
+                    hardest(
+                        inPeriod
+                            .filter { it.date().toEpochDay() in start..start + 6 }
+                            .flatMap { it.problems }
+                    ),
+                )
+            },
+            listOfNotNull(
+                counted(standard, "problem")?.let { "$it with a V-scale or Fontainebleau grade" },
+                counted(summary.gymProblems - graded.size, "problem")?.let {
+                    "$it graded at another gym"
+                },
+                ungraded,
+            ),
+        )
+    }
+
+    private fun counted(count: Int, noun: String): String? =
+        if (count == 0) null else "$count $noun${if (count == 1) "" else "s"}"
 }

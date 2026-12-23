@@ -141,16 +141,21 @@ enum class ClimbOutcome(val label: String) {
     NOT_SENT("Not sent"),
 }
 
-/** One boulder problem tried in a session. An ungraded problem keeps a null grade. */
+/**
+ * One boulder problem tried in a session. It has a V-scale or Fontainebleau [grade], a gym's own
+ * [gym] grade, or neither when ungraded.
+ */
 data class ClimbingProblem(
     val id: String,
     val grade: ClimbingGrade?,
     val attempts: Int,
     val outcome: ClimbOutcome,
     val name: String = "",
+    val gym: GymGradeRef? = null,
 ) {
     init {
         require(id.isNotBlank()) { "A problem needs an identity." }
+        require(grade == null || gym == null) { "Choose one grade for a problem." }
         require(attempts in 1..MAX_ATTEMPTS) { "Attempts must be between 1 and $MAX_ATTEMPTS." }
         require(outcome != ClimbOutcome.FLASH || attempts == 1) {
             "A flash is a send on the first attempt."

@@ -1501,5 +1501,10 @@ private fun ExerciseTrend(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+        GlossaryLink(
+            org.racedaydreams.domain.presentation.TrainingGlossary.Term.entries.filter {
+                it.group == org.racedaydreams.domain.presentation.TrainingGlossary.Group.STRENGTH
+            }
+        )
     }
 }

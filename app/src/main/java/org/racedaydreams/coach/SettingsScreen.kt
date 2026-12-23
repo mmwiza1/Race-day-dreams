@@ -182,6 +182,7 @@ fun SettingsScreen(
             onClick = widgets,
         )
     }
+    GlossarySettingsRow()
 
     ExpandableSection(
         "Data and storage",

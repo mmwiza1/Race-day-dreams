@@ -151,6 +151,22 @@ final class NativeShellTests: XCTestCase {
         XCTAssertEqual(diagnostics(app)["sessions"], 1)
     }
 
+    /// 0.31: the training words open over Settings and close back to it.
+    func testTrainingWordsOpenFromSettings() {
+        let app = freshApp()
+        tapBarButton("Settings", in: app)
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 15))
+        tap("Training words", in: app)
+        XCTAssertTrue(control("Close", in: app).waitForExistence(timeout: 15))
+        let entry = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@", "Relaxed running at a pace")).firstMatch
+        XCTAssertTrue(entry.waitForExistence(timeout: 15))
+        attachScreenshot("training-words", app)
+        control("Close", in: app).tap()
+        XCTAssertTrue(waitForAbsence(entry))
+        XCTAssertTrue(app.navigationBars["Settings"].exists)
+    }
+
     func testRecordingMinimisesAndReturnsToTheSameRunLight() {
         minimiseAndReturn(appearance: "light")
     }

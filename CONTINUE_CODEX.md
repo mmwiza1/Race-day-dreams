@@ -15,7 +15,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.31 Product Maturity, 14C.2 done, 14D next
+## Current checkpoint — 0.31 Product Maturity, 14D done, 14E in progress
 
 - The owner approved 14C.2, 14D and 14E together, with merge and publication of 0.31.0-test1 / 46 once every release
   condition passes. No stop between checkpoints. Commits use `[skip ci]` until 14E.
@@ -24,7 +24,8 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 - Page rules exist in Kotlin and Swift. Change both, then regenerate the shared cases (see the document).
 - `tools/widget-preview/run.sh` draws the app's own widget code and compares it with the approved sheets.
 - **Not yet run:** the Android emulator tests, any Xcode build, the iPhone tests. All in 14E.
-- **Next:** 14D (plate calculator, glossary, gym colour grades), then 14E.
+- 14D is built: `docs/product-maturity-0.31/QUALITY_OF_LIFE_PROPOSALS.md` (plate calculator, training words, gym grades).
+- **Next:** 14E: versions, CI repairs, full validation, merge, publication, evidence on `main`.
 
 ### Checking iPhone code without a Mac
 

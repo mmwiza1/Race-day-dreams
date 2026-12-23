@@ -109,4 +109,68 @@ abstract class ClimbingRepositoryContract {
                 "strength_execution_sets",
             )) assertTrue(db.query("SELECT 1 FROM $table LIMIT 1").isEmpty(), table)
     }
+
+    @Test
+    fun gymGradesAreKeptWithTheClimbAndOldRecordsKeepTheirExactForm() = storage { climbs, db ->
+        val blue = GymGrade("g1", "Blue circuit", GymColour.BLUE)
+        val scale = GymScale("hall", "The Hall", listOf(blue, GymGrade("g2", "Comp")))
+        val gym = ClimbingProblem("q", null, 3, ClimbOutcome.SEND, "Corner", scale.ref(blue))
+        climbs.saveNew(session("old", 0, flash))
+        climbs.saveNew(session("new", 60, flash, gym))
+        assertEquals(gym, climbs.session("new")!!.problems[1])
+        assertEquals(flash, climbs.session("new")!!.problems[0])
+        fun payload(id: String) =
+            db.query("SELECT payload FROM climbing_sessions WHERE id=?", listOf(SqlValue.Text(id)))
+                .single()[0]
+                .sqlText()
+        assertFalse("gym" in payload("old"))
+        assertTrue(payload("old").startsWith("{\"version\":1,"))
+        assertTrue(payload("new").startsWith("{\"version\":2,"))
+        val copy = ClimbingArchiveJson.decode(ClimbingArchiveJson.element(climbs.snapshot()))
+        assertEquals(climbs.sessions(), copy.sessions)
+        val draft = ClimbingDraft("d", at, utc, null, "", "", listOf(gym))
+        climbs.saveDraft(draft)
+        assertEquals(draft, climbs.draft())
+        val project =
+            ClimbingProject("p", "", null, "", "", at, false, emptyList(), scale.ref(blue))
+        val season = SqliteSeason(db)
+        season.saveProject(project)
+        assertEquals(project, season.projects().single())
+        assertEquals("Blue circuit project", project.title)
+
+        val settings = SqliteSettings(db)
+        assertEquals(GymScales(), GymScaleSettings.read(settings))
+        val scales = GymScales(listOf(scale), "hall")
+        GymScaleSettings.save(settings, scales)
+        assertEquals(scales, GymScaleSettings.read(settings))
+        // Unreadable scales cost only the list of scales; the climbs keep their grades.
+        settings.putSetting(GymScaleSettings.KEY, "{broken")
+        assertEquals(GymScales(), GymScaleSettings.read(settings))
+        assertEquals(gym, climbs.session("new")!!.problems[1])
+        GymScaleSettings.save(settings, GymScales())
+        assertNull(settings.getSetting(GymScaleSettings.KEY))
+    }
+
+    @Test
+    fun theLargestGymScalesFitInOneSetting() = storage { _, db ->
+        val settings = SqliteSettings(db)
+        val scales =
+            GymScales(
+                (1..GymScales.MAX_SCALES).map { s ->
+                    GymScale(
+                        "scale-$s".padEnd(GymScale.MAX_ID, 'x'),
+                        "é".repeat(GymScale.MAX_NAME),
+                        (1..GymScale.MAX_GRADES).map {
+                            GymGrade(
+                                "grade-$it".padEnd(GymScale.MAX_ID, 'x'),
+                                "$it".padEnd(GymGrade.MAX_NAME, 'é'),
+                                GymColour.TURQUOISE,
+                            )
+                        },
+                    )
+                }
+            )
+        GymScaleSettings.save(settings, scales)
+        assertEquals(scales, GymScaleSettings.read(settings))
+    }
 }

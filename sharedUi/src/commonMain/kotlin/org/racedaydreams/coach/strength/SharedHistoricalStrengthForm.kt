@@ -49,6 +49,8 @@ fun SharedHistoricalStrengthForm(
     exercisePicker: HistoricalExercisePicker,
     setUnit: (MassUnit) -> Unit,
     save: (StrengthSession) -> Unit,
+    /** 0.31: keeps the plate calculator's bar and plates; null leaves the calculator out. */
+    savePlates: ((org.racedaydreams.domain.strength.PlateSetups) -> Unit)? = null,
     /** Offered on the form where the workout page has no delete action of its own. */
     delete: (() -> Unit)? = null,
     /** Keeps the unsaved form after the screen is left; null keeps it with the screen only. */
@@ -368,6 +370,22 @@ fun SharedHistoricalStrengthForm(
             horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
             verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
         ) {
+            if (
+                savePlates != null &&
+                    profile.usesLoad() &&
+                    org.racedaydreams.domain.strength.PlateCalculator.applies(
+                        exercise.id(),
+                        form.loadBasis,
+                    )
+            )
+                PlateCalculatorAction(
+                    form.load,
+                    unit,
+                    state.plates,
+                    !saving,
+                    savePlates,
+                    form::enterLoad,
+                )
             if (operation != null || form.dirty) {
                 TextButton(
                     onClick = {
@@ -416,6 +434,15 @@ fun SharedHistoricalStrengthForm(
                 form.effort,
                 form::enterEffort,
                 true,
+            )
+            GlossaryLink(
+                listOf(
+                    org.racedaydreams.domain.presentation.TrainingGlossary.Term.RIR,
+                    org.racedaydreams.domain.presentation.TrainingGlossary.Term.RPE,
+                    org.racedaydreams.domain.presentation.TrainingGlossary.Term.WARM_UP_SET,
+                    org.racedaydreams.domain.presentation.TrainingGlossary.Term.WORKING_SET,
+                    org.racedaydreams.domain.presentation.TrainingGlossary.Term.DROP_SET,
+                )
             )
             CheckRow("Warm-up set", form.warmUp, onCheckedChange = form::markWarmUp)
             if (!form.warmUp)

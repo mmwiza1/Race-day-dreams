@@ -211,6 +211,7 @@ class SharedCoachSnapshotReader(
                     massUnit =
                         runCatching { MassUnit.valueOf(settings.getSetting("mass.unit") ?: "KG") }
                             .getOrDefault(MassUnit.KG),
+                    plates = org.racedaydreams.storage.PlateSettings.read(settings),
                     gymLinks = gymLinks,
                     gymProgressionDecisions = sources.gymDecisions(),
                     gymProgramme = gymProgramme,

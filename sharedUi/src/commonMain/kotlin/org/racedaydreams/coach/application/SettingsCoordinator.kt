@@ -47,6 +47,10 @@ class SettingsCoordinator<File>(
             settings.putSetting(key, value)
         }
 
+    /** 0.31: the bar and plates of the plate calculator. */
+    fun plates(setups: org.racedaydreams.domain.strength.PlateSetups) =
+        operations.submit { org.racedaydreams.storage.PlateSettings.save(settings, setups) }
+
     fun colour(
         discipline: org.racedaydreams.domain.settings.ColourDiscipline,
         colour: org.racedaydreams.domain.settings.AccentColour?,
