@@ -3,6 +3,10 @@ package org.racedaydreams.coach
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -13,6 +17,7 @@ import org.racedaydreams.domain.strength.ExerciseInstructions
 import org.racedaydreams.domain.strength.ExerciseLoggingGuidance
 import org.racedaydreams.domain.strength.MuscleTargetCatalog
 import org.racedaydreams.domain.strength.TechniqueGuide
+import org.racedaydreams.domain.strength.TechniqueVariations
 
 /**
  * Actual technique content; platform code supplies the reviewed image and original window policy.
@@ -190,6 +195,7 @@ private fun StructuredTechniqueContent(
             logging?.let { LabelledText("Logging", it) }
         }
     }
+    TechniqueVariationsSection(id)
     guide
         .alternatives()
         ?.takeIf { it.isNotEmpty() }
@@ -198,6 +204,41 @@ private fun StructuredTechniqueContent(
         "General technique guidance. Start conservatively and seek qualified in-person coaching if you are unsure about a movement. Illustrations are general guidance, not individual form assessment or an exact joint-angle prescription.",
         "About this guidance",
     )
+}
+
+/** Other ways to set up the same exercise. The instructions always show; the picture opens. */
+@Composable
+private fun TechniqueVariationsSection(id: String) {
+    val variations = TechniqueVariations.of(id)
+    if (variations.isEmpty()) return
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        SectionLabel("Other ways to do it", Glyph.SWAP, ChartHue.TEAL)
+        variations.forEach { variation ->
+            var shown by rememberSaveable(id, variation.label) { mutableStateOf(false) }
+            Panel(contentPadding = PaddingValues(16.dp)) {
+                LabelledText(variation.label, variation.instructions)
+                TextButton(
+                    onClick = { shown = !shown },
+                    modifier = Modifier.heightIn(min = CoachSpace.Touch),
+                ) {
+                    Text(
+                        if (shown) "Hide picture: ${variation.label}"
+                        else "Show picture: ${variation.label}"
+                    )
+                }
+                if (shown) {
+                    ConfiguredGuidanceArtwork(variation.artwork)
+                    variation.artwork.phases().forEachIndexed { i, label ->
+                        Text(
+                            "${i + 1}. $label",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        }
+    }
 }
 
 @Composable

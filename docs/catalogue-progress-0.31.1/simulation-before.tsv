@@ -1,0 +1,1081 @@
+person	equipment	days	minutes	session	estimate_share	patterns	experience_fallbacks	pull	exercises
+beginner general	full gym	2	20	Full body 1	0.95	3	0	true	goblet-squat dumbbell-bench-press seated-cable-row
+beginner general	full gym	2	20	Full body 2	0.95	3	0	true	cable-pull-through dumbbell-shoulder-press lat-pulldown
+beginner general	full gym	2	30	Full body 1	0.99	5	0	true	goblet-squat dumbbell-bench-press seated-cable-row plank hip-thrust
+beginner general	full gym	2	30	Full body 2	0.86	4	0	true	cable-pull-through dumbbell-shoulder-press lat-pulldown dead-bug
+beginner general	full gym	2	45	Full body 1	0.97	8	0	true	goblet-squat dumbbell-bench-press seated-cable-row hip-thrust lat-pulldown plank dumbbell-shoulder-press back-extension-forty-five-degree
+beginner general	full gym	2	45	Full body 2	0.96	7	0	true	cable-pull-through dumbbell-shoulder-press lat-pulldown reverse-lunge seated-cable-row dead-bug dumbbell-bench-press
+beginner general	full gym	2	60	Full body 1	0.73	8	0	true	goblet-squat dumbbell-bench-press seated-cable-row hip-thrust lat-pulldown plank dumbbell-shoulder-press back-extension-forty-five-degree
+beginner general	full gym	2	60	Full body 2	0.81	8	0	true	cable-pull-through dumbbell-shoulder-press lat-pulldown reverse-lunge seated-cable-row dead-bug dumbbell-bench-press leg-press
+beginner general	full gym	2	75	Full body 1	0.58	8	0	true	goblet-squat dumbbell-bench-press seated-cable-row hip-thrust lat-pulldown plank dumbbell-shoulder-press back-extension-forty-five-degree
+beginner general	full gym	2	75	Full body 2	0.65	8	0	true	cable-pull-through dumbbell-shoulder-press lat-pulldown reverse-lunge seated-cable-row dead-bug dumbbell-bench-press leg-press
+beginner general	full gym	3	20	Full body 1	0.95	3	0	true	goblet-squat dumbbell-bench-press seated-cable-row
+beginner general	full gym	3	20	Full body 2	0.95	3	0	true	cable-pull-through dumbbell-shoulder-press lat-pulldown
+beginner general	full gym	3	20	Full body 3	0.95	3	0	true	goblet-squat dumbbell-bench-press seated-cable-row
+beginner general	full gym	3	30	Full body 1	0.99	5	0	true	goblet-squat dumbbell-bench-press seated-cable-row plank hip-thrust
+beginner general	full gym	3	30	Full body 2	0.86	4	0	true	cable-pull-through dumbbell-shoulder-press lat-pulldown dead-bug
+beginner general	full gym	3	30	Full body 3	0.91	4	0	true	reverse-lunge dumbbell-bench-press seated-cable-row side-plank
+beginner general	full gym	3	45	Full body 1	0.97	8	0	true	goblet-squat dumbbell-bench-press seated-cable-row hip-thrust lat-pulldown plank dumbbell-shoulder-press back-extension-forty-five-degree
+beginner general	full gym	3	45	Full body 2	0.96	7	0	true	cable-pull-through dumbbell-shoulder-press lat-pulldown reverse-lunge seated-cable-row dead-bug dumbbell-bench-press
+beginner general	full gym	3	45	Full body 3	0.98	7	0	true	goblet-squat dumbbell-bench-press seated-cable-row hip-thrust lat-pulldown side-plank dumbbell-shoulder-press
+beginner general	full gym	3	60	Full body 1	0.73	8	0	true	goblet-squat dumbbell-bench-press seated-cable-row hip-thrust lat-pulldown plank dumbbell-shoulder-press back-extension-forty-five-degree
+beginner general	full gym	3	60	Full body 2	0.81	8	0	true	cable-pull-through dumbbell-shoulder-press lat-pulldown reverse-lunge seated-cable-row dead-bug dumbbell-bench-press leg-press
+beginner general	full gym	3	60	Full body 3	0.76	8	0	true	goblet-squat dumbbell-bench-press seated-cable-row hip-thrust lat-pulldown side-plank dumbbell-shoulder-press seated-leg-curl
+beginner general	full gym	3	75	Full body 1	0.58	8	0	true	goblet-squat dumbbell-bench-press seated-cable-row hip-thrust lat-pulldown plank dumbbell-shoulder-press back-extension-forty-five-degree
+beginner general	full gym	3	75	Full body 2	0.65	8	0	true	cable-pull-through dumbbell-shoulder-press lat-pulldown reverse-lunge seated-cable-row dead-bug dumbbell-bench-press leg-press
+beginner general	full gym	3	75	Full body 3	0.60	8	0	true	goblet-squat dumbbell-bench-press seated-cable-row hip-thrust lat-pulldown side-plank dumbbell-shoulder-press seated-leg-curl
+beginner general	full gym	4	20	Upper 1	0.95	3	0	true	dumbbell-bench-press seated-cable-row lat-pulldown
+beginner general	full gym	4	20	Lower 2	0.86	3	0	false	goblet-squat hip-thrust back-extension-forty-five-degree
+beginner general	full gym	4	20	Upper 3	0.95	3	0	true	dumbbell-shoulder-press lat-pulldown seated-cable-row
+beginner general	full gym	4	20	Lower 4	0.92	3	0	false	cable-pull-through reverse-lunge high-plank
+beginner general	full gym	4	30	Upper 1	0.99	5	0	true	dumbbell-bench-press seated-cable-row lat-pulldown dumbbell-shoulder-press lateral-raise
+beginner general	full gym	4	30	Lower 2	0.99	6	0	false	goblet-squat hip-thrust back-extension-forty-five-degree plank standing-calf-raise lateral-band-walk
+beginner general	full gym	4	30	Upper 3	0.99	5	0	true	dumbbell-shoulder-press lat-pulldown seated-cable-row dumbbell-bench-press rear-delt-fly
+beginner general	full gym	4	30	Lower 4	0.91	4	0	false	cable-pull-through reverse-lunge leg-press dead-bug
+beginner general	full gym	4	45	Upper 1	0.91	5	0	true	dumbbell-bench-press seated-cable-row lat-pulldown dumbbell-shoulder-press lateral-raise dumbbell-curl triceps-pressdown
+beginner general	full gym	4	45	Lower 2	0.83	6	0	false	goblet-squat hip-thrust back-extension-forty-five-degree plank standing-calf-raise lateral-band-walk
+beginner general	full gym	4	45	Upper 3	0.91	5	0	true	dumbbell-shoulder-press lat-pulldown seated-cable-row dumbbell-bench-press rear-delt-fly hammer-curl rope-pressdown
+beginner general	full gym	4	45	Lower 4	0.98	6	0	false	cable-pull-through reverse-lunge leg-press dead-bug single-leg-calf-raise-bodyweight banded-clamshell
+beginner general	full gym	4	60	Upper 1	0.67	6	0	true	dumbbell-bench-press seated-cable-row lat-pulldown dumbbell-shoulder-press lateral-raise dumbbell-curl triceps-pressdown plank
+beginner general	full gym	4	60	Lower 2	0.68	7	0	false	goblet-squat hip-thrust back-extension-forty-five-degree plank standing-calf-raise lateral-band-walk reverse-lunge
+beginner general	full gym	4	60	Upper 3	0.70	6	0	true	dumbbell-shoulder-press lat-pulldown seated-cable-row dumbbell-bench-press rear-delt-fly hammer-curl rope-pressdown dead-bug
+beginner general	full gym	4	60	Lower 4	0.81	7	0	false	cable-pull-through reverse-lunge leg-press dead-bug single-leg-calf-raise-bodyweight banded-clamshell barbell-glute-bridge
+beginner general	full gym	4	75	Upper 1	0.54	6	0	true	dumbbell-bench-press seated-cable-row lat-pulldown dumbbell-shoulder-press lateral-raise dumbbell-curl triceps-pressdown plank
+beginner general	full gym	4	75	Lower 2	0.54	7	0	false	goblet-squat hip-thrust back-extension-forty-five-degree plank standing-calf-raise lateral-band-walk reverse-lunge
+beginner general	full gym	4	75	Upper 3	0.56	6	0	true	dumbbell-shoulder-press lat-pulldown seated-cable-row dumbbell-bench-press rear-delt-fly hammer-curl rope-pressdown dead-bug
+beginner general	full gym	4	75	Lower 4	0.65	7	0	false	cable-pull-through reverse-lunge leg-press dead-bug single-leg-calf-raise-bodyweight banded-clamshell barbell-glute-bridge
+beginner general	home mixed	2	20	Full body 1	0.86	3	0	false	goblet-squat dumbbell-bench-press plank
+beginner general	home mixed	2	20	Full body 2	0.86	3	1	false	hip-thrust tall-kneeling-overhead-press high-plank
+beginner general	home mixed	2	30	Full body 1	1.00	4	0	true	goblet-squat dumbbell-bench-press dumbbell-row plank
+beginner general	home mixed	2	30	Full body 2	0.91	4	1	true	hip-thrust tall-kneeling-overhead-press dumbbell-row dead-bug
+beginner general	home mixed	2	45	Full body 1	0.97	6	1	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust plank tall-kneeling-overhead-press single-leg-glute-bridge
+beginner general	home mixed	2	45	Full body 2	0.99	7	1	true	hip-thrust tall-kneeling-overhead-press dumbbell-row stationary-split-squat dead-bug dumbbell-bench-press bodyweight-squat
+beginner general	home mixed	2	60	Full body 1	0.75	7	1	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust plank tall-kneeling-overhead-press single-leg-glute-bridge dumbbell-curl
+beginner general	home mixed	2	60	Full body 2	0.77	8	1	true	hip-thrust tall-kneeling-overhead-press dumbbell-row stationary-split-squat dead-bug dumbbell-bench-press bodyweight-squat hammer-curl
+beginner general	home mixed	2	75	Full body 1	0.60	7	1	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust plank tall-kneeling-overhead-press single-leg-glute-bridge dumbbell-curl
+beginner general	home mixed	2	75	Full body 2	0.61	8	1	true	hip-thrust tall-kneeling-overhead-press dumbbell-row stationary-split-squat dead-bug dumbbell-bench-press bodyweight-squat hammer-curl
+beginner general	home mixed	3	20	Full body 1	0.86	3	0	false	goblet-squat dumbbell-bench-press plank
+beginner general	home mixed	3	20	Full body 2	0.86	3	1	false	hip-thrust tall-kneeling-overhead-press high-plank
+beginner general	home mixed	3	20	Full body 3	0.86	3	0	false	goblet-squat dumbbell-bench-press bear-plank
+beginner general	home mixed	3	30	Full body 1	1.00	4	0	true	goblet-squat dumbbell-bench-press dumbbell-row plank
+beginner general	home mixed	3	30	Full body 2	0.91	4	1	true	hip-thrust tall-kneeling-overhead-press dumbbell-row dead-bug
+beginner general	home mixed	3	30	Full body 3	0.95	4	0	true	stationary-split-squat dumbbell-bench-press dumbbell-row side-plank
+beginner general	home mixed	3	45	Full body 1	0.97	6	1	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust plank tall-kneeling-overhead-press single-leg-glute-bridge
+beginner general	home mixed	3	45	Full body 2	0.99	7	1	true	hip-thrust tall-kneeling-overhead-press dumbbell-row stationary-split-squat dead-bug dumbbell-bench-press bodyweight-squat
+beginner general	home mixed	3	45	Full body 3	1.00	6	1	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust side-plank tall-kneeling-overhead-press single-leg-glute-bridge
+beginner general	home mixed	3	60	Full body 1	0.75	7	1	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust plank tall-kneeling-overhead-press single-leg-glute-bridge dumbbell-curl
+beginner general	home mixed	3	60	Full body 2	0.77	8	1	true	hip-thrust tall-kneeling-overhead-press dumbbell-row stationary-split-squat dead-bug dumbbell-bench-press bodyweight-squat hammer-curl
+beginner general	home mixed	3	60	Full body 3	0.80	7	1	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust side-plank tall-kneeling-overhead-press single-leg-glute-bridge concentration-curl
+beginner general	home mixed	3	75	Full body 1	0.60	7	1	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust plank tall-kneeling-overhead-press single-leg-glute-bridge dumbbell-curl
+beginner general	home mixed	3	75	Full body 2	0.61	8	1	true	hip-thrust tall-kneeling-overhead-press dumbbell-row stationary-split-squat dead-bug dumbbell-bench-press bodyweight-squat hammer-curl
+beginner general	home mixed	3	75	Full body 3	0.64	7	1	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust side-plank tall-kneeling-overhead-press single-leg-glute-bridge concentration-curl
+beginner general	home mixed	4	20	Upper 1	0.92	3	0	true	dumbbell-bench-press dumbbell-row lateral-raise
+beginner general	home mixed	4	20	Lower 2	0.86	2	0	false	goblet-squat hip-thrust glute-bridge
+beginner general	home mixed	4	20	Upper 3	0.92	3	1	true	tall-kneeling-overhead-press dumbbell-row rear-delt-fly
+beginner general	home mixed	4	20	Lower 4	0.92	3	0	false	hip-thrust stationary-split-squat bodyweight-squat
+beginner general	home mixed	4	30	Upper 1	0.97	4	1	true	dumbbell-bench-press dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl
+beginner general	home mixed	4	30	Lower 2	0.97	4	0	false	goblet-squat hip-thrust single-leg-glute-bridge plank single-leg-calf-raise-bodyweight
+beginner general	home mixed	4	30	Upper 3	0.97	4	1	true	tall-kneeling-overhead-press dumbbell-row dumbbell-bench-press rear-delt-fly hammer-curl
+beginner general	home mixed	4	30	Lower 4	0.85	4	0	false	hip-thrust stationary-split-squat bodyweight-squat dead-bug
+beginner general	home mixed	4	45	Upper 1	0.92	4	1	true	dumbbell-bench-press dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl dumbbell-overhead-extension
+beginner general	home mixed	4	45	Lower 2	0.91	5	0	false	goblet-squat hip-thrust single-leg-glute-bridge plank single-leg-calf-raise-bodyweight lateral-band-walk
+beginner general	home mixed	4	45	Upper 3	0.92	4	1	true	tall-kneeling-overhead-press dumbbell-row dumbbell-bench-press rear-delt-fly hammer-curl dumbbell-overhead-extension
+beginner general	home mixed	4	45	Lower 4	0.99	6	0	false	hip-thrust stationary-split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight banded-clamshell
+beginner general	home mixed	4	60	Upper 1	0.69	5	1	true	dumbbell-bench-press dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl dumbbell-overhead-extension plank
+beginner general	home mixed	4	60	Lower 2	0.73	6	0	false	goblet-squat hip-thrust single-leg-glute-bridge plank single-leg-calf-raise-bodyweight lateral-band-walk stationary-split-squat
+beginner general	home mixed	4	60	Upper 3	0.71	5	1	true	tall-kneeling-overhead-press dumbbell-row dumbbell-bench-press rear-delt-fly hammer-curl dumbbell-overhead-extension dead-bug
+beginner general	home mixed	4	60	Lower 4	0.73	6	0	false	hip-thrust stationary-split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight banded-clamshell glute-bridge
+beginner general	home mixed	4	75	Upper 1	0.55	5	1	true	dumbbell-bench-press dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl dumbbell-overhead-extension plank
+beginner general	home mixed	4	75	Lower 2	0.58	6	0	false	goblet-squat hip-thrust single-leg-glute-bridge plank single-leg-calf-raise-bodyweight lateral-band-walk stationary-split-squat
+beginner general	home mixed	4	75	Upper 3	0.57	5	1	true	tall-kneeling-overhead-press dumbbell-row dumbbell-bench-press rear-delt-fly hammer-curl dumbbell-overhead-extension dead-bug
+beginner general	home mixed	4	75	Lower 4	0.58	6	0	false	hip-thrust stationary-split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight banded-clamshell glute-bridge
+beginner general	dumbbells	2	20	Full body 1	0.95	3	1	true	goblet-squat dumbbell-floor-press standing-bilateral-staggered-stance-dumbbell-row
+beginner general	dumbbells	2	20	Full body 2	0.86	3	2	true	glute-bridge tall-kneeling-overhead-press standing-bilateral-staggered-stance-dumbbell-row
+beginner general	dumbbells	2	30	Full body 1	1.00	4	1	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row plank
+beginner general	dumbbells	2	30	Full body 2	0.85	4	2	true	glute-bridge tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dead-bug
+beginner general	dumbbells	2	45	Full body 1	0.99	7	3	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge plank tall-kneeling-overhead-press single-leg-rdl
+beginner general	dumbbells	2	45	Full body 2	0.99	7	2	true	glute-bridge tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat dead-bug dumbbell-floor-press bodyweight-squat
+beginner general	dumbbells	2	60	Full body 1	0.77	8	3	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge plank tall-kneeling-overhead-press single-leg-rdl dumbbell-curl
+beginner general	dumbbells	2	60	Full body 2	0.74	8	2	true	glute-bridge tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat dead-bug dumbbell-floor-press bodyweight-squat hammer-curl
+beginner general	dumbbells	2	75	Full body 1	0.61	8	3	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge plank tall-kneeling-overhead-press single-leg-rdl dumbbell-curl
+beginner general	dumbbells	2	75	Full body 2	0.59	8	2	true	glute-bridge tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat dead-bug dumbbell-floor-press bodyweight-squat hammer-curl
+beginner general	dumbbells	3	20	Full body 1	0.95	3	1	true	goblet-squat dumbbell-floor-press standing-bilateral-staggered-stance-dumbbell-row
+beginner general	dumbbells	3	20	Full body 2	0.86	3	2	true	glute-bridge tall-kneeling-overhead-press standing-bilateral-staggered-stance-dumbbell-row
+beginner general	dumbbells	3	20	Full body 3	0.95	3	1	true	goblet-squat dumbbell-floor-press standing-bilateral-staggered-stance-dumbbell-row
+beginner general	dumbbells	3	30	Full body 1	1.00	4	1	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row plank
+beginner general	dumbbells	3	30	Full body 2	0.85	4	2	true	glute-bridge tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dead-bug
+beginner general	dumbbells	3	30	Full body 3	0.95	4	1	true	stationary-split-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row side-plank
+beginner general	dumbbells	3	45	Full body 1	0.99	7	3	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge plank tall-kneeling-overhead-press single-leg-rdl
+beginner general	dumbbells	3	45	Full body 2	0.99	7	2	true	glute-bridge tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat dead-bug dumbbell-floor-press bodyweight-squat
+beginner general	dumbbells	3	45	Full body 3	0.98	7	3	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge side-plank tall-kneeling-overhead-press single-leg-rdl
+beginner general	dumbbells	3	60	Full body 1	0.77	8	3	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge plank tall-kneeling-overhead-press single-leg-rdl dumbbell-curl
+beginner general	dumbbells	3	60	Full body 2	0.74	8	2	true	glute-bridge tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat dead-bug dumbbell-floor-press bodyweight-squat hammer-curl
+beginner general	dumbbells	3	60	Full body 3	0.79	8	3	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge side-plank tall-kneeling-overhead-press single-leg-rdl zottman-curl
+beginner general	dumbbells	3	75	Full body 1	0.61	8	3	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge plank tall-kneeling-overhead-press single-leg-rdl dumbbell-curl
+beginner general	dumbbells	3	75	Full body 2	0.59	8	2	true	glute-bridge tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat dead-bug dumbbell-floor-press bodyweight-squat hammer-curl
+beginner general	dumbbells	3	75	Full body 3	0.63	8	3	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge side-plank tall-kneeling-overhead-press single-leg-rdl zottman-curl
+beginner general	dumbbells	4	20	Upper 1	0.95	3	2	true	dumbbell-floor-press standing-bilateral-staggered-stance-dumbbell-row tall-kneeling-overhead-press
+beginner general	dumbbells	4	20	Lower 2	0.92	3	1	false	goblet-squat glute-bridge single-leg-rdl
+beginner general	dumbbells	4	20	Upper 3	0.95	3	2	true	tall-kneeling-overhead-press standing-bilateral-staggered-stance-dumbbell-row dumbbell-floor-press
+beginner general	dumbbells	4	20	Lower 4	0.83	3	0	false	glute-bridge stationary-split-squat bodyweight-squat
+beginner general	dumbbells	4	30	Upper 1	0.97	4	2	true	dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl
+beginner general	dumbbells	4	30	Lower 2	0.98	4	1	false	goblet-squat single-leg-glute-bridge single-leg-rdl plank
+beginner general	dumbbells	4	30	Upper 3	0.97	4	2	true	tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dumbbell-floor-press rear-delt-fly hammer-curl
+beginner general	dumbbells	4	30	Lower 4	0.95	5	0	false	glute-bridge stationary-split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight
+beginner general	dumbbells	4	45	Upper 1	0.92	4	2	true	dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl dumbbell-overhead-extension
+beginner general	dumbbells	4	45	Lower 2	0.99	6	1	false	goblet-squat single-leg-glute-bridge single-leg-rdl plank single-leg-calf-raise-bodyweight clamshell
+beginner general	dumbbells	4	45	Upper 3	0.92	4	2	true	tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dumbbell-floor-press rear-delt-fly hammer-curl dumbbell-overhead-extension
+beginner general	dumbbells	4	45	Lower 4	0.94	6	0	false	glute-bridge stationary-split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight side-lying-hip-abduction
+beginner general	dumbbells	4	60	Upper 1	0.69	5	2	true	dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl dumbbell-overhead-extension plank
+beginner general	dumbbells	4	60	Lower 2	0.78	7	1	false	goblet-squat single-leg-glute-bridge single-leg-rdl plank single-leg-calf-raise-bodyweight clamshell stationary-split-squat
+beginner general	dumbbells	4	60	Upper 3	0.71	5	2	true	tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dumbbell-floor-press rear-delt-fly hammer-curl dumbbell-overhead-extension dead-bug
+beginner general	dumbbells	4	60	Lower 4	0.71	6	0	false	glute-bridge stationary-split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight side-lying-hip-abduction
+beginner general	dumbbells	4	75	Upper 1	0.55	5	2	true	dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl dumbbell-overhead-extension plank
+beginner general	dumbbells	4	75	Lower 2	0.63	7	1	false	goblet-squat single-leg-glute-bridge single-leg-rdl plank single-leg-calf-raise-bodyweight clamshell stationary-split-squat
+beginner general	dumbbells	4	75	Upper 3	0.57	5	2	true	tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dumbbell-floor-press rear-delt-fly hammer-curl dumbbell-overhead-extension dead-bug
+beginner general	dumbbells	4	75	Lower 4	0.57	6	0	false	glute-bridge stationary-split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight side-lying-hip-abduction
+beginner general	kettlebells	2	20	Full body 1	0.94	4	0	false	goblet-squat push-up prone-y-raise plank
+beginner general	kettlebells	2	20	Full body 2	0.94	4	1	false	glute-bridge tall-kneeling-overhead-press prone-y-raise high-plank
+beginner general	kettlebells	2	30	Full body 1	0.99	5	0	false	goblet-squat push-up prone-y-raise plank single-leg-glute-bridge
+beginner general	kettlebells	2	30	Full body 2	0.96	5	1	false	glute-bridge tall-kneeling-overhead-press prone-y-raise dead-bug stationary-split-squat
+beginner general	kettlebells	2	45	Full body 1	0.86	6	1	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge plank tall-kneeling-overhead-press
+beginner general	kettlebells	2	45	Full body 2	0.91	7	1	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat dead-bug push-up bodyweight-squat
+beginner general	kettlebells	2	60	Full body 1	0.65	6	1	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge plank tall-kneeling-overhead-press
+beginner general	kettlebells	2	60	Full body 2	0.68	7	1	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat dead-bug push-up bodyweight-squat
+beginner general	kettlebells	2	75	Full body 1	0.52	6	1	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge plank tall-kneeling-overhead-press
+beginner general	kettlebells	2	75	Full body 2	0.54	7	1	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat dead-bug push-up bodyweight-squat
+beginner general	kettlebells	3	20	Full body 1	0.94	4	0	false	goblet-squat push-up prone-y-raise plank
+beginner general	kettlebells	3	20	Full body 2	0.94	4	1	false	glute-bridge tall-kneeling-overhead-press prone-y-raise high-plank
+beginner general	kettlebells	3	20	Full body 3	0.94	4	0	false	goblet-squat push-up prone-y-raise bear-plank
+beginner general	kettlebells	3	30	Full body 1	0.99	5	0	false	goblet-squat push-up prone-y-raise plank single-leg-glute-bridge
+beginner general	kettlebells	3	30	Full body 2	0.96	5	1	false	glute-bridge tall-kneeling-overhead-press prone-y-raise dead-bug stationary-split-squat
+beginner general	kettlebells	3	30	Full body 3	0.95	5	0	false	stationary-split-squat push-up prone-y-raise side-plank single-leg-glute-bridge
+beginner general	kettlebells	3	45	Full body 1	0.86	6	1	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge plank tall-kneeling-overhead-press
+beginner general	kettlebells	3	45	Full body 2	0.91	7	1	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat dead-bug push-up bodyweight-squat
+beginner general	kettlebells	3	45	Full body 3	0.90	6	1	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge side-plank tall-kneeling-overhead-press
+beginner general	kettlebells	3	60	Full body 1	0.65	6	1	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge plank tall-kneeling-overhead-press
+beginner general	kettlebells	3	60	Full body 2	0.68	7	1	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat dead-bug push-up bodyweight-squat
+beginner general	kettlebells	3	60	Full body 3	0.67	6	1	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge side-plank tall-kneeling-overhead-press
+beginner general	kettlebells	3	75	Full body 1	0.52	6	1	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge plank tall-kneeling-overhead-press
+beginner general	kettlebells	3	75	Full body 2	0.54	7	1	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat dead-bug push-up bodyweight-squat
+beginner general	kettlebells	3	75	Full body 3	0.54	6	1	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge side-plank tall-kneeling-overhead-press
+beginner general	kettlebells	4	20	Upper 1	0.77	3	1	false	push-up prone-y-raise tall-kneeling-overhead-press
+beginner general	kettlebells	4	20	Lower 2	0.94	4	0	false	goblet-squat glute-bridge plank lateral-squat-walk
+beginner general	kettlebells	4	20	Upper 3	0.77	3	1	false	tall-kneeling-overhead-press prone-y-raise push-up
+beginner general	kettlebells	4	20	Lower 4	0.83	3	0	false	glute-bridge stationary-split-squat bodyweight-squat
+beginner general	kettlebells	4	30	Upper 1	0.77	3	1	false	push-up prone-y-raise tall-kneeling-overhead-press
+beginner general	kettlebells	4	30	Lower 2	0.96	5	0	false	goblet-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight clamshell
+beginner general	kettlebells	4	30	Upper 3	0.58	3	1	false	tall-kneeling-overhead-press prone-y-raise push-up
+beginner general	kettlebells	4	30	Lower 4	0.95	5	0	false	glute-bridge stationary-split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight
+beginner general	kettlebells	4	45	Upper 1	0.51	3	1	false	push-up prone-y-raise tall-kneeling-overhead-press
+beginner general	kettlebells	4	45	Lower 2	0.89	5	0	false	goblet-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight clamshell
+beginner general	kettlebells	4	45	Upper 3	0.51	3	1	false	tall-kneeling-overhead-press prone-y-raise push-up
+beginner general	kettlebells	4	45	Lower 4	0.94	6	0	false	glute-bridge stationary-split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight side-lying-hip-abduction
+beginner general	kettlebells	4	60	Upper 1	0.47	4	1	false	push-up prone-y-raise tall-kneeling-overhead-press plank
+beginner general	kettlebells	4	60	Lower 2	0.74	6	0	false	goblet-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight clamshell stationary-split-squat
+beginner general	kettlebells	4	60	Upper 3	0.51	4	1	false	tall-kneeling-overhead-press prone-y-raise push-up dead-bug
+beginner general	kettlebells	4	60	Lower 4	0.71	6	0	false	glute-bridge stationary-split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight side-lying-hip-abduction
+beginner general	kettlebells	4	75	Upper 1	0.38	4	1	false	push-up prone-y-raise tall-kneeling-overhead-press plank
+beginner general	kettlebells	4	75	Lower 2	0.59	6	0	false	goblet-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight clamshell stationary-split-squat
+beginner general	kettlebells	4	75	Upper 3	0.41	4	1	false	tall-kneeling-overhead-press prone-y-raise push-up dead-bug
+beginner general	kettlebells	4	75	Lower 4	0.57	6	0	false	glute-bridge stationary-split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight side-lying-hip-abduction
+beginner general	bands	2	20	Full body 1	0.85	4	0	false	bodyweight-squat push-up prone-y-raise plank
+beginner general	bands	2	20	Full body 2	0.93	4	0	false	glute-bridge prone-y-raise high-plank reverse-lunge-bodyweight
+beginner general	bands	2	30	Full body 1	0.98	5	0	false	bodyweight-squat push-up prone-y-raise plank single-leg-glute-bridge
+beginner general	bands	2	30	Full body 2	0.85	5	0	false	glute-bridge prone-y-raise dead-bug reverse-lunge-bodyweight push-up
+beginner general	bands	2	45	Full body 1	0.74	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank
+beginner general	bands	2	45	Full body 2	0.83	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse
+beginner general	bands	2	60	Full body 1	0.58	6	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank banded-curl band-pull-apart
+beginner general	bands	2	60	Full body 2	0.60	7	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse banded-curl band-pull-apart
+beginner general	bands	2	75	Full body 1	0.46	6	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank banded-curl band-pull-apart
+beginner general	bands	2	75	Full body 2	0.48	7	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse banded-curl band-pull-apart
+beginner general	bands	3	20	Full body 1	0.85	4	0	false	bodyweight-squat push-up prone-y-raise plank
+beginner general	bands	3	20	Full body 2	0.93	4	0	false	glute-bridge prone-y-raise high-plank reverse-lunge-bodyweight
+beginner general	bands	3	20	Full body 3	0.85	4	0	false	bodyweight-squat push-up prone-y-raise bear-plank
+beginner general	bands	3	30	Full body 1	0.98	5	0	false	bodyweight-squat push-up prone-y-raise plank single-leg-glute-bridge
+beginner general	bands	3	30	Full body 2	0.85	5	0	false	glute-bridge prone-y-raise dead-bug reverse-lunge-bodyweight push-up
+beginner general	bands	3	30	Full body 3	0.90	5	0	false	reverse-lunge-bodyweight push-up prone-y-raise side-plank single-leg-glute-bridge
+beginner general	bands	3	45	Full body 1	0.74	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank
+beginner general	bands	3	45	Full body 2	0.83	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse
+beginner general	bands	3	45	Full body 3	0.79	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge side-plank
+beginner general	bands	3	60	Full body 1	0.58	6	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank banded-curl band-pull-apart
+beginner general	bands	3	60	Full body 2	0.60	7	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse banded-curl band-pull-apart
+beginner general	bands	3	60	Full body 3	0.60	6	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge side-plank banded-curl band-pull-apart
+beginner general	bands	3	75	Full body 1	0.46	6	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank banded-curl band-pull-apart
+beginner general	bands	3	75	Full body 2	0.48	7	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse banded-curl band-pull-apart
+beginner general	bands	3	75	Full body 3	0.48	6	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge side-plank banded-curl band-pull-apart
+beginner general	bands	4	20	Upper 1	0.85	3	0	false	push-up prone-y-raise band-pull-apart banded-curl
+beginner general	bands	4	20	Lower 2	0.93	4	0	false	bodyweight-squat glute-bridge plank single-leg-calf-raise-bodyweight
+beginner general	bands	4	20	Upper 3	0.85	3	0	false	prone-y-raise push-up band-pull-apart banded-curl
+beginner general	bands	4	20	Lower 4	0.93	4	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse high-plank
+beginner general	bands	4	30	Upper 1	0.87	3	0	false	push-up prone-y-raise band-pull-apart banded-curl
+beginner general	bands	4	30	Lower 2	0.99	5	0	false	bodyweight-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight lateral-band-walk
+beginner general	bands	4	30	Upper 3	0.63	3	0	false	prone-y-raise push-up band-pull-apart banded-curl
+beginner general	bands	4	30	Lower 4	0.90	5	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse dead-bug single-leg-calf-raise-bodyweight
+beginner general	bands	4	45	Upper 1	0.58	3	0	false	push-up prone-y-raise band-pull-apart banded-curl
+beginner general	bands	4	45	Lower 2	0.79	5	0	false	bodyweight-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight lateral-band-walk
+beginner general	bands	4	45	Upper 3	0.58	3	0	false	prone-y-raise push-up band-pull-apart banded-curl
+beginner general	bands	4	45	Lower 4	0.90	6	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse dead-bug single-leg-calf-raise-bodyweight banded-clamshell
+beginner general	bands	4	60	Upper 1	0.52	4	0	false	push-up prone-y-raise band-pull-apart banded-curl plank
+beginner general	bands	4	60	Lower 2	0.65	6	0	false	bodyweight-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight lateral-band-walk reverse-lunge-bodyweight
+beginner general	bands	4	60	Upper 3	0.56	4	0	false	prone-y-raise push-up band-pull-apart banded-curl dead-bug
+beginner general	bands	4	60	Lower 4	0.68	6	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse dead-bug single-leg-calf-raise-bodyweight banded-clamshell
+beginner general	bands	4	75	Upper 1	0.42	4	0	false	push-up prone-y-raise band-pull-apart banded-curl plank
+beginner general	bands	4	75	Lower 2	0.52	6	0	false	bodyweight-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight lateral-band-walk reverse-lunge-bodyweight
+beginner general	bands	4	75	Upper 3	0.45	4	0	false	prone-y-raise push-up band-pull-apart banded-curl dead-bug
+beginner general	bands	4	75	Lower 4	0.54	6	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse dead-bug single-leg-calf-raise-bodyweight banded-clamshell
+beginner general	bodyweight	2	20	Full body 1	0.85	4	0	false	bodyweight-squat push-up prone-y-raise plank
+beginner general	bodyweight	2	20	Full body 2	0.93	4	0	false	glute-bridge prone-y-raise high-plank reverse-lunge-bodyweight
+beginner general	bodyweight	2	30	Full body 1	0.98	5	0	false	bodyweight-squat push-up prone-y-raise plank single-leg-glute-bridge
+beginner general	bodyweight	2	30	Full body 2	0.85	5	0	false	glute-bridge prone-y-raise dead-bug reverse-lunge-bodyweight push-up
+beginner general	bodyweight	2	45	Full body 1	0.74	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank
+beginner general	bodyweight	2	45	Full body 2	0.83	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse
+beginner general	bodyweight	2	60	Full body 1	0.56	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank
+beginner general	bodyweight	2	60	Full body 2	0.63	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse
+beginner general	bodyweight	2	75	Full body 1	0.45	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank
+beginner general	bodyweight	2	75	Full body 2	0.50	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse
+beginner general	bodyweight	3	20	Full body 1	0.85	4	0	false	bodyweight-squat push-up prone-y-raise plank
+beginner general	bodyweight	3	20	Full body 2	0.93	4	0	false	glute-bridge prone-y-raise high-plank reverse-lunge-bodyweight
+beginner general	bodyweight	3	20	Full body 3	0.85	4	0	false	bodyweight-squat push-up prone-y-raise bear-plank
+beginner general	bodyweight	3	30	Full body 1	0.98	5	0	false	bodyweight-squat push-up prone-y-raise plank single-leg-glute-bridge
+beginner general	bodyweight	3	30	Full body 2	0.85	5	0	false	glute-bridge prone-y-raise dead-bug reverse-lunge-bodyweight push-up
+beginner general	bodyweight	3	30	Full body 3	0.90	5	0	false	reverse-lunge-bodyweight push-up prone-y-raise side-plank single-leg-glute-bridge
+beginner general	bodyweight	3	45	Full body 1	0.74	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank
+beginner general	bodyweight	3	45	Full body 2	0.83	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse
+beginner general	bodyweight	3	45	Full body 3	0.79	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge side-plank
+beginner general	bodyweight	3	60	Full body 1	0.56	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank
+beginner general	bodyweight	3	60	Full body 2	0.63	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse
+beginner general	bodyweight	3	60	Full body 3	0.60	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge side-plank
+beginner general	bodyweight	3	75	Full body 1	0.45	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank
+beginner general	bodyweight	3	75	Full body 2	0.50	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse
+beginner general	bodyweight	3	75	Full body 3	0.48	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge side-plank
+beginner general	bodyweight	4	20	Upper 1	0.50	2	0	false	push-up prone-y-raise
+beginner general	bodyweight	4	20	Lower 2	0.93	4	0	false	bodyweight-squat glute-bridge plank single-leg-calf-raise-bodyweight
+beginner general	bodyweight	4	20	Upper 3	0.50	2	0	false	prone-y-raise push-up
+beginner general	bodyweight	4	20	Lower 4	0.93	4	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse high-plank
+beginner general	bodyweight	4	30	Upper 1	0.52	2	0	false	push-up prone-y-raise
+beginner general	bodyweight	4	30	Lower 2	0.96	5	0	false	bodyweight-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight clamshell
+beginner general	bodyweight	4	30	Upper 3	0.40	2	0	false	prone-y-raise push-up
+beginner general	bodyweight	4	30	Lower 4	0.90	5	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse dead-bug single-leg-calf-raise-bodyweight
+beginner general	bodyweight	4	45	Upper 1	0.34	2	0	false	push-up prone-y-raise
+beginner general	bodyweight	4	45	Lower 2	0.84	5	0	false	bodyweight-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight clamshell
+beginner general	bodyweight	4	45	Upper 3	0.34	2	0	false	prone-y-raise push-up
+beginner general	bodyweight	4	45	Lower 4	0.90	6	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse dead-bug single-leg-calf-raise-bodyweight side-lying-hip-abduction
+beginner general	bodyweight	4	60	Upper 1	0.35	3	0	false	push-up prone-y-raise plank
+beginner general	bodyweight	4	60	Lower 2	0.68	6	0	false	bodyweight-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight clamshell reverse-lunge-bodyweight
+beginner general	bodyweight	4	60	Upper 3	0.38	3	0	false	prone-y-raise push-up dead-bug
+beginner general	bodyweight	4	60	Lower 4	0.68	6	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse dead-bug single-leg-calf-raise-bodyweight side-lying-hip-abduction
+beginner general	bodyweight	4	75	Upper 1	0.28	3	0	false	push-up prone-y-raise plank
+beginner general	bodyweight	4	75	Lower 2	0.54	6	0	false	bodyweight-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight clamshell reverse-lunge-bodyweight
+beginner general	bodyweight	4	75	Upper 3	0.31	3	0	false	prone-y-raise push-up dead-bug
+beginner general	bodyweight	4	75	Lower 4	0.54	6	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse dead-bug single-leg-calf-raise-bodyweight side-lying-hip-abduction
+running first hybrid	full gym	2	20	Full body 1	0.95	3	0	true	goblet-squat dumbbell-bench-press seated-cable-row
+running first hybrid	full gym	2	20	Full body 2	0.95	3	0	true	trap-bar-deadlift dumbbell-shoulder-press lat-pulldown
+running first hybrid	full gym	2	30	Full body 1	0.98	4	0	true	back-squat bench-press seated-cable-row split-squat
+running first hybrid	full gym	2	30	Full body 2	0.98	4	0	true	romanian-deadlift overhead-press lat-pulldown split-squat
+running first hybrid	full gym	2	45	Full body 1	0.98	7	0	true	back-squat bench-press seated-cable-row split-squat standing-calf-raise plank lat-pulldown
+running first hybrid	full gym	2	45	Full body 2	1.00	7	0	true	romanian-deadlift overhead-press lat-pulldown split-squat single-leg-calf-raise-bodyweight dead-bug seated-cable-row
+running first hybrid	full gym	2	60	Full body 1	0.76	8	0	true	back-squat bench-press seated-cable-row split-squat standing-calf-raise plank lat-pulldown lateral-band-walk
+running first hybrid	full gym	2	60	Full body 2	0.83	8	0	true	romanian-deadlift overhead-press lat-pulldown split-squat single-leg-calf-raise-bodyweight dead-bug seated-cable-row banded-clamshell
+running first hybrid	full gym	2	75	Full body 1	0.60	8	0	true	back-squat bench-press seated-cable-row split-squat standing-calf-raise plank lat-pulldown lateral-band-walk
+running first hybrid	full gym	2	75	Full body 2	0.66	8	0	true	romanian-deadlift overhead-press lat-pulldown split-squat single-leg-calf-raise-bodyweight dead-bug seated-cable-row banded-clamshell
+running first hybrid	full gym	3	20	Full body 1	0.95	3	0	true	goblet-squat dumbbell-bench-press seated-cable-row
+running first hybrid	full gym	3	20	Full body 2	0.95	3	0	true	trap-bar-deadlift dumbbell-shoulder-press lat-pulldown
+running first hybrid	full gym	3	20	Full body 3	0.95	3	0	true	goblet-squat dumbbell-bench-press seated-cable-row
+running first hybrid	full gym	3	30	Full body 1	0.98	4	0	true	back-squat bench-press seated-cable-row split-squat
+running first hybrid	full gym	3	30	Full body 2	0.98	4	0	true	romanian-deadlift overhead-press lat-pulldown split-squat
+running first hybrid	full gym	3	30	Full body 3	0.95	4	0	true	split-squat bench-press seated-cable-row cable-pull-through
+running first hybrid	full gym	3	45	Full body 1	0.98	7	0	true	back-squat bench-press seated-cable-row split-squat standing-calf-raise plank lat-pulldown
+running first hybrid	full gym	3	45	Full body 2	1.00	7	0	true	romanian-deadlift overhead-press lat-pulldown split-squat single-leg-calf-raise-bodyweight dead-bug seated-cable-row
+running first hybrid	full gym	3	45	Full body 3	0.96	7	0	true	back-squat bench-press seated-cable-row split-squat seated-calf-raise side-plank lat-pulldown
+running first hybrid	full gym	3	60	Full body 1	0.76	8	0	true	back-squat bench-press seated-cable-row split-squat standing-calf-raise plank lat-pulldown lateral-band-walk
+running first hybrid	full gym	3	60	Full body 2	0.83	8	0	true	romanian-deadlift overhead-press lat-pulldown split-squat single-leg-calf-raise-bodyweight dead-bug seated-cable-row banded-clamshell
+running first hybrid	full gym	3	60	Full body 3	0.80	8	0	true	back-squat bench-press seated-cable-row split-squat seated-calf-raise side-plank lat-pulldown clamshell
+running first hybrid	full gym	3	75	Full body 1	0.60	8	0	true	back-squat bench-press seated-cable-row split-squat standing-calf-raise plank lat-pulldown lateral-band-walk
+running first hybrid	full gym	3	75	Full body 2	0.66	8	0	true	romanian-deadlift overhead-press lat-pulldown split-squat single-leg-calf-raise-bodyweight dead-bug seated-cable-row banded-clamshell
+running first hybrid	full gym	3	75	Full body 3	0.64	8	0	true	back-squat bench-press seated-cable-row split-squat seated-calf-raise side-plank lat-pulldown clamshell
+running first hybrid	full gym	4	20	Upper 1	0.95	3	0	true	dumbbell-bench-press seated-cable-row lat-pulldown
+running first hybrid	full gym	4	20	Lower 2	0.92	3	0	false	goblet-squat split-squat back-extension-forty-five-degree
+running first hybrid	full gym	4	20	Upper 3	0.95	3	0	true	dumbbell-shoulder-press lat-pulldown seated-cable-row
+running first hybrid	full gym	4	20	Lower 4	0.92	3	0	false	trap-bar-deadlift split-squat seated-calf-raise
+running first hybrid	full gym	4	30	Upper 1	0.94	4	0	true	bench-press seated-cable-row lat-pulldown overhead-press
+running first hybrid	full gym	4	30	Lower 2	0.99	4	0	false	back-squat split-squat single-leg-rdl standing-calf-raise
+running first hybrid	full gym	4	30	Upper 3	0.94	4	0	true	overhead-press lat-pulldown seated-cable-row bench-press
+running first hybrid	full gym	4	30	Lower 4	0.94	4	0	false	romanian-deadlift split-squat leg-press single-leg-calf-raise-bodyweight
+running first hybrid	full gym	4	45	Upper 1	0.96	5	0	true	bench-press seated-cable-row lat-pulldown overhead-press lateral-raise dumbbell-curl triceps-pressdown
+running first hybrid	full gym	4	45	Lower 2	0.99	6	0	false	back-squat split-squat single-leg-rdl standing-calf-raise lateral-band-walk plank
+running first hybrid	full gym	4	45	Upper 3	0.96	5	0	true	overhead-press lat-pulldown seated-cable-row bench-press rear-delt-fly hammer-curl rope-pressdown
+running first hybrid	full gym	4	45	Lower 4	0.96	6	0	false	romanian-deadlift split-squat leg-press single-leg-calf-raise-bodyweight banded-clamshell dead-bug
+running first hybrid	full gym	4	60	Upper 1	0.70	6	0	true	bench-press seated-cable-row lat-pulldown overhead-press lateral-raise dumbbell-curl triceps-pressdown plank
+running first hybrid	full gym	4	60	Lower 2	0.74	6	0	false	back-squat split-squat single-leg-rdl standing-calf-raise lateral-band-walk plank
+running first hybrid	full gym	4	60	Upper 3	0.73	6	0	true	overhead-press lat-pulldown seated-cable-row bench-press rear-delt-fly hammer-curl rope-pressdown dead-bug
+running first hybrid	full gym	4	60	Lower 4	0.80	6	0	false	romanian-deadlift split-squat leg-press single-leg-calf-raise-bodyweight banded-clamshell dead-bug
+running first hybrid	full gym	4	75	Upper 1	0.56	6	0	true	bench-press seated-cable-row lat-pulldown overhead-press lateral-raise dumbbell-curl triceps-pressdown plank
+running first hybrid	full gym	4	75	Lower 2	0.59	6	0	false	back-squat split-squat single-leg-rdl standing-calf-raise lateral-band-walk plank
+running first hybrid	full gym	4	75	Upper 3	0.58	6	0	true	overhead-press lat-pulldown seated-cable-row bench-press rear-delt-fly hammer-curl rope-pressdown dead-bug
+running first hybrid	full gym	4	75	Lower 4	0.64	6	0	false	romanian-deadlift split-squat leg-press single-leg-calf-raise-bodyweight banded-clamshell dead-bug
+running first hybrid	home mixed	2	20	Full body 1	0.95	3	0	true	goblet-squat dumbbell-bench-press standing-bilateral-staggered-stance-dumbbell-row
+running first hybrid	home mixed	2	20	Full body 2	0.95	3	0	true	hip-thrust tall-kneeling-overhead-press standing-bilateral-staggered-stance-dumbbell-row
+running first hybrid	home mixed	2	30	Full body 1	0.96	4	0	true	goblet-squat dumbbell-bench-press dumbbell-row split-squat
+running first hybrid	home mixed	2	30	Full body 2	0.95	4	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row dead-bug
+running first hybrid	home mixed	2	45	Full body 1	0.99	7	0	true	goblet-squat dumbbell-bench-press dumbbell-row split-squat single-leg-calf-raise-bodyweight plank lateral-band-walk
+running first hybrid	home mixed	2	45	Full body 2	0.95	6	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row split-squat single-leg-calf-raise-bodyweight dead-bug
+running first hybrid	home mixed	2	60	Full body 1	0.74	8	0	true	goblet-squat dumbbell-bench-press dumbbell-row split-squat single-leg-calf-raise-bodyweight plank lateral-band-walk dumbbell-curl
+running first hybrid	home mixed	2	60	Full body 2	0.81	8	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row split-squat single-leg-calf-raise-bodyweight dead-bug banded-clamshell hammer-curl
+running first hybrid	home mixed	2	75	Full body 1	0.59	8	0	true	goblet-squat dumbbell-bench-press dumbbell-row split-squat single-leg-calf-raise-bodyweight plank lateral-band-walk dumbbell-curl
+running first hybrid	home mixed	2	75	Full body 2	0.65	8	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row split-squat single-leg-calf-raise-bodyweight dead-bug banded-clamshell hammer-curl
+running first hybrid	home mixed	3	20	Full body 1	0.95	3	0	true	goblet-squat dumbbell-bench-press standing-bilateral-staggered-stance-dumbbell-row
+running first hybrid	home mixed	3	20	Full body 2	0.95	3	0	true	hip-thrust tall-kneeling-overhead-press standing-bilateral-staggered-stance-dumbbell-row
+running first hybrid	home mixed	3	20	Full body 3	0.95	3	0	true	goblet-squat dumbbell-bench-press standing-bilateral-staggered-stance-dumbbell-row
+running first hybrid	home mixed	3	30	Full body 1	0.96	4	0	true	goblet-squat dumbbell-bench-press dumbbell-row split-squat
+running first hybrid	home mixed	3	30	Full body 2	0.95	4	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row dead-bug
+running first hybrid	home mixed	3	30	Full body 3	0.95	4	0	true	split-squat dumbbell-bench-press dumbbell-row single-leg-glute-bridge
+running first hybrid	home mixed	3	45	Full body 1	0.99	7	0	true	goblet-squat dumbbell-bench-press dumbbell-row split-squat single-leg-calf-raise-bodyweight plank lateral-band-walk
+running first hybrid	home mixed	3	45	Full body 2	0.95	6	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row split-squat single-leg-calf-raise-bodyweight dead-bug
+running first hybrid	home mixed	3	45	Full body 3	0.97	7	0	true	goblet-squat dumbbell-bench-press dumbbell-row split-squat single-leg-calf-raise-bodyweight side-plank clamshell
+running first hybrid	home mixed	3	60	Full body 1	0.74	8	0	true	goblet-squat dumbbell-bench-press dumbbell-row split-squat single-leg-calf-raise-bodyweight plank lateral-band-walk dumbbell-curl
+running first hybrid	home mixed	3	60	Full body 2	0.81	8	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row split-squat single-leg-calf-raise-bodyweight dead-bug banded-clamshell hammer-curl
+running first hybrid	home mixed	3	60	Full body 3	0.81	8	0	true	goblet-squat dumbbell-bench-press dumbbell-row split-squat single-leg-calf-raise-bodyweight side-plank clamshell concentration-curl
+running first hybrid	home mixed	3	75	Full body 1	0.59	8	0	true	goblet-squat dumbbell-bench-press dumbbell-row split-squat single-leg-calf-raise-bodyweight plank lateral-band-walk dumbbell-curl
+running first hybrid	home mixed	3	75	Full body 2	0.65	8	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row split-squat single-leg-calf-raise-bodyweight dead-bug banded-clamshell hammer-curl
+running first hybrid	home mixed	3	75	Full body 3	0.65	8	0	true	goblet-squat dumbbell-bench-press dumbbell-row split-squat single-leg-calf-raise-bodyweight side-plank clamshell concentration-curl
+running first hybrid	home mixed	4	20	Upper 1	0.95	3	0	true	dumbbell-bench-press standing-bilateral-staggered-stance-dumbbell-row tall-kneeling-overhead-press
+running first hybrid	home mixed	4	20	Lower 2	0.99	3	0	false	goblet-squat split-squat single-leg-calf-raise-bodyweight
+running first hybrid	home mixed	4	20	Upper 3	0.95	3	0	true	tall-kneeling-overhead-press standing-bilateral-staggered-stance-dumbbell-row dumbbell-bench-press
+running first hybrid	home mixed	4	20	Lower 4	0.92	3	0	false	hip-thrust split-squat bodyweight-squat
+running first hybrid	home mixed	4	30	Upper 1	0.97	4	0	true	dumbbell-bench-press dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl
+running first hybrid	home mixed	4	30	Lower 2	0.95	4	0	false	goblet-squat split-squat single-leg-rdl single-leg-calf-raise-bodyweight
+running first hybrid	home mixed	4	30	Upper 3	0.97	4	0	true	tall-kneeling-overhead-press dumbbell-row dumbbell-bench-press rear-delt-fly hammer-curl
+running first hybrid	home mixed	4	30	Lower 4	0.89	4	0	false	single-leg-rdl split-squat bodyweight-squat single-leg-calf-raise-bodyweight
+running first hybrid	home mixed	4	45	Upper 1	0.92	4	0	true	dumbbell-bench-press dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl dumbbell-overhead-extension
+running first hybrid	home mixed	4	45	Lower 2	1.00	6	0	false	goblet-squat split-squat single-leg-rdl single-leg-calf-raise-bodyweight lateral-band-walk plank
+running first hybrid	home mixed	4	45	Upper 3	0.92	4	0	true	tall-kneeling-overhead-press dumbbell-row dumbbell-bench-press rear-delt-fly hammer-curl dumbbell-overhead-extension
+running first hybrid	home mixed	4	45	Lower 4	0.98	6	0	false	single-leg-rdl split-squat bodyweight-squat single-leg-calf-raise-bodyweight banded-clamshell dead-bug
+running first hybrid	home mixed	4	60	Upper 1	0.69	5	0	true	dumbbell-bench-press dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl dumbbell-overhead-extension plank
+running first hybrid	home mixed	4	60	Lower 2	0.76	6	0	false	goblet-squat split-squat single-leg-rdl single-leg-calf-raise-bodyweight lateral-band-walk plank
+running first hybrid	home mixed	4	60	Upper 3	0.71	5	0	true	tall-kneeling-overhead-press dumbbell-row dumbbell-bench-press rear-delt-fly hammer-curl dumbbell-overhead-extension dead-bug
+running first hybrid	home mixed	4	60	Lower 4	0.78	6	0	false	single-leg-rdl split-squat bodyweight-squat single-leg-calf-raise-bodyweight banded-clamshell dead-bug
+running first hybrid	home mixed	4	75	Upper 1	0.55	5	0	true	dumbbell-bench-press dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl dumbbell-overhead-extension plank
+running first hybrid	home mixed	4	75	Lower 2	0.61	6	0	false	goblet-squat split-squat single-leg-rdl single-leg-calf-raise-bodyweight lateral-band-walk plank
+running first hybrid	home mixed	4	75	Upper 3	0.57	5	0	true	tall-kneeling-overhead-press dumbbell-row dumbbell-bench-press rear-delt-fly hammer-curl dumbbell-overhead-extension dead-bug
+running first hybrid	home mixed	4	75	Lower 4	0.62	6	0	false	single-leg-rdl split-squat bodyweight-squat single-leg-calf-raise-bodyweight banded-clamshell dead-bug
+running first hybrid	dumbbells	2	20	Full body 1	0.95	3	0	true	goblet-squat dumbbell-floor-press standing-bilateral-staggered-stance-dumbbell-row
+running first hybrid	dumbbells	2	20	Full body 2	0.86	3	0	true	glute-bridge tall-kneeling-overhead-press standing-bilateral-staggered-stance-dumbbell-row
+running first hybrid	dumbbells	2	30	Full body 1	0.96	4	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat
+running first hybrid	dumbbells	2	30	Full body 2	0.95	4	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dead-bug
+running first hybrid	dumbbells	2	45	Full body 1	0.99	7	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat single-leg-calf-raise-bodyweight plank clamshell
+running first hybrid	dumbbells	2	45	Full body 2	0.95	6	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat single-leg-calf-raise-bodyweight dead-bug
+running first hybrid	dumbbells	2	60	Full body 1	0.76	8	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat single-leg-calf-raise-bodyweight plank clamshell dumbbell-curl
+running first hybrid	dumbbells	2	60	Full body 2	0.81	7	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat single-leg-calf-raise-bodyweight dead-bug side-lying-hip-abduction hammer-curl
+running first hybrid	dumbbells	2	75	Full body 1	0.61	8	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat single-leg-calf-raise-bodyweight plank clamshell dumbbell-curl
+running first hybrid	dumbbells	2	75	Full body 2	0.65	7	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat single-leg-calf-raise-bodyweight dead-bug side-lying-hip-abduction hammer-curl
+running first hybrid	dumbbells	3	20	Full body 1	0.95	3	0	true	goblet-squat dumbbell-floor-press standing-bilateral-staggered-stance-dumbbell-row
+running first hybrid	dumbbells	3	20	Full body 2	0.86	3	0	true	glute-bridge tall-kneeling-overhead-press standing-bilateral-staggered-stance-dumbbell-row
+running first hybrid	dumbbells	3	20	Full body 3	0.95	3	0	true	goblet-squat dumbbell-floor-press standing-bilateral-staggered-stance-dumbbell-row
+running first hybrid	dumbbells	3	30	Full body 1	0.96	4	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat
+running first hybrid	dumbbells	3	30	Full body 2	0.95	4	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dead-bug
+running first hybrid	dumbbells	3	30	Full body 3	0.90	4	0	true	stationary-split-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row glute-bridge
+running first hybrid	dumbbells	3	45	Full body 1	0.99	7	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat single-leg-calf-raise-bodyweight plank clamshell
+running first hybrid	dumbbells	3	45	Full body 2	0.95	6	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat single-leg-calf-raise-bodyweight dead-bug
+running first hybrid	dumbbells	3	45	Full body 3	0.99	7	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat single-leg-calf-raise-bodyweight side-plank lateral-squat-walk
+running first hybrid	dumbbells	3	60	Full body 1	0.76	8	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat single-leg-calf-raise-bodyweight plank clamshell dumbbell-curl
+running first hybrid	dumbbells	3	60	Full body 2	0.81	7	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat single-leg-calf-raise-bodyweight dead-bug side-lying-hip-abduction hammer-curl
+running first hybrid	dumbbells	3	60	Full body 3	0.76	8	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat single-leg-calf-raise-bodyweight side-plank lateral-squat-walk zottman-curl
+running first hybrid	dumbbells	3	75	Full body 1	0.61	8	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat single-leg-calf-raise-bodyweight plank clamshell dumbbell-curl
+running first hybrid	dumbbells	3	75	Full body 2	0.65	7	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat single-leg-calf-raise-bodyweight dead-bug side-lying-hip-abduction hammer-curl
+running first hybrid	dumbbells	3	75	Full body 3	0.61	8	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat single-leg-calf-raise-bodyweight side-plank lateral-squat-walk zottman-curl
+running first hybrid	dumbbells	4	20	Upper 1	0.95	3	0	true	dumbbell-floor-press standing-bilateral-staggered-stance-dumbbell-row tall-kneeling-overhead-press
+running first hybrid	dumbbells	4	20	Lower 2	0.92	3	0	false	goblet-squat stationary-split-squat glute-bridge
+running first hybrid	dumbbells	4	20	Upper 3	0.95	3	0	true	tall-kneeling-overhead-press standing-bilateral-staggered-stance-dumbbell-row dumbbell-floor-press
+running first hybrid	dumbbells	4	20	Lower 4	0.83	3	0	false	glute-bridge stationary-split-squat bodyweight-squat
+running first hybrid	dumbbells	4	30	Upper 1	0.97	4	0	true	dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl
+running first hybrid	dumbbells	4	30	Lower 2	0.95	4	0	false	goblet-squat stationary-split-squat single-leg-rdl single-leg-calf-raise-bodyweight
+running first hybrid	dumbbells	4	30	Upper 3	0.97	4	0	true	tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dumbbell-floor-press rear-delt-fly hammer-curl
+running first hybrid	dumbbells	4	30	Lower 4	0.89	4	0	false	single-leg-rdl stationary-split-squat bodyweight-squat single-leg-calf-raise-bodyweight
+running first hybrid	dumbbells	4	45	Upper 1	0.92	4	0	true	dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl dumbbell-overhead-extension
+running first hybrid	dumbbells	4	45	Lower 2	0.99	6	0	false	goblet-squat stationary-split-squat single-leg-rdl single-leg-calf-raise-bodyweight clamshell plank
+running first hybrid	dumbbells	4	45	Upper 3	0.92	4	0	true	tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dumbbell-floor-press rear-delt-fly hammer-curl dumbbell-overhead-extension
+running first hybrid	dumbbells	4	45	Lower 4	0.98	6	0	false	single-leg-rdl stationary-split-squat bodyweight-squat single-leg-calf-raise-bodyweight side-lying-hip-abduction dead-bug
+running first hybrid	dumbbells	4	60	Upper 1	0.69	5	0	true	dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl dumbbell-overhead-extension plank
+running first hybrid	dumbbells	4	60	Lower 2	0.79	6	0	false	goblet-squat stationary-split-squat single-leg-rdl single-leg-calf-raise-bodyweight clamshell plank
+running first hybrid	dumbbells	4	60	Upper 3	0.71	5	0	true	tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dumbbell-floor-press rear-delt-fly hammer-curl dumbbell-overhead-extension dead-bug
+running first hybrid	dumbbells	4	60	Lower 4	0.78	6	0	false	single-leg-rdl stationary-split-squat bodyweight-squat single-leg-calf-raise-bodyweight side-lying-hip-abduction dead-bug
+running first hybrid	dumbbells	4	75	Upper 1	0.55	5	0	true	dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl dumbbell-overhead-extension plank
+running first hybrid	dumbbells	4	75	Lower 2	0.63	6	0	false	goblet-squat stationary-split-squat single-leg-rdl single-leg-calf-raise-bodyweight clamshell plank
+running first hybrid	dumbbells	4	75	Upper 3	0.57	5	0	true	tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dumbbell-floor-press rear-delt-fly hammer-curl dumbbell-overhead-extension dead-bug
+running first hybrid	dumbbells	4	75	Lower 4	0.62	6	0	false	single-leg-rdl stationary-split-squat bodyweight-squat single-leg-calf-raise-bodyweight side-lying-hip-abduction dead-bug
+running first hybrid	kettlebells	2	20	Full body 1	0.94	4	0	false	goblet-squat push-up prone-y-raise plank
+running first hybrid	kettlebells	2	20	Full body 2	0.94	4	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise high-plank
+running first hybrid	kettlebells	2	30	Full body 1	0.99	5	0	false	goblet-squat push-up prone-y-raise stationary-split-squat plank
+running first hybrid	kettlebells	2	30	Full body 2	0.96	5	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat dead-bug
+running first hybrid	kettlebells	2	45	Full body 1	0.94	7	0	false	goblet-squat push-up prone-y-raise stationary-split-squat single-leg-calf-raise-bodyweight plank clamshell
+running first hybrid	kettlebells	2	45	Full body 2	0.97	7	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat single-leg-calf-raise-bodyweight dead-bug side-lying-hip-abduction
+running first hybrid	kettlebells	2	60	Full body 1	0.71	7	0	false	goblet-squat push-up prone-y-raise stationary-split-squat single-leg-calf-raise-bodyweight plank clamshell
+running first hybrid	kettlebells	2	60	Full body 2	0.73	7	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat single-leg-calf-raise-bodyweight dead-bug side-lying-hip-abduction
+running first hybrid	kettlebells	2	75	Full body 1	0.56	7	0	false	goblet-squat push-up prone-y-raise stationary-split-squat single-leg-calf-raise-bodyweight plank clamshell
+running first hybrid	kettlebells	2	75	Full body 2	0.58	7	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat single-leg-calf-raise-bodyweight dead-bug side-lying-hip-abduction
+running first hybrid	kettlebells	3	20	Full body 1	0.94	4	0	false	goblet-squat push-up prone-y-raise plank
+running first hybrid	kettlebells	3	20	Full body 2	0.94	4	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise high-plank
+running first hybrid	kettlebells	3	20	Full body 3	0.94	4	0	false	goblet-squat push-up prone-y-raise bear-plank
+running first hybrid	kettlebells	3	30	Full body 1	0.99	5	0	false	goblet-squat push-up prone-y-raise stationary-split-squat plank
+running first hybrid	kettlebells	3	30	Full body 2	0.96	5	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat dead-bug
+running first hybrid	kettlebells	3	30	Full body 3	0.95	5	0	false	stationary-split-squat push-up prone-y-raise single-leg-glute-bridge side-plank
+running first hybrid	kettlebells	3	45	Full body 1	0.94	7	0	false	goblet-squat push-up prone-y-raise stationary-split-squat single-leg-calf-raise-bodyweight plank clamshell
+running first hybrid	kettlebells	3	45	Full body 2	0.97	7	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat single-leg-calf-raise-bodyweight dead-bug side-lying-hip-abduction
+running first hybrid	kettlebells	3	45	Full body 3	0.94	7	0	false	goblet-squat push-up prone-y-raise stationary-split-squat single-leg-calf-raise-bodyweight side-plank lateral-squat-walk
+running first hybrid	kettlebells	3	60	Full body 1	0.71	7	0	false	goblet-squat push-up prone-y-raise stationary-split-squat single-leg-calf-raise-bodyweight plank clamshell
+running first hybrid	kettlebells	3	60	Full body 2	0.73	7	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat single-leg-calf-raise-bodyweight dead-bug side-lying-hip-abduction
+running first hybrid	kettlebells	3	60	Full body 3	0.71	7	0	false	goblet-squat push-up prone-y-raise stationary-split-squat single-leg-calf-raise-bodyweight side-plank lateral-squat-walk
+running first hybrid	kettlebells	3	75	Full body 1	0.56	7	0	false	goblet-squat push-up prone-y-raise stationary-split-squat single-leg-calf-raise-bodyweight plank clamshell
+running first hybrid	kettlebells	3	75	Full body 2	0.58	7	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat single-leg-calf-raise-bodyweight dead-bug side-lying-hip-abduction
+running first hybrid	kettlebells	3	75	Full body 3	0.56	7	0	false	goblet-squat push-up prone-y-raise stationary-split-squat single-leg-calf-raise-bodyweight side-plank lateral-squat-walk
+running first hybrid	kettlebells	4	20	Upper 1	0.77	3	0	false	push-up prone-y-raise tall-kneeling-overhead-press
+running first hybrid	kettlebells	4	20	Lower 2	0.92	3	0	false	goblet-squat stationary-split-squat glute-bridge
+running first hybrid	kettlebells	4	20	Upper 3	0.77	3	0	false	tall-kneeling-overhead-press prone-y-raise push-up
+running first hybrid	kettlebells	4	20	Lower 4	0.83	3	0	false	glute-bridge stationary-split-squat bodyweight-squat
+running first hybrid	kettlebells	4	30	Upper 1	0.77	3	0	false	push-up prone-y-raise tall-kneeling-overhead-press
+running first hybrid	kettlebells	4	30	Lower 2	0.97	4	0	false	goblet-squat stationary-split-squat single-leg-glute-bridge single-leg-calf-raise-bodyweight
+running first hybrid	kettlebells	4	30	Upper 3	0.58	3	0	false	tall-kneeling-overhead-press prone-y-raise push-up
+running first hybrid	kettlebells	4	30	Lower 4	0.95	5	0	false	glute-bridge stationary-split-squat bodyweight-squat single-leg-calf-raise-bodyweight side-lying-hip-abduction
+running first hybrid	kettlebells	4	45	Upper 1	0.51	3	0	false	push-up prone-y-raise tall-kneeling-overhead-press
+running first hybrid	kettlebells	4	45	Lower 2	0.99	6	0	false	goblet-squat stationary-split-squat single-leg-glute-bridge single-leg-calf-raise-bodyweight clamshell plank
+running first hybrid	kettlebells	4	45	Upper 3	0.51	3	0	false	tall-kneeling-overhead-press prone-y-raise push-up
+running first hybrid	kettlebells	4	45	Lower 4	0.94	6	0	false	glute-bridge stationary-split-squat bodyweight-squat single-leg-calf-raise-bodyweight side-lying-hip-abduction dead-bug
+running first hybrid	kettlebells	4	60	Upper 1	0.47	4	0	false	push-up prone-y-raise tall-kneeling-overhead-press plank
+running first hybrid	kettlebells	4	60	Lower 2	0.76	6	0	false	goblet-squat stationary-split-squat single-leg-glute-bridge single-leg-calf-raise-bodyweight clamshell plank
+running first hybrid	kettlebells	4	60	Upper 3	0.51	4	0	false	tall-kneeling-overhead-press prone-y-raise push-up dead-bug
+running first hybrid	kettlebells	4	60	Lower 4	0.71	6	0	false	glute-bridge stationary-split-squat bodyweight-squat single-leg-calf-raise-bodyweight side-lying-hip-abduction dead-bug
+running first hybrid	kettlebells	4	75	Upper 1	0.38	4	0	false	push-up prone-y-raise tall-kneeling-overhead-press plank
+running first hybrid	kettlebells	4	75	Lower 2	0.60	6	0	false	goblet-squat stationary-split-squat single-leg-glute-bridge single-leg-calf-raise-bodyweight clamshell plank
+running first hybrid	kettlebells	4	75	Upper 3	0.41	4	0	false	tall-kneeling-overhead-press prone-y-raise push-up dead-bug
+running first hybrid	kettlebells	4	75	Lower 4	0.57	6	0	false	glute-bridge stationary-split-squat bodyweight-squat single-leg-calf-raise-bodyweight side-lying-hip-abduction dead-bug
+running first hybrid	bands	2	20	Full body 1	0.93	4	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight
+running first hybrid	bands	2	20	Full body 2	0.93	4	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight high-plank
+running first hybrid	bands	2	30	Full body 1	0.98	5	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight plank
+running first hybrid	bands	2	30	Full body 2	0.85	5	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up
+running first hybrid	bands	2	45	Full body 1	0.80	7	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight plank lateral-band-walk
+running first hybrid	bands	2	45	Full body 2	0.90	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight dead-bug banded-clamshell
+running first hybrid	bands	2	60	Full body 1	0.60	8	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight plank lateral-band-walk banded-curl
+running first hybrid	bands	2	60	Full body 2	0.65	7	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight dead-bug banded-clamshell banded-curl band-pull-apart
+running first hybrid	bands	2	75	Full body 1	0.48	8	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight plank lateral-band-walk banded-curl
+running first hybrid	bands	2	75	Full body 2	0.52	7	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight dead-bug banded-clamshell banded-curl band-pull-apart
+running first hybrid	bands	3	20	Full body 1	0.93	4	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight
+running first hybrid	bands	3	20	Full body 2	0.93	4	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight high-plank
+running first hybrid	bands	3	20	Full body 3	0.93	4	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight
+running first hybrid	bands	3	30	Full body 1	0.98	5	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight plank
+running first hybrid	bands	3	30	Full body 2	0.85	5	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up
+running first hybrid	bands	3	30	Full body 3	0.90	5	0	false	reverse-lunge-bodyweight push-up prone-y-raise single-leg-glute-bridge side-plank
+running first hybrid	bands	3	45	Full body 1	0.80	7	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight plank lateral-band-walk
+running first hybrid	bands	3	45	Full body 2	0.90	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight dead-bug banded-clamshell
+running first hybrid	bands	3	45	Full body 3	0.87	7	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight side-plank clamshell
+running first hybrid	bands	3	60	Full body 1	0.60	8	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight plank lateral-band-walk banded-curl
+running first hybrid	bands	3	60	Full body 2	0.65	7	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight dead-bug banded-clamshell banded-curl band-pull-apart
+running first hybrid	bands	3	60	Full body 3	0.65	8	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight side-plank clamshell banded-curl
+running first hybrid	bands	3	75	Full body 1	0.48	8	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight plank lateral-band-walk banded-curl
+running first hybrid	bands	3	75	Full body 2	0.52	7	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight dead-bug banded-clamshell banded-curl band-pull-apart
+running first hybrid	bands	3	75	Full body 3	0.52	8	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight side-plank clamshell banded-curl
+running first hybrid	bands	4	20	Upper 1	0.85	3	0	false	push-up prone-y-raise band-pull-apart banded-curl
+running first hybrid	bands	4	20	Lower 2	1.00	4	0	false	bodyweight-squat reverse-lunge-bodyweight glute-bridge single-leg-calf-raise-bodyweight
+running first hybrid	bands	4	20	Upper 3	0.85	3	0	false	prone-y-raise push-up band-pull-apart banded-curl
+running first hybrid	bands	4	20	Lower 4	1.00	4	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse single-leg-calf-raise-bodyweight
+running first hybrid	bands	4	30	Upper 1	0.87	3	0	false	push-up prone-y-raise band-pull-apart banded-curl
+running first hybrid	bands	4	30	Lower 2	0.96	5	0	false	bodyweight-squat reverse-lunge-bodyweight single-leg-glute-bridge single-leg-calf-raise-bodyweight lateral-band-walk
+running first hybrid	bands	4	30	Upper 3	0.63	3	0	false	prone-y-raise push-up band-pull-apart banded-curl
+running first hybrid	bands	4	30	Lower 4	0.90	5	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse single-leg-calf-raise-bodyweight banded-clamshell
+running first hybrid	bands	4	45	Upper 1	0.58	3	0	false	push-up prone-y-raise band-pull-apart banded-curl
+running first hybrid	bands	4	45	Lower 2	0.88	6	0	false	bodyweight-squat reverse-lunge-bodyweight single-leg-glute-bridge single-leg-calf-raise-bodyweight lateral-band-walk plank
+running first hybrid	bands	4	45	Upper 3	0.58	3	0	false	prone-y-raise push-up band-pull-apart banded-curl
+running first hybrid	bands	4	45	Lower 4	0.90	6	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse single-leg-calf-raise-bodyweight banded-clamshell dead-bug
+running first hybrid	bands	4	60	Upper 1	0.52	4	0	false	push-up prone-y-raise band-pull-apart banded-curl plank
+running first hybrid	bands	4	60	Lower 2	0.66	6	0	false	bodyweight-squat reverse-lunge-bodyweight single-leg-glute-bridge single-leg-calf-raise-bodyweight lateral-band-walk plank
+running first hybrid	bands	4	60	Upper 3	0.56	4	0	false	prone-y-raise push-up band-pull-apart banded-curl dead-bug
+running first hybrid	bands	4	60	Lower 4	0.68	6	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse single-leg-calf-raise-bodyweight banded-clamshell dead-bug
+running first hybrid	bands	4	75	Upper 1	0.42	4	0	false	push-up prone-y-raise band-pull-apart banded-curl plank
+running first hybrid	bands	4	75	Lower 2	0.53	6	0	false	bodyweight-squat reverse-lunge-bodyweight single-leg-glute-bridge single-leg-calf-raise-bodyweight lateral-band-walk plank
+running first hybrid	bands	4	75	Upper 3	0.45	4	0	false	prone-y-raise push-up band-pull-apart banded-curl dead-bug
+running first hybrid	bands	4	75	Lower 4	0.54	6	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse single-leg-calf-raise-bodyweight banded-clamshell dead-bug
+running first hybrid	bodyweight	2	20	Full body 1	0.93	4	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight
+running first hybrid	bodyweight	2	20	Full body 2	0.93	4	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight high-plank
+running first hybrid	bodyweight	2	30	Full body 1	0.98	5	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight plank
+running first hybrid	bodyweight	2	30	Full body 2	0.85	5	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up
+running first hybrid	bodyweight	2	45	Full body 1	0.83	7	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight plank clamshell
+running first hybrid	bodyweight	2	45	Full body 2	0.90	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight dead-bug side-lying-hip-abduction
+running first hybrid	bodyweight	2	60	Full body 1	0.63	7	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight plank clamshell
+running first hybrid	bodyweight	2	60	Full body 2	0.68	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight dead-bug side-lying-hip-abduction
+running first hybrid	bodyweight	2	75	Full body 1	0.50	7	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight plank clamshell
+running first hybrid	bodyweight	2	75	Full body 2	0.54	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight dead-bug side-lying-hip-abduction
+running first hybrid	bodyweight	3	20	Full body 1	0.93	4	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight
+running first hybrid	bodyweight	3	20	Full body 2	0.93	4	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight high-plank
+running first hybrid	bodyweight	3	20	Full body 3	0.93	4	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight
+running first hybrid	bodyweight	3	30	Full body 1	0.98	5	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight plank
+running first hybrid	bodyweight	3	30	Full body 2	0.85	5	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up
+running first hybrid	bodyweight	3	30	Full body 3	0.90	5	0	false	reverse-lunge-bodyweight push-up prone-y-raise single-leg-glute-bridge side-plank
+running first hybrid	bodyweight	3	45	Full body 1	0.83	7	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight plank clamshell
+running first hybrid	bodyweight	3	45	Full body 2	0.90	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight dead-bug side-lying-hip-abduction
+running first hybrid	bodyweight	3	45	Full body 3	0.83	7	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight side-plank lateral-squat-walk
+running first hybrid	bodyweight	3	60	Full body 1	0.63	7	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight plank clamshell
+running first hybrid	bodyweight	3	60	Full body 2	0.68	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight dead-bug side-lying-hip-abduction
+running first hybrid	bodyweight	3	60	Full body 3	0.63	7	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight side-plank lateral-squat-walk
+running first hybrid	bodyweight	3	75	Full body 1	0.50	7	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight plank clamshell
+running first hybrid	bodyweight	3	75	Full body 2	0.54	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight dead-bug side-lying-hip-abduction
+running first hybrid	bodyweight	3	75	Full body 3	0.50	7	0	false	bodyweight-squat push-up prone-y-raise reverse-lunge-bodyweight single-leg-calf-raise-bodyweight side-plank lateral-squat-walk
+running first hybrid	bodyweight	4	20	Upper 1	0.50	2	0	false	push-up prone-y-raise
+running first hybrid	bodyweight	4	20	Lower 2	1.00	4	0	false	bodyweight-squat reverse-lunge-bodyweight glute-bridge single-leg-calf-raise-bodyweight
+running first hybrid	bodyweight	4	20	Upper 3	0.50	2	0	false	prone-y-raise push-up
+running first hybrid	bodyweight	4	20	Lower 4	1.00	4	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse single-leg-calf-raise-bodyweight
+running first hybrid	bodyweight	4	30	Upper 1	0.52	2	0	false	push-up prone-y-raise
+running first hybrid	bodyweight	4	30	Lower 2	0.95	5	0	false	bodyweight-squat reverse-lunge-bodyweight single-leg-glute-bridge single-leg-calf-raise-bodyweight clamshell
+running first hybrid	bodyweight	4	30	Upper 3	0.40	2	0	false	prone-y-raise push-up
+running first hybrid	bodyweight	4	30	Lower 4	0.90	5	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse single-leg-calf-raise-bodyweight side-lying-hip-abduction
+running first hybrid	bodyweight	4	45	Upper 1	0.34	2	0	false	push-up prone-y-raise
+running first hybrid	bodyweight	4	45	Lower 2	0.92	6	0	false	bodyweight-squat reverse-lunge-bodyweight single-leg-glute-bridge single-leg-calf-raise-bodyweight clamshell plank
+running first hybrid	bodyweight	4	45	Upper 3	0.34	2	0	false	prone-y-raise push-up
+running first hybrid	bodyweight	4	45	Lower 4	0.90	6	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse single-leg-calf-raise-bodyweight side-lying-hip-abduction dead-bug
+running first hybrid	bodyweight	4	60	Upper 1	0.35	3	0	false	push-up prone-y-raise plank
+running first hybrid	bodyweight	4	60	Lower 2	0.69	6	0	false	bodyweight-squat reverse-lunge-bodyweight single-leg-glute-bridge single-leg-calf-raise-bodyweight clamshell plank
+running first hybrid	bodyweight	4	60	Upper 3	0.38	3	0	false	prone-y-raise push-up dead-bug
+running first hybrid	bodyweight	4	60	Lower 4	0.68	6	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse single-leg-calf-raise-bodyweight side-lying-hip-abduction dead-bug
+running first hybrid	bodyweight	4	75	Upper 1	0.28	3	0	false	push-up prone-y-raise plank
+running first hybrid	bodyweight	4	75	Lower 2	0.55	6	0	false	bodyweight-squat reverse-lunge-bodyweight single-leg-glute-bridge single-leg-calf-raise-bodyweight clamshell plank
+running first hybrid	bodyweight	4	75	Upper 3	0.31	3	0	false	prone-y-raise push-up dead-bug
+running first hybrid	bodyweight	4	75	Lower 4	0.54	6	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse single-leg-calf-raise-bodyweight side-lying-hip-abduction dead-bug
+experienced strength	full gym	2	20	Full body 1	0.95	3	0	false	goblet-squat dumbbell-bench-press plank
+experienced strength	full gym	2	20	Full body 2	0.95	3	0	false	trap-bar-deadlift dumbbell-shoulder-press high-plank
+experienced strength	full gym	2	30	Full body 1	0.93	2	0	false	back-squat bench-press
+experienced strength	full gym	2	30	Full body 2	0.83	3	0	true	romanian-deadlift overhead-press lat-pulldown
+experienced strength	full gym	2	45	Full body 1	0.96	4	0	true	back-squat bench-press seated-cable-row hip-thrust
+experienced strength	full gym	2	45	Full body 2	0.99	4	0	true	romanian-deadlift overhead-press lat-pulldown split-squat
+experienced strength	full gym	2	60	Full body 1	0.97	6	0	true	back-squat bench-press seated-cable-row hip-thrust lat-pulldown plank
+experienced strength	full gym	2	60	Full body 2	1.00	6	0	true	romanian-deadlift overhead-press lat-pulldown split-squat seated-cable-row hammer-curl
+experienced strength	full gym	2	75	Full body 1	0.99	8	0	true	back-squat bench-press seated-cable-row hip-thrust lat-pulldown plank overhead-press dumbbell-curl
+experienced strength	full gym	2	75	Full body 2	1.00	7	0	true	romanian-deadlift overhead-press lat-pulldown split-squat seated-cable-row dead-bug bench-press
+experienced strength	full gym	3	20	Full body 1	0.95	3	0	false	goblet-squat dumbbell-bench-press plank
+experienced strength	full gym	3	20	Full body 2	0.95	3	0	false	trap-bar-deadlift dumbbell-shoulder-press high-plank
+experienced strength	full gym	3	20	Full body 3	0.95	3	0	false	goblet-squat dumbbell-bench-press weighted-plank
+experienced strength	full gym	3	30	Full body 1	0.93	2	0	false	back-squat bench-press
+experienced strength	full gym	3	30	Full body 2	0.83	3	0	true	romanian-deadlift overhead-press lat-pulldown
+experienced strength	full gym	3	30	Full body 3	0.83	3	0	true	split-squat bench-press seated-cable-row
+experienced strength	full gym	3	45	Full body 1	0.96	4	0	true	back-squat bench-press seated-cable-row hip-thrust
+experienced strength	full gym	3	45	Full body 2	0.99	4	0	true	romanian-deadlift overhead-press lat-pulldown split-squat
+experienced strength	full gym	3	45	Full body 3	0.96	4	0	true	back-squat bench-press seated-cable-row hip-thrust
+experienced strength	full gym	3	60	Full body 1	0.97	6	0	true	back-squat bench-press seated-cable-row hip-thrust lat-pulldown plank
+experienced strength	full gym	3	60	Full body 2	1.00	6	0	true	romanian-deadlift overhead-press lat-pulldown split-squat seated-cable-row hammer-curl
+experienced strength	full gym	3	60	Full body 3	0.97	6	0	true	back-squat bench-press seated-cable-row hip-thrust lat-pulldown cable-curl
+experienced strength	full gym	3	75	Full body 1	0.99	8	0	true	back-squat bench-press seated-cable-row hip-thrust lat-pulldown plank overhead-press dumbbell-curl
+experienced strength	full gym	3	75	Full body 2	1.00	7	0	true	romanian-deadlift overhead-press lat-pulldown split-squat seated-cable-row dead-bug bench-press
+experienced strength	full gym	3	75	Full body 3	0.98	7	0	true	back-squat bench-press seated-cable-row hip-thrust lat-pulldown side-plank overhead-press
+experienced strength	full gym	4	20	Upper 1	0.95	3	0	true	dumbbell-bench-press seated-cable-row lateral-raise
+experienced strength	full gym	4	20	Lower 2	0.95	3	0	false	goblet-squat hip-thrust back-extension-forty-five-degree
+experienced strength	full gym	4	20	Upper 3	0.95	3	0	true	dumbbell-shoulder-press lat-pulldown rear-delt-fly
+experienced strength	full gym	4	20	Lower 4	1.00	3	0	false	trap-bar-deadlift split-squat high-plank
+experienced strength	full gym	4	30	Upper 1	1.00	2	0	true	bench-press seated-cable-row
+experienced strength	full gym	4	30	Lower 2	1.00	2	0	false	back-squat hip-thrust
+experienced strength	full gym	4	30	Upper 3	0.93	4	0	true	overhead-press lat-pulldown seated-cable-row rear-delt-fly
+experienced strength	full gym	4	30	Lower 4	0.83	3	0	false	romanian-deadlift split-squat leg-press
+experienced strength	full gym	4	45	Upper 1	0.96	4	0	true	bench-press seated-cable-row lat-pulldown overhead-press
+experienced strength	full gym	4	45	Lower 2	0.97	4	0	false	back-squat hip-thrust single-leg-rdl plank
+experienced strength	full gym	4	45	Upper 3	0.96	4	0	true	overhead-press lat-pulldown seated-cable-row bench-press
+experienced strength	full gym	4	45	Lower 4	0.96	4	0	false	romanian-deadlift split-squat leg-press dead-bug
+experienced strength	full gym	4	60	Upper 1	0.98	5	0	true	bench-press seated-cable-row lat-pulldown overhead-press lateral-raise dumbbell-curl
+experienced strength	full gym	4	60	Lower 2	0.99	6	0	false	back-squat hip-thrust single-leg-rdl plank standing-calf-raise lateral-band-walk
+experienced strength	full gym	4	60	Upper 3	0.98	5	0	true	overhead-press lat-pulldown seated-cable-row bench-press rear-delt-fly hammer-curl
+experienced strength	full gym	4	60	Lower 4	1.00	6	0	false	romanian-deadlift split-squat leg-press dead-bug single-leg-calf-raise-bodyweight banded-clamshell
+experienced strength	full gym	4	75	Upper 1	0.99	6	0	true	bench-press seated-cable-row lat-pulldown overhead-press lateral-raise dumbbell-curl triceps-pressdown plank
+experienced strength	full gym	4	75	Lower 2	0.98	7	0	false	back-squat hip-thrust single-leg-rdl plank standing-calf-raise lateral-band-walk split-squat
+experienced strength	full gym	4	75	Upper 3	0.98	6	0	true	overhead-press lat-pulldown seated-cable-row bench-press rear-delt-fly hammer-curl rope-pressdown dead-bug
+experienced strength	full gym	4	75	Lower 4	0.97	7	0	false	romanian-deadlift split-squat leg-press dead-bug single-leg-calf-raise-bodyweight banded-clamshell barbell-glute-bridge
+experienced strength	home mixed	2	20	Full body 1	0.95	3	0	false	goblet-squat dumbbell-bench-press plank
+experienced strength	home mixed	2	20	Full body 2	0.95	3	0	false	hip-thrust tall-kneeling-overhead-press high-plank
+experienced strength	home mixed	2	30	Full body 1	0.98	3	0	false	goblet-squat dumbbell-bench-press plank
+experienced strength	home mixed	2	30	Full body 2	0.83	3	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row
+experienced strength	home mixed	2	45	Full body 1	0.94	4	0	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust
+experienced strength	home mixed	2	45	Full body 2	0.97	4	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row dead-bug
+experienced strength	home mixed	2	60	Full body 1	1.00	6	0	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust plank tall-kneeling-overhead-press
+experienced strength	home mixed	2	60	Full body 2	0.96	5	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row split-squat dead-bug
+experienced strength	home mixed	2	75	Full body 1	0.99	8	0	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust plank tall-kneeling-overhead-press single-leg-rdl dumbbell-curl
+experienced strength	home mixed	2	75	Full body 2	1.00	7	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row split-squat dead-bug dumbbell-bench-press bodyweight-squat
+experienced strength	home mixed	3	20	Full body 1	0.95	3	0	false	goblet-squat dumbbell-bench-press plank
+experienced strength	home mixed	3	20	Full body 2	0.95	3	0	false	hip-thrust tall-kneeling-overhead-press high-plank
+experienced strength	home mixed	3	20	Full body 3	0.95	3	0	false	goblet-squat dumbbell-bench-press bear-plank
+experienced strength	home mixed	3	30	Full body 1	0.98	3	0	false	goblet-squat dumbbell-bench-press plank
+experienced strength	home mixed	3	30	Full body 2	0.83	3	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row
+experienced strength	home mixed	3	30	Full body 3	0.83	3	0	true	split-squat dumbbell-bench-press dumbbell-row
+experienced strength	home mixed	3	45	Full body 1	0.94	4	0	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust
+experienced strength	home mixed	3	45	Full body 2	0.97	4	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row dead-bug
+experienced strength	home mixed	3	45	Full body 3	0.94	4	0	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust
+experienced strength	home mixed	3	60	Full body 1	1.00	6	0	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust plank tall-kneeling-overhead-press
+experienced strength	home mixed	3	60	Full body 2	0.96	5	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row split-squat dead-bug
+experienced strength	home mixed	3	60	Full body 3	1.00	6	0	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust side-plank tall-kneeling-overhead-press
+experienced strength	home mixed	3	75	Full body 1	0.99	8	0	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust plank tall-kneeling-overhead-press single-leg-rdl dumbbell-curl
+experienced strength	home mixed	3	75	Full body 2	1.00	7	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row split-squat dead-bug dumbbell-bench-press bodyweight-squat
+experienced strength	home mixed	3	75	Full body 3	1.00	7	0	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust side-plank tall-kneeling-overhead-press glute-bridge concentration-curl
+experienced strength	home mixed	4	20	Upper 1	0.95	3	0	true	dumbbell-bench-press standing-bilateral-staggered-stance-dumbbell-row lateral-raise
+experienced strength	home mixed	4	20	Lower 2	0.95	2	0	false	goblet-squat hip-thrust glute-bridge
+experienced strength	home mixed	4	20	Upper 3	0.95	3	0	true	tall-kneeling-overhead-press standing-bilateral-staggered-stance-dumbbell-row rear-delt-fly
+experienced strength	home mixed	4	20	Lower 4	1.00	3	0	false	hip-thrust split-squat bodyweight-squat
+experienced strength	home mixed	4	30	Upper 1	0.92	2	0	true	dumbbell-bench-press dumbbell-row
+experienced strength	home mixed	4	30	Lower 2	0.98	3	0	false	goblet-squat hip-thrust plank
+experienced strength	home mixed	4	30	Upper 3	0.93	4	0	true	tall-kneeling-overhead-press dumbbell-row dumbbell-bench-press rear-delt-fly
+experienced strength	home mixed	4	30	Lower 4	0.95	4	0	false	single-leg-rdl split-squat bodyweight-squat dead-bug
+experienced strength	home mixed	4	45	Upper 1	0.95	4	0	true	dumbbell-bench-press dumbbell-row tall-kneeling-overhead-press lateral-raise
+experienced strength	home mixed	4	45	Lower 2	0.95	4	0	false	goblet-squat hip-thrust single-leg-rdl plank
+experienced strength	home mixed	4	45	Upper 3	0.95	4	0	true	tall-kneeling-overhead-press dumbbell-row dumbbell-bench-press rear-delt-fly
+experienced strength	home mixed	4	45	Lower 4	0.98	4	0	false	single-leg-rdl split-squat bodyweight-squat dead-bug
+experienced strength	home mixed	4	60	Upper 1	0.98	5	0	true	dumbbell-bench-press dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl dumbbell-overhead-extension plank
+experienced strength	home mixed	4	60	Lower 2	1.00	6	0	false	goblet-squat hip-thrust single-leg-rdl plank single-leg-calf-raise-bodyweight lateral-band-walk
+experienced strength	home mixed	4	60	Upper 3	0.98	4	0	true	tall-kneeling-overhead-press dumbbell-row dumbbell-bench-press rear-delt-fly hammer-curl dumbbell-overhead-extension
+experienced strength	home mixed	4	60	Lower 4	1.00	6	0	false	single-leg-rdl split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight banded-clamshell
+experienced strength	home mixed	4	75	Upper 1	1.00	5	0	true	dumbbell-bench-press dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl dumbbell-overhead-extension plank
+experienced strength	home mixed	4	75	Lower 2	0.99	7	0	false	goblet-squat hip-thrust single-leg-rdl plank single-leg-calf-raise-bodyweight lateral-band-walk split-squat
+experienced strength	home mixed	4	75	Upper 3	1.00	5	0	true	tall-kneeling-overhead-press dumbbell-row dumbbell-bench-press rear-delt-fly hammer-curl dumbbell-overhead-extension dead-bug
+experienced strength	home mixed	4	75	Lower 4	0.98	7	0	false	single-leg-rdl split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight banded-clamshell single-leg-glute-bridge
+experienced strength	dumbbells	2	20	Full body 1	0.95	3	0	false	goblet-squat dumbbell-floor-press plank
+experienced strength	dumbbells	2	20	Full body 2	0.95	3	0	true	glute-bridge tall-kneeling-overhead-press standing-bilateral-staggered-stance-dumbbell-row
+experienced strength	dumbbells	2	30	Full body 1	0.98	3	0	false	goblet-squat dumbbell-floor-press plank
+experienced strength	dumbbells	2	30	Full body 2	0.83	3	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row
+experienced strength	dumbbells	2	45	Full body 1	1.00	4	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge
+experienced strength	dumbbells	2	45	Full body 2	0.97	4	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dead-bug
+experienced strength	dumbbells	2	60	Full body 1	0.99	6	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge plank tall-kneeling-overhead-press
+experienced strength	dumbbells	2	60	Full body 2	0.96	5	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat dead-bug
+experienced strength	dumbbells	2	75	Full body 1	0.99	8	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge plank tall-kneeling-overhead-press single-leg-rdl dumbbell-curl
+experienced strength	dumbbells	2	75	Full body 2	1.00	7	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat dead-bug dumbbell-floor-press bodyweight-squat
+experienced strength	dumbbells	3	20	Full body 1	0.95	3	0	false	goblet-squat dumbbell-floor-press plank
+experienced strength	dumbbells	3	20	Full body 2	0.95	3	0	true	glute-bridge tall-kneeling-overhead-press standing-bilateral-staggered-stance-dumbbell-row
+experienced strength	dumbbells	3	20	Full body 3	0.95	3	0	false	goblet-squat dumbbell-floor-press bear-plank
+experienced strength	dumbbells	3	30	Full body 1	0.98	3	0	false	goblet-squat dumbbell-floor-press plank
+experienced strength	dumbbells	3	30	Full body 2	0.83	3	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row
+experienced strength	dumbbells	3	30	Full body 3	0.97	4	0	true	stationary-split-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row glute-bridge
+experienced strength	dumbbells	3	45	Full body 1	1.00	4	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge
+experienced strength	dumbbells	3	45	Full body 2	0.97	4	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dead-bug
+experienced strength	dumbbells	3	45	Full body 3	1.00	4	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge
+experienced strength	dumbbells	3	60	Full body 1	0.99	6	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge plank tall-kneeling-overhead-press
+experienced strength	dumbbells	3	60	Full body 2	0.96	5	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat dead-bug
+experienced strength	dumbbells	3	60	Full body 3	0.99	6	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge side-plank tall-kneeling-overhead-press
+experienced strength	dumbbells	3	75	Full body 1	0.99	8	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge plank tall-kneeling-overhead-press single-leg-rdl dumbbell-curl
+experienced strength	dumbbells	3	75	Full body 2	1.00	7	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat dead-bug dumbbell-floor-press bodyweight-squat
+experienced strength	dumbbells	3	75	Full body 3	0.97	7	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge side-plank tall-kneeling-overhead-press single-leg-rdl
+experienced strength	dumbbells	4	20	Upper 1	0.95	3	0	true	dumbbell-floor-press standing-bilateral-staggered-stance-dumbbell-row lateral-raise
+experienced strength	dumbbells	4	20	Lower 2	1.00	3	0	false	goblet-squat glute-bridge single-leg-rdl
+experienced strength	dumbbells	4	20	Upper 3	0.95	3	0	true	tall-kneeling-overhead-press standing-bilateral-staggered-stance-dumbbell-row rear-delt-fly
+experienced strength	dumbbells	4	20	Lower 4	0.90	3	0	false	glute-bridge stationary-split-squat bodyweight-squat
+experienced strength	dumbbells	4	30	Upper 1	0.92	2	0	true	dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row
+experienced strength	dumbbells	4	30	Lower 2	0.96	3	0	false	goblet-squat single-leg-glute-bridge plank
+experienced strength	dumbbells	4	30	Upper 3	0.93	4	0	true	tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dumbbell-floor-press rear-delt-fly
+experienced strength	dumbbells	4	30	Lower 4	0.95	4	0	false	single-leg-rdl stationary-split-squat bodyweight-squat dead-bug
+experienced strength	dumbbells	4	45	Upper 1	0.95	4	0	true	dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row tall-kneeling-overhead-press lateral-raise
+experienced strength	dumbbells	4	45	Lower 2	0.94	4	0	false	goblet-squat single-leg-glute-bridge single-leg-rdl plank
+experienced strength	dumbbells	4	45	Upper 3	0.95	4	0	true	tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dumbbell-floor-press rear-delt-fly
+experienced strength	dumbbells	4	45	Lower 4	0.98	4	0	false	single-leg-rdl stationary-split-squat bodyweight-squat dead-bug
+experienced strength	dumbbells	4	60	Upper 1	0.98	5	0	true	dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl dumbbell-overhead-extension plank
+experienced strength	dumbbells	4	60	Lower 2	0.99	6	0	false	goblet-squat single-leg-glute-bridge single-leg-rdl plank single-leg-calf-raise-bodyweight clamshell
+experienced strength	dumbbells	4	60	Upper 3	0.98	4	0	true	tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dumbbell-floor-press rear-delt-fly hammer-curl dumbbell-overhead-extension
+experienced strength	dumbbells	4	60	Lower 4	1.00	6	0	false	single-leg-rdl stationary-split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight side-lying-hip-abduction
+experienced strength	dumbbells	4	75	Upper 1	1.00	5	0	true	dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl dumbbell-overhead-extension plank
+experienced strength	dumbbells	4	75	Lower 2	0.98	7	0	false	goblet-squat single-leg-glute-bridge single-leg-rdl plank single-leg-calf-raise-bodyweight clamshell stationary-split-squat
+experienced strength	dumbbells	4	75	Upper 3	1.00	5	0	true	tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dumbbell-floor-press rear-delt-fly hammer-curl dumbbell-overhead-extension dead-bug
+experienced strength	dumbbells	4	75	Lower 4	0.98	7	0	false	single-leg-rdl stationary-split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight side-lying-hip-abduction glute-bridge
+experienced strength	kettlebells	2	20	Full body 1	0.85	3	0	false	goblet-squat push-up prone-y-raise
+experienced strength	kettlebells	2	20	Full body 2	0.85	3	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise
+experienced strength	kettlebells	2	30	Full body 1	0.98	3	0	false	goblet-squat push-up prone-y-raise
+experienced strength	kettlebells	2	30	Full body 2	0.95	5	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise dead-bug push-up
+experienced strength	kettlebells	2	45	Full body 1	0.98	5	0	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge plank
+experienced strength	kettlebells	2	45	Full body 2	0.96	5	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat push-up
+experienced strength	kettlebells	2	60	Full body 1	0.98	6	0	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge plank tall-kneeling-overhead-press
+experienced strength	kettlebells	2	60	Full body 2	0.97	7	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat dead-bug push-up bodyweight-squat
+experienced strength	kettlebells	2	75	Full body 1	0.88	6	0	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge plank tall-kneeling-overhead-press
+experienced strength	kettlebells	2	75	Full body 2	0.99	7	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat dead-bug push-up bodyweight-squat
+experienced strength	kettlebells	3	20	Full body 1	0.85	3	0	false	goblet-squat push-up prone-y-raise
+experienced strength	kettlebells	3	20	Full body 2	0.85	3	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise
+experienced strength	kettlebells	3	20	Full body 3	0.85	3	0	false	goblet-squat push-up prone-y-raise
+experienced strength	kettlebells	3	30	Full body 1	0.98	3	0	false	goblet-squat push-up prone-y-raise
+experienced strength	kettlebells	3	30	Full body 2	0.95	5	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise dead-bug push-up
+experienced strength	kettlebells	3	30	Full body 3	0.85	4	0	false	stationary-split-squat push-up prone-y-raise side-plank
+experienced strength	kettlebells	3	45	Full body 1	0.98	5	0	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge plank
+experienced strength	kettlebells	3	45	Full body 2	0.96	5	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat push-up
+experienced strength	kettlebells	3	45	Full body 3	0.97	5	0	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge side-plank
+experienced strength	kettlebells	3	60	Full body 1	0.98	6	0	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge plank tall-kneeling-overhead-press
+experienced strength	kettlebells	3	60	Full body 2	0.97	7	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat dead-bug push-up bodyweight-squat
+experienced strength	kettlebells	3	60	Full body 3	0.98	6	0	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge side-plank tall-kneeling-overhead-press
+experienced strength	kettlebells	3	75	Full body 1	0.88	6	0	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge plank tall-kneeling-overhead-press
+experienced strength	kettlebells	3	75	Full body 2	0.99	7	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat dead-bug push-up bodyweight-squat
+experienced strength	kettlebells	3	75	Full body 3	0.92	6	0	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge side-plank tall-kneeling-overhead-press
+experienced strength	kettlebells	4	20	Upper 1	0.85	3	0	false	push-up prone-y-raise tall-kneeling-overhead-press
+experienced strength	kettlebells	4	20	Lower 2	0.85	3	0	false	goblet-squat glute-bridge plank
+experienced strength	kettlebells	4	20	Upper 3	0.85	3	0	false	tall-kneeling-overhead-press prone-y-raise push-up
+experienced strength	kettlebells	4	20	Lower 4	0.90	3	0	false	glute-bridge stationary-split-squat bodyweight-squat
+experienced strength	kettlebells	4	30	Upper 1	0.98	3	0	false	push-up prone-y-raise tall-kneeling-overhead-press
+experienced strength	kettlebells	4	30	Lower 2	0.96	3	0	false	goblet-squat single-leg-glute-bridge plank
+experienced strength	kettlebells	4	30	Upper 3	0.63	3	0	false	tall-kneeling-overhead-press prone-y-raise push-up
+experienced strength	kettlebells	4	30	Lower 4	0.85	4	0	false	glute-bridge stationary-split-squat bodyweight-squat dead-bug
+experienced strength	kettlebells	4	45	Upper 1	0.66	3	0	false	push-up prone-y-raise tall-kneeling-overhead-press
+experienced strength	kettlebells	4	45	Lower 2	0.89	4	0	false	goblet-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight
+experienced strength	kettlebells	4	45	Upper 3	0.66	3	0	false	tall-kneeling-overhead-press prone-y-raise push-up
+experienced strength	kettlebells	4	45	Lower 4	1.00	5	0	false	glute-bridge stationary-split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight
+experienced strength	kettlebells	4	60	Upper 1	0.71	4	0	false	push-up prone-y-raise tall-kneeling-overhead-press plank
+experienced strength	kettlebells	4	60	Lower 2	0.99	6	0	false	goblet-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight clamshell stationary-split-squat
+experienced strength	kettlebells	4	60	Upper 3	0.76	4	0	false	tall-kneeling-overhead-press prone-y-raise push-up dead-bug
+experienced strength	kettlebells	4	60	Lower 4	0.99	6	0	false	glute-bridge stationary-split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight side-lying-hip-abduction
+experienced strength	kettlebells	4	75	Upper 1	0.57	4	0	false	push-up prone-y-raise tall-kneeling-overhead-press plank
+experienced strength	kettlebells	4	75	Lower 2	0.99	6	0	false	goblet-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight clamshell stationary-split-squat
+experienced strength	kettlebells	4	75	Upper 3	0.61	4	0	false	tall-kneeling-overhead-press prone-y-raise push-up dead-bug
+experienced strength	kettlebells	4	75	Lower 4	0.94	6	0	false	glute-bridge stationary-split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight side-lying-hip-abduction
+experienced strength	bands	2	20	Full body 1	0.95	4	0	false	bodyweight-squat push-up prone-y-raise plank
+experienced strength	bands	2	20	Full body 2	0.95	4	0	false	glute-bridge prone-y-raise high-plank push-up
+experienced strength	bands	2	30	Full body 1	1.00	4	0	false	bodyweight-squat push-up prone-y-raise plank
+experienced strength	bands	2	30	Full body 2	0.93	5	0	false	glute-bridge prone-y-raise dead-bug reverse-lunge-bodyweight push-up
+experienced strength	bands	2	45	Full body 1	0.86	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank
+experienced strength	bands	2	45	Full body 2	0.91	5	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up
+experienced strength	bands	2	60	Full body 1	1.00	6	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank banded-curl band-pull-apart
+experienced strength	bands	2	60	Full body 2	0.99	7	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up sissy-squat banded-curl band-pull-apart
+experienced strength	bands	2	75	Full body 1	0.90	6	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank banded-curl band-pull-apart
+experienced strength	bands	2	75	Full body 2	0.93	7	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up sissy-squat banded-curl band-pull-apart
+experienced strength	bands	3	20	Full body 1	0.95	4	0	false	bodyweight-squat push-up prone-y-raise plank
+experienced strength	bands	3	20	Full body 2	0.95	4	0	false	glute-bridge prone-y-raise high-plank push-up
+experienced strength	bands	3	20	Full body 3	0.95	4	0	false	bodyweight-squat push-up prone-y-raise bear-plank
+experienced strength	bands	3	30	Full body 1	1.00	4	0	false	bodyweight-squat push-up prone-y-raise plank
+experienced strength	bands	3	30	Full body 2	0.93	5	0	false	glute-bridge prone-y-raise dead-bug reverse-lunge-bodyweight push-up
+experienced strength	bands	3	30	Full body 3	0.98	5	0	false	reverse-lunge-bodyweight push-up prone-y-raise side-plank single-leg-glute-bridge
+experienced strength	bands	3	45	Full body 1	0.86	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank
+experienced strength	bands	3	45	Full body 2	0.91	5	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up
+experienced strength	bands	3	45	Full body 3	0.91	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge side-plank
+experienced strength	bands	3	60	Full body 1	1.00	6	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank banded-curl band-pull-apart
+experienced strength	bands	3	60	Full body 2	0.99	7	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up sissy-squat banded-curl band-pull-apart
+experienced strength	bands	3	60	Full body 3	1.00	6	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge side-plank banded-curl band-pull-apart
+experienced strength	bands	3	75	Full body 1	0.90	6	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank banded-curl band-pull-apart
+experienced strength	bands	3	75	Full body 2	0.93	7	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up sissy-squat banded-curl band-pull-apart
+experienced strength	bands	3	75	Full body 3	0.94	6	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge side-plank banded-curl band-pull-apart
+experienced strength	bands	4	20	Upper 1	0.95	3	0	false	push-up prone-y-raise band-pull-apart banded-curl
+experienced strength	bands	4	20	Lower 2	0.95	4	0	false	bodyweight-squat glute-bridge plank lateral-band-walk
+experienced strength	bands	4	20	Upper 3	0.95	3	0	false	prone-y-raise push-up band-pull-apart banded-curl
+experienced strength	bands	4	20	Lower 4	0.83	3	0	false	glute-bridge reverse-lunge-bodyweight sissy-squat
+experienced strength	bands	4	30	Upper 1	1.00	3	0	false	push-up prone-y-raise band-pull-apart banded-curl
+experienced strength	bands	4	30	Lower 2	0.87	3	0	false	bodyweight-squat single-leg-glute-bridge plank
+experienced strength	bands	4	30	Upper 3	0.70	3	0	false	prone-y-raise push-up band-pull-apart banded-curl
+experienced strength	bands	4	30	Lower 4	0.98	5	0	false	glute-bridge reverse-lunge-bodyweight sissy-squat dead-bug single-leg-calf-raise-bodyweight
+experienced strength	bands	4	45	Upper 1	0.67	3	0	false	push-up prone-y-raise band-pull-apart banded-curl
+experienced strength	bands	4	45	Lower 2	0.91	5	0	false	bodyweight-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight lateral-band-walk
+experienced strength	bands	4	45	Upper 3	0.67	3	0	false	prone-y-raise push-up band-pull-apart banded-curl
+experienced strength	bands	4	45	Lower 4	0.96	5	0	false	glute-bridge reverse-lunge-bodyweight sissy-squat dead-bug single-leg-calf-raise-bodyweight
+experienced strength	bands	4	60	Upper 1	0.79	4	0	false	push-up prone-y-raise band-pull-apart banded-curl plank
+experienced strength	bands	4	60	Lower 2	1.00	6	0	false	bodyweight-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight lateral-band-walk reverse-lunge-bodyweight
+experienced strength	bands	4	60	Upper 3	0.84	4	0	false	prone-y-raise push-up band-pull-apart banded-curl dead-bug
+experienced strength	bands	4	60	Lower 4	0.98	6	0	false	glute-bridge reverse-lunge-bodyweight sissy-squat dead-bug single-leg-calf-raise-bodyweight banded-clamshell
+experienced strength	bands	4	75	Upper 1	0.63	4	0	false	push-up prone-y-raise band-pull-apart banded-curl plank
+experienced strength	bands	4	75	Lower 2	0.87	6	0	false	bodyweight-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight lateral-band-walk reverse-lunge-bodyweight
+experienced strength	bands	4	75	Upper 3	0.67	4	0	false	prone-y-raise push-up band-pull-apart banded-curl dead-bug
+experienced strength	bands	4	75	Lower 4	0.91	6	0	false	glute-bridge reverse-lunge-bodyweight sissy-squat dead-bug single-leg-calf-raise-bodyweight banded-clamshell
+experienced strength	bodyweight	2	20	Full body 1	0.95	4	0	false	bodyweight-squat push-up prone-y-raise plank
+experienced strength	bodyweight	2	20	Full body 2	0.95	4	0	false	glute-bridge prone-y-raise high-plank push-up
+experienced strength	bodyweight	2	30	Full body 1	1.00	4	0	false	bodyweight-squat push-up prone-y-raise plank
+experienced strength	bodyweight	2	30	Full body 2	0.93	5	0	false	glute-bridge prone-y-raise dead-bug reverse-lunge-bodyweight push-up
+experienced strength	bodyweight	2	45	Full body 1	0.86	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank
+experienced strength	bodyweight	2	45	Full body 2	0.91	5	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up
+experienced strength	bodyweight	2	60	Full body 1	0.84	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank
+experienced strength	bodyweight	2	60	Full body 2	1.00	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up sissy-squat
+experienced strength	bodyweight	2	75	Full body 1	0.67	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank
+experienced strength	bodyweight	2	75	Full body 2	0.83	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up sissy-squat
+experienced strength	bodyweight	3	20	Full body 1	0.95	4	0	false	bodyweight-squat push-up prone-y-raise plank
+experienced strength	bodyweight	3	20	Full body 2	0.95	4	0	false	glute-bridge prone-y-raise high-plank push-up
+experienced strength	bodyweight	3	20	Full body 3	0.95	4	0	false	bodyweight-squat push-up prone-y-raise bear-plank
+experienced strength	bodyweight	3	30	Full body 1	1.00	4	0	false	bodyweight-squat push-up prone-y-raise plank
+experienced strength	bodyweight	3	30	Full body 2	0.93	5	0	false	glute-bridge prone-y-raise dead-bug reverse-lunge-bodyweight push-up
+experienced strength	bodyweight	3	30	Full body 3	0.98	5	0	false	reverse-lunge-bodyweight push-up prone-y-raise side-plank single-leg-glute-bridge
+experienced strength	bodyweight	3	45	Full body 1	0.86	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank
+experienced strength	bodyweight	3	45	Full body 2	0.91	5	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up
+experienced strength	bodyweight	3	45	Full body 3	0.91	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge side-plank
+experienced strength	bodyweight	3	60	Full body 1	0.84	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank
+experienced strength	bodyweight	3	60	Full body 2	1.00	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up sissy-squat
+experienced strength	bodyweight	3	60	Full body 3	0.89	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge side-plank
+experienced strength	bodyweight	3	75	Full body 1	0.67	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank
+experienced strength	bodyweight	3	75	Full body 2	0.83	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up sissy-squat
+experienced strength	bodyweight	3	75	Full body 3	0.71	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge side-plank
+experienced strength	bodyweight	4	20	Upper 1	0.55	2	0	false	push-up prone-y-raise
+experienced strength	bodyweight	4	20	Lower 2	0.95	4	0	false	bodyweight-squat glute-bridge plank lateral-squat-walk
+experienced strength	bodyweight	4	20	Upper 3	0.55	2	0	false	prone-y-raise push-up
+experienced strength	bodyweight	4	20	Lower 4	0.83	3	0	false	glute-bridge reverse-lunge-bodyweight sissy-squat
+experienced strength	bodyweight	4	30	Upper 1	0.58	2	0	false	push-up prone-y-raise
+experienced strength	bodyweight	4	30	Lower 2	0.87	3	0	false	bodyweight-squat single-leg-glute-bridge plank
+experienced strength	bodyweight	4	30	Upper 3	0.43	2	0	false	prone-y-raise push-up
+experienced strength	bodyweight	4	30	Lower 4	0.98	5	0	false	glute-bridge reverse-lunge-bodyweight sissy-squat dead-bug single-leg-calf-raise-bodyweight
+experienced strength	bodyweight	4	45	Upper 1	0.39	2	0	false	push-up prone-y-raise
+experienced strength	bodyweight	4	45	Lower 2	0.96	5	0	false	bodyweight-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight clamshell
+experienced strength	bodyweight	4	45	Upper 3	0.39	2	0	false	prone-y-raise push-up
+experienced strength	bodyweight	4	45	Lower 4	0.96	5	0	false	glute-bridge reverse-lunge-bodyweight sissy-squat dead-bug single-leg-calf-raise-bodyweight
+experienced strength	bodyweight	4	60	Upper 1	0.51	3	0	false	push-up prone-y-raise plank
+experienced strength	bodyweight	4	60	Lower 2	0.98	6	0	false	bodyweight-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight clamshell reverse-lunge-bodyweight
+experienced strength	bodyweight	4	60	Upper 3	0.56	3	0	false	prone-y-raise push-up dead-bug
+experienced strength	bodyweight	4	60	Lower 4	0.98	6	0	false	glute-bridge reverse-lunge-bodyweight sissy-squat dead-bug single-leg-calf-raise-bodyweight side-lying-hip-abduction
+experienced strength	bodyweight	4	75	Upper 1	0.41	3	0	false	push-up prone-y-raise plank
+experienced strength	bodyweight	4	75	Lower 2	0.91	6	0	false	bodyweight-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight clamshell reverse-lunge-bodyweight
+experienced strength	bodyweight	4	75	Upper 3	0.45	3	0	false	prone-y-raise push-up dead-bug
+experienced strength	bodyweight	4	75	Lower 4	0.91	6	0	false	glute-bridge reverse-lunge-bodyweight sissy-squat dead-bug single-leg-calf-raise-bodyweight side-lying-hip-abduction
+intermediate muscle	full gym	2	20	Full body 1	0.98	3	0	true	goblet-squat dumbbell-bench-press seated-cable-row
+intermediate muscle	full gym	2	20	Full body 2	0.98	3	0	true	trap-bar-deadlift dumbbell-shoulder-press lat-pulldown
+intermediate muscle	full gym	2	30	Full body 1	1.00	3	0	false	back-squat bench-press plank
+intermediate muscle	full gym	2	30	Full body 2	0.97	4	0	true	romanian-deadlift overhead-press lat-pulldown dead-bug
+intermediate muscle	full gym	2	45	Full body 1	0.96	5	0	true	back-squat bench-press seated-cable-row hip-thrust plank
+intermediate muscle	full gym	2	45	Full body 2	0.99	4	0	true	romanian-deadlift overhead-press lat-pulldown split-squat
+intermediate muscle	full gym	2	60	Full body 1	1.00	7	0	true	back-squat bench-press seated-cable-row hip-thrust lat-pulldown plank overhead-press
+intermediate muscle	full gym	2	60	Full body 2	0.97	6	0	true	romanian-deadlift overhead-press lat-pulldown split-squat seated-cable-row dead-bug
+intermediate muscle	full gym	2	75	Full body 1	0.93	8	0	true	back-squat bench-press seated-cable-row hip-thrust lat-pulldown plank overhead-press single-leg-rdl
+intermediate muscle	full gym	2	75	Full body 2	0.97	8	0	true	romanian-deadlift overhead-press lat-pulldown split-squat seated-cable-row dead-bug bench-press leg-press
+intermediate muscle	full gym	3	20	Full body 1	0.98	3	0	true	goblet-squat dumbbell-bench-press seated-cable-row
+intermediate muscle	full gym	3	20	Full body 2	0.98	3	0	true	trap-bar-deadlift dumbbell-shoulder-press lat-pulldown
+intermediate muscle	full gym	3	20	Full body 3	0.98	3	0	true	goblet-squat dumbbell-bench-press seated-cable-row
+intermediate muscle	full gym	3	30	Full body 1	1.00	3	0	false	back-squat bench-press plank
+intermediate muscle	full gym	3	30	Full body 2	0.97	4	0	true	romanian-deadlift overhead-press lat-pulldown dead-bug
+intermediate muscle	full gym	3	30	Full body 3	0.97	4	0	true	split-squat bench-press seated-cable-row side-plank
+intermediate muscle	full gym	3	45	Full body 1	0.96	5	0	true	back-squat bench-press seated-cable-row hip-thrust plank
+intermediate muscle	full gym	3	45	Full body 2	0.99	4	0	true	romanian-deadlift overhead-press lat-pulldown split-squat
+intermediate muscle	full gym	3	45	Full body 3	0.97	5	0	true	back-squat bench-press seated-cable-row hip-thrust cable-curl
+intermediate muscle	full gym	3	60	Full body 1	1.00	7	0	true	back-squat bench-press seated-cable-row hip-thrust lat-pulldown plank overhead-press
+intermediate muscle	full gym	3	60	Full body 2	0.97	6	0	true	romanian-deadlift overhead-press lat-pulldown split-squat seated-cable-row dead-bug
+intermediate muscle	full gym	3	60	Full body 3	0.98	7	0	true	back-squat bench-press seated-cable-row hip-thrust lat-pulldown side-plank cable-curl
+intermediate muscle	full gym	3	75	Full body 1	0.93	8	0	true	back-squat bench-press seated-cable-row hip-thrust lat-pulldown plank overhead-press single-leg-rdl
+intermediate muscle	full gym	3	75	Full body 2	0.97	8	0	true	romanian-deadlift overhead-press lat-pulldown split-squat seated-cable-row dead-bug bench-press leg-press
+intermediate muscle	full gym	3	75	Full body 3	0.93	8	0	true	back-squat bench-press seated-cable-row hip-thrust lat-pulldown side-plank overhead-press cable-pull-through
+intermediate muscle	full gym	4	20	Upper 1	0.98	3	0	true	dumbbell-bench-press seated-cable-row lat-pulldown
+intermediate muscle	full gym	4	20	Lower 2	0.89	3	0	false	goblet-squat hip-thrust back-extension-forty-five-degree
+intermediate muscle	full gym	4	20	Upper 3	0.98	3	0	true	dumbbell-shoulder-press lat-pulldown seated-cable-row
+intermediate muscle	full gym	4	20	Lower 4	0.95	3	0	false	trap-bar-deadlift split-squat high-plank
+intermediate muscle	full gym	4	30	Upper 1	0.98	3	0	true	bench-press seated-cable-row lat-pulldown
+intermediate muscle	full gym	4	30	Lower 2	0.97	3	0	false	back-squat hip-thrust plank
+intermediate muscle	full gym	4	30	Upper 3	0.97	4	0	true	overhead-press lat-pulldown seated-cable-row bench-press
+intermediate muscle	full gym	4	30	Lower 4	0.98	4	0	false	romanian-deadlift split-squat leg-press dead-bug
+intermediate muscle	full gym	4	45	Upper 1	0.97	5	0	true	bench-press seated-cable-row lat-pulldown overhead-press lateral-raise
+intermediate muscle	full gym	4	45	Lower 2	0.99	5	0	false	back-squat hip-thrust single-leg-rdl plank standing-calf-raise
+intermediate muscle	full gym	4	45	Upper 3	0.97	5	0	true	overhead-press lat-pulldown seated-cable-row bench-press rear-delt-fly
+intermediate muscle	full gym	4	45	Lower 4	1.00	4	0	false	romanian-deadlift split-squat leg-press dead-bug
+intermediate muscle	full gym	4	60	Upper 1	0.99	5	0	true	bench-press seated-cable-row lat-pulldown overhead-press lateral-raise dumbbell-curl triceps-pressdown
+intermediate muscle	full gym	4	60	Lower 2	1.00	7	0	false	back-squat hip-thrust single-leg-rdl plank standing-calf-raise lateral-band-walk leg-extension
+intermediate muscle	full gym	4	60	Upper 3	0.99	5	0	true	overhead-press lat-pulldown seated-cable-row bench-press rear-delt-fly hammer-curl rope-pressdown
+intermediate muscle	full gym	4	60	Lower 4	0.97	6	0	false	romanian-deadlift split-squat leg-press dead-bug single-leg-calf-raise-bodyweight banded-clamshell
+intermediate muscle	full gym	4	75	Upper 1	0.80	6	0	true	bench-press seated-cable-row lat-pulldown overhead-press lateral-raise dumbbell-curl triceps-pressdown plank
+intermediate muscle	full gym	4	75	Lower 2	0.85	8	0	false	back-squat hip-thrust single-leg-rdl plank standing-calf-raise lateral-band-walk leg-extension split-squat
+intermediate muscle	full gym	4	75	Upper 3	0.84	6	0	true	overhead-press lat-pulldown seated-cable-row bench-press rear-delt-fly hammer-curl rope-pressdown dead-bug
+intermediate muscle	full gym	4	75	Lower 4	0.97	8	0	false	romanian-deadlift split-squat leg-press dead-bug single-leg-calf-raise-bodyweight banded-clamshell single-leg-leg-extension barbell-glute-bridge
+intermediate muscle	home mixed	2	20	Full body 1	0.98	3	0	true	goblet-squat dumbbell-bench-press standing-bilateral-staggered-stance-dumbbell-row
+intermediate muscle	home mixed	2	20	Full body 2	0.98	3	0	true	hip-thrust tall-kneeling-overhead-press standing-bilateral-staggered-stance-dumbbell-row
+intermediate muscle	home mixed	2	30	Full body 1	0.93	3	0	false	goblet-squat dumbbell-bench-press plank
+intermediate muscle	home mixed	2	30	Full body 2	1.00	4	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row dead-bug
+intermediate muscle	home mixed	2	45	Full body 1	0.97	5	0	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust plank
+intermediate muscle	home mixed	2	45	Full body 2	1.00	4	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row split-squat
+intermediate muscle	home mixed	2	60	Full body 1	0.99	7	0	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust plank tall-kneeling-overhead-press dumbbell-curl
+intermediate muscle	home mixed	2	60	Full body 2	0.98	6	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row split-squat dead-bug dumbbell-bench-press
+intermediate muscle	home mixed	2	75	Full body 1	0.89	8	0	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust plank tall-kneeling-overhead-press single-leg-rdl dumbbell-curl
+intermediate muscle	home mixed	2	75	Full body 2	0.93	8	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row split-squat dead-bug dumbbell-bench-press bodyweight-squat hammer-curl
+intermediate muscle	home mixed	3	20	Full body 1	0.98	3	0	true	goblet-squat dumbbell-bench-press standing-bilateral-staggered-stance-dumbbell-row
+intermediate muscle	home mixed	3	20	Full body 2	0.98	3	0	true	hip-thrust tall-kneeling-overhead-press standing-bilateral-staggered-stance-dumbbell-row
+intermediate muscle	home mixed	3	20	Full body 3	0.98	3	0	true	goblet-squat dumbbell-bench-press standing-bilateral-staggered-stance-dumbbell-row
+intermediate muscle	home mixed	3	30	Full body 1	0.93	3	0	false	goblet-squat dumbbell-bench-press plank
+intermediate muscle	home mixed	3	30	Full body 2	1.00	4	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row dead-bug
+intermediate muscle	home mixed	3	30	Full body 3	0.98	4	0	true	split-squat dumbbell-bench-press dumbbell-row side-plank
+intermediate muscle	home mixed	3	45	Full body 1	0.97	5	0	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust plank
+intermediate muscle	home mixed	3	45	Full body 2	1.00	4	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row split-squat
+intermediate muscle	home mixed	3	45	Full body 3	0.97	4	0	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust glute-bridge
+intermediate muscle	home mixed	3	60	Full body 1	0.99	7	0	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust plank tall-kneeling-overhead-press dumbbell-curl
+intermediate muscle	home mixed	3	60	Full body 2	0.98	6	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row split-squat dead-bug dumbbell-bench-press
+intermediate muscle	home mixed	3	60	Full body 3	0.99	6	0	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust side-plank tall-kneeling-overhead-press glute-bridge
+intermediate muscle	home mixed	3	75	Full body 1	0.89	8	0	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust plank tall-kneeling-overhead-press single-leg-rdl dumbbell-curl
+intermediate muscle	home mixed	3	75	Full body 2	0.93	8	0	true	single-leg-rdl tall-kneeling-overhead-press dumbbell-row split-squat dead-bug dumbbell-bench-press bodyweight-squat hammer-curl
+intermediate muscle	home mixed	3	75	Full body 3	0.90	7	0	true	goblet-squat dumbbell-bench-press dumbbell-row hip-thrust side-plank tall-kneeling-overhead-press glute-bridge concentration-curl
+intermediate muscle	home mixed	4	20	Upper 1	0.98	3	0	true	dumbbell-bench-press standing-bilateral-staggered-stance-dumbbell-row tall-kneeling-overhead-press
+intermediate muscle	home mixed	4	20	Lower 2	0.89	2	0	false	goblet-squat hip-thrust glute-bridge
+intermediate muscle	home mixed	4	20	Upper 3	0.98	3	0	true	tall-kneeling-overhead-press standing-bilateral-staggered-stance-dumbbell-row dumbbell-bench-press
+intermediate muscle	home mixed	4	20	Lower 4	0.96	3	0	false	hip-thrust split-squat bodyweight-squat
+intermediate muscle	home mixed	4	30	Upper 1	0.95	3	0	true	dumbbell-bench-press dumbbell-row lateral-raise
+intermediate muscle	home mixed	4	30	Lower 2	0.93	3	0	false	goblet-squat hip-thrust plank
+intermediate muscle	home mixed	4	30	Upper 3	0.89	4	0	true	tall-kneeling-overhead-press dumbbell-row dumbbell-bench-press rear-delt-fly
+intermediate muscle	home mixed	4	30	Lower 4	0.94	4	0	false	single-leg-rdl split-squat bodyweight-squat dead-bug
+intermediate muscle	home mixed	4	45	Upper 1	0.98	4	0	true	dumbbell-bench-press dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl
+intermediate muscle	home mixed	4	45	Lower 2	0.98	5	0	false	goblet-squat hip-thrust single-leg-rdl plank single-leg-calf-raise-bodyweight
+intermediate muscle	home mixed	4	45	Upper 3	0.98	4	0	true	tall-kneeling-overhead-press dumbbell-row dumbbell-bench-press rear-delt-fly hammer-curl
+intermediate muscle	home mixed	4	45	Lower 4	0.99	5	0	false	single-leg-rdl split-squat bodyweight-squat dead-bug reverse-nordic
+intermediate muscle	home mixed	4	60	Upper 1	0.99	5	0	true	dumbbell-bench-press dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl dumbbell-overhead-extension plank
+intermediate muscle	home mixed	4	60	Lower 2	0.99	7	0	false	goblet-squat hip-thrust single-leg-rdl plank single-leg-calf-raise-bodyweight lateral-band-walk reverse-nordic
+intermediate muscle	home mixed	4	60	Upper 3	1.00	5	0	true	tall-kneeling-overhead-press dumbbell-row dumbbell-bench-press rear-delt-fly hammer-curl dumbbell-overhead-extension dead-bug
+intermediate muscle	home mixed	4	60	Lower 4	0.97	6	0	false	single-leg-rdl split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight banded-clamshell
+intermediate muscle	home mixed	4	75	Upper 1	0.80	5	0	true	dumbbell-bench-press dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl dumbbell-overhead-extension plank
+intermediate muscle	home mixed	4	75	Lower 2	0.87	8	0	false	goblet-squat hip-thrust single-leg-rdl plank single-leg-calf-raise-bodyweight lateral-band-walk reverse-nordic split-squat
+intermediate muscle	home mixed	4	75	Upper 3	0.84	5	0	true	tall-kneeling-overhead-press dumbbell-row dumbbell-bench-press rear-delt-fly hammer-curl dumbbell-overhead-extension dead-bug
+intermediate muscle	home mixed	4	75	Lower 4	0.92	8	0	false	single-leg-rdl split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight banded-clamshell reverse-nordic single-leg-glute-bridge
+intermediate muscle	dumbbells	2	20	Full body 1	0.98	3	0	true	goblet-squat dumbbell-floor-press standing-bilateral-staggered-stance-dumbbell-row
+intermediate muscle	dumbbells	2	20	Full body 2	0.89	3	0	true	glute-bridge tall-kneeling-overhead-press standing-bilateral-staggered-stance-dumbbell-row
+intermediate muscle	dumbbells	2	30	Full body 1	0.93	3	0	false	goblet-squat dumbbell-floor-press plank
+intermediate muscle	dumbbells	2	30	Full body 2	1.00	4	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dead-bug
+intermediate muscle	dumbbells	2	45	Full body 1	0.98	5	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge plank
+intermediate muscle	dumbbells	2	45	Full body 2	1.00	4	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat
+intermediate muscle	dumbbells	2	60	Full body 1	0.99	7	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge plank tall-kneeling-overhead-press dumbbell-curl
+intermediate muscle	dumbbells	2	60	Full body 2	0.98	6	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat dead-bug dumbbell-floor-press
+intermediate muscle	dumbbells	2	75	Full body 1	0.90	8	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge plank tall-kneeling-overhead-press single-leg-rdl dumbbell-curl
+intermediate muscle	dumbbells	2	75	Full body 2	0.93	8	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat dead-bug dumbbell-floor-press bodyweight-squat hammer-curl
+intermediate muscle	dumbbells	3	20	Full body 1	0.98	3	0	true	goblet-squat dumbbell-floor-press standing-bilateral-staggered-stance-dumbbell-row
+intermediate muscle	dumbbells	3	20	Full body 2	0.89	3	0	true	glute-bridge tall-kneeling-overhead-press standing-bilateral-staggered-stance-dumbbell-row
+intermediate muscle	dumbbells	3	20	Full body 3	0.98	3	0	true	goblet-squat dumbbell-floor-press standing-bilateral-staggered-stance-dumbbell-row
+intermediate muscle	dumbbells	3	30	Full body 1	0.93	3	0	false	goblet-squat dumbbell-floor-press plank
+intermediate muscle	dumbbells	3	30	Full body 2	1.00	4	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dead-bug
+intermediate muscle	dumbbells	3	30	Full body 3	0.98	4	0	true	stationary-split-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row side-plank
+intermediate muscle	dumbbells	3	45	Full body 1	0.98	5	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge plank
+intermediate muscle	dumbbells	3	45	Full body 2	1.00	4	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat
+intermediate muscle	dumbbells	3	45	Full body 3	0.98	5	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge zottman-curl
+intermediate muscle	dumbbells	3	60	Full body 1	0.99	7	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge plank tall-kneeling-overhead-press dumbbell-curl
+intermediate muscle	dumbbells	3	60	Full body 2	0.98	6	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat dead-bug dumbbell-floor-press
+intermediate muscle	dumbbells	3	60	Full body 3	0.99	7	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge side-plank tall-kneeling-overhead-press zottman-curl
+intermediate muscle	dumbbells	3	75	Full body 1	0.90	8	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge plank tall-kneeling-overhead-press single-leg-rdl dumbbell-curl
+intermediate muscle	dumbbells	3	75	Full body 2	0.93	8	0	true	single-leg-rdl tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row stationary-split-squat dead-bug dumbbell-floor-press bodyweight-squat hammer-curl
+intermediate muscle	dumbbells	3	75	Full body 3	0.93	8	0	true	goblet-squat dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row single-leg-glute-bridge side-plank tall-kneeling-overhead-press single-leg-rdl zottman-curl
+intermediate muscle	dumbbells	4	20	Upper 1	0.98	3	0	true	dumbbell-floor-press standing-bilateral-staggered-stance-dumbbell-row tall-kneeling-overhead-press
+intermediate muscle	dumbbells	4	20	Lower 2	0.96	3	0	false	goblet-squat glute-bridge single-leg-rdl
+intermediate muscle	dumbbells	4	20	Upper 3	0.98	3	0	true	tall-kneeling-overhead-press standing-bilateral-staggered-stance-dumbbell-row dumbbell-floor-press
+intermediate muscle	dumbbells	4	20	Lower 4	0.87	3	0	false	glute-bridge stationary-split-squat bodyweight-squat
+intermediate muscle	dumbbells	4	30	Upper 1	0.95	3	0	true	dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row lateral-raise
+intermediate muscle	dumbbells	4	30	Lower 2	0.95	3	0	false	goblet-squat single-leg-glute-bridge plank
+intermediate muscle	dumbbells	4	30	Upper 3	0.89	4	0	true	tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dumbbell-floor-press rear-delt-fly
+intermediate muscle	dumbbells	4	30	Lower 4	0.94	4	0	false	single-leg-rdl stationary-split-squat bodyweight-squat dead-bug
+intermediate muscle	dumbbells	4	45	Upper 1	0.98	4	0	true	dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl
+intermediate muscle	dumbbells	4	45	Lower 2	0.99	5	0	false	goblet-squat single-leg-glute-bridge single-leg-rdl plank single-leg-calf-raise-bodyweight
+intermediate muscle	dumbbells	4	45	Upper 3	0.98	4	0	true	tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dumbbell-floor-press rear-delt-fly hammer-curl
+intermediate muscle	dumbbells	4	45	Lower 4	0.99	5	0	false	single-leg-rdl stationary-split-squat bodyweight-squat dead-bug reverse-nordic
+intermediate muscle	dumbbells	4	60	Upper 1	0.99	5	0	true	dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl dumbbell-overhead-extension plank
+intermediate muscle	dumbbells	4	60	Lower 2	1.00	7	0	false	goblet-squat single-leg-glute-bridge single-leg-rdl plank single-leg-calf-raise-bodyweight clamshell reverse-nordic
+intermediate muscle	dumbbells	4	60	Upper 3	1.00	5	0	true	tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dumbbell-floor-press rear-delt-fly hammer-curl dumbbell-overhead-extension dead-bug
+intermediate muscle	dumbbells	4	60	Lower 4	0.97	6	0	false	single-leg-rdl stationary-split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight side-lying-hip-abduction
+intermediate muscle	dumbbells	4	75	Upper 1	0.80	5	0	true	dumbbell-floor-press standing-single-arm-staggered-stance-dumbbell-row tall-kneeling-overhead-press lateral-raise dumbbell-curl dumbbell-overhead-extension plank
+intermediate muscle	dumbbells	4	75	Lower 2	0.91	8	0	false	goblet-squat single-leg-glute-bridge single-leg-rdl plank single-leg-calf-raise-bodyweight clamshell reverse-nordic stationary-split-squat
+intermediate muscle	dumbbells	4	75	Upper 3	0.84	5	0	true	tall-kneeling-overhead-press standing-single-arm-staggered-stance-dumbbell-row dumbbell-floor-press rear-delt-fly hammer-curl dumbbell-overhead-extension dead-bug
+intermediate muscle	dumbbells	4	75	Lower 4	0.89	7	0	false	single-leg-rdl stationary-split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight side-lying-hip-abduction reverse-nordic glute-bridge
+intermediate muscle	kettlebells	2	20	Full body 1	0.97	4	0	false	goblet-squat push-up prone-y-raise plank
+intermediate muscle	kettlebells	2	20	Full body 2	0.97	4	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise high-plank
+intermediate muscle	kettlebells	2	30	Full body 1	0.97	4	0	false	goblet-squat push-up prone-y-raise plank
+intermediate muscle	kettlebells	2	30	Full body 2	0.91	5	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise dead-bug push-up
+intermediate muscle	kettlebells	2	45	Full body 1	0.88	5	0	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge plank
+intermediate muscle	kettlebells	2	45	Full body 2	0.99	5	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat dead-bug
+intermediate muscle	kettlebells	2	60	Full body 1	0.96	6	0	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge plank tall-kneeling-overhead-press
+intermediate muscle	kettlebells	2	60	Full body 2	0.98	7	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat dead-bug push-up bodyweight-squat
+intermediate muscle	kettlebells	2	75	Full body 1	0.77	6	0	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge plank tall-kneeling-overhead-press
+intermediate muscle	kettlebells	2	75	Full body 2	0.81	7	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat dead-bug push-up bodyweight-squat
+intermediate muscle	kettlebells	3	20	Full body 1	0.97	4	0	false	goblet-squat push-up prone-y-raise plank
+intermediate muscle	kettlebells	3	20	Full body 2	0.97	4	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise high-plank
+intermediate muscle	kettlebells	3	20	Full body 3	0.97	4	0	false	goblet-squat push-up prone-y-raise bear-plank
+intermediate muscle	kettlebells	3	30	Full body 1	0.97	4	0	false	goblet-squat push-up prone-y-raise plank
+intermediate muscle	kettlebells	3	30	Full body 2	0.91	5	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise dead-bug push-up
+intermediate muscle	kettlebells	3	30	Full body 3	1.00	5	0	false	stationary-split-squat push-up prone-y-raise side-plank single-leg-glute-bridge
+intermediate muscle	kettlebells	3	45	Full body 1	0.88	5	0	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge plank
+intermediate muscle	kettlebells	3	45	Full body 2	0.99	5	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat dead-bug
+intermediate muscle	kettlebells	3	45	Full body 3	0.93	5	0	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge side-plank
+intermediate muscle	kettlebells	3	60	Full body 1	0.96	6	0	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge plank tall-kneeling-overhead-press
+intermediate muscle	kettlebells	3	60	Full body 2	0.98	7	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat dead-bug push-up bodyweight-squat
+intermediate muscle	kettlebells	3	60	Full body 3	0.97	6	0	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge side-plank tall-kneeling-overhead-press
+intermediate muscle	kettlebells	3	75	Full body 1	0.77	6	0	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge plank tall-kneeling-overhead-press
+intermediate muscle	kettlebells	3	75	Full body 2	0.81	7	0	false	glute-bridge tall-kneeling-overhead-press prone-y-raise stationary-split-squat dead-bug push-up bodyweight-squat
+intermediate muscle	kettlebells	3	75	Full body 3	0.81	6	0	false	goblet-squat push-up prone-y-raise single-leg-glute-bridge side-plank tall-kneeling-overhead-press
+intermediate muscle	kettlebells	4	20	Upper 1	0.80	3	0	false	push-up prone-y-raise tall-kneeling-overhead-press
+intermediate muscle	kettlebells	4	20	Lower 2	0.97	4	0	false	goblet-squat glute-bridge plank lateral-squat-walk
+intermediate muscle	kettlebells	4	20	Upper 3	0.80	3	0	false	tall-kneeling-overhead-press prone-y-raise push-up
+intermediate muscle	kettlebells	4	20	Lower 4	0.87	3	0	false	glute-bridge stationary-split-squat bodyweight-squat
+intermediate muscle	kettlebells	4	30	Upper 1	0.87	3	0	false	push-up prone-y-raise tall-kneeling-overhead-press
+intermediate muscle	kettlebells	4	30	Lower 2	0.95	3	0	false	goblet-squat single-leg-glute-bridge plank
+intermediate muscle	kettlebells	4	30	Upper 3	0.60	3	0	false	tall-kneeling-overhead-press prone-y-raise push-up
+intermediate muscle	kettlebells	4	30	Lower 4	0.96	5	0	false	glute-bridge stationary-split-squat bodyweight-squat dead-bug reverse-nordic
+intermediate muscle	kettlebells	4	45	Upper 1	0.58	3	0	false	push-up prone-y-raise tall-kneeling-overhead-press
+intermediate muscle	kettlebells	4	45	Lower 2	1.00	5	0	false	goblet-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight clamshell
+intermediate muscle	kettlebells	4	45	Upper 3	0.58	3	0	false	tall-kneeling-overhead-press prone-y-raise push-up
+intermediate muscle	kettlebells	4	45	Lower 4	0.95	5	0	false	glute-bridge stationary-split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight
+intermediate muscle	kettlebells	4	60	Upper 1	0.62	4	0	false	push-up prone-y-raise tall-kneeling-overhead-press plank
+intermediate muscle	kettlebells	4	60	Lower 2	1.00	7	0	false	goblet-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight clamshell reverse-nordic stationary-split-squat
+intermediate muscle	kettlebells	4	60	Upper 3	0.68	4	0	false	tall-kneeling-overhead-press prone-y-raise push-up dead-bug
+intermediate muscle	kettlebells	4	60	Lower 4	0.99	6	0	false	glute-bridge stationary-split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight side-lying-hip-abduction reverse-nordic
+intermediate muscle	kettlebells	4	75	Upper 1	0.49	4	0	false	push-up prone-y-raise tall-kneeling-overhead-press plank
+intermediate muscle	kettlebells	4	75	Lower 2	0.88	7	0	false	goblet-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight clamshell reverse-nordic stationary-split-squat
+intermediate muscle	kettlebells	4	75	Upper 3	0.54	4	0	false	tall-kneeling-overhead-press prone-y-raise push-up dead-bug
+intermediate muscle	kettlebells	4	75	Lower 4	0.84	6	0	false	glute-bridge stationary-split-squat bodyweight-squat dead-bug single-leg-calf-raise-bodyweight side-lying-hip-abduction reverse-nordic
+intermediate muscle	bands	2	20	Full body 1	0.89	4	0	false	bodyweight-squat push-up prone-y-raise plank
+intermediate muscle	bands	2	20	Full body 2	0.97	4	0	false	glute-bridge prone-y-raise high-plank reverse-lunge-bodyweight
+intermediate muscle	bands	2	30	Full body 1	0.90	4	0	false	bodyweight-squat push-up prone-y-raise plank
+intermediate muscle	bands	2	30	Full body 2	0.90	5	0	false	glute-bridge prone-y-raise dead-bug reverse-lunge-bodyweight push-up
+intermediate muscle	bands	2	45	Full body 1	0.91	6	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank banded-curl
+intermediate muscle	bands	2	45	Full body 2	0.97	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse
+intermediate muscle	bands	2	60	Full body 1	0.87	6	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank banded-curl band-pull-apart
+intermediate muscle	bands	2	60	Full body 2	0.92	7	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse banded-curl band-pull-apart
+intermediate muscle	bands	2	75	Full body 1	0.69	6	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank banded-curl band-pull-apart
+intermediate muscle	bands	2	75	Full body 2	0.73	7	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse banded-curl band-pull-apart
+intermediate muscle	bands	3	20	Full body 1	0.89	4	0	false	bodyweight-squat push-up prone-y-raise plank
+intermediate muscle	bands	3	20	Full body 2	0.97	4	0	false	glute-bridge prone-y-raise high-plank reverse-lunge-bodyweight
+intermediate muscle	bands	3	20	Full body 3	0.89	4	0	false	bodyweight-squat push-up prone-y-raise bear-plank
+intermediate muscle	bands	3	30	Full body 1	0.90	4	0	false	bodyweight-squat push-up prone-y-raise plank
+intermediate muscle	bands	3	30	Full body 2	0.90	5	0	false	glute-bridge prone-y-raise dead-bug reverse-lunge-bodyweight push-up
+intermediate muscle	bands	3	30	Full body 3	0.95	5	0	false	reverse-lunge-bodyweight push-up prone-y-raise side-plank single-leg-glute-bridge
+intermediate muscle	bands	3	45	Full body 1	0.91	6	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank banded-curl
+intermediate muscle	bands	3	45	Full body 2	0.97	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse
+intermediate muscle	bands	3	45	Full body 3	0.96	6	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge side-plank banded-curl
+intermediate muscle	bands	3	60	Full body 1	0.87	6	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank banded-curl band-pull-apart
+intermediate muscle	bands	3	60	Full body 2	0.92	7	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse banded-curl band-pull-apart
+intermediate muscle	bands	3	60	Full body 3	0.90	6	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge side-plank banded-curl band-pull-apart
+intermediate muscle	bands	3	75	Full body 1	0.69	6	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank banded-curl band-pull-apart
+intermediate muscle	bands	3	75	Full body 2	0.73	7	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse banded-curl band-pull-apart
+intermediate muscle	bands	3	75	Full body 3	0.72	6	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge side-plank banded-curl band-pull-apart
+intermediate muscle	bands	4	20	Upper 1	0.90	3	0	false	push-up prone-y-raise band-pull-apart banded-curl
+intermediate muscle	bands	4	20	Lower 2	0.97	4	0	false	bodyweight-squat glute-bridge plank single-leg-calf-raise-bodyweight
+intermediate muscle	bands	4	20	Upper 3	0.90	3	0	false	prone-y-raise push-up band-pull-apart banded-curl
+intermediate muscle	bands	4	20	Lower 4	0.97	4	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse high-plank
+intermediate muscle	bands	4	30	Upper 1	0.91	3	0	false	push-up prone-y-raise band-pull-apart banded-curl
+intermediate muscle	bands	4	30	Lower 2	0.99	4	0	false	bodyweight-squat single-leg-glute-bridge plank lateral-band-walk
+intermediate muscle	bands	4	30	Upper 3	0.66	3	0	false	prone-y-raise push-up band-pull-apart banded-curl
+intermediate muscle	bands	4	30	Lower 4	0.96	5	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse dead-bug single-leg-calf-raise-bodyweight
+intermediate muscle	bands	4	45	Upper 1	0.61	3	0	false	push-up prone-y-raise band-pull-apart banded-curl
+intermediate muscle	bands	4	45	Lower 2	0.97	6	0	false	bodyweight-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight lateral-band-walk reverse-nordic
+intermediate muscle	bands	4	45	Upper 3	0.61	3	0	false	prone-y-raise push-up band-pull-apart banded-curl
+intermediate muscle	bands	4	45	Lower 4	0.91	5	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse dead-bug single-leg-calf-raise-bodyweight
+intermediate muscle	bands	4	60	Upper 1	0.70	4	0	false	push-up prone-y-raise band-pull-apart banded-curl plank
+intermediate muscle	bands	4	60	Lower 2	0.97	7	0	false	bodyweight-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight lateral-band-walk reverse-nordic reverse-lunge-bodyweight
+intermediate muscle	bands	4	60	Upper 3	0.76	4	0	false	prone-y-raise push-up band-pull-apart banded-curl dead-bug
+intermediate muscle	bands	4	60	Lower 4	0.99	7	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse dead-bug single-leg-calf-raise-bodyweight banded-clamshell reverse-nordic
+intermediate muscle	bands	4	75	Upper 1	0.56	4	0	false	push-up prone-y-raise band-pull-apart banded-curl plank
+intermediate muscle	bands	4	75	Lower 2	0.77	7	0	false	bodyweight-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight lateral-band-walk reverse-nordic reverse-lunge-bodyweight
+intermediate muscle	bands	4	75	Upper 3	0.61	4	0	false	prone-y-raise push-up band-pull-apart banded-curl dead-bug
+intermediate muscle	bands	4	75	Lower 4	0.81	7	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse dead-bug single-leg-calf-raise-bodyweight banded-clamshell reverse-nordic
+intermediate muscle	bodyweight	2	20	Full body 1	0.89	4	0	false	bodyweight-squat push-up prone-y-raise plank
+intermediate muscle	bodyweight	2	20	Full body 2	0.97	4	0	false	glute-bridge prone-y-raise high-plank reverse-lunge-bodyweight
+intermediate muscle	bodyweight	2	30	Full body 1	0.90	4	0	false	bodyweight-squat push-up prone-y-raise plank
+intermediate muscle	bodyweight	2	30	Full body 2	0.90	5	0	false	glute-bridge prone-y-raise dead-bug reverse-lunge-bodyweight push-up
+intermediate muscle	bodyweight	2	45	Full body 1	0.78	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank
+intermediate muscle	bodyweight	2	45	Full body 2	0.97	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse
+intermediate muscle	bodyweight	2	60	Full body 1	0.76	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank
+intermediate muscle	bodyweight	2	60	Full body 2	0.95	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse
+intermediate muscle	bodyweight	2	75	Full body 1	0.60	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank
+intermediate muscle	bodyweight	2	75	Full body 2	0.76	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse
+intermediate muscle	bodyweight	3	20	Full body 1	0.89	4	0	false	bodyweight-squat push-up prone-y-raise plank
+intermediate muscle	bodyweight	3	20	Full body 2	0.97	4	0	false	glute-bridge prone-y-raise high-plank reverse-lunge-bodyweight
+intermediate muscle	bodyweight	3	20	Full body 3	0.89	4	0	false	bodyweight-squat push-up prone-y-raise bear-plank
+intermediate muscle	bodyweight	3	30	Full body 1	0.90	4	0	false	bodyweight-squat push-up prone-y-raise plank
+intermediate muscle	bodyweight	3	30	Full body 2	0.90	5	0	false	glute-bridge prone-y-raise dead-bug reverse-lunge-bodyweight push-up
+intermediate muscle	bodyweight	3	30	Full body 3	0.95	5	0	false	reverse-lunge-bodyweight push-up prone-y-raise side-plank single-leg-glute-bridge
+intermediate muscle	bodyweight	3	45	Full body 1	0.78	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank
+intermediate muscle	bodyweight	3	45	Full body 2	0.97	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse
+intermediate muscle	bodyweight	3	45	Full body 3	0.83	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge side-plank
+intermediate muscle	bodyweight	3	60	Full body 1	0.76	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank
+intermediate muscle	bodyweight	3	60	Full body 2	0.95	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse
+intermediate muscle	bodyweight	3	60	Full body 3	0.81	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge side-plank
+intermediate muscle	bodyweight	3	75	Full body 1	0.60	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge plank
+intermediate muscle	bodyweight	3	75	Full body 2	0.76	6	0	false	glute-bridge prone-y-raise reverse-lunge-bodyweight dead-bug push-up squat-pulse
+intermediate muscle	bodyweight	3	75	Full body 3	0.64	5	0	false	bodyweight-squat push-up prone-y-raise single-leg-glute-bridge side-plank
+intermediate muscle	bodyweight	4	20	Upper 1	0.52	2	0	false	push-up prone-y-raise
+intermediate muscle	bodyweight	4	20	Lower 2	0.97	4	0	false	bodyweight-squat glute-bridge plank single-leg-calf-raise-bodyweight
+intermediate muscle	bodyweight	4	20	Upper 3	0.52	2	0	false	prone-y-raise push-up
+intermediate muscle	bodyweight	4	20	Lower 4	0.97	4	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse high-plank
+intermediate muscle	bodyweight	4	30	Upper 1	0.54	2	0	false	push-up prone-y-raise
+intermediate muscle	bodyweight	4	30	Lower 2	0.99	4	0	false	bodyweight-squat single-leg-glute-bridge plank reverse-nordic
+intermediate muscle	bodyweight	4	30	Upper 3	0.42	2	0	false	prone-y-raise push-up
+intermediate muscle	bodyweight	4	30	Lower 4	0.96	5	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse dead-bug single-leg-calf-raise-bodyweight
+intermediate muscle	bodyweight	4	45	Upper 1	0.36	2	0	false	push-up prone-y-raise
+intermediate muscle	bodyweight	4	45	Lower 2	0.90	5	0	false	bodyweight-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight clamshell
+intermediate muscle	bodyweight	4	45	Upper 3	0.36	2	0	false	prone-y-raise push-up
+intermediate muscle	bodyweight	4	45	Lower 4	0.91	5	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse dead-bug single-leg-calf-raise-bodyweight
+intermediate muscle	bodyweight	4	60	Upper 1	0.45	3	0	false	push-up prone-y-raise plank
+intermediate muscle	bodyweight	4	60	Lower 2	0.98	7	0	false	bodyweight-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight clamshell reverse-nordic reverse-lunge-bodyweight
+intermediate muscle	bodyweight	4	60	Upper 3	0.51	3	0	false	prone-y-raise push-up dead-bug
+intermediate muscle	bodyweight	4	60	Lower 4	0.99	6	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse dead-bug single-leg-calf-raise-bodyweight side-lying-hip-abduction reverse-nordic
+intermediate muscle	bodyweight	4	75	Upper 1	0.36	3	0	false	push-up prone-y-raise plank
+intermediate muscle	bodyweight	4	75	Lower 2	0.81	7	0	false	bodyweight-squat single-leg-glute-bridge plank single-leg-calf-raise-bodyweight clamshell reverse-nordic reverse-lunge-bodyweight
+intermediate muscle	bodyweight	4	75	Upper 3	0.41	3	0	false	prone-y-raise push-up dead-bug
+intermediate muscle	bodyweight	4	75	Lower 4	0.81	6	0	false	glute-bridge reverse-lunge-bodyweight squat-pulse dead-bug single-leg-calf-raise-bodyweight side-lying-hip-abduction reverse-nordic

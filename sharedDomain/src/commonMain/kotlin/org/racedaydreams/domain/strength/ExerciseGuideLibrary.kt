@@ -100,6 +100,7 @@ internal object ExerciseGuideLibrary {
                 MobilityGuides.entries,
                 MobilityCatalogue025.entries.map { it.structuredGuide },
                 CatalogueAdditions025.entries.map { it.structuredGuide },
+                CatalogueAdditions0311.entries.map { it.structuredGuide },
                 PreparationCatalogue026.entries.map { it.structuredGuide },
             )
         val out = linkedMapOf<String, GuideEntry>()

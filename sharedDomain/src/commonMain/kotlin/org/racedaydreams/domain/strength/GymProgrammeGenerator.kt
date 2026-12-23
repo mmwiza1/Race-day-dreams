@@ -539,6 +539,7 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                     // label, so they are matched on their structured equipment like 0.25 ones.
                     known in CatalogueAdditions024.ids() ||
                     CatalogueAdditions025.find(known) != null ||
+                    CatalogueAdditions0311.find(known) != null ||
                     MobilityCatalogue025.find(known) != null
             )
                 return ExerciseMetadataCatalog.require(known)

@@ -12,7 +12,7 @@ class MobilityCatalogue024ContractTest {
     fun mobilityEntriesKeepTheirPublishedOrderWithGuidesMapsAndArt() {
         val all = ExerciseCatalog.definitions().map { it.exercise().id() }
         assertEquals(9, ids.size)
-        assertEquals(382, all.size)
+        assertEquals(516, all.size)
         assertEquals(ids.toList(), all.subList(302, 311))
         for (id in ids) {
             assertNotNull(ExerciseInstructionCatalog.find(id), id)

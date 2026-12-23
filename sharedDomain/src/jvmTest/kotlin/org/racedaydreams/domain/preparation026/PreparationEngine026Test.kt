@@ -80,9 +80,9 @@ class PreparationEngine026Test {
     @Test
     fun suitabilityInventoryUsesOnlyLiveCatalogueEntries() {
         val all = PreparationSuitability.all()
-        assertEquals(85, all.size)
+        assertEquals(88, all.size)
         val byUse = all.groupingBy { it.use }.eachCount()
-        assertEquals(3, byUse[PreparationSuitability.Use.GENERAL_RAISE])
+        assertEquals(6, byUse[PreparationSuitability.Use.GENERAL_RAISE])
         assertEquals(6, byUse[PreparationSuitability.Use.REHEARSAL])
         assertEquals(21, byUse[PreparationSuitability.Use.ACTIVATION])
         assertEquals(29, byUse[PreparationSuitability.Use.DYNAMIC_MOBILITY])

@@ -63,6 +63,7 @@ object ExerciseConventions {
     fun count(exerciseId: String?): Count? {
         ExerciseCatalog.definition(exerciseId) ?: return null
         (CatalogueAdditions025.find(exerciseId)
+                ?: CatalogueAdditions0311.find(exerciseId)
                 ?: MobilityCatalogue025.find(exerciseId)
                 ?: PreparationCatalogue026.find(exerciseId))
             ?.let {
@@ -85,6 +86,7 @@ object ExerciseConventions {
     fun load(exerciseId: String?): Load? {
         val definition = ExerciseCatalog.definition(exerciseId) ?: return null
         (CatalogueAdditions025.find(exerciseId)
+                ?: CatalogueAdditions0311.find(exerciseId)
                 ?: MobilityCatalogue025.find(exerciseId)
                 ?: PreparationCatalogue026.find(exerciseId))
             ?.let {

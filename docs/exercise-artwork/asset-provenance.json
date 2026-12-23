@@ -37,6 +37,41 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_air_bike_arms_only.webp",
+      "bytes": 63842,
+      "sha256": "8dabd6200fd6346f7aec7175d7d5c05bd99fc1f29b6ecee0f34362bd94f7c231",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_080_air_bike.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 137)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_air_bike_legs_only.webp",
+      "bytes": 66756,
+      "sha256": "2467793ae6b7894fde163e64ac4a1ec9f155bb79d9ddd41d0e781295e4a30af7",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_081_air_bike.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 138)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_alternating_cross_body_medicine_ball_hollow_press.webp",
+      "bytes": 59780,
+      "sha256": "560308ab481c188f75a96b7eae16206ce447e746e59fe3c119d8baf5d89c7b8c",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_alternating_cross_body_medicine_ball_hollow_press.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 8)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_alternating_rope_skip.webp",
+      "bytes": 23314,
+      "sha256": "c47b64e60fd9adf8174d0286e4f796f01503c2d06414e1255fb7198bd90ad511",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_133_alternating_rope_skip.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 155)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_alternating_superman.webp",
+      "bytes": 51710,
+      "sha256": "25836f36e20f33519d80aa199cf95487a44637a0d27899bfd32b4e622020356e",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_alternating_superman.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 9)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_american_kettlebell_swing.webp",
       "bytes": 47130,
       "sha256": "e22a09a894be033a5e2bd12794ce9734677c0e274f0fd7b117259bbb6b5480be",
@@ -93,6 +128,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_arm_ergometer.webp",
+      "bytes": 38712,
+      "sha256": "a58bc0a1b745724b31d0769220b31672525b56e2252e1ea7938f91e340742bc4",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_086_arm_ergometer.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 143)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_arnold_press.webp",
       "bytes": 52460,
       "sha256": "58ada66784d9a0ce60ec06cb85e52e6d4c3f0460ca3e0b2033108a98137a0d05",
@@ -128,6 +170,34 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_band_shuffle.webp",
+      "bytes": 29360,
+      "sha256": "9c16ff5121642e021b2dafdb406ce58ebefdb6e22fc415f090d529e8091296fb",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_091_band_shuffle.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 145)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_band_sprint.webp",
+      "bytes": 33782,
+      "sha256": "022e1ae692b9040dae96f5546ce35a9d6d59c2a0b64e67900b675f22274ff9e3",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_090_band_sprint.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 144)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_band_thruster.webp",
+      "bytes": 38078,
+      "sha256": "f3b63c4ade156720ba333b5326c5832c261cf36e5bacf5871ac2418b1c37fef4",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_140_band_thruster.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 122)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_banded_bird_dog.webp",
+      "bytes": 41962,
+      "sha256": "f00208e3389f065e4442f4cde8a3a5400e04ab49d4235c0759719afb8726a94c",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_banded_bird_dog.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 10)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_banded_clamshell.webp",
       "bytes": 34804,
       "sha256": "44b8c3386883ef236a7e6d7d4b52ca4756e02bd6511cb4abb25691b36bb4466e",
@@ -153,6 +223,13 @@
       "bytes": 20124,
       "sha256": "f2d5be77ee8b189e13323e0f8188f817d2407fa369057b06d7b9505cc8696108",
       "creation": "Original project image generation, 25 November 2026; reviewed band position, equipment anchoring and movement phases before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_banded_pause_squat.webp",
+      "bytes": 34584,
+      "sha256": "dd42b9e051413389332ec6237af15d3742cf7dd598a6ade5c7b5b5e3d9a57a70",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/variant-review/assets/guide_banded_pause_squat.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 1)",
       "licence": "MIT project contribution"
     },
     {
@@ -205,6 +282,48 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_battle_rope_alternating_waves.webp",
+      "bytes": 41998,
+      "sha256": "cb2ce82479adb33caf4b83284beab6cd9cd5219a02ba761bb9ab9ee18b765a81",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_092_battle_rope_alternating_waves.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 147)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_battle_rope_circles.webp",
+      "bytes": 34072,
+      "sha256": "0c07eadac6e2e821a8aa3fd341ef019a1dceacd53e4bf3b176308af65c870ebd",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_097_battle_rope_circles.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 152)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_battle_rope_double_waves.webp",
+      "bytes": 42156,
+      "sha256": "c1e97d0a7146d640ce44f5d80c5dceaf00f7a1b740a21ce7a8a91620c320ff2c",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_093_battle_rope_double_waves.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 148)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_battle_rope_jacks.webp",
+      "bytes": 29186,
+      "sha256": "71fba63f1389b77243cf472c231089ea2260961ddc21be9d44d70a858350346a",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_096_battle_rope_jacks.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 151)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_battle_rope_lateral_waves.webp",
+      "bytes": 30136,
+      "sha256": "339f5469197a14cd97e07b737f06264bd91b79cd414e2e41443abf205b3f9ff0",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_095_battle_rope_lateral_waves.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 150)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_battle_rope_slam.webp",
+      "bytes": 36588,
+      "sha256": "11185483c1b0615246628d4e19b288956c145e67a2b7a3e8f4ef65ea5663337e",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_094_battle_rope_slam.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 149); corrected by hand before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_bear_crawl.webp",
       "bytes": 35744,
       "sha256": "a54071346e8bec4aa7834a46979ec12272fe7ae63581aa7b1999993bdbc348cf",
@@ -219,10 +338,24 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_bear_plank_shoulder_tap.webp",
+      "bytes": 32132,
+      "sha256": "aad62d7e31c0a020bda7bb19383cf6aa3cc99291b752af9dee3363eaa9a09a0c",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_bear_plank_shoulder_tap.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 11)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_belt_squat.webp",
       "bytes": 82424,
       "sha256": "74caefe68886acbacaebe8b55c330bccbcf566c55c410133498b056fa14ff0ff",
       "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment, full framing and corrected drafts before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_bench_bird_dog_row.webp",
+      "bytes": 37214,
+      "sha256": "9a7489ac21b8d9f27d7d95e5468f742e6209396be4b115c260eca84f2dfebef7",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/variant-review/assets/guide_bench_bird_dog_row.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 2)",
       "licence": "MIT project contribution"
     },
     {
@@ -265,6 +398,13 @@
       "bytes": 62000,
       "sha256": "cf77043d1b09dfd7165f077215a7f0c6e8f378ae8425daa9db06e3fced0a4163",
       "creation": "Original project image generation, 23 October 2026; individually reviewed movement, equipment and corrected framing before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_body_saw_plank.webp",
+      "bytes": 43942,
+      "sha256": "be1dbc910bbb0bbf17386e0c0db3089ea11d080362a9ae15ed25bc706db68371",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_body_saw_plank.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 12)",
       "licence": "MIT project contribution"
     },
     {
@@ -331,6 +471,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_bodyweight_triceps_extension.webp",
+      "bytes": 28438,
+      "sha256": "9cf4c8e8762eed382ef651626799965b4212d77c85b36c72c280442d611f7b65",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_bodyweight_triceps_extension.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 13)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_bodyweight_walking_lunge.webp",
       "bytes": 26418,
       "sha256": "fc1563cf9cf1716d56439568124328d0659e84d83c3531fd444457e75c879216",
@@ -338,10 +485,31 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_box_burpee.webp",
+      "bytes": 31042,
+      "sha256": "affc2a513445de46e9738f2e92b28150062057366fe125218bc5f46285b62fea",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_042_box_burpee.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 105)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_box_burpee_stepping_over.webp",
+      "bytes": 35242,
+      "sha256": "658efdc44da230decef4241624c7e44bda7546f62f7d12ab48a88967a3002344",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_041_box_burpee.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 104)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_box_jump.webp",
       "bytes": 11848,
       "sha256": "ef9d54982a915db72cf8ce8d3fc76167fd650670c85ae2b2bf099d34f4ff4f6c",
       "creation": "Original project image generation, 25 November 2026; reviewed posture, equipment and instructional phases before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_box_jump_rebound_jumps.webp",
+      "bytes": 35928,
+      "sha256": "ba840df5847a5c76485a453899749a1625f14c727afbc580e22c76e97573bb6c",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_116_box_jump.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 108)",
       "licence": "MIT project contribution"
     },
     {
@@ -363,6 +531,41 @@
       "bytes": 47998,
       "sha256": "654cc88e313bb82ae7bee02832d059343ad1b6775f6091b11b127713b18a69fb",
       "creation": "Original project image generation,23 October2026; reviewed before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_burpee.webp",
+      "bytes": 29660,
+      "sha256": "bbaf7373b8f64dbba86a3aaa0b033f9e62277f119da1e99fae1291bb763a2d7e",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_044_burpee.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 96)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_burpee_broad_jump.webp",
+      "bytes": 50580,
+      "sha256": "a5ee204b2c1ae9060424fe1de27999304699c2398d57cabd50faa4babe54686f",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_burpee_broad_jump.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 55)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_burpee_hands_on_a_box.webp",
+      "bytes": 30354,
+      "sha256": "a6face85f24d95ea3076013db79b840ce52c44aeb69a2254ab4f0124a8bf039d",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_104_burpee.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 101)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_burpee_stepping_back.webp",
+      "bytes": 32938,
+      "sha256": "62d8add5e8883b3bdbdbd0f1fa305cbba44f391e532a4700fc484a37fc5d0fb5",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_101_burpee.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 100)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_burpee_without_the_jump.webp",
+      "bytes": 31792,
+      "sha256": "68af3e6454750407c67e9dddc58499c90807f146457e14d5a12421cc0b5c3a4a",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_102_burpee.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 98)",
       "licence": "MIT project contribution"
     },
     {
@@ -611,6 +814,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_cross_body_mountain_climber.webp",
+      "bytes": 38492,
+      "sha256": "609110ae97888e8992bdd8c14956260429185ee297227e63a3e4779872380661",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_106_cross_body_mountain_climber.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 146)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_cross_body_shoulder_stretch.webp",
       "bytes": 36572,
       "sha256": "23ffbc1cb990e8b3352145f209eb16bbf77d1d1afe83a0d88612caad14148c13",
@@ -622,6 +832,13 @@
       "bytes": 34084,
       "sha256": "3bf79eae75b2634d209f4c65bb25732f79b9be10e0d9233cbfb825774bc0eba9",
       "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment and framing before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_curved_treadmill.webp",
+      "bytes": 37640,
+      "sha256": "b7360f903dd82270b9ced7ed680a555b31511dccf259fc2c4a302fef90e0f5dd",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_084_curved_treadmill.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 141)",
       "licence": "MIT project contribution"
     },
     {
@@ -702,6 +919,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_depth_jump.webp",
+      "bytes": 33410,
+      "sha256": "477a5a490ba786a39964d115a7deae103f0933d2b3a8f805facf7686b17d32c3",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_115_depth_jump.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 107)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_devil_press.webp",
       "bytes": 47742,
       "sha256": "eb938e30c5db7d0dcb24dc838bc89c27b5ffe9c44ad90e0168375ea42c821637",
@@ -727,6 +951,13 @@
       "bytes": 64966,
       "sha256": "38164ead2cd289e0f49d3b98a8a953a73d969ff4c4cd805380ba56b005d557ad",
       "creation": "Original project image generation, 23 October 2026; individually reviewed movement, equipment and corrected framing before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_doorframe_row.webp",
+      "bytes": 38162,
+      "sha256": "dac0ec8c9c1c9bb0c87b6f4d53f3d9876cb1a90dad8e405159fb06a3ac0594ad",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_doorframe_row.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 14)",
       "licence": "MIT project contribution"
     },
     {
@@ -765,6 +996,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_dumbbell_clean_press.webp",
+      "bytes": 43896,
+      "sha256": "b91857d7ba06bcdeb31a3681d1397490d351d1cca7ead5bb86ac25bc698b3a45",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_074_dumbbell_clean_press.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 130)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_dumbbell_curl.webp",
       "bytes": 37658,
       "sha256": "182727aac39c662d7af63f5a5ae8575cc1d19dab8b1b3a842678acf201b08dff",
@@ -793,10 +1031,31 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_dumbbell_hang_clean.webp",
+      "bytes": 56016,
+      "sha256": "fee3a21576c5629f001b5d14a7749625850bf7cc4a3ba819d66814acbcd06382",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_072_dumbbell_hang_clean.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 131)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_dumbbell_man_maker.webp",
+      "bytes": 36664,
+      "sha256": "fa327397a938e898b64be67cea0d06f266861a1b9018be677c27d6618ffc2c57",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_076_dumbbell_man_maker.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 166)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_dumbbell_overhead_extension.webp",
       "bytes": 42710,
       "sha256": "5b19c6cec3af5a7fc7d9ae30063fbd2c10de1e31c0b880f54536f4d0aebf4845",
       "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment and corrected drafts before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_dumbbell_push_jerk.webp",
+      "bytes": 43950,
+      "sha256": "96aba8dd63262c576aa816075524f2c10effa4e5bbaaac6e23ba58f8c5623978",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_075_dumbbell_push_jerk.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 129)",
       "licence": "MIT project contribution"
     },
     {
@@ -811,6 +1070,13 @@
       "bytes": 47736,
       "sha256": "11d10210ac361272762900e54a226749d21c4c273590b3a249193d8c3d20e066",
       "creation": "Original project image generation,23 October2026; reviewed movement, equipment and framing before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_dumbbell_side_bend.webp",
+      "bytes": 37818,
+      "sha256": "5c3ec6ebaa539d48835d7e1eb9926c570e1e52684d87a02bb8ec5357ce1e3fba",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_dumbbell_side_bend.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 15)",
       "licence": "MIT project contribution"
     },
     {
@@ -863,6 +1129,27 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_farmers_carry_with_a_trap_bar.webp",
+      "bytes": 31394,
+      "sha256": "c423a9c56444dd5e85c0b9a5142bc84f4f15e37449385e5fb3307d6d6925b03d",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_012_farmers_carry.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 63)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_farmers_carry_with_kettlebells.webp",
+      "bytes": 43960,
+      "sha256": "3a3235e0948cc6d499cb74074a63ade8ace4ce387a22245992384647d5fd3b50",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_farmers_carry_kettlebells.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 53)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_farmers_hold.webp",
+      "bytes": 21606,
+      "sha256": "549b5d210b0f18b23f2a5063031a0defd07a4b2b46471d27306c04f309f2bc7c",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_141_farmers_hold.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 72)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_floor_crunch.webp",
       "bytes": 11992,
       "sha256": "e92b35719ec7a1ad83e5c5e07c095ad7a096d4b0a5b9f2091462b5bc221809ff",
@@ -870,10 +1157,45 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_floor_crunch_holding_a_plate.webp",
+      "bytes": 61054,
+      "sha256": "84fc66fab47d54ef3b2be31c7c6d3e2e3e1b91c0a682f492bba77014f8518b77",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_weighted_floor_crunch.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 51)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_flutter_kick.webp",
+      "bytes": 62700,
+      "sha256": "e7e85b382f21452ff86e191cf9db1e4f97902ebba2e4c555f56b006c5dc68d1a",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_flutter_kick.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 16)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_foot_elevated_single_leg_glute_bridge.webp",
       "bytes": 29510,
       "sha256": "abe6e96068e717378719262205fa7b75e22bc5b3791db6af380eb127a61fe34d",
       "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/gym/guide_foot_elevated_single_leg_glute_bridge.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_foot_elevated_single_leg_glute_bridge_with_a_dumbbell.webp",
+      "bytes": 32278,
+      "sha256": "2e7889bf863a4f6798bacaf643236cbf79d20f1efc41943780a42cc75f2153ea",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_foot_elevated_single_leg_glute_bridge_dumbbell.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 17)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_forward_backward_shuttle.webp",
+      "bytes": 42222,
+      "sha256": "c3199990e67eca9666680bb69f1b6dc35d4dd672b028716fff80ef0913faef82",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_089_forward_backward_shuttle.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 159)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_forward_hop.webp",
+      "bytes": 43378,
+      "sha256": "47d26c9c1ffc6aace1599f6227e6f8b5ebee7d8083b6d77c8d604a677a7fa5b1",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_112_forward_hop.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 92)",
       "licence": "MIT project contribution"
     },
     {
@@ -954,6 +1276,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_goblet_squat_with_a_wall_ball.webp",
+      "bytes": 36644,
+      "sha256": "60f4669da661c34f5a5fd3e9613f5a18f58417b635f61c94c0ac2c2d9b896438",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_056_goblet_squat.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 115)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_good_morning.webp",
       "bytes": 46708,
       "sha256": "8bfa011876ec8f73d8e56e5cbc21541e18c319457072e663247ba4933946c03a",
@@ -965,6 +1294,13 @@
       "bytes": 77806,
       "sha256": "17f06fb14c954f136d99c4346fc741fc3c836fe976608e31a59648f8b84605f2",
       "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment, full framing and corrected drafts before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_half_kneeling_pallof_press.webp",
+      "bytes": 47230,
+      "sha256": "b4d1195a6c56d61b7411b0215d2618c978e40914ad1b31ba39857cb271307ebd",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_half_kneeling_pallof_press.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 18)",
       "licence": "MIT project contribution"
     },
     {
@@ -996,6 +1332,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_hang_clean_catching_high_power.webp",
+      "bytes": 56732,
+      "sha256": "6ce8245d154447439ba751d35cc9cafe8259906f1e0fcf6117adf42648a35694",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_123_hang_clean.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 170)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_hang_snatch.webp",
       "bytes": 56704,
       "sha256": "c1229866ac1d46848a8659d1ba03d413960f4724b2cae1f6a2586dde5df5bc47",
@@ -1014,6 +1357,20 @@
       "bytes": 51698,
       "sha256": "563786786dcae9a6b1ac123c06d40a4e509674768c101178558353290dfc1cf3",
       "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment, full framing and corrected drafts before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_hanging_rotational_knee_raise.webp",
+      "bytes": 45408,
+      "sha256": "c10383d3bfeccbd5b79ad22a98d61dcf9f2c11aadaa8c4e8415542aca991933c",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_hanging_rotational_knee_raise.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 19)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_harness_sled_drag.webp",
+      "bytes": 31972,
+      "sha256": "28b691bba7fa0baf6662582d1fd57dccf09d0c26c0ea22cbb4d7bd65134d2b3e",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_003_harness_sled_drag.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 56)",
       "licence": "MIT project contribution"
     },
     {
@@ -1080,6 +1437,27 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_hollow_body_rock.webp",
+      "bytes": 46936,
+      "sha256": "7addc30c3e784adbd7ab1217a0f4c66bdcabee61ac1020dde189333c817cff1e",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_hollow_body_rock.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 20)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_hurdle_hop.webp",
+      "bytes": 37284,
+      "sha256": "9b7ce621dc27f342ed06dd6f39276c83d6606acdbafb233f67a4781648735322",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_117_hurdle_hop.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 91); corrected by hand before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_hurdle_hop_sideways.webp",
+      "bytes": 34686,
+      "sha256": "eaea71beab90d9099d42296f723a1e760c343717c8abbd435e3fea4cccbad62a",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_118_hurdle_hop.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 95); corrected by hand before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_inchworm.webp",
       "bytes": 31074,
       "sha256": "e59063d54403b9613e2ec39e144fd8984608896c06fda729b8415262e3a44f32",
@@ -1129,10 +1507,45 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_isometric_towel_curl.webp",
+      "bytes": 38186,
+      "sha256": "71d5322e537492ca005b31fc0cfdbf3867d791734c7716207fd2fee8fee4bb7b",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_isometric_towel_curl.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 21)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_jm_press.webp",
       "bytes": 49580,
       "sha256": "f32adce1cd606f78f32e70d7dd92e4546f932b02edf85f43b4868dfb3f4331e6",
       "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment and corrected drafts before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_jump_rope_double_under.webp",
+      "bytes": 22242,
+      "sha256": "7144fe17228cce323d8e08959eeda808a85564b741696697f3184caf66059290",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_132_jump_rope_double_under.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 154)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_jump_rope_single_under.webp",
+      "bytes": 21976,
+      "sha256": "4ed667e8e6de0d911b57592de13dd79103b6187f1356c695b54d9e4989fb5fc0",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_131_jump_rope_single_under.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 153)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_jump_rope_single_under_with_a_weighted_rope.webp",
+      "bytes": 24292,
+      "sha256": "39405303ce55e57d412c6cadc62740823370fe2f7819bb04f0e6705b35127317",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_134_jump_rope_single_under.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 156)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_jumping_jack.webp",
+      "bytes": 28920,
+      "sha256": "b2d53e71994ed168bee977955d571010febf47ec151055f82c64625444c18ad7",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_109_jumping_jack.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 109)",
       "licence": "MIT project contribution"
     },
     {
@@ -1150,10 +1563,38 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_jumping_lunge_same_leg_in_front.webp",
+      "bytes": 37704,
+      "sha256": "972e4067a121d83ff5b331febf85bc9a470f37478c43ffdd554453da2f7943ee",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_049_jumping_lunge.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 89)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_kettlebell_clean.webp",
       "bytes": 58280,
       "sha256": "67a7472e6718aaef848435981f6af363a414e6464041aa15bb47aaa48b33dfad",
       "creation": "Original project image generation, 23 October 2026; individually reviewed movement, receiving positions and equipment before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_kettlebell_clean_jerk.webp",
+      "bytes": 54950,
+      "sha256": "5ae27751346627ec3e283901ac5f6800cdadea413a4c4e2a00ecf90a402961c6",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_069_kettlebell_clean_jerk.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 127)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_kettlebell_clean_jerk_double_kettlebell.webp",
+      "bytes": 57406,
+      "sha256": "750d28f8ba3c8bb39b393050c72af73510e6c7d5a0703cddcd1327fdde0c4583",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_070_kettlebell_clean_jerk.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 128)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_kettlebell_clean_press.webp",
+      "bytes": 44838,
+      "sha256": "fe74ffb22327ca040432ad82f87aa8b60348b664e0269de008a74779c545f0ac",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_063_kettlebell_clean_press.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 123)",
       "licence": "MIT project contribution"
     },
     {
@@ -1171,10 +1612,24 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_kettlebell_high_pull.webp",
+      "bytes": 50798,
+      "sha256": "200b54d1cce882db4198a8db0a2a160dbeafc8389c6dc3e7746df1f23415a776",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_068_kettlebell_high_pull.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 126)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_kettlebell_snatch.webp",
       "bytes": 51216,
       "sha256": "7f6be6438cd75ca0c2d4b74ef61c3899ce855f8ac8f5534596c50709b7d8cc0b",
       "creation": "Original project image generation, 23 October 2026; individually reviewed movement, receiving positions and equipment before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_kettlebell_sumo_deadlift.webp",
+      "bytes": 39420,
+      "sha256": "2341d4bfb53e3c9e3e4b7ed2d294ecac3b7f2932b095e611af1e8312c4a3c68d",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/variant-review/assets/guide_kettlebell_sumo_deadlift.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 3)",
       "licence": "MIT project contribution"
     },
     {
@@ -1206,6 +1661,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_kneeling_cable_woodchop.webp",
+      "bytes": 52992,
+      "sha256": "c97613d45ff8f0ed0270450c5c397568e1e1f7131b280e293dfaa6c0530d2823",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_kneeling_cable_woodchop.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 22)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_kneeling_thoracic_extension.webp",
       "bytes": 41422,
       "sha256": "ea5a6a8a2dfee161b6043ff43330587d4103229c2a2151b41b2b1a00dc91df48",
@@ -1213,10 +1675,31 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_l_sit.webp",
+      "bytes": 34470,
+      "sha256": "c7d218f7dbe184f2b1fb62e71c8290c158d001cf4faf1ab4f2efcb9ae7e85fff",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_l_sit.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 23)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_landmine_press.webp",
       "bytes": 36408,
       "sha256": "e8c01a8918e7f6de722f373f292d9b7b7708eafd74f2b1cdb6863b1ef6093982",
       "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment and corrected drafts before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_landmine_rotational_press.webp",
+      "bytes": 32944,
+      "sha256": "b5dbfee97e86525f8b79371c3d8929d5cf5b3590bb5e7eb591fc2c4e37152f65",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_127_landmine_rotational_press.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 168)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_landmine_thruster.webp",
+      "bytes": 27638,
+      "sha256": "31cc3a0a0822fcbc321440126ca1acf412248f2b502a22d1e14d99343ced2a5f",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_126_landmine_thruster.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 167); corrected by hand before bundling",
       "licence": "MIT project contribution"
     },
     {
@@ -1231,6 +1714,34 @@
       "bytes": 21654,
       "sha256": "596a90f6168c31252118aa8b95a3cc38e0f4368ef34c450076dee839fb3a1eba",
       "creation": "Original project image generation, 25 November 2026; reviewed band position, equipment anchoring and movement phases before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_lateral_bear_crawl.webp",
+      "bytes": 42776,
+      "sha256": "0cfd2e7d37b49180a0bdb2081ea70c79b7ed932d80520461aafecf6a36fab105",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_lateral_bear_crawl.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 24)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_lateral_bound.webp",
+      "bytes": 35808,
+      "sha256": "c903cef87a582436bf4822db3976133f40cae601f7ef224832b1f5615cfcdaaf",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_046_lateral_bound.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 87)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_lateral_box_step_over.webp",
+      "bytes": 36822,
+      "sha256": "21023662928d60ad6ca90f5f78bd876708e1969122b3b55702851619be7f4b05",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_100_lateral_box_step_over.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 106)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_lateral_hop.webp",
+      "bytes": 34422,
+      "sha256": "6dc2a0f897fc8138d08a7ea1d4eddc47087401ed788b295d6d1bc0f63231780b",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_113_lateral_hop.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 93); corrected by hand before bundling",
       "licence": "MIT project contribution"
     },
     {
@@ -1252,6 +1763,20 @@
       "bytes": 37966,
       "sha256": "3a9fa0a78f985d14464a82260fda9b55ca8d9d24d07ac320b26a83d94e9e334a",
       "creation": "Original project image generation,23 October2026; reviewed movement, equipment and framing before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_lateral_shuttle.webp",
+      "bytes": 24422,
+      "sha256": "76709c00633b066843d6365c9d4a7cd9c2cfba9cc403a13293fd1ac0ab495aa5",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_088_lateral_shuttle.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 157)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_lateral_sled_drag.webp",
+      "bytes": 31704,
+      "sha256": "afbbe8e98756ec9b1c606794c33e84c732d7806ce344723e276dff1ecb6c8b69",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_004_lateral_sled_drag.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 62)",
       "licence": "MIT project contribution"
     },
     {
@@ -1304,10 +1829,38 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_line_burpee.webp",
+      "bytes": 24714,
+      "sha256": "3d37ad5ac7e9608a6efa5b8fc3fc0afc1916156ecb93fa75802b3cb75de316a6",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_040_line_burpee.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 97); corrected by hand before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_line_burpee_sideways_over_the_line.webp",
+      "bytes": 42446,
+      "sha256": "a525acb714182de9403904b9c881505c7c53887180c68d41b2dd278e4636fe2a",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_043_line_burpee.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 103)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_long_lever_plank.webp",
+      "bytes": 23016,
+      "sha256": "ca62922944a444068ed413769348cc06157441118a12eebfaf217f76da334e6f",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_long_lever_plank.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 25)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_low_bar_squat.webp",
       "bytes": 54956,
       "sha256": "eb11a8ca218e22abf135bbe1b6a888c875a06becd95edde8d7d79e890253ba5f",
       "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment, full framing and corrected drafts before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_low_to_high_cable_lift.webp",
+      "bytes": 49280,
+      "sha256": "fdcdf977d6e0890f4946a9010be7e82391c077651a8f7d3da287aa08ac8dff58",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_low_to_high_cable_lift.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 26)",
       "licence": "MIT project contribution"
     },
     {
@@ -1374,10 +1927,24 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_medicine_ball_chest_pass.webp",
+      "bytes": 37010,
+      "sha256": "38a80cdf6cd3dcc2a738772b3510946bbba0fd628005bb4123e8b71138b0daca",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_060_medicine_ball_chest_pass.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 119)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_medicine_ball_dead_bug.webp",
       "bytes": 43316,
       "sha256": "3adefac334833e0e02d076cdc136a1ecd88e68ea76c329e7f11034a1520b013f",
       "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/gym/guide_medicine_ball_dead_bug.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_medicine_ball_overhead_throw.webp",
+      "bytes": 35172,
+      "sha256": "d4c06b9fc926c879137a807e37bf2f788ec145c0531fe5835e2ced8d33feeb2b",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_059_medicine_ball_overhead_throw.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 118)",
       "licence": "MIT project contribution"
     },
     {
@@ -1388,10 +1955,45 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_medicine_ball_scoop_toss.webp",
+      "bytes": 37828,
+      "sha256": "ce779b429b35f509617a1208fd819230368bd68d80a71dce42dbf15da81fee83",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_061_medicine_ball_scoop_toss.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 120)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_medicine_ball_slam.webp",
       "bytes": 13036,
       "sha256": "2636c6690d74282d2cf7c0e16e460ddbdc405cebdb9f8e1a87d8fece2676f8f1",
       "creation": "Original project image generation, 25 November 2026; reviewed posture, equipment and instructional phases before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_medicine_ball_squeeze_bear_plank.webp",
+      "bytes": 55916,
+      "sha256": "b9e02e91ff6cb26a4e19b97c23cbaa03dfb98a1aa0139d3b6c60ef7a2f4c8243",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_medicine_ball_squeeze_bear_plank.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 27)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_medicine_ball_thruster.webp",
+      "bytes": 32724,
+      "sha256": "f2d8e5cdcd70283171e2b114814eb23f41fca2ef9ba13767050f7360cd4b68d0",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_051_medicine_ball_thruster.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 113)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_mountain_climber.webp",
+      "bytes": 31128,
+      "sha256": "b9c5573fc775bc34fa91d88188cbfa04d45d63f87b0581d9a2a63c2d4f88880e",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_105_mountain_climber.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 102)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_mountain_climber_feet_in_suspension_straps.webp",
+      "bytes": 30950,
+      "sha256": "0bfd906c02dd0a9c90e8e70e8ccd5c9cbd7c10867653c5cdffe988d71192b547",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_138_mountain_climber.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 165)",
       "licence": "MIT project contribution"
     },
     {
@@ -1465,6 +2067,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_overhead_dumbbell_carry_with_kettlebells.webp",
+      "bytes": 21436,
+      "sha256": "3be9dfad119c51a06faf799db6c34b028082afa552b1bdf8df83075f0e25f671",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_016_overhead_dumbbell_carry.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 66)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_overhead_dumbbell_lunge.webp",
       "bytes": 36706,
       "sha256": "573d8f25fc3abf6be09b648406f9b36598a0b74a7bb9c5c3f1cf381710e4219b",
@@ -1535,6 +2144,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_pallof_press_overhead_reach.webp",
+      "bytes": 53968,
+      "sha256": "379aed4e1f5d626b653cdb7255728fe2dd798c8d9b7e19a63e7074de251c7ec5",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_pallof_press_overhead_reach.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 28)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_pec_deck.webp",
       "bytes": 78284,
       "sha256": "2cf609ec6feae0df864aa3d0575ddf38f4afbeb8faa030d9ebf1000125dc7ea5",
@@ -1563,6 +2179,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_pike_push_up.webp",
+      "bytes": 33006,
+      "sha256": "e8fb9f1ecca83946078d218423cbb6d3a36fff33a19930e948ebeb2d1cedc0fe",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_pike_push_up.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 29)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_pistol_squat.webp",
       "bytes": 38122,
       "sha256": "29f5c47e3eca25a534d3b6e660af1b7625628b6d67015f63dc6a5b4d15b2f398",
@@ -1574,6 +2197,20 @@
       "bytes": 25956,
       "sha256": "51db165c2d554d8230f29b281c344c6490f43001b17ea2420428f9299041f3ce",
       "creation": "Original project image generation,23 October2026; reviewed before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_plank_dumbbell_pull_through.webp",
+      "bytes": 40158,
+      "sha256": "6e1dd79cab0c596aab8354d696d4e6e4808ced4446decbade90fcb630223a12b",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_plank_dumbbell_pull_through.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 30)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_plank_dumbbell_pull_through_with_a_sandbag.webp",
+      "bytes": 41302,
+      "sha256": "3b844c6a3918887f93990dec052adf91881cc1813104a1d0eb32bea7f3873147",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_145_plank_dumbbell_pull_through.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 85)",
       "licence": "MIT project contribution"
     },
     {
@@ -1591,6 +2228,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_plank_walkout.webp",
+      "bytes": 33054,
+      "sha256": "c54e08e3600293573b491cc7f6011ee7f40c4093de8a51777a593892a196fe23",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_plank_walkout.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 31)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_plantar_fascia_stretch.webp",
       "bytes": 53280,
       "sha256": "f815eed609a2dabc7068891b94dbe423c0d31c35271f606a126f805ce4d7a3f0",
@@ -1598,10 +2242,31 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_plate_pinch_carry.webp",
+      "bytes": 25274,
+      "sha256": "bd257f7b7f1b0e1ec562fbd805c337c590bf9e1ac731d962be9b3d7ba5ea6e43",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_022_plate_pinch_carry.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 69)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_plate_squat_to_press.webp",
       "bytes": 31496,
       "sha256": "cd40f8d5609583e2ca9e9e34c7060d136e8e22c3cae9997b6663cfe357a455db",
       "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-02/candidates/plate-squat-to-press.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_plate_weighted_dead_bug.webp",
+      "bytes": 33428,
+      "sha256": "b4355756fc98ae49a4328e71c9999c8a5dcfde8706cbc362bb8c5c04d653df07",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/variant-review/assets/guide_weighted_dead_bug_plate.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 7)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_pogo_jump.webp",
+      "bytes": 30488,
+      "sha256": "e440d7de1f41128c377a00a857d179ea0131c7b3abe5a20a6f44381398cebcf5",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_119_pogo_jump.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 90)",
       "licence": "MIT project contribution"
     },
     {
@@ -1630,6 +2295,20 @@
       "bytes": 70706,
       "sha256": "6d354d1e8fcd2a6a601183947918a18d1e07ccba9696cf6a7376e179723e9ce3",
       "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment and corrected drafts before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_prone_swimmer.webp",
+      "bytes": 59766,
+      "sha256": "5ffc6f79875b50de6a42a554325c9c41eae9f648300529b8c495f90888880f23",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_prone_swimmer.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 33)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_prone_trunk_extension.webp",
+      "bytes": 49232,
+      "sha256": "628e9e8e0af33ed9074120d92fe1ded11af85d60a42e7e69bd36cdc47fc1925e",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_prone_trunk_extension.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 34)",
       "licence": "MIT project contribution"
     },
     {
@@ -1808,10 +2487,45 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_rope_climb.webp",
+      "bytes": 25630,
+      "sha256": "578c126203898aa04c2602c0e09eb74f441aacf5f2f81fce9b5b961eb9fd8489",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_135_rope_climb.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 160)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_rope_pressdown.webp",
       "bytes": 57450,
       "sha256": "fb890e1e52caf2d44306a3b06ec010508ad821ebf09d1d6b9ee0baf4743d30c0",
       "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment and corrected drafts before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_rotational_ball_slam.webp",
+      "bytes": 40152,
+      "sha256": "8d0510a471404f7e1fd718565a570b338ef1a85f4b315aa3c52252112c7457ea",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_062_rotational_ball_slam.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 134)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_rotational_kettlebell_swing.webp",
+      "bytes": 42510,
+      "sha256": "30d943e113e6a9ccb3f072bc0173fefbbe34a8288ef7716d4ff08cfb55cbe431",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_129_rotational_kettlebell_swing.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 132)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_rotational_sandbag_clean.webp",
+      "bytes": 44166,
+      "sha256": "d94f7da5efc34116cdfa9bfafa6978f66757c7a58ce939370aecd4ef94201fb0",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_036_rotational_sandbag_clean.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 112)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_rotational_wall_throw.webp",
+      "bytes": 37304,
+      "sha256": "6a7744b7a766b9a93cd26f555083d81d4c7832077efb5e7f79c0ce4700b27172",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_058_rotational_wall_throw.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 117)",
       "licence": "MIT project contribution"
     },
     {
@@ -1843,6 +2557,83 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_sandbag_clean_press.webp",
+      "bytes": 48878,
+      "sha256": "2a31263454e1824e6a5a070f0cd78c2a087a38944647ae9c1073a52612bc4edc",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_032_sandbag_clean_press.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 83)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_sandbag_deadlift.webp",
+      "bytes": 36244,
+      "sha256": "9d60731636d23d1d8680b4a976bfbb3fdd065c4f910fef830b529161bd2a5cff",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_033_sandbag_deadlift.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 79)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_sandbag_front_rack_carry.webp",
+      "bytes": 22610,
+      "sha256": "c4e6064181230c7776d1f91c0e554d7cb9e3bb0dfb05e3069c2febb77551224a",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_020_sandbag_front_rack_carry.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 67)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_sandbag_front_squat.webp",
+      "bytes": 38524,
+      "sha256": "81513ded19438b4a29238150c8e6a80d8acbe3d66e6f21977ba0214f5d7061f0",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_028_sandbag_front_squat.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 76)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_sandbag_front_squat_bear_hug.webp",
+      "bytes": 39598,
+      "sha256": "c2da2ac3665a402488302b542f05c75e394312bec854e9ee2a754ed0979323bd",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_029_sandbag_front_squat.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 77)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_sandbag_over_shoulder.webp",
+      "bytes": 51506,
+      "sha256": "1c1eddcfa88566e63e2ae721b6502d2ee389186541895505b5a472369fed3330",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_035_sandbag_over_shoulder.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 84)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_sandbag_row.webp",
+      "bytes": 41438,
+      "sha256": "d23415ab6f272fa098e0eda17edb8c910ad955c771d666c9a7676086d57bc956",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_034_sandbag_row.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 80)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_sandbag_shoulder_carry.webp",
+      "bytes": 20458,
+      "sha256": "0c385bce58eb232bcffbfe491e58d3ca07de1051c237bc7e7755cf05067bffe0",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_019_sandbag_shoulder_carry.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 70)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_sandbag_shoulder_squat.webp",
+      "bytes": 37666,
+      "sha256": "5ee208ef3d2e03d0fdc9c840a94e072fad6ce8fc33c3aeccc1f43d9eae7f6484",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_030_sandbag_shoulder_squat.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 78)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_sandbag_to_shoulder.webp",
+      "bytes": 51390,
+      "sha256": "5799bf585fc547c3af65dbd79b870f4b418fc1a77af901225bc2082eeb828fc4",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_031_sandbag_to_shoulder.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 82)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_sandbag_walking_lunge.webp",
+      "bytes": 42400,
+      "sha256": "f48087b3bf4598e1f07d69471753ee8de0f258f32476f7421bf1b188c72ad06b",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_sandbag_walking_lunge.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 54)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_scapular_pull_up.webp",
       "bytes": 48002,
       "sha256": "96486329e1fc08ec1252fdb98489467057eb65efa8c04ac0f6a901035f4f98e8",
@@ -1854,6 +2645,13 @@
       "bytes": 25154,
       "sha256": "3c9589a8cd642f3aa286ccb287b64b84b2e6fdf60ca7ba070c1979776a8d71f6",
       "creation": "Original project image generation, 6 November 2026; individually reviewed movement/support; Copenhagen drafts corrected to elbow and entire forearm flat on mat before bundling; static holds use one frame; resized to 1200x800 WebP quality84",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_scissor_kick.webp",
+      "bytes": 53252,
+      "sha256": "203a58c35e14be65e6328ef56e95c94c20a21bdbf4649ac3be8b246298a3f5a9",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_scissor_kick.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 35)",
       "licence": "MIT project contribution"
     },
     {
@@ -1906,6 +2704,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_seated_knee_tuck.webp",
+      "bytes": 37922,
+      "sha256": "a31feafec67799a737b89013a95ade0e2b688ceef6de8c7308f723361848781a",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_seated_knee_tuck.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 36)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_seated_leg_curl.webp",
       "bytes": 78022,
       "sha256": "be9280429b44a30d74fdd3f1a924d4371d09e63c2dda3f82c21d09d5994f0a00",
@@ -1917,6 +2722,27 @@
       "bytes": 73130,
       "sha256": "d8e864a73013f3fbeb698a353e54147316a154d75572534d37a21f49ea8a99f4",
       "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-11/candidates/seated-rope-pull.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_seated_shadow_boxing.webp",
+      "bytes": 29102,
+      "sha256": "5bc3a7d66ee98e737e1a0aebc40d754fce3e046c880f5bdb093d72172e8f4376",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_142_seated_shadow_boxing.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 121)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_seated_sled_rope_pull.webp",
+      "bytes": 37850,
+      "sha256": "582a3e0ebcbbbf8a2cc1909f7efbb5ebaa37be20905907b1ed3d295a86522fdf",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_009_seated_sled_rope_pull.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 58)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_seated_start_fixed_rope_climb.webp",
+      "bytes": 45176,
+      "sha256": "3a01b9d573c8ce1531a636014eeaa5bc0dae5eb2befbc504f139e8e06aeee95b",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_136_seated_start_fixed_rope_climb.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 161)",
       "licence": "MIT project contribution"
     },
     {
@@ -1945,6 +2771,13 @@
       "bytes": 40578,
       "sha256": "ad5e49973f7fcb87fc42de832cac198b2dc756eb748ef1f19c0a7f198075b5d2",
       "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-08/candidates/shrimp-squat.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_shuttle_run.webp",
+      "bytes": 44682,
+      "sha256": "4a6c39f5f76a70ee2137c43fea7bd3f13bfa2708b8bf24166f92953259347a68",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_087_shuttle_run.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 158)",
       "licence": "MIT project contribution"
     },
     {
@@ -1990,10 +2823,66 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_side_plank_leg_raise.webp",
+      "bytes": 43090,
+      "sha256": "57914d68a89e719718894bc97010bb3a3bcc6ae9a22c8f7bdcf6a9b7b80826c5",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_side_plank_leg_raise.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 37)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_side_plank_reach_through.webp",
+      "bytes": 33442,
+      "sha256": "df1aadc4fa18f3add484c69306424f432d8cca2a9f4372088150c665f455b3cd",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_side_plank_reach_through.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 38)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_side_v_up.webp",
+      "bytes": 55708,
+      "sha256": "f40be7909a98466e052024fa351175b046d2332fc39cc5b982158019f820dafc",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/variant-review/assets/guide_side_v_ups.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 4)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_single_arm_dumbbell_bench_press.webp",
+      "bytes": 39578,
+      "sha256": "fb56291616d056969a35d1fa25bdfb6dddd28b1fdedebc5ae58964aa78e513ae",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/variant-review/assets/guide_single_arm_dumbbell_bench_press.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 5)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_single_arm_dumbbell_thruster.webp",
+      "bytes": 31870,
+      "sha256": "a71c6e9f7b92e179ab94e611c73a0fd7f303207a77b04eb2f0c609d7e6bb2fed",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_054_single_arm_dumbbell_thruster.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 114)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_single_arm_front_rack_carry.webp",
+      "bytes": 22538,
+      "sha256": "a690a938ecee533f215e53408a3c8d0154092b08e9bdfdb00eebc7eec88680cb",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_015_single_arm_front_rack_carry.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 65)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_single_arm_kettlebell_gorilla_row.webp",
+      "bytes": 48734,
+      "sha256": "fe9e6864c0dfccb844431193f0e646ce9ecf6643c6bc4063c6b5ff91eca4b1d7",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_single_arm_kettlebell_gorilla_row.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 39)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_single_arm_overhead_carry.webp",
       "bytes": 32858,
       "sha256": "146638c07fbe8879198da3067cb899c12a09e281a05da073ac7c530ed346aa19",
       "creation": "Original project image generation, 6 November 2026; individually reviewed movement direction, equipment contact, limb placement and complete framing before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_single_leg_broad_jump.webp",
+      "bytes": 43350,
+      "sha256": "c5bb9cf548b6a236b44d28d24e110530471478d4e6e983f60d45020d5514b421",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_114_single_leg_broad_jump.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 94)",
       "licence": "MIT project contribution"
     },
     {
@@ -2088,6 +2977,20 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_ski_erg_one_arm.webp",
+      "bytes": 42524,
+      "sha256": "5a6ebdebcb37c56f7f8f0458a49c87c24fba550350ba20125c60339676ae3d17",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_078_ski_erg.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 136)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_ski_erg_sitting_down.webp",
+      "bytes": 37704,
+      "sha256": "1a1815147b41ed095efe3345660f1f77df95639a67c8f92ad66e45e9298bfc21",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_077_ski_erg.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 135); corrected by hand before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_skull_crusher.webp",
       "bytes": 59322,
       "sha256": "04036914aa474e65acecef875777c4029705ecb1de5a4824bd79eccaa52ff5f2",
@@ -2102,10 +3005,45 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_sled_pull_walking_backwards_with_a_rope.webp",
+      "bytes": 32880,
+      "sha256": "eed9c2b0dbad391b6c439d123bed15a5553cfcbcd16eabc30f888b8bcd0c6d50",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_010_sled_pull.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 61)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_sled_push.webp",
       "bytes": 45452,
       "sha256": "0c4d83c8051b54eed4c5dbc01e6fed27b079df429382a1b6cbf30137dc5aaa7f",
       "creation": "Original project image generation, 23 October 2026; individually reviewed movement, receiving positions and equipment before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_sled_push_low_handles.webp",
+      "bytes": 32280,
+      "sha256": "4b7a5bcfd899b709ac3e02256a055f25675a630594993daff85be2d98244f46e",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_006_sled_push.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 60)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_sled_rope_pull.webp",
+      "bytes": 35604,
+      "sha256": "b0693de8e9bfdeec522eca7bbec5f05ed51214946c8386dfcee670bbdfe783df",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_sled_rope_pull.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 52)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_sled_rope_pull_one_arm_at_a_time.webp",
+      "bytes": 33234,
+      "sha256": "c8f50aab09c74be11e7659b876571a5dfb7a0003c73cad26828267c7700ca809",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_005_sled_rope_pull.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 59)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_sled_sprint.webp",
+      "bytes": 36206,
+      "sha256": "84bafb6aa79b6d6c6d70cd9c385712cfc0976c1e261b4614b1a6ec36da2e36c5",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_008_sled_sprint.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 57)",
       "licence": "MIT project contribution"
     },
     {
@@ -2193,6 +3131,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_sorensen_hold.webp",
+      "bytes": 28254,
+      "sha256": "5256822b6f6214749eba9217cbe1d9877f5a36e48d4038abe5557fded50aa793",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_sorensen_hold.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 40)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_spider_curl.webp",
       "bytes": 61488,
       "sha256": "64ef548f9a0b194668f887dd1ff5448d4aa31eaf4dbf1f7cfcf61da28083ea84",
@@ -2221,10 +3166,80 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_squat_jump_holding_suspension_straps.webp",
+      "bytes": 41410,
+      "sha256": "8e88ae2afc95a024d3bb52c78694a14f21eccf92a25265d6ee905e739d1c0dc8",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_137_squat_jump.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 162)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_squat_thrust.webp",
+      "bytes": 36504,
+      "sha256": "545152628ffc6376817233d6f8a08f1f1adbd7b98e063773ca8c10637ab7d920",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_103_squat_thrust.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 99)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_stability_ball_plank_knee_tuck.webp",
+      "bytes": 36188,
+      "sha256": "6a0564cfc8603a1e7ef01addb0e1352b0ae310833ae3d771aedfa33f3d5cb79e",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_stability_ball_plank_knee_tuck.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 41)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_stability_ball_rollout.webp",
+      "bytes": 36938,
+      "sha256": "bc378fb41ec38c198d3cb83a068759ab3df62e97d7423bb4e7f728e3f2f346f9",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_stability_ball_rollout.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 42)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_stability_ball_stir_the_pot.webp",
+      "bytes": 38606,
+      "sha256": "bdf8bf1aa878807849cb8194f0d1db26b3879bb6d7552e83c8dddd1269f7ee3c",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_stability_ball_stir_the_pot.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 43)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_stair_climber.webp",
+      "bytes": 36142,
+      "sha256": "53a0540e37de976ed099027ff4f5a740e23ea9eddc1abe1b464426a33972e002",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_083_stair_climber.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 140)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_standing_ab_wheel_rollout.webp",
+      "bytes": 35278,
+      "sha256": "d5a116558a19e582600bb6e7fcafd8823dd5144a43ebfd353afde899c27df348",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_standing_ab_wheel_rollout.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 44)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_standing_bilateral_staggered_stance_dumbbell_row.webp",
       "bytes": 47736,
       "sha256": "02de8a98044b94e3d0bee507b68ba4efe673a0abc355eca904a428f1ad0e598e",
       "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/gym/guide_standing_bilateral_staggered_stance_dumbbell_row.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_standing_broad_jump.webp",
+      "bytes": 43932,
+      "sha256": "70a203d2d3776f5e33099efd451b0927928400e90d3aba5ecd8639d860694fa7",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_038_standing_broad_jump.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 86)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_standing_cross_knee_drive.webp",
+      "bytes": 22454,
+      "sha256": "1cd2b7d9a27a624e665dc9407829063d1df7da3cd470f48fdee17806a4bb5641",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_107_standing_cross_knee_drive.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 111)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_standing_dumbbell_arnold_press.webp",
+      "bytes": 45980,
+      "sha256": "77a72b94077b7060973badd8559131ac3f3b0f8849517439abfe8106f9ad88a0",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/variant-review/assets/guide_standing_bilateral_dumbbell_arnold_press.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 6)",
       "licence": "MIT project contribution"
     },
     {
@@ -2291,10 +3306,31 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_star_side_plank.webp",
+      "bytes": 32416,
+      "sha256": "4d003b73d767f94ddada3cbe6b0af5ed9940d8c17f11663b1fd4553a80126c57",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_star_side_plank.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 45)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_stationary_bike.webp",
+      "bytes": 31392,
+      "sha256": "20c212567829058d4fd2e8cd3c2c4e14f3d5848595c20b182d4b36f1c6bc39c1",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_082_stationary_bike.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 139)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_stationary_split_squat.webp",
       "bytes": 39228,
       "sha256": "e81d2b13db7b6e76ec44e411e503b18918acc42fd1d9c4bd42c2f17ad5a6d686",
       "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-07/candidates/stationary-split-squat.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_step_jack.webp",
+      "bytes": 30302,
+      "sha256": "71bfb5b28eeacf8b710dc87d14877f0c42732f19254ad4313e7875396b882af5",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_110_step_jack.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 110)",
       "licence": "MIT project contribution"
     },
     {
@@ -2333,6 +3369,20 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_suitcase_carry_with_a_kettlebell.webp",
+      "bytes": 23756,
+      "sha256": "4706067cf1ac3d2586da4c219ad8cb30c67bbdfdf014ee75de5b4bad4a00f104",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_013_suitcase_carry.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 64)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_suitcase_march.webp",
+      "bytes": 22556,
+      "sha256": "0b10ad93775abac0390f004fc6ba65f10ac04503e941fe8472893f44d396e0ea",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_143_suitcase_march.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 73)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_sumo_deadlift.webp",
       "bytes": 44672,
       "sha256": "6676e6878b8b6368e82737768409e90e88227680460e5e85ab02cc02b0188a48",
@@ -2347,10 +3397,24 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_supine_single_leg_raise.webp",
+      "bytes": 48042,
+      "sha256": "d20667bf59ffcdb8ad62a7250e616b0c67eadc4d0e63ed2d887d406a7068c416",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_supine_single_leg_raise.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 46)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_supine_spinal_twist.webp",
       "bytes": 39434,
       "sha256": "0c4f2d154373bdf2ad49f047da9b370036a995944e79b71e827ac7a3bdc4fd63",
       "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_supine_spinal_twist.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_supine_windshield_wiper_strength.webp",
+      "bytes": 37888,
+      "sha256": "245f918f2bd22f5b262e17189bd2a4abc3e6afb524929e89d2c5e19a02792cfe",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_supine_windshield_wiper_strength.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 47)",
       "licence": "MIT project contribution"
     },
     {
@@ -2368,6 +3432,20 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_suspension_fallout.webp",
+      "bytes": 26732,
+      "sha256": "a16c4b0bf11100eeb98c1183b09568661d5ddc4e2757c2bba87873a34366827c",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_144_suspension_fallout.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 164)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_suspension_sprinter_start.webp",
+      "bytes": 20814,
+      "sha256": "f50edeb77ff3699a26f8c33f50d1b565804021cf44d7fe0da0b17a9ed984416b",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_139_suspension_sprinter_start.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 163); corrected by hand before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_swiss_ball_leg_curl.webp",
       "bytes": 51248,
       "sha256": "c0baf43b8a24411247ef208f79893cfca49a707a81f326776fe5e464176579a1",
@@ -2379,6 +3457,13 @@
       "bytes": 56782,
       "sha256": "3a26ab3f639191692dcabfe31eb28e88510e046c8a0b3c6e0413e2385151f274",
       "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment, full framing and corrected drafts before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_tactical_lunge.webp",
+      "bytes": 39592,
+      "sha256": "8c8847c291a79dcaa5d8d6ee9d2b262f5c1d3b870ed67f0d96a403a955b60b7b",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_130_tactical_lunge.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 133)",
       "licence": "MIT project contribution"
     },
     {
@@ -2400,6 +3485,13 @@
       "bytes": 50008,
       "sha256": "79bd2ee6efbc6b601ee03fd23b631d7416bf2aafa2a9983686e7b5b3662e8292",
       "creation": "Original project image generation from the project reference library, December 2026; replacement for the corrected movement; source docs/strength-mobility-0.24/artwork-review/batch-03/candidates/tibialis-raise.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_toe_touch_crunch.webp",
+      "bytes": 27268,
+      "sha256": "0e91fdff3188167fe9b9caa9a5e27e706caa6effb9f4f41dd548c285c1c5228a",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_toe_touch_crunch.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 48)",
       "licence": "MIT project contribution"
     },
     {
@@ -2431,6 +3523,20 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_tuck_jump.webp",
+      "bytes": 34932,
+      "sha256": "84fd6a0ba13592e4a8acc687dbcdeb4615f0a5f46b06f4a1fbfc396f32f06cb6",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_048_tuck_jump.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 88)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_tuck_l_sit.webp",
+      "bytes": 33458,
+      "sha256": "9dfdcbeec23cbd3d90485d46794f780d139b5408f1bf55d0d4e36bf1fcb8bc23",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_tuck_l_sit.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 49)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_upper_trapezius_stretch.webp",
       "bytes": 54924,
       "sha256": "f1c5f70bcf0b9a5a3ae26733020c6ce1a03aa7345c98799c8cdcc23bfcf5daf2",
@@ -2442,6 +3548,20 @@
       "bytes": 41522,
       "sha256": "541ae9db937587ce58fe466f24f942b5abaec3d409caaa8f149a7f59e808fb0b",
       "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment and corrected drafts before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_v_up.webp",
+      "bytes": 35816,
+      "sha256": "2383ad3a0c7d0b5ce4010d6b004d19c743f26e63d85e878001e84d5c7fd0e523",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_v_up.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 50)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_vertical_climber.webp",
+      "bytes": 31912,
+      "sha256": "a250e13156478feae073a1ae654811496d4173ebb1aaa0453181f6b16e9484ff",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_085_vertical_climber.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 142)",
       "licence": "MIT project contribution"
     },
     {
@@ -2477,6 +3597,13 @@
       "bytes": 62650,
       "sha256": "8874848dc6e17352842acd9213f00873c09d49d613cef58cdf28c97d10f627bf",
       "creation": "Original project image generation, 23 October 2026; individually reviewed movement, receiving positions and equipment before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_wall_ball_hitting_a_target.webp",
+      "bytes": 48938,
+      "sha256": "0903be0ec72e2ad40e0a57a6ce3a26e1e310ff120438c3c57af013c54e0e947d",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_057_wall_ball.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 116)",
       "licence": "MIT project contribution"
     },
     {
@@ -2564,6 +3691,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_weighted_push_up_with_a_weight_plate.webp",
+      "bytes": 51584,
+      "sha256": "df11ce74ba818577e39d094be79bf1aa26edb1234d1d7dc6375c0792f0d969fc",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/core-expansion/assets/guide_plate_push_up.webp at 70b0785de; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 32)",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_weighted_side_plank.webp",
       "bytes": 36574,
       "sha256": "9c3e7b0442c7bcad9bf1a911e8364eff6fe36325d9c0f765bc91b65e2c619636",
@@ -2624,6 +3758,20 @@
       "bytes": 33338,
       "sha256": "54317ee2201ee7c70a0b8ba92d84044e5467c47938f38242643ddbb238630308",
       "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_wrist_flexor_stretch.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_yoke_carry.webp",
+      "bytes": 33212,
+      "sha256": "babe8ed035ee717b83c5dc17a448f87cf4e1c822efaacae46cdb48f3556a5c2b",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_024_yoke_carry.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 71)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_zercher_carry.webp",
+      "bytes": 26574,
+      "sha256": "e43612507f62869e193468a5a42ec0b7b735d55278250c56d67bc81f1c8d98bf",
+      "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_021_zercher_carry.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 68)",
       "licence": "MIT project contribution"
     },
     {

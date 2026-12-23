@@ -75,7 +75,15 @@ object PreparationSuitability {
             "inchworm",
         )
 
-    private val raise = setOf("air-bike", "high-knees", "rowing-machine")
+    private val raise =
+        setOf(
+            "air-bike",
+            "high-knees",
+            "rowing-machine",
+            "stationary-bike",
+            "step-jack",
+            "jumping-jack",
+        )
 
     private val activation =
         setOf(
