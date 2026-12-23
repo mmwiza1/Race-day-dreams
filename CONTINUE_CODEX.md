@@ -6,6 +6,10 @@
 
 This file is a durable recovery procedure, not a frozen task list. Live repository state, the owner's latest explicit instructions, and `AGENTS.md` take precedence over historical notes. Do not assume a prior session's plan is still unfinished.
 
+## Permanent validation reminder (23 December 2026)
+
+Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs/DEVELOPMENT_WORKFLOW.md. Historical checkpoint instructions requiring repeat full CI are not standing policy. Record applicable tests, successful source-bound evidence, equivalence after merge, outstanding release checks and limitations; do not repeat successful equivalent tests or run native iOS simulator tests without iOS functional impact. Existing enforced gates remain until safely migrated.
+
 ## Mandatory first steps — every resumed session
 
 1. Read `AGENTS.md`, this file, the current user request, and relevant architecture/test/release documentation.
