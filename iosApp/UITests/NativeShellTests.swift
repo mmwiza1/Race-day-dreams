@@ -93,8 +93,12 @@ final class NativeShellTests: XCTestCase {
         }
         XCTAssertFalse(isVisible(top, in: app), "Progress did not scroll away from its top")
 
-        // Switching tabs keeps Progress where it was.
+        // Switching tabs keeps Progress where it was. Calendar must really open first: a lost tap
+        // would turn the next one into a reselect, which scrolls to the top by design.
         selectTab("Calendar", in: app)
+        let calendarOpen = expectation(
+            for: NSPredicate(format: "isSelected == true"), evaluatedWith: app.tabBars.buttons["Calendar"])
+        wait(for: [calendarOpen], timeout: 10)
         selectTab("Progress", in: app)
         settle()
         XCTAssertFalse(isVisible(top, in: app), "Switching tabs lost the Progress scroll position")
@@ -154,6 +158,9 @@ final class NativeShellTests: XCTestCase {
     /// 0.31: the training words open over Settings and close back to it.
     func testTrainingWordsOpenFromSettings() {
         let app = freshApp()
+        // The first-run choice has no Settings action; any tab leaves it.
+        selectTab("Progress", in: app)
+        XCTAssertTrue(control("No runs yet", in: app).waitForExistence(timeout: 15))
         tapBarButton("Settings", in: app)
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 15))
         tap("Training words", in: app)

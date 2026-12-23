@@ -42,6 +42,14 @@ Run on `6ae24a523`; the repeat on `da3ad9752` had each of these fixed.
 | iPhone: shared tests did not compile | Test used a JVM-only date call | Uses the shared date factory; tests are now compiled for iPhone locally |
 | One Apple job cancelled before it started | Outside cause: no free Mac | Requested again |
 
+The iPhone UI tests on `da3ad9752`: 32 of 35 passed.
+
+| Failure | Kind | Fix |
+| --- | --- | --- |
+| Past workout: could not reach **Weight (kg)** | **App defect** (PM31-17) | The field has a spoken name on iPhone |
+| Training words: no **Settings** button | New test, wrong start: the first-run choice has no Settings action | The test opens a tab first, like the others |
+| Progress went back to its top after a tab switch | **Cause not proven.** Navigation code has not changed since 0.30, and the test passed in every earlier run checked (4). A lost Calendar tap would look the same, because tapping Progress again scrolls to the top by design | The test now proves Calendar opened first, so a repeat shows which it is |
+
 ## Lessons for running tests here
 
 The emulator has no hardware support. Run small groups in the background, read results as they arrive

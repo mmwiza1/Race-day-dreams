@@ -24,6 +24,7 @@ New widgets you can set up your way, three small training tools, and an iPhone a
 - iPhone: a run that was interrupted is offered back, and a damaged one no longer stops the others.
 - iPhone: turning location back on is noticed without restarting the app.
 - iPhone: a recording that couldn't be deleted now says so.
+- iPhone: VoiceOver now names the weight and reps boxes in a strength workout.
 
 ## Your data
 
