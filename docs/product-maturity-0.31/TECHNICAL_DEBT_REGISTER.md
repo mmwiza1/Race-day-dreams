@@ -41,5 +41,7 @@ vulnerability exists**.
 
 No dependency was changed.
 
-**14B retry:** the public advisory service (OSV) is blocked by this environment and GitHub alerts are off for this
-repository, so the check is still incomplete. Turning on Dependabot alerts would close it.
+**14B check:** the 124 libraries in the release build were checked against the public OSV database on 23 December
+2026: no known vulnerability in any. A control with an old Guava version was detected, so the check works. OSV does
+not list the kotlinx.serialization entry above, so that row stands. Build tools and test libraries were not in this
+check. GitHub alerts are off for this repository; turning on Dependabot would keep this current.

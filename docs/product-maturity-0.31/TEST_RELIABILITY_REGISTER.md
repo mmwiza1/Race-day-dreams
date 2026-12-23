@@ -15,6 +15,7 @@
 | Two very large backup tests (above 8 and 16 MB) | By design. They take minutes on a slow emulator | Keep |
 
 | Upgrade script says "did not start" on a slow emulator | `am start -W` gives up after Android's fixed 10 seconds and prints `Status: timeout`. The script stops there, before its own stronger checks | Cause confirmed in 14B; proposal below for 14E |
+| Two Android screen tests on the slow emulator (14B) | One lost a tap once, then passed; one long tour times out at a different step each run, on 14A code too | Watch in 14E; details in CHECKPOINT_14B_REPORT.md |
 
 ## Proposal for 14E: the upgrade start check
 
