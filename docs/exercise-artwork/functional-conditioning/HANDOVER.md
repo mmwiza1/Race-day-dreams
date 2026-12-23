@@ -47,3 +47,7 @@ Subsequent panels use the manifest crop from a lossless 1536 × 1024 master. Eac
 ### Bells
 
 [Cards](sheets/bells-card.webp) · [Full](sheets/bells-full.webp). 12 guides. Running total 83 WebPs, 3,081,058 bytes. 36 rows pending.
+
+### Machines
+
+[Cards](sheets/machines-card.webp) · [Full](sheets/machines-full.webp). 12 guides. Running total 95 WebPs, 3,577,840 bytes. 24 rows pending.
