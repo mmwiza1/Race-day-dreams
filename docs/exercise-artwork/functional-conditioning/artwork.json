@@ -962,5 +962,181 @@
     "total": 94,
     "review": "Side travel over barrier with paired takeoff and landing.",
     "status": "provisional owner review pending"
+  },
+  {
+    "key": "044-burpee",
+    "candidate": 44,
+    "batch": "burpees",
+    "source": "source/burpees-aecb.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-aecb46af-7169-468a-ab3f-fa82a57d9862.png",
+    "asset": "assets/guide_044_burpee.webp",
+    "bytes": 29660,
+    "sha256": "bbaf7373b8f64dbba86a3aaa0b033f9e62277f119da1e99fae1291bb763a2d7e",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Chest contact, feet in and vertical jump visible.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "040-line-burpee",
+    "candidate": 40,
+    "batch": "burpees",
+    "source": "source/burpees-aecb.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-aecb46af-7169-468a-ab3f-fa82a57d9862.png",
+    "asset": "assets/guide_040_line_burpee.webp",
+    "bytes": 30510,
+    "sha256": "3cbb65b61a01104036f373b8da89d60d51a4563464f13b974a1c99fcc6644f02",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Line under airborne feet, forward direction indicated by facing.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "102-burpee",
+    "candidate": 102,
+    "batch": "burpees",
+    "source": "source/burpees-aecb.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-aecb46af-7169-468a-ab3f-fa82a57d9862.png",
+    "asset": "assets/guide_102_burpee.webp",
+    "bytes": 31792,
+    "sha256": "68af3e6454750407c67e9dddc58499c90807f146457e14d5a12421cc0b5c3a4a",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Standing finish with feet planted.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "103-squat-thrust",
+    "candidate": 103,
+    "batch": "burpees",
+    "source": "source/burpees-cd16.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-cd16429c-2399-4179-a341-5f662672622b.png",
+    "asset": "assets/guide_103_squat_thrust.webp",
+    "bytes": 36504,
+    "sha256": "545152628ffc6376817233d6f8a08f1f1adbd7b98e063773ca8c10637ab7d920",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Long straight-arm plank, gather and standing without chest contact.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "101-burpee",
+    "candidate": 101,
+    "batch": "burpees",
+    "source": "source/burpees-7aad.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-7aad7af9-72ea-4aa0-8b47-ebe0531f01d6.png",
+    "asset": "assets/guide_101_burpee.webp",
+    "bytes": 32938,
+    "sha256": "62d8add5e8883b3bdbdbd0f1fa305cbba44f391e532a4700fc484a37fc5d0fb5",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "One leg reaches behind before chest contact. Step back in before standing.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "104-burpee",
+    "candidate": 104,
+    "batch": "burpees",
+    "source": "source/burpees-7aad.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-7aad7af9-72ea-4aa0-8b47-ebe0531f01d6.png",
+    "asset": "assets/guide_104_burpee.webp",
+    "bytes": 30354,
+    "sha256": "a6face85f24d95ea3076013db79b840ce52c44aeb69a2254ab4f0124a8bf039d",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Block supports both palms through walkout.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "105-mountain-climber",
+    "candidate": 105,
+    "batch": "burpees",
+    "source": "source/burpees-7aad.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-7aad7af9-72ea-4aa0-8b47-ebe0531f01d6.png",
+    "asset": "assets/guide_105_mountain_climber.webp",
+    "bytes": 31128,
+    "sha256": "b9c5573fc775bc34fa91d88188cbfa04d45d63f87b0581d9a2a63c2d4f88880e",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Vertical supporting arms and sagittal drive. Alternate after returning to plank.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "043-line-burpee",
+    "candidate": 43,
+    "batch": "burpees",
+    "source": "source/burpees-27e6.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-27e6e69d-ae8c-4ed8-8b62-f80e0bd7370a.png",
+    "asset": "assets/guide_043_line_burpee.webp",
+    "bytes": 42446,
+    "sha256": "a525acb714182de9403904b9c881505c7c53887180c68d41b2dd278e4636fe2a",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Consistent frontal orientation, line marker and lateral arrow.",
+    "status": "provisional owner review pending"
   }
 ]
