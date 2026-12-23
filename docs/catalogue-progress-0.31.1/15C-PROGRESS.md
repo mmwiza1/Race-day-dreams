@@ -6,7 +6,8 @@ Progress now opens on **this week** and answers two questions: how is this week 
 | --- | --- | --- | --- |
 | ![Running](screenshots/progress-week-running-light.png) | ![Days](screenshots/progress-week-running-days-light.png) | ![Strength](screenshots/progress-week-strength-light.png) | ![Consistency](screenshots/progress-strength-consistency-light.png) |
 
-Real emulator captures (Android 9) with invented training history.
+Real emulator captures (Android 9) with invented training history. Also reviewed: [dark](screenshots/progress-week-strength-dark.png)
+and [200% text](screenshots/progress-week-overview-large.png).
 
 ## What each figure means
 
