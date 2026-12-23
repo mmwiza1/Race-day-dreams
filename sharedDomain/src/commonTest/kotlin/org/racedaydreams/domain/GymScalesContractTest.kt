@@ -7,7 +7,7 @@ import org.racedaydreams.domain.time.*
 
 /** 0.31: a gym's own grades keep their order and names, and are never converted. */
 class GymScalesContractTest {
-    private val today = LocalDate.parse("2026-12-20")
+    private val today = CalendarDates.of(2026, 12, 20)
     private val yellow = GymGrade("y", "Yellow", GymColour.YELLOW)
     private val black = GymGrade("b", "Black", GymColour.BLACK)
     private val level = GymGrade("l", "Level 3", GymColour.BLUE)

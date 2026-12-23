@@ -34,6 +34,8 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 `-Pkotlin.native.home=<dir> -Pkotlin.native.enableKlibsCrossCompilation=true` on `compileKotlinIosSimulatorArm64`. This works for
 `sharedDomain` and `sharedHealth`; `sharedStorage` needs its SQLite C binding, so compile it and `sharedUi` with
 `kotlinc-native -p library` and a stand-in for `AppleSqliteDatabase`.
+Compile `commonTest` and `iosTest` the same way (add `-friend-modules` and the `kotlinx-coroutines-test` klib):
+in 14E a shared test used a JVM-only call and only CI found it.
 
 ### Still true from 14B
 
