@@ -894,5 +894,261 @@
     "source_bytes": 1233199,
     "source_sha256": "319bbf217c277abf2a7c0e6ea2c2cea5b41e190121bef37384dda8ffa364f4b3",
     "provenance": "OpenAI ImageGen exec-d65270db-8570-4fa2-8448-d98fba131a7c.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "prone-trunk-extension",
+    "name": "Prone trunk extension",
+    "batch": "FG-posterior-home",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Side view shows short sternum lift with hips and legs resting. Fingertips stay near temple and do not give floor assistance.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 20,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 95,
+    "asset": "assets/guide_prone_trunk_extension.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 49232,
+    "sha256": "628e9e8e0af33ed9074120d92fe1ded11af85d60a42e7e69bd36cdc47fc1925e",
+    "source": "source/prone-trunk-extension.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1746365,
+    "source_sha256": "5f74b61cdc359d880b08ce9fcb95d577505de469a4aae6b43a3700460fa8cb64",
+    "provenance": "OpenAI ImageGen exec-8da0d3fa-e627-4424-ba04-2f81addc54a2.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "alternating-superman",
+    "name": "Alternating superman",
+    "batch": "FG-posterior-home",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Rejected the same-side draft. Alternating arm and opposite-leg lifts are separated by their contact shadows. Pelvis rests in both frames.",
+    "scores": {
+      "anatomy": 23,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 93,
+    "asset": "assets/guide_alternating_superman.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 51710,
+    "sha256": "25836f36e20f33519d80aa199cf95487a44637a0d27899bfd32b4e622020356e",
+    "source": "source/alternating-superman.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1743134,
+    "source_sha256": "07d552d4253ac446411f09a9be665730ba0fa5b23b4bc4bb62a19a130ca96009",
+    "provenance": "OpenAI ImageGen exec-e823e0ad-7aa5-430f-82d1-01a603c79ccb.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "sorensen-hold",
+    "name": "Sorensen hold",
+    "batch": "FG-posterior-home",
+    "status": "author-reviewed; owner approval pending",
+    "review": "The torso stays horizontal off the pad and the ankles are visibly secured with an integrated retaining roller. Show safe setup and exit in the guide.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 20,
+      "identity": 9,
+      "composition": 5
+    },
+    "score_total": 96,
+    "asset": "assets/guide_sorensen_hold.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 28254,
+    "sha256": "5256822b6f6214749eba9217cbe1d9877f5a36e48d4038abe5557fded50aa793",
+    "source": "source/sorensen-hold.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1172255,
+    "source_sha256": "625f83d42cd0aeeb211e35fe60f311fb2c2a0ee2c04ddf5ea693d6d856b66d62",
+    "provenance": "OpenAI ImageGen exec-2618915c-bfdc-48bb-85e3-3223d82c9a57.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "banded-bird-dog",
+    "name": "Resistance band bird dog",
+    "batch": "FG-posterior-home",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Updated the elastic path to span under the torso, secured around the shoe and in the opposite hand. One palm and opposite knee stay planted.",
+    "scores": {
+      "anatomy": 23,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 93,
+    "asset": "assets/guide_banded_bird_dog.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 41962,
+    "sha256": "f00208e3389f065e4442f4cde8a3a5400e04ab49d4235c0759719afb8726a94c",
+    "source": "source/banded-bird-dog.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1459325,
+    "source_sha256": "ed75562c31bf61176b7d5955312318d7c83c234be33a1f667c8f437d5400e496",
+    "provenance": "OpenAI ImageGen exec-faa636fa-62f7-43a4-a821-c067d4f863fd.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "prone-swimmer",
+    "name": "Prone swimmer",
+    "batch": "FG-posterior-home",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Matched prone arm sweep frames with pelvis and legs supported. Curved arrows and guide distinguish an arm sweep from the alternating limb lift.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 94,
+    "asset": "assets/guide_prone_swimmer.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 59766,
+    "sha256": "5ffc6f79875b50de6a42a554325c9c41eae9f648300529b8c495f90888880f23",
+    "source": "source/prone-swimmer.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1853374,
+    "source_sha256": "7dc0d61c29063b8a2b9000a4d0dc7f9e83f4c05fb317475ffaff45395639a4d1",
+    "provenance": "OpenAI ImageGen exec-81c85c6d-de30-4175-86c5-f26465f045d6.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "pike-push-up",
+    "name": "Pike push-up",
+    "batch": "FG-posterior-home",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Inverted V stays stable as elbows bend. Head remains clear of the floor and both palms stay planted.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 20,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 95,
+    "asset": "assets/guide_pike_push_up.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 33006,
+    "sha256": "e8fb9f1ecca83946078d218423cbb6d3a36fff33a19930e948ebeb2d1cedc0fe",
+    "source": "source/pike-push-up.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1532110,
+    "source_sha256": "c12b407aa1e9d105e0a9ed370ef39cdb3c17c066f133513dd4bf6929f719bc26",
+    "provenance": "OpenAI ImageGen exec-c727587e-5048-47b4-9336-b15f4ab8c5c4.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "doorframe-row",
+    "name": "Doorframe or towel row",
+    "batch": "FG-posterior-home",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Replaced the wide-jamb draft with one demonstrably fixed structural handhold and a clear elbow-flexion row. It is not a prescription to use a movable door.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 94,
+    "asset": "assets/guide_doorframe_row.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 38162,
+    "sha256": "dac0ec8c9c1c9bb0c87b6f4d53f3d9876cb1a90dad8e405159fb06a3ac0594ad",
+    "source": "source/doorframe-row.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1706285,
+    "source_sha256": "f25f52bd65690398ef45f33f0996706d7333260b507c7fa9f70322ef5c017096",
+    "provenance": "OpenAI ImageGen exec-1bf3bc2c-659e-4bad-8f3b-38df01f26e88.png with approved Bulgarian split squat and athlete sheet"
+  },
+  {
+    "id": "bodyweight-triceps-extension",
+    "name": "Bodyweight triceps extension",
+    "batch": "FG-posterior-home",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Both hands stay on the fixed counter and elbows flex in front of the edge with no contact. Toe support and trunk line remain visible.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 20,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 95,
+    "asset": "assets/guide_bodyweight_triceps_extension.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 28438,
+    "sha256": "9cf4c8e8762eed382ef651626799965b4212d77c85b36c72c280442d611f7b65",
+    "source": "source/bodyweight-triceps-extension.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1532610,
+    "source_sha256": "a2f69503ff27c199b2ee3715820986c633f2139f7236f80a4cd0e7c2d228119d",
+    "provenance": "OpenAI ImageGen exec-89a18fa6-d087-472f-a7a1-476cb1831a10.png with approved Bulgarian split squat and athlete sheet"
   }
 ]
