@@ -55,3 +55,7 @@ Subsequent panels use the manifest crop from a lossless 1536 × 1024 master. Eac
 ### Ropes
 
 [Cards](sheets/ropes-card.webp) · [Full](sheets/ropes-full.webp). 11 guides. Running total 106 WebPs, 3,915,284 bytes. 13 rows pending.
+
+### Athletic
+
+[Cards](sheets/athletic-card.webp) · [Full](sheets/athletic-full.webp). 10 guides. Running total 116 WebPs, 4,288,050 bytes. 3 rows pending.
