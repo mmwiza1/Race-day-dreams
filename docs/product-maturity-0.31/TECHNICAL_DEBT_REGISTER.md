@@ -1,0 +1,41 @@
+# 0.31 technical debt register
+
+## Resolved in 14A
+
+| Debt | Cost it had | Change |
+| --- | --- | --- |
+| Two implementations of live workout storage and session matching | A fix could reach saving but not correcting, or iPhone but not Android | Android uses the shared code; two Java files went from 1,812 to about 1,055 lines |
+| 23 test files deleting the database directly | A late background read could reopen it and break the next test | `TestDatabase.reset`, holding the same lock as readers |
+| Calendar regrouping all runs per day | Main-thread work that grows with history | One lookup per screen |
+| Upgrade data chosen by memory | New tables could be missed | A manifest that must name every table |
+
+## Remaining
+
+| Ref | Debt | Practical cost | Proposal |
+| --- | --- | --- | --- |
+| TD-01 | Strength programme (869 lines), older dated programme (500) and draft (317) repositories in Java, beside shared versions | Same as the live-workout case | 14B, with the past-workout form, one repository at a time |
+| TD-02 | Android validates and restores backups in Java; the shared code has its own reader | A format change must be made twice. Parity tests catch differences | Move one section per release. Not all at once: backups are the riskiest code |
+| TD-03 | Smaller Java repositories with their own SQL: retention, body, preferences, gym tools, achievements, exercise choices, recording inventory | Low; rarely changed | When next touched |
+| TD-04 | Migrations exist in `ProfileDatabase.java` and `SchemaStatements.kt` | Two edits per migration; `test-schema.py` fails if they differ | Keep the check |
+| TD-05 | Two past-workout forms (PA26-018, 019) | iPhone users lack features | 14B |
+| TD-06 | Version repeated in `android.yml` (PA26-021) | Eight edits per release | 14E |
+| TD-07 | About 40 functions no production code calls, for example `FutureFitImporter`, `ProgrammeSwapSheet`, `HeroCard`, `SectionHeader` | Reading cost only; R8 already leaves them out of the APK. Found by a text search, so each needs checking | Remove in small groups when a file is open |
+| TD-08 | Two display enums called `MuscleGroup` (dashboard, Gym Now) | Confusing name; different jobs | Rename when next touched |
+| TD-09 | The `race_goal` compatibility row | None today | After backups before format 15 are dropped |
+| TD-10 | Widget status words repeated in Kotlin (Android), shared Kotlin and Swift | Wording could drift | 14C |
+
+## Dependencies and security
+
+Checked on 23 December 2026 from `gradle/`, the resolved dependency graph and public advisories.
+GitHub's advisory database could not be reached from here, so **this is not a statement that no
+vulnerability exists**.
+
+| Item | Finding | Action |
+| --- | --- | --- |
+| Guava, CVE-2026-102554 | Already constrained to the fixed 33.7.2 | None |
+| kotlinx.serialization 1.7.3, CVE-2026-135271 (deeply nested JSON) | The version is affected. Imported backups and recordings are checked for depth (32) before parsing. The update manifest is only limited in size, but comes from the app's own release page | Mitigated. Upgrade with the next Kotlin upgrade |
+| Kotlin 2.1.21, CVE-2026-53914 and CVE-2026-135284 | Affect the build machine through a poisoned cache or dependency, not the app. CVE-2026-135282 needs KAPT, which is not used | A Kotlin upgrade is a separate decision, not 0.31 |
+| SQLite inside sqlite-jdbc 3.46, CVE-2025-6965 | Tests only; not shipped | None |
+| Unused or duplicate libraries | None found. One version of each library is resolved; preview tooling is debug only | None |
+
+No dependency was changed.

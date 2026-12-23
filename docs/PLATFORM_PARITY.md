@@ -1,72 +1,57 @@
-# Platform parity: Android and iOS
+# Platform parity: Android and iPhone
 
-Race Day Dreams is Android-first. The iPhone app runs the same shared Kotlin domain, storage and
-many shared Compose screens through `sharedUi/src/iosMain` (`AppleAppHost.kt` and its page
-files), but it does **not** have complete parity with Android. This page lists the known
-differences so that testers, release notes and future work describe them honestly.
+Both apps share the rules, the database and most screens. This page lists each feature and the known
+differences. Checked against the code for 0.31 (14A, December 2026); it replaces a version from November that
+listed several finished iPhone features as missing.
 
-- **Basis:** source inspection of the Android navigation graph (`app/.../coach/navigation/*`)
-  and the iOS page model (`ApplePage` in `AppleAppHost.kt`), first written for audit finding
-  D-4 (`docs/audit-2026-11/D-parity-ci-release.md`) on top of `main` aa6fa233.
-- **Not device-verified:** nothing here has been checked on a physical iPhone. iOS code cannot
-  be compiled outside macOS, so iOS changes are verified by the macOS CI jobs only.
-- **Keep it current:** when a change adds, removes or moves a screen on either platform, update
-  the matching row in the same pull request.
+- **Not checked on a device:** iPhone behaviour has run only in the simulator.
+- **Keep it current:** a change that adds, removes or moves a screen on either platform updates its row in the
+  same pull request.
+- **Plan for the gaps:** [0.31 parity matrix](product-maturity-0.31/PLATFORM_PARITY_MATRIX.md).
 
-Status key: **Same** = shared screen or equivalent behaviour on both; **Partial** = available on
-iOS with a different entry point or reduced scope; **Android only** = no iOS equivalent yet.
+**Same** means shared or equivalent. **Partial** means fewer options or another way in.
 
 ## Running
 
-| Feature | Android | iOS | Status | Notes and follow-up |
-|---|---|---|---|---|
-| Free run recording, GPS, pause and resume | `record-run` | Record page (`AppleRecordingScreen`) | Same | Shared `RunMetricsEngine`. Outdoor GPS is unverified on a physical iPhone. |
-| Run now: quick distance or time targets, custom workouts, favourites, repeat previous | `run-now`, `spontaneous-run` | Record page: quick targets, "Create custom workout", favourites and repeat previous structured runs | Partial | No separate Run now page on iOS; the same choices sit on the Record page. |
-| Unplanned (spontaneous) run linked to the plan afterwards | Run detail | Run detail (`SharedSpontaneousAssociation`) | Same | |
-| Planned and structured workout execution | `execute/{version}/{workout}` | Plan or Calendar starts the Record page with the planned workout (`plannedId`), using the shared execution coordinator | Partial | Entered from the plan instead of its own route. iOS run detail has no `StructuredRunSection` (planned-step review). Follow-up: share that section. |
-| Race-day run with race target | `race`, `race-run/...` | `RACE` page and Record page with `raceVersion` | Same | |
-| Recorded run summary, heart rate, route, GPX export, splits, notes and shoes | `activity/{id}` | `ACTIVITY` page (`AppleRunDetails`) | Same | |
-| Run comparison | Run detail (`SharedRunComparisonSection`) | Run detail (`SharedRunComparisonSection`) | Same | Added to iOS for D-4. |
-| Run Score and run feedback (read-only analysis) | Run detail (`SharedRunFeedbackCard`) | Run detail (`SharedRunFeedbackCard`) | Same | Added to iOS for D-4. |
-| Programme adjustment proposals after a planned run | Run detail (`AdjustmentCard`) | Not on run detail | Android only | Follow-up: needs a shared proposal card; not a small change. |
-| Manual "Link to a planned workout" on an unplanned run | Run detail | Only through `SharedSpontaneousAssociation` choices | Partial | |
-| Long-run durability card | Run detail (`SharedRunDurabilityCard`) | Not on run detail | Android only | Follow-up: the shared card exists; wire it into `AppleRunDetails`. |
-| Running PBs, entered results and PB progression | `progress/pbs` and related | `RESULTS` page (`AppleRecordedResults`) | Same | |
-| Running trends | Progress | `RUNNING_TRENDS` page | Same | |
+| Feature | Status | Difference |
+| --- | --- | --- |
+| Recording, pause, resume, lock screen; interrupted recording saved, with or without GPS | Same | – |
+| Run now, custom and favourite workouts | Partial | On iPhone these are on the Record page |
+| Planned workouts, Live Coach, race day, treadmill runs | Same | – |
+| Preparation before a run | Same | – |
+| Run detail: summary, route, splits, heart rate, GPX, shoes, comparison, feedback, corrections | Same | – |
+| Planned-step review of a structured run | Android only | – |
+| Long-run durability card | Android only | The shared card is not connected on iPhone |
+| Programme adjustment proposals after a run | Android only | – |
+| Races, programme updates, check-in, weekly review, baseline, assessment | Same | – |
+| Running trends, results, personal bests, Dream Routes | Same | – |
 
-## Strength and other training
+## Strength, mobility and climbing
 
-| Feature | Android | iOS | Status | Notes and follow-up |
-|---|---|---|---|---|
-| Strength Today, Gym now and dated gym sessions | `gym`, `gym-now`, `gym/session/{id}` | `GYM`, `DATED_GYM`, `STRENGTH_HOME` | Same | Shared screens. |
-| Programme builder, templates and generation | `gym-programme-*` | `PROGRAMMES` (`AppleStrengthProgrammes`) | Same | |
-| Exercise library and custom exercises | `exercises`, `exercise/{id}`, `strength-custom-exercise` | `EXERCISES` (`AppleExerciseLibrary`) | Same | |
-| Strength analytics | `strength/analytics` | `STRENGTH_ANALYTICS` | Same | Shared screen. |
-| Strength PB records screen | `strength/pbs` | None | Android only | Android screen is not shared. Follow-up: move it to `sharedUi`. |
-| Strength PB history and historical PB entry | `strength/pbs/history` | None | Android only | Android-only `StrengthScreen` section; no shared screen exists. |
-| Recorded strength workout source | `strength/source/{id}` | `STRENGTH_RECORD` (`AppleStrengthRecord`) | Partial | iOS shows the recorded sets only. |
-| Strength history | `strength/history` | `STRENGTH_HISTORY` | Partial | iOS lists sessions and exercise names. |
-| Training recovery | `strength/recovery` | `TRAINING_RECOVERY`, `RECOVERY_PREVIEW` | Same | |
-| Bouldering | `bouldering/*` | `BOULDERING*` pages | Same | |
-| Supporting routines | `routines`, `routine/{id}` | `ROUTINES`, `ROUTINE` | Same | |
+| Feature | Status | Difference |
+| --- | --- | --- |
+| Live workouts, Gym Now, programmes, templates, library, custom exercises, warm-ups | Same | – |
+| Past-workout log | Partial | iPhone cannot mark drop sets, copy earlier sets, use last weights, change an exercise or edit session details |
+| History, records, personal bests and older bests, analytics, recovery | Same | – |
+| Mobility routines | Same | – |
+| Bouldering: sessions, planned climbs, projects, history, analytics | Same | – |
 
-## Health, progress and app
+## Health and the app
 
-| Feature | Android | iOS | Status | Notes and follow-up |
-|---|---|---|---|---|
-| Health data import | Health Connect | Apple Health (HealthKit) | Partial | Different platform providers and permission flows. Real HealthKit import is unverified on a physical iPhone. |
-| Health Intelligence trends (HRV, steps and other optional signals) | `health-intelligence` | None | Android only | Needs a HealthKit gateway and store for those signals (a new subsystem). The shared `SharedHealthTrendCard` is ready once data exists. |
-| Home, Plan, Calendar, Weekly review, Progress, Achievements, Body | Yes | Yes | Same | Mostly shared screens. |
-| Onboarding | Native Android onboarding (`welcome`, `goals`) | Shared starting-path choice (`SharedStartingPath`) | Partial | Already noted in release notes. |
-| Dream Routes | Yes | Yes (`AppleSavedDreamRoute`, `AppleDreamSettings`) | Same | |
-| Backup export and restore, detail retention | Yes | Yes (`AppleBackupDocuments`, Settings) | Same | |
-| Evening reminders | Yes | Yes (`AppleCoachReminders`) | Same | Delivery on a locked iPhone is unverified. |
-| In-app updates | Settings › App updates | None | Android only | iOS has no updater; testers install new simulator or unsigned builds manually. |
-| Back navigation | System Back and predictive back; saved back stack | One current page, no back stack, fixed `onBack` targets, page not restored after the app is evicted | Partial | Audit risk R-5. Follow-up: a small saveable page stack with an edge-swipe or Back handler, tested from Calendar → dated Gym → detail. Not a trivial change, so it is not part of the D-4 fix. |
+| Feature | Status | Difference |
+| --- | --- | --- |
+| Health import | Same | Health Connect on Android, Apple Health on iPhone |
+| Health trends | Android only | – |
+| Saving recorded runs to the health app | Android only | – |
+| Home, Plan, Calendar, Progress, milestones, body measurements, shoes | Same | – |
+| Setup | Partial | Different screens, same choices |
+| Backup and restore, storage settings, reminders | Same | – |
+| Diagnostic report | Partial | iPhone's has app and recording facts but no event history |
+| Home Screen widget | Partial | Not in the published iPhone file, which is unsigned |
+| Updating inside the app | Android only | iPhone apps cannot install themselves |
+| Going back | Same | System back on Android, swipe back on iPhone |
 
-## Physical acceptance still outstanding
+## Still to be checked on devices
 
-No row above has been accepted on hardware. See audit risk R-6: Android installs on Galaxy S24,
-Pixel and Xiaomi, an iPhone install, outdoor GPS, locked-screen recording, real Health Connect,
-HealthKit and Bluetooth heart rate, audio cues, battery and OEM background behaviour, rotation,
-TalkBack and VoiceOver by a person, and the in-place update from 0.15.3-test1.
+Installing and updating on real phones, outdoor and locked-screen GPS, Health Connect and Apple Health,
+heart-rate straps, spoken cues, battery use, and TalkBack and VoiceOver used by a person.
