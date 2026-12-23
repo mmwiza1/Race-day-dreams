@@ -62,6 +62,12 @@ final class TrainingWidgetTests: XCTestCase {
         }
     }
 
+    func testSharedGroupFollowsTheSigningTool() {
+        XCTAssertEqual(WidgetContract.group(nil), "group.org.racedaydreams.ios.training")
+        XCTAssertEqual(WidgetContract.group(["group.other", "group.org.racedaydreams.ios.training.TEAM"]),
+                       "group.org.racedaydreams.ios.training.TEAM")
+    }
+
     func testLinksOnlyOpenScreens() throws {
         let shared = try shared()
         for scene in shared.snapshot.scenes + shared.snapshot.races {

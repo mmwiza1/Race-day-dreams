@@ -27,8 +27,8 @@ Original texts: technical audit `619465d6:docs/post-0.26-product-assurance/`, in
 | PA26-004, few bodyweight options for some muscles | Mitigated | A catalogue limit. Pike push-up, dip, towel row, bodyweight triceps extension and towel curl are proposed | With Codex's catalogue work (PR #87); not 0.31 code |
 | Android 17 | Requires physical-device verification | The app targets API 35 and is tested on 28, 35 and 36. Nothing has run on 17 | Owner device, or an API 37 emulator in 14E if one is available |
 | GPS permission on a phone | Requires physical-device verification | Emulator tests cover the flow | Owner |
-| Android widgets | Requires physical-device verification | Tested on emulators; not on a phone's launcher | After the 14C redesign, once |
-| iPhone widget distribution | Outstanding: signing restriction | The widget needs an App Group in the signature, so it is left out of the published IPA. The app itself does not need it | Stays out of the public IPA (recommended); WIDGET_PLATFORM_FEASIBILITY.md |
+| Android widgets | Requires physical-device verification | Tested on emulators; not on a phone's launcher | Redesigned in 14C.2; owner checks once after publication |
+| iPhone widget distribution | Implemented; physical-device verification outstanding | Two IPAs by owner decision: standard without the widget, and an experimental one with it | Build and publish in 14E; WIDGET_PLATFORM_FEASIBILITY.md |
 | iPhone recording recovery | Requires physical-device verification | Time-only saving fixed in 0.27. Five more defects fixed in 14B: APPLE_HEALTH_AND_RECORDING_RELIABILITY.md | Real iPhone |
 | iPhone diagnostics | Resolved in software | Events are kept and exported since 14B; APPLE_DIAGNOSTICS_SPECIFICATION.md | Simulator in 14E, then a real iPhone |
 | Apple CI reliability | Mitigated | Two causes, listed in TEST_RELIABILITY_REGISTER.md | 14E |
@@ -57,3 +57,10 @@ Original texts: technical audit `619465d6:docs/post-0.26-product-assurance/`, in
 | PM31-09 | Low | An Apple Health failure was described as a local data failure |
 | PM31-10 | Low | **Allow location access** did nothing after a refusal |
 | PM31-11 | Low | A failed discard left a run on screen with recording already stopped |
+
+## Found during 14C.2
+
+| Ref | Sev. | Problem | Status |
+| --- | --- | --- | --- |
+| PM31-12 | Low | The Calendar and the widget could disagree about which strength session a day's link opened | Fixed; one shared rule |
+| PM31-13 | Low | The handover said a Linux task type-checks iPhone Kotlin. That task is skipped on Linux, so nothing was checked | Corrected; the native compiler now does it, see CONTINUE_CODEX.md |

@@ -15,18 +15,24 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.31 Product Maturity, 14C.1 complete, awaiting the owner's approval
+## Current checkpoint — 0.31 Product Maturity, 14C.2 done, 14D next
 
-- 14A and 14B are approved. 14C.1 (widget research and design) changed no production code. Read
-  `docs/product-maturity-0.31/CHECKPOINT_14C1_REPORT.md`, then `WIDGET_DESIGN_PROPOSALS.md` (pictures, decisions),
-  `WIDGET_DYNAMIC_DESIGN.md` (modes, Smart rules, Settings → Widgets),
-  `WIDGET_DATA_CONTRACT.md`, `WIDGET_PLATFORM_FEASIBILITY.md` and `WIDGET_IMPLEMENTATION_PLAN.md`.
-- Owner decisions: Stride is standard; Clear and Agenda stay selectable; Bouldering is in the first set. The 20 sheets
-  in `widget-previews/` at `6a426887e` are the visual baseline: do not redraw or redesign them.
-- New previews: `tools/widget-preview/run.sh docs/product-maturity-0.31/widget-previews/dynamic` (never shipped).
-- Keep the Android class names `SmallTrainingWidget` and `MediumTrainingWidget`, or placed widgets disappear.
-- **Next:** owner review. Do not begin 14C.2 or 14D, change the version, run release CI, merge or publish without
-  approval.
+- The owner approved 14C.2, 14D and 14E together, with merge and publication of 0.31.0-test1 / 46 once every release
+  condition passes. No stop between checkpoints. Commits use `[skip ci]` until 14E.
+- 14C.2 is built: `docs/product-maturity-0.31/WIDGET_IMPLEMENTATION.md` and `WIDGET_CONFIGURATION.md`.
+- Never rename `SmallTrainingWidget`, `MediumTrainingWidget` or the iPhone kind `RaceDayDreamsTraining`.
+- Page rules exist in Kotlin and Swift. Change both, then regenerate the shared cases (see the document).
+- `tools/widget-preview/run.sh` draws the app's own widget code and compares it with the approved sheets.
+- **Not yet run:** the Android emulator tests, any Xcode build, the iPhone tests. All in 14E.
+- **Next:** 14D (plate calculator, glossary, gym colour grades), then 14E.
+
+### Checking iPhone code without a Mac
+
+`:sharedUi:compileIosMainKotlinMetadata` is **skipped** on Linux, whatever older notes say. Instead unpack
+`org.jetbrains.kotlin:kotlin-native-prebuilt:2.1.21` (Maven Central, `linux-x86_64.tar.gz`) and run Gradle with
+`-Pkotlin.native.home=<dir> -Pkotlin.native.enableKlibsCrossCompilation=true` on `compileKotlinIosSimulatorArm64`. This works for
+`sharedDomain` and `sharedHealth`; `sharedStorage` needs its SQLite C binding, so compile it and `sharedUi` with
+`kotlinc-native -p library` and a stand-in for `AppleSqliteDatabase`.
 
 ### Still true from 14B
 
@@ -352,7 +358,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   - iOS historical PBs (F25-20) and persisted past-workout draft (F25-21).
 - **Found and fixed:** an iOS build blocker from 8E.3 (F25-35, missing `JvmOverloads` import).
 - **Local verification:**
-  - `:sharedUi:compileIosMainKotlinMetadata` type-checks iOS sources on Linux. Use it whenever iOS or common code changes.
+  - `:sharedUi:compileIosMainKotlinMetadata` (corrected in 0.31: this is skipped on Linux and checks nothing).
   - Tests: shared domain 858, storage 708, shared UI 64, zero failures.
   - Java suites, Android app and androidTest compile, and format all pass.
 - **Not run:** instrumented tests (including the F25-19 fix), the native iOS build and tests, and physical devices. All are listed in the acceptance file.

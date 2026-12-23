@@ -13,9 +13,9 @@ iPhone behaviour has been run only in the simulator.
 | Diagnostic events | Unintentional gap; all are dropped | Done in 14B |
 | Health trends: heart-rate variability, resting heart rate, sleep, steps | New wearable metrics | 0.32 |
 | Saving recorded runs to Apple Health | Documented exclusion | Not in 0.31: needs write permission, duplicate handling and a real iPhone |
-| Widget | Signing restriction | 14C |
+| Widget | Same six widgets and three styles; on iPhone only in the experimental IPA | Signing needs a real iPhone |
 | App updates inside the app | Platform restriction: iPhone apps cannot install themselves | None |
-| Widget configuration, larger widgets | Neither platform has them | 14C |
+| Setting up widgets | Android: per placed widget. iPhone: named setups, iOS 17 | Platform restriction |
 | Onboarding screens differ | Deliberate; same choices | None |
 | Run now is part of the Record page | Deliberate | None |
 | Background GPS, locked screen, recovery after iOS ends the app | Requires physical-device verification | Owner |

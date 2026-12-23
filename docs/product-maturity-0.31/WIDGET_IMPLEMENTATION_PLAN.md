@@ -1,6 +1,6 @@
-# Widget implementation plan (14C.2, needs approval)
+# Widget implementation plan (14C.2, done)
 
-Nothing here starts until the owner approves. Read `WIDGET_DESIGN_PROPOSALS.md` for the look, `WIDGET_DYNAMIC_DESIGN.md` for modes and Settings,
+Built; see `WIDGET_IMPLEMENTATION.md`. Kept for the reasoning. Read `WIDGET_DESIGN_PROPOSALS.md` for the look, `WIDGET_DYNAMIC_DESIGN.md` for modes and Settings,
 `WIDGET_DATA_CONTRACT.md` for the data and `WIDGET_PLATFORM_FEASIBILITY.md` for limits.
 
 | Step | Work | Size | Done when |

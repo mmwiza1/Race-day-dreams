@@ -53,21 +53,20 @@ strip opens the Calendar.
 
 ### Which installs can have the widget
 
-| Install | App | Widget |
+**Owner decision (14C.2):** publish two IPAs from the same commit. The **standard** one has the app only. The
+**widget-enabled** one adds the extension and is **experimental**.
+
+| Step | What is known | Proof |
 | --- | --- | --- |
-| Published unsigned IPA | Works after the user signs it | **Left out**, as now |
-| Free Apple account, built in Xcode | Works; 7-day signature | **Possible, unproven.** Sources say App Groups work with a free team, but the fixed group name must become unique to that team |
-| Free account through a re-signing tool | Works | **Do not promise.** The tool must also sign the extension and rewrite the group name in both parts; it uses another App ID from a limited weekly allowance |
-| Paid, correctly provisioned | Works | Supported design; still needs a real iPhone test |
+| Building and embedding the extension | Ours to do; built on every full CI run | CI |
+| Signing on a free account | Apple allows installing on your own iPhone: 10 App IDs and 3 apps per device, and signatures end after 7 days | [Apple](https://developer.apple.com/support/compare-memberships/) |
+| App Groups on a free account | **Not confirmed by Apple.** Its [capability table](https://developer.apple.com/help/account/reference/supported-capabilities-ios) could not be read here (the ticks are pictures). Developers report it working | [Apple forum](https://developer.apple.com/forums/thread/834802) |
+| Re-signing with AltStore | Its source registers a renamed group for the user's team and writes the new name to `ALTAppGroups` in the app and the extension. `WidgetContract.group` reads it | [Source](https://github.com/altstoreio/AltStore/blob/develop/AltStore/Operations/ResignAppOperation.swift) |
+| The widget appearing, updating and using named setups | **Never tested on an iPhone** | Owner |
 
-Sources: [Apple forum on App Groups with a free team](https://developer.apple.com/forums/thread/834802),
-[AltStore on App ID limits](https://faq.altstore.io/altstore-classic/app-ids),
-[Expo on free accounts](https://expo.dev/blog/apple-developer-program-explained-free-vs-paid). Apple's own capability
-table could not be read here, so confirm it before relying on this.
-
-**Recommendation:** the public IPA stays widget-free, so nobody needs a paid account. `RDD_WIDGETS_ENABLED=YES` stays
-the opt-in for people who build it themselves; add a setting for their own group name. A second public "widget" IPA
-is not worth making: it would fail for most people who re-sign it.
+- The app and the widget use two of the ten App IDs. The standard IPA uses one.
+- If the group is missing, the app works normally and the widget says "Open Race Day Dreams to refresh".
+- No paid membership is needed to use the app, and nothing here works around Apple's signing.
 
 ## Dynamic widget: what each phone allows
 

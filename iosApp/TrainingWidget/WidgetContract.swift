@@ -6,10 +6,17 @@ import Foundation
 enum WidgetContract {
     /// Kept from 0.23 so that a widget already on the Home Screen stays.
     static let kind = "RaceDayDreamsTraining"
-    static let appGroup = "group.org.racedaydreams.ios.training"
+    static let appGroup = group(Bundle.main.infoDictionary?["ALTAppGroups"] as? [String])
     static let fileName = "training-widget.json"
     static let maxBytes = 48 * 1024
     static let version = 2
+
+    /// Group names belong to one Apple team. Signing tools such as AltStore register their own and
+    /// record it in the Info.plist of both the app and the extension.
+    static func group(_ signed: [String]?) -> String {
+        let own = "group.org.racedaydreams.ios.training"
+        return signed?.first { $0.hasPrefix(own) } ?? own
+    }
 
     static var fileURL: URL? {
         FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup)?

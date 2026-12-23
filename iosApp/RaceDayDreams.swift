@@ -86,6 +86,8 @@ private final class NativeWidgetPublisher: NSObject, AppleWidgetPublisher {
 
 /// Settings → Widgets shows the extension's own drawing code, so the preview cannot differ from it.
 private final class NativeWidgetPreview: NSObject, AppleWidgetPreview {
+    private static var owner: UInt8 = 0
+
     func view(snapshot: String, setup: String, today: Int32, wide: Bool, page: String?) -> UIView {
         guard let content = WidgetSnapshot.decode(Data(snapshot.utf8)),
               let setup = try? JSONDecoder().decode(WidgetSetup.self, from: Data(setup.utf8)),
@@ -99,6 +101,8 @@ private final class NativeWidgetPreview: NSObject, AppleWidgetPreview {
         let controller = UIHostingController(rootView: widget)
         controller.view.backgroundColor = .clear
         controller.view.isUserInteractionEnabled = false
+        // The view does not keep its controller, which it needs to follow light and dark.
+        objc_setAssociatedObject(controller.view!, &Self.owner, controller, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
         return controller.view
     }
 }

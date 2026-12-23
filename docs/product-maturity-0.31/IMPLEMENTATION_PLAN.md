@@ -2,16 +2,16 @@
 
 Make Race Day Dreams more dependable and easier to maintain, not larger. One branch,
 `feature/0.31-product-maturity`; one draft PR, [#90](https://github.com/mmwiza1/Race-day-dreams/pull/90).
-**Each checkpoint needs the owner's approval before it starts.**
+**The owner approved 14C.2, 14D and 14E together, with publication once every release condition passes.**
 
 | Checkpoint | Work | State |
 | --- | --- | --- |
 | 14A | Architecture, debt, test isolation, upgrade data, baselines | Approved |
 | 14B | iPhone parity, diagnostics, reliability: CHECKPOINT_14B_REPORT.md | Approved; Apple build and tests still required in 14E |
-| 14C.1 | Widget research and design, with the dynamic widget and Settings supplement: CHECKPOINT_14C1_REPORT.md | Done, awaiting the owner's approval |
-| 14C.2 | Building the chosen widgets: WIDGET_IMPLEMENTATION_PLAN.md | Proposed |
-| 14D | Plate calculator, glossary, colour grades: QUALITY_OF_LIFE_PROPOSALS.md | Proposed |
-| 14E | CI, release page, full validation, publication: CI_AND_RELEASE_IMPROVEMENT_PLAN.md | Proposed |
+| 14C.1 | Widget research and design, with the dynamic widget and Settings supplement: CHECKPOINT_14C1_REPORT.md | Approved |
+| 14C.2 | Widgets: WIDGET_IMPLEMENTATION.md, WIDGET_CONFIGURATION.md | Done; emulator and Apple runs in 14E |
+| 14D | Plate calculator, glossary, colour grades: QUALITY_OF_LIFE_PROPOSALS.md | Approved, in progress |
+| 14E | CI, release page, full validation, publication: CI_AND_RELEASE_IMPROVEMENT_PLAN.md | Approved |
 
 **Not in 0.31:** the catalogue and artwork in PR #87, SkiErg and conditioning analytics, wearables (0.32),
 cloud sync, accounts, social features, payments and a full redesign.

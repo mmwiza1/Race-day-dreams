@@ -1,4 +1,7 @@
-# Widget data contract (proposal)
+# Widget data contract
+
+Built in 14C.2. Differences: pages are stored ready-worded, and an unreadable old snapshot shows the refresh message until
+the app next opens or updates it.
 
 One shared Kotlin builder turns `CoachUiState` into a small snapshot. Android and iPhone only draw it. No widget
 calculates training figures, reads the database or uses the network.

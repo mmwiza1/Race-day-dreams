@@ -1,4 +1,10 @@
-# Upcoming training widgets (0.26.2)
+# Training widgets (0.31)
+
+Six widgets in three styles draw one shared snapshot. Page choice is shared Kotlin, repeated in Swift and held to the same
+answers by a shared test file. [As built](docs/product-maturity-0.31/WIDGET_IMPLEMENTATION.md) ·
+[setup](docs/product-maturity-0.31/WIDGET_CONFIGURATION.md)
+
+# Upcoming training widgets (0.26.2, replaced)
 
 Both platforms use a bounded, versioned display snapshot projected from the existing committed coaching state. The OS widgets render cached schedule data and use read-only links into the app. Android uses native App Widgets. The opt-in iOS WidgetKit build shares an App Group while the default unsigned IPA keeps its existing installation contract. [Architecture, validation and acceptance](docs/widgets-0.26.2/IMPLEMENTATION.md)
 
