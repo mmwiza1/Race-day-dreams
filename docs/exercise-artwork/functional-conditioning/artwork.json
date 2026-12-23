@@ -1,0 +1,4401 @@
+[
+  {
+    "key": "sled-rope-pull",
+    "candidate": 1,
+    "batch": "stations",
+    "source": "source/sled-rope-pull.png",
+    "origin": "exec-8cf54d97-e57f-4b3b-b9f6-cd801012f782.png",
+    "asset": "assets/guide_sled_rope_pull.webp",
+    "bytes": 35604,
+    "sha256": "b0693de8e9bfdeec522eca7bbec5f05ed51214946c8386dfcee670bbdfe783df",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Staggered stance, staggered grip and distinct free tail. Single pull phase. Alternate the reaching arm in practice.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1394860,
+    "source_sha256": "0247b4c0aa1438a3b61770338b35ddbe72c837150288b0cd98c26fb8097328e5",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 84,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "farmers-carry-kettlebells",
+    "candidate": 11,
+    "batch": "stations",
+    "source": "source/farmers-carry-kettlebells.png",
+    "origin": "exec-f8074e1e-74fe-46b2-909e-0e6c79496a3d.png",
+    "asset": "assets/guide_farmers_carry_kettlebells.webp",
+    "bytes": 43960,
+    "sha256": "3a3235e0948cc6d499cb74074a63ade8ace4ce387a22245992384647d5fd3b50",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Two equal bells stay beside thighs through visible heel lift and stride.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1384854,
+    "source_sha256": "6b50550bd9fa43db61d42d8c38bdac7b39b49535f32d3d1483ce1501a873c05e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 84,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "sandbag-walking-lunge",
+    "candidate": 25,
+    "batch": "stations",
+    "source": "source/sandbag-walking-lunge.png",
+    "origin": "exec-26dba024-e5a0-47af-aa2e-dc13422b067e.png",
+    "asset": "assets/guide_sandbag_walking_lunge.webp",
+    "bytes": 42400,
+    "sha256": "f48087b3bf4598e1f07d69471753ee8de0f258f32476f7421bf1b188c72ad06b",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Rear knee contact and bag across both shoulders. Right panel shows pass-through, not a required high knee. Stand fully between lunges.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1329377,
+    "source_sha256": "cdaae242b71a228eaf9e8530886441530cf3d7611cc0160f462bed26d0a0641d",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 84,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "burpee-broad-jump",
+    "candidate": 37,
+    "batch": "stations",
+    "source": "source/burpee-broad-jump.png",
+    "origin": "exec-80353f00-8a86-4d33-97cc-dbf705ca8402.png",
+    "asset": "assets/guide_burpee_broad_jump.webp",
+    "bytes": 50580,
+    "sha256": "a5ee204b2c1ae9060424fe1de27999304699c2398d57cabd50faa4babe54686f",
+    "scores": [
+      23,
+      19,
+      18,
+      19,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Read across then down. Floor contact, gather, forward flight and two-foot landing visible. Side angle superimposes feet.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1587738,
+    "source_sha256": "9f4a25c35372d800b0c2a8329422ebdaa40189031525189abe85f16b6174cd7c",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 84,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "003-harness-sled-drag",
+    "candidate": 3,
+    "batch": "sleds",
+    "source": "source/sleds-57bd.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-57bd2b20-20ea-4085-aec6-bf2f2b3c4007.png",
+    "asset": "assets/guide_003_harness_sled_drag.webp",
+    "bytes": 31972,
+    "sha256": "28b691bba7fa0baf6662582d1fd57dccf09d0c26c0ea22cbb4d7bd65134d2b3e",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Belt tension and heel strike show travel. Hand crosses strap in projection.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1445356,
+    "source_sha256": "fda80b2133b2d0b11a86b0c5fb1c11b0842f951701565c3bb382e2022eb73841",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "008-sled-sprint",
+    "candidate": 8,
+    "batch": "sleds",
+    "source": "source/sleds-57bd.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-57bd2b20-20ea-4085-aec6-bf2f2b3c4007.png",
+    "asset": "assets/guide_008_sled_sprint.webp",
+    "bytes": 36206,
+    "sha256": "84bafb6aa79b6d6c6d70cd9c385712cfc0976c1e261b4614b1a6ec36da2e36c5",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Clear knee drive and rear attachment. Accelerate only after tension.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1445356,
+    "source_sha256": "fda80b2133b2d0b11a86b0c5fb1c11b0842f951701565c3bb382e2022eb73841",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "009-seated-sled-rope-pull",
+    "candidate": 9,
+    "batch": "sleds",
+    "source": "source/sleds-57bd.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-57bd2b20-20ea-4085-aec6-bf2f2b3c4007.png",
+    "asset": "assets/guide_009_seated_sled_rope_pull.webp",
+    "bytes": 37850,
+    "sha256": "582a3e0ebcbbbf8a2cc1909f7efbb5ebaa37be20905907b1ed3d295a86522fdf",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Supported seat, extended reach and tail clear of heels.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1445356,
+    "source_sha256": "fda80b2133b2d0b11a86b0c5fb1c11b0842f951701565c3bb382e2022eb73841",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "005-sled-rope-pull",
+    "candidate": 5,
+    "batch": "sleds",
+    "source": "source/sleds-fdea.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-fdeaea21-d6c1-4f8f-84ba-d526075fb38c.png",
+    "asset": "assets/guide_005_sled_rope_pull.webp",
+    "bytes": 33234,
+    "sha256": "c8f50aab09c74be11e7659b876571a5dfb7a0003c73cad26828267c7700ca809",
+    "scores": [
+      23,
+      18,
+      18,
+      18,
+      9,
+      4
+    ],
+    "total": 90,
+    "review": "Single working grip. Tail partly occluded so reinforce management in text.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1323198,
+    "source_sha256": "ab236f1b18eaf0138db626f276a35990e0c255851dd95eea52c5bcbf3786e486",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "006-sled-push",
+    "candidate": 6,
+    "batch": "sleds",
+    "source": "source/sleds-fdea.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-fdeaea21-d6c1-4f8f-84ba-d526075fb38c.png",
+    "asset": "assets/guide_006_sled_push.webp",
+    "bytes": 32280,
+    "sha256": "4b7a5bcfd899b709ac3e02256a055f25675a630594993daff85be2d98244f46e",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Both hands low and firm with visible low drive.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1323198,
+    "source_sha256": "ab236f1b18eaf0138db626f276a35990e0c255851dd95eea52c5bcbf3786e486",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "010-sled-pull",
+    "candidate": 10,
+    "batch": "sleds",
+    "source": "source/sleds-fdea.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-fdeaea21-d6c1-4f8f-84ba-d526075fb38c.png",
+    "asset": "assets/guide_010_sled_pull.webp",
+    "bytes": 32880,
+    "sha256": "eed9c2b0dbad391b6c439d123bed15a5553cfcbcd16eabc30f888b8bcd0c6d50",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Extended arms, backward arrow and long rope distinguish the drag.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1323198,
+    "source_sha256": "ab236f1b18eaf0138db626f276a35990e0c255851dd95eea52c5bcbf3786e486",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "004-lateral-sled-drag",
+    "candidate": 4,
+    "batch": "sleds",
+    "source": "source/sleds-fdea.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-fdeaea21-d6c1-4f8f-84ba-d526075fb38c.png",
+    "asset": "assets/guide_004_lateral_sled_drag.webp",
+    "bytes": 31704,
+    "sha256": "afbbe8e98756ec9b1c606794c33e84c732d7806ce344723e276dff1ecb6c8b69",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Belt connection continuous, lateral step and travel arrow clear.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1323198,
+    "source_sha256": "ab236f1b18eaf0138db626f276a35990e0c255851dd95eea52c5bcbf3786e486",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "012-farmers-carry",
+    "candidate": 12,
+    "batch": "carries",
+    "source": "source/carries-128e.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-128e3da4-e79e-4948-8c47-8033b114c394.png",
+    "asset": "assets/guide_012_farmers_carry.webp",
+    "bytes": 31394,
+    "sha256": "c423a9c56444dd5e85c0b9a5142bc84f4f15e37449385e5fb3307d6d6925b03d",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Hex frame clears legs, grips on raised handles. Use shorter steps under load.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1220530,
+    "source_sha256": "4c893333d96bc3e4822cb7ecb9cc88166d4f9edcac839f8e85f5e9e343db2890",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "013-suitcase-carry",
+    "candidate": 13,
+    "batch": "carries",
+    "source": "source/carries-128e.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-128e3da4-e79e-4948-8c47-8033b114c394.png",
+    "asset": "assets/guide_013_suitcase_carry.webp",
+    "bytes": 23756,
+    "sha256": "4706067cf1ac3d2586da4c219ad8cb30c67bbdfdf014ee75de5b4bad4a00f104",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "One bell hangs by thigh and opposite arm swings.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1220530,
+    "source_sha256": "4c893333d96bc3e4822cb7ecb9cc88166d4f9edcac839f8e85f5e9e343db2890",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "015-single-arm-front-rack-carry",
+    "candidate": 15,
+    "batch": "carries",
+    "source": "source/carries-128e.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-128e3da4-e79e-4948-8c47-8033b114c394.png",
+    "asset": "assets/guide_015_single_arm_front_rack_carry.webp",
+    "bytes": 22538,
+    "sha256": "a690a938ecee533f215e53408a3c8d0154092b08e9bdfdb00eebc7eec88680cb",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Close rack, tucked elbow and clear stride.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1220530,
+    "source_sha256": "4c893333d96bc3e4822cb7ecb9cc88166d4f9edcac839f8e85f5e9e343db2890",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "016-overhead-dumbbell-carry",
+    "candidate": 16,
+    "batch": "carries",
+    "source": "source/carries-128e.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-128e3da4-e79e-4948-8c47-8033b114c394.png",
+    "asset": "assets/guide_016_overhead_dumbbell_carry.webp",
+    "bytes": 21436,
+    "sha256": "3be9dfad119c51a06faf799db6c34b028082afa552b1bdf8df83075f0e25f671",
+    "scores": [
+      23,
+      18,
+      18,
+      18,
+      9,
+      4
+    ],
+    "total": 90,
+    "review": "Both wrists above shoulders. Tight upper margin, full handles visible.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1220530,
+    "source_sha256": "4c893333d96bc3e4822cb7ecb9cc88166d4f9edcac839f8e85f5e9e343db2890",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "020-sandbag-front-rack-carry",
+    "candidate": 20,
+    "batch": "carries",
+    "source": "source/carries-5333.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-53332db2-b30e-4b4b-92f9-dbd5b87b60d6.png",
+    "asset": "assets/guide_020_sandbag_front_rack_carry.webp",
+    "bytes": 22610,
+    "sha256": "c4e6064181230c7776d1f91c0e554d7cb9e3bb0dfb05e3069c2febb77551224a",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Front horizontal position and two handles visible. Keep elbows forward.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1173732,
+    "source_sha256": "c062757ed2f6378a4bd2a703f4bbd66b999d1348092e668142170f04dd49e235",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "021-zercher-carry",
+    "candidate": 21,
+    "batch": "carries",
+    "source": "source/carries-5333.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-53332db2-b30e-4b4b-92f9-dbd5b87b60d6.png",
+    "asset": "assets/guide_021_zercher_carry.webp",
+    "bytes": 26574,
+    "sha256": "e43612507f62869e193468a5a42ec0b7b735d55278250c56d67bc81f1c8d98bf",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Bar sits at elbow creases, hands closed above.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1173732,
+    "source_sha256": "c062757ed2f6378a4bd2a703f4bbd66b999d1348092e668142170f04dd49e235",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "022-plate-pinch-carry",
+    "candidate": 22,
+    "batch": "carries",
+    "source": "source/carries-5333.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-53332db2-b30e-4b4b-92f9-dbd5b87b60d6.png",
+    "asset": "assets/guide_022_plate_pinch_carry.webp",
+    "bytes": 25274,
+    "sha256": "bd257f7b7f1b0e1ec562fbd805c337c590bf9e1ac731d962be9b3d7ba5ea6e43",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Vertical plates supported at rim rather than centre holes.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1173732,
+    "source_sha256": "c062757ed2f6378a4bd2a703f4bbd66b999d1348092e668142170f04dd49e235",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "019-sandbag-shoulder-carry",
+    "candidate": 19,
+    "batch": "carries",
+    "source": "source/carries-7dc7.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-7dc751a1-5c91-4e7d-8110-9db8f491fac4.png",
+    "asset": "assets/guide_019_sandbag_shoulder_carry.webp",
+    "bytes": 20458,
+    "sha256": "0c385bce58eb232bcffbfe491e58d3ca07de1051c237bc7e7755cf05067bffe0",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Asymmetric bag and two hands clear from front.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1161160,
+    "source_sha256": "86f3a3d5a900cfc4d0e00d02faa7fa0a42ffab7aca6f6ababe7a8c58f4594522",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "024-yoke-carry",
+    "candidate": 24,
+    "batch": "carries",
+    "source": "source/carries-7dc7.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-7dc751a1-5c91-4e7d-8110-9db8f491fac4.png",
+    "asset": "assets/guide_024_yoke_carry.webp",
+    "bytes": 33212,
+    "sha256": "babe8ed035ee717b83c5dc17a448f87cf4e1c822efaacae46cdb48f3556a5c2b",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Both uprights held, short stride and visible skid clearance.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1161160,
+    "source_sha256": "86f3a3d5a900cfc4d0e00d02faa7fa0a42ffab7aca6f6ababe7a8c58f4594522",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "141-farmers-hold",
+    "candidate": 141,
+    "batch": "carries",
+    "source": "source/carries-7dc7.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-7dc751a1-5c91-4e7d-8110-9db8f491fac4.png",
+    "asset": "assets/guide_141_farmers_hold.webp",
+    "bytes": 21606,
+    "sha256": "549b5d210b0f18b23f2a5063031a0defd07a4b2b46471d27306c04f309f2bc7c",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Planted feet and paired weights show a hold.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1161160,
+    "source_sha256": "86f3a3d5a900cfc4d0e00d02faa7fa0a42ffab7aca6f6ababe7a8c58f4594522",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "143-suitcase-march",
+    "candidate": 143,
+    "batch": "carries",
+    "source": "source/carries-7dc7.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-7dc751a1-5c91-4e7d-8110-9db8f491fac4.png",
+    "asset": "assets/guide_143_suitcase_march.webp",
+    "bytes": 22556,
+    "sha256": "0b10ad93775abac0390f004fc6ba65f10ac04503e941fe8472893f44d396e0ea",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Raised knee arrow and single load, far arm obscured.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1161160,
+    "source_sha256": "86f3a3d5a900cfc4d0e00d02faa7fa0a42ffab7aca6f6ababe7a8c58f4594522",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "026-reverse-lunge",
+    "candidate": 26,
+    "batch": "sandbags",
+    "source": "source/sandbags-119e.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-119e239b-3707-4c6b-9be5-fb59775b7657.png",
+    "asset": "assets/guide_026_reverse_lunge.webp",
+    "bytes": 42882,
+    "sha256": "ca72653a4642c06819a94f80a6c3843ae9b315448d9114f7c5005930d7162c6f",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Clear rear step arrow and stable shoulder support.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1665384,
+    "source_sha256": "46bcc29f673a334faf14572417c83e46bdfbf7cfa0c4a94200ed05886f12036b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "027-lateral-lunge",
+    "candidate": 27,
+    "batch": "sandbags",
+    "source": "source/sandbags-119e.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-119e239b-3707-4c6b-9be5-fb59775b7657.png",
+    "asset": "assets/guide_027_lateral_lunge.webp",
+    "bytes": 35812,
+    "sha256": "32318b43c8a4990610d5357ce7965564aeebf19656931d00e2e9d8489932f1d2",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Lateral loading and straight trailing leg visible.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1665384,
+    "source_sha256": "46bcc29f673a334faf14572417c83e46bdfbf7cfa0c4a94200ed05886f12036b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "028-sandbag-front-squat",
+    "candidate": 28,
+    "batch": "sandbags",
+    "source": "source/sandbags-119e.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-119e239b-3707-4c6b-9be5-fb59775b7657.png",
+    "asset": "assets/guide_028_sandbag_front_squat.webp",
+    "bytes": 38524,
+    "sha256": "81513ded19438b4a29238150c8e6a80d8acbe3d66e6f21977ba0214f5d7061f0",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Horizontal front rack held through descent.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1665384,
+    "source_sha256": "46bcc29f673a334faf14572417c83e46bdfbf7cfa0c4a94200ed05886f12036b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "029-sandbag-front-squat",
+    "candidate": 29,
+    "batch": "sandbags",
+    "source": "source/sandbags-119e.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-119e239b-3707-4c6b-9be5-fb59775b7657.png",
+    "asset": "assets/guide_029_sandbag_front_squat.webp",
+    "bytes": 39598,
+    "sha256": "c2da2ac3665a402488302b542f05c75e394312bec854e9ee2a754ed0979323bd",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Upright bag with enclosing arms and clear knee spacing.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1665384,
+    "source_sha256": "46bcc29f673a334faf14572417c83e46bdfbf7cfa0c4a94200ed05886f12036b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "030-sandbag-shoulder-squat",
+    "candidate": 30,
+    "batch": "sandbags",
+    "source": "source/sandbags-2df5.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-2df5b7af-bce4-464f-91cf-49099f1408f9.png",
+    "asset": "assets/guide_030_sandbag_shoulder_squat.webp",
+    "bytes": 37666,
+    "sha256": "5ee208ef3d2e03d0fdc9c840a94e072fad6ce8fc33c3aeccc1f43d9eae7f6484",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "One shoulder remains unloaded in both views.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1656499,
+    "source_sha256": "9b2d9f881f130eab73ad83b409cc27306c0332f6c447596192a9031382724939",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "033-sandbag-deadlift",
+    "candidate": 33,
+    "batch": "sandbags",
+    "source": "source/sandbags-2df5.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-2df5b7af-bce4-464f-91cf-49099f1408f9.png",
+    "asset": "assets/guide_033_sandbag_deadlift.webp",
+    "bytes": 36244,
+    "sha256": "9d60731636d23d1d8680b4a976bfbb3fdd065c4f910fef830b529161bd2a5cff",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Bag close to legs, long arms and upright finish.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1656499,
+    "source_sha256": "9b2d9f881f130eab73ad83b409cc27306c0332f6c447596192a9031382724939",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "034-sandbag-row",
+    "candidate": 34,
+    "batch": "sandbags",
+    "source": "source/sandbags-2df5.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-2df5b7af-bce4-464f-91cf-49099f1408f9.png",
+    "asset": "assets/guide_034_sandbag_row.webp",
+    "bytes": 41438,
+    "sha256": "d23415ab6f272fa098e0eda17edb8c910ad955c771d666c9a7676086d57bc956",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Hinge retained with elbows behind on pull.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1656499,
+    "source_sha256": "9b2d9f881f130eab73ad83b409cc27306c0332f6c447596192a9031382724939",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "099-step-up",
+    "candidate": 99,
+    "batch": "sandbags",
+    "source": "source/sandbags-2df5.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-2df5b7af-bce4-464f-91cf-49099f1408f9.png",
+    "asset": "assets/guide_099_step_up.webp",
+    "bytes": 30942,
+    "sha256": "2c0ea2589da8b2a9109b0a8da4eae03693b4a149875e498db18b1394a82ea879",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Whole foot planted then standing tall. Small top margin.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1656499,
+    "source_sha256": "9b2d9f881f130eab73ad83b409cc27306c0332f6c447596192a9031382724939",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "031-sandbag-to-shoulder",
+    "candidate": 31,
+    "batch": "sandbags",
+    "source": "source/sandbags-567f.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-567ffac4-d7e9-4f5c-af05-9dabfda88e11.png",
+    "asset": "assets/guide_031_sandbag_to_shoulder.webp",
+    "bytes": 51390,
+    "sha256": "5799bf585fc547c3af65dbd79b870f4b418fc1a77af901225bc2082eeb828fc4",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Lap regrip before unilateral finish.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1781993,
+    "source_sha256": "21f833f05a19bdd8d42759aed1e20c54e4fe6a7fa7e6c19ad2a1599e63a3c90f",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "032-sandbag-clean-press",
+    "candidate": 32,
+    "batch": "sandbags",
+    "source": "source/sandbags-567f.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-567ffac4-d7e9-4f5c-af05-9dabfda88e11.png",
+    "asset": "assets/guide_032_sandbag_clean_press.webp",
+    "bytes": 48878,
+    "sha256": "2a31263454e1824e6a5a070f0cd78c2a087a38944647ae9c1073a52612bc4edc",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Floor, rack and overhead stages in order.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1781993,
+    "source_sha256": "21f833f05a19bdd8d42759aed1e20c54e4fe6a7fa7e6c19ad2a1599e63a3c90f",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "035-sandbag-over-shoulder",
+    "candidate": 35,
+    "batch": "sandbags",
+    "source": "source/sandbags-567f.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-567ffac4-d7e9-4f5c-af05-9dabfda88e11.png",
+    "asset": "assets/guide_035_sandbag_over_shoulder.webp",
+    "bytes": 51506,
+    "sha256": "1c1eddcfa88566e63e2ae721b6502d2ee389186541895505b5a472369fed3330",
+    "scores": [
+      23,
+      18,
+      18,
+      18,
+      9,
+      4
+    ],
+    "total": 90,
+    "review": "Release travels behind. Check clear lane, bag size less consistent in flight.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1781993,
+    "source_sha256": "21f833f05a19bdd8d42759aed1e20c54e4fe6a7fa7e6c19ad2a1599e63a3c90f",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "145-plank-dumbbell-pull-through",
+    "candidate": 145,
+    "batch": "jumps",
+    "source": "source/jumps-efc2.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-efc2d78e-5222-4b57-967f-3d4256805c36.png",
+    "asset": "assets/guide_145_plank_dumbbell_pull_through.webp",
+    "bytes": 41302,
+    "sha256": "3b844c6a3918887f93990dec052adf91881cc1813104a1d0eb32bea7f3873147",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Wide stance, supporting palm and cross-body reach. Move bag away from support hand before reset.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1658532,
+    "source_sha256": "a4beaefaba51a73ad9a0f403883ac80516fd3e736018225b2b4a847cc7a82561",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "038-standing-broad-jump",
+    "candidate": 38,
+    "batch": "jumps",
+    "source": "source/jumps-efc2.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-efc2d78e-5222-4b57-967f-3d4256805c36.png",
+    "asset": "assets/guide_038_standing_broad_jump.webp",
+    "bytes": 43932,
+    "sha256": "70a203d2d3776f5e33099efd451b0927928400e90d3aba5ecd8639d860694fa7",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Backswing, flight and two-foot absorption read left to right.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1658532,
+    "source_sha256": "a4beaefaba51a73ad9a0f403883ac80516fd3e736018225b2b4a847cc7a82561",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "046-lateral-bound",
+    "candidate": 46,
+    "batch": "jumps",
+    "source": "source/jumps-efc2.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-efc2d78e-5222-4b57-967f-3d4256805c36.png",
+    "asset": "assets/guide_046_lateral_bound.webp",
+    "bytes": 35808,
+    "sha256": "c903cef87a582436bf4822db3976133f40cae601f7ef224832b1f5615cfcdaaf",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Opposite foot receives each bound, trailing leg visible.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1658532,
+    "source_sha256": "a4beaefaba51a73ad9a0f403883ac80516fd3e736018225b2b4a847cc7a82561",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "048-tuck-jump",
+    "candidate": 48,
+    "batch": "jumps",
+    "source": "source/jumps-450d.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-450d5882-1af1-4e11-9b12-fc259971947f.png",
+    "asset": "assets/guide_048_tuck_jump.webp",
+    "bytes": 34932,
+    "sha256": "84fd6a0ba13592e4a8acc687dbcdeb4615f0a5f46b06f4a1fbfc396f32f06cb6",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Both knees lift in flight. Read arrow as sequence only.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1611999,
+    "source_sha256": "fd25e1fa0b4730b794e97f161a07ff7779498b1b6e30c574098c8db6bcaad73a",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "049-jumping-lunge",
+    "candidate": 49,
+    "batch": "jumps",
+    "source": "source/jumps-450d.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-450d5882-1af1-4e11-9b12-fc259971947f.png",
+    "asset": "assets/guide_049_jumping_lunge.webp",
+    "bytes": 37704,
+    "sha256": "972e4067a121d83ff5b331febf85bc9a470f37478c43ffdd554453da2f7943ee",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Same split shown in flight. Return to original stance.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1611999,
+    "source_sha256": "fd25e1fa0b4730b794e97f161a07ff7779498b1b6e30c574098c8db6bcaad73a",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "119-pogo-jump",
+    "candidate": 119,
+    "batch": "jumps",
+    "source": "source/jumps-450d.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-450d5882-1af1-4e11-9b12-fc259971947f.png",
+    "asset": "assets/guide_119_pogo_jump.webp",
+    "bytes": 30488,
+    "sha256": "e440d7de1f41128c377a00a857d179ea0131c7b3abe5a20a6f44381398cebcf5",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Low ankle bounce and soft knees, arrow indicates frame order.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1611999,
+    "source_sha256": "fd25e1fa0b4730b794e97f161a07ff7779498b1b6e30c574098c8db6bcaad73a",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "117-hurdle-hop",
+    "candidate": 117,
+    "batch": "jumps",
+    "source": "source/jumps-450d.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-450d5882-1af1-4e11-9b12-fc259971947f.png",
+    "asset": "assets/guide_117_hurdle_hop.webp",
+    "bytes": 47356,
+    "sha256": "8ed4b52e3c5867f15c7422ce66a4d1f1f4c2aa76a504d23198fc9f6138416b4d",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Two feet clear low barrier and land together.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1611999,
+    "source_sha256": "fd25e1fa0b4730b794e97f161a07ff7779498b1b6e30c574098c8db6bcaad73a",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "112-forward-hop",
+    "candidate": 112,
+    "batch": "jumps",
+    "source": "source/jumps-5539.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-55399f37-a4a8-49bf-b28a-6e9eec3ef8a9.png",
+    "asset": "assets/guide_112_forward_hop.webp",
+    "bytes": 43378,
+    "sha256": "47d26c9c1ffc6aace1599f6227e6f8b5ebee7d8083b6d77c8d604a677a7fa5b1",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Same supporting foot on either side of flight.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1730004,
+    "source_sha256": "6bc00c670254c125498f9033beddc45592bdb91cfdad9b9179eeee98a48ece00",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "113-lateral-hop",
+    "candidate": 113,
+    "batch": "jumps",
+    "source": "source/jumps-5539.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-55399f37-a4a8-49bf-b28a-6e9eec3ef8a9.png",
+    "asset": "assets/guide_113_lateral_hop.webp",
+    "bytes": 43182,
+    "sha256": "4bde270523724f9f56f3cab3680fad82ec84a01697992fc69fa68356838eb42e",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Floor marker changes sides relative to support foot.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1730004,
+    "source_sha256": "6bc00c670254c125498f9033beddc45592bdb91cfdad9b9179eeee98a48ece00",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "114-single-leg-broad-jump",
+    "candidate": 114,
+    "batch": "jumps",
+    "source": "source/jumps-5539.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-55399f37-a4a8-49bf-b28a-6e9eec3ef8a9.png",
+    "asset": "assets/guide_114_single_leg_broad_jump.webp",
+    "bytes": 43350,
+    "sha256": "c5bb9cf548b6a236b44d28d24e110530471478d4e6e983f60d45020d5514b421",
+    "scores": [
+      23,
+      18,
+      18,
+      18,
+      9,
+      4
+    ],
+    "total": 90,
+    "review": "Single foot landing. Confirm same-side takeoff in text as side view overlaps legs.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1730004,
+    "source_sha256": "6bc00c670254c125498f9033beddc45592bdb91cfdad9b9179eeee98a48ece00",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "118-hurdle-hop",
+    "candidate": 118,
+    "batch": "jumps",
+    "source": "source/jumps-5539.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-55399f37-a4a8-49bf-b28a-6e9eec3ef8a9.png",
+    "asset": "assets/guide_118_hurdle_hop.webp",
+    "bytes": 45122,
+    "sha256": "aa43f6bcc1115c409b7d90dd03d5e960cd00704a395423e523ef10f33e95bcb3",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Side travel over barrier with paired takeoff and landing.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1730004,
+    "source_sha256": "6bc00c670254c125498f9033beddc45592bdb91cfdad9b9179eeee98a48ece00",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "044-burpee",
+    "candidate": 44,
+    "batch": "burpees",
+    "source": "source/burpees-aecb.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-aecb46af-7169-468a-ab3f-fa82a57d9862.png",
+    "asset": "assets/guide_044_burpee.webp",
+    "bytes": 29660,
+    "sha256": "bbaf7373b8f64dbba86a3aaa0b033f9e62277f119da1e99fae1291bb763a2d7e",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Chest contact, feet in and vertical jump visible.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1517568,
+    "source_sha256": "88d7f8f1e9df2e27d8353411aeb695548754017697a20e99e7e60fa41ccf262b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "040-line-burpee",
+    "candidate": 40,
+    "batch": "burpees",
+    "source": "source/burpees-aecb.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-aecb46af-7169-468a-ab3f-fa82a57d9862.png",
+    "asset": "assets/guide_040_line_burpee.webp",
+    "bytes": 30510,
+    "sha256": "3cbb65b61a01104036f373b8da89d60d51a4563464f13b974a1c99fcc6644f02",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Line under airborne feet, forward direction indicated by facing.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1517568,
+    "source_sha256": "88d7f8f1e9df2e27d8353411aeb695548754017697a20e99e7e60fa41ccf262b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "102-burpee",
+    "candidate": 102,
+    "batch": "burpees",
+    "source": "source/burpees-aecb.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-aecb46af-7169-468a-ab3f-fa82a57d9862.png",
+    "asset": "assets/guide_102_burpee.webp",
+    "bytes": 31792,
+    "sha256": "68af3e6454750407c67e9dddc58499c90807f146457e14d5a12421cc0b5c3a4a",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Standing finish with feet planted.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1517568,
+    "source_sha256": "88d7f8f1e9df2e27d8353411aeb695548754017697a20e99e7e60fa41ccf262b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "103-squat-thrust",
+    "candidate": 103,
+    "batch": "burpees",
+    "source": "source/burpees-cd16.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-cd16429c-2399-4179-a341-5f662672622b.png",
+    "asset": "assets/guide_103_squat_thrust.webp",
+    "bytes": 36504,
+    "sha256": "545152628ffc6376817233d6f8a08f1f1adbd7b98e063773ca8c10637ab7d920",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Long straight-arm plank, gather and standing without chest contact.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1677379,
+    "source_sha256": "ec99a19545860c3467c49c01dabf90a56d3fcb6636dd09fbe1b782bd88110018",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "101-burpee",
+    "candidate": 101,
+    "batch": "burpees",
+    "source": "source/burpees-7aad.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-7aad7af9-72ea-4aa0-8b47-ebe0531f01d6.png",
+    "asset": "assets/guide_101_burpee.webp",
+    "bytes": 32938,
+    "sha256": "62d8add5e8883b3bdbdbd0f1fa305cbba44f391e532a4700fc484a37fc5d0fb5",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "One leg reaches behind before chest contact. Step back in before standing.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1568996,
+    "source_sha256": "8ea29fd112f69b1312c45221ef712969c407a1f406a076b8036659407bd449c3",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "104-burpee",
+    "candidate": 104,
+    "batch": "burpees",
+    "source": "source/burpees-7aad.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-7aad7af9-72ea-4aa0-8b47-ebe0531f01d6.png",
+    "asset": "assets/guide_104_burpee.webp",
+    "bytes": 30354,
+    "sha256": "a6face85f24d95ea3076013db79b840ce52c44aeb69a2254ab4f0124a8bf039d",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Block supports both palms through walkout.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1568996,
+    "source_sha256": "8ea29fd112f69b1312c45221ef712969c407a1f406a076b8036659407bd449c3",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "105-mountain-climber",
+    "candidate": 105,
+    "batch": "burpees",
+    "source": "source/burpees-7aad.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-7aad7af9-72ea-4aa0-8b47-ebe0531f01d6.png",
+    "asset": "assets/guide_105_mountain_climber.webp",
+    "bytes": 31128,
+    "sha256": "b9c5573fc775bc34fa91d88188cbfa04d45d63f87b0581d9a2a63c2d4f88880e",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Vertical supporting arms and sagittal drive. Alternate after returning to plank.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1568996,
+    "source_sha256": "8ea29fd112f69b1312c45221ef712969c407a1f406a076b8036659407bd449c3",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "043-line-burpee",
+    "candidate": 43,
+    "batch": "burpees",
+    "source": "source/burpees-27e6.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-27e6e69d-ae8c-4ed8-8b62-f80e0bd7370a.png",
+    "asset": "assets/guide_043_line_burpee.webp",
+    "bytes": 42446,
+    "sha256": "a525acb714182de9403904b9c881505c7c53887180c68d41b2dd278e4636fe2a",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Consistent frontal orientation, line marker and lateral arrow.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1459815,
+    "source_sha256": "2241d47adca87542a464d06f994bf8e4653916b550f8a61eb8f309ae14287d53",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "041-box-burpee",
+    "candidate": 41,
+    "batch": "boxes",
+    "source": "source/boxes-94bf.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-94bf5e9f-ceba-4720-8c7a-796cd277d783.png",
+    "asset": "assets/guide_041_box_burpee.webp",
+    "bytes": 35242,
+    "sha256": "658efdc44da230decef4241624c7e44bda7546f62f7d12ab48a88967a3002344",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Chest down then foot on low support and walking exit. Step across before leaving.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1568726,
+    "source_sha256": "9fe67ff7feac7efd9feb9a46553b6cdad2a27e1201c53079205bef54a347098d",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "042-box-burpee",
+    "candidate": 42,
+    "batch": "boxes",
+    "source": "source/boxes-94bf.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-94bf5e9f-ceba-4720-8c7a-796cd277d783.png",
+    "asset": "assets/guide_042_box_burpee.webp",
+    "bytes": 31042,
+    "sha256": "affc2a513445de46e9738f2e92b28150062057366fe125218bc5f46285b62fea",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Floor, jump and controlled landing. Turn and step off after stabilising.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1568726,
+    "source_sha256": "9fe67ff7feac7efd9feb9a46553b6cdad2a27e1201c53079205bef54a347098d",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "100-lateral-box-step-over",
+    "candidate": 100,
+    "batch": "boxes",
+    "source": "source/boxes-94bf.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-94bf5e9f-ceba-4720-8c7a-796cd277d783.png",
+    "asset": "assets/guide_100_lateral_box_step_over.webp",
+    "bytes": 36822,
+    "sha256": "21023662928d60ad6ca90f5f78bd876708e1969122b3b55702851619be7f4b05",
+    "scores": [
+      23,
+      18,
+      18,
+      18,
+      9,
+      4
+    ],
+    "total": 90,
+    "review": "Feet clear of edges on top. Use the written lateral step order.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1568726,
+    "source_sha256": "9fe67ff7feac7efd9feb9a46553b6cdad2a27e1201c53079205bef54a347098d",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "115-depth-jump",
+    "candidate": 115,
+    "batch": "boxes",
+    "source": "source/boxes-9c2d.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-9c2da67f-4f8d-4c38-b23d-515eccc42d5f.png",
+    "asset": "assets/guide_115_depth_jump.webp",
+    "bytes": 33410,
+    "sha256": "477a5a490ba786a39964d115a7deae103f0933d2b3a8f805facf7686b17d32c3",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Box to bilateral contact and vertical jump. Fingers close to top.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1364513,
+    "source_sha256": "639f9f1a0107c34e355515c75b0459a12d9c41002f6f2d0db15fae841a63929e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "116-box-jump",
+    "candidate": 116,
+    "batch": "boxes",
+    "source": "source/boxes-9c2d.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-9c2da67f-4f8d-4c38-b23d-515eccc42d5f.png",
+    "asset": "assets/guide_116_box_jump.webp",
+    "bytes": 35928,
+    "sha256": "ba840df5847a5c76485a453899749a1625f14c727afbc580e22c76e97573bb6c",
+    "scores": [
+      23,
+      18,
+      18,
+      18,
+      9,
+      4
+    ],
+    "total": 90,
+    "review": "Floor rebound to two-foot return. Panels show the same box at successive times. Use one box and clear landing space.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1364513,
+    "source_sha256": "639f9f1a0107c34e355515c75b0459a12d9c41002f6f2d0db15fae841a63929e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "109-jumping-jack",
+    "candidate": 109,
+    "batch": "boxes",
+    "source": "source/boxes-9c2d.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-9c2da67f-4f8d-4c38-b23d-515eccc42d5f.png",
+    "asset": "assets/guide_109_jumping_jack.webp",
+    "bytes": 28920,
+    "sha256": "b2d53e71994ed168bee977955d571010febf47ec151055f82c64625444c18ad7",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Distinct feet off ground and overhead spread.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1364513,
+    "source_sha256": "639f9f1a0107c34e355515c75b0459a12d9c41002f6f2d0db15fae841a63929e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "110-step-jack",
+    "candidate": 110,
+    "batch": "boxes",
+    "source": "source/boxes-9c2d.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-9c2da67f-4f8d-4c38-b23d-515eccc42d5f.png",
+    "asset": "assets/guide_110_step_jack.webp",
+    "bytes": 30302,
+    "sha256": "71bfb5b28eeacf8b710dc87d14877f0c42732f19254ad4313e7875396b882af5",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Planted support foot and single foot out.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1364513,
+    "source_sha256": "639f9f1a0107c34e355515c75b0459a12d9c41002f6f2d0db15fae841a63929e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "107-standing-cross-knee-drive",
+    "candidate": 107,
+    "batch": "boxes",
+    "source": "source/boxes-a0f4.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-a0f46798-57ad-417f-84fc-2b7e46fa2fd1.png",
+    "asset": "assets/guide_107_standing_cross_knee_drive.webp",
+    "bytes": 22454,
+    "sha256": "1cd2b7d9a27a624e665dc9407829063d1df7da3cd470f48fdee17806a4bb5641",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Opposite hand and raised knee meet without neck pulling.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1611302,
+    "source_sha256": "3cb9bb05b0b48b64f2c374f8001a16de2cd5f28594232308562c542df7fd3c3f",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "036-rotational-sandbag-clean",
+    "candidate": 36,
+    "batch": "boxes",
+    "source": "source/boxes-a0f4.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-a0f46798-57ad-417f-84fc-2b7e46fa2fd1.png",
+    "asset": "assets/guide_036_rotational_sandbag_clean.webp",
+    "bytes": 44166,
+    "sha256": "d94f7da5efc34116cdfa9bfafa6978f66757c7a58ce939370aecd4ef94201fb0",
+    "scores": [
+      23,
+      18,
+      18,
+      18,
+      9,
+      4
+    ],
+    "total": 90,
+    "review": "Offset grip near one foot and front catch. Pivot and drive between frames under supervision.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1611302,
+    "source_sha256": "3cb9bb05b0b48b64f2c374f8001a16de2cd5f28594232308562c542df7fd3c3f",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "051-medicine-ball-thruster",
+    "candidate": 51,
+    "batch": "throws",
+    "source": "source/throws-b113.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-b11352c5-714b-4d65-8f0e-c67c514ebcbc.png",
+    "asset": "assets/guide_051_medicine_ball_thruster.webp",
+    "bytes": 32724,
+    "sha256": "f2d8e5cdcd70283171e2b114814eb23f41fca2ef9ba13767050f7360cd4b68d0",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Ball retained through overhead extension.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1643792,
+    "source_sha256": "35dd2935296223dffd6b6da65b218b1060e98e2c177275b58be0f2aa1ea94516",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "054-single-arm-dumbbell-thruster",
+    "candidate": 54,
+    "batch": "throws",
+    "source": "source/throws-b113.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-b11352c5-714b-4d65-8f0e-c67c514ebcbc.png",
+    "asset": "assets/guide_054_single_arm_dumbbell_thruster.webp",
+    "bytes": 31870,
+    "sha256": "a71c6e9f7b92e179ab94e611c73a0fd7f303207a77b04eb2f0c609d7e6bb2fed",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "One bell above same shoulder with other arm free.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1643792,
+    "source_sha256": "35dd2935296223dffd6b6da65b218b1060e98e2c177275b58be0f2aa1ea94516",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "056-goblet-squat",
+    "candidate": 56,
+    "batch": "throws",
+    "source": "source/throws-b113.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-b11352c5-714b-4d65-8f0e-c67c514ebcbc.png",
+    "asset": "assets/guide_056_goblet_squat.webp",
+    "bytes": 36644,
+    "sha256": "60f4669da661c34f5a5fd3e9613f5a18f58417b635f61c94c0ac2c2d9b896438",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Large soft ball stays at chest with no release.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1643792,
+    "source_sha256": "35dd2935296223dffd6b6da65b218b1060e98e2c177275b58be0f2aa1ea94516",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "057-wall-ball",
+    "candidate": 57,
+    "batch": "throws",
+    "source": "source/throws-b113.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-b11352c5-714b-4d65-8f0e-c67c514ebcbc.png",
+    "asset": "assets/guide_057_wall_ball.webp",
+    "bytes": 48938,
+    "sha256": "0903be0ec72e2ad40e0a57a6ce3a26e1e310ff120438c3c57af013c54e0e947d",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Target throw and soft catch shown. Target is schematic, not to scale.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1643792,
+    "source_sha256": "35dd2935296223dffd6b6da65b218b1060e98e2c177275b58be0f2aa1ea94516",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "058-rotational-wall-throw",
+    "candidate": 58,
+    "batch": "throws",
+    "source": "source/throws-b579.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-b579dafc-e284-45f3-864a-3fa2a7fcee72.png",
+    "asset": "assets/guide_058_rotational_wall_throw.webp",
+    "bytes": 37304,
+    "sha256": "6a7744b7a766b9a93cd26f555083d81d4c7832077efb5e7f79c0ce4700b27172",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Rear foot pivots on diagonal release. Receiving wall is beyond frame.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1737583,
+    "source_sha256": "8e8c1cf5c9691e5a70400ebee8f41cbe15a81bf3642e867c4e7b7f16fcb4df62",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "059-medicine-ball-overhead-throw",
+    "candidate": 59,
+    "batch": "throws",
+    "source": "source/throws-b579.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-b579dafc-e284-45f3-864a-3fa2a7fcee72.png",
+    "asset": "assets/guide_059_medicine_ball_overhead_throw.webp",
+    "bytes": 35172,
+    "sha256": "d4c06b9fc926c879137a807e37bf2f788ec145c0531fe5835e2ced8d33feeb2b",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Release above head with clear forward path.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1737583,
+    "source_sha256": "8e8c1cf5c9691e5a70400ebee8f41cbe15a81bf3642e867c4e7b7f16fcb4df62",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "060-medicine-ball-chest-pass",
+    "candidate": 60,
+    "batch": "throws",
+    "source": "source/throws-b579.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-b579dafc-e284-45f3-864a-3fa2a7fcee72.png",
+    "asset": "assets/guide_060_medicine_ball_chest_pass.webp",
+    "bytes": 37010,
+    "sha256": "38a80cdf6cd3dcc2a738772b3510946bbba0fd628005bb4123e8b71138b0daca",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Two-hand drive at chest level and step.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1737583,
+    "source_sha256": "8e8c1cf5c9691e5a70400ebee8f41cbe15a81bf3642e867c4e7b7f16fcb4df62",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "061-medicine-ball-scoop-toss",
+    "candidate": 61,
+    "batch": "throws",
+    "source": "source/throws-b579.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-b579dafc-e284-45f3-864a-3fa2a7fcee72.png",
+    "asset": "assets/guide_061_medicine_ball_scoop_toss.webp",
+    "bytes": 37828,
+    "sha256": "ce779b429b35f509617a1208fd819230368bd68d80a71dce42dbf15da81fee83",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Underhand low start with forward release.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1737583,
+    "source_sha256": "8e8c1cf5c9691e5a70400ebee8f41cbe15a81bf3642e867c4e7b7f16fcb4df62",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "142-seated-shadow-boxing",
+    "candidate": 142,
+    "batch": "throws",
+    "source": "source/throws-7ec7.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-7ec76cab-82a5-412f-80f0-08eafff8ac56.png",
+    "asset": "assets/guide_142_seated_shadow_boxing.webp",
+    "bytes": 29102,
+    "sha256": "5bc3a7d66ee98e737e1a0aebc40d754fce3e046c880f5bdb093d72172e8f4376",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Stable chair, planted feet, guard hand retained.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1425082,
+    "source_sha256": "d334486e645967125ec62ce396f1a2baa956796969545629f9f81406bd352e90",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "140-band-thruster",
+    "candidate": 140,
+    "batch": "throws",
+    "source": "source/throws-7ec7.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-7ec76cab-82a5-412f-80f0-08eafff8ac56.png",
+    "asset": "assets/guide_140_band_thruster.webp",
+    "bytes": 38078,
+    "sha256": "f3b63c4ade156720ba333b5326c5832c261cf36e5bacf5871ac2418b1c37fef4",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Band passes under both feet and extends to lockout.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1425082,
+    "source_sha256": "d334486e645967125ec62ce396f1a2baa956796969545629f9f81406bd352e90",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "063-kettlebell-clean-press",
+    "candidate": 63,
+    "batch": "bells",
+    "source": "source/bells-169f.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-169fda37-56f6-4f32-9a04-06871778a089.png",
+    "asset": "assets/guide_063_kettlebell_clean_press.webp",
+    "bytes": 44838,
+    "sha256": "fe74ffb22327ca040432ad82f87aa8b60348b664e0269de008a74779c545f0ac",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "One arm through rack and press. Free arm hidden in hinge.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1678229,
+    "source_sha256": "c6874332dd448ede2d14246151c3a37ab3b34001a8ff08a9d0dcb430f701945e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "064-kettlebell-clean",
+    "candidate": 64,
+    "batch": "bells",
+    "source": "source/bells-169f.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-169fda37-56f6-4f32-9a04-06871778a089.png",
+    "asset": "assets/guide_064_kettlebell_clean.webp",
+    "bytes": 47140,
+    "sha256": "004a0e1154612026ac27e293837be39c25400419c629c0f5acf9c978d5aa51bf",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Paired handles clear in wide stance, rack close.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1678229,
+    "source_sha256": "c6874332dd448ede2d14246151c3a37ab3b34001a8ff08a9d0dcb430f701945e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "065-kettlebell-swing",
+    "candidate": 65,
+    "batch": "bells",
+    "source": "source/bells-169f.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-169fda37-56f6-4f32-9a04-06871778a089.png",
+    "asset": "assets/guide_065_kettlebell_swing.webp",
+    "bytes": 50004,
+    "sha256": "e4f60578d601810c82d27978bc34ff2e5a9148ed058e3ffaaf7809a818be2779",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Both bells visible through hip drive. Keep clearance between loads.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1678229,
+    "source_sha256": "c6874332dd448ede2d14246151c3a37ab3b34001a8ff08a9d0dcb430f701945e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "068-kettlebell-high-pull",
+    "candidate": 68,
+    "batch": "bells",
+    "source": "source/bells-169f.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-169fda37-56f6-4f32-9a04-06871778a089.png",
+    "asset": "assets/guide_068_kettlebell_high_pull.webp",
+    "bytes": 50798,
+    "sha256": "200b54d1cce882db4198a8db0a2a160dbeafc8389c6dc3e7746df1f23415a776",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Elbow leads bell back. Keep below painful range.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1678229,
+    "source_sha256": "c6874332dd448ede2d14246151c3a37ab3b34001a8ff08a9d0dcb430f701945e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "069-kettlebell-clean-jerk",
+    "candidate": 69,
+    "batch": "bells",
+    "source": "source/bells-ba53.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-ba53b12d-05c1-468a-b5f1-d0359391691f.png",
+    "asset": "assets/guide_069_kettlebell_clean_jerk.webp",
+    "bytes": 54950,
+    "sha256": "5ae27751346627ec3e283901ac5f6800cdadea413a4c4e2a00ecf90a402961c6",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Bent knee catch and final stand distinct. Keep free hand unloaded.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1806683,
+    "source_sha256": "9db7e889ee42919e6450477f450aa7033770174b15e26b681d434921723862e3",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "070-kettlebell-clean-jerk",
+    "candidate": 70,
+    "batch": "bells",
+    "source": "source/bells-ba53.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-ba53b12d-05c1-468a-b5f1-d0359391691f.png",
+    "asset": "assets/guide_070_kettlebell_clean_jerk.webp",
+    "bytes": 57406,
+    "sha256": "750d28f8ba3c8bb39b393050c72af73510e6c7d5a0703cddcd1327fdde0c4583",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Double rack and paired overhead catch before standing.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1806683,
+    "source_sha256": "9db7e889ee42919e6450477f450aa7033770174b15e26b681d434921723862e3",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "075-dumbbell-push-jerk",
+    "candidate": 75,
+    "batch": "bells",
+    "source": "source/bells-ba53.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-ba53b12d-05c1-468a-b5f1-d0359391691f.png",
+    "asset": "assets/guide_075_dumbbell_push_jerk.webp",
+    "bytes": 43950,
+    "sha256": "96aba8dd63262c576aa816075524f2c10effa4e5bbaaac6e23ba58f8c5623978",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Clear second dip with elbows extended.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1806683,
+    "source_sha256": "9db7e889ee42919e6450477f450aa7033770174b15e26b681d434921723862e3",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "074-dumbbell-clean-press",
+    "candidate": 74,
+    "batch": "bells",
+    "source": "source/bells-ba53.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-ba53b12d-05c1-468a-b5f1-d0359391691f.png",
+    "asset": "assets/guide_074_dumbbell_clean_press.webp",
+    "bytes": 43896,
+    "sha256": "b91857d7ba06bcdeb31a3681d1397490d351d1cca7ead5bb86ac25bc698b3a45",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Floor to settled rack to overhead extension.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1806683,
+    "source_sha256": "9db7e889ee42919e6450477f450aa7033770174b15e26b681d434921723862e3",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "072-dumbbell-hang-clean",
+    "candidate": 72,
+    "batch": "bells",
+    "source": "source/bells-193f.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-193fcd46-e9d5-44c1-93eb-6934be9985f1.png",
+    "asset": "assets/guide_072_dumbbell_hang_clean.webp",
+    "bytes": 56016,
+    "sha256": "fee3a21576c5629f001b5d14a7749625850bf7cc4a3ba819d66814acbcd06382",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Knee hang, extension and squat catch. Stand tall after catch.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1492006,
+    "source_sha256": "9d6fcc79a5a35a90ada7ce319187af89778e73b3227bbd80add809213f108bba",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "129-rotational-kettlebell-swing",
+    "candidate": 129,
+    "batch": "bells",
+    "source": "source/bells-193f.png",
+    "crop": "756x504+774+0",
+    "origin": "exec-193fcd46-e9d5-44c1-93eb-6934be9985f1.png",
+    "asset": "assets/guide_129_rotational_kettlebell_swing.webp",
+    "bytes": 42510,
+    "sha256": "30d943e113e6a9ccb3f072bc0173fefbbe34a8288ef7716d4ff08cfb55cbe431",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Offset swing and rear pivot with two-hand grip.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1492006,
+    "source_sha256": "9d6fcc79a5a35a90ada7ce319187af89778e73b3227bbd80add809213f108bba",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "130-tactical-lunge",
+    "candidate": 130,
+    "batch": "bells",
+    "source": "source/bells-193f.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-193fcd46-e9d5-44c1-93eb-6934be9985f1.png",
+    "asset": "assets/guide_130_tactical_lunge.webp",
+    "bytes": 39592,
+    "sha256": "8c8847c291a79dcaa5d8d6ee9d2b262f5c1d3b870ed67f0d96a403a955b60b7b",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Both hands share handle below front thigh.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1492006,
+    "source_sha256": "9d6fcc79a5a35a90ada7ce319187af89778e73b3227bbd80add809213f108bba",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "062-rotational-ball-slam",
+    "candidate": 62,
+    "batch": "bells",
+    "source": "source/bells-193f.png",
+    "crop": "768x512+768+496",
+    "origin": "exec-193fcd46-e9d5-44c1-93eb-6934be9985f1.png",
+    "asset": "assets/guide_062_rotational_ball_slam.webp",
+    "bytes": 40152,
+    "sha256": "8d0510a471404f7e1fd718565a570b338ef1a85f4b315aa3c52252112c7457ea",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Ball clear of feet and hands, outward path and rotated finish.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1492006,
+    "source_sha256": "9d6fcc79a5a35a90ada7ce319187af89778e73b3227bbd80add809213f108bba",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "077-ski-erg",
+    "candidate": 77,
+    "batch": "machines",
+    "source": "source/machines-fa07.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-fa07f0ca-e3f3-4f7c-9e5e-dce0079ce229.png",
+    "asset": "assets/guide_077_ski_erg.webp",
+    "bytes": 46228,
+    "sha256": "1b32bcf287d7292ce4ef586af76304ba4332a74ddb255db36104a2c75fbf9650",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Seat and dual handles visible. Secure seat before use.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1856495,
+    "source_sha256": "ad3a42f341926ce8ecb424f27249984e109783ba13bbb1bfb68abf10d69eb0dc",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "078-ski-erg",
+    "candidate": 78,
+    "batch": "machines",
+    "source": "source/machines-fa07.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-fa07f0ca-e3f3-4f7c-9e5e-dce0079ce229.png",
+    "asset": "assets/guide_078_ski_erg.webp",
+    "bytes": 42524,
+    "sha256": "5a6ebdebcb37c56f7f8f0458a49c87c24fba550350ba20125c60339676ae3d17",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Free hand on hip with second handle parked.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1856495,
+    "source_sha256": "ad3a42f341926ce8ecb424f27249984e109783ba13bbb1bfb68abf10d69eb0dc",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "080-air-bike",
+    "candidate": 80,
+    "batch": "machines",
+    "source": "source/machines-fa07.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-fa07f0ca-e3f3-4f7c-9e5e-dce0079ce229.png",
+    "asset": "assets/guide_080_air_bike.webp",
+    "bytes": 63842,
+    "sha256": "8dabd6200fd6346f7aec7175d7d5c05bd99fc1f29b6ecee0f34362bd94f7c231",
+    "scores": [
+      23,
+      18,
+      18,
+      18,
+      9,
+      4
+    ],
+    "total": 90,
+    "review": "Feet forward on supports. Only use manufacturer fixed rests, confirm model.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1856495,
+    "source_sha256": "ad3a42f341926ce8ecb424f27249984e109783ba13bbb1bfb68abf10d69eb0dc",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "081-air-bike",
+    "candidate": 81,
+    "batch": "machines",
+    "source": "source/machines-fa07.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-fa07f0ca-e3f3-4f7c-9e5e-dce0079ce229.png",
+    "asset": "assets/guide_081_air_bike.webp",
+    "bytes": 66756,
+    "sha256": "2467793ae6b7894fde163e64ac4a1ec9f155bb79d9ddd41d0e781295e4a30af7",
+    "scores": [
+      23,
+      18,
+      18,
+      18,
+      9,
+      4
+    ],
+    "total": 90,
+    "review": "Hands on short centre grips away from long levers. Verify stationary handles before use.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1856495,
+    "source_sha256": "ad3a42f341926ce8ecb424f27249984e109783ba13bbb1bfb68abf10d69eb0dc",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "082-stationary-bike",
+    "candidate": 82,
+    "batch": "machines",
+    "source": "source/machines-df2b.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-df2b87ae-5965-41f9-b8aa-1bc883294481.png",
+    "asset": "assets/guide_082_stationary_bike.webp",
+    "bytes": 31392,
+    "sha256": "20c212567829058d4fd2e8cd3c2c4e14f3d5848595c20b182d4b36f1c6bc39c1",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Foot straps, soft knee and seated contact visible.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1686125,
+    "source_sha256": "a7abf9c5632fc7f1b1db11b54707e7a825166976db672f11093a99c838e01a9e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "083-stair-climber",
+    "candidate": 83,
+    "batch": "machines",
+    "source": "source/machines-df2b.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-df2b87ae-5965-41f9-b8aa-1bc883294481.png",
+    "asset": "assets/guide_083_stair_climber.webp",
+    "bytes": 36142,
+    "sha256": "53a0540e37de976ed099027ff4f5a740e23ea9eddc1abe1b464426a33972e002",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Whole foot and rails shown, practise adjacent steps.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1686125,
+    "source_sha256": "a7abf9c5632fc7f1b1db11b54707e7a825166976db672f11093a99c838e01a9e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "084-curved-treadmill",
+    "candidate": 84,
+    "batch": "machines",
+    "source": "source/machines-df2b.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-df2b87ae-5965-41f9-b8aa-1bc883294481.png",
+    "asset": "assets/guide_084_curved_treadmill.webp",
+    "bytes": 37640,
+    "sha256": "b7360f903dd82270b9ced7ed680a555b31511dccf259fc2c4a302fef90e0f5dd",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Visible curve and unsupported arm swing. Avoid reaching forward for belt.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1686125,
+    "source_sha256": "a7abf9c5632fc7f1b1db11b54707e7a825166976db672f11093a99c838e01a9e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "085-vertical-climber",
+    "candidate": 85,
+    "batch": "machines",
+    "source": "source/machines-df2b.png",
+    "crop": "768x512+768+509",
+    "origin": "exec-df2b87ae-5965-41f9-b8aa-1bc883294481.png",
+    "asset": "assets/guide_085_vertical_climber.webp",
+    "bytes": 31912,
+    "sha256": "a250e13156478feae073a1ae654811496d4173ebb1aaa0453181f6b16e9484ff",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Staggered grips and steps, minimal top margin.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1686125,
+    "source_sha256": "a7abf9c5632fc7f1b1db11b54707e7a825166976db672f11093a99c838e01a9e",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "086-arm-ergometer",
+    "candidate": 86,
+    "batch": "machines",
+    "source": "source/machines-635c.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-635cc425-8bc1-41b9-9395-e00c3343d358.png",
+    "asset": "assets/guide_086_arm_ergometer.webp",
+    "bytes": 38712,
+    "sha256": "a58bc0a1b745724b31d0769220b31672525b56e2252e1ea7938f91e340742bc4",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Mounted crank and seated base. Check device reach.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1568843,
+    "source_sha256": "33d413a7ac7fd2b1691dd3ae5255af4439b832c06f28bfec9b172b618ab58386",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "090-band-sprint",
+    "candidate": 90,
+    "batch": "machines",
+    "source": "source/machines-635c.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-635cc425-8bc1-41b9-9395-e00c3343d358.png",
+    "asset": "assets/guide_090_band_sprint.webp",
+    "bytes": 33782,
+    "sha256": "022e1ae692b9040dae96f5546ce35a9d6d59c2a0b64e67900b675f22274ff9e3",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Rear belt and tension clear of stride.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1568843,
+    "source_sha256": "33d413a7ac7fd2b1691dd3ae5255af4439b832c06f28bfec9b172b618ab58386",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "091-band-shuffle",
+    "candidate": 91,
+    "batch": "machines",
+    "source": "source/machines-635c.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-635cc425-8bc1-41b9-9395-e00c3343d358.png",
+    "asset": "assets/guide_091_band_shuffle.webp",
+    "bytes": 29360,
+    "sha256": "9c16ff5121642e021b2dafdb406ce58ebefdb6e22fc415f090d529e8091296fb",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Side attachment, low step and lateral cue.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1568843,
+    "source_sha256": "33d413a7ac7fd2b1691dd3ae5255af4439b832c06f28bfec9b172b618ab58386",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "106-cross-body-mountain-climber",
+    "candidate": 106,
+    "batch": "machines",
+    "source": "source/machines-635c.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-635cc425-8bc1-41b9-9395-e00c3343d358.png",
+    "asset": "assets/guide_106_cross_body_mountain_climber.webp",
+    "bytes": 38492,
+    "sha256": "609110ae97888e8992bdd8c14956260429185ee297227e63a3e4779872380661",
+    "scores": [
+      23,
+      18,
+      18,
+      18,
+      9,
+      4
+    ],
+    "total": 90,
+    "review": "Knee travels under torso toward opposite support. Oblique angle limits endpoint visibility, use diagonal cue.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1568843,
+    "source_sha256": "33d413a7ac7fd2b1691dd3ae5255af4439b832c06f28bfec9b172b618ab58386",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "092-battle-rope-alternating-waves",
+    "candidate": 92,
+    "batch": "ropes",
+    "source": "source/ropes-bb9e.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-bb9e83b9-795b-4bb1-b775-b1402c3f674b.png",
+    "asset": "assets/guide_092_battle_rope_alternating_waves.webp",
+    "bytes": 41998,
+    "sha256": "cb2ce82479adb33caf4b83284beab6cd9cd5219a02ba761bb9ab9ee18b765a81",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Opposing hands and displaced wave peaks.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1823339,
+    "source_sha256": "59f87756045e319988bbc8ea98089bb1e6d47c15235179fa18c057a4b9c80e4b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "093-battle-rope-double-waves",
+    "candidate": 93,
+    "batch": "ropes",
+    "source": "source/ropes-bb9e.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-bb9e83b9-795b-4bb1-b775-b1402c3f674b.png",
+    "asset": "assets/guide_093_battle_rope_double_waves.webp",
+    "bytes": 42156,
+    "sha256": "c1e97d0a7146d640ce44f5d80c5dceaf00f7a1b740a21ce7a8a91620c320ff2c",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Matched crest timing and hand heights.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1823339,
+    "source_sha256": "59f87756045e319988bbc8ea98089bb1e6d47c15235179fa18c057a4b9c80e4b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "094-battle-rope-slam",
+    "candidate": 94,
+    "batch": "ropes",
+    "source": "source/ropes-bb9e.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-bb9e83b9-795b-4bb1-b775-b1402c3f674b.png",
+    "asset": "assets/guide_094_battle_rope_slam.webp",
+    "bytes": 43650,
+    "sha256": "d618b059708f2dd32cfff11c01e6656b953163f801214972b494f30fc298e5c3",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Forceful hinge and paired impact arrows. Begin overhead.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1823339,
+    "source_sha256": "59f87756045e319988bbc8ea98089bb1e6d47c15235179fa18c057a4b9c80e4b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "095-battle-rope-lateral-waves",
+    "candidate": 95,
+    "batch": "ropes",
+    "source": "source/ropes-56ea.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-56ea47d8-205b-4571-9f60-ac3813f9881c.png",
+    "asset": "assets/guide_095_battle_rope_lateral_waves.webp",
+    "bytes": 30136,
+    "sha256": "339f5469197a14cd97e07b737f06264bd91b79cd414e2e41443abf205b3f9ff0",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Overhead floor path shows lateral snakes. Arrow follows propagation.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1534504,
+    "source_sha256": "dba84eb9d9ca2061dd20a7957d7eedcdfa2f83e91e903e8130cad0360692246b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "096-battle-rope-jacks",
+    "candidate": 96,
+    "batch": "ropes",
+    "source": "source/ropes-56ea.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-56ea47d8-205b-4571-9f60-ac3813f9881c.png",
+    "asset": "assets/guide_096_battle_rope_jacks.webp",
+    "bytes": 29186,
+    "sha256": "71fba63f1389b77243cf472c231089ea2260961ddc21be9d44d70a858350346a",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Airborne spread with separate rope ends leading forward.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1534504,
+    "source_sha256": "dba84eb9d9ca2061dd20a7957d7eedcdfa2f83e91e903e8130cad0360692246b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "097-battle-rope-circles",
+    "candidate": 97,
+    "batch": "ropes",
+    "source": "source/ropes-56ea.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-56ea47d8-205b-4571-9f60-ac3813f9881c.png",
+    "asset": "assets/guide_097_battle_rope_circles.webp",
+    "bytes": 34072,
+    "sha256": "0c07eadac6e2e821a8aa3fd341ef019a1dceacd53e4bf3b176308af65c870ebd",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Two circular cues at the grips. Avoid crossing arcs.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1534504,
+    "source_sha256": "dba84eb9d9ca2061dd20a7957d7eedcdfa2f83e91e903e8130cad0360692246b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "131-jump-rope-single-under",
+    "candidate": 131,
+    "batch": "ropes",
+    "source": "source/ropes-56ea.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-56ea47d8-205b-4571-9f60-ac3813f9881c.png",
+    "asset": "assets/guide_131_jump_rope_single_under.webp",
+    "bytes": 21976,
+    "sha256": "4ed667e8e6de0d911b57592de13dd79103b6187f1356c695b54d9e4989fb5fc0",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "One thin cord clears both feet. One pass per bounce.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1534504,
+    "source_sha256": "dba84eb9d9ca2061dd20a7957d7eedcdfa2f83e91e903e8130cad0360692246b",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "132-jump-rope-double-under",
+    "candidate": 132,
+    "batch": "ropes",
+    "source": "source/ropes-4d62.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-4d6275fc-0c98-418d-b71c-c67c4584d79a.png",
+    "asset": "assets/guide_132_jump_rope_double_under.webp",
+    "bytes": 22242,
+    "sha256": "7144fe17228cce323d8e08959eeda808a85564b741696697f3184caf66059290",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "High clearance and wrist cues. Count two passes in one jump.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1480193,
+    "source_sha256": "9227601442a75eb80a63a70ff72cd15c9d347bf90241cd2157cb2c8b1286ce03",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "133-alternating-rope-skip",
+    "candidate": 133,
+    "batch": "ropes",
+    "source": "source/ropes-4d62.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-4d6275fc-0c98-418d-b71c-c67c4584d79a.png",
+    "asset": "assets/guide_133_alternating_rope_skip.webp",
+    "bytes": 23314,
+    "sha256": "c47b64e60fd9adf8174d0286e4f796f01503c2d06414e1255fb7198bd90ad511",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Opposite knee lifted with low supporting skip.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1480193,
+    "source_sha256": "9227601442a75eb80a63a70ff72cd15c9d347bf90241cd2157cb2c8b1286ce03",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "134-jump-rope-single-under",
+    "candidate": 134,
+    "batch": "ropes",
+    "source": "source/ropes-4d62.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-4d6275fc-0c98-418d-b71c-c67c4584d79a.png",
+    "asset": "assets/guide_134_jump_rope_single_under.webp",
+    "bytes": 24292,
+    "sha256": "39405303ce55e57d412c6cadc62740823370fe2f7819bb04f0e6705b35127317",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Heavy handles, thicker rope and paired landing.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1480193,
+    "source_sha256": "9227601442a75eb80a63a70ff72cd15c9d347bf90241cd2157cb2c8b1286ce03",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "088-lateral-shuttle",
+    "candidate": 88,
+    "batch": "ropes",
+    "source": "source/ropes-4d62.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-4d6275fc-0c98-418d-b71c-c67c4584d79a.png",
+    "asset": "assets/guide_088_lateral_shuttle.webp",
+    "bytes": 24422,
+    "sha256": "76709c00633b066843d6365c9d4a7cd9c2cfba9cc403a13293fd1ac0ab495aa5",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Side facing stance, markers and bidirectional travel cue.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1480193,
+    "source_sha256": "9227601442a75eb80a63a70ff72cd15c9d347bf90241cd2157cb2c8b1286ce03",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "087-shuttle-run",
+    "candidate": 87,
+    "batch": "athletic",
+    "source": "source/athletic-8bb9.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-8bb9fce6-235f-4034-8778-fd20681d4dae.png",
+    "asset": "assets/guide_087_shuttle_run.webp",
+    "bytes": 44682,
+    "sha256": "4a6c39f5f76a70ee2137c43fea7bd3f13bfa2708b8bf24166f92953259347a68",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Cone and turn arrow. Touch only when protocol requires.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1619101,
+    "source_sha256": "d55fba2e6765d043402739b14a48fd607ca0eff52bf56ec2a32f5ce0bf2f72b3",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "089-forward-backward-shuttle",
+    "candidate": 89,
+    "batch": "athletic",
+    "source": "source/athletic-8bb9.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-8bb9fce6-235f-4034-8778-fd20681d4dae.png",
+    "asset": "assets/guide_089_forward_backward_shuttle.webp",
+    "bytes": 42222,
+    "sha256": "c3199990e67eca9666680bb69f1b6dc35d4dd672b028716fff80ef0913faef82",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Right panel outbound, left panel backpedal. Orientation stays fixed.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1619101,
+    "source_sha256": "d55fba2e6765d043402739b14a48fd607ca0eff52bf56ec2a32f5ce0bf2f72b3",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "135-rope-climb",
+    "candidate": 135,
+    "batch": "athletic",
+    "source": "source/athletic-8bb9.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-8bb9fce6-235f-4034-8778-fd20681d4dae.png",
+    "asset": "assets/guide_135_rope_climb.webp",
+    "bytes": 25630,
+    "sha256": "578c126203898aa04c2602c0e09eb74f441aacf5f2f81fce9b5b961eb9fd8489",
+    "scores": [
+      23,
+      18,
+      18,
+      18,
+      9,
+      4
+    ],
+    "total": 90,
+    "review": "Hands stacked and knees gathered. Instructor must verify foot lock, hidden by shoes.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1619101,
+    "source_sha256": "d55fba2e6765d043402739b14a48fd607ca0eff52bf56ec2a32f5ce0bf2f72b3",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "136-seated-start-fixed-rope-climb",
+    "candidate": 136,
+    "batch": "athletic",
+    "source": "source/athletic-8bb9.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-8bb9fce6-235f-4034-8778-fd20681d4dae.png",
+    "asset": "assets/guide_136_seated_start_fixed_rope_climb.webp",
+    "bytes": 45176,
+    "sha256": "3a01b9d573c8ce1531a636014eeaa5bc0dae5eb2befbc504f139e8e06aeee95b",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Feet remain free in seated ascent. Low practice range only.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1619101,
+    "source_sha256": "d55fba2e6765d043402739b14a48fd607ca0eff52bf56ec2a32f5ce0bf2f72b3",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "137-squat-jump",
+    "candidate": 137,
+    "batch": "athletic",
+    "source": "source/athletic-9bfa.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-9bfaa4dd-c7a0-460d-a469-204b8d51c277.png",
+    "asset": "assets/guide_137_squat_jump.webp",
+    "bytes": 41410,
+    "sha256": "8e88ae2afc95a024d3bb52c78694a14f21eccf92a25265d6ee905e739d1c0dc8",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Taut lines in squat and airborne phase. Check anchor above frame.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1676483,
+    "source_sha256": "a3108c331047b7866d126e7814d2cae759121db90a29789f1b7fca35f3fd6434",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "139-suspension-sprinter-start",
+    "candidate": 139,
+    "batch": "athletic",
+    "source": "source/athletic-9bfa.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-9bfaa4dd-c7a0-460d-a469-204b8d51c277.png",
+    "asset": "assets/guide_139_suspension_sprinter_start.webp",
+    "bytes": 25760,
+    "sha256": "62154a2fe568f58477f847c3f45fd39a41f4db7a25daa35ebdf3aadf0b4801ff",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Rear view makes forward drive and shoulder handles clear.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1676483,
+    "source_sha256": "a3108c331047b7866d126e7814d2cae759121db90a29789f1b7fca35f3fd6434",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "144-suspension-fallout",
+    "candidate": 144,
+    "batch": "athletic",
+    "source": "source/athletic-9bfa.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-9bfaa4dd-c7a0-460d-a469-204b8d51c277.png",
+    "asset": "assets/guide_144_suspension_fallout.webp",
+    "bytes": 26732,
+    "sha256": "a16c4b0bf11100eeb98c1183b09568661d5ddc4e2757c2bba87873a34366827c",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Long braced reach. Keep ribs down and shorten as needed.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1676483,
+    "source_sha256": "a3108c331047b7866d126e7814d2cae759121db90a29789f1b7fca35f3fd6434",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "138-mountain-climber",
+    "candidate": 138,
+    "batch": "athletic",
+    "source": "source/athletic-b2a9.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-b2a9eb85-320f-4441-9dc9-705e7578ae26.png",
+    "asset": "assets/guide_138_mountain_climber.webp",
+    "bytes": 30950,
+    "sha256": "0bfd906c02dd0a9c90e8e70e8ccd5c9cbd7c10867653c5cdffe988d71192b547",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Two continuous straps and individual cradles visible.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1754416,
+    "source_sha256": "2c5df557e6df14a98278740680c0022249274a6ec154cac043fa03e0d5a96a69",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "076-dumbbell-man-maker",
+    "candidate": 76,
+    "batch": "athletic",
+    "source": "source/athletic-b2a9.png",
+    "crop": "1536x512+0+512",
+    "origin": "exec-b2a9eb85-320f-4441-9dc9-705e7578ae26.png",
+    "asset": "assets/guide_076_dumbbell_man_maker.webp",
+    "bytes": 36664,
+    "sha256": "fa327397a938e898b64be67cea0d06f266861a1b9018be677c27d6618ffc2c57",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Left top to bottom then right across. Repeat row opposite side before stepping in. Use full view for grip.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1754416,
+    "source_sha256": "2c5df557e6df14a98278740680c0022249274a6ec154cac043fa03e0d5a96a69",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "126-landmine-thruster",
+    "candidate": 126,
+    "batch": "landmine",
+    "source": "source/landmine-8023.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-8023a543-93e4-4269-b729-e2f18c5287c3.png",
+    "asset": "assets/guide_126_landmine_thruster.webp",
+    "bytes": 44740,
+    "sha256": "7c8d096523342ef2c0c9409ed198ba32a0d00255137d9ac912472fefd6b63d8b",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Deep rack to diagonal press. Bar lengths schematic. Keep anchor fixed.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1720176,
+    "source_sha256": "ebd9845cab2383906543991ea9ee311738b7692e71ab5ad86f7eef600743f837",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "127-landmine-rotational-press",
+    "candidate": 127,
+    "batch": "landmine",
+    "source": "source/landmine-8023.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-8023a543-93e4-4269-b729-e2f18c5287c3.png",
+    "asset": "assets/guide_127_landmine_rotational_press.webp",
+    "bytes": 32944,
+    "sha256": "b5dbfee97e86525f8b79371c3d8929d5cf5b3590bb5e7eb591fc2c4e37152f65",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Visible pivot with heel raised and sleeve in one hand.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1720176,
+    "source_sha256": "ebd9845cab2383906543991ea9ee311738b7692e71ab5ad86f7eef600743f837",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "128-landmine-clean-press",
+    "candidate": 128,
+    "batch": "landmine",
+    "source": "source/landmine-8023.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-8023a543-93e4-4269-b729-e2f18c5287c3.png",
+    "asset": "assets/guide_128_landmine_clean_press.webp",
+    "bytes": 55146,
+    "sha256": "6c926db2c8517e65cd25fdba6c8d9d22a07c83411b90a261384e43d3d1ed2179",
+    "scores": [
+      23,
+      18,
+      18,
+      18,
+      9,
+      4
+    ],
+    "total": 90,
+    "review": "Low grip to rack and press. Middle anchor obscured by next frame, verify hardware separately.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1720176,
+    "source_sha256": "ebd9845cab2383906543991ea9ee311738b7692e71ab5ad86f7eef600743f837",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  },
+  {
+    "key": "123-hang-clean",
+    "candidate": 123,
+    "batch": "landmine",
+    "source": "source/landmine-8023.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-8023a543-93e4-4269-b729-e2f18c5287c3.png",
+    "asset": "assets/guide_123_hang_clean.webp",
+    "bytes": 56732,
+    "sha256": "6ce8245d154447439ba751d35cc9cafe8259906f1e0fcf6117adf42648a35694",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Replaces low catch. Hang, extension and clear above-parallel rack visible.",
+    "status": "provisional owner review pending",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "source_bytes": 1720176,
+    "source_sha256": "ebd9845cab2383906543991ea9ee311738b7692e71ab5ad86f7eef600743f837",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "webp_quality": 88,
+    "review_sizes": [
+      "1200x800 export",
+      "328x219 card"
+    ]
+  }
+]
