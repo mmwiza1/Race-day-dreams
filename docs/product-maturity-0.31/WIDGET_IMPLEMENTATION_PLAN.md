@@ -1,21 +1,24 @@
 # Widget implementation plan (14C.2, needs approval)
 
-Nothing here starts until the owner chooses a design. Read `WIDGET_DESIGN_PROPOSALS.md` for the look,
+Nothing here starts until the owner approves. Read `WIDGET_DESIGN_PROPOSALS.md` for the look, `WIDGET_DYNAMIC_DESIGN.md` for modes and Settings,
 `WIDGET_DATA_CONTRACT.md` for the data and `WIDGET_PLATFORM_FEASIBILITY.md` for limits.
 
-| Step | Work | Done when |
-| --- | --- | --- |
-| 1 | Snapshot version 2, planned-distance function, shared status words (closes TD-10) | Shared tests cover every preview scene, version 1 still reads, figures equal Home, Calendar and analytics |
-| 2 | Android Today in the chosen design | Existing placed widgets change in place; emulator pictures match |
-| 3 | Race countdown and its choice screen | Cancelled, completed and past races never show |
-| 4 | This week | Corrected, deleted, race and implausible runs agree with Progress |
-| 5 | Week plan, medium and large | Same marks as the Calendar |
-| 6 | iPhone versions from the same snapshot | Type-checked; compiled in 14E |
-| 7 | Bouldering, if approved | No invented schedule or target |
-| 8 | Picker previews, accessibility, size and redraw time | 200% text, TalkBack labels, light and dark |
+| Step | Work | Size | Done when |
+| --- | --- | --- | --- |
+| 1 | Snapshot version 2, planned distance, shared status words (closes TD-10) | Medium | Shared tests cover every preview scene, version 1 still reads, figures equal Home, Calendar and analytics |
+| 2 | Shared page rules and setup model, from `Policy.kt` | Small | Prototype tests pass in the shared module; damaged and newer setups are safe |
+| 3 | Android Today in Stride, then Clear and Agenda | Medium | Existing placed widgets change in place; emulator pictures match the baseline |
+| 4 | Race countdown, This week, Week plan, Bouldering | Large | Same figures and marks as the app; no invented schedule |
+| 5 | Dynamic frame: arrows, hold, rotation, Smart | Medium | One alarm at most; a removed widget leaves nothing behind |
+| 6 | Settings → Widgets with the live preview | Large | Preview equals the placed widget; every invalid choice is blocked; backup and restore tested |
+| 7 | iPhone: Stride, setups, arrows, rotation | Large | Type-checked; compiled in 14E |
+| 8 | iPhone Clear and Agenda | Medium | After the first Apple build |
+| 9 | Picker previews, accessibility, size and redraw time | Medium | 200% text, TalkBack labels, light and dark |
+
+Steps 1 to 4 are useful without 5 and 6, so work can stop there safely.
 
 Android widget tests to run: `TrainingWidgetIntegrationTest` and shared `TrainingWidgetTest`. Add tests for restore,
-races, time zones, a removed widget's choice, and an old snapshot.
+races, time zones, a removed widget's choice, an old snapshot, holding a page over midnight, and two widgets with different setups.
 
 **Needs a real phone:** Galaxy launcher sizes, corners and font; TalkBack; midnight refresh under battery limits.
 **Needs an iPhone or Mac:** everything visual on iPhone, tinted screens, VoiceOver, free-account signing.

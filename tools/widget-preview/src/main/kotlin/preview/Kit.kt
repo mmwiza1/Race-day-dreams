@@ -13,9 +13,9 @@ import android.widget.RemoteViews
 const val LEVELS = 7
 
 /** Builds real RemoteViews from the handful of view types a launcher accepts. */
-class Kit(val context: Context, val w: Int, val h: Int, private val level: Int = 0) {
+class Kit(val context: Context, val w: Int, val h: Int, private val level: Int = 0, val corner: Boolean = false, simple: Boolean = false, val rail: Boolean = false) {
     /** Steps a design takes, in this order, until every remaining word fits. Everything stays in the spoken text. */
-    val detail = level < 1
+    val detail = level < 1 && !simple
     val also = level < 2
     val header = level < 3
     val shrink = when { level < 4 -> 1f; level == 4 -> 0.85f; level == 5 -> 0.72f; else -> 0.62f }
@@ -34,6 +34,9 @@ class Kit(val context: Context, val w: Int, val h: Int, private val level: Int =
             pad(v, pad)
             Box(this, v).body()
         }
+
+    /** The page marker and corner control need a little more space above the heading. */
+    fun inset(dp: Int) = if (corner) listOf(dp, dp + 4, dp, dp) else listOf(dp)
 
     fun px(dp: Int) = (dp * context.resources.displayMetrics.density).toInt()
 

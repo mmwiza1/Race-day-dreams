@@ -38,7 +38,7 @@ fun Box.strip(cells: List<Cell>, on: Int, muted: Int, today: Int, withDate: Bool
 object Clear : Direction {
     override val id = "1-clear"
 
-    override fun draw(k: Kit, s: Scene): RemoteViews = k.box(R.layout.col_fill, R.drawable.bg_surface, listOf(if (k.short) 10 else 14)) {
+    override fun draw(k: Kit, s: Scene): RemoteViews = k.box(R.layout.col_fill, R.drawable.bg_surface, k.inset(if (k.short) 10 else 14)) {
         when (s) {
             is Day -> day(s)
             is Race -> race(s)
@@ -51,6 +51,7 @@ object Clear : Direction {
     private fun Box.head(d: D, label: String) = if (!kit.header) Unit else box(R.layout.row, gravity = MID) {
         icon(if (kit.short) R.layout.icon_20 else R.layout.icon_28, d.icon, d.c, d.chip, if (kit.short) 4 else 6)
         text(label, 12f, R.color.muted, Face.MEDIUM, layout = R.layout.text_w, start = 8, cap = 15f)
+        if (kit.corner) box(R.layout.row_c, pad = listOf(28, 0, 0, 0))
     }
 
     private fun Box.hero(i: Item, label: String) {
@@ -96,7 +97,7 @@ object Clear : Direction {
                 if (kit.detail) text(listOf(lead.context, lead.detail).filter { it.isNotEmpty() }.joinToString(" · "), 13f, R.color.muted, top = 4, lines = 2, cap = 16f)
             }
             else -> {
-                hero(lead, if (lead.mark == Mark.EASED) "Eased today" else "${lead.d.label} · ${lead.day}")
+                hero(lead, if (lead.mark == Mark.EASED) "Eased today" else if (kit.corner) lead.d.label.replace("Bouldering", "Climb") else "${lead.d.label} · ${lead.day}")
                 val rest = s.items - lead
                 if (rest.isNotEmpty() && kit.also) box(R.layout.row, pad = listOf(0, 8, 0, 0), gravity = MID) {
                     rest.forEach { if (it.mark == Mark.DONE) icon(R.layout.icon_16, R.drawable.ic_tick, R.color.surface, it.d.dot, 4) else icon(R.layout.icon_16, it.d.icon, it.d.c, it.d.chip, 3) }
@@ -178,7 +179,7 @@ object Stride : Direction {
         if (s is Day && k.wide && s.items.size > 1 && s.left.isNotEmpty()) return split(k, s)
         if (s is Month) return plan(k, s)
         val d = when (s) { is Day -> s.left.firstOrNull()?.d ?: D.IDLE; is Week -> s.d; is Climb -> D.CLIMB; is Month -> D.IDLE; is Race -> D.RACE }
-        return k.box(R.layout.col_fill, d.full, listOf(if (k.short) 11 else 15)) {
+        return k.box(R.layout.col_fill, d.full, k.inset(if (k.short) 11 else 15)) {
             when (s) {
                 is Day -> single(s)
                 is Race -> race(s)
@@ -199,16 +200,18 @@ object Stride : Direction {
             }
         }
 
-    private fun Box.head(icon: Int, label: String, on: Int = W) = if (!kit.header) Unit else box(R.layout.row, gravity = MID) {
+    private fun Box.head(icon: Int, label: String, on: Int = W, more: Int = 0) = if (!kit.header) Unit else box(R.layout.row, gravity = MID) {
         icon(R.layout.icon_16, icon, on)
-        text(label, 12f, on, Face.MEDIUM, layout = R.layout.text_w, start = 6, cap = 14f)
+        // The dynamic frame takes room, so the other sessions move into the heading instead of vanishing.
+        text(if (more > 0) "${label.substringBefore(" ·")} +$more" else label, 12f, on, Face.MEDIUM, layout = R.layout.text_w, start = 6, cap = 14f)
+        if (kit.corner) box(R.layout.row_c, pad = listOf(28, 0, 0, 0))
     }
 
-    private fun Box.tile(i: Item, narrow: Boolean = true, tiny: Boolean = false) {
+    private fun Box.tile(i: Item, narrow: Boolean = true, tiny: Boolean = false, more: Int = 0) {
         val done = i.mark == Mark.DONE
         val on = if (done) i.d.ink else W
         val dim = if (done) i.d.ink else Q
-        head(if (done) R.drawable.ic_tick else i.d.icon, if (i.mark != Mark.PLANNED) i.state() else if (narrow) i.d.label.replace("Bouldering", "Climb") else "${i.d.label} · ${i.day}", on)
+        head(if (done) R.drawable.ic_tick else i.d.icon, if (i.mark != Mark.PLANNED) i.state() else if (narrow) i.d.label.replace("Bouldering", "Climb") else "${i.d.label} · ${i.day}", on, more)
         gap()
         if (i.d == D.GYM || i.figure.isEmpty()) {
             text(if (i.d == D.CLIMB) i.detail else i.title, if (tiny) 15f else 19f, on, Face.BOLD, 5, cap = if (tiny) 16f else 21f)
@@ -216,7 +219,7 @@ object Stride : Direction {
         } else {
             val long = i.figure.length > 6
             text(i.title, if (tiny) 14f else 16f, on, Face.MEDIUM, cap = 18f)
-            text(i.figure, if (tiny) 26f else if (long) 30f else 42f, on, Face.TIGHT, top = 1, cap = if (tiny) 26f else if (long) 32f else 48f)
+            text(i.figure, if (tiny || kit.rail && long && kit.wide && narrow) 26f else if (long) 30f else 42f, on, Face.TIGHT, top = 1, cap = if (tiny || kit.rail && long && kit.wide && narrow) 26f else if (long) 32f else 48f)
         }
         if (kit.detail && !tiny && !done) text(if (i.d == D.GYM) i.context else i.detail, 12f, dim, top = 4, lines = 2)
     }
@@ -224,7 +227,7 @@ object Stride : Direction {
     private fun Box.single(s: Day) {
         val lead = s.left.firstOrNull()
         if (lead == null) {
-            head(if (s.items.isNotEmpty()) R.drawable.ic_tick else if (s.message.isNotEmpty()) R.drawable.ic_flag else R.drawable.ic_rest, if (s.message.isEmpty()) "Today" else "Race Day Dreams")
+            head(if (s.items.isNotEmpty()) R.drawable.ic_tick else if (s.message.isNotEmpty()) R.drawable.ic_flag else R.drawable.ic_rest, if (s.message.isEmpty() || kit.corner) "Today" else "Race Day Dreams")
             gap()
             text(s.message.ifEmpty { if (s.rest) "Rest day" else "All done" }, if (kit.short) 20f else 26f, W, Face.BOLD, 2, cap = 30f)
             val after = s.next?.let { "${it.day}: ${it.title.lowercase()}, ${it.figure}" } ?: s.hint
@@ -241,8 +244,8 @@ object Stride : Direction {
             }
             if (kit.detail) text(listOf(lead.context, lead.detail).filter { it.isNotEmpty() }.joinToString(" · "), 13f, Q, top = 4)
         } else {
-            tile(lead, narrow = false)
             val rest = s.items - lead
+            tile(lead, narrow = kit.corner, more = if ((kit.corner || kit.rail) && !kit.also) s.left.size - 1 else 0)
             if (rest.isNotEmpty() && kit.also) text(if (rest.size == 1) (if (rest[0].mark == Mark.DONE) "${rest[0].d.label} done ✓" else "+ ${rest[0].d.label}") else "+ ${rest.size} more", 12f, W, Face.MEDIUM, top = 6)
         }
     }
@@ -298,7 +301,7 @@ object Stride : Direction {
         head(R.drawable.ic_climb, if (kit.wide) "Last climb · ${s.last}" else "Last climb")
         gap()
         box(R.layout.row, gravity = Gravity.BOTTOM) {
-            box(R.layout.col_wc) {
+            box(R.layout.col_wc, pad = if (kit.rail) listOf(0, 0, 10, 0) else emptyList()) {
                 box(R.layout.row, gravity = Gravity.BOTTOM) { text("${s.sends}", if (kit.short) 38f else 54f, W, Face.TIGHT, layout = R.layout.text_c, cap = if (kit.short) 38f else 58f); text("sends", 16f, Q, Face.MEDIUM, layout = R.layout.text_w, start = 6, cap = 18f) }
                 if (kit.detail) text(s.detail, 13f, Q, top = 2, lines = 2)
             }
@@ -321,7 +324,7 @@ object Agenda : Direction {
             addView(R.id.v, k.box(R.layout.col_side, tint(d), listOf(8, 12), Gravity.CENTER) { side(s, d) })
             addView(R.id.v, k.box(R.layout.col_w, 0, listOf(14, if (k.short) 8 else 12), MID) { main(s) })
         }
-        else -> k.box(R.layout.col_fill, R.drawable.bg_surface, listOf(if (k.short) 10 else 13)) { compact(s) }
+        else -> k.box(R.layout.col_fill, R.drawable.bg_surface, k.inset(if (k.short) 10 else 13)) { compact(s) }
     }
 
     private fun tone(s: Scene) = when (s) { is Day -> s.left.firstOrNull()?.d ?: D.IDLE; is Week -> s.d; is Climb -> D.CLIMB; is Race -> D.RACE; is Month -> D.IDLE }

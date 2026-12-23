@@ -45,7 +45,7 @@ because seven days in several colours need one.
 - **Colours.** Accents come from the app: running `#006A60`, strength violet `#594695`, bouldering plum `#783B72`,
   progress green `#356534`. Rest and "nothing scheduled" keep the current widget's indigo `#484578`; amber stays
   for settings. The deeper Stride backgrounds are new shades of these, not new hues. Weekly progress uses its
-  sport's colour. Colours chosen in the app do not change widgets today; that is a decision below.
+  sport's colour. Colours chosen in the app do not change widgets today; see `WIDGET_DYNAMIC_DESIGN.md`.
 - **State is never colour alone.** Tick and "Done"; "Eased"; an outlined mark for planned; a moon for rest.
 - **Nothing is cut.** When space is short: drop detail, then "also today", then the heading, then step the type down
   to 11 dp at least. A heading naming a day other than today is never dropped. The spoken text always has everything.
@@ -66,13 +66,20 @@ tinted iPhone screens.
 | **Race countdown** | D | Small, medium | Next race, main goal or one race |
 | **This week** | E, F | Small, medium | Running or strength |
 | **Week plan** | G | Medium, large | None |
-| **Bouldering** | H | Small, medium | None. Build last; optional |
+| **Bouldering** | H | Small, medium | None |
 
 Several can be placed at once, each with its own choice. Existing widgets stay in place and become Today.
 
-## Decisions for the owner
+## Decisions
 
-1. **Design:** Stride (recommended), Clear or Agenda.
-2. **Widgets:** the first four now, Bouldering last if time allows (recommended), or all five as equals.
-3. **Colours:** fixed sport colours (recommended: contrast is proven) or follow the colours chosen in the app.
-4. **iPhone:** build the same widgets but leave them out of the public IPA (recommended), or Android only in 0.31.
+Settled by the owner: Stride is the standard, all three designs are kept, bouldering is in the first set, and these
+layouts and commit `6a426887e` are the visual baseline. The dynamic widget and Settings screens are in
+`WIDGET_DYNAMIC_DESIGN.md`.
+
+Still open:
+
+1. **Dynamic widget:** approve the page controls, the Smart rules and the 2-hour hold.
+2. **Settings → Widgets:** approve the screens.
+3. **Styles on iPhone:** Stride first, the others after the first Apple build (recommended), or all three at once.
+4. **iPhone distribution:** build the widgets but leave them out of the public IPA (recommended), or Android only in
+   0.31.

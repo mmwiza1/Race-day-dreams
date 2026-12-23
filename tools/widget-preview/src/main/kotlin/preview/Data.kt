@@ -49,9 +49,11 @@ object Samples {
         "rest" to Day(emptyList(), long, rest = true),
         "empty" to Day(emptyList(), message = "Nothing scheduled", hint = "Open your training plan"),
         "race" to Race("Manchester Half", 46, "Half marathon", "Sun 7 Feb", "Main goal", "Week 9 of 16"),
+        "race-soon" to Race("New Year 10K", 9, "10 km", "Fri 1 Jan", "Main goal", "Race week next"),
         "race-long-name" to Race("Great North Eastern Coastal Trail Marathon", 129, "Marathon", "Sat 1 May", "Main goal", "Week 2 of 18"),
         "week-run" to Week(D.RUN, "21.4", "km", "of 38 km planned", 21.4, 38.0, "2 of 4 runs", "Next run Fri", "of 38 km"),
         "week-gym" to Week(D.GYM, "1", "of 3", "sessions", 1.0, 3.0, "16 working sets", "Lower body today", "of 3"),
+        "week-gym-done" to Week(D.GYM, "2", "of 3", "sessions", 2.0, 3.0, "31 working sets", "Upper body on Sat", "of 3"),
         "week-plan" to Month("21–27 Dec", cells, listOf(easy.copy(mark = Mark.DONE), squat, easy.copy(figure = "6 km", day = "Fri"), climb.copy(day = "Fri"), Item(D.RACE, "Winter 10K", "10 km", day = "Sun")), "3 sessions and a race left"),
         "climb" to Climb("Sat 19 Dec", 7, "2 flashes · 1 h 35 min", "Fri 25 Dec", listOf("Blue arête" to "14 attempts", "V5 project" to "6 attempts")),
     )

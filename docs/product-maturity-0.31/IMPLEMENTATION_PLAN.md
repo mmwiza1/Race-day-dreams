@@ -8,7 +8,7 @@ Make Race Day Dreams more dependable and easier to maintain, not larger. One bra
 | --- | --- | --- |
 | 14A | Architecture, debt, test isolation, upgrade data, baselines | Approved |
 | 14B | iPhone parity, diagnostics, reliability: CHECKPOINT_14B_REPORT.md | Approved; Apple build and tests still required in 14E |
-| 14C.1 | Widget research and design: CHECKPOINT_14C1_REPORT.md | Done, awaiting the owner's choice of design |
+| 14C.1 | Widget research and design, with the dynamic widget and Settings supplement: CHECKPOINT_14C1_REPORT.md | Done, awaiting the owner's approval |
 | 14C.2 | Building the chosen widgets: WIDGET_IMPLEMENTATION_PLAN.md | Proposed |
 | 14D | Plate calculator, glossary, colour grades: QUALITY_OF_LIFE_PROPOSALS.md | Proposed |
 | 14E | CI, release page, full validation, publication: CI_AND_RELEASE_IMPROVEMENT_PLAN.md | Proposed |

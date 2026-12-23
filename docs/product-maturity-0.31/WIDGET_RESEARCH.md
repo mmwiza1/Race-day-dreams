@@ -50,3 +50,18 @@ found, not that the widget does not exist.
   [WWDC25](https://developer.apple.com/videos/play/wwdc2025/278/).
 - Choices through App Intents need iOS 17: [configurable widgets](https://developer.apple.com/documentation/widgetkit/making-a-configurable-widget).
   The app supports iOS 16.
+
+## Added for the dynamic widget
+
+- Android lets an app list, update and offer its own widgets, and tells it when one is removed:
+  [AppWidgetManager](https://developer.android.com/reference/android/appwidget/AppWidgetManager),
+  [AppWidgetProvider](https://developer.android.com/reference/android/appwidget/AppWidgetProvider).
+- Android cards can be flicked with [collections](https://developer.android.com/develop/ui/views/appwidgets/collections);
+  a launcher may advance them itself ([Advanceable](https://developer.android.com/reference/android/widget/Advanceable.html)).
+- Inexact alarms can be late, and Doze defers them:
+  [alarms](https://developer.android.com/develop/background-work/services/alarms),
+  [Doze](https://developer.android.com/training/monitoring-device-state/doze-standby).
+- iPhone widgets accept only buttons and toggles, from iOS 17, and a tap always reloads the widget:
+  [interactivity](https://developer.apple.com/documentation/widgetkit/adding-interactivity-to-widgets-and-live-activities).
+- iPhone stacks use a relative score with a duration; zero means not relevant:
+  [Smart Stacks](https://developer.apple.com/documentation/widgetkit/widget-suggestions-in-smart-stacks).

@@ -59,5 +59,20 @@ distance unit.
 
 ## Choices
 
-Android keeps a choice per widget id in a small preferences file outside backups, removed with the widget. Widget ids
-mean nothing on another phone. iPhone keeps it in the widget's own configuration. No database or backup change.
+| What | Where | In backups | Removed |
+| --- | --- | --- | --- |
+| Standard setup (mode, pages and order, interval, style, colours, light or dark, detail, arrows, race choice) | One versioned value in the existing settings table | Yes, like discipline colours | Restore standard settings |
+| iPhone named setups | Same table, copied into the App Group for the widget | Yes | By the person |
+| Android per-widget differences | Small preferences file, by widget id | **No** | `onDeleted`; ids no longer placed are also cleared at start |
+| Page held by hand, its time, and "keep showing" | Same file; App Group on iPhone | **No** | Midnight, or after 2 hours |
+| iPhone choice of setup | The widget's own configuration, kept by iOS | No | By iOS |
+
+- No database, schema or backup-format change. An older app ignores the unknown setting.
+- A backup holding a chosen race that no longer exists falls back to asking; it never picks another race.
+- Unknown pages or styles from a newer version are ignored; an empty result uses the standard setup.
+- Restart and update keep everything. Removing and re-adding a widget starts from the standard setup.
+- A widget id means nothing on another phone, so none is ever exported. If Android itself reassigns ids
+  (`onRestored`), move the differences to the new ids.
+
+Page rules and their reasons are shared Kotlin, computed from the snapshot when drawn. The snapshot therefore needs no
+extra field for the dynamic widget beyond version 2 above.

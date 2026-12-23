@@ -15,12 +15,15 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.31 Product Maturity, 14C.1 complete, awaiting the owner's choice of widget design
+## Current checkpoint — 0.31 Product Maturity, 14C.1 complete, awaiting the owner's approval
 
 - 14A and 14B are approved. 14C.1 (widget research and design) changed no production code. Read
   `docs/product-maturity-0.31/CHECKPOINT_14C1_REPORT.md`, then `WIDGET_DESIGN_PROPOSALS.md` (pictures, decisions),
+  `WIDGET_DYNAMIC_DESIGN.md` (modes, Smart rules, Settings → Widgets),
   `WIDGET_DATA_CONTRACT.md`, `WIDGET_PLATFORM_FEASIBILITY.md` and `WIDGET_IMPLEMENTATION_PLAN.md`.
-- Previews: `tools/widget-preview/run.sh docs/product-maturity-0.31/widget-previews` (separate project, never shipped).
+- Owner decisions: Stride is standard; Clear and Agenda stay selectable; Bouldering is in the first set. The 20 sheets
+  in `widget-previews/` at `6a426887e` are the visual baseline: do not redraw or redesign them.
+- New previews: `tools/widget-preview/run.sh docs/product-maturity-0.31/widget-previews/dynamic` (never shipped).
 - Keep the Android class names `SmallTrainingWidget` and `MediumTrainingWidget`, or placed widgets disappear.
 - **Next:** owner review. Do not begin 14C.2 or 14D, change the version, run release CI, merge or publish without
   approval.

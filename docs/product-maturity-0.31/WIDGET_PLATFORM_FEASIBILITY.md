@@ -68,3 +68,46 @@ table could not be read here, so confirm it before relying on this.
 **Recommendation:** the public IPA stays widget-free, so nobody needs a paid account. `RDD_WIDGETS_ENABLED=YES` stays
 the opt-in for people who build it themselves; add a setting for their own group name. A second public "widget" IPA
 is not worth making: it would fail for most people who re-sign it.
+
+## Dynamic widget: what each phone allows
+
+| | Android 9+ | iPhone iOS 17+ | iPhone iOS 16 |
+| --- | --- | --- | --- |
+| Previous and next | Yes | Yes, as buttons | No |
+| Rotation | Yes, approximate | Yes, planned ahead | Yes, planned ahead |
+| Smart | Yes | Yes | Yes, standard setup only |
+| Hold or keep a page | Yes | Yes | No |
+| App lists placed widgets | Yes | Read only and reported unreliable | Same |
+| App changes one placed widget | Yes | No: the person uses Edit Widget | No |
+| App offers to add a widget | Yes, if the launcher agrees | No | No |
+| System stacks | Depends on the launcher | Yes; can hint which matters now | Yes |
+
+Links: [AppWidgetManager](https://developer.android.com/reference/android/appwidget/AppWidgetManager),
+[Apple interactivity](https://developer.apple.com/documentation/widgetkit/adding-interactivity-to-widgets-and-live-activities),
+[WidgetCenter](https://developer.apple.com/documentation/widgetkit/widgetcenter) and
+[reports of stale entries](https://developer.apple.com/forums/thread/657559),
+[Smart Stacks](https://developer.apple.com/documentation/widgetkit/widget-suggestions-in-smart-stacks).
+
+- **Swiping** is possible on Android with `StackView`, but it changes the approved full-tile layout. **Launcher
+  auto-advance** exists, but which launchers honour it is undocumented. Use neither.
+- **Smart Stacks:** give today's unfinished training a higher score and finished days zero. It is a hint only.
+
+## Refresh and battery
+
+| | Preferred | Guaranteed |
+| --- | --- | --- |
+| Training, race, easing, climb, choice or restore changes | At once, from the app | When the app saves it. On iPhone the redraw is a request |
+| Arrow tapped | At once | Yes on iPhone; on Android as fast as the app process starts |
+| Midnight, time zone | At the change | Android: when the phone is next awake. iPhone: planned entry |
+| Rotation | About the chosen time | No. Doze delays it, and that is fine: nobody is looking |
+
+- **Android rotation:** one shared inexact alarm that does not wake the phone, set only while a rotating widget is
+  placed. Missed turns are skipped, not caught up. Android's inexact window is
+  [at least 10 minutes](https://developer.android.com/develop/background-work/services/alarms).
+- **Android hold:** the same alarm ends the 2 hours. Fixed and Smart widgets otherwise need only the midnight one.
+- **iPhone rotation:** all of today's turns are in one timeline, so it uses no refresh budget between changes. At 30
+  minutes that is up to 48 entries; memory use must be measured.
+- No exact alarm, polling, service, network, database read or analytics while drawing. A turn reads the snapshot and
+  draws one page. Nothing here has been measured on a phone.
+
+Installation limits above apply unchanged: the dynamic widget is not in the public IPA either.
