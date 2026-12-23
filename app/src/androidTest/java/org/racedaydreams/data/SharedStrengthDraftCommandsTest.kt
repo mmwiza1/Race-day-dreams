@@ -100,8 +100,7 @@ class SharedStrengthDraftCommandsTest {
 
     @Before
     fun prepare() {
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
         db = ProfileDatabase.get(context).writableDatabase
         val bridge = AndroidSqlTestConnection(db)
         shared = SqliteStrengthDrafts(bridge)
@@ -112,8 +111,7 @@ class SharedStrengthDraftCommandsTest {
 
     @After
     fun cleanup() {
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
     }
 
     private fun draft(id: String = "weekly", revision: Int = 1) =

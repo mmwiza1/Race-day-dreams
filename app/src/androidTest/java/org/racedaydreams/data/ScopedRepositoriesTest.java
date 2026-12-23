@@ -48,8 +48,7 @@ public final class ScopedRepositoriesTest extends AndroidTestCase {
     @Override
     protected void setUp() throws Exception {
         super.setUp();
-        ProfileDatabase.get(getContext()).close();
-        getContext().deleteDatabase(ProfileDatabase.NAME);
+        TestDatabase.reset(getContext());
         legacy = new FeatureStore(getContext());
         activities = new SqliteActivityRepository(getContext());
         shoes = new SqliteShoeRepository(getContext());
@@ -63,7 +62,7 @@ public final class ScopedRepositoriesTest extends AndroidTestCase {
     @Override
     protected void tearDown() throws Exception {
         legacy.close();
-        getContext().deleteDatabase(ProfileDatabase.NAME);
+        TestDatabase.reset(getContext());
         super.tearDown();
     }
 

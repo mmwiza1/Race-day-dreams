@@ -21,8 +21,7 @@ public final class CoachingStoreTest extends AndroidTestCase {
     @Override
     protected void setUp() throws Exception {
         super.setUp();
-        ProfileDatabase.get(getContext()).close();
-        getContext().deleteDatabase(ProfileDatabase.NAME);
+        TestDatabase.reset(getContext());
         coaching = new CoachingStore(getContext());
         features = new FeatureStore(getContext());
         profiles = new SqliteUserPreferencesRepository(getContext());

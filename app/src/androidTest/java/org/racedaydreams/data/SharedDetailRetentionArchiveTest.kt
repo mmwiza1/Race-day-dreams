@@ -27,15 +27,13 @@ class SharedDetailRetentionArchiveTest {
 
     @Before
     fun prepare() {
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
         bridge = AndroidSqlTestConnection(ProfileDatabase.get(context).writableDatabase)
     }
 
     @After
     fun cleanup() {
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
     }
 
     private fun element(json: JSONObject) = Json.parseToJsonElement(json.toString()) as JsonObject

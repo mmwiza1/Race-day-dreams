@@ -185,8 +185,7 @@ class SharedLegacyFingerprintTest {
     @Test
     fun validatingOriginalReceiptsDoesNotRehashOrRewriteRetainedProofStrings() {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
         try {
             val db = ProfileDatabase.get(context).writableDatabase
             val actual = session("Original / source")
@@ -224,8 +223,7 @@ class SharedLegacyFingerprintTest {
                 proof.currentSourceFingerprint,
             )
         } finally {
-            ProfileDatabase.get(context).close()
-            context.deleteDatabase(ProfileDatabase.NAME)
+            TestDatabase.reset(context)
         }
     }
 }

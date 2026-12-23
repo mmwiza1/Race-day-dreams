@@ -150,8 +150,7 @@ class SharedStrengthProgrammingCommandsTest {
 
     @Before
     fun prepare() {
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
         db = ProfileDatabase.get(context).writableDatabase
         val clock = Clock.fixed(at, ZoneOffset.UTC)
         original = SqliteStrengthProgrammingRepository(context, clock)
@@ -162,8 +161,7 @@ class SharedStrengthProgrammingCommandsTest {
 
     @After
     fun cleanup() {
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
     }
 
     @Test

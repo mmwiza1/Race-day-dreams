@@ -112,6 +112,7 @@ if [ -n "$seed_out" ]; then
     done
     tar -czf "$seed_out" -C "$work/seed" .
     python3 scripts/upgrade-snapshot.py snapshot "$work/seed" "$work/seed.json"
+    python3 scripts/upgrade-snapshot.py coverage "$work/seed.json" scripts/upgrade-fixture.json
     echo "UPGRADE_CHECK kept the seeded data for the signed upgrade check"
 fi
 
