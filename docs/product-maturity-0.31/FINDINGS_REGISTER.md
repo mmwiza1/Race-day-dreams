@@ -71,3 +71,4 @@ Original texts: technical audit `619465d6:docs/post-0.26-product-assurance/`, in
 | --- | --- | --- | --- |
 | PM31-14 | Medium | Tidying warm-up progress in the background had no error handling. If the app's data was being reset at that moment, the app could crash. Older than 0.31; found by CI on Android 16. Discarding a climb and choosing grades had the same gap | Fixed. Failures are recorded or shown; `PreparationSettingsFailureTest` fails on the old code |
 | PM31-15 | Low | The widget preview could keep old text after a system setting changed. Found by lint | Fixed |
+| PM31-16 | High | The new widgets used a text setting that Android accepts only from version 12, so pages with centred text would not draw on Android 9 to 11. Found by CI on Android 9 before release | Fixed: centring is in the layout file. `everyPageSurvivesTheLauncherAndFitsLargeText` covers it on Android 9 |

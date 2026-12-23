@@ -233,11 +233,11 @@ internal class WidgetBox(val kit: WidgetKit, private val views: RemoteViews) {
         styled.setSpan(TypefaceSpan(face.family), 0, styled.length, 0)
         if (face.bold) styled.setSpan(StyleSpan(Typeface.BOLD), 0, styled.length, 0)
         add(
-            kit.views(layout).apply {
+            // Text may only be told its gravity from Android 12, so centring is in the layout.
+            kit.views(if (centre) R.layout.widget_text_centre else layout).apply {
                 setTextViewText(R.id.v, styled)
                 kit.tint(this, R.id.v, "setTextColor", colour)
                 setInt(R.id.v, "setMaxLines", lines)
-                if (centre) setInt(R.id.v, "setGravity", Gravity.CENTER)
                 setTextViewTextSize(
                     R.id.v,
                     TypedValue.COMPLEX_UNIT_DIP,
