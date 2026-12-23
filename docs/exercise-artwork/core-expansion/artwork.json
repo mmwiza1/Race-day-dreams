@@ -1556,5 +1556,123 @@
       "Press left palm into right thigh through the ball. Extend right arm and left leg. Alternate without dropping the shoulders."
     ],
     "accessible_description": "Lie face up. Bring knees in and cradle the ball against the thighs. Curl head and shoulders up and maintain that position. Press right palm and left upper thigh into the ball while extending left arm overhead and right leg away. Keep pressure as left hand and right thigh join. Establish their grip before releasing the original pair in one continuous motion. Press left palm into right thigh through the ball. Extend right arm and left leg. Alternate without dropping the shoulders."
+  },
+  {
+    "id": "single-arm-kettlebell-gorilla-row",
+    "name": "Single-Arm Kettlebell Gorilla Row",
+    "batch": "J",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Corrected extra elbow before export. Empty hand clears knee and bell travels from centre to ribs. Front angle limits spine detail.",
+    "scores": {
+      "anatomy": 23,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 10,
+      "composition": 5
+    },
+    "score_total": 95,
+    "asset": "assets/guide_single_arm_kettlebell_gorilla_row.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 48734,
+    "sha256": "fe9e6864c0dfccb844431193f0e646ce9ecf6643c6bc4063c6b5ff91eca4b1d7",
+    "source": "source/single-arm-kettlebell-gorilla-row.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1189613,
+    "source_sha256": "d6e38edfafb29d43f27779131d40e69d1cdb4201240d2a30ba0df1e7f2bfe846",
+    "provenance": "OpenAI ImageGen exec-d61d5df0-9f0c-4d79-b436-c154aba2b9ec.png using corrected Bulgarian-reference row exec-c4cc2803-fb5d-4a52-b117-21aff9c55a67.png",
+    "reading_order": "Left to right",
+    "phase_captions": [
+      "Reach straight down between the feet with one hand. Brace and keep the empty hand clear of the leg.",
+      "Draw the elbow back toward the hip and the handle toward the lower ribs. Keep shoulders square."
+    ],
+    "accessible_description": "Stand wide over one kettlebell. Soften the knees and push the hips back with a neutral spine. Reach straight down between the feet with one hand. Brace and keep the empty hand clear of the leg. Draw the elbow back toward the hip and the handle toward the lower ribs. Keep shoulders square. Lower slowly to the start. Set the bell down before switching arms."
+  },
+  {
+    "id": "foot-elevated-single-leg-glute-bridge-dumbbell",
+    "name": "Dumbbell Foot-Elevated Single-Leg Glute Bridge",
+    "batch": "J",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Step and airborne leg persist. Both hands secure the hip load. End-on dumbbell partially obscures the far grip at card size.",
+    "scores": {
+      "anatomy": 23,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 93,
+    "asset": "assets/guide_foot_elevated_single_leg_glute_bridge_dumbbell.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 32278,
+    "sha256": "2e7889bf863a4f6798bacaf643236cbf79d20f1efc41943780a42cc75f2153ea",
+    "source": "source/foot-elevated-single-leg-glute-bridge-dumbbell.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1089455,
+    "source_sha256": "81d1e7d5144118a709ae08e2d912230010daea66ae3ad8538f2443f16a0252ac",
+    "provenance": "OpenAI ImageGen exec-608b7797-897d-4025-8087-a9a2a112bc5f.png using main foot-elevated single-leg bridge",
+    "reading_order": "Left to right",
+    "phase_captions": [
+      "Keep hips lowered and the other knee lifted. Secure one dumbbell across the hip crease with both hands.",
+      "Drive through the planted foot until shoulder, hip and working knee align. Keep the pelvis level."
+    ],
+    "accessible_description": "Lie face up with shoulders grounded and one foot flat on a low nonslip step. Use padding if needed. Keep hips lowered and the other knee lifted. Secure one dumbbell across the hip crease with both hands. Drive through the planted foot until shoulder, hip and working knee align. Keep the pelvis level. Lower slowly with the free foot airborne. Secure the weight before changing sides.",
+    "exercise_id": "foot-elevated-single-leg-glute-bridge",
+    "configuration_id": "dumbbell"
+  },
+  {
+    "id": "v-up",
+    "name": "V-Up",
+    "batch": "J",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Long supine start and clear V finish. Paired limbs overlap in profile. Both shoes remain visible.",
+    "scores": {
+      "anatomy": 23,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 5
+    },
+    "score_total": 94,
+    "asset": "assets/guide_v_up.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 35816,
+    "sha256": "2383ad3a0c7d0b5ce4010d6b004d19c743f26e63d85e878001e84d5c7fd0e523",
+    "source": "source/v-up.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1030094,
+    "source_sha256": "99c326ef107578ab12ff80558c17e5339c6c1f5003562e648f3e8b8e044d65d5",
+    "provenance": "OpenAI ImageGen exec-5b67753a-1a21-432d-9043-b44911be415e.png using Bulgarian split squat likeness",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Lie face up with arms extended overhead and both legs long together.",
+      "Raise the torso and both legs together and reach both hands toward the feet. Balance briefly on the seat."
+    ],
+    "accessible_description": "Clear space overhead and beyond the feet. Use a mat if desired. Lie face up with arms extended overhead and both legs long together. Raise the torso and both legs together and reach both hands toward the feet. Balance briefly on the seat. Lower torso, arms and legs together under control to the floor.",
+    "exercise_id": "foot-elevated-single-leg-glute-bridge",
+    "configuration_id": "dumbbell"
   }
 ]

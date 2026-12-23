@@ -5738,6 +5738,307 @@
         "asset": "../../../app/src/main/res/drawable-nodpi/guide_ski_erg.webp"
       },
       "specification_reference": "ENHANCEMENTS.md"
+    },
+    {
+      "number": 61,
+      "group": "J",
+      "request": "Single-Arm Kettlebell Gorilla Row",
+      "disposition": "new",
+      "existing_ids": [
+        "standing-single-arm-staggered-stance-dumbbell-row",
+        "dumbbell-row"
+      ],
+      "proposed_id": "single-arm-kettlebell-gorilla-row",
+      "rationale": "A wide, square hinge and unsupported pull from between the feet challenge rotation control.",
+      "specification": {
+        "display_name": "Single-Arm Kettlebell Gorilla Row",
+        "aliases": [
+          "One-Arm Gorilla Row",
+          "Unsupported Single-Arm KB Gorilla Row"
+        ],
+        "category": "Strength",
+        "region": "UPPER",
+        "equipment": [
+          "KETTLEBELLS"
+        ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "KETTLEBELLS"
+            ]
+          }
+        ],
+        "training_purposes": [
+          "horizontal pull",
+          "anti-rotation"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "latissimus",
+            "upper_back"
+          ],
+          "secondary": [
+            "biceps",
+            "deltoid_posterior",
+            "forearm_flexors",
+            "obliques",
+            "lower_back",
+            "glute_max",
+            "hamstrings"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ],
+          "side_behavior": "Pulling arm and ipsilateral back work dynamically. Both hips and trunk brace. Show both sides for a complete set."
+        },
+        "measurement": {
+          "profile": "LOAD_REPS",
+          "count": "EACH_SIDE",
+          "load": "TOTAL",
+          "resistance_setting": false,
+          "mode": "WEIGHTED",
+          "simultaneous_implements": 1,
+          "count_definition": "Record repetitions per side, use equal counts for each side.",
+          "load_definition": "Enter the total external load or the single implement weight, excluding bodyweight."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "Intermediate horizontal pull after stable hinging. Account for grip and lumbar fatigue near deadlifts.",
+        "automatic_generation": "manual_only",
+        "analytics": {
+          "comparable_pb": "configuration-specific load/reps",
+          "comparable_weighted_volume": true,
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
+        },
+        "guide": {
+          "overview": "A wide, square hinge and unsupported pull from between the feet challenge rotation control.",
+          "setup": "Stand wide over one kettlebell. Soften the knees and push the hips back with a neutral spine.",
+          "steps": [
+            "Reach straight down between the feet with one hand. Brace and keep the empty hand clear of the leg.",
+            "Draw the elbow back toward the hip and the handle toward the lower ribs. Keep shoulders square.",
+            "Lower slowly to the start. Set the bell down before switching arms."
+          ],
+          "breathing": "Inhale and brace before pulling. Exhale through the pull and inhale on return.",
+          "cues_and_errors": [
+            "Avoid twisting or shrugging.",
+            "Keep the wrist straight and avoid bouncing out of the hinge."
+          ],
+          "safety": "Use a lighter bell or substitute a supported row if floor reach rounds the back.",
+          "progression": "Pause at the ribs before increasing the bell weight.",
+          "regression": "Practise an unloaded hinge then use a lighter bell.",
+          "substitution": "Bench-supported dumbbell row"
+        },
+        "gym_now": "Manual selection after equipment and skill checks. Intermediate horizontal pull after stable hinging. Account for grip and lumbar fatigue near deadlifts."
+      },
+      "artwork": {
+        "status": "author-reviewed, independent review pending",
+        "asset": "assets/guide_single_arm_kettlebell_gorilla_row.webp"
+      }
+    },
+    {
+      "number": 62,
+      "group": "J",
+      "request": "Dumbbell Foot-Elevated Single-Leg Glute Bridge",
+      "disposition": "configuration",
+      "existing_ids": [
+        "foot-elevated-single-leg-glute-bridge"
+      ],
+      "proposed_id": "",
+      "rationale": "One dumbbell adds resistance to the existing floor-supported unilateral bridge.",
+      "specification": {
+        "display_name": "Dumbbell Foot-Elevated Single-Leg Glute Bridge",
+        "aliases": [
+          "Weighted Foot-Elevated Single-Leg Glute Bridge",
+          "Single-Leg Bridge with Dumbbell and Step"
+        ],
+        "category": "Strength",
+        "region": "LOWER",
+        "equipment": [
+          "STABLE_STEP",
+          "DUMBBELLS"
+        ],
+        "equipment_configurations": [
+          {
+            "required": [
+              "STABLE_STEP",
+              "DUMBBELLS"
+            ]
+          }
+        ],
+        "training_purposes": [
+          "unilateral hip extension",
+          "pelvic stability"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "glute_max"
+          ],
+          "secondary": [
+            "hamstrings",
+            "glute_med",
+            "obliques"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ],
+          "side_behavior": "Emphasise the planted side for hip extension. Both sides stabilise the pelvis. Show both sides for the complete set."
+        },
+        "measurement": {
+          "profile": "LOAD_REPS",
+          "count": "EACH_SIDE",
+          "load": "TOTAL",
+          "resistance_setting": false,
+          "mode": "WEIGHTED_BODYWEIGHT",
+          "simultaneous_implements": 1,
+          "count_definition": "Record repetitions per side, use equal counts for each side.",
+          "load_definition": "Enter the total external load or the single implement weight, excluding bodyweight."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "Intermediate hip extension after level unloaded reps. Preserve original beginner eligibility only for the unloaded version.",
+        "automatic_generation": "manual_only",
+        "analytics": {
+          "comparable_pb": "configuration-specific load/reps",
+          "comparable_weighted_volume": true,
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
+        },
+        "guide": {
+          "overview": "One dumbbell adds resistance to the existing floor-supported unilateral bridge.",
+          "setup": "Lie face up with shoulders grounded and one foot flat on a low nonslip step. Use padding if needed.",
+          "steps": [
+            "Keep hips lowered and the other knee lifted. Secure one dumbbell across the hip crease with both hands.",
+            "Drive through the planted foot until shoulder, hip and working knee align. Keep the pelvis level.",
+            "Lower slowly with the free foot airborne. Secure the weight before changing sides."
+          ],
+          "breathing": "Exhale as hips rise and inhale on the descent.",
+          "cues_and_errors": [
+            "Avoid arching the back or rolling the pelvis.",
+            "Keep the knee tracking over the foot and the shoulders grounded."
+          ],
+          "safety": "Keep pressure off the abdomen. Stop if the step or weight shifts.",
+          "progression": "Add a controlled top pause then a small load increase.",
+          "regression": "Remove the weight while retaining the step.",
+          "substitution": "Floor single-leg glute bridge"
+        },
+        "gym_now": "Manual selection after equipment and skill checks. Intermediate hip extension after level unloaded reps. Preserve original beginner eligibility only for the unloaded version."
+      },
+      "artwork": {
+        "status": "author-reviewed, independent review pending",
+        "asset": "assets/guide_foot_elevated_single_leg_glute_bridge_dumbbell.webp"
+      },
+      "configuration_id": "dumbbell"
+    },
+    {
+      "number": 63,
+      "group": "J",
+      "request": "V-Up",
+      "disposition": "new",
+      "existing_ids": [
+        "side-v-up"
+      ],
+      "proposed_id": "v-up",
+      "rationale": "Raise both legs and the torso together in the sagittal plane with long legs throughout.",
+      "specification": {
+        "display_name": "V-Up",
+        "aliases": [
+          "Standard V-Up",
+          "V Ups",
+          "Jackknife Sit-Up"
+        ],
+        "category": "Strength",
+        "region": "FULL",
+        "equipment": [],
+        "equipment_configurations": [
+          {
+            "required": []
+          }
+        ],
+        "training_purposes": [
+          "trunk flexion",
+          "hip flexion"
+        ],
+        "difficulty": "intermediate",
+        "muscle_map": {
+          "primary": [
+            "rectus_abdominis",
+            "hip_flexors"
+          ],
+          "secondary": [
+            "obliques",
+            "quadriceps"
+          ],
+          "stretched": [],
+          "sides": [
+            "LEFT",
+            "RIGHT"
+          ],
+          "side_behavior": "Both sides move together."
+        },
+        "measurement": {
+          "profile": "REPS_ONLY",
+          "count": "STANDARD",
+          "load": "NONE",
+          "resistance_setting": false,
+          "mode": "BODYWEIGHT",
+          "simultaneous_implements": 0,
+          "count_definition": "One bilateral rise and controlled return is one repetition.",
+          "load_definition": "No external load."
+        },
+        "recovery_demand": "moderate",
+        "programme_suitability": "Intermediate core accessory after controlled lowering. Limit hip-flexor fatigue near hard running.",
+        "automatic_generation": "manual_only",
+        "analytics": {
+          "comparable_pb": "strict full-range repetitions",
+          "comparable_weighted_volume": false,
+          "estimated_1rm": false,
+          "strength_working_sets": "actual_logged_strength_sets_only"
+        },
+        "guide": {
+          "overview": "Raise both legs and the torso together in the sagittal plane with long legs throughout.",
+          "setup": "Clear space overhead and beyond the feet. Use a mat if desired.",
+          "steps": [
+            "Lie face up with arms extended overhead and both legs long together.",
+            "Raise the torso and both legs together and reach both hands toward the feet. Balance briefly on the seat.",
+            "Lower torso, arms and legs together under control to the floor."
+          ],
+          "breathing": "Exhale while folding and inhale while lowering.",
+          "cues_and_errors": [
+            "Avoid swinging or forcing toe contact.",
+            "Keep knees comfortably straight. Avoid twisting, alternating or tucking."
+          ],
+          "safety": "Stop before the back arches or the neck strains.",
+          "progression": "Slow the descent and add controlled repetitions.",
+          "regression": "Use a shorter reach and smaller lift.",
+          "substitution": "Dead bug for lower-demand trunk control"
+        },
+        "gym_now": "Manual selection after equipment and skill checks. Intermediate core accessory after controlled lowering. Limit hip-flexor fatigue near hard running."
+      },
+      "artwork": {
+        "status": "author-reviewed, independent review pending",
+        "asset": "assets/guide_v_up.webp"
+      }
+    },
+    {
+      "number": 64,
+      "group": "J",
+      "request": "Medicine Ball Slam",
+      "disposition": "configuration",
+      "existing_ids": [
+        "medicine-ball-slam"
+      ],
+      "proposed_id": "",
+      "rationale": "Existing overhead slam is reps only. Add optional ball load. Retain art and guide.",
+      "artwork": {
+        "status": "existing reuse",
+        "asset": "../../../app/src/main/res/drawable-nodpi/guide_medicine_ball_slam.webp"
+      },
+      "specification_reference": "ENHANCEMENTS.md"
     }
   ]
 }

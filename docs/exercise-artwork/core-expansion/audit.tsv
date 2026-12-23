@@ -59,3 +59,7 @@ number	group	request	disposition	existing_ids	proposed_id	rationale
 58	G	Isometric towel curl	new	dumbbell-curl	isometric-towel-curl	Foot-anchored voluntary elbow-flexion isometric. Record time only. No inferred force or load.
 59	H	Weighted Push-Up equipment	configuration	weighted-push-up		Preserve one ID. Existing vest artwork may be reused if mechanically sound. Add supervised plate art and distinct performance histories.
 60	H	SkiErg measurement	configuration	ski-erg		Measurement enhancement to existing conditioning definition, not new equipment or artwork.
+61	J	Single-Arm Kettlebell Gorilla Row	new	standing-single-arm-staggered-stance-dumbbell-row,dumbbell-row	single-arm-kettlebell-gorilla-row	A wide, square hinge and unsupported pull from between the feet challenge rotation control.
+62	J	Dumbbell Foot-Elevated Single-Leg Glute Bridge	configuration	foot-elevated-single-leg-glute-bridge		One dumbbell adds resistance to the existing floor-supported unilateral bridge.
+63	J	V-Up	new	side-v-up	v-up	Raise both legs and the torso together in the sagittal plane with long legs throughout.
+64	J	Medicine Ball Slam	configuration	medicine-ball-slam		Existing overhead slam is reps only. Add optional ball load. Retain art and guide.

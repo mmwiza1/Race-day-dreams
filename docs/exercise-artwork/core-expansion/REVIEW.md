@@ -12,6 +12,7 @@ All illustrations in this expansion are author-reviewed candidates. Owner visual
 | Towel curl and plate push-up | 2 | [328 × 219 tiles](batches/H-equipment-card.webp) | [Full-resolution tiles](batches/H-equipment-full.webp) |
 | Existing illustrations selected for reuse | 0 | [328 × 219 tiles](batches/reuse-card.webp) | [Full-resolution tiles](batches/reuse-full.webp) |
 | Owner resolutions | 3 | [Cards](batches/I-resolved-card.webp) | [Full](batches/I-resolved-full.webp) |
+| Gym follow-up | 3 | [Cards](batches/J-card.webp) | [Full](batches/J-full.webp) |
 | Original variant batch | 7 prepared earlier | [Card](../variant-review/contact-sheet-card.webp) | [Full](../variant-review/contact-sheet-full.webp) |
 
 The new contact sheets use the approved Bulgarian split squat as the style reference. The reuse sheet preserves current art, including earlier catalogue styles. Card-size tiles are file previews at 328 × 219 pixels. Native application rendering is deferred to integration.
@@ -67,13 +68,23 @@ Scores use anatomy /25, rendering /20, consistency /20, mechanics /20, identity 
 - [Supine Single-Leg Raise](assets/guide_supine_single_leg_raise.webp) — 48,042 bytes, 94/100. Both heels start down. The lower leg stays long and grounded through the lift. Side view overlaps the far arm.
 - [Alternating Cross-Body Medicine Ball Hollow Press](assets/guide_alternating_cross_body_medicine_ball_hollow_press.webp) — 59,780 bytes, 92/100. Opposite contacts reverse around a shared contact frame. Overhead view shows the handoff better than shoulder elevation. Cue elevation in text.
 
+## Gym follow-up
+
+Tiles run left to right in table order. All three masters are native 1536 × 1024. Checked individual 1200 × 800 exports and 328 × 219 previews. Claude review pending.
+
+| Guide | Bytes | Score | Visual evidence |
+| --- | ---: | ---: | --- |
+| [Single-Arm Kettlebell Gorilla Row](assets/guide_single_arm_kettlebell_gorilla_row.webp) | 48,734 | 95 | Corrected extra elbow before export. Empty hand clears knee and bell travels from centre to ribs. Front angle limits spine detail. |
+| [Dumbbell Foot-Elevated Single-Leg Glute Bridge](assets/guide_foot_elevated_single_leg_glute_bridge_dumbbell.webp) | 32,278 | 93 | Step and airborne leg persist. Both hands secure the hip load. End-on dumbbell partially obscures the far grip at card size. |
+| [V-Up](assets/guide_v_up.webp) | 35,816 | 94 | Long supine start and clear V finish. Paired limbs overlap in profile. Both shoes remain visible. |
+
 ## Asset footprint
 
 | Scope | Guide assets | WebP bytes | Mean WebP bytes | Lossless master bytes |
 | --- | ---: | ---: | ---: | ---: |
-| This expansion | 41 | 1,736,718 | 42,359 | 63,496,921 |
-| Entire PR including Group A | 48 | 2,022,630 | 42,138 | 73,416,010 |
+| This expansion | 44 | 1,853,546 | 42,126 | 66,806,083 |
+| Entire PR including Group A | 51 | 2,139,458 | 41,950 | 76,725,172 |
 
-The expansion review sheets contribute 4,984,462 development-only bytes. Reused production files add zero bytes. Integration would add roughly 2.02 MB of WebP payload to each of the APK and IPA before packaging overhead, or 1.74 MB beyond Group A. These are byte estimates from the files, with no builds or measured package-size changes. Development masters and review sheets remain outside production resources.
+The expansion review sheets contribute 5,151,516 development-only bytes. Reused production files add zero bytes. Integration would add roughly 2.14 MB of WebP payload to each of the APK and IPA before packaging overhead, or 1.85 MB beyond Group A. These are byte estimates from the files, with no builds or measured package-size changes. Development masters and review sheets remain outside production resources.
 
 [Candidate register](candidate-register.json) · [Artwork sizes, hashes and provenance](artwork.json) · [Handover](HANDOVER.md)
