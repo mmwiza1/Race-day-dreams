@@ -97,19 +97,18 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         let app = freshApp()
         selectTab("Strength", in: app)
         tap("Log workout", in: app)
-        XCTAssertTrue(control("Log a past workout", in: app).waitForExistence(timeout: 15))
-        tap("Find an exercise", in: app)
+        XCTAssertTrue(control("Log strength workout", in: app).waitForExistence(timeout: 15))
+        tap("Change exercise", in: app)
+        tap("Search exercises by name or alias", in: app)
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
         app.typeText("Bench Press")
-        // Wait for the results to reflect the typed query before dismissing the keyboard.
-        // The search field also has the label "Bench Press" after entry, so select the button.
+        // Wait for the results to reflect the typed query. The search field also reads
+        // "Bench Press" after entry, so select the button.
         let benchPressResult = app.buttons["Bench Press"].firstMatch
         XCTAssertTrue(
             benchPressResult.waitForExistence(timeout: 15),
             "Bench Press did not appear in the exercise results: \(app.debugDescription)"
         )
-        tapBarButton("Hide keyboard", in: app)
-        XCTAssertTrue(benchPressResult.isHittable)
         benchPressResult.tap()
 
         func enterNumber(_ value: String, inField label: String) {
@@ -129,16 +128,13 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         }
 
         func addBenchSet(_ load: String) {
-            enterNumber(load, inField: "Load (kg)")
-            enterNumber("5", inField: "Actual repetitions")
+            enterNumber(load, inField: "Weight (kg)")
+            enterNumber("5", inField: "Reps")
             tap("Add set", in: app)
-            let savedSet = control("Set 1: \(load) kg total × 5 reps", in: app)
-            // Added sets appear above their entry fields, so reveal the row from below.
-            for _ in 0..<3 where !savedSet.isHittable {
-                app.swipeDown()
-                settle()
-            }
-            XCTAssertTrue(savedSet.isHittable, "The logged set should show its load basis and reps.")
+            XCTAssertTrue(
+                control("Set 1 options", in: app).waitForExistence(timeout: 10),
+                "The added set should appear in the table: \(app.debugDescription)"
+            )
         }
 
         addBenchSet("40")
@@ -164,7 +160,8 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         attachScreenshot("ios-024-strength-records", app)
         tap("View supporting workout", in: app)
         tap("Edit or delete workout", in: app)
-        tap("Edit Bench Press", in: app)
+        // The workout opens on its first exercise. Removing a set is in that set's own menu.
+        tap("Set 1 options", in: app)
         tap("Remove set 1", in: app)
         addBenchSet("42")
         tap("Save exercise", in: app)

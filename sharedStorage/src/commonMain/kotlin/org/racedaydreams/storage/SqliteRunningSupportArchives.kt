@@ -1,6 +1,7 @@
 package org.racedaydreams.storage
 
 import kotlinx.serialization.json.*
+import org.racedaydreams.domain.execution.WorkoutExecutionEngine.Step
 import org.racedaydreams.domain.polish.CustomWorkout
 import org.racedaydreams.domain.support.DreamRoutes
 import org.racedaydreams.domain.time.Instant
@@ -197,6 +198,65 @@ class SqliteRunningSupportArchives(private val database: SqlDatabase) {
                 )
             }
             .take(limit)
+    }
+
+    /** A structured run's preserved prescription and what the recorder observed of it. */
+    data class StructuredRun(
+        val mode: String,
+        val interrupted: Boolean,
+        val steps: List<Step>,
+        val events: List<Event>,
+        val goalMetres: Double?,
+        val raceName: String?,
+        val targetSeconds: Long?,
+        val predictionLow: Long?,
+        val predictionHigh: Long?,
+    ) {
+        data class Event(
+            val type: String,
+            val step: Int,
+            val activeMillis: Long,
+            val metres: Double,
+        )
+    }
+
+    /** [recordId] is the run's own record. Null when it was not a structured run. */
+    fun structuredRun(recordId: String): StructuredRun? =
+        database
+            .query(
+                "SELECT payload FROM coach_support WHERE kind='execution' AND id=?",
+                listOf(SqlValue.Text(recordId)),
+            )
+            .singleOrNull()
+            ?.single()
+            ?.sqlText()
+            // An unreadable plan must not take the recorded run off the screen with it.
+            ?.let { runCatching { structuredRun(StoredJson.objectValue(it)) }.getOrNull() }
+
+    private fun structuredRun(payload: JsonObject): StructuredRun {
+        fun present(key: String) = payload[key] != null && payload[key] != JsonNull
+        fun long(key: String) = if (present(key)) SupportPayloadJson.long(payload, key) else null
+        return StructuredRun(
+            SupportPayloadJson.text(payload, "mode"),
+            present("interrupted") && SupportPayloadJson.bool(payload, "interrupted"),
+            SupportPayloadJson.steps(payload),
+            if (!present("events")) emptyList()
+            else
+                SupportPayloadJson.array(payload, "events", 2000).map {
+                    val event = it.jsonObject
+                    StructuredRun.Event(
+                        SupportPayloadJson.text(event, "type"),
+                        SupportPayloadJson.integer(event, "step"),
+                        SupportPayloadJson.long(event, "active"),
+                        SupportPayloadJson.number(event, "metres"),
+                    )
+                },
+            if (present("goalMetres")) SupportPayloadJson.number(payload, "goalMetres") else null,
+            if (present("raceName")) SupportPayloadJson.text(payload, "raceName") else null,
+            long("targetSeconds"),
+            long("predictionLow"),
+            long("predictionHigh"),
+        )
     }
 
     fun recordingMode(recordId: String): String? =

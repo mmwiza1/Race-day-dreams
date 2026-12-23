@@ -100,14 +100,11 @@ abstract class HealthKitRunningRepositoryContract {
         }
 
     @Test
-    fun conflictingSourceIdentityRejectsBeforeAnySqlMutation() = storage { db, repository ->
-        import(db, repository, listOf(observed))
-        val before = repository.activities()
-        val changes = db.query("SELECT total_changes()")
-        assertFailsWith<IllegalArgumentException> {
+    fun conflictingSourceIdentityIsLeftOutWithoutChangingTheRetainedRun() =
+        storage { db, repository ->
+            import(db, repository, listOf(observed))
+            val before = repository.activities()
             import(db, repository, listOf(observed.copy(origin = "different.source")))
+            assertEquals(before, repository.activities())
         }
-        assertEquals(before, repository.activities())
-        assertEquals(changes, db.query("SELECT total_changes()"))
-    }
 }

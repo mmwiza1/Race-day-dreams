@@ -243,6 +243,7 @@ class SharedAppleHealthGateway(
             }
         var changes = RunningImportChanges()
         var contradictory = 0
+        var bodyLeftOut = 0
         val count =
             withContext(applicationIoDispatcher()) {
                 database.transaction {
@@ -272,15 +273,16 @@ class SharedAppleHealthGateway(
                             changes = RunningImportChanges(added, saved.edited, saved.removed)
                             reconciled.batch
                         }
-                    bodyImport.merge(heights, weights)
+                    bodyLeftOut = bodyImport.merge(heights, weights).skipped
                     batch?.upserts()?.size ?: 0
                 }
             }
-        skipped += contradictory
+        skipped += contradictory + bodyLeftOut
         val summaries =
             listOfNotNull(
                 if (wantWorkouts) "$count available workouts (${changes.added} new)" else null,
-                if (metrics.isNotEmpty()) "${heights.size + weights.size} body measurements"
+                if (metrics.isNotEmpty())
+                    "${heights.size + weights.size - bodyLeftOut} body measurements"
                 else null,
             )
         // No authoritative-window fields: a visible-only read cannot prove complete coverage.

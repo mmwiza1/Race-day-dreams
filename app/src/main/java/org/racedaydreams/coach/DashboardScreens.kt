@@ -97,11 +97,6 @@ import org.racedaydreams.domain.UnitSystem
         }
     )
 }
-fun exerciseMatches(state:CoachUiState,query:String):List<StrengthExercise>{
-    val recent=state.strengthSessions.sortedByDescending{it.startedAt()}.flatMap{it.exercises().map{it.exercise().id()}}.distinct()
-    val inUse=recent+state.exerciseChoices.filter{it.favourite()}.map{it.exerciseId()}
-    return ExerciseSearch.search(ExerciseCatalog.selectable(state.exercises,inUse),query,state.exerciseChoices.filter{it.favourite()}.map{it.exerciseId()}.toSet(),recent,state.exerciseChoices.filter{it.archived()}.map{it.exerciseId()}.toSet()).filter{candidate->query.isNotBlank()||state.exerciseExclusions.none{it.exerciseId()==candidate.id()}}
-}
 @Composable
 fun ExerciseBrowser(
     state: CoachUiState,

@@ -24,6 +24,9 @@ import org.racedaydreams.domain.recording.RunTroubleshooting
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.storage.SqliteRecordingStaging
 import platform.Foundation.NSThread
+import platform.Foundation.NSURL
+import platform.UIKit.UIApplication
+import platform.UIKit.UIApplicationOpenSettingsURLString
 
 /** One owner per application. Call commands from the application's main scope. */
 class AppleRunRecorder(
@@ -153,7 +156,14 @@ class AppleRunRecorder(
         mutablePermission.value = location.canStart()
     }
 
-    fun requestLocationPermission() = location.requestPermission()
+    /** iOS shows its question once; after that only iPhone Settings can change the answer. */
+    fun requestLocationPermission() {
+        if (location.canAsk()) location.requestPermission()
+        else
+            NSURL.URLWithString(UIApplicationOpenSettingsURLString)?.let {
+                UIApplication.sharedApplication.openURL(it, emptyMap<Any?, Any>(), null)
+            }
+    }
 
     fun preciseLocationGranted(): Boolean? = location.preciseLocationGranted()
 

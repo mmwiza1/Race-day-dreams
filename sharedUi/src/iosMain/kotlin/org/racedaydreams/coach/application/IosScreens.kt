@@ -22,7 +22,7 @@ import org.racedaydreams.coach.*
 import org.racedaydreams.coach.activity.SharedShoesScreen
 import org.racedaydreams.coach.health.appleHealthStatusText
 import org.racedaydreams.coach.strength.SharedHistoricalPbScreen
-import org.racedaydreams.coach.strength.SharedHistoricalStrengthLog
+import org.racedaydreams.coach.strength.SharedHistoricalStrengthForm
 import org.racedaydreams.coach.strength.SharedStrengthAnalyticsScreen
 import org.racedaydreams.coach.strength.SharedStrengthRecordsScreen
 import org.racedaydreams.coach.strength.SharedTrainingRecoveryContent
@@ -562,47 +562,60 @@ internal fun IosRouteScreen(
             else
                 key(route.activityId) {
                     val draft = remember { session.gym.historicalLogDraft(route.activityId) }
-                    SharedHistoricalStrengthLog(
-                        exercises = state.exercises,
-                        unit = state.massUnit,
-                        editing = editing,
-                        today = AppleCalendarDates.today(),
-                        dateField = { value, change ->
-                            AppleDateField(
-                                "Session date",
-                                "Session date (YYYY-MM-DD)",
-                                value,
-                                change,
-                            )
-                        },
-                        dateLabel = AppleCalendarDates::label,
-                        decimal = { it.toString().removeSuffix(".0") },
-                        newId = { NSUUID().UUIDString },
-                        now = { AppleRecordingClock.now() },
-                        busy = state.busy,
-                        save = { workout ->
-                            session.services.strength.saveStrength(
-                                workout,
-                                {
-                                    draft.clear()
-                                    nav.back()
-                                },
-                            )
-                        },
-                        delete =
-                            editing?.let { workout ->
-                                {
-                                    session.services.strength.deleteStrength(workout.id()) {
-                                        draft.clear()
-                                        nav.back(
-                                            skipPrevious = IosRoute.StrengthRecord(workout.id())
-                                        )
-                                    }
-                                }
+                    val saved = {
+                        draft.clear()
+                        nav.back()
+                    }
+                    CoachPage {
+                        SharedHistoricalStrengthForm(
+                            state = state,
+                            editing = editing,
+                            day = AppleCalendarDates.today(),
+                            newId = { NSUUID().UUIDString },
+                            now = { AppleRecordingClock.now() },
+                            dateField = { value, change ->
+                                AppleDateField(
+                                    "Session date",
+                                    "Session date (YYYY-MM-DD)",
+                                    value,
+                                    change,
+                                )
                             },
-                        back = { nav.back() },
-                        draft = draft,
-                    )
+                            exercisePicker = { selected, label, chip, choose ->
+                                ExercisePicker(
+                                    state,
+                                    selected,
+                                    choose,
+                                    label,
+                                    showExclusionNotice = true,
+                                    modifier = if (chip) Modifier else Modifier.fillMaxWidth(),
+                                    chip = chip,
+                                )
+                            },
+                            setUnit = { session.services.settings.setting("mass.unit", it.name) },
+                            save = { workout ->
+                                // A workout logged for a planned day stays with that day when
+                                // edited.
+                                session.services.strength.saveStrength(
+                                    workout,
+                                    saved,
+                                    editing?.let { state.strengthPlannedDates[it.id()] },
+                                )
+                            },
+                            delete =
+                                editing?.let { workout ->
+                                    {
+                                        session.services.strength.deleteStrength(workout.id()) {
+                                            draft.clear()
+                                            nav.back(
+                                                skipPrevious = IosRoute.StrengthRecord(workout.id())
+                                            )
+                                        }
+                                    }
+                                },
+                            draft = draft,
+                        )
+                    }
                 }
         }
         is IosRoute.Activity -> AppleRunDetails(session, route.activityId, presenter)
