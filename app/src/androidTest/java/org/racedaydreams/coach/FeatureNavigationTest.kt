@@ -132,6 +132,9 @@ class FeatureNavigationTest {
                 "shoes",
                 "settings",
                 "settings/storage",
+                "settings/widgets",
+                "settings/widgets/standard",
+                "settings/widgets/{id}",
                 "health-intelligence",
             )
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
