@@ -15,7 +15,17 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.31 Product Maturity, 14B complete, awaiting owner review
+## Current checkpoint — 0.31 Product Maturity, 14C.1 complete, awaiting the owner's choice of widget design
+
+- 14A and 14B are approved. 14C.1 (widget research and design) changed no production code. Read
+  `docs/product-maturity-0.31/CHECKPOINT_14C1_REPORT.md`, then `WIDGET_DESIGN_PROPOSALS.md` (pictures, decisions),
+  `WIDGET_DATA_CONTRACT.md`, `WIDGET_PLATFORM_FEASIBILITY.md` and `WIDGET_IMPLEMENTATION_PLAN.md`.
+- Previews: `tools/widget-preview/run.sh docs/product-maturity-0.31/widget-previews` (separate project, never shipped).
+- Keep the Android class names `SmallTrainingWidget` and `MediumTrainingWidget`, or placed widgets disappear.
+- **Next:** owner review. Do not begin 14C.2 or 14D, change the version, run release CI, merge or publish without
+  approval.
+
+### Still true from 14B
 
 - Draft [PR #90](https://github.com/mmwiza1/Race-day-dreams/pull/90), branch `feature/0.31-product-maturity`, one PR
   for 14A to 14E, all commits `[skip ci]`. Version, schema (21) and backup format (15) unchanged.
@@ -30,8 +40,6 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   in `scripts/upgrade-fixture.json`. A screen showing many days uses `sharedCalendarDays`.
 - For 14E: the upgrade start-check proposal is in `TEST_RELIABILITY_REGISTER.md`.
 - Codex's PR #87 (catalogue and artwork) is separate; leave it alone.
-- **Next:** owner review. Do not begin 14C, change the version, run release CI, merge or publish without
-  approval. 14C needs approval of real rendered pictures before any widget code changes.
 
 ## Previous checkpoint — 0.30.0-test1 / 45 published and verified
 

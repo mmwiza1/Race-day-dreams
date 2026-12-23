@@ -7,8 +7,9 @@ Make Race Day Dreams more dependable and easier to maintain, not larger. One bra
 | Checkpoint | Work | State |
 | --- | --- | --- |
 | 14A | Architecture, debt, test isolation, upgrade data, baselines | Approved |
-| 14B | iPhone parity, diagnostics, reliability: CHECKPOINT_14B_REPORT.md | Done, awaiting review |
-| 14C | Widget redesign, with approval of real pictures first: WIDGET_ARCHITECTURE_REVIEW.md | Proposed |
+| 14B | iPhone parity, diagnostics, reliability: CHECKPOINT_14B_REPORT.md | Approved; Apple build and tests still required in 14E |
+| 14C.1 | Widget research and design: CHECKPOINT_14C1_REPORT.md | Done, awaiting the owner's choice of design |
+| 14C.2 | Building the chosen widgets: WIDGET_IMPLEMENTATION_PLAN.md | Proposed |
 | 14D | Plate calculator, glossary, colour grades: QUALITY_OF_LIFE_PROPOSALS.md | Proposed |
 | 14E | CI, release page, full validation, publication: CI_AND_RELEASE_IMPROVEMENT_PLAN.md | Proposed |
 
@@ -17,3 +18,6 @@ cloud sync, accounts, social features, payments and a full redesign.
 
 **Rules:** no version change, full CI, merge or publication before 14E is approved. No database change without
 a written reason first; 14A and 14B made none (schema 21, backup format 15).
+
+**0.32 investigation backlog:** health trends on iPhone, and saving runs to Apple Health (write permission, duplicates
+with other apps, needs a real iPhone).
