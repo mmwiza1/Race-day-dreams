@@ -20,8 +20,8 @@ import java.util.Objects;
 
 /**
  * One shared SQLite transaction owns choice history, indexed targets and the coaching projection.
- * Choices are read and made by the shared {@code SqliteGymAssociations} (0.31 14A); Android's backup
- * handling remains here.
+ * Choices are read and made by the shared {@code SqliteGymAssociations} (0.31 14A); Android's
+ * backup handling remains here.
  */
 public final class SqliteGymAssociationRepository extends SqliteStoreAccess
         implements GymAssociationRepository {
