@@ -36,6 +36,8 @@ import java.util.Set;
 /**
  * Typed gym staging on the shared SQLite connection. Set/event rows are append-only; a list query
  * never decodes them. Completed training evidence and its original association commit together.
+ * Live workouts are stored by the shared {@code SqliteGymExecutions}, as on iPhone (0.31 14A); only
+ * Android's backup export, validation and restore of these tables remain here.
  */
 public final class SqliteGymExecutionRepository extends SqliteStoreAccess
         implements GymExecutionRepository {

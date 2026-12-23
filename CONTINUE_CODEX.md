@@ -15,7 +15,20 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.30.0-test1 / 45 published and verified
+## Current checkpoint — 0.31 Product Maturity, 14A complete, awaiting owner review
+
+- Draft [PR #90](https://github.com/mmwiza1/Race-day-dreams/pull/90), branch `feature/0.31-product-maturity`, one PR
+  for 14A to 14E, all commits `[skip ci]`. Version, schema (21) and backup format (15) unchanged.
+- Read `docs/product-maturity-0.31/`: `CHECKPOINT_14A_REPORT.md` first, then `IMPLEMENTATION_PLAN.md`.
+- Android's live gym saving and session matching now use the shared storage. Fix them there, not in Java.
+- Android tests clear the database with `TestDatabase.reset`, never `deleteDatabase`.
+- A new table must be listed in `scripts/upgrade-fixture.json`, and seeded in `UpgradePathTest` where possible.
+- A screen that shows many days uses `sharedCalendarDays`, not `sharedCalendarEntries` in a loop.
+- Codex's PR #87 (catalogue and artwork) is separate; leave it alone.
+- **Next:** owner review. Do not begin 14B, change the version, run release CI, merge or publish without
+  approval. 14C needs approval of real rendered pictures before any widget code changes.
+
+## Previous checkpoint — 0.30.0-test1 / 45 published and verified
 
 - PR #86 merged as `25adabc31`; PR #88 (release notes only) as `07faa8469`, the published commit. `main` run
   51191177861 published the Latest Development Build after the signed 44 → 45 upgrade passed (68 rows, every
@@ -27,14 +40,11 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   carried-over items (USER-BUG-001, Android 17, GPS permission, widgets, iOS widget distribution, device
   accessibility and performance, iOS recording recovery, Apple CI reliability debt). PA26-003 and PA26-004
   stay Mitigated.
-- Test debt: 23 Android test files delete the database file directly, so a late background read can crash the
-  next test. Clear through the shared database instead.
 - Before merging a release, run `python3 scripts/test-release-notes.py`: it renders the current notes.
 - A schema or coaching-policy change needs the Android `data` package, the Java suites and
   `scripts/test-android-gate.py` run as well: each caught something here that the JVM tests did not.
 - GitHub often has no free macOS runner; an Apple job cancelled with "not acquired by Runner" is re-run on the
   same commit.
-- **Next:** await owner device checks and instructions. Do not begin 0.31 without authorisation.
 
 ## Previous checkpoint — 0.29.0-test1 / 44 published and verified
 

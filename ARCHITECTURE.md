@@ -649,3 +649,13 @@ Detail: `docs/hybrid-coaching-0.30/ARCHITECTURE_NOTES.md`.
   so nothing is stored twice.
 - **Upgrade check.** `upgrade-snapshot.py match-schema` returns a newer seed to the published app's
   schema before the signed upgrade runs. Extend `UpgradePathTest` whenever a table is added.
+
+## 0.31 product maturity contracts
+
+- **Gym storage.** `SqliteGymExecutions` and `SqliteGymAssociations` are the only code that stores live
+  workouts and session matches, on both platforms. Android's `SqliteGymExecutionRepository` and
+  `SqliteGymAssociationRepository` pass calls to them and keep only Android's backup reading and writing.
+- **Calendar.** `CalendarData.RecordedRuns` reads the run history once; `sharedCalendarDays` serves any run
+  of days from it.
+- **Upgrade data.** `scripts/upgrade-fixture.json` names every table as seeded, or not and why. The upgrade
+  check and `test-upgrade-snapshot.py` fail for a table that is missing from it.
