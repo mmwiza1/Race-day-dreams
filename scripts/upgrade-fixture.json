@@ -1,12 +1,16 @@
 {
   "about": "What the upgrade check stores before updating. See docs/product-maturity-0.31/RELEASE_FIXTURE_PLAN.md.",
   "database": "racedaydreams.db",
-  "preferences": [],
+  "preferences": [
+    "appearance.xml",
+    "health-sync-state.xml"
+  ],
   "seeded": {
     "activities": "Runs from two sources and the GPS recording",
     "activity_annotations": "Notes and corrections on a run",
     "availability_day": "Availability day",
     "baseline_state": "Baseline state",
+    "best_efforts": "Best efforts taken from the GPS recording",
     "body_guidance_preferences": "Body guidance preferences",
     "body_heights": "A height",
     "climbing_preferences": "Climbing preferences",
@@ -58,7 +62,6 @@
   },
   "notSeeded": {
     "assessment_results": "Planned for 14E: a completed fitness assessment.",
-    "best_efforts": "Planned for 14E: a best effort taken from a recorded run.",
     "preserved_best_efforts": "Only a restore of an older backup writes it.",
     "coach_proposals": "Planned for 14E: a pending running plan adjustment.",
     "run_feedback": "Planned for 14E: feedback on a recorded run.",
