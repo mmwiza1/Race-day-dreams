@@ -18,7 +18,7 @@ For implementation work:
 For owner-authorised feature releases, deliver the whole agreed scope, pass all mandatory
 software/visual gates on the exact final PR head, then mark ready and merge automatically using
 the established repository convention. A draft is a development state, not final delivery.
-Verify the actual merged main tree and post-merge CI, and verify the corresponding rolling
+Verify the actual merged main tree, evidence equivalence and outstanding release-specific checks, and verify the corresponding rolling
 Latest Development Build APK, version, commit and checksum before claiming publication.
 Do not request another approval solely for an already authorised merge. A later explicit manual-
 review instruction overrides this default. Never bypass branch protection, force a merge, merge
@@ -30,15 +30,26 @@ Small repository-maintenance/documentation updates may be made directly by the r
 
 When `CONTINUE_CODEX.md` is present, treat its generic continuation rules as permanent and its active-release section as the authoritative current scope. Always inspect live repository state before following checkpoint SHAs or version numbers recorded there.
 
+## Risk-based validation and evidence reuse — permanent owner policy (23 December 2026)
+
+**Test the code, not the branch.** Applies to all platforms, shared modules, coaching simulations, database, accessibility and screenshot checks, and all future work. This supersedes earlier blanket full-matrix and repeated post-merge testing instructions.
+
+- Assess affected functionality and dependencies before choosing tests; document required, reused and not-applicable checks with reasons. Run native iOS simulator tests only when iOS functionality changes, including shared behaviour or relevant native/build/resource changes. Android-only, documentation and artwork-only changes do not require iOS simulator tests if impact assessment establishes no iOS behavioural change. Catalogue changes using unchanged supported functionality need relevant catalogue/rendering checks, not an automatic simulator suite.
+- Run applicable final regression gates once before merge. Reuse successful evidence across commits and merges only after verifying equivalence of relevant source, resources, dependencies/lockfiles, build and test configuration, test inputs and relevant environment assumptions. Record tested SHA, run/job links, scope, outcomes and equivalence comparison against the release SHA. A different SHA alone is not a reason to repeat tests. Missing, incomplete, stale or incompatible evidence requires affected checks to run.
+- Retry only failed or infrastructure-cancelled jobs where possible; preserve unaffected successful evidence. Investigate genuine failures and retest fixes; never hide failures, weaken assertions, mislabel skipped checks as passed or bypass branch protection.
+- Keep release-specific checks: actual merged source identity, version and artifact provenance, required platform builds, production signing/non-debuggable checks, applicable signed upgrade/migration/backup checks, checksums, release notes and published asset/alias verification. Reuse build artifacts only with verified provenance and compatibility. Physical-device acceptance remains distinct.
+- Maintain an evidence ledger in release handovers: check, applicability, tested SHA/run, result, reuse justification, remaining checks and limitations. Use Linux for suitable platform-independent checks. Do not trigger redundant full CI solely because a merge occurred.
+- Existing workflow gates remain enforced until a separately validated workflow change implements this policy safely. Do not disable required checks or claim automation has changed merely because documentation has changed.
+
 ## Efficient implementation and validation — standing owner policy
 
 **Use the smallest safe workflow for the actual request.** Follow [docs/DEVELOPMENT_WORKFLOW.md](docs/DEVELOPMENT_WORKFLOW.md) for scope tiers, targeted development testing, CI staging and prompt conventions. It applies to future Codex sessions, including resumes. The latest explicit owner instruction overrides a default tier.
 
 - **Small** (copy, labels, README, narrowly scoped spacing): inspect affected files and nearby tests, make one focused change, run relevant fast validation. Do not expand into an app-wide audit, version bump, new APK release, screenshot regeneration or exhaustive device matrix unless the requested deliverable, code impact or final release gate genuinely requires it.
 - **Medium** (one screen or contained feature): test the affected flow and dependencies first; review changed screens and accessibility. Expand scope only for discovered coupling or failures.
-- **Major/risky** (GPS, training rules, Health Connect, persistence/migration, backup/retention, permissions, concurrent operations, iOS architecture): use checkpoints, targeted regression suites and the full established release matrix.
+- **Major/risky** (GPS, training rules, Health Connect, persistence/migration, backup/retention, permissions, concurrent operations, iOS architecture): use checkpoints, targeted regression suites and the applicable release matrix under the risk-based policy above.
 - Avoid repeatedly rereading the entire codebase, rerunning unchanged successful tests, or pushing frequent intermediate commits that each start expensive CI. Prefer one coherent implementation pass and focused local fixes. After an expensive failure, reproduce the specific failing tests before launching the matrix again.
-- **Never trade away safety or source integrity:** exact-head required CI, schema/backup checks where applicable, real screenshot/source validation for modified UI, and green post-merge release validation remain mandatory for owner-authorised releases. The existing CI workflow may still run on every PR push until its separate optimization is safely implemented; wording alone does not change GitHub Actions.
+- **Never trade away safety or source integrity:** applicable source-bound CI evidence, schema/backup checks where applicable, real screenshot/source validation for modified UI, and release-specific post-merge verification remain mandatory for owner-authorised releases. The existing CI workflow may still run on every PR push until its separate optimization is safely implemented; wording alone does not change GitHub Actions.
 - **Do not bundle unrelated tasks** simply to fill out a release. An ordinary small change is not automatically a new test APK release. Group small fixes into an explicitly requested patch when practical. Preserve the established owner-authorised PR merge/publish policy when a release is requested.
 
 ## Mandatory CI batching — permanent owner policy (9 December 2026)
@@ -47,10 +58,10 @@ Applies to all AI development agents, all release plans and resumed sessions. Th
 
 - During implementation checkpoints, run focused local tests and relevant regression checks only. Major scope does not by itself justify a full matrix at each checkpoint.
 - Save coherent checkpoint commits and handover documentation to the existing draft PR using the established CI-skip mechanism where applicable. Do not change workflows to bypass checks.
-- Consolidate the full Android API 28/35/36 matrix, optimised Android, Apple shared and iOS UI/device builds, canonical screenshots and other mandatory release checks into one final integration batch on the completed release source before merge.
+- Consolidate applicable Android API 28/35/36, optimised Android, Apple shared and iOS UI/device builds, canonical screenshots and other required checks into one final integration batch before merge; select and reuse evidence under the risk-based policy above.
 - If earlier remote CI is genuinely necessary because targeted validation cannot be performed locally, explain the reason and obtain explicit owner approval first.
 - Fix failures with targeted reproduction before rerunning affected required gates. Never weaken tests, bypass required checks or merge red/pending CI.
-- Preserve exact-head pre-merge verification, required post-merge CI, production-signed pre-publication upgrade verification and artifact checks. These are release gates, not intermediate checkpoint tests.
+- Preserve source-bound pre-merge evidence, post-merge equivalence and release-specific verification, production-signed pre-publication upgrade verification and artifact checks. These are release gates, not intermediate checkpoint tests.
 - Every implementation plan and handover must reflect this policy. A checkpoint is not a release. Only an explicit owner instruction may override this batching rule.
 - **Release merges (permanent, 0.28):** when merging a release PR, always supply an explicit, clean merge commit title and body with no CI-skip marker. Never accept the default squash message, which inherits `[skip ci]` from checkpoint commits and stops the `main` publication pipeline (this happened in 0.26.2 and 0.27). After merging, confirm that the `main` push run of the Android workflow has started before reporting the merge.
 
