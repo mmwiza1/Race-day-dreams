@@ -19,6 +19,7 @@ New widgets you can set up your way, three small training tools, and an iPhone a
 
 ## Fixes
 
+- Clearing your data could, rarely, crash the app if it was still saving in the background.
 - iPhone: Apple Health imports carry on when one workout can't be read, and older workouts can be imported.
 - iPhone: a run that was interrupted is offered back, and a damaged one no longer stops the others.
 - iPhone: turning location back on is noticed without restarting the app.

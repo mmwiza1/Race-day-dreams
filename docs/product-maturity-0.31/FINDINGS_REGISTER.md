@@ -14,8 +14,8 @@ Original texts: technical audit `619465d6:docs/post-0.26-product-assurance/`, in
 | PA26-014 | Low | F26-17 meant two things in the 0.26 register | The second meaning is now F26-30, with a note | Resolved | 14A | One meaning per number | – |
 | PA26-018 | Medium (debt) | Android and iPhone had separate code for the same strength jobs: live workout storage, and the past-workout form | Storage shared in 14A. One form since 14B (`SharedHistoricalStrengthForm.kt`); both old ones are gone | Resolved | 14A, 14B | One form on both platforms, with the Android form tests passing | Android's Java backup reader for this data remains (TD-02) |
 | PA26-019 | Medium | iPhone's past-workout log could not mark a drop set, copy earlier sets, use the last weights, swap an exercise or edit session details | All present, from the one form. HISTORICAL_STRENGTH_PARITY_REPORT.md | Resolved in shared code; not yet run on iPhone | 14B | The same jobs work on both, from one form | Simulator test updated for 14E |
-| PA26-021 | Low | The version is written many times in `android.yml` | Reproduced: 8 artifact names still say `0.30.0-test1` | Outstanding | 14E | One place to change; names derived from it | The gate test pins today's text and must change too |
-| PA26-022 | Low | CI fails for outside reasons: rate limits, download timeouts, empty bot runs | Reproduced in the 0.30 release (a Gradle download timeout, three cancelled Apple jobs) | Outstanding | 14E | Downloads retried or cached; causes told apart from real failures | GitHub's macOS supply is outside our control |
+| PA26-021 | Low | The version is written many times in `android.yml` | The version lives in `app/build.gradle`; workflows contain none, and a test enforces it | Automated validation passed | 14E | One place to change; names derived from it | The gate test pins today's text and must change too |
+| PA26-022 | Low | CI fails for outside reasons: rate limits, download timeouts, empty bot runs | Downloads are retried a fixed number of times; cheap release checks run first; only failed jobs are repeated. RELEASE_ENGINEERING.md | Mitigated | 14E | Downloads retried or cached; causes told apart from real failures | GitHub's macOS supply is outside our control |
 | PA26-023 | Medium | iPhone lacks programme adjustment proposals, the long-run durability card, health trends and saving runs to Apple Health | Proposals and durability card added. The other two are documented exclusions for 0.31 | Mitigated | 14B | Equivalent iPhone behaviour or a documented exclusion | Both in the 0.32 investigation backlog. Saving to Apple Health needs write permission and a real iPhone; APPLE_HEALTH_AND_RECORDING_RELIABILITY.md |
 
 ## Carried-over items
@@ -32,7 +32,7 @@ Original texts: technical audit `619465d6:docs/post-0.26-product-assurance/`, in
 | iPhone recording recovery | Requires physical-device verification | Time-only saving fixed in 0.27. Five more defects fixed in 14B: APPLE_HEALTH_AND_RECORDING_RELIABILITY.md | Real iPhone |
 | iPhone diagnostics | Resolved in software | Events are kept and exported since 14B; APPLE_DIAGNOSTICS_SPECIFICATION.md | Simulator in 14E, then a real iPhone |
 | Apple CI reliability | Mitigated | Two causes, listed in TEST_RELIABILITY_REGISTER.md | 14E |
-| Android test isolation | Resolved | 23 test files deleted the database under a possible late reader. All use one safe reset now, with a test of the race | Full matrix in 14E |
+| Android test isolation | Resolved | 23 test files deleted the database under a possible late reader. All use one safe reset now, with a test of the race. A second reader, in the app itself, was fixed in 14E (PM31-14) | Full suite passes on Android 9, 15 and 16 |
 | TalkBack, VoiceOver, phone performance | Requires physical-device verification | Automated checks only | Owner |
 
 ## Found during 14A

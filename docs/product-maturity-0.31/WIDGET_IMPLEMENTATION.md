@@ -58,8 +58,8 @@ Notes, body weight, health readings and locations are never in the snapshot.
 | --- | --- |
 | Shared rules, setups, snapshot, contrast, backup and restore | Pass |
 | Every Android page, three styles, light and dark, normal and 200% text, off-device | Nothing cut off; all 20 approved sheets match |
-| Android emulator tests (`TrainingWidgetIntegrationTest`) | Written and compiled; **run in 14E** |
+| Android emulator tests (`TrainingWidgetIntegrationTest`) | Pass on Android 9, 15 and 16. The first run found that Android 9 to 11 refuse a text setting the widgets used; fixed |
 | Swift rules, dates, colours and wording, compiled with Swift 6.0 on Linux | 116 of 116 cases agree |
-| SwiftUI and WidgetKit code | Type-checked against a stand-in only; **first real build in 14E** |
+| SwiftUI and WidgetKit code | Built by Xcode for iPhone and the simulator; both iPhone files packaged and checked. Never run on an iPhone |
 | iPhone Kotlin | Compiled for the simulator with Kotlin/Native on Linux; not linked |
 | A real phone's home screen, launcher fonts, TalkBack, VoiceOver, midnight and battery behaviour | **Not done; needs the owner** |
