@@ -31,7 +31,7 @@ import org.racedaydreams.domain.strength.*
     // 0.25 Part 8G (F25-31): a workout's "New personal best" badge uses the same rule as Today,
     // Strength and Progress: a headline record that beats an earlier workout of its own history.
     // Computed off the main thread (F25-33): the whole record history is read for the badges.
-    val pbExercisesByWorkout by produceState(emptyMap<String,Int>(),state.strengthSessions){value=kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default){StrengthAchievements.byWorkout(state.strengthSessions)}}
+    val pbsByWorkout=org.racedaydreams.coach.strength.rememberWorkoutPbs(state.strengthSessions)
     fun mass(kg:Double)="${decimal(state.massUnit.fromKilograms(kg))} ${state.massUnit.name.lowercase()}"
     CoachPage{
         if (!logging || section != "log") CoachHeading("Strength")
@@ -112,13 +112,7 @@ import org.racedaydreams.domain.strength.*
             Text(friendlyDate(s.startedAt().atOffset(s.offset()).toLocalDate()) + if (s.hasRecordedDuration()) " · ${s.duration().toMinutes()} min" else "")
             state.strengthPlannedDates[s.id()]?.let{Text("Planned for ${friendlyDate(it)}",style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant) }
             state.gymLinks[s.id()]?.let{Text("From your programme",style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)}
-            val count=pbExercisesByWorkout[s.id()]?:0
-            if(count>0){
-                Row(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
-                    GlyphIcon(Glyph.TROPHY,MaterialTheme.colorScheme.primary,18.dp)
-                    Text(if(count==1)"New personal best" else "New personal bests in $count exercises",style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.primary)
-                }
-            }
+            org.racedaydreams.coach.strength.WorkoutPbBadge(pbsByWorkout[s.id()])
             // How the workout was classified for recovery and run planning: available on request.
             val context=StrengthAnalytics.context(s)
             WhyDetails((listOf("${requireNotNull(context.region()).name.lowercase().replace('_',' ').replaceFirstChar{it.uppercase()}} · ${context.effort()} · lower-body load ${requireNotNull(context.lowerBody()).name.lowercase()}")+requireNotNull(context.reasons())).joinToString("\n"),"Why this strength context?")
@@ -132,6 +126,7 @@ import org.racedaydreams.domain.strength.*
                 StrengthSetTable(
                     b.exercise(), state.massUnit, b.sets(), StrengthRowState.SAVED,
                     yards = state.profile?.preferences()?.units() == org.racedaydreams.domain.UnitSystem.IMPERIAL,
+                    badges = org.racedaydreams.coach.strength.pastSetBadges(pbsByWorkout[s.id()]),
                 )
             }
             if(s.notes().isNotBlank())Text(s.notes())

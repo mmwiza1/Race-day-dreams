@@ -72,6 +72,8 @@ internal class WidgetKit(
     val corner: Boolean = false,
     /** The page shares the widget with the side arrows. */
     val rail: Boolean = false,
+    /** How far small text may grow past its usual cap, for a large text setting. */
+    val grow: Float = 1f,
 ) {
     val detail = level < 1 && !look.setup.simple
     val also = level < 2
@@ -191,6 +193,17 @@ internal class WidgetKit(
         /** The steps a design can take before nothing more can go. */
         const val LEVELS = 7
         const val WIDE_DP = 244
+        private const val LARGE_TEXT = 1.35f
+        /** Numbers are already this big or bigger, so only words below it grow by the full amount. */
+        const val WORDS = 20f
+        const val GROWN = 28f
+
+        /** The growth to try for this phone's text setting, largest first; none at usual settings. */
+        fun growth(context: Context): List<Float> {
+            val asked = context.resources.configuration.fontScale.coerceAtMost(2f)
+            return if (asked <= LARGE_TEXT) emptyList()
+            else (listOf(asked) + listOf(1.7f, 1.5f).filter { it < asked })
+        }
 
         fun night(context: Context) =
             context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
@@ -229,6 +242,9 @@ internal class WidgetBox(val kit: WidgetKit, private val views: RemoteViews) {
         start: Int = 0,
     ) {
         if (value.isBlank()) return
+        val most =
+            if (size > WidgetKit.WORDS) cap
+            else maxOf(cap, minOf(size * kit.grow, WidgetKit.GROWN))
         val styled = SpannableString(value)
         styled.setSpan(TypefaceSpan(face.family), 0, styled.length, 0)
         if (face.bold) styled.setSpan(StyleSpan(Typeface.BOLD), 0, styled.length, 0)
@@ -241,7 +257,7 @@ internal class WidgetBox(val kit: WidgetKit, private val views: RemoteViews) {
                 setTextViewTextSize(
                     R.id.v,
                     TypedValue.COMPLEX_UNIT_DIP,
-                    ((size * kit.scale).coerceAtMost(cap) * kit.shrink).coerceAtLeast(11f),
+                    ((size * kit.scale).coerceAtMost(most) * kit.shrink).coerceAtLeast(11f),
                 )
                 if (top > 0 || start > 0) kit.pad(this, listOf(start, top, 0, 0))
             }

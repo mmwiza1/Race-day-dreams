@@ -304,6 +304,18 @@ internal class RecordText(
             else -> value(record)
         }
 
+    /** An earlier best [value] of the same history as [record], such as "72.5 kg". */
+    fun previous(record: StrengthRecords.Point, value: Double): String =
+        when (record.key()!!.kind()!!) {
+            StrengthRecords.Kind.HEAVIEST_LOAD,
+            StrengthRecords.Kind.EXACT_REPETITIONS_LOAD -> mass(value)
+            StrengthRecords.Kind.REPETITIONS_AT_LOAD,
+            StrengthRecords.Kind.BODYWEIGHT_REPETITIONS -> "${value.toLong()} reps"
+            StrengthRecords.Kind.DURATION -> StrengthMeasurementPolicy.duration(value.toLong())
+            StrengthRecords.Kind.DISTANCE -> "${decimal(value)} m"
+            StrengthRecords.Kind.ESTIMATED_ONE_REP_MAX -> mass(value)
+        }
+
     fun value(record: StrengthRecords.Point): String =
         when (record.key()!!.kind()!!) {
             StrengthRecords.Kind.HEAVIEST_LOAD,

@@ -411,6 +411,7 @@ fun SharedGymWorkoutScreen(
                         Modifier.semantics { liveRegion = LiveRegionMode.Polite }
                             .testTag("gym-set-workspace"),
                     previous = previous.orEmpty(),
+                    badges = setBadges(state.recognised),
                     editing = editingIndex,
                     onEdit =
                         if (canEdit && !correcting)
@@ -1247,6 +1248,9 @@ private fun GymCompletion(
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
+        WorkoutPbSummary(state.recognised, state.massUnit) {
+            org.racedaydreams.domain.presentation.StrengthPrescriptionText.number(it)
+        }
         if (execution.origin() != GymExecution.Origin.PLANNED)
             SharedGymAssociationCard(
                 formatDate = formatAssociationDate,
@@ -1288,7 +1292,13 @@ private fun GymCompletion(
                         )
                     }
                 }
-                StrengthSetTable(exercise, state.massUnit, actual, StrengthRowState.SAVED)
+                StrengthSetTable(
+                    exercise,
+                    state.massUnit,
+                    actual,
+                    StrengthRowState.SAVED,
+                    badges = setBadges(state.recognised),
+                )
             }
         Text(
             "You can edit this workout later from your history.",

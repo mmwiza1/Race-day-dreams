@@ -32,7 +32,6 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 import kotlinx.datetime.TimeZone
 import org.racedaydreams.domain.activity.ActivityRecord
-import org.racedaydreams.domain.activity.ActivitySources
 import org.racedaydreams.domain.activity.RecordedWeek
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.LocalDate
@@ -98,7 +97,8 @@ fun RunningTrendExplorer(
         when {
             point.week.activityCount() == 0 -> "No runs"
             heart -> heartRateRange(point.heartRates) ?: "Not recorded"
-            point.value == null -> "Not recorded"
+            point.value == null ->
+                if (metric == RunningTrendMetric.PACE) "No pace" else "No distance"
             else -> valueText(point.value)
         }
     val select: (Int) -> Unit = { selectedWeek = weeks[it].weekStart().toString() }
@@ -168,6 +168,16 @@ fun RunningTrendExplorer(
                     style = MaterialTheme.typography.bodyLarge,
                     modifier = Modifier.testTag("trend-readout-sample"),
                 )
+                // Say why, rather than leaving "No distance" unexplained (0.31.1).
+                if (metric == RunningTrendMetric.DISTANCE || metric == RunningTrendMetric.PACE)
+                    distanceGapText(point.gaps)?.let {
+                        Text(
+                            it,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.testTag("trend-distance-gaps"),
+                        )
+                    }
                 // The comparison is a distance comparison, so it belongs to the Distance view
                 // only; Time and Pace show their own figures without a substitute comparison.
                 if (
@@ -201,47 +211,16 @@ fun RunningTrendExplorer(
             remember(weekRuns, weekStart) {
                 weekRuns(weekStart).sortedByDescending { it.first.toEpochDay() }
             }
-        SectionLabel(
+        WeekRunsSection(
             if (isCurrent) "Runs this week" else "Runs that week",
-            Glyph.LIST,
             metric.hue,
-            trailing = seeAll?.let { { TextButton(onClick = it) { Text("See all") } } },
+            runs,
+            heart,
+            distance,
+            friendlyDate,
+            openRun,
+            seeAll,
         )
-        Panel(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)) {
-            Column(Modifier.testTag("week-runs")) {
-                if (runs.isEmpty())
-                    Text(
-                        "No runs recorded in this week.",
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(vertical = 12.dp),
-                    )
-                runs.forEach { (date, session) ->
-                    val run = session.counted
-                    DashboardRow(
-                        title = friendlyDate(date),
-                        detail =
-                            ActivitySources.friendly(run.source()) +
-                                if (session.duplicates.isNotEmpty())
-                                    " · also from ${plural(session.duplicates.size, "other source")}"
-                                else "",
-                        value =
-                            if (heart)
-                                run.averageHeartRate()?.let { "${it.roundToInt()} bpm" }
-                                    ?: "No heart rate"
-                            else run.distanceMetres()?.let(distance) ?: "No distance",
-                        secondary =
-                            if (heart)
-                                run.averageHeartRate()?.let { _ ->
-                                    "average" +
-                                        (run.maxHeartRate()?.let { " · max ${it.roundToInt()}" }
-                                            ?: "")
-                                }
-                            else null,
-                        onClick = { openRun(run.id()) },
-                    )
-                }
-            }
-        }
         if (openTrends != null)
             ActionGroup(null) {
                 ActionRow(
@@ -261,7 +240,7 @@ private fun heartRateRange(rates: List<Double>): String? {
     return if (low == high) "$low bpm" else "$low–$high bpm"
 }
 
-private fun formatMinutes(seconds: Double): String {
+internal fun formatMinutes(seconds: Double): String {
     val minutes = (seconds / 60).roundToInt()
     return if (minutes >= 60) "${minutes / 60} h ${minutes % 60} min" else "$minutes min"
 }

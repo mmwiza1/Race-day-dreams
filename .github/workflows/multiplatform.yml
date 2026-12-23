@@ -126,12 +126,12 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Test the evidence rules
-        run: python3 scripts/test-ios-evidence.py
+        run: python3 scripts/test-test-evidence.py
       - name: Look for a passed simulator suite on the same iOS source
         id: find
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/ios-evidence.py --repository "$GITHUB_REPOSITORY"
+        run: python3 scripts/test-evidence.py --suite ios --repository "$GITHUB_REPOSITORY"
 
   apple-shared:
     # The iOS app shares this code: verify it on every PR to main, on main itself and on demand.
@@ -593,7 +593,9 @@ jobs:
       (github.event_name == 'workflow_dispatch' && inputs.verify_ios_device_build) ||
       github.event_name == 'push' ||
       (github.event_name == 'pull_request' && github.event.pull_request.draft == false)
-    runs-on: macos-26-intel
+    # 0.31.1: Apple silicon. This packaging job took 42 minutes on Intel (run 51389030750) and was the
+    # slowest part of a release. It still builds and checks both simulator slices.
+    runs-on: macos-26
     timeout-minutes: 85
     # Part 6B: pin Xcode 26.6 (build 17F113), the runner image's verified default (image
     # macos-26 20260824.0517 installs 26.0.1–26.6). The first step fails clearly if it disappears.

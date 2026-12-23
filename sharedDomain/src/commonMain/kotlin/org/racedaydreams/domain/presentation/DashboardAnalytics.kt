@@ -6,6 +6,7 @@ import org.racedaydreams.domain.activity.ActivityRecord
 import org.racedaydreams.domain.activity.PhysicalRunSessions
 import org.racedaydreams.domain.activity.RecordedWeek
 import org.racedaydreams.domain.activity.RecordedWeekAggregation
+import org.racedaydreams.domain.activity.RecordingEvidence
 import org.racedaydreams.domain.coaching.WorkoutDecision
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseMetadata
@@ -37,10 +38,25 @@ import org.racedaydreams.domain.time.LocalDate
 object DashboardAnalytics {
     /** Reporting periods. Each is a whole number of calendar weeks ending with this week. */
     enum class Period(val label: String, val weeks: Int) {
+        /** 0.31.1: Monday to today, compared with the same days last week. */
+        THIS_WEEK("This week", 1),
         FOUR_WEEKS("4 weeks", 4),
         TWELVE_WEEKS("12 weeks", 12),
         SIX_MONTHS("6 months", 26),
-        ONE_YEAR("1 year", 52),
+        ONE_YEAR("1 year", 52);
+
+        /** What a change is measured against: "previous 4 weeks" or "same days last week". */
+        val previousLabel: String
+            get() = if (this == THIS_WEEK) "same days last week" else "previous $label"
+
+        /** For "no earlier … to compare". */
+        val earlierLabel: String
+            get() = if (this == THIS_WEEK) "week" else label
+
+        companion object {
+            /** Periods long enough for week-by-week charts. */
+            val trends: List<Period> = entries.filter { it != THIS_WEEK }
+        }
     }
 
     /** Inclusive calendar-date range. */
@@ -164,6 +180,54 @@ object DashboardAnalytics {
         val planned: Boolean,
     )
 
+    /**
+     * Why runs in a window add nothing to its distance (0.31.1), so a screen can say what is
+     * missing instead of only "Not recorded". Each run without a counted distance is in exactly one
+     * group.
+     */
+    data class DistanceGaps(
+        /** The app, watch or manual entry that supplied the run gave no distance. */
+        val notSupplied: Int = 0,
+        /** GPS was incomplete, so Race Day Dreams did not count a distance. */
+        val incompleteGps: Int = 0,
+        /** An imported distance no run could cover in its time (PA26-017). */
+        val implausible: Int = 0,
+    ) {
+        fun total(): Int = notSupplied + incompleteGps + implausible
+    }
+
+    /** The distance a run contributes to totals, or null when it has none that can count. */
+    fun countedDistance(activity: ActivityRecord): Double? =
+        activity.distanceMetres()?.takeUnless { RecordingEvidence.implausibleSummary(activity) }
+
+    /**
+     * Running time of one run: its recorded moving time, or its whole duration (pauses included)
+     * when no moving time was recorded. Every running time shown uses this rule.
+     */
+    fun runningSeconds(activity: ActivityRecord): Double =
+        (activity.movingTime()?.takeIf { it.toMillis() > 0 } ?: activity.elapsedTime()).toMillis() /
+            1000.0
+
+    /**
+     * Average pace from compatible totals: total time ÷ total distance, never an average of paces.
+     * Moving time is used for the runs that recorded it. Only when none did is the whole duration
+     * used, which [includesPauses] then says; the two are never mixed in one figure.
+     */
+    data class AveragePace(val secondsPerKm: Double, val runs: Int, val includesPauses: Boolean)
+
+    fun averagePace(runs: List<ActivityRecord>): AveragePace? {
+        val measured = runs.filter { (countedDistance(it) ?: 0.0) > 0.0 }
+        val moving = measured.filter { (it.movingTime()?.toMillis() ?: 0L) > 0L }
+        val used = moving.ifEmpty { measured }
+        if (used.isEmpty()) return null
+        val metres = used.sumOf { requireNotNull(countedDistance(it)) }
+        return AveragePace(
+            used.sumOf(::runningSeconds) / (metres / 1000.0),
+            used.size,
+            moving.isEmpty(),
+        )
+    }
+
     /** Totals over recorded runs in one window. */
     data class RunTotals(
         val runs: Int,
@@ -178,7 +242,79 @@ object DashboardAnalytics {
         val longestMetres: Double?,
         val longestActivityId: String?,
         val longestDate: LocalDate?,
+        /** Sum of [runningSeconds]; null when there is no run. */
+        val runningSeconds: Double? = null,
+        /** Runs whose time includes pauses because no moving time was recorded. */
+        val wholeDurationRuns: Int = 0,
+        val averagePace: AveragePace? = null,
+        /** Recorded run averages weighted by each run's time; null when no run has heart rate. */
+        val averageHeartRate: Double? = null,
+        val heartRateRuns: Int = 0,
+        /** Sum of recorded gains; null when no run recorded elevation, which is not zero. */
+        val elevationGainMetres: Double? = null,
+        val elevationRuns: Int = 0,
+        val distanceGaps: DistanceGaps = DistanceGaps(),
     )
+
+    /** One day of the current Monday–Sunday week. */
+    data class RunDay(
+        val date: LocalDate,
+        val runs: Int,
+        /** Counted distance; null when the day has runs but none has a usable distance. */
+        val distanceMetres: Double?,
+        val upcoming: Boolean,
+    )
+
+    /**
+     * The current Monday–Sunday week of the running plan, using the calendar's link and decision
+     * rules. [targetMetres] exists only when every planned run gives a distance; a plan with timed
+     * runs has no honest distance total.
+     */
+    data class PlannedWeek(
+        val sessions: Int,
+        val completed: Int,
+        /** Not completed, dated today or later. */
+        val remaining: Int,
+        val targetMetres: Double?,
+    )
+
+    fun plannedWeek(
+        workouts: List<PlannedWorkout>,
+        activities: List<ActivityRecord>,
+        decisions: List<WorkoutDecision>,
+        today: LocalDate,
+    ): PlannedWeek? {
+        val start = monday(today)
+        val week = Window(start, start.plusDays(6))
+        val linked = activities.mapNotNull { it.plannedWorkoutId() }.toSet()
+        val latest = HashMap<String, WorkoutDecision>()
+        for (d in decisions) {
+            val old = latest[d.workoutId()]
+            if (old == null || old.at().isBefore(d.at())) latest[d.workoutId()] = d
+        }
+        var completed = 0
+        var remaining = 0
+        val due = mutableListOf<PlannedWorkout>()
+        for (w in workouts.distinctBy { it.id() }) {
+            val decision = latest[w.id()]
+            val done = w.id() in linked
+            if (!done && decision?.kind() == WorkoutDecision.Kind.SKIPPED) continue
+            val date =
+                if (decision?.kind() == WorkoutDecision.Kind.MOVED) decision.movedTo() ?: w.date()
+                else w.date()
+            if (!week.contains(date)) continue
+            due += w
+            if (done) completed++ else if (!before(date, today)) remaining++
+        }
+        if (due.isEmpty()) return null
+        val metres = due.map { it.distanceKm()?.takeIf { km -> km > 0.0 }?.times(1000.0) }
+        return PlannedWeek(
+            due.size,
+            completed,
+            remaining,
+            if (metres.any { it == null }) null else metres.sumOf { requireNotNull(it) },
+        )
+    }
 
     data class Running(
         val period: Period,
@@ -198,6 +334,8 @@ object DashboardAnalytics {
         /** Oldest first; one entry per week of the period, the last still in progress. */
         val weeklyTrend: List<RecordedWeek>,
         val recentRuns: List<RecentRun>,
+        /** Monday to Sunday of the current week, whatever the period. */
+        val weekByDay: List<RunDay> = emptyList(),
     ) {
         fun hasAnyRun(): Boolean = current.runs > 0 || recentRuns.isNotEmpty()
     }
@@ -212,10 +350,11 @@ object DashboardAnalytics {
         var longest: Pair<ActivityRecord, LocalDate>? = null
         for (pair in inside) {
             val activity = pair.first
-            val metres = activity.distanceMetres() ?: continue
+            // The same rule as the weekly chart, so a headline never disagrees with its bars.
+            val metres = countedDistance(activity) ?: continue
             known += metres
             measured++
-            if (longest == null || metres > requireNotNull(longest.first.distanceMetres()))
+            if (longest == null || metres > requireNotNull(countedDistance(longest.first)))
                 longest = pair
             val moving = activity.movingTime() ?: continue
             if (metres <= 0.0 || moving.toMillis() <= 0) continue
@@ -223,6 +362,9 @@ object DashboardAnalytics {
             paceMetres += metres
             paced++
         }
+        val runs = inside.map { it.first }
+        val withHeart = runs.filter { it.averageHeartRate() != null }
+        val climbs = runs.mapNotNull { it.elevationGainMetres() }
         return RunTotals(
             runs = inside.size,
             runningDays = inside.map { it.second }.distinct().size,
@@ -233,7 +375,46 @@ object DashboardAnalytics {
             longestMetres = longest?.first?.distanceMetres(),
             longestActivityId = longest?.first?.id(),
             longestDate = longest?.second,
+            runningSeconds = runs.takeIf { it.isNotEmpty() }?.sumOf(::runningSeconds),
+            wholeDurationRuns = runs.count { (it.movingTime()?.toMillis() ?: 0L) <= 0L },
+            averagePace = averagePace(runs),
+            averageHeartRate =
+                withHeart
+                    .takeIf { it.isNotEmpty() }
+                    ?.let { list ->
+                        list.sumOf { requireNotNull(it.averageHeartRate()) * runningSeconds(it) } /
+                            list.sumOf(::runningSeconds)
+                    },
+            heartRateRuns = withHeart.size,
+            elevationGainMetres = climbs.takeIf { it.isNotEmpty() }?.sum(),
+            elevationRuns = climbs.size,
+            distanceGaps = distanceGaps(runs),
         )
+    }
+
+    fun distanceGaps(runs: List<ActivityRecord>): DistanceGaps {
+        val missing = runs.filter { countedDistance(it) == null }
+        val implausible = missing.count { it.distanceMetres() != null }
+        val gps = missing.count { it.distanceMetres() == null && RecordingEvidence.limited(it) }
+        return DistanceGaps(missing.size - implausible - gps, gps, implausible)
+    }
+
+    private fun weekByDay(
+        dated: List<Pair<ActivityRecord, LocalDate>>,
+        today: LocalDate,
+    ): List<RunDay> {
+        val start = monday(today)
+        return (0 until 7).map { offset ->
+            val date = start.plusDays(offset.toLong())
+            val runs = dated.filter { it.second == date }.map { it.first }
+            val known = runs.mapNotNull(::countedDistance)
+            RunDay(
+                date,
+                runs.size,
+                if (runs.isNotEmpty() && known.isEmpty()) null else known.sum(),
+                before(today, date),
+            )
+        }
     }
 
     fun running(
@@ -260,7 +441,7 @@ object DashboardAnalytics {
                 )
                 .take(3)
                 .map { (activity, date) ->
-                    val metres = activity.distanceMetres()
+                    val metres = countedDistance(activity)
                     val moving = activity.movingTime()
                     RecentRun(
                         activity.id(),
@@ -287,6 +468,7 @@ object DashboardAnalytics {
                     ActivityDates.localDate(it, displayDate)
                 },
             recentRuns = recent,
+            weekByDay = weekByDay(dated, today),
         )
     }
 

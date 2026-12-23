@@ -5,12 +5,13 @@ import org.racedaydreams.domain.activity.ActivityRecord
 import org.racedaydreams.domain.activity.PhysicalRunSessions
 import org.racedaydreams.domain.activity.RecordedWeek
 import org.racedaydreams.domain.activity.RecordedWeekAggregation
+import org.racedaydreams.domain.presentation.DashboardAnalytics
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.LocalDate
 
 enum class RunningTrendMetric(val label: String, val heading: String, val hue: ChartHue) {
     DISTANCE("Distance", "Weekly recorded distance", ChartHue.BLUE),
-    PACE("Pace", "Weekly elapsed average pace", ChartHue.VIOLET),
+    PACE("Pace", "Weekly average pace", ChartHue.VIOLET),
     TIME("Training time", "Weekly recorded running time", ChartHue.TEAL),
     HEART_RATE("Heart rate", "Recorded average heart rate per run", ChartHue.CORAL),
 }
@@ -25,6 +26,8 @@ data class RunningTrendPoint(
     val value: Double?,
     val measuredRuns: Int,
     val heartRates: List<Double> = emptyList(),
+    /** Why runs of the week add no distance, for a week the measure cannot be shown for. */
+    val gaps: DashboardAnalytics.DistanceGaps = DashboardAnalytics.DistanceGaps(),
 )
 
 fun sharedRunningTrendPoints(
@@ -63,11 +66,12 @@ fun sharedRunningTrendPoints(
                         week,
                         week.distanceMetres(),
                         week.activityCount() - week.missingDistanceCount(),
+                        gaps = DashboardAnalytics.distanceGaps(runs),
                     )
                 RunningTrendMetric.TIME ->
                     RunningTrendPoint(
                         week,
-                        runs.takeIf { it.isNotEmpty() }?.sumOf { elapsedSeconds(it) },
+                        runs.takeIf { it.isNotEmpty() }?.sumOf(DashboardAnalytics::runningSeconds),
                         runs.size,
                     )
                 RunningTrendMetric.HEART_RATE -> {
@@ -75,23 +79,17 @@ fun sharedRunningTrendPoints(
                     RunningTrendPoint(week, null, rates.size, rates)
                 }
                 RunningTrendMetric.PACE -> {
-                    val measured = runs.filter { (it.distanceMetres() ?: 0.0) > 0.0 }
-                    val metres = measured.sumOf { it.distanceMetres()!! }
+                    val pace = DashboardAnalytics.averagePace(runs)
                     RunningTrendPoint(
                         week,
-                        if (metres > 0) measured.sumOf { elapsedSeconds(it) } / (metres / 1000.0)
-                        else null,
-                        measured.size,
+                        pace?.secondsPerKm,
+                        pace?.runs ?: 0,
+                        gaps = DashboardAnalytics.distanceGaps(runs),
                     )
                 }
             }
         }
     }
-
-private fun elapsedSeconds(activity: ActivityRecord): Double {
-    val elapsed = activity.elapsedTime()
-    return elapsed.getSeconds() + (elapsed.getNano() / 1_000_000) / 1_000.0
-}
 
 /** For a week's Monday, the physical runs counted that week with their display dates. */
 fun sharedWeekRuns(

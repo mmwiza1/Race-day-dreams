@@ -269,6 +269,78 @@ class ProgressReviewTest {
         compose.reviewRootCapture(context, "progress-bouldering-progression")
     }
 
+    /** 0.31.1: the default view of both tabs, with a plan, partial measurements and PBs. */
+    @Test
+    fun thisWeekReviewOfRunningAndStrength() {
+        fun measured(run: org.racedaydreams.domain.activity.ActivityRecord, i: Int) =
+            org.racedaydreams.domain.activity.ActivityRecord(
+                run.id(),
+                run.source(),
+                run.start(),
+                run.end(),
+                run.startOffset(),
+                run.endOffset(),
+                run.distanceMetres(),
+                run.movingTime(),
+                if (i % 3 == 0) null else 142.0 + i % 9,
+                if (i % 3 == 0) null else 168.0,
+                if (i % 4 == 0) null else 38.0 + i % 40,
+                run.cadence(),
+                run.rpe(),
+                run.notes(),
+                run.samples(),
+                run.laps(),
+                run.plannedWorkoutId(),
+                run.shoeId(),
+            )
+        fun planned(id: String, offset: Long, km: Double) =
+            org.racedaydreams.domain.PlannedWorkout(
+                id,
+                monday.plusDays(offset),
+                org.racedaydreams.domain.WorkoutCategory.EASY_RUN,
+                km,
+                null,
+                emptyList(),
+                "",
+            )
+        show(
+            CoachUiState(
+                loading = false,
+                primaryFocus = PrimaryFocus.HYBRID,
+                activities = runs().mapIndexed { i, run -> measured(run, i) },
+                strengthSessions = lifts(),
+                plannedWorkouts =
+                    listOf(planned("p1", 1, 8.0), planned("p2", 3, 10.0), planned("p3", 5, 18.0)),
+            ),
+            climbs(),
+        )
+        compose.onNodeWithTag("period-THIS_WEEK").assertIsSelected()
+        compose.reviewRootCapture(context, "progress-week-overview")
+        compose.onNodeWithTag("progress-tab-RUNNING").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithTag("kpi-Distance").performScrollTo().assertExists()
+        compose.reviewRootCapture(context, "progress-week-running")
+        compose.onNodeWithTag("running-week-chart").performScrollTo()
+        compose.reviewRootCapture(context, "progress-week-running-days")
+        compose.onNodeWithTag("kpi-Elevation gain").performScrollTo()
+        compose.reviewRootCapture(context, "progress-week-running-figures")
+
+        compose.onNodeWithTag("progress-tab-STRENGTH").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithTag("range-WEEK").assertIsSelected()
+        compose.onNodeWithTag("kpi-Training time").performScrollTo()
+        compose.reviewRootCapture(context, "progress-week-strength")
+        compose.onNodeWithTag("range-TWELVE_WEEKS").performScrollTo().performClick()
+        compose.onNodeWithTag("figure-Comparable volume").performScrollTo()
+        compose.reviewRootCapture(context, "progress-strength-consistency")
+        compose.onNodeWithText("Muscle training").performScrollTo()
+        compose
+            .onAllNodes(hasStateDescription("Exercises hidden"))
+            .onFirst()
+            .performScrollTo()
+            .performClick()
+        compose.onNodeWithTag("muscle-exercises").performScrollTo().assertExists()
+        compose.reviewRootCapture(context, "progress-strength-region")
+    }
+
     @Test
     fun runningPaceAndItsComparisonUseThePersonsUnits() {
         val profile =

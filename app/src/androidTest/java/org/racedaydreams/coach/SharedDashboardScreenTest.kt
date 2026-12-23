@@ -131,16 +131,18 @@ class SharedDashboardScreenTest {
         compose.onNodeWithText("Gym now").performClick()
         assertEquals(listOf(StrengthLink.GYM_NOW), links.toList())
 
-        // 4 weeks (default): 1 + 2 + 5 working sets; the 200-day-old workout is outside it.
-        compose.onNodeWithTag("range-FOUR_WEEKS").assertIsSelected()
-        compose.onNodeWithTag("kpi-Working sets").assert(hasText("8"))
-        compose.onNodeWithTag("kpi-Workouts").assert(hasText("3"))
-        // This week began on Monday 16 November: yesterday's and today's workouts only.
-        compose.onNodeWithTag("range-WEEK").performScrollTo().performClick()
+        // This week is the default (0.31.1). It began on Monday 16 November: yesterday's and
+        // today's workouts only, with each headline measure named.
         compose.onNodeWithTag("range-WEEK").assertIsSelected()
         compose.onNodeWithTag("kpi-Working sets").assert(hasText("7"))
         compose.onNodeWithTag("kpi-Workouts").assert(hasText("2"))
+        compose.onNodeWithTag("kpi-Training time").assert(hasText("1 h 30 min"))
+        compose.onNodeWithTag("kpi-New PBs").assert(hasText("1"))
+        // 4 weeks: 1 + 2 + 5 working sets; the 200-day-old workout is outside it.
         compose.onNodeWithTag("range-FOUR_WEEKS").performScrollTo().performClick()
+        compose.onNodeWithTag("range-FOUR_WEEKS").assertIsSelected()
+        compose.onNodeWithTag("kpi-Working sets").assert(hasText("8"))
+        compose.onNodeWithTag("kpi-Workouts").assert(hasText("3"))
 
         // No programme: the next-session card offers only the programme action, because Gym
         // now and Log workout already lead the hero.
@@ -281,6 +283,8 @@ class SharedDashboardScreenTest {
             }
         }
 
+        compose.onNodeWithTag("period-THIS_WEEK").assertIsSelected()
+        compose.onNodeWithTag("period-FOUR_WEEKS").performClick()
         compose.onNodeWithText("Distance this week").assertExists()
         compose.onNodeWithTag("dashboard-week-comparison").assert(hasText("Same days last week", substring = true))
         compose.onNodeWithTag("kpi-Distance").assert(hasText("3 runs", substring = true))
@@ -352,6 +356,8 @@ class SharedDashboardScreenTest {
         val workouts = CopyOnWriteArrayList<String>()
         val links = CopyOnWriteArrayList<ProgressLink>()
         focusedProgress(org.racedaydreams.domain.settings.PrimaryFocus.STRENGTH, workouts, links)
+        compose.onNodeWithTag("range-WEEK").assertIsSelected()
+        compose.onNodeWithTag("range-TWELVE_WEEKS").performScrollTo().performClick()
         compose.onNodeWithTag("kpi-Working sets").assert(hasText("2")).performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("kpi-Workouts").assert(hasText("2"))
         // Strength focus opens on the strength tab: the figures, then the trend chart.
@@ -381,6 +387,7 @@ class SharedDashboardScreenTest {
         assertEquals(ProgressLink.PBS, links.last())
         // Running analytics are one tab away.
         compose.onNodeWithTag("progress-tab-RUNNING").performScrollTo().performClick()
+        compose.onNodeWithTag("period-FOUR_WEEKS").performScrollTo().performClick()
         compose.onNodeWithText("Distance this week").assertExists()
         compose.onNodeWithTag("kpi-Distance").assert(hasText("1 run", substring = true))
         compose.onNodeWithTag("progress-strength-hero").assertDoesNotExist()
@@ -395,6 +402,7 @@ class SharedDashboardScreenTest {
         compose.onNodeWithTag("progress-tab-OVERVIEW").assertIsSelected()
         compose.onNodeWithTag("progress-tab-RUNNING").assertExists()
         compose.onNodeWithTag("progress-tab-STRENGTH").assertExists()
+        compose.onNodeWithTag("period-FOUR_WEEKS").performScrollTo().performClick()
         compose.onNodeWithText("Distance this week").assertExists()
         compose.onNodeWithTag("progress-strength-hero").assertExists()
         // The compact overview never repeats the chart's distance: counts and last dates only,
@@ -408,7 +416,7 @@ class SharedDashboardScreenTest {
         compose.onNodeWithTag("kpi-Working sets").performScrollTo().assert(hasText("2"))
         compose.onNodeWithTag("week-runs").performScrollTo().assertExists()
         compose.onNodeWithText("Recent workouts").performScrollTo().assertExists()
-        compose.onNodeWithTag("kpi-New records").performScrollTo().performClick()
+        compose.onNodeWithTag("kpi-New PBs").performScrollTo().performClick()
         assertEquals(ProgressLink.STRENGTH_ANALYTICS, links.last())
     }
 
@@ -427,6 +435,7 @@ class SharedDashboardScreenTest {
             .assertExists()
         val running = compose.onNodeWithTag("progress-running-summary").fetchSemanticsNode().boundsInRoot
         val strength = compose.onNodeWithTag("progress-strength-hero").fetchSemanticsNode().boundsInRoot
+        compose.onNodeWithTag("period-FOUR_WEEKS").performScrollTo().performClick()
         assertTrue("Running and strength sit side by side", running.right <= strength.left + 1f)
         // Both figure sets are labelled sections at the same depth, below the running chart.
         for (title in listOf("Weekly trend", "Runs this week", "Running", "Strength"))
@@ -479,7 +488,7 @@ class SharedDashboardScreenTest {
         val strength = compose.onNodeWithTag("progress-strength-hero").fetchSemanticsNode().boundsInRoot
         assertTrue("Strength is stacked below running at 200%", strength.top >= running.bottom - 1f)
         compose.onNodeWithTag("progress-strength-hero").performScrollTo().assertIsDisplayed()
-        for (period in listOf("FOUR_WEEKS", "TWELVE_WEEKS", "SIX_MONTHS", "ONE_YEAR"))
+        for (period in listOf("THIS_WEEK", "FOUR_WEEKS", "TWELVE_WEEKS", "SIX_MONTHS", "ONE_YEAR"))
             compose
                 .onNodeWithTag("period-$period")
                 .performScrollTo()
@@ -512,6 +521,7 @@ class SharedDashboardScreenTest {
                 ) {}
             }
         }
+        compose.onNodeWithTag("period-FOUR_WEEKS").performClick()
         // The readout leads with this week's recorded distance.
         compose.onNodeWithText("Distance this week").assertIsDisplayed()
         compose.onNodeWithTag("dashboard-week-distance").assert(hasText("5", substring = true))
@@ -547,7 +557,7 @@ class SharedDashboardScreenTest {
             .assert(!hasAnyDescendant(hasText(friendlyDate(earlier), substring = true)))
         // The same-days comparison is about distance, so only Distance shows it.
         compose.onNodeWithTag("dashboard-week-comparison").assertExists()
-        // Pace is the existing weekly elapsed pace; switching measure never adds a figure.
+        // Pace is the weekly average pace; switching measure never adds a figure.
         compose.onNodeWithTag("trend-metric-PACE").performClick()
         compose.onNodeWithText("Higher is faster: less time per kilometre.").assertExists()
         compose.onNodeWithText("Pace this week").assertExists()
@@ -564,6 +574,58 @@ class SharedDashboardScreenTest {
         compose.onNodeWithText("Distance this week").assertExists()
         compose.onNodeWithTag("dashboard-week-distance").assert(hasText("5", substring = true))
         compose.onNodeWithTag("dashboard-week-comparison").assertExists()
+    }
+
+    @Test
+    fun thisWeekShowsTheWeekDayByDayAgainstThePlan() {
+        val today = LocalDate.now()
+        val monday = weekOf(today)
+        fun planned(id: String, date: LocalDate) =
+            PlannedWorkout(id, date, WorkoutCategory.EASY_RUN, 10.0, null, emptyList(), "")
+        val state =
+            CoachUiState(
+                loading = false,
+                activities =
+                    listOf(
+                        run("monday", monday, 5_000.0, 1_500, planned = "a"),
+                        run("no-distance", today, null, null, provider = "gpx"),
+                    ),
+                plannedWorkouts = listOf(planned("a", monday), planned("b", monday.plusDays(6))),
+            )
+        val runs = CopyOnWriteArrayList<String>()
+        compose.setContent {
+            MaterialTheme {
+                SharedProgressDashboard(
+                    state,
+                    androidHomePresentation(state),
+                    { it.atZone(ZoneId.systemDefault()).toLocalDate() },
+                    ProgressLink.entries.toList(),
+                    { runs.add(it) },
+                ) {}
+            }
+        }
+        compose.onNodeWithTag("kpi-Distance").assert(hasText("5", substring = true))
+        compose
+            .onNodeWithTag("week-planned-distance")
+            .assert(hasText("planned this week · 25%", substring = true))
+        compose.onNodeWithTag("kpi-Planned sessions").performScrollTo().assert(hasText("1 / 2"))
+        // Seven days are always drawn, and the run without a distance says why it adds none.
+        compose.onNodeWithTag("running-week-chart").performScrollTo().assertExists()
+        compose
+            .onNodeWithTag("distance-gaps")
+            .performScrollTo()
+            .assert(hasText("no distance from the app, watch or entry", substring = true))
+        compose.onNodeWithTag("kpi-Average heart rate").assert(hasText("Not recorded"))
+        compose.onNodeWithTag("kpi-Elevation gain").assert(hasText("No run has elevation"))
+        compose.onNodeWithTag("kpi-Consistency").assertDoesNotExist()
+        compose
+            .onNode(
+                hasText(friendlyDate(monday), substring = true) and
+                    hasAnyAncestor(hasTestTag("week-runs"))
+            )
+            .performScrollTo()
+            .performClick()
+        assertEquals("monday", runs.last())
     }
 
     private fun weekOf(date: LocalDate) = date.minusDays((date.dayOfWeek.value - 1).toLong())
@@ -598,6 +660,7 @@ class SharedDashboardScreenTest {
                 }
             }
         }
+        compose.onNodeWithTag("period-FOUR_WEEKS").performScrollTo().performClick()
         // Null: the device width decides; either layout must pass the same checks.
         if (chips == true) compose.onNodeWithTag("trend-metric-chips").performScrollTo().assertIsDisplayed()
         else if (chips == false) compose.onNodeWithTag("trend-metric-chips").assertDoesNotExist()

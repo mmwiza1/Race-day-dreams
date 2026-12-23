@@ -841,6 +841,9 @@ class CoachingScreenshotTest {
         compose.onNodeWithTag("week-runs").performScrollTo()
         compose.waitForIdle()
         capture("progress-dashboard-trends")
+        // 0.31.1: This week is the default; the weekly chart belongs to the longer periods.
+        compose.onNodeWithTag("period-FOUR_WEEKS").performScrollTo().performClick()
+        compose.waitForIdle()
         // Owner review: each measure of the same chart, then an earlier week and its runs.
         compose.onNodeWithTag("trend-metric-TIME").performScrollTo().performClick()
         await("Training time this week")
@@ -1205,6 +1208,8 @@ class CoachingScreenshotTest {
             await("Distance this week")
             capture("progress-dashboard-large-font")
             // At 200% the measure choices wrap as full-size chips; show them with the readout.
+            compose.onNodeWithTag("period-FOUR_WEEKS").performScrollTo().performClick()
+            compose.waitForIdle()
             compose.onNodeWithTag("trend-metric-chips").performScrollTo()
             compose.onNodeWithText("Distance this week").performScrollTo()
             compose.waitForIdle()
@@ -4795,7 +4800,8 @@ class CoachingScreenshotTest {
         await("Distance this week")
         compose.onNodeWithTag("progress-tab-STRENGTH").performScrollTo().performClick()
         await("At a glance")
-        // The default 12-week period counts every recorded workout: this one and the class
+        compose.onNodeWithTag("range-TWELVE_WEEKS").performScrollTo().performClick()
+        // The 12-week period counts every recorded workout: this one and the class
         // fixture's recent "demo-strength" session (0.25 Part 8F.3). Read the count from the store
         // rather than assuming the fixture is empty.
         val recorded = CoachingStore(context).strength().size

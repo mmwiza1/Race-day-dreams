@@ -133,6 +133,18 @@ instrument verify -e class org.racedaydreams.data.UpgradePathTest#userDataSurviv
     -e expectedFingerprint "$fingerprint" -e installedVersionCode 9001
 echo "UPGRADE_CHECK Android refused the differently signed and the older build; data unchanged"
 
+# 0.31.1: only one kind of strength programme can be current, so the structured kind has its own seed.
+adb uninstall "$pkg" >/dev/null
+adb install "$work/old.apk" >/dev/null
+instrument seed-programme -e class org.racedaydreams.data.UpgradePathTest#seedCurrentProgrammeForTheUpgrade
+fingerprint=$(sed -n 's/^INSTRUMENTATION_STATUS: fingerprint=\([0-9a-f]\{64\}\).*/\1/p' "$work/seed-programme.out" | tail -n 1)
+test -n "$fingerprint"
+adb install -r "$work/new.apk" | grep -q Success
+test "$(installed_code)" = 9001
+instrument verify-programme -e class org.racedaydreams.data.UpgradePathTest#currentProgrammeSurvivesTheUpdate \
+    -e expectedFingerprint "$fingerprint"
+echo "UPGRADE_CHECK the current structured programme survived 9000 -> 9001"
+
 if [ -n "$seed_out" ]; then
     # Exercise the publication's signed upgrade check on the same-key test builds, so the exact
     # script is proven on every ready PR before main ever relies on it.

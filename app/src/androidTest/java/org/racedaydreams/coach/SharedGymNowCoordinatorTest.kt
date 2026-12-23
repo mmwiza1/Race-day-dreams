@@ -56,6 +56,8 @@ class SharedGymNowCoordinatorTest {
         val epoch = AtomicReference("original-boot")
         val ids = AtomicInteger()
         val retained = Retained()
+        /** Movable, so a second workout can start on a later day. */
+        var now: Instant = this@SharedGymNowCoordinatorTest.now
         val gym = SqliteGymExecutions(db, { now }, PortableLegacyStrengthFingerprint)
         var failSaveBeforeWrite: Exception? = null
         var loseSaveAcknowledgement = false
@@ -293,6 +295,53 @@ class SharedGymNowCoordinatorTest {
         // Stays delivered after further state updates (no cancel/discard loop).
         val later = command(f) { f.model.refresh() }
         assertEquals(id, later.preparation?.workoutKey)
+    }
+
+    /**
+     * 0.31.1: a first result is a benchmark; a better later one is a new PB while still logging,
+     * follows a correction and survives finishing.
+     */
+    @Test
+    fun liveSetsAreRecognisedAsBenchmarksThenPbsAndFollowCorrections() = fixture { f ->
+        val bench = ExerciseCatalog.exercises().first { it.id() == "bench-press" }
+        fun recognised(expected: (List<StrengthAchievements.Recognition>) -> Boolean) {
+            val found = runBlocking {
+                withTimeoutOrNull(20000) { f.model.state.first { expected(it.recognised) } }
+            }
+            assertNotNull("Recognised: ${f.model.state.value.recognised}", found)
+        }
+        fun log(kg: String) {
+            command(f) {
+                f.model.updateForm { it.copy(kilograms = kg, repetitions = "5", effort = "8") }
+            }
+            command(f) { f.model.saveSet() }
+        }
+        command(f) { f.model.refresh() }
+        command(f) { f.model.startFree {} }
+        command(f) { f.model.addExercise(bench) }
+        log("60")
+        recognised { it.size == 1 && !it.single().improvement() }
+        f.millis.addAndGet(600_000)
+        command(f) { f.model.finish(early = true) }
+
+        f.now = f.now.plusSeconds(86_400)
+        command(f) { f.model.startFree {} }
+        command(f) { f.model.addExercise(bench) }
+        log("60")
+        log("65")
+        recognised {
+            it.size == 1 && it.single().previous == 60.0 && it.single().point.value() == 65.0
+        }
+        val best = f.model.state.value.recognised.single().setId()
+        command(f) { f.model.beginEditSet(best) }
+        command(f) { f.model.updateForm { it.copy(kilograms = "55") } }
+        command(f) { f.model.saveSet() }
+        recognised { it.isEmpty() }
+        log("70")
+        recognised { it.singleOrNull()?.point?.value() == 70.0 }
+        f.millis.addAndGet(600_000)
+        command(f) { f.model.finish(early = true) }
+        recognised { it.singleOrNull()?.improvement() == true }
     }
 
     @Test

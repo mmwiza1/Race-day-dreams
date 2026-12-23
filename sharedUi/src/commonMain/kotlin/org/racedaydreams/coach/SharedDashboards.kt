@@ -78,7 +78,8 @@ fun SharedProgressDashboard(
     open: (ProgressLink) -> Unit,
 ) = CoachPage {
     val today = presentation.currentDate()
-    var periodName by rememberSaveable { mutableStateOf(Period.FOUR_WEEKS.name) }
+    // 0.31.1: "How am I doing this week?" comes first; longer periods answer "Am I improving?".
+    var periodName by rememberSaveable { mutableStateOf(Period.THIS_WEEK.name) }
     val period = Period.valueOf(periodName)
     val overview =
         remember(state.activities, today, period, dateAt, TimeZone.currentSystemDefault().id) {
@@ -98,10 +99,18 @@ fun SharedProgressDashboard(
     val distance = presentation.distance
     val imperial = DisplayUnits.imperial(state)
     val focus = state.primaryFocus
-    var exerciseId by rememberSaveable { mutableStateOf<String?>(null) }
-    val unit = state.massUnit
-    fun mass(kilograms: Double) =
-        "${presentation.decimal(unit.fromKilograms(kilograms))} ${unit.name.lowercase()}"
+    val thisWeek = period == Period.THIS_WEEK
+    val plannedWeek =
+        remember(planned, state.activities, state.workoutDecisions, today) {
+            DashboardAnalytics.plannedWeek(planned, state.activities, state.workoutDecisions, today)
+        }
+    val strengthFormat =
+        StrengthFormat(
+            state.massUnit,
+            presentation.shortDate,
+            presentation.friendlyDate,
+            presentation.decimal,
+        )
 
     val sameDays = overview.sameDaysLastWeek
     val sameDaysDistance = sameDays.distanceMetres
@@ -123,9 +132,27 @@ fun SharedProgressDashboard(
                 Glyph.RUN,
                 "No runs yet",
                 "Record or import runs to see your trend.",
-                "Distance, pace, consistency and your longest run will appear here, week by week, compared with the previous period.",
+                "Distance, pace, consistency and your longest run will appear here, day by day and week by week.",
             )
-        else
+        else if (thisWeek) {
+            RunningWeekChart(overview, imperial, distance, presentation.friendlyDate)
+            val weekRuns =
+                remember(state.activities, dateAt, today, TimeZone.currentSystemDefault().id) {
+                    sharedWeekRuns(state.activities, dateAt)(overview.window.start)
+                        .filter { it.first.toEpochDay() <= today.toEpochDay() }
+                        .sortedByDescending { it.first.toEpochDay() }
+                }
+            WeekRunsSection(
+                "Runs this week",
+                ChartHue.BLUE,
+                weekRuns,
+                false,
+                distance,
+                presentation.friendlyDate,
+                openRun,
+                if (ProgressLink.HISTORY in links) ({ open(ProgressLink.HISTORY) }) else null,
+            )
+        } else
             RunningTrendExplorer(
                 overview.weeklyTrend,
                 state.activities,
@@ -150,13 +177,16 @@ fun SharedProgressDashboard(
         val previousDistance = overview.previous.distanceMetres
         val previousNote =
             when {
-                !overview.comparable -> "no earlier ${period.label} to compare"
+                !overview.comparable -> "no earlier ${period.earlierLabel} to compare"
                 currentDistance != null && previousDistance != null -> null
-                else -> "previous ${period.label}: ${plural(overview.previous.runs, "run")}"
+                else -> "${period.previousLabel}: ${plural(overview.previous.runs, "run")}"
             }
         PeriodHeadline(
-            "Distance · ${period.label}",
-            if (current.runs == 0) "No runs" else currentDistance?.let(distance) ?: "Unavailable",
+            if (thisWeek) "Distance this week" else "Distance · ${period.label}",
+            when {
+                current.runs == 0 -> if (thisWeek) "No runs yet" else "No runs"
+                else -> currentDistance?.let(distance) ?: "No distance"
+            },
             listOfNotNull(
                     plural(current.runs, "run"),
                     plural(current.runningDays, "running day"),
@@ -173,17 +203,116 @@ fun SharedProgressDashboard(
             ),
             "kpi-Distance",
         )
+        if (thisWeek) PlannedDistance(plannedWeek, currentDistance ?: 0.0, distance)
     }
     val runningKpis: @Composable () -> Unit = {
         val current = overview.current
         val previous = overview.previous
-        val currentPace = current.movingSecondsPerKm
-        val previousPace = previous.movingSecondsPerKm
+        val pace = current.averagePace
+        val currentPace = pace?.secondsPerKm
+        // Moving pace is never compared with a pace that includes pauses.
+        val previousPace =
+            previous.averagePace?.takeIf { it.includesPauses == pace?.includesPauses }?.secondsPerKm
         // Consistency from the existing weekly series: weeks of the period with a recorded run.
         val weeks = overview.weeklyTrend
         val activeWeeks = weeks.count { it.activityCount() > 0 }
+        val planTile =
+            if (thisWeek)
+                Kpi(
+                    "Planned sessions",
+                    plannedWeek?.let { "${it.completed} / ${it.sessions}" } ?: "None",
+                    when {
+                        plannedWeek == null -> "No runs planned this week"
+                        plannedWeek.completed == plannedWeek.sessions -> "All done this week"
+                        else ->
+                            listOfNotNull(
+                                    plannedWeek.remaining
+                                        .takeIf { it > 0 }
+                                        ?.let { "$it still to come" },
+                                    (plannedWeek.sessions -
+                                            plannedWeek.completed -
+                                            plannedWeek.remaining)
+                                        .takeIf { it > 0 }
+                                        ?.let { "$it without a linked run" },
+                                )
+                                .joinToString(" · ")
+                    },
+                )
+            else
+                Kpi(
+                    "Plan completion",
+                    if (completion.due > 0) "${completion.completed} / ${completion.due}"
+                    else "Nothing due",
+                    buildList {
+                            add(
+                                if (completion.due > 0) "Planned runs due"
+                                else "No planned runs due"
+                            )
+                            if (completion.skipped > 0) add("${completion.skipped} skipped")
+                        }
+                        .joinToString(" · "),
+                )
+        val runsTile =
+            Kpi(
+                "Runs",
+                current.runs.toString(),
+                if (thisWeek) plural(current.runningDays, "running day")
+                else
+                    "${strengthFormat.oneDecimal(current.runs.toDouble() / period.weeks)} per week",
+                comparison =
+                    if (overview.comparable) countComparison(current.runs, previous.runs, period)
+                    else null,
+            )
+        val timeTile =
+            Kpi(
+                "Running time",
+                current.runningSeconds?.let(::formatMinutes) ?: "No runs",
+                when {
+                    current.runs == 0 -> period.label
+                    current.wholeDurationRuns == 0 -> "Moving time"
+                    current.wholeDurationRuns == current.runs -> "Pauses included"
+                    else ->
+                        "Pauses included for ${current.wholeDurationRuns} of ${plural(current.runs, "run")}"
+                },
+                comparison =
+                    current.runningSeconds?.let { now ->
+                        previous.runningSeconds
+                            ?.takeIf { overview.comparable }
+                            ?.let { percentComparison(now, it, period) }
+                    },
+            )
+        val heartTile =
+            Kpi(
+                "Average heart rate",
+                current.averageHeartRate?.let { "${kotlin.math.round(it).toInt()} bpm" }
+                    ?: if (current.runs == 0) "No runs" else "Not recorded",
+                when {
+                    current.runs == 0 -> period.label
+                    current.heartRateRuns == 0 -> "No run has heart rate"
+                    else -> runCoverage(current.heartRateRuns, current.runs)
+                },
+            )
+        val climbTile =
+            Kpi(
+                "Elevation gain",
+                current.elevationGainMetres?.let { "${grouped(kotlin.math.round(it).toLong())} m" }
+                    ?: if (current.runs == 0) "No runs" else "Not recorded",
+                when {
+                    current.runs == 0 -> period.label
+                    current.elevationRuns == 0 -> "No run has elevation"
+                    else -> runCoverage(current.elevationRuns, current.runs)
+                },
+            )
+        val consistencyTile =
+            Kpi(
+                "Consistency",
+                if (weeks.isEmpty()) "No weeks" else "$activeWeeks / ${weeks.size}",
+                "Weeks with at least one run",
+            )
         KpiGrid(
-            listOf(
+            listOfNotNull(
+                if (thisWeek) planTile else runsTile,
+                timeTile,
                 Kpi(
                     "Average pace",
                     currentPace?.let {
@@ -191,10 +320,11 @@ fun SharedProgressDashboard(
                     } ?: "Not enough data",
                     // An average from part of the period says how many runs qualified.
                     when {
-                        current.pacedRuns == 0 -> "Needs distance and moving time"
-                        current.pacedRuns < current.runs ->
-                            "Moving pace · based on ${current.pacedRuns} of ${plural(current.runs, "run")}"
-                        else -> "Moving pace · ${plural(current.runs, "run")}"
+                        pace == null -> "Needs a run with distance"
+                        pace.runs < current.runs ->
+                            "${if (pace.includesPauses) "Pauses included" else "Moving pace"} · based on ${pace.runs} of ${plural(current.runs, "run")}"
+                        else ->
+                            "${if (pace.includesPauses) "Pauses included" else "Moving pace"} · ${plural(current.runs, "run")}"
                     },
                     comparison =
                         if (overview.comparable && currentPace != null && previousPace != null) {
@@ -212,9 +342,9 @@ fun SharedProgressDashboard(
                             val amount =
                                 "${if (change > 0) "+" else "−"}${presentation.paceSeconds(kotlin.math.abs(change).toDouble())}"
                             Comparison(
-                                if (change == 0) "Level with previous ${period.label}"
+                                if (change == 0) "Level with ${period.previousLabel}"
                                 else
-                                    "$amount per ${if (imperial) "mile" else "kilometre"} vs previous ${period.label}",
+                                    "$amount per ${if (imperial) "mile" else "kilometre"} vs ${period.previousLabel}",
                                 direction,
                                 null,
                                 if (change == 0) "Level" else "$amount /$unit",
@@ -233,24 +363,10 @@ fun SharedProgressDashboard(
                                 ?.let { percentComparison(now, it, period) }
                         },
                 ),
-                Kpi(
-                    "Consistency",
-                    if (weeks.isEmpty()) "No weeks" else "$activeWeeks / ${weeks.size}",
-                    "Weeks with at least one run",
-                ),
-                Kpi(
-                    "Plan completion",
-                    if (completion.due > 0) "${completion.completed} / ${completion.due}"
-                    else "Nothing due",
-                    buildList {
-                            add(
-                                if (completion.due > 0) "Planned runs due"
-                                else "No planned runs due"
-                            )
-                            if (completion.skipped > 0) add("${completion.skipped} skipped")
-                        }
-                        .joinToString(" · "),
-                ),
+                heartTile,
+                climbTile,
+                consistencyTile.takeIf { !thisWeek },
+                planTile.takeIf { !thisWeek },
             )
         )
     }
@@ -313,19 +429,11 @@ fun SharedProgressDashboard(
         // 0.25 Part 8F.3: historical strength analytics from the shared snapshot, with its own
         // reporting periods (including this week and all history).
         ProgressTab.STRENGTH -> {
-            var rangeName by rememberSaveable {
-                mutableStateOf(StrengthReport.Range.TWELVE_WEEKS.name)
-            }
+            var rangeName by rememberSaveable { mutableStateOf(StrengthReport.Range.WEEK.name) }
             val range = StrengthReport.Range.valueOf(rangeName)
             val snapshot = rememberStrengthSnapshot(state, today, requireNotNull(asOf))
             val report = snapshot?.let { rememberStrengthReport(it, today, range) }
-            val format =
-                StrengthFormat(
-                    unit,
-                    presentation.shortDate,
-                    presentation.friendlyDate,
-                    presentation.decimal,
-                )
+            val format = strengthFormat
             StrengthRangeSelector(range, StrengthReport.Range.entries, Discipline.PROGRESS) {
                 rangeName = it.name
             }
@@ -348,9 +456,14 @@ fun SharedProgressDashboard(
                 )
                 StrengthReportKpis(report, format, strengthRecords)
                 StrengthTrendCard(report, format)
+                StrengthDetailCard(
+                    report,
+                    format,
+                    rememberProgrammeCompletion(state, report, today),
+                )
                 StrengthProgressionCard(report, format, openExercise)
                 AchievementsCard(
-                    "PB history",
+                    "Recent achievements",
                     report.achievements,
                     format,
                     openExercise,
@@ -358,14 +471,22 @@ fun SharedProgressDashboard(
                     seeAll = strengthRecords,
                 )
                 VolumeByExerciseCard(report, format, openExercise)
-                MuscleCoverageCard(report, "Muscle training", compare = true)
+                MuscleCoverageCard(
+                    report,
+                    "Muscle training",
+                    compare = true,
+                    format = format,
+                    openExercise = openExercise,
+                )
                 MovementBalanceCard(report)
                 ReportRecentWorkouts(report, format, null, openWorkout)
             }
         }
         // Hybrid: one split summary, then the running chart, then both sets of figures.
         ProgressTab.OVERVIEW -> {
-            val strength = rememberStrengthPeriod(state, today, requireNotNull(asOf), period, null)
+            // The same report as the Strength tab, so the two can never disagree (0.31.1).
+            val snapshot = rememberStrengthSnapshot(state, today, requireNotNull(asOf))
+            val report = snapshot?.let { rememberStrengthReport(it, today, strengthRange(period)) }
             SplitSummary(state, overview, today, dateAt, presentation, climbing)
             periodSelector()
             // Each discipline at the same depth: a headline or figures and its main evidence.
@@ -374,8 +495,11 @@ fun SharedProgressDashboard(
             runningHeadline()
             explorer()
             SectionLabel("Strength", Glyph.DUMBBELL, ChartHue.PLUM, "${period.label} · recorded")
-            StrengthKpis(strength, strengthRecords)
-            RecentWorkoutsCard(strength, presentation.friendlyDate, ::mass, null, openWorkout)
+            if (report == null) AnalyticsLoading()
+            else {
+                StrengthReportKpis(report, strengthFormat, strengthRecords)
+                ReportRecentWorkouts(report, strengthFormat, null, openWorkout)
+            }
             if (climbing.isNotEmpty()) {
                 SectionLabel("Bouldering", Glyph.PEAK, ChartHue.PLUM, "${period.label} · recorded")
                 BoulderingProgress(
@@ -401,7 +525,7 @@ fun SharedProgressDashboard(
                 "At a glance",
                 Glyph.RUN,
                 ChartHue.BLUE,
-                "${period.label} · changes compare with the previous ${period.label}",
+                "${period.label} · changes compare with the ${period.previousLabel}",
             )
             runningKpis()
         }
@@ -690,111 +814,36 @@ internal fun programmeLinks(s: CoachUiState): Map<String, String> {
         .associate { it.prescribedSessionId() to it.actualSessionId() }
 }
 
-/** The recorded strength overview and programme completion for one period, shared by tabs. */
-internal class StrengthPeriod(
-    val period: Period,
-    val overview: DashboardAnalytics.Strength,
-    val programme: DashboardAnalytics.PlanCompletion?,
-)
+/** The strength report period matching a running period, for the hybrid overview. */
+internal fun strengthRange(period: Period): StrengthReport.Range =
+    when (period) {
+        Period.THIS_WEEK -> StrengthReport.Range.WEEK
+        Period.FOUR_WEEKS -> StrengthReport.Range.FOUR_WEEKS
+        Period.TWELVE_WEEKS -> StrengthReport.Range.TWELVE_WEEKS
+        Period.SIX_MONTHS -> StrengthReport.Range.SIX_MONTHS
+        Period.ONE_YEAR -> StrengthReport.Range.ONE_YEAR
+    }
 
+/** Scheduled sessions due in the report's period and those done; null without a programme. */
 @Composable
-internal fun rememberStrengthPeriod(
+internal fun rememberProgrammeCompletion(
     state: CoachUiState,
+    report: StrengthReport.Report,
     today: LocalDate,
-    asOf: Instant,
-    period: Period,
-    exerciseId: String?,
-): StrengthPeriod {
-    val overview =
-        remember(state.strengthSessions, today, asOf, period, exerciseId) {
-            DashboardAnalytics.strength(state.strengthSessions, today, asOf, period, exerciseId)
-        }
-    val schedule =
-        remember(
-            state.authoredGymProgramme,
-            state.gymProgramme,
-            state.gymLinks,
-            state.strengthSessions,
-        ) {
-            programmeSchedule(state)
-        }
-    val programme =
-        schedule?.let { (scheduled, completed) ->
-            DashboardAnalytics.programmeCompletion(scheduled, completed, overview.window, today)
-        }
-    return StrengthPeriod(period, overview, programme)
-}
-
-@Composable
-internal fun StrengthKpis(data: StrengthPeriod, openRecords: (() -> Unit)?) {
-    val overview = data.overview
-    val period = data.period
-    val programme = data.programme
-    // Piece 2: plain answers first — what was done, what improved — then the programme.
-    KpiGrid(
-        listOf(
-            Kpi("Workouts", overview.workouts.toString(), "Recorded · ${period.label}"),
-            Kpi(
-                "Working sets",
-                overview.workingSets.toString(),
-                overview.previousWorkingSets?.let {
-                    "${signed(overview.workingSets - it)} vs previous ${period.label}"
-                } ?: "No earlier ${period.label} to compare",
-                comparison =
-                    overview.previousWorkingSets?.let {
-                        percentComparison(overview.workingSets.toDouble(), it.toDouble(), period)
-                    },
-            ),
-            Kpi(
-                "New records",
-                overview.recordImprovements.toString(),
-                "Recorded bests improved",
-                openRecords,
-            ),
-            Kpi(
-                "Programme",
-                when {
-                    programme == null -> "None"
-                    programme.due == 0 -> "Nothing due"
-                    else -> "${programme.completed} / ${programme.due}"
-                },
-                if (programme == null) "No gym programme scheduled"
-                else "Scheduled sessions completed",
-            ),
-        )
-    )
-}
-
-@Composable
-internal fun RecentWorkoutsCard(
-    data: StrengthPeriod,
-    friendlyDate: (LocalDate) -> String,
-    mass: (Double) -> String,
-    seeAll: (() -> Unit)?,
-    openWorkout: ((String) -> Unit)?,
-) =
-    ExpressiveSection(
-        "Recent workouts",
-        Glyph.LIST,
-        ChartHue.PLUM,
-        trailing = seeAll?.let { { TextButton(onClick = it) { Text("See all") } } },
+): DashboardAnalytics.PlanCompletion? =
+    remember(
+        state.authoredGymProgramme,
+        state.gymProgramme,
+        state.gymLinks,
+        state.strengthSessions,
+        report,
     ) {
-        if (data.overview.recentWorkouts.isEmpty()) Text("No strength workouts recorded yet.")
-        for (workout in data.overview.recentWorkouts) {
-            DashboardRow(
-                title =
-                    workout.exerciseNames.take(3).joinToString(", ") +
-                        if (workout.exerciseNames.size > 3) " +${workout.exerciseNames.size - 3}"
-                        else "",
-                detail =
-                    "${friendlyDate(workout.date)} · ${plural(workout.workingSets, "working set")}",
-                // Piece 2: an actual set lifted (weight × reps), never a load × repetitions total.
-                value = "",
-                secondary =
-                    workout.topSet?.let {
-                        "Top set: ${it.exerciseName} · ${mass(it.kilograms)} × ${it.reps}"
-                    },
-                onClick = openWorkout?.let { open -> { open(workout.sessionId) } },
+        programmeSchedule(state)?.let { (scheduled, completed) ->
+            DashboardAnalytics.programmeCompletion(
+                scheduled,
+                completed,
+                DashboardAnalytics.Window(report.start, report.end),
+                today,
             )
         }
     }
@@ -822,7 +871,7 @@ fun SharedStrengthDashboard(
     // 0.25 Part 8F.2: an action-oriented dashboard. What is next, what was trained and how it
     // went, where the work went, what to consider, then recent PBs and workouts. Every figure is
     // from one analytics snapshot shared with Progress and the exercise pages.
-    var rangeName by rememberSaveable { mutableStateOf(StrengthReport.Range.FOUR_WEEKS.name) }
+    var rangeName by rememberSaveable { mutableStateOf(StrengthReport.Range.WEEK.name) }
     val range = StrengthReport.Range.valueOf(rangeName)
     // 0.25 Part 8G (F25-33): null while a large history is analysed off the main thread.
     val snapshot = rememberStrengthSnapshot(state, today, asOf)
@@ -926,8 +975,7 @@ fun SharedStrengthDashboard(
             openWorkout,
         )
     }
-    val period =
-        if (range == StrengthReport.Range.TWELVE_WEEKS) Period.TWELVE_WEEKS else Period.FOUR_WEEKS
+    val period = Period.entries.first { strengthRange(it) == range }
 
     // Bouldering stays separate from lifting metrics. The card is always here, so a first session
     // is as easy to find as the next one (PA26-009).
@@ -1014,8 +1062,6 @@ fun SharedStrengthDashboard(
 
 internal fun plural(count: Int, noun: String) = "$count $noun${if (count == 1) "" else "s"}"
 
-private fun signed(value: Int) = if (value > 0) "+$value" else value.toString()
-
 private fun change(metres: Double, distance: (Double) -> String): String =
     when {
         abs(metres) < 0.5 -> "no change"
@@ -1034,12 +1080,18 @@ private fun weekdaySpan(days: Int) = if (days <= 1) "Mon" else "Mon–${weekdays
  * screens; every choice stays at least 48 dp tall.
  */
 @Composable
-internal fun PeriodSelector(selected: Period, discipline: Discipline, select: (Period) -> Unit) {
+internal fun PeriodSelector(
+    selected: Period,
+    discipline: Discipline,
+    /** Week-by-week screens leave out "This week". */
+    options: List<Period> = Period.entries,
+    select: (Period) -> Unit,
+) {
     // Every screen passes its discipline, so the selected period always carries the checkmark,
     // never colour alone (audit C-09: Strength and Bouldering used a plain chip fallback).
     // One row at normal text on phones; wraps at 150%+ text or on narrow screens.
     TonalPills(
-        Period.values().map { it to it.label },
+        options.map { it to it.label },
         selected,
         select,
         selectedContainer = discipline.container(),

@@ -68,6 +68,7 @@ fun SharedActivityHistoryScreen(
             if (currentCoroutineContext().isActive) loading = false
         }
     }
+    val workoutPbs = org.racedaydreams.coach.strength.rememberWorkoutPbs(state.strengthSessions)
     val groups = remember(visible) { visible.groupBy(activityDate) }
     // A parent refresh can replace the source before LaunchedEffect starts its new
     // query. Do not advertise the old page as ready during that transition.
@@ -129,6 +130,7 @@ fun SharedActivityHistoryScreen(
                         fontWeight = FontWeight.Bold,
                     )
                     session.exercises().forEach { RowDetail(it.exercise().name()) }
+                    org.racedaydreams.coach.strength.WorkoutPbBadge(workoutPbs[session.id()])
                     RowDetail("Completed")
                 }
             }

@@ -49,7 +49,7 @@ fun SharedTrainingTrends(
         eyebrow = "Weekly running",
         title = "Training trends",
     )
-    PeriodSelector(period, Discipline.PROGRESS) { periodName = it.name }
+    PeriodSelector(period, Discipline.PROGRESS, Period.trends) { periodName = it.name }
     weeks.firstOrNull()?.weekStart()?.let { first ->
         Text(
             "${friendlyDate(first)} – ${friendlyDate(today)} · calendar weeks, this week in progress",
@@ -78,9 +78,10 @@ fun SharedTrainingTrends(
     )
     WhyDetails(
         "Distance: known recorded distances added within each calendar week; runs without distance " +
-            "stay missing.\n\nTime: recorded elapsed durations added by week, including pauses.\n\n" +
-            "Pace: total elapsed time divided by total distance for runs with a known distance. " +
-            "Lower time per kilometre is faster, so faster weeks sit higher.\n\nHeart rate: each " +
+            "stay missing.\n\nTime: recorded moving time added by week. A run saved without a moving " +
+            "time adds its whole duration, pauses included.\n\n" +
+            "Pace: total time divided by total distance, never an average of paces. It uses the runs " +
+            "with a moving time; if a week has none, whole durations are used. Lower time per kilometre is faster, so faster weeks sit higher.\n\nHeart rate: each " +
             "run's own recorded average, as saved by the device or app that recorded it. Runs " +
             "without heart rate are not counted, and no zones, readiness or load scores are " +
             "produced.\n\nNo recorded runs does not prove that no training happened.",
