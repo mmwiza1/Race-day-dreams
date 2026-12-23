@@ -268,6 +268,60 @@ class PhysicalRunSessionsTest {
     }
 
     @Test
+    fun aWeekReadFromOneRunLookupShowsMovedLinkedAndCopiedRunsOnTheirOwnDays() {
+        val easy =
+            PlannedWorkout(
+                "easy",
+                CalendarDates.of(2026, 11, 18),
+                WorkoutCategory.EASY_RUN,
+                8.0,
+                null,
+                emptyList(),
+                "",
+            )
+        val long =
+            PlannedWorkout(
+                "long",
+                CalendarDates.of(2026, 11, 19),
+                WorkoutCategory.LONG_RUN,
+                3.0,
+                null,
+                emptyList(),
+                "",
+            )
+        val linked = run("rdd:easy", "rdd", null, 18 * 60, 50, 8_000.0, planned = "easy")
+        val onTheDay =
+            run("rdd:long", "rdd", null, 3 * 1440 + 7 * 60, 20, 3_000.0, planned = "long")
+        val rows = listOf(mondayStrava, linked, thursdaySamsung, onTheDay)
+        val lookup = CalendarData.RecordedRuns(rows)
+        val week =
+            (16..20).map { day ->
+                CalendarData.day(
+                        CalendarDates.of(2026, 11, day),
+                        today,
+                        null,
+                        listOf(easy, long),
+                        rows,
+                        emptyList(),
+                        emptyMap(),
+                        emptyList(),
+                        runs = lookup,
+                    )
+                    .map { Triple(it.state(), it.id(), it.activityId()) }
+            }
+        assertEquals(
+            listOf(
+                listOf(Triple(CalendarData.State.COMPLETED, null, "hc:b")),
+                emptyList(),
+                listOf(Triple(CalendarData.State.MOVED, "easy", "rdd:easy")),
+                listOf(Triple(CalendarData.State.COMPLETED, "long", "rdd:long")),
+                emptyList(),
+            ),
+            week,
+        )
+    }
+
+    @Test
     fun originalRecordsAreReturnedUnchanged() {
         val rows = listOf(mondayStrava, mondaySamsung)
         val all = PhysicalRunSessions.sessions(rows).flatMap { it.records() }

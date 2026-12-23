@@ -32,6 +32,7 @@ fun sharedCalendarEntries(
     s: CoachUiState,
     d: LocalDate,
     today: LocalDate,
+    runs: CalendarData.RecordedRuns = CalendarData.RecordedRuns(s.activities),
 ): List<CalendarData.Entry> {
     val base =
         CalendarData.day(
@@ -44,6 +45,7 @@ fun sharedCalendarEntries(
             s.strengthPlannedDates,
             s.workoutDecisions,
             s.partialStrengthSessions,
+            runs,
         )
     val authored = s.authoredGymProgramme
     val entries =
@@ -75,6 +77,20 @@ fun sharedCalendarEntries(
             CalendarData.withAuthoredGym(d, today, base, authored, links)
         }
     return withSeason(s, d, today, entries)
+}
+
+/** Consecutive days from [start], reading the run history once. */
+fun sharedCalendarDays(
+    s: CoachUiState,
+    start: LocalDate,
+    days: Int,
+    today: LocalDate,
+): Map<LocalDate, List<CalendarData.Entry>> {
+    val runs = CalendarData.RecordedRuns(s.activities)
+    return (0L until days).associate {
+        val d = start.plusDays(it)
+        d to sharedCalendarEntries(s, d, today, runs)
+    }
 }
 
 /** 0.30: climbing, races outside the programme, chosen strength days and rested sessions. */
@@ -300,10 +316,7 @@ fun SharedActivityCalendarScreen(
             val start = if (month) dates.weekStart(dates.monthStart(day)) else dates.weekStart(day)
             val entries =
                 remember(state, start, state.calendarView) {
-                    (0 until if (month) 42 else 7).associate {
-                        val d = start.plusDays(it.toLong())
-                        d to sharedCalendarEntries(state, d, dates.today())
-                    }
+                    sharedCalendarDays(state, start, if (month) 42 else 7, dates.today())
                 }
             if (month) {
                 Panel(contentPadding = PaddingValues(horizontal = 6.dp, vertical = 12.dp)) {

@@ -139,6 +139,32 @@ object CalendarData {
     fun outsideMonth(date: LocalDate, month: LocalDate): Boolean =
         date.getYear() != month.getYear() || date.getMonthValue() != month.getMonthValue()
 
+    /**
+     * The recorded runs, looked up by day and by planned workout. Grouping copies of the same run
+     * reads the whole history, so a screen showing many days builds this once and passes it to
+     * each.
+     */
+    class RecordedRuns(activities: List<ActivityRecord>) {
+        private val byDate = activities.groupBy(::runDate)
+        private val byWorkout =
+            activities.filter { it.plannedWorkoutId() != null }.groupBy { it.plannedWorkoutId() }
+        private val copies =
+            PhysicalRunSessions.sessions(activities)
+                .filter { it.duplicates.isNotEmpty() }
+                .flatMap { session ->
+                    val ids = session.records().map { it.id() }
+                    ids.map { it to ids }
+                }
+                .toMap()
+
+        internal fun on(date: LocalDate): List<ActivityRecord> = byDate[date].orEmpty()
+
+        internal fun forWorkout(id: String): ActivityRecord? = byWorkout[id]?.first()
+
+        /** This run and other sources' copies of it, which are not listed as extra runs. */
+        internal fun sameRun(id: String): List<String> = copies[id] ?: listOf(id)
+    }
+
     @JvmStatic
     @JvmOverloads
     fun day(
@@ -151,23 +177,18 @@ object CalendarData {
         strengthLinks: Map<String, LocalDate>,
         decisions: List<WorkoutDecision>,
         partialStrength: Set<String> = emptySet(),
+        runs: RecordedRuns = RecordedRuns(activities),
     ): List<Entry> {
         val out = mutableListOf<Entry>()
         val represented = mutableSetOf<String>()
-        // Other sources' copies of a run already shown are not listed as extra recorded runs.
-        val sameRun = mutableMapOf<String, List<String>>()
-        for (session in PhysicalRunSessions.sessions(activities)) {
-            val ids = session.records().map { it.id() }
-            for (id in ids) sameRun[id] = ids
-        }
-        fun represent(a: ActivityRecord) = represented.addAll(sameRun[a.id()] ?: listOf(a.id()))
+        fun represent(a: ActivityRecord) = represented.addAll(runs.sameRun(a.id()))
         val latest = HashMap<String, WorkoutDecision>()
         for (d in decisions) {
             val old = latest[d.workoutId()]
             if (old == null || old.at().isBefore(d.at())) latest[d.workoutId()] = d
         }
         for (w in workouts) if (w.date() == date) {
-            val a = activities.firstOrNull { w.id() == it.plannedWorkoutId() }
+            val a = runs.forWorkout(w.id())
             val decision = latest[w.id()]
             if (a != null) {
                 if (runDate(a) == date) {
@@ -202,7 +223,7 @@ object CalendarData {
                     )
                 )
         }
-        for (a in activities) if (runDate(a) == date && a.id() !in represented) {
+        for (a in runs.on(date)) if (a.id() !in represented) {
             represent(a)
             val w = workouts.firstOrNull { it.id() == a.plannedWorkoutId() }
             out.add(
