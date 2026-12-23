@@ -14,6 +14,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import org.racedaydreams.domain.diagnostics.DiagnosticOutcome
+import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
+import org.racedaydreams.domain.diagnostics.Diagnostics
 import org.racedaydreams.domain.execution.RecordingCueCoordinator
 import org.racedaydreams.domain.execution.WorkoutExecutionEngine
 import org.racedaydreams.domain.recording.RunMetricsEngine
@@ -135,7 +138,12 @@ class AppleRunRecorder(
                     publish(time)
                 }
             },
-            onAuthorizationChanged = { granted -> mutablePermission.value = granted },
+            onAuthorizationChanged = { granted ->
+                mutablePermission.value = granted
+                guarded("Location access changed. Check the run before saving it.") {
+                    locationAccessChanged(granted)
+                }
+            },
             onBatch = { received, count, oldest ->
                 troubleshooting?.callback(received, count, oldest)
             },
@@ -148,6 +156,52 @@ class AppleRunRecorder(
     fun requestLocationPermission() = location.requestPermission()
 
     fun preciseLocationGranted(): Boolean? = location.preciseLocationGranted()
+
+    private val access = LocationAccessWatch()
+
+    /** iOS keeps the app running when access changes mid-run, but stops every location update. */
+    private fun locationAccessChanged(granted: Boolean) {
+        val time = AppleRecordingClock.monotonicMillis()
+        when (access.changed(granted, session != null && !finishing)) {
+            LocationAccessWatch.Change.NONE -> Unit
+            LocationAccessWatch.Change.LOST -> {
+                troubleshooting?.event("location_access_lost", time)
+                shared("location_access_lost", DiagnosticOutcome.PARTIAL)
+                session?.engine?.missingFix(time, AppleRecordingClock.now())
+                publish(time)
+            }
+            LocationAccessWatch.Change.RESTORED -> {
+                location.start()
+                troubleshooting?.event("location_access_restored", time)
+                shared(
+                    "location_access_restored",
+                    DiagnosticOutcome.COMPLETED,
+                    recoveryOutcome = "location-updates-restarted",
+                )
+            }
+        }
+    }
+
+    /** Session boundaries for the shared diagnostic history: counts only, never a position. */
+    private fun shared(
+        operation: String,
+        outcome: DiagnosticOutcome,
+        error: Throwable? = null,
+        context: Map<String, Any?> = mapOf("points" to session?.engine?.pointCount()),
+        recoveryAction: String? = null,
+        recoveryOutcome: String? = null,
+    ) =
+        Diagnostics.record(
+            DiagnosticSubsystem.RECORDING,
+            operation,
+            outcome,
+            error = error,
+            context = context,
+            recoveryAction = recoveryAction,
+            recoveryOutcome = recoveryOutcome,
+        )
+
+    private var savingFailed = false
 
     private var hillyCourse = false
 
@@ -186,6 +240,17 @@ class AppleRunRecorder(
         troubleshooting = RunTroubleshooting(mono)
         lastDiagnosticCheckpoint = null
         troubleshooting?.event("recording_started", mono)
+        access.recordingStarted()
+        savingFailed = false
+        shared(
+            "recording_started",
+            DiagnosticOutcome.STARTED,
+            context =
+                mapOf(
+                    "mode" to (planned?.mode ?: "free"),
+                    "heartRateMonitor" to (monitorId != null),
+                ),
+        )
         mutableError.value = null
         location.start()
         troubleshooting?.event("location_requested", AppleRecordingClock.monotonicMillis())
@@ -228,16 +293,54 @@ class AppleRunRecorder(
     /** Call during host startup, before presenting the first recording action. */
     suspend fun restoreInterrupted(): SqliteRecordingStaging.Recovery? = command {
         check(session == null)
-        withContext(io) {
-                repository.markRecoverable()
-                repository.recovery()
+        val found =
+            try {
+                withContext(io) {
+                    repository.markRecoverable()
+                    repository.recovery()
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                // One unreadable recording must not keep the whole app from opening. It stays
+                // stored as it is, and the recording screen says so.
+                shared(
+                    "interrupted_run_unreadable",
+                    DiagnosticOutcome.FAILED,
+                    failure,
+                    recoveryAction = "recording-left-in-place",
+                )
+                mutableError.value = UNREADABLE_RECOVERY
+                null
             }
-            .also { mutableRecovery.value = it }
+        if (found != null)
+            shared(
+                "interrupted_run_found",
+                DiagnosticOutcome.PARTIAL,
+                context =
+                    mapOf(
+                        "points" to found.pointCount,
+                        "paused" to found.paused,
+                        "structured" to found.structured,
+                        "elapsedMinutes" to found.elapsedMillis / 60_000,
+                    ),
+                recoveryAction = "offered-to-runner",
+            )
+        found.also { mutableRecovery.value = it }
     }
 
     suspend fun saveInterrupted(expected: SqliteRecordingStaging.Session): String = command {
         check(session == null)
-        withContext(io) { repository.saveRecovery(expected) }.also { mutableRecovery.value = null }
+        val points = mutableRecovery.value?.pointCount
+        Diagnostics.measure(
+                DiagnosticSubsystem.RECORDING,
+                "interrupted_run_saved",
+                trigger = "user",
+                context = mapOf("points" to points),
+            ) {
+                withContext(io) { repository.saveRecovery(expected) }
+            }
+            .also { mutableRecovery.value = null }
     }
 
     suspend fun discardInterrupted(expected: SqliteRecordingStaging.Session): Boolean = command {
@@ -245,6 +348,12 @@ class AppleRunRecorder(
         withContext(io) { repository.discardRecovery(expected) to repository.recovery() }
             .let { (discarded, remaining) ->
                 mutableRecovery.value = remaining
+                if (discarded)
+                    shared(
+                        "interrupted_run_discarded",
+                        DiagnosticOutcome.SKIPPED,
+                        context = emptyMap(),
+                    )
                 discarded
             }
     }
@@ -257,11 +366,7 @@ class AppleRunRecorder(
         val active = session ?: return@command false
         check(!finishing)
         speech?.stop()
-        location.stop()
-        monitor?.stop()
-        ticker?.cancel()
-        ticker = null
-        troubleshooting?.event("active_session_discarded", AppleRecordingClock.monotonicMillis())
+        // Storage first: if this fails the run is still being recorded, not silently stopped.
         val discarded =
             withContext(io) {
                 repository.markRecoverable()
@@ -270,6 +375,11 @@ class AppleRunRecorder(
                     ?.takeIf { it.session.id == active.session.id }
                     ?.let { repository.discardRecovery(it.session) } ?: false
             }
+        location.stop()
+        monitor?.stop()
+        ticker?.cancel()
+        ticker = null
+        shared("active_run_discarded", DiagnosticOutcome.SKIPPED)
         troubleshooting = null
         pendingFinish = null
         finalTime = null
@@ -335,7 +445,23 @@ class AppleRunRecorder(
         if (!timeOnly && active.engine.pointCount() < 2) return false
         return finalisation.request(
             active.session.id,
-            commit = { commitFinish(timeOnly) },
+            commit = {
+                val finish =
+                    Diagnostics.begin(DiagnosticSubsystem.RECORDING, "session_saved", "user")
+                val evidence = mapOf("points" to active.engine.pointCount(), "timeOnly" to timeOnly)
+                try {
+                    commitFinish(timeOnly).also {
+                        finish.event(DiagnosticOutcome.COMPLETED, context = evidence)
+                    }
+                } catch (failure: Exception) {
+                    finish.fail(
+                        failure,
+                        context = evidence,
+                        recoveryAction = "recording-kept-for-retry",
+                    )
+                    throw failure
+                }
+            },
             afterCommit = { recordSavedDiagnostics() },
         )
     }
@@ -415,8 +541,26 @@ class AppleRunRecorder(
     private suspend fun flushWithDiagnostics(active: SharedRecordingSessionCoordinator) {
         try {
             active.flush()
+            if (savingFailed) {
+                savingFailed = false
+                shared(
+                    "staging_recovered",
+                    DiagnosticOutcome.COMPLETED,
+                    recoveryOutcome = "saving-resumed",
+                )
+            }
         } catch (failure: Exception) {
             if (failure is CancellationException) throw failure
+            // Once per interruption: the save is retried every second.
+            if (!savingFailed) {
+                savingFailed = true
+                shared(
+                    "staging_failed",
+                    DiagnosticOutcome.FAILED,
+                    failure,
+                    recoveryAction = "retried-every-second",
+                )
+            }
             troubleshooting?.flushFailed(AppleRecordingClock.monotonicMillis())
             checkpointDiagnostics(active, "staging_failed", force = true)
             throw failure
@@ -487,6 +631,11 @@ class AppleRunRecorder(
         } catch (_: Exception) {
             mutableError.value = message
         }
+    }
+
+    private companion object {
+        const val UNREADABLE_RECOVERY =
+            "An unfinished recording could not be read. It has been left in place. A diagnostic report from Settings helps to find out why."
     }
 
     private suspend fun <T> command(action: suspend () -> T): T {

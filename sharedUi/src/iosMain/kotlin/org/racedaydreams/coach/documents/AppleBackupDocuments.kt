@@ -7,10 +7,18 @@ import kotlinx.cinterop.usePinned
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.yield
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
+import org.racedaydreams.coach.application.appleWidgetInstalled
+import org.racedaydreams.coach.diagnostics.AppleDiagnostics
+import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
+import org.racedaydreams.domain.diagnostics.Diagnostics
 import org.racedaydreams.domain.portability.RecordedGpxWriter
 import org.racedaydreams.domain.storage.DetailRetention
 import org.racedaydreams.health.HealthAvailability
+import org.racedaydreams.health.HealthSyncAttempt
+import org.racedaydreams.recording.AppleRecordingDiagnostics
 import org.racedaydreams.storage.BackupArchiveSource
 import org.racedaydreams.storage.BackupEnvelopeJson
 import org.racedaydreams.storage.BackupStagingFile
@@ -18,10 +26,14 @@ import org.racedaydreams.storage.LocalBackupOperations
 import org.racedaydreams.storage.LocalBackupOperations.ReviewedBackup
 import org.racedaydreams.storage.SqliteActivities
 import platform.Foundation.NSBundle
+import platform.Foundation.NSDate
+import platform.Foundation.NSProcessInfo
 import platform.Foundation.NSTemporaryDirectory
 import platform.Foundation.NSThread
 import platform.Foundation.NSURL
 import platform.Foundation.NSUUID
+import platform.Foundation.lowPowerModeEnabled
+import platform.Foundation.timeIntervalSince1970
 import platform.UIKit.UIAdaptivePresentationControllerDelegateProtocol
 import platform.UIKit.UIDevice
 import platform.UIKit.UIDocumentPickerDelegateProtocol
@@ -54,34 +66,62 @@ class AppleBackupDocuments(
 
     suspend fun export(kind: Kind, presenter: UIViewController, complete: (Outcome) -> Unit) {
         exportDocument(presenter, complete) {
-            stage(kind.filename) { directory, write ->
-                when (kind) {
-                    Kind.APP -> exports.writeApp(write)
-                    Kind.COMPLETE -> exports.writeComplete(directory, write)
+            Diagnostics.measure(
+                DiagnosticSubsystem.PERSISTENCE,
+                if (kind == Kind.APP) "backup_export" else "complete_backup_export",
+                trigger = "user",
+            ) {
+                stage(kind.filename) { directory, write ->
+                    when (kind) {
+                        Kind.APP -> exports.writeApp(write)
+                        Kind.COMPLETE -> exports.writeComplete(directory, write)
+                    }
                 }
             }
         }
     }
 
-    fun diagnosticPreview(
+    /** Gathers the report for review. Device facts need the main thread; the history does not. */
+    suspend fun diagnosticPreview(
         availability: HealthAvailability,
         locationGranted: Boolean,
         preciseLocationGranted: Boolean?,
+        healthSync: HealthSyncAttempt?,
+        configuration: Map<String, Any?>,
         recording: JsonObject? = null,
     ): String {
         check(NSThread.isMainThread)
         val bundle = NSBundle.mainBundle
-        return appleDiagnosticReport(
+        val device =
+            AppleDeviceFacts(
                 bundle.objectForInfoDictionaryKey("CFBundleShortVersionString") as? String,
                 bundle.objectForInfoDictionaryKey("CFBundleVersion") as? String,
                 UIDevice.currentDevice.systemVersion,
+                UIDevice.currentDevice.model,
+                NSProcessInfo.processInfo.lowPowerModeEnabled,
                 availability,
                 locationGranted,
-                UIDevice.currentDevice.model,
                 preciseLocationGranted,
-                recording,
+                widgetInstalled = appleWidgetInstalled(),
             )
-            .decodeToString()
+        return withContext(io) {
+            val report =
+                appleDiagnosticReport(
+                    device,
+                    (NSDate().timeIntervalSince1970 * 1000).toLong(),
+                    AppleDiagnostics.events(),
+                    AppleDiagnostics.summary(),
+                    healthSync,
+                    configuration,
+                    AppleRecordingDiagnostics.recent(),
+                    recording,
+                )
+            val pretty = Json { prettyPrint = true }
+            pretty.encodeToString(
+                JsonElement.serializer(),
+                pretty.parseToJsonElement(report.decodeToString()),
+            )
+        }
     }
 
     suspend fun exportDiagnostics(
@@ -236,7 +276,12 @@ class AppleBackupDocuments(
             NSURL.fileURLWithPath(staged.path)
         }
 
-    suspend fun review(url: NSURL): ReviewedBackup {
+    suspend fun review(url: NSURL): ReviewedBackup =
+        Diagnostics.measure(DiagnosticSubsystem.PERSISTENCE, "backup_review", trigger = "user") {
+            readReviewed(url)
+        }
+
+    private suspend fun readReviewed(url: NSURL): ReviewedBackup {
         var reviewed: ReviewedBackup? = null
         try {
             withContext(io) {
@@ -321,7 +366,10 @@ class AppleBackupDocuments(
 
     suspend fun recordingInventory() = withContext(io) { exports.recordingInventory() }
 
-    fun restoreReviewed(reviewed: ReviewedBackup) = exports.restoreReviewed(reviewed)
+    fun restoreReviewed(reviewed: ReviewedBackup) =
+        Diagnostics.measure(DiagnosticSubsystem.PERSISTENCE, "backup_restore", trigger = "user") {
+            exports.restoreReviewed(reviewed)
+        }
 
     private inner class ImportPicker(types: List<String>, private val selected: (NSURL?) -> Unit) :
         NSObject(), UIDocumentPickerDelegateProtocol {

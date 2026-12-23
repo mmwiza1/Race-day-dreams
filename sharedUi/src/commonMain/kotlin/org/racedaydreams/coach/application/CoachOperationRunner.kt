@@ -17,6 +17,7 @@ import org.racedaydreams.coach.CoachUiState
 import org.racedaydreams.domain.diagnostics.DiagnosticOutcome
 import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
 import org.racedaydreams.domain.diagnostics.Diagnostics
+import org.racedaydreams.health.HealthReadFailure
 
 /**
  * Serialises application commands across features and publishes one coherent read model.
@@ -121,7 +122,11 @@ class CoachOperationRunner(
                     DiagnosticOutcome.FAILED,
                     error = failure,
                     errorCategory =
-                        if (failure is IllegalArgumentException) "validation" else "storage",
+                        when (failure) {
+                            is IllegalArgumentException -> "validation"
+                            is HealthReadFailure -> "health-read"
+                            else -> "storage"
+                        },
                     recoveryAction = "existing-data-left-in-place",
                 )
                 val message = failureMessage(failure)
@@ -218,6 +223,8 @@ class CoachOperationRunner(
     private fun failureMessage(failure: Exception): String =
         if (failure is IllegalArgumentException) {
             failure.message ?: "Check the entered values."
+        } else if (failure is HealthReadFailure) {
+            failure.message ?: "Health data could not be read."
         } else {
             "Your local data could not be read or saved. It has been left in place. Try again, or use the confirmed local-data reset."
         }

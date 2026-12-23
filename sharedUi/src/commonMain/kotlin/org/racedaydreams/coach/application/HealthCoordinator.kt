@@ -44,12 +44,14 @@ class HealthCoordinator(
         if (visible) requestCheck(trigger = if (startupChecked) "foreground" else "startup")
     }
 
-    fun syncHealth() {
+    /** [fullHistory] applies to Apple Health, whose normal import reads the recent weeks only. */
+    fun syncHealth(fullHistory: Boolean = false) {
         if (health is ForegroundHealthGateway) requestCheck(manual = true)
         else
             operations.submit {
                 // HealthKit retains its explicit, selected import transaction.
-                val result = health.sync(imports)
+                val result =
+                    if (fullHistory) health.syncFullHistory(imports) else health.sync(imports)
                 val body =
                     if (health.grantedPermissions().any { it in bodyPermissions })
                         syncBodyMeasurements()

@@ -5,6 +5,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.datetime.Instant
+import org.racedaydreams.coach.diagnostics.AppleDiagnostics
 import org.racedaydreams.coach.reminders.AppleNotificationRouting
 import org.racedaydreams.domain.presentation.BackupText
 import org.racedaydreams.domain.reminders.ReminderSettings
@@ -25,6 +26,7 @@ private var processRuntime: IosAppRuntime<AppleCoachSession<Unit>>? = null
 fun raceDayViewController(databasePath: String, bundleIdentifier: String): UIViewController {
     // Normally installed by the app delegate before launch finished; installing is idempotent.
     AppleNotificationRouting.install()
+    AppleDiagnostics.install()
     val services =
         IosShellServices(
             preferences = NSUserDefaults.standardUserDefaults,
@@ -116,6 +118,9 @@ private fun confirmRestored(session: AppleCoachSession<Unit>, services: IosShell
  */
 internal const val RESTORE_DURING_RECORDING =
     "A run is being recorded or saved. Finish or discard it, then restore the backup."
+
+/** First in the app delegate, so the whole launch is covered. Installing twice does nothing. */
+fun installAppleDiagnostics() = AppleDiagnostics.install()
 
 fun installAppleNotificationRouting() = AppleNotificationRouting.install()
 

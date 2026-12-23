@@ -7,32 +7,27 @@ import android.util.AtomicFile
 import java.io.File
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
-import java.util.concurrent.ScheduledFuture
 import java.util.concurrent.TimeUnit
 import org.json.JSONObject
 import org.racedaydreams.domain.diagnostics.DiagnosticEvent
-import org.racedaydreams.domain.diagnostics.DiagnosticJournal
 import org.racedaydreams.domain.diagnostics.DiagnosticOutcome
-import org.racedaydreams.domain.diagnostics.DiagnosticSeverity
-import org.racedaydreams.domain.diagnostics.DiagnosticSink
 import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
 import org.racedaydreams.domain.diagnostics.Diagnostics
+import org.racedaydreams.storage.DiagnosticEventJson
+import org.racedaydreams.storage.DiagnosticFile
+import org.racedaydreams.storage.DiagnosticQueue
+import org.racedaydreams.storage.DiagnosticStore
 
 /**
- * Device-local, bounded diagnostic history (0.26.1). All journal access happens on one low-priority
- * background thread, so callers (including the main thread) only enqueue. Writes are coalesced
- * (2 s, errors immediately) into an AtomicFile under noBackupFilesDir: never part of Android or
- * Race Day Dreams backups, never uploaded. Nothing here can throw into the recorded operation.
+ * Android's device-local diagnostic history (0.26.1): the shared [DiagnosticStore] over one
+ * low-priority background thread and an AtomicFile under noBackupFilesDir, so it is never part of
+ * Android or Race Day Dreams backups and never uploaded.
  */
-object AndroidDiagnostics : DiagnosticSink {
+object AndroidDiagnostics {
     private const val DIRECTORY = "diagnostics"
     private const val FILE = "events.jsonl"
-    private const val FLUSH_DELAY_MILLIS = 2_000L
 
-    private val journal = DiagnosticJournal()
-    private var file: AtomicFile? = null
-    private var pendingFlush: ScheduledFuture<*>? = null
-    @Volatile private var installed = false
+    @Volatile private var store: DiagnosticStore? = null
     @Volatile var processStartElapsed: Long = 0L
         private set
 
@@ -49,33 +44,56 @@ object AndroidDiagnostics : DiagnosticSink {
         }
     }
 
+    private val queue =
+        object : DiagnosticQueue {
+            override fun post(action: () -> Unit) = executor.execute(action)
+
+            override fun postDelayed(delayMillis: Long, action: () -> Unit) {
+                executor.schedule(action, delayMillis, TimeUnit.MILLISECONDS)
+            }
+
+            override fun <T : Any> await(timeoutMillis: Long, action: () -> T): T? =
+                executor.submit<T> { action() }.get(timeoutMillis, TimeUnit.MILLISECONDS)
+        }
+
+    private class HistoryFile(private val path: File) : DiagnosticFile {
+        private val file = AtomicFile(path)
+
+        override fun read(): String? =
+            // AtomicFile also restores its backup copy after an interrupted write.
+            try {
+                file.readFully().toString(Charsets.UTF_8)
+            } catch (_: java.io.FileNotFoundException) {
+                null
+            }
+
+        override fun write(text: String) {
+            path.parentFile?.mkdirs()
+            val stream = file.startWrite()
+            try {
+                stream.write(text.toByteArray(Charsets.UTF_8))
+                file.finishWrite(stream)
+            } catch (failure: Exception) {
+                file.failWrite(stream)
+                throw failure
+            }
+        }
+
+        override fun delete() = file.delete()
+
+        override fun size(): Long = path.length()
+    }
+
     @JvmStatic
     fun install(context: Context) {
-        if (installed) return
-        installed = true
+        if (store != null) return
         processStartElapsed =
             runCatching { Process.getStartElapsedRealtime() }.getOrDefault(SystemClock.elapsedRealtime())
-        val directory = File(context.applicationContext.noBackupFilesDir, DIRECTORY)
-        post {
-            directory.mkdirs()
-            val target = AtomicFile(File(directory, FILE))
-            file = target
-            val loaded =
-                runCatching {
-                        target
-                            .readFully()
-                            .toString(Charsets.UTF_8)
-                            .lineSequence()
-                            .filter { it.isNotBlank() }
-                            .mapNotNull { line -> runCatching { fromJson(JSONObject(line)) }.getOrNull() }
-                            .toList()
-                    }
-                    .getOrDefault(emptyList())
-            // Events recorded before loading finished are kept and placed after the history.
-            val early = journal.snapshot()
-            journal.replaceAll(loaded + early, nowMillis())
-        }
-        Diagnostics.sink = this
+        val path = File(File(context.applicationContext.noBackupFilesDir, DIRECTORY), FILE)
+        val created = DiagnosticStore(HistoryFile(path), queue, System::currentTimeMillis)
+        store = created
+        created.start()
+        Diagnostics.sink = created
         Diagnostics.record(
             DiagnosticSubsystem.LIFECYCLE,
             "process_start",
@@ -87,137 +105,34 @@ object AndroidDiagnostics : DiagnosticSink {
         )
     }
 
-    override fun nowMillis(): Long = System.currentTimeMillis()
-
-    override fun record(event: DiagnosticEvent) {
-        post {
-            journal.add(event, nowMillis())
-            scheduleFlush(immediate = event.severity == DiagnosticSeverity.ERROR)
-        }
-    }
-
     /** Snapshot for export; waits briefly for queued events. Empty if the store is unavailable. */
     fun events(timeoutMillis: Long = 2_000): List<DiagnosticEvent> =
-        runCatching { executor.submit<List<DiagnosticEvent>> { journal.snapshot() }.get(timeoutMillis, TimeUnit.MILLISECONDS) }
-            .getOrDefault(emptyList())
+        store?.events(timeoutMillis).orEmpty()
 
     fun storageSummary(timeoutMillis: Long = 2_000): JSONObject =
-        runCatching {
-                executor
-                    .submit<JSONObject> {
-                        JSONObject()
-                            .put("events", journal.size)
-                            .put("estimatedBytes", journal.estimatedBytes)
-                            .put("fileBytes", file?.baseFile?.length() ?: 0L)
-                            .put("maxEvents", journal.maxEvents)
-                            .put("maxBytes", journal.maxBytes)
-                            .put("maxAgeDays", journal.maxAgeMillis / 86_400_000L)
-                    }
-                    .get(timeoutMillis, TimeUnit.MILLISECONDS)
-            }
-            .getOrDefault(JSONObject().put("available", false))
+        JSONObject(store?.summary(timeoutMillis)?.toString() ?: """{"available":false}""")
 
     /** Clears diagnostic history only. Training data, settings and backups are untouched. */
     fun clear(context: Context) {
-        post {
-            journal.clear()
-            file?.delete()
-            runCatching {
-                context.applicationContext
-                    .getSharedPreferences(
-                        org.racedaydreams.health.PreferencesHealthSyncStateStore.NAME,
-                        Context.MODE_PRIVATE,
-                    )
-                    .edit()
-                    .clear()
-                    .apply()
-            }
+        store?.clear {
+            context.applicationContext
+                .getSharedPreferences(
+                    org.racedaydreams.health.PreferencesHealthSyncStateStore.NAME,
+                    Context.MODE_PRIVATE,
+                )
+                .edit()
+                .clear()
+                .apply()
         }
-        Diagnostics.record(DiagnosticSubsystem.DIAGNOSTICS, "history_cleared", DiagnosticOutcome.COMPLETED)
     }
 
     /** Test hook: wait for queued work, including a pending flush. */
     internal fun drain() {
-        runCatching { executor.submit { flushNow() }.get(5, TimeUnit.SECONDS) }
-    }
-
-    private fun post(action: () -> Unit) {
-        runCatching { executor.execute { runCatching(action) } }
-    }
-
-    private fun scheduleFlush(immediate: Boolean) {
-        if (immediate) {
-            pendingFlush?.cancel(false)
-            pendingFlush = null
-            flushNow()
-            return
-        }
-        if (pendingFlush != null) return
-        pendingFlush =
-            runCatching {
-                    executor.schedule({ runCatching { flushNow() } }, FLUSH_DELAY_MILLIS, TimeUnit.MILLISECONDS)
-                }
-                .getOrNull()
-    }
-
-    private fun flushNow() {
-        pendingFlush = null
-        val target = file ?: return
-        val text = buildString { journal.snapshot().forEach { append(toJson(it).toString()).append('\n') } }
-        val stream = runCatching { target.startWrite() }.getOrNull() ?: return
-        try {
-            stream.write(text.toByteArray(Charsets.UTF_8))
-            target.finishWrite(stream)
-        } catch (_: Exception) {
-            target.failWrite(stream)
-        }
+        store?.flushNow(timeoutMillis = 5_000)
     }
 
     fun toJson(event: DiagnosticEvent): JSONObject =
-        JSONObject().apply {
-            put("at", java.time.Instant.ofEpochMilli(event.atMillis).toString())
-            if (event.repeat > 1) {
-                put("repeat", event.repeat)
-                put("lastAt", java.time.Instant.ofEpochMilli(event.lastAtMillis).toString())
-            }
-            put("subsystem", event.subsystem)
-            put("operation", event.operation)
-            put("outcome", event.outcome.name)
-            put("severity", event.severity.name)
-            event.operationId?.let { put("operationId", it) }
-            event.trigger?.let { put("trigger", it) }
-            event.stage?.let { put("stage", it) }
-            event.durationMillis?.let { put("durationMillis", it) }
-            event.errorCategory?.let { put("errorCategory", it) }
-            event.exceptionType?.let { put("exceptionType", it) }
-            event.errorMessage?.let { put("errorMessage", it) }
-            if (event.context.isNotEmpty()) put("context", JSONObject(event.context as Map<*, *>))
-            event.recoveryAction?.let { put("recoveryAction", it) }
-            event.recoveryOutcome?.let { put("recoveryOutcome", it) }
-        }
+        JSONObject(DiagnosticEventJson.encode(event).toString())
 
-    fun fromJson(json: JSONObject): DiagnosticEvent {
-        fun text(name: String) = json.optString(name).takeIf { json.has(name) && it.isNotEmpty() }
-        val at = java.time.Instant.parse(json.getString("at")).toEpochMilli()
-        val context = json.optJSONObject("context")
-        return DiagnosticEvent(
-            atMillis = at,
-            subsystem = json.getString("subsystem"),
-            operation = json.getString("operation"),
-            outcome = DiagnosticOutcome.valueOf(json.getString("outcome")),
-            severity = DiagnosticSeverity.valueOf(json.getString("severity")),
-            operationId = text("operationId"),
-            trigger = text("trigger"),
-            stage = text("stage"),
-            durationMillis = if (json.has("durationMillis")) json.getLong("durationMillis") else null,
-            errorCategory = text("errorCategory"),
-            exceptionType = text("exceptionType"),
-            errorMessage = text("errorMessage"),
-            context = context?.keys()?.asSequence()?.associateWith { context.getString(it) } ?: emptyMap(),
-            recoveryAction = text("recoveryAction"),
-            recoveryOutcome = text("recoveryOutcome"),
-            repeat = json.optInt("repeat", 1),
-            lastAtMillis = text("lastAt")?.let { java.time.Instant.parse(it).toEpochMilli() } ?: at,
-        )
-    }
+    fun fromJson(json: JSONObject): DiagnosticEvent = DiagnosticEventJson.decode(json.toString())
 }

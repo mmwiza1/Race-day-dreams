@@ -9,6 +9,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
+import org.racedaydreams.domain.diagnostics.Diagnostics
 import platform.Foundation.NSThread
 
 /**
@@ -82,7 +84,10 @@ internal constructor(
         mutableState.value = State.Opening
         scope.launch {
             try {
-                val session = openSession()
+                val session =
+                    Diagnostics.measure(DiagnosticSubsystem.LIFECYCLE, "session_open") {
+                        openSession()
+                    }
                 opened++
                 generation++
                 mutableState.value = State.Ready(session, generation)

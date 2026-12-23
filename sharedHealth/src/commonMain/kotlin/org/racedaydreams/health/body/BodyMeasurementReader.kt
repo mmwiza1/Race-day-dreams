@@ -54,6 +54,8 @@ class BodyReadSnapshot(
     metrics: Set<BodyMetric>,
     records: Collection<BodyObservation>,
     val completeness: ReadCompleteness,
+    /** Samples the provider returned that are not a usable measurement; none was imported. */
+    val skipped: Int = 0,
 ) {
     val metrics: Set<BodyMetric> = Immutable.copySet(metrics)
     val records: List<BodyObservation>

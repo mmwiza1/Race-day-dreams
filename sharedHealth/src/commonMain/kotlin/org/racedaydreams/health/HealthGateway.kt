@@ -29,6 +29,20 @@ data class HealthSyncAttempt(
     val lastSuccessAt: Instant? = null,
 )
 
+/** Where a provider adapter keeps [HealthSyncAttempt], outside training data and backups. */
+interface HealthSyncAttemptStore {
+    fun load(): HealthSyncAttempt?
+
+    fun save(attempt: HealthSyncAttempt)
+}
+
+/**
+ * A health provider could not be read. Its message is written for the person and nothing has been
+ * changed, so it is shown as it is rather than as a problem with their own saved data.
+ */
+class HealthReadFailure(val failure: HealthSyncFailure, message: String, cause: Throwable? = null) :
+    IllegalStateException(message, cause)
+
 data class HealthSyncResult(
     val status: HealthSyncStatus,
     val importedCount: Int = 0,
@@ -49,6 +63,9 @@ interface HealthGateway {
     suspend fun grantedPermissions(): Set<String>
 
     suspend fun sync(store: HealthImportRepository): HealthSyncResult
+
+    /** Reads everything the provider still holds, where that differs from a normal check. */
+    suspend fun syncFullHistory(store: HealthImportRepository): HealthSyncResult = sync(store)
 }
 
 /** Android discovery stages provider reads before entering the local command boundary. */

@@ -25,6 +25,7 @@ import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.polish.CustomWorkout
 import org.racedaydreams.domain.time.Durations
 import org.racedaydreams.recording.CustomRecordingExecution
+import org.racedaydreams.recording.LocationAccessWatch
 import org.racedaydreams.recording.PlannedRecordingExecution
 import org.racedaydreams.recording.QuickRecordingExecution
 import org.racedaydreams.recording.RecordingFinalisation
@@ -125,7 +126,8 @@ fun AppleRecordingScreen(
                 else
                     error
                         ?: (finalisation as? RecordingFinalisation.State.Failed)?.message
-                        ?: storageError,
+                        ?: storageError
+                        ?: LocationAccessWatch.LOST_NOTICE.takeIf { !authorized },
             imperial = imperial,
             send = { action ->
                 when (action) {
@@ -556,7 +558,9 @@ fun AppleRecordingScreen(
                     }
                 }
         }
-        error?.let { Text(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+        (error ?: storageError)?.let {
+            Text(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+        }
     }
 }
 

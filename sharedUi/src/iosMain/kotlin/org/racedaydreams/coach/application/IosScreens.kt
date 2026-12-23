@@ -6,7 +6,11 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -16,6 +20,7 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.racedaydreams.coach.*
 import org.racedaydreams.coach.activity.SharedShoesScreen
+import org.racedaydreams.coach.health.appleHealthStatusText
 import org.racedaydreams.coach.strength.SharedHistoricalPbScreen
 import org.racedaydreams.coach.strength.SharedHistoricalStrengthLog
 import org.racedaydreams.coach.strength.SharedStrengthAnalyticsScreen
@@ -783,8 +788,35 @@ private fun IosHealthControls(
     var height by remember { mutableStateOf(preferences.boolForKey(services.heightKey)) }
     var pending by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
+    val attempt by session.health.lastAttempt.collectAsState()
+    val state by session.services.operations.state.collectAsState()
+    fun import(fullHistory: Boolean) {
+        pending = true
+        message = null
+        scope.launch {
+            try {
+                if (!bodyOnly && workouts) session.health.requestWorkoutReadAccess()
+                val selected = services.metrics()
+                if (selected.isNotEmpty()) session.health.requestBodyReadAccess(selected)
+                if (bodyOnly) session.body.sync()
+                else session.services.health.syncHealth(fullHistory)
+                message =
+                    "Apple Health shares only records you allow. A finished permission request does not confirm access."
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                message = failure.message ?: "Could not request Apple Health access."
+            } finally {
+                pending = false
+            }
+        }
+    }
     CoachCard {
-        Text("Apple Health", style = MaterialTheme.typography.titleLarge)
+        Text(
+            "Apple Health",
+            Modifier.semantics { heading() },
+            style = MaterialTheme.typography.titleLarge,
+        )
         Text("Choose what to read. Training and manual entry work without Apple Health.")
         if (!bodyOnly) {
             IosHealthChoice("Running workouts", workouts) {
@@ -800,30 +832,28 @@ private fun IosHealthControls(
             height = it
             preferences.setBool(it, services.heightKey)
         }
+        val ready = !pending && !state.busy
         Button(
-            enabled = !pending && ((!bodyOnly && workouts) || weight || height),
-            onClick = {
-                pending = true
-                scope.launch {
-                    try {
-                        if (!bodyOnly && workouts) session.health.requestWorkoutReadAccess()
-                        val selected = services.metrics()
-                        if (selected.isNotEmpty()) session.health.requestBodyReadAccess(selected)
-                        if (bodyOnly) session.body.sync() else session.services.health.syncHealth()
-                        message =
-                            "Apple Health shares only records you allow. A finished permission request does not confirm access."
-                    } catch (cancelled: CancellationException) {
-                        throw cancelled
-                    } catch (failure: Exception) {
-                        message = failure.message ?: "Could not request Apple Health access."
-                    } finally {
-                        pending = false
-                    }
-                }
-            },
+            enabled = ready && ((!bodyOnly && workouts) || weight || height),
+            onClick = { import(fullHistory = false) },
         ) {
             Text("Request access and import")
         }
+        if (!bodyOnly && workouts) {
+            Text(
+                "Each import checks the last 12 weeks. Read older runs once if you want your full history here.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            TextButton(enabled = ready, onClick = { import(fullHistory = true) }) {
+                Text("Import all past runs")
+            }
+        }
+        // Announced when it changes, so a finished or failed import is heard as well as seen.
+        Text(
+            appleHealthStatusText(attempt, ::appleMoment) ?: "Nothing has been imported yet.",
+            Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        )
         message?.let { Text(it) }
     }
 }

@@ -11,6 +11,8 @@ import kotlinx.datetime.toKotlinInstant
 import kotlinx.datetime.toNSDate
 import org.racedaydreams.health.body.BodyReadWindow
 import org.racedaydreams.health.body.HealthReadAuthorizationRequest
+import org.racedaydreams.health.healthReadFailure
+import platform.Foundation.NSCompoundPredicate
 import platform.Foundation.NSNumber
 import platform.Foundation.NSSortDescriptor
 import platform.HealthKit.*
@@ -58,16 +60,25 @@ class HealthKitRunningReader(
     suspend fun read(window: BodyReadWindow): HealthKitRunningRead =
         withContext(Dispatchers.Main) {
             check(available()) { "Apple Health is unavailable. Retained training is unchanged." }
-            HealthKitRunningRead(window, ownBundleIdentifier, query(window))
+            val (runs, skipped) = query(window)
+            HealthKitRunningRead(window, ownBundleIdentifier, runs, skipped)
         }
 
-    private suspend fun query(window: BodyReadWindow): List<HealthKitRun> =
+    private suspend fun query(window: BodyReadWindow): Pair<List<HealthKitRun>, Int> =
         suspendCancellableCoroutine { continuation ->
+            // Running only, so other sports cannot use up the read limit.
             val predicate =
-                HKQuery.predicateForSamplesWithStartDate(
-                    window.from.toNSDate(),
-                    window.until.toNSDate(),
-                    HKQueryOptionStrictStartDate,
+                NSCompoundPredicate.andPredicateWithSubpredicates(
+                    listOf(
+                        HKQuery.predicateForSamplesWithStartDate(
+                            window.from.toNSDate(),
+                            window.until.toNSDate(),
+                            HKQueryOptionStrictStartDate,
+                        ),
+                        HKQuery.predicateForWorkoutsWithWorkoutActivityType(
+                            HKWorkoutActivityTypeRunning
+                        ),
+                    )
                 )
             val query =
                 HKSampleQuery(
@@ -78,17 +89,18 @@ class HealthKitRunningReader(
                 ) { _, samples, error ->
                     if (continuation.isActive) {
                         val result = runCatching {
-                            check(error == null) {
-                                "Apple Health workout read failed; history is unchanged."
-                            }
+                            error?.let { throw healthReadFailure(it.code) }
                             val values = samples ?: emptyList<Any>()
                             check(values.size <= HealthKitRunningImport.MAX_RECORDS) {
                                 "Choose a shorter workout read window; retained history is unchanged."
                             }
+                            var skipped = 0
                             values.mapNotNull { raw ->
-                                val workout =
-                                    raw as? HKWorkout
-                                        ?: error("Unexpected Apple Health workout sample.")
+                                val workout = raw as? HKWorkout
+                                if (workout == null) {
+                                    skipped++
+                                    return@mapNotNull null
+                                }
                                 val origin = workout.sourceRevision.source.bundleIdentifier
                                 val start = workout.startDate.toKotlinInstant()
                                 val end = workout.endDate.toKotlinInstant()
@@ -100,19 +112,20 @@ class HealthKitRunningReader(
                                 )
                                     null
                                 else
-                                    HealthKitRun(
-                                        workout.UUID.UUIDString,
-                                        origin,
-                                        start,
-                                        end,
-                                        workout.totalDistance?.doubleValueForUnit(
-                                            HKUnit.meterUnit()
-                                        ),
-                                        (workout.metadata?.get(HKMetadataKeyIndoorWorkout)
-                                                as? NSNumber)
-                                            ?.boolValue,
-                                    )
-                            }
+                                    HealthKitRun.orNull(
+                                            workout.UUID.UUIDString,
+                                            origin,
+                                            start,
+                                            end,
+                                            workout.totalDistance?.doubleValueForUnit(
+                                                HKUnit.meterUnit()
+                                            ),
+                                            (workout.metadata?.get(HKMetadataKeyIndoorWorkout)
+                                                    as? NSNumber)
+                                                ?.boolValue,
+                                        )
+                                        .also { if (it == null) skipped++ }
+                            } to skipped
                         }
                         result.fold(
                             onSuccess = { continuation.resume(it) },

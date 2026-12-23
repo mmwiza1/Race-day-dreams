@@ -142,22 +142,61 @@ class HealthKitRunningImportTest {
     }
 
     @Test
-    fun identicalDuplicatesDeduplicateButConflictingObservationsRejectTheWholeRead() {
+    fun identicalDuplicatesDeduplicateAndAContradictoryWorkoutIsLeftOutOnItsOwn() {
         assertEquals(1, batch(listOf(run(), run())).upserts().size)
-        assertFailsWith<IllegalArgumentException> { batch(listOf(run(), run(distance = 5001.0))) }
-        assertFailsWith<IllegalArgumentException> {
-            batch(listOf(run(), run().copy(origin = "other.source")))
+        // 0.31: one contradictory workout used to reject the read, and so every later import.
+        for (other in listOf(run(distance = 5001.0), run().copy(origin = "other.source"))) {
+            val result = reconcile(listOf(run(), other, run("valid")))
+            assertEquals(listOf("valid"), result.batch.upserts().map { it.source().recordId() })
+            assertEquals(1, result.skipped)
         }
+    }
+
+    private fun reconcile(
+        records: Collection<HealthKitRun>,
+        previous: List<ActivityRecord> = emptyList(),
+    ) =
+        HealthKitRunningImport.reconcile(
+            window,
+            "org.racedaydreams",
+            records,
+            previous,
+            "retained-anchor",
+        )
+
+    @Test
+    fun unusableSdkValuesAreLeftOutOrUnknownInsteadOfFailingTheRead() {
+        val good = run()
+        fun read(
+            id: String = good.recordId,
+            origin: String = good.origin,
+            end: Instant = good.end,
+            distance: Double? = good.distanceMetres,
+        ) = HealthKitRun.orNull(id, origin, good.start, end, distance)
+        assertEquals(good, read())
+        assertNull(read(id = " "))
+        assertNull(read(origin = ""))
+        assertNull(read(end = good.start), "no duration")
+        assertNull(read(end = Instant.parse("2026-11-16T08:00:00Z")), "ends before it starts")
+        for (distance in listOf(-1.0, Double.NaN, Double.POSITIVE_INFINITY)) {
+            assertNull(assertNotNull(read(distance = distance)).distanceMetres)
+        }
+        assertEquals(0.0, read(distance = 0.0)?.distanceMetres)
     }
 
     @Test
     fun incompatibleRetainedSourceOrDatesCannotTransferPreviousEvidence() {
         val original = batch(listOf(run())).upserts().single()
-        assertFailsWith<IllegalArgumentException> {
-            batch(listOf(run().copy(origin = "another.source")), listOf(original))
-        }
-        assertFailsWith<IllegalArgumentException> {
-            batch(listOf(run().copy(end = Instant.parse("2026-11-16T10:00:00Z"))), listOf(original))
+        // The kept run is not touched, nothing is transferred, and other workouts still arrive.
+        for (other in
+            listOf(
+                run().copy(origin = "another.source"),
+                run().copy(end = Instant.parse("2026-11-16T10:00:00Z")),
+            )) {
+            val result = reconcile(listOf(other, run("valid")), listOf(original))
+            assertEquals(listOf("valid"), result.batch.upserts().map { it.source().recordId() })
+            assertTrue(result.batch.deletedRecordIds().isEmpty())
+            assertEquals(1, result.skipped)
         }
         assertFailsWith<IllegalArgumentException> {
             batch(listOf(run()), listOf(original, original.copy(id = "conflicting")))

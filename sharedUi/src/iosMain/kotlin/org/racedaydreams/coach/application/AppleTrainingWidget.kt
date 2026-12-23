@@ -38,6 +38,9 @@ fun installAppleWidgetPublisher(bridge: AppleWidgetPublisher) {
     publisher = bridge
 }
 
+/** Whether this build carries the widget extension and could open its shared container. */
+internal fun appleWidgetInstalled(): Boolean = publisher != null
+
 fun openAppleWidget(disciplineName: String?, activityId: String?) {
     val discipline = Discipline.entries.firstOrNull { it.name == disciplineName }
     requests.value =
@@ -85,6 +88,13 @@ internal fun attachAppleWidgets(
                                 }
                             }
                         if (written) {
+                            // Once per launch: later snapshots follow every training change.
+                            if (last == null)
+                                Diagnostics.record(
+                                    DiagnosticSubsystem.WIDGETS,
+                                    "snapshot_publish",
+                                    DiagnosticOutcome.COMPLETED,
+                                )
                             last = state
                             lastDay = today
                             lastZone = zone.id

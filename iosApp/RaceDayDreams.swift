@@ -38,6 +38,7 @@ final class RaceDayAppDelegate: NSObject, UIApplicationDelegate {
         _ application: UIApplication,
         willFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
+        AppleAppHostKt.installAppleDiagnostics()
         AppleAppHostKt.installAppleNotificationRouting()
         if ProcessInfo.processInfo.environment["RDD_UI_TEST_DATABASE"] == nil,
            let extensions = Bundle.main.builtInPlugInsURL,
