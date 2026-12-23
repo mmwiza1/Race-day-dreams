@@ -189,6 +189,8 @@ class SharedCoachSnapshotReader(
                     adjustments = adjustments,
                     climbingSessions = sources.climbingSessions(),
                     plannedClimbs = sources.plannedClimbs(),
+                    climbingProjects = sources.climbingProjects(),
+                    widgetSetups = org.racedaydreams.coach.widgets.WidgetSetups.read(settings),
                     keptNotes =
                         settings
                             .getSetting(CheckInCoordinator.KEPT_NOTES)
@@ -209,6 +211,7 @@ class SharedCoachSnapshotReader(
                     massUnit =
                         runCatching { MassUnit.valueOf(settings.getSetting("mass.unit") ?: "KG") }
                             .getOrDefault(MassUnit.KG),
+                    plates = org.racedaydreams.storage.PlateSettings.read(settings),
                     gymLinks = gymLinks,
                     gymProgressionDecisions = sources.gymDecisions(),
                     gymProgramme = gymProgramme,

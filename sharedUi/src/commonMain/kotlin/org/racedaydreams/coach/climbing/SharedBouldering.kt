@@ -42,13 +42,6 @@ fun climbingTime(seconds: Long): String {
     return if (minutes >= 60) "${minutes / 60} h ${minutes % 60} min" else "$minutes min"
 }
 
-private fun gradeText(grade: ClimbingGrade?, preferred: GradeSystem): String =
-    when {
-        grade == null -> "Ungraded"
-        grade.system == preferred -> grade.label
-        else -> "${grade.label} (≈ ${ClimbingGrade.approximately(grade, preferred).label})"
-    }
-
 @Composable
 internal fun BackRow(onBack: () -> Unit) {
     TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) { Text("Back") }
@@ -96,6 +89,10 @@ fun SharedBoulderingHome(
     val summary =
         remember(state.sessions, today, period, state.gradeSystem) {
             ClimbingAnalytics.summary(state.sessions, today, period, state.gradeSystem)
+        }
+    val report =
+        remember(summary, state.sessions, state.scales) {
+            ClimbingAnalytics.report(state.sessions, summary, state.scales.preferred)
         }
     if (!appBarBack) BackRow(onBack)
     val draft = state.draft
@@ -164,14 +161,12 @@ fun SharedBoulderingHome(
     ) {
         if (summary.recent.isEmpty())
             Text("No bouldering sessions recorded yet.", Modifier.padding(vertical = 12.dp))
-        for (session in summary.recent) SessionRow(session, state.gradeSystem, friendlyDate) {
+        for (session in summary.recent) SessionRow(session, state, friendlyDate) {
             openDetail(session.id)
         }
     }
 
-    val highest = summary.highestSend[state.gradeSystem]
-    val otherSystem = GradeSystem.values().first { it != state.gradeSystem }
-    val otherHighest = summary.highestSend[otherSystem]
+    val highest = highestSend(report, summary)
     SectionLabel("Your climbing", Glyph.VOLUME, ChartHue.PLUM, period.label)
     PeriodSelector(period, Discipline.BOULDERING) { periodName = it.name }
     Panel {
@@ -193,15 +188,7 @@ fun SharedBoulderingHome(
                     summary.sends.toString(),
                     "${summary.flashes} ${if (summary.flashes == 1) "flash" else "flashes"} included",
                 ),
-                Kpi(
-                    "Highest send",
-                    highest?.label ?: otherHighest?.label ?: "None yet",
-                    when {
-                        highest != null -> state.gradeSystem.label
-                        otherHighest != null -> "${otherSystem.label} (as entered)"
-                        else -> "Sent problems with a grade"
-                    },
-                ),
+                Kpi("Highest send", highest.first, highest.second),
                 Kpi("Flashes", summary.flashes.toString(), "Sent on the first attempt"),
             )
         )
@@ -211,23 +198,13 @@ fun SharedBoulderingHome(
         "Grade distribution",
         Glyph.VOLUME,
         ChartHue.PLUM,
-        caption = "${state.gradeSystem.label} problems tried · ${period.label}",
+        caption = "${report.label} · problems tried · ${period.label}",
     ) {
-        if (summary.distribution.isEmpty())
-            Text("No ${state.gradeSystem.label} problems in this period.")
-        else GradeDistributionChart(summary.distribution)
-        val excluded =
-            listOfNotNull(
-                summary.otherSystemProblems
-                    .takeIf { it > 0 }
-                    ?.let { "${plural(it, "problem")} graded in ${otherSystem.label}" },
-                summary.ungradedProblems
-                    .takeIf { it > 0 }
-                    ?.let { "${plural(it, "ungraded problem")}" },
-            )
-        if (excluded.isNotEmpty())
+        if (report.rows.isEmpty()) Text("No problems graded in ${report.label} in this period.")
+        else GradeDistributionChart(report.rows)
+        if (report.leftOut.isNotEmpty())
             Text(
-                "Not converted or shown here: ${excluded.joinToString(" and ")}.",
+                "Not converted or shown here: ${report.leftOut.joinToString(" and ")}.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -237,19 +214,19 @@ fun SharedBoulderingHome(
         "Hardest send by week",
         Glyph.TREND,
         ChartHue.PLUM,
-        caption = "${state.gradeSystem.label} · ${period.label} · this week in progress",
+        caption = "${report.label} · ${period.label} · this week in progress",
     ) {
-        if (summary.progression.none { it.highestSend != null })
+        if (report.weeks.none { it.rank != null })
             Text("Send a graded problem to see your progression.")
-        else GradeProgressionChart(summary.progression, state.gradeSystem, friendlyDate)
+        else GradeProgressionChart(report, friendlyDate)
     }
 
     ExpressiveSection("Grades", Glyph.LIST, ChartHue.PLUM) {
-        GradeSystemChooser(state.gradeSystem) { model.setGradeSystem(it) }
-        Text(
-            "Grades are always kept as you entered them. Conversions between V-scale and Fontainebleau are approximate.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        GradeScalesSection(model, state)
+        GlossaryLink(
+            org.racedaydreams.domain.presentation.TrainingGlossary.Term.entries.filter {
+                it.group == org.racedaydreams.domain.presentation.TrainingGlossary.Group.CLIMBING
+            }
         )
         Explainer(
             "How bouldering is counted",
@@ -258,34 +235,50 @@ fun SharedBoulderingHome(
     }
 }
 
-@Composable
-private fun GradeSystemChooser(selected: GradeSystem, choose: (GradeSystem) -> Unit) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        for (system in GradeSystem.values()) CoachFilterChip(
-            selected = system == selected,
-            onClick = { choose(system) },
-            label = { Text(system.label) },
-            modifier = Modifier.testTag("grade-system-${system.name}"),
-        )
-    }
+/**
+ * The session's hardest send: short text for the tile, then the full text. Grades of different
+ * scales have no common order, so the chosen scale is tried first and each other one on its own.
+ */
+private fun hardestSend(session: ClimbingSession, state: BoulderingState): Pair<String, String>? {
+    val sent = session.problems.filter { it.sent() }
+    val standard = sent.mapNotNull { it.grade }.groupBy { it.system }
+    fun gym(scale: GymScale) =
+        sent
+            .mapNotNull { it.gym }
+            .filter { scale.rank(it) != null }
+            .maxByOrNull { scale.rank(it)!! }
+            ?.let { state.scales.current(it).grade.name }
+            ?.let { it to it }
+    fun standard(system: GradeSystem) =
+        standard[system]
+            ?.maxByOrNull { it.rank }
+            ?.let { it.label to gradeText(it, null, state.gradeSystem, state.scales) }
+    val preferred = state.scales.preferred
+    return preferred?.let(::gym)
+        ?: standard(state.gradeSystem)
+        ?: GradeSystem.entries.firstNotNullOfOrNull(::standard)
+        ?: state.scales.scales.firstNotNullOfOrNull(::gym)
 }
+
+/** The highest send and what scale it is in, falling back to a system the climber also uses. */
+internal fun highestSend(
+    report: ClimbingAnalytics.GradeReport,
+    summary: ClimbingAnalytics.Summary,
+): Pair<String, String> =
+    report.hardest?.let { it to report.label }
+        ?: (summary.highestSend[summary.system] ?: summary.highestSend.values.firstOrNull())?.let {
+            it.label to "${it.system.label} (as entered)"
+        }
+        ?: ("None yet" to "Sent problems with a grade")
 
 @Composable
 private fun SessionRow(
     session: ClimbingSession,
-    preferred: GradeSystem,
+    state: BoulderingState,
     friendlyDate: (LocalDate) -> String,
     open: () -> Unit,
 ) {
-    val hardest =
-        session.problems
-            .filter { it.sent() && it.grade != null }
-            .mapNotNull { it.grade }
-            .groupBy { it.system }
-            .let { groups ->
-                groups[preferred]?.maxByOrNull { it.rank }
-                    ?: groups.values.flatten().maxByOrNull { it.rank }
-            }
+    val hardest = hardestSend(session, state)
     Surface(
         onClick = open,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -316,7 +309,7 @@ private fun SessionRow(
             ) {
                 if (hardest != null)
                     Text(
-                        gradeText(hardest, preferred).substringBefore(" "),
+                        hardest.first,
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -342,10 +335,7 @@ private fun SessionRow(
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 hardest?.let {
-                    Text(
-                        "Hardest ${gradeText(it, preferred)}",
-                        style = MaterialTheme.typography.bodySmall,
-                    )
+                    Text("Hardest ${it.second}", style = MaterialTheme.typography.bodySmall)
                 }
             }
             GlyphIcon(Glyph.CHEVRON, MaterialTheme.colorScheme.onSurfaceVariant)
@@ -354,7 +344,7 @@ private fun SessionRow(
 }
 
 @Composable
-internal fun GradeDistributionChart(rows: List<ClimbingAnalytics.GradeCount>) {
+internal fun GradeDistributionChart(rows: List<ClimbingAnalytics.GradeRow>) {
     val most = rows.maxOf { it.attempted }.coerceAtLeast(1)
     val tones = chartAccent(ChartHue.PLUM)
     val tried = tones.soft.copy(alpha = 0.3f)
@@ -365,10 +355,17 @@ internal fun GradeDistributionChart(rows: List<ClimbingAnalytics.GradeCount>) {
             modifier =
                 Modifier.fillMaxWidth().semantics(mergeDescendants = true) {
                     contentDescription =
-                        "${row.grade.label}: ${row.sent} of ${plural(row.attempted, "problem")} sent"
+                        "${row.label}: ${row.sent} of ${plural(row.attempted, "problem")} sent"
                 },
         ) {
-            Text(row.grade.label, modifier = Modifier.widthIn(min = 44.dp))
+            Row(
+                Modifier.widthIn(min = 44.dp, max = 140.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                row.colour?.let { GymSwatch(it) }
+                Text(row.label)
+            }
             Canvas(Modifier.weight(1f).height(18.dp)) {
                 val full = size.width * row.attempted / most
                 drawRoundRect(tried, Offset.Zero, Size(full, size.height), CornerRadius(9f, 9f))
@@ -391,21 +388,19 @@ internal fun GradeDistributionChart(rows: List<ClimbingAnalytics.GradeCount>) {
 
 @Composable
 internal fun GradeProgressionChart(
-    weeks: List<ClimbingAnalytics.WeekPoint>,
-    system: GradeSystem,
+    report: ClimbingAnalytics.GradeReport,
     friendlyDate: (LocalDate) -> String,
 ) {
-    val labels = ClimbingGrade.labels(system)
-    val ranks = weeks.mapNotNull { it.highestSend?.rank }
+    val labels = report.ladder
+    val weeks = report.weeks
+    val ranks = weeks.mapNotNull { it.rank }
     val top = (ranks.maxOrNull() ?: 0) + 1
     val bottom = ((ranks.minOrNull() ?: 0) - 1).coerceAtLeast(0)
     val bar = chartAccent(ChartHue.PLUM).strong
     val description =
         weeks
-            .filter { it.highestSend != null }
-            .joinToString("; ") {
-                "Week of ${friendlyDate(it.weekStart)}: ${it.highestSend!!.label}"
-            }
+            .filter { it.rank != null }
+            .joinToString("; ") { "Week of ${friendlyDate(it.weekStart)}: ${labels[it.rank!!]}" }
     Text(
         "Hardest: ${labels[(ranks.maxOrNull() ?: 0)]} · scale ${labels[bottom]}–${labels[top.coerceAtMost(labels.lastIndex)]}",
         style = MaterialTheme.typography.bodySmall,
@@ -419,7 +414,7 @@ internal fun GradeProgressionChart(
         val cell = size.width / weeks.size
         val span = (top - bottom).coerceAtLeast(1)
         weeks.forEachIndexed { index, week ->
-            val rank = week.highestSend?.rank ?: return@forEachIndexed
+            val rank = week.rank ?: return@forEachIndexed
             val height = size.height * (rank - bottom + 1) / (span + 1)
             val width = (cell * 0.6f).coerceAtMost(28.dp.toPx())
             drawRoundRect(
@@ -602,7 +597,7 @@ private fun OutcomeDisc(outcome: ClimbOutcome, size: androidx.compose.ui.unit.Dp
 }
 
 @Composable
-private fun ClimbRow(problem: ClimbingProblem, preferred: GradeSystem, edit: (() -> Unit)? = null) {
+private fun ClimbRow(problem: ClimbingProblem, state: BoulderingState, edit: (() -> Unit)? = null) {
     val colours = MaterialTheme.colorScheme
     val large = LocalDensity.current.fontScale >= 1.5f
     val content: @Composable () -> Unit = {
@@ -616,11 +611,21 @@ private fun ClimbRow(problem: ClimbingProblem, preferred: GradeSystem, edit: (()
         ) {
             OutcomeDisc(problem.outcome)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(
-                    gradeText(problem.grade, preferred),
-                    style =
-                        MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                )
+                val gym = problem.gym?.let(state.scales::current)
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    gym?.grade?.colour?.let { GymSwatch(it, 22.dp) }
+                    Text(
+                        gradeText(problem.grade, gym, state.gradeSystem, state.scales),
+                        style =
+                            MaterialTheme.typography.headlineSmall.copy(
+                                fontWeight = FontWeight.Bold
+                            ),
+                    )
+                }
+                gym?.let { Text(it.scaleName, style = MaterialTheme.typography.bodySmall) }
                 if (problem.name.isNotBlank())
                     Text(problem.name, style = MaterialTheme.typography.bodyMedium)
                 Text(
@@ -741,7 +746,7 @@ fun SharedBoulderingSession(
     ) {
         if (target.problems.isEmpty())
             Text("Add the first problem you tried.", Modifier.padding(CoachSpace.Inset))
-        for (problem in target.problems.asReversed()) ClimbRow(problem, state.gradeSystem) {
+        for (problem in target.problems.asReversed()) ClimbRow(problem, state) {
             editingProblem = problem
         }
     }
@@ -806,6 +811,7 @@ fun SharedBoulderingSession(
         ProblemEditor(
             initial = shown,
             preferred = state.gradeSystem,
+            scales = state.scales,
             newId = model::newProblemId,
             projects =
                 state.projects.filter {
@@ -833,45 +839,12 @@ fun SharedBoulderingSession(
         )
 }
 
-@Composable
-internal fun GradePicker(
-    system: GradeSystem,
-    grade: String?,
-    choose: (GradeSystem, String?) -> Unit,
-) {
-    Text("Grade", style = MaterialTheme.typography.labelLarge)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        for (s in GradeSystem.values()) CoachFilterChip(
-            selected = s == system,
-            onClick = { if (s != system) choose(s, null) },
-            label = { Text(s.label) },
-            modifier = Modifier.heightIn(min = 48.dp),
-        )
-    }
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        CoachFilterChip(
-            selected = grade == null,
-            onClick = { choose(system, null) },
-            label = { Text("Ungraded") },
-            modifier = Modifier.heightIn(min = 48.dp),
-        )
-        for (label in ClimbingGrade.labels(system)) CoachFilterChip(
-            selected = grade == label,
-            onClick = { choose(system, label) },
-            label = { Text(label) },
-            modifier = Modifier.testTag("grade-$label"),
-        )
-    }
-}
-
 /** Accessible problem editor: grade (or ungraded), attempts and outcome, with validation. */
 @Composable
 private fun ProblemEditor(
     initial: ClimbingProblem?,
     preferred: GradeSystem,
+    scales: GymScales,
     newId: () -> String,
     projects: List<ClimbingProject>,
     initialProject: String?,
@@ -880,8 +853,11 @@ private fun ProblemEditor(
     remove: (() -> Unit)?,
     dismiss: () -> Unit,
 ) {
-    var system by rememberSaveable { mutableStateOf(initial?.grade?.system ?: preferred) }
-    var grade by rememberSaveable { mutableStateOf(initial?.grade?.label) }
+    val start = remember { GradePick.of(initial?.grade, initial?.gym, preferred, scales) }
+    var source by rememberSaveable { mutableStateOf(start.source) }
+    var value by rememberSaveable { mutableStateOf(start.value) }
+    val pick = GradePick(source, value)
+    val choices = remember(scales) { GradePick.choices(scales, initial?.gym) }
     var attempts by rememberSaveable { mutableStateOf(initial?.attempts ?: 1) }
     // UX26-025: null until chosen, so one successful try at a new problem starts as a flash.
     var chosen by rememberSaveable { mutableStateOf(initial?.outcome) }
@@ -915,15 +891,15 @@ private fun ProblemEditor(
                             style = MaterialTheme.typography.labelLarge,
                         )
                         Text(
-                            grade ?: "Ungraded",
+                            pick.label(choices) ?: "Ungraded",
                             style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.Bold,
                         )
                     }
                 }
-                GradePicker(system, grade) { s, g ->
-                    system = s
-                    grade = g
+                GradePicker(pick, choices) {
+                    source = it.source
+                    value = it.value
                 }
                 Row(
                     Modifier.fillMaxWidth(),
@@ -1003,7 +979,7 @@ private fun ProblemEditor(
                 OutlinedTextField(
                     name,
                     { if (it.length <= ClimbingProblem.MAX_NAME) name = it },
-                    label = { Text("Name or colour (optional)") },
+                    label = { Text("Name (optional)") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -1016,11 +992,13 @@ private fun ProblemEditor(
                                 project == p.id,
                                 {
                                     project = p.id
-                                    if (grade == null && initial == null)
-                                        p.grade?.let {
-                                            system = it.system
-                                            grade = it.label
-                                        }
+                                    if (value == null && initial == null)
+                                        GradePick.of(p.grade, p.gym, preferred, scales)
+                                            .takeIf { it.label(choices) != null }
+                                            ?.let {
+                                                source = it.source
+                                                value = it.value
+                                            }
                                 },
                                 { Text(p.title) },
                                 modifier = Modifier.testTag("problem-project-${p.id}"),
@@ -1036,10 +1014,11 @@ private fun ProblemEditor(
                     save(
                         ClimbingProblem(
                             initial?.id ?: newId(),
-                            grade?.let { ClimbingGrade(system, it) },
+                            pick.grade(),
                             attempts,
                             outcome,
                             name.trim(),
+                            pick.gym(choices),
                         ),
                         project,
                     )
@@ -1143,7 +1122,7 @@ fun SharedBoulderingReview(
         caption = plural(target.problems.size, "problem"),
     ) {
         SessionFigures(target.problems)
-        for (problem in target.problems) ClimbRow(problem, state.gradeSystem)
+        for (problem in target.problems) ClimbRow(problem, state)
         TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) {
             Text("Change problems")
         }
@@ -1193,8 +1172,11 @@ fun SharedBoulderingDetail(
     Panel { SessionFigures(session.problems) }
     ExpressiveSection("Problems", Glyph.LIST, ChartHue.PLUM) {
         if (session.problems.isEmpty()) Text("No problems were recorded.")
-        for (problem in session.problems) ClimbRow(problem, state.gradeSystem)
-        if (session.problems.any { it.grade != null && it.grade!!.system != state.gradeSystem })
+        for (problem in session.problems) ClimbRow(problem, state)
+        if (
+            state.scales.preferred == null &&
+                session.problems.any { it.grade != null && it.grade!!.system != state.gradeSystem }
+        )
             Text(
                 "≈ values are approximate conversions; the original grade is kept.",
                 style = MaterialTheme.typography.bodySmall,
@@ -1260,7 +1242,7 @@ fun SharedBoulderingHistory(
             contentPadding =
                 PaddingValues(horizontal = CoachSpace.Inset, vertical = CoachSpace.Related)
         ) {
-            for (session in state.sessions) SessionRow(session, state.gradeSystem, friendlyDate) {
+            for (session in state.sessions) SessionRow(session, state, friendlyDate) {
                 openDetail(session.id)
             }
         }

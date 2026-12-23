@@ -8,16 +8,14 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
-import android.text.SpannableString
-import android.text.Spanned
-import android.text.style.TypefaceSpan
 import android.util.AtomicFile
-import android.util.TypedValue
-import android.view.View
+import android.util.SizeF
 import android.widget.RemoteViews
 import java.io.File
 import java.time.LocalDate
+import java.time.LocalTime
 import java.time.ZoneId
 import java.util.concurrent.Executors
 import kotlinx.coroutines.Dispatchers
@@ -29,26 +27,79 @@ import org.racedaydreams.R
 import org.racedaydreams.coach.CoachActivity
 import org.racedaydreams.coach.CoachUiState
 import org.racedaydreams.coach.widgets.TrainingWidget
-import org.racedaydreams.coach.widgets.TrainingWidget.Card
-import org.racedaydreams.coach.widgets.TrainingWidget.Day
 import org.racedaydreams.coach.widgets.TrainingWidget.Destination
 import org.racedaydreams.coach.widgets.TrainingWidget.Discipline
-import org.racedaydreams.coach.widgets.TrainingWidget.Status
+import org.racedaydreams.coach.widgets.WidgetItem
+import org.racedaydreams.coach.widgets.WidgetMode
+import org.racedaydreams.coach.widgets.WidgetPage
+import org.racedaydreams.coach.widgets.WidgetRules
+import org.racedaydreams.coach.widgets.WidgetScene
+import org.racedaydreams.coach.widgets.WidgetSetup
+import org.racedaydreams.coach.widgets.WidgetSnapshot
+import org.racedaydreams.coach.widgets.WidgetSport
 import org.racedaydreams.domain.diagnostics.DiagnosticOutcome
 import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
 import org.racedaydreams.domain.diagnostics.Diagnostics
 
+/** The first two keep their names: widgets placed before 0.31 stay and show Today. */
 class SmallTrainingWidget : TrainingWidgetProvider()
 
 class MediumTrainingWidget : TrainingWidgetProvider()
 
+class RaceWidget : TrainingWidgetProvider()
+
+class WeekWidget : TrainingWidgetProvider()
+
+class WeekPlanWidget : TrainingWidgetProvider()
+
+class BoulderingWidget : TrainingWidgetProvider()
+
+class DynamicWidget : TrainingWidgetProvider()
+
+/** The widgets in the phone's list. Each is the same widget with a different starting setup. */
+enum class WidgetKind(
+    val provider: Class<out TrainingWidgetProvider>,
+    val title: Int,
+    private val page: WidgetPage?,
+) {
+    DYNAMIC(DynamicWidget::class.java, R.string.widget_dynamic_name, null),
+    SMALL(SmallTrainingWidget::class.java, R.string.widget_small_name, WidgetPage.DAY),
+    MEDIUM(MediumTrainingWidget::class.java, R.string.widget_medium_name, WidgetPage.DAY),
+    RACE(RaceWidget::class.java, R.string.widget_race_name, WidgetPage.RACE),
+    WEEK(WeekWidget::class.java, R.string.widget_week_name, WidgetPage.RUN_WEEK),
+    PLAN(WeekPlanWidget::class.java, R.string.widget_plan_name, WidgetPage.WEEK_PLAN),
+    CLIMB(BoulderingWidget::class.java, R.string.widget_climb_name, WidgetPage.CLIMB_PROGRESS);
+
+    /** What a new widget of this kind shows until it is changed. */
+    internal fun base(snapshot: WidgetSnapshot?, day: WidgetSnapshot.Day?): WidgetSetup {
+        val standard = snapshot?.setups?.standard ?: WidgetSetup.STANDARD
+        val strengthOnly =
+            this == WEEK &&
+                day != null &&
+                WidgetPage.RUN_WEEK !in day.pages &&
+                WidgetPage.STRENGTH_WEEK in day.pages
+        val shown = if (strengthOnly) WidgetPage.STRENGTH_WEEK else page ?: return standard
+        return WidgetSetup.fixed(shown, standard)
+    }
+}
+
 abstract class TrainingWidgetProvider : AppWidgetProvider() {
     override fun onReceive(context: Context, intent: Intent) {
-        // Widget callbacks may arrive after process death. This worker reads the tiny cache only.
+        // Widget callbacks may arrive after process death. This worker reads the small cache only.
         val pending = goAsync()
+        val app = context.applicationContext
         TrainingWidgets.worker.execute {
             try {
-                TrainingWidgets.refresh(context.applicationContext)
+                when (intent.action) {
+                    TrainingWidgets.STEP_ACTION -> TrainingWidgets.step(app, intent.data)
+                    AppWidgetManager.ACTION_APPWIDGET_RESTORED -> {
+                        val old = intent.getIntArrayExtra(AppWidgetManager.EXTRA_APPWIDGET_OLD_IDS)
+                        val new = intent.getIntArrayExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS)
+                        if (old != null && new != null) WidgetStore(app).renumber(old, new)
+                        TrainingWidgets.refresh(app)
+                    }
+                    else -> TrainingWidgets.refresh(app)
+                }
             } finally {
                 pending.finish()
             }
@@ -56,13 +107,18 @@ abstract class TrainingWidgetProvider : AppWidgetProvider() {
     }
 }
 
+/** A widget on this phone's home screen. */
+data class PlacedWidget(val id: Int, val kind: WidgetKind, val width: Int, val height: Int)
+
 object TrainingWidgets {
     internal val worker = Executors.newSingleThreadExecutor { Thread(it, "training-widget") }
     private const val OPEN_ACTION = "org.racedaydreams.widget.OPEN"
     const val ROLLOVER_ACTION = "org.racedaydreams.widget.ROLLOVER"
+    /** Phones report two or four sizes; foldables more. Each one is a full drawing to send. */
+    private const val MAX_SIZES = 6
+    internal const val STEP_ACTION = "org.racedaydreams.widget.STEP"
     private val fileLock = Any()
     @Volatile private var needsPublication = false
-    private val sources = arrayOf(SmallTrainingWidget::class.java, MediumTrainingWidget::class.java)
 
     @JvmStatic
     fun refreshAppearance(context: Context) {
@@ -82,15 +138,15 @@ object TrainingWidgets {
                 !needsPublication &&
                     previousDay == day &&
                     previousZone == zone.id &&
-                    previous?.let { TrainingWidget.sameEvidence(it, current) } == true
+                    previous?.let { WidgetSnapshot.sameEvidence(it, current) } == true
             )
                 return@collect
             val written =
                 withContext(Dispatchers.IO) {
                     try {
-                        val snapshot = TrainingWidget.build(current, day, zone.id)
+                        val snapshot = WidgetSnapshot.build(current, day, zone.id)
                         val bytes = snapshot.encode().encodeToByteArray()
-                        require(bytes.size <= TrainingWidget.MAX_BYTES)
+                        require(bytes.size <= WidgetSnapshot.MAX_BYTES)
                         val changed =
                             synchronized(fileLock) {
                                 val file = cache(context)
@@ -143,309 +199,314 @@ object TrainingWidgets {
     private fun readBytes(file: AtomicFile): ByteArray? =
         try {
             file.openRead().use { input ->
-                val buffer = ByteArray(TrainingWidget.MAX_BYTES + 1)
+                val buffer = ByteArray(WidgetSnapshot.MAX_BYTES + 1)
                 var length = 0
                 while (length < buffer.size) {
                     val count = input.read(buffer, length, buffer.size - length)
                     if (count < 0) break
                     length += count
                 }
-                require(length <= TrainingWidget.MAX_BYTES)
+                require(length <= WidgetSnapshot.MAX_BYTES)
                 buffer.copyOf(length)
             }
         } catch (_: java.io.FileNotFoundException) {
             null
         }
 
-    internal fun refresh(context: Context) =
+    private fun read(context: Context, today: Long, zone: String): WidgetSnapshot =
+        try {
+            readBytes(cache(context))?.decodeToString()?.let(WidgetSnapshot::decode)
+        } catch (_: Exception) {
+            failure("snapshot_read", "parse")
+            null
+        } ?: WidgetSnapshot.unavailable(today, zone)
+
+    fun placed(context: Context): List<PlacedWidget> {
+        val manager = AppWidgetManager.getInstance(context)
+        return WidgetKind.entries.flatMap { kind ->
+            manager.getAppWidgetIds(ComponentName(context, kind.provider)).map { id ->
+                val options = manager.getAppWidgetOptions(id)
+                val size = sizes(options, kind).first()
+                PlacedWidget(id, kind, size.width.toInt(), size.height.toInt())
+            }
+        }
+    }
+
+    internal fun placedSetups(context: Context): List<Pair<PlacedWidget, WidgetSetup>> {
+        val now = Moment.now()
+        val snapshot = read(context, now.day, now.zone)
+        val day = snapshot.day(now.day, now.zone)
+        val store = WidgetStore(context)
+        return placed(context).map { it to store.setup(it.id, it.kind.base(snapshot, day)) }
+    }
+
+    internal class Editable(
+        val widget: PlacedWidget,
+        val snapshot: WidgetSnapshot,
+        val day: WidgetSnapshot.Day,
+        val base: WidgetSetup,
+        val setup: WidgetSetup,
+        val keep: WidgetPage?,
+        val changed: Boolean,
+    )
+
+    internal fun editable(context: Context, id: Int): Editable? {
+        val widget = placed(context).firstOrNull { it.id == id } ?: return null
+        val now = Moment.now()
+        val snapshot = read(context, now.day, now.zone)
+        val day = snapshot.day(now.day, now.zone)
+        val store = WidgetStore(context)
+        val base = widget.kind.base(snapshot, day)
+        return Editable(
+            widget,
+            snapshot,
+            day,
+            base,
+            store.setup(id, base),
+            store.pinned(id),
+            store.isChanged(id) || store.pinned(id) != null,
+        )
+    }
+
+    internal fun saveWidget(
+        context: Context,
+        id: Int,
+        setup: WidgetSetup,
+        keep: WidgetPage?,
+        base: WidgetSetup,
+    ) =
+        worker.execute {
+            val store = WidgetStore(context)
+            store.save(id, setup, base)
+            store.pin(id, keep)
+            refresh(context, only = id)
+        }
+
+    internal fun refresh(context: Context, only: Int? = null) =
         synchronized(fileLock) {
             try {
                 val manager = AppWidgetManager.getInstance(context)
-                val instances = sources.map { manager.getAppWidgetIds(ComponentName(context, it)) }
-                val hasWidgets = instances.any { it.isNotEmpty() }
-                val zone = TimeZone.currentSystemDefault()
-                val today = TrainingWidget.today(zone)
-                val day =
-                    if (hasWidgets) {
-                        try {
-                            val snapshot = readBytes(cache(context))
-                            snapshot
-                                ?.decodeToString()
-                                ?.let(TrainingWidget::decode)
-                                ?.day(today, zone.id)
-                        } catch (_: Exception) {
-                            failure("snapshot_read", "parse")
-                            null
-                        } ?: Day(today, Status.UNAVAILABLE)
-                    } else Day(today, Status.UNAVAILABLE)
-                if (hasWidgets) needsPublication = day.status == Status.UNAVAILABLE
-                instances.forEachIndexed { index, ids ->
-                    ids.forEach { id ->
-                        val options = manager.getAppWidgetOptions(id)
-                        val medium = index == 1 && isWide(options)
-                        val heightDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT)
-                        manager.updateAppWidget(id, render(context, day, medium, heightDp))
+                val placed =
+                    WidgetKind.entries.flatMap { kind ->
+                        manager.getAppWidgetIds(ComponentName(context, kind.provider)).map {
+                            it to kind
+                        }
                     }
+                val store = WidgetStore(context)
+                store.keepOnly(placed.mapTo(mutableSetOf()) { it.first })
+                if (placed.isEmpty()) {
+                    needsPublication = false
+                    schedule(context, null)
+                    return@synchronized
                 }
-                scheduleRollover(context, day.status != Status.UNAVAILABLE && hasWidgets)
+                val now = Moment.now()
+                val snapshot = read(context, now.day, now.zone)
+                val day = snapshot.day(now.day, now.zone)
+                val available = day.pages.isNotEmpty()
+                needsPublication = !available || snapshot.days.size < WidgetSnapshot.DAYS
+                var minutes = now.minutesToMidnight
+                for ((id, kind) in placed) {
+                    val setup = store.setup(id, kind.base(snapshot, day))
+                    val hold = store.hold(id)
+                    if (setup.mode == WidgetMode.ROTATING && store.pinned(id) == null)
+                        minutes = minOf(minutes, WidgetRules.minutesToTurn(setup, now.minute))
+                    if (hold != null && WidgetRules.held(hold, now.seconds, now.day)) {
+                        val left = hold.atSeconds + WidgetRules.HOLD_SECONDS - now.seconds
+                        minutes = minOf(minutes, (left / 60 + 1).toInt())
+                    }
+                    if (only != null && only != id) continue
+                    val options = manager.getAppWidgetOptions(id)
+                    val views =
+                        sized(options, kind) { size ->
+                            render(context, id, snapshot, day, setup, now, size, hold, store)
+                        }
+                    manager.updateAppWidget(id, views)
+                    store.know(id)
+                }
+                schedule(context, if (available) minutes else null)
             } catch (_: Exception) {
                 failure("widget_refresh", "launcher")
             }
         }
 
-    private fun isWide(options: Bundle): Boolean =
-        options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250) >= 244
+    /** Time as the widgets see it; read once so every widget agrees. */
+    internal data class Moment(val seconds: Long, val day: Long, val minute: Int, val zone: String) {
+        val minutesToMidnight = 24 * 60 - minute
 
-    private fun scheduleRollover(context: Context, enabled: Boolean) {
+        companion object {
+            fun now(): Moment {
+                val zone = TimeZone.currentSystemDefault()
+                return Moment(
+                    System.currentTimeMillis() / 1000,
+                    TrainingWidget.today(zone),
+                    LocalTime.now(ZoneId.systemDefault()).let { it.hour * 60 + it.minute },
+                    zone.id,
+                )
+            }
+        }
+    }
+
+    private fun render(
+        context: Context,
+        id: Int,
+        snapshot: WidgetSnapshot,
+        day: WidgetSnapshot.Day,
+        setup: WidgetSetup,
+        now: Moment,
+        size: SizeF,
+        hold: WidgetRules.Hold?,
+        store: WidgetStore,
+    ): RemoteViews {
+        val wide = size.width >= WidgetKit.WIDE_DP
+        val shown =
+            WidgetRules.show(
+                snapshot,
+                day,
+                setup,
+                wide,
+                now.seconds,
+                now.minute,
+                hold,
+                store.pinned(id),
+            )
+        val pager =
+            if (setup.arrows && setup.mode != WidgetMode.FIXED && shown.pages.size > 1)
+                WidgetPager(
+                    shown.index,
+                    shown.pages.size,
+                    step(context, id, WidgetRules.step(shown, -1)),
+                    step(context, id, WidgetRules.step(shown, 1)),
+                )
+            else null
+        val look =
+            WidgetLook(setup, snapshot.accents, now.day) {
+                open(context, destination(shown.scene, it))
+            }
+        return WidgetFrame.draw(
+            context,
+            look,
+            shown.scene,
+            size.width.toInt(),
+            size.height.toInt(),
+            pager,
+        )
+    }
+
+    /** The same widget for the Settings preview: identical views, but nothing in it can be tapped. */
+    fun preview(
+        context: Context,
+        snapshot: WidgetSnapshot,
+        day: WidgetSnapshot.Day,
+        setup: WidgetSetup,
+        width: Int,
+        height: Int,
+        page: WidgetPage?,
+    ): Pair<RemoteViews, WidgetRules.Shown> {
+        val now = Moment.now()
+        val wide = width >= WidgetKit.WIDE_DP
+        val shown =
+            WidgetRules.show(
+                snapshot,
+                day,
+                setup,
+                wide,
+                now.seconds,
+                now.minute,
+                pinned = page,
+            )
+        val pager =
+            if (setup.arrows && setup.mode != WidgetMode.FIXED && shown.pages.size > 1)
+                WidgetPager(shown.index, shown.pages.size, null, null)
+            else null
+        val look = WidgetLook(setup, snapshot.accents, day.date) { null }
+        return WidgetFrame.draw(context, look, shown.scene, width, height, pager) to shown
+    }
+
+    /** Current snapshot sizes: every size the launcher reports, or portrait and landscape. */
+    private fun sizes(options: Bundle, kind: WidgetKind): List<SizeF> {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            @Suppress("DEPRECATION")
+            val reported =
+                options.getParcelableArrayList<SizeF>(AppWidgetManager.OPTION_APPWIDGET_SIZES)
+            if (!reported.isNullOrEmpty()) return reported.distinct().take(MAX_SIZES)
+        }
+        fun side(key: String) = options.getInt(key).takeIf { it > 0 }
+        val small = kind == WidgetKind.SMALL || kind == WidgetKind.RACE || kind == WidgetKind.WEEK
+        val width = side(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH) ?: if (small) 150 else 300
+        val height = side(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT) ?: 150
+        val landscapeWidth = side(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH) ?: width
+        val landscapeHeight = side(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT) ?: height
+        return listOf(
+            SizeF(width.toFloat(), height.toFloat()),
+            SizeF(landscapeWidth.toFloat(), landscapeHeight.toFloat()),
+        )
+    }
+
+    private fun sized(options: Bundle, kind: WidgetKind, draw: (SizeF) -> RemoteViews): RemoteViews {
+        val sizes = sizes(options, kind)
+        if (sizes.distinct().size == 1) return draw(sizes.first())
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+            return RemoteViews(sizes.distinct().associateWith(draw))
+        return RemoteViews(draw(sizes[1]), draw(sizes[0]))
+    }
+
+    /** An arrow: shows that page now and keeps it for two hours, or as the page to keep. */
+    internal fun step(context: Context, data: Uri?) {
+        val id = data?.pathSegments?.getOrNull(0)?.toIntOrNull() ?: return
+        val page =
+            WidgetPage.entries.firstOrNull { it.name == data.pathSegments.getOrNull(1) } ?: return
+        val store = WidgetStore(context)
+        val now = Moment.now()
+        if (store.pinned(id) != null) store.pin(id, page)
+        else store.hold(id, WidgetRules.Hold(page, now.seconds, now.day))
+        refresh(context, only = id)
+    }
+
+    private fun step(context: Context, id: Int, page: WidgetPage): PendingIntent {
+        val data = Uri.parse("rdd://widget-page/$id/${page.name}")
+        val intent =
+            Intent(context, SmallTrainingWidget::class.java).setAction(STEP_ACTION).setData(data)
+        return PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_IMMUTABLE)
+    }
+
+    /**
+     * One inexact alarm for whatever comes first: midnight, the next turn or the end of a held
+     * page. It never wakes the phone; a sleeping phone updates when it is next used.
+     */
+    private fun schedule(context: Context, minutes: Int?) {
         val intent = Intent(context, SmallTrainingWidget::class.java).setAction(ROLLOVER_ACTION)
         val pending = PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_IMMUTABLE)
         val alarm = context.getSystemService(AlarmManager::class.java)
-        if (!enabled) {
+        if (minutes == null) {
             alarm.cancel(pending)
             return
         }
         val zone = ZoneId.systemDefault()
         val midnight = LocalDate.now(zone).plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
-        alarm.set(AlarmManager.RTC, midnight, pending)
+        val minute = System.currentTimeMillis() / 60_000 * 60_000
+        alarm.set(AlarmManager.RTC, minOf(midnight, minute + minutes * 60_000L), pending)
     }
 
-    internal fun render(context: Context, day: Day, medium: Boolean, heightDp: Int): RemoteViews {
-        val views = RemoteViews(context.packageName, R.layout.training_widget)
-        val cards = day.cards.take(if (medium) 2 else 1)
-        val largeText = context.resources.configuration.fontScale >= 1.5f
-        val restricted = heightDp in 1..149
-        views.setViewVisibility(
-            R.id.widget_footer,
-            if (largeText || restricted) View.GONE else View.VISIBLE,
-        )
-        views.capTextSize(context, R.id.widget_brand, 10f, 11f)
-        val contextLine =
-            when (day.status) {
-                Status.REST -> "Rest day"
-                Status.COMPLETE -> "Done today"
-                Status.PARTIAL -> "Partly done today"
-                else -> ""
+    internal fun destination(scene: WidgetScene, item: WidgetItem?): Destination {
+        val session = item ?: (scene as? WidgetScene.Day)?.items?.singleOrNull()
+        if (session != null)
+            return when (session.sport) {
+                WidgetSport.RUN -> Destination(Discipline.RUNNING, session.id)
+                WidgetSport.GYM -> Destination(Discipline.STRENGTH, session.id)
+                WidgetSport.CLIMB -> Destination(Discipline.BOULDERING)
+                WidgetSport.RACE -> Destination(Discipline.RACE)
+                WidgetSport.IDLE -> Destination(null)
             }
-        views.textOrHide(R.id.widget_status, if (cards.isEmpty()) "" else contextLine)
-        views.capTextSize(context, R.id.widget_status, 22f, 24f)
-        views.removeAllViews(R.id.widget_cards)
-        if (cards.isEmpty()) {
-            val empty = RemoteViews(context.packageName, R.layout.training_widget_empty)
-            val title =
-                if (medium) day.status.title
-                else
-                    when (day.status) {
-                        Status.COMPLETE -> "Training done"
-                        Status.PARTIAL -> "Partly done"
-                        Status.NO_PLAN -> "No programme"
-                        Status.NO_UPCOMING -> "No sessions scheduled"
-                        Status.ONBOARDING -> "Set up training"
-                        Status.UNAVAILABLE -> "Open to refresh"
-                        else -> day.status.title
-                    }
-            val detail =
-                if (medium) day.status.detail
-                else
-                    when (day.status) {
-                        Status.NO_UPCOMING -> "Open your training plan."
-                        Status.NO_PLAN -> "Set up a plan in the app."
-                        Status.ONBOARDING -> "Open the app to get started."
-                        Status.UNAVAILABLE -> day.status.title
-                        else -> day.status.detail
-                    }
-            empty.setTextViewText(R.id.widget_title, title)
-            empty.textOrHide(R.id.widget_detail, if (restricted || largeText) "" else detail)
-            empty.capTextSize(
-                context,
-                R.id.widget_title,
-                if (medium) 20f else 18f,
-                if (medium) 22f else 20f,
-            )
-            empty.capTextSize(context, R.id.widget_detail, 12f, 16f)
-            empty.setOnClickPendingIntent(R.id.widget_entry, open(context, Destination(null)))
-            views.addView(R.id.widget_cards, empty)
-        } else {
-            cards.forEach { card ->
-                views.addView(
-                    R.id.widget_cards,
-                    cardView(
-                        context,
-                        card,
-                        wide = medium && cards.size == 1,
-                        largeText = largeText,
-                        restricted = restricted,
-                        showContext = medium && (heightDp == 0 || heightDp >= 174),
-                        status = contextLine,
-                    ),
+        return when (scene) {
+            is WidgetScene.Day -> Destination(null)
+            is WidgetScene.Race -> Destination(Discipline.RACE)
+            is WidgetScene.Week ->
+                Destination(
+                    if (scene.sport == WidgetSport.GYM) Discipline.STRENGTH else Discipline.RUNNING
                 )
-            }
+            is WidgetScene.Plan -> Destination(Discipline.CALENDAR)
+            is WidgetScene.Climb -> Destination(Discipline.BOULDERING)
         }
-        return views
-    }
-
-    private fun cardView(
-        context: Context,
-        card: Card,
-        wide: Boolean,
-        largeText: Boolean,
-        restricted: Boolean,
-        showContext: Boolean,
-        status: String,
-    ): RemoteViews {
-        val surface =
-            when (card.discipline) {
-                Discipline.RUNNING -> Palette.RUN
-                Discipline.STRENGTH -> Palette.GYM
-                Discipline.BOULDERING -> Palette.IDLE
-            }
-        val layout = if (wide) R.layout.training_widget_wide else R.layout.training_widget_card
-        return RemoteViews(context.packageName, layout).apply {
-            setInt(R.id.widget_entry, "setBackgroundResource", surface.background)
-            setImageViewResource(R.id.widget_mark, surface.mark)
-            setImageViewResource(R.id.widget_trace, surface.trace)
-            val accent = context.getColor(surface.accent)
-            val text = context.getColor(surface.text)
-            listOf(R.id.widget_day, R.id.widget_signature_label, R.id.widget_principal).forEach {
-                setTextColor(it, accent)
-            }
-            listOf(R.id.widget_title, R.id.widget_workout_context, R.id.widget_detail).forEach {
-                setTextColor(it, text)
-            }
-            if (restricted) {
-                val density = context.resources.displayMetrics.density
-                val horizontal = (6 * density).toInt()
-                val vertical = (4 * density).toInt()
-                setViewPadding(R.id.widget_inner, horizontal, vertical, horizontal, vertical)
-                setViewVisibility(R.id.widget_trace, View.GONE)
-                setViewVisibility(R.id.widget_mark, View.GONE)
-            }
-            val followUp = status.isNotBlank()
-            val separator = if (wide || restricted || showContext) " · " else "\n"
-            val heading =
-                if (followUp) "${card.day}$separator${card.discipline.title}"
-                else "${card.discipline.title}$separator${card.day}"
-            val signature = card.signature?.takeIf(String::isNotBlank)
-            val title =
-                if (signature != null && restricted) {
-                    SpannableString(signature).apply {
-                        setSpan(
-                            TypefaceSpan("sans-serif-condensed"),
-                            0,
-                            length,
-                            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE,
-                        )
-                    }
-                } else signature ?: card.title
-            setTextViewText(R.id.widget_day, heading)
-            setTextViewText(R.id.widget_title, title)
-            val showSignatureContext = signature != null && !restricted && !largeText
-            val combinedContext = !wide && showContext
-            textOrHide(
-                R.id.widget_signature_label,
-                when {
-                    !showSignatureContext -> ""
-                    combinedContext -> "Signature · ${card.title}"
-                    else -> "Signature exercise"
-                },
-            )
-            textOrHide(
-                R.id.widget_workout_context,
-                if (showSignatureContext && !combinedContext) card.title else "",
-            )
-            textOrHide(R.id.widget_principal, card.principal)
-            textOrHide(
-                R.id.widget_detail,
-                when {
-                    restricted || largeText -> ""
-                    wide || (signature != null && showContext) -> card.detail
-                    signature == null && !followUp -> card.detail
-                    else -> ""
-                },
-            )
-            capTextSize(
-                context,
-                R.id.widget_day,
-                if (restricted) 9f else if (wide) 11f else 10f,
-                if (restricted) 10f else 13f,
-            )
-            if (signature != null) {
-                val nameSize = if (restricted) 15f else if (wide) 21f else 19f
-                val nameLimit = if (restricted) 16f else if (wide) 23f else 21f
-                capTextSize(context, R.id.widget_title, nameSize, nameLimit)
-                capTextSize(
-                    context,
-                    R.id.widget_principal,
-                    if (restricted) 13f else 15f,
-                    if (restricted) 14f else 17f,
-                )
-            } else {
-                capTextSize(context, R.id.widget_title, if (wide && !followUp) 20f else 16f, 21f)
-                when {
-                    followUp -> capTextSize(context, R.id.widget_principal, 16f, 19f)
-                    wide -> capTextSize(context, R.id.widget_principal, 26f, 29f)
-                    else -> capTextSize(context, R.id.widget_principal, 25f, 27f)
-                }
-            }
-            capTextSize(context, R.id.widget_signature_label, 10f, 12f)
-            capTextSize(context, R.id.widget_workout_context, 11f, 13f)
-            capTextSize(context, R.id.widget_detail, 11f, 14f)
-            setContentDescription(
-                R.id.widget_entry,
-                listOfNotNull(
-                        status.takeIf(String::isNotBlank),
-                        card.discipline.title,
-                        card.day,
-                        signature?.let { "Signature exercise, $it" },
-                        card.principal.takeIf(String::isNotBlank),
-                        card.title,
-                        card.detail.takeIf(String::isNotBlank),
-                    )
-                    .joinToString(". "),
-            )
-            setOnClickPendingIntent(R.id.widget_entry, open(context, card.destination()))
-        }
-    }
-
-    private fun RemoteViews.capTextSize(context: Context, id: Int, sizeSp: Float, maxDp: Float) {
-        val metrics = context.resources.displayMetrics
-        val scaled = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sizeSp, metrics)
-        val limit = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, maxDp, metrics)
-        setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_PX, scaled.coerceAtMost(limit))
-    }
-
-    private enum class Palette(
-        val background: Int,
-        val mark: Int,
-        val trace: Int,
-        val accent: Int,
-        val text: Int,
-    ) {
-        RUN(
-            R.drawable.training_widget_run,
-            R.drawable.training_widget_run_mark,
-            R.drawable.training_widget_run_trace,
-            R.color.widget_run_accent,
-            R.color.widget_run_type,
-        ),
-        GYM(
-            R.drawable.training_widget_gym,
-            R.drawable.training_widget_gym_mark,
-            R.drawable.training_widget_gym_trace,
-            R.color.widget_gym_accent,
-            R.color.widget_gym_type,
-        ),
-        IDLE(
-            R.drawable.training_widget_idle,
-            R.drawable.training_widget_idle_mark,
-            R.drawable.training_widget_idle_trace,
-            R.color.widget_idle_accent,
-            R.color.widget_idle_type,
-        ),
-    }
-
-    private fun RemoteViews.textOrHide(id: Int, text: String) {
-        setTextViewText(id, text)
-        setViewVisibility(id, if (text.isBlank()) View.GONE else View.VISIBLE)
     }
 
     private fun open(context: Context, target: Destination): PendingIntent {

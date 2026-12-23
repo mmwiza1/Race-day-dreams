@@ -70,6 +70,8 @@ fun SharedProgressDashboard(
     climbing: List<org.racedaydreams.domain.climbing.ClimbingSession> = emptyList(),
     climbingGradeSystem: org.racedaydreams.domain.climbing.GradeSystem =
         org.racedaydreams.domain.climbing.GradeSystem.V_SCALE,
+    climbingScales: org.racedaydreams.domain.climbing.GymScales =
+        org.racedaydreams.domain.climbing.GymScales(),
     openBouldering: (() -> Unit)? = null,
     /** Opens an exercise's Progress page; null hides those links. */
     openExercise: ((String) -> Unit)? = null,
@@ -381,6 +383,7 @@ fun SharedProgressDashboard(
                     today,
                     period,
                     climbingGradeSystem,
+                    climbingScales,
                     presentation.shortDate,
                     presentation.friendlyDate,
                     openBouldering,
@@ -409,6 +412,7 @@ fun SharedProgressDashboard(
                 today,
                 period,
                 climbingGradeSystem,
+                climbingScales,
                 presentation.shortDate,
                 presentation.friendlyDate,
                 openBouldering,
@@ -656,30 +660,34 @@ private fun SummaryColumn(
 
 /** Scheduled programme sessions and those completed, using the calendar's gym link rules. */
 internal fun programmeSchedule(s: CoachUiState): Pair<List<Pair<String, LocalDate>>, Set<String>>? {
+    val sessions =
+        s.authoredGymProgramme?.workouts()?.map { it.id() to it.date() }
+            ?: s.gymProgramme?.sessions()?.map { it.id() to it.date() }
+            ?: return null
+    return sessions to programmeLinks(s).keys
+}
+
+/**
+ * The recorded workout for each planned session of the current strength programme. A link to
+ * another programme, a later version or a deleted workout does not count, as on Home.
+ */
+internal fun programmeLinks(s: CoachUiState): Map<String, String> {
     val authored = s.authoredGymProgramme
-    if (authored != null) {
-        val actualIds = s.strengthSessions.map { it.id() }.toSet()
-        val prefix = authored.id() + ":v"
-        val completed =
-            s.gymLinks.values
-                .filter { link ->
-                    val version =
-                        link
-                            .versionKey()
-                            .takeIf { it.startsWith(prefix) }
-                            ?.removePrefix(prefix)
-                            ?.toIntOrNull()
-                    link.actualSessionId() in actualIds &&
-                        version != null &&
-                        version in 1..authored.revision()
-                }
-                .map { it.prescribedSessionId() }
-                .toSet()
-        return authored.workouts().map { it.id() to it.date() } to completed
-    }
-    val gym = s.gymProgramme ?: return null
-    return gym.sessions().map { it.id() to it.date() } to
-        s.gymLinks.values.map { it.prescribedSessionId() }.toSet()
+    val (id, version) =
+        if (authored != null) authored.id() to authored.revision()
+        else s.gymProgramme?.let { it.id() to it.version() } ?: return emptyMap()
+    val recorded = s.strengthSessions.map { it.id() }.toSet()
+    return s.gymLinks.values
+        .filter { link ->
+            val linked =
+                link
+                    .versionKey()
+                    .takeIf { it.startsWith("$id:v") }
+                    ?.removePrefix("$id:v")
+                    ?.toIntOrNull()
+            link.actualSessionId() in recorded && linked != null && linked in 1..version
+        }
+        .associate { it.prescribedSessionId() to it.actualSessionId() }
 }
 
 /** The recorded strength overview and programme completion for one period, shared by tabs. */
@@ -806,6 +814,8 @@ fun SharedStrengthDashboard(
     climbingDraft: Boolean = false,
     gradeSystem: org.racedaydreams.domain.climbing.GradeSystem =
         org.racedaydreams.domain.climbing.GradeSystem.V_SCALE,
+    climbingScales: org.racedaydreams.domain.climbing.GymScales =
+        org.racedaydreams.domain.climbing.GymScales(),
     /** Opens an exercise's Progress page; null hides those links. */
     openExercise: ((String) -> Unit)? = null,
 ) = CoachPage {
@@ -931,7 +941,17 @@ fun SharedStrengthDashboard(
                     gradeSystem,
                 )
             }
-        val hardest = climbs.highestSend[gradeSystem] ?: climbs.highestSend.values.firstOrNull()
+        val hardest =
+            remember(climbs, climbing, climbingScales) {
+                org.racedaydreams.domain.climbing.ClimbingAnalytics.report(
+                        climbing,
+                        climbs,
+                        climbingScales.preferred,
+                    )
+                    .hardest
+                    ?: (climbs.highestSend[gradeSystem] ?: climbs.highestSend.values.firstOrNull())
+                        ?.label
+            }
         Card(
             onClick = { open(StrengthLink.BOULDERING) },
             colors =
@@ -965,7 +985,7 @@ fun SharedStrengthDashboard(
                         else if (climbing.isEmpty()) "Time a session and log your climbs"
                         else
                             "${plural(climbs.sessions, "session")} · ${plural(climbs.sends, "send")}" +
-                                (hardest?.let { " · hardest ${it.label}" } ?: "") +
+                                (hardest?.let { " · hardest $it" } ?: "") +
                                 " · ${period.label}",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,

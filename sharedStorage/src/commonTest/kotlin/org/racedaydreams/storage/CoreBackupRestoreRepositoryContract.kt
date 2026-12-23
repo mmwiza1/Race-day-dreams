@@ -124,6 +124,16 @@ abstract class CoreBackupRestoreRepositoryContract {
         assertEquals("hybrid", restored.getSetting("primary.focus"))
     }
 
+    /** 0.31: widget setups are ordinary settings, so the backup format does not change. */
+    @Test
+    fun widgetSetupsRestoreExactlyAndNewerOnesAreKept() = storage { source, target ->
+        val stored = """{"version":7,"standard":{"mode":"SMART"},"named":[{"id":"a"}],"new":1}"""
+        SqliteSettings(source).putSetting("widgets.setups", stored)
+        val backup = SqliteCoreBackup(source).snapshot().data
+        SqliteCoreBackupRestore(target).populate(CoreBackupDataJson.decode(backup))
+        assertEquals(stored, SqliteSettings(target).getSetting("widgets.setups"))
+    }
+
     @Test
     fun disciplineColoursRestoreIndependentlyAndResetToDefaults() = storage { source, target ->
         val settings = SqliteSettings(source)

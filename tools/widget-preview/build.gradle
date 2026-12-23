@@ -1,0 +1,50 @@
+plugins {
+    id 'com.android.library' version '8.9.2'
+    id 'org.jetbrains.kotlin.android' version '2.1.21'
+}
+android {
+    namespace 'org.racedaydreams'
+    compileSdk 36
+    defaultConfig { minSdk 28 }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = '17' }
+    // The app's own widget drawing code and views: a preview can never differ from the widget.
+    sourceSets.main.kotlin.srcDirs = ["$buildDir/app-kotlin"]
+    sourceSets.main.res.srcDirs = ["$buildDir/app-res"]
+    testOptions {
+        unitTests.includeAndroidResources = true
+        unitTests.all {
+            maxParallelForks = 3
+            maxHeapSize = '3g'
+            systemProperty 'robolectric.dependency.repo.url', 'https://maven-central.storage-download.googleapis.com/maven2/'
+            systemProperty 'robolectric.dependency.repo.id', 'google-mirror'
+            systemProperty 'out', System.getProperty('out', "$buildDir/previews")
+            outputs.upToDateWhen { false }
+            testLogging { showStandardStreams = true }
+        }
+    }
+}
+def shared = tasks.register('sharedJar', Jar) {
+    from '../../sharedUi/build/tmp/kotlin-classes/debug'
+    archiveFileName = 'shared.jar'
+    destinationDirectory = layout.buildDirectory
+}
+def app = file('../../app/src/main')
+def copyKotlin = tasks.register('copyKotlin', Sync) {
+    from("$app/java/org/racedaydreams/widgets") { include 'WidgetKit.kt', 'WidgetDesign.kt', 'WidgetFrame.kt', '*Widget.kt' }
+    into "$buildDir/app-kotlin"
+}
+def copyRes = tasks.register('copyRes', Sync) {
+    from("$app/res") { include '*/widget_*.xml'; exclude '*/widget_preview_*', '*/widget_placeholder.xml' }
+    into "$buildDir/app-res"
+    includeEmptyDirs = false
+}
+tasks.named('preBuild') { dependsOn copyKotlin, copyRes, shared }
+dependencies {
+    // Built first by run.sh.
+    implementation files(shared.flatMap { it.archiveFile }, '../../sharedDomain/build/libs/sharedDomain-jvm.jar')
+    implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.7.3'
+    implementation 'org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.6.2'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+}

@@ -16,6 +16,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import org.json.JSONObject;
 import org.racedaydreams.data.FeatureStore;
+import org.racedaydreams.data.TestDatabase;
 import org.racedaydreams.domain.PlannedWorkout;
 import org.racedaydreams.domain.WorkoutCategory;
 import org.racedaydreams.domain.activity.ActivityRecord;
@@ -31,14 +32,14 @@ public final class EveningRemindersTest extends AndroidTestCase {
     private FeatureStore store;
     private EveningReminders reminders;
     @Override protected void setUp() throws Exception {
-        super.setUp(); getContext().deleteDatabase("racedaydreams.db");
+        super.setUp(); TestDatabase.reset(getContext());
         store = new FeatureStore(getContext());
         reminders = new EveningReminders(getContext(), store,
                 Clock.fixed(Instant.parse("2030-04-01T12:00:00Z"), ZoneOffset.UTC));
     }
     @Override protected void tearDown() throws Exception {
         reminders.savePreferences(ReminderPreferences.defaults(ZoneId.systemDefault()));
-        store.close(); getContext().deleteDatabase("racedaydreams.db"); super.tearDown();
+        store.close(); TestDatabase.reset(getContext()); super.tearDown();
     }
     public void testRemindersDefaultToDisabledAndNoPlanSchedulesNothing() {
         assertEquals(ReminderPreferences.Mode.DISABLED, reminders.preferences().mode());

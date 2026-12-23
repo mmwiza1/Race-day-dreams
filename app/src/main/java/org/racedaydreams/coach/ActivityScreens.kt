@@ -5,29 +5,18 @@ package org.racedaydreams.coach
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import java.time.Duration
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.racedaydreams.domain.PaceCalculator
+import org.racedaydreams.coach.activity.*
 import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.activity.ActivityRecord
 import org.racedaydreams.domain.activity.SplitAnalysis
 import org.racedaydreams.domain.activity.SplitCalculator
-import org.racedaydreams.domain.baseline.AssessmentAnalyzer
 
 @Composable
 fun ActivityHistoryScreen(
@@ -100,11 +89,6 @@ fun ActivityDetailScreen(state: CoachUiState, model: CoachViewModel, id: String?
         }
     var chooseShoe by rememberSaveable { mutableStateOf(false) }
     val assessment = state.assessments.firstOrNull { it.activityId() == activity.id() }
-    val assessmentSummary =
-        remember(activity, assessment, state.baseline) {
-            assessment?.let { AssessmentAnalyzer.analyze(it, activity, state.baseline) }
-        }
-    val units = if (imperial) "mi" else "km"
     CoachPage {
         // A compact running header: the start date and time as the eyebrow, the title as heading.
         ScreenHeader(
@@ -135,138 +119,11 @@ fun ActivityDetailScreen(state: CoachUiState, model: CoachViewModel, id: String?
         )
         // UX26-006: a run with no usable samples has one line here, not an empty chart.
         val splitAnalysis = analysis
-        SectionLabel("Distance splits", Glyph.VOLUME, ChartHue.VIOLET)
-        if (splitAnalysis?.splits()?.isNotEmpty() == true)
-            CheckRow("Show mile splits instead of kilometre splits", imperial) { imperial = it }
-        if (splitAnalysis == null) Text("Analysing retained samples…")
-        else {
-            if (splitAnalysis.splits().isEmpty())
-                Text(
-                    "Reliable distance/time samples are unavailable. Splits have not been invented from average pace."
-                )
-            splitAnalysis.reasons().forEach {
-                Text(
-                    it,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            var selectedSplit by
-                rememberSaveable(activity.id(), splitUnits) { mutableIntStateOf(1) }
-            val fastestPace = splitAnalysis.splits().minOfOrNull { it.secondsPerKilometre() }
-            // Fastest and slowest are named among complete splits only (as the route card does),
-            // and only when there are at least two to compare. Values are the recorded ones.
-            val complete = splitAnalysis.splits().filterNot { it.partial() }
-            val fastestNumber =
-                complete.takeIf { it.size > 1 }?.minByOrNull { it.secondsPerKilometre() }?.number()
-            val slowestNumber =
-                complete
-                    .takeIf { it.size > 1 }
-                    ?.maxByOrNull { it.secondsPerKilometre() }
-                    ?.number()
-                    ?.takeIf { it != fastestNumber }
-            if (splitAnalysis.splits().isNotEmpty()) {
-                Text(
-                    "Tap a split to highlight it · a longer bar means a faster recorded pace",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-                Panel(contentPadding = PaddingValues(8.dp)) {
-                    splitAnalysis.splits().forEach { split ->
-                        SplitRow(
-                            split,
-                            selected = selectedSplit == split.number(),
-                            fastest = split.number() == fastestNumber,
-                            slowest = split.number() == slowestNumber,
-                            fastestPace = fastestPace,
-                            imperial = imperial,
-                            units = units,
-                        ) {
-                            selectedSplit = split.number()
-                        }
-                    }
-                }
-            }
-        }
-        if (activity.laps().isNotEmpty()) {
-            SectionLabel("Recorded laps / intervals", Glyph.LIST, ChartHue.TEAL)
-            Panel {
-                activity.laps().forEachIndexed { index, lap ->
-                    if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.surface)
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(
-                            lap.label()?.takeIf { it.isNotBlank() } ?: "Lap ${index + 1}",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                        Text(
-                            "Elapsed: ${PaceCalculator.formatTime(Duration.between(lap.start(), lap.end()))}"
-                        )
-                        lap.distanceMetres()?.let { Text(formatDistance(it, state)) }
-                        lap.plannedSegmentId()?.let { Text("Linked planned segment: $it") }
-                    }
-                }
-            }
-        }
+        SharedRunSplits(activity.id(), analysis, imperial) { imperial = it }
+        SharedRunLaps(activity) { formatDistance(it, state) }
         StructuredRunSection(state, model, activity)
-        val response = state.runResponses.firstOrNull { it.activityId() == activity.id() }
-        val planned =
-            state.planVersions
-                .firstOrNull { it.id() == response?.planVersionId() }
-                ?.plan()
-                ?.workouts()
-                ?.firstOrNull { it.id() == response?.plannedWorkoutId() }
-                ?: state.plannedWorkouts.firstOrNull { it.id() == activity.plannedWorkoutId() }
-        if (planned != null || activity.plannedWorkoutId() != null)
-            SectionLabel("Planned and actual", Glyph.FLAG, ChartHue.BLUE)
-        if (planned == null) {
-            if (activity.plannedWorkoutId() != null)
-                Text(
-                    "The linked planned workout is not currently available. The actual result remains retained."
-                )
-        } else
-            Panel {
-                Text(
-                    "Planned: ${workoutName(planned.category())}",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                )
-                planned.distanceKm()?.let {
-                    Text("Planned distance: ${formatDistance(it * 1000, state)}")
-                }
-                planned.duration()?.let {
-                    Text("Planned duration: ${PaceCalculator.formatTime(it)}")
-                }
-                activity.distanceMetres()?.let { actual ->
-                    Text("Actual distance: ${formatDistance(actual, state)}")
-                    planned.distanceKm()?.let { target ->
-                        Text("Distance difference: ${decimal(actual / 1000 - target)} km")
-                    }
-                }
-                Text(
-                    "The planned prescription is retained separately from this completion.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        val results = state.results.filter { it.activityId() == activity.id() }
-        if (results.isNotEmpty())
-            Panel {
-                Text(
-                    "Linked performance results",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                )
-                results.forEach {
-                    Text(
-                        "${it.distance().label()}: ${PaceCalculator.formatTime(it.duration())} · ${it.source().name.lowercase().replace('_', ' ')}"
-                    )
-                }
-                Text(
-                    "Personal-best progression is compared with your other retained results in Progress.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+        SharedPlannedAndActual(state, activity) { formatDistance(it, state) }
+        SharedLinkedResults(state, activity)
         SharedRunComparison(
             activity,
             state.activities,
@@ -278,13 +135,7 @@ fun ActivityDetailScreen(state: CoachUiState, model: CoachViewModel, id: String?
         )
         SpontaneousAssociation(state, model, activity)
         RunFeedbackSection(state, model, activity)
-        assessmentSummary?.let { summary ->
-            ExpressiveSection("What this assessment tells us", Glyph.SPARK, ChartHue.BLUE) {
-                Text("Mode: ${assessment!!.assessment().mode().name.lowercase().replace('_', ' ')}")
-                summary.confidence()?.let { Text("Baseline confidence: ${it.name.lowercase()}") }
-                summary.findings().forEach { Text(it) }
-            }
-        }
+        SharedAssessmentFindings(state, activity)
         SharedRunDurabilityCard(
             activity,
             state.profile?.preferences()?.units() == org.racedaydreams.domain.UnitSystem.IMPERIAL,
@@ -351,21 +202,7 @@ fun ActivityDetailScreen(state: CoachUiState, model: CoachViewModel, id: String?
                 { model.runningEvidence.deleteRun(activity.id()) { deleted = true } },
             )
             ExpressiveSection("Source and measurements", Glyph.LIST, ChartHue.TEAL) {
-                activity.elevationGainMetres()?.let {
-                    Text("Recorded elevation gain: ${decimal(it)} m")
-                }
-                activity.cadence()?.let { Text("Recorded cadence: ${decimal(it)} steps/min") }
-                activity.rpe()?.let { Text("Manually entered effort: ${decimal(it)}/10") }
-                WhyDetails(
-                    "Provider: ${activity.source().provider()}\nOrigin: ${activity.source().originPackage() ?: "Unavailable"}\nRecord: ${activity.source().recordId()}",
-                    "Technical data source",
-                )
-
-                Text(
-                    "Values absent from the source remain unavailable. Elapsed time is not presented as moving time.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                SharedRunSource(activity)
             }
         }
     }
@@ -405,94 +242,6 @@ fun ActivityDetailScreen(state: CoachUiState, model: CoachViewModel, id: String?
             },
             confirmButton = { TextButton(onClick = { chooseShoe = false }) { Text("Close") } },
         )
-}
-
-/**
- * One distance split as a table row: number, recorded time and pace, a pace bar (longer means
- * faster) and sample-based extras. Fastest and slowest are named in words; the selected row is
- * tinted and labelled. Values are the existing split analysis, unchanged.
- */
-@Composable
-private fun SplitRow(
-    split: org.racedaydreams.domain.activity.RunSplit,
-    selected: Boolean,
-    fastest: Boolean,
-    slowest: Boolean,
-    fastestPace: Double?,
-    imperial: Boolean,
-    units: String,
-    select: () -> Unit,
-) {
-    val tones = chartAccent(ChartHue.VIOLET)
-    Surface(
-        onClick = select,
-        color = if (selected) tones.soft.copy(alpha = 0.18f) else Color.Transparent,
-        shape = RoundedCornerShape(20.dp),
-        modifier =
-            Modifier.fillMaxWidth()
-                .heightIn(min = 48.dp)
-                .testTag("run-split-${split.number()}")
-                .semantics {
-                    role = androidx.compose.ui.semantics.Role.Button
-                    stateDescription = if (selected) "Selected split" else "Recorded split"
-                },
-    ) {
-        Column(
-            Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-                itemVerticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    "Split ${split.number()}${if (split.partial()) " · partial" else ""}",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                )
-                if (fastest) FigureTag("Fastest", ChartHue.VIOLET)
-                if (slowest) FigureTag("Slowest", ChartHue.VIOLET)
-                if (selected)
-                    Text(
-                        "Selected",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-            }
-            val length =
-                if (imperial) split.distanceMetres() / 1609.344 else split.distanceMetres() / 1000.0
-            val pace = split.secondsPerKilometre() * if (imperial) 1.609344 else 1.0
-            Text(
-                "${decimal(length)} $units · ${PaceCalculator.formatTime(split.duration())} · ${formatPaceSeconds(pace)}/$units",
-                style = MaterialTheme.typography.titleMedium,
-            )
-            LinearProgressIndicator(
-                progress = {
-                    ((fastestPace ?: split.secondsPerKilometre()) / split.secondsPerKilometre())
-                        .toFloat()
-                        .coerceIn(0f, 1f)
-                },
-                modifier = Modifier.fillMaxWidth().height(10.dp).clearAndSetSemantics {},
-                color = if (selected || fastest) tones.strong else tones.soft,
-                trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                gapSize = 0.dp,
-                drawStopIndicator = {},
-            )
-            listOfNotNull(
-                    split.averageHeartRate()?.let { "Available-sample HR: ${decimal(it)} bpm" },
-                    split.elevationChangeMetres()?.let { "Elevation change: ${decimal(it)} m" },
-                    split.cadence()?.let { "Cadence: ${decimal(it)} steps/min" },
-                )
-                .forEach {
-                    Text(
-                        it,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-        }
-    }
 }
 
 /**

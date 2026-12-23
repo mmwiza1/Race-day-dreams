@@ -152,10 +152,14 @@ fun SharedTrainingPlanScreen(
                         Text("Current week")
                     }
             }
+            val calendar =
+                remember(state, selectedWeek, today) {
+                    sharedCalendarDays(state, selectedWeek, 7, today)
+                }
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 repeat(7) { offset ->
                     val day = selectedWeek.plusDays(offset.toLong())
-                    val entries = sharedCalendarEntries(state, day, today)
+                    val entries = calendar.getValue(day)
                     val runs = plan.workouts().filter { it.date() == day }
                     // Calendar remains the authority for explicit rest, moved and skipped states.
                     PlanDay(day, day == today, entries) { entry ->

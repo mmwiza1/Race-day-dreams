@@ -6,7 +6,11 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -16,8 +20,9 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.racedaydreams.coach.*
 import org.racedaydreams.coach.activity.SharedShoesScreen
+import org.racedaydreams.coach.health.appleHealthStatusText
 import org.racedaydreams.coach.strength.SharedHistoricalPbScreen
-import org.racedaydreams.coach.strength.SharedHistoricalStrengthLog
+import org.racedaydreams.coach.strength.SharedHistoricalStrengthForm
 import org.racedaydreams.coach.strength.SharedStrengthAnalyticsScreen
 import org.racedaydreams.coach.strength.SharedStrengthRecordsScreen
 import org.racedaydreams.coach.strength.SharedTrainingRecoveryContent
@@ -114,12 +119,28 @@ internal fun IosRouteScreen(
                 services.restore,
                 onRestoreFailed = { services.restoreOutcome(BackupText.restoreFailed(it)) },
                 lastOpened = services.settingsSection,
+                openWidgets = { nav.open(IosRoute.Widgets) },
             ) {
                 CoachButton("Body measurements and protein") { nav.open(IosRoute.Body) }
                 CoachButton("Your shoes") { nav.open(IosRoute.Shoes) }
                 IosHealthControls(session, services, bodyOnly = false)
             }
         }
+        IosRoute.Widgets ->
+            AppleWidgetSettings(state, { nav.open(IosRoute.WidgetSetup(it)) }) {
+                session.services.settings.widgetSetups(
+                    state.widgetSetups.copy(
+                        standard = org.racedaydreams.coach.widgets.WidgetSetup.STANDARD
+                    )
+                ) {}
+            }
+        is IosRoute.WidgetSetup ->
+            AppleWidgetEditor(
+                state,
+                route.id,
+                save = { setups, saved -> session.services.settings.widgetSetups(setups, saved) },
+                back = nav::back,
+            )
         IosRoute.Shoes ->
             SharedShoesScreen(
                 state = state,
@@ -331,6 +352,7 @@ internal fun IosRouteScreen(
                 openWorkout = { nav.open(IosRoute.StrengthRecord(it)) },
                 climbing = climbingState.sessions,
                 climbingGradeSystem = climbingState.gradeSystem,
+                climbingScales = climbingState.scales,
                 openBouldering = { nav.open(IosRoute.Bouldering) },
                 openExercise = { nav.open(IosRoute.ExerciseProgress(it)) },
             ) { link ->
@@ -389,6 +411,7 @@ internal fun IosRouteScreen(
                 climbing = climbingState.sessions,
                 climbingDraft = climbingState.draft != null,
                 gradeSystem = climbingState.gradeSystem,
+                climbingScales = climbingState.scales,
                 openExercise = { nav.open(IosRoute.ExerciseProgress(it)) },
             )
         }
@@ -557,47 +580,61 @@ internal fun IosRouteScreen(
             else
                 key(route.activityId) {
                     val draft = remember { session.gym.historicalLogDraft(route.activityId) }
-                    SharedHistoricalStrengthLog(
-                        exercises = state.exercises,
-                        unit = state.massUnit,
-                        editing = editing,
-                        today = AppleCalendarDates.today(),
-                        dateField = { value, change ->
-                            AppleDateField(
-                                "Session date",
-                                "Session date (YYYY-MM-DD)",
-                                value,
-                                change,
-                            )
-                        },
-                        dateLabel = AppleCalendarDates::label,
-                        decimal = { it.toString().removeSuffix(".0") },
-                        newId = { NSUUID().UUIDString },
-                        now = { AppleRecordingClock.now() },
-                        busy = state.busy,
-                        save = { workout ->
-                            session.services.strength.saveStrength(
-                                workout,
-                                {
-                                    draft.clear()
-                                    nav.back()
-                                },
-                            )
-                        },
-                        delete =
-                            editing?.let { workout ->
-                                {
-                                    session.services.strength.deleteStrength(workout.id()) {
-                                        draft.clear()
-                                        nav.back(
-                                            skipPrevious = IosRoute.StrengthRecord(workout.id())
-                                        )
-                                    }
-                                }
+                    val saved = {
+                        draft.clear()
+                        nav.back()
+                    }
+                    CoachPage {
+                        SharedHistoricalStrengthForm(
+                            state = state,
+                            editing = editing,
+                            day = AppleCalendarDates.today(),
+                            newId = { NSUUID().UUIDString },
+                            now = { AppleRecordingClock.now() },
+                            dateField = { value, change ->
+                                AppleDateField(
+                                    "Session date",
+                                    "Session date (YYYY-MM-DD)",
+                                    value,
+                                    change,
+                                )
                             },
-                        back = { nav.back() },
-                        draft = draft,
-                    )
+                            exercisePicker = { selected, label, chip, choose ->
+                                ExercisePicker(
+                                    state,
+                                    selected,
+                                    choose,
+                                    label,
+                                    showExclusionNotice = true,
+                                    modifier = if (chip) Modifier else Modifier.fillMaxWidth(),
+                                    chip = chip,
+                                )
+                            },
+                            setUnit = { session.services.settings.setting("mass.unit", it.name) },
+                            savePlates = session.services.settings::plates,
+                            save = { workout ->
+                                // A workout logged for a planned day stays with that day when
+                                // edited.
+                                session.services.strength.saveStrength(
+                                    workout,
+                                    saved,
+                                    editing?.let { state.strengthPlannedDates[it.id()] },
+                                )
+                            },
+                            delete =
+                                editing?.let { workout ->
+                                    {
+                                        session.services.strength.deleteStrength(workout.id()) {
+                                            draft.clear()
+                                            nav.back(
+                                                skipPrevious = IosRoute.StrengthRecord(workout.id())
+                                            )
+                                        }
+                                    }
+                                },
+                            draft = draft,
+                        )
+                    }
                 }
         }
         is IosRoute.Activity -> AppleRunDetails(session, route.activityId, presenter)
@@ -783,8 +820,35 @@ private fun IosHealthControls(
     var height by remember { mutableStateOf(preferences.boolForKey(services.heightKey)) }
     var pending by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
+    val attempt by session.health.lastAttempt.collectAsState()
+    val state by session.services.operations.state.collectAsState()
+    fun import(fullHistory: Boolean) {
+        pending = true
+        message = null
+        scope.launch {
+            try {
+                if (!bodyOnly && workouts) session.health.requestWorkoutReadAccess()
+                val selected = services.metrics()
+                if (selected.isNotEmpty()) session.health.requestBodyReadAccess(selected)
+                if (bodyOnly) session.body.sync()
+                else session.services.health.syncHealth(fullHistory)
+                message =
+                    "Apple Health shares only records you allow. A finished permission request does not confirm access."
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                message = failure.message ?: "Could not request Apple Health access."
+            } finally {
+                pending = false
+            }
+        }
+    }
     CoachCard {
-        Text("Apple Health", style = MaterialTheme.typography.titleLarge)
+        Text(
+            "Apple Health",
+            Modifier.semantics { heading() },
+            style = MaterialTheme.typography.titleLarge,
+        )
         Text("Choose what to read. Training and manual entry work without Apple Health.")
         if (!bodyOnly) {
             IosHealthChoice("Running workouts", workouts) {
@@ -800,30 +864,28 @@ private fun IosHealthControls(
             height = it
             preferences.setBool(it, services.heightKey)
         }
+        val ready = !pending && !state.busy
         Button(
-            enabled = !pending && ((!bodyOnly && workouts) || weight || height),
-            onClick = {
-                pending = true
-                scope.launch {
-                    try {
-                        if (!bodyOnly && workouts) session.health.requestWorkoutReadAccess()
-                        val selected = services.metrics()
-                        if (selected.isNotEmpty()) session.health.requestBodyReadAccess(selected)
-                        if (bodyOnly) session.body.sync() else session.services.health.syncHealth()
-                        message =
-                            "Apple Health shares only records you allow. A finished permission request does not confirm access."
-                    } catch (cancelled: CancellationException) {
-                        throw cancelled
-                    } catch (failure: Exception) {
-                        message = failure.message ?: "Could not request Apple Health access."
-                    } finally {
-                        pending = false
-                    }
-                }
-            },
+            enabled = ready && ((!bodyOnly && workouts) || weight || height),
+            onClick = { import(fullHistory = false) },
         ) {
             Text("Request access and import")
         }
+        if (!bodyOnly && workouts) {
+            Text(
+                "Each import checks the last 12 weeks. Read older runs once if you want your full history here.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            TextButton(enabled = ready, onClick = { import(fullHistory = true) }) {
+                Text("Import all past runs")
+            }
+        }
+        // Announced when it changes, so a finished or failed import is heard as well as seen.
+        Text(
+            appleHealthStatusText(attempt, ::appleMoment) ?: "Nothing has been imported yet.",
+            Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        )
         message?.let { Text(it) }
     }
 }

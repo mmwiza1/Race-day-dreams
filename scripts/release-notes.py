@@ -2,10 +2,71 @@
 """Render maintained user-facing notes plus verified build identity. No user data/logs."""
 from pathlib import Path
 import argparse
+import importlib.util
+import json
 import re
 
+spec = importlib.util.spec_from_file_location('development_assets', Path(__file__).with_name('development-assets.py'))
+assets = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(assets)
 
-def render(root, commit, run_url, development=False, tag=None, signing_certificate=None):
+# The files people download, in the order the page shows them.
+DOWNLOADS = ('apk', 'ipa', 'ipa-widgets')
+
+
+def file_name(version, kind):
+    return assets.names(version)[0] if kind == 'apk' else assets.ios_names(version, kind)[0]
+
+
+def megabytes(count):
+    return f'{count / 1_048_576:.1f} MB'
+
+
+def size_text(count):
+    return f'{megabytes(count)} ({count:,} bytes)'
+
+
+def change_text(count, before):
+    if before is None:
+        return '–'
+    difference = count - before
+    sign = '+' if difference > 0 else '−' if difference < 0 else ''
+    return f'{sign}{abs(difference) / 1_048_576:.1f} MB'
+
+
+def prepared_sizes(directory, version):
+    sizes = {kind: (Path(directory) / file_name(version, kind)).stat().st_size for kind in DOWNLOADS}
+    if any(size == 0 for size in sizes.values()):
+        raise ValueError('An empty download cannot be published')
+    return sizes
+
+
+def previous_sizes(listing_text, manifest_text, version):
+    """Sizes of the version being replaced. Nothing is guessed: a missing file has no change shown."""
+    before = json.loads(manifest_text)['versionName']
+    if before == version:
+        return None, {}
+    live = {asset['name']: int(asset['size']) for asset in json.loads(listing_text)['assets']}
+    found = {kind: live.get(file_name(before, kind)) for kind in DOWNLOADS}
+    return before, {kind: size for kind, size in found.items() if size}
+
+
+def size_table(version, code, url, sizes, before=None, previous=None):
+    label = {'apk': 'Android', 'ipa': 'iPhone', 'ipa-widgets': 'iPhone with widgets (experimental)'}
+    signing = {'apk': 'Release key; installs directly', 'ipa': 'Unsigned; sign it yourself first',
+               'ipa-widgets': 'Unsigned; sign the app and its widget yourself first'}
+    change = f' | Change from {before}' if before else ''
+    rows = [f'| Download | Size{change} | Signing |', '| --- | ---' + (' | ---' if before else '') + ' | --- |']
+    for kind in DOWNLOADS:
+        cells = [f'**[{label[kind]}]({url}/{file_name(version, kind)})**', size_text(sizes[kind])]
+        if before:
+            cells.append(change_text(sizes[kind], (previous or {}).get(kind)))
+        rows.append('| ' + ' | '.join(cells + [signing[kind]]) + ' |')
+    return f'Version **{version}**, build {code}.\n\n' + '\n'.join(rows) + '\n'
+
+
+def render(root, commit, run_url, development=False, tag=None, signing_certificate=None,
+           sizes=None, before=None, previous=None):
     build = (root / 'app/build.gradle').read_text()
     name = re.search(r"versionName\s+'([^']+)'", build).group(1)
     code = re.search(r'versionCode\s+(\d+)', build).group(1)
@@ -76,9 +137,10 @@ def render(root, commit, run_url, development=False, tag=None, signing_certifica
         'Android build signed with the Race Day Dreams release key (certificate SHA-256 '
         f'`{signing_certificate}`)'
     )
+    table = '' if sizes is None else size_table(name, code, assets_url, sizes, before, previous) + '\n'
     download = f'''## Download
 
-- **[Download for Android]({assets_url}/Race-Day-Dreams-{name}.apk)** — `Race-Day-Dreams-{name}.apk`
+{table}- **[Download for Android]({assets_url}/Race-Day-Dreams-{name}.apk)** — `Race-Day-Dreams-{name}.apk`
 - **[SHA-256 checksum]({assets_url}/Race-Day-Dreams-{name}.apk.sha256)** — `Race-Day-Dreams-{name}.apk.sha256`
 - **Build:** {signing_line}
 
@@ -100,8 +162,12 @@ or TestFlight version. All come from the same verified commit as the Android APK
   ([SHA-256]({assets_url}/Race-Day-Dreams-{name}-iphoneos-unsigned.zip.sha256))
 - **[Unsigned iPhone .ipa]({assets_url}/Race-Day-Dreams-{name}-unsigned.ipa)** — the same app
   packaged as an `.ipa`, for sideloading tools such as AltStore or Sideloadly that re-sign it with
-  your own Apple ID; it cannot be installed as-is
+  your own Apple ID; it cannot be installed as-is. It has no widgets
   ([SHA-256]({assets_url}/Race-Day-Dreams-{name}-unsigned.ipa.sha256))
+- **[Unsigned iPhone .ipa with widgets, experimental]({assets_url}/{file_name(name, 'ipa-widgets')})** —
+  the same app plus its home-screen widgets. Your signing tool must also sign the widget and give both
+  the same App Group. Not tested on a physical iPhone; if it does not install, use the standard file
+  ([SHA-256]({assets_url}/{file_name(name, 'ipa-widgets')}.sha256))
 - **[Build information]({assets_url}/Race-Day-Dreams-{name}-build-info.txt)** — version, source
   commit, CI run and SHA-256 of every binary
 
@@ -175,7 +241,20 @@ if __name__ == '__main__':
     parser.add_argument('--development', action='store_true')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--signing-certificate')
+    parser.add_argument('--assets', type=Path, help='the files about to be published')
+    parser.add_argument('--live-assets', type=Path)
+    parser.add_argument('--live-manifest', type=Path)
     args = parser.parse_args()
+    extra = {}
+    if args.development:
+        if not args.assets:
+            parser.error('--development needs --assets, so the page shows real sizes')
+        version = re.search(r"versionName\s+'([^']+)'",
+                            (Path(__file__).resolve().parents[1] / 'app/build.gradle').read_text()).group(1)
+        extra['sizes'] = prepared_sizes(args.assets, version)
+        if args.live_assets and args.live_manifest:
+            extra['before'], extra['previous'] = previous_sizes(
+                args.live_assets.read_text(), args.live_manifest.read_text(), version)
     output = render(
         Path(__file__).resolve().parents[1],
         args.commit,
@@ -183,5 +262,6 @@ if __name__ == '__main__':
         args.development,
         args.tag,
         args.signing_certificate or None,
+        **extra,
     )
     args.output.write_text(output)

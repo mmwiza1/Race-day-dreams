@@ -57,6 +57,7 @@ import org.racedaydreams.domain.UnitSystem
     climbingDraft = climbing?.draft != null,
     openExercise = { open(exerciseProgressRoute(it)) },
     gradeSystem = climbing?.gradeSystem ?: org.racedaydreams.domain.climbing.GradeSystem.V_SCALE,
+    climbingScales = climbing?.scales ?: org.racedaydreams.domain.climbing.GymScales(),
 )
 @Composable fun ProgressDashboard(
     state:CoachUiState,
@@ -81,6 +82,7 @@ import org.racedaydreams.domain.UnitSystem
     { open("strength/source/${android.net.Uri.encode(it)}") },
     climbing = climbing?.sessions.orEmpty(),
     climbingGradeSystem = climbing?.gradeSystem ?: org.racedaydreams.domain.climbing.GradeSystem.V_SCALE,
+    climbingScales = climbing?.scales ?: org.racedaydreams.domain.climbing.GymScales(),
     openBouldering = { open("bouldering") },
     openExercise = { open(exerciseProgressRoute(it)) },
 ) { link ->
@@ -96,11 +98,6 @@ import org.racedaydreams.domain.UnitSystem
             ProgressLink.STRENGTH_ANALYTICS -> "strength/analytics"
         }
     )
-}
-fun exerciseMatches(state:CoachUiState,query:String):List<StrengthExercise>{
-    val recent=state.strengthSessions.sortedByDescending{it.startedAt()}.flatMap{it.exercises().map{it.exercise().id()}}.distinct()
-    val inUse=recent+state.exerciseChoices.filter{it.favourite()}.map{it.exerciseId()}
-    return ExerciseSearch.search(ExerciseCatalog.selectable(state.exercises,inUse),query,state.exerciseChoices.filter{it.favourite()}.map{it.exerciseId()}.toSet(),recent,state.exerciseChoices.filter{it.archived()}.map{it.exerciseId()}.toSet()).filter{candidate->query.isNotBlank()||state.exerciseExclusions.none{it.exerciseId()==candidate.id()}}
 }
 @Composable
 fun ExerciseBrowser(

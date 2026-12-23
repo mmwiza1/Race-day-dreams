@@ -995,16 +995,14 @@ class SharedBackupEnvelopeTest {
 
     @Before
     fun prepare() {
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
         repository = SqliteBackupRepository(context)
         original = BackupManager(context, repository, Clock.fixed(at, ZoneOffset.UTC))
     }
 
     @After
     fun cleanup() {
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
     }
 
     private fun checked(bytes: ByteArray) =

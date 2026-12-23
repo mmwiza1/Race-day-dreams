@@ -36,8 +36,7 @@ class SharedGymExecutionCommandsTest {
 
     @Before
     fun prepare() {
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
         db = ProfileDatabase.get(context).writableDatabase
         bridge = AndroidSqlTestConnection(db)
         original = SqliteGymExecutionRepository(context)
@@ -46,8 +45,7 @@ class SharedGymExecutionCommandsTest {
 
     @After
     fun cleanup() {
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
     }
 
     private fun tick(ms: Long, epoch: String = "boot") =

@@ -608,6 +608,23 @@ fun SharedGymWorkoutScreen(
                             },
                         )
                     }
+                    if (
+                        canEdit &&
+                            hasLoad &&
+                            org.racedaydreams.domain.strength.PlateCalculator.applies(
+                                slot.exercise().id(),
+                                state.form.loadBasis,
+                            )
+                    )
+                        PlateCalculatorAction(
+                            state.form.kilograms,
+                            state.massUnit,
+                            state.plates,
+                            enabled,
+                            model::savePlates,
+                        ) { weight ->
+                            model.updateForm { it.copy(kilograms = weight) }
+                        }
                     // With one exercise, the next one is added after its sets, where the athlete
                     // is.
                     if (active && execution.slots().size <= 1)
@@ -677,6 +694,17 @@ fun SharedGymWorkoutScreen(
                             else "How hard the set felt, 1–10. Leave blank if unsure.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        org.racedaydreams.coach.GlossaryLink(
+                            listOf(
+                                org.racedaydreams.domain.presentation.TrainingGlossary.Term.RIR,
+                                org.racedaydreams.domain.presentation.TrainingGlossary.Term.RPE,
+                                org.racedaydreams.domain.presentation.TrainingGlossary.Term
+                                    .WARM_UP_SET,
+                                org.racedaydreams.domain.presentation.TrainingGlossary.Term
+                                    .WORKING_SET,
+                                org.racedaydreams.domain.presentation.TrainingGlossary.Term.DROP_SET,
+                            )
                         )
                         // The whole row toggles, announced as one checkbox with its explanation.
                         Row(

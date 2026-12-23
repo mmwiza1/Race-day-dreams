@@ -142,6 +142,8 @@ class AppleRecordingLocation(
         manager.allowsBackgroundLocationUpdates = false
     }
 
+    fun canAsk() = manager.authorizationStatus == kCLAuthorizationStatusNotDetermined
+
     private fun authorized(manager: CLLocationManager): Boolean =
         manager.authorizationStatus == kCLAuthorizationStatusAuthorizedWhenInUse ||
             manager.authorizationStatus == kCLAuthorizationStatusAuthorizedAlways

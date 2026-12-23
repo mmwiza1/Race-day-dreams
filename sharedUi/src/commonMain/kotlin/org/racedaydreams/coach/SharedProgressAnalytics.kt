@@ -172,6 +172,7 @@ internal fun BoulderingProgress(
     today: LocalDate,
     period: Period,
     system: GradeSystem,
+    scales: org.racedaydreams.domain.climbing.GymScales,
     shortDate: (LocalDate) -> String,
     friendlyDate: (LocalDate) -> String,
     openBouldering: (() -> Unit)?,
@@ -200,9 +201,11 @@ internal fun BoulderingProgress(
         periodRange(summary.window, if (comparable) previous.window else null, shortDate),
         "progress-bouldering-headline",
     )
-    val highest = summary.highestSend[system]
-    val other = GradeSystem.values().first { it != system }
-    val otherHighest = summary.highestSend[other]
+    val report =
+        remember(sessions, summary, scales) {
+            ClimbingAnalytics.report(sessions, summary, scales.preferred)
+        }
+    val highest = org.racedaydreams.coach.climbing.highestSend(report, summary)
     KpiGrid(
         listOf(
             Kpi(
@@ -213,15 +216,7 @@ internal fun BoulderingProgress(
                     if (comparable) countComparison(summary.sessions, previous.sessions, period)
                     else null,
             ),
-            Kpi(
-                "Highest send",
-                highest?.label ?: otherHighest?.label ?: "None yet",
-                when {
-                    highest != null -> system.label
-                    otherHighest != null -> "${other.label} (as entered)"
-                    else -> "Sent problems with a grade"
-                },
-            ),
+            Kpi("Highest send", highest.first, highest.second),
             Kpi(
                 "Flashes",
                 summary.flashes.toString(),
@@ -243,26 +238,21 @@ internal fun BoulderingProgress(
             "Grade distribution",
             Glyph.VOLUME,
             ChartHue.PLUM,
-            caption = "${system.label} problems tried and sent · ${period.label}",
+            caption = "${report.label} · problems tried and sent · ${period.label}",
         ) {
-            if (summary.distribution.isEmpty()) Text("No ${system.label} problems in this period.")
-            else org.racedaydreams.coach.climbing.GradeDistributionChart(summary.distribution)
+            if (report.rows.isEmpty()) Text("No problems graded in ${report.label} in this period.")
+            else org.racedaydreams.coach.climbing.GradeDistributionChart(report.rows)
         }
     if (charts)
         ExpressiveSection(
             "Hardest send by week",
             Glyph.TREND,
             ChartHue.PLUM,
-            caption = "${system.label} · ${period.label} · this week in progress",
+            caption = "${report.label} · ${period.label} · this week in progress",
         ) {
-            if (summary.progression.none { it.highestSend != null })
+            if (report.weeks.none { it.rank != null })
                 Text("Send a graded problem to see your progression.")
-            else
-                org.racedaydreams.coach.climbing.GradeProgressionChart(
-                    summary.progression,
-                    system,
-                    friendlyDate,
-                )
+            else org.racedaydreams.coach.climbing.GradeProgressionChart(report, friendlyDate)
         }
     if (openBouldering != null)
         OutlinedButton(

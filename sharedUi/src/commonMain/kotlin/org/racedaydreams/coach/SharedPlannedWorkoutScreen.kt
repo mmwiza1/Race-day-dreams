@@ -202,6 +202,9 @@ fun SharedPlannedWorkoutScreen(
                     Text(segment.guidance() ?: "Adjust to conditions and how you feel.")
                 }
             }
+            GlossaryLink(
+                org.racedaydreams.domain.presentation.TrainingGlossary.forRun(workout.category())
+            )
             CoachHeading("Why this workout?")
             var moving by rememberSaveable { mutableStateOf(false) }
             var moveDate by rememberSaveable { mutableStateOf(workout.date().toString()) }

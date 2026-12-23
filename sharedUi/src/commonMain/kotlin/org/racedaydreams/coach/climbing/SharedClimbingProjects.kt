@@ -49,9 +49,9 @@ fun SharedClimbingProjects(
         ProjectRows(archived, state, openProject)
     }
     if (creating)
-        ProjectEditor(null, state.gradeSystem, { creating = false }) { name, grade, venue, notes ->
+        ProjectEditor(null, state, { creating = false }) { name, pick, venue, notes ->
             creating = false
-            openProject(model.createProject(name, grade, venue, notes))
+            openProject(model.createProject(name, pick.first, venue, notes, pick.second))
         }
 }
 
@@ -70,7 +70,7 @@ internal fun ProjectRows(
                         ClimbingProjectHistory.summary(project, state.sessions)
                     }
                 ),
-                project.grade?.label,
+                state.scales.label(project.grade, project.gym),
                 tag = "climbing-project-${project.id}",
             ) {
                 open(project.id)
@@ -113,7 +113,10 @@ fun SharedClimbingProject(
         },
     ) {
         HeroTitle(project.title)
-        listOfNotNull(project.grade?.label, project.venue.ifBlank { null })
+        listOfNotNull(
+                state.scales.label(project.grade, project.gym),
+                project.venue.ifBlank { null },
+            )
             .takeIf { it.isNotEmpty() }
             ?.let { Text(it.joinToString(" · ")) }
         summary.sentOn?.let {
@@ -150,7 +153,7 @@ fun SharedClimbingProject(
                 ActionRow(
                     friendlyDate(entry.session.date()),
                     "${entry.problem.outcome} · ${plural(entry.problem.attempts, "attempt")}",
-                    entry.problem.grade?.label,
+                    state.scales.label(entry.problem.grade, entry.problem.gym),
                 ) {
                     openDetail(entry.session.id)
                 }
@@ -178,11 +181,16 @@ fun SharedClimbingProject(
         Text("Delete project…", color = MaterialTheme.colorScheme.error)
     }
     if (editing)
-        ProjectEditor(project, state.gradeSystem, { editing = false }) { name, grade, venue, notes
-            ->
+        ProjectEditor(project, state, { editing = false }) { name, pick, venue, notes ->
             editing = false
             model.saveProject(
-                project.copy(name = name, grade = grade, venue = venue, notes = notes)
+                project.copy(
+                    name = name,
+                    grade = pick.first,
+                    venue = venue,
+                    notes = notes,
+                    gym = pick.second,
+                )
             )
         }
     if (removing) {
@@ -204,13 +212,18 @@ fun SharedClimbingProject(
 @Composable
 internal fun ProjectEditor(
     initial: ClimbingProject?,
-    preferred: GradeSystem,
+    state: BoulderingState,
     dismiss: () -> Unit,
-    save: (String, ClimbingGrade?, String, String) -> Unit,
+    save: (String, Pair<ClimbingGrade?, GymGradeRef?>, String, String) -> Unit,
 ) {
     var name by rememberSaveable { mutableStateOf(initial?.name.orEmpty()) }
-    var system by rememberSaveable { mutableStateOf(initial?.grade?.system ?: preferred) }
-    var grade by rememberSaveable { mutableStateOf(initial?.grade?.label) }
+    val start = remember {
+        GradePick.of(initial?.grade, initial?.gym, state.gradeSystem, state.scales)
+    }
+    var source by rememberSaveable { mutableStateOf(start.source) }
+    var value by rememberSaveable { mutableStateOf(start.value) }
+    val pick = GradePick(source, value)
+    val choices = remember(state.scales) { GradePick.choices(state.scales, initial?.gym) }
     var venue by rememberSaveable { mutableStateOf(initial?.venue.orEmpty()) }
     var notes by rememberSaveable { mutableStateOf(initial?.notes.orEmpty()) }
     AlertDialog(
@@ -235,9 +248,9 @@ internal fun ProjectEditor(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                GradePicker(system, grade) { s, g ->
-                    system = s
-                    grade = g
+                GradePicker(pick, choices) {
+                    source = it.source
+                    value = it.value
                 }
                 OutlinedTextField(
                     notes,
@@ -251,12 +264,7 @@ internal fun ProjectEditor(
         confirmButton = {
             Button(
                 {
-                    save(
-                        name.trim(),
-                        grade?.let { ClimbingGrade(system, it) },
-                        venue.trim(),
-                        notes.trim(),
-                    )
+                    save(name.trim(), pick.grade() to pick.gym(choices), venue.trim(), notes.trim())
                 },
                 Modifier.heightIn(min = 48.dp).testTag("project-save"),
             ) {

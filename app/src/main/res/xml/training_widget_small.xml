@@ -7,8 +7,9 @@
     android:targetCellWidth="2"
     android:targetCellHeight="2"
     android:initialLayout="@layout/training_widget_placeholder"
-    android:previewLayout="@layout/training_widget_preview_small"
-    android:previewImage="@mipmap/ic_launcher"
-    android:resizeMode="horizontal"
+    android:previewImage="@drawable/widget_preview_today_small"
+    android:configure="org.racedaydreams.widgets.WidgetConfigureActivity"
+    android:resizeMode="horizontal|vertical"
     android:updatePeriodMillis="0"
-    android:widgetCategory="home_screen" />
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable|configuration_optional" />

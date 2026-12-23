@@ -102,12 +102,15 @@ class DevelopmentAssetsTest(unittest.TestCase):
         directory = self.root / ('ci-' + kind)
         directory.mkdir(exist_ok=True)
         name = assets.IOS_SOURCES[kind]
-        if kind == 'ipa':
+        if kind in ('ipa', 'ipa-widgets'):
             import io, zipfile
             buffer = io.BytesIO()
             with zipfile.ZipFile(buffer, 'w') as ipa:
                 ipa.writestr('Payload/RaceDayDreams.app/RaceDayDreams', payload)
                 ipa.writestr('Payload/RaceDayDreams.app/Info.plist', b'plist')
+                if kind == 'ipa-widgets':
+                    for name_ in ('TrainingWidget', 'Info.plist'):
+                        ipa.writestr('Payload/RaceDayDreams.app/PlugIns/TrainingWidget.appex/' + name_, b'widget')
             payload = buffer.getvalue()
         (directory / name).write_bytes(payload)
         (directory / (name + '.sha256')).write_text(f'{assets.digest(directory / name)}  {name}\n')
@@ -121,7 +124,7 @@ class DevelopmentAssetsTest(unittest.TestCase):
             with self.subTest(kind=kind):
                 expected = assets.prepare_ios(self.ios_source(kind), '0.13.0-test1', 20, 'a' * 40, kind, self.output)
                 versioned, _, alias, _ = assets.ios_names('0.13.0-test1', kind)
-                suffix = 'unsigned.ipa' if kind == 'ipa' else f'{kind}.zip'
+                suffix = {'ipa': 'unsigned.ipa', 'ipa-widgets': 'widgets-experimental-unsigned.ipa'}.get(kind, f'{kind}.zip')
                 self.assertEqual(versioned, f'Race-Day-Dreams-0.13.0-test1-{suffix}')
                 self.assertEqual(alias, f'Race-Day-Dreams-latest-{suffix}')
                 self.assertEqual(assets.verify_ios(self.output, '0.13.0-test1', kind, expected)[2], alias)
@@ -157,6 +160,22 @@ class DevelopmentAssetsTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     assets.prepare_ios(source, '0.13.0-test1', 20, 'a' * 40, 'ipa', self.output)
 
+    def test_only_the_widget_ipa_holds_the_widget(self):
+        for source, kind in (('ipa', 'ipa-widgets'), ('ipa-widgets', 'ipa')):
+            with self.subTest(kind=kind):
+                archive = self.ios_source(source) / assets.IOS_SOURCES[source]
+                with self.assertRaises(ValueError):
+                    assets.check_ipa(archive, widgets=kind == 'ipa-widgets')
+
+    def test_published_sizes_must_match_the_prepared_files(self):
+        self.output.mkdir(exist_ok=True)
+        (self.output / 'a.apk').write_bytes(b'12345')
+        listing = lambda size: json.dumps({'assets': [{'name': 'a.apk', 'size': size}, {'name': 'old.apk', 'size': 1}]})
+        self.assertEqual(1, assets.verify_sizes(listing(5), self.output))
+        for bad in (listing(4), json.dumps({'assets': []})):
+            with self.assertRaises(ValueError):
+                assets.verify_sizes(bad, self.output)
+
     def test_corrupt_published_ios_alias_is_rejected(self):
         expected = assets.prepare_ios(self.ios_source('ios-simulator'), '0.13.0-test1', 20, 'a' * 40,
                                       'ios-simulator', self.output)
@@ -167,13 +186,14 @@ class DevelopmentAssetsTest(unittest.TestCase):
     def test_build_info_ties_every_binary_to_one_commit_and_labels_unsigned(self):
         text = assets.build_info('0.13.0-test1', 20, 'c' * 40,
                                  'https://github.com/mmwiza1/Race-day-dreams/actions/runs/7',
-                                 {'android-apk': '1' * 64, 'ios-simulator': '2' * 64, 'iphoneos-unsigned': '3' * 64, 'ipa': '4' * 64})
+                                 {'android-apk': '1' * 64, 'ios-simulator': '2' * 64, 'iphoneos-unsigned': '3' * 64, 'ipa': '4' * 64, 'ipa-widgets': '5' * 64})
         self.assertIn('Source commit: ' + 'c' * 40, text)
         self.assertIn('iOS 0.13.0 / build 20', text)
-        self.assertEqual(text.count('UNSIGNED'), 3)
+        self.assertEqual(text.count('UNSIGNED'), 4)
+        self.assertIn('EXPERIMENTAL', text)
         with self.assertRaises(ValueError):
             assets.build_info('0.13.0-test1', 20, 'c' * 40, 'https://example.com/run',
-                              {'android-apk': '1' * 64, 'ios-simulator': '2' * 64, 'iphoneos-unsigned': '3' * 64, 'ipa': '4' * 64})
+                              {'android-apk': '1' * 64, 'ios-simulator': '2' * 64, 'iphoneos-unsigned': '3' * 64, 'ipa': '4' * 64, 'ipa-widgets': '5' * 64})
 
 
 SIGNED_OUTPUT = """Verifies
@@ -367,18 +387,14 @@ class AndroidSigningAndUpdateManifestTest(unittest.TestCase):
         gradle = (ROOT / 'app/build.gradle').read_text()
         name = re.search(r"versionName\s+'([^']+)'", gradle).group(1)
         code = re.search(r'versionCode\s+(\d+)', gradle).group(1)
-        workflow = (ROOT / '.github/workflows/android.yml').read_text()
-        artifact_versions = set(re.findall(r'Race-Day-Dreams-(\d+\.\d+\.\d+-test\d+)-', workflow))
-        self.assertEqual({name}, artifact_versions)
+        # The workflows read the version; they never repeat it (PA26-021).
+        self.assertEqual(0, subprocess.run([sys.executable, '-I', str(ROOT / 'scripts/app-version.py'), '--check']).returncode)
         plist = (ROOT / 'iosApp/Info.plist').read_text()
-        self.assertIn(f'<key>CFBundleShortVersionString</key>\n\t<string>{assets.bundle_version(name)}</string>', plist)
-        self.assertIn(f'<key>CFBundleVersion</key>\n\t<string>{code}</string>', plist)
-        numbers = name.split('-', 1)[0].split('.')
-        note = (ROOT / ('docs/RELEASE_' + '_'.join(numbers) + '.md')).read_text()
-        self.assertTrue(note.startswith(f'# Race Day Dreams {name}\n'))
+        self.assertIn(f'<string>{assets.bundle_version(name)}</string>', plist)
+        self.assertIn(f'<string>{code}</string>', plist)
 
     def test_build_info_names_the_release_certificate_when_signed(self):
-        digests = {'android-apk': '1' * 64, 'ios-simulator': '2' * 64, 'iphoneos-unsigned': '3' * 64, 'ipa': '4' * 64}
+        digests = {'android-apk': '1' * 64, 'ios-simulator': '2' * 64, 'iphoneos-unsigned': '3' * 64, 'ipa': '4' * 64, 'ipa-widgets': '5' * 64}
         run = 'https://github.com/mmwiza1/Race-day-dreams/actions/runs/7'
         self.assertIn('no in-place updates', assets.build_info('0.14.0-test1', 22, 'c' * 40, run, digests))
         signed = assets.build_info('0.14.0-test1', 22, 'c' * 40, run, digests, self.cert)

@@ -44,15 +44,17 @@ class SharedAppleHealthGatewayTest {
 
         override fun available() = available
 
-        override suspend fun workouts(window: BodyReadWindow): List<HealthKitRun> {
+        override suspend fun workouts(window: BodyReadWindow): AppleWorkoutRead {
             workoutCalls++
-            return listOf(
-                HealthKitRun(
-                    "workout",
-                    "watch.source",
-                    HealthInstant.parse("2026-11-16T09:00:00Z"),
-                    HealthInstant.parse("2026-11-16T09:30:00Z"),
-                    5000.0,
+            return AppleWorkoutRead(
+                listOf(
+                    HealthKitRun(
+                        "workout",
+                        "watch.source",
+                        HealthInstant.parse("2026-11-16T09:00:00Z"),
+                        HealthInstant.parse("2026-11-16T09:30:00Z"),
+                        5000.0,
+                    )
                 )
             )
         }

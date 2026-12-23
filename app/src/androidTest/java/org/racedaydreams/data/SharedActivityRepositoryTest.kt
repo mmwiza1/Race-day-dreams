@@ -33,8 +33,7 @@ class SharedActivityRepositoryTest {
 
     @Before
     fun prepare() {
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
         db = ProfileDatabase.get(context).writableDatabase
         bridge = AndroidSqlTestConnection(db)
         common = SqliteActivities(bridge) { Instant.parse("2026-11-15T12:00:00Z") }
@@ -45,8 +44,7 @@ class SharedActivityRepositoryTest {
 
     @After
     fun cleanup() {
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
     }
 
     private fun actual(provider: String = "manual"): ActivityRecord {

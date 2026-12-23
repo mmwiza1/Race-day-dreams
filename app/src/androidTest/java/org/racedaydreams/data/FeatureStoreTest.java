@@ -23,8 +23,7 @@ public final class FeatureStoreTest extends AndroidTestCase {
     @Override
     protected void setUp() throws Exception {
         super.setUp();
-        ProfileDatabase.get(getContext()).close();
-        getContext().deleteDatabase(ProfileDatabase.NAME);
+        TestDatabase.reset(getContext());
         store = new FeatureStore(getContext());
         profiles = new SqliteUserPreferencesRepository(getContext());
     }
@@ -33,7 +32,7 @@ public final class FeatureStoreTest extends AndroidTestCase {
     protected void tearDown() throws Exception {
         store.close();
         profiles.close();
-        getContext().deleteDatabase(ProfileDatabase.NAME);
+        TestDatabase.reset(getContext());
         super.tearDown();
     }
 
@@ -933,7 +932,7 @@ public final class FeatureStoreTest extends AndroidTestCase {
     private void frozenVersionOne() {
         store.close();
         profiles.close();
-        getContext().deleteDatabase(ProfileDatabase.NAME);
+        TestDatabase.reset(getContext());
         try (SQLiteDatabase db = getContext().openOrCreateDatabase(ProfileDatabase.NAME, 0, null)) {
             db.execSQL(
                     "CREATE TABLE user_profile (id INTEGER PRIMARY KEY CHECK(id = 1),"

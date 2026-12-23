@@ -15,7 +15,44 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.30.0-test1 / 45 published and verified
+## Current checkpoint — 0.31 Product Maturity, release candidate passed
+
+- The owner approved 14C.2, 14D and 14E together, with merge and publication of 0.31.0-test1 / 46 once every release
+  condition passes. No stop between checkpoints. Commits use `[skip ci]` until 14E.
+- 14C.2 is built: `docs/product-maturity-0.31/WIDGET_IMPLEMENTATION.md` and `WIDGET_CONFIGURATION.md`.
+- Never rename `SmallTrainingWidget`, `MediumTrainingWidget` or the iPhone kind `RaceDayDreamsTraining`.
+- Page rules exist in Kotlin and Swift. Change both, then regenerate the shared cases (see the document).
+- `tools/widget-preview/run.sh` draws the app's own widget code and compares it with the approved sheets.
+- **Passed on `c2dc39ead`:** Android 9, 15 and 16, the optimised release, both iPhone files, 36 iPhone tests.
+- 14D is built: `docs/product-maturity-0.31/QUALITY_OF_LIFE_PROPOSALS.md` (plate calculator, training words, gym grades).
+- **Next:** merge PR #90, watch the `main` run (signed upgrade 45 → 46, publication), verify the files, evidence on `main`.
+
+### Checking iPhone code without a Mac
+
+`:sharedUi:compileIosMainKotlinMetadata` is **skipped** on Linux, whatever older notes say. Instead unpack
+`org.jetbrains.kotlin:kotlin-native-prebuilt:2.1.21` (Maven Central, `linux-x86_64.tar.gz`) and run Gradle with
+`-Pkotlin.native.home=<dir> -Pkotlin.native.enableKlibsCrossCompilation=true` on `compileKotlinIosSimulatorArm64`. This works for
+`sharedDomain` and `sharedHealth`; `sharedStorage` needs its SQLite C binding, so compile it and `sharedUi` with
+`kotlinc-native -p library` and a stand-in for `AppleSqliteDatabase`.
+Compile `commonTest` and `iosTest` the same way (add `-friend-modules` and the `kotlinx-coroutines-test` klib):
+in 14E a shared test used a JVM-only call and only CI found it.
+
+### Still true from 14B
+
+- Draft [PR #90](https://github.com/mmwiza1/Race-day-dreams/pull/90), branch `feature/0.31-product-maturity`, one PR
+  for 14A to 14E, all commits `[skip ci]`. Version, schema (21) and backup format (15) unchanged.
+- Read `docs/product-maturity-0.31/`: `CHECKPOINT_14B_REPORT.md` first, then `IMPLEMENTATION_PLAN.md`.
+- On iPhone a text field needs `contentDescription` to have a spoken name; `text` semantics are ignored there.
+- Shared now, so fix once: diagnostic storage (`DiagnosticStore`), the past-workout form
+  (`HistoricalStrengthForm` rules, `SharedHistoricalStrengthForm` screen), run-detail sections
+  (`SharedRunDetailSections`, `SharedStructuredRun`), live gym saving and session matching.
+- An unusual Apple Health record is left out and counted; it must never fail the whole import.
+- Android tests clear the database with `TestDatabase.reset`, never `deleteDatabase`. A new table must be listed
+  in `scripts/upgrade-fixture.json`. A screen showing many days uses `sharedCalendarDays`.
+- For 14E: the upgrade start-check proposal is in `TEST_RELIABILITY_REGISTER.md`.
+- Codex's PR #87 (catalogue and artwork) is separate; leave it alone.
+
+## Previous checkpoint — 0.30.0-test1 / 45 published and verified
 
 - PR #86 merged as `25adabc31`; PR #88 (release notes only) as `07faa8469`, the published commit. `main` run
   51191177861 published the Latest Development Build after the signed 44 → 45 upgrade passed (68 rows, every
@@ -27,14 +64,11 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   carried-over items (USER-BUG-001, Android 17, GPS permission, widgets, iOS widget distribution, device
   accessibility and performance, iOS recording recovery, Apple CI reliability debt). PA26-003 and PA26-004
   stay Mitigated.
-- Test debt: 23 Android test files delete the database file directly, so a late background read can crash the
-  next test. Clear through the shared database instead.
 - Before merging a release, run `python3 scripts/test-release-notes.py`: it renders the current notes.
 - A schema or coaching-policy change needs the Android `data` package, the Java suites and
   `scripts/test-android-gate.py` run as well: each caught something here that the JVM tests did not.
 - GitHub often has no free macOS runner; an Apple job cancelled with "not acquired by Runner" is re-run on the
   same commit.
-- **Next:** await owner device checks and instructions. Do not begin 0.31 without authorisation.
 
 ## Previous checkpoint — 0.29.0-test1 / 44 published and verified
 
@@ -326,7 +360,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
   - iOS historical PBs (F25-20) and persisted past-workout draft (F25-21).
 - **Found and fixed:** an iOS build blocker from 8E.3 (F25-35, missing `JvmOverloads` import).
 - **Local verification:**
-  - `:sharedUi:compileIosMainKotlinMetadata` type-checks iOS sources on Linux. Use it whenever iOS or common code changes.
+  - `:sharedUi:compileIosMainKotlinMetadata` (corrected in 0.31: this is skipped on Linux and checks nothing).
   - Tests: shared domain 858, storage 708, shared UI 64, zero failures.
   - Java suites, Android app and androidTest compile, and format all pass.
 - **Not run:** instrumented tests (including the F25-19 fix), the native iOS build and tests, and physical devices. All are listed in the acceptance file.

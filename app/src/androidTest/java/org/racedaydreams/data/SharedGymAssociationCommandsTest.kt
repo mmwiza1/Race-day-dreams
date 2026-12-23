@@ -25,8 +25,7 @@ class SharedGymAssociationCommandsTest {
 
     @Before
     fun prepare() {
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
         db = ProfileDatabase.get(context).writableDatabase
         original = SqliteGymAssociationRepository(context)
         shared = SqliteGymAssociations(AndroidSqlTestConnection(db)) { at.plusSeconds(10000) }
@@ -35,8 +34,7 @@ class SharedGymAssociationCommandsTest {
 
     @After
     fun cleanup() {
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
     }
 
     private fun legacy(version: Int = 1) =

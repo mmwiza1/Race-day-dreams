@@ -10,6 +10,7 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.toKotlinInstant
 import kotlinx.datetime.toNSDate
+import org.racedaydreams.health.healthReadFailure
 import platform.Foundation.NSSortDescriptor
 import platform.HealthKit.*
 import platform.darwin.dispatch_async
@@ -51,8 +52,19 @@ class HealthKitBodyReader(private val store: HKHealthStore = HKHealthStore()) :
                 "Apple Health is unavailable. Manual measurements remain available."
             }
             val staged = mutableListOf<BodyObservation>()
-            for (metric in metrics) staged += query(window, metric)
-            BodyReadSnapshot(window, metrics, staged, ReadCompleteness.VISIBLE_RECORDS_ONLY)
+            var skipped = 0
+            for (metric in metrics) {
+                val (usable, unusable) = query(window, metric)
+                staged += usable
+                skipped += unusable
+            }
+            BodyReadSnapshot(
+                window,
+                metrics,
+                staged,
+                ReadCompleteness.VISIBLE_RECORDS_ONLY,
+                skipped,
+            )
         }
 
     private fun quantityType(metric: BodyMetric): HKQuantityType =
@@ -65,62 +77,70 @@ class HealthKitBodyReader(private val store: HKHealthStore = HKHealthStore()) :
             "Requested body measurement is unavailable on this device."
         }
 
-    private suspend fun query(window: BodyReadWindow, metric: BodyMetric): List<BodyObservation> =
-        suspendCancellableCoroutine { continuation ->
-            val predicate =
-                HKQuery.predicateForSamplesWithStartDate(
-                    window.from.toNSDate(),
-                    window.until.toNSDate(),
-                    HKQueryOptionStrictStartDate,
-                )
-            val query =
-                HKSampleQuery(
-                    quantityType(metric),
-                    predicate,
-                    10001uL,
-                    listOf(NSSortDescriptor(HKSampleSortIdentifierStartDate, true)),
-                ) { _, samples, error ->
-                    if (continuation.isActive) {
-                        val result = runCatching {
-                            check(error == null) {
-                                "Apple Health read failed; retained measurements are unchanged."
-                            }
-                            val values = samples ?: emptyList<Any>()
-                            check(values.size <= 10000) {
-                                "Body history exceeds this read limit. Choose a shorter window; retained measurements are unchanged."
-                            }
-                            values
-                                .map { raw ->
-                                    val sample =
-                                        raw as? HKQuantitySample
-                                            ?: throw IllegalStateException(
-                                                "Unexpected Apple Health sample type."
-                                            )
-                                    val unit =
-                                        if (metric == BodyMetric.HEIGHT_METRES) HKUnit.meterUnit()
-                                        else HKUnit.gramUnitWithMetricPrefix(HKMetricPrefixKilo)
-                                    BodyObservation(
-                                        metric,
-                                        sample.quantity.doubleValueForUnit(unit),
-                                        sample.startDate.toKotlinInstant(),
-                                        null,
-                                        "health-kit",
-                                        sample.UUID.UUIDString,
-                                        sample.sourceRevision.source.bundleIdentifier,
-                                    )
-                                }
-                                .filter { window.contains(it.at) }
+    private suspend fun query(
+        window: BodyReadWindow,
+        metric: BodyMetric,
+    ): Pair<List<BodyObservation>, Int> = suspendCancellableCoroutine { continuation ->
+        val predicate =
+            HKQuery.predicateForSamplesWithStartDate(
+                window.from.toNSDate(),
+                window.until.toNSDate(),
+                HKQueryOptionStrictStartDate,
+            )
+        val query =
+            HKSampleQuery(
+                quantityType(metric),
+                predicate,
+                10001uL,
+                listOf(NSSortDescriptor(HKSampleSortIdentifierStartDate, true)),
+            ) { _, samples, error ->
+                if (continuation.isActive) {
+                    val result = runCatching {
+                        error?.let { throw healthReadFailure(it.code) }
+                        val values = samples ?: emptyList<Any>()
+                        check(values.size <= 10000) {
+                            "Body history exceeds this read limit. Choose a shorter window; retained measurements are unchanged."
                         }
-                        result.fold(
-                            onSuccess = { continuation.resume(it) },
-                            onFailure = { continuation.resumeWithException(it) },
-                        )
+                        var skipped = 0
+                        values
+                            .mapNotNull { raw ->
+                                val sample = raw as? HKQuantitySample
+                                if (sample == null) {
+                                    skipped++
+                                    return@mapNotNull null
+                                }
+                                val unit =
+                                    if (metric == BodyMetric.HEIGHT_METRES) HKUnit.meterUnit()
+                                    else HKUnit.gramUnitWithMetricPrefix(HKMetricPrefixKilo)
+                                // Any app can write here: zero or an impossible value is
+                                // left out on its own instead of failing every import.
+                                val value = sample.quantity.doubleValueForUnit(unit)
+                                if (!value.isFinite() || value <= 0) {
+                                    skipped++
+                                    return@mapNotNull null
+                                }
+                                BodyObservation(
+                                    metric,
+                                    value,
+                                    sample.startDate.toKotlinInstant(),
+                                    null,
+                                    "health-kit",
+                                    sample.UUID.UUIDString,
+                                    sample.sourceRevision.source.bundleIdentifier,
+                                )
+                            }
+                            .filter { window.contains(it.at) } to skipped
                     }
+                    result.fold(
+                        onSuccess = { continuation.resume(it) },
+                        onFailure = { continuation.resumeWithException(it) },
+                    )
                 }
-            continuation.invokeOnCancellation {
-                // Query setup runs on Main; queued cancellation cannot stop before execute starts.
-                dispatch_async(dispatch_get_main_queue()) { store.stopQuery(query) }
             }
-            if (continuation.isActive) store.executeQuery(query)
+        continuation.invokeOnCancellation {
+            // Query setup runs on Main; queued cancellation cannot stop before execute starts.
+            dispatch_async(dispatch_get_main_queue()) { store.stopQuery(query) }
         }
+        if (continuation.isActive) store.executeQuery(query)
+    }
 }

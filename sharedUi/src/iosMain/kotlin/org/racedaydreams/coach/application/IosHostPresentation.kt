@@ -39,9 +39,11 @@ import platform.Foundation.NSDateComponents
 import platform.Foundation.NSDateFormatter
 import platform.Foundation.NSDateFormatterMediumStyle
 import platform.Foundation.NSDateFormatterNoStyle
+import platform.Foundation.NSDateFormatterShortStyle
 import platform.Foundation.NSLocale
 import platform.Foundation.NSTimeZone
 import platform.Foundation.currentLocale
+import platform.Foundation.dateWithTimeIntervalSince1970
 import platform.Foundation.localTimeZone
 import platform.Foundation.timeZoneForSecondsFromGMT
 import platform.UIKit.*
@@ -167,6 +169,16 @@ internal object IosDateOnly {
         return CalendarDates.of(parts.year.toInt(), parts.month.toInt(), parts.day.toInt())
             .isoDateText()
     }
+}
+
+/** A moment as this device writes it, in its own time zone: a date and a short time. */
+internal fun appleMoment(at: org.racedaydreams.domain.time.Instant): String {
+    val formatter = NSDateFormatter()
+    formatter.dateStyle = NSDateFormatterMediumStyle
+    formatter.timeStyle = NSDateFormatterShortStyle
+    return formatter.stringFromDate(
+        NSDate.dateWithTimeIntervalSince1970(at.getEpochSecond().toDouble())
+    )
 }
 
 /**

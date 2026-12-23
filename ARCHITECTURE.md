@@ -1,11 +1,17 @@
-# Upcoming training widgets (0.26.2)
+# Training widgets (0.31)
+
+Six widgets in three styles draw one shared snapshot. Page choice is shared Kotlin, repeated in Swift and held to the same
+answers by a shared test file. [As built](docs/product-maturity-0.31/WIDGET_IMPLEMENTATION.md) ·
+[setup](docs/product-maturity-0.31/WIDGET_CONFIGURATION.md)
+
+# Upcoming training widgets (0.26.2, replaced)
 
 Both platforms use a bounded, versioned display snapshot projected from the existing committed coaching state. The OS widgets render cached schedule data and use read-only links into the app. Android uses native App Widgets. The opt-in iOS WidgetKit build shares an App Group while the default unsigned IPA keeps its existing installation contract. [Architecture, validation and acceptance](docs/widgets-0.26.2/IMPLEMENTATION.md)
 
 # Diagnostics and Health Connect import resilience (0.26.1)
 
 - **Shared diagnostic standard:** `sharedDomain/.../domain/diagnostics/Diagnostics.kt` provides the event model, the bounded `DiagnosticJournal`, `DiagnosticSanitizer`, and the `Diagnostics` facade with a pluggable sink. Recording is best effort and never throws.
-- **Android sink:** `app/.../data/AndroidDiagnostics.kt` keeps a background-thread JSONL store under `noBackupFilesDir`. It is never included in backups and never uploaded.
+- **Store (0.31):** `sharedStorage/.../DiagnosticStore.kt` keeps the JSONL history on both platforms. `AndroidDiagnostics.kt` (`noBackupFilesDir`) and `AppleDiagnostics.kt` (excluded from device backups) supply only the file and the queue. Never in training backups, never uploaded. [iPhone specification](docs/product-maturity-0.31/APPLE_DIAGNOSTICS_SPECIFICATION.md)
 - **Export:** `DiagnosticReport`, format version 4. Rules for adding events are in [DIAGNOSTIC_ARCHITECTURE.md](docs/health-connect-diagnostics-0.26.1/DIAGNOSTIC_ARCHITECTURE.md).
 - **Health Connect incremental import:**
   - `RunChanges` skips and counts unexpected records instead of throwing. Instantaneous heart-rate records are valid.
@@ -649,3 +655,16 @@ Detail: `docs/hybrid-coaching-0.30/ARCHITECTURE_NOTES.md`.
   so nothing is stored twice.
 - **Upgrade check.** `upgrade-snapshot.py match-schema` returns a newer seed to the published app's
   schema before the signed upgrade runs. Extend `UpgradePathTest` whenever a table is added.
+
+## 0.31 product maturity contracts
+
+- **Gym storage.** `SqliteGymExecutions` and `SqliteGymAssociations` are the only code that stores live
+  workouts and session matches, on both platforms. Android's `SqliteGymExecutionRepository` and
+  `SqliteGymAssociationRepository` pass calls to them and keep only Android's backup reading and writing.
+- **Calendar.** `CalendarData.RecordedRuns` reads the run history once; `sharedCalendarDays` serves any run
+  of days from it.
+- **Gym grades and plates.** Both are settings (`climbing.gym_scales`, `strength.plates`). A climb keeps its own copy of a
+  gym grade; only records with one use payload version 2. Gym grades are never converted.
+- **Training words.** `TrainingGlossary` is the only place a training term is defined.
+- **Upgrade data.** `scripts/upgrade-fixture.json` names every table as seeded, or not and why. The upgrade
+  check and `test-upgrade-snapshot.py` fail for a table that is missing from it.

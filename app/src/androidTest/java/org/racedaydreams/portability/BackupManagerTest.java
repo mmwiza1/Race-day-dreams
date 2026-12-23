@@ -7,6 +7,7 @@ import android.test.AndroidTestCase;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.racedaydreams.data.FeatureStore;
+import org.racedaydreams.data.TestDatabase;
 import org.racedaydreams.domain.activity.ActivityRecord;
 import org.racedaydreams.domain.activity.PerformanceDistance;
 import org.racedaydreams.domain.activity.RecordedResult;
@@ -39,7 +40,7 @@ public final class BackupManagerTest extends AndroidTestCase {
     @Override
     protected void setUp() throws Exception {
         super.setUp();
-        getContext().deleteDatabase("racedaydreams.db");
+        TestDatabase.reset(getContext());
         store = new FeatureStore(getContext());
         manager =
                 new BackupManager(
@@ -51,7 +52,7 @@ public final class BackupManagerTest extends AndroidTestCase {
     @Override
     protected void tearDown() throws Exception {
         store.close();
-        getContext().deleteDatabase("racedaydreams.db");
+        TestDatabase.reset(getContext());
         super.tearDown();
     }
 

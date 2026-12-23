@@ -21,9 +21,11 @@ data class ClimbingProject(
     val createdAt: Instant,
     val archived: Boolean,
     val problems: List<ClimbingProblemRef>,
+    val gym: GymGradeRef? = null,
 ) {
     init {
         require(id.isNotBlank()) { "A project needs an identity." }
+        require(grade == null || gym == null) { "Choose one grade for a project." }
         require(name.length <= ClimbingProblem.MAX_NAME) {
             "Keep the project name to ${ClimbingProblem.MAX_NAME} characters."
         }
@@ -39,7 +41,10 @@ data class ClimbingProject(
     }
 
     val title: String
-        get() = name.ifBlank { grade?.let { "${it.label} project" } ?: "Unnamed project" }
+        get() =
+            name.ifBlank {
+                (grade?.label ?: gym?.grade?.name)?.let { "$it project" } ?: "Unnamed project"
+            }
 
     companion object {
         const val MAX_LINKS = 2000

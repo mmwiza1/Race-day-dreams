@@ -1,16 +1,3 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="4dp" android:background="@drawable/training_widget_surface">
-    <LinearLayout android:id="@+id/widget_cards" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
-        <FrameLayout  android:id="@+id/widget_entry" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/training_widget_idle">
-    <ImageView android:layout_width="116dp" android:layout_height="116dp" android:layout_gravity="end|bottom" android:src="@drawable/training_widget_idle_trace" android:importantForAccessibility="no" />
-    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:paddingHorizontal="13dp" android:paddingVertical="10dp">
-        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/training_widget_idle_mark" android:importantForAccessibility="no"  />
-        <TextView android:id="@+id/widget_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:textSize="20sp" android:maxLines="2" android:layout_marginTop="6dp" android:text="Open to refresh" android:includeFontPadding="false" android:breakStrategy="simple" android:hyphenationFrequency="none" android:ellipsize="end" android:textColor="@color/widget_idle_type" />
-        <TextView android:id="@+id/widget_detail" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:textSize="12sp" android:maxLines="3" android:layout_marginTop="4dp" android:text="Training unavailable" android:includeFontPadding="false" android:breakStrategy="simple" android:hyphenationFrequency="none" android:ellipsize="end" android:textColor="@color/widget_idle_accent" />
-    </LinearLayout>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_placeholder" android:padding="14dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center" android:text="@string/widget_loading" android:textColor="@color/widget_text" android:textSize="14sp" />
 </FrameLayout>
-    </LinearLayout>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="6dp" android:paddingEnd="6dp" android:paddingTop="4dp" android:paddingBottom="2dp">
-        <ImageView android:layout_width="13dp" android:layout_height="13dp" android:src="@drawable/training_widget_brand_mark" android:importantForAccessibility="no"  />
-        <TextView android:id="@+id/widget_brand" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="3dp" android:text="@string/widget_brand" android:textColor="@color/widget_muted" android:textSize="10sp" android:fontFamily="sans-serif-medium" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end" />
-    </LinearLayout>
-</LinearLayout>

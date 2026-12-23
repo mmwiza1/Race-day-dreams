@@ -102,6 +102,17 @@ sealed class IosRoute(
         override val presentation = IosPresentation.SETTINGS_SHEET
     }
 
+    /** 0.31: what the Home Screen widgets show; pushed on the Settings sheet. */
+    data object Widgets : IosRoute("Widgets", ColourDiscipline.SETTINGS, "WIDGETS")
+
+    /** [id] is null for the standard setup and empty for a new one. */
+    data class WidgetSetup(val id: String?) :
+        IosRoute(
+            if (id == null) "Standard setup" else "Widget setup",
+            ColourDiscipline.SETTINGS,
+            "WIDGET_SETUP",
+        )
+
     data class Recording(
         val workoutId: String? = null,
         val raceVersion: String? = null,
@@ -278,6 +289,9 @@ sealed class IosRoute(
                 "CHECK_IN",
                 "CLIMBING_PROJECTS",
                 "CLIMBING_PROJECT",
+                // 0.31 additions, with no former page.
+                "WIDGETS",
+                "WIDGET_SETUP",
             )
 
         /** One representative route per former page (arguments are sample values). */
@@ -326,6 +340,8 @@ sealed class IosRoute(
                 CheckIn,
                 ClimbingProjects,
                 ClimbingProject("project"),
+                Widgets,
+                WidgetSetup("setup"),
             )
     }
 }

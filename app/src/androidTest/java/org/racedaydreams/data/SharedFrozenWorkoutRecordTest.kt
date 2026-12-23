@@ -23,8 +23,7 @@ class SharedFrozenWorkoutRecordTest {
 
     @Before
     fun prepare() {
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
         db = ProfileDatabase.get(context).writableDatabase
         coaching = CoachingStore(context)
         execution = SqliteGymExecutionRepository(context)
@@ -32,8 +31,7 @@ class SharedFrozenWorkoutRecordTest {
 
     @After
     fun cleanup() {
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
     }
 
     private fun actual() =

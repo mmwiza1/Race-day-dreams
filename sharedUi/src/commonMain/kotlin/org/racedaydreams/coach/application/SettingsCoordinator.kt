@@ -47,12 +47,22 @@ class SettingsCoordinator<File>(
             settings.putSetting(key, value)
         }
 
+    /** 0.31: the bar and plates of the plate calculator. */
+    fun plates(setups: org.racedaydreams.domain.strength.PlateSetups) =
+        operations.submit { org.racedaydreams.storage.PlateSettings.save(settings, setups) }
+
     fun colour(
         discipline: org.racedaydreams.domain.settings.ColourDiscipline,
         colour: org.racedaydreams.domain.settings.AccentColour?,
     ) =
         operations.submit {
             org.racedaydreams.domain.settings.DisciplineColours.save(settings, discipline, colour)
+        }
+
+    /** 0.31: the standard widget setup and the iPhone's named ones. */
+    fun widgetSetups(setups: org.racedaydreams.coach.widgets.WidgetSetups, onSuccess: () -> Unit) =
+        operations.submit(onSuccess = onSuccess) {
+            org.racedaydreams.coach.widgets.WidgetSetups.save(settings, setups)
         }
 
     fun exportBackup(file: File) =

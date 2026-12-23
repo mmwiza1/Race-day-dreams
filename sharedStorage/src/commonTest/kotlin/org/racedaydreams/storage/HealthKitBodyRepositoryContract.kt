@@ -127,7 +127,7 @@ abstract class HealthKitBodyRepositoryContract {
         }
 
     @Test
-    fun changedImmutableSamplesOrManualIdentityCollisionsRejectBeforeAnyWrite() =
+    fun changedImmutableSamplesOrManualIdentityCollisionsAreLeftOutWithoutTouchingWhatIsKept() =
         storage { db, merge, context, _ ->
             merge.merge(listOf(height()), listOf(weight()))
             context.saveWeight(weight("manual-id", "manual-source").copy(provider = "manual"))
@@ -139,28 +139,54 @@ abstract class HealthKitBodyRepositoryContract {
                     weight().copy(at = imported),
                     weight().copy(origin = "different.source"),
                 )) {
-                assertFails {
-                    merge.merge(listOf(height("new-height", "new-height-source")), listOf(changed))
-                }
+                assertEquals(
+                    SqliteHealthKitBodyImport.Result(0, 0, 1),
+                    merge.merge(listOf(height()), listOf(changed)),
+                )
             }
-            assertFails { merge.merge(listOf(height().copy(metres = 1.84)), emptyList()) }
-            assertFails { merge.merge(emptyList(), listOf(weight("manual-id", "new-source"))) }
+            assertEquals(1, merge.merge(listOf(height().copy(metres = 1.84)), emptyList()).skipped)
+            assertEquals(
+                1,
+                merge.merge(emptyList(), listOf(weight("manual-id", "new-source"))).skipped,
+            )
             assertEquals(before, rows(db))
             assertEquals(changes, db.query("SELECT total_changes()"))
+            // 0.31: the valid sample beside a contradictory one is still imported.
+            assertEquals(
+                SqliteHealthKitBodyImport.Result(1, 0, 1),
+                merge.merge(
+                    listOf(height("new-height", "new-height-source")),
+                    listOf(weight().copy(kilograms = 88.0)),
+                ),
+            )
+            assertEquals(
+                weight(),
+                context.weights().single { it.sourceId() == weight().sourceId() },
+            )
         }
 
     @Test
-    fun duplicateVisibleObservationsAreIdempotentAndConflictingOrUnboundedReadsAreRejected() =
+    fun duplicateVisibleObservationsAreIdempotentConflictingOnesLeftOutAndUnboundedReadsRejected() =
         storage { db, merge, _, _ ->
             assertEquals(
                 SqliteHealthKitBodyImport.Result(1, 1),
                 merge.merge(listOf(height(), height()), listOf(weight(), weight())),
             )
             val before = rows(db)
-            assertFails { merge.merge(listOf(height(), height().copy(metres = 1.84)), emptyList()) }
-            assertFails {
-                merge.merge(emptyList(), listOf(weight(), weight().copy(kilograms = 88.0)))
-            }
+            assertEquals(
+                SqliteHealthKitBodyImport.Result(0, 0, 1),
+                merge.merge(
+                    listOf(
+                        height("two", "two-values"),
+                        height("two", "two-values").copy(metres = 1.84),
+                    ),
+                    emptyList(),
+                ),
+            )
+            assertEquals(
+                1,
+                merge.merge(emptyList(), listOf(weight(), weight().copy(kilograms = 88.0))).skipped,
+            )
             assertFails {
                 merge.merge(emptyList(), listOf(weight("same", "a"), weight("same", "b")))
             }

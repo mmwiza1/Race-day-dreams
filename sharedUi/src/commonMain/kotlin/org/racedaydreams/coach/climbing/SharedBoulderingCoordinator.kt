@@ -2,6 +2,8 @@ package org.racedaydreams.coach.climbing
 
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import org.racedaydreams.coach.application.applicationIoDispatcher
 import org.racedaydreams.domain.climbing.*
 import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
@@ -10,9 +12,11 @@ import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.Instants
 import org.racedaydreams.domain.time.LocalDate
 import org.racedaydreams.domain.time.ZoneOffset
+import org.racedaydreams.storage.GymScaleSettings
 import org.racedaydreams.storage.SqlDatabase
 import org.racedaydreams.storage.SqliteClimbing
 import org.racedaydreams.storage.SqliteSeason
+import org.racedaydreams.storage.SqliteSettings
 
 data class BoulderingState(
     val loading: Boolean = true,
@@ -20,6 +24,8 @@ data class BoulderingState(
     /** The single unsaved session kept on the device (live or a past-session log). */
     val draft: ClimbingDraft? = null,
     val gradeSystem: GradeSystem = GradeSystem.V_SCALE,
+    /** 0.31: the gyms' own grades, and which of them the charts use, if any. */
+    val scales: GymScales = GymScales(),
     /** A saved session being corrected; kept in memory until saved or cancelled. */
     val editing: ClimbingDraft? = null,
     /** 0.30: problems followed across sessions, and climbing days planned ahead. */
@@ -74,12 +80,14 @@ class SharedBoulderingCoordinator(
 ) {
     private val repository = SqliteClimbing(database)
     private val season = SqliteSeason(database)
+    private val settings = SqliteSettings(database)
 
     /** Told after saved climbing changes, so Home and Calendar show them. */
     var onChanged: () -> Unit = {}
     private val mutable = MutableStateFlow(BoulderingState())
     val state: StateFlow<BoulderingState> = mutable.asStateFlow()
     private var persistJob: Job? = null
+    private val scaleSaves = Mutex()
     /**
      * Counts local changes. A refresh that read the database while a change was made must not
      * replace the newer in-memory session with what it read.
@@ -97,6 +105,7 @@ class SharedBoulderingCoordinator(
                         Triple(repository.sessions(), repository.draft(), repository.gradeSystem())
                     }
                 val (projects, planned) = withContext(io) { season.projects() to season.climbs() }
+                val scales = withContext(io) { GymScaleSettings.read(settings) }
                 if (generation != started) {
                     // Something changed while reading: read again rather than overwrite it.
                     refresh()
@@ -108,6 +117,7 @@ class SharedBoulderingCoordinator(
                         sessions = loaded.first,
                         draft = loaded.second,
                         gradeSystem = loaded.third,
+                        scales = scales,
                         projects = projects,
                         planned = planned,
                         error = null,
@@ -219,10 +229,16 @@ class SharedBoulderingCoordinator(
                 }
         }
 
-    fun createProject(name: String, grade: ClimbingGrade?, venue: String, notes: String): String {
+    fun createProject(
+        name: String,
+        grade: ClimbingGrade?,
+        venue: String,
+        notes: String,
+        gym: GymGradeRef? = null,
+    ): String {
         val id = newId()
         val at = now()
-        saveProject(ClimbingProject(id, name, grade, venue, notes, at, false, emptyList()))
+        saveProject(ClimbingProject(id, name, grade, venue, notes, at, false, emptyList(), gym))
         return id
     }
 
@@ -421,13 +437,21 @@ class SharedBoulderingCoordinator(
     fun discardDraft() {
         generation++
         scope.launch {
-            persistJob?.cancelAndJoin()
-            withContext(io) {
-                repository.clearDraft()
-                season.reconcileClimbing(repository.sessions(), null)
+            try {
+                persistJob?.cancelAndJoin()
+                withContext(io) {
+                    repository.clearDraft()
+                    season.reconcileClimbing(repository.sessions(), null)
+                }
+                mutable.update { it.copy(draft = null, message = "Unsaved session discarded.") }
+                showSeason()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                mutable.update {
+                    it.copy(error = "The session could not be discarded. It is still saved.")
+                }
             }
-            mutable.update { it.copy(draft = null, message = "Unsaved session discarded.") }
-            showSeason()
         }
     }
 
@@ -457,6 +481,54 @@ class SharedBoulderingCoordinator(
     fun setGradeSystem(system: GradeSystem) {
         generation++
         mutable.update { it.copy(gradeSystem = system) }
-        scope.launch { withContext(io) { repository.gradeSystem(system) } }
+        scope.launch {
+            try {
+                withContext(io) { repository.gradeSystem(system) }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                mutable.update { it.copy(error = "Your choice of grades was not saved.") }
+            }
+        }
+        preferScale(null)
+    }
+
+    /** Uses a gym's own grades first in charts and new climbs; null goes back to the system. */
+    fun preferScale(id: String?) {
+        if (id != mutable.value.scales.preferredId)
+            saveScales(mutable.value.scales.copy(preferredId = id))
+    }
+
+    fun saveScale(scale: GymScale) = saveScales(mutable.value.scales.with(scale))
+
+    /** Climbs and projects keep the grade they were given. */
+    fun deleteScale(id: String) = saveScales(mutable.value.scales.without(id))
+
+    private fun saveScales(scales: GymScales) {
+        // Until the device has been read, saving would drop the scales already kept there.
+        if (mutable.value.loading) return
+        generation++
+        mutable.update { it.copy(scales = scales) }
+        scope.launch {
+            try {
+                // One at a time and always the newest, so quick changes cannot save out of order.
+                scaleSaves.withLock {
+                    withContext(io) {
+                        val newest = mutable.value.scales
+                        GymScaleSettings.save(settings, newest)
+                        // An unnamed project is titled by its grade, so it follows a new name.
+                        season.projects().forEach { project ->
+                            val gym = project.gym?.let(newest::current)
+                            if (gym != project.gym) season.saveProject(project.copy(gym = gym))
+                        }
+                    }
+                }
+                showSeason()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                mutable.update { it.copy(error = "The gym grades could not be saved.") }
+            }
+        }
     }
 }

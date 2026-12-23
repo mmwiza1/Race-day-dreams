@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.CoachSpace
 import org.racedaydreams.coach.Glyph
 import org.racedaydreams.coach.GlyphIcon
+import org.racedaydreams.coach.LocalHostProvidesNavigation
 import org.racedaydreams.coach.activityNumberStyle
 import org.racedaydreams.domain.body.MassUnit
 import org.racedaydreams.domain.presentation.MassText
@@ -456,6 +457,7 @@ private fun EntryRowBody(
 @Composable
 private fun CellField(cell: StrengthEntryCell, enabled: Boolean, modifier: Modifier) {
     val colours = MaterialTheme.colorScheme
+    val hostNames = LocalHostProvidesNavigation.current
     var focused by remember { mutableStateOf(false) }
     BasicTextField(
         value = cell.value,
@@ -474,7 +476,14 @@ private fun CellField(cell: StrengthEntryCell, enabled: Boolean, modifier: Modif
             modifier
                 .heightIn(min = CoachSpace.Touch)
                 .onFocusChanged { focused = it.isFocused }
-                .semantics { text = AnnotatedString(cell.label) },
+                .semantics {
+                    // iPhone names a field only from its description; without one VoiceOver reads
+                    // the typed value alone, and nothing at all while the field is empty.
+                    if (hostNames) {
+                        contentDescription = cell.label
+                        stateDescription = cell.value
+                    } else text = AnnotatedString(cell.label)
+                },
         decorationBox = { field ->
             Surface(
                 shape = RoundedCornerShape(12.dp),

@@ -15,6 +15,7 @@ import org.racedaydreams.coach.CoachUiState
 import org.racedaydreams.coach.widgets.TrainingWidget
 import org.racedaydreams.coach.widgets.TrainingWidget.Destination
 import org.racedaydreams.coach.widgets.TrainingWidget.Discipline
+import org.racedaydreams.coach.widgets.WidgetSnapshot
 import org.racedaydreams.domain.diagnostics.DiagnosticOutcome
 import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
 import org.racedaydreams.domain.diagnostics.Diagnostics
@@ -37,6 +38,9 @@ fun refreshAppleWidgetClock() {
 fun installAppleWidgetPublisher(bridge: AppleWidgetPublisher) {
     publisher = bridge
 }
+
+/** Whether this build carries the widget extension and could open its shared container. */
+internal fun appleWidgetInstalled(): Boolean = publisher != null
 
 fun openAppleWidget(disciplineName: String?, activityId: String?) {
     val discipline = Discipline.entries.firstOrNull { it.name == disciplineName }
@@ -69,14 +73,14 @@ internal fun attachAppleWidgets(
                         if (
                             lastDay == today &&
                                 lastZone == zone.id &&
-                                last?.let { TrainingWidget.sameEvidence(it, state) } == true
+                                last?.let { WidgetSnapshot.sameEvidence(it, state) } == true
                         )
                             return@collect
                         val written =
                             withContext(Dispatchers.Default) {
                                 try {
-                                    val text = TrainingWidget.build(state, today, zone.id).encode()
-                                    text.encodeToByteArray().size <= TrainingWidget.MAX_BYTES &&
+                                    val text = WidgetSnapshot.build(state, today, zone.id).encode()
+                                    text.encodeToByteArray().size <= WidgetSnapshot.MAX_BYTES &&
                                         writer.publish(text)
                                 } catch (cancelled: CancellationException) {
                                     throw cancelled
@@ -85,6 +89,13 @@ internal fun attachAppleWidgets(
                                 }
                             }
                         if (written) {
+                            // Once per launch: later snapshots follow every training change.
+                            if (last == null)
+                                Diagnostics.record(
+                                    DiagnosticSubsystem.WIDGETS,
+                                    "snapshot_publish",
+                                    DiagnosticOutcome.COMPLETED,
+                                )
                             last = state
                             lastDay = today
                             lastZone = zone.id
@@ -142,7 +153,16 @@ internal fun attachAppleWidgets(
                             )
                         }
                     }
-                    else -> nav.select(IosTab.HOME)
+                    Discipline.CALENDAR -> nav.select(IosTab.CALENDAR)
+                    Discipline.BOULDERING -> {
+                        nav.select(IosTab.HOME)
+                        nav.open(IosContext.Tab(IosTab.HOME), IosRoute.Bouldering)
+                    }
+                    Discipline.RACE -> {
+                        nav.select(IosTab.HOME)
+                        nav.open(IosContext.Tab(IosTab.HOME), IosRoute.Races)
+                    }
+                    null -> nav.select(IosTab.HOME)
                 }
             }
     }

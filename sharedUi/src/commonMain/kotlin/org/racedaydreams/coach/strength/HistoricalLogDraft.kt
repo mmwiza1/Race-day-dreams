@@ -18,6 +18,15 @@ class HistoricalLogDraft(private val store: GymNowRetainedState, editingId: Stri
         val groups: List<StrengthSession.ExerciseSets>,
         val current: StrengthExercise?,
         val currentSets: List<StrengthSession.SetEntry>,
+        /**
+         * 0.31: the rest of the shared form. A draft written before it simply has none of these.
+         */
+        val rpe: String = "",
+        /** Which of [groups] the current exercise replaces, or -1 when it is not among them yet. */
+        val active: Int = -1,
+        val exerciseSaved: Boolean = false,
+        /** What is typed for the set being entered, by field name. */
+        val entry: Map<String, String> = emptyMap(),
     )
 
     private val prefix = "log.${editingId ?: "new"}."
@@ -45,6 +54,13 @@ class HistoricalLogDraft(private val store: GymNowRetainedState, editingId: Stri
                         ?.firstOrNull()
                         ?.sets()
                         .orEmpty(),
+                store[prefix + "rpe"] as? String ?: "",
+                (store[prefix + "active"] as? String)?.toIntOrNull() ?: -1,
+                store[prefix + "exerciseSaved"] == "true",
+                ENTRY_FIELDS.mapNotNull { field ->
+                        (store["${prefix}entry.$field"] as? String)?.let { field to it }
+                    }
+                    .toMap(),
             )
         } catch (_: IllegalArgumentException) {
             clear()
@@ -70,11 +86,46 @@ class HistoricalLogDraft(private val store: GymNowRetainedState, editingId: Stri
                 StrengthEvidenceJson.encodeExerciseSets(
                     listOf(StrengthSession.ExerciseSets(current, snapshot.currentSets))
                 )
+        store[prefix + "rpe"] = snapshot.rpe
+        store[prefix + "active"] = snapshot.active.toString()
+        store[prefix + "exerciseSaved"] = snapshot.exerciseSaved.toString()
+        ENTRY_FIELDS.forEach { field ->
+            val value = snapshot.entry[field]
+            if (value.isNullOrEmpty()) store.remove("${prefix}entry.$field")
+            else store["${prefix}entry.$field"] = value
+        }
     }
 
     fun clear() {
-        listOf("date", "minutes", "notes", "groups", "current", "currentSets").forEach {
-            store.remove(prefix + it)
-        }
+        (listOf(
+                "date",
+                "minutes",
+                "notes",
+                "groups",
+                "current",
+                "currentSets",
+                "rpe",
+                "active",
+                "exerciseSaved",
+            ) + ENTRY_FIELDS.map { "entry.$it" })
+            .forEach { store.remove(prefix + it) }
+    }
+
+    companion object {
+        internal val ENTRY_FIELDS =
+            listOf(
+                "load",
+                "unit",
+                "measure",
+                "effort",
+                "rir",
+                "warmUp",
+                "dropSet",
+                "setting",
+                "loadBasis",
+                "configuration",
+                "editing",
+                "dirty",
+            )
     }
 }

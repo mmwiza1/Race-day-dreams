@@ -69,8 +69,7 @@ class SharedGymExecutionRecordsTest {
 
     @Before
     fun prepare() {
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
         db = ProfileDatabase.get(context).writableDatabase
         original = SqliteGymExecutionRepository(context)
         records = SqliteGymExecutionRecords(AndroidSqlTestConnection(db))
@@ -78,8 +77,7 @@ class SharedGymExecutionRecordsTest {
 
     @After
     fun cleanup() {
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
     }
 
     @Test

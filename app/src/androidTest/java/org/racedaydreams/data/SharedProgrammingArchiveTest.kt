@@ -371,8 +371,7 @@ class SharedProgrammingArchiveTest {
             androidx.test.core.app.ApplicationProvider.getApplicationContext<
                 android.content.Context
             >()
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
         try {
             val db = ProfileDatabase.get(context).writableDatabase
             block(
@@ -381,8 +380,7 @@ class SharedProgrammingArchiveTest {
                 SqliteStrengthProgrammingRepository(context),
             )
         } finally {
-            ProfileDatabase.get(context).close()
-            context.deleteDatabase(ProfileDatabase.NAME)
+            TestDatabase.reset(context)
         }
     }
 

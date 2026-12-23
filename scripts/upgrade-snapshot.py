@@ -18,6 +18,11 @@ Every shared table must be defined identically; anything else is refused.
              new version has run, which may add rows, for example its weekly review). The same
              holds for diagnostic events, whose repeat count may rise; other device-local files
              are only compared in identical mode.
+
+`coverage SNAPSHOT MANIFEST` checks the seeded data against scripts/upgrade-fixture.json, which
+names every table as seeded or not seeded with the reason. It fails when a table is unnamed, when
+a table named as seeded is empty, or when one named as not seeded has gained rows. A new table can
+therefore not reach a release with nobody having decided how its upgrade is tested.
 """
 import argparse
 import hashlib
@@ -185,6 +190,39 @@ def match_schema(fixture, baseline):
             new.close()
 
 
+def unnamed_tables(tables, manifest):
+    """Tables the manifest does not mention, names it twice, or no longer exist."""
+    seeded, skipped = set(manifest['seeded']), set(manifest['notSeeded'])
+    return (
+        [f'{name} is not in the manifest' for name in sorted(tables - seeded - skipped)]
+        + [f'{name} no longer exists' for name in sorted((seeded | skipped) - tables)]
+        + [f'{name} is listed twice' for name in sorted(seeded & skipped)]
+    )
+
+
+def coverage(snapshot_path, manifest_path):
+    manifest = json.loads(Path(manifest_path).read_text())
+    data = json.loads(Path(snapshot_path).read_text())
+    tables = {
+        name: len(table['rows'])
+        for name, table in data['databases'][manifest['database']]['tables'].items()
+        if name != 'android_metadata' and not name.startswith('sqlite_')
+    }
+    problems = unnamed_tables(set(tables), manifest)
+    problems += [f'{name} is listed as seeded but empty'
+                 for name in manifest['seeded'] if tables.get(name) == 0]
+    problems += [f'{name} is listed as not seeded but has {tables[name]} rows'
+                 for name in manifest['notSeeded'] if tables.get(name)]
+    problems += [f'{name} is missing' for name in manifest['preferences']
+                 if not data['preferences'].get(name)]
+    if not data['device']['events']:
+        problems.append('no diagnostic event is seeded')
+    if problems:
+        raise SystemExit('UPGRADE_COVERAGE ' + '; '.join(problems))
+    print(f'UPGRADE_COVERAGE {len(manifest["seeded"])} of {len(tables)} tables hold seeded rows; '
+          f'{len(manifest["notSeeded"])} are listed as not seeded with a reason')
+
+
 GOAL_FIELDS = ('distance', 'race_name', 'race_date', 'goal_mode', 'target_seconds')
 
 
@@ -296,11 +334,16 @@ def main(argv):
     check.add_argument('before')
     check.add_argument('after')
     check.add_argument('--mode', choices=('identical', 'preserved'), required=True)
+    cover = commands.add_parser('coverage')
+    cover.add_argument('snapshot')
+    cover.add_argument('manifest')
     args = parser.parse_args(argv)
     if args.command == 'snapshot':
         snapshot(args.directory, args.output)
     elif args.command == 'match-schema':
         match_schema(args.fixture, args.baseline)
+    elif args.command == 'coverage':
+        coverage(args.snapshot, args.manifest)
     else:
         compare(args.before, args.after, args.mode)
 

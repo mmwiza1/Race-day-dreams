@@ -20,6 +20,8 @@ internal object AppleRecordingDiagnostics {
             }
             .orEmpty()
 
+    fun clear() = NSUserDefaults.standardUserDefaults.removeObjectForKey(KEY)
+
     fun write(session: RecordingStageSession, state: String, trace: RunTroubleshooting.Snapshot) {
         val report =
             recordingTroubleshootingJson(session.id, session.start.toString(), state, trace)

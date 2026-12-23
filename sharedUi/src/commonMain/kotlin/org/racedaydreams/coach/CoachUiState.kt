@@ -42,6 +42,10 @@ data class CoachUiState(
     /** 0.30: climbing beside the other training; bouldering screens keep their own state. */
     val climbingSessions: List<org.racedaydreams.domain.climbing.ClimbingSession> = emptyList(),
     val plannedClimbs: List<org.racedaydreams.domain.climbing.PlannedClimb> = emptyList(),
+    val climbingProjects: List<org.racedaydreams.domain.climbing.ClimbingProject> = emptyList(),
+    /** 0.31: how home-screen widgets behave and look. */
+    val widgetSetups: org.racedaydreams.coach.widgets.WidgetSetups =
+        org.racedaydreams.coach.widgets.WidgetSetups(),
     /** Coordination notes the runner chose to keep as planned. */
     val keptNotes: Set<String> = emptySet(),
     val activities: List<ActivityRecord> = emptyList(),
@@ -61,6 +65,9 @@ data class CoachUiState(
     val weights: List<BodyWeight> = emptyList(),
     val historicalStrength: List<HistoricalStrengthRecord> = emptyList(),
     val massUnit: MassUnit = MassUnit.KG,
+    /** 0.31: the bar and plates of the plate calculator. */
+    val plates: org.racedaydreams.domain.strength.PlateSetups =
+        org.racedaydreams.domain.strength.PlateSetups(),
     val calendarView: String = "List",
     val gymLinks:
         Map<String, org.racedaydreams.domain.presentation.StrengthTodaySummary.Association> =

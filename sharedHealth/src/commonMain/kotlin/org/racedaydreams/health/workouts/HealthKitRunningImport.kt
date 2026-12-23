@@ -28,6 +28,32 @@ data class HealthKitRun(
             "Recorded workout distance must be finite and non-negative."
         }
     }
+
+    companion object {
+        /**
+         * What the SDK returned, or null when it is not a usable workout (no identity, or an end
+         * that does not follow its start). Any app can write to Apple Health, and one such record
+         * must not stop every later import. An impossible distance is unknown, never zero.
+         */
+        fun orNull(
+            recordId: String,
+            origin: String,
+            start: Instant,
+            end: Instant,
+            distanceMetres: Double?,
+            indoor: Boolean? = null,
+        ): HealthKitRun? =
+            if (recordId.isBlank() || origin.isBlank() || end <= start) null
+            else
+                HealthKitRun(
+                    recordId,
+                    origin,
+                    start,
+                    end,
+                    distanceMetres?.takeIf { it.isFinite() && it >= 0 },
+                    indoor,
+                )
+    }
 }
 
 /**
@@ -38,6 +64,8 @@ internal constructor(
     val window: BodyReadWindow,
     private val ownBundleIdentifier: String,
     records: Collection<HealthKitRun>,
+    /** Running workouts the SDK returned that are not usable and were left out. */
+    val skipped: Int = 0,
 ) {
     val completeness = ReadCompleteness.VISIBLE_RECORDS_ONLY
     val records = Immutable.copyList(records)
@@ -69,7 +97,24 @@ object HealthKitRunningImport {
         records: Collection<HealthKitRun>,
         previous: List<ActivityRecord>,
         retainedCheckpoint: String?,
-    ): HealthImportPolicy.Batch {
+    ): HealthImportPolicy.Batch =
+        reconcile(window, ownBundleIdentifier, records, previous, retainedCheckpoint).batch
+
+    /** The import, and how many workouts were left out because they contradict other evidence. */
+    data class Reconciled(val batch: HealthImportPolicy.Batch, val skipped: Int)
+
+    /**
+     * A workout that contradicts itself within one read, or contradicts the run already kept under
+     * its identity, is left out on its own: the kept run stays exactly as it is and every other
+     * workout is still imported.
+     */
+    fun reconcile(
+        window: BodyReadWindow,
+        ownBundleIdentifier: String,
+        records: Collection<HealthKitRun>,
+        previous: List<ActivityRecord>,
+        retainedCheckpoint: String?,
+    ): Reconciled {
         require(ownBundleIdentifier.isNotBlank()) { "The application bundle identity is required." }
         require(records.size <= MAX_RECORDS) {
             "Choose a shorter workout read window; nothing was truncated."
@@ -82,6 +127,7 @@ object HealthKitRunningImport {
             "Conflicting retained workout identities; existing history is unchanged."
         }
         val visible = linkedMapOf<String, HealthKitRun>()
+        val conflicting = mutableSetOf<String>()
         for (record in records) {
             if (
                 record.origin == ownBundleIdentifier ||
@@ -90,25 +136,25 @@ object HealthKitRunningImport {
             )
                 continue
             val old = visible[record.recordId]
-            require(old == null || old == record) {
-                "A workout changed during this read; retained history is unchanged."
-            }
+            if (old != null && old != record) conflicting += record.recordId
             visible[record.recordId] = record
         }
+        visible.keys.removeAll(conflicting)
         val activities =
-            visible.values.map { record ->
+            visible.values.mapNotNull { record ->
                 val start = time(record.start)
                 val end = time(record.end)
                 val old = prior[record.recordId]
                 if (old != null) {
                     // HealthKit samples are immutable identities. Do not move a retained workout or
                     // transfer its optional measurements to an incompatible source observation.
-                    require(
-                        old.start() == start &&
-                            old.end() == end &&
-                            old.source().originPackage() == record.origin
+                    if (
+                        old.start() != start ||
+                            old.end() != end ||
+                            old.source().originPackage() != record.origin
                     ) {
-                        "A retained workout conflicts with its source identity; history is unchanged."
+                        conflicting += record.recordId
+                        return@mapNotNull null
                     }
                     old.copy(
                         distanceMetres = record.distanceMetres ?: old.distanceMetres(),
@@ -138,14 +184,17 @@ object HealthKitRunningImport {
                         environment = RunEnvironment.INDOOR.takeIf { record.indoor == true },
                     )
             }
-        return HealthImportPolicy.Batch(
-            PROVIDER,
-            activities,
-            emptyList(),
-            retainedCheckpoint,
-            time(window.from),
-            time(window.until),
-            false,
+        return Reconciled(
+            HealthImportPolicy.Batch(
+                PROVIDER,
+                activities,
+                emptyList(),
+                retainedCheckpoint,
+                time(window.from),
+                time(window.until),
+                false,
+            ),
+            conflicting.size,
         )
     }
 

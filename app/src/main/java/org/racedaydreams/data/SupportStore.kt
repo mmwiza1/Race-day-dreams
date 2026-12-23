@@ -16,6 +16,7 @@ class SupportStore(context:Context) {
     private val contextRef=context.applicationContext
     private val db=ProfileDatabase.get(context).writableDatabase
     fun get(kind:String,id:String):JSONObject?=db.rawQuery("SELECT payload FROM coach_support WHERE kind=? AND id=?",arrayOf(kind,id)).use{if(it.moveToFirst())JSONObject(it.getString(0))else null}
+    fun structuredRun(id:String)=org.racedaydreams.storage.SqliteRunningSupportArchives(AndroidSqlConnection{db}).structuredRun(id)
     fun save(kind:String,id:String,payload:JSONObject){put(db,kind,id,payload)}
     fun dream(activity:String,metres:Double):DreamRoutes.Assignment? {
         db.beginTransaction();try {

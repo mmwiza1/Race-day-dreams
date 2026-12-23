@@ -129,8 +129,7 @@ class SharedRunningCoachingTest {
 
     @Before
     fun prepare() {
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
         db = ProfileDatabase.get(context).writableDatabase
         val bridge = AndroidSqlTestConnection(db)
         original = CoachingStore(context)
@@ -140,8 +139,7 @@ class SharedRunningCoachingTest {
 
     @After
     fun cleanup() {
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
     }
 
     private fun workout(id: String = "done", date: LocalDate = day) =

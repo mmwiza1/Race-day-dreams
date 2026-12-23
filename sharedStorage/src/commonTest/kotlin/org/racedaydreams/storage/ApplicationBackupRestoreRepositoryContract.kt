@@ -191,7 +191,20 @@ abstract class ApplicationBackupRestoreRepositoryContract {
         climbing(db)
     }
 
+    private val gymScale =
+        GymScale(
+            "hall",
+            "The Hall",
+            listOf(GymGrade("w", "White", GymColour.WHITE), GymGrade("c", "Comp")),
+        )
+    private val plates =
+        org.racedaydreams.domain.strength.PlateSetups().let {
+            it.copy(kilograms = it.kilograms.copy(bar = 1500).without(1500))
+        }
+
     private fun climbing(db: SqlDatabase) {
+        GymScaleSettings.save(SqliteSettings(db), GymScales(listOf(gymScale), "hall"))
+        PlateSettings.save(SqliteSettings(db), plates)
         val climbs = SqliteClimbing(db)
         climbs.gradeSystem(GradeSystem.FONTAINEBLEAU)
         climbs.saveNew(
@@ -217,6 +230,14 @@ abstract class ApplicationBackupRestoreRepositoryContract {
                         "Roof",
                     ),
                     ClimbingProblem("c", null, 2, ClimbOutcome.SEND),
+                    ClimbingProblem(
+                        "d",
+                        null,
+                        1,
+                        ClimbOutcome.SEND,
+                        "",
+                        gymScale.ref(gymScale.grades[1]),
+                    ),
                 ),
             )
         )
@@ -477,6 +498,12 @@ abstract class ApplicationBackupRestoreRepositoryContract {
             assertEquals(ClimbingGrade(GradeSystem.FONTAINEBLEAU, "6C+"), problems[0].grade)
             assertEquals(ClimbingGrade(GradeSystem.V_SCALE, "V6"), problems[1].grade)
             assertNull(problems[2].grade)
+            assertEquals(gymScale.ref(gymScale.grades[1]), problems[3].gym)
+            assertEquals(
+                GymScales(listOf(gymScale), "hall"),
+                GymScaleSettings.read(SqliteSettings(target)),
+            )
+            assertEquals(plates, PlateSettings.read(SqliteSettings(target)))
             assertNull(restored.draft())
         }
 

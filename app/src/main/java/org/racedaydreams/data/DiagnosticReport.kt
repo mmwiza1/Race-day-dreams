@@ -10,12 +10,10 @@ import android.os.Build
 import android.os.PowerManager
 import org.json.JSONArray
 import org.json.JSONObject
-import org.racedaydreams.domain.diagnostics.DiagnosticEvent
-import org.racedaydreams.domain.diagnostics.DiagnosticSeverity
-import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
 import org.racedaydreams.health.PreferencesHealthSyncStateStore
 import org.racedaydreams.health.SyncReport
 import org.racedaydreams.portability.BackupManager
+import org.racedaydreams.storage.DiagnosticReportSections
 
 /**
  * Diagnostic export. Version 3 fields are unchanged; version 4 (0.26.1) adds execution evidence:
@@ -24,23 +22,7 @@ import org.racedaydreams.portability.BackupManager
  * records, routes, names or workout histories; see DIAGNOSTIC_FIELD_REFERENCE.md.
  */
 object DiagnosticReport {
-    const val VERSION = 4
-
-    /** Per-subsystem event limits keep a typical export well under 100 KB. */
-    private val SECTION_LIMITS =
-        linkedMapOf(
-            DiagnosticSubsystem.HEALTH_CONNECT to 40,
-            DiagnosticSubsystem.LIFECYCLE to 20,
-            DiagnosticSubsystem.RECORDING to 20,
-            DiagnosticSubsystem.PREPARATION to 20,
-            DiagnosticSubsystem.STRENGTH to 20,
-            DiagnosticSubsystem.COACHING to 20,
-            DiagnosticSubsystem.PERSISTENCE to 20,
-            DiagnosticSubsystem.PERFORMANCE to 20,
-            DiagnosticSubsystem.UPDATES to 20,
-            DiagnosticSubsystem.DIAGNOSTICS to 5,
-        )
-    private const val ERROR_HISTORY = 30
+    const val VERSION = DiagnosticReportSections.VERSION
 
     fun build(
         context: Context,
@@ -60,16 +42,14 @@ object DiagnosticReport {
                 JSONObject().apply { configuration.forEach { (k, v) -> put(k, v ?: JSONObject.NULL) } },
             )
             val events = AndroidDiagnostics.events()
-            put("subsystems", subsystems(events))
             put(
-                "errorHistory",
-                JSONArray().apply {
-                    events
-                        .filter { it.severity != DiagnosticSeverity.INFO }
-                        .takeLast(ERROR_HISTORY)
-                        .forEach { put(AndroidDiagnostics.toJson(it)) }
-                },
+                "subsystems",
+                JSONObject(
+                    DiagnosticReportSections.subsystems(events, DiagnosticReportSections.android)
+                        .toString()
+                ),
             )
+            put("errorHistory", JSONArray(DiagnosticReportSections.errorHistory(events).toString()))
             put("diagnosticStorage", AndroidDiagnostics.storageSummary())
             put(
                 "diagnosticLimitations",
@@ -79,44 +59,9 @@ object DiagnosticReport {
                         "Health Connect does not expose its remaining request quota; rate limiting is inferred from the error text.",
                         "Events are recorded at subsystem boundaries, not for every user interaction.",
                         "Recording reports exclude coordinates and routes; see the separate recording troubleshooting report.",
-                        "iOS does not yet persist diagnostic events.",
                     )
                 ),
             )
-        }
-
-    private fun subsystems(events: List<DiagnosticEvent>): JSONObject =
-        JSONObject().apply {
-            val grouped = events.groupBy { it.subsystem }
-            (SECTION_LIMITS.keys + grouped.keys).distinct().forEach { name ->
-                val list = grouped[name].orEmpty()
-                val limit = SECTION_LIMITS[name] ?: 10
-                put(
-                    name,
-                    JSONObject()
-                        .put("eventCount", list.sumOf { it.repeat })
-                        .put(
-                            "outcomes",
-                            JSONObject().apply {
-                                list.groupBy { it.outcome.name }.forEach { (o, e) ->
-                                    put(o, e.sumOf { it.repeat })
-                                }
-                            },
-                        )
-                        .put(
-                            "lastFailureAt",
-                            list.lastOrNull { it.severity == DiagnosticSeverity.ERROR }?.let {
-                                java.time.Instant.ofEpochMilli(it.lastAtMillis).toString()
-                            } ?: JSONObject.NULL,
-                        )
-                        .put(
-                            "recent",
-                            JSONArray().apply {
-                                list.takeLast(limit).forEach { put(AndroidDiagnostics.toJson(it)) }
-                            },
-                        ),
-                )
-            }
         }
 
     private fun healthConnectSync(context: Context, historyFeature: Boolean?): JSONObject =

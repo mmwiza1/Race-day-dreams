@@ -290,6 +290,9 @@ private fun CoachApp(
                     target.id?.let(ReminderNavigation::workoutRoute) ?: "plan"
                 TrainingWidget.Discipline.STRENGTH ->
                     target.id?.let { "gym/session/${Uri.encode(it)}" } ?: "strength"
+                TrainingWidget.Discipline.BOULDERING -> "bouldering"
+                TrainingWidget.Discipline.RACE -> "races"
+                TrainingWidget.Discipline.CALENDAR -> "calendar"
                 else ->
                     if (ready.profile == null && ready.primaryFocus == null) startDestination
                     else "home"

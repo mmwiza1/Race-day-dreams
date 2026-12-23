@@ -4,6 +4,10 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import org.racedaydreams.coach.*
+import org.racedaydreams.coach.widgets.WidgetSetup
+import org.racedaydreams.widgets.PlacedWidgetScreen
+import org.racedaydreams.widgets.StandardWidgetScreen
+import org.racedaydreams.widgets.WidgetSettingsScreen
 
 /** Feature-owned destinations retain the existing flat routes and back stack. */
 fun NavGraphBuilder.settingsGraph(
@@ -43,7 +47,36 @@ fun NavGraphBuilder.settingsGraph(
             requestWeightPermission,
             { nav.navigate("health-intelligence") },
             { nav.navigate("settings/storage") },
+            { nav.navigate("settings/widgets") },
             exportComplete,
         )
+    }
+
+    composable("settings/widgets") {
+        WidgetSettingsScreen(
+            readState(),
+            { nav.navigate("settings/widgets/standard") },
+            { nav.navigate("settings/widgets/$it") },
+            {
+                val setups = readState().widgetSetups
+                model.settings.widgetSetups(setups.copy(standard = WidgetSetup.STANDARD)) {}
+            },
+        )
+    }
+
+    composable("settings/widgets/standard") {
+        StandardWidgetScreen(
+            readState(),
+            { setup ->
+                val setups = readState().widgetSetups
+                model.settings.widgetSetups(setups.copy(standard = setup)) { nav.popBackStack() }
+            },
+            { nav.popBackStack() },
+        )
+    }
+
+    composable("settings/widgets/{id}") { entry ->
+        val id = entry.arguments?.getString("id")?.toIntOrNull()
+        PlacedWidgetScreen(id ?: -1) { nav.popBackStack("settings/widgets", false) }
     }
 }

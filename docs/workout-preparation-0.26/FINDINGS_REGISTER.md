@@ -77,6 +77,9 @@ exclusion from analytics was verified on every consumer listed in
 | 68 new 8E illustrations | Awaiting owner | None |
 | S24 on-device 0.24 → 0.25 upgrade | Owner check | 9G repeats the CI signed-upgrade gate 38 → 39 |
 
+> **Numbering (0.31, PA26-014).** F26-17 is only "no strength cool-down". The device screenshots,
+> TalkBack and VoiceOver check first recorded below under the same number is now F26-30.
+
 ## Status after Parts 9E–9F
 
 | ID | Status | Evidence / remaining |
@@ -89,7 +92,7 @@ exclusion from analytics was verified on every consumer listed in
 | F26-12 | Partially resolved (unchanged) | 9 of 14 movements are linked; the rest need PR #70 entries |
 | F26-13 | **Resolved** | Settings preference (both platforms) and per-workout level chips |
 | F26-15 | **Resolved** | Progress cleanup is bounded: one record per discipline, live keys only |
-| F26-17 | Outstanding (9G and owner) | Emulator and device screenshots, TalkBack and VoiceOver |
+| F26-30 | Outstanding (9G and owner) | Emulator and device screenshots, TalkBack and VoiceOver |
 | F26-18 | Outstanding (9G) | Full CI, signed upgrade 38 → 39 |
 | F26-19 | **Resolved** | `GymWarmup` deleted; one engine (`WarmUpSetPlanner`) |
 | F26-20 | **Resolved in code**; phone timing is an owner check | Generation on `Dispatchers.Default`; desktop about 2 ms repeated |
@@ -112,7 +115,7 @@ exclusion from analytics was verified on every consumer listed in
 | Finding | Status | Evidence |
 | --- | --- | --- |
 | F26-12 | **Closed — intentional limitation** | 10 of 14 routine movements are linked to a catalogue exercise. `jog`, `walk`, `stride` and `calf` stay generic routine guidance: there is no exact catalogue equivalent, and forcing an inexact link would mislead. All 14 keep their routine guide and artwork |
-| F26-17 | **Partly complete** | Automated Android instrumentation (API 28/35/36, light/dark/200 % text gym flows) and iOS simulator UI tests passed. Canonical emulator screenshots were regenerated. **Outstanding (owner):** physical TalkBack and VoiceOver, and owner visual approval of the 9E screens and the seven illustrations |
+| F26-30 | **Partly complete** | Automated Android instrumentation (API 28/35/36, light/dark/200 % text gym flows) and iOS simulator UI tests passed. Canonical emulator screenshots were regenerated. **Outstanding (owner):** physical TalkBack and VoiceOver, and owner visual approval of the 9E screens and the seven illustrations |
 | F26-18 | **Closed** | Full Android and Apple CI passed on `16c4ed25` (cycle 3) and again on main `3ac6a252` (run 49448212942). The authentic signed upgrade 38 → 39 passed before publication, and the downloaded artifacts were verified independently (PART_9G §6) |
 | F26-20 | Resolved in code; **physical timing outstanding (owner)** | Generation is off the UI thread. Desktop and emulator only; no Galaxy S24 or iPhone measurement is claimed |
 | F26-25 | **Confirmed intentional** | Beginner and returning runners are one level lighter, so their Quick and Standard plans may be identical. No artificial distinction added |

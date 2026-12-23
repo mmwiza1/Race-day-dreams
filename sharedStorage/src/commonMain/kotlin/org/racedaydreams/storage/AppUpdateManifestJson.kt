@@ -36,7 +36,7 @@ object AppUpdateManifestJson {
         require(text.length <= MAX_CHARS) { "The update information is too large." }
         val root =
             try {
-                Json.parseToJsonElement(text)
+                Json.parseToJsonElement(JsonDepth.check(text))
             } catch (_: IllegalArgumentException) {
                 throw IllegalArgumentException("The update information could not be read.")
             }

@@ -29,6 +29,7 @@ enum class DiagnosticSeverity {
 /** Stable subsystem names used in exported reports. */
 object DiagnosticSubsystem {
     const val HEALTH_CONNECT = "health_connect"
+    const val APPLE_HEALTH = "apple_health"
     const val LIFECYCLE = "lifecycle"
     const val RECORDING = "recording"
     const val PREPARATION = "preparation"
@@ -224,7 +225,7 @@ interface DiagnosticSink {
     fun record(event: DiagnosticEvent)
 }
 
-/** Global, best-effort entry point. No sink (tests, iOS today) means a no-op. */
+/** Global, best-effort entry point. No sink (tests) means a no-op. */
 object Diagnostics {
     @Volatile var sink: DiagnosticSink? = null
 

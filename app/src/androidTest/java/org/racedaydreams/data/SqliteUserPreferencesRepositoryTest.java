@@ -40,14 +40,14 @@ public final class SqliteUserPreferencesRepositoryTest extends AndroidTestCase {
     @Override
     protected void setUp() throws Exception {
         super.setUp();
-        getContext().deleteDatabase(ProfileDatabase.NAME);
+        TestDatabase.reset(getContext());
         repository = new SqliteUserPreferencesRepository(getContext());
     }
 
     @Override
     protected void tearDown() throws Exception {
         repository.close();
-        getContext().deleteDatabase(ProfileDatabase.NAME);
+        TestDatabase.reset(getContext());
         super.tearDown();
     }
 
@@ -297,7 +297,7 @@ public final class SqliteUserPreferencesRepositoryTest extends AndroidTestCase {
 
     private byte[] writeMalformedDatabase() throws Exception {
         repository.close();
-        getContext().deleteDatabase(ProfileDatabase.NAME);
+        TestDatabase.reset(getContext());
         File database = getContext().getDatabasePath(ProfileDatabase.NAME);
         File directory = database.getParentFile();
         assertTrue(directory.isDirectory() || directory.mkdirs());

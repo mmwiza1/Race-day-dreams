@@ -1,0 +1,5 @@
+// Development only: draws widget design studies. Not part of the app build, never shipped.
+// Google's public mirror of Maven Central, which rate-limits shared build machines.
+pluginManagement { repositories { google(); maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }; gradlePluginPortal() } }
+dependencyResolutionManagement { repositories { google(); maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' } } }
+rootProject.name = 'widget-preview'

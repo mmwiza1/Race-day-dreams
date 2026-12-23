@@ -64,9 +64,16 @@ case "$activity" in "$pkg"/*) ;; *) fail "no launcher activity ($activity)" ;; e
 launch() { # label
     adb logcat -c
     adb shell am start -W -n "$activity" > "$work/start.out"
-    grep -q 'Status: ok' "$work/start.out" || { cat "$work/start.out" >&2; fail "$1 did not start"; }
+    # `am start -W` stops waiting after Android's fixed 10 seconds. That alone means slow, not failed: go on
+    # to the checks below, which must all pass. Any other status fails here.
+    if grep -q 'Status: timeout' "$work/start.out"; then
+        echo "SIGNED_UPGRADE $1 was slow to start; checking its window"
+    elif ! grep -q 'Status: ok' "$work/start.out"; then
+        cat "$work/start.out" >&2
+        fail "$1 did not start"
+    fi
     # Bounded: the activity's own window must take focus (the app has started and drawn).
-    timeout 60 sh -c "until adb shell dumpsys window | grep -q 'mCurrentFocus=.*$pkg/'; do sleep 0.5; done" ||
+    timeout "${RDD_WINDOW_SECONDS:-60}" sh -c "until adb shell dumpsys window | grep -q 'mCurrentFocus=.*$pkg/'; do sleep 0.5; done" ||
         fail "$1 never showed its window"
     timeout 20 adb shell am wait-for-broadcast-idle >/dev/null 2>&1 || true
     adb shell pidof "$pkg" >/dev/null || fail "$1 is no longer running after launch"

@@ -53,8 +53,7 @@ class GoalDraftCoordinatorTest {
     }
 
     private fun remove() {
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
     }
 
     private fun open() {

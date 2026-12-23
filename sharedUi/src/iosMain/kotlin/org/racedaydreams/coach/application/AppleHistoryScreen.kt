@@ -9,9 +9,13 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToLong
 import kotlinx.coroutines.CancellationException
@@ -19,7 +23,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.TimeZone
 import org.racedaydreams.coach.*
-import org.racedaydreams.coach.activity.SharedRunNotes
+import org.racedaydreams.coach.activity.*
 import org.racedaydreams.coach.documents.AppleBackupDocuments
 import org.racedaydreams.domain.PaceCalculator
 import org.racedaydreams.domain.UnitSystem
@@ -27,10 +31,10 @@ import org.racedaydreams.domain.activity.ActivityRecord
 import org.racedaydreams.domain.activity.ActivitySources
 import org.racedaydreams.domain.activity.SplitAnalysis
 import org.racedaydreams.domain.activity.SplitCalculator
-import org.racedaydreams.domain.coaching.RunFeedback
-import org.racedaydreams.domain.coaching.RunScoreEngine
 import org.racedaydreams.domain.time.*
 import org.racedaydreams.reminders.KotlinxReminderCalendar
+import org.racedaydreams.storage.SqliteRunningSupportArchives.StructuredRun
+import platform.Foundation.NSUUID
 import platform.UIKit.UIViewController
 
 @Composable
@@ -99,7 +103,13 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
     val state by session.services.operations.state.collectAsState()
     val imperial = state.profile?.preferences()?.units() == UnitSystem.IMPERIAL
     var activity by remember(id) { mutableStateOf<ActivityRecord?>(null) }
-    var splits by remember(id, imperial) { mutableStateOf<SplitAnalysis?>(null) }
+    // Miles or kilometres for this run's splits, as on Android.
+    var splitMiles by rememberSaveable(id, imperial) { mutableStateOf(imperial) }
+    var structured by remember(id) { mutableStateOf<StructuredRun?>(null) }
+    var deleted by rememberSaveable(id) { mutableStateOf(false) }
+    // A correction, a note or a new link changes this record, so the page reads the run again.
+    val retained = state.activities.firstOrNull { it.id() == id }
+    var splits by remember(id, splitMiles) { mutableStateOf<SplitAnalysis?>(null) }
     var route by remember(id) { mutableStateOf<PreparedLiveRoute?>(null) }
     var splitDetailRemoved by remember(id) { mutableStateOf(false) }
     var detailRemoved by remember(id) { mutableStateOf(false) }
@@ -108,9 +118,11 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
     var showSplits by remember(id) { mutableStateOf(false) }
     var loading by remember(id) { mutableStateOf(true) }
     var failed by remember(id) { mutableStateOf(false) }
-    LaunchedEffect(id, imperial) {
+    LaunchedEffect(id, splitMiles, retained) {
+        if (deleted) return@LaunchedEffect
         try {
-            val (detail, analysis) =
+            failed = false
+            val (detail, analysis, execution) =
                 withContext(applicationIoDispatcher()) {
                     val detail = session.activities.recordedRunDetail(id)
                     val analysis =
@@ -119,13 +131,20 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
                             ?.let {
                                 SplitCalculator.calculate(
                                     it.activity,
-                                    if (imperial) 1609.344 else 1000.0,
+                                    if (splitMiles) 1609.344 else 1000.0,
                                 )
                             }
-                    detail to analysis
+                    Triple(
+                        detail,
+                        analysis,
+                        detail?.let {
+                            session.runningSupport.structuredRun(it.activity.source().recordId())
+                        },
+                    )
                 }
             activity = detail?.activity
             splits = analysis
+            structured = execution
             splitDetailRemoved = detail?.detailRemoved == true
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -159,8 +178,15 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
             routeLoading = false
         }
     }
+    if (deleted) {
+        CoachPage {
+            CoachHeading("Run deleted")
+            Text("Weekly totals, personal bests and shoe distance no longer include this run.")
+        }
+        return
+    }
     CoachPage {
-        CoachHeading("Recorded run")
+        CoachHeading("Run detail")
         val run = activity
         when {
             loading -> Text("Loading run…")
@@ -182,7 +208,11 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
                     )
                     // UX26-006: the key figures first, as on Android; the rest is one tap away.
                     SharedRecordedHeartRateSummary(run) { it.toString().removeSuffix(".0") }
-                    (state.error ?: state.message)?.let { Text(it) }
+                    // Whose record this is decides what may be corrected.
+                    Text("Source: ${ActivitySources.friendly(run.source())}")
+                    (state.error ?: state.message)?.let {
+                        Text(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                    }
                     TextButton(onClick = { showRoute = !showRoute }) {
                         Text(if (showRoute) "Hide route" else "View recorded route")
                     }
@@ -243,19 +273,22 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
                         Text(if (showSplits) "Hide splits" else "View splits")
                     }
                     if (showSplits) {
-                        val analysis = splits
-                        if (splitDetailRemoved) {
+                        if (splitDetailRemoved)
                             Text("Detailed recording data was removed. Splits are unavailable.")
-                        } else if (analysis?.splits().isNullOrEmpty()) {
-                            Text("Qualified split data is unavailable.")
-                        }
-                        analysis?.reasons()?.forEach { Text(it) }
-                        analysis?.splits()?.forEach { split ->
-                            Text(
-                                "${split.number()} · ${distanceLabel(split.distanceMetres(), imperial)} · ${PaceCalculator.formatTime(split.duration())}"
-                            )
-                        }
+                        else SharedRunSplits(id, splits, splitMiles) { splitMiles = it }
                     }
+                    SharedRunLaps(run) { distanceLabel(it, imperial) }
+                    structured?.let {
+                        SharedStructuredRunSection(
+                            it,
+                            run,
+                            state,
+                            { NSUUID().UUIDString },
+                            { result -> session.services.runningEvidence.saveResult(result) },
+                        )
+                    }
+                    SharedPlannedAndActual(state, run) { distanceLabel(it, imperial) }
+                    SharedLinkedResults(state, run)
                     SharedRunComparison(
                         run,
                         state.activities,
@@ -301,9 +334,35 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
                             )
                         }
                     }
-                    // D-4: the shared comparison and read-only feedback cards, in Android's order
-                    // and with the same inputs. Proposals and manual plan linking stay elsewhere.
-                    AppleRunComparisonAndFeedback(state, run, imperial)
+                    SharedRunPlanFeedback(
+                        state,
+                        run,
+                        AppleCalendarDates.today(),
+                        AppleCalendarDates::label,
+                        { distanceLabel(it, imperial) },
+                        { proposal, option ->
+                            session.services.runningPlan.decide(proposal, option)
+                        },
+                        { activity, version, workout ->
+                            session.services.runningEvidence.linkRun(activity, version, workout)
+                        },
+                    )
+                    SharedAssessmentFindings(state, run)
+                    SharedRunDurabilityCard(
+                        run,
+                        imperial,
+                        RunDetailText::pace,
+                        RunDetailText::decimal,
+                    )
+                    ExpandableSection(
+                        "Compare and look back",
+                        "Similar runs and your Dream Route",
+                        "run-detail-compare",
+                        glyph = Glyph.TREND,
+                    ) {
+                        AppleSimilarRuns(state, run, imperial)
+                        AppleSavedDreamRoute(session, id)
+                    }
                     ExpandableSection(
                         "Shoe and your notes",
                         "Shoe, comfort, effort and notes",
@@ -387,7 +446,6 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
                         "run-detail-manage",
                         glyph = Glyph.TUNE,
                     ) {
-                        AppleSavedDreamRoute(session, id)
                         // UX26-002: delete or correct the run (shared rules and UI).
                         org.racedaydreams.coach.SharedRunManagement(
                             run,
@@ -400,25 +458,23 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
                                     moving,
                                 )
                             },
-                            { session.services.runningEvidence.deleteRun(run.id()) },
+                            {
+                                session.services.runningEvidence.deleteRun(run.id()) {
+                                    deleted = true
+                                }
+                            },
                         )
-                        Text("Source: ${ActivitySources.friendly(run.source())}")
+                        ExpressiveSection("Source and measurements", Glyph.LIST, ChartHue.TEAL) {
+                            SharedRunSource(run)
+                        }
                     }
                 }
         }
     }
 }
 
-/**
- * iOS adapter for the shared run comparison and Run Score feedback, mirroring Android's
- * `RunComparisonSection` and the read-only part of `RunFeedbackSection`.
- */
 @Composable
-private fun AppleRunComparisonAndFeedback(
-    state: CoachUiState,
-    run: ActivityRecord,
-    imperial: Boolean,
-) {
+private fun AppleSimilarRuns(state: CoachUiState, run: ActivityRecord, imperial: Boolean) {
     val prescriptions =
         remember(state.planVersions) {
             state.planVersions.flatMap { it.plan().workouts() }.distinctBy { it.id() }
@@ -431,38 +487,13 @@ private fun AppleRunComparisonAndFeedback(
         { dateLabel(it) },
         { distanceLabel(it, imperial) },
         ::paceLabel,
-        ::oneDecimal,
+        RunDetailText::decimal,
     )
-    val response = state.runResponses.firstOrNull { it.activityId() == run.id() }
-    val planned =
-        state.planVersions
-            .firstOrNull { it.id() == response?.planVersionId() }
-            ?.plan()
-            ?.workouts()
-            ?.firstOrNull { it.id() == response?.plannedWorkoutId() }
-    val feedback by
-        produceState<RunFeedback?>(null, run, planned, response) {
-            value =
-                withContext(applicationIoDispatcher()) {
-                    runCatching { RunScoreEngine.analyse(planned, run, response) }.getOrNull()
-                }
-        }
-    SectionLabel(
-        if (planned == null) "Run Analysis" else "Run Score and feedback",
-        Glyph.SPARK,
-        ChartHue.VIOLET,
-    )
-    feedback?.let { SharedRunFeedbackCard(it) }
 }
 
 private fun paceLabel(seconds: Double): String {
     val rounded = kotlin.math.round(seconds).toLong()
     return "${rounded / 60}:${(rounded % 60).toString().padStart(2, '0')}"
-}
-
-private fun oneDecimal(value: Double): String {
-    val tenths = (value * 10).roundToLong()
-    return (tenths / 10).toString() + "." + kotlin.math.abs(tenths % 10)
 }
 
 /** Runs use the shared dating rule: the source's offset, else the device zone (audit B-01). */

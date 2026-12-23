@@ -2,16 +2,24 @@
 """Offline tests for scripts/upgrade-snapshot.py (the signed upgrade check's data comparison)."""
 import importlib.util
 import json
+import re
 import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
 
-spec = importlib.util.spec_from_file_location(
-    'snapshot', Path(__file__).with_name('upgrade-snapshot.py')
-)
-snapshot = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(snapshot)
+SCRIPTS = Path(__file__).parent
+
+
+def load(name):
+    spec = importlib.util.spec_from_file_location(name.replace('-', '_'), SCRIPTS / f'{name}.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+snapshot = load('upgrade-snapshot')
+schema = load('test-schema')
 
 PREFS = """<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
@@ -159,6 +167,42 @@ class UpgradeSnapshotTest(unittest.TestCase):
         for changed, mode in ((after, 'identical'), (lost, 'preserved')):
             with self.assertRaises(SystemExit):
                 snapshot.compare(before, changed, mode)
+
+    def test_the_fixture_manifest_names_every_table_of_the_current_schema(self):
+        """A new table needs a decision on how its upgrade is tested before it can be merged."""
+        connection = sqlite3.connect(':memory:')
+        versions = re.findall(r'V(\d+)_SCHEMA_BEGIN', schema.SCHEMA.read_text(encoding='utf-8'))
+        schema.create_schema(connection, max(map(int, versions)))
+        tables = {row[0] for row in connection.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")}
+        manifest = json.loads((SCRIPTS / 'upgrade-fixture.json').read_text())
+        self.assertEqual([], snapshot.unnamed_tables(tables, manifest))
+        for section in ('seeded', 'notSeeded'):
+            for table, reason in manifest[section].items():
+                self.assertTrue(reason.strip(), table)
+
+    def test_coverage_fails_for_missing_empty_or_unexpected_rows(self):
+        manifest = {'database': 'app.db', 'seeded': {'kept': 'x'}, 'notSeeded': {'other': 'y'},
+                    'preferences': ['look.xml']}
+
+        def check(kept=1, other=0, extra=None, preferences=None, events=('e',)):
+            tables = {'kept': {'rows': [[1]] * kept}, 'other': {'rows': [[1]] * other}}
+            if extra:
+                tables[extra] = {'rows': []}
+            data = {'databases': {'app.db': {'tables': tables}},
+                    'preferences': {'look.xml': ['a']} if preferences is None else preferences,
+                    'device': {'events': list(events)}}
+            with tempfile.TemporaryDirectory() as folder:
+                a, b = Path(folder, 'a.json'), Path(folder, 'b.json')
+                a.write_text(json.dumps(data))
+                b.write_text(json.dumps(manifest))
+                snapshot.coverage(a, b)
+
+        check()
+        for broken in ({'kept': 0}, {'other': 1}, {'extra': 'new_table'}, {'preferences': {}},
+                       {'events': ()}):
+            with self.assertRaises(SystemExit, msg=str(broken)):
+                check(**broken)
 
     def test_a_foreign_key_violation_fails_the_snapshot(self):
         with self.assertRaises(SystemExit):

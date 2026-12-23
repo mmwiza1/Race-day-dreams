@@ -806,7 +806,6 @@ public final class GymExecutionBackupTest extends AndroidTestCase {
     }
 
     private void resetDatabase() {
-        ProfileDatabase.get(getContext()).close();
-        getContext().deleteDatabase(ProfileDatabase.NAME);
+        TestDatabase.reset(getContext());
     }
 }

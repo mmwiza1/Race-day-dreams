@@ -18,8 +18,7 @@ class SharedStrengthChoicesTest {
 
     @Before
     fun prepare() {
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
         bridge = AndroidSqlTestConnection(ProfileDatabase.get(context).writableDatabase)
         original = StrengthUserStore(context)
         shared = SqliteStrengthChoices(bridge)
@@ -27,8 +26,7 @@ class SharedStrengthChoicesTest {
 
     @After
     fun cleanup() {
-        ProfileDatabase.get(context).close()
-        context.deleteDatabase(ProfileDatabase.NAME)
+        TestDatabase.reset(context)
     }
 
     @Test

@@ -10,13 +10,13 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
-import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.racedaydreams.coach.CoachPage
@@ -25,6 +25,7 @@ import org.racedaydreams.coach.ExpandableSection
 import org.racedaydreams.coach.Glyph
 import org.racedaydreams.coach.SharedBackupSettings
 import org.racedaydreams.coach.SharedPrimaryFocusSettings
+import org.racedaydreams.coach.diagnostics.AppleDiagnostics
 import org.racedaydreams.coach.documents.AppleBackupDocuments
 import org.racedaydreams.domain.storage.DetailRetention
 import org.racedaydreams.recording.AppleRecordingDiagnostics
@@ -50,6 +51,7 @@ fun AppleSettingsScreen(
     onRestore: (ReviewedBackup) -> Unit,
     onRestoreFailed: (String?) -> Unit,
     lastOpened: MutableState<String?>? = null,
+    openWidgets: () -> Unit = {},
     health: @Composable () -> Unit = {},
 ) {
     val state by session.services.operations.state.collectAsState()
@@ -58,22 +60,36 @@ fun AppleSettingsScreen(
     var exporting by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     var diagnosticPreview by remember { mutableStateOf<String?>(null) }
+    var confirmClear by remember { mutableStateOf(false) }
     var diagnosticRuns by remember { mutableStateOf<List<JsonObject>?>(null) }
     fun previewReport(run: JsonObject? = null) {
-        val report =
-            session.backupDocuments.diagnosticPreview(
-                state.healthAvailability,
-                session.recording.permission.value,
-                session.recording.preciseLocationGranted(),
-                run,
-            )
-        diagnosticPreview =
-            Json { prettyPrint = true }
-                .parseToJsonElement(report)
-                .let {
-                    Json { prettyPrint = true }
-                        .encodeToString(kotlinx.serialization.json.JsonElement.serializer(), it)
-                }
+        scope.launch {
+            try {
+                diagnosticPreview =
+                    session.backupDocuments.diagnosticPreview(
+                        state.healthAvailability,
+                        session.recording.permission.value,
+                        session.recording.preciseLocationGranted(),
+                        session.health.lastAttempt.value,
+                        // Choices and yes/no facts only, as on Android.
+                        mapOf(
+                            "massUnit" to state.massUnit.name,
+                            "calendarView" to state.calendarView,
+                            "reminderMode" to state.reminderPreferences.mode.name,
+                            "milestonesEnabled" to state.milestonesEnabled,
+                            "hasProfile" to (state.profile != null),
+                            "hasRunningPlan" to (state.currentPlan != null),
+                            "hasGymProgramme" to
+                                (state.gymProgramme != null || state.authoredGymProgramme != null),
+                        ),
+                        run,
+                    )
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                message = "Could not prepare the diagnostic report."
+            }
+        }
     }
 
     fun export(kind: AppleBackupDocuments.Kind) {
@@ -217,6 +233,15 @@ fun AppleSettingsScreen(
                 session.services.settings::colour,
             )
         }
+        org.racedaydreams.coach.ActionGroup(null) {
+            org.racedaydreams.coach.ActionRow(
+                "Widgets",
+                "What your Home Screen shows, and how it looks",
+                tag = "settings-widgets",
+                onClick = openWidgets,
+            )
+        }
+        org.racedaydreams.coach.GlossarySettingsRow()
         ExpandableSection(
             "Data and storage",
             "Backup, restore, GPX import, recording storage and diagnostics",
@@ -271,17 +296,18 @@ fun AppleSettingsScreen(
             org.racedaydreams.coach.Panel {
                 Text(
                     "Diagnostics",
+                    Modifier.semantics { heading() },
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                 )
                 Text(
-                    "Basic diagnostics show app, device and permission information. Recording reports add session and GPS delivery evidence without coordinates or health measurements.",
+                    "Diagnostics show device, app and permission information, plus a short history of recent imports, recordings and errors on this iPhone. Health records, routes and workout details are never included. You review the report before anything is exported.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 org.racedaydreams.coach.PrimaryAction(
                     null,
-                    "Review basic diagnostics",
+                    "Review diagnostics",
                     Glyph.LIST,
                     enabled = !exporting,
                 ) {
@@ -312,6 +338,41 @@ fun AppleSettingsScreen(
                                 }
                             }
                         }
+                }
+                OutlinedButton(
+                    onClick = { confirmClear = true },
+                    enabled = !exporting,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                ) {
+                    Text("Clear diagnostic history")
+                }
+            }
+            if (confirmClear) {
+                val explanation =
+                    "This removes the troubleshooting history and recording reports kept on this iPhone. Activities, settings, programmes and personal bests are not affected."
+                val clear = {
+                    confirmClear = false
+                    AppleDiagnostics.clear { AppleRecordingDiagnostics.clear() }
+                    diagnosticRuns = null
+                    message = "Diagnostic history cleared."
+                }
+                DestructiveConfirmation(
+                    "Clear diagnostic history?",
+                    explanation,
+                    "Clear",
+                    "Cancel",
+                    clear,
+                    { confirmClear = false },
+                ) {
+                    AlertDialog(
+                        onDismissRequest = { confirmClear = false },
+                        title = { Text("Clear diagnostic history?") },
+                        text = { Text(explanation) },
+                        confirmButton = { TextButton(onClick = clear) { Text("Clear") } },
+                        dismissButton = {
+                            TextButton(onClick = { confirmClear = false }) { Text("Cancel") }
+                        },
+                    )
                 }
             }
             diagnosticPreview?.let { report ->

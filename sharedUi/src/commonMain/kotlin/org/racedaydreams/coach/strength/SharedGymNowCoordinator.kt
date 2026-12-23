@@ -92,6 +92,8 @@ data class GymNowState(
      * the typed text in this unit and is converted to kilograms only when a set is saved (B-05).
      */
     val massUnit: MassUnit = MassUnit.KG,
+    /** 0.31: the bar and plates of the plate calculator. */
+    val plates: PlateSetups = PlateSetups(),
     /** 0.26 Part 9E: optional preparation for the open workout; null while not applicable. */
     val preparation: StrengthPreparationView? = null,
     /** 0.26 Part 9E: a one-line preparation estimate for the generated workout preview. */
@@ -583,6 +585,7 @@ class SharedGymNowCoordinator(
         val completedProgrammeSessions: Set<String>,
         val nearbyDemandingRunDates: Set<LocalDate>,
         val massUnit: MassUnit,
+        val plates: PlateSetups,
     )
 
     private fun panel(page: Int): Panel {
@@ -631,7 +634,27 @@ class SharedGymNowCoordinator(
             nearbyDemandingRunDates(),
             runCatching { MassUnit.valueOf(settings.getSetting("mass.unit") ?: "KG") }
                 .getOrDefault(MassUnit.KG),
+            PlateSettings.read(settings),
         )
+    }
+
+    /** Keeps the calculator's bar and plates. It never touches the workout or its form. */
+    fun savePlates(setups: PlateSetups) {
+        val before = mutable.value.plates
+        mutable.update { it.copy(plates = setups) }
+        scope.launch {
+            try {
+                withContext(ioDispatcher) {
+                    mutex.withLock { PlateSettings.save(settings, setups) }
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                mutable.update {
+                    it.copy(plates = before, error = "Your plates could not be saved.")
+                }
+            }
+        }
     }
 
     private fun nearbyDemandingRunDates(): Set<LocalDate> {
@@ -754,6 +777,7 @@ class SharedGymNowCoordinator(
                             nearbyDemandingRunDates =
                                 fresh?.nearbyDemandingRunDates ?: previous.nearbyDemandingRunDates,
                             massUnit = fresh?.massUnit ?: previous.massUnit,
+                            plates = fresh?.plates ?: previous.plates,
                         )
                         .let { next ->
                             // 0.28 UX26-014: a finished generated workout must not leave its
