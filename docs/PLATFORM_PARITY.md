@@ -20,9 +20,9 @@ listed several finished iPhone features as missing.
 | Planned workouts, Live Coach, race day, treadmill runs | Same | – |
 | Preparation before a run | Same | – |
 | Run detail: summary, route, splits, heart rate, GPX, shoes, comparison, feedback, corrections | Same | – |
-| Planned-step review of a structured run | Android only | – |
-| Long-run durability card | Android only | The shared card is not connected on iPhone |
-| Programme adjustment proposals after a run | Android only | – |
+| Planned-step review of a structured run | Same | – |
+| Long-run durability card | Same | – |
+| Programme adjustment proposals after a run | Same | – |
 | Races, programme updates, check-in, weekly review, baseline, assessment | Same | – |
 | Running trends, results, personal bests, Dream Routes | Same | – |
 
@@ -31,7 +31,7 @@ listed several finished iPhone features as missing.
 | Feature | Status | Difference |
 | --- | --- | --- |
 | Live workouts, Gym Now, programmes, templates, library, custom exercises, warm-ups | Same | – |
-| Past-workout log | Partial | iPhone cannot mark drop sets, copy earlier sets, use last weights, change an exercise or edit session details |
+| Past-workout log | Same | One form since 0.31. iPhone keeps an unfinished one after leaving; Android asks first |
 | History, records, personal bests and older bests, analytics, recovery | Same | – |
 | Mobility routines | Same | – |
 | Bouldering: sessions, planned climbs, projects, history, analytics | Same | – |
@@ -41,12 +41,12 @@ listed several finished iPhone features as missing.
 | Feature | Status | Difference |
 | --- | --- | --- |
 | Health import | Same | Health Connect on Android, Apple Health on iPhone |
-| Health trends | Android only | – |
-| Saving recorded runs to the health app | Android only | – |
+| Health trends | Android only | Planned with wearables in 0.32 |
+| Saving recorded runs to the health app | Android only | Left out of 0.31; needs a real iPhone to verify |
 | Home, Plan, Calendar, Progress, milestones, body measurements, shoes | Same | – |
 | Setup | Partial | Different screens, same choices |
 | Backup and restore, storage settings, reminders | Same | – |
-| Diagnostic report | Partial | iPhone's has app and recording facts but no event history |
+| Diagnostic report and event history | Same | Each lists only what its system can report |
 | Home Screen widget | Partial | Not in the published iPhone file, which is unsigned |
 | Updating inside the app | Android only | iPhone apps cannot install themselves |
 | Going back | Same | System back on Android, swipe back on iPhone |

@@ -6,8 +6,8 @@ Make Race Day Dreams more dependable and easier to maintain, not larger. One bra
 
 | Checkpoint | Work | State |
 | --- | --- | --- |
-| 14A | Architecture, debt, test isolation, upgrade data, baselines | Done, awaiting review |
-| 14B | iPhone parity, diagnostics, reliability: PLATFORM_PARITY_MATRIX.md | Proposed |
+| 14A | Architecture, debt, test isolation, upgrade data, baselines | Approved |
+| 14B | iPhone parity, diagnostics, reliability: CHECKPOINT_14B_REPORT.md | Done, awaiting review |
 | 14C | Widget redesign, with approval of real pictures first: WIDGET_ARCHITECTURE_REVIEW.md | Proposed |
 | 14D | Plate calculator, glossary, colour grades: QUALITY_OF_LIFE_PROPOSALS.md | Proposed |
 | 14E | CI, release page, full validation, publication: CI_AND_RELEASE_IMPROVEMENT_PLAN.md | Proposed |
@@ -16,4 +16,4 @@ Make Race Day Dreams more dependable and easier to maintain, not larger. One bra
 cloud sync, accounts, social features, payments and a full redesign.
 
 **Rules:** no version change, full CI, merge or publication before 14E is approved. No database change without
-a written reason first; 14A made none (schema 21, backup format 15).
+a written reason first; 14A and 14B made none (schema 21, backup format 15).

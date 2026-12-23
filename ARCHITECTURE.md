@@ -5,7 +5,7 @@ Both platforms use a bounded, versioned display snapshot projected from the exis
 # Diagnostics and Health Connect import resilience (0.26.1)
 
 - **Shared diagnostic standard:** `sharedDomain/.../domain/diagnostics/Diagnostics.kt` provides the event model, the bounded `DiagnosticJournal`, `DiagnosticSanitizer`, and the `Diagnostics` facade with a pluggable sink. Recording is best effort and never throws.
-- **Android sink:** `app/.../data/AndroidDiagnostics.kt` keeps a background-thread JSONL store under `noBackupFilesDir`. It is never included in backups and never uploaded.
+- **Store (0.31):** `sharedStorage/.../DiagnosticStore.kt` keeps the JSONL history on both platforms. `AndroidDiagnostics.kt` (`noBackupFilesDir`) and `AppleDiagnostics.kt` (excluded from device backups) supply only the file and the queue. Never in training backups, never uploaded. [iPhone specification](docs/product-maturity-0.31/APPLE_DIAGNOSTICS_SPECIFICATION.md)
 - **Export:** `DiagnosticReport`, format version 4. Rules for adding events are in [DIAGNOSTIC_ARCHITECTURE.md](docs/health-connect-diagnostics-0.26.1/DIAGNOSTIC_ARCHITECTURE.md).
 - **Health Connect incremental import:**
   - `RunChanges` skips and counts unexpected records instead of throwing. Instantaneous heart-rate records are valid.

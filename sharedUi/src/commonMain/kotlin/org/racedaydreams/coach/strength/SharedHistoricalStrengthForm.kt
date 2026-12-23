@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
@@ -472,7 +473,7 @@ fun SharedHistoricalStrengthForm(
             Text(
                 "Saved exercises",
                 style = MaterialTheme.typography.titleSmall,
-                modifier = Modifier.padding(top = CoachSpace.Related),
+                modifier = Modifier.padding(top = CoachSpace.Related).semantics { heading() },
             )
             savedBlocks.forEach { (index, group) ->
                 val id = group.exercise().id()

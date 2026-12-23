@@ -15,17 +15,22 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.31 Product Maturity, 14A complete, awaiting owner review
+## Current checkpoint — 0.31 Product Maturity, 14B complete, awaiting owner review
 
 - Draft [PR #90](https://github.com/mmwiza1/Race-day-dreams/pull/90), branch `feature/0.31-product-maturity`, one PR
   for 14A to 14E, all commits `[skip ci]`. Version, schema (21) and backup format (15) unchanged.
-- Read `docs/product-maturity-0.31/`: `CHECKPOINT_14A_REPORT.md` first, then `IMPLEMENTATION_PLAN.md`.
-- Android's live gym saving and session matching now use the shared storage. Fix them there, not in Java.
-- Android tests clear the database with `TestDatabase.reset`, never `deleteDatabase`.
-- A new table must be listed in `scripts/upgrade-fixture.json`, and seeded in `UpgradePathTest` where possible.
-- A screen that shows many days uses `sharedCalendarDays`, not `sharedCalendarEntries` in a loop.
+- Read `docs/product-maturity-0.31/`: `CHECKPOINT_14B_REPORT.md` first, then `IMPLEMENTATION_PLAN.md`.
+- **iPhone code since 0.30 has only been type-checked on Linux.** The first real Apple build is in 14E; expect to
+  fix things there. `testHistoricalStrengthWorkoutFeedsRecordsAndCanBeEditedAndDeleted` was rewritten unrun.
+- Shared now, so fix once: diagnostic storage (`DiagnosticStore`), the past-workout form
+  (`HistoricalStrengthForm` rules, `SharedHistoricalStrengthForm` screen), run-detail sections
+  (`SharedRunDetailSections`, `SharedStructuredRun`), live gym saving and session matching.
+- An unusual Apple Health record is left out and counted; it must never fail the whole import.
+- Android tests clear the database with `TestDatabase.reset`, never `deleteDatabase`. A new table must be listed
+  in `scripts/upgrade-fixture.json`. A screen showing many days uses `sharedCalendarDays`.
+- For 14E: the upgrade start-check proposal is in `TEST_RELIABILITY_REGISTER.md`.
 - Codex's PR #87 (catalogue and artwork) is separate; leave it alone.
-- **Next:** owner review. Do not begin 14B, change the version, run release CI, merge or publish without
+- **Next:** owner review. Do not begin 14C, change the version, run release CI, merge or publish without
   approval. 14C needs approval of real rendered pictures before any widget code changes.
 
 ## Previous checkpoint — 0.30.0-test1 / 45 published and verified

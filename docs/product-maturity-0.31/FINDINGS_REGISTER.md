@@ -2,7 +2,7 @@
 
 Original texts: technical audit `619465d6:docs/post-0.26-product-assurance/`, interactive audit
 `ba9a1899:docs/post-0.26-interactive-product-review/`. Every status below was checked against the code at
-`24f510c7d` (0.30) and this branch, not taken from an earlier register.
+`24f510c7d` (0.30) and this branch (updated in 14B), not taken from an earlier register.
 
 **Resolved** means fixed and tested in software. Nothing here has been checked on a physical device.
 
@@ -12,11 +12,11 @@ Original texts: technical audit `619465d6:docs/post-0.26-product-assurance/`, in
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | PA26-013 | Low | `docs/PLATFORM_PARITY.md` was stale: it listed features as missing that iPhone has | Rewritten from the current routes and screens, with the real gaps | Resolved | 14A | Each row names code that exists | A person keeps it current; no automatic check |
 | PA26-014 | Low | F26-17 meant two things in the 0.26 register | The second meaning is now F26-30, with a note | Resolved | 14A | One meaning per number | – |
-| PA26-018 | Medium (debt) | Android and iPhone had separate code for the same strength jobs: live workout storage, and the past-workout form | Storage: Android now runs the shared code; about 750 duplicate Java lines removed. Form: still two (`HistoricalStrengthWorkoutForm.kt` 1,069 lines, `SharedHistoricalStrengthLog.kt` 480) | Outstanding, half done | 14A storage, 14B form | One form on both platforms, with the Android form tests passing | Android's Java backup reader for this data remains (TD-02) |
-| PA26-019 | Medium | iPhone's past-workout log cannot mark a drop set, copy earlier sets, use the last weights, swap an exercise or edit session details | Reproduced: `SharedHistoricalStrengthLog.kt:220` only keeps an existing drop-set mark | Outstanding | 14B | The same jobs work on both, from one form | Fixed by finishing PA26-018 |
+| PA26-018 | Medium (debt) | Android and iPhone had separate code for the same strength jobs: live workout storage, and the past-workout form | Storage shared in 14A. One form since 14B (`SharedHistoricalStrengthForm.kt`); both old ones are gone | Resolved | 14A, 14B | One form on both platforms, with the Android form tests passing | Android's Java backup reader for this data remains (TD-02) |
+| PA26-019 | Medium | iPhone's past-workout log could not mark a drop set, copy earlier sets, use the last weights, swap an exercise or edit session details | All present, from the one form. HISTORICAL_STRENGTH_PARITY_REPORT.md | Resolved in shared code; not yet run on iPhone | 14B | The same jobs work on both, from one form | Simulator test updated for 14E |
 | PA26-021 | Low | The version is written many times in `android.yml` | Reproduced: 8 artifact names still say `0.30.0-test1` | Outstanding | 14E | One place to change; names derived from it | The gate test pins today's text and must change too |
 | PA26-022 | Low | CI fails for outside reasons: rate limits, download timeouts, empty bot runs | Reproduced in the 0.30 release (a Gradle download timeout, three cancelled Apple jobs) | Outstanding | 14E | Downloads retried or cached; causes told apart from real failures | GitHub's macOS supply is outside our control |
-| PA26-023 | Medium | iPhone lacks programme adjustment proposals, the long-run durability card, health trends and saving runs to Apple Health | Reproduced; none is wired on iPhone | Outstanding | 14B | See the 14B scope in PLATFORM_PARITY_MATRIX.md | Health trends and Apple Health writing need a real iPhone to accept |
+| PA26-023 | Medium | iPhone lacks programme adjustment proposals, the long-run durability card, health trends and saving runs to Apple Health | Proposals and durability card added. The other two are documented exclusions for 0.31 | Mitigated | 14B | Equivalent iPhone behaviour or a documented exclusion | Health trends: 0.32. Saving to Apple Health: needs write permission and a real iPhone; APPLE_HEALTH_AND_RECORDING_RELIABILITY.md |
 
 ## Carried-over items
 
@@ -29,8 +29,8 @@ Original texts: technical audit `619465d6:docs/post-0.26-product-assurance/`, in
 | GPS permission on a phone | Requires physical-device verification | Emulator tests cover the flow | Owner |
 | Android widgets | Requires physical-device verification | Tested on emulators; not on a phone's launcher | After the 14C redesign, once |
 | iPhone widget distribution | Outstanding: signing restriction | The widget needs an App Group in the signature, so it is left out of the published IPA. The app itself does not need it | 14C decision; WIDGET_ARCHITECTURE_REVIEW.md |
-| iPhone recording recovery | Requires physical-device verification | PA26-005 fixed in 0.27: with fewer than two GPS points the time is still saved | Real iPhone |
-| iPhone diagnostics | Outstanding | **New detail:** shared code reports events, but iPhone never installs a receiver, so every event is dropped. The exported report has only app, permission and recording facts | 14B, first item |
+| iPhone recording recovery | Requires physical-device verification | Time-only saving fixed in 0.27. Five more defects fixed in 14B: APPLE_HEALTH_AND_RECORDING_RELIABILITY.md | Real iPhone |
+| iPhone diagnostics | Resolved in software | Events are kept and exported since 14B; APPLE_DIAGNOSTICS_SPECIFICATION.md | Simulator in 14E, then a real iPhone |
 | Apple CI reliability | Mitigated | Two causes, listed in TEST_RELIABILITY_REGISTER.md | 14E |
 | Android test isolation | Resolved | 23 test files deleted the database under a possible late reader. All use one safe reset now, with a test of the race | Full matrix in 14E |
 | TalkBack, VoiceOver, phone performance | Requires physical-device verification | Automated checks only | Owner |
@@ -40,6 +40,20 @@ Original texts: technical audit `619465d6:docs/post-0.26-product-assurance/`, in
 | Ref | Sev. | Problem | Status |
 | --- | --- | --- | --- |
 | PM31-01 | Low | The calendar regrouped the whole run history for each of its 42 days, while drawing | Resolved; PERFORMANCE_BASELINE.md |
-| PM31-02 | Medium | iPhone drops all shared diagnostic events (above) | Outstanding, 14B |
+| PM31-02 | Medium | iPhone dropped all shared diagnostic events | Resolved in 14B |
 | PM31-03 | Low | A new database table could reach a release with nobody deciding how its upgrade is tested | Resolved; RELEASE_FIXTURE_PLAN.md |
-| PM31-04 | Low | iPhone has no planned-step review on a finished structured run (`StructuredRunSection` is Android only) | Outstanding, 14B |
+| PM31-04 | Low | iPhone had no planned-step review on a finished structured run | Resolved in 14B; one shared section on both |
+
+## Found during 14B (all iPhone, all fixed)
+
+"Fixed" means in code with tests where the rule is shared. None has run on an iPhone.
+
+| Ref | Sev. | Problem |
+| --- | --- | --- |
+| PM31-05 | Medium | One unusual Apple Health record failed every import |
+| PM31-06 | Medium | Losing location access during a run ended the route for good, without saying so |
+| PM31-07 | Medium | One unreadable interrupted recording stopped the app from opening |
+| PM31-08 | Low | The run page showed old values after a correction, and stayed open after the run was deleted |
+| PM31-09 | Low | An Apple Health failure was described as a local data failure |
+| PM31-10 | Low | **Allow location access** did nothing after a refusal |
+| PM31-11 | Low | A failed discard left a run on screen with recording already stopped |

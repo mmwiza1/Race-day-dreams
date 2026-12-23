@@ -14,6 +14,19 @@
 | Test order | JVM suites build their own data; no order dependence found | No action |
 | Two very large backup tests (above 8 and 16 MB) | By design. They take minutes on a slow emulator | Keep |
 
+| Upgrade script says "did not start" on a slow emulator | `am start -W` gives up after Android's fixed 10 seconds and prints `Status: timeout`. The script stops there, before its own stronger checks | Cause confirmed in 14B; proposal below for 14E |
+
+## Proposal for 14E: the upgrade start check
+
+`verify-signed-upgrade.sh` already checks, after starting the app, that its window has focus within 60 seconds,
+that the process is alive and that there is no crash. A slow start never reaches those checks.
+
+1. Treat `Status: timeout` as "slow, not yet proven": record the time and go on to those checks, all mandatory.
+2. Any other status still fails at once. So do no window, a dead process or a crash.
+3. Test with a fake `adb`: started; slow then shown; slow and never shown; crashed. Only the first two pass.
+
+The check is not removed and no failure is hidden. Nothing was changed in 14B.
+
 No assertion was weakened, no test disabled and no timeout raised.
 
 ## Lessons for running tests here
