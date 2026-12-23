@@ -74,16 +74,25 @@ A result still counts when all of these are true:
 
 If something relevant differs, name it and run the tests that cover it.
 
-**iOS simulator suite (automatic on `main`).** The `ios-evidence` job looks for a pull request run from the last 14 days
-in which every simulator test step passed. It then lists every file that differs from `main`. Only documents,
-`android.yml` and the evidence scripts may differ, and the simulator job's own definition must match. Any other
-difference, or any doubt, runs the suite. Pull requests, version tags and manual runs always follow their usual rules.
+**Automatic on `main` (0.31, 0.31.1).** `scripts/test-evidence.py` looks at pull request runs in this repository from the
+last 14 days. It reuses a suite only if every required job and test step passed, and every file that differs from `main`
+is on a short list that cannot affect that suite. A new kind of file counts as a difference. Any doubt runs the suite.
+
+| Suite | Covers | Files that may differ |
+| --- | --- | --- |
+| `ios` | iPhone Native tests, simulator start and on-screen tests | Documents, `android.yml` |
+| `android` | Android 9, 15 and 16, optimised release, shared Kotlin, coaching simulations, database, backup and screenshots | Documents, iPhone-only source |
+
+- `THIRD_PARTY.md` is shown in the app, so it counts as source. Workflow files are compared job by job.
+- **14 days:** GitHub updates its runner and emulator images under the same name. Two weeks is longer than any release
+  has waited to merge and short enough to notice such a change. After that, everything runs again.
+- Version tags, ready pull requests and manual runs never reuse evidence.
+
+**Never reused:** building the published Android and iPhone files, the non-debuggable check, signing, the in-place upgrade
+on this commit's build, the signed upgrade from the published app, checksums and reading back the downloads.
 
 **What drafts run** is decided by risk, as described under CI architecture: the on-screen iOS suite runs when native iOS
 code changes or the `ios-ui-tests` label is set. A ready release candidate always runs it in full.
-
-**Not automated:** the Android matrix and iPhone packaging still run on `main`, because they produce the files that are
-published. The signed upgrade check always runs on the exact file being published.
 
 ## Prompts
 

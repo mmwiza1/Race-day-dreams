@@ -24,8 +24,8 @@
 | TD-08 | Two display enums called `MuscleGroup` (dashboard, Gym Now) | Confusing name; different jobs | Rename when next touched |
 | TD-09 | The `race_goal` compatibility row | None today | After backups before format 15 are dropped |
 | TD-10 | Widget status words repeated in Kotlin (Android), shared Kotlin and Swift | Wording could drift | 14C |
-| TD-11 | 21 tables without upgrade test data; most were planned for 14E and not done | An update fault in them would be found by storage tests, not by the signed update check | Seed them before the next database change |
-| TD-12 | `main` repeats the Android tests after a merge that changed nothing they depend on | About an hour of CI, no risk | Extend evidence reuse, keeping the job that builds the published file |
+| TD-11 | **Done in 0.31.1.** 69 of 74 tables have upgrade data, one more in a second seed; four have a stated reason | None known | `docs/catalogue-progress-0.31.1/15D-EFFICIENCY.md` |
+| TD-12 | **Done in 0.31.1.** `main` reuses a passed Android suite on the same source | None known | `scripts/test-evidence.py` |
 
 ## Dependencies and security
 

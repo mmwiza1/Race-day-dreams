@@ -180,3 +180,27 @@ The intended published order is:
 sections → `Build information`.
 
 CI deliberately fails if the maintained release note does not match this contract.
+
+### Documentation and showcase, every release (permanent, 0.31.1)
+
+Match the effort to the change:
+
+| Release | README and pictures |
+| --- | --- |
+| Bug fix | Only what the fix made wrong |
+| Feature release | The features, limits and pictures it changed |
+| Major milestone | Read the whole README as a new visitor would |
+
+- **Say only what the published build does.** Never present planned work, experimental iPhone widgets or an
+  untested device as finished. Name platform limits next to the feature.
+- **Pictures are real captures** from the app with believable invented history. An empty screen is never a main
+  picture. Record the source and commit ([docs/SCREENSHOTS.md](docs/SCREENSHOTS.md)). Off-device widget sheets are
+  always called design previews.
+- **Numbers come from the app.** The exercise count is checked against the catalogue's own test.
+- **After publishing,** read back the live release: every download and checksum, the version, exact APK and IPA sizes
+  and the change from the last release, with the reason for any real growth.
+- **Release notes** separate what was tested in the publishing run from evidence reused from an earlier commit.
+- Keep the roadmap and known limitations in step with what shipped.
+
+`test-showcase.py`, `test-release-notes.py` and `development-assets.py --verify-sizes` check links, pictures, counts,
+downloads and sizes. Judgement about the words stays with the author.

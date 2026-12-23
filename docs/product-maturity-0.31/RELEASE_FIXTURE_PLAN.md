@@ -27,6 +27,8 @@ wider and made gaps visible.
 | Widget choices | None exist until 14C |
 | Preparation preference | Planned |
 
+**Update, 0.31.1:** 69 of 74 tables are now seeded, plus a second seed. See `docs/catalogue-progress-0.31.1/15D-EFFICIENCY.md`.
+
 ## Not seeded in 0.31
 
 Each unseeded table has its reason in the manifest. The main ones: a current structured programme (it cannot

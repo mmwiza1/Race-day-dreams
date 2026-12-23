@@ -7,7 +7,16 @@ from urllib.parse import urlsplit, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 DOWNLOAD = 'https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-latest-test.apk'
-GROUPS = ('Get Started', 'Running Coach', 'Strength and Gym', 'Progress and Performance', 'Health and Recovery', 'Privacy and Data Ownership')
+GROUPS = ('Running', 'Strength', 'Bouldering', 'One plan for everything', 'Progress', 'Everyday tools')
+# Real app captures, and widget sheets that must say they are design previews.
+CAPTURES = re.compile(r'docs/(screenshots|[\w.-]+/screenshots)/[\w.-]+\.png')
+PREVIEWS = 'docs/product-maturity-0.31/widget-previews/'
+CATALOGUE_CONTRACT = 'sharedDomain/src/commonTest/kotlin/org/racedaydreams/domain/strength/CatalogueAdditions024ContractTest.kt'
+
+
+def catalogue_size(root):
+    """The number the production catalogue is tested against, so README cannot drift from the app."""
+    return int(re.search(r'assertEquals\((\d+), all\.size\)', (root / CATALOGUE_CONTRACT).read_text()).group(1))
 
 
 def validate(text, root):
@@ -15,10 +24,15 @@ def validate(text, root):
     if len(images) < 12:
         raise ValueError('Feature showcase requires real screenshots')
     for path, label in images:
-        if not path.startswith('docs/screenshots/') or not (root / path).is_file() or len(label) < 15:
+        if not (CAPTURES.fullmatch(path) or path.startswith(PREVIEWS)) or not (root / path).is_file() or len(label) < 15:
             raise ValueError('Missing screenshot or descriptive alternative')
         if f'href="{path}"' not in text:
             raise ValueError('Screenshot must link to full-resolution original')
+    if PREVIEWS in text and 'design previews, not home-screen photographs' not in text:
+        raise ValueError('Widget previews must not look like phone captures')
+    counts = {int(n.replace(',', '')) for n in re.findall(r'([\d,]+) illustrated exercises', text)}
+    if counts != {catalogue_size(root)}:
+        raise ValueError(f'README says {counts} exercises; the app has {catalogue_size(root)}')
     for line in text.splitlines():
         if line.count('<img ') > 2:
             raise ValueError('At most two screenshots per row')
@@ -53,24 +67,32 @@ class ShowcaseTest(unittest.TestCase):
 
     def test_missing_image_is_rejected(self):
         with self.assertRaises(ValueError):
-            validate(self.text.replace('starting-path-light.png', 'missing-image.png'), ROOT)
+            validate(self.text.replace('docs/screenshots/gym-workout.png', 'docs/screenshots/missing-image.png'), ROOT)
 
     def test_versioned_rolling_link_is_rejected(self):
         with self.assertRaises(ValueError):
             validate(self.text.replace(DOWNLOAD, DOWNLOAD.replace('latest-test', '0.12.3-test1')), ROOT)
 
     def test_missing_showcase_download_is_rejected(self):
-        begin = self.text.index('### Privacy and Data Ownership')
-        end = self.text.index('## Installation', begin)
+        begin = self.text.index('### Private and open')
+        end = self.text.index('## Platforms and limits', begin)
         bad = self.text[:begin] + self.text[begin:end].replace(DOWNLOAD, 'https://example.org') + self.text[end:]
         with self.assertRaises(ValueError):
             validate(bad, ROOT)
 
     def test_feature_group_without_screenshots_is_rejected(self):
-        begin = self.text.index('### Health and Recovery')
-        end = self.text.index('### Privacy and Data Ownership', begin)
+        begin = self.text.index('### Bouldering')
+        end = self.text.index('### One plan for everything', begin)
         with self.assertRaises(ValueError):
-            validate(self.text[:begin] + '### Health and Recovery\n\nText only.\n\n' + self.text[end:], ROOT)
+            validate(self.text[:begin] + '### Bouldering\n\nText only.\n\n' + self.text[end:], ROOT)
+
+    def test_wrong_exercise_count_is_rejected(self):
+        with self.assertRaises(ValueError):
+            validate(self.text.replace(f'{catalogue_size(ROOT)} illustrated', '999 illustrated'), ROOT)
+
+    def test_unlabelled_widget_preview_is_rejected(self):
+        with self.assertRaises(ValueError):
+            validate(self.text.replace('not home-screen photographs', 'on a phone'), ROOT)
 
     def test_stable_unsigned_ios_downloads_follow_android_link(self):
         base = DOWNLOAD.rsplit('/', 1)[0] + '/Race-Day-Dreams-latest-'

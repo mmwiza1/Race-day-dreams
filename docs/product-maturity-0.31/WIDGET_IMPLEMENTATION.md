@@ -47,8 +47,8 @@ Notes, body weight, health readings and locations are never in the snapshot.
 ## Accessibility
 
 - Text that does not fit loses its secondary lines first, then shrinks. The spoken description is always complete.
-- **Text in a widget grows by less than the phone's setting:** a widget cannot scroll, so large figures stop near 1.1 to
-  1.35 times. At 200% nothing is cut off, but this is not full 200% scaling.
+- **Words grow with the phone's text setting** where they fit, up to 28 dp (0.31.1). Large numbers stop near 1.1 to 1.35
+  times. At 200% nothing is cut off, but a widget cannot scroll, so this is not full 200% scaling everywhere.
 - Arrows are 48 dp (48 points on iPhone) and say which page they lead from. Status always has a word or shape as well
   as colour.
 
@@ -57,7 +57,7 @@ Notes, body weight, health readings and locations are never in the snapshot.
 | Check | Result |
 | --- | --- |
 | Shared rules, setups, snapshot, contrast, backup and restore | Pass |
-| Every Android page, three styles, light and dark, normal and 200% text, off-device | Nothing cut off; all 20 approved sheets match |
+| Every Android page, three styles, light and dark, normal and 200% text, off-device | Nothing cut off; the normal-text sheets match; the large-text sheets were renewed in 0.31.1 |
 | Android emulator tests (`TrainingWidgetIntegrationTest`) | Pass on Android 9, 15 and 16. The first run found that Android 9 to 11 refuse a text setting the widgets used; fixed |
 | Swift rules, dates, colours and wording, compiled with Swift 6.0 on Linux | 116 of 116 cases agree |
 | SwiftUI and WidgetKit code | Built by Xcode for iPhone and the simulator; both iPhone files packaged and checked. Never run on an iPhone |

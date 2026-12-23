@@ -219,10 +219,10 @@ class UpgradePathTest {
             )
         )
         climbing.gradeSystem(GradeSystem.FONTAINEBLEAU)
+        seedDecisionsAndDrafts(today)
         seedCorrectionsAndUnfinishedWork(today)
         seedSeason(today)
         seedRecordingAndChoices(today)
-        seedDecisionsAndDrafts(today)
         context
             .getSharedPreferences(org.racedaydreams.coach.theme.APPEARANCE_PREFERENCES, 0)
             .edit()
