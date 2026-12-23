@@ -2504,28 +2504,6 @@
     "status": "provisional owner review pending"
   },
   {
-    "key": "123-hang-clean",
-    "candidate": 123,
-    "batch": "athletic",
-    "source": "source/athletic-b2a9.png",
-    "crop": "768x512+768+0",
-    "origin": "exec-b2a9eb85-320f-4441-9dc9-705e7578ae26.png",
-    "asset": "assets/guide_123_hang_clean.webp",
-    "bytes": 53540,
-    "sha256": "dd127e7fa6508a36189d989159fe4423315a834732af9586be4296126e7c4cb9",
-    "scores": [
-      23,
-      18,
-      18,
-      18,
-      9,
-      4
-    ],
-    "total": 90,
-    "review": "Extension and receiving rack. Depth near parallel, cue higher catch for power variation.",
-    "status": "provisional owner review pending"
-  },
-  {
     "key": "076-dumbbell-man-maker",
     "candidate": 76,
     "batch": "athletic",
@@ -2545,6 +2523,94 @@
     ],
     "total": 92,
     "review": "Left top to bottom then right across. Repeat row opposite side before stepping in. Use full view for grip.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "126-landmine-thruster",
+    "candidate": 126,
+    "batch": "landmine",
+    "source": "source/landmine-8023.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-8023a543-93e4-4269-b729-e2f18c5287c3.png",
+    "asset": "assets/guide_126_landmine_thruster.webp",
+    "bytes": 44740,
+    "sha256": "7c8d096523342ef2c0c9409ed198ba32a0d00255137d9ac912472fefd6b63d8b",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Deep rack to diagonal press. Bar lengths schematic. Keep anchor fixed.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "127-landmine-rotational-press",
+    "candidate": 127,
+    "batch": "landmine",
+    "source": "source/landmine-8023.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-8023a543-93e4-4269-b729-e2f18c5287c3.png",
+    "asset": "assets/guide_127_landmine_rotational_press.webp",
+    "bytes": 32944,
+    "sha256": "b5dbfee97e86525f8b79371c3d8929d5cf5b3590bb5e7eb591fc2c4e37152f65",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Visible pivot with heel raised and sleeve in one hand.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "128-landmine-clean-press",
+    "candidate": 128,
+    "batch": "landmine",
+    "source": "source/landmine-8023.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-8023a543-93e4-4269-b729-e2f18c5287c3.png",
+    "asset": "assets/guide_128_landmine_clean_press.webp",
+    "bytes": 55146,
+    "sha256": "6c926db2c8517e65cd25fdba6c8d9d22a07c83411b90a261384e43d3d1ed2179",
+    "scores": [
+      23,
+      18,
+      18,
+      18,
+      9,
+      4
+    ],
+    "total": 90,
+    "review": "Low grip to rack and press. Middle anchor obscured by next frame, verify hardware separately.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "123-hang-clean",
+    "candidate": 123,
+    "batch": "landmine",
+    "source": "source/landmine-8023.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-8023a543-93e4-4269-b729-e2f18c5287c3.png",
+    "asset": "assets/guide_123_hang_clean.webp",
+    "bytes": 56732,
+    "sha256": "6ce8245d154447439ba751d35cc9cafe8259906f1e0fcf6117adf42648a35694",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Replaces low catch. Hang, extension and clear above-parallel rack visible.",
     "status": "provisional owner review pending"
   }
 ]

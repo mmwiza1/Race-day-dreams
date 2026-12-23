@@ -59,3 +59,7 @@ Subsequent panels use the manifest crop from a lossless 1536 × 1024 master. Eac
 ### Athletic
 
 [Cards](sheets/athletic-card.webp) · [Full](sheets/athletic-full.webp). 10 guides. Running total 116 WebPs, 4,288,050 bytes. 3 rows pending.
+
+### Landmine
+
+[Cards](sheets/landmine-card.webp) · [Full](sheets/landmine-full.webp). 4 guides. Running total 119 WebPs, 4,424,072 bytes. 0 rows pending.
