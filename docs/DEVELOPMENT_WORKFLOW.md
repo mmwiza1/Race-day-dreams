@@ -50,6 +50,29 @@ Implemented in PR #23 after the shared Android/iOS migration (PR #24) merged:
   publication safeguards are unchanged. A head commit containing `[skip ci]` suppresses even the
   `ready_for_review` run, so never leave one as the head before a ready transition or final gate.
 
+## Reusing test evidence
+
+Permanent owner policy from 0.31: **a merge alone does not invalidate a passed test.**
+
+A result still counts when all of these are true:
+
+1. The test ran in full and passed on a known commit of this repository.
+2. Application code, dependencies, build and test configuration and relevant resources are the same.
+3. It covers what the release needs. Anything new or untested is tested.
+
+If something relevant differs, name it and run the tests that cover it.
+
+**iOS simulator suite (automatic on `main`).** The `ios-evidence` job looks for a pull request run from the last 14 days
+in which every simulator test step passed. It then lists every file that differs from `main`. Only documents,
+`android.yml` and the evidence scripts may differ, and the simulator job's own definition must match. Any other
+difference, or any doubt, runs the suite. Pull requests, version tags and manual runs always follow their usual rules.
+
+**What drafts run** is decided by risk, as described under CI architecture: the on-screen iOS suite runs when native iOS
+code changes or the `ios-ui-tests` label is set. A ready release candidate always runs it in full.
+
+**Not automated:** the Android matrix and iPhone packaging still run on `main`, because they produce the files that are
+published. The signed upgrade check always runs on the exact file being published.
+
 ## Prompts
 
 Aim for a short request, not a repeating master specification:

@@ -17,6 +17,7 @@
 | The page had no file sizes | The page is written after the files exist, with exact bytes and the change from the version replaced, then compared with what GitHub reports |
 | The upgrade check failed on a slow emulator | "Slow" is no longer "failed". The window, process and crash checks still decide, and all must pass |
 | Nothing was kept when an Apple UI test stalled | A screenshot and the app's log are saved. The result stays a failure |
+| A merge repeated an iPhone suite that had just passed, and waited for a Mac | `ios-evidence` reuses the result when nothing the suite depends on changed ([policy](../DEVELOPMENT_WORKFLOW.md#reusing-test-evidence), [0.31 record](IOS_TEST_EVIDENCE.md)) |
 
 ## When CI fails
 
