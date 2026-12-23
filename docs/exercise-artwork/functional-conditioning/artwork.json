@@ -1138,5 +1138,203 @@
     "total": 92,
     "review": "Consistent frontal orientation, line marker and lateral arrow.",
     "status": "provisional owner review pending"
+  },
+  {
+    "key": "041-box-burpee",
+    "candidate": 41,
+    "batch": "boxes",
+    "source": "source/boxes-94bf.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-94bf5e9f-ceba-4720-8c7a-796cd277d783.png",
+    "asset": "assets/guide_041_box_burpee.webp",
+    "bytes": 35242,
+    "sha256": "658efdc44da230decef4241624c7e44bda7546f62f7d12ab48a88967a3002344",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Chest down then foot on low support and walking exit. Step across before leaving.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "042-box-burpee",
+    "candidate": 42,
+    "batch": "boxes",
+    "source": "source/boxes-94bf.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-94bf5e9f-ceba-4720-8c7a-796cd277d783.png",
+    "asset": "assets/guide_042_box_burpee.webp",
+    "bytes": 31042,
+    "sha256": "affc2a513445de46e9738f2e92b28150062057366fe125218bc5f46285b62fea",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Floor, jump and controlled landing. Turn and step off after stabilising.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "100-lateral-box-step-over",
+    "candidate": 100,
+    "batch": "boxes",
+    "source": "source/boxes-94bf.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-94bf5e9f-ceba-4720-8c7a-796cd277d783.png",
+    "asset": "assets/guide_100_lateral_box_step_over.webp",
+    "bytes": 36822,
+    "sha256": "21023662928d60ad6ca90f5f78bd876708e1969122b3b55702851619be7f4b05",
+    "scores": [
+      23,
+      18,
+      18,
+      18,
+      9,
+      4
+    ],
+    "total": 90,
+    "review": "Feet clear of edges on top. Use the written lateral step order.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "115-depth-jump",
+    "candidate": 115,
+    "batch": "boxes",
+    "source": "source/boxes-9c2d.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-9c2da67f-4f8d-4c38-b23d-515eccc42d5f.png",
+    "asset": "assets/guide_115_depth_jump.webp",
+    "bytes": 33410,
+    "sha256": "477a5a490ba786a39964d115a7deae103f0933d2b3a8f805facf7686b17d32c3",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Box to bilateral contact and vertical jump. Fingers close to top.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "116-box-jump",
+    "candidate": 116,
+    "batch": "boxes",
+    "source": "source/boxes-9c2d.png",
+    "crop": "768x512+768+0",
+    "origin": "exec-9c2da67f-4f8d-4c38-b23d-515eccc42d5f.png",
+    "asset": "assets/guide_116_box_jump.webp",
+    "bytes": 35928,
+    "sha256": "ba840df5847a5c76485a453899749a1625f14c727afbc580e22c76e97573bb6c",
+    "scores": [
+      23,
+      18,
+      18,
+      18,
+      9,
+      4
+    ],
+    "total": 90,
+    "review": "Floor rebound to two-foot return. Panels show the same box at successive times. Use one box and clear landing space.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "109-jumping-jack",
+    "candidate": 109,
+    "batch": "boxes",
+    "source": "source/boxes-9c2d.png",
+    "crop": "768x512+0+512",
+    "origin": "exec-9c2da67f-4f8d-4c38-b23d-515eccc42d5f.png",
+    "asset": "assets/guide_109_jumping_jack.webp",
+    "bytes": 28920,
+    "sha256": "b2d53e71994ed168bee977955d571010febf47ec151055f82c64625444c18ad7",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Distinct feet off ground and overhead spread.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "110-step-jack",
+    "candidate": 110,
+    "batch": "boxes",
+    "source": "source/boxes-9c2d.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-9c2da67f-4f8d-4c38-b23d-515eccc42d5f.png",
+    "asset": "assets/guide_110_step_jack.webp",
+    "bytes": 30302,
+    "sha256": "71bfb5b28eeacf8b710dc87d14877f0c42732f19254ad4313e7875396b882af5",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Planted support foot and single foot out.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "107-standing-cross-knee-drive",
+    "candidate": 107,
+    "batch": "boxes",
+    "source": "source/boxes-a0f4.png",
+    "crop": "768x512+0+0",
+    "origin": "exec-a0f46798-57ad-417f-84fc-2b7e46fa2fd1.png",
+    "asset": "assets/guide_107_standing_cross_knee_drive.webp",
+    "bytes": 22454,
+    "sha256": "1cd2b7d9a27a624e665dc9407829063d1df7da3cd470f48fdee17806a4bb5641",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Opposite hand and raised knee meet without neck pulling.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "036-rotational-sandbag-clean",
+    "candidate": 36,
+    "batch": "boxes",
+    "source": "source/boxes-a0f4.png",
+    "crop": "768x512+768+512",
+    "origin": "exec-a0f46798-57ad-417f-84fc-2b7e46fa2fd1.png",
+    "asset": "assets/guide_036_rotational_sandbag_clean.webp",
+    "bytes": 44166,
+    "sha256": "d94f7da5efc34116cdfa9bfafa6978f66757c7a58ce939370aecd4ef94201fb0",
+    "scores": [
+      23,
+      18,
+      18,
+      18,
+      9,
+      4
+    ],
+    "total": 90,
+    "review": "Offset grip near one foot and front catch. Pivot and drive between frames under supervision.",
+    "status": "provisional owner review pending"
   }
 ]

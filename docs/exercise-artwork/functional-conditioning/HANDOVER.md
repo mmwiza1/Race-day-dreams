@@ -35,3 +35,7 @@ Subsequent panels use the manifest crop from a lossless 1536 × 1024 master. Eac
 ### Burpees
 
 [Cards](sheets/burpees-card.webp) · [Full](sheets/burpees-full.webp). 8 guides. Running total 52 WebPs, 1,846,850 bytes. 66 rows pending.
+
+### Boxes
+
+[Cards](sheets/boxes-card.webp) · [Full](sheets/boxes-full.webp). 9 guides. Running total 61 WebPs, 2,145,136 bytes. 57 rows pending.
