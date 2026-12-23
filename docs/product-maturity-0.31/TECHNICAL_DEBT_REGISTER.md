@@ -9,6 +9,7 @@
 | Calendar regrouping all runs per day | Main-thread work that grows with history | One lookup per screen |
 | Two past-workout forms, TD-05 (14B) | A fix or feature reached one platform only | One shared form; about 1,550 lines of two forms replaced |
 | Diagnostic storage written only for Android (14B) | iPhone kept nothing | One shared store, two thin adapters |
+| TD-06, version repeated in `android.yml` (14E) | Eight edits per release | One place, `app/build.gradle`, enforced by a test |
 | Upgrade data chosen by memory | New tables could be missed | A manifest that must name every table |
 
 ## Remaining
@@ -19,11 +20,12 @@
 | TD-02 | Android validates and restores backups in Java; the shared code has its own reader | A format change must be made twice. Parity tests catch differences | Move one section per release. Not all at once: backups are the riskiest code |
 | TD-03 | Smaller Java repositories with their own SQL: retention, body, preferences, gym tools, achievements, exercise choices, recording inventory | Low; rarely changed | When next touched |
 | TD-04 | Migrations exist in `ProfileDatabase.java` and `SchemaStatements.kt` | Two edits per migration; `test-schema.py` fails if they differ | Keep the check |
-| TD-06 | Version repeated in `android.yml` (PA26-021) | Eight edits per release | 14E |
 | TD-07 | About 40 functions no production code calls, for example `FutureFitImporter`, `ProgrammeSwapSheet`, `HeroCard`, `SectionHeader` | Reading cost only; R8 already leaves them out of the APK. Found by a text search, so each needs checking | Remove in small groups when a file is open |
 | TD-08 | Two display enums called `MuscleGroup` (dashboard, Gym Now) | Confusing name; different jobs | Rename when next touched |
 | TD-09 | The `race_goal` compatibility row | None today | After backups before format 15 are dropped |
 | TD-10 | Widget status words repeated in Kotlin (Android), shared Kotlin and Swift | Wording could drift | 14C |
+| TD-11 | 21 tables without upgrade test data; most were planned for 14E and not done | An update fault in them would be found by storage tests, not by the signed update check | Seed them before the next database change |
+| TD-12 | `main` repeats the Android tests after a merge that changed nothing they depend on | About an hour of CI, no risk | Extend evidence reuse, keeping the job that builds the published file |
 
 ## Dependencies and security
 

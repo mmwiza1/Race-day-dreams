@@ -11,7 +11,7 @@ Make Race Day Dreams more dependable and easier to maintain, not larger. One bra
 | 14C.1 | Widget research and design, with the dynamic widget and Settings supplement: CHECKPOINT_14C1_REPORT.md | Approved |
 | 14C.2 | Widgets: WIDGET_IMPLEMENTATION.md, WIDGET_CONFIGURATION.md | Done; Android and Apple runs pass |
 | 14D | Plate calculator, glossary, colour grades: QUALITY_OF_LIFE_PROPOSALS.md | Done; Android and Apple runs pass |
-| 14E | CI, release page, full validation, publication: RELEASE_ENGINEERING.md | Release candidate `c2dc39ead` passed every check; merge and publication follow |
+| 14E | CI, release page, full validation, publication: RELEASE_ENGINEERING.md | Done; published from `1608f3f6b`: PUBLICATION_EVIDENCE.md |
 
 **Not in 0.31:** the catalogue and artwork in PR #87, SkiErg and conditioning analytics, wearables (0.32),
 cloud sync, accounts, social features, payments and a full redesign.

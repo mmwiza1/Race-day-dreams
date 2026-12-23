@@ -4,6 +4,8 @@ Original texts: technical audit `619465d6:docs/post-0.26-product-assurance/`, in
 `ba9a1899:docs/post-0.26-interactive-product-review/`. Every status below was checked against the code at
 `24f510c7d` (0.30) and this branch (updated in 14B), not taken from an earlier register.
 
+**0.31.0-test1 / 46 is published** (PUBLICATION_EVIDENCE.md).
+
 **Resolved** means fixed and tested in software. Nothing here has been checked on a physical device.
 
 ## Audit findings assigned to 0.31
@@ -31,7 +33,7 @@ Original texts: technical audit `619465d6:docs/post-0.26-product-assurance/`, in
 | iPhone widget distribution | Implemented; physical-device verification outstanding | Two IPAs by owner decision: standard without the widget, and an experimental one with it | Both files built and checked in 14E; owner tries signing. WIDGET_PLATFORM_FEASIBILITY.md |
 | iPhone recording recovery | Requires physical-device verification | Time-only saving fixed in 0.27. Five more defects fixed in 14B: APPLE_HEALTH_AND_RECORDING_RELIABILITY.md | Real iPhone |
 | iPhone diagnostics | Resolved in software | Events are kept and exported since 14B; APPLE_DIAGNOSTICS_SPECIFICATION.md | Built and started on the simulator; next, a real iPhone |
-| Apple CI reliability | Mitigated | Two causes, listed in TEST_RELIABILITY_REGISTER.md | 14E |
+| Apple CI reliability | Mitigated | Two causes, listed in TEST_RELIABILITY_REGISTER.md. Since 0.31 a merge no longer repeats a passed simulator suite | GitHub's supply of Macs stays outside our control |
 | Android test isolation | Resolved | 23 test files deleted the database under a possible late reader. All use one safe reset now, with a test of the race. A second reader, in the app itself, was fixed in 14E (PM31-14) | Full suite passes on Android 9, 15 and 16 |
 | TalkBack, VoiceOver, phone performance | Requires physical-device verification | Automated checks only | Owner |
 

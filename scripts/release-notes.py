@@ -220,8 +220,9 @@ backup/reinstall/restore path above.
   emulator success does not establish outdoor GNSS, BLE, audio or battery behaviour.
 '''
     if development:
-        build_info += '''- iOS: Native tests, framework link, simulator build/startup, XCUITests and the unsigned
-  iPhone build passed in the same run. iOS builds are unsigned and untested on physical iPhones.
+        build_info += '''- iOS: the unsigned iPhone builds were made and checked in this run. The Native tests, simulator
+  startup and XCUITests passed in this run or, when no iOS source or test changed since, in the
+  earlier run named by its `ios-evidence` job. iOS builds are unsigned and untested on physical iPhones.
 '''
 
     return (
