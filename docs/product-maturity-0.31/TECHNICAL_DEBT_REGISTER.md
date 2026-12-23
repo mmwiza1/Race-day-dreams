@@ -34,7 +34,7 @@ vulnerability exists**.
 | Item | Finding | Action |
 | --- | --- | --- |
 | Guava, CVE-2026-102554 | Already constrained to the fixed 33.7.2 | None |
-| kotlinx.serialization 1.7.3, CVE-2026-135271 (deeply nested JSON) | The version is affected. Imported backups and recordings are checked for depth (32) before parsing. The update manifest is only limited in size, but comes from the app's own release page | Mitigated. Upgrade with the next Kotlin upgrade |
+| kotlinx.serialization 1.7.3, [CVE-2026-135271](https://cveinfo.dev/cve/CVE-2026-135271) (deeply nested JSON; low, 3.7) | Affected. Fixed in 1.12.0, which needs Kotlin 2.4 (we use 2.1.21) | **Mitigated, upgrade deferred.** 14E adds a limit of 64 levels before parsing stored records, widget setups and the update file (`JsonDepth`); backups and recordings already had 32. Upgrade with Kotlin |
 | Kotlin 2.1.21, CVE-2026-53914 and CVE-2026-135284 | Affect the build machine through a poisoned cache or dependency, not the app. CVE-2026-135282 needs KAPT, which is not used | A Kotlin upgrade is a separate decision, not 0.31 |
 | SQLite inside sqlite-jdbc 3.46, CVE-2025-6965 | Tests only; not shipped | None |
 | Unused or duplicate libraries | None found. One version of each library is resolved; preview tooling is debug only | None |
@@ -45,3 +45,6 @@ No dependency was changed.
 2026: no known vulnerability in any. A control with an old Guava version was detected, so the check works. OSV does
 not list the kotlinx.serialization entry above, so that row stands. Build tools and test libraries were not in this
 check. GitHub alerts are off for this repository; turning on Dependabot would keep this current.
+
+**14E check:** no library changed since the 14B check, so its result stands for 0.31. OSV still lists nothing for
+kotlinx.serialization, although public CVE sources do: no result there is not proof of safety.

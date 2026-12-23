@@ -4,8 +4,8 @@ New widgets you can set up your way, three small training tools, and an iPhone a
 
 ## What's new
 
-- **New widgets.** Six home-screen widgets: training dashboard, next workout, race countdown, weekly calendar, weekly progress and bouldering. Choose from three styles: Stride, Clear and Agenda.
-- **A widget that changes with your day.** The training dashboard shows what matters now, and you can move between its pages. Choose the pages, their order and how often they change in Settings.
+- **New widgets.** Six home-screen widgets: Training, Today, Race countdown, This week, Week plan and Bouldering. Choose from three styles: Stride, Clear and Agenda.
+- **A widget that changes with your day.** The Training widget shows what matters now, and you can move between its pages. Choose the pages, their order and how often they change in Settings.
 - **Plate calculator.** In a strength workout, tap **Plates** to see what to load on each side. Enter your own bar and plates. If the weight can't be made exactly, you see the nearest ones.
 - **Training words.** Short explanations of words such as tempo, taper, RIR and flash, where you meet them and in Settings.
 - **Your gym's grades.** Add the colours or names your climbing gym uses, in order. Use them for climbs, projects and charts. They are never converted to other grades.

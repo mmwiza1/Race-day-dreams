@@ -29,6 +29,25 @@ same machine, and it shows how much to trust small numbers here. The calendar ga
 Programme planning, measured in 0.30 with `HybridSeason030Test.timings` and unchanged since: a three-race
 season with strength and climbing for 16 weeks, 22 ms.
 
+## 0.31 before release
+
+Same machine, data and test, on the release candidate.
+
+| Operation | 0.30 | 0.31 |
+| --- | --- | --- |
+| Calendar month | 61.5 ms | 14.3 ms |
+| Home week | 8.1 ms | 7.6 ms |
+| **Widget snapshot** | **0.6 ms** | **23.2 ms** |
+| Strength analytics snapshot | 6.5 ms | 6.3 ms |
+| Exercise library search | 1.8 ms | 1.3 ms |
+| First read of history | 86 ms | 87 ms |
+| Later refresh | 73 ms | 74 ms |
+| Backup created | 1,148 ms | 1,075 ms |
+| Backup restored | 574 ms | 503 ms |
+
+The widget snapshot now holds eight days of six kinds of page, not one line of text. It is built away from the screen's
+thread, only when training data changes.
+
 ## What changed
 
 The calendar grouped every recorded run, to recognise copies from other apps, once for each of its 42 days
