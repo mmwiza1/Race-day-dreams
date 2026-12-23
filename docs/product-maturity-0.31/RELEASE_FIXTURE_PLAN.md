@@ -27,7 +27,7 @@ wider and made gaps visible.
 | Widget choices | None exist until 14C |
 | Preparation preference | Planned |
 
-## Left for 14E
+## Not seeded in 0.31
 
 Each unseeded table has its reason in the manifest. The main ones: a current structured programme (it cannot
 be current together with the older kind, so it needs a second seed), an active recording interrupted by the
@@ -36,4 +36,5 @@ update, a matched planned workout, milestones, drafts, and health measurements.
 Rules: store through repositories, never raw SQL; read back what the user would see; when a table is added,
 seed it in the same pull request.
 
-**The signed 45 → 46 upgrade has not been run.** It belongs to 14E, with the release key.
+**The signed 45 → 46 upgrade passed** on 23 December 2026: 156 rows kept (PUBLICATION_EVIDENCE.md). The list above was
+not seeded in 0.31; it is TD-11 in the debt register.
