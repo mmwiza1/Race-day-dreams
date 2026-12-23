@@ -19,3 +19,7 @@ Subsequent panels use the manifest crop from a lossless 1536 × 1024 master. Eac
 ### Sleds
 
 [Cards](sheets/sleds-card.webp) · [Full](sheets/sleds-full.webp). 7 guides. Running total 11 WebPs, 408,670 bytes. 109 rows pending.
+
+### Carries
+
+[Cards](sheets/carries-card.webp) · [Full](sheets/carries-full.webp). 11 guides. Running total 22 WebPs, 680,084 bytes. 98 rows pending.
