@@ -13,6 +13,7 @@ This is the repository's standing **cost-aware development policy**. Read it onc
 - Maintain an evidence ledger in release handovers: check, applicability, tested SHA/run, result, reuse justification, remaining checks and limitations. Use Linux for suitable platform-independent checks. Do not trigger redundant full CI solely because a merge occurred.
 - Existing workflow gates remain enforced until a separately validated workflow change implements this policy safely. Do not disable required checks or claim automation has changed merely because documentation has changed.
 
+
 ## Scope tiers
 
 | Tier | Use when | During implementation | Final acceptance |
@@ -28,12 +29,12 @@ Choose the lowest safe tier based on actual impact, **not prompt length**. Escal
 1. **Recover, don't rediscover:** inspect current branch/status/diff, latest owner request and the concise active `CONTINUE_CODEX.md` handoff. Only open the files touched by the task plus necessary contracts/tests. Do not repeatedly audit the whole repository or regenerate a plan after every small change.
 2. **Bound the task:** identify the exact user-visible behaviour, likely files and acceptance criteria. Keep the patch minimal. Split unrelated requests into separate PRs or explicitly staged changes.
 3. **Implement once, test locally:** run targeted relevant unit/domain/UI tests and formatter first; run build/lint when source requires it. For a failed Android suite, inspect the failing cases and run those cases to diagnose. Never weaken assertions or hide errors.
-4. **Minimise expensive CI triggers:** avoid pushing every experimental edit. Make coherent checkpoints only when useful for recovery or review; a draft PR is not a request for repeat full emulator checks. Once implementation is stable, push a release candidate and require complete applicable evidence for its final source before merging.
-5. **Applicable gates once when ready:** select domain/schema/backup/lint/formatting/guidance, Android matrix, native iOS and visual/a11y checks according to impact. Reuse verified equivalent evidence; rerun only affected or missing checks. Existing enforced CI gates must not be bypassed.
+4. **Minimise expensive CI triggers:** avoid pushing every experimental edit. Make coherent checkpoints only when useful for recovery or review; a draft PR is not a request for repeat full emulator checks. Once implementation is stable, push a release candidate and require complete checks on its **exact** final head before merging.
+5. **Applicable gates once when ready:** select checks according to impact and reuse verified equivalent evidence; rerun only affected or missing checks. Existing enforced CI gates must not be bypassed.
 6. **Finish:** owner-authorised release → green applicable source-bound checks → merge PR → verify equivalence and outstanding release-specific checks → verify version-matched published APK and SHA-256. Ordinary documentation/wording work does **not** require a release unless explicitly requested.
 7. **Resume efficiently:** if interrupted, record changed files, the smallest next action, pending targeted tests, and *which* completed results are still valid. The one-line resume prompt stays `Read CONTINUE_CODEX.md and continue from the current repo state`.
 
-## CI architecture (existing automation; migration to risk-based gates pending)
+## CI architecture (existing automation; broader risk-based migration pending)
 
 Implemented in PR #23 after the shared Android/iOS migration (PR #24) merged:
 
@@ -60,6 +61,29 @@ Implemented in PR #23 after the shared Android/iOS migration (PR #24) merged:
 - **Fail closed:** skipped draft jobs are not approval; exact-head checks, artifact identity and
   publication safeguards are unchanged. A head commit containing `[skip ci]` suppresses even the
   `ready_for_review` run, so never leave one as the head before a ready transition or final gate.
+
+## Reusing test evidence
+
+Permanent owner policy from 0.31: **a merge alone does not invalidate a passed test.**
+
+A result still counts when all of these are true:
+
+1. The test ran in full and passed on a known commit of this repository.
+2. Application code, dependencies, build and test configuration and relevant resources are the same.
+3. It covers what the release needs. Anything new or untested is tested.
+
+If something relevant differs, name it and run the tests that cover it.
+
+**iOS simulator suite (automatic on `main`).** The `ios-evidence` job looks for a pull request run from the last 14 days
+in which every simulator test step passed. It then lists every file that differs from `main`. Only documents,
+`android.yml` and the evidence scripts may differ, and the simulator job's own definition must match. Any other
+difference, or any doubt, runs the suite. Pull requests, version tags and manual runs always follow their usual rules.
+
+**What drafts run** is decided by risk, as described under CI architecture: the on-screen iOS suite runs when native iOS
+code changes or the `ios-ui-tests` label is set. A ready release candidate always runs it in full.
+
+**Not automated:** the Android matrix and iPhone packaging still run on `main`, because they produce the files that are
+published. The signed upgrade check always runs on the exact file being published.
 
 ## Prompts
 
