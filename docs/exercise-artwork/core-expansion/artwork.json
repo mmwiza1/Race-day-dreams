@@ -29,7 +29,13 @@
     ],
     "source_bytes": 1647348,
     "source_sha256": "f3607a56804e90c1547e5adc68cc1cb90855ac2675a53fd60a4e96471c3f0634",
-    "provenance": "OpenAI ImageGen exec-608d649e-517e-40a6-813a-4a4c5077f281.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-608d649e-517e-40a6-813a-4a4c5077f281.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Feet high, upper back supported while head stays clear.",
+      "Feet low, torso higher, with arms and legs held long."
+    ],
+    "accessible_description": "Feet high, upper back supported while head stays clear. Feet low, torso higher, with arms and legs held long."
   },
   {
     "id": "standing-ab-wheel-rollout",
@@ -61,7 +67,13 @@
     ],
     "source_bytes": 1629449,
     "source_sha256": "74ecfc24de5e3c0f25986e495fe717882f3cc500c5e93bcad1ba6152796bc3db",
-    "provenance": "OpenAI ImageGen exec-ce845d02-6e81-4bc1-8147-e58e8f5616cc.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-ce845d02-6e81-4bc1-8147-e58e8f5616cc.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Hinge and grip the wheel near the feet.",
+      "Roll forward onto toes with knees off the floor and the back controlled."
+    ],
+    "accessible_description": "Hinge and grip the wheel near the feet. Roll forward onto toes with knees off the floor and the back controlled."
   },
   {
     "id": "long-lever-plank",
@@ -93,7 +105,12 @@
     ],
     "source_bytes": 958769,
     "source_sha256": "a35d7ed3b9a2e50b757a4525278f717d185b28a178ba4b8822b12b0f539958a5",
-    "provenance": "OpenAI ImageGen exec-d70abbaa-3134-4c61-9225-4c24f515f312.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-d70abbaa-3134-4c61-9225-4c24f515f312.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Single hold",
+    "phase_captions": [
+      "Forearms and toes support a straight body with elbows visibly ahead of shoulders."
+    ],
+    "accessible_description": "Forearms and toes support a straight body with elbows visibly ahead of shoulders."
   },
   {
     "id": "body-saw-plank",
@@ -125,7 +142,13 @@
     ],
     "source_bytes": 1637231,
     "source_sha256": "d11ff567d510e5c0c7f5ad6fac9d0aa4a0c3795616d6d591d9a9978a84fef50b",
-    "provenance": "OpenAI ImageGen exec-05195704-15bb-4ac6-af85-9ba382e73bee.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-05195704-15bb-4ac6-af85-9ba382e73bee.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Forearm plank with shoulders above elbows and feet on sliders.",
+      "Slide backward so shoulders move behind elbows while the forearms stay planted."
+    ],
+    "accessible_description": "Forearm plank with shoulders above elbows and feet on sliders. Slide backward so shoulders move behind elbows while the forearms stay planted."
   },
   {
     "id": "stability-ball-stir-the-pot",
@@ -157,7 +180,13 @@
     ],
     "source_bytes": 1536396,
     "source_sha256": "deeb049ff91a017de9ea050fbbdf1b469375d971749762a42583f4dd3a4d3efa",
-    "provenance": "OpenAI ImageGen exec-ab90386b-eb9e-4772-8806-ded9e3aeb9fd.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-ab90386b-eb9e-4772-8806-ded9e3aeb9fd.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Plant the feet wide and rest forearms on the ball.",
+      "Move the ball in a small circle while keeping hips and feet steady."
+    ],
+    "accessible_description": "Plant the feet wide and rest forearms on the ball. Move the ball in a small circle while keeping hips and feet steady."
   },
   {
     "id": "stability-ball-rollout",
@@ -189,7 +218,13 @@
     ],
     "source_bytes": 1531541,
     "source_sha256": "87e98cd8342073f0f3920666ca3ef0da3485f05db9bbeef79532b58e33e28c52",
-    "provenance": "OpenAI ImageGen exec-e0fa5e87-cab6-48f4-8004-826b4e4e7d5d.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-e0fa5e87-cab6-48f4-8004-826b4e4e7d5d.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Begin tall on both knees with forearms on the ball.",
+      "Roll the ball forward, reaching with forearms while knees stay down."
+    ],
+    "accessible_description": "Begin tall on both knees with forearms on the ball. Roll the ball forward, reaching with forearms while knees stay down."
   },
   {
     "id": "plank-walkout",
@@ -221,7 +256,14 @@
     ],
     "source_bytes": 1228948,
     "source_sha256": "7cfe65c0a29ef2cbca6040b17926f02332416b0877f078978910397e1781cfaa",
-    "provenance": "OpenAI ImageGen exec-02247de8-b041-43de-a906-7c559ade51b8.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-02247de8-b041-43de-a906-7c559ade51b8.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Left to right",
+    "phase_captions": [
+      "Hinge to reach the floor.",
+      "Walk the hands forward.",
+      "Finish over the hands in high plank, then reverse the hand path."
+    ],
+    "accessible_description": "Hinge to reach the floor. Walk the hands forward. Finish over the hands in high plank, then reverse the hand path."
   },
   {
     "id": "plank-dumbbell-pull-through",
@@ -253,7 +295,13 @@
     ],
     "source_bytes": 1604085,
     "source_sha256": "882155cef9f87361c9d101c3b1cf4a834d19eb5f3ef3f75654913d8f5c86cf7c",
-    "provenance": "OpenAI ImageGen exec-5b26042f-7086-4f5e-a1e0-d36c2bb5a81a.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-5b26042f-7086-4f5e-a1e0-d36c2bb5a81a.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Plant both palms, feet wide, with a dumbbell beside one hand.",
+      "Use the opposite hand to drag the bell across the floor with the other palm planted."
+    ],
+    "accessible_description": "Plant both palms, feet wide, with a dumbbell beside one hand. Use the opposite hand to drag the bell across the floor with the other palm planted."
   },
   {
     "id": "bear-plank-shoulder-tap",
@@ -285,7 +333,13 @@
     ],
     "source_bytes": 1585842,
     "source_sha256": "2cb301efd7034566ac82effbd5a49f4df8c5f45f6cd099d2174320ba8a14938f",
-    "provenance": "OpenAI ImageGen exec-ad8dd90e-3c1e-4b44-9346-0000eebef88b.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-ad8dd90e-3c1e-4b44-9346-0000eebef88b.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Hover both bent knees and plant both hands.",
+      "Tap the opposite shoulder with one hand while both knees continue hovering."
+    ],
+    "accessible_description": "Hover both bent knees and plant both hands. Tap the opposite shoulder with one hand while both knees continue hovering."
   },
   {
     "id": "lateral-bear-crawl",
@@ -317,7 +371,14 @@
     ],
     "source_bytes": 1568936,
     "source_sha256": "703ecf50a9cd8eda613d981245f89afaf085c06503f97b98e67abd80c9523f5f",
-    "provenance": "OpenAI ImageGen exec-902947b6-f05d-42f7-9ea8-73602854cc6a.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-902947b6-f05d-42f7-9ea8-73602854cc6a.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Left to right",
+    "phase_captions": [
+      "Set a low bear hover.",
+      "Step sideways with one hand and the opposite foot.",
+      "Replant and stay facing forward as you continue sideways."
+    ],
+    "accessible_description": "Set a low bear hover. Step sideways with one hand and the opposite foot. Replant and stay facing forward as you continue sideways."
   },
   {
     "id": "half-kneeling-pallof-press",
@@ -349,7 +410,13 @@
     ],
     "source_bytes": 1590593,
     "source_sha256": "69e4d90f2ce640e2e78fea612da612ffbe87c72f6fe893d5f2c45cb27680acf4",
-    "provenance": "OpenAI ImageGen exec-e36f09ea-5c93-4aa6-9eea-0318d4700c80.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-e36f09ea-5c93-4aa6-9eea-0318d4700c80.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Left to right",
+    "phase_captions": [
+      "Hold the handle at the sternum with one knee grounded and the cable at your side.",
+      "Press forward at chest height without turning toward the tower."
+    ],
+    "accessible_description": "Hold the handle at the sternum with one knee grounded and the cable at your side. Press forward at chest height without turning toward the tower."
   },
   {
     "id": "pallof-press-overhead-reach",
@@ -381,7 +448,14 @@
     ],
     "source_bytes": 1373824,
     "source_sha256": "f303e045cb9d970d8226916a1a7fdeea1c44def55ce51ca18bb8cd16e7c7d3a2",
-    "provenance": "OpenAI ImageGen exec-5220e44a-7f8c-4736-8ca0-275f45312683.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-5220e44a-7f8c-4736-8ca0-275f45312683.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Left to right",
+    "phase_captions": [
+      "Grip the D handle at the sternum.",
+      "Press straight ahead against the sideways cable pull.",
+      "Reach the same handle overhead with ribs level."
+    ],
+    "accessible_description": "Grip the D handle at the sternum. Press straight ahead against the sideways cable pull. Reach the same handle overhead with ribs level."
   },
   {
     "id": "stability-ball-plank-knee-tuck",
@@ -413,7 +487,13 @@
     ],
     "source_bytes": 1508166,
     "source_sha256": "425c8969432bef3133df9a240efe6f7397493fdc3149f5e661a0cd0d9cf955ea",
-    "provenance": "OpenAI ImageGen exec-a3a782d8-e0a8-4a8d-bd4e-30f37f3e88b9.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-a3a782d8-e0a8-4a8d-bd4e-30f37f3e88b9.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Hold high plank with shins on the ball and both palms underneath shoulders.",
+      "Roll the ball forward by drawing both knees in while palms stay planted."
+    ],
+    "accessible_description": "Hold high plank with shins on the ball and both palms underneath shoulders. Roll the ball forward by drawing both knees in while palms stay planted."
   },
   {
     "id": "side-plank-reach-through",
@@ -445,7 +525,13 @@
     ],
     "source_bytes": 1511134,
     "source_sha256": "53eb5d27ebab735237761aea678d51a29d46e50edb7215a6dfff81e3c313b8e5",
-    "provenance": "OpenAI ImageGen exec-9de95fc4-0ad2-4e63-b6ca-d40607ac6902.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-9de95fc4-0ad2-4e63-b6ca-d40607ac6902.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Open the chest with the free arm reaching up from side plank.",
+      "Thread the upper arm under the ribs while hips and lower forearm stay in position."
+    ],
+    "accessible_description": "Open the chest with the free arm reaching up from side plank. Thread the upper arm under the ribs while hips and lower forearm stay in position."
   },
   {
     "id": "side-plank-leg-raise",
@@ -477,7 +563,13 @@
     ],
     "source_bytes": 1511620,
     "source_sha256": "ebdec67b150b3f9e90eb5a54125ecb7a6a04396139cc7e2b3c943c2e9e5d02c1",
-    "provenance": "OpenAI ImageGen exec-678ed26e-15c3-4940-a40e-5c9f863794b2.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-678ed26e-15c3-4940-a40e-5c9f863794b2.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Stack long legs in forearm side plank.",
+      "Lift the upper leg, keeping the lower foot and forearm planted."
+    ],
+    "accessible_description": "Stack long legs in forearm side plank. Lift the upper leg, keeping the lower foot and forearm planted."
   },
   {
     "id": "star-side-plank",
@@ -509,7 +601,12 @@
     ],
     "source_bytes": 1560360,
     "source_sha256": "6963f4bc2d4b117746a146dc7089375218fdbf582d8c9fab40ea33abf2f31ddc",
-    "provenance": "OpenAI ImageGen exec-8a5a7b19-aa58-4a5f-acc7-25a94e06df6e.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-8a5a7b19-aa58-4a5f-acc7-25a94e06df6e.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Single hold",
+    "phase_captions": [
+      "One hand and the bottom foot support the side plank while the upper arm and leg extend into a star."
+    ],
+    "accessible_description": "One hand and the bottom foot support the side plank while the upper arm and leg extend into a star."
   },
   {
     "id": "kneeling-cable-woodchop",
@@ -541,7 +638,13 @@
     ],
     "source_bytes": 1744433,
     "source_sha256": "609cbc2bffdabd450a16433870990b728953d3ec3a5ef488e6890f5500c3874d",
-    "provenance": "OpenAI ImageGen exec-eee5fb7d-9080-492c-91c3-991e77c56319.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-eee5fb7d-9080-492c-91c3-991e77c56319.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Left to right",
+    "phase_captions": [
+      "Tall kneeling, hold the high cable outside the nearer shoulder.",
+      "Sweep the handle diagonally across toward the far hip."
+    ],
+    "accessible_description": "Tall kneeling, hold the high cable outside the nearer shoulder. Sweep the handle diagonally across toward the far hip."
   },
   {
     "id": "low-to-high-cable-lift",
@@ -573,7 +676,13 @@
     ],
     "source_bytes": 1252288,
     "source_sha256": "fd5974203ea3147b058733799ddd58178b4db6c9b4feca0ba0b8da6eaf71296f",
-    "provenance": "OpenAI ImageGen exec-ce906fc4-75ff-4dc3-9e71-c82770e252f1.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-ce906fc4-75ff-4dc3-9e71-c82770e252f1.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Left to right",
+    "phase_captions": [
+      "Hold the low cable near the tower-side hip.",
+      "Reach up and across the torso toward the far shoulder as the feet pivot."
+    ],
+    "accessible_description": "Hold the low cable near the tower-side hip. Reach up and across the torso toward the far shoulder as the feet pivot."
   },
   {
     "id": "dumbbell-side-bend",
@@ -605,7 +714,13 @@
     ],
     "source_bytes": 1126664,
     "source_sha256": "a9b91e659efbab16ab6070564f98950ef60d2cad6720be51f2e1389b7fbf530d",
-    "provenance": "OpenAI ImageGen exec-a1cff16a-3f70-499e-bc02-de4ecbeca344.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-a1cff16a-3f70-499e-bc02-de4ecbeca344.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Left to right",
+    "phase_captions": [
+      "Stand tall with one dumbbell hanging beside the thigh.",
+      "Bend toward that same dumbbell while both feet remain planted."
+    ],
+    "accessible_description": "Stand tall with one dumbbell hanging beside the thigh. Bend toward that same dumbbell while both feet remain planted."
   },
   {
     "id": "supine-windshield-wiper-strength",
@@ -637,7 +752,13 @@
     ],
     "source_bytes": 1795123,
     "source_sha256": "6a72e3ef199d2362bb2c61dea7da21e49ec811980ac5fda7fdaa193a1c924298",
-    "provenance": "OpenAI ImageGen exec-f5e6e08b-2984-4cec-9c32-aaa7d44f4985.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-f5e6e08b-2984-4cec-9c32-aaa7d44f4985.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Hold both bent legs together over the hips, shoulders grounded.",
+      "Lower the bent legs together to the side while feet stay suspended and shoulders stay down."
+    ],
+    "accessible_description": "Hold both bent legs together over the hips, shoulders grounded. Lower the bent legs together to the side while feet stay suspended and shoulders stay down."
   },
   {
     "id": "flutter-kick",
@@ -669,7 +790,13 @@
     ],
     "source_bytes": 1816664,
     "source_sha256": "b0f5e157e52d0691ff9a91c288defa527b45d7d2792f54f4187e4a9bc22e8080",
-    "provenance": "OpenAI ImageGen exec-462a4fd0-c4a1-4f43-ae6e-c9e75eeef7e6.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-462a4fd0-c4a1-4f43-ae6e-c9e75eeef7e6.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Hover both long legs with the nearer leg higher.",
+      "Change which leg is higher with a small vertical kick."
+    ],
+    "accessible_description": "Hover both long legs with the nearer leg higher. Change which leg is higher with a small vertical kick."
   },
   {
     "id": "scissor-kick",
@@ -701,7 +828,13 @@
     ],
     "source_bytes": 2022994,
     "source_sha256": "47ddc5d9afe58043d7dd30be9cf1bceeafbf95af31127a03468117d163033446",
-    "provenance": "OpenAI ImageGen exec-366288ea-1b6b-4162-94f0-637e41871e7c.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-366288ea-1b6b-4162-94f0-637e41871e7c.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Open both hovering legs sideways.",
+      "Cross the shins above the mat, then open again and reverse which leg crosses on top."
+    ],
+    "accessible_description": "Open both hovering legs sideways. Cross the shins above the mat, then open again and reverse which leg crosses on top."
   },
   {
     "id": "seated-knee-tuck",
@@ -733,7 +866,13 @@
     ],
     "source_bytes": 1405095,
     "source_sha256": "254a787373c5467b761def4c407ee93a8fb8dd2e8e5713eefbcc3f0c4ddece6e",
-    "provenance": "OpenAI ImageGen exec-dcab6383-57f6-4756-a8e3-7779ba8c9ee6.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-dcab6383-57f6-4756-a8e3-7779ba8c9ee6.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Balance on the hips with hands lightly supported and legs extended.",
+      "Draw both knees toward the chest with feet off the mat."
+    ],
+    "accessible_description": "Balance on the hips with hands lightly supported and legs extended. Draw both knees toward the chest with feet off the mat."
   },
   {
     "id": "toe-touch-crunch",
@@ -765,7 +904,13 @@
     ],
     "source_bytes": 1420372,
     "source_sha256": "01d84d7dcdae727e420a94ab1ab0c8252672e56da391709fe445da3649a97193",
-    "provenance": "OpenAI ImageGen exec-47f177d4-3843-4b21-b1a2-41f0f80de387.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-47f177d4-3843-4b21-b1a2-41f0f80de387.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Raise both legs near vertical and reach hands upward.",
+      "Curl the shoulder blades off the floor, reaching fingers toward the toes."
+    ],
+    "accessible_description": "Raise both legs near vertical and reach hands upward. Curl the shoulder blades off the floor, reaching fingers toward the toes."
   },
   {
     "id": "weighted-floor-crunch",
@@ -797,7 +942,13 @@
     ],
     "source_bytes": 1917736,
     "source_sha256": "b21e7200c09591bf1aa3447f0c9f2e770f7aecc10d0d4f5642dd9e2e567a84f0",
-    "provenance": "OpenAI ImageGen exec-187ec695-7801-40fc-a471-033b24d50761.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-187ec695-7801-40fc-a471-033b24d50761.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Hold one plate at the chest with feet flat and shoulders down.",
+      "Curl shoulders up a short distance without moving the plate or raising the pelvis."
+    ],
+    "accessible_description": "Hold one plate at the chest with feet flat and shoulders down. Curl shoulders up a short distance without moving the plate or raising the pelvis."
   },
   {
     "id": "hanging-rotational-knee-raise",
@@ -829,7 +980,13 @@
     ],
     "source_bytes": 1564051,
     "source_sha256": "4166c50f02cfbeea51491abf122dd08dc9dd00efff376f0e573edef63c108502",
-    "provenance": "OpenAI ImageGen exec-171edcb1-1188-4632-94dd-585600d41881.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-171edcb1-1188-4632-94dd-585600d41881.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Left to right",
+    "phase_captions": [
+      "Hang steadily from the bar with straight arms and feet clear.",
+      "Draw both knees up to one side in a controlled pelvic turn."
+    ],
+    "accessible_description": "Hang steadily from the bar with straight arms and feet clear. Draw both knees up to one side in a controlled pelvic turn."
   },
   {
     "id": "l-sit",
@@ -861,7 +1018,12 @@
     ],
     "source_bytes": 1120123,
     "source_sha256": "8a61c197c7b1323c6df4d910a4e90cb94f8d17e8cb0e6ba525b3ed83993aedfe",
-    "provenance": "OpenAI ImageGen exec-e7f77be4-5c04-4706-a7da-257f9418749b.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-e7f77be4-5c04-4706-a7da-257f9418749b.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Single hold",
+    "phase_captions": [
+      "Press through straight arms on the bars while both long legs hover horizontally."
+    ],
+    "accessible_description": "Press through straight arms on the bars while both long legs hover horizontally."
   },
   {
     "id": "tuck-l-sit",
@@ -893,7 +1055,12 @@
     ],
     "source_bytes": 1233199,
     "source_sha256": "319bbf217c277abf2a7c0e6ea2c2cea5b41e190121bef37384dda8ffa364f4b3",
-    "provenance": "OpenAI ImageGen exec-d65270db-8570-4fa2-8448-d98fba131a7c.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-d65270db-8570-4fa2-8448-d98fba131a7c.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Single hold",
+    "phase_captions": [
+      "Press through straight arms on the bars while bent knees tuck and both feet hover."
+    ],
+    "accessible_description": "Press through straight arms on the bars while bent knees tuck and both feet hover."
   },
   {
     "id": "prone-trunk-extension",
@@ -925,7 +1092,13 @@
     ],
     "source_bytes": 1746365,
     "source_sha256": "5f74b61cdc359d880b08ce9fcb95d577505de469a4aae6b43a3700460fa8cb64",
-    "provenance": "OpenAI ImageGen exec-8da0d3fa-e627-4424-ba04-2f81addc54a2.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-8da0d3fa-e627-4424-ba04-2f81addc54a2.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Lie face down on a mat with legs and pelvis supported.",
+      "Lift the chest a short distance without lifting the legs."
+    ],
+    "accessible_description": "Lie face down on a mat with legs and pelvis supported. Lift the chest a short distance without lifting the legs."
   },
   {
     "id": "alternating-superman",
@@ -957,7 +1130,13 @@
     ],
     "source_bytes": 1743134,
     "source_sha256": "07d552d4253ac446411f09a9be665730ba0fa5b23b4bc4bb62a19a130ca96009",
-    "provenance": "OpenAI ImageGen exec-e823e0ad-7aa5-430f-82d1-01a603c79ccb.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-e823e0ad-7aa5-430f-82d1-01a603c79ccb.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Lift one arm and the opposite leg with the pelvis supported.",
+      "Lower, then switch to the other diagonal."
+    ],
+    "accessible_description": "Lift one arm and the opposite leg with the pelvis supported. Lower, then switch to the other diagonal."
   },
   {
     "id": "sorensen-hold",
@@ -989,7 +1168,12 @@
     ],
     "source_bytes": 1172255,
     "source_sha256": "625f83d42cd0aeeb211e35fe60f311fb2c2a0ee2c04ddf5ea693d6d856b66d62",
-    "provenance": "OpenAI ImageGen exec-2618915c-bfdc-48bb-85e3-3223d82c9a57.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-2618915c-bfdc-48bb-85e3-3223d82c9a57.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Single hold",
+    "phase_captions": [
+      "Keep the unsupported torso horizontal with pelvis supported and ankles secured to the bench."
+    ],
+    "accessible_description": "Keep the unsupported torso horizontal with pelvis supported and ankles secured to the bench."
   },
   {
     "id": "banded-bird-dog",
@@ -1021,7 +1205,13 @@
     ],
     "source_bytes": 1459325,
     "source_sha256": "ed75562c31bf61176b7d5955312318d7c83c234be33a1f667c8f437d5400e496",
-    "provenance": "OpenAI ImageGen exec-faa636fa-62f7-43a4-a821-c067d4f863fd.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-faa636fa-62f7-43a4-a821-c067d4f863fd.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Set the band between one hand and the opposite foot in quadruped.",
+      "Reach the connected limbs apart while the other palm and knee remain planted."
+    ],
+    "accessible_description": "Set the band between one hand and the opposite foot in quadruped. Reach the connected limbs apart while the other palm and knee remain planted."
   },
   {
     "id": "prone-swimmer",
@@ -1053,7 +1243,13 @@
     ],
     "source_bytes": 1853374,
     "source_sha256": "7dc0d61c29063b8a2b9000a4d0dc7f9e83f4c05fb317475ffaff45395639a4d1",
-    "provenance": "OpenAI ImageGen exec-81c85c6d-de30-4175-86c5-f26465f045d6.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-81c85c6d-de30-4175-86c5-f26465f045d6.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Lie prone with arms extended ahead and legs supported by the mat.",
+      "Sweep both long arms around to the hips with the torso steady."
+    ],
+    "accessible_description": "Lie prone with arms extended ahead and legs supported by the mat. Sweep both long arms around to the hips with the torso steady."
   },
   {
     "id": "pike-push-up",
@@ -1085,7 +1281,13 @@
     ],
     "source_bytes": 1532110,
     "source_sha256": "c12b407aa1e9d105e0a9ed370ef39cdb3c17c066f133513dd4bf6929f719bc26",
-    "provenance": "OpenAI ImageGen exec-c727587e-5048-47b4-9336-b15f4ab8c5c4.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-c727587e-5048-47b4-9336-b15f4ab8c5c4.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Raise hips into a pike with arms straight.",
+      "Bend elbows to lower head toward the floor without bearing weight through it."
+    ],
+    "accessible_description": "Raise hips into a pike with arms straight. Bend elbows to lower head toward the floor without bearing weight through it."
   },
   {
     "id": "doorframe-row",
@@ -1117,7 +1319,13 @@
     ],
     "source_bytes": 1706285,
     "source_sha256": "f25f52bd65690398ef45f33f0996706d7333260b507c7fa9f70322ef5c017096",
-    "provenance": "OpenAI ImageGen exec-1bf3bc2c-659e-4bad-8f3b-38df01f26e88.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-1bf3bc2c-659e-4bad-8f3b-38df01f26e88.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Left to right",
+    "phase_captions": [
+      "Lean back with arms extended and feet secure at the fixed support.",
+      "Pull the chest toward the same handholds, keeping the trunk in line."
+    ],
+    "accessible_description": "Lean back with arms extended and feet secure at the fixed support. Pull the chest toward the same handholds, keeping the trunk in line."
   },
   {
     "id": "bodyweight-triceps-extension",
@@ -1149,6 +1357,87 @@
     ],
     "source_bytes": 1532610,
     "source_sha256": "a2f69503ff27c199b2ee3715820986c633f2139f7236f80a4cd0e7c2d228119d",
-    "provenance": "OpenAI ImageGen exec-89a18fa6-d087-472f-a7a1-476cb1831a10.png with approved Bulgarian split squat and athlete sheet"
+    "provenance": "OpenAI ImageGen exec-89a18fa6-d087-472f-a7a1-476cb1831a10.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Lean on the fixed counter with elbows straight.",
+      "Flex elbows and approach the counter with the forehead without sagging."
+    ],
+    "accessible_description": "Lean on the fixed counter with elbows straight. Flex elbows and approach the counter with the forehead without sagging."
+  },
+  {
+    "id": "isometric-towel-curl",
+    "name": "Isometric towel curl",
+    "batch": "H-equipment",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Both soles pin one nonelastic towel, palms face up and elbows hold their angle. No load or band resistance is implied.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 19,
+      "mechanics": 20,
+      "identity": 9,
+      "composition": 5
+    },
+    "score_total": 96,
+    "asset": "assets/guide_isometric_towel_curl.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 38186,
+    "sha256": "71d5322e537492ca005b31fc0cfdbf3867d791734c7716207fd2fee8fee4bb7b",
+    "source": "source/isometric-towel-curl.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1562871,
+    "source_sha256": "ccaad119516353b0ea7ec64852055762a30a81ad3816a6afddf9b609d528b634",
+    "provenance": "OpenAI ImageGen exec-91c047d6-046d-4f0c-adb8-44063b82a141.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Single hold",
+    "phase_captions": [
+      "Stand on the middle of one towel and hold both taut ends at elbow height without moving."
+    ],
+    "accessible_description": "Stand on the middle of one towel and hold both taut ends at elbow height without moving."
+  },
+  {
+    "id": "plate-push-up",
+    "name": "Weighted push-up (plate)",
+    "batch": "H-equipment",
+    "status": "author-reviewed; owner approval pending",
+    "review": "Corrected the plate position toward upper back and kept a visible helper at the rim. Both phases show stable foot and hand support. Safe loading and removal remain in the guide.",
+    "scores": {
+      "anatomy": 24,
+      "rendering": 19,
+      "consistency": 18,
+      "mechanics": 19,
+      "identity": 9,
+      "composition": 4
+    },
+    "score_total": 93,
+    "asset": "assets/guide_plate_push_up.webp",
+    "dimensions": [
+      1200,
+      800
+    ],
+    "webp_quality": 84,
+    "bytes": 51584,
+    "sha256": "df11ce74ba818577e39d094be79bf1aa26edb1234d1d7dc6375c0792f0d969fc",
+    "source": "source/plate-push-up.png",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1722868,
+    "source_sha256": "a05c388f125542c0ff4a01c4ed918f7ffeddd6503442fc0955729281620418ce",
+    "provenance": "OpenAI ImageGen exec-bb6ad35e-3e1a-4dc1-83dd-1c9ce0d5a5cb.png with approved Bulgarian split squat and athlete sheet",
+    "reading_order": "Top to bottom",
+    "phase_captions": [
+      "Hold straight-arm plank with one plate resting flat across the upper back while a helper steadies it.",
+      "Lower the whole body with elbows bent while the plate remains secure."
+    ],
+    "accessible_description": "Hold straight-arm plank with one plate resting flat across the upper back while a helper steadies it. Lower the whole body with elbows bent while the plate remains secure."
   }
 ]
