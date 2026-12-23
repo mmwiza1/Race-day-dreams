@@ -437,13 +437,21 @@ class SharedBoulderingCoordinator(
     fun discardDraft() {
         generation++
         scope.launch {
-            persistJob?.cancelAndJoin()
-            withContext(io) {
-                repository.clearDraft()
-                season.reconcileClimbing(repository.sessions(), null)
+            try {
+                persistJob?.cancelAndJoin()
+                withContext(io) {
+                    repository.clearDraft()
+                    season.reconcileClimbing(repository.sessions(), null)
+                }
+                mutable.update { it.copy(draft = null, message = "Unsaved session discarded.") }
+                showSeason()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                mutable.update {
+                    it.copy(error = "The session could not be discarded. It is still saved.")
+                }
             }
-            mutable.update { it.copy(draft = null, message = "Unsaved session discarded.") }
-            showSeason()
         }
     }
 
@@ -473,7 +481,15 @@ class SharedBoulderingCoordinator(
     fun setGradeSystem(system: GradeSystem) {
         generation++
         mutable.update { it.copy(gradeSystem = system) }
-        scope.launch { withContext(io) { repository.gradeSystem(system) } }
+        scope.launch {
+            try {
+                withContext(io) { repository.gradeSystem(system) }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                mutable.update { it.copy(error = "Your choice of grades was not saved.") }
+            }
+        }
         preferScale(null)
     }
 

@@ -1,5 +1,6 @@
 package org.racedaydreams.coach.application
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -9,6 +10,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import org.racedaydreams.domain.diagnostics.*
 import org.racedaydreams.domain.preparation.PreparationDiscipline
 import org.racedaydreams.domain.preparation.PreparationPreference
 import org.racedaydreams.domain.preparation.PreparationPreferences
@@ -36,15 +38,14 @@ class PreparationSettingsCoordinator(
     val preference: StateFlow<PreparationPreference?> = mutablePreference.asStateFlow()
 
     fun refresh() {
-        scope.launch {
-            val value = withContext(io) { PreparationPreferences.read(settings) }
-            mutablePreference.value = value
+        attempt("read") {
+            mutablePreference.value = withContext(io) { PreparationPreferences.read(settings) }
         }
     }
 
     fun setPreference(value: PreparationPreference) {
         mutablePreference.value = value
-        scope.launch {
+        attempt("save_preference") {
             withContext(io) { mutex.withLock { PreparationPreferences.write(settings, value) } }
         }
     }
@@ -68,7 +69,7 @@ class PreparationSettingsCoordinator(
         }
 
     fun save(progress: PreparationProgress) {
-        scope.launch {
+        attempt("save_progress") {
             withContext(io) {
                 mutex.withLock { PreparationProgressStore.write(settings, progress) }
             }
@@ -80,7 +81,7 @@ class PreparationSettingsCoordinator(
      * removed or past workout's progress is dropped. Bounded: at most one record exists.
      */
     fun cleanup(liveKeys: Set<String>) {
-        scope.launch {
+        attempt("tidy") {
             withContext(io) {
                 mutex.withLock {
                     PreparationProgressStore.clearUnless(
@@ -89,6 +90,28 @@ class PreparationSettingsCoordinator(
                         liveKeys,
                     )
                 }
+            }
+        }
+    }
+
+    /**
+     * These are conveniences that run behind the screens. The database can close under them while
+     * the app's data is being reset, so a failure is recorded and must never end the app.
+     */
+    private fun attempt(stage: String, block: suspend () -> Unit) {
+        scope.launch {
+            try {
+                block()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Diagnostics.record(
+                    DiagnosticSubsystem.PREPARATION,
+                    "settings",
+                    DiagnosticOutcome.FAILED,
+                    stage = stage,
+                    error = error,
+                )
             }
         }
     }

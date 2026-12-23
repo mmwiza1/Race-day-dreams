@@ -64,3 +64,10 @@ Original texts: technical audit `619465d6:docs/post-0.26-product-assurance/`, in
 | --- | --- | --- | --- |
 | PM31-12 | Low | The Calendar and the widget could disagree about which strength session a day's link opened | Fixed; one shared rule |
 | PM31-13 | Low | The handover said a Linux task type-checks iPhone Kotlin. That task is skipped on Linux, so nothing was checked | Corrected; the native compiler now does it, see CONTINUE_CODEX.md |
+
+## Found during 14E
+
+| Ref | Sev. | Problem | Status |
+| --- | --- | --- | --- |
+| PM31-14 | Medium | Tidying warm-up progress in the background had no error handling. If the app's data was being reset at that moment, the app could crash. Older than 0.31; found by CI on Android 16. Discarding a climb and choosing grades had the same gap | Fixed. Failures are recorded or shown; `PreparationSettingsFailureTest` fails on the old code |
+| PM31-15 | Low | The widget preview could keep old text after a system setting changed. Found by lint | Fixed |
