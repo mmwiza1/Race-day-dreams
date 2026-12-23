@@ -115,10 +115,30 @@ jobs:
             sharedHealth/build/test-results/
             sharedStorage/build/test-results/
 
+  ios-evidence:
+    # Owner policy (0.31): a merge alone does not invalidate a passed test. Only main looks for
+    # evidence; pull requests, tags and manual runs always run the suite. Any doubt runs it too.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      reuse: ${{ steps.find.outputs.reuse }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Test the evidence rules
+        run: python3 scripts/test-ios-evidence.py
+      - name: Look for a passed simulator suite on the same iOS source
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/ios-evidence.py --repository "$GITHUB_REPOSITORY"
+
   apple-shared:
     # The iOS app shares this code: verify it on every PR to main, on main itself and on demand.
     # A manual optimised-Android run tests Android packaging only.
-    if: ${{ !inputs.optimised_android }}
+    # On main, a suite that already passed on the same iOS source is not repeated (ios-evidence).
+    needs: ios-evidence
+    if: ${{ !cancelled() && !inputs.optimised_android && needs.ios-evidence.outputs.reuse != 'true' }}
     # Intel runs 48860033861 attempts 1 and 2 hit the simulator UI limit with
     # event-loop, launch and termination delays. Use the native arm64 simulator.
     permissions:
