@@ -1,0 +1,86 @@
+[
+  {
+    "key": "sled-rope-pull",
+    "candidate": 1,
+    "batch": "stations",
+    "source": "source/sled-rope-pull.png",
+    "origin": "exec-8cf54d97-e57f-4b3b-b9f6-cd801012f782.png",
+    "asset": "assets/guide_sled_rope_pull.webp",
+    "bytes": 35604,
+    "sha256": "b0693de8e9bfdeec522eca7bbec5f05ed51214946c8386dfcee670bbdfe783df",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Staggered stance, staggered grip and distinct free tail. Single pull phase. Alternate the reaching arm in practice.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "farmers-carry-kettlebells",
+    "candidate": 11,
+    "batch": "stations",
+    "source": "source/farmers-carry-kettlebells.png",
+    "origin": "exec-f8074e1e-74fe-46b2-909e-0e6c79496a3d.png",
+    "asset": "assets/guide_farmers_carry_kettlebells.webp",
+    "bytes": 43960,
+    "sha256": "3a3235e0948cc6d499cb74074a63ade8ace4ce387a22245992384647d5fd3b50",
+    "scores": [
+      24,
+      19,
+      19,
+      19,
+      9,
+      4
+    ],
+    "total": 94,
+    "review": "Two equal bells stay beside thighs through visible heel lift and stride.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "sandbag-walking-lunge",
+    "candidate": 25,
+    "batch": "stations",
+    "source": "source/sandbag-walking-lunge.png",
+    "origin": "exec-26dba024-e5a0-47af-aa2e-dc13422b067e.png",
+    "asset": "assets/guide_sandbag_walking_lunge.webp",
+    "bytes": 42400,
+    "sha256": "f48087b3bf4598e1f07d69471753ee8de0f258f32476f7421bf1b188c72ad06b",
+    "scores": [
+      23,
+      19,
+      19,
+      18,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Rear knee contact and bag across both shoulders. Right panel shows pass-through, not a required high knee. Stand fully between lunges.",
+    "status": "provisional owner review pending"
+  },
+  {
+    "key": "burpee-broad-jump",
+    "candidate": 37,
+    "batch": "stations",
+    "source": "source/burpee-broad-jump.png",
+    "origin": "exec-80353f00-8a86-4d33-97cc-dbf705ca8402.png",
+    "asset": "assets/guide_burpee_broad_jump.webp",
+    "bytes": 50580,
+    "sha256": "a5ee204b2c1ae9060424fe1de27999304699c2398d57cabd50faa4babe54686f",
+    "scores": [
+      23,
+      19,
+      18,
+      19,
+      9,
+      4
+    ],
+    "total": 92,
+    "review": "Read across then down. Floor contact, gather, forward flight and two-foot landing visible. Side angle superimposes feet.",
+    "status": "provisional owner review pending"
+  }
+]

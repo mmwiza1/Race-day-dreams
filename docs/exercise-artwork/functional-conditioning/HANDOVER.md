@@ -1,3 +1,13 @@
 # Functional conditioning preparation
 
 Draft only, based on main 24f510c7. [Stations and sources](STATIONS.md). PR #87 remains separate. No runtime changes, approval, CI, merge or release. Recheck the catalogue against integration main before assigning IDs. Keep all research and review materials outside app resources.
+
+## Review order
+
+1. [Audit and exercise specifications](register.tsv) cover 1–100, 101–140 and discovery 141–145 in owner order. Filter disposition for new identities, configuration, alias, guide, other name or sufficient. Filter source for the owning Kotlin module or sibling proposal. Search contains suggested terms to normalise and check for ambiguity. Retain every existing name, ID, alias and history. [Effort contract](EFFORTS.md) and [programme notes](PROGRAMMES.md) specify the shared fields.
+2. [Station cards](sheets/stations-card.webp) and [full sheet](sheets/stations-full.webp) read across then down. Inspect [individual assets](assets/) and [review register](artwork.json). Scores follow PR #87 anatomy /25, rendering /20, consistency /20, mechanics /20, identity /10 and composition /5. Require ≥90 overall and ≥80% on every axis. Author checks only. ImageGen sources use the Bulgarian split squat reference. Keep source PNGs and sheets out of packages.
+3. This checkpoint covers four station illustrations, 172,544 WebP bytes. Retain existing generic SkiErg, high push, strap drag, row, dumbbell carry and wall-ball guides. The wall-ball release needs reception text. Pending art entries remain blocked for visual integration.
+
+Static extraction found 220 original IDs and 28 focused, 54 additions 024, 9 mobility 024, 49 mobility 025, 15 additions 025 and 7 preparation 026. Five hidden legacy keys remain resolvable. The 145 candidates touch 32 distinct production IDs plus the PR #87 drag. 86 new, 34 configurations, 10 alternate names, 6 sufficient, 5 alias improvements and 4 guide changes yield 59 avoided extra identities. Project 382 + 47 + 86 = 515 stored definitions, 510 offered if only the existing five remain hidden. No migration or historical relabelling.
+
+Integrate only after owner approval. Recheck catalogue, metadata, normalised aliases, equipment alternatives, side and load conventions and IDs against both branches. Confirm each approved fine map agrees with coarse targets. ExerciseCatalog additions must feed existing lookup and shared guide paths. Test old saves and backups, configuration round trips, search ambiguity, Android and iOS cards and full detail, exclusions, record comparability and packages in a later authorised integration. Never package the research folder.
