@@ -151,7 +151,7 @@ public final class BodyMeasurementsRepositoryTest extends AndroidTestCase {
         var envelope = new JSONObject(output.toString("UTF-8"));
         envelope.remove(
                 "integrity"); // backups before 0.27 and edited fixtures carry no integrity value
-        assertEquals(16, envelope.getInt("version"));
+        assertEquals(17, envelope.getInt("version"));
         manager.restoreFrom(new java.io.ByteArrayInputStream(output.toByteArray()));
         assertEquals(before, body.heights(20, 0));
         assertEquals(preferences, body.preferences());
@@ -226,7 +226,7 @@ public final class BodyMeasurementsRepositoryTest extends AndroidTestCase {
         db.setVersion(17);
         helper.close();
         db = helper.getWritableDatabase();
-        assertEquals(23, db.getVersion());
+        assertEquals(24, db.getVersion());
         assertEquals(Immutable.list(w), body.weights());
         assertTrue(new SqliteAchievementsRepository(getContext()).celebrations());
         assertFalse(body.preferences().proteinEnabled());

@@ -81,6 +81,7 @@
     "wellbeing_check_ins": "A check-in"
   },
   "notSeeded": {
+    "workout_structures": "New in 0.34: the previous release has no such table, so it must start empty",
     "preserved_best_efforts": "Only a restore of an older backup writes it.",
     "gym_rest_timers": "A running rest timer lasts minutes; an update restarts the app and ends it.",
     "strength_programme_current": "Only one kind of programme can be current. The seed keeps the older kind, so a second, smaller seed in verify-android-upgrade.sh covers this one.",
