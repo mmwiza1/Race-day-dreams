@@ -3,7 +3,7 @@
 | Problem | Cause | Status |
 | --- | --- | --- |
 | Android 15 test crash seen in 0.30 | 23 test files closed and deleted the database, then a late background read reopened it in between | **Fixed.** `TestDatabase.reset` holds the lock readers need, and fails if any file is left. `TestDatabaseTest` forces the race |
-| Apple dark recording test stalled twice on `main` (0.28) | Not known. It is the same steps as the light test, which passed. It has passed since without a change | Open. CI now keeps a screenshot and the app log if it stalls |
+| Apple recording test stalls: 0.23, 0.28, and 23 and 24 December 2026 | Not known. After "Return to recording" the simulator waits 60 s per tap for "App animations complete". **Not only dark:** run 51450432508 stalled in light mode while dark passed. In the runs checked, the older banner version has never stalled, so the iOS 26 tab-bar return control is the first thing to examine | Open. It has always passed later without a change. CI keeps a screenshot and app log; this session could not download them (blocked host) |
 | Apple taps lost after a flick | The list was still moving | Fixed in 0.29 (`scrollOn` ends at rest) |
 | Apple jobs cancelled | GitHub had no free Mac. Not a test failure | Re-run on the same commit; tell it apart in the 14E summary |
 | Gradle download timeout, HTTP 429 | Outside services | **Mitigated.** Downloads only are retried, never tests |

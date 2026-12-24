@@ -11,7 +11,7 @@ mandatory checks pass. No approval stops between checkpoints. `[skip ci]` until 
 | 17D | Progression, plateau, achievement, running, bouldering, Gym Now | Done |
 | 17E | Goal screens inside Strength and Progress, both platforms | Done |
 | 17F | Before and after simulations, regressions, consolidated validation | Done |
-| 17G | Signed 48 to 49, merge, publish | |
+| 17G | Signed 48 to 49, merge, publish | Done: `PUBLICATION_EVIDENCE.md` |
 
 Not in scope: circuits, supersets, rep ladders, multi-metric logging (0.34) and HYROX coaching (0.35).
 
@@ -80,7 +80,7 @@ Not in scope: circuits, supersets, rep ladders, multi-metric logging (0.34) and 
 Results, five corrections and the regression map: `17F-SIMULATIONS-AND-VALIDATION.md`. Shared, storage, health, interface and domain
 suites passed and the iPhone sources type-check. The Android and Mac jobs run once in 17G.
 
-## 17G: release preparation
+## 17G: release
 
 - Running the storage tests on an emulator before the full checks found a defect from 17B: a **new** Android install did not create
   the `strength_goals` table, because the new step was added to updates but not to first installs. Goals and backups would have
@@ -91,3 +91,4 @@ suites passed and the iPhone sources type-check. The Android and Mac jobs run on
 - First consolidated run (`13f069221`): 1,030 of 1,031 Android tests passed on each of Android 9, 15 and 16. The one failure was the same
   everywhere: `StrengthGoals` had no equality, so reading unchanged goals counted as a change and would have redrawn screens. Fixed
   in the class; the test failed before and passes after.
+- **Published** as 0.33.0-test1 / 49 on 24 December 2026. Evidence: `PUBLICATION_EVIDENCE.md`.

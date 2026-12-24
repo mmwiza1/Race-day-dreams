@@ -24,19 +24,19 @@ The real decision, download and checks ran on GitHub without publishing.
 - Both platforms were accepted. Finding, downloading and checking everything took 28 seconds.
 - The same search refused the 0.32 files, because the build rules had changed since.
 
-## Expected saving for each release
+## Measured saving
 
-| | 0.32 | Expected |
-| --- | --- | --- |
+| | 0.32, built again | 0.33, reused |
+| --- | ---: | ---: |
 | Linux minutes building again on `main` | 16.5 | 0 |
 | Mac minutes building again on `main` | 42.5 | 0 |
-| Merge to published, when nothing fails | about 46 minutes | about 7 to 8 minutes |
+| All runner minutes on `main` | 66 | 8 |
+| Merge to published | about 46 minutes | 7 minutes |
 
-"Expected" adds the measured job times and allows about a minute to copy the files into the `main` run, which has not been
-measured yet. It applies when both platforms are reused; the tests must also be reused, as they were in 0.32. If only one
-platform changed, only that one is built. Replace these numbers with real ones after the next release.
+Both releases also reused their tests. If only one platform changed, only that one is built.
 
-## Not proven yet
+## First real release
 
-The copy into the `main` run and a publication from reused files first happen in the next release. If anything goes wrong
-before publishing, the current downloads stay in place.
+0.33.0-test1 / 49 was published from reused files on 24 December 2026 (run 51666056039). Checking and copying the files into the
+`main` run was part of an 86-second job. Signing, the signed update, checksums and publication ran as before. Record:
+`docs/strength-goals-0.33/PUBLICATION_EVIDENCE.md`.
