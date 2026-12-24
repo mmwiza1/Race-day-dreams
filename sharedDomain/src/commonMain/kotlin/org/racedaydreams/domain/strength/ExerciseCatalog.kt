@@ -74,7 +74,8 @@ object ExerciseCatalog {
     fun countsTowardsStrengthAnalytics(id: String?): Boolean =
         id !in MobilityCatalogue024.analyticsExcluded() &&
             id !in MobilityCatalogue025.analyticsExcluded() &&
-            id !in PreparationCatalogue026.ids()
+            id !in PreparationCatalogue026.ids() &&
+            id !in CatalogueAdditions0311.conditioningOnly
 
     /**
      * Exercises Gym Now and the programme generators never choose automatically: the 0.24 additions
@@ -98,7 +99,8 @@ object ExerciseCatalog {
 
     /**
      * Earlier catalogue definitions still found in stored sessions, programmes and drafts. Only the
-     * display name may differ from the current definition; measurement never does.
+     * display name may differ from the current definition, except where [optionalLoadAdded] says
+     * that an optional weight was added.
      */
     private val priorDefinitions =
         mapOf(
@@ -112,8 +114,28 @@ object ExerciseCatalog {
                         false,
                         StrengthExercise.MeasurementProfile.LOAD_REPS,
                     )
-                )
+                ),
+            // Before 0.31.1 the ball's weight could not be entered.
+            "medicine-ball-slam" to
+                listOf(
+                    StrengthExercise(
+                        "medicine-ball-slam",
+                        "Medicine-Ball Slam",
+                        StrengthExercise.Region.FULL,
+                        StrengthExercise.Mode.BODYWEIGHT,
+                        false,
+                        StrengthExercise.MeasurementProfile.REPS_ONLY,
+                    )
+                ),
         )
+
+    /**
+     * Repetition-only exercises that later gained an optional weight. A set without a weight means
+     * exactly what an earlier set meant, so both share one repetition history.
+     */
+    private val optionalLoadAdded = setOf("medicine-ball-slam")
+
+    @JvmStatic fun gainedOptionalLoad(id: String?): Boolean = id in optionalLoadAdded
 
     /** True when [exercise] is the current or an earlier definition of a catalogue identity. */
     @JvmStatic
@@ -137,9 +159,14 @@ object ExerciseCatalog {
             recognises(first) &&
             recognises(second) &&
             first.region() == second.region() &&
-            first.mode() == second.mode() &&
-            first.estimateOneRepMax() == second.estimateOneRepMax() &&
-            first.measurement() == second.measurement()
+            gainedOptionalLoad(first.id()) ||
+            first.id() == second.id() &&
+                recognises(first) &&
+                recognises(second) &&
+                first.region() == second.region() &&
+                first.mode() == second.mode() &&
+                first.estimateOneRepMax() == second.estimateOneRepMax() &&
+                first.measurement() == second.measurement()
     }
 
     private fun add(
@@ -2835,6 +2862,18 @@ object ExerciseCatalog {
         out.addAll(MobilityCatalogue025.entries.map { it.definition })
         out.addAll(CatalogueAdditions025.entries.map { it.definition })
         out.addAll(PreparationCatalogue026.entries.map { it.definition })
+        out.addAll(CatalogueAdditions0311.entries.map { it.definition })
+        for ((id, names) in CatalogueAdditions0311.extraAliases) {
+            val index = out.indexOfFirst { it.exercise().id() == id }
+            val found = out[index]
+            out[index] =
+                Definition(
+                    found.exercise(),
+                    found.category(),
+                    found.equipment(),
+                    Immutable.copyList(found.aliases() + names),
+                )
+        }
         val ids = mutableSetOf<String>()
         for (definition in out) check(ids.add(definition.exercise().id())) {
             "Duplicate exercise identity"

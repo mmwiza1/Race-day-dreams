@@ -61,7 +61,7 @@ internal object StrideWidget : WidgetDesign {
         if (!kit.header) return
         box(R.layout.widget_row, gravity = MIDDLE) {
             icon(Icon.TINY, icon, on)
-            // The arrows take room, so other sessions move into the heading instead of vanishing.
+            // Without room for their own line, other sessions move into the heading, never vanish.
             text(
                 if (more > 0) "${label.substringBefore(" ·")} +$more" else label,
                 12f,
@@ -180,7 +180,7 @@ internal object StrideWidget : WidgetDesign {
             tile(
                 lead,
                 narrow = kit.corner,
-                more = if ((kit.corner || kit.rail) && !kit.also) scene.left.size - 1 else 0,
+                more = if (kit.also) 0 else scene.left.size - 1,
             )
             if (rest.isNotEmpty() && kit.also)
                 text(

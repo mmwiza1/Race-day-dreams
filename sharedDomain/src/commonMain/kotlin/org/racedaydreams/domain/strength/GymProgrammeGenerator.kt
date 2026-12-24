@@ -539,6 +539,7 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                     // label, so they are matched on their structured equipment like 0.25 ones.
                     known in CatalogueAdditions024.ids() ||
                     CatalogueAdditions025.find(known) != null ||
+                    CatalogueAdditions0311.find(known) != null ||
                     MobilityCatalogue025.find(known) != null
             )
                 return ExerciseMetadataCatalog.require(known)
@@ -801,6 +802,16 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
             )
         }
 
+        private fun roleWords(id: String): String =
+            when (val role = ExerciseMetadataCatalog.require(id).primaryRole()) {
+                ExerciseMetadata.Role.CORE -> "trunk"
+                ExerciseMetadata.Role.CALF -> "calf"
+                ExerciseMetadata.Role.VERTICAL_PUSH -> "overhead push"
+                ExerciseMetadata.Role.HORIZONTAL_PULL,
+                ExerciseMetadata.Role.VERTICAL_PULL -> "upper-body pull"
+                else -> role.label().lowercase()
+            }
+
         private fun explanation(
             settings: GymProgramme.Settings,
             exercises: List<GymProgramme.Prescription>,
@@ -819,7 +830,12 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                         "pull" -> "upper-body pull"
                         "core",
                         "plank" -> "trunk"
-                        else -> pattern
+                        "squat",
+                        "hinge",
+                        "calf" -> pattern
+                        // Newer guides describe their pattern in a full phrase, which reads badly
+                        // here and can name work the session does not include.
+                        else -> roleWords(prescription.exerciseId())
                     }
                 )
             }

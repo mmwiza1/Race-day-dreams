@@ -160,6 +160,8 @@ fun StrengthSetTable(
     editing: Int? = null,
     onEdit: ((Int) -> Unit)? = null,
     entry: StrengthSetEntry? = null,
+    /** 0.31.1: new PBs and first benchmarks by set id. */
+    badges: Map<String, SetBadge> = emptyMap(),
     actions: (@Composable (Int) -> Unit)? = null,
 ) {
     if (sets.isEmpty() && entry == null) return
@@ -215,6 +217,9 @@ fun StrengthSetTable(
                             onEdit,
                             actions,
                         )
+                        badges[set.id()]?.let {
+                            SetBadgeText(it, Modifier.padding(start = 12.dp, bottom = 4.dp))
+                        }
                     }
                 }
                 if (entry != null && entry.replaces == null)

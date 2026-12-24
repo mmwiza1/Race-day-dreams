@@ -138,7 +138,9 @@ object StrengthRecords {
                         // Added-load exercises done at bodyweight are a valid repetition record;
                         // an unloaded set of a weighted exercise (often a machine setting) is not
                         // a kilogram performance (F25-04).
-                        if (exercise.mode() == StrengthExercise.Mode.WEIGHTED_BODYWEIGHT)
+                        if (ExerciseCatalog.gainedOptionalLoad(exercise.id()))
+                            award(Kind.BODYWEIGHT_REPETITIONS, null, null, set.reps().toDouble())
+                        else if (exercise.mode() == StrengthExercise.Mode.WEIGHTED_BODYWEIGHT)
                             award(Kind.REPETITIONS_AT_LOAD, null, 0.0, set.reps().toDouble())
                     } else {
                         award(Kind.HEAVIEST_LOAD, null, null, set.kilograms())
@@ -188,11 +190,15 @@ object StrengthRecords {
         val count =
             if (!repetitionValued || fact.countBasis == ExerciseConventions.Count.STANDARD) null
             else fact.countBasis
+        val unweighted =
+            kind == Kind.BODYWEIGHT_REPETITIONS && ExerciseCatalog.gainedOptionalLoad(exercise.id())
         val key =
             Key(
                 exercise.id(),
-                exercise.mode(),
-                exercise.measurement(),
+                // An unweighted set keeps the history it had before the weight became optional.
+                if (unweighted) StrengthExercise.Mode.BODYWEIGHT else exercise.mode(),
+                if (unweighted) StrengthExercise.MeasurementProfile.REPS_ONLY
+                else exercise.measurement(),
                 kind,
                 reps,
                 load,

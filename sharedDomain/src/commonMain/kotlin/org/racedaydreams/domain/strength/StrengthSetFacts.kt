@@ -98,7 +98,36 @@ object ExerciseConfigurations {
                         "Use a plate you can grip securely with both hands. Keep it centred overhead. Enter the total plate weight.",
                         "Both hands grip a handled plate overhead while the athlete lifts one knee.",
                     ),
-                )
+                ),
+            // 0.31.1: the same lift with one bell or a matched pair.
+            "kettlebell-clean-jerk" to
+                listOf(
+                    Configuration(
+                        "single-kettlebell",
+                        "One kettlebell",
+                        ExerciseConventions.Load.EACH_IMPLEMENT,
+                        1,
+                        "Use one kettlebell and do the same count on each side. Enter the weight of the kettlebell.",
+                        CatalogueAdditions0311.find("kettlebell-clean-jerk")?.artwork,
+                    ),
+                    Configuration(
+                        "double-kettlebell",
+                        "Two kettlebells",
+                        ExerciseConventions.Load.EACH_IMPLEMENT,
+                        2,
+                        "Use a matched pair and stand a little wider so both bells pass between your legs. One count is one lift of both. Enter the weight per kettlebell.",
+                        TechniqueIllustrations.Artwork(
+                            "guide_kettlebell_clean_jerk_double_kettlebell",
+                            "Four phases show two kettlebells at the start, at the shoulders, caught overhead with bent knees and held standing tall.",
+                            listOf(
+                                "Hinge and grip both bells",
+                                "Settle at the shoulders",
+                                "Catch with bent knees",
+                                "Stand tall",
+                            ),
+                        ),
+                    ),
+                ),
         )
 
     internal fun exampleArtwork(exerciseId: String?): TechniqueIllustrations.Artwork? =
@@ -208,6 +237,15 @@ object StrengthSetFacts {
             "wall-supported-alternating-dumbbell-curl",
             // Choice exercises whose per-weight option is a single dumbbell on the hips.
             "hip-thrust",
+            // 0.31.1: one weight in one hand, or one shared by both.
+            "single-arm-front-rack-carry",
+            "single-arm-dumbbell-thruster",
+            "kettlebell-clean-press",
+            "kettlebell-high-pull",
+            "kettlebell-clean-jerk",
+            "rotational-kettlebell-swing",
+            "tactical-lunge",
+            "suitcase-march",
         )
 
     /**

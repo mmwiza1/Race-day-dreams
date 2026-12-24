@@ -42,19 +42,37 @@ struct WidgetPageView: View {
     }
 
     private func page(_ width: CGFloat, _ height: CGFloat, corner: Bool = false, rail: Bool = false) -> some View {
-        func at(_ level: Int) -> WidgetPageBody {
+        func at(_ level: Int, grow: CGFloat = 1) -> WidgetPageBody {
             WidgetPageBody(scene: shown.scene, style: setup.style, today: today, look: look, width: width,
-                           height: height, level: level, simple: setup.simple, scale: scale, corner: corner, rail: rail)
+                           height: height, level: level, simple: setup.simple, scale: scale, corner: corner, rail: rail,
+                           grow: min(grow, scale))
         }
         // The first step whose whole content fits the height is used; the spoken text is always complete.
-        return ViewThatFits(in: .vertical) {
-            at(0)
-            at(1)
-            at(2)
-            at(3)
-            at(4)
-            at(5)
-            at(6)
+        // A large text setting is a request to read, so secondary words go before letters shrink.
+        return Group {
+            if scale > 1.35 {
+                ViewThatFits(in: .vertical) {
+                    at(1, grow: 2)
+                    at(1, grow: 1.7)
+                    at(1, grow: 1.5)
+                    at(1)
+                    at(2)
+                    at(3)
+                    at(4)
+                    at(5)
+                    at(6)
+                }
+            } else {
+                ViewThatFits(in: .vertical) {
+                    at(0)
+                    at(1)
+                    at(2)
+                    at(3)
+                    at(4)
+                    at(5)
+                    at(6)
+                }
+            }
         }
         .frame(width: width, height: height)
         .clipped()
@@ -167,6 +185,8 @@ struct WidgetPageBody: View {
     let scale: CGFloat
     let corner: Bool
     let rail: Bool
+    /// How far small text may grow past its usual cap, for a large text setting.
+    var grow: CGFloat = 1
 
     private var detail: Bool { level < 1 && !simple }
     private var also: Bool { level < 2 }
@@ -202,7 +222,10 @@ struct WidgetPageBody: View {
     private func text(_ value: String, _ size: CGFloat, _ colour: Color, _ face: WidgetFace = .body, cap: CGFloat? = nil,
                       wraps: Bool = false, centre: Bool = false) -> some View {
         if !value.isEmpty {
-            let points = max(11, min(size * scale, cap ?? size * 1.35) * shrink)
+            // Numbers are already large, so only words grow by the full amount.
+            let usual = cap ?? size * 1.35
+            let most = size > 20 ? usual : max(usual, min(size * grow, 28))
+            let points = max(11, min(size * scale, most) * shrink)
             let weight: Font.Weight = face == .body ? .regular : face == .medium ? .medium : .bold
             Text(value)
                 .font(face == .tight ? .system(size: points, weight: weight).width(.condensed)
@@ -393,7 +416,7 @@ struct WidgetPageBody: View {
                 }
                 if detail { text(joined(lead.context, lead.detail), 13, look.dim).padding(.top, 4) }
             } else {
-                strideTile(lead, narrow: corner, more: corner && !also ? day.left.count - 1 : 0)
+                strideTile(lead, narrow: corner, more: also ? 0 : day.left.count - 1)
                 if also, let other = day.items.first(where: { $0.sport != lead.sport || $0.title != lead.title }) {
                     let name = other.sport.label
                     text(day.items.count > 2 ? "+ \(day.items.count - 1) more"

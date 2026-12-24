@@ -15,6 +15,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlin.math.abs
@@ -287,7 +288,7 @@ internal class StrengthFormat(
 
     fun axis(bucket: StrengthReport.Bucket, interval: StrengthReport.Interval): String =
         when (interval) {
-            StrengthReport.Interval.DAY,
+            StrengthReport.Interval.DAY -> WeekAtAGlance.weekday(bucket.start)
             StrengthReport.Interval.WEEK -> shortDate(bucket.start)
             StrengthReport.Interval.MONTH ->
                 months[bucket.start.getMonthValue() - 1].take(3) +
@@ -343,7 +344,7 @@ internal fun grouped(value: Long): String {
 }
 
 internal fun previousLabel(range: Range): String =
-    if (range == Range.WEEK) "last week" else "previous ${range.label.lowercase()}"
+    if (range == Range.WEEK) "same days last week" else "previous ${range.label.lowercase()}"
 
 /** Whole-number change against the equivalent earlier period, or null when there is none. */
 internal fun rangeCount(current: Int, previous: Int?, range: Range): Comparison? {
@@ -393,14 +394,23 @@ internal fun StrengthRangeSelector(
         modifier = Modifier.semantics { contentDescription = "Reporting period" },
     )
 
-/** Workouts, working sets, comparable volume and new PBs for the selected period. */
+/** How many of the period's workouts have a recorded time, in words. */
+internal fun durationCoverage(report: StrengthReport.Report): String =
+    when {
+        report.workouts == 0 -> "No workouts"
+        report.workoutsWithDuration == 0 -> "No workout has a recorded time"
+        report.workoutsWithDuration == report.workouts -> "Recorded on every workout"
+        else ->
+            "Recorded on ${report.workoutsWithDuration} of ${plural(report.workouts, "workout")}"
+    }
+
+/** Workouts, working sets, training time and new PBs for the selected period (0.31.1). */
 @Composable
 internal fun StrengthReportKpis(
     report: StrengthReport.Report,
     format: StrengthFormat,
     openRecords: (() -> Unit)?,
-) {
-    val volume = report.volumeKg.value
+) =
     KpiGrid(
         listOf(
             Kpi(
@@ -421,23 +431,125 @@ internal fun StrengthReportKpis(
                     rangeCount(report.workingSets, report.previousWorkingSets, report.range),
             ),
             Kpi(
-                "Volume",
-                volume?.let(format::volume) ?: "—",
-                if (volume != null) "Known loads × repetitions"
-                else report.volumeKg.reason ?: "No sets with a known load",
+                "Training time",
+                report.recordedMinutes?.let(format::minutes)
+                    ?: if (report.workouts == 0) "None yet" else "Not recorded",
+                durationCoverage(report),
                 comparison =
-                    volume?.let { rangePercent(it, report.previousVolumeKg?.value, report.range) },
+                    report.recordedMinutes?.let { now ->
+                        rangePercent(
+                            now.toDouble(),
+                            report.previousMinutes?.toDouble(),
+                            report.range,
+                        )
+                    },
             ),
             Kpi(
                 "New PBs",
                 report.achievements.size.toString(),
-                report.previousAchievements?.let { "$it in the ${previousLabel(report.range)}" }
-                    ?: "Earlier bests beaten",
+                if (report.improved.isEmpty()) "Earlier bests beaten"
+                else "Across ${plural(report.improved.size, "exercise")}",
                 openRecords,
+                comparison =
+                    rangeCount(report.achievements.size, report.previousAchievements, report.range),
             ),
         )
     )
-}
+
+/** One labelled figure with its context, for supporting measures that need no tile. */
+@Composable
+internal fun FigureRow(label: String, value: String, detail: String?) =
+    Row(
+        Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.testTag("figure-$label"),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Column(Modifier.weight(1.4f)) {
+            Text(label, style = MaterialTheme.typography.titleSmall)
+            detail?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        Text(
+            value,
+            style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.End,
+            modifier = Modifier.weight(1f),
+        )
+    }
+
+/** The measures behind the headlines. Each says what it covers; none is a readiness score. */
+@Composable
+internal fun StrengthDetailCard(
+    report: StrengthReport.Report,
+    format: StrengthFormat,
+    programme: org.racedaydreams.domain.presentation.DashboardAnalytics.PlanCompletion?,
+) =
+    ExpressiveSection(
+        "Consistency and effort",
+        Glyph.CALENDAR,
+        ChartHue.PLUM,
+        caption = report.range.label,
+    ) {
+        if (report.range != Range.WEEK)
+            FigureRow(
+                "Workouts per week",
+                report.perWeek().value?.let(format::oneDecimal) ?: "—",
+                "Trained in ${report.activeWeeks} of ${plural(report.weeks, "week")}",
+            )
+        FigureRow(
+            "Weeks in a row",
+            report.consecutiveWeeks.toString(),
+            "Weeks with a workout, up to now",
+        )
+        if (programme != null)
+            FigureRow(
+                "Planned sessions",
+                if (programme.due == 0) "None due" else "${programme.completed} / ${programme.due}",
+                "Programme sessions due and done",
+            )
+        if (report.workouts > 0) {
+            FigureRow(
+                "Sets per workout",
+                report.setsPerWorkout().value?.let(format::oneDecimal) ?: "—",
+                "Working sets",
+            )
+            FigureRow(
+                "Average workout",
+                report.averageMinutes?.let(format::minutes) ?: "Not recorded",
+                durationCoverage(report),
+            )
+            FigureRow(
+                "Average effort",
+                report.averageEffort?.let { "RPE ${format.oneDecimal(it)}" } ?: "Not recorded",
+                if (report.effortSets == 0) "Add RPE or RIR to a set to see this"
+                else
+                    "Recorded on ${report.effortSets} of ${plural(report.workingSets, "working set")}",
+            )
+            FigureRow("Exercises used", report.exercises.size.toString(), "Different exercises")
+            FigureRow(
+                "Comparable volume",
+                report.volumeKg.value?.let(format::volume) ?: "—",
+                listOfNotNull(
+                        report.volumeKg.value?.let { "Known loads × repetitions" }
+                            ?: "No sets with a known load",
+                        report.volumeKg.value
+                            ?.let { rangePercent(it, report.previousVolumeKg?.value, report.range) }
+                            ?.text,
+                    )
+                    .joinToString(" · "),
+            )
+        }
+        Text(
+            "Volume depends on which exercises you do, so it doesn't rate your training on its own.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
 
 /** The next programme session, or the ways to train without one. */
 @Composable
@@ -566,7 +678,13 @@ internal fun CoachingNotesCard(notes: StrengthCoachingNotes.Notes) =
  * as text. Counts overlap and are never summed into a total.
  */
 @Composable
-internal fun MuscleCoverageCard(report: StrengthReport.Report, title: String, compare: Boolean) =
+internal fun MuscleCoverageCard(
+    report: StrengthReport.Report,
+    title: String,
+    compare: Boolean,
+    format: StrengthFormat? = null,
+    openExercise: ((String) -> Unit)? = null,
+) =
     ExpressiveSection(
         title,
         Glyph.BODY,
@@ -619,51 +737,70 @@ internal fun MuscleCoverageCard(report: StrengthReport.Report, title: String, co
         var all by rememberSaveable(title) { mutableStateOf(false) }
         val most = trained.maxOfOrNull { it.directSets } ?: 1
         val accent = chartAccent(ChartHue.PLUM)
+        var opened by rememberSaveable(title) { mutableStateOf<String?>(null) }
         for (row in if (all) trained else trained.take(6)) Column(
-            Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
+            Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    row.region.label(),
-                    style = MaterialTheme.typography.titleSmall,
-                    modifier = Modifier.weight(1f),
-                )
-                Text(
-                    plural(row.directSets, "set"),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.SemiBold,
-                )
-            }
-            Box(
+            val open = opened == row.region.name
+            Column(
                 Modifier.fillMaxWidth()
-                    .height(6.dp)
-                    .background(accent.soft.copy(alpha = 0.25f), RoundedCornerShape(3.dp))
+                    .clickable(role = Role.Button) { opened = if (open) null else row.region.name }
+                    .heightIn(min = CoachSpace.Touch)
+                    .testTag("muscle-${row.region.name}")
+                    .semantics(mergeDescendants = true) {
+                        stateDescription = if (open) "Exercises shown" else "Exercises hidden"
+                    },
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        row.region.label(),
+                        style = MaterialTheme.typography.titleSmall,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        plural(row.directSets, "set"),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    Text(
+                        if (open) " ▴" else " ▾",
+                        style = MaterialTheme.typography.titleSmall,
+                        modifier = Modifier.clearAndSetSemantics {},
+                    )
+                }
                 Box(
-                    Modifier.fillMaxWidth(row.directSets.toFloat() / most)
-                        .fillMaxHeight()
-                        .background(accent.strong, RoundedCornerShape(3.dp))
+                    Modifier.fillMaxWidth()
+                        .height(6.dp)
+                        .background(accent.soft.copy(alpha = 0.25f), RoundedCornerShape(3.dp))
+                ) {
+                    Box(
+                        Modifier.fillMaxWidth(row.directSets.toFloat() / most)
+                            .fillMaxHeight()
+                            .background(accent.strong, RoundedCornerShape(3.dp))
+                    )
+                }
+                Text(
+                    listOfNotNull(
+                            "in ${plural(row.directWorkouts, "workout")}",
+                            if (compare)
+                                row.previousDirectSets?.let { before ->
+                                    val change = row.directSets - before
+                                    when {
+                                        change == 0 -> "level with ${previousLabel(report.range)}"
+                                        change > 0 -> "+$change vs ${previousLabel(report.range)}"
+                                        else -> "$change vs ${previousLabel(report.range)}"
+                                    }
+                                }
+                            else null,
+                        )
+                        .joinToString(" · "),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Text(
-                listOfNotNull(
-                        "in ${plural(row.directWorkouts, "workout")}",
-                        if (compare)
-                            row.previousDirectSets?.let { before ->
-                                val change = row.directSets - before
-                                when {
-                                    change == 0 -> "level with ${previousLabel(report.range)}"
-                                    change > 0 -> "+$change vs ${previousLabel(report.range)}"
-                                    else -> "$change vs ${previousLabel(report.range)}"
-                                }
-                            }
-                        else null,
-                    )
-                    .joinToString(" · "),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            if (open) RegionExercises(row, report.workouts, format, openExercise)
         }
         if (trained.size > 6)
             TextButton(
@@ -693,6 +830,41 @@ internal fun MuscleCoverageCard(report: StrengthReport.Report, title: String, co
         )
     }
 
+/** The exercises behind one region's sets, with what each contributed. */
+@Composable
+private fun RegionExercises(
+    row: StrengthReport.RegionExposure,
+    workouts: Int,
+    format: StrengthFormat?,
+    openExercise: ((String) -> Unit)?,
+) =
+    Column(Modifier.padding(start = 12.dp).testTag("muscle-exercises")) {
+        for (item in row.contributions.filter { it.direct }) DashboardRow(
+            title = item.name,
+            detail = plural(item.workingSets, "working set"),
+            value = "",
+            secondary =
+                item.volumeKg
+                    ?.takeIf { it > 0 }
+                    ?.let { kg -> format?.let { "${it.volume(kg)} volume" } },
+            onClick = openExercise?.let { open -> { open(item.exerciseId) } },
+        )
+        val assisting = row.contributions.filter { !it.direct }
+        if (assisting.isNotEmpty())
+            Text(
+                "Also assisted in ${plural(row.indirectSets, "set")}: " +
+                    assisting.take(4).joinToString(", ") { it.name } +
+                    if (assisting.size > 4) " +${assisting.size - 4} more" else "",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        Text(
+            "Trained directly in ${row.directWorkouts} of ${plural(workouts, "workout")}.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+
 /** New personal bests, newest first, each opening its exercise's Progress page. */
 @Composable
 internal fun AchievementsCard(
@@ -703,12 +875,12 @@ internal fun AchievementsCard(
     limit: Int,
     seeAll: (() -> Unit)?,
     empty: String =
-        "No new personal bests in this period. A PB appears when you beat your best from an earlier workout.",
+        "No new personal bests in this period. A PB appears when you beat your best from an earlier workout; the first result of an exercise is its starting benchmark.",
     showExercise: Boolean = true,
 ) =
     ExpressiveSection(
         title,
-        Glyph.FLAG,
+        Glyph.TROPHY,
         ChartHue.PLUM,
         trailing = seeAll?.let { { TextButton(onClick = it) { Text("See all") } } },
     ) {
@@ -769,7 +941,7 @@ internal fun ReportRecentWorkouts(
                         workout.durationMinutes?.let(format::minutes),
                     )
                     .joinToString(" · "),
-            value = if (workout.newRecords > 0) plural(workout.newRecords, "new PB") else "",
+            value = if (workout.newRecords > 0) "★ ${plural(workout.newRecords, "new PB")}" else "",
             secondary = workout.volumeKg?.let { "${format.volume(it)} volume" },
             onClick = openWorkout?.let { open -> { open(workout.workoutId) } },
         )
@@ -783,6 +955,10 @@ internal class BarDatum(
     val valueText: String,
     val note: String? = null,
     val workoutId: String? = null,
+    /**
+     * A day that has not happened yet: nothing is drawn, because it is neither zero nor missing.
+     */
+    val upcoming: Boolean = false,
 )
 
 /**
@@ -799,12 +975,17 @@ internal fun SelectableBars(
     maxText: (Double) -> String,
     openWorkout: ((String) -> Unit)? = null,
     height: Dp = 132.dp,
+    /** The bar selected at first; by default the latest with a value. */
+    initial: Int? = null,
 ) {
     if (data.isEmpty()) return
     var selected by
         rememberSaveable(tag, data.size) {
             mutableIntStateOf(
-                data.indexOfLast { it.value != null }.let { if (it < 0) data.size - 1 else it }
+                initial
+                    ?: data
+                        .indexOfLast { it.value != null && !it.upcoming }
+                        .let { if (it < 0) data.size - 1 else it }
             )
         }
     val index = selected.coerceIn(0, data.size - 1)
@@ -868,7 +1049,8 @@ internal fun SelectableBars(
                 contentAlignment = Alignment.BottomCenter,
             ) {
                 val value = datum.value
-                if (value == null)
+                if (datum.upcoming) Unit
+                else if (value == null)
                     Box(
                         Modifier.fillMaxWidth()
                             .height(6.dp)
@@ -887,20 +1069,55 @@ internal fun SelectableBars(
         }
     }
     HorizontalDivider(color = colours.outlineVariant)
-    Row(Modifier.fillMaxWidth().clearAndSetSemantics {}) {
-        Text(
-            data.first().axisLabel,
-            style = MaterialTheme.typography.labelSmall,
-            color = colours.onSurfaceVariant,
-            modifier = Modifier.weight(1f),
+    // Up to a week of bars names every bar; longer charts name the first and last.
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        if (
+            data.size <= 7 &&
+                wordsFit(
+                    maxWidth / data.size,
+                    MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    data.map { it.axisLabel },
+                )
         )
-        if (data.size > 1)
-            Text(
-                data.last().axisLabel,
-                style = MaterialTheme.typography.labelSmall,
-                color = colours.onSurfaceVariant,
-            )
+            Row(Modifier.fillMaxWidth().clearAndSetSemantics {}) {
+                data.forEachIndexed { i, datum ->
+                    Text(
+                        datum.axisLabel,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = if (i == index) FontWeight.Bold else null,
+                        color = if (i == index) colours.onSurface else colours.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+        else
+            Row(Modifier.fillMaxWidth().clearAndSetSemantics {}) {
+                Text(
+                    data.first().axisLabel,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = colours.onSurfaceVariant,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    data.last().axisLabel,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = colours.onSurfaceVariant,
+                )
+            }
     }
+    if (data.any { it.value == null && !it.upcoming })
+        Row(
+            Modifier.clearAndSetSemantics {},
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Box(
+                Modifier.size(12.dp, 6.dp)
+                    .background(colours.outlineVariant, RoundedCornerShape(2.dp))
+            )
+            Text("Not recorded", style = MaterialTheme.typography.labelSmall)
+        }
     val id = chosen.workoutId
     if (openWorkout != null && id != null)
         TextButton(
@@ -914,11 +1131,13 @@ internal fun SelectableBars(
 internal enum class TrendMetric(val label: String) {
     WORKOUTS("Workouts"),
     SETS("Working sets"),
-    VOLUME("Volume"),
-    TIME("Time"),
+    TIME("Training time"),
+    PBS("New PBs"),
+    EFFORT("Average effort"),
+    VOLUME("Comparable volume"),
 }
 
-/** Consistency over the period: workouts, sets, volume or recorded time per day, week or month. */
+/** One measure at a time over the period, per day, week, month or quarter. */
 @Composable
 internal fun StrengthTrendCard(report: StrengthReport.Report, format: StrengthFormat) =
     ExpressiveSection(
@@ -940,7 +1159,7 @@ internal fun StrengthTrendCard(report: StrengthReport.Report, format: StrengthFo
             tag = { "trend-${it.name}" },
             modifier = Modifier.semantics { contentDescription = "Chart measure" },
         )
-        val data =
+        val recorded =
             report.buckets.map { bucket ->
                 val label = format.bucket(bucket, report.interval)
                 val axis = format.axis(bucket, report.interval)
@@ -981,13 +1200,47 @@ internal fun StrengthTrendCard(report: StrengthReport.Report, format: StrengthFo
                                 "${plural(bucket.workoutsWithoutDuration, "workout")} without a recorded time"
                             else null,
                         )
+                    TrendMetric.PBS ->
+                        BarDatum(
+                            label,
+                            axis,
+                            bucket.newRecords.toDouble(),
+                            plural(bucket.newRecords, "new PB"),
+                        )
+                    TrendMetric.EFFORT ->
+                        BarDatum(
+                            label,
+                            axis,
+                            bucket.averageEffort ?: if (bucket.workouts == 0) 0.0 else null,
+                            bucket.averageEffort?.let { "RPE ${format.oneDecimal(it)}" }
+                                ?: if (bucket.workouts == 0) "No workouts"
+                                else "Effort not recorded",
+                            if (bucket.effortSets in 1 until bucket.workingSets)
+                                "Recorded on ${bucket.effortSets} of ${plural(bucket.workingSets, "working set")}"
+                            else null,
+                        )
                 }
             }
-        val values = data.mapNotNull { it.value }
+        // "This week" always shows Monday to Sunday; days to come are neither zero nor missing.
+        val data =
+            if (report.interval != StrengthReport.Interval.DAY) recorded
+            else
+                recorded +
+                    (recorded.size until 7).map { offset ->
+                        val day = report.start.plusDays(offset.toLong())
+                        BarDatum(
+                            format.friendlyDate(day),
+                            WeekAtAGlance.weekday(day),
+                            null,
+                            "Still to come",
+                            upcoming = true,
+                        )
+                    }
         val text: (Double) -> String =
             when (metric) {
                 TrendMetric.VOLUME -> format::volume
                 TrendMetric.TIME -> { minutes -> format.minutes(minutes.toLong()) }
+                TrendMetric.EFFORT -> { value -> "RPE ${format.oneDecimal(value)}" }
                 else -> { value -> value.toInt().toString() }
             }
         val peak = data.filter { it.value != null }.maxByOrNull { it.value!! }
@@ -995,24 +1248,21 @@ internal fun StrengthTrendCard(report: StrengthReport.Report, format: StrengthFo
             data,
             "${metric.label} per ${report.interval.noun}, ${report.range.label}. " +
                 (peak?.let { "Highest ${it.valueText} in ${it.label}. " } ?: "") +
-                "Latest ${data.last().label}: ${data.last().valueText}." +
-                if (values.size < data.size) " Some periods have no data for this measure." else "",
+                "Latest ${recorded.last().label}: ${recorded.last().valueText}." +
+                if (recorded.any { it.value == null })
+                    " Some periods have no data for this measure."
+                else "",
             ChartHue.PLUM,
             "strength-trend-chart",
             text,
         )
-        Text(
-            buildString {
-                append("Trained in ${report.activeWeeks} of ${plural(report.weeks, "week")}")
-                report.medianMinutes?.let { append(" · typical workout ${format.minutes(it)}") }
-                if (report.workoutsWithDuration < report.workouts)
-                    append(
-                        " · ${report.workouts - report.workoutsWithDuration} of ${report.workouts} " +
-                            "without a recorded time"
-                    )
-            },
-            style = MaterialTheme.typography.bodyMedium,
-        )
+        if (metric == TrendMetric.TIME && report.workoutsWithoutDuration() > 0)
+            Text(
+                "${plural(report.workoutsWithoutDuration(), "workout")} without a recorded time " +
+                    "${if (report.workoutsWithoutDuration() == 1) "is" else "are"} left out, not counted as zero.",
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.testTag("duration-coverage"),
+            )
     }
 
 /** Comparable volume per exercise; pre-0.24 loads of unknown meaning are reported separately. */
@@ -1143,10 +1393,19 @@ internal fun StrengthProgressionCard(
         for (exercise in report.improved.take(6)) DashboardRow(
             title = exercise.name,
             detail = "Last on ${format.friendlyDate(exercise.lastDate)}",
-            value = plural(exercise.newRecords, "new PB"),
+            value = "★ ${plural(exercise.newRecords, "new PB")}",
             secondary = null,
             onClick = openExercise?.let { open -> { open(exercise.exerciseId) } },
         )
+        if (report.repetitionGains.isNotEmpty())
+            Text(
+                "More repetitions at a load you had already lifted: " +
+                    report.repetitionGains.take(5).joinToString(", ") { it.name } +
+                    if (report.repetitionGains.size > 5) " +${report.repetitionGains.size - 5} more"
+                    else "",
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.testTag("repetition-gains"),
+            )
         Text(
             "Open an exercise for its estimated maximum, best set at each repetition count and full history.",
             style = MaterialTheme.typography.bodySmall,

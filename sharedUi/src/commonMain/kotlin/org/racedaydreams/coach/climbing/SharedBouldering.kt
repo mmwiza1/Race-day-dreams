@@ -168,7 +168,7 @@ fun SharedBoulderingHome(
 
     val highest = highestSend(report, summary)
     SectionLabel("Your climbing", Glyph.VOLUME, ChartHue.PLUM, period.label)
-    PeriodSelector(period, Discipline.BOULDERING) { periodName = it.name }
+    PeriodSelector(period, Discipline.BOULDERING, Period.trends) { periodName = it.name }
     Panel {
         KpiGrid(
             listOf(

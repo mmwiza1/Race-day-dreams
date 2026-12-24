@@ -9,8 +9,8 @@ class StrengthEvidenceModelsTest {
     @Test
     fun canonicalCatalogueKeepsAllOriginalIdentitiesAliasesAndFrozenOrdering() {
         val rows = ExerciseCatalog.definitions()
-        assertEquals(382, rows.size)
-        assertEquals(382, rows.map { it.exercise().id() }.toSet().size)
+        assertEquals(516, rows.size)
+        assertEquals(516, rows.map { it.exercise().id() }.toSet().size)
         assertEquals("back-squat", rows.first().exercise().id())
         assertEquals("cable-internal-rotation", rows[219].exercise().id())
         assertEquals("squat-pulse", rows[220].exercise().id())

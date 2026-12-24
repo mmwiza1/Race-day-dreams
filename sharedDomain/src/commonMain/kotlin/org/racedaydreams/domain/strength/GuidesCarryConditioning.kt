@@ -419,7 +419,7 @@ internal object CarryConditioningGuides {
             guide(
                 "medicine-ball-slam",
                 "Lifting a slam ball overhead and driving it into the floor as hard as you can.",
-                "A soft, non-bouncing slam ball designed for floor impact.",
+                "A soft, non-bouncing slam ball designed for floor impact. Its weight is optional when you log.",
                 "Stand with feet about shoulder-width apart, holding the ball in both hands.",
                 listOf(
                     "Lift the ball overhead, rising onto your toes.",

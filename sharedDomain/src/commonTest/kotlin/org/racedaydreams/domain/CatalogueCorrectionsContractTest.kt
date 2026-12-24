@@ -294,7 +294,7 @@ class CatalogueCorrectionsContractTest {
     fun noPublishedIdentityIsRemovedAndEveryEntryKeepsMetadataGuideAndArtwork() {
         val ids = ExerciseCatalog.definitions().map { it.exercise().id() }
         assertEquals(publishedIds.size, publishedIds.toSet().size)
-        assertEquals(382, ids.size)
+        assertEquals(516, ids.size)
         assertEquals(ids.size, ids.toSet().size)
         assertTrue(ids.containsAll(publishedIds))
         // 0.24 Part 7B.2 appends new identities only; it never renames or removes one.
@@ -304,7 +304,8 @@ class CatalogueCorrectionsContractTest {
                 MobilityCatalogue024.ids() +
                 org.racedaydreams.domain.strength.CatalogueAdditions025.ids() +
                 org.racedaydreams.domain.strength.MobilityCatalogue025.ids() +
-                org.racedaydreams.domain.strength.PreparationCatalogue026.ids(),
+                org.racedaydreams.domain.strength.PreparationCatalogue026.ids() +
+                org.racedaydreams.domain.strength.CatalogueAdditions0311.ids(),
             ids.toSet() - publishedIds.toSet(),
         )
         assertEquals(publishedIds, ids.take(publishedIds.size))
@@ -321,7 +322,7 @@ class CatalogueCorrectionsContractTest {
             ExerciseCatalog.definitions().associate {
                 it.exercise().name().lowercase() to it.exercise().id()
             }
-        assertEquals(382, names.size, "Display names stay unique.")
+        assertEquals(516, names.size, "Display names stay unique.")
         val owner = mutableMapOf<String, String>()
         for (definition in ExerciseCatalog.definitions()) {
             val id = definition.exercise().id()
@@ -373,10 +374,11 @@ class CatalogueCorrectionsContractTest {
             }
         assertEquals("thruster", search("Dumbbell Thruster").first().id())
         // Stage I-3 adds barbell and kettlebell thrusters. "Thruster" now lists the three genuine
-        // variants together, alphabetically, and the earlier identity stays among them.
+        // variants together (0.31.1 adds the band version), alphabetically, and the earlier
+        // identity stays among them.
         assertEquals(
-            listOf("barbell-thruster", "thruster", "kettlebell-thruster"),
-            search("Thruster").take(3).map { it.id() },
+            listOf("band-thruster", "barbell-thruster", "thruster", "kettlebell-thruster"),
+            search("Thruster").take(4).map { it.id() },
         )
     }
 
@@ -457,7 +459,7 @@ class CatalogueCorrectionsContractTest {
             canonical,
         )
         val offered = ExerciseCatalog.selectable(ExerciseCatalog.exercises()).map { it.id() }
-        assertEquals(377, offered.size)
+        assertEquals(511, offered.size)
         assertTrue(offered.none { it in legacy })
         assertTrue(search("lunge").none { it.id() in legacy })
         assertTrue(search("row").none { it.id() in legacy })
@@ -680,9 +682,9 @@ class CatalogueCorrectionsContractTest {
         // Appended, so the stored names and positions of every earlier value are unchanged.
         assertEquals(
             listOf("SUSPENSION_TRAINER", "ENDLESS_ROPE_MACHINE", "INCLINE_CHEST_PRESS_MACHINE"),
-            Equipment.entries.dropLast(3).takeLast(3).map { it.name },
+            Equipment.entries.dropLast(16).takeLast(3).map { it.name },
         )
-        assertEquals("SKI_ERG", Equipment.entries[Equipment.entries.size - 7].name)
+        assertEquals("SKI_ERG", Equipment.entries[Equipment.entries.size - 20].name)
     }
 
     @Test

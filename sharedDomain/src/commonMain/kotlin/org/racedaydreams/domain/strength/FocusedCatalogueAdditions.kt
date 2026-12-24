@@ -32,17 +32,11 @@ internal object FocusedCatalogueAdditions {
         phases: List<String>,
         equipmentLabel: String = if (kit.isEmpty()) "bodyweight" else "resistance bands",
         suitability: Suitability = Suitability.BEGINNER_FRIENDLY,
+        mode: StrengthExercise.Mode = StrengthExercise.Mode.BODYWEIGHT,
     ) {
         val definition =
             ExerciseCatalog.Definition(
-                StrengthExercise(
-                    id,
-                    name,
-                    region,
-                    StrengthExercise.Mode.BODYWEIGHT,
-                    false,
-                    profile,
-                ),
+                StrengthExercise(id, name, region, mode, false, profile),
                 category,
                 equipmentLabel,
                 Immutable.copyList(aliases),
@@ -385,7 +379,8 @@ internal object FocusedCatalogueAdditions {
                 listOf("Medicine Ball Slams", "Slam Ball"),
                 "Conditioning",
                 Region.FULL,
-                MeasurementProfile.REPS_ONLY,
+                // 0.31.1: the ball's weight is optional; 0 means it was not entered.
+                MeasurementProfile.LOAD_REPS,
                 Role.CONDITIONING,
                 setOf(TRUNK, SHOULDERS),
                 setOf(QUADS),
@@ -403,6 +398,7 @@ internal object FocusedCatalogueAdditions {
                 ),
                 equipmentLabel = "slam ball",
                 suitability = Suitability.INTERMEDIATE,
+                mode = StrengthExercise.Mode.WEIGHTED_BODYWEIGHT,
             ),
             Entry(
                 "high-knees",

@@ -396,7 +396,7 @@ class Generation025Test {
     @Test
     fun newBuiltInExercisesNeedAGenerationDecisionBeforeTheyCanBeGenerated() {
         assertEquals(
-            382,
+            516,
             ExerciseCatalog.definitions().size,
             "New exercises: record a GenerationReview decision, then update this count.",
         )

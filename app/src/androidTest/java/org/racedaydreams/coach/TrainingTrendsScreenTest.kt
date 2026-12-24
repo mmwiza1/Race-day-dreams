@@ -200,7 +200,9 @@ class TrainingTrendsScreenTest {
             )
             .assertExists()
         // The current week's Distance readout keeps the dashboard's distance tag.
-        compose.onNodeWithTag("dashboard-week-distance").assert(hasText("Not recorded"))
+        compose.onNodeWithTag("dashboard-week-distance").assert(hasText("No distance"))
+        // 0.31.1: and says why, instead of leaving a bare gap.
+        compose.onNodeWithTag("trend-distance-gaps").performScrollTo().assertExists()
         compose.onNodeWithTag("trend-readout-sample").assert(hasText("based on 0 of 1", substring = true))
         compose.onNodeWithTag("trend-legend").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("0.0 km").assertDoesNotExist()

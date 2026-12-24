@@ -19,9 +19,24 @@ class SpecialistEquipmentContractTest {
         )
 
     @Test
-    fun bothRopeEquipmentTypesAreSpecialist() {
+    fun onlyReviewedEquipmentIsSpecialist() {
         assertEquals(
-            setOf(Equipment.ENDLESS_ROPE_MACHINE, Equipment.Q_ROPE),
+            setOf(
+                Equipment.ENDLESS_ROPE_MACHINE,
+                Equipment.Q_ROPE,
+                // 0.31.1: never assumed to be in an ordinary gym or home.
+                Equipment.BATTLE_ROPE,
+                Equipment.JUMP_ROPE,
+                Equipment.CURVED_TREADMILL,
+                Equipment.VERTICAL_CLIMBER,
+                Equipment.ARM_ERGOMETER,
+                Equipment.YOKE,
+                Equipment.CLIMBING_ROPE,
+                Equipment.HURDLES,
+                Equipment.FIXED_HANDHOLD,
+                Equipment.FIXED_COUNTER,
+                Equipment.TOWEL,
+            ),
             Equipment.entries.filter { it.specialist() }.toSet(),
         )
     }

@@ -56,6 +56,20 @@ object StrengthReport {
         val recordedMinutes: Long?,
         val workoutsWithoutDuration: Int,
         val newRecords: Int,
+        /** Mean recorded effort (RPE, or 10 − RIR) of working sets; null when none has one. */
+        val averageEffort: Double? = null,
+        val effortSets: Int = 0,
+    )
+
+    /** One exercise's share of a region's work, for the region drill-down (0.31.1). */
+    data class RegionContribution(
+        val exerciseId: String,
+        val name: String,
+        val workingSets: Int,
+        /** False when the region only assists in this exercise. */
+        val direct: Boolean,
+        /** Comparable external load of this exercise; null when its load is not comparable. */
+        val volumeKg: Double?,
     )
 
     /** One region's exposure. Counts overlap between regions and are never summed. */
@@ -67,6 +81,8 @@ object StrengthReport {
         val previousDirectSets: Int?,
         /** Workouts that trained the region directly. */
         val directWorkouts: Int,
+        /** Direct exercises first, most sets first. */
+        val contributions: List<RegionContribution> = emptyList(),
     )
 
     data class RoleShare(val role: ExerciseMetadata.Role, val label: String, val workingSets: Int)
@@ -123,7 +139,29 @@ object StrengthReport {
         val recent: List<Workout>,
         /** Exercises trained in the period that are custom or changed, so have no muscle data. */
         val unclassifiedSets: Int,
+        /** Sum of recorded durations; null when no workout in the period has one. */
+        val recordedMinutes: Long?,
+        /** The earlier period's sum, only when every workout in both periods has a duration. */
+        val previousMinutes: Long?,
+        /** Mean of the recorded durations only; workouts without one are never counted as zero. */
+        val averageMinutes: Long?,
+        /** Mean recorded effort (RPE, or 10 − RIR) of the working sets that have one. */
+        val averageEffort: Double?,
+        val effortSets: Int,
+        /** Exercises with a new PB in the earlier period; null when not comparable. */
+        val previousImproved: Int?,
+        /** Weeks in a row with a workout, up to now. This week counts once it has one. */
+        val consecutiveWeeks: Int,
+        /** More repetitions at a load already lifted, by exercise; not PBs. */
+        val repetitionGains: List<ImprovedExercise>,
     ) {
+        /** Working sets per workout; unavailable without a workout. */
+        fun setsPerWorkout(): Metric<Double> =
+            if (workouts == 0) Metric.unavailable("No workouts in the period.")
+            else Metric.of(workingSets.toDouble() / workouts)
+
+        fun workoutsWithoutDuration(): Int = workouts - workoutsWithDuration
+
         fun comparable(): Boolean = previousStart != null
 
         fun hasWorkouts(): Boolean = workouts > 0
@@ -278,6 +316,8 @@ object StrengthReport {
                         date.toEpochDay() >= from.toEpochDay() &&
                             date.toEpochDay() <= to.toEpochDay()
                     },
+                    effort(part.facts),
+                    effortCount(part.facts),
                 )
             }
 
@@ -292,11 +332,24 @@ object StrengthReport {
         val indirect = current.indirectRegionSets()
         val previousDirect = earlier?.directRegionSets()
         val directWorkouts = mutableMapOf<MuscleRegion, MutableSet<String>>()
+        val summaries = current.exercises()
+        val volumes = summaries.associate { it.exerciseId to it.loadVolumeKg }
+        val contributions = mutableMapOf<MuscleRegion, MutableMap<String, RegionContribution>>()
+        fun contribute(region: MuscleRegion, fact: StrengthSetFacts.SetFact, direct: Boolean) {
+            val id = fact.exercise.id()
+            val byExercise = contributions.getOrPut(region) { linkedMapOf() }
+            val old = byExercise[id]
+            byExercise[id] =
+                old?.copy(workingSets = old.workingSets + 1)
+                    ?: RegionContribution(id, fact.exercise.name(), 1, direct, volumes[id])
+        }
         for (fact in current.facts) {
             if (!fact.working || !ExerciseCatalog.recognises(fact.exercise)) continue
             val stimulus = TrainingClassification.find(fact.exercise.id()) ?: continue
             for (region in stimulus.direct()) directWorkouts.getOrPut(region) { mutableSetOf() } +=
                 fact.session.id()
+            for (region in stimulus.direct()) contribute(region, fact, true)
+            for (region in stimulus.indirect() - stimulus.direct()) contribute(region, fact, false)
         }
         val regions =
             MuscleRegion.entries.map {
@@ -306,6 +359,14 @@ object StrengthReport {
                     indirect[it] ?: 0,
                     previousDirect?.let { map -> map[it] ?: 0 },
                     directWorkouts[it]?.size ?: 0,
+                    contributions[it]
+                        ?.values
+                        ?.sortedWith(
+                            compareByDescending<RegionContribution> { row -> row.direct }
+                                .thenByDescending { row -> row.workingSets }
+                                .thenBy { row -> row.name }
+                        )
+                        .orEmpty(),
                 )
             }
 
@@ -330,22 +391,15 @@ object StrengthReport {
                 .map { RoleShare(it, roleLabels.getValue(it), roleCounts.getValue(it)) }
                 .sortedByDescending { it.workingSets }
 
-        val improved =
-            achievements
-                .groupBy { it.exerciseId() }
-                .map { (id, list) ->
-                    ImprovedExercise(
-                        id,
-                        list.last().exerciseName(),
-                        list.size,
-                        list.maxBy { it.date()!!.toEpochDay() }.date()!!,
-                    )
-                }
-                .sortedWith(
-                    compareByDescending<ImprovedExercise> { it.newRecords }
-                        .thenByDescending { it.lastDate.toEpochDay() }
-                        .thenBy { it.name }
-                )
+        val improved = byExercise(achievements)
+        val earlierRecords =
+            previous?.let { StrengthAchievements.between(snapshot.records, it.first, it.second) }
+        val fullyTimed =
+            durations.isNotEmpty() &&
+                durations.size == current.workouts.size &&
+                earlier != null &&
+                earlier.workouts.isNotEmpty() &&
+                earlier.workouts.all { it.durationMinutes != null }
 
         val recent =
             current.workouts.reversed().take(5).map { point ->
@@ -384,10 +438,7 @@ object StrengthReport {
             previousVolumeKg = earlier?.comparableVolumeKg(),
             asRecordedVolumeKg = current.asRecordedVolumeKg(),
             achievements = achievements,
-            previousAchievements =
-                previous?.let {
-                    StrengthAchievements.between(snapshot.records, it.first, it.second).size
-                },
+            previousAchievements = earlierRecords?.size,
             buckets = buckets,
             activeWeeks = activeWeeks,
             weeks = weeksInPeriod,
@@ -398,10 +449,69 @@ object StrengthReport {
             upperLower = current.upperLower(),
             unilateralShare = current.unilateralShare(),
             roles = roles,
-            exercises = current.exercises(),
+            exercises = summaries,
             improved = improved,
             recent = recent,
             unclassifiedSets = unclassified,
+            recordedMinutes = durations.takeIf { it.isNotEmpty() }?.sum(),
+            previousMinutes =
+                if (fullyTimed) earlier?.workouts?.sumOf { it.durationMinutes ?: 0L } else null,
+            averageMinutes =
+                durations
+                    .takeIf { it.isNotEmpty() }
+                    ?.let { kotlin.math.round(it.sum().toDouble() / it.size).toLong() },
+            averageEffort = effort(current.facts),
+            effortSets = effortCount(current.facts),
+            previousImproved = earlierRecords?.let(StrengthAchievements::exercises),
+            consecutiveWeeks = consecutiveWeeks(snapshot, today),
+            repetitionGains =
+                byExercise(StrengthAchievements.repetitionGains(snapshot.records, start, end)),
         )
+    }
+
+    private fun byExercise(
+        achievements: List<StrengthAchievements.Achievement>
+    ): List<ImprovedExercise> =
+        achievements
+            .groupBy { it.exerciseId() }
+            .map { (id, list) ->
+                ImprovedExercise(
+                    id,
+                    list.last().exerciseName(),
+                    list.size,
+                    list.maxBy { it.date()!!.toEpochDay() }.date()!!,
+                )
+            }
+            .sortedWith(
+                compareByDescending<ImprovedExercise> { it.newRecords }
+                    .thenByDescending { it.lastDate.toEpochDay() }
+                    .thenBy { it.name }
+            )
+
+    private fun efforts(facts: List<StrengthSetFacts.SetFact>): List<Double> =
+        facts.filter { it.working }.mapNotNull { it.set.coachingRpe() }
+
+    private fun effortCount(facts: List<StrengthSetFacts.SetFact>): Int = efforts(facts).size
+
+    private fun effort(facts: List<StrengthSetFacts.SetFact>): Double? =
+        efforts(facts).takeIf { it.isNotEmpty() }?.average()
+
+    private fun consecutiveWeeks(
+        snapshot: StrengthAnalyticsEngine.Snapshot,
+        today: LocalDate,
+    ): Int {
+        val trained =
+            snapshot.workouts
+                .filter { it.date.toEpochDay() <= today.toEpochDay() }
+                .mapTo(HashSet()) { monday(it.date).toEpochDay() }
+        val current = monday(today).toEpochDay()
+        // An unfinished week without a workout yet does not end a run of weeks.
+        var week = if (current in trained) current else current - 7
+        var count = 0
+        while (week in trained) {
+            count++
+            week -= 7
+        }
+        return count
     }
 }

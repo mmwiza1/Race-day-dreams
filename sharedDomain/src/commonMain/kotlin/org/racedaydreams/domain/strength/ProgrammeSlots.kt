@@ -459,6 +459,8 @@ internal object ProgrammeSlots {
             ExerciseCatalog.definition(id) != null &&
             ExerciseCatalog.legacyDuplicateOf(id) == null &&
             !ExerciseCatalog.excludedFromAutomaticGeneration(id) &&
+            !(settings.experience() == GymProgramme.Experience.BEGINNER &&
+                id in GenerationReview0311.neverABeginnerFallback) &&
             ExerciseCatalog.countsTowardsStrengthAnalytics(id) &&
             GymProgrammeGenerator.available(id, settings.equipment()) &&
             metadata.equipment().availableWith(GymNowWorkouts.capabilities(settings.equipment())) &&

@@ -71,12 +71,11 @@ settings: goal=GENERAL priority=BALANCED experience=INTERMEDIATE frequency=3 min
 
 ## P6b bodyweight only (S7 equipment restriction)
 settings: goal=GENERAL priority=BALANCED experience=INTERMEDIATE frequency=3 minutes=45 equipment=[bodyweight]
-  MONDAY Full body 1: bodyweight-squat 3x8-12, push-up 3x8-12, prone-y-raise 3x8-12, single-leg-glute-bridge 3x8-12, plank 3x30s | est. 30 min of 45 | model 34 min
-  WEDNESDAY Full body 2: glute-bridge 3x8-12, prone-y-raise 3x8-12, reverse-lunge-bodyweight 3x8-12, dead-bug 3x8-12, push-up 3x8-12, squat-pulse 3x8-12 | est. 36 min of 45 | model 41 min
-  FRIDAY Full body 3: bodyweight-squat 3x8-12, push-up 3x8-12, prone-y-raise 3x8-12, single-leg-glute-bridge 3x8-12, side-plank 3x30s | est. 30 min of 45 | model 36 min
-  six-week movement roles: SQUAT=yes HINGE=NO UNILATERAL=yes HORIZONTAL_PUSH=yes VERTICAL_PUSH=NO HORIZONTAL_PULL=NO VERTICAL_PULL=NO CORE=yes
-  six-week distinct exercises: 10 (bodyweight-squat, dead-bug, glute-bridge, plank, prone-y-raise, push-up, reverse-lunge-bodyweight, side-plank, single-leg-glute-bridge, squat-pulse); weekly sessions identical across weeks: true
-  tradeoff: Full body 1: Estimated about 34 of 45 minutes: only 5 suitable exercises fit your equipment, focus and experience, and each already has its full number of sets. It is not padded with repeated movements.
+  MONDAY Full body 1: bodyweight-squat 3x8-12, push-up 3x8-12, prone-y-raise 3x8-12, single-leg-glute-bridge 3x8-12, plank 3x30s, pike-push-up 4x6-10 | est. 40 min of 45 | model 42 min
+  WEDNESDAY Full body 2: glute-bridge 3x8-12, pike-push-up 4x6-10, prone-y-raise 3x8-12, reverse-lunge-bodyweight 3x8-12, dead-bug 3x8-12, push-up 3x8-12 | est. 40 min of 45 | model 44 min
+  FRIDAY Full body 3: bodyweight-squat 3x8-12, push-up 3x8-12, prone-y-raise 3x8-12, single-leg-glute-bridge 3x8-12, side-plank 3x30s, pike-push-up 4x6-10 | est. 40 min of 45 | model 44 min
+  six-week movement roles: SQUAT=yes HINGE=NO UNILATERAL=yes HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=NO VERTICAL_PULL=NO CORE=yes
+  six-week distinct exercises: 10 (bodyweight-squat, dead-bug, glute-bridge, pike-push-up, plank, prone-y-raise, push-up, reverse-lunge-bodyweight, side-plank, single-leg-glute-bridge); weekly sessions identical across weeks: true
   tradeoff: No pulling equipment was selected, so this block has no rows or pull-ups. Prone Y raises or band pull-aparts train the upper back and shoulder blades instead; they are not equivalent to rows or pull-ups. A pull-up bar, a secure low bar or a band with a secure anchor would allow them.
 
 ## P7 returning after a 10-week break (S6 missed sessions)

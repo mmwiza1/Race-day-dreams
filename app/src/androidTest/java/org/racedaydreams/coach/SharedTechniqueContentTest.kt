@@ -9,6 +9,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.racedaydreams.coach.theme.RaceDayTheme
 import org.racedaydreams.domain.strength.TechniqueIllustrations
+import org.racedaydreams.domain.strength.TechniqueVariations
 
 /** The production Android wrapper renders shared guidance with the actual licensed local image. */
 class SharedTechniqueContentTest {
@@ -60,6 +61,20 @@ class SharedTechniqueContentTest {
     fun largeTextSharedGuidanceScrollsThroughStackedNotesAndDisclosure() {
         show(dark = true, large = true)
         verifyKnown()
+    }
+
+    @Test
+    fun anotherWayToSetUpAnExerciseOpensItsOwnPicture() {
+        show(large = true, id = "burpee")
+        val variation = TechniqueVariations.of("burpee").first()
+        compose.onNodeWithText("Other ways to do it").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(variation.instructions).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithContentDescription(variation.artwork.description()).assertDoesNotExist()
+        compose.onNodeWithText("Show picture: ${variation.label}").performScrollTo().performClick()
+        compose
+            .onNodeWithContentDescription(variation.artwork.description())
+            .performScrollTo()
+            .assertIsDisplayed()
     }
 
     @Test

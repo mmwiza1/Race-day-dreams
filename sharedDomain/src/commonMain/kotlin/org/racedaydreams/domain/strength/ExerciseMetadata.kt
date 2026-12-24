@@ -161,7 +161,21 @@ data class ExerciseMetadata(
         INCLINE_CHEST_PRESS_MACHINE(EquipmentGroup.MACHINES),
         Q_ROPE(EquipmentGroup.MACHINES, specialistOnly = true),
         DOWEL(EquipmentGroup.OTHER),
-        ROWER(EquipmentGroup.MACHINES);
+        ROWER(EquipmentGroup.MACHINES),
+        // 0.31.1: appended. Specialist items are never assumed to be in a "full gym".
+        BATTLE_ROPE(EquipmentGroup.OTHER, specialistOnly = true),
+        JUMP_ROPE(EquipmentGroup.OTHER, specialistOnly = true),
+        STATIONARY_BIKE(EquipmentGroup.MACHINES),
+        STAIR_CLIMBER(EquipmentGroup.MACHINES),
+        CURVED_TREADMILL(EquipmentGroup.MACHINES, specialistOnly = true),
+        VERTICAL_CLIMBER(EquipmentGroup.MACHINES, specialistOnly = true),
+        ARM_ERGOMETER(EquipmentGroup.MACHINES, specialistOnly = true),
+        YOKE(EquipmentGroup.OTHER, specialistOnly = true),
+        CLIMBING_ROPE(EquipmentGroup.OTHER, specialistOnly = true),
+        HURDLES(EquipmentGroup.OTHER, specialistOnly = true),
+        FIXED_HANDHOLD(EquipmentGroup.OTHER, specialistOnly = true),
+        FIXED_COUNTER(EquipmentGroup.OTHER, specialistOnly = true),
+        TOWEL(EquipmentGroup.OTHER, specialistOnly = true);
 
         fun group(): EquipmentGroup = equipmentGroup
 

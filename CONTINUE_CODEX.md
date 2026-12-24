@@ -20,14 +20,32 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.31.0-test1 / 46 published and verified
+## Current checkpoint — 0.31.1 in progress (15A to 15E built, 15F next)
+
+- The owner authorised 15A–15F together, with merge and publication of 0.31.1-test1 / 47 once the mandatory checks pass.
+  Branch `feature/0.31.1-catalogue-progress`, one draft PR. Records are in `docs/catalogue-progress-0.31.1/`.
+- **15A done:** all 170 pictures from PR #87 and PR #91 reviewed (`15A-REVIEW.md`, `artwork-review.tsv`). 161 accepted, 8
+  corrected, 1 rejected. 134 of 135 new identities go in; `landmine-clean-press` waits for a new picture.
+- **Rule for 15B:** a new set-up of an existing exercise is a picture and instructions only, never a new logging choice.
+- **15B done:** 516 exercises, 164 new pictures, coaching decisions and before/after simulation (`15B-INTEGRATION.md`). New
+  code: `CatalogueAdditions0311`, `CatalogueCore0311`, `CatalogueFunctional0311`, `GenerationReview0311`,
+  `TechniqueVariations`. Shared tests pass; Android device and native iPhone tests run in 15F.
+- **15C built:** `15C-PROGRESS.md`. This week is the default period; PBs come only from `StrengthRecords.progression`.
+- **15D built:** `15D-EFFICIENCY.md`. `scripts/test-evidence.py` replaces `ios-evidence.py`; `android.yml` reuses the Android suite on `main`.
+- **15E built:** README rewritten and checked by `test-showcase.py`; release documentation rule in `AGENTS.md`. The repository's
+  About text and topics cannot be changed from an agent session; the owner has the wording.
+- **15F, next:** make the PR ready, let the full Android and iPhone suites pass on one commit, merge with a clean title and body,
+  watch `main` reuse the evidence, sign, prove 46 → 47 and publish. Then write `PUBLICATION_EVIDENCE.md`.
+- **Before pushing shared changes, run all three:** the shared Gradle tests, `sh scripts/test-domain.sh` (48 older suites that
+  Gradle does not run) and the iPhone compile of `commonTest`. The first 0.31.1 candidate failed because the last two were missed.
+- Not in scope: 0.32 health import, 0.33 strength goals, 0.34 circuits and multi-metric logging, 0.35 HYROX coaching.
+
+## Previous checkpoint — 0.31.0-test1 / 46 published and verified
 
 - PR #90 merged as `4e55bf27d`; PR #93 (test evidence reuse, no app code) as `1608f3f6b`, **the published commit**. Run
   51389030750. The signed 45 → 46 update kept all 156 rows. `docs/product-maturity-0.31/PUBLICATION_EVIDENCE.md`.
-- **Next: nothing is authorised.** The owner does the checks in `PHYSICAL_DEVICE_ACCEPTANCE.md`. Do not start 0.32 or the
-  catalogue work (PR #87, PR #91) without explicit approval. Start new work from `main`.
+- The owner does the checks in `PHYSICAL_DEVICE_ACCEPTANCE.md`.
 - **Permanent:** a merge alone does not invalidate a passed test (`docs/DEVELOPMENT_WORKFLOW.md`, "Reusing test evidence").
-- Before the next database change, seed the missing upgrade data (TD-11).
 
 ### How 0.31 was built
 

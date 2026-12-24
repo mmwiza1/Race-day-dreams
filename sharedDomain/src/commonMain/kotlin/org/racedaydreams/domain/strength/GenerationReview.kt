@@ -64,7 +64,7 @@ internal object GenerationReview {
                 "Q-Rope horizontal push when a Q-Rope is selected; rope setting, not kg.",
             "q-rope-low-anchor-squat" to
                 "Q-Rope-resisted squat when a Q-Rope is selected; rope setting, not kg.",
-        )
+        ) + GenerationReview0311.approved
 
     /** Retained outside automatic generation, with the reason. */
     val retained: Map<String, String> =
@@ -136,7 +136,8 @@ internal object GenerationReview {
             } +
             PreparationCatalogue026.ids().associateWith {
                 "Preparation and conditioning are kept out of automatic strength slots."
-            }
+            } +
+            GenerationReview0311.retained
 
     /** Mobility and stretching entries are never generated as strength work (Part 7C policy). */
     fun excluded(id: String?): Boolean {
@@ -146,6 +147,7 @@ internal object GenerationReview {
             id in MobilityCatalogue024.ids() ||
             id in CatalogueAdditions025.ids() ||
             id in MobilityCatalogue025.ids() ||
-            id in PreparationCatalogue026.ids()
+            id in PreparationCatalogue026.ids() ||
+            id in CatalogueAdditions0311.ids()
     }
 }

@@ -33,6 +33,7 @@ object ExerciseMetadataCatalog {
         val out = frozen024.toMutableMap()
         for (entry in
             CatalogueAdditions025.entries +
+                CatalogueAdditions0311.entries +
                 MobilityCatalogue025.entries +
                 PreparationCatalogue026.entries) {
             check(out.put(entry.id, entry.metadata) == null)

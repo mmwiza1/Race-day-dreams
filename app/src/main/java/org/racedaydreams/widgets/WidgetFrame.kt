@@ -51,6 +51,11 @@ internal object WidgetFrame {
         height: Int,
         pager: WidgetPager?,
     ): RemoteViews {
+        // A large text setting is a request to read, so secondary words go before letters shrink.
+        for (grow in WidgetKit.growth(context)) {
+            val views = level(context, look, scene, width, height, pager, 1, grow)
+            if (problems(context, views, width, height).isEmpty()) return views
+        }
         for (level in 0 until WidgetKit.LEVELS - 1) {
             val views = level(context, look, scene, width, height, pager, level)
             if (problems(context, views, width, height).isEmpty()) return views
@@ -66,10 +71,11 @@ internal object WidgetFrame {
         height: Int,
         pager: WidgetPager?,
         level: Int,
+        grow: Float = 1f,
     ): RemoteViews {
         val design = WidgetDesign.of(look.setup.style)
         fun kit(space: Int, corner: Boolean = false, rail: Boolean = false) =
-            WidgetKit(context, look, space, height, level, corner, rail)
+            WidgetKit(context, look, space, height, level, corner, rail, grow)
         fun page(kit: WidgetKit) =
             kit.box(R.layout.widget_stack) { add(design.draw(kit, scene)) }
                 .also {

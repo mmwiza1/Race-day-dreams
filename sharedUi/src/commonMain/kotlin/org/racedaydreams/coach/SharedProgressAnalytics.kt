@@ -47,8 +47,8 @@ internal fun percentComparison(current: Double, previous: Double, period: Period
     val direction = if (rounded > 0) 1 else if (rounded < 0) -1 else 0
     val sign = if (rounded > 0) "+" else ""
     return Comparison(
-        if (rounded == 0) "Level with previous ${period.label}"
-        else "$sign$rounded% vs previous ${period.label}",
+        if (rounded == 0) "Level with ${period.previousLabel}"
+        else "$sign$rounded% vs ${period.previousLabel}",
         direction,
         // More is not inherently better (mileage, sets, sessions), so the change stays neutral.
         null,
@@ -61,8 +61,8 @@ internal fun countComparison(current: Int, previous: Int, period: Period): Compa
     val change = current - previous
     val direction = change.compareTo(0)
     return Comparison(
-        if (change == 0) "Level with previous ${period.label}"
-        else "${if (change > 0) "+" else ""}$change vs previous ${period.label}",
+        if (change == 0) "Level with ${period.previousLabel}"
+        else "${if (change > 0) "+" else ""}$change vs ${period.previousLabel}",
         direction,
         null,
         if (change == 0) "Level" else "${if (change > 0) "+" else ""}$change",
@@ -194,7 +194,7 @@ internal fun BoulderingProgress(
         listOfNotNull(
                 plural(summary.problems, "problem"),
                 plural(summary.attempts, "attempt"),
-                if (comparable) null else "no earlier ${period.label} to compare",
+                if (comparable) null else "no earlier ${period.earlierLabel} to compare",
             )
             .joinToString(" · "),
         if (comparable) countComparison(summary.sends, previous.sends, period) else null,

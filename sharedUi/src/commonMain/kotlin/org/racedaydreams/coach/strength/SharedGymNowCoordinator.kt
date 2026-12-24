@@ -102,6 +102,8 @@ data class GymNowState(
     val editingSetId: String? = null,
     /** 0.28 PA26-001: the generated workout's estimated length, not the requested one. */
     val generatedEstimateMinutes: Int? = null,
+    /** 0.31.1: new PBs and first benchmarks in the open or just finished workout. */
+    val recognised: List<StrengthAchievements.Recognition> = emptyList(),
 )
 
 /**
@@ -224,6 +226,40 @@ class SharedGymNowCoordinator(
     /** History used by preparation, read once per open workout rather than on every change. */
     private var preparationHistory: Pair<String, List<StrengthSession>>? = null
 
+    private data class RecognitionKey(
+        val id: String,
+        val startedAt: Instant,
+        val offset: ZoneOffset,
+        val sets: List<GymExecutionSet>,
+    )
+
+    /** 0.31.1: the full history is read once per workout; saved sets are then judged in memory. */
+    private suspend fun recogniseAchievements(key: RecognitionKey) {
+        val bests =
+            earlierBests?.takeIf { it.first == key.id }?.second
+                ?: withContext(ioDispatcher) { mutex.withLock { coaching.strength() } }
+                    .let { history ->
+                        withContext(Dispatchers.Default) {
+                            StrengthAchievements.earlierBests(history, key.id, key.startedAt)
+                        }
+                    }
+                    .also { earlierBests = key.id to it }
+        val found =
+            withContext(Dispatchers.Default) {
+                StrengthAchievements.recognise(
+                    bests,
+                    GymExecution.actualBlocks(key.sets),
+                    key.id,
+                    key.startedAt,
+                    key.offset,
+                )
+            }
+        mutable.update { current ->
+            if (current.view?.observed()?.id() != key.id) current
+            else current.copy(recognised = found)
+        }
+    }
+
     private data class PreparationKey(
         val id: String,
         val slots: List<GymWorkoutDefinition.Slot>,
@@ -233,7 +269,50 @@ class SharedGymNowCoordinator(
         val rowerFromProgramme: Boolean,
     )
 
+    private var earlierBests: Pair<String, Map<StrengthRecords.Key, Double>>? = null
+
     init {
+        scope.launch {
+            mutable
+                .map { current ->
+                    current.view
+                        ?.observed()
+                        ?.takeIf {
+                            it.actualSets().isNotEmpty() &&
+                                it.status() != GymExecution.Status.DISCARDED
+                        }
+                        ?.let {
+                            RecognitionKey(it.id(), it.startedAt(), it.offset(), it.actualSets())
+                        }
+                }
+                .distinctUntilChanged()
+                .collectLatest { key ->
+                    if (key == null) {
+                        if (mutable.value.recognised.isNotEmpty())
+                            mutable.update { it.copy(recognised = emptyList()) }
+                        return@collectLatest
+                    }
+                    try {
+                        recogniseAchievements(key)
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (error: Exception) {
+                        // Recognition is optional: a failure never blocks logging.
+                        Diagnostics.begin(
+                                DiagnosticSubsystem.STRENGTH,
+                                "pb_recognition",
+                                trigger = "set-change",
+                            )
+                            .fail(
+                                error,
+                                context = mapOf("sets" to key.sets.size),
+                                errorCategory = "recognition",
+                                recoveryAction = "badges-hidden",
+                            )
+                        mutable.update { it.copy(recognised = emptyList()) }
+                    }
+                }
+        }
         // 0.26 Part 9E (F26-20): preparation is generated off the UI thread. collectLatest
         // cancels a calculation when a newer workout, exercise or set arrives, and a result is
         // applied only while the same workout is still open, so stale results never overwrite.

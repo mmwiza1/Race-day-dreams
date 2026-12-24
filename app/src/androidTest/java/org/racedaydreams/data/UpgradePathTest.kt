@@ -11,6 +11,7 @@ import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.racedaydreams.domain.*
+import org.racedaydreams.domain.achievements.TrainingMilestones
 import org.racedaydreams.domain.activity.*
 import org.racedaydreams.domain.baseline.*
 import org.racedaydreams.domain.body.BodyHeight
@@ -18,8 +19,10 @@ import org.racedaydreams.domain.body.BodyMeasurementsRepository
 import org.racedaydreams.domain.body.HeightUnit
 import org.racedaydreams.domain.climbing.*
 import org.racedaydreams.domain.coaching.*
+import org.racedaydreams.domain.health.HealthIntelligence
 import org.racedaydreams.domain.race.*
 import org.racedaydreams.domain.recording.RunMetricsEngine
+import org.racedaydreams.domain.storage.DetailRetention
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.wellbeing.*
 import org.racedaydreams.domain.diagnostics.*
@@ -27,6 +30,7 @@ import org.racedaydreams.health.HealthSyncState
 import org.racedaydreams.health.PreferencesHealthSyncStateStore
 import org.racedaydreams.storage.SqliteActivities
 import org.racedaydreams.storage.SqliteClimbing
+import org.racedaydreams.storage.SqliteRaceChecklist
 import org.racedaydreams.storage.SqliteSeason
 import org.racedaydreams.update.ApkVerifier
 import org.racedaydreams.update.InstalledApp
@@ -82,12 +86,13 @@ class UpgradePathTest {
         assertTrue(development.reviewKnown("upgrade-legacy-open"))
         assertEquals(WorkoutDecision.Kind.SKIPPED, development.sessionDecisions().single().kind())
         assertEquals(
-            setOf("upgrade-strength", "upgrade-corrected-workout"),
+            setOf("upgrade-strength", "upgrade-corrected-workout", "upgrade-matched-workout"),
             coaching.strength().map { it.id() }.toSet(),
         )
         assertCorrectionsAndUnfinishedWork()
         assertSeason()
         assertRecordingAndChoices()
+        assertDecisionsAndDrafts()
         assertNotNull(GymProgrammeStore(context).current())
         assertTrue(SupportStore.exportData(ProfileDatabase.get(context).readableDatabase).toString().contains("upgrade-running"))
         assertNotNull(SqliteUserPreferencesRepository(context).load())
@@ -96,6 +101,23 @@ class UpgradePathTest {
             InstalledApp.read(context).versionCode,
         )
         args.getString("nextApk")?.let { verifyRealArtifacts(it, args.getString("foreignApk")!!) }
+    }
+
+    /** Second, smaller seed: a structured programme that is current, which the main seed cannot also hold. */
+    @Test
+    fun seedCurrentProgrammeForTheUpgrade() {
+        if (args.getString("upgradePhase") != "seed-programme") return
+        SqliteStrengthProgrammingRepository(context).activate(programme("upgrade-current"), null, "upgrade-start", emptyList())
+        instrumentation.sendStatus(0, Bundle().apply { putString("fingerprint", fingerprint()) })
+    }
+
+    @Test
+    fun currentProgrammeSurvivesTheUpdate() {
+        if (args.getString("upgradePhase") != "verify-programme") return
+        assertEquals(args.getString("expectedFingerprint"), fingerprint())
+        val programmes = SqliteStrengthProgrammingRepository(context)
+        assertEquals("upgrade-current" to 1, programmes.currentReference()!!.let { it.id() to it.revision() })
+        assertEquals("Upgrade programme", programmes.programme("upgrade-current", 1)!!.name())
     }
 
     /** The in-app verifier on real APKs built by the script with real, different keys. */
@@ -197,6 +219,7 @@ class UpgradePathTest {
             )
         )
         climbing.gradeSystem(GradeSystem.FONTAINEBLEAU)
+        seedDecisionsAndDrafts(today)
         seedCorrectionsAndUnfinishedWork(today)
         seedSeason(today)
         seedRecordingAndChoices(today)
@@ -306,30 +329,170 @@ class UpgradePathTest {
      * this runs before the older kind, which stays the current one.
      */
     private fun seedAcceptedProgramme() {
-        val now = Instant.now()
-        val exercise = ExerciseCatalog.definition("bench-press")!!.exercise()
-        val slots = listOf(
-            GymWorkoutDefinition.Slot(
-                "slot", exercise, GymWorkoutDefinition.Target(3, 5, 8, null, null, null, 120, 60.0), null,
-            )
+        val programmes = SqliteStrengthProgrammingRepository(context)
+        val accepted = programmes.activate(programme("upgrade-accepted"), null, "upgrade-accept", emptyList())
+        programmes.stop(accepted.after()!!, "upgrade-stop")
+    }
+
+    private fun benchSlot() =
+        GymWorkoutDefinition.Slot(
+            "slot", ExerciseCatalog.definition("bench-press")!!.exercise(),
+            GymWorkoutDefinition.Target(3, 5, 8, null, null, null, 120, 60.0), null,
         )
+
+    private fun programmeSettings(day: DayOfWeek) =
+        StrengthProgramme.Settings(
+            GymProgramme.Goal.STRENGTH, GymProgramme.Priority.BALANCED, GymProgramme.Experience.INTERMEDIATE,
+            setOf(day), 1, 60, ExerciseMetadata.Equipment.entries.toSet(),
+        )
+
+    private fun programme(id: String): StrengthProgramme {
+        val now = Instant.now()
+        val slots = listOf(benchSlot())
         val start = LocalDate.now().plusDays(1)
         val workout = StrengthProgramme.Workout(
-            "upgrade-accepted-workout", start, StrengthWorkoutBudget.workoutMinutes(slots),
-            GymWorkoutDefinition("upgrade-accepted-workout", 1, now, "Upper", slots), null,
+            "$id-workout", start, StrengthWorkoutBudget.workoutMinutes(slots),
+            GymWorkoutDefinition("$id-workout", 1, now, "Upper", slots), null,
         )
-        val settings = StrengthProgramme.Settings(
-            GymProgramme.Goal.STRENGTH, GymProgramme.Priority.BALANCED, GymProgramme.Experience.INTERMEDIATE,
-            setOf(start.dayOfWeek), 1, 60, ExerciseMetadata.Equipment.entries.toSet(),
-        )
-        val programme = StrengthProgramme(
-            "upgrade-accepted", 1, 0, now, "Upgrade programme", StrengthProgramme.Origin.CUSTOM, null, settings,
+        return StrengthProgramme(
+            id, 1, 0, now, "Upgrade programme", StrengthProgramme.Origin.CUSTOM, null, programmeSettings(start.dayOfWeek),
             listOf(StrengthProgramme.Block("block", StrengthProgramme.Phase.DEVELOPMENT, "Development", start, 1, listOf(workout), "Fixture")),
             start, "Upgrade fixture", emptyList(),
         )
-        val programmes = SqliteStrengthProgrammingRepository(context)
-        val accepted = programmes.activate(programme, null, "upgrade-accept", emptyList())
-        programmes.stop(accepted.after()!!, "upgrade-stop")
+    }
+
+    /** 0.31.1: advice, matches, drafts, milestones and health readings that only decisions create. */
+    private fun seedDecisionsAndDrafts(today: LocalDate) {
+        val at = today.atTime(12, 0).toInstant(ZoneOffset.UTC)
+        val store = FeatureStore(context)
+        store.saveAssessment(
+            AssessmentResult(
+                "upgrade-assessment", BaselineAssessment(1, AssessmentMode.CONTROLLED), Duration.ofMinutes(6), 6.0, at,
+                "upgrade-running",
+            )
+        )
+        val coaching = CoachingStore(context)
+        coaching.saveFeedback(
+            "upgrade-running", "upgrade-original",
+            RunFeedback(
+                null, "Upgrade feedback", listOf(RunFeedback.Component("Recorded", null, "Unknown")), emptyList(),
+                emptyList(), "Limited evidence", "Keep recording",
+            ),
+        )
+        coaching.saveProposal(
+            AdjustmentProposal(
+                "upgrade-proposal", "upgrade-active", "upgrade-future", at, "Upgrade context", listOf("Actual evidence"),
+                "Keep or rest", "Limited",
+                listOf(
+                    AdjustmentProposal.Option("keep", "Keep", AdjustmentProposal.Action.KEEP, null),
+                    AdjustmentProposal.Option("rest", "Rest", AdjustmentProposal.Action.REST, null),
+                ),
+            )
+        )
+        SqliteRaceChecklist(AndroidSqlConnection.forApplication(context)).save("upgrade-checklist", "Pin race number", true)
+
+        // A free workout the athlete counted as a planned session of the older programme.
+        val gym = GymProgrammeStore(context)
+        val plan = gym.current()!!
+        val session = plan.sessions().first()
+        val first = session.exercises().first()
+        val exercise = ExerciseCatalog.definition(first.exerciseId())!!.exercise()
+        val start = session.date().atTime(12, 0).toInstant(ZoneOffset.UTC)
+        fun tick(minutes: Long) =
+            GymExecution.Tick("upgrade-boot", 1_000L + minutes * 60_000, start.plusSeconds(minutes * 60))
+        val executions = SqliteGymExecutionRepository(context)
+        val engine = GymExecutionEngine.start(
+            "upgrade-matched-workout", GymExecution.Origin.FREE, null, null, ZoneOffset.UTC, tick(0),
+        )
+        val stored = executions.start(engine.snapshot())
+        engine.addExercises(listOf(GymWorkoutDefinition.Slot("matched", exercise, null, null)), tick(1))
+        engine.saveSet("matched", StrengthSession.SetEntry("upgrade-matched-set", 8, 20.0, null, false), tick(2))
+        executions.finish(engine.finish(tick(30), null, "", false), stored!!.revision())
+        val associations = SqliteGymAssociationRepository(context)
+        val decided = start.plusSeconds(7200)
+        associations.decide(
+            GymWorkoutAssociation.Decision(
+                "upgrade-match", associations.proposals("upgrade-matched-workout", decided).first(),
+                GymWorkoutAssociation.Choice.COUNT_TOWARD_SESSION, decided,
+            )
+        )
+        gym.decide(plan, null, session.id(), first.exerciseId(), "Upgrade progression evidence")
+
+        SqliteStrengthProgrammingRepository(context).saveDraft(
+            StrengthProgrammeDraft(
+                "upgrade-draft", 1, "upgrade-draft-programme", 0, "Unfinished programme",
+                programmeSettings(DayOfWeek.MONDAY), today,
+                listOf(
+                    StrengthProgrammeDraft.WeekBlock(
+                        "foundation", StrengthProgramme.Phase.FOUNDATION, "Foundation", 4,
+                        listOf(StrengthProgrammeDraft.Day("upper", DayOfWeek.MONDAY, "Upper", listOf(benchSlot()), null)),
+                    )
+                ),
+                StrengthProgramme.Origin.CUSTOM, null,
+            ),
+            0,
+        )
+        SqliteConcreteStrengthProgrammeDraftRepository(context)
+            .save(ConcreteStrengthProgrammeDraft("upgrade-review", 1, null, programme("upgrade-review-programme"), emptyList()), 0)
+
+        SqliteAchievementsRepository(context).recognize(
+            listOf(
+                TrainingMilestones.Award(
+                    TrainingMilestones.Kind.FIRST_GYM, at,
+                    listOf(TrainingMilestones.Proof(TrainingMilestones.Source.GYM, "upgrade-strength", at, ZoneOffset.UTC, null)),
+                )
+            ),
+            at,
+        )
+        HealthIntelligenceStore(context).replace(
+            setOf(HealthIntelligence.Metric.RESTING_HR), today, today,
+            listOf(
+                HealthIntelligence.Observation(
+                    "upgrade-resting", HealthIntelligence.Metric.RESTING_HR, today, at, at, 51.0, "upgrade-fixture", at,
+                )
+            ),
+        )
+
+        // An old run whose route the athlete chose to remove; its summary stays.
+        val old = Instant.parse("2020-01-01T08:00:00Z")
+        val recordings = RecordingStore(context)
+        recordings.start("upgrade-old-recording", old, 1_000)
+        val points = List(3) { i ->
+            val millis = 1_000L + i * 10_000
+            RunMetricsEngine.Point(
+                RunMetricsEngine.Fix(old.plusMillis(millis - 1_000), millis, 51.5 + i * 0.00027, -0.12, 5.0, 20.0, null, 3.0),
+                i * 30.0, i * 10_000L, 0, false, 150.0, 170.0,
+            )
+        }
+        recordings.flush("upgrade-old-recording", points, listOf(RunMetricsEngine.Event("START", 1_000, old)), 0, 0, 21_000, "ACTIVE")
+        recordings.finish(recordings.unfinished()!!)
+        val retention = SqliteDetailRetentionRepository(context)
+        val policy = DetailRetention.Policy.LAST_24_MONTHS
+        retention.acknowledge(policy, at)
+        assertTrue(retention.cleanOne(retention.approve(retention.preview(policy, at), at), "upgrade-old-recording", at))
+    }
+
+    private fun assertDecisionsAndDrafts() {
+        val store = FeatureStore(context)
+        assertEquals("upgrade-running", store.assessments().single().activityId())
+        val coaching = CoachingStore(context)
+        assertEquals("upgrade-future", coaching.proposals().single { it.id() == "upgrade-proposal" }.workoutId())
+        assertTrue(SqliteRaceChecklist(AndroidSqlConnection.forApplication(context)).checked("upgrade-checklist"))
+        val match = SqliteGymAssociationRepository(context).current("upgrade-matched-workout")!!
+        assertEquals("upgrade-match" to GymWorkoutAssociation.Choice.COUNT_TOWARD_SESSION, match.id() to match.choice())
+        assertTrue(DevelopmentStore(context).gymLinks().containsKey("upgrade-matched-workout"))
+        assertEquals("Upgrade progression evidence", GymProgrammeStore(context).decisions().single().evidence())
+        assertEquals("Unfinished programme", SqliteStrengthProgrammingRepository(context).draft("upgrade-draft")!!.name())
+        val review = SqliteConcreteStrengthProgrammeDraftRepository(context).get("upgrade-review")
+        assertEquals("upgrade-review-programme", review!!.programme().id())
+        val award = SqliteAchievementsRepository(context).awards().map { it.award() }
+            .single { it.kind() == TrainingMilestones.Kind.FIRST_GYM }
+        assertEquals("upgrade-strength", award.evidence().single().recordId())
+        val reading = HealthIntelligenceStore(context).recent(LocalDate.of(2026, 11, 18)).single()
+        assertEquals(51.0, reading.value(), 0.0)
+        assertTrue(RecordingStore(context).points("upgrade-old-recording").isEmpty())
+        assertEquals(3L, SqliteDetailRetentionRepository(context).removal("upgrade-old-recording").points())
+        assertTrue(store.activities().any { it.id() == "rdd:upgrade-old-recording" })
     }
 
     /** 0.31: a finished GPS recording, a saved workout and the choices that change what is shown. */
@@ -369,7 +532,7 @@ class UpgradePathTest {
 
     private fun assertRecordingAndChoices() {
         val recordings = RecordingStore(context)
-        assertEquals(listOf("upgrade-recording"), recordings.finished().map { it.first })
+        assertEquals(setOf("upgrade-recording", "upgrade-old-recording"), recordings.finished().map { it.first }.toSet())
         assertEquals(61, recordings.points("upgrade-recording").size)
         assertEquals(
             1800.0,

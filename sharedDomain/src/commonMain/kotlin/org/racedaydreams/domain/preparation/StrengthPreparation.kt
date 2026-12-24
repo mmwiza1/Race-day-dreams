@@ -483,6 +483,8 @@ object StrengthPreparation {
             when {
                 Equipment.ROWER in equipment -> Equipment.ROWER to "rowing-machine"
                 Equipment.AIR_BIKE in equipment -> Equipment.AIR_BIKE to "air-bike"
+                Equipment.STATIONARY_BIKE in equipment ->
+                    Equipment.STATIONARY_BIKE to "stationary-bike"
                 else -> null
             }
         if (machine != null) {
@@ -512,7 +514,7 @@ object StrengthPreparation {
                 dose = PreparationDose.Seconds(seconds),
                 estimatedSeconds = seconds,
                 catalogueId = "high-knees",
-                alternatives = emptyList(),
+                alternatives = listOf("jumping-jack"),
                 evidence = EvidenceBasis.SUPPORTED,
             )
         else
@@ -526,6 +528,7 @@ object StrengthPreparation {
                 estimatedSeconds = seconds,
                 movementId = "march",
                 catalogueId = RunningPreparation.catalogueIdFor("march"),
+                alternatives = listOf("step-jack"),
                 evidence = EvidenceBasis.SUPPORTED,
             )
     }

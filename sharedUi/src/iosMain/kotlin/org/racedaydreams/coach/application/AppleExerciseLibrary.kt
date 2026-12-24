@@ -202,10 +202,13 @@ internal fun AppleStrengthRecord(
     if (!org.racedaydreams.coach.LocalHostProvidesNavigation.current) CoachButton("Back", back)
     CoachHeading("Recorded strength workout")
     val workout = state.strengthSessions.firstOrNull { it.id() == source }
+    val newPbs = org.racedaydreams.coach.strength.rememberWorkoutPbs(state.strengthSessions)[source]
+    val badges = org.racedaydreams.coach.strength.pastSetBadges(newPbs)
     if (workout == null) Text("This source workout is unavailable.")
     else {
         // 0.24 Part 7D: edit or delete, as on Android.
         if (edit != null) CoachButton("Edit or delete workout", edit)
+        org.racedaydreams.coach.strength.WorkoutPbBadge(newPbs)
         workout.exercises().forEach { group ->
             CoachCard {
                 Text(group.exercise().name())
@@ -227,6 +230,7 @@ internal fun AppleStrengthRecord(
                             group.exercise().id(),
                         )
                     )
+                    badges[set.id()]?.let { org.racedaydreams.coach.strength.SetBadgeText(it) }
                 }
             }
         }

@@ -17,7 +17,7 @@ class PreparationCatalogue026Test {
 
     @Test
     fun sevenNewEntriesHaveMatchingGuidesArtAndNoStrengthCredit() {
-        assertEquals(ids, ExerciseCatalog.exercises().takeLast(7).map { it.id() }.toSet())
+        assertEquals(ids, ExerciseCatalog.exercises().map { it.id() }.subList(375, 382).toSet())
         for (id in ids) {
             assertNotNull(ExerciseInstructionCatalog.find(id), id)
             assertEquals(

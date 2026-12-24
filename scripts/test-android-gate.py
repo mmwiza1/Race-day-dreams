@@ -244,7 +244,7 @@ class AndroidGateTest(unittest.TestCase):
         build = workflow.split('\n  build:', 1)[1].split('\n  formatting:', 1)[0]
         step = build.split('- name: Run the focused classes against the optimised release code', 1)[1]
         step = step.split('\n      - name:', 1)[0]
-        self.assertIn('if: matrix.api-level == 35', step)
+        self.assertIn("if: matrix.api-level == 35 && needs.release-ready.outputs.reuse != 'true'", step)
         self.assertIn('script: sh scripts/optimised-android-gate.sh', step)
         self.assertIn('timeout-minutes: 40', step)
         # The full debug suite and upgrade check still run first, unchanged.

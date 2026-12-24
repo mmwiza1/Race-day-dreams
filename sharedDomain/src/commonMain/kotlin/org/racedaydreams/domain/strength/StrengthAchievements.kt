@@ -3,6 +3,7 @@ package org.racedaydreams.domain.strength
 import kotlin.jvm.JvmStatic
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.LocalDate
+import org.racedaydreams.domain.time.ZoneOffset
 
 /**
  * New personal bests, counted one way everywhere (0.25 Part 8F).
@@ -43,7 +44,26 @@ object StrengthAchievements {
      * record.
      */
     @JvmStatic
-    fun all(points: List<StrengthRecords.Point>): List<Achievement> {
+    fun all(points: List<StrengthRecords.Point>): List<Achievement> =
+        improvements(points) { StrengthRecords.headline(it) }
+
+    /**
+     * More repetitions at a load already lifted in an earlier workout (0.31.1). Real progress, but
+     * a detail record: never counted as a new PB.
+     */
+    @JvmStatic
+    fun repetitionGains(
+        points: List<StrengthRecords.Point>,
+        start: LocalDate,
+        end: LocalDate,
+    ): List<Achievement> =
+        improvements(points) { it == StrengthRecords.Kind.REPETITIONS_AT_LOAD }
+            .filter { dated(it, start, end) }
+
+    private fun improvements(
+        points: List<StrengthRecords.Point>,
+        counts: (StrengthRecords.Kind?) -> Boolean,
+    ): List<Achievement> {
         val best = mutableMapOf<StrengthRecords.Key, Double>()
         val out = mutableListOf<Achievement>()
         var index = 0
@@ -56,7 +76,7 @@ object StrengthAchievements {
             for (i in index until end) {
                 val point = points[i]
                 val key = point.key() ?: continue
-                if (!StrengthRecords.headline(key.kind())) continue
+                if (!counts(key.kind())) continue
                 val current = top[key]
                 if (current == null || point.value() > current.value()) top[key] = point
             }
@@ -76,11 +96,12 @@ object StrengthAchievements {
         points: List<StrengthRecords.Point>,
         start: LocalDate,
         end: LocalDate,
-    ): List<Achievement> =
-        all(points).filter {
-            val date = it.date() ?: return@filter false
-            date.toEpochDay() >= start.toEpochDay() && date.toEpochDay() <= end.toEpochDay()
-        }
+    ): List<Achievement> = all(points).filter { dated(it, start, end) }
+
+    private fun dated(achievement: Achievement, start: LocalDate, end: LocalDate): Boolean {
+        val date = achievement.date() ?: return false
+        return date.toEpochDay() >= start.toEpochDay() && date.toEpochDay() <= end.toEpochDay()
+    }
 
     /** Headline improvements performed after [from] and no later than [to]. */
     @JvmStatic
@@ -102,13 +123,97 @@ object StrengthAchievements {
      * records do not create or suppress a badge, exactly as on the dashboards.
      */
     @JvmStatic
-    fun byWorkout(sessions: List<StrengthSession>): Map<String, Int> {
+    fun byWorkout(sessions: List<StrengthSession>): Map<String, Int> =
+        achievementsByWorkout(sessions).mapValues { (_, list) -> exercises(list) }
+
+    /** Every new PB by the workout it was set in, for badges on past workouts (0.31.1). */
+    @JvmStatic
+    fun achievementsByWorkout(sessions: List<StrengthSession>): Map<String, List<Achievement>> {
         if (sessions.isEmpty()) return emptyMap()
         val asOf = sessions.map { it.startedAt() }.reduce { a, b -> if (b.isAfter(a)) b else a }
-        return all(StrengthRecords.progression(sessions, asOf))
-            .groupBy { it.workoutId() ?: "" }
-            .mapValues { (_, list) -> exercises(list) }
+        return all(StrengthRecords.progression(sessions, asOf)).groupBy { it.workoutId() ?: "" }
     }
+
+    /**
+     * What a workout's sets achieved, for the workout itself (0.31.1): one entry per history, on
+     * the set holding that workout's best value. [previous] is the best of earlier workouts, or
+     * null when this is the first result of its history: a first benchmark, not a PB.
+     */
+    data class Recognition(val point: StrengthRecords.Point, val previous: Double?) {
+        fun improvement(): Boolean = previous != null
+
+        fun setId(): String = point.actual()!!.id()
+
+        fun exerciseId(): String = point.key()!!.exerciseId()!!
+    }
+
+    /**
+     * The best headline value of every history in workouts before [workoutId], which started at
+     * [startedAt]. Kept for the length of a workout so each saved set is judged without reading the
+     * history again.
+     */
+    @JvmStatic
+    fun earlierBests(
+        sessions: List<StrengthSession>,
+        workoutId: String,
+        startedAt: Instant,
+    ): Map<StrengthRecords.Key, Double> {
+        val earlier = sessions.filter { it.id() != workoutId && it.startedAt().isBefore(startedAt) }
+        val best = mutableMapOf<StrengthRecords.Key, Double>()
+        for (point in StrengthRecords.progression(earlier, startedAt)) {
+            val key = point.key() ?: continue
+            if (!StrengthRecords.headline(key.kind())) continue
+            if (point.value() > (best[key] ?: 0.0)) best[key] = point.value()
+        }
+        return best
+    }
+
+    /**
+     * New PBs and first benchmarks among [blocks], judged by the same engine, keys and rule as
+     * [all]. A better set later in the workout replaces the earlier one, so nothing is announced
+     * twice, and correcting or removing a set recalculates it.
+     */
+    @JvmStatic
+    fun recognise(
+        earlierBests: Map<StrengthRecords.Key, Double>,
+        blocks: List<StrengthSession.ExerciseSets>,
+        workoutId: String,
+        startedAt: Instant,
+        offset: ZoneOffset,
+    ): List<Recognition> {
+        if (blocks.isEmpty()) return emptyList()
+        val session =
+            StrengthSession(
+                workoutId,
+                startedAt,
+                offset,
+                StrengthSession.UNRECORDED_DURATION,
+                null,
+                null,
+                blocks,
+            )
+        val top = linkedMapOf<StrengthRecords.Key, StrengthRecords.Point>()
+        for (point in StrengthRecords.progression(listOf(session), startedAt)) {
+            val key = point.key() ?: continue
+            if (StrengthRecords.headline(key.kind())) top[key] = point
+        }
+        return top.mapNotNull { (key, point) ->
+            val previous = earlierBests[key]
+            if (previous != null && point.value() <= previous) null
+            else Recognition(point, previous)
+        }
+    }
+
+    /** [recognise] for a workout already saved among [sessions]. */
+    @JvmStatic
+    fun recognise(sessions: List<StrengthSession>, workout: StrengthSession): List<Recognition> =
+        recognise(
+            earlierBests(sessions, workout.id(), workout.startedAt()),
+            workout.exercises(),
+            workout.id(),
+            workout.startedAt(),
+            workout.offset(),
+        )
 
     /** Distinct exercises among [achievements], the unit Today shows. */
     @JvmStatic
