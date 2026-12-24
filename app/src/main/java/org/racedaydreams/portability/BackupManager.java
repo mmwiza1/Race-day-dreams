@@ -189,6 +189,8 @@ public final class BackupManager {
             if (((Integer) version) >= 8 && !envelope.getJSONObject("data").has("strengthEngine"))
                 throw new IOException(
                         "Version-eight backup is missing its gym execution evidence.");
+            if (((Integer) version) >= 16 && !envelope.getJSONObject("data").has("strengthGoals"))
+                throw new IOException("This backup is missing its strength goals.");
             if (((Integer) version) >= 15 && !envelope.getJSONObject("data").has("season"))
                 throw new IOException("This backup is missing its races and climbing projects.");
             if (((Integer) version) >= 14 && !envelope.getJSONObject("data").has("climbing"))

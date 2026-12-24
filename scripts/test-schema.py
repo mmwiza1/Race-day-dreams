@@ -124,6 +124,14 @@ class ProfileSchemaTest(unittest.TestCase):
         )
         self.db.commit()
 
+    def test_a_new_install_runs_every_migration_an_update_does(self):
+        source = SCHEMA.read_text(encoding="utf-8")
+        create = source.split("void onCreate(", 1)[1].split("\n    }\n", 1)[0]
+        upgrade = source.split("void onUpgrade(", 1)[1].split("\n    }\n", 1)[0]
+        steps = re.findall(r"\b(migrate\w+)\(db\)", upgrade)
+        self.assertEqual(steps, re.findall(r"\b(migrate\w+)\(db\)", create))
+        self.assertEqual(int(re.search(r"VERSION = (\d+)", source)[1]) - 1, len(steps))
+
     def test_schema_initializes_without_rows(self):
         tables = {row[0] for row in self.db.execute(
             "SELECT name FROM sqlite_master WHERE type = 'table'"

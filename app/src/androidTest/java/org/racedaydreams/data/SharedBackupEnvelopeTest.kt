@@ -145,7 +145,7 @@ class SharedBackupEnvelopeTest {
         manifest.verify(receipts)
         val parent =
             org.racedaydreams.storage.UserBackupDataJson.inspect(entries.getValue("app.json"))
-        assertEquals(15, parent.version)
+        assertEquals(16, parent.version)
         assertTrue(parent.snapshot.engine!!.executions.isEmpty())
         val inspectedPackage =
             org.racedaydreams.storage.InspectedBackupPackage.inspect(
@@ -1026,7 +1026,7 @@ class SharedBackupEnvelopeTest {
     fun originalOldCurrentAndSharedExportsPassTheSameCompleteSnapshotValidator() {
         val source = repository.exportUserData()
         assertCoreCaptureMatchesOriginal(source)
-        for (version in 1..15) {
+        for (version in 1..16) {
             val data = JSONObject(source.toString())
             for ((section, minimum) in introduced) if (version < minimum) data.remove(section)
             val bytes = envelope(data, version)

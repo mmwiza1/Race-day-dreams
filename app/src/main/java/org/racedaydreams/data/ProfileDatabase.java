@@ -63,6 +63,7 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         migrateNineteenToTwenty(db);
         migrateTwentyToTwentyOne(db);
         migrateTwentyOneToTwentyTwo(db);
+        migrateTwentyTwoToTwentyThree(db);
         // Only truly new databases receive the new-install default. Upgrades stay protected.
         db.execSQL(
                 "UPDATE detail_retention_preferences SET policy='LAST_24_MONTHS',"

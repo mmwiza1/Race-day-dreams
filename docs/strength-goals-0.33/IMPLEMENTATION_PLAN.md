@@ -79,3 +79,12 @@ Not in scope: circuits, supersets, rep ladders, multi-metric logging (0.34) and 
 
 Results, five corrections and the regression map: `17F-SIMULATIONS-AND-VALIDATION.md`. Shared, storage, health, interface and domain
 suites passed and the iPhone sources type-check. The Android and Mac jobs run once in 17G.
+
+## 17G: release preparation
+
+- Running the storage tests on an emulator before the full checks found a defect from 17B: a **new** Android install did not create
+  the `strength_goals` table, because the new step was added to updates but not to first installs. Goals and backups would have
+  failed there. Never published. Fixed; `scripts/test-schema.py` now fails when the two lists of steps differ. iPhone was not affected.
+- The same run showed that Android accepted a version 16 backup whose goals section was missing, and would have restored it without
+  goals. It is now refused, as iPhone already did.
+- Version 0.33.0-test1 / 49, release notes, README, parity table, privacy text and phone checklist are updated.

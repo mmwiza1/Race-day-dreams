@@ -32,7 +32,8 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 - **17D done:** `StrengthGoalCoaching`, holds in both progression advisers, goals in Gym Now (`GoalInputs`).
 - 17E done: goal screens on both platforms, eleven-athlete screenshots, corrected "level" rule. iPhone sources type-check on Linux; Mac jobs still to run.
 - 17F done: 5,760 weeks and 117 journeys simulated; progression across a goal's two days corrected.
-  Next: 17G release.
+- 17G started: version 49, notes and README done; fixed missing goals table on new Android installs (found locally, never published).
+  Next: consolidated CI on PR #101, rehearse promotion, merge with a clean title, verify the publication.
 - Not in scope: 0.34 circuits and multi-metric logging, 0.35 HYROX coaching.
 
 ## Previous checkpoint — 0.32.0-test1 / 48 published
