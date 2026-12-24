@@ -40,6 +40,7 @@ class SharedStrengthGenerationCoordinator(
     private val season = SqliteSeason(database)
     private val settings = SqliteSettings(database)
     private val focus = SqlitePrimaryFocus(settings)
+    private val goals = GoalInputs(database, recentActual, now, today)
     private val mutable = MutableStateFlow(StrengthGenerationState())
     val state: StateFlow<StrengthGenerationState> = mutable.asStateFlow()
 
@@ -322,6 +323,7 @@ class SharedStrengthGenerationCoordinator(
                                 recovery,
                                 otherRaces,
                                 recoveryDays,
+                                goals.policy(),
                             )
                         )
                 }
@@ -602,7 +604,12 @@ class SharedStrengthGenerationCoordinator(
         }
 
     private fun progressionAdvice(slot: GymWorkoutDefinition.Slot) =
-        StrengthTargetProgression.review(slot, recentActual(20), now())
+        StrengthTargetProgression.review(
+            slot,
+            recentActual(20),
+            now(),
+            goals.hold(slot.exercise().id()),
+        )
 
     fun reviewProgression(workoutId: String, slotId: String) = command { before ->
         require(!before.accepted && !before.superseded) { "Prepare a future revision first." }
@@ -616,7 +623,8 @@ class SharedStrengthGenerationCoordinator(
         }
         val slot = workout.definition().slots().first { it.id() == slotId }
         val history = recentActual(20)
-        val advice = StrengthTargetProgression.review(slot, history, now())
+        val advice =
+            StrengthTargetProgression.review(slot, history, now(), goals.hold(slot.exercise().id()))
         before.copy(
             progressionReview =
                 ProgrammeProgressionReview(

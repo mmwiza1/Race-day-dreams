@@ -58,6 +58,8 @@ class SqliteCoachSnapshotSources(
 
     override fun plannedClimbs() = season.climbs()
 
+    override fun strengthGoals() = SqliteStrengthGoals(database).goals()
+
     override fun climbingProjects() = season.projects()
 
     override fun profileDraft() = profiles.loadDraft()

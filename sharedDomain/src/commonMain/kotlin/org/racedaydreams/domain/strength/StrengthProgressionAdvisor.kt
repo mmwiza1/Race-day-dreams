@@ -36,6 +36,25 @@ object StrengthProgressionAdvisor {
             "Advice[action=$action, reason=$reason, previousKilograms=$previousKilograms, suggestedKilograms=$suggestedKilograms, options=$options]"
     }
 
+    /** 0.33: [hold] is why an active goal asks a step up to wait; it never adds one. */
+    @JvmStatic
+    fun review(
+        prescription: GymProgramme.Prescription,
+        history: List<StrengthSession>,
+        asOf: Instant,
+        hold: String?,
+    ): Advice {
+        val result = review(prescription, history, asOf)
+        return if (hold == null || result.action() != Action.CONSIDER_INCREASE) result
+        else
+            advice(
+                Action.HOLD,
+                "$hold Your recent sets would otherwise support a step up, so keep the current load for now.",
+                result.previousKilograms(),
+                null,
+            )
+    }
+
     @JvmStatic
     fun review(
         prescription: GymProgramme.Prescription,

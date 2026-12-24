@@ -39,6 +39,10 @@ interface CoachSnapshotSources {
 
     fun adjustments(): List<org.racedaydreams.domain.wellbeing.AcceptedAdjustment> = emptyList()
 
+    /** 0.33: every strength goal, open and finished. */
+    fun strengthGoals(): org.racedaydreams.domain.strength.StrengthGoals =
+        org.racedaydreams.domain.strength.StrengthGoals.EMPTY
+
     fun climbingProjects(): List<org.racedaydreams.domain.climbing.ClimbingProject> = emptyList()
 
     fun climbingSessions(): List<org.racedaydreams.domain.climbing.ClimbingSession> = emptyList()

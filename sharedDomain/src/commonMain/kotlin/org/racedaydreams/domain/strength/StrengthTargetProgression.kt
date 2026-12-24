@@ -48,6 +48,28 @@ object StrengthTargetProgression {
         val sets: List<StrengthSession.SetEntry>,
     )
 
+    /** 0.33: [hold] is why an active goal asks a step up to wait; it never adds one. */
+    @JvmStatic
+    fun review(
+        slot: GymWorkoutDefinition.Slot,
+        history: List<StrengthSession>,
+        asOf: Instant,
+        hold: String?,
+    ): Advice {
+        val result = review(slot, history, asOf)
+        return if (
+            hold == null || result.action() != StrengthProgressionAdvisor.Action.CONSIDER_INCREASE
+        )
+            result
+        else
+            Advice(
+                StrengthProgressionAdvisor.Action.HOLD,
+                "$hold Your recent sets would otherwise support a step up, so keep the current target for now.",
+                null,
+                result.supportingSessionIds(),
+            )
+    }
+
     @JvmStatic
     fun review(
         slot: GymWorkoutDefinition.Slot,

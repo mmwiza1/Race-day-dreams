@@ -148,6 +148,31 @@ class SharedCoachSnapshotReader(
                 val gymLinks = sources.gymLinks()
                 val associations = gymLinks.values.toList()
                 val adjustments = sources.adjustments()
+                val strengthGoals = sources.strengthGoals()
+                val signals =
+                    org.racedaydreams.domain.recovery.RecoverySignals.review(
+                        sources.healthObservations(today),
+                        activities,
+                        strength,
+                        now,
+                        today,
+                    )
+                val goalContext =
+                    org.racedaydreams.domain.strength.StrengthGoalCoaching.Context(
+                        now,
+                        today,
+                        org.racedaydreams.domain.race.RaceSeason(sources.races()),
+                        checkIn = CheckInGuidance.current(sources.checkIns(), today),
+                        recoveryCaution = signals.askHowTheyFeel,
+                    )
+                val goalHolds = { exercise: String ->
+                    org.racedaydreams.domain.strength.StrengthGoalCoaching.holdReason(
+                        exercise,
+                        strengthGoals,
+                        strength,
+                        goalContext,
+                    )
+                }
                 val strengthToday =
                     if (authoredGymProgramme != null)
                         org.racedaydreams.domain.presentation.StrengthTodaySummary.fromAuthored(
@@ -156,6 +181,7 @@ class SharedCoachSnapshotReader(
                             associations,
                             today,
                             now,
+                            goalHolds,
                         )
                     else
                         org.racedaydreams.domain.presentation.StrengthTodaySummary.from(
@@ -175,17 +201,12 @@ class SharedCoachSnapshotReader(
                                 }
                                 .map { it.targetId }
                                 .toSet(),
+                            goalHolds,
                         )
                 CoachUiState(
                     loading = false,
-                    recoverySignals =
-                        org.racedaydreams.domain.recovery.RecoverySignals.review(
-                            sources.healthObservations(today),
-                            activities,
-                            strength,
-                            now,
-                            today,
-                        ),
+                    recoverySignals = signals,
+                    strengthGoals = strengthGoals,
                     disciplineColours =
                         org.racedaydreams.domain.settings.DisciplineColours.read(settings),
                     startingPath = settings.getSetting("starting.path"),

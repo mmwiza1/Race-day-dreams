@@ -8,7 +8,7 @@ mandatory checks pass. No approval stops between checkpoints. `[skip ci]` until 
 | 17A | Research, audit, architecture | Done: `17A-RESEARCH-AND-ARCHITECTURE.md` |
 | 17B | Goal model, storage (schema 23, backup 16), feasibility | Done |
 | 17C | Specialist policies in both existing builders, beginner correction | Done |
-| 17D | Progression, plateau, achievement, running, bouldering, Gym Now | |
+| 17D | Progression, plateau, achievement, running, bouldering, Gym Now | Done |
 | 17E | Goal screens inside Strength and Progress, both platforms | |
 | 17F | Before and after simulations, regressions, consolidated validation | |
 | 17G | Signed 48 to 49, merge, publish | |
@@ -44,3 +44,17 @@ Not in scope: circuits, supersets, rep ladders, multi-metric logging (0.34) and 
   athlete's level is left out. The recorded eligibility list was regenerated for this reason only.
 - Comparison: `StrengthGoal033SimulationTest`, 5,760 weeks. No session passed the chosen time. Chest and triceps goals miss a
   muscle in 108 of 480 weeks, hamstrings and calves in 322; most are kits or levels with no suitable direct hamstring exercise.
+
+## 17D: coaching that adapts
+
+- `StrengthGoalCoaching.read` gives one stage, a reason and choices. Order: reached, paused, recovery (the athlete's check-in),
+  race, starting point, coming back, ease back, level, moving forward, building.
+- Level means four further comparable workouts over at least three weeks without any set better on weight and count together. A bad
+  workout, a break of 21 days or a race period is never called level. The choices never include more sets or sessions.
+- Race hold, legs only: 14, 7 or 3 days before an A, B or C race, then the app's existing recovery window after it.
+- `holdReason` turns a suggested step up into a hold only for an active goal's exercise. Without a goal nothing changes.
+- Reaching a target is reported from the recorded set. The athlete marks it complete; the app never edits a goal or date.
+- Gym Now leaves a target out when it was trained in two days, is planned today or tomorrow, or a hard run, race, climb or check-in
+  comes first, and says why. It only reads the programme.
+- Health readings can add one line of caution. They never add work or change a stage. Climbing effort is not recorded, so any climb
+  within a day counts the same.

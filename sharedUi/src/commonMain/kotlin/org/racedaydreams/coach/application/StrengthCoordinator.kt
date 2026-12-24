@@ -1,5 +1,6 @@
 package org.racedaydreams.coach.application
 
+import org.racedaydreams.coach.strength.goalHold
 import org.racedaydreams.domain.coaching.CoachingRepository
 import org.racedaydreams.domain.coaching.CoachingTransaction
 import org.racedaydreams.domain.strength.ExerciseCatalog
@@ -40,6 +41,12 @@ class StrengthCoordinator(
             snapshot.strengthSessions,
             favourites,
             snapshot.exerciseExclusions.map { it.exerciseId() }.toSet(),
+            org.racedaydreams.domain.strength.StrengthGoalPolicy.of(
+                snapshot.strengthGoals,
+                snapshot.strengthSessions,
+                now(),
+                today(),
+            ),
         )
     }
 
@@ -99,6 +106,7 @@ class StrengthCoordinator(
                     prescription,
                     actual,
                     now(),
+                    operations.current.goalHold(exerciseId, today(), now()),
                 )
             val evidence =
                 advice.reason() +
