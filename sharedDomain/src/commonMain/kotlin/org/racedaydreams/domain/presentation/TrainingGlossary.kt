@@ -84,6 +84,11 @@ object TrainingGlossary {
             "Progressive overload",
             "Gradually doing a little more over time: more repetitions, then more weight. The app suggests a step only when your logged sets support it.",
         ),
+        PLATEAU(
+            Group.STRENGTH,
+            "Plateau",
+            "Several weeks of comparable workouts without a better set. It is normal, and one hard day is not a plateau. Rest, a small change or patience can all be the right answer.",
+        ),
         FLASH(
             Group.CLIMBING,
             "Flash",

@@ -208,6 +208,20 @@ sealed class IosRoute(
             "STRENGTH_LOG",
         )
 
+    /** 0.33: strength goals, one goal, and the form that creates, edits or replaces one. */
+    data object StrengthGoals : IosRoute("Your goals", ColourDiscipline.STRENGTH, "STRENGTH_GOALS")
+
+    data class StrengthGoal(val goalId: String) :
+        IosRoute("Goal", ColourDiscipline.STRENGTH, "STRENGTH_GOAL")
+
+    data class StrengthGoalForm(val goalId: String? = null, val replaces: String? = null) :
+        IosRoute(
+            if (goalId != null) "Edit goal"
+            else if (replaces != null) "Replace goal" else "New goal",
+            ColourDiscipline.STRENGTH,
+            "STRENGTH_GOAL_FORM",
+        )
+
     // Bouldering.
     data object Bouldering : IosRoute("Bouldering", ColourDiscipline.BOULDERING, "BOULDERING")
 
@@ -302,6 +316,10 @@ sealed class IosRoute(
                 // 0.32 additions, with no former page.
                 "HEALTH_OVERVIEW",
                 "HEALTH_DETAIL",
+                // 0.33 additions, with no former page.
+                "STRENGTH_GOALS",
+                "STRENGTH_GOAL",
+                "STRENGTH_GOAL_FORM",
             )
 
         /** One representative route per former page (arguments are sample values). */
@@ -354,6 +372,9 @@ sealed class IosRoute(
                 WidgetSetup("setup"),
                 Health,
                 HealthDetail(org.racedaydreams.domain.health.HealthMeasure.SLEEP_MINUTES),
+                StrengthGoals,
+                StrengthGoal("goal"),
+                StrengthGoalForm(),
             )
     }
 }

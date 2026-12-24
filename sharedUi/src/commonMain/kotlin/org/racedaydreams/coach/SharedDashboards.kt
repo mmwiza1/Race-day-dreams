@@ -42,6 +42,7 @@ enum class ProgressLink(val title: String, val summary: String) {
     HEALTH("Health and recovery", "Sleep, heart, fitness and daily activity"),
     BODY_WEIGHT("Body weight", "Recorded measurements"),
     BODY_GUIDANCE("Body & protein guidance", "Optional, source-labelled"),
+    STRENGTH_GOALS("Strength goals", "Targets, progress and history"),
     STRENGTH_ANALYTICS("Strength analytics", "Working sets and muscle areas"),
 }
 
@@ -55,6 +56,7 @@ enum class StrengthLink(val title: String, val summary: String) {
     MILESTONES("Recorded milestones", "Recognition from genuine training"),
     HISTORY("Workout history", "Every recorded strength session"),
     EXERCISES("Exercises", "Search, favourite and manage"),
+    GOALS("Strength goals", "What you are working towards"),
     RECOVERY("Recovery & training balance", "Optional guidance"),
     BOULDERING("Bouldering", "Log climbs, grades and sends"),
 }
@@ -379,7 +381,7 @@ fun SharedProgressDashboard(
             ProgressLink.BODY_GUIDANCE,
             ProgressLink.MILESTONES,
         )
-    val strengthLinks = listOf(ProgressLink.STRENGTH_ANALYTICS)
+    val strengthLinks = listOf(ProgressLink.STRENGTH_GOALS, ProgressLink.STRENGTH_ANALYTICS)
 
     // Tabs per discipline (Strava/Garmin-style). The person's focus opens first; every analytic
     // stays one tab away. Without strength data (no asOf), Progress is running-only, as before.
@@ -873,6 +875,8 @@ fun SharedStrengthDashboard(
         org.racedaydreams.domain.climbing.GymScales(),
     /** Opens an exercise's Progress page; null hides those links. */
     openExercise: ((String) -> Unit)? = null,
+    /** 0.33: opens one goal; null hides that link. */
+    openGoal: ((String) -> Unit)? = null,
 ) = CoachPage {
     // 0.25 Part 8F.2: an action-oriented dashboard. What is next, what was trained and how it
     // went, where the work went, what to consider, then recent PBs and workouts. Every figure is
@@ -929,6 +933,16 @@ fun SharedStrengthDashboard(
     )
 
     NextStrengthSessionCard(next, schedule != null, today, format, links, open)
+
+    if (StrengthLink.GOALS in links && openGoal != null)
+        org.racedaydreams.coach.strength.StrengthGoalsCard(
+            state,
+            today,
+            asOf,
+            format,
+            { open(StrengthLink.GOALS) },
+            openGoal,
+        )
 
     if (snapshot == null || report == null) {
         SectionLabel("Your training", Glyph.DUMBBELL, ChartHue.PLUM, range.label)
@@ -1056,7 +1070,12 @@ fun SharedStrengthDashboard(
         listOf(
                 "Train" to listOf(StrengthLink.BOULDERING),
                 "Records & trends" to
-                    listOf(StrengthLink.ANALYTICS, StrengthLink.PBS, StrengthLink.MILESTONES),
+                    listOf(
+                        StrengthLink.ANALYTICS,
+                        StrengthLink.PBS,
+                        StrengthLink.GOALS,
+                        StrengthLink.MILESTONES,
+                    ),
                 "Recovery" to listOf(StrengthLink.RECOVERY),
             )
             .map { (name, group) -> name to group.filter { it in links } },

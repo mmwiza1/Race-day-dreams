@@ -136,6 +136,10 @@ class StrengthGoalCoaching033Test {
         assertNotEquals(Stage.PLATEAU, stage(quick, context(20)))
         // More repetitions at a lighter weight than ever before is still progress.
         assertNotEquals(Stage.PLATEAU, stage(level + squats(Triple(38, 80.0, 11)), context(39)))
+        // Training twice a week reaches the same answer; it only takes more workouts.
+        val often = (0..9).map { workout(it * 4 + 1, "back-squat", 85.0, 8) }
+        assertEquals(Stage.PLATEAU, stage(often, context(38)))
+        assertNotEquals(Stage.PLATEAU, stage(often.take(5), context(18)))
         val options = StrengthGoalCoaching.read(squat, level, context(36)).options
         assertTrue(
             options.none { "more sets" in it.lowercase() || "extra session" in it.lowercase() }

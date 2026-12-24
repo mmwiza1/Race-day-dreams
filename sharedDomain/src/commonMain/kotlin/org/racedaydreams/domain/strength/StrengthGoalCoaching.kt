@@ -79,7 +79,7 @@ object StrengthGoalCoaching {
         (goal.result ?: StrengthGoalEvidence.achievement(goal, sessions, context.asOf))?.let {
             return reading(
                 Stage.REACHED,
-                "You did it on ${it.date}",
+                "You did it on ${plainDate(it.date)}",
                 if (it.setId == null) "Your recorded weeks meet this goal."
                 else "One recorded working set met the whole target.",
                 "Mark it complete",
@@ -165,7 +165,7 @@ object StrengthGoalCoaching {
         if (plateau(workouts))
             return reading(
                 Stage.PLATEAU,
-                "No change over $PLATEAU_WORKOUTS comparable workouts",
+                "Try a small change or an easier week",
                 "Your results have stayed level for at least $PLATEAU_WEEKS weeks. That happens to everyone and is not a failure.",
                 "Keep the weight and aim for one more repetition",
                 "Take an easier week, then repeat",
@@ -175,13 +175,13 @@ object StrengthGoalCoaching {
         if (improvement != null && improvement.workoutId == workouts.last().first().workoutId)
             return reading(
                 Stage.PROGRESSING,
-                "Your latest workout was your best comparable one",
-                "Repeat it before stepping up. One good day is not yet a new level.",
+                "Repeat your best sets before stepping up",
+                "Your latest workout was your best comparable one. One good day is not yet a new level.",
                 "Repeat the same sets",
             )
         return reading(
             Stage.STEADY,
-            "Keep building",
+            "Repeat your planned sets until they are steady",
             "Step up only when every set reaches the top of its range at the planned effort.",
             "Follow the next planned session",
         )
@@ -257,11 +257,16 @@ object StrengthGoalCoaching {
      */
     private fun plateau(workouts: List<List<StrengthGoalEvidence.Comparable>>): Boolean {
         if (workouts.size <= PLATEAU_WORKOUTS) return false
-        val recent = workouts.takeLast(PLATEAU_WORKOUTS)
-        val span =
-            recent.last().first().date.toEpochDay() - recent.first().first().date.toEpochDay()
-        if (span < PLATEAU_WEEKS * 7L) return false
-        val earlier = workouts.dropLast(PLATEAU_WORKOUTS).flatten()
+        // Both limits must be met, so frequent training needs more workouts, not a longer wait.
+        val last = workouts.last().first().date.toEpochDay()
+        val from =
+            workouts.indices.lastOrNull {
+                workouts.size - it >= PLATEAU_WORKOUTS &&
+                    last - workouts[it].first().date.toEpochDay() >= PLATEAU_WEEKS * 7L
+            } ?: return false
+        val recent = workouts.drop(from)
+        val earlier = workouts.take(from).flatten()
+        if (earlier.isEmpty()) return false
         return recent.flatten().none { set -> earlier.none { covers(it.set, set.set) } }
     }
 
@@ -320,7 +325,7 @@ object StrengthGoalCoaching {
                         it.date.toEpochDay() > race.date.toEpochDay() &&
                             it.date.toEpochDay() - race.date.toEpochDay() <= CLOSE_RACES
                     }
-                return "${race.title} is on ${race.date}, and fresh legs matter more than a new best." +
+                return "${race.title} is on ${plainDate(race.date)}, and fresh legs matter more than a new best." +
                     if (next != null)
                         " Another race follows soon after, so expect to hold your strength until both are done."
                     else ""

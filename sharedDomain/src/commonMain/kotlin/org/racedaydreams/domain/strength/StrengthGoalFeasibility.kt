@@ -104,7 +104,7 @@ object StrengthGoalFeasibility {
                 reasons += "No comparable set of ${exercise!!.name()} is recorded yet."
             else if (recent.isEmpty())
                 reasons +=
-                    "The last comparable set was on ${all.last().date}. It stays in your history, but it may not show today's strength."
+                    "The last comparable set was on ${plainDate(all.last().date)}. It stays in your history, but it may not show today's strength."
             else reasons += "Only one recent workout has a comparable set."
             reasons += context.recovery
             return Assessment(
@@ -122,7 +122,8 @@ object StrengthGoalFeasibility {
                 State.BASELINE_READY,
                 if (again)
                     "You have already recorded this. A higher target would give you something to work towards."
-                else "You recorded this on ${done.date}. The goal would be to do it again.",
+                else
+                    "You recorded this on ${plainDate(done.date)}. The goal would be to do it again.",
                 context.recovery,
                 if (again) done else current,
                 true,

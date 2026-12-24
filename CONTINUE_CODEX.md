@@ -30,6 +30,8 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
   `SqliteStrengthGoals`, `AndroidStrengthGoals`). Android instrumentation and iPhone tests for them run in the final CI phase.
 - **17C done:** `StrengthGoalPolicy` shapes both builders and Gym Now; `StrengthGoalConflicts` explains trade-offs.
 - **17D done:** `StrengthGoalCoaching`, holds in both progression advisers, goals in Gym Now (`GoalInputs`).
+- 17E done: goal screens on both platforms, eleven-athlete screenshots, corrected "level" rule. iPhone sources type-check on Linux; Mac jobs still to run.
+  Next: 17F simulations, then 17G release.
 - Not in scope: 0.34 circuits and multi-metric logging, 0.35 HYROX coaching.
 
 ## Previous checkpoint — 0.32.0-test1 / 48 published

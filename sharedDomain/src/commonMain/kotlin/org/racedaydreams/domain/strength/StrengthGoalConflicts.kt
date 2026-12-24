@@ -72,7 +72,7 @@ object StrengthGoalConflicts {
                     Conflict(
                         lower.map { it.id }.toSet(),
                         if (near.size == 1)
-                            "A race on ${near[0]} is close to your leg strength work or its date."
+                            "A race on ${plainDate(near[0])} is close to your leg strength work or its date."
                         else "${near.size} races are close to your leg strength work or its date.",
                         "Leg work is reduced around races, so expect to hold your strength then, not to build it.",
                     )

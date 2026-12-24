@@ -5,8 +5,8 @@ import org.racedaydreams.domain.settings.PrimaryFocus
 import org.racedaydreams.domain.time.*
 
 class StrengthGoalPolicy033Test {
-    private val now = Instant.parse("2026-12-24T09:00:00Z")
-    private val today = LocalDate.of(2026, 12, 24)
+    private val now = Instants.ofEpochSecond(1798102800L)
+    private val today = CalendarDates.of(2026, 12, 24)
     private val days =
         listOf(
             DayOfWeek.MONDAY,
@@ -21,7 +21,7 @@ class StrengthGoalPolicy033Test {
         target: StrengthGoalTarget,
         priority: StrengthGoal.Priority = StrengthGoal.Priority.PRIMARY,
         id: String = kind.name,
-    ) = StrengthGoal(id, kind, target, priority, now, ZoneOffset.UTC)
+    ) = StrengthGoal(id, kind, target, priority, now, Offsets.ofTotalSeconds(0))
 
     private fun lift(id: String, kg: Double, reps: Int) =
         StrengthGoalTarget.Performance(id, kg, ExerciseConventions.load(id)!!, reps)
@@ -61,7 +61,7 @@ class StrengthGoalPolicy033Test {
                 now,
                 "test",
                 settings,
-                LocalDate.of(2026, 12, 28),
+                CalendarDates.of(2026, 12, 28),
                 emptyList(),
                 emptyList(),
                 emptySet(),
@@ -84,7 +84,7 @@ class StrengthGoalPolicy033Test {
                     now,
                     "test",
                     settings(frequency),
-                    LocalDate.of(2026, 12, 28),
+                    CalendarDates.of(2026, 12, 28),
                     emptyList(),
                     emptyList(),
                 )
@@ -151,7 +151,7 @@ class StrengthGoalPolicy033Test {
                         60,
                         GymNowWorkouts.capabilities(setOf("full gym")),
                     ),
-                    LocalDate.of(2026, 12, 28),
+                    CalendarDates.of(2026, 12, 28),
                     weeks,
                     null,
                     PrimaryFocus.STRENGTH,

@@ -9,7 +9,7 @@ mandatory checks pass. No approval stops between checkpoints. `[skip ci]` until 
 | 17B | Goal model, storage (schema 23, backup 16), feasibility | Done |
 | 17C | Specialist policies in both existing builders, beginner correction | Done |
 | 17D | Progression, plateau, achievement, running, bouldering, Gym Now | Done |
-| 17E | Goal screens inside Strength and Progress, both platforms | |
+| 17E | Goal screens inside Strength and Progress, both platforms | Done |
 | 17F | Before and after simulations, regressions, consolidated validation | |
 | 17G | Signed 48 to 49, merge, publish | |
 
@@ -58,3 +58,19 @@ Not in scope: circuits, supersets, rep ladders, multi-metric logging (0.34) and 
   comes first, and says why. It only reads the programme.
 - Health readings can add one line of caution. They never add work or change a stage. Climbing effort is not recorded, so any climb
   within a day counts the same.
+
+## 17E: goal screens
+
+- A goal card on the Strength tab, a link in Progress, an overview, a detail page and one form for new, edit and replace. The same
+  shared screens run on Android and iPhone; there is no new bottom destination.
+- The detail page shows the next step and why, recorded sets against the target, personal bests, effort, feasibility, the part goals
+  play in the programme, and history. Estimated maximum is a separate, labelled view from the existing calculation. No percentages.
+- Weights show up to two decimals, so editing a 61.25 kg goal does not change it.
+- Correction to 17D: the "level" rule looked only at the last four workouts, so somebody training often never reached its three-week
+  limit. It now takes as many recent workouts as both limits need. A regression test covers it.
+- Correction to the 17D record: its iPhone sources were not compiled at that time, because Gradle skips that step on Linux. They were
+  compiled for 17E with the Kotlin/Native compiler, which found one 17C test using Android-only date functions (fixed). Swift,
+  linking and the simulator are still first proved by the Mac jobs.
+- Checks: shared, storage, health and interface unit tests, the domain suite, the Python gates and iPhone type-checking passed.
+  `StrengthGoals033ScreenTest` (4 tests) passed on an Android 9 emulator and wrote the pictures in `screenshots/`: eleven invented
+  athletes, light, dark and double-size text. A person has not checked the screens with TalkBack or VoiceOver.

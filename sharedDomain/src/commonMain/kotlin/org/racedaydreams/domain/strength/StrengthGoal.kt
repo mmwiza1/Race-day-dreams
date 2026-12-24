@@ -279,6 +279,26 @@ data class StrengthGoal(
         /** Coaching convention for "many repetitions" (ACSM 2009: more than 15 at light loads). */
         const val ENDURANCE_REPETITIONS = 15
 
+        /**
+         * Could [exercise] be used for a goal of this [kind] at all? The full check is on saving.
+         */
+        fun suits(kind: StrengthGoalKind, exercise: StrengthExercise): Boolean {
+            val id = exercise.id()
+            val measures = exercise.measurement()
+            if (!ExerciseCatalog.countsTowardsStrengthAnalytics(id) || measures.usesDistance())
+                return false
+            if (RopeEquipment.isSpecialistExercise(id)) return false
+            return when (kind) {
+                StrengthGoalKind.MAXIMUM_STRENGTH,
+                StrengthGoalKind.LOAD_AND_REPETITIONS -> measures.usesLoad() && measures.usesReps()
+                StrengthGoalKind.BODYWEIGHT_REPETITIONS ->
+                    measures.usesReps() &&
+                        (!measures.usesLoad() || ExerciseCatalog.gainedOptionalLoad(id))
+                StrengthGoalKind.HOLD -> measures.usesDuration()
+                else -> measures.usesReps() || measures.usesDuration()
+            }
+        }
+
         /** Why [target] cannot be logged for its exercise, or null when it can. */
         fun incompatibility(
             target: StrengthGoalTarget.Performance,
@@ -386,3 +406,11 @@ class StrengthGoals(goals: List<StrengthGoal>) {
         const val MAX_ACTIVE = 4
     }
 }
+
+private val monthNames =
+    "January February March April May June July August September October November December"
+        .split(' ')
+
+/** "12 April 2027", as the screens write dates. */
+internal fun plainDate(date: LocalDate): String =
+    "${date.getDayOfMonth()} ${monthNames[date.getMonthValue() - 1]} ${date.getYear()}"

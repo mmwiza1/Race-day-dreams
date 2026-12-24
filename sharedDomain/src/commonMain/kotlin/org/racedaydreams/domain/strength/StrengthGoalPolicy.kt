@@ -448,7 +448,7 @@ private constructor(
                 else -> GymProgramme.Goal.GENERAL
             }
 
-        internal fun lowerBody(id: String): Boolean {
+        fun lowerBody(id: String): Boolean {
             val exercise = ExerciseCatalog.definition(id)?.exercise() ?: return false
             return exercise.region() == StrengthExercise.Region.LOWER
         }
