@@ -20,7 +20,14 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.31.1 in progress (15A to 15E built, 15F next)
+## Current checkpoint — 0.31.1-test1 / 47 published
+
+- **Finished.** Merged as `91bb10a61` (PR #96), published and verified 24 December 2026. Results, sizes and which tests were
+  reused: `docs/catalogue-progress-0.31.1/PUBLICATION_EVIDENCE.md`. No 0.31.1 work is left to build.
+- Do not start 0.32 or later without the owner's instruction. Waiting on the owner: physical-phone checks (`TEST_BUILD.md`),
+  the GitHub About text, and one correction on the old 0.31 release page.
+- Known: iPhone packaging sets the release time; the iPhone recording test can stall (cause unknown); five exercise pictures
+  are held back and `landmine-clean-press` needs a new one. The notes below are the record of how it was built.
 
 - The owner authorised 15A–15F together, with merge and publication of 0.31.1-test1 / 47 once the mandatory checks pass.
   Branch `feature/0.31.1-catalogue-progress`, one draft PR. Records are in `docs/catalogue-progress-0.31.1/`.

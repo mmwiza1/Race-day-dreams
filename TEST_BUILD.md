@@ -106,6 +106,17 @@ UNPERFORMED. Emulators do not certify provider, audio, battery, physical GPS or 
 
 # 0.10.1 software verification / real-device acceptance
 
+## 0.31.1-test1 / 47: checks on a real phone
+
+- [ ] Update over 0.31 from inside the app. Runs, workouts, plans and settings are all still there.
+- [ ] If a gym programme would not open before, open it now. Then make a complete backup.
+- [ ] Progress, Running and Strength: both open on this week, and the numbers match your own training.
+- [ ] Beat a best in a live workout: the PB mark appears straight away, and again in the summary and history.
+- [ ] Look up a few new exercises. The pictures and steps make sense in the gym.
+- [ ] With the largest text size, check each Home Screen widget is readable and nothing is cut off.
+- [ ] Record an outdoor run with the screen locked.
+- [ ] Health Connect import on the Galaxy S24 (USER-BUG-001 stays open until this works).
+
 ## Verified0.10.1 software build
 
 Source1dffb7d/workflow42012242544 passed438cases EACH API28/35/36 and155actual captures;

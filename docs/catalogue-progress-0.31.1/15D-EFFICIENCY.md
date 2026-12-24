@@ -20,7 +20,7 @@ cancelled it before it started, twice. It is back on Intel, where it takes about
 **A gap closed:** ready pull requests did not run the shared Kotlin tests on the JVM, including the coaching simulations. Only
 the draft check did, and checkpoint pushes skip that. They are now part of the required Android suite.
 
-**Baseline:** release run 51389030750 (0.31) took 63 minutes. The result for 0.31.1 is in `PUBLICATION_EVIDENCE.md`.
+**Baseline:** release run 51389030750 (0.31) took 63 minutes. In 0.31.1 the Android jobs on `main` fell from 162 to 16 minutes, but the whole release still takes about an hour because of iPhone packaging (`PUBLICATION_EVIDENCE.md`).
 
 ## Upgrade test data (TD-11)
 
