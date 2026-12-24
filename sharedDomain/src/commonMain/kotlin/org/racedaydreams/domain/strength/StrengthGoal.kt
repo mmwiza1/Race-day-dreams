@@ -398,6 +398,11 @@ class StrengthGoals(goals: List<StrengthGoal>) {
     /** Only what the athlete explicitly deletes disappears; every other goal is kept. */
     fun without(id: String): StrengthGoals = StrengthGoals(all.filter { it.id != id })
 
+    /** Reading the same goals again is not a change, so screens are not redrawn for it. */
+    override fun equals(other: Any?) = other is StrengthGoals && all == other.all
+
+    override fun hashCode() = all.hashCode()
+
     companion object {
         val EMPTY = StrengthGoals(emptyList())
         const val MAX_GOALS = 2000

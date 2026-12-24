@@ -104,6 +104,13 @@ class StrengthGoalCoaching033Test {
     ) = StrengthGoalCoaching.read(goal, sessions, context).stage
 
     @Test
+    fun readingTheSameGoalsAgainIsNotAChange() {
+        assertEquals(StrengthGoals(listOf(squat, pullUps)), StrengthGoals(listOf(pullUps, squat)))
+        assertEquals(StrengthGoals.EMPTY, StrengthGoals(emptyList()))
+        assertNotEquals(StrengthGoals(listOf(squat)), StrengthGoals(listOf(squat.paused(day(2)))))
+    }
+
+    @Test
     fun nothingRecordedAsksForAComfortableStart() {
         val reading = StrengthGoalCoaching.read(squat, emptyList(), context(1))
         assertEquals(Stage.BASELINE, reading.stage)

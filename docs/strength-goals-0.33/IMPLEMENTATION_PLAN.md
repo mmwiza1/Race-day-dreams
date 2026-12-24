@@ -88,3 +88,6 @@ suites passed and the iPhone sources type-check. The Android and Mac jobs run on
 - The same run showed that Android accepted a version 16 backup whose goals section was missing, and would have restored it without
   goals. It is now refused, as iPhone already did.
 - Version 0.33.0-test1 / 49, release notes, README, parity table, privacy text and phone checklist are updated.
+- First consolidated run (`13f069221`): 1,030 of 1,031 Android tests passed on each of Android 9, 15 and 16. The one failure was the same
+  everywhere: `StrengthGoals` had no equality, so reading unchanged goals counted as a change and would have redrawn screens. Fixed
+  in the class; the test failed before and passes after.
