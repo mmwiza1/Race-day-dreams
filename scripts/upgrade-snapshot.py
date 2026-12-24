@@ -243,10 +243,11 @@ def _race_moved(old, new):
 
 
 def _invented(old, new):
-    """Tables that must start empty: nothing recorded before 0.30 says what belongs in them."""
+    """Tables that must start empty: nothing recorded before them says what belongs in them."""
     return [
         name for name in
-        ('climbing_projects', 'planned_climbs', 'wellbeing_check_ins', 'wellbeing_adjustments')
+        ('climbing_projects', 'planned_climbs', 'wellbeing_check_ins', 'wellbeing_adjustments',
+         'strength_goals')
         if name not in old['tables'] and new['tables'].get(name, {}).get('rows')
     ]
 

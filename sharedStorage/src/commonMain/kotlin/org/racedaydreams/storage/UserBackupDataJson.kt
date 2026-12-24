@@ -28,6 +28,8 @@ object UserBackupDataJson {
         val climbing: ClimbingArchiveJson.Snapshot,
         /** Races, climbing projects and check-ins (root 15+); null for an older backup. */
         val season: SeasonArchiveJson.Snapshot?,
+        /** Strength goals (root 16+); an older backup has none. */
+        val goals: org.racedaydreams.domain.strength.StrengthGoals,
         internal val payload: JsonObject,
     ) {
         val programming =
@@ -97,6 +99,7 @@ object UserBackupDataJson {
         CoreBackupDataJson.validateRetention(core, retention)
         val climbing = ClimbingArchiveJson.decode(section("climbing"))
         val season = section("season")?.let { SeasonArchiveJson.decode(it) }
+        val goals = StrengthGoalArchiveJson.decode(section("strengthGoals"))
         val support = section("support")?.let { SupportArchiveJson.decode(it) }
         val release = section("release08")?.let { Release08ArchiveJson.decode(it) }
         // Protect original optional fields, payload strings, fingerprints and retained row
@@ -117,6 +120,7 @@ object UserBackupDataJson {
             retention,
             climbing,
             season,
+            goals,
             Json.parseToJsonElement(data.toString()).jsonObject,
         )
     }
@@ -222,11 +226,14 @@ object UserBackupDataJson {
         fill("season") {
             SeasonArchiveJson.element(SeasonArchiveJson.fromProfile(snapshot.core.profile))
         }
+        fill("strengthGoals") {
+            StrengthGoalArchiveJson.element(org.racedaydreams.domain.strength.StrengthGoals.EMPTY)
+        }
         return JsonObject(values)
     }
 
     /**
-     * Full v15 write validation; no database replacement, raw-detail restore or pruning command.
+     * Full v16 write validation; no database replacement, raw-detail restore or pruning command.
      */
     fun encodeCurrent(snapshot: Snapshot, createdAt: Instant): ByteArray =
         BackupEnvelopeJson.encode(currentElement(snapshot), createdAt) { decode(it) }

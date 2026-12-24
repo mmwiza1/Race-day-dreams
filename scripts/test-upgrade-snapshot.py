@@ -126,6 +126,8 @@ class UpgradeSnapshotTest(unittest.TestCase):
         new['tables']['climbing_projects']['rows'] = ['["p"]']
         self.assertEqual(['climbing_projects'], snapshot._invented(old, new))
         self.assertEqual([], snapshot._invented(new, new))
+        goals = {'tables': {'strength_goals': {'columns': ['id'], 'rows': ['["g"]']}}}
+        self.assertEqual(['strength_goals'], snapshot._invented(old, goals))
 
     def test_identical_data_passes_both_modes(self):
         before = self.device('before', [('r1', 'p1', 5.0)])

@@ -40,6 +40,9 @@ object StrengthTargetProgression {
             "Advice[action=$action, reason=$reason, proposedTarget=$proposedTarget, supportingSessionIds=$supportingSessionIds]"
     }
 
+    /** One step longer for a timed set: 5 seconds, or 1 for a hold under 30 seconds. */
+    fun nextSeconds(seconds: Long): Long = seconds + if (seconds >= 30) 5 else 1
+
     private data class Evidence(
         val session: StrengthSession,
         val sets: List<StrengthSession.SetEntry>,
@@ -260,7 +263,7 @@ object StrengthTargetProgression {
         if (high != null && high < 500) {
             low = low!! + 1
             high++
-        } else if (seconds != null && seconds <= 43195) seconds += if (seconds >= 30) 5 else 1
+        } else if (seconds != null && seconds <= 43195) seconds = nextSeconds(seconds)
         else if (metres != null && metres <= 99995) metres += if (metres >= 20) 5 else 1
         else
             return Advice(

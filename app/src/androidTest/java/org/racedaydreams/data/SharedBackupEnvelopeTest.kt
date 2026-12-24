@@ -991,6 +991,7 @@ class SharedBackupEnvelopeTest {
             "detailRetention" to 13,
             "climbing" to 14,
             "season" to 15,
+            "strengthGoals" to 16,
         )
 
     @Before
@@ -1115,11 +1116,12 @@ class SharedBackupEnvelopeTest {
         val badRows = JSONObject(before).put("settings", JSONObject().put("invalid", 42))
         val bad =
             listOf(
-                envelope(JSONObject(before), 16),
-                envelope(badRows, 15),
-                envelope(JSONObject(before).apply { remove("detailRetention") }, 15),
-                envelope(JSONObject(before).apply { remove("climbing") }, 15),
-                envelope(JSONObject(before).apply { remove("season") }, 15),
+                envelope(JSONObject(before), 17),
+                envelope(badRows, 16),
+                envelope(JSONObject(before).apply { remove("detailRetention") }, 16),
+                envelope(JSONObject(before).apply { remove("climbing") }, 16),
+                envelope(JSONObject(before).apply { remove("season") }, 16),
+                envelope(JSONObject(before).apply { remove("strengthGoals") }, 16),
             )
         for (bytes in bad) {
             assertTrue(runCatching { original.inspect(ByteArrayInputStream(bytes)) }.isFailure)

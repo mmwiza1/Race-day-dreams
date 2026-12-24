@@ -57,7 +57,7 @@ public final class AchievementsRepositoryTest extends AndroidTestCase {
         var envelope = new JSONObject(output.toString("UTF-8"));
         envelope.remove(
                 "integrity"); // backups before 0.27 and edited fixtures carry no integrity value
-        assertEquals(15, envelope.getInt("version"));
+        assertEquals(16, envelope.getInt("version"));
         new SqliteUserPreferencesRepository(getContext()).clear();
         backup.restoreFrom(new java.io.ByteArrayInputStream(output.toByteArray()));
         assertEquals(before, repository.awards());
@@ -153,7 +153,7 @@ public final class AchievementsRepositoryTest extends AndroidTestCase {
         db.setVersion(16);
         helper.close();
         db = helper.getWritableDatabase();
-        assertEquals(22, db.getVersion());
+        assertEquals(23, db.getVersion());
         assertEquals("yes", new SqliteSettingsRepository(getContext()).getSetting("previous"));
         assertTrue(repository.awards().isEmpty());
         assertFalse(repository.celebrations());

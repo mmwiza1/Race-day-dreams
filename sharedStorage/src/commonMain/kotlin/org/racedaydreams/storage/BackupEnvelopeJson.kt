@@ -13,7 +13,7 @@ import org.racedaydreams.storage.StoredJson.string
  */
 object BackupEnvelopeJson {
     const val FORMAT = "race-day-dreams-backup"
-    const val VERSION = 15
+    const val VERSION = 16
     const val MAX_BYTES = 32 * 1024 * 1024
     private const val MAX_STRING_CHARACTERS = 1024 * 1024
 
@@ -142,6 +142,7 @@ object BackupEnvelopeJson {
             13 to listOf("detailRetention"),
             14 to listOf("climbing"),
             15 to listOf("season"),
+            16 to listOf("strengthGoals"),
         )
 
     /** Same original root budgets; standalone gym limits must not narrow whole-backup support. */

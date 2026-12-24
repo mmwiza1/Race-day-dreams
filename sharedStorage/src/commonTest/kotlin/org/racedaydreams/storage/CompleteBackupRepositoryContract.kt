@@ -628,7 +628,7 @@ abstract class CompleteBackupRepositoryContract {
             try {
                 val inspected = InspectedBackupPackage.inspect(file, directory())
                 try {
-                    assertEquals(15, inspected.application.version)
+                    assertEquals(16, inspected.application.version)
                     val summary = inspected.application.snapshot.core.activities.single()
                     assertEquals(100.0, summary.distanceMetres())
                     assertTrue(summary.samples().isEmpty())

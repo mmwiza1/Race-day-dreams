@@ -150,5 +150,8 @@ internal object SchemaStatements {
                 "CREATE TABLE health_import_state (measure TEXT PRIMARY KEY NOT NULL, outcome TEXT NOT NULL, last_attempt TEXT NOT NULL, last_success TEXT, cursor TEXT, covered_from TEXT, imported INTEGER NOT NULL, removed INTEGER NOT NULL, skipped INTEGER NOT NULL, recovered INTEGER NOT NULL, failure TEXT)",
                 "CREATE TABLE health_exports (id TEXT PRIMARY KEY NOT NULL, kind TEXT NOT NULL CHECK(kind IN ('RUN','STRENGTH','CLIMB')), version INTEGER NOT NULL CHECK(version > 0), fingerprint TEXT NOT NULL, state TEXT NOT NULL CHECK(state IN ('WRITTEN','DELETING','REMOVED')), updated_at TEXT NOT NULL)",
             ),
+            listOf(
+                "CREATE TABLE strength_goals (id TEXT PRIMARY KEY NOT NULL, status TEXT NOT NULL CHECK(status IN ('ACTIVE','PAUSED','COMPLETED','ARCHIVED')), payload TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 524288))"
+            ),
         )
 }

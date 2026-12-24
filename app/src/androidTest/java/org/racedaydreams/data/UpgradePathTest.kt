@@ -92,6 +92,7 @@ class UpgradePathTest {
         )
         assertCorrectionsAndUnfinishedWork()
         assertSeason()
+        assertGoals()
         assertRecordingAndChoices()
         assertDecisionsAndDrafts()
         assertNotNull(GymProgrammeStore(context).current())
@@ -180,6 +181,10 @@ class UpgradePathTest {
                 )
             )
         seedAcceptedProgramme()
+        goals().run {
+            save(upgradeGoal, upgradeGoal.createdAt)
+            save(finishedGoal, upgradeGoal.createdAt)
+        }
         val store = FeatureStore(context)
         store.putSetting("baseline.reviewed", "true")
         store.saveManualBaseline(ManualBaselineInput(25.0, 4.0, 12.0, Duration.ofMinutes(27), null, null, 390.0, 8))
@@ -576,6 +581,45 @@ class UpgradePathTest {
         val programmes = SqliteStrengthProgrammingRepository(context)
         assertEquals("Upgrade programme", programmes.programme("upgrade-accepted", 1)!!.name())
         assertEquals(setOf("upgrade-accept", "upgrade-stop"), programmes.decisions().map { it.id() }.toSet())
+    }
+
+    private fun goals() = org.racedaydreams.storage.SqliteStrengthGoals(AndroidSqlConnection.forApplication(context))
+
+    private val upgradeGoal =
+        StrengthGoal(
+            "upgrade-goal",
+            StrengthGoalKind.LOAD_AND_REPETITIONS,
+            StrengthGoalTarget.Performance("back-squat", 100.0, ExerciseConventions.Load.TOTAL, 10),
+            StrengthGoal.Priority.PRIMARY,
+            Instant.parse("2026-11-18T12:00:00Z"),
+            ZoneOffset.UTC,
+            LocalDate.of(2027, 12, 1),
+        )
+
+    private val finishedGoal =
+        StrengthGoal(
+                "upgrade-finished-goal",
+                StrengthGoalKind.HOLD,
+                StrengthGoalTarget.Performance("plank", seconds = 60),
+                StrengthGoal.Priority.SECONDARY,
+                Instant.parse("2026-11-01T12:00:00Z"),
+                ZoneOffset.UTC,
+            )
+            .completed(
+                Instant.parse("2026-11-10T12:00:00Z"),
+                StrengthGoalResult(Instant.parse("2026-11-10T11:00:00Z"), LocalDate.of(2026, 11, 10), "upgrade-strength", "s", seconds = 65),
+            )
+
+    /** An app older than 0.33 has no goals: none may be invented, and one can be saved at once. */
+    private fun assertGoals() {
+        val saved = goals().goals()
+        if (saved.all.isNotEmpty()) {
+            assertEquals(listOf(upgradeGoal, finishedGoal), saved.all)
+            return
+        }
+        goals().save(upgradeGoal, upgradeGoal.createdAt)
+        assertEquals(upgradeGoal, goals().goals().primary)
+        goals().delete(upgradeGoal.id)
     }
 
     private fun assertSeason() {

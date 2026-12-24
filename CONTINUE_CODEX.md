@@ -26,6 +26,8 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
   Branch `feature/0.33-strength-goals`, one draft PR. State of each part: `docs/strength-goals-0.33/IMPLEMENTATION_PLAN.md`.
 - **17A done:** sources, audit and design in `17A-RESEARCH-AND-ARCHITECTURE.md`. Goals reuse `StrengthSetFacts`,
   `StrengthRecords` and the progression advisor; one goal policy feeds both existing programme builders.
+- **17B done:** goal model, comparable evidence, feasibility, schema 23 and backup 16 (`StrengthGoal*.kt`,
+  `SqliteStrengthGoals`, `AndroidStrengthGoals`). Android instrumentation and iPhone tests for them run in the final CI phase.
 - Not in scope: 0.34 circuits and multi-metric logging, 0.35 HYROX coaching.
 
 ## Previous checkpoint — 0.32.0-test1 / 48 published
