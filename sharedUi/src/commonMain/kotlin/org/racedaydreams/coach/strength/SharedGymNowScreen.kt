@@ -69,6 +69,7 @@ import org.racedaydreams.coach.Tile
 import org.racedaydreams.coach.WhyDetails
 import org.racedaydreams.coach.chartAccent
 import org.racedaydreams.domain.presentation.WorkoutBlockText
+import org.racedaydreams.domain.strength.ConditioningCoach
 import org.racedaydreams.domain.strength.EquipmentChoices
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
@@ -96,6 +97,8 @@ fun SharedGymNowScreen(
     exerciseThumbnail: (@Composable (String) -> Unit)? = null,
     /** Opens the exercise library without starting a workout (UX26-026). */
     openLibrary: (() -> Unit)? = null,
+    /** 0.34: recent health readings suggest asking how the person feels. Advice only. */
+    recoveryCaution: Boolean = false,
 ) {
     LaunchedEffect(model) { model.refresh() }
     var section by
@@ -452,6 +455,8 @@ fun SharedGymNowScreen(
                     enabled = mutable,
                     onWorkout = onWorkout,
                     exerciseThumbnail = exerciseThumbnail,
+                    onBuild = onBuild,
+                    recoveryCaution = recoveryCaution,
                 )
             "Favourite workouts" -> {
                 Text("Start a saved prescription with empty actual sets, or edit a new revision.")
@@ -631,7 +636,18 @@ private fun OneOffWorkoutPicker(
     enabled: Boolean,
     onWorkout: () -> Unit,
     exerciseThumbnail: (@Composable (String) -> Unit)? = null,
+    onBuild: () -> Unit = {},
+    recoveryCaution: Boolean = false,
 ) {
+    // 0.34: strength stays the default, so nothing changes for people who do not choose this.
+    var conditioningChosen by rememberSaveable(quick) { mutableStateOf(false) }
+    val conditioning = conditioningChosen && !quick
+    var objective by
+        rememberSaveable(quick) { mutableStateOf(ConditioningCoach.Objective.GENERAL.name) }
+    var style by
+        rememberSaveable(quick) { mutableStateOf(ConditioningCoach.Style.RECOMMENDED.name) }
+    var blockCount by rememberSaveable(quick) { mutableIntStateOf(0) }
+    var finisher by rememberSaveable(quick) { mutableStateOf(false) }
     var minutes by rememberSaveable(quick) { mutableStateOf(30) }
     var equipment by rememberSaveable(quick) { mutableStateOf(listOf("bodyweight")) }
     var focus by rememberSaveable(quick) { mutableStateOf(GymNowWorkouts.Focus.FULL_BODY.name) }
@@ -648,22 +664,40 @@ private fun OneOffWorkoutPicker(
 
     val generate: () -> Unit = {
         try {
-            val request =
-                GymNowWorkouts.Request(
-                    minutes,
-                    equipment.toSet(),
-                    GymNowWorkouts.Focus.valueOf(focus),
-                    GymProgramme.Goal.valueOf(goal),
-                    GymProgramme.Experience.valueOf(experience),
-                    GymProgramme.Priority.valueOf(priority),
-                    GymProgramme.Effort.valueOf(effort),
-                    groups.map(GymNowWorkouts.MuscleGroup::valueOf).toSet(),
-                    variant,
-                )
-            variant++
-            error = null
-            showPreview = true
-            model.generate(request)
+            if (conditioning) {
+                val request =
+                    ConditioningCoach.Request(
+                        minutes,
+                        equipment.toSet(),
+                        GymProgramme.Experience.valueOf(experience),
+                        ConditioningCoach.Objective.valueOf(objective),
+                        ConditioningCoach.Style.valueOf(style),
+                        blockCount.takeIf { it > 0 },
+                        finisher,
+                        variant,
+                    )
+                variant++
+                error = null
+                showPreview = true
+                model.generateConditioning(request, recoveryCaution)
+            } else {
+                val request =
+                    GymNowWorkouts.Request(
+                        minutes,
+                        equipment.toSet(),
+                        GymNowWorkouts.Focus.valueOf(focus),
+                        GymProgramme.Goal.valueOf(goal),
+                        GymProgramme.Experience.valueOf(experience),
+                        GymProgramme.Priority.valueOf(priority),
+                        GymProgramme.Effort.valueOf(effort),
+                        groups.map(GymNowWorkouts.MuscleGroup::valueOf).toSet(),
+                        variant,
+                    )
+                variant++
+                error = null
+                showPreview = true
+                model.generate(request)
+            }
         } catch (invalid: IllegalArgumentException) {
             error = invalid.message ?: "Review the workout choices."
             showPreview = false
@@ -677,12 +711,32 @@ private fun OneOffWorkoutPicker(
         Text(
             "A one-off prescription for today. It will not change your programme or complete a planned session."
         )
+        if (!quick) {
+            Text("Kind of workout", style = MaterialTheme.typography.titleMedium)
+            ChoiceChips(
+                listOf(false to "Strength", true to "Conditioning"),
+                conditioning,
+                enabled,
+            ) {
+                conditioningChosen = it
+                if (!it && minutes > 75) minutes = 75
+                variant = 0
+                showPreview = false
+            }
+            if (conditioning)
+                Text(
+                    "Circuits, intervals or a mix with strength, in timed blocks. Your programme stays as it is.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+        }
         Text("Available time", style = MaterialTheme.typography.titleMedium)
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
             verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
         ) {
-            listOf(20, 30, 45, 60, 75).forEach { value ->
+            (listOf(20, 30, 45, 60, 75) + if (conditioning) listOf(90) else emptyList()).forEach {
+                value ->
                 CoachFilterChip(
                     selected = minutes == value,
                     onClick = {
@@ -723,119 +777,92 @@ private fun OneOffWorkoutPicker(
                 )
             }
         }
-        Text("Focus", style = MaterialTheme.typography.titleMedium)
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-            verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-        ) {
-            GymNowWorkouts.Focus.values().forEach { value ->
-                CoachFilterChip(
-                    selected = groups.isEmpty() && focus == value.name,
-                    onClick = {
-                        focus = value.name
-                        groups = emptyList()
-                        showPreview = false
-                    },
-                    enabled = enabled,
-                    label = { Text(value.title().removeSuffix(" workout")) },
+        if (conditioning)
+            ConditioningChoices(
+                objective,
+                experience,
+                style,
+                blockCount,
+                finisher,
+                enabled,
+                onObjective = { objective = it },
+                onExperience = { experience = it },
+                onStyle = { style = it },
+                onBlocks = { blockCount = it },
+                onFinisher = { finisher = it },
+            ) {
+                variant = 0
+                showPreview = false
+            }
+        if (!conditioning) {
+            Text("Focus", style = MaterialTheme.typography.titleMedium)
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+            ) {
+                GymNowWorkouts.Focus.values().forEach { value ->
+                    CoachFilterChip(
+                        selected = groups.isEmpty() && focus == value.name,
+                        onClick = {
+                            focus = value.name
+                            groups = emptyList()
+                            showPreview = false
+                        },
+                        enabled = enabled,
+                        label = { Text(value.title().removeSuffix(" workout")) },
+                    )
+                }
+            }
+            if (!quick) {
+                Text(
+                    "Or choose one or more muscle groups",
+                    style = MaterialTheme.typography.titleMedium,
                 )
-            }
-        }
-        if (!quick) {
-            Text(
-                "Or choose one or more muscle groups",
-                style = MaterialTheme.typography.titleMedium,
-            )
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-                verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-            ) {
-                GymNowWorkouts.MuscleGroup.entries.forEach { group ->
-                    CoachFilterChip(
-                        selected = group.name in groups,
-                        onClick = {
-                            groups =
-                                if (group.name in groups) groups - group.name
-                                else groups + group.name
-                            showPreview = false
-                        },
-                        enabled = enabled,
-                        label = { Text(group.label) },
-                    )
-                }
-            }
-            Text("Goal", style = MaterialTheme.typography.titleMedium)
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-                verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-            ) {
-                GymProgramme.Goal.values().forEach { value ->
-                    CoachFilterChip(
-                        selected = goal == value.name,
-                        onClick = {
-                            goal = value.name
-                            showPreview = false
-                        },
-                        enabled = enabled,
-                        label = { Text(gymGoalLabel(value)) },
-                    )
-                }
-            }
-            Text("Experience", style = MaterialTheme.typography.titleMedium)
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-                verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-            ) {
-                GymProgramme.Experience.values().forEach { value ->
-                    CoachFilterChip(
-                        selected = experience == value.name,
-                        onClick = {
-                            experience = value.name
-                            showPreview = false
-                        },
-                        enabled = enabled,
-                        label = { Text(gymEnumLabel(value.name)) },
-                    )
-                }
-            }
-            ExpandableSection(
-                title = "Advanced training preferences",
-                summary = "Optional · Effort guidance and training priority",
-                tag = "gym-now-advanced-training-preferences",
-            ) {
-                Text("Effort guidance", style = MaterialTheme.typography.titleMedium)
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
                     verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
                 ) {
-                    GymProgramme.Effort.values().forEach { value ->
+                    GymNowWorkouts.MuscleGroup.entries.forEach { group ->
                         CoachFilterChip(
-                            selected = effort == value.name,
+                            selected = group.name in groups,
                             onClick = {
-                                effort = value.name
+                                groups =
+                                    if (group.name in groups) groups - group.name
+                                    else groups + group.name
                                 showPreview = false
                             },
                             enabled = enabled,
-                            label = { Text(value.name) },
+                            label = { Text(group.label) },
                         )
                     }
                 }
-                Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Related)) {
-                    Text("RPE: Rate how demanding each set feels, on a 1–10 scale.")
-                    Text(
-                        "RIR: Estimate how many more repetitions you could complete before stopping."
-                    )
-                }
-                Text("Training priority", style = MaterialTheme.typography.titleMedium)
+                Text("Goal", style = MaterialTheme.typography.titleMedium)
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
                     verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
                 ) {
-                    GymProgramme.Priority.values().forEach { value ->
+                    GymProgramme.Goal.values().forEach { value ->
                         CoachFilterChip(
-                            selected = priority == value.name,
+                            selected = goal == value.name,
                             onClick = {
-                                priority = value.name
+                                goal = value.name
+                                showPreview = false
+                            },
+                            enabled = enabled,
+                            label = { Text(gymGoalLabel(value)) },
+                        )
+                    }
+                }
+                Text("Experience", style = MaterialTheme.typography.titleMedium)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                    verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                ) {
+                    GymProgramme.Experience.values().forEach { value ->
+                        CoachFilterChip(
+                            selected = experience == value.name,
+                            onClick = {
+                                experience = value.name
                                 showPreview = false
                             },
                             enabled = enabled,
@@ -843,11 +870,57 @@ private fun OneOffWorkoutPicker(
                         )
                     }
                 }
-            }
-        } else
-            Text(
-                "Quick workouts use general fitness, beginner experience and conservative effort targets. Use Design a workout for me to choose a different goal or experience."
-            )
+                ExpandableSection(
+                    title = "Advanced training preferences",
+                    summary = "Optional · Effort guidance and training priority",
+                    tag = "gym-now-advanced-training-preferences",
+                ) {
+                    Text("Effort guidance", style = MaterialTheme.typography.titleMedium)
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                        verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                    ) {
+                        GymProgramme.Effort.values().forEach { value ->
+                            CoachFilterChip(
+                                selected = effort == value.name,
+                                onClick = {
+                                    effort = value.name
+                                    showPreview = false
+                                },
+                                enabled = enabled,
+                                label = { Text(value.name) },
+                            )
+                        }
+                    }
+                    Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Related)) {
+                        Text("RPE: Rate how demanding each set feels, on a 1–10 scale.")
+                        Text(
+                            "RIR: Estimate how many more repetitions you could complete before stopping."
+                        )
+                    }
+                    Text("Training priority", style = MaterialTheme.typography.titleMedium)
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                        verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                    ) {
+                        GymProgramme.Priority.values().forEach { value ->
+                            CoachFilterChip(
+                                selected = priority == value.name,
+                                onClick = {
+                                    priority = value.name
+                                    showPreview = false
+                                },
+                                enabled = enabled,
+                                label = { Text(gymEnumLabel(value.name)) },
+                            )
+                        }
+                    }
+                }
+            } else
+                Text(
+                    "Quick workouts use general fitness, beginner experience and conservative effort targets. Use Design a workout for me to choose a different goal or experience."
+                )
+        }
 
         Button(
             onClick = generate,
@@ -891,11 +964,26 @@ private fun OneOffWorkoutPicker(
                 model.startGenerated(quick, onWorkout)
             }
             StrengthChipAction("Edit workout choices", Glyph.TUNE, { showPreview = false }, enabled)
-            if (groups.isNotEmpty())
+            if (conditioning)
+                StrengthChipAction(
+                    "Change in the builder",
+                    Glyph.TUNE,
+                    {
+                        model.editGenerated()
+                        onBuild()
+                    },
+                    enabled,
+                )
+            if (groups.isNotEmpty() || conditioning)
                 StrengthChipAction("Regenerate suggested workout", Glyph.SPARK, generate, enabled)
         }
         Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Related)) {
+            val structure = suggestion.definition().structure()
             suggestion.definition().slots().forEachIndexed { index, slot ->
+                structure
+                    ?.blockOf(slot.id())
+                    ?.takeIf { it.slotIds.first() == slot.id() }
+                    ?.let { GeneratedBlockHeading(it) }
                 val requirements = ExerciseMetadataCatalog.find(slot.exercise().id())?.equipment()
                 val capabilities = GymNowWorkouts.capabilities(equipment.toSet())
                 val setup =
@@ -910,6 +998,7 @@ private fun OneOffWorkoutPicker(
                     formatTarget,
                     exerciseThumbnail,
                     enabled,
+                    suggestion.reasons[slot.id()],
                 ) {
                     model.openGeneratedAlternatives(slot.id())
                 }
@@ -978,6 +1067,7 @@ private fun GeneratedExerciseCard(
     formatTarget: (org.racedaydreams.domain.strength.GymWorkoutDefinition.Slot) -> String,
     thumbnail: (@Composable (String) -> Unit)?,
     enabled: Boolean,
+    reason: String? = null,
     findAlternative: () -> Unit,
 ) {
     val colours = MaterialTheme.colorScheme
@@ -1048,6 +1138,13 @@ private fun GeneratedExerciseCard(
                     )
                 }
             SharedCompactWorkoutTarget(slot, formatTarget)
+            reason?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colours.onSurfaceVariant,
+                )
+            }
             // Compact on screen; read in full so the exercise it replaces is clear.
             StrengthChipAction(
                 "Replace",
@@ -1070,7 +1167,7 @@ private fun GeneratedExerciseCard(
 
 private val GYM_EQUIPMENT = GymProgramme.SUPPORTED_EQUIPMENT
 
-private fun gymEnumLabel(value: String) =
+internal fun gymEnumLabel(value: String) =
     value.lowercase().replace('_', ' ').replaceFirstChar { it.titlecase() }
 
 private fun gymGoalLabel(goal: GymProgramme.Goal) =

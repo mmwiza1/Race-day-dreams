@@ -294,6 +294,7 @@ internal fun IosRouteScreen(
                             openExercise = { nav.open(IosRoute.ExerciseProgress(it, "Overview")) },
                             openRoutine = { nav.open(IosRoute.Routine(it)) },
                             openLibrary = { nav.open(IosRoute.Exercises) },
+                            recoveryCaution = state.recoverySignals?.askHowTheyFeel == true,
                         ) {
                             nav.back()
                         }

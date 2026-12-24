@@ -344,6 +344,40 @@ class SharedGymNowCoordinatorTest {
         recognised { it.singleOrNull()?.improvement() == true }
     }
 
+    /** 0.34: suggested, swapped, opened in the builder and started, with its blocks throughout. */
+    @Test
+    fun conditioningSuggestionKeepsItsBlocksUntilItIsDone() = fixture { f ->
+        command(f) { f.model.refresh() }
+        val made =
+            command(f) {
+                f.model.generateConditioning(
+                    ConditioningCoach.Request(
+                        45,
+                        setOf("dumbbells", "bench"),
+                        GymProgramme.Experience.INTERMEDIATE,
+                    )
+                )
+            }
+        assertNotNull(made.error, made.generated)
+        val before = made.generated!!.definition()
+        val blocks = before.structure()!!.blocks
+        assertTrue(made.generatedEstimateMinutes!! in 20..45)
+        val slot = before.slots().first()
+        val open = command(f) { f.model.openGeneratedAlternatives(slot.id()) }
+        val other = open.generatedSwap!!.choices.first().exercise()
+        val swapped = command(f) { f.model.replaceGenerated(slot.id(), other) }
+        val after = swapped.generated!!.definition()
+        assertEquals(other, after.slots().first().exercise())
+        assertEquals(blocks, after.structure()!!.blocks)
+        f.model.editGenerated()
+        assertEquals(blocks, f.model.state.value.builder.structure!!.blocks)
+        val live = command(f) { f.model.startGenerated(quick = false) {} }
+        assertEquals(
+            blocks.map { it.id },
+            live.view!!.observed()!!.prescription()!!.structure()!!.blocks.map { it.id },
+        )
+    }
+
     @Test
     fun finishedGeneratedWorkoutDoesNotLeaveAnActionablePreview() = fixture { f ->
         command(f) { f.model.refresh() }

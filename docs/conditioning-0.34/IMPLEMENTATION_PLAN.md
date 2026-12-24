@@ -12,7 +12,7 @@ Baseline: published 0.33.0-test1 / 49, built from `6a08598be`, released as `f039
 | 18C | Blocks, circuits, AMRAP, EMOM, intervals, ladders, for time | Done: `WorkoutStructure`, block events in `GymExecutionEngine`, `BlockRecord` in the finished workout, ladders, one shared encoder (`WorkoutStructureJson`) |
 | 18D | Time-first builder, templates, live workout, history | Done: `SessionPlan`, `WorkoutLayout`, saved structures (schema 24, backup 17), `SharedGymBlockBuilder`, `SharedGymBlockLive`, `HistoricalBlocks`; clock rules in `TIMERS.md`; the four owner sessions in `OwnerSessions034Test`. Device screens run in 18G |
 | 18E | Conditioning progress and personal bests | Done: four record kinds in `StrengthRecords`, `ConditioningAnalytics` (summaries, repeated blocks, report), Conditioning view in Progress for people who have done some. Health write-back unchanged: one record a workout, no energy use |
-| 18F | Coaching, catalogue gaps, simulations | |
+| 18F | Coaching, catalogue gaps, simulations | Done: [simulations](18F-SIMULATIONS.md) |
 | 18G | Checks, signed 49 to 50, merge, publish | |
 
 ## Conditioning records (18E)
@@ -30,3 +30,14 @@ Baseline: published 0.33.0-test1 / 49, built from `6a08598be`, released as `f039
 - **Unknown stays unknown:** rest and active time are shown only when an effort was timed or an interval was answered.
 
 Out of scope: everything HYROX-specific (0.35).
+
+## Conditioning coaching (18F)
+
+- **One engine:** `ConditioningCoach.suggest` returns the same `GymNowWorkouts.Suggestion` that Gym Now already previews, swaps and starts. Strength
+  sets inside it come from the existing generator, with goals first. Goal lifts never enter a circuit.
+- **Gym Now:** "Design a workout for me" has Strength (default, unchanged) and Conditioning. Quick workout is unchanged. A suggestion can open in the builder.
+- **Programmes:** `ConditioningProgramme.weekly` changes one workout a week of a preview, only when asked. Editing such a workout keeps its blocks.
+- **Recovery:** a conditioning-only workout with recorded effort now counts; whole rounds of a timed block count once each; planned timed blocks
+  count the rounds they are likely to hold.
+- **Safety:** pain or illness gives no workout; race weeks and great tiredness give an easy one; two hard conditioning workouts in a week, or one in two
+  days, keep the next moderate.

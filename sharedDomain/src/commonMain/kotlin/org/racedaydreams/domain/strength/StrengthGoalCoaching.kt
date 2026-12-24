@@ -295,6 +295,11 @@ object StrengthGoalCoaching {
     /** Why leg strength is held around a race, or null when no race is close enough to matter. */
     fun raceHold(goal: StrengthGoal, context: Context): String? {
         if (!lower(goal)) return null
+        return raceNear(context)
+    }
+
+    /** Why training is held around a race, whatever the goal, or null when none is close. */
+    internal fun raceNear(context: Context): String? {
         val today = context.today.toEpochDay()
         context.season.races
             .filter { it.date.toEpochDay() <= today }

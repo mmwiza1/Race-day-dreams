@@ -10,7 +10,7 @@ import org.racedaydreams.domain.strength.StrengthSession.*
 import org.racedaydreams.domain.time.*
 
 class ConditioningAnalytics034Test {
-    private val first = Instant.parse("2026-01-05T10:00:00Z")
+    private val first = Instants.ofEpochSecond(1767607200, 0)
     private val today = CalendarDates.of(2026, 1, 25)
     private var next = 0
 
@@ -34,8 +34,8 @@ class ConditioningAnalytics034Test {
     ) =
         StrengthSession(
             "w$day",
-            first.plusSeconds(day * 86400L),
-            ZoneOffset.UTC,
+            Instants.ofEpochSecond(first.getEpochSecond() + day * 86400L, 0),
+            Offsets.ofTotalSeconds(0),
             Durations.ofMinutes(minutes),
             null,
             null,
@@ -45,7 +45,10 @@ class ConditioningAnalytics034Test {
 
     private fun bests(vararg sessions: StrengthSession) =
         StrengthAchievements.all(
-            StrengthRecords.progression(sessions.toList(), first.plusSeconds(9999999))
+            StrengthRecords.progression(
+                sessions.toList(),
+                Instants.ofEpochSecond(first.getEpochSecond() + 9999999, 0),
+            )
         )
 
     @Test
@@ -79,7 +82,7 @@ class ConditioningAnalytics034Test {
         assertTrue(
             StrengthRecords.progression(
                     listOf(session(0, listOf(byDistance to listOf(set(metres = 500.0))))),
-                    first.plusSeconds(999999),
+                    Instants.ofEpochSecond(first.getEpochSecond() + 999999, 0),
                 )
                 .none { StrengthRecords.conditioning(it.key()!!.kind()) }
         )
@@ -319,7 +322,10 @@ class ConditioningAnalytics034Test {
                 ),
             )
         val points =
-            StrengthRecords.progression(listOf(row(0, 30), row(1, 34)), first.plusSeconds(999999))
+            StrengthRecords.progression(
+                listOf(row(0, 30), row(1, 34)),
+                Instants.ofEpochSecond(first.getEpochSecond() + 999999, 0),
+            )
         assertEquals(setOf(Kind.REPETITIONS_IN_TIME), points.map { it.key()!!.kind() }.toSet())
         assertEquals(listOf(30.0, 34.0), points.map { it.value() })
         assertTrue(ConditioningAnalytics.any(listOf(row(0, 30))))
@@ -337,7 +343,7 @@ class ConditioningAnalytics034Test {
                 listOf(mixed),
                 CalendarDates.of(2026, 1, 5),
                 1,
-                first.plusSeconds(99999),
+                Instants.ofEpochSecond(first.getEpochSecond() + 99999, 0),
             )
         assertEquals(1, week.single().workingSets())
     }

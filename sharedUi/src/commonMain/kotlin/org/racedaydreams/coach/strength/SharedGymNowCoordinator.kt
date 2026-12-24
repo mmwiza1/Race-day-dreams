@@ -1810,25 +1810,107 @@ class SharedGymNowCoordinator(
                     session.date() to session.exercises().map { it.exerciseId() }
                 }
                 ?: emptyList()
-        val season = SqliteSeason(database)
-        val nearby =
-            coaching.current()?.plan()?.workouts().orEmpty().map(HybridCoordination::run) +
-                SqliteClimbing(database).sessions().map(HybridCoordination::climb) +
-                season
-                    .climbs()
-                    .filter {
-                        it.state == org.racedaydreams.domain.climbing.PlannedClimb.State.PLANNED
-                    }
-                    .map(HybridCoordination::climb)
         return goalInputs.today(
             planned.groupBy({ it.first }, { it.second }).mapValues { it.value.flatten().toSet() },
-            nearby,
+            nearbySessions(),
         )
     }
 
+    /** Planned runs and climbs around today. */
+    private fun nearbySessions(): List<HybridCoordination.Session> =
+        coaching.current()?.plan()?.workouts().orEmpty().map(HybridCoordination::run) +
+            SqliteClimbing(database).sessions().map(HybridCoordination::climb) +
+            SqliteSeason(database)
+                .climbs()
+                .filter { it.state == org.racedaydreams.domain.climbing.PlannedClimb.State.PLANNED }
+                .map(HybridCoordination::climb)
+
     private var generatedRequest: GymNowWorkouts.Request? = null
 
+    /** 0.34: what a conditioning suggestion was made from; null for a strength one. */
+    private var generatedConditioning: Pair<ConditioningCoach.Request, ConditioningCoach.Context>? =
+        null
+
+    /** 0.34: one conditioning or mixed workout for today. A programme is never changed. */
+    fun generateConditioning(request: ConditioningCoach.Request, caution: Boolean = false) =
+        command {
+            mutable.update { it.copy(generated = null, generatedSwap = null) }
+            val context = goalInputs.conditioning(nearbySessions()).copy(caution = caution)
+            val excluded =
+                mutable.value.archivedExerciseIds + exclusions.exclusions().map { it.exerciseId() }
+            val suggestion =
+                Diagnostics.measure(
+                    DiagnosticSubsystem.STRENGTH,
+                    "conditioning_generation",
+                    trigger = "user",
+                    context =
+                        mapOf(
+                            "requestedMinutes" to request.minutes,
+                            "objective" to request.objective.name,
+                            "style" to request.style.name,
+                            "blocks" to request.blocks,
+                            "finisher" to request.finisher,
+                            "experience" to request.experience.name,
+                            "equipmentCount" to request.equipment.size,
+                            "excludedExercises" to excluded.size,
+                            "variant" to request.variant,
+                        ),
+                    summary = { made ->
+                        mapOf(
+                            "exercises" to made.definition().slots().size,
+                            "blocks" to made.definition().structure()?.blocks?.size,
+                            "limitations" to made.limitations().size,
+                        )
+                    },
+                ) {
+                    ConditioningCoach.suggest(
+                        newId(),
+                        now(),
+                        request,
+                        context,
+                        excluded,
+                        mutable.value.favouriteExerciseIds,
+                    )
+                }
+            generatedConditioning = request to context
+            // Preparation and swaps of the strength sets read the ordinary request.
+            generatedRequest =
+                GymNowWorkouts.Request(
+                    request.minutes,
+                    request.equipment,
+                    GymNowWorkouts.Focus.FULL_BODY,
+                    GymProgramme.Goal.GENERAL,
+                    request.experience,
+                    GymProgramme.Priority.STRENGTH_FIRST,
+                    GymProgramme.Effort.RPE,
+                )
+            mutable.update {
+                it.copy(
+                    generated = suggestion,
+                    generatedPreparation = null,
+                    generatedEstimateMinutes =
+                        WorkoutDuration.estimatedMinutes(suggestion.definition()),
+                )
+            }
+        }
+
+    /** 0.34: opens the suggestion in the builder, to change, keep or reuse it. */
+    fun editGenerated() {
+        if (mutable.value.busy || mutable.value.view?.pending() != null) return
+        val definition = mutable.value.generated?.definition() ?: return
+        publishBuilder(
+            GymBuilderDraft(
+                newId(),
+                createdAt = now(),
+                title = definition.title(),
+                slots = definition.slots(),
+                structure = definition.structure(),
+            )
+        )
+    }
+
     fun generate(request: GymNowWorkouts.Request) = command {
+        generatedConditioning = null
         generatedRequest = request
         mutable.update { it.copy(generated = null, generatedSwap = null) }
         val excluded =
@@ -1944,6 +2026,29 @@ class SharedGymNowCoordinator(
         val definition = mutable.value.generated?.definition() ?: return@command
         val request = generatedRequest ?: return@command
         val slot = definition.slots().firstOrNull { it.id() == slotId } ?: return@command
+        val conditioning = generatedConditioning
+        if (
+            conditioning != null &&
+                definition.structure()?.blockOf(slotId)?.kind != WorkoutBlock.Kind.SETS
+        ) {
+            val choices = stationChoices(slotId)
+            mutable.update {
+                it.copy(
+                    generatedSwap =
+                        GeneratedWorkoutSwap(
+                            slotId,
+                            choices.map { (exercise, _) ->
+                                ExerciseSubstitutionEngine.Suggestion(
+                                    exercise,
+                                    "Does the same job in this block.",
+                                    exercise.measurement() != slot.exercise().measurement(),
+                                )
+                            },
+                        )
+                )
+            }
+            return@command
+        }
         val options =
             GymNowWorkouts.alternatives(
                 request,
@@ -1955,6 +2060,19 @@ class SharedGymNowCoordinator(
         mutable.update { it.copy(generatedSwap = GeneratedWorkoutSwap(slotId, options)) }
     }
 
+    private fun stationChoices(slotId: String) =
+        generatedConditioning?.let { (request, context) ->
+            mutable.value.generated?.let {
+                ConditioningCoach.alternatives(
+                    request,
+                    context,
+                    it,
+                    slotId,
+                    mutable.value.archivedExerciseIds + mutable.value.excludedExerciseIds,
+                )
+            }
+        } ?: emptyList()
+
     fun closeGeneratedAlternatives() {
         mutable.update { it.copy(generatedSwap = null) }
     }
@@ -1965,12 +2083,13 @@ class SharedGymNowCoordinator(
         val review = requireNotNull(state.generatedSwap)
         require(review.slotId == slotId && review.choices.any { it.exercise() == replacement })
         val definition = current.definition()
+        val station = stationChoices(slotId).firstOrNull { it.first == replacement }?.second
         val slots =
             definition.slots().map { slot ->
                 if (slot.id() == slotId)
                     slot.copy(
                         exercise = replacement,
-                        target = slot.target()?.withoutLoadReference(),
+                        target = station ?: slot.target()?.withoutLoadReference(),
                     )
                 else slot
             }
@@ -1983,16 +2102,21 @@ class SharedGymNowCoordinator(
                 generated = replaced,
                 generatedSwap = null,
                 generatedPreparation =
-                    request?.let { r -> preparationEstimate(replaced, r) }
-                        ?: it.generatedPreparation,
+                    if (generatedConditioning != null) null
+                    else
+                        request?.let { r -> preparationEstimate(replaced, r) }
+                            ?: it.generatedPreparation,
                 generatedEstimateMinutes =
-                    request?.let { r ->
-                        WorkoutDuration.estimatedMinutes(
-                            replaced.definition(),
-                            r.minutes(),
-                            preparationSeconds(replaced, r),
-                        )
-                    } ?: it.generatedEstimateMinutes,
+                    if (generatedConditioning != null)
+                        WorkoutDuration.estimatedMinutes(replaced.definition())
+                    else
+                        request?.let { r ->
+                            WorkoutDuration.estimatedMinutes(
+                                replaced.definition(),
+                                r.minutes(),
+                                preparationSeconds(replaced, r),
+                            )
+                        } ?: it.generatedEstimateMinutes,
             )
         }
     }

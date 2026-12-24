@@ -152,6 +152,25 @@ class SharedStrengthGenerationCoordinatorTest {
             assertNull(f.programmes.currentReference())
         }
 
+    /** 0.34: conditioning is added only when asked, is saved, and keeps its blocks when edited. */
+    @Test
+    fun conditioningIsAddedOnRequestAndSurvivesSavingAndEditing() = fixture { f ->
+        val plain = generate(f)
+        assertTrue(plain.programme().workouts().none { it.definition().structure() != null })
+        val added = command(f) { f.model.addConditioning(ConditioningCoach.Objective.GENERAL) }
+        assertNull(added.error)
+        val saved = f.drafts.get(plain.id())!!
+        assertEquals(added.draft, saved)
+        val workout = saved.programme().workouts().first { it.definition().structure() != null }
+        val blocks = workout.definition().structure()!!.blocks
+        val slot = workout.definition().slots().first()
+        val edited = command(f) { f.model.removeSlot(workout.id(), slot.id()) }
+        assertNull(edited.error)
+        val after = edited.draft!!.programme().workouts().first { it.id() == workout.id() }
+        assertEquals(blocks.map { it.id }, after.definition().structure()!!.blocks.map { it.id })
+        assertTrue(after.definition().slots().none { it.id() == slot.id() })
+    }
+
     @Test
     fun futureTargetEditsRequireFreshActivationAndRetainPreviousPrescriptionWithoutActuals() =
         fixture { f ->

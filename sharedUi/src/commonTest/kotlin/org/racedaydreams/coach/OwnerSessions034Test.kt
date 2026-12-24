@@ -23,7 +23,11 @@ class OwnerSessions034Test {
     private fun exercise(id: String) = ExerciseCatalog.definition(id)!!.exercise()
 
     private fun tick(seconds: Long, clock: String = "clock") =
-        GymExecution.Tick(clock, seconds * 1000, now.plusSeconds(seconds))
+        GymExecution.Tick(
+            clock,
+            seconds * 1000,
+            Instants.ofEpochSecond(now.getEpochSecond() + seconds, 0),
+        )
 
     private data class Station(
         val id: String,
@@ -81,7 +85,7 @@ class OwnerSessions034Test {
                 GymExecution.Origin.CUSTOM,
                 definition,
                 null,
-                ZoneOffset.UTC,
+                Offsets.ofTotalSeconds(0),
                 tick(0),
             )
         for (block in definition.structure()!!.blocks) {
@@ -134,7 +138,12 @@ class OwnerSessions034Test {
                     .copy(outcome = BlockOutcome.PARTIAL, rounds = "1"),
             )
         )
-        val corrected = form.finish(session.id(), now.plusSeconds(20000), LocalZone.SYSTEM)
+        val corrected =
+            form.finish(
+                session.id(),
+                Instants.ofEpochSecond(now.getEpochSecond() + 20000, 0),
+                LocalZone.SYSTEM,
+            )
         assertEquals(1, corrected.blocks()[0].rounds)
         assertEquals(BlockOutcome.PARTIAL, corrected.blocks()[0].outcome)
         assertEquals(session.blocks().map { it.block }, corrected.blocks().map { it.block })

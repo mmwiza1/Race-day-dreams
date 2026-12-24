@@ -116,10 +116,22 @@ object WorkoutDuration {
                 target?.calories() != null -> target.calories()!! * 6
                 metres != null -> maxOf(10, (metres * secondsPerMetre(slot)).toInt())
                 target?.minimumReps() != null ->
-                    (target.minimumReps()!! + target.maximumReps()!!) * 3 / 2
+                    (target.minimumReps()!! + target.maximumReps()!!) *
+                        (if (slot.exercise().id() in quick) 3 else 6) / 4
                 else -> 30
             }
     }
+
+    /** Light, continuous movements take about a second and a half a repetition, not three. */
+    private val quick =
+        setOf(
+            "jumping-jack",
+            "step-jack",
+            "high-knees",
+            "mountain-climber",
+            "standing-cross-knee-drive",
+            "kettlebell-swing",
+        )
 
     /** Machines cover a metre in about 0.3 seconds; carries, sleds and lunges in about one. */
     private fun secondsPerMetre(slot: GymWorkoutDefinition.Slot): Double =

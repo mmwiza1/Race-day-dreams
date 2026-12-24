@@ -5,10 +5,14 @@ import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.*
 
 class WorkoutStructureJsonTest {
-    private val at = Instant.parse("2026-01-10T10:00:00Z")
+    private val at = Instants.ofEpochSecond(1768039200, 0)
 
     private fun tick(seconds: Long) =
-        GymExecution.Tick("c", seconds * 1000, at.plusSeconds(seconds))
+        GymExecution.Tick(
+            "c",
+            seconds * 1000,
+            Instants.ofEpochSecond(at.getEpochSecond() + seconds, 0),
+        )
 
     private fun slot(id: String, exercise: String, target: GymWorkoutDefinition.Target) =
         GymWorkoutDefinition.Slot(
@@ -59,7 +63,7 @@ class WorkoutStructureJsonTest {
                 GymExecution.Origin.CUSTOM,
                 GymWorkoutDefinition("w", 1, at, "Mixed", slots, structure),
                 null,
-                ZoneOffset.UTC,
+                Offsets.ofTotalSeconds(0),
                 tick(0),
             )
         engine.startBlock("e", tick(5))

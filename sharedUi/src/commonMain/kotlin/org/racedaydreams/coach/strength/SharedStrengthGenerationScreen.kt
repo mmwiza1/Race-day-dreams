@@ -270,6 +270,8 @@ fun SharedStrengthGenerationScreen(
                                     else "Generate another preview"
                                 )
                             }
+                            if (programme.workouts().none { it.definition().structure() != null })
+                                ProgrammeConditioning(enabled, model::addConditioning)
                         }
                         WhyDetails(programme.tradeoffs().joinToString("\n"), "Why this programme?")
                         programme.blocks().forEach { block ->
@@ -324,7 +326,12 @@ fun SharedStrengthGenerationScreen(
                                 "Preserved earlier, completed, active or accepted prescription · read only"
                             )
                         workout.notes()?.let { WhyDetails(it, "Workout guidance") }
+                        val structure = workout.definition().structure()
                         workout.definition().slots().forEachIndexed { index, slot ->
+                            structure
+                                ?.blockOf(slot.id())
+                                ?.takeIf { it.slotIds.first() == slot.id() }
+                                ?.let { GeneratedBlockHeading(it) }
                             val name = slot.exercise().name()
                             // One card per exercise, as in the workout builder: number, name and
                             // prescription badge, the instructions, then compact named actions.

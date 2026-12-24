@@ -106,6 +106,8 @@ object GymNowWorkouts {
         private val definition: GymWorkoutDefinition?,
         private val explanation: String?,
         private var limitations: List<String>?,
+        /** 0.34: why each exercise is there, by slot. Empty for an ordinary strength workout. */
+        val reasons: Map<String, String> = emptyMap(),
     ) {
         init {
             if (definition == null) throw NullPointerException("one-off definition")
@@ -552,6 +554,7 @@ object GymNowWorkouts {
                         "resistance bands" -> add(Equipment.RESISTANCE_BAND)
                         "band anchor" -> add(Equipment.SECURE_BAND_ANCHOR)
                         "stable step" -> add(Equipment.STABLE_STEP)
+                        "stable chair" -> add(Equipment.STABLE_CHAIR)
                         "medicine ball" -> add(Equipment.MEDICINE_BALL)
                         "weight plate" -> add(Equipment.WEIGHT_PLATE)
                     }

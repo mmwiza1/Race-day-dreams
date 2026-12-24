@@ -6,10 +6,14 @@ import org.racedaydreams.domain.strength.WorkoutBlock.Kind
 import org.racedaydreams.domain.time.*
 
 class WorkoutStructure034Test {
-    private val start = Instant.parse("2026-01-10T10:00:00Z")
+    private val start = Instants.ofEpochSecond(1768039200, 0)
 
     private fun tick(seconds: Long, clock: String = "clock") =
-        GymExecution.Tick(clock, seconds * 1000, start.plusSeconds(seconds))
+        GymExecution.Tick(
+            clock,
+            seconds * 1000,
+            Instants.ofEpochSecond(start.getEpochSecond() + seconds, 0),
+        )
 
     private fun exercise(id: String) = ExerciseCatalog.definition(id)!!.exercise()
 
@@ -37,7 +41,7 @@ class WorkoutStructure034Test {
             GymExecution.Origin.CUSTOM,
             workout,
             null,
-            ZoneOffset.UTC,
+            Offsets.ofTotalSeconds(0),
             tick(0),
         )
 

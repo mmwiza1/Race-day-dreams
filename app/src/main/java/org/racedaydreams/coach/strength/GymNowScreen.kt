@@ -17,6 +17,7 @@ fun GymNowScreen(
     onBack: () -> Unit,
     plannedDate: LocalDate? = null,
     openLibrary: (() -> Unit)? = null,
+    recoveryCaution: Boolean = false,
 ) {
     val state by model.state.collectAsStateWithLifecycle()
     SharedGymNowScreen(
@@ -35,6 +36,7 @@ fun GymNowScreen(
         appBarBack = true,
         exerciseThumbnail = { org.racedaydreams.coach.ExerciseLibraryThumbnail(it) },
         openLibrary = openLibrary,
+        recoveryCaution = recoveryCaution,
     )
 }
 

@@ -69,6 +69,7 @@ data class GymProgramme(
                 "medicine ball",
                 "weight plate",
                 "rowing machine",
+                "stable chair",
             )
     }
 

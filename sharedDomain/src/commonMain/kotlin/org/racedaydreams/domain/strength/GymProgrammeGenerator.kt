@@ -562,6 +562,10 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                 "dumbbells" in equipment || "kettlebells" in equipment || "barbell" in equipment
             if (known == "goblet-squat")
                 return "dumbbells" in equipment || "kettlebells" in equipment
+            if (known == "dumbbell-row" && "kettlebells" in equipment)
+                return "dumbbells" in equipment ||
+                    "bench" in equipment ||
+                    "stable chair" in equipment
             if (known == "split-squat") return "bench" in equipment && freeLoad
             if (known == "hip-thrust")
                 return "bench" in equipment && ("barbell" in equipment || "dumbbells" in equipment)
