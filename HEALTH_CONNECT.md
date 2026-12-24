@@ -96,7 +96,7 @@ real cross-provider ingestion/annotation reconciliation requires the future adap
 ## Health Intelligence / native run increment (0.6 test)
 
 Optional READ_SLEEP, READ_RESTING_HEART_RATE, READ_HEART_RATE_VARIABILITY (RMSSD)
-and READ_STEPS are used by Personal health context in Settings. Permission rationale
+and READ_STEPS are used by Health and recovery (Progress, or Settings). Permission rationale
 precedes the system chooser. No permission is required to use running/strength/manual
 features. A bounded authorized read is staged, consent rechecked, then each permitted
 metric window is replaced transactionally; denied metrics and older data remain.

@@ -444,7 +444,7 @@ class SharedDashboardScreenTest {
                 .performScrollTo()
                 .assertIsDisplayed()
         // Drill-downs are glyph-labelled groups of the existing destinations, not one card.
-        for (group in listOf("Running detail", "Milestones & body", "Strength detail"))
+        for (group in listOf("Running detail", "Health, body & milestones", "Strength detail"))
             compose
                 .onNode(
                     hasText(group) and isHeading() and hasAnyAncestor(hasTestTag("progress-drill-downs"))

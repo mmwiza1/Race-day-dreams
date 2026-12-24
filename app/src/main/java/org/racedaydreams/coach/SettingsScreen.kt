@@ -90,8 +90,8 @@ fun SettingsScreen(
             ActionRow("Review running baseline", onClick = reviewBaseline)
             ActionRow("Shoes and mileage", onClick = shoes)
             ActionRow(
-                "Personal health context",
-                "Optional context for coaching",
+                "Health and recovery",
+                "Choose what your health app shares, and what this app adds",
                 onClick = healthContext,
             )
         }
