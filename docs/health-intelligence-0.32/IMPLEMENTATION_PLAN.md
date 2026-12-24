@@ -6,16 +6,16 @@ mandatory checks pass. No approval stops between checkpoints. `[skip ci]` until 
 | Checkpoint | Work | State |
 |---|---|---|
 | 16A | Capability audit | Done: `16A-CAPABILITY-AUDIT.md` |
-| 16B | Shared readings, schema 22, one import engine, Health Connect and HealthKit sources | Next |
-| 16C | Health and recovery inside Progress | |
-| 16D | Baselines, patterns, choices the runner can undo, simulation | |
-| 16E | Write-back with corrections and deletions, diagnostics | |
-| 16F | Validation, signed 47 → 48, merge, publish | |
+| 16B | Shared readings, schema 22, one import engine, Health Connect and HealthKit sources | Done: `16B-16C-IMPORTS-AND-DASHBOARD.md` |
+| 16C | Health and recovery inside Progress | Done: same document |
+| 16D | Baselines, patterns, choices the runner can undo, simulation | Done: `16D-BASELINES-AND-COACHING.md` |
+| 16E | Write-back with corrections and deletions, diagnostics | Done: `16E-ADDING-WORKOUTS.md` |
+| 16F | Validation, signed 47 → 48, merge, publish | Next |
 
 ## Design
 
 - **One reading model** in `sharedDomain`; the platform sources only translate records. All arithmetic is shared.
-- **Schema 22** extends `health_observations` (old rows stay) and adds the import state per category and a list of what was
+- **Schema 22** leaves `health_observations` as it was and adds details per reading, the import state per category and a list of what was
   written to Health Connect or Apple Health.
 - **Each category imports alone.** Readings and their cursor are saved together, so an interruption repeats work but never
   loses or doubles it.

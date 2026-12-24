@@ -24,7 +24,7 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 
 - The owner authorised 16A–16F together, with merge and publication of 0.32.0-test1 / 48 once the mandatory checks pass. Branch
   `feature/0.32-health-intelligence`, one draft PR, commits `[skip ci]` until 16F.
-- Plan and progress: `docs/health-intelligence-0.32/IMPLEMENTATION_PLAN.md`. **16A done**; 16B is next.
+- Plan and progress: `docs/health-intelligence-0.32/IMPLEMENTATION_PLAN.md`. **16A–16E done** in PR #98; 16F (validation, 47 → 48, merge, publish) is next.
 - Not in scope: 0.33 strength goals, 0.34 circuits, 0.35 HYROX. USER-BUG-001 stays open until the owner's phone confirms it.
 
 ## Previous checkpoint — 0.31.1-test1 / 47 published

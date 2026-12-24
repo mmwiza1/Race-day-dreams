@@ -141,7 +141,7 @@ fun SettingsScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             WhyDetails(
-                "Revoking access stops future reads. Existing locally imported records remain until you delete local data. Optional native-run totals are written only through your explicit Record a run → Write action. The app never deletes Health Connect records.\n\n" +
+                "Revoking access stops future reads. Existing locally imported records remain until you delete local data. The app adds workouts to Health Connect only if you turn that on or pick a run yourself, and corrects or deletes only what it added.\n\n" +
                     "Optional weight observations support your personal trend and any general protein guidance you choose to enable. Body measurements are not required for training.",
                 "What access means",
             )

@@ -52,8 +52,11 @@ the app's own minimum is higher. Every iPhone type is read with its own HealthKi
 
 - Samsung states that Samsung Health shares steps, sleep with stages, heart rate, weight, body fat, height, blood oxygen, basal
   metabolic rate and exercise (with VO₂ max attached to exercise) with Health Connect.
-- **Resting heart rate and heart rate variability are not on Samsung's list.** Expect the app to say "no recorded data" for both on
+- **Resting heart rate, heart rate variability, active calories and lean mass are not on Samsung's list** (it shares total calories,
+  from exercise). The list is from February 2025 and can change with the app version. Expect "nothing recorded" for these on
   this phone, even with permission. That is correct behaviour, not a failed import. Another app may supply them.
+- Sync runs both ways: Samsung Health also takes in what other apps add to Health Connect, so workouts this app adds may appear
+  there. Whether Samsung then writes them back as its own is not documented; the phone checklist covers it.
 - One UI 9 Watch brings Heart Health Score, Daily Cardio Load and Fitness Index to the Watch 7. They stay inside Samsung Health.
 - The Samsung Health Data SDK lists Energy score, but a released app needs Samsung's partner approval; developer mode is only for
   testing. It would add an Android-only dependency. **Decision: not used.**
@@ -101,8 +104,8 @@ the app's own minimum is higher. Every iPhone type is read with its own HealthKi
 
 ## Sources
 
-Android pages carry their own update date; Apple's pages do not show one. Samsung's developer site cannot be opened from this
-environment, so its rows come from search-engine copies of the named pages and still need a direct check.
+Android pages carry their own update date; Apple's pages do not show one. Samsung's developer pages were read directly
+on 24 December 2026, after access was allowed; that corrected the active calories, lean mass and two-way sync notes above.
 
 | Source | Page date |
 |---|---|
@@ -113,8 +116,8 @@ environment, so its rows come from search-engine copies of the named pages and s
 | [HealthKit types](https://developer.apple.com/documentation/healthkit/data-types), [SDNN](https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/heartratevariabilitysdnn), [resting heart rate](https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/restingheartrate), [sleep values](https://developer.apple.com/documentation/healthkit/hkcategoryvaluesleepanalysis) | Not shown |
 | [Asking for access](https://developer.apple.com/documentation/healthkit/authorizing-access-to-health-data), [privacy](https://developer.apple.com/documentation/healthkit/protecting-user-privacy), [sync identifier](https://developer.apple.com/documentation/healthkit/hkmetadatakeysyncidentifier), [workout builder, iOS 12](https://developer.apple.com/documentation/healthkit/hkworkoutbuilder) | Not shown |
 | [App Review guidelines 2.5.1 and 5.1.3](https://developer.apple.com/app-store/review/guidelines/), [capabilities by account type](https://developer.apple.com/help/account/reference/supported-capabilities-ios) | Not shown |
-| [Samsung Health and Health Connect](https://developer.samsung.com/health/blog/en/accessing-samsung-health-data-through-health-connect), [FAQ](https://developer.samsung.com/health/health-connect-faq.html) | About Feb 2025, by search index |
-| [Samsung Health Data SDK](https://developer.samsung.com/health/data/overview.html), [data types](https://developer.samsung.com/health/data/guide/features/data-types.html), [process](https://developer.samsung.com/health/data/process.html) | About Oct 2024, by search index |
+| [Samsung Health and Health Connect](https://developer.samsung.com/health/blog/en/accessing-samsung-health-data-through-health-connect), [FAQ](https://developer.samsung.com/health/health-connect-faq.html) | 18 Feb 2025; FAQ not dated |
+| [Samsung Health Data SDK](https://developer.samsung.com/health/data/overview.html), [data types](https://developer.samsung.com/health/data/guide/features/data-types.html), [process](https://developer.samsung.com/health/data/process.html) | Not shown |
 | [One UI 9 Watch health features](https://news.samsung.com/uk/samsung-expands-advanced-health-features-to-galaxy-watch8-series-with-one-ui-9-watch) | 2026 |
 | Research on training by heart rate variability: [2021 meta-analysis](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8507742/), [2020 meta-analysis](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7663087/) | 2020–2021 |
 

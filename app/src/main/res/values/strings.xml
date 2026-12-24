@@ -36,7 +36,7 @@
     <string name="progress_pending_title">Progress from your actual training</string>
     <string name="progress_pending">No workouts have been recorded. Workout history, charts, race predictions and readiness scores are pending; no estimates are being generated.</string>
     <string name="local_privacy_title">Private by default</string>
-    <string name="local_privacy">No account, ads, subscriptions, analytics or network access. Profile, goals, running records and app-owned details stay in private local storage. Health Connect access is optional and read-only. Android automatic backup and device transfer are excluded; explicit local export is available in the main app.</string>
+    <string name="local_privacy">No account, ads, subscriptions or analytics. The only network access is the optional check for app updates. Profile, goals, running records and app-owned details stay in private local storage. Health Connect access is optional. Android automatic backup and device transfer are excluded; explicit local export is available in the main app.</string>
     <string name="guidance_title">Fitness guidance</string>
     <string name="guidance">This app provides fitness guidance, not medical care. Training recommendations do not guarantee results or prevent injury. If you experience chest pain, fainting, severe difficulty breathing or serious injury symptoms, stop exercise and seek appropriate medical advice.</string>
     <string name="health_pending">Optional Health Connect import is available in the main app. You can always continue without it.</string>

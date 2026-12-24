@@ -2,6 +2,8 @@ package org.racedaydreams.coach
 
 import android.content.Context
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.*
@@ -62,7 +64,13 @@ class HealthRecovery032Test {
                 RaceDayTheme(
                     darkTheme = large || arguments.getString("part2Evidence") == "dark",
                     dynamicColour = false,
-                ) { content(androidHomePresentation(CoachUiState())) }
+                ) {
+                    // The app's own scaffold paints this behind every page.
+                    Surface(
+                        color = MaterialTheme.colorScheme.background,
+                        contentColor = MaterialTheme.colorScheme.onBackground,
+                    ) { content(androidHomePresentation(CoachUiState())) }
+                }
             }
         }
     }
