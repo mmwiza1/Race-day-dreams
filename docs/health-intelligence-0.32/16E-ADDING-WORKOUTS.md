@@ -47,3 +47,11 @@ The report gains `healthReadings`: for each measure the outcome, last attempt an
 type, plus how many workouts are written, waiting to be deleted or removed. No readings, identifiers or workout details.
 
 Findings closed in code: H32-07 and H32-08.
+
+## Privacy and security review of 0.32
+
+- No new library, network request or server. The only network access is still the optional app update check.
+- Four new optional Android read permissions. Writing uses the two permissions the app already had. No background access.
+- The iPhone file gains one permission text, for adding workouts. The HealthKit entitlement was already there.
+- Readings, sources and identifiers stay out of diagnostics and logs, and readings stay out of backups. Tests cover both.
+- The app names no condition, makes no medical claim and gives no calorie advice.
