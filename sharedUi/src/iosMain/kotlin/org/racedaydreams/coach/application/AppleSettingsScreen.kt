@@ -83,6 +83,7 @@ fun AppleSettingsScreen(
                                 (state.gymProgramme != null || state.authoredGymProgramme != null),
                         ),
                         run,
+                        session.healthSignals::diagnostics,
                     )
             } catch (cancelled: CancellationException) {
                 throw cancelled

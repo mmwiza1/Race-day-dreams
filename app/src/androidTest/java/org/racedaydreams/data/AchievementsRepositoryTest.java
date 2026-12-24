@@ -153,7 +153,7 @@ public final class AchievementsRepositoryTest extends AndroidTestCase {
         db.setVersion(16);
         helper.close();
         db = helper.getWritableDatabase();
-        assertEquals(21, db.getVersion());
+        assertEquals(22, db.getVersion());
         assertEquals("yes", new SqliteSettingsRepository(getContext()).getSetting("previous"));
         assertTrue(repository.awards().isEmpty());
         assertFalse(repository.celebrations());

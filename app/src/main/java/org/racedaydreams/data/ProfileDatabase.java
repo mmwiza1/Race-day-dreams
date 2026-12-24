@@ -9,7 +9,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 /** Owns the local schema. Future versions must supply explicit, non-destructive migrations. */
 final class ProfileDatabase extends SQLiteOpenHelper {
     static final String NAME = "racedaydreams.db";
-    static final int VERSION = 21;
+    static final int VERSION = 22;
     private static ProfileDatabase shared;
 
     /** A shared helper ensures confirmed reset closes every repository's connection pool. */
@@ -62,6 +62,7 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         migrateEighteenToNineteen(db);
         migrateNineteenToTwenty(db);
         migrateTwentyToTwentyOne(db);
+        migrateTwentyOneToTwentyTwo(db);
         // Only truly new databases receive the new-install default. Upgrades stay protected.
         db.execSQL(
                 "UPDATE detail_retention_preferences SET policy='LAST_24_MONTHS',"
@@ -634,10 +635,31 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         // V21_SCHEMA_END
     }
 
+    private static void migrateTwentyOneToTwentyTwo(SQLiteDatabase db) {
+        // V22_SCHEMA_BEGIN - where a health reading came from, how far each measure is imported,
+        // and what this app has written to the phone's health store. Existing readings are kept.
+        db.execSQL(
+                "CREATE TABLE health_observation_details (id TEXT PRIMARY KEY NOT NULL REFERENCES"
+                    + " health_observations(id) ON DELETE CASCADE, offset_seconds INTEGER, device"
+                    + " TEXT, stages TEXT)");
+        db.execSQL(
+                "CREATE TABLE health_import_state (measure TEXT PRIMARY KEY NOT NULL, outcome TEXT"
+                        + " NOT NULL, last_attempt TEXT NOT NULL, last_success TEXT, cursor TEXT,"
+                        + " covered_from TEXT, imported INTEGER NOT NULL, removed INTEGER NOT NULL,"
+                        + " skipped INTEGER NOT NULL, recovered INTEGER NOT NULL, failure TEXT)");
+        db.execSQL(
+                "CREATE TABLE health_exports (id TEXT PRIMARY KEY NOT NULL, kind TEXT NOT NULL"
+                        + " CHECK(kind IN ('RUN','STRENGTH','CLIMB')), version INTEGER NOT NULL"
+                        + " CHECK(version > 0), fingerprint TEXT NOT NULL, state TEXT NOT NULL"
+                        + " CHECK(state IN ('WRITTEN','DELETING','REMOVED')), updated_at TEXT NOT"
+                        + " NULL)");
+        // V22_SCHEMA_END
+    }
+
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         // Reject unsupported paths before executing any DDL or touching existing rows.
-        if (newVersion != VERSION || (oldVersion < 1 || oldVersion > 20)) {
+        if (newVersion != VERSION || (oldVersion < 1 || oldVersion > 21)) {
             throw new SQLiteException(
                     "An explicit migration is required from schema "
                             + oldVersion
@@ -664,6 +686,7 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         if (oldVersion <= 17) migrateSeventeenToEighteen(db);
         if (oldVersion <= 18) migrateEighteenToNineteen(db);
         if (oldVersion <= 19) migrateNineteenToTwenty(db);
-        migrateTwentyToTwentyOne(db);
+        if (oldVersion <= 20) migrateTwentyToTwentyOne(db);
+        migrateTwentyOneToTwentyTwo(db);
     }
 }

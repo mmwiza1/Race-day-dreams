@@ -15,6 +15,7 @@ import org.racedaydreams.coach.climbing.climbOutcome
 import org.racedaydreams.domain.*
 import org.racedaydreams.domain.climbing.*
 import org.racedaydreams.domain.coaching.*
+import org.racedaydreams.domain.health.*
 import org.racedaydreams.domain.presentation.CalendarData
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.wellbeing.*
@@ -47,6 +48,14 @@ class Hybrid030Test {
                     },
                 workoutDecisions = context.sessionDecisions(),
                 checkIns = season.checkIns(),
+                recoverySignals =
+                    org.racedaydreams.domain.recovery.RecoverySignals.review(
+                        SqliteHealthSignals(db).recent(day),
+                        emptyList(),
+                        emptyList(),
+                        day.atTime(9, 0).toInstant(ZoneOffset.UTC),
+                        day,
+                    ),
                 adjustments = season.adjustments(),
                 climbingSessions = climbing.sessions(),
                 plannedClimbs = season.climbs(),
@@ -201,6 +210,72 @@ class Hybrid030Test {
         assertNotNull(state.error)
         assertEquals(listOf("b"), runs().map { it.id() })
         assertNotNull(CheckInGuidance.worthAsking(state.checkIns, day))
+    }
+
+    /**
+     * 0.32: five weeks of readings; the last week can be shorter nights and a higher heart rate.
+     */
+    private fun World.readings(sleep: Double, heart: Double) {
+        val utc = org.racedaydreams.domain.time.LocalZone { ZoneOffset.UTC }
+        val signals = SqliteHealthSignals(db)
+        for ((measure, usual, lately) in
+            listOf(
+                Triple(HealthMeasure.SLEEP_MINUTES, 440.0, sleep),
+                Triple(HealthMeasure.RESTING_HR, 50.0, heart),
+            )) signals.commit(
+            HealthSignalChange(
+                measure,
+                (0L until 34).map { ago ->
+                    val end = day.minusDays(ago).atTime(6, 0).toInstant(ZoneOffset.UTC)
+                    HealthReading.orNull(
+                        measure,
+                        "$measure-$ago",
+                        end.minusSeconds(if (measure == HealthMeasure.SLEEP_MINUTES) 27_000 else 0),
+                        end,
+                        if (ago < 6) lately else usual,
+                        "watch",
+                        end,
+                        0,
+                        utc,
+                    )!!
+                },
+            ),
+            HealthImportState(measure, HealthImportOutcome.IMPORTED, now),
+        )
+        runner.refresh()
+    }
+
+    @Test
+    fun lastingReadingsOnlyAskAndTheAthletesAnswerDecides() = world {
+        val hard = run("hard", 0, WorkoutCategory.INTERVALS, 8.0)
+        val next = run("next", 1, WorkoutCategory.TEMPO_THRESHOLD_RUN, 8.0)
+        plan(hard, next, run("later", 4, WorkoutCategory.LONG_RUN, 15.0))
+        readings(440.0, 50.0)
+        assertNull(state.signalPrompt(day))
+        readings(330.0, 59.0)
+        val prompt = assertNotNull(state.signalPrompt(day))
+        assertEquals(2, prompt.insight.findings.size)
+        assertEquals(listOf("hard", "next"), prompt.preview.map { it.session.id })
+        // Reading, asking and refreshing leave the plan alone.
+        assertEquals(hard, runs().first())
+        assertEquals(1, coaching.versions().size)
+        // Keeping the plan is respected for as long as an answer would be.
+        ok { checkIns.keepAsPlanned(prompt.insight.key(day)) }
+        assertNull(state.signalPrompt(day))
+        assertNull(state.signalPrompt(day.plusDays(2)))
+        assertNotNull(state.signalPrompt(day.plusDays(3)))
+        // Feeling good is the last word.
+        ok { checkIns.checkIn(Feeling.GOOD, emptySet()) }
+        assertEquals(emptyList(), state.checkInGuidance(day)!!.proposals)
+        // A bit tired, with readings that agree, also covers tomorrow; still reversible.
+        ok { checkIns.checkIn(Feeling.MILD, emptySet()) }
+        assertEquals(
+            listOf("hard", "next"),
+            state.checkInGuidance(day)!!.proposals.map { it.session.id },
+        )
+        ok { checkIns.accept("next", Option.EASY_INSTEAD) }
+        ok { checkIns.undo(state.adjustments.single().id) }
+        assertEquals(next, runs()[1])
     }
 
     @Test

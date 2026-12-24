@@ -20,11 +20,18 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.31.1-test1 / 47 published
+## Current checkpoint — 0.32 health intelligence, in progress
+
+- The owner authorised 16A–16F together, with merge and publication of 0.32.0-test1 / 48 once the mandatory checks pass. Branch
+  `feature/0.32-health-intelligence`, one draft PR, commits `[skip ci]` until 16F.
+- Plan and progress: `docs/health-intelligence-0.32/IMPLEMENTATION_PLAN.md`. **16A–16E done** in PR #98; 16F (validation, 47 → 48, merge, publish) is next.
+- Not in scope: 0.33 strength goals, 0.34 circuits, 0.35 HYROX. USER-BUG-001 stays open until the owner's phone confirms it.
+
+## Previous checkpoint — 0.31.1-test1 / 47 published
 
 - **Finished.** Merged as `91bb10a61` (PR #96), published and verified 24 December 2026. Results, sizes and which tests were
   reused: `docs/catalogue-progress-0.31.1/PUBLICATION_EVIDENCE.md`. No 0.31.1 work is left to build.
-- Do not start 0.32 or later without the owner's instruction. Waiting on the owner: physical-phone checks (`TEST_BUILD.md`),
+- Waiting on the owner: physical-phone checks (`TEST_BUILD.md`),
   the GitHub About text, and one correction on the old 0.31 release page.
 - Known: iPhone packaging sets the release time; the iPhone recording test can stall (cause unknown); five exercise pictures
   are held back and `landmine-clean-press` needs a new one. The notes below are the record of how it was built.
@@ -47,7 +54,7 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
   Gradle does not run) and the iPhone compile of `commonTest`. The first 0.31.1 candidate failed because the last two were missed.
 - Not in scope: 0.32 health import, 0.33 strength goals, 0.34 circuits and multi-metric logging, 0.35 HYROX coaching.
 
-## Previous checkpoint — 0.31.0-test1 / 46 published and verified
+## Earlier checkpoint — 0.31.0-test1 / 46 published and verified
 
 - PR #90 merged as `4e55bf27d`; PR #93 (test evidence reuse, no app code) as `1608f3f6b`, **the published commit**. Run
   51389030750. The signed 45 → 46 update kept all 156 rows. `docs/product-maturity-0.31/PUBLICATION_EVIDENCE.md`.

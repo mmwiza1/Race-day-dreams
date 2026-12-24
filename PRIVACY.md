@@ -17,8 +17,8 @@ Optional heart rate supplies available average/max HR. Optional extended history
 where supported and chosen, allows up to 84 days; standard access uses an explicit
 29-day window. Source identities, timestamps and reported offsets are retained.
 Separate optional health-context and native-recording flows are described below.
-Explicit native run totals can be written after separate consent; the app never
-deletes Health Connect records. On Android, no background health/location permission is
+After separate consent the app can add finished workouts; see "Adding workouts to a health app".
+It never changes or deletes what other apps saved. On Android, no background health/location permission is
 requested; recording uses a visible foreground service.
 
 Declining, partially granting or revoking access leaves manual setup and local
@@ -33,8 +33,10 @@ stored in an app-private SQLite database protected by iOS data protection, not a
 encryption scheme.
 
 - **Apple Health (optional):** only the categories you choose are read: running workouts,
-  weight and height. Apple does not tell apps whether read access was denied, so the app treats
-  missing data as unknown, never as a full grant. Nothing is written to Apple Health. Turning
+  weight, height, sleep, resting heart rate, heart rate variability, VO₂ max, steps, exercise minutes,
+  active energy, body fat and lean mass. Apple does not tell apps whether read access was denied, so the app treats
+  missing data as unknown, never as a full grant. Workouts are added to Apple
+  Health only if you turn that on. Turning
   access off stops future reads; previously imported local records stay until you delete them.
 - **Location:** requested "while using the app" only when you start an outdoor run. During a
   run you started, recording continues with the screen locked using iOS background location;
@@ -121,15 +123,24 @@ runner-selected standard HR monitor; optional activity recognition reads genuine
 No nearby-device data is uploaded. A run-scoped bounded wakelock supports locked-screen
 recording; real battery behaviour requires physical testing.
 
-Optional sleep-session duration, RHR, HRV RMSSD and steps are cached locally with origin
-and timestamps. They are supporting personal context, not a diagnosis/readiness score.
+Optional sleep and sleep stages, resting heart rate, heart rate variability, VO₂ max, steps,
+active energy, exercise minutes (iPhone), body fat and lean mass are kept locally with their source,
+device and time. They are supporting personal context, not a diagnosis or readiness score.
 Revoking permission stops future reads; retained data can be removed with explicit local
 reset. Health caches are not included in portable backups.
 
-Route export, the companion raw-recording ZIP archive and explicit Health Connect totals
-write-back are user actions. Exported route/archive files are sensitive and unencrypted;
+Route export and the companion raw-recording ZIP archive are user actions. Exported route/archive files are sensitive and unencrypted;
 choose a trusted destination. Standard app JSON alone does not preserve raw coordinates;
 export both app backup and raw recording archive before reinstall. See docs/RUN_ENGINE.md.
+
+## Adding workouts to a health app (0.32)
+
+Off until you choose it, separately for runs, strength and bouldering. The app then adds the type, start,
+end and a run's distance to Health Connect or Apple Health on the same phone. Heart rate, calories, routes,
+weights, notes and grades are not added. Correcting or deleting a workout here does the same to its copy.
+"Remove what this app added" takes all of them back. Other apps you allow to read Health Connect or Apple
+Health can see these workouts, and those services may sync them under their own settings. The choice and the
+list of what was added stay on the phone and are not in backups. Diagnostics contain only counts.
 
 ## Offline live coaching and support (0.7)
 

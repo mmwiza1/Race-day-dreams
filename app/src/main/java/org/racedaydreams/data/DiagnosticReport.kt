@@ -14,6 +14,8 @@ import org.racedaydreams.health.PreferencesHealthSyncStateStore
 import org.racedaydreams.health.SyncReport
 import org.racedaydreams.portability.BackupManager
 import org.racedaydreams.storage.DiagnosticReportSections
+import org.racedaydreams.storage.SqliteHealthExports
+import org.racedaydreams.storage.SqliteHealthSignals
 
 /**
  * Diagnostic export. Version 3 fields are unchanged; version 4 (0.26.1) adds execution evidence:
@@ -35,6 +37,7 @@ object DiagnosticReport {
             put("version", VERSION)
             put("generatedAt", java.time.Instant.now().toString())
             put("healthConnectSync", healthConnectSync(context, healthHistoryFeature))
+            put("healthReadings", healthReadings(context))
             put("processStarts", processStarts(context))
             put("recordingSummary", recordingSummary(context))
             put(
@@ -63,6 +66,20 @@ object DiagnosticReport {
                 ),
             )
         }
+
+    /** Optional readings and added workouts: counts, times and categories only. */
+    private fun healthReadings(context: Context): JSONObject =
+        runCatching {
+                val database = AndroidSqlConnection.forApplication(context.applicationContext)
+                JSONObject(
+                    DiagnosticReportSections.healthReadings(
+                            SqliteHealthSignals(database).states(),
+                            SqliteHealthExports(database, java.time.Instant::now).records(),
+                        )
+                        .toString()
+                )
+            }
+            .getOrElse { JSONObject().put("available", false) }
 
     private fun healthConnectSync(context: Context, historyFeature: Boolean?): JSONObject =
         runCatching {

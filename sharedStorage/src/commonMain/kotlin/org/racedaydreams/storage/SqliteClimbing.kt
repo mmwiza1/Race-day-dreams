@@ -56,7 +56,13 @@ class SqliteClimbing(private val database: SqlDatabase) {
         }
 
     fun delete(id: String) =
-        database.execute("DELETE FROM climbing_sessions WHERE id=?", listOf(SqlValue.Text(id)))
+        database.transaction {
+            SqliteHealthExports.deleted(
+                database,
+                org.racedaydreams.domain.health.HealthExports.climbId(id),
+            )
+            database.execute("DELETE FROM climbing_sessions WHERE id=?", listOf(SqlValue.Text(id)))
+        }
 
     fun draft(): ClimbingDraft? =
         database

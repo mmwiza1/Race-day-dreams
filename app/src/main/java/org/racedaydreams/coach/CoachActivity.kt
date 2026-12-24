@@ -50,8 +50,10 @@ class CoachActivity : ComponentActivity() {
     private var hasResumed = false
     private val processForeground =
         object : DefaultLifecycleObserver {
-            override fun onStart(owner: LifecycleOwner) =
+            override fun onStart(owner: LifecycleOwner) {
                 model.healthOperations.foregroundChanged(true)
+                model.healthSignals.foreground()
+            }
 
             override fun onStop(owner: LifecycleOwner) =
                 model.healthOperations.foregroundChanged(false)

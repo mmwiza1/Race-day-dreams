@@ -135,7 +135,8 @@ class FeatureNavigationTest {
                 "settings/widgets",
                 "settings/widgets/standard",
                 "settings/widgets/{id}",
-                "health-intelligence",
+                "progress/health",
+                "progress/health/{measure}",
             )
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
             val application = ApplicationProvider.getApplicationContext<Application>()

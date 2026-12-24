@@ -5,6 +5,8 @@ import org.racedaydreams.domain.diagnostics.DiagnosticEvent
 import org.racedaydreams.domain.diagnostics.DiagnosticOutcome
 import org.racedaydreams.domain.diagnostics.DiagnosticSeverity
 import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
+import org.racedaydreams.domain.health.HealthExportRecord
+import org.racedaydreams.domain.health.HealthImportState
 
 /** The parts of a diagnostic report that describe recorded events, the same on both platforms. */
 object DiagnosticReportSections {
@@ -57,6 +59,37 @@ object DiagnosticReportSections {
                 }
             }
         }
+
+    /**
+     * The optional readings and what this app added: times, outcomes and counts. Never a reading, a
+     * record identifier, a source or the provider's marker.
+     */
+    fun healthReadings(
+        imports: List<HealthImportState>,
+        exports: List<HealthExportRecord>,
+    ): JsonObject = buildJsonObject {
+        putJsonArray("imports") {
+            for (state in imports) add(
+                buildJsonObject {
+                    put("measure", state.measure.name)
+                    put("outcome", state.outcome.name)
+                    put("lastAttemptAt", state.lastAttempt.toString())
+                    put("lastSuccessAt", state.lastSuccess?.toString())
+                    put("imported", state.imported)
+                    put("removed", state.removed)
+                    put("skipped", state.skipped)
+                    put("markerRecoveries", state.recovered)
+                    put("failure", state.failure)
+                }
+            )
+        }
+        putJsonObject("added") {
+            for (state in HealthExportRecord.State.entries) put(
+                state.name,
+                exports.count { it.state == state },
+            )
+        }
+    }
 
     fun errorHistory(events: List<DiagnosticEvent>): JsonArray =
         JsonArray(

@@ -9,7 +9,8 @@ import org.racedaydreams.data.*
 
 /** Actual Android lifecycle/cache/timezone bindings; recommendations and proposals are shared. */
 class TrainingRecoveryViewModel(app: Application) : AndroidViewModel(app) {
-    private val health = HealthIntelligenceStore(app)
+    private val health =
+        org.racedaydreams.storage.SqliteHealthSignals(AndroidSqlConnection.forApplication(app))
     private val focus = SqlitePrimaryFocusRepository(app)
     private val shared =
         SharedTrainingRecoveryCoordinator(

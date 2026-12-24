@@ -1,10 +1,7 @@
 package org.racedaydreams.domain.health
 
 import kotlin.jvm.JvmStatic
-import kotlin.math.abs
-import kotlin.math.max
 import org.racedaydreams.domain.coaching.coachingReadOnlyList
-import org.racedaydreams.domain.coaching.coachingSum
 import org.racedaydreams.domain.time.*
 
 /** Original source-specific personal context, never a medical or readiness score. */
@@ -14,6 +11,11 @@ object HealthIntelligence {
         RESTING_HR,
         HRV_RMSSD,
         STEPS,
+        /** Apple's method (0.32): never compared or combined with [HRV_RMSSD]. */
+        HRV_SDNN;
+
+        val variability: Boolean
+            get() = this == HRV_RMSSD || this == HRV_SDNN
     }
 
     data class Observation(
@@ -46,9 +48,7 @@ object HealthIntelligence {
             ) {
                 "Invalid health observation"
             }
-            require(
-                !((metric == Metric.RESTING_HR || metric == Metric.HRV_RMSSD) && value == 0.0)
-            ) {
+            require(!((metric == Metric.RESTING_HR || metric.variability) && value == 0.0)) {
                 "Missing is not zero"
             }
         }
@@ -103,7 +103,9 @@ object HealthIntelligence {
             "Trend[metric=$metric, source=$source, recent=$recent, baseline=$baseline, recentDays=$recentDays, referenceDays=$referenceDays, interpretation=$interpretation, limitation=$limitation]"
     }
 
-    /** Latest source wins; reference excludes recent seven days and never combines sources. */
+    /**
+     * Latest source wins; the reference excludes the last 7 days and sources are never combined.
+     */
     @JvmStatic
     fun evaluate(input: List<Observation>, today: LocalDate): List<Trend> {
         val out = mutableListOf<Trend>()
@@ -133,38 +135,27 @@ object HealthIntelligence {
                 )
                 continue
             }
+            // The newest source only: after a change of device, coaching waits for a new baseline.
             val source = rows.first().source()
-            val days = mutableMapOf<LocalDate, Observation>()
-            for (row in rows) if (row.source() == source) {
-                if (metric == Metric.SLEEP_MINUTES) {
-                    val old = days[row.date()]
-                    if (old == null || row.value() > old.value()) days[row.date()] = row
-                } else if (!days.containsKey(row.date())) days[row.date()] = row
-            }
             val recent = mutableListOf<Double>()
             val base = mutableListOf<Double>()
-            for ((date, row) in days.entries.sortedBy { it.key.toEpochDay() }) if (
-                date.toEpochDay() >= today.minusDays(6).toEpochDay()
+            for (row in days(rows, metric, source, today)) if (
+                row.date().toEpochDay() >= today.minusDays(6).toEpochDay()
             )
                 recent.add(row.value())
             else base.add(row.value())
-            val r = average(recent)
-            val b = average(base)
-            var state = "Insufficient evidence"
-            if (recent.size >= 4 && base.size >= 14 && b != null && b > 0) {
-                val spread = average(base.map { abs(it - b) }) ?: 0.0
-                val threshold =
-                    max(
-                        spread * 1.5,
-                        b *
-                            (if (metric == Metric.HRV_RMSSD) 0.15
-                            else if (metric == Metric.STEPS) 0.25 else 0.08),
-                    )
-                state =
-                    if (abs(r!! - b) <= threshold) "Within recent personal range"
-                    else if (r > b) "Above recent personal baseline"
-                    else "Below recent personal baseline"
-            }
+            val r = PersonalRange.median(recent)
+            val b = PersonalRange.median(base)
+            val range = PersonalRange.of(base, noise(metric))
+            val state =
+                if (range == null || r == null || recent.size < PersonalRange.MINIMUM_RECENT)
+                    "Insufficient evidence"
+                else
+                    when (range.standing(r)) {
+                        PersonalRange.Standing.ABOVE -> "Above recent personal baseline"
+                        PersonalRange.Standing.BELOW -> "Below recent personal baseline"
+                        else -> "Within recent personal range"
+                    }
             out.add(
                 Trend(
                     metric,
@@ -174,13 +165,45 @@ object HealthIntelligence {
                     recent.size,
                     base.size,
                     state,
-                    "7-day trend / preceding 28-day reference; at least 4 and 14 measured days required. Source changes are not combined. Supporting context, not diagnosis.",
+                    "Middle value of the last 7 days / preceding 28 days; at least 4 and 14 measured days required. Source changes are not combined. Supporting context, not diagnosis.",
                 )
             )
         }
         return coachingReadOnlyList(out)
     }
 
-    private fun average(values: List<Double>): Double? =
-        if (values.isEmpty()) null else coachingSum(values) / values.size.toDouble()
+    /** Differences smaller than this share of the usual value are ordinary variation. */
+    internal fun noise(metric: Metric): Double =
+        PersonalRange.noise(
+            when (metric) {
+                Metric.SLEEP_MINUTES -> HealthMeasure.SLEEP_MINUTES
+                Metric.RESTING_HR -> HealthMeasure.RESTING_HR
+                Metric.HRV_RMSSD -> HealthMeasure.HRV_RMSSD
+                Metric.HRV_SDNN -> HealthMeasure.HRV_SDNN
+                Metric.STEPS -> HealthMeasure.STEPS
+            }
+        )
+
+    /** One value a day from one source in the last 35 days, oldest first; a night, not a nap. */
+    internal fun days(
+        input: List<Observation>,
+        metric: Metric,
+        source: String,
+        today: LocalDate,
+    ): List<Observation> {
+        val days = mutableMapOf<LocalDate, Observation>()
+        input
+            .filter {
+                it.metric() == metric &&
+                    it.source() == source &&
+                    it.date().toEpochDay() in today.minusDays(34).toEpochDay()..today.toEpochDay()
+            }
+            .sortedByDescending { it.start() }
+            .forEach { row ->
+                val old = days[row.date()]
+                if (old == null || metric == Metric.SLEEP_MINUTES && row.value() > old.value())
+                    days[row.date()] = row
+            }
+        return days.values.sortedBy { it.date().toEpochDay() }
+    }
 }

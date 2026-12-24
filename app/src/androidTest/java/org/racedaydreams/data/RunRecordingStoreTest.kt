@@ -3,8 +3,10 @@ package org.racedaydreams.data
 import android.test.AndroidTestCase
 import java.io.*
 import java.time.Instant
+import org.racedaydreams.domain.health.*
 import org.racedaydreams.domain.recording.RunMetricsEngine
 import org.racedaydreams.recording.GpxFiles
+import org.racedaydreams.storage.SqliteHealthSignals
 
 class RunRecordingStoreTest : AndroidTestCase() {
     override fun setUp() {
@@ -258,35 +260,31 @@ class RunRecordingStoreTest : AndroidTestCase() {
 
     fun testOptionalHealthCacheDoesNotSumMirroredSources() {
         val today = java.time.LocalDate.now()
-        val at = today.atStartOfDay(java.time.ZoneOffset.UTC).toInstant()
-        val m = org.racedaydreams.domain.health.HealthIntelligence.Metric.STEPS
-        val one =
-            org.racedaydreams.domain.health.HealthIntelligence.Observation(
-                "a",
-                m,
-                today,
+        val at = today.minusDays(1).atStartOfDay(java.time.ZoneOffset.UTC).toInstant()
+        val store =
+            SqliteHealthSignals(
+                AndroidSqlConnection { ProfileDatabase.get(context).writableDatabase }
+            )
+        fun reading(source: String) =
+            HealthReading.orNull(
+                HealthMeasure.STEPS,
+                source,
                 at,
                 at,
                 1000.0,
-                "one",
-                at,
-            )
-        val two =
-            org.racedaydreams.domain.health.HealthIntelligence.Observation(
-                "b",
-                m,
-                today,
-                at,
-                at,
-                1000.0,
-                "two",
-                at,
-            )
-        val store = HealthIntelligenceStore(context)
-        store.replace(setOf(m), today, today, listOf(one, two))
+                source,
+                java.time.Instant.now(),
+                0,
+                org.racedaydreams.domain.time.LocalZone { java.time.ZoneOffset.UTC },
+            )!!
+        store.commit(
+            HealthSignalChange(HealthMeasure.STEPS, listOf(reading("one"), reading("two"))),
+            HealthImportState(HealthMeasure.STEPS, HealthImportOutcome.IMPORTED, at),
+        )
         val trend =
-            org.racedaydreams.domain.health.HealthIntelligence.evaluate(store.recent(today), today)
-                .last()
+            HealthIntelligence.evaluate(store.recent(today), today).single {
+                it.metric() == HealthIntelligence.Metric.STEPS
+            }
         assertEquals(1000.0, trend.recent()!!, 0.001)
         assertEquals(1, trend.recentDays())
         assertEquals("Insufficient evidence", trend.interpretation())

@@ -57,6 +57,46 @@ abstract class CompleteBackupRepositoryContract {
         }
     }
 
+    /**
+     * Imported sleep, heart and body readings stay on the phone; the health app is their backup.
+     */
+    @Test
+    fun importedHealthReadingsNeverChangeABackup() = storage { db ->
+        fun bytes(): List<Byte> {
+            val file = SqliteCompleteBackup(db).export(directory(), at)
+            return try {
+                val source = file.seal()
+                source.read(0, source.size.toInt()).toList()
+            } finally {
+                file.close()
+            }
+        }
+        val before = bytes()
+        val measure = org.racedaydreams.domain.health.HealthMeasure.RESTING_HR
+        val reading =
+            org.racedaydreams.domain.health.HealthReading.orNull(
+                measure,
+                "private",
+                at,
+                at,
+                51.0,
+                "watch",
+                at,
+                0,
+                LocalZone { Offsets.ofTotalSeconds(0) },
+            )!!
+        SqliteHealthSignals(db)
+            .commit(
+                org.racedaydreams.domain.health.HealthSignalChange(measure, listOf(reading)),
+                org.racedaydreams.domain.health.HealthImportState(
+                    measure,
+                    org.racedaydreams.domain.health.HealthImportOutcome.IMPORTED,
+                    at,
+                ),
+            )
+        assertEquals(before, bytes())
+    }
+
     @Test
     fun completeReplacementRestoresParentAndRawInOneTransactionAndIssuesOnlyOneNewIdentity() =
         storage { source ->

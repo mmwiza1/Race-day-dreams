@@ -96,7 +96,7 @@ real cross-provider ingestion/annotation reconciliation requires the future adap
 ## Health Intelligence / native run increment (0.6 test)
 
 Optional READ_SLEEP, READ_RESTING_HEART_RATE, READ_HEART_RATE_VARIABILITY (RMSSD)
-and READ_STEPS are used by Personal health context in Settings. Permission rationale
+and READ_STEPS are used by Health and recovery (Progress, or Settings). Permission rationale
 precedes the system chooser. No permission is required to use running/strength/manual
 features. A bounded authorized read is staged, consent rechecked, then each permitted
 metric window is replaced transactionally; denied metrics and older data remain.
@@ -111,16 +111,15 @@ API and provider priority, never summed mirrored raw step records. Complete days
 are used for steps. Missing is null, not zero.
 
 Trends compare seven recent days with the preceding 28, requiring four and fourteen
-measured days respectively. Normal range uses mean absolute deviation and a documented
-relative tolerance (HRV 15%, steps 25%, other signals 8%). These are explainable product
+measured days respectively. Since 0.32 both use the middle value, and the
+usual range has a minimum width (sleep 10%, HRV 15%, activity 25%, others 8%). These are explainable product
 heuristics, not validated clinical thresholds. Each result exposes source/coverage and
 limitations. No readiness score or automatic plan mutation is implemented. Trend models
 are clean supporting inputs for deeper corroborated coaching in Prompt 2.
 
-Native run write-back is separate and explicit: WRITE_EXERCISE and WRITE_DISTANCE only.
-Stable client IDs prevent duplicate retries; records with this app's origin are excluded
-from exercise import. Sleep/HRV/resting-HR/steps are read-only. Route, HR and cadence
-write-back remain deliberately unimplemented. See docs/RUN_ENGINE.md.
+Adding workouts (0.32) is separate and opt-in: WRITE_EXERCISE and WRITE_DISTANCE only. It covers runs,
+strength and bouldering, follows corrections and deletions, and never writes heart rate, calories or
+routes. Rules and limits: docs/health-intelligence-0.32/16E-ADDING-WORKOUTS.md. See docs/RUN_ENGINE.md.
 
 ## Corroborated coaching context (0.7)
 

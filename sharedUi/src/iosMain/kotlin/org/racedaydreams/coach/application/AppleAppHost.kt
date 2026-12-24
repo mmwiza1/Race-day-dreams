@@ -89,6 +89,7 @@ fun raceDayViewController(databasePath: String, bundleIdentifier: String): UIVie
     attachAppleWidgets(runtime, shell, coordinator, IosAppRuntime.mainScope())
     shell.start()
     runtime.start()
+    checkHealthReadingsWhenActive(runtime)
     if (isUiTestLaunch()) simulateUiTestReminder(runtime)
     return shell.root
 }
@@ -197,4 +198,18 @@ private suspend fun openAppleSession(
             "${it.getDayOfMonth().toString().padStart(2, '0')}/${it.getMonthValue().toString().padStart(2, '0')}"
         },
     )
+}
+
+/**
+ * When the app opens or comes back, optional health readings are checked, at most once an hour.
+ * Nothing runs in the background.
+ */
+private fun checkHealthReadingsWhenActive(runtime: IosAppRuntime<AppleCoachSession<Unit>>) {
+    platform.Foundation.NSNotificationCenter.defaultCenter.addObserverForName(
+        platform.UIKit.UIApplicationDidBecomeActiveNotification,
+        null,
+        platform.Foundation.NSOperationQueue.mainQueue,
+    ) { _ ->
+        runtime.session?.healthSignals?.coordinator?.foreground()
+    }
 }

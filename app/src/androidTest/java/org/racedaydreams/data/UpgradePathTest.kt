@@ -19,7 +19,8 @@ import org.racedaydreams.domain.body.BodyMeasurementsRepository
 import org.racedaydreams.domain.body.HeightUnit
 import org.racedaydreams.domain.climbing.*
 import org.racedaydreams.domain.coaching.*
-import org.racedaydreams.domain.health.HealthIntelligence
+import org.racedaydreams.domain.health.*
+import org.racedaydreams.storage.SqliteHealthSignals
 import org.racedaydreams.domain.race.*
 import org.racedaydreams.domain.recording.RunMetricsEngine
 import org.racedaydreams.domain.storage.DetailRetention
@@ -444,13 +445,30 @@ class UpgradePathTest {
             ),
             at,
         )
-        HealthIntelligenceStore(context).replace(
-            setOf(HealthIntelligence.Metric.RESTING_HR), today, today,
-            listOf(
-                HealthIntelligence.Observation(
-                    "upgrade-resting", HealthIntelligence.Metric.RESTING_HR, today, at, at, 51.0, "upgrade-fixture", at,
-                )
+        val signals = SqliteHealthSignals(AndroidSqlConnection { ProfileDatabase.get(context).writableDatabase })
+        val utc = org.racedaydreams.domain.time.LocalZone { ZoneOffset.UTC }
+        signals.commit(
+            HealthSignalChange(
+                HealthMeasure.RESTING_HR,
+                listOf(HealthReading.orNull(HealthMeasure.RESTING_HR, "upgrade-resting", at, at, 51.0, "upgrade-fixture", at, 0, utc)!!),
             ),
+            HealthImportState(HealthMeasure.RESTING_HR, HealthImportOutcome.IMPORTED, at, at, "upgrade-marker", today, 1),
+        )
+        signals.commit(
+            HealthSignalChange(
+                HealthMeasure.SLEEP_MINUTES,
+                listOf(
+                    HealthReading.orNull(
+                        HealthMeasure.SLEEP_MINUTES, "upgrade-night", at.minusSeconds(27_000), at, 420.0, "upgrade-fixture", at,
+                        3600, utc, "Fixture watch", SleepStages(30.0, 240.0, 80.0, 100.0, 0.0),
+                    )!!
+                ),
+            ),
+            HealthImportState(HealthMeasure.SLEEP_MINUTES, HealthImportOutcome.IMPORTED, at, at, "upgrade-sleep-marker", today, 1),
+        )
+        ProfileDatabase.get(context).writableDatabase.execSQL(
+            "INSERT INTO health_exports(id,kind,version,fingerprint,state,updated_at) VALUES('rdd:run:upgrade-recording','RUN',1,'upgrade-fixture','WRITTEN',?)",
+            arrayOf(at.toString()),
         )
 
         // An old run whose route the athlete chose to remove; its summary stays.
@@ -488,8 +506,13 @@ class UpgradePathTest {
         val award = SqliteAchievementsRepository(context).awards().map { it.award() }
             .single { it.kind() == TrainingMilestones.Kind.FIRST_GYM }
         assertEquals("upgrade-strength", award.evidence().single().recordId())
-        val reading = HealthIntelligenceStore(context).recent(LocalDate.of(2026, 11, 18)).single()
-        assertEquals(51.0, reading.value(), 0.0)
+        val signals = SqliteHealthSignals(AndroidSqlConnection { ProfileDatabase.get(context).writableDatabase })
+        val readings = signals.readings(LocalDate.of(2026, 11, 1), LocalDate.of(2026, 11, 30)).associateBy { it.measure }
+        assertEquals(51.0, readings.getValue(HealthMeasure.RESTING_HR).value, 0.0)
+        val night = readings.getValue(HealthMeasure.SLEEP_MINUTES)
+        assertEquals("Fixture watch", night.device)
+        assertEquals(SleepStages(30.0, 240.0, 80.0, 100.0, 0.0), night.stages)
+        assertEquals("upgrade-marker", signals.state(HealthMeasure.RESTING_HR)!!.cursor)
         assertTrue(RecordingStore(context).points("upgrade-old-recording").isEmpty())
         assertEquals(3L, SqliteDetailRetentionRepository(context).removal("upgrade-old-recording").points())
         assertTrue(store.activities().any { it.id() == "rdd:upgrade-old-recording" })

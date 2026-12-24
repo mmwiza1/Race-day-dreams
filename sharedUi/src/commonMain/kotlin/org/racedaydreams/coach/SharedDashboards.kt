@@ -39,6 +39,7 @@ enum class ProgressLink(val title: String, val summary: String) {
     PBS("Running PBs", "Ranked results and recorded pace"),
     WEEKLY_REVIEW("Weekly coaching review", "Evidence and your decisions"),
     MILESTONES("Recorded milestones", "Running and strength evidence"),
+    HEALTH("Health and recovery", "Sleep, heart, fitness and daily activity"),
     BODY_WEIGHT("Body weight", "Recorded measurements"),
     BODY_GUIDANCE("Body & protein guidance", "Optional, source-labelled"),
     STRENGTH_ANALYTICS("Strength analytics", "Working sets and muscle areas"),
@@ -372,7 +373,12 @@ fun SharedProgressDashboard(
     }
     val runningLinks = listOf(ProgressLink.TRENDS, ProgressLink.PBS, ProgressLink.WEEKLY_REVIEW)
     val bodyLinks =
-        listOf(ProgressLink.MILESTONES, ProgressLink.BODY_WEIGHT, ProgressLink.BODY_GUIDANCE)
+        listOf(
+            ProgressLink.HEALTH,
+            ProgressLink.BODY_WEIGHT,
+            ProgressLink.BODY_GUIDANCE,
+            ProgressLink.MILESTONES,
+        )
     val strengthLinks = listOf(ProgressLink.STRENGTH_ANALYTICS)
 
     // Tabs per discipline (Strava/Garmin-style). The person's focus opens first; every analytic

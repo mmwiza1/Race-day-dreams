@@ -28,7 +28,6 @@ fun NavGraphBuilder.settingsGraph(
             androidx.lifecycle.viewmodel.compose.viewModel()
         org.racedaydreams.coach.storage.StorageManagementScreen(storage) { nav.popBackStack() }
     }
-    composable("health-intelligence") { HealthIntelligenceScreen(model) }
 
     composable("settings") {
         SettingsScreen(
@@ -45,7 +44,7 @@ fun NavGraphBuilder.settingsGraph(
             restoreBackup,
             requestReset,
             requestWeightPermission,
-            { nav.navigate("health-intelligence") },
+            { nav.navigate("progress/health") },
             { nav.navigate("settings/storage") },
             { nav.navigate("settings/widgets") },
             exportComplete,

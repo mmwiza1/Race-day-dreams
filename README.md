@@ -65,10 +65,18 @@ first result is a starting point, not a record. Missing data is shown as missing
 
 <a href="docs/catalogue-progress-0.31.1/screenshots/progress-week-running-light.png"><img src="docs/catalogue-progress-0.31.1/screenshots/progress-week-running-light.png" alt="Running progress for this week against the plan and last week" width="280"></a> <a href="docs/catalogue-progress-0.31.1/screenshots/progress-strength-consistency-light.png"><img src="docs/catalogue-progress-0.31.1/screenshots/progress-strength-consistency-light.png" alt="Strength consistency and effort with sets per workout and weeks in a row" width="280"></a>
 
+### Health and recovery
+
+Choose what Health Connect or Apple Health may share: sleep, heart, fitness, activity or body. See it against your
+own usual range, never a score. If a change lasts, the app asks how you feel, and you decide. You can also add your
+workouts to your phone's health app.
+
+<a href="docs/health-intelligence-0.32/screenshots/health-overview-light.png"><img src="docs/health-intelligence-0.32/screenshots/health-overview-light.png" alt="Health and recovery with sleep, heart and activity for the last four weeks" width="280"></a> <a href="docs/health-intelligence-0.32/screenshots/health-sleep-light.png"><img src="docs/health-intelligence-0.32/screenshots/health-sleep-light.png" alt="Sleep over time with the usual range and recorded nights" width="280"></a>
+
 ### Everyday tools
 
 Six home-screen widgets in three styles, a plate calculator, training reminders, shoe mileage, body
-weight, and race-day pacing. Health Connect is optional. Dark mode, your phone's colours and large text all work.
+weight, and race-day pacing. Dark mode, your phone's colours and large text all work.
 
 <a href="docs/screenshots/home-hybrid-dark.png"><img src="docs/screenshots/home-hybrid-dark.png" alt="Home for a hybrid athlete in dark mode" width="280"></a> <a href="docs/screenshots/home-large-font.png"><img src="docs/screenshots/home-large-font.png" alt="Home at a very large text size" width="280"></a>
 
@@ -93,11 +101,11 @@ you control, and read every line of the code.
 | --- | --- | --- |
 | Install | Signed APK from this page | **Unsigned files**: re-sign with your own Apple ID, or run in the simulator |
 | Running, strength, bouldering, plans, progress | Yes | Yes |
-| Health data | Health Connect, optional | Apple Health, optional |
+| Health readings and adding workouts | Health Connect, optional | Apple Health, optional; not yet checked on a real iPhone |
 | Widgets | Yes | Experimental, in a separate file |
 | Checked by automated tests | Android 9, 15 and 16 emulators | iPhone simulator |
 
-- GPS, heart-rate straps, Health Connect and battery use still need checking on more real phones. See the [device checklist](TEST_BUILD.md).
+- GPS, heart-rate straps, health readings and battery use still need checking on more real phones. See the [device checklist](TEST_BUILD.md).
 - A Health Connect import problem reported on a Samsung phone is still being investigated.
 - Supersets and circuits can't be logged as one block yet.
 - This is training guidance, not medical advice.

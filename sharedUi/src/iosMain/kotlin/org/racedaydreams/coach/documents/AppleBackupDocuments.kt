@@ -89,6 +89,7 @@ class AppleBackupDocuments(
         healthSync: HealthSyncAttempt?,
         configuration: Map<String, Any?>,
         recording: JsonObject? = null,
+        healthReadings: () -> JsonObject? = { null },
     ): String {
         check(NSThread.isMainThread)
         val bundle = NSBundle.mainBundle
@@ -115,6 +116,7 @@ class AppleBackupDocuments(
                     configuration,
                     AppleRecordingDiagnostics.recent(),
                     recording,
+                    healthReadings(),
                 )
             val pretty = Json { prettyPrint = true }
             pretty.encodeToString(

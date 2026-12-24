@@ -29,6 +29,8 @@ import org.racedaydreams.health.HealthAvailability
 /** Presentation state contains actual local observations; unknown metrics stay nullable. */
 data class CoachUiState(
     val loading: Boolean = true,
+    /** 0.32: lasting patterns in optional health readings; null before the first read. */
+    val recoverySignals: org.racedaydreams.domain.recovery.RecoverySignals.Insight? = null,
     val startingPath: String? = null,
     val primaryFocus: PrimaryFocus? = null,
     val shoeDiscomfort: Set<String> = emptySet(),

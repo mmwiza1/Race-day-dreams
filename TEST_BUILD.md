@@ -1,3 +1,40 @@
+# 0.32.0-test1 / 48: checks on a real phone
+
+Only a person with the phone can tick these.
+
+**Everyone**
+
+- [ ] Update over 0.31.1. Runs, workouts, climbs, plans, settings and widgets are all still there.
+- [ ] Progress, Health and recovery: choose one or two measures. The numbers match your watch's own app.
+- [ ] Say no to a measure. Everything else still works and the screen says what is off.
+- [ ] Sleep: last night's time and date are right, including a night that crosses midnight.
+- [ ] Turn on adding runs, record a short run, and check it appears once in the health app.
+- [ ] Correct that run, then delete it. Its copy changes, then disappears. Other apps' workouts are untouched.
+- [ ] Use "Remove what this app added". Your workouts stay in Race Day Dreams.
+- [ ] Battery use over a normal day looks the same as before.
+
+**Galaxy S24 and Watch 7**
+
+- [ ] Health Connect import (USER-BUG-001 stays open until this works). If it fails, export diagnostics.
+- [ ] Which measures show "nothing recorded"? Samsung does not list resting heart rate, HRV, active
+  calories or lean mass as shared.
+- [ ] After adding a run, open Samsung Health and then this app. The run is not doubled in either.
+
+**iPhone, signed by you**
+
+- [ ] Apple Health permission opens. If it does not, your signing tool removed the HealthKit entitlement.
+
+# 0.31.1-test1 / 47: checks on a real phone
+
+- [ ] Update over 0.31 from inside the app. Runs, workouts, plans and settings are all still there.
+- [ ] If a gym programme would not open before, open it now. Then make a complete backup.
+- [ ] Progress, Running and Strength: both open on this week, and the numbers match your own training.
+- [ ] Beat a best in a live workout: the PB mark appears straight away, and again in the summary and history.
+- [ ] Look up a few new exercises. The pictures and steps make sense in the gym.
+- [ ] With the largest text size, check each Home Screen widget is readable and nothing is cut off.
+- [ ] Record an outdoor run with the screen locked.
+- [ ] Health Connect import on the Galaxy S24 (USER-BUG-001 stays open until this works).
+
 # 0.12.3-test1 — verified development download available
 
 PR22merged as0f866185; finalPR43402640853 and post-main43408133512 passed543unique tests/451captures
@@ -105,17 +142,6 @@ The0.11GalaxyS24checklist near the end of this file and all0.10.1outdoorGPS rows
 UNPERFORMED. Emulators do not certify provider, audio, battery, physical GPS or human TalkBack.
 
 # 0.10.1 software verification / real-device acceptance
-
-## 0.31.1-test1 / 47: checks on a real phone
-
-- [ ] Update over 0.31 from inside the app. Runs, workouts, plans and settings are all still there.
-- [ ] If a gym programme would not open before, open it now. Then make a complete backup.
-- [ ] Progress, Running and Strength: both open on this week, and the numbers match your own training.
-- [ ] Beat a best in a live workout: the PB mark appears straight away, and again in the summary and history.
-- [ ] Look up a few new exercises. The pictures and steps make sense in the gym.
-- [ ] With the largest text size, check each Home Screen widget is readable and nothing is cut off.
-- [ ] Record an outdoor run with the screen locked.
-- [ ] Health Connect import on the Galaxy S24 (USER-BUG-001 stays open until this works).
 
 ## Verified0.10.1 software build
 

@@ -5,7 +5,6 @@ import org.racedaydreams.domain.*
 import org.racedaydreams.domain.activity.ActivityRecord
 import org.racedaydreams.domain.coaching.Immutable
 import org.racedaydreams.domain.health.HealthIntelligence
-import org.racedaydreams.domain.health.RecoveryCoaching
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.*
 
@@ -156,31 +155,17 @@ object TrainingRecovery {
             health.filter {
                 !it.start().isAfter(now) && !it.end().isAfter(now) && !it.importedAt().isAfter(now)
             }
-        var corroborating = 0
-        for (trend in HealthIntelligence.evaluate(validHealth, today)) {
-            if (
-                trend.recentDays() < 4 ||
-                    trend.referenceDays() < 14 ||
-                    trend.recent() == null ||
-                    trend.baseline() == null
+        // 0.32: lasting patterns from one source against the person's own usual range.
+        val patterns = RecoverySignals.findings(validHealth, today)
+        val corroborating = patterns.size
+        for (pattern in patterns) evidence.add(
+            Evidence(
+                "health",
+                pattern.latest.id(),
+                pattern.latest.end(),
+                "${pattern.text} ${RecoverySignals.UNCERTAINTY}",
             )
-                continue
-            if (!RecoveryCoaching.adversePersonalTrend(trend)) continue
-            val latest =
-                validHealth
-                    .filter { it.metric() == trend.metric() && it.source() == trend.source() }
-                    .maxByOrNull { it.end() }
-            if (latest == null || latest.end().isBefore(before(now, 3 * 86400L))) continue
-            corroborating++
-            evidence.add(
-                Evidence(
-                    "health",
-                    latest.id(),
-                    latest.end(),
-                    "${trend.metric()!!.name.replace('_',' ')}: ${trend.interpretation()} from comparable source ${trend.source()} (${trend.recentDays()} recent and ${trend.referenceDays()} reference days). Supporting context only, not a diagnosis.",
-                )
-            )
-        }
+        )
         val lighter =
             highDates.size >= 3 &&
                 highDates.maxOf { it.toEpochDay() } - highDates.minOf { it.toEpochDay() } >= 6
@@ -192,7 +177,7 @@ object TrainingRecovery {
             )
         if (corroborating < 2)
             limitations.add(
-                "There are not two fresh comparable health trends supporting a recovery review. Health Connect is optional."
+                "Fewer than two lasting health patterns were found, so they do not support a recovery review. Health readings are optional."
             )
         evidence.sortWith(
             compareByDescending<Evidence> { it.at()!! }.thenBy { it.kind()!! }.thenBy { it.id()!! }

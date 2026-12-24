@@ -66,7 +66,13 @@ internal fun CoachUiState.currentAdjustments(today: LocalDate): List<AcceptedAdj
 internal fun CoachUiState.checkInGuidance(today: LocalDate): CheckInGuidance.Guidance? {
     val current = CheckInGuidance.current(checkIns, today) ?: return null
     val changed = activeAdjustments(today).map { it.targetId }.toSet()
-    val guidance = CheckInGuidance.review(current, trainingSessions(today), today)
+    val guidance =
+        CheckInGuidance.review(
+            current,
+            trainingSessions(today),
+            today,
+            recoverySignals?.askHowTheyFeel == true,
+        )
     return guidance.copy(
         proposals =
             guidance.proposals
@@ -87,6 +93,26 @@ internal fun CoachUiState.checkInGuidance(today: LocalDate): CheckInGuidance.Gui
                 }
     )
 }
+
+/**
+ * 0.32: worth asking how the runner feels, because lasting readings agree and something demanding
+ * is planned. Silent once they have answered or chosen to keep the plan, for three days, whatever
+ * the readings.
+ */
+internal fun CoachUiState.signalPrompt(today: LocalDate): SignalPrompt? {
+    val insight = recoverySignals?.takeIf { it.askHowTheyFeel } ?: return null
+    if (CheckInGuidance.current(checkIns, today) != null || insight.kept(keptNotes, today))
+        return null
+    val changed = activeAdjustments(today).map { it.targetId }.toSet()
+    val preview =
+        CheckInGuidance.preview(trainingSessions(today), today).filter { it.session.id !in changed }
+    return if (preview.isEmpty()) null else SignalPrompt(insight, preview)
+}
+
+internal data class SignalPrompt(
+    val insight: org.racedaydreams.domain.recovery.RecoverySignals.Insight,
+    val preview: List<CheckInGuidance.Proposal>,
+)
 
 /**
  * The weekly review looks back at a whole week, so it says when a more recent check-in matters

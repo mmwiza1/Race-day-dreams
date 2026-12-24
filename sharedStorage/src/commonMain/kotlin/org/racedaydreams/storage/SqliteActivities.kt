@@ -1,6 +1,7 @@
 package org.racedaydreams.storage
 
 import org.racedaydreams.domain.activity.*
+import org.racedaydreams.domain.health.HealthExports
 import org.racedaydreams.domain.recording.RunMetricsEngine
 import org.racedaydreams.domain.time.*
 
@@ -466,11 +467,16 @@ class SqliteActivities(private val database: SqlDatabase, private val now: () ->
                 database
                     .query("SELECT provider,record_id FROM activities WHERE id=?", key)
                     .firstOrNull()
-            if (source != null)
+            if (source != null) {
                 database.execute(
                     "DELETE FROM activity_annotations WHERE provider=? AND record_id=?",
                     source,
                 )
+                SqliteHealthExports.deleted(
+                    database,
+                    HealthExports.runId(source[0].sqlText(), source[1].sqlText()),
+                )
+            }
             database.execute("DELETE FROM preserved_best_efforts WHERE activity_id=?", key)
             database.execute("DELETE FROM recording_sessions WHERE activity_id=?", key)
             database.execute("DELETE FROM activities WHERE id=?", key)

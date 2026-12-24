@@ -166,39 +166,7 @@ class CoachingScreenshotTest {
                 "Before using the app; test-only fixture",
             )
         )
-        val observations =
-            mutableListOf<org.racedaydreams.domain.health.HealthIntelligence.Observation>()
-        for (i in 0..34) for (metric in
-            org.racedaydreams.domain.health.HealthIntelligence.Metric.values()) {
-            val day = today.minusDays(i.toLong())
-            val time = day.atStartOfDay(ZoneOffset.UTC).toInstant()
-            val value =
-                when (metric) {
-                    org.racedaydreams.domain.health.HealthIntelligence.Metric.SLEEP_MINUTES -> 450.0
-                    org.racedaydreams.domain.health.HealthIntelligence.Metric.RESTING_HR -> 55.0
-                    org.racedaydreams.domain.health.HealthIntelligence.Metric.HRV_RMSSD -> 48.0
-                    else -> 8000.0
-                }
-            observations.add(
-                org.racedaydreams.domain.health.HealthIntelligence.Observation(
-                    "demo-health-$metric-$i",
-                    metric,
-                    day,
-                    time,
-                    time,
-                    value,
-                    "Test-only demo source",
-                    Instant.now(),
-                )
-            )
-        }
-        HealthIntelligenceStore(context)
-            .replace(
-                org.racedaydreams.domain.health.HealthIntelligence.Metric.values().toSet(),
-                today.minusDays(34),
-                today,
-                observations,
-            )
+        org.racedaydreams.testing.HealthFixture.save(context, today)
         val now = Instant.now()
         val baseline =
             RunnerBaseline(
@@ -1061,8 +1029,8 @@ class CoachingScreenshotTest {
         await("Activity data source")
         alignHeadingOrPageEnd("Activity data source")
         capture("data-sources")
-        compose.onNodeWithText("Personal health context").performScrollTo().performClick()
-        await("Personal health context")
+        compose.onNodeWithText("Health and recovery").performScrollTo().performClick()
+        await("Time asleep")
         compose.waitForIdle()
         capture("health-context")
         back()
@@ -4193,22 +4161,25 @@ class CoachingScreenshotTest {
         withRefinementCaptureModes { suffix ->
             click("Settings")
             openSettingsSection("settings-training")
-            compose.onNodeWithText("Personal health context").performScrollTo().performClick()
-            await("Heart-rate variability")
-            alignHeading("Heart-rate variability")
+            compose.onNodeWithText("Health and recovery").performScrollTo().performClick()
+            await("Resting heart rate")
+            alignHeading("Heart and fitness")
             capture("health-context-plain$suffix")
+            compose.onNodeWithText("Resting heart rate").performScrollTo().performClick()
+            await("Compared with your usual")
             compose
-                .onNodeWithText("About this measurement")
+                .onNodeWithText("How this is worked out")
                 .performScrollTo()
                 .assert(
                     SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Collapsed")
                 )
                 .performClick()
             compose
-                .onNode(hasText("HRV means heart-rate variability.", substring = true))
+                .onNode(hasText("You are never compared with other people.", substring = true))
                 .performScrollTo()
                 .assertIsDisplayed()
             capture("health-measurement-plain$suffix")
+            back()
             back()
             back()
             awaitHomeReady(false)

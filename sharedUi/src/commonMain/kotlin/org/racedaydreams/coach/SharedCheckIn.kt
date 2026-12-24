@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.application.CheckInCoordinator
 import org.racedaydreams.domain.recovery.HybridCoordination
 import org.racedaydreams.domain.recovery.HybridCoordination.Sport
+import org.racedaydreams.domain.recovery.RecoverySignals
 import org.racedaydreams.domain.time.LocalDate
 import org.racedaydreams.domain.wellbeing.*
 import org.racedaydreams.domain.wellbeing.AcceptedAdjustment.Option
@@ -99,6 +100,15 @@ fun SharedCheckIn(
                     }
                 }
             }
+            state.recoverySignals
+                ?.takeIf { it.findings.isNotEmpty() || it.notes.isNotEmpty() }
+                ?.let { insight ->
+                    WhyDetails(
+                        (insight.observations + insight.notes).joinToString("\n") +
+                            "\n\n${RecoverySignals.UNCERTAINTY} Your answer decides what is suggested.",
+                        "What your readings show",
+                    )
+                }
             if (feeling != null && feeling != Feeling.GOOD)
                 Panel {
                     Text("What is it? (optional)", style = MaterialTheme.typography.titleMedium)
@@ -263,7 +273,12 @@ private fun Option.changed(): String =
 
 /** Home: an accepted change for today or tomorrow, or a low answer that has run out. */
 @Composable
-internal fun HomeCheckInCard(state: CoachUiState, today: LocalDate, open: () -> Unit) {
+internal fun HomeCheckInCard(
+    state: CoachUiState,
+    today: LocalDate,
+    keep: ((String) -> Unit)? = null,
+    open: () -> Unit,
+) {
     val changed =
         state.currentAdjustments(today).filter {
             it.targetDate.toEpochDay() - today.toEpochDay() <= 1
@@ -285,6 +300,33 @@ internal fun HomeCheckInCard(state: CoachUiState, today: LocalDate, open: () -> 
             Text("You said you were not at your best a few days ago.")
             TextButton(open, Modifier.heightIn(min = 48.dp)) { Text("Check in again") }
         }
+    else {
+        val prompt = remember(state, today) { state.signalPrompt(today) }
+        if (prompt != null)
+            SemanticCard(Tile.Insight) {
+                Text(
+                    "How are you feeling?",
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.testTag("signal-prompt").semantics { heading() },
+                )
+                prompt.insight.observations.forEach { Text("• $it") }
+                prompt.preview.first().let {
+                    Text(
+                        "If you feel tired, ${if (it.session.date == today) "today" else "tomorrow"}'s ${it.session.title} could be made easier: ${it.options.first().label.lowercase()}."
+                    )
+                }
+                Text(
+                    "${RecoverySignals.UNCERTAINTY} Your plan has not changed.",
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                FlowActions(
+                    listOfNotNull(
+                        "Check in" to open,
+                        keep?.let { "Keep as planned" to { it(prompt.insight.key(today)) } },
+                    )
+                )
+            }
+    }
 }
 
 /** 0.30: the strength Home's version of what the running Home shows around its hero. */
@@ -315,7 +357,7 @@ fun StrengthHomeNotes(
         ActionGroup(null) {
             ActionRow("Climbing today", "Planned bouldering session") { quick("bouldering") }
         }
-    HomeCheckInCard(state, today) { quick("check-in") }
+    HomeCheckInCard(state, today, keepNote) { quick("check-in") }
     val advice = remember(state, today) { state.hybridAdvice(today).firstOrNull() }
     advice?.let { note ->
         HybridAdviceCard(

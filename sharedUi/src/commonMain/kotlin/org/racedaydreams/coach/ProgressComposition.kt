@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
 /** A labelled group of Progress drill-downs: what it is about, its glyph and its measure hue. */
 internal enum class ProgressLinkGroup(val title: String, val glyph: Glyph, val hue: ChartHue) {
     RUNNING("Running detail", Glyph.RUN, ChartHue.BLUE),
-    BODY("Milestones & body", Glyph.BODY, ChartHue.TEAL),
+    BODY("Health, body & milestones", Glyph.BODY, ChartHue.TEAL),
     STRENGTH("Strength detail", Glyph.DUMBBELL, ChartHue.PLUM),
 }
 
