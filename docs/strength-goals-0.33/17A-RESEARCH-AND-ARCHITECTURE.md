@@ -84,8 +84,9 @@ StrengthGoal (type, target, priority, status, history)
 
 1. **One goal model** for every type, in shared code. Android and iPhone hold no goal arithmetic.
 2. **A target is one combined set**: 100 kg for 10 needs one real set of at least 100 kg and at least 10 repetitions.
-3. **Only the same exercise, weight meaning, side counting and configuration compare.** Assisted and unassisted exercises are
-   already separate, so an assisted set can never complete an unassisted goal.
+3. **Only the same exercise, weight meaning, side counting and configuration compare.** The catalogue has **no** assisted
+   pull-up or dip (none of its 516 exercises is one), so assistance can only appear as a band or machine setting written on a
+   set, or as a custom exercise. A bodyweight goal therefore ignores any set with a setting, and custom exercises stay separate.
 4. **Achievement comes only from a recorded working set** performed after the goal was created. Something already done is shown
    when the goal is set, not celebrated later.
 5. **No probability, percentage or predicted date.** Feasibility is one of six named states with its reasons.
