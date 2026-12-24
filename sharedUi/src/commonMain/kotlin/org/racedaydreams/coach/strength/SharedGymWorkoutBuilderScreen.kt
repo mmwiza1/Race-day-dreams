@@ -63,10 +63,12 @@ import org.racedaydreams.coach.rememberHostDialogKeyboard
 import org.racedaydreams.domain.body.MassUnit
 import org.racedaydreams.domain.presentation.MassText
 import org.racedaydreams.domain.strength.ExerciseCatalog
+import org.racedaydreams.domain.strength.ExerciseMeasurements
 import org.racedaydreams.domain.strength.ExerciseSearch
 import org.racedaydreams.domain.strength.GymWorkoutDefinition
 import org.racedaydreams.domain.strength.SetDetailsPolicy
 import org.racedaydreams.domain.strength.StrengthExercise
+import org.racedaydreams.domain.strength.WorkoutBlock
 
 /** One reusable editor for frozen workout intentions. Set logging remains a separate flow. */
 @Composable
@@ -82,8 +84,111 @@ fun SharedGymWorkoutBuilderScreen(
     val draft = state.builder
     var editorOpen by rememberSaveable { mutableStateOf(false) }
     var editingSlotId by rememberSaveable { mutableStateOf<String?>(null) }
+    var addingTo by rememberSaveable { mutableStateOf<String?>(null) }
     var confirmReset by rememberSaveable { mutableStateOf(false) }
     val enabled = !state.loading && !state.busy && state.view?.pending() == null
+
+    val exerciseCard: @Composable (GymWorkoutDefinition.Slot) -> Unit = { slot ->
+        val index = draft.slots.indexOf(slot)
+        key(slot.id()) {
+            val name = slot.exercise().name()
+            // The same exercise card as the generated workout and programme: number tile,
+            // bold name and badge, short facts, then compact named actions.
+            Panel(contentPadding = PaddingValues(16.dp)) {
+                NumberedExerciseHeader(
+                    index + 1,
+                    name,
+                    slot,
+                    inBlock =
+                        draft.structure?.blockOf(slot.id())?.kind?.let {
+                            it != WorkoutBlock.Kind.SETS
+                        } == true,
+                )
+                Text(
+                    formatExercise(slot.exercise()),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                val facts =
+                    org.racedaydreams.domain.presentation.StrengthPrescriptionText.supportingFacts(
+                        slot
+                    )
+                if (slot.target() == null || facts.isEmpty()) Text(formatTarget(slot))
+                else
+                    Text(
+                        facts.joinToString(" · "),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                val supersetGroup = slot.supersetGroup()
+                val block = draft.structure?.blockOf(slot.id())
+                val next = draft.slots.getOrNull(index + 1)
+                // Supersets belong to sets; a circuit already alternates its exercises.
+                val canPair =
+                    next != null &&
+                        next.supersetGroup() == null &&
+                        (block == null ||
+                            block.kind == WorkoutBlock.Kind.SETS && next.id() in block.slotIds)
+                if (supersetGroup != null) Text("Superset · record each movement separately")
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    NamedChipAction("Edit", "Edit $name", Glyph.TUNE, enabled) {
+                        model.clearMessage()
+                        editingSlotId = slot.id()
+                        editorOpen = true
+                    }
+                    NamedChipAction(
+                        "Duplicate",
+                        "Duplicate $name",
+                        Glyph.PLUS,
+                        enabled && draft.slots.size < 100,
+                    ) {
+                        model.builderDuplicate(slot.id())
+                    }
+                    if (supersetGroup != null) {
+                        if (canPair)
+                            NamedChipAction(
+                                "Add next to superset",
+                                "Add next exercise to superset",
+                                Glyph.SWAP,
+                                enabled,
+                            ) {
+                                model.builderExtend(slot.id())
+                            }
+                        NamedChipAction(
+                            "Break superset",
+                            "Break this superset",
+                            Glyph.CROSS,
+                            enabled,
+                        ) {
+                            model.builderUngroup(supersetGroup)
+                        }
+                    } else if (canPair)
+                        NamedChipAction(
+                            "Pair with next",
+                            "Pair with next exercise",
+                            Glyph.SWAP,
+                            enabled,
+                        ) {
+                            model.builderPair(slot.id())
+                        }
+                    ArrangeActions(
+                        name,
+                        enabled,
+                        if (draft.layout().canMove(slot.id(), -1)) {
+                            { model.builderMove(slot.id(), -1) }
+                        } else null,
+                        if (draft.layout().canMove(slot.id(), 1)) {
+                            { model.builderMove(slot.id(), 1) }
+                        } else null,
+                        { model.builderRemove(slot.id()) },
+                    )
+                }
+            }
+        }
+    }
 
     CoachPage {
         TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) {
@@ -111,7 +216,9 @@ fun SharedGymWorkoutBuilderScreen(
             singleLine = false,
             modifier = Modifier.fillMaxWidth(),
         )
-        if (draft.slots.isEmpty()) {
+        SessionTimeSection(model, state, enabled)
+        if (draft.structure != null) Unit
+        else if (draft.slots.isEmpty()) {
             SemanticCard(Tile.Strength) {
                 Text("Start with your first exercise", style = MaterialTheme.typography.titleLarge)
                 Text(
@@ -128,108 +235,28 @@ fun SharedGymWorkoutBuilderScreen(
                 glyph = Glyph.LIST,
                 hue = ChartHue.PLUM,
             )
-            draft.slots.forEachIndexed { index, slot ->
-                key(slot.id()) {
-                    val name = slot.exercise().name()
-                    // The same exercise card as the generated workout and programme: number tile,
-                    // bold name and badge, short facts, then compact named actions.
-                    Panel(contentPadding = PaddingValues(16.dp)) {
-                        NumberedExerciseHeader(index + 1, name, slot)
-                        Text(
-                            formatExercise(slot.exercise()),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        val facts =
-                            org.racedaydreams.domain.presentation.StrengthPrescriptionText
-                                .supportingFacts(slot)
-                        if (slot.target() == null || facts.isEmpty()) Text(formatTarget(slot))
-                        else
-                            Text(
-                                facts.joinToString(" · "),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        val supersetGroup = slot.supersetGroup()
-                        val canPair =
-                            index < draft.slots.lastIndex &&
-                                draft.slots[index + 1].supersetGroup() == null
-                        if (supersetGroup != null)
-                            Text("Superset · record each movement separately")
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            NamedChipAction("Edit", "Edit $name", Glyph.TUNE, enabled) {
-                                model.clearMessage()
-                                editingSlotId = slot.id()
-                                editorOpen = true
-                            }
-                            NamedChipAction(
-                                "Duplicate",
-                                "Duplicate $name",
-                                Glyph.PLUS,
-                                enabled && draft.slots.size < 100,
-                            ) {
-                                model.builderDuplicate(slot.id())
-                            }
-                            if (supersetGroup != null) {
-                                if (canPair)
-                                    NamedChipAction(
-                                        "Add next to superset",
-                                        "Add next exercise to superset",
-                                        Glyph.SWAP,
-                                        enabled,
-                                    ) {
-                                        model.builderExtend(slot.id())
-                                    }
-                                NamedChipAction(
-                                    "Break superset",
-                                    "Break this superset",
-                                    Glyph.CROSS,
-                                    enabled,
-                                ) {
-                                    model.builderUngroup(supersetGroup)
-                                }
-                            } else if (canPair)
-                                NamedChipAction(
-                                    "Pair with next",
-                                    "Pair with next exercise",
-                                    Glyph.SWAP,
-                                    enabled,
-                                ) {
-                                    model.builderPair(slot.id())
-                                }
-                            ArrangeActions(
-                                name,
-                                enabled,
-                                if (index > 0) {
-                                    { model.builderMove(slot.id(), -1) }
-                                } else null,
-                                if (index < draft.slots.lastIndex) {
-                                    { model.builderMove(slot.id(), 1) }
-                                } else null,
-                                { model.builderRemove(slot.id()) },
-                            )
-                        }
-                    }
-                }
+            if (draft.structure == null) draft.slots.forEach { exerciseCard(it) }
+        }
+        val addExercise: (String?) -> Unit = { blockId ->
+            model.clearMessage()
+            editingSlotId = null
+            addingTo = blockId
+            editorOpen = true
+        }
+        if (draft.structure != null)
+            BuilderBlocks(model, state, enabled, exerciseCard) { addExercise(it) }
+        else
+            OutlinedButton(
+                onClick = { addExercise(null) },
+                enabled = enabled && draft.slots.size < 100,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) {
+                Text("Add exercise")
             }
-        }
-        OutlinedButton(
-            onClick = {
-                model.clearMessage()
-                editingSlotId = null
-                editorOpen = true
-            },
-            enabled = enabled && draft.slots.size < 100,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-        ) {
-            Text("Add exercise")
-        }
         ExpressiveSection(title = "Your workout preview", glyph = Glyph.PLAY, hue = ChartHue.PLUM) {
             Text(
                 if (draft.slots.isEmpty()) "Add at least one exercise to preview and save."
+                else if (draft.structure != null) blockPreview(draft.layout())
                 else
                     draft.slots.joinToString("\n") {
                         "${it.exercise().name()} · ${formatTarget(it)}"
@@ -286,12 +313,17 @@ fun SharedGymWorkoutBuilderScreen(
             archived = state.archivedExerciseIds,
             excluded = state.excludedExerciseIds,
             error = state.error,
+            blockKind =
+                (editingSlotId?.let { draft.structure?.blockOf(it) }
+                        ?: draft.structure?.block(addingTo))
+                    ?.kind,
             onDismiss = {
                 editorOpen = false
                 model.clearMessage()
             },
             onSave = { exercise, input ->
-                if (model.builderPutSlot(editingSlotId, exercise, input)) editorOpen = false
+                if (model.builderPutSlot(editingSlotId, exercise, input, addingTo))
+                    editorOpen = false
             },
         )
     }
@@ -351,7 +383,22 @@ fun SharedGymSlotEditor(
     onSave: (StrengthExercise, GymSlotInput) -> Unit,
     /** The reference load is entered in this unit and saved in kg (audit B-05). */
     massUnit: MassUnit = MassUnit.KG,
+    /** 0.34: the kind of block the exercise is in; its rounds and rest then come from the block. */
+    blockKind: WorkoutBlock.Kind? = null,
 ) {
+    val inBlock = blockKind != null && blockKind != WorkoutBlock.Kind.SETS
+    var measuredBy by
+        rememberSaveable(slot?.id() ?: "new") {
+            mutableStateOf(slot?.exercise()?.measurement()?.name)
+        }
+    var calories by
+        rememberSaveable(slot?.id() ?: "new") {
+            mutableStateOf(slot?.target()?.calories()?.toString() ?: "")
+        }
+    var ladder by
+        rememberSaveable(slot?.id() ?: "new") {
+            mutableStateOf(ladderText(slot?.target(), massUnit))
+        }
     val identity = slot?.id() ?: "new"
     val target = slot?.target()
     var selectedId by rememberSaveable(identity) { mutableStateOf(slot?.exercise()?.id()) }
@@ -390,8 +437,13 @@ fun SharedGymSlotEditor(
             )
         }
     val selected =
-        exercises.firstOrNull { it.id() == selectedId }
-            ?: slot?.exercise()?.takeIf { it.id() == selectedId }
+        (exercises.firstOrNull { it.id() == selectedId }
+                ?: slot?.exercise()?.takeIf { it.id() == selectedId })
+            ?.let { exercise ->
+                ExerciseMeasurements.profiles(exercise.id())
+                    .firstOrNull { it.name == measuredBy }
+                    ?.let { ExerciseMeasurements.recordedBy(exercise, it) } ?: exercise
+            }
     val results =
         remember(exercises, query, favourites, recent, archived, excluded) {
             ExerciseSearch.search(
@@ -482,6 +534,9 @@ fun SharedGymSlotEditor(
                                         rir = false
                                         rest = ""
                                         reference = ""
+                                        calories = ""
+                                        ladder = ""
+                                        measuredBy = null
                                     }
                                     selectedId = exercise.id()
                                 },
@@ -528,15 +583,22 @@ fun SharedGymSlotEditor(
                                 }
                             }
                         if (!open) {
-                            GymBuilderField(
-                                sets,
-                                { sets = it },
-                                if (selected.id() == "rowing-machine") "Rowing bouts"
-                                else "Working sets",
-                                KeyboardType.Number,
-                            )
+                            MeasuredByChoice(selected, true) { measuredBy = it.name }
+                            if (inBlock)
+                                Text(
+                                    "Enter what one round of this exercise is. The block sets the rounds and rest.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                            else if (ladder.isBlank())
+                                GymBuilderField(
+                                    sets,
+                                    { sets = it },
+                                    if (selected.id() == "rowing-machine") "Rowing bouts"
+                                    else "Working sets",
+                                    KeyboardType.Number,
+                                )
                             val measurement = selected.measurement()
-                            if (measurement.usesReps()) {
+                            if (measurement.usesReps() && ladder.isBlank()) {
                                 GymBuilderField(
                                     minimumReps,
                                     { minimumReps = it },
@@ -550,6 +612,31 @@ fun SharedGymSlotEditor(
                                     KeyboardType.Number,
                                 )
                             }
+                            if (measurement.usesReps()) {
+                                GymBuilderField(
+                                    ladder,
+                                    { ladder = it },
+                                    "Ladder · optional",
+                                    KeyboardType.Text,
+                                )
+                                Text(
+                                    if (
+                                        measurement.usesLoad() &&
+                                            selected.mode() != StrengthExercise.Mode.BODYWEIGHT
+                                    )
+                                        "For repetitions that change from set to set, such as 10, 8, 6. Add a load with x: 10x60, 8x65."
+                                    else
+                                        "For repetitions that change from set to set, such as 10, 8, 6.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                            }
+                            if (measurement.usesCalories())
+                                GymBuilderField(
+                                    calories,
+                                    { calories = it },
+                                    "Machine calories",
+                                    KeyboardType.Number,
+                                )
                             if (measurement.usesDuration())
                                 GymBuilderField(
                                     seconds,
@@ -608,12 +695,13 @@ fun SharedGymSlotEditor(
                                 "Maximum $effortLabel · optional",
                                 KeyboardType.Decimal,
                             )
-                            GymBuilderField(
-                                rest,
-                                { rest = it },
-                                "Rest between sets · seconds, optional",
-                                KeyboardType.Number,
-                            )
+                            if (!inBlock)
+                                GymBuilderField(
+                                    rest,
+                                    { rest = it },
+                                    "Rest between sets · seconds, optional",
+                                    KeyboardType.Number,
+                                )
                             if (
                                 allowReferenceLoad &&
                                     measurement.usesLoad() &&
@@ -648,6 +736,8 @@ fun SharedGymSlotEditor(
                                         rir && selected.measurement().usesReps(),
                                         rest,
                                         referenceKilogramsText(reference, massUnit),
+                                        calories,
+                                        ladder,
                                     ),
                                 )
                             },

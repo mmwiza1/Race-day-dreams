@@ -29,8 +29,7 @@ class SessionPlan034Test {
         assertEquals(start.blocks, shorter.blocks)
         assertTrue(SessionPlan.budget(shorter).over)
         val first = start.blocks[0].id
-        val shared =
-            SessionPlan.shareEqually(SessionPlan.withBlockSeconds(start, first, 15 * 60))
+        val shared = SessionPlan.shareEqually(SessionPlan.withBlockSeconds(start, first, 15 * 60))
         assertEquals(900, shared.blocks[0].plannedSeconds())
         assertEquals(1, shared.blocks.drop(1).map { it.plannedSeconds() }.toSet().size)
         assertTrue(SessionPlan.budget(shared).remaining!! in 0..89)
@@ -82,7 +81,13 @@ class SessionPlan034Test {
                 null,
             )
         val block =
-            WorkoutBlock("x", "Circuit", WorkoutBlock.Kind.ROUNDS, slotIds = listOf("a"), rounds = 5)
+            WorkoutBlock(
+                "x",
+                "Circuit",
+                WorkoutBlock.Kind.ROUNDS,
+                slotIds = listOf("a"),
+                rounds = 5,
+            )
         val structure = WorkoutStructure(null, 0, 0, listOf(block))
         assertEquals(5, SessionPlan.arranged(structure, listOf(slot)).single().target()!!.sets())
     }

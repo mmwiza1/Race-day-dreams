@@ -68,6 +68,7 @@ import org.racedaydreams.coach.SemanticCard
 import org.racedaydreams.coach.Tile
 import org.racedaydreams.coach.WhyDetails
 import org.racedaydreams.coach.chartAccent
+import org.racedaydreams.domain.presentation.WorkoutBlockText
 import org.racedaydreams.domain.strength.EquipmentChoices
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
@@ -478,6 +479,13 @@ fun SharedGymNowScreen(
                             style = MaterialTheme.typography.labelLarge,
                             color = chartAccent(ChartHue.PLUM).strong,
                         )
+                        definition.structure()?.let { plan ->
+                            Text(
+                                plan.blocks.joinToString("\n") {
+                                    "${it.title} · ${WorkoutBlockText.summary(it)}"
+                                }
+                            )
+                        }
                         Text(definition.slots().joinToString(" · ") { it.exercise().name() })
                         GymRowAction("Start favourite", mayStart) {
                             model.startFavourite(definition, onWorkout)
@@ -490,6 +498,15 @@ fun SharedGymNowScreen(
                             enabled = mutable,
                         ) {
                             Text("Edit workout")
+                        }
+                        TextButton(
+                            onClick = {
+                                model.duplicateFavourite(definition)
+                                onBuild()
+                            },
+                            enabled = mutable,
+                        ) {
+                            Text("Duplicate workout")
                         }
                         TextButton(
                             onClick = { model.removeFavourite(definition) },

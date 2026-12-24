@@ -59,6 +59,22 @@ data class GymBuilderDraft(
     val title: String = "",
     val slots: List<GymWorkoutDefinition.Slot> = emptyList(),
     val savedRevision: Int? = null,
+    /** 0.34: the blocks and their time; null for an ordinary workout. */
+    val structure: WorkoutStructure? = null,
+) {
+    fun layout(): WorkoutLayout = WorkoutLayout(slots, structure)
+
+    internal fun with(layout: WorkoutLayout): GymBuilderDraft =
+        copy(slots = layout.slots, structure = layout.structure)
+}
+
+/** 0.34: one exercise of a round being recorded. Nothing is saved until the athlete confirms. */
+data class RoundEntry(
+    val slotId: String,
+    val exercise: StrengthExercise,
+    val form: GymSetDraft,
+    /** The exercise was left out of this round. */
+    val skipped: Boolean = false,
 )
 
 data class GymNowState(
@@ -107,6 +123,11 @@ data class GymNowState(
     val generatedEstimateMinutes: Int? = null,
     /** 0.31.1: new PBs and first benchmarks in the open or just finished workout. */
     val recognised: List<StrengthAchievements.Recognition> = emptyList(),
+    /** 0.34: saved arrangements of blocks. */
+    val structures: List<StructureTemplate> = emptyList(),
+    /** 0.34: the round being recorded in the current block. */
+    val round: List<RoundEntry>? = null,
+    val cues: BlockCues = BlockCues(),
 )
 
 /**
@@ -209,6 +230,7 @@ class SharedGymNowCoordinator(
 
     private var savedRest: GymRestTimer? = null
     private val tools = SqliteGymTools(database)
+    private val structures = SqliteStructureTemplates(database)
     private val settings = SqliteSettings(database)
     private val userChoices = SqliteStrengthChoices(database)
     private val exclusions = SqliteExerciseExclusions(database)
@@ -621,12 +643,30 @@ class SharedGymNowCoordinator(
      * warm-up flag of that set, never its position on screen: after a warm-up set the preparation
      * guidance applies, otherwise the unchanged working-set rule.
      */
+    private fun blockRest(execution: GymExecution): Int? {
+        val open = execution.openBlock() ?: return null
+        val block = execution.prescription()?.structure()?.block(open.blockId) ?: return null
+        if (block.kind == WorkoutBlock.Kind.SETS) return null
+        val counts =
+            block.slotIds.map { id ->
+                execution.actualSets().count {
+                    it.slotId() == id && it.actual().countsAsWorkingSet()
+                }
+            }
+        // Between rounds the round's rest applies; within a round, the rest between exercises.
+        return if (counts.toSet().size == 1) block.restSeconds else block.stationRestSeconds ?: 0
+    }
+
     private fun restSecondsAfterLastSet(
         execution: GymExecution,
         slot: GymWorkoutDefinition.Slot?,
         preferences: GymRestTimer.Preferences,
     ): Int {
-        val working = GymRestTimer.suggestedSeconds(slot?.target()?.restSeconds(), preferences)
+        val working =
+            GymRestTimer.suggestedSeconds(
+                blockRest(execution) ?: slot?.target()?.restSeconds(),
+                preferences,
+            )
         if (slot == null) return working
         val sets = execution.actualSets().filter { it.slotId() == slot.id() }
         val last = sets.lastOrNull() ?: return working
@@ -672,6 +712,8 @@ class SharedGymNowCoordinator(
         val nearbyDemandingRunDates: Set<LocalDate>,
         val massUnit: MassUnit,
         val plates: PlateSetups,
+        val structures: List<StructureTemplate>,
+        val cues: BlockCues,
     )
 
     private fun panel(page: Int): Panel {
@@ -721,8 +763,16 @@ class SharedGymNowCoordinator(
             runCatching { MassUnit.valueOf(settings.getSetting("mass.unit") ?: "KG") }
                 .getOrDefault(MassUnit.KG),
             PlateSettings.read(settings),
+            structures.all(),
+            BlockCues.read(settings),
         )
     }
+
+    /** 0.34: sound and vibration when an interval or block changes. */
+    fun saveCues(cues: BlockCues) =
+        command(onSuccess = { mutable.update { it.copy(cues = cues) } }) {
+            BlockCues.save(settings, cues)
+        }
 
     /** Keeps the calculator's bar and plates. It never touches the workout or its form. */
     fun savePlates(setups: PlateSetups) {
@@ -864,6 +914,8 @@ class SharedGymNowCoordinator(
                                 fresh?.nearbyDemandingRunDates ?: previous.nearbyDemandingRunDates,
                             massUnit = fresh?.massUnit ?: previous.massUnit,
                             plates = fresh?.plates ?: previous.plates,
+                            structures = fresh?.structures ?: previous.structures,
+                            cues = fresh?.cues ?: previous.cues,
                         )
                         .let { next ->
                             // 0.28 UX26-014: a finished generated workout must not leave its
@@ -1421,6 +1473,171 @@ class SharedGymNowCoordinator(
         }
     }
 
+    /** 0.34: starts a block. Its clock is the workout's own active time, so a pause stops it. */
+    fun startBlock(blockId: String) = command { coordinator.startBlock(blockId) }
+
+    fun skipBlock(blockId: String) = command { coordinator.skipBlock(blockId) }
+
+    /** 0.34: ends the open block. An unfinished round is never counted as a whole one. */
+    fun endBlock(outcome: BlockOutcome, partialRepetitions: String = "") = command {
+        coordinator.endBlock(
+            outcome,
+            optionalWhole(partialRepetitions, "repetitions of the unfinished round"),
+        )
+        mutable.update { it.copy(round = null) }
+    }
+
+    private fun openBlock(): BlockProgress =
+        requireNotNull(coordinator.view().observed()?.openBlock()) { "Start a block first." }
+
+    /** 0.34: gives the open block more time, or less. */
+    fun adjustBlock(seconds: Int) = command {
+        val open = openBlock()
+        coordinator.changeBlock(open.copy(adjustmentSeconds = open.adjustmentSeconds + seconds))
+    }
+
+    /** 0.34: what happened in each of these intervals; null clears an answer given by mistake. */
+    fun markIntervals(blockId: String, indexes: List<Int>, outcome: IntervalResult.Outcome?) =
+        command {
+            val progress =
+                requireNotNull(
+                    coordinator.view().observed()?.blocks()?.firstOrNull { it.blockId == blockId }
+                ) {
+                    "This block has not been started."
+                }
+            val others = progress.intervals.filterNot { it.index in indexes }
+            coordinator.changeBlock(
+                progress.copy(
+                    intervals =
+                        (others +
+                                outcome
+                                    ?.let { indexes.map { index -> IntervalResult(index, it) } }
+                                    .orEmpty())
+                            .sortedBy { it.index }
+                )
+            )
+        }
+
+    /** 0.34: a round counted without entering each exercise, or one taken back. */
+    fun countRound(delta: Int) = command {
+        val open = openBlock()
+        coordinator.changeBlock(open.copy(rounds = (open.rounds + delta).coerceAtLeast(0)))
+    }
+
+    /**
+     * 0.34: opens the next round for checking. Each exercise starts from what was recorded last
+     * time in this workout, or from its target; nothing counts until the athlete saves it.
+     */
+    fun openRound() {
+        val execution = mutable.value.view?.observed() ?: return
+        val open = execution.openBlock() ?: return
+        val block = execution.prescription()?.structure()?.block(open.blockId) ?: return
+        val unit = mutable.value.massUnit
+        mutable.update { state ->
+            state.copy(
+                error = null,
+                round =
+                    block.slotIds.mapNotNull { id ->
+                        val slot = execution.slots().firstOrNull { it.id() == id }
+                        slot?.let {
+                            val done =
+                                execution.actualSets().filter { row ->
+                                    row.slotId() == id && row.actual().countsAsWorkingSet()
+                                }
+                            RoundEntry(
+                                id,
+                                slot.exercise(),
+                                roundForm(slot, done.lastOrNull()?.actual(), done.size, unit),
+                            )
+                        }
+                    },
+            )
+        }
+    }
+
+    private fun roundForm(
+        slot: GymWorkoutDefinition.Slot,
+        last: StrengthSession.SetEntry?,
+        done: Int,
+        unit: MassUnit,
+    ): GymSetDraft {
+        val target = slot.target()
+        val step = target?.step(done)
+        val number = org.racedaydreams.domain.presentation.StrengthPrescriptionText::number
+        val load =
+            step?.kilograms ?: last?.kilograms()?.takeIf { it > 0 } ?: target?.referenceLoadKg()
+        val profile = slot.exercise().measurement()
+        return newForm()
+            .copy(
+                kilograms =
+                    if (
+                        load != null &&
+                            profile.usesLoad() &&
+                            slot.exercise().mode() != StrengthExercise.Mode.BODYWEIGHT
+                    )
+                        MassText.number(load, unit)
+                    else "",
+                repetitions =
+                    if (!profile.usesReps()) ""
+                    else
+                        (step?.repetitions ?: last?.reps() ?: target?.maximumReps())
+                            ?.toString()
+                            .orEmpty(),
+                seconds =
+                    if (!profile.usesDuration()) ""
+                    else (target?.seconds() ?: last?.durationSeconds())?.toString().orEmpty(),
+                metres =
+                    if (!profile.usesDistance()) ""
+                    else (target?.metres() ?: last?.distanceMetres())?.let(number).orEmpty(),
+                measures =
+                    MeasureDraft(
+                        calories =
+                            if (!profile.usesCalories()) ""
+                            else target?.calories()?.toString().orEmpty(),
+                        sledIncluded = last?.measures()?.sledIncluded,
+                    ),
+                setting = last?.setting().orEmpty(),
+                loadBasis = last?.loadBasis()?.name.orEmpty(),
+                configuration = last?.configuration(),
+            )
+    }
+
+    fun changeRound(entry: RoundEntry) {
+        if (mutable.value.busy) return
+        mutable.update { state ->
+            state.copy(round = state.round?.map { if (it.slotId == entry.slotId) entry else it })
+        }
+    }
+
+    fun closeRound() {
+        if (!mutable.value.busy) mutable.update { it.copy(round = null) }
+    }
+
+    /** 0.34: saves the round and its efforts together, or nothing. */
+    fun saveRound() {
+        val rows = mutable.value.round ?: return
+        val unit = mutable.value.massUnit
+        command(onSuccess = { mutable.update { it.copy(round = null) } }) {
+            coordinator.saveRound(
+                rows
+                    .filterNot { it.skipped }
+                    .map {
+                        GymExecutionSet(
+                            it.slotId,
+                            it.exercise,
+                            try {
+                                gymDraftSet(it.exercise, it.form, unit)
+                            } catch (wrong: IllegalArgumentException) {
+                                throw IllegalArgumentException(
+                                    "${it.exercise.name()}: ${wrong.message}"
+                                )
+                            },
+                        )
+                    }
+            )
+        }
+    }
+
     fun saveSet() {
         if (mutable.value.busy || mutable.value.view?.pending() != null) return
         val slot = selectedSlot() ?: return
@@ -1632,7 +1849,7 @@ class SharedGymNowCoordinator(
                 generatedPreparation = preparationEstimate(suggestion, request),
                 generatedEstimateMinutes =
                     WorkoutDuration.estimatedMinutes(
-                        suggestion.definition().slots(),
+                        suggestion.definition(),
                         request.minutes(),
                         preparationSeconds(suggestion, request),
                     ),
@@ -1739,7 +1956,7 @@ class SharedGymNowCoordinator(
                 generatedEstimateMinutes =
                     request?.let { r ->
                         WorkoutDuration.estimatedMinutes(
-                            slots,
+                            replaced.definition(),
                             r.minutes(),
                             preparationSeconds(replaced, r),
                         )
@@ -1790,8 +2007,115 @@ class SharedGymNowCoordinator(
                 definition.title(),
                 definition.slots(),
                 definition.revision(),
+                definition.structure(),
             )
         )
+    }
+
+    /** 0.34: a separate copy to change. The original and its history stay as they are. */
+    fun duplicateFavourite(definition: GymWorkoutDefinition) {
+        if (mutable.value.busy || mutable.value.view?.pending() != null) return
+        publishBuilder(
+            GymBuilderDraft(
+                newId(),
+                createdAt = now(),
+                title = "${definition.title()} copy".take(120),
+                slots = definition.slots(),
+                structure = definition.structure(),
+            )
+        )
+    }
+
+    /** 0.34: puts the workout's exercises into [structure]; null returns to ordinary sets. */
+    fun builderStructure(structure: WorkoutStructure?) = changeLayout {
+        if (structure == null) it.plain() else it.with(structure)
+    }
+
+    fun builderPreset(preset: SessionPlan.Preset, totalSeconds: Int?) =
+        builderStructure(SessionPlan.preset(preset, totalSeconds, newId))
+
+    fun builderTemplate(template: StructureTemplate) = builderStructure(template.use(newId))
+
+    /** Changes only the time around the blocks, never the blocks. */
+    fun builderTimes(total: Int?, preparation: Int, cooldown: Int) = changeLayout { layout ->
+        val plan = requireNotNull(layout.structure) { "Add a block first." }
+        layout.copy(
+            structure =
+                plan.copy(
+                    totalSeconds = total,
+                    preparationSeconds = preparation,
+                    cooldownSeconds = cooldown,
+                )
+        )
+    }
+
+    fun builderShareTime() = changeLayout { layout ->
+        layout.copy(structure = SessionPlan.shareEqually(requireNotNull(layout.structure)))
+    }
+
+    fun builderAddBlock(kind: WorkoutBlock.Kind, purpose: WorkoutBlock.Purpose) =
+        changeLayout { layout ->
+            val base =
+                WorkoutBlock(
+                    newId(),
+                    if (purpose == WorkoutBlock.Purpose.FINISHER) purpose.label else kind.label,
+                    WorkoutBlock.Kind.TIMED,
+                    purpose,
+                    seconds = if (purpose == WorkoutBlock.Purpose.FINISHER) 180 else 600,
+                    optional = purpose == WorkoutBlock.Purpose.FINISHER,
+                )
+            if (layout.structure == null && layout.slots.isNotEmpty()) {
+                // The exercises already chosen become the first block, unchanged.
+                val first =
+                    WorkoutBlock(
+                        newId(),
+                        "Strength",
+                        WorkoutBlock.Kind.SETS,
+                        WorkoutBlock.Purpose.STRENGTH,
+                    )
+                layout
+                    .with(WorkoutStructure(null, 0, 0, listOf(first)))
+                    .add(SessionPlan.converted(base, kind))
+            } else layout.add(SessionPlan.converted(base, kind))
+        }
+
+    fun builderChangeBlock(block: WorkoutBlock) = changeLayout { it.change(block) }
+
+    fun builderMoveBlock(id: String, delta: Int) = changeLayout { it.moveBlock(id, delta) }
+
+    fun builderDuplicateBlock(id: String) = changeLayout { it.duplicateBlock(id, newId) }
+
+    fun builderRemoveBlock(id: String) = changeLayout { it.removeBlock(id) }
+
+    /** Saves the blocks without exercises. The same name replaces the earlier saved structure. */
+    fun saveStructure(name: String) =
+        command(onSuccess = { mutable.update { it.copy(notice = "Structure saved.") } }) {
+            val plan = requireNotNull(mutable.value.builder.structure) { "Add a block first." }
+            val old = structures.all().firstOrNull { it.name.equals(name.trim(), true) }
+            structures.save(
+                StructureTemplate(
+                    old?.id ?: newId(),
+                    name.trim(),
+                    StructureTemplate.emptied(plan),
+                    old?.createdAt ?: now(),
+                    now(),
+                )
+            )
+        }
+
+    fun renameStructure(template: StructureTemplate, name: String) = command {
+        require(
+            structures.all().none { it.id != template.id && it.name.equals(name.trim(), true) }
+        ) {
+            "Another saved structure has this name."
+        }
+        structures.save(template.copy(name = name.trim(), updatedAt = now()))
+    }
+
+    fun removeStructure(template: StructureTemplate) = command { structures.delete(template.id) }
+
+    private fun changeLayout(change: (WorkoutLayout) -> WorkoutLayout): Boolean = changeBuilder {
+        it.with(change(it.layout()))
     }
 
     fun builderPair(slotId: String) = changeBuilder { draft ->
@@ -1824,56 +2148,22 @@ class SharedGymNowCoordinator(
 
     fun builderTitle(title: String) = changeBuilder { it.copy(title = title) }
 
-    fun builderRemove(slotId: String) = changeBuilder {
-        val group = it.slots.firstOrNull { slot -> slot.id() == slotId }?.supersetGroup()
-        val rows = if (group == null) it.slots else GymSupersets.ungroup(it.slots, group)
-        it.copy(slots = rows.filterNot { slot -> slot.id() == slotId })
-    }
+    fun builderRemove(slotId: String) = changeLayout { it.remove(slotId) }
 
-    fun builderMove(slotId: String, delta: Int) = changeBuilder { draft ->
-        val rows = draft.slots.toMutableList()
-        val from = rows.indexOfFirst { it.id() == slotId }
-        val to = from + delta
-        if (from < 0 || to !in rows.indices) draft
-        else {
-            val previous = rows[from]
-            rows[from] = rows[to]
-            rows[to] = previous
-            draft.copy(slots = rows)
-        }
-    }
+    fun builderMove(slotId: String, delta: Int) = changeLayout { it.move(slotId, delta) }
 
-    fun builderDuplicate(slotId: String) = changeBuilder { draft ->
-        val rows = draft.slots.toMutableList()
-        val at = rows.indexOfFirst { it.id() == slotId }
-        if (at < 0) draft
-        else {
-            val slot = rows[at]
-            rows.add(
-                at + 1,
-                GymWorkoutDefinition.Slot(newId(), slot.exercise(), slot.target(), null),
-            )
-            draft.copy(slots = rows)
-        }
-    }
+    fun builderDuplicate(slotId: String) = changeLayout { it.duplicate(slotId, newId) }
 
-    fun builderPutSlot(slotId: String?, exercise: StrengthExercise, input: GymSlotInput): Boolean {
+    /** A new exercise goes into [blockId], or the last block when none is named. */
+    fun builderPutSlot(
+        slotId: String?,
+        exercise: StrengthExercise,
+        input: GymSlotInput,
+        blockId: String? = null,
+    ): Boolean {
         return try {
-            val slot = gymSlotFromInput(slotId, exercise, input, newId)
-            changeBuilder { draft ->
-                val rows = draft.slots.toMutableList()
-                val at = rows.indexOfFirst { it.id() == slot.id() }
-                if (at < 0) rows.add(slot)
-                else
-                    rows[at] =
-                        GymWorkoutDefinition.Slot(
-                            slot.id(),
-                            slot.exercise(),
-                            slot.target(),
-                            rows[at].supersetGroup(),
-                        )
-                draft.copy(slots = rows)
-            }
+            val slot = gymSlotFromInput(slotId, exercise, input, mutable.value.massUnit, newId)
+            changeLayout { it.put(slot, blockId) }
         } catch (error: IllegalArgumentException) {
             mutable.update { it.copy(error = error.message) }
             false
@@ -1919,12 +2209,14 @@ class SharedGymNowCoordinator(
 
     private fun builderDefinition(): GymWorkoutDefinition {
         val draft = mutable.value.builder
+        val ready = draft.layout().ready()
         return GymWorkoutDefinition(
             draft.id,
             draft.revision,
             draft.createdAt,
             draft.title.trim(),
-            draft.slots,
+            ready.slots,
+            ready.structure,
         )
     }
 
@@ -1935,6 +2227,7 @@ class SharedGymNowCoordinator(
             if (current.savedRevision == current.revision)
                 current = current.copy(revision = current.revision + 1, createdAt = now())
             val next = change(current)
+            next.layout()
             if (next.slots.isNotEmpty())
                 GymWorkoutDefinition(
                     next.id,
@@ -1968,9 +2261,24 @@ class SharedGymNowCoordinator(
                     )
                 )
         else retained.remove("gym.builder.payload")
+        // Kept apart from the workout, because a draft may still have empty blocks.
+        val plan = draft.structure
+        if (plan != null)
+            retained["gym.builder.structure"] = WorkoutStructureJson.writeStructure(plan)
+        else retained.remove("gym.builder.structure")
     }
 
-    private fun readBuilder(): GymBuilderDraft =
+    private fun readBuilder(): GymBuilderDraft {
+        val draft = readBuilderExercises()
+        val stored = retained["gym.builder.structure"] as? String ?: return draft
+        return try {
+            draft.copy(structure = WorkoutStructureJson.readStructure(stored)).also { it.layout() }
+        } catch (_: IllegalArgumentException) {
+            draft
+        }
+    }
+
+    private fun readBuilderExercises(): GymBuilderDraft =
         try {
             (retained["gym.builder.payload"] as? String)?.let { payload ->
                 val definition = FrozenGymWorkoutJson.decode(payload)

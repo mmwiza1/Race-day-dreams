@@ -73,8 +73,7 @@ object SessionPlan {
         val fixed = budget(structure)
         val locked =
             structure.blocks.zip(fixed.blocks).filter { it.first.locked }.sumOf { it.second }
-        val available =
-            total - fixed.preparation - fixed.cooldown - fixed.transitions - locked
+        val available = total - fixed.preparation - fixed.cooldown - fixed.transitions - locked
         val each = available / open.size / STEP * STEP
         require(each >= SHORTEST_BLOCK) {
             "There isn't enough time for ${open.size} more ${if (open.size == 1) "block" else "blocks"}. Remove a block, unlock one or choose a longer session."
@@ -151,9 +150,7 @@ object SessionPlan {
             )
                 structure.blocks.size - 1
             else structure.blocks.size
-        return structure.copy(
-            blocks = structure.blocks.toMutableList().also { it.add(at, block) }
-        )
+        return structure.copy(blocks = structure.blocks.toMutableList().also { it.add(at, block) })
     }
 
     fun move(structure: WorkoutStructure, id: String, delta: Int): WorkoutStructure {
@@ -198,7 +195,9 @@ object SessionPlan {
                 Preset.THREE_BY_TEN -> (1..3).map { timed("Block $it", 10) } + finisher()
                 Preset.TWO_BY_FOURTEEN -> (1..2).map { timed("Block $it", 14) } + finisher()
                 Preset.MIXED ->
-                    listOf(14, 7, 7, 3).mapIndexed { i, minutes -> timed("Block ${i + 1}", minutes) }
+                    listOf(14, 7, 7, 3).mapIndexed { i, minutes ->
+                        timed("Block ${i + 1}", minutes)
+                    }
                 Preset.STRENGTH ->
                     listOf(
                         WorkoutBlock(
@@ -240,6 +239,14 @@ object SessionPlan {
                 WorkoutBlock.Kind.FOR_TIME -> block.rounds!!
                 else -> 1
             }
+        if (target != null && target.ladder().isNotEmpty())
+            require(
+                target.sets() == sets ||
+                    block.kind != WorkoutBlock.Kind.ROUNDS &&
+                        block.kind != WorkoutBlock.Kind.FOR_TIME
+            ) {
+                "The ${slot.exercise().name()} ladder has ${target.sets()} steps, so the block needs ${target.sets()} rounds."
+            }
         if (target == null || target.ladder().isNotEmpty() || target.sets() == sets)
             return if (slot.supersetGroup() == null) slot
             else GymWorkoutDefinition.Slot(slot.id(), slot.exercise(), target, null)
@@ -272,7 +279,6 @@ data class StructureTemplate(
     val structure: WorkoutStructure,
     val createdAt: Instant,
     val updatedAt: Instant,
-    val archived: Boolean = false,
 ) {
     init {
         GymWorkoutDefinition.requireId(id, "structure")

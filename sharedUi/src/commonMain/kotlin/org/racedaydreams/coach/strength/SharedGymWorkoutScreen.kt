@@ -78,6 +78,8 @@ fun SharedGymWorkoutScreen(
     onMobility: ((String) -> Unit)? = null,
     /** 0.28 UX26-015: the exercise's existing guide artwork; null on platforms without it. */
     exerciseThumbnail: (@Composable (String) -> Unit)? = null,
+    /** 0.34: gives the chosen signal when an interval or block changes; null hides the choice. */
+    onCue: ((org.racedaydreams.storage.BlockCues) -> Unit)? = null,
 ) {
     var chooseExercise by rememberSaveable { mutableStateOf(false) }
     var confirmRemoval by rememberSaveable { mutableStateOf<String?>(null) }
@@ -214,6 +216,20 @@ fun SharedGymWorkoutScreen(
                     )
                 }
 
+            if (active) LiveBlocks(model, state, execution, enabled, onCue)
+            // 0.34: while a block is open, only its exercises and unplanned ones are offered.
+            val openBlock =
+                execution.openBlock()?.let {
+                    execution.prescription()?.structure()?.block(it.blockId)
+                }
+            val shownSlots =
+                if (openBlock == null) execution.slots()
+                else
+                    execution.slots().filter {
+                        it.id() in openBlock.slotIds ||
+                            execution.prescription()?.structure()?.blockOf(it.id()) == null
+                    }
+
             // Exercise navigation once there is more than one exercise; Add exercise ends the
             // strip.
             if (execution.slots().size > 1)
@@ -223,7 +239,7 @@ fun SharedGymWorkoutScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     if (execution.slots().size > 1)
-                        for (exerciseSlot in execution.slots()) {
+                        for (exerciseSlot in shownSlots) {
                             val current = exerciseSlot.id() == execution.selectedSlotId()
                             CoachFilterChip(
                                 selected = current,
@@ -271,8 +287,15 @@ fun SharedGymWorkoutScreen(
                     ExerciseCatalog.countsTowardsStrengthAnalytics(slot.exercise().id())
                 val singular = if (countsAsStrength) "working set" else "bout"
                 val plural = if (countsAsStrength) "working sets" else "bouts"
+                val slotBlock =
+                    execution.prescription()?.structure()?.blockOf(slot.id())?.takeIf {
+                        it.kind != org.racedaydreams.domain.strength.WorkoutBlock.Kind.SETS
+                    }
                 val progress =
-                    if (target == null) "$working ${if (working == 1) singular else plural} saved"
+                    if (slotBlock != null)
+                        "$working ${if (working == 1) "effort" else "efforts"} saved in ${slotBlock.title}"
+                    else if (target == null)
+                        "$working ${if (working == 1) singular else plural} saved"
                     else "$working of ${target.sets()} $plural"
                 val position =
                     if (execution.slots().size > 1)
@@ -296,8 +319,13 @@ fun SharedGymWorkoutScreen(
                     progress = position + progress,
                     target =
                         target?.let {
-                            org.racedaydreams.domain.presentation.StrengthPrescriptionText
-                                .compactTarget(it, slot.exercise().id())
+                            if (slotBlock != null && it.ladder().isEmpty())
+                                "Target each round: " +
+                                    org.racedaydreams.domain.presentation.StrengthPrescriptionText
+                                        .task(it, slot.exercise().id())
+                            else
+                                org.racedaydreams.domain.presentation.StrengthPrescriptionText
+                                    .compactTarget(it, slot.exercise().id())
                         },
                 ) {
                     if (active)
@@ -528,13 +556,23 @@ fun SharedGymWorkoutScreen(
                     val slots = execution.slots()
                     val here = slots.indexOf(slot)
                     val next =
-                        (slots.drop(here + 1) + slots.take(maxOf(0, here))).firstOrNull { other ->
-                            val done =
-                                execution.actualSets().count {
-                                    it.slotId() == other.id() && it.actual().countsAsWorkingSet()
-                                }
-                            other.id() != slot.id() && done < (other.target()?.sets() ?: 1)
-                        }
+                        if (slotBlock != null)
+                            org.racedaydreams.domain.strength.WorkoutBlocks.nextStation(
+                                    slotBlock,
+                                    execution.actualSets(),
+                                )
+                                ?.let { id -> slots.firstOrNull { it.id() == id } }
+                                ?.takeIf { it.id() != slot.id() }
+                        else
+                            (slots.drop(here + 1) + slots.take(maxOf(0, here))).firstOrNull { other
+                                ->
+                                val done =
+                                    execution.actualSets().count {
+                                        it.slotId() == other.id() &&
+                                            it.actual().countsAsWorkingSet()
+                                    }
+                                other.id() != slot.id() && done < (other.target()?.sets() ?: 1)
+                            }
                     if (next != null)
                         StrengthChipAction(
                             "Next: ${next.exercise().name()}",
@@ -921,6 +959,7 @@ fun SharedGymWorkoutScreen(
         )
     }
 
+    if (execution != null && !terminal) RoundDialog(model, state)
     if (state.finishEarlyRequired) {
         AlertDialog(
             onDismissRequest = model::clearFinishPrompt,
@@ -1170,7 +1209,7 @@ internal fun GymSetOptions(
 }
 
 @Composable
-private fun GymActualField(
+internal fun GymActualField(
     value: String,
     change: (String) -> Unit,
     label: String,
@@ -1279,6 +1318,7 @@ private fun GymCompletion(
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
+        execution.completedSession()?.let { WorkoutBlockResults(it.blocks()) }
         WorkoutPbSummary(state.recognised, state.massUnit) {
             org.racedaydreams.domain.presentation.StrengthPrescriptionText.number(it)
         }

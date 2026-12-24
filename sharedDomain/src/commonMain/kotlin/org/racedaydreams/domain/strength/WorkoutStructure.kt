@@ -379,8 +379,18 @@ object WorkoutBlocks {
     }
 
     /** The block as it was really done after time was added or removed. */
-    private fun adjusted(block: WorkoutBlock, progress: BlockProgress): WorkoutBlock =
+    @JvmStatic
+    fun adjusted(block: WorkoutBlock, progress: BlockProgress): WorkoutBlock =
         when (block.kind) {
+            WorkoutBlock.Kind.EMOM,
+            WorkoutBlock.Kind.INTERVALS -> {
+                val each =
+                    block.workSeconds!! +
+                        if (block.kind == WorkoutBlock.Kind.EMOM) 0 else block.restSeconds ?: 0
+                block.copy(
+                    rounds = (block.rounds!! + progress.adjustmentSeconds / each).coerceIn(1, 100)
+                )
+            }
             WorkoutBlock.Kind.TIMED,
             WorkoutBlock.Kind.AMRAP,
             WorkoutBlock.Kind.FOR_TIME ->

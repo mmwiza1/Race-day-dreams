@@ -262,7 +262,7 @@ object TrainingWidget {
             definition
                 .slots()
                 .takeIf { slots -> slots.isNotEmpty() && slots.all { it.target() != null } }
-                ?.let { WorkoutDuration.estimatedMinutes(it) }
+                ?.let { WorkoutDuration.estimatedMinutes(definition) }
         return strength(workout.id(), workout.date(), definition.title(), working, minutes)
     }
 

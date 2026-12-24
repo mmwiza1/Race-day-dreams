@@ -15,8 +15,7 @@ class StructureTemplateJsonTest {
         assertTrue(StructureTemplateJson.decode(null).isEmpty())
         assertFailsWith<IllegalArgumentException> {
             template.copy(
-                structure =
-                    SessionPlan.change(structure, "b0") { it.copy(slotIds = listOf("a")) }
+                structure = SessionPlan.change(structure, "b0") { it.copy(slotIds = listOf("a")) }
             )
         }
         val copy = template.use { "c${next++}" }

@@ -451,7 +451,7 @@ class SharedStrengthGenerationCoordinator(
                     "Use a reviewed programme substitution to change this exercise."
                 }
             }
-            val slot = gymSlotFromInput(slotId, exercise, input, newId)
+            val slot = gymSlotFromInput(slotId, exercise, input, newId = newId)
             val index = rows.indexOfFirst { it.id() == slot.id() }
             if (slotId != null) require(index >= 0) { "Reload the changed workout." }
             if (index < 0) rows.add(slot) else rows[index] = slot
@@ -580,7 +580,8 @@ class SharedStrengthGenerationCoordinator(
             val preserved = programmes.reviewRevision(draft.before()!!)
             val changedTarget =
                 target?.let {
-                    gymSlotFromInput(review.slotId, suggestion.exercise(), it, newId).target()
+                    gymSlotFromInput(review.slotId, suggestion.exercise(), it, newId = newId)
+                        .target()
                 }
             val next =
                 ConcreteStrengthProgrammeEditor.substitute(

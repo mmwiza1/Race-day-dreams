@@ -146,6 +146,14 @@ internal fun AppleGymScreen(
                 },
                 onGuide = openExercise,
                 onMobility = openRoutine,
+                onCue = { cues ->
+                    // 1057 is the short system "tink"; the silent switch still applies.
+                    if (cues.sound) platform.AudioToolbox.AudioServicesPlaySystemSound(1057u)
+                    if (cues.vibration)
+                        platform.AudioToolbox.AudioServicesPlaySystemSound(
+                            platform.AudioToolbox.kSystemSoundID_Vibrate
+                        )
+                },
             )
         }
     }

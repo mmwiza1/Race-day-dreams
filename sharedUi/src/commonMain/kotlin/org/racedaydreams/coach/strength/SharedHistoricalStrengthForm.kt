@@ -560,6 +560,7 @@ fun SharedHistoricalStrengthForm(
                 }
             }
         }
+        HistoricalBlockSection(form, !saving && !busy)
         StrengthDetailsToggle("Session details (optional)", sessionDetails, Glyph.NOTES) {
             sessionDetails = !sessionDetails
         }

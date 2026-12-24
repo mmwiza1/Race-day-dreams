@@ -63,10 +63,15 @@ internal fun gymTargetDescription(
 ): String {
     val target = slot.target() ?: return "Open · record the sets you choose"
     val measurement =
-        target.minimumReps()?.let { minimum ->
-            val maximum = target.maximumReps()
-            if (minimum == maximum) "$minimum reps" else "$minimum–$maximum reps"
-        }
+        target
+            .ladder()
+            .takeIf { it.isNotEmpty() }
+            ?.let { org.racedaydreams.domain.presentation.StrengthPrescriptionText.task(target) }
+            ?: target.calories()?.let { "$it calories" }
+            ?: target.minimumReps()?.let { minimum ->
+                val maximum = target.maximumReps()
+                if (minimum == maximum) "$minimum reps" else "$minimum–$maximum reps"
+            }
             ?: target.seconds()?.let { "${it}s per set" }
             ?: target.metres()?.let {
                 val basis =
@@ -86,7 +91,8 @@ internal fun gymTargetDescription(
                 " · ${gymNumber(it)} kg reference"
             else " · ${org.racedaydreams.domain.presentation.MassText.label(it, unit)} reference"
         } ?: ""
-    return "${target.sets()} × $measurement$effort$rest$reference"
+    val count = if (target.ladder().isEmpty()) "${target.sets()} × " else ""
+    return "$count$measurement$effort$rest$reference"
 }
 
 private fun gymNumber(value: Double): String =

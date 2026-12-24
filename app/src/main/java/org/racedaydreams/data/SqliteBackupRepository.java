@@ -493,9 +493,7 @@ public final class SqliteBackupRepository extends SqliteStoreAccess implements B
                     AndroidSeasonBackup.validate(
                             data.has("season") ? data.getJSONObject("season") : null),
                     AndroidStrengthGoals.validate(
-                            data.has("strengthGoals")
-                                    ? data.getJSONObject("strengthGoals")
-                                    : null),
+                            data.has("strengthGoals") ? data.getJSONObject("strengthGoals") : null),
                     AndroidStructureTemplates.validate(
                             data.has("structureTemplates")
                                     ? data.getJSONObject("structureTemplates")

@@ -19,7 +19,9 @@ object StrengthPrescriptionText {
                 )
         val lines = mutableListOf<String>()
         val task =
-            if (target.minimumReps() != null)
+            if (target.ladder().isNotEmpty()) "a ladder: ${ladder(target)} repetitions"
+            else if (target.calories() != null) "${target.calories()} machine calories"
+            else if (target.minimumReps() != null)
                 range(target.minimumReps()!!.toDouble(), target.maximumReps()!!.toDouble()) +
                     (if (target.maximumReps() == 1) " repetition" else " repetitions")
             else if (target.seconds() != null) duration(target.seconds()!!)
@@ -264,13 +266,27 @@ object StrengthPrescriptionText {
     @JvmStatic
     @JvmOverloads
     fun compactTarget(target: GymWorkoutDefinition.Target, exerciseId: String? = null): String {
-        val task =
-            if (target.minimumReps() != null) "${reps(target)} reps"
-            else if (target.seconds() != null) duration(target.seconds()!!)
-            else number(target.metres()!!) + " m" + distanceQualifier(exerciseId)
-        return "Target ${target.sets()} × $task" +
-            (compactEffort(target.effort())?.let { " · $it" } ?: "")
+        val effort = compactEffort(target.effort())?.let { " · $it" } ?: ""
+        if (target.ladder().isNotEmpty()) return "Target ladder ${ladder(target)} reps$effort"
+        return "Target ${target.sets()} × ${task(target, exerciseId)}$effort"
     }
+
+    /** 0.34: one effort of [target], without a number of sets: "10 reps", "30 seconds". */
+    @JvmStatic
+    @JvmOverloads
+    fun task(target: GymWorkoutDefinition.Target, exerciseId: String? = null): String =
+        when {
+            target.ladder().isNotEmpty() -> "ladder of ${ladder(target)} reps"
+            target.minimumReps() != null -> "${reps(target)} reps"
+            target.seconds() != null -> duration(target.seconds()!!)
+            target.calories() != null -> "${target.calories()} calories"
+            else -> number(target.metres()!!) + " m" + distanceQualifier(exerciseId)
+        }
+
+    /** "10, 8, 6, 8, 10". */
+    @JvmStatic
+    fun ladder(target: GymWorkoutDefinition.Target): String =
+        target.ladder().joinToString(", ") { it.repetitions.toString() }
 
     @JvmStatic
     fun compactEffort(effort: GymWorkoutDefinition.EffortRange?): String? =

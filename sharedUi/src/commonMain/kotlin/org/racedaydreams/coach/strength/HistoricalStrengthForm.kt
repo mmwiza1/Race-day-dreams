@@ -44,6 +44,50 @@ class HistoricalStrengthForm(
     var groups by mutableStateOf(existing)
         private set
 
+    /** 0.34: the blocks this workout was done in; empty for an ordinary one. */
+    var blocks by mutableStateOf(editing?.blocks().orEmpty())
+        private set
+
+    private val withoutBlock =
+        editing
+            ?.let { session ->
+                val owned = session.blocks().flatMap { it.setIds }.toSet()
+                existing.flatMap { group -> group.sets().map { it.id() } }.filter { it !in owned }
+            }
+            .orEmpty()
+            .toSet()
+
+    // A set taken out of a removed block does not join another one by itself.
+    private var released by mutableStateOf(emptySet<String>())
+
+    fun reconciledBlocks(): List<BlockRecord> =
+        HistoricalBlocks.reconciled(blocks, draftGroups(), withoutBlock + released)
+
+    /** Adds a block, or corrects the one with [id]. Returns what to correct, or null. */
+    fun saveBlock(id: String?, entry: PastBlockEntry): String? =
+        try {
+            val now = reconciledBlocks()
+            val record =
+                HistoricalBlocks.record(
+                    entry,
+                    now.firstOrNull { it.block.id == id },
+                    groups,
+                    now.filter { it.block.id != id },
+                    newId,
+                )
+            blocks =
+                if (id == null) now + record else now.map { if (it.block.id == id) record else it }
+            null
+        } catch (e: IllegalArgumentException) {
+            e.message ?: "Check this block."
+        }
+
+    fun removeBlock(id: String) {
+        val now = reconciledBlocks()
+        released = released + now.filter { it.block.id == id }.flatMap { it.setIds }
+        blocks = now.filter { it.block.id != id }
+    }
+
     var active by mutableStateOf(if (existing.isEmpty()) -1 else 0)
         private set
 
@@ -121,6 +165,7 @@ class HistoricalStrengthForm(
         get() =
             pendingEntry ||
                 draftGroups() != existing ||
+                blocks != editing?.blocks().orEmpty() ||
                 date != originalDate ||
                 notes != originalNotes ||
                 rpe != originalRpe ||
@@ -424,6 +469,7 @@ class HistoricalStrengthForm(
             sessionEffort,
             notes,
             kept,
+            reconciledBlocks(),
         )
     }
 
@@ -455,6 +501,7 @@ class HistoricalStrengthForm(
                     "editing" to editingSet?.toString().orEmpty(),
                     "dirty" to dirty.toString(),
                 ),
+            blocks,
         )
 
     fun restore(saved: HistoricalLogDraft.Snapshot) {
@@ -463,6 +510,8 @@ class HistoricalStrengthForm(
         notes = saved.notes
         rpe = saved.rpe
         groups = saved.groups
+        blocks = saved.blocks
+        released = emptySet()
         val current = saved.current
         exercise = current ?: definition(exercise.id()) ?: exercises.first()
         active = saved.active.takeIf { current != null && it in groups.indices } ?: -1
@@ -499,6 +548,7 @@ class HistoricalStrengthForm(
                 originalRpe,
                 if (existing.isEmpty()) -1 else 0,
                 existing.isNotEmpty(),
+                blocks = editing?.blocks().orEmpty(),
             )
         )
         notice = null

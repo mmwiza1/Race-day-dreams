@@ -129,6 +129,7 @@ import org.racedaydreams.domain.strength.*
                     badges = org.racedaydreams.coach.strength.pastSetBadges(pbsByWorkout[s.id()]),
                 )
             }
+            org.racedaydreams.coach.strength.WorkoutBlockResults(s.blocks())
             if(s.notes().isNotBlank())Text(s.notes())
             var editing by rememberSaveable(s.id()){mutableStateOf(sourceId==s.id())}
             TextButton(onClick={editing=!editing; if (editing) savedWorkout = false}){Text("Edit source workout")}

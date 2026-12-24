@@ -3,7 +3,6 @@ package org.racedaydreams.storage
 import kotlinx.serialization.json.*
 import org.racedaydreams.domain.strength.StructureTemplate
 import org.racedaydreams.storage.GymStoredJson.array
-import org.racedaydreams.storage.GymStoredJson.bool
 import org.racedaydreams.storage.GymStoredJson.child
 import org.racedaydreams.storage.GymStoredJson.fields
 import org.racedaydreams.storage.GymStoredJson.row
@@ -18,21 +17,23 @@ class SqliteStructureTemplates(private val database: SqlDatabase) {
             .map { StructureTemplateJson.template(GymStoredJson.read(it[0].sqlText())) }
             .sortedWith(compareBy({ it.name.lowercase() }, { it.id }))
 
-    fun save(template: StructureTemplate) = database.transaction {
-        val before = all()
-        require(before.any { it.id == template.id } || before.size < StructureTemplate.LIMIT) {
-            "You have ${StructureTemplate.LIMIT} saved structures. Remove one first."
+    fun save(template: StructureTemplate) =
+        database.transaction {
+            val before = all()
+            require(before.any { it.id == template.id } || before.size < StructureTemplate.LIMIT) {
+                "You have ${StructureTemplate.LIMIT} saved structures. Remove one first."
+            }
+            write(template)
         }
-        write(template)
-    }
 
     fun delete(id: String) =
         database.execute("DELETE FROM workout_structures WHERE id=?", listOf(SqlValue.Text(id)))
 
-    fun replaceFromBackup(templates: List<StructureTemplate>) = database.transaction {
-        database.execute("DELETE FROM workout_structures")
-        templates.forEach(::write)
-    }
+    fun replaceFromBackup(templates: List<StructureTemplate>) =
+        database.transaction {
+            database.execute("DELETE FROM workout_structures")
+            templates.forEach(::write)
+        }
 
     private fun write(template: StructureTemplate) =
         database.execute(
@@ -69,11 +70,10 @@ object StructureTemplateJson {
         put("structure", WorkoutStructureJson.structure(value.structure))
         put("createdAt", value.createdAt.toString())
         put("updatedAt", value.updatedAt.toString())
-        put("archived", value.archived)
     }
 
     fun template(row: JsonObject): StructureTemplate {
-        fields(row, "version", "id", "name", "structure", "createdAt", "updatedAt", "archived")
+        fields(row, "version", "id", "name", "structure", "createdAt", "updatedAt")
         version(row, 1)
         return StructureTemplate(
             text(row, "id", 256),
@@ -81,7 +81,6 @@ object StructureTemplateJson {
             WorkoutStructureJson.readStructure(child(row, "structure")),
             StoredInstant.parse(text(row, "createdAt", 64)),
             StoredInstant.parse(text(row, "updatedAt", 64)),
-            bool(row, "archived"),
         )
     }
 }
