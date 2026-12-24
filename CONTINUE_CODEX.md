@@ -20,12 +20,16 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.32 health intelligence, in progress
+## Current checkpoint — 0.32.0-test1 / 48 published
 
-- The owner authorised 16A–16F together, with merge and publication of 0.32.0-test1 / 48 once the mandatory checks pass. Branch
-  `feature/0.32-health-intelligence`, one draft PR, commits `[skip ci]` until 16F.
-- Plan and progress: `docs/health-intelligence-0.32/IMPLEMENTATION_PLAN.md`. **16A–16E done** in PR #98; 16F (validation, 47 → 48, merge, publish) is next.
-- Not in scope: 0.33 strength goals, 0.34 circuits, 0.35 HYROX. USER-BUG-001 stays open until the owner's phone confirms it.
+- **Finished.** Merged as `7be957244` (PR #98), published and verified 24 December 2026. Results, sizes and which tests were
+  reused: `docs/health-intelligence-0.32/PUBLICATION_EVIDENCE.md`. No 0.32 work is left to build.
+- **Authorised next, one small PR:** build once, verify and promote. Reuse the APK and both iPhone files already built and checked
+  on the PR when they are provably equivalent. No version change, no new publication of 0.32.
+- Waiting on the owner: physical-phone checks (`TEST_BUILD.md`), the GitHub About text, and one correction on the old 0.31 page.
+- **Lesson:** a renamed label breaks older on-screen tests. Search `app/src/androidTest`, `sharedUi/src/iosTest` and
+  `iosApp/UITests` for every label a change removes, and run `scripts/test-android-gate.py`, before asking for the full checks.
+- Not authorised: 0.33 strength goals, 0.34 circuits, 0.35 HYROX. USER-BUG-001 stays open until the owner's phone confirms it.
 
 ## Previous checkpoint — 0.31.1-test1 / 47 published
 
