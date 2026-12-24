@@ -82,8 +82,8 @@ def create_schema(connection, version=14, frozen=False):
 def migrate_to_latest(connection, target=14):
     old = connection.execute("PRAGMA user_version").fetchone()[0]
     # Match the Java preflight guard before running any intermediate DDL.
-    if target not in (14, 15, 16, 17, 18, 19, 20, 21) or old < 1 or old >= target:
-        raise ValueError("Only explicit upgrades to historical 14–20 or current 21 are supported")
+    if target not in (14, 15, 16, 17, 18, 19, 20, 21, 22) or old < 1 or old >= target:
+        raise ValueError("Only explicit upgrades to historical 14–21 or current 22 are supported")
     # SQLiteOpenHelper invokes the whole onUpgrade in one transaction. A failure
     # in the second migration must roll back the first migration as well.
     with connection:
@@ -463,7 +463,7 @@ class AnnotationMigrationSchemaTest(unittest.TestCase):
             db.close()
 
     def test_unsupported_source_and_target_paths_are_rejected_before_writes(self):
-        for source, target in ((0,6), (6,6), (99,6), (1,2), (2,2), (1,11), (2,11), (1,22), (2,22), (14,14)):
+        for source, target in ((0,6), (6,6), (99,6), (1,2), (2,2), (1,11), (2,11), (1,23), (2,23), (14,14)):
             with self.subTest(source=source, target=target):
                 db = self.make_v2()
                 try:
@@ -1217,6 +1217,26 @@ class SeasonSchemaTest(unittest.TestCase):
         with self.assertRaises(sqlite3.OperationalError):migrate_to_latest(db,21)
         self.assertEqual(20,db.execute('PRAGMA user_version').fetchone()[0])
         self.assertIsNone(db.execute("SELECT name FROM sqlite_master WHERE name='season_races'").fetchone());db.close()
+
+class HealthSignalSchemaTest(unittest.TestCase):
+    ROW=('rhr:a','RESTING_HR','2026-12-01','2026-12-01T06:00:00Z','2026-12-01T06:00:00Z',52.0,'watch','2026-12-01T07:00:00Z')
+    def test_every_supported_upgrade_keeps_readings_and_adds_empty_tables(self):
+        for old in range(1,22):
+            with self.subTest(old=old):
+                db=sqlite3.connect(':memory:');create_schema(db,old)
+                if old>=7:db.execute('INSERT INTO health_observations VALUES(?,?,?,?,?,?,?,?)',self.ROW);db.commit()
+                migrate_to_latest(db,22)
+                self.assertEqual(22,db.execute('PRAGMA user_version').fetchone()[0])
+                self.assertEqual([self.ROW] if old>=7 else [],db.execute('SELECT * FROM health_observations').fetchall())
+                for table in ('health_observation_details','health_import_state','health_exports'):self.assertEqual(0,db.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0])
+                self.assertEqual([],db.execute('PRAGMA foreign_key_check').fetchall())
+                self.assertEqual('ok',db.execute('PRAGMA integrity_check').fetchone()[0]);db.close()
+    def test_failed_migration_keeps_schema_twenty_one(self):
+        db=sqlite3.connect(':memory:');create_schema(db,21)
+        db.execute('CREATE TABLE health_exports (conflict TEXT)');db.commit()
+        with self.assertRaises(sqlite3.OperationalError):migrate_to_latest(db,22)
+        self.assertEqual(21,db.execute('PRAGMA user_version').fetchone()[0])
+        self.assertIsNone(db.execute("SELECT name FROM sqlite_master WHERE name='health_import_state'").fetchone());db.close()
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

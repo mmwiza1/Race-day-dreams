@@ -52,7 +52,7 @@ class HealthContextContractTest {
     @Test
     fun optionalMissingDataStaysUnknownAndDoesNotCreateAReadinessScore() {
         val trends = HealthIntelligence.evaluate(emptyList(), today)
-        assertEquals(4, trends.size)
+        assertEquals(5, trends.size)
         for (t in trends) {
             assertNull(t.recent())
             assertNull(t.baseline())

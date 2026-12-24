@@ -26,7 +26,8 @@ data class HealthContextSummary(
                 when (t.metric()!!) {
                     HealthIntelligence.Metric.SLEEP_MINUTES -> "Sleep"
                     HealthIntelligence.Metric.RESTING_HR -> "Resting heart rate"
-                    HealthIntelligence.Metric.HRV_RMSSD -> "Heart-rate variability"
+                    HealthIntelligence.Metric.HRV_RMSSD,
+                    HealthIntelligence.Metric.HRV_SDNN -> "Heart-rate variability"
                     HealthIntelligence.Metric.STEPS -> "General activity"
                 }
             val recent = t.recent()
@@ -39,7 +40,8 @@ data class HealthContextSummary(
                             "${minutes/60}h ${minutes%60}m"
                         }
                         HealthIntelligence.Metric.RESTING_HR -> "${roundedNanos(recent)} bpm"
-                        HealthIntelligence.Metric.HRV_RMSSD -> "${healthWhole(recent)} ms"
+                        HealthIntelligence.Metric.HRV_RMSSD,
+                        HealthIntelligence.Metric.HRV_SDNN -> "${healthWhole(recent)} ms"
                         HealthIntelligence.Metric.STEPS ->
                             "${healthGrouped(roundedNanos(recent))} steps/day"
                     }

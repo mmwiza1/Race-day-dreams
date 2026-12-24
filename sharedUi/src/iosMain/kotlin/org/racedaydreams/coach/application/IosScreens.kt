@@ -124,6 +124,7 @@ internal fun IosRouteScreen(
                 CoachButton("Body measurements and protein") { nav.open(IosRoute.Body) }
                 CoachButton("Your shoes") { nav.open(IosRoute.Shoes) }
                 IosHealthControls(session, services, bodyOnly = false)
+                CoachButton("Sleep, heart and activity readings") { nav.open(IosRoute.Health) }
             }
         }
         IosRoute.Widgets ->
@@ -141,6 +142,14 @@ internal fun IosRouteScreen(
                 save = { setups, saved -> session.services.settings.widgetSetups(setups, saved) },
                 back = nav::back,
             )
+        IosRoute.Health ->
+            AppleHealthOverview(
+                session,
+                state,
+                { nav.open(IosRoute.HealthDetail(it)) },
+                { nav.open(IosRoute.Body) },
+            )
+        is IosRoute.HealthDetail -> AppleHealthMeasure(session, state, route.measure)
         IosRoute.Shoes ->
             SharedShoesScreen(
                 state = state,
@@ -344,6 +353,7 @@ internal fun IosRouteScreen(
                     ProgressLink.PBS,
                     ProgressLink.WEEKLY_REVIEW,
                     ProgressLink.MILESTONES,
+                    ProgressLink.HEALTH,
                     ProgressLink.BODY_GUIDANCE,
                     ProgressLink.STRENGTH_ANALYTICS,
                 ),
@@ -363,6 +373,7 @@ internal fun IosRouteScreen(
                         ProgressLink.WEEKLY_REVIEW -> IosRoute.Weekly
                         ProgressLink.MILESTONES -> IosRoute.Achievements
                         ProgressLink.STRENGTH_ANALYTICS -> IosRoute.StrengthAnalytics
+                        ProgressLink.HEALTH -> IosRoute.Health
                         ProgressLink.HISTORY -> IosRoute.Calendar()
                         ProgressLink.BODY_WEIGHT,
                         ProgressLink.BODY_GUIDANCE -> IosRoute.Body

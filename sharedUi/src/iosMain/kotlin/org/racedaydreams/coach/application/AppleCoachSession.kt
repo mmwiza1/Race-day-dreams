@@ -6,6 +6,7 @@ import kotlinx.datetime.offsetAt
 import org.racedaydreams.coach.body.SharedBodyMeasurementsCoordinator
 import org.racedaydreams.coach.documents.AppleBackupDocuments
 import org.racedaydreams.coach.health.AppleHealthGateway
+import org.racedaydreams.coach.health.AppleHealthSignals
 import org.racedaydreams.coach.reminders.AppleCoachReminders
 import org.racedaydreams.coach.strength.*
 import org.racedaydreams.domain.time.LocalDate
@@ -29,6 +30,7 @@ private constructor(
     private val owner: CompletableJob,
     val services: SharedCoachApplicationServices<File>,
     val health: AppleHealthGateway,
+    val healthSignals: AppleHealthSignals,
     val body: SharedBodyMeasurementsCoordinator,
     val activities: SqliteActivities,
     val recording: AppleRunRecorder,
@@ -93,6 +95,7 @@ private constructor(
                         now,
                         newId,
                     )
+                val healthSignals = AppleHealthSignals(database, scope, now)
                 val body =
                     SharedBodyMeasurementsCoordinator(
                         SqliteBodyMeasurements(database, now, newId),
@@ -184,7 +187,7 @@ private constructor(
                         executions,
                         coaching,
                         activities,
-                        { emptyList() },
+                        healthSignals::recent,
                         SqlitePrimaryFocus(SqliteSettings(database))::load,
                         scope,
                         now,
@@ -230,6 +233,7 @@ private constructor(
                     owner,
                     services,
                     health,
+                    healthSignals,
                     body,
                     activities,
                     recording,

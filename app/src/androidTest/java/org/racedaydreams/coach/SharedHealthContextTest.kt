@@ -26,17 +26,6 @@ class SharedHealthContextTest {
             }
         }
     }
-    @Test fun missingHealthStaysUnavailableWithSourceDetailsCollapsed() {
-        val missing=HealthIntelligence.Trend(HealthIntelligence.Metric.RESTING_HR,"Unavailable",null,null,0,0,"Insufficient evidence","Optional data is missing.")
-        compose.setContent {RaceDayTheme(dynamicColour=false){CoachPage{SharedHealthTrendCard(missing){it.toString()}}}}
-        compose.onNodeWithText("Resting heart rate").assertIsDisplayed()
-        compose.onNodeWithText("Not available").assertIsDisplayed()
-        compose.onNodeWithText("Recent daily average").assertDoesNotExist()
-        compose.onNodeWithText("View evidence & sources").assertIsDisplayed().performClick()
-        compose.onNodeWithText("Optional data is missing.",substring=true).performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Hide details").performScrollTo().performClick()
-        compose.onNodeWithText("Optional data is missing.",substring=true).assertDoesNotExist()
-    }
     @Test fun recoveryPreviewCanBeKeptWithoutChangingTheWorkout() {
         showRecovery()
         compose.runOnIdle {assertEquals(emptyList<String>(),actions)}

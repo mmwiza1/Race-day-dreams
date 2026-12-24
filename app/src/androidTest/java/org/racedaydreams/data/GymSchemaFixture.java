@@ -26,7 +26,15 @@ final class GymSchemaFixture {
         }
     }
 
+    static void removeVersionTwentyTwoTables(SQLiteDatabase db) {
+        for (String table :
+                new String[] {
+                    "health_exports", "health_import_state", "health_observation_details"
+                }) db.execSQL("DROP TABLE " + table);
+    }
+
     static void removeVersionTwentyOneTables(SQLiteDatabase db) {
+        removeVersionTwentyTwoTables(db);
         for (String table :
                 new String[] {
                     "wellbeing_adjustments",

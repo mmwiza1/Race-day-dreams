@@ -60,5 +60,21 @@ fun NavGraphBuilder.progressGraph(
         }
     }
 
+    composable("progress/health") {
+        HealthOverviewScreen(
+            readState(),
+            model,
+            { nav.navigate("progress/health/${it.name}") },
+            { nav.navigate("progress/weight") },
+        )
+    }
+    composable("progress/health/{measure}") { entry ->
+        val measure =
+            org.racedaydreams.domain.health.HealthMeasure.entries.firstOrNull {
+                it.name == entry.arguments?.getString("measure")
+            }
+        if (measure != null) HealthMeasureScreen(measure, readState(), model)
+    }
+
     composable("shoes") { ShoesScreen(readState(), model) }
 }

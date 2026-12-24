@@ -40,7 +40,7 @@ object RecoveryCoaching {
         trend.metric() == HealthIntelligence.Metric.RESTING_HR &&
             trend.interpretation()!!.equals("Above recent personal baseline") ||
             (trend.metric() == HealthIntelligence.Metric.SLEEP_MINUTES ||
-                trend.metric() == HealthIntelligence.Metric.HRV_RMSSD) &&
+                trend.metric()?.variability == true) &&
                 trend.interpretation()!!.equals("Below recent personal baseline")
 
     data class Context(
@@ -83,7 +83,7 @@ object RecoveryCoaching {
                 sleep = true
                 reasons.add("Sleep duration is below your recent personal range.")
             }
-            if (t.metric() == HealthIntelligence.Metric.HRV_RMSSD && low) {
+            if (t.metric()?.variability == true && low) {
                 hrv = true
                 reasons.add("Comparable-source HRV is below your recent range.")
             }

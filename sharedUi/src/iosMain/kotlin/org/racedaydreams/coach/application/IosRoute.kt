@@ -235,6 +235,13 @@ sealed class IosRoute(
 
     data object Shoes : IosRoute("Your shoes", null, "SHOES")
 
+    // 0.32: Progress > Health and recovery.
+    data object Health :
+        IosRoute("Health and recovery", ColourDiscipline.PROGRESS, "HEALTH_OVERVIEW")
+
+    data class HealthDetail(val measure: org.racedaydreams.domain.health.HealthMeasure) :
+        IosRoute(measure.label, ColourDiscipline.PROGRESS, "HEALTH_DETAIL")
+
     companion object {
         /**
          * Every former `ApplePage` value, so a test can prove each still has a route. Kept as text
@@ -292,6 +299,9 @@ sealed class IosRoute(
                 // 0.31 additions, with no former page.
                 "WIDGETS",
                 "WIDGET_SETUP",
+                // 0.32 additions, with no former page.
+                "HEALTH_OVERVIEW",
+                "HEALTH_DETAIL",
             )
 
         /** One representative route per former page (arguments are sample values). */
@@ -342,6 +352,8 @@ sealed class IosRoute(
                 ClimbingProject("project"),
                 Widgets,
                 WidgetSetup("setup"),
+                Health,
+                HealthDetail(org.racedaydreams.domain.health.HealthMeasure.SLEEP_MINUTES),
             )
     }
 }

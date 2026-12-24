@@ -50,6 +50,27 @@ class CoachViewModel(application: Application, private val savedState: SavedStat
     val settings = services.settings
     val healthOperations = services.health
     val health = services.healthGateway
+    /** Optional sleep, heart, fitness, activity and body readings (0.32). */
+    val healthSignals =
+        org.racedaydreams.coach.health.SharedHealthSignalsCoordinator(
+            org.racedaydreams.storage.SqliteHealthSignals(
+                org.racedaydreams.data.AndroidSqlConnection.forApplication(application)
+            ),
+            { store ->
+                org.racedaydreams.health.signals.HealthSignalImport(
+                    org.racedaydreams.health.signals.HealthConnectSignalSource({
+                        androidx.health.connect.client.HealthConnectClient.getOrCreate(application)
+                    }),
+                    store,
+                    java.time.Instant::now,
+                    androidZone,
+                )
+            },
+            { health.availability() == org.racedaydreams.health.HealthAvailability.AVAILABLE },
+            viewModelScope,
+            java.time.Instant::now,
+            androidZone,
+        )
     private var draftJob: Job? = null
     private var draftWritesSuspended = false
 
@@ -338,3 +359,7 @@ class CoachViewModel(application: Application, private val savedState: SavedStat
     fun saveReminderPreferences(preferences: ReminderPreferences) =
         settings.saveReminderPreferences(preferences.shared())
 }
+
+/** The phone's current time zone, asked each time so travel is followed. */
+internal val androidZone =
+    org.racedaydreams.domain.time.LocalZone { java.time.ZoneId.systemDefault().rules.getOffset(it) }

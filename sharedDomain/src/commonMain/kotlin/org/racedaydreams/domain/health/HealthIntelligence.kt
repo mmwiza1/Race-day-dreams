@@ -1,10 +1,7 @@
 package org.racedaydreams.domain.health
 
 import kotlin.jvm.JvmStatic
-import kotlin.math.abs
-import kotlin.math.max
 import org.racedaydreams.domain.coaching.coachingReadOnlyList
-import org.racedaydreams.domain.coaching.coachingSum
 import org.racedaydreams.domain.time.*
 
 /** Original source-specific personal context, never a medical or readiness score. */
@@ -14,6 +11,11 @@ object HealthIntelligence {
         RESTING_HR,
         HRV_RMSSD,
         STEPS,
+        /** Apple's method (0.32): never compared or combined with [HRV_RMSSD]. */
+        HRV_SDNN;
+
+        val variability: Boolean
+            get() = this == HRV_RMSSD || this == HRV_SDNN
     }
 
     data class Observation(
@@ -46,9 +48,7 @@ object HealthIntelligence {
             ) {
                 "Invalid health observation"
             }
-            require(
-                !((metric == Metric.RESTING_HR || metric == Metric.HRV_RMSSD) && value == 0.0)
-            ) {
+            require(!((metric == Metric.RESTING_HR || metric.variability) && value == 0.0)) {
                 "Missing is not zero"
             }
         }
@@ -103,7 +103,9 @@ object HealthIntelligence {
             "Trend[metric=$metric, source=$source, recent=$recent, baseline=$baseline, recentDays=$recentDays, referenceDays=$referenceDays, interpretation=$interpretation, limitation=$limitation]"
     }
 
-    /** Latest source wins; reference excludes recent seven days and never combines sources. */
+    /**
+     * Latest source wins; the reference excludes the last 7 days and sources are never combined.
+     */
     @JvmStatic
     fun evaluate(input: List<Observation>, today: LocalDate): List<Trend> {
         val out = mutableListOf<Trend>()
@@ -133,6 +135,7 @@ object HealthIntelligence {
                 )
                 continue
             }
+            // The newest source only: after a change of device, coaching waits for a new baseline.
             val source = rows.first().source()
             val days = mutableMapOf<LocalDate, Observation>()
             for (row in rows) if (row.source() == source) {
@@ -148,23 +151,19 @@ object HealthIntelligence {
             )
                 recent.add(row.value())
             else base.add(row.value())
-            val r = average(recent)
-            val b = average(base)
-            var state = "Insufficient evidence"
-            if (recent.size >= 4 && base.size >= 14 && b != null && b > 0) {
-                val spread = average(base.map { abs(it - b) }) ?: 0.0
-                val threshold =
-                    max(
-                        spread * 1.5,
-                        b *
-                            (if (metric == Metric.HRV_RMSSD) 0.15
-                            else if (metric == Metric.STEPS) 0.25 else 0.08),
-                    )
-                state =
-                    if (abs(r!! - b) <= threshold) "Within recent personal range"
-                    else if (r > b) "Above recent personal baseline"
-                    else "Below recent personal baseline"
-            }
+            val r = PersonalRange.median(recent)
+            val b = PersonalRange.median(base)
+            val noise = if (metric.variability) 0.15 else if (metric == Metric.STEPS) 0.25 else 0.08
+            val range = PersonalRange.of(base, noise)
+            val state =
+                if (range == null || r == null || recent.size < PersonalRange.MINIMUM_RECENT)
+                    "Insufficient evidence"
+                else
+                    when (range.standing(r)) {
+                        PersonalRange.Standing.ABOVE -> "Above recent personal baseline"
+                        PersonalRange.Standing.BELOW -> "Below recent personal baseline"
+                        else -> "Within recent personal range"
+                    }
             out.add(
                 Trend(
                     metric,
@@ -174,13 +173,10 @@ object HealthIntelligence {
                     recent.size,
                     base.size,
                     state,
-                    "7-day trend / preceding 28-day reference; at least 4 and 14 measured days required. Source changes are not combined. Supporting context, not diagnosis.",
+                    "Middle value of the last 7 days / preceding 28 days; at least 4 and 14 measured days required. Source changes are not combined. Supporting context, not diagnosis.",
                 )
             )
         }
         return coachingReadOnlyList(out)
     }
-
-    private fun average(values: List<Double>): Double? =
-        if (values.isEmpty()) null else coachingSum(values) / values.size.toDouble()
 }

@@ -17,7 +17,7 @@ import org.racedaydreams.domain.health.*
             val high=base.size>=6&&recent.all{it.distanceMetres()!=null}&&base.all{it.distanceMetres()!=null}&&recent.sumOf{it.distanceMetres()?:0.0}>base.sumOf{it.distanceMetres()?:0.0}/4*1.25
             val hard=recent.count{(it.rpe()?:0.0)>=8}>=3
             val lower=state.strengthSessions.any{it.startedAt().isAfter(Instant.now().minus(Duration.ofHours(36)))&&org.racedaydreams.domain.strength.StrengthAnalytics.context(it).lowerBody()==org.racedaydreams.domain.strength.StrengthAnalytics.Involvement.HIGH}
-            RecoveryCoaching.evaluate(HealthIntelligence.evaluate(org.racedaydreams.data.HealthIntelligenceStore(context).recent(today),today),high,hard,lower)
+            RecoveryCoaching.evaluate(HealthIntelligence.evaluate(org.racedaydreams.storage.SqliteHealthSignals(org.racedaydreams.data.AndroidSqlConnection.forApplication(context)).recent(today),today),high,hard,lower)
         }
     }
     val r=recovery?:return
