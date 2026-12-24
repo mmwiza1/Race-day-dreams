@@ -33,7 +33,7 @@ class EvidenceTest(unittest.TestCase):
     def test_documents_and_screenshots_do_not_matter(self):
         for suite in (IOS, DROID):
             self.assertEqual([], differs(suite, 'docs/screenshots/home.png', 'docs/a/B.md', 'CONTINUE_CODEX.md',
-                                         'scripts/test-evidence.py'))
+                                         'scripts/test-evidence.py', 'scripts/release-notes.py'))
 
     def test_source_dependencies_resources_and_test_inputs_always_matter(self):
         shared = (
@@ -43,7 +43,8 @@ class EvidenceTest(unittest.TestCase):
             'gradle.properties', 'app/build.gradle', 'sharedUi/build.gradle',         # build files
             'sharedUi/src/commonMain/composeResources/drawable/a.webp',               # resources
             'sharedDomain/src/jvmTest/resources/simulation.tsv',                      # fixtures
-            'scripts/upgrade-fixture.json', 'scripts/retry.sh', 'config/android-signing-certificate.sha256',
+            'scripts/upgrade-fixture.json', 'scripts/retry.sh', 'scripts/release-notes-other.py',
+            'scripts/development-assets.py', 'config/android-signing-certificate.sha256',
             'THIRD_PARTY.md', 'app/README.md', 'something-new.json',
         )
         for suite in (IOS, DROID):

@@ -214,8 +214,10 @@ backup/reinstall/restore path above.
 
 - Version: {name} / versionCode {code}
 - Commit: `{commit}`
-- [Verified CI run]({run_url}): domain/schema checks, Android build/lint,
-  API 28/35/36 instrumentation and authentic screenshot capture completed before publication.
+- [Publishing run]({run_url}): built, signed and checked the published files, and tested the update from
+  the previous version.
+- Android 9, 15 and 16, shared code and backup tests passed in that run or, when no Android source or test
+  changed since, in the earlier run named by its `release-ready` job.
 - Physical Galaxy S24 acceptance remains a separate human checklist in TEST_BUILD.md;
   emulator success does not establish outdoor GNSS, BLE, audio or battery behaviour.
 '''

@@ -5,6 +5,9 @@
 | `830bf263b`, run 51441905176 and 51441905116 | **Failed.** Android 9 passed in full and Android 16 passed its device tests. Two causes, both fixed in `eef132157` |
 
 | `cf435ef4f`, run 51450432393 and 51450432508 | **Failed** on Android 9: a saved gym programme could not be read back. Fixed as below |
+| `3279ea289`, runs 51467688216 and 51467688120 | **Passed in full.** Android 9 and 16: 1,021 tests each, 1 skipped by design. Android 15: the full suite, upgrade check and 975 tests on the optimised release. iPhone: Native tests, 36 on-screen tests, and both iPhone files |
+
+After that run only documents, the refreshed screenshots and the release-page text (`release-notes.py`) changed.
 
 **A fault already in published versions**
 

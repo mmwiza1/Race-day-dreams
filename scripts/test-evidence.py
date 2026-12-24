@@ -23,6 +23,8 @@ DOCUMENTS = (
     # Shown inside the app, so not every root document is harmless.
     re.compile(r'(?!THIRD_PARTY\.md$)[^/]+\.md'),
     re.compile(r'scripts/(test-)?test-evidence\.py'),
+    # Writes the release page only. Its own test runs in release-ready every time.
+    re.compile(r'scripts/(test-)?release-notes\.py'),
 )
 ANDROID, MULTIPLATFORM = '.github/workflows/android.yml', '.github/workflows/multiplatform.yml'
 

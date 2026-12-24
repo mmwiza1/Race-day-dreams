@@ -83,6 +83,7 @@ is on a short list that cannot affect that suite. A new kind of file counts as a
 | `ios` | iPhone Native tests, simulator start and on-screen tests | Documents, `android.yml` |
 | `android` | Android 9, 15 and 16, optimised release, shared Kotlin, coaching simulations, database, backup and screenshots | Documents, iPhone-only source |
 
+- `scripts/release-notes.py` counts as a document: it writes the release page only, and its own test runs every time.
 - `THIRD_PARTY.md` is shown in the app, so it counts as source. Workflow files are compared job by job.
 - **14 days:** GitHub updates its runner and emulator images under the same name. Two weeks is longer than any release
   has waited to merge and short enough to notice such a change. After that, everything runs again.
