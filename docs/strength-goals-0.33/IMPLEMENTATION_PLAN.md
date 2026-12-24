@@ -7,7 +7,7 @@ mandatory checks pass. No approval stops between checkpoints. `[skip ci]` until 
 |---|---|---|
 | 17A | Research, audit, architecture | Done: `17A-RESEARCH-AND-ARCHITECTURE.md` |
 | 17B | Goal model, storage (schema 23, backup 16), feasibility | Done |
-| 17C | Specialist policies in both existing builders, beginner correction | Next |
+| 17C | Specialist policies in both existing builders, beginner correction | Done |
 | 17D | Progression, plateau, achievement, running, bouldering, Gym Now | |
 | 17E | Goal screens inside Strength and Progress, both platforms | |
 | 17F | Before and after simulations, regressions, consolidated validation | |
@@ -27,3 +27,20 @@ Not in scope: circuits, supersets, rep ladders, multi-metric logging (0.34) and 
 - Schema 23 adds `strength_goals`; backup 16 adds the `strengthGoals` section. Older backups restore with no goals.
 - Update test: 0.32 has no goal table, so the signed 48 to 49 update can only prove that none is invented and that one can be saved.
   The seeded goals are carried from the next release onwards.
+
+## 17C: programmes that follow a goal
+
+- `StrengthGoalPolicy` is one object used by the six-week builder, the dated builder and Gym Now. Without an active goal the
+  output is identical (`noGoalAndAnEmptyPolicyGiveTheSameProgramme`).
+- The main goal's exercise is practised twice a week when two sessions can hold it, first in the session; other goals once. It
+  replaces the exercise that trained the same movement, so sessions do not grow.
+- Doses by goal: maximum strength 3 to 5 repetitions with a second day of 5 to 8, never a single; weight for repetitions uses its
+  own count plus a shorter, heavier day; bodyweight, endurance and holds stay at about half to eight tenths of the recent best.
+  Effort never passes the builder's own limit, and no weight is invented.
+- Muscle goals add direct work after the main lifts and say plainly when none fits. Climbing support keeps one pull a session and
+  drops grip and biceps extras. Maintenance is two sets at the usual effort.
+- `StrengthGoalConflicts` explains competing goals, races, running first and climbing. It changes nothing.
+- Beginner correction: a suitable horizontal press replaces an unsuitable overhead press, and an optional extra above the
+  athlete's level is left out. The recorded eligibility list was regenerated for this reason only.
+- Comparison: `StrengthGoal033SimulationTest`, 5,760 weeks. No session passed the chosen time. Chest and triceps goals miss a
+  muscle in 108 of 480 weeks, hamstrings and calves in 322; most are kits or levels with no suitable direct hamstring exercise.

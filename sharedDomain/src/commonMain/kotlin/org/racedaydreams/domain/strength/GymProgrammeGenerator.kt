@@ -27,6 +27,7 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
         actual: List<StrengthSession>,
         favourites: Set<String> = emptySet(),
         excluded: Set<String>? = emptySet(),
+        goals: StrengthGoalPolicy = StrengthGoalPolicy.NONE,
     ): GymProgramme {
         if (excluded == null) throw NullPointerException("exercise exclusions")
         val sessions = mutableListOf<GymProgramme.Session>()
@@ -37,6 +38,7 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
         val plans = mutableListOf<SessionPlan>()
         var lowerSessionOrdinal = 0
         val templateOrdinals = mutableMapOf<String, Int>()
+        val placements = placements(settings, excluded, oneOffEquipment, goals, tradeoffs)
         for (i in 0 until settings.frequency()) {
             val template = template(settings.frequency(), i)
             val lowerTemplate = template == "Lower" || template == "Full body"
@@ -51,6 +53,8 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                     favourites,
                     excluded,
                     oneOffEquipment,
+                    goals,
+                    placements[i],
                 )
             val exercises = built.exercises
             tradeoffs.addAll(built.notes)
@@ -67,6 +71,8 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                                     favourites,
                                     excluded,
                                     oneOffEquipment,
+                                    goals,
+                                    placements[i],
                                 )
                                 .exercises
                         }
@@ -86,6 +92,10 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                                     favourites,
                                     excluded,
                                     oneOffEquipment,
+                                    goals,
+                                    placements[i].filterNot {
+                                        StrengthGoalPolicy.lowerBody(it.exerciseId)
+                                    },
                                 )
                                 .exercises
                         }
@@ -104,6 +114,9 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                     built.compact,
                 )
             )
+        }
+        goals.missingMuscles(plans.flatMap { p -> p.exercises.map { it.exerciseId() } })?.let {
+            tradeoffs.add(it)
         }
         for ((index, plan) in plans.withIndex()) {
             shortfallReason(settings, plan.candidates, plan.exercises, plan.compact)?.let {
@@ -595,6 +608,8 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
             favourites: Set<String>,
             excluded: Set<String>,
             oneOffEquipment: Set<Equipment>?,
+            goals: StrengthGoalPolicy = StrengthGoalPolicy.NONE,
+            placements: List<StrengthGoalPolicy.Placement> = emptyList(),
         ): Built {
             val selection =
                 ProgrammeSlots.select(
@@ -610,15 +625,30 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                 "No suitable exercise fits your equipment and exclusions. Review these preferences; existing programmes are unchanged."
             }
             val compact = ProgrammeSlots.compact(settings, sessionOrdinal, lowerSessionOrdinal)
+            val ids =
+                goals.arrange(
+                    selection.slots.map { it.second },
+                    placements,
+                    when (template) {
+                        "Full body" -> null
+                        else -> template == "Lower"
+                    },
+                ) { area ->
+                    StrengthGoalPolicy.directExercise(area, settings.experience()) {
+                        ProgrammeSlots.eligible(it, settings, excluded, oneOffEquipment)
+                    }
+                }
             return Built(
                 prescriptionsForIds(
                     settings,
-                    selection.slots.map { it.second },
+                    ids,
                     favourites,
                     compact = compact,
+                    goals = goals,
+                    placements = placements,
                 ),
                 selection.notes,
-                selection.slots.map { it.second }.toSet().size,
+                ids.toSet().size,
                 compact,
             )
         }
@@ -638,6 +668,8 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
             favourites: Set<String>,
             conservativeTimeBudget: Boolean = false,
             compact: Boolean = false,
+            goals: StrengthGoalPolicy = StrengthGoalPolicy.NONE,
+            placements: List<StrengthGoalPolicy.Placement> = emptyList(),
         ): List<GymProgramme.Prescription> {
             var sets =
                 if (
@@ -652,6 +684,7 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
             )
                 sets = 2
             if (settings.minutes() <= 20 || compact) sets = minOf(sets, 2)
+            if (goals.maintenance) sets = minOf(sets, StrengthGoalPolicy.MAINTENANCE_SETS)
             val out = mutableListOf<GymProgramme.Prescription>()
             val budget =
                 (settings.minutes() * 60 * (if (conservativeTimeBudget) 0.95 else 1.0)).toInt()
@@ -661,7 +694,12 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
             var used = ProgrammeTime.warmUpSeconds(settings.minutes())
             for (id in ids.toSet()) {
                 if (out.size >= exerciseCap) break
-                val prescription = prescription(settings, id, sets, favourites)
+                val prescription =
+                    prescription(settings, id, sets, favourites).let { usual ->
+                        placements
+                            .firstOrNull { it.exerciseId == id }
+                            ?.let { goalPrescription(settings, usual, goals, it) } ?: usual
+                    }
                 val cost = ProgrammeTime.exerciseSeconds(prescription)
                 if (used + cost > budget && out.isNotEmpty()) continue
                 if (out.sumOf { it.sets() } + prescription.sets() > setCap) break
@@ -671,7 +709,7 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
             // 0.28 PA26-002: fill remaining time with extra sets of the exercises already chosen,
             // main lifts first, within the per-exercise and per-session limits. Never adds
             // exercises, repeats movements or conditioning, and never exceeds the requested time.
-            if (!compact && settings.minutes() > 20) {
+            if (!compact && settings.minutes() > 20 && !goals.maintenance) {
                 var changed = true
                 while (changed) {
                     changed = false
@@ -702,6 +740,74 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                 }
             }
             return Immutable.copyList(out)
+        }
+
+        private fun goalPrescription(
+            settings: GymProgramme.Settings,
+            usual: GymProgramme.Prescription,
+            goals: StrengthGoalPolicy,
+            placement: StrengthGoalPolicy.Placement,
+        ): GymProgramme.Prescription {
+            val dose =
+                goals.dose(
+                    placement,
+                    settings.experience() == GymProgramme.Experience.BEGINNER,
+                    null,
+                    usual.minimumRpe(),
+                    usual.maximumRpe(),
+                ) ?: return usual
+            return GymProgramme.Prescription(
+                usual.exerciseId(),
+                usual.sets(),
+                dose.minimumReps ?: 0,
+                dose.maximumReps ?: 0,
+                dose.seconds,
+                null,
+                dose.minimumRpe,
+                dose.maximumRpe,
+                dose.restSeconds,
+                goals.reason(placement),
+            )
+        }
+
+        /** Which weekly session practises which goal exercise. */
+        private fun placements(
+            settings: GymProgramme.Settings,
+            excluded: Set<String>,
+            oneOffEquipment: Set<Equipment>?,
+            goals: StrengthGoalPolicy,
+            notes: MutableCollection<String>,
+        ): List<List<StrengthGoalPolicy.Placement>> {
+            if (goals.isEmpty) return List(settings.frequency()) { emptyList() }
+            var lower = 0
+            val shapes =
+                (0 until settings.frequency()).map { index ->
+                    val template = template(settings.frequency(), index)
+                    val ordinal = if (template == "Lower" || template == "Full body") lower++ else 0
+                    StrengthGoalPolicy.Shape(
+                        ProgrammeSlots.template(template, settings, index, ordinal)
+                            .flatMap { it.roles }
+                            .toSet(),
+                        when (template) {
+                            "Full body" -> null
+                            else -> template == "Lower"
+                        },
+                    )
+                }
+            notes += goals.notes(settings.frequency())
+            return goals.place(
+                shapes,
+                {
+                    it !in excluded &&
+                        available(it, settings.equipment()) &&
+                        ExerciseMetadataCatalog.find(it)
+                            ?.equipment()
+                            ?.availableWith(
+                                oneOffEquipment ?: GymNowWorkouts.capabilities(settings.equipment())
+                            ) == true
+                },
+                notes,
+            )
         }
 
         /**

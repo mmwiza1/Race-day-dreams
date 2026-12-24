@@ -28,6 +28,7 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
   `StrengthRecords` and the progression advisor; one goal policy feeds both existing programme builders.
 - **17B done:** goal model, comparable evidence, feasibility, schema 23 and backup 16 (`StrengthGoal*.kt`,
   `SqliteStrengthGoals`, `AndroidStrengthGoals`). Android instrumentation and iPhone tests for them run in the final CI phase.
+- **17C done:** `StrengthGoalPolicy` shapes both builders and Gym Now; `StrengthGoalConflicts` explains trade-offs.
 - Not in scope: 0.34 circuits and multi-metric logging, 0.35 HYROX coaching.
 
 ## Previous checkpoint — 0.32.0-test1 / 48 published
