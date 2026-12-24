@@ -10,7 +10,7 @@ mandatory checks pass. No approval stops between checkpoints. `[skip ci]` until 
 | 16C | Health and recovery inside Progress | Done: same document |
 | 16D | Baselines, patterns, choices the runner can undo, simulation | Done: `16D-BASELINES-AND-COACHING.md` |
 | 16E | Write-back with corrections and deletions, diagnostics | Done: `16E-ADDING-WORKOUTS.md` |
-| 16F | Validation, signed 47 → 48, merge, publish | Next |
+| 16F | Validation, signed 47 → 48, merge, publish | Done: `PUBLICATION_EVIDENCE.md` |
 
 ## Design
 
