@@ -164,6 +164,12 @@ safe places.** If it is lost, no future build can update existing installations 
 leaks, someone else could sign an update. Rotating the key later needs Android key rotation (APK
 Signature Scheme v3 lineage) and a deliberate plan; do not replace the key.
 
+### Which build is signed
+
+The publish job signs an unsigned APK that this repository's CI built and tested, either in the same run or in the pull request
+run it was promoted from ([rules](DEVELOPMENT_WORKFLOW.md#reusing-release-files)). Pull requests never receive the key. `commit` in
+the update manifest is the commit inside the APK, which can be the pull request's commit rather than the merge.
+
 ## Moving from an older test build (one time)
 
 Every installation from a build before the release key — all builds up to and including

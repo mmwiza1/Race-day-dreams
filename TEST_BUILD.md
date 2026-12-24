@@ -744,7 +744,7 @@ with an Apple development team.
 
 Every verified `main` build publishes two **unsigned developer/test** iOS downloads on the
 [Latest Development Build](https://github.com/mmwiza1/Race-day-dreams/releases/tag/development)
-release, from the same commit and CI run as the Android APK. They are not App Store, TestFlight or
+release, with the Android APK. The build information file names the commit and CI run of each. They are not App Store, TestFlight or
 consumer-installable builds. Verify each ZIP against its `.sha256` file and
 `Race-Day-Dreams-latest-build-info.txt` (version, source commit, run, SHA-256 of every binary).
 

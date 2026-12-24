@@ -18,14 +18,21 @@ jobs:
     # Cheap checks first: a version that differs somewhere or release notes that cannot be published
     # stop the run here, before any emulator or Mac is used.
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
     outputs:
       reuse: ${{ steps.evidence.outputs.reuse }}
+      android: ${{ steps.promote.outputs.android }}
+      ios: ${{ steps.promote.outputs.ios }}
+      provenance: ${{ steps.promote.outputs.provenance }}
     steps:
       - uses: actions/checkout@v5
       - name: Check the version, release notes and publishing scripts
         run: |
           python3 scripts/test-test-evidence.py
+          python3 scripts/test-release-artifacts.py
           python3 scripts/test-showcase.py
           python3 scripts/app-version.py --check
           python3 scripts/test-release-tools.py
@@ -41,14 +48,64 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/test-evidence.py --suite android --repository "$GITHUB_REPOSITORY"
+      - name: Look for release files already built from the same source
+        # Owner policy: build once, verify and promote. Only main looks. Each platform is decided on its
+        # own, and any doubt builds it again. This job has no signing key and cannot write to the release.
+        id: promote
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 scripts/release-artifacts.py --promote --repository "$GITHUB_REPOSITORY" --commit "$GITHUB_SHA" --run-url "$RUN_URL" --directory build/promoted
+      - name: Keep the promoted Android app in this run
+        if: steps.promote.outputs.android == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Race-Day-Dreams-release-api-35
+          path: build/promoted/Race-Day-Dreams-release-api-35/
+          if-no-files-found: error
+          overwrite: true
+      - name: Keep the promoted upgrade test data in this run
+        if: steps.promote.outputs.android == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: upgrade-seed-api-35
+          path: build/promoted/upgrade-seed-api-35/
+          if-no-files-found: error
+          overwrite: true
+      - name: Keep the promoted R8 mapping in this run
+        if: steps.promote.outputs.android == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Race-Day-Dreams-release-mapping-api-35
+          path: build/promoted/Race-Day-Dreams-release-mapping-api-35/
+          if-no-files-found: error
+          overwrite: true
+      - name: Keep the promoted iPhone files in this run
+        if: steps.promote.outputs.ios == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: experimental-ios-device-unsigned
+          path: build/promoted/experimental-ios-device-unsigned/
+          if-no-files-found: error
+          overwrite: true
+      - name: Keep the promoted iOS Simulator app in this run
+        if: steps.promote.outputs.ios == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-simulator-universal-unsigned
+          path: build/promoted/ios-simulator-universal-unsigned/
+          if-no-files-found: error
+          overwrite: true
 
   build:
-    # With reused evidence only API 35 remains: it builds the published APK from this exact commit,
-    # checks it is not debuggable and proves the in-place upgrade. Without evidence all three run.
+    # Not needed when release-ready promoted the APK a pull request built and tested from the same source.
+    # With reused tests but no reusable APK only API 35 remains: it builds the published APK, checks it
+    # is not debuggable and proves the in-place upgrade. Without either, all three run.
     needs: release-ready
     # Draft PRs use the focused shared Android/iOS checks in multiplatform.yml. Ready PRs (every
     # new commit), merged main and version tags always run this complete unfiltered matrix.
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    if: needs.release-ready.outputs.android != 'true' && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -56,6 +113,10 @@ jobs:
         api-level: ${{ fromJSON(needs.release-ready.outputs.reuse == 'true' && '[35]' || '[28,35,36]') }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          # The real pull request commit, not GitHub's temporary merge commit: these files may be
+          # promoted after the merge, and the commit recorded inside them must stay findable.
+          ref: ${{ github.event.pull_request.head.sha }}
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -388,13 +449,22 @@ jobs:
     # directly instead.
     if: github.event_name == 'push'
     uses: ./.github/workflows/multiplatform.yml
+    with:
+      promoted_ios_files: ${{ needs.release-ready.outputs.ios == 'true' }}
     permissions:
       contents: read
       pull-requests: read
 
   publish-test-release:
-    needs: [build, guidance-completeness, formatting, apple]
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    needs: [release-ready, build, guidance-completeness, formatting, apple]
+    # Every job must pass. The one exception is the Android build, and only when its files were promoted.
+    if: >-
+      !cancelled() && github.event_name == 'push' &&
+      (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) &&
+      needs.release-ready.result == 'success' && needs.guidance-completeness.result == 'success' &&
+      needs.formatting.result == 'success' && needs.apple.result == 'success' &&
+      (needs.build.result == 'success' ||
+      (needs.build.result == 'skipped' && needs.release-ready.outputs.android == 'true'))
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -414,7 +484,8 @@ jobs:
           python3 scripts/verify-dream-screenshots.py docs/screenshots
       - uses: actions/download-artifact@v4
         with:
-          # The non-debuggable release build from the gated API 35 job (audit D-3), never the debug APK.
+          # The non-debuggable release build from a gated API 35 job (audit D-3), never the debug APK.
+          # release-ready puts promoted files in this run under the same names.
           name: Race-Day-Dreams-release-api-35
           path: build/verified-apk
       - uses: actions/download-artifact@v4
@@ -430,6 +501,15 @@ jobs:
         with:
           name: ios-simulator-universal-unsigned
           path: build/verified-ios/ios-simulator
+      - name: Require the recorded commit and version inside every file
+        # Built here or promoted, each file must name the commit recorded for it. Nothing is rewritten.
+        env:
+          PROVENANCE: ${{ needs.release-ready.outputs.provenance }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 scripts/release-artifacts.py --verify --commit "$GITHUB_SHA" --run-url "$RUN_URL" \
+            --apk build/verified-apk/app-release-unsigned.apk --ios-device build/verified-ios/iphoneos-unsigned \
+            --ios-simulator build/verified-ios/ios-simulator --provenance build/provenance.json
       - name: Sign the verified APK with the release key when configured
         id: sign
         # Secrets reach only this publish job, which runs on pushes to main and version tags, never on
@@ -486,7 +566,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Verify the authentic signed in-place upgrade before publication
         # 0.23 Part 6E: install the published APK on an emulator, seed representative user data
-        # (written by this run's API 35 upgrade-path seeding test and first opened by the published
+        # (written by the API 35 upgrade-path seeding test of the run that built the APK and first opened by the published
         # build), then update in place to the exact signed file below and check data, settings and launch.
         # A failure fails this job before the publish step, so nothing is published or replaced.
         timeout-minutes: 30
@@ -512,6 +592,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          built_from() { python3 -c 'import json,sys; print(json.load(open("build/provenance.json"))[sys.argv[1]]["build_commit"])' "$1"; }
+          android_commit=$(built_from android)
+          ios_commit=$(built_from ios)
           version=$(python3 -c "import re;print(re.search(r\"versionName\\s+'([^']+)'\",open('app/build.gradle').read()).group(1))")
           code=$(python3 -c "import re;print(re.search(r'versionCode\s+(\d+)',open('app/build.gradle').read()).group(1))")
           apk="Race-Day-Dreams-$version.apk"
@@ -536,20 +619,20 @@ jobs:
                 gh release download development --pattern Race-Day-Dreams-latest-update.json --dir build/live-manifest --clobber
               fi
               python3 scripts/development-assets.py --update-manifest "build/public-assets/$apk" --version "$version" \
-                --version-code "$code" --commit "$BUILD_SHA" --pin config/android-signing-certificate.sha256 \
+                --version-code "$code" --commit "$android_commit" --pin config/android-signing-certificate.sha256 \
                 --live-manifest build/live-manifest/Race-Day-Dreams-latest-update.json --directory build/public-assets
             fi
-            # Unsigned iOS developer/test builds from the same run: each must carry this exact commit,
+            # Unsigned iOS developer/test builds: each must carry the commit recorded for them,
             # bundle version and build number before it can replace the rolling iOS downloads.
             for kind in ios-simulator iphoneos-unsigned ipa ipa-widgets; do
               # Both .ipa files come from the same verified iPhone build artifact.
               source_dir="build/verified-ios/$kind"
               case "$kind" in ipa|ipa-widgets) source_dir=build/verified-ios/iphoneos-unsigned ;; esac
               python3 scripts/development-assets.py --prepare-ios "$source_dir" --kind "$kind" \
-                --version "$version" --version-code "$code" --commit "$BUILD_SHA" --directory build/public-assets
+                --version "$version" --version-code "$code" --commit "$ios_commit" --directory build/public-assets
             done
             python3 - "$version" "$code" "$BUILD_SHA" "$BUILD_URL" "$certificate" <<'PYINFO'
-          import importlib.util, sys
+          import importlib.util, json, sys
           from pathlib import Path
           spec = importlib.util.spec_from_file_location('assets', 'scripts/development-assets.py')
           assets = importlib.util.module_from_spec(spec); spec.loader.exec_module(assets)
@@ -558,13 +641,15 @@ jobs:
           digests = {'android-apk': assets.digest(out / f'Race-Day-Dreams-{version}.apk')}
           for kind in assets.IOS_KINDS:
               digests[kind] = assets.digest(out / assets.ios_names(version, kind)[0])
-          text = assets.build_info(version, code, commit, run, digests, certificate or None)
+          text = assets.build_info(version, code, commit, run, digests, certificate or None,
+                                   json.loads(Path('build/provenance.json').read_text()))
           (out / f'Race-Day-Dreams-{version}-build-info.txt').write_text(text)
           (out / assets.BUILD_INFO_ALIAS).write_text(text)
           PYINFO
             # The download page shows real sizes, and the change from the version being replaced.
             gh release view development --json assets > build/live-assets.json 2>/dev/null || echo '{"assets":[]}' > build/live-assets.json
             python3 scripts/release-notes.py --commit "$BUILD_SHA" --run-url "$BUILD_URL" --development "${signing_args[@]}" \
+              --provenance build/provenance.json \
               --assets build/public-assets --live-assets build/live-assets.json \
               --live-manifest build/upgrade-baseline/Race-Day-Dreams-latest-update.json --output build/release-notes.md
             # Preserve the last verified version and any owner-managed release assets.
@@ -613,7 +698,7 @@ jobs:
             gh api --method PATCH "repos/$GH_REPO/git/refs/tags/development" -f sha="$BUILD_SHA" -F force=true
             gh release edit development --title 'Latest Development Build' --notes-file build/release-notes.md --prerelease --latest=false
           else
-            python3 scripts/release-notes.py --commit "$BUILD_SHA" --run-url "$BUILD_URL" --tag "$BUILD_TAG" "${signing_args[@]}" --output build/release-notes.md
+            python3 scripts/release-notes.py --commit "$BUILD_SHA" --run-url "$BUILD_URL" --tag "$BUILD_TAG" "${signing_args[@]}" --provenance build/provenance.json --output build/release-notes.md
             # Permanent tags/releases are never overwritten, including accidental retries.
             if gh release view "$BUILD_TAG" >/dev/null 2>&1; then
               echo 'Version release already exists; refusing to overwrite it.' >&2
