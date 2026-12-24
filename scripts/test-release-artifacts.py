@@ -281,6 +281,18 @@ class Case(unittest.TestCase):
             self.assertNotIn('secrets.', text)
         self.assertNotIn(': write', self.job('release-ready'))
 
+    def test_the_called_workflow_never_asks_for_more_than_it_is_given(self):
+        # GitHub refuses to start the whole calling run otherwise, even when the asking job is skipped.
+        def scopes(text):
+            return [set(re.findall(r'^ +([\w-]+: \w+)$', block, re.M))
+                    for block in re.findall(r'^ *permissions:\n((?:^ +[\w-]+: (?:read|write|none)\n)+)', text, re.M)]
+        given = scopes(self.job('apple') + '\n')
+        self.assertEqual(1, len(given))
+        asked = scopes(WORKFLOWS['ios'])
+        self.assertGreaterEqual(len(asked), 3)
+        for wanted in asked:
+            self.assertLessEqual(wanted, given[0])
+
     def test_only_main_promotes_and_publishing_checks_again_before_signing(self):
         step = self.job('release-ready').split('id: promote', 1)[1].split('- name:', 1)[0]
         self.assertIn("if: github.event_name == 'push' && github.ref == 'refs/heads/main'", step)

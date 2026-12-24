@@ -451,7 +451,9 @@ jobs:
     uses: ./.github/workflows/multiplatform.yml
     with:
       promoted_ios_files: ${{ needs.release-ready.outputs.ios == 'true' }}
+    # GitHub refuses to start this whole run if a job in that file, even a skipped one, asks for more.
     permissions:
+      actions: read
       contents: read
       pull-requests: read
 
