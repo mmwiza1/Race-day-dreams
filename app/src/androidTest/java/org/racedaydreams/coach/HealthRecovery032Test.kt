@@ -1,6 +1,7 @@
 package org.racedaydreams.coach
 
 import android.content.Context
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.*
@@ -94,7 +95,7 @@ class HealthRecovery032Test {
         compose.onNodeWithText("Heart and fitness").assertDoesNotExist()
         compose.reviewRootCapture(context, "health-empty")
         compose.onNodeWithTag("health-choose").performScrollTo().performClick()
-        for (measure in measures) compose.onNodeWithText(measure.reason).assertExists()
+        for (measure in measures) assertTrue(compose.onAllNodesWithText(measure.reason).fetchSemanticsNodes().isNotEmpty())
         compose.reviewRootCapture(context, "health-choices")
         compose.onNodeWithTag("health-choices-continue").assertIsNotEnabled()
         compose.onNodeWithText(HealthMeasure.SLEEP_MINUTES.label).performScrollTo().performClick()
@@ -146,5 +147,31 @@ class HealthRecovery032Test {
         assertTrue(before != after && "bpm" in before)
         compose.onNodeWithText("About this measure").performScrollTo()
         compose.reviewRootCapture(context, "health-about")
+    }
+
+    @Test
+    fun addingWorkoutsIsOffUntilChosenAndCanBeTakenBack() {
+        val chosen = mutableListOf<Set<HealthExportKind>>()
+        var removed = 0
+        val panel = mutableStateOf(HealthExportState(available = true))
+        show {
+            Column {
+                HealthExportPanel(
+                    "Health Connect",
+                    HealthExportActions(panel.value, { kinds -> chosen.add(kinds) }, { removed++ }),
+                )
+            }
+        }
+        compose.onNodeWithText("Off. Nothing is being added.").assertExists()
+        compose.onNodeWithTag("health-export-choose").performClick()
+        compose.onNodeWithText("Runs").performClick()
+        compose.onNodeWithTag("health-export-continue").performClick()
+        assertEquals(listOf(setOf(HealthExportKind.RUN)), chosen)
+        panel.value =
+            HealthExportState(true, setOf(HealthExportKind.RUN), setOf(HealthExportKind.RUN), 2)
+        compose.onNodeWithText("On for runs. 2 added.").assertExists()
+        compose.onNodeWithText("Remove what this app added").performClick()
+        compose.onNodeWithText("Remove").performClick()
+        assertEquals(1, removed)
     }
 }

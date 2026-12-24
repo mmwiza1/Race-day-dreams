@@ -148,7 +148,7 @@ internal object SchemaStatements {
             listOf(
                 "CREATE TABLE health_observation_details (id TEXT PRIMARY KEY NOT NULL REFERENCES health_observations(id) ON DELETE CASCADE, offset_seconds INTEGER, device TEXT, stages TEXT)",
                 "CREATE TABLE health_import_state (measure TEXT PRIMARY KEY NOT NULL, outcome TEXT NOT NULL, last_attempt TEXT NOT NULL, last_success TEXT, cursor TEXT, covered_from TEXT, imported INTEGER NOT NULL, removed INTEGER NOT NULL, skipped INTEGER NOT NULL, recovered INTEGER NOT NULL, failure TEXT)",
-                "CREATE TABLE health_exports (id TEXT PRIMARY KEY NOT NULL, kind TEXT NOT NULL CHECK(kind IN ('RUN','STRENGTH','CLIMB')), version INTEGER NOT NULL CHECK(version > 0), fingerprint TEXT NOT NULL, state TEXT NOT NULL CHECK(state IN ('WRITTEN','REMOVED','FAILED')), updated_at TEXT NOT NULL)",
+                "CREATE TABLE health_exports (id TEXT PRIMARY KEY NOT NULL, kind TEXT NOT NULL CHECK(kind IN ('RUN','STRENGTH','CLIMB')), version INTEGER NOT NULL CHECK(version > 0), fingerprint TEXT NOT NULL, state TEXT NOT NULL CHECK(state IN ('WRITTEN','DELETING','REMOVED')), updated_at TEXT NOT NULL)",
             ),
         )
 }

@@ -46,6 +46,7 @@ internal fun appleDiagnosticReport(
     configuration: Map<String, Any?> = emptyMap(),
     recordings: List<JsonObject> = emptyList(),
     recording: JsonObject? = null,
+    healthReadings: JsonObject? = null,
 ): ByteArray =
     buildJsonObject {
             put("format", "rdd-diagnostic")
@@ -72,6 +73,7 @@ internal fun appleDiagnosticReport(
                 put("lastFailure", healthSync?.failure?.name)
                 put("lastSuccessAt", healthSync?.lastSuccessAt?.toString())
             }
+            healthReadings?.let { put("healthReadings", it) }
             putJsonObject("recordingSummary") {
                 fun text(run: JsonObject?, name: String) =
                     run?.get(name)?.jsonPrimitive?.contentOrNull

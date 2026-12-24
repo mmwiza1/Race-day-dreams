@@ -649,9 +649,10 @@ final class ProfileDatabase extends SQLiteOpenHelper {
                         + " skipped INTEGER NOT NULL, recovered INTEGER NOT NULL, failure TEXT)");
         db.execSQL(
                 "CREATE TABLE health_exports (id TEXT PRIMARY KEY NOT NULL, kind TEXT NOT NULL"
-                    + " CHECK(kind IN ('RUN','STRENGTH','CLIMB')), version INTEGER NOT NULL"
-                    + " CHECK(version > 0), fingerprint TEXT NOT NULL, state TEXT NOT NULL"
-                    + " CHECK(state IN ('WRITTEN','REMOVED','FAILED')), updated_at TEXT NOT NULL)");
+                        + " CHECK(kind IN ('RUN','STRENGTH','CLIMB')), version INTEGER NOT NULL"
+                        + " CHECK(version > 0), fingerprint TEXT NOT NULL, state TEXT NOT NULL"
+                        + " CHECK(state IN ('WRITTEN','DELETING','REMOVED')), updated_at TEXT NOT"
+                        + " NULL)");
         // V22_SCHEMA_END
     }
 

@@ -1,13 +1,17 @@
 package org.racedaydreams.coach.health
 
 import kotlinx.coroutines.CoroutineScope
+import org.racedaydreams.domain.health.HealthExportKind
 import org.racedaydreams.domain.health.HealthMeasure
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.LocalDate
 import org.racedaydreams.domain.time.LocalZone
+import org.racedaydreams.health.signals.HealthKitExportTarget
 import org.racedaydreams.health.signals.HealthKitSignalSource
 import org.racedaydreams.health.signals.HealthSignalImport
+import org.racedaydreams.storage.DiagnosticReportSections
 import org.racedaydreams.storage.SqlDatabase
+import org.racedaydreams.storage.SqliteHealthExports
 import org.racedaydreams.storage.SqliteHealthSignals
 import platform.Foundation.NSUserDefaults
 import platform.HealthKit.HKHealthStore
@@ -33,6 +37,28 @@ class AppleHealthSignals(
             imported = imported,
         )
 
+    private val exports = SqliteHealthExports(database, now)
+    private val target = HealthKitExportTarget()
+    /** Opt-in: finished workouts added to Apple Health, corrected and removed with this app. */
+    val export =
+        SharedHealthExportCoordinator(
+            exports,
+            target,
+            { preferences.stringForKey(EXPORT_KEY) },
+            { preferences.setObject(it, EXPORT_KEY) },
+            { HKHealthStore.isHealthDataAvailable() },
+            scope,
+            now,
+        )
+
+    suspend fun chooseExport(kinds: Set<HealthExportKind>) {
+        target.requestAccess(kinds)
+        export.choose(kinds)
+    }
+
+    /** For the diagnostic report: counts, times and categories only. */
+    fun diagnostics() = DiagnosticReportSections.healthReadings(store.states(), exports.records())
+
     /** Kept on this iPhone only: a restored backup must ask Apple Health again. */
     fun asked(): Set<HealthMeasure> {
         val names = preferences.stringForKey(KEY)?.split(',').orEmpty().toSet()
@@ -49,5 +75,6 @@ class AppleHealthSignals(
 
     private companion object {
         const val KEY = "healthkit.signals"
+        const val EXPORT_KEY = "healthkit.export"
     }
 }

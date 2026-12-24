@@ -72,6 +72,27 @@ class CoachViewModel(application: Application, private val savedState: SavedStat
             androidZone,
             imported = ::refresh,
         )
+    /** Opt-in: finished workouts added to Health Connect, corrected and removed with this app. */
+    val healthExport =
+        org.racedaydreams.coach.health.SharedHealthExportCoordinator(
+            org.racedaydreams.storage.SqliteHealthExports(
+                org.racedaydreams.data.AndroidSqlConnection.forApplication(application),
+                java.time.Instant::now,
+            ),
+            org.racedaydreams.health.signals.HealthConnectExportTarget {
+                androidx.health.connect.client.HealthConnectClient.getOrCreate(application)
+            },
+            { exportChoice.getString("choice", null) },
+            { exportChoice.edit().putString("choice", it).commit() },
+            { health.availability() == org.racedaydreams.health.HealthAvailability.AVAILABLE },
+            viewModelScope,
+            java.time.Instant::now,
+        )
+    private val exportChoice
+        get() =
+            getApplication<Application>()
+                .getSharedPreferences("health_export", android.content.Context.MODE_PRIVATE)
+
     private var draftJob: Job? = null
     private var draftWritesSuspended = false
 
@@ -79,6 +100,7 @@ class CoachViewModel(application: Application, private val savedState: SavedStat
         viewModelScope.launch {
             org.racedaydreams.widgets.TrainingWidgets.observe(application, state)
         }
+        healthExport.follow(state)
         refresh()
     }
 

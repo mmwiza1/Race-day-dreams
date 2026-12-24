@@ -95,8 +95,9 @@ private constructor(
                         now,
                         newId,
                     )
-                val healthSignals =
-                    AppleHealthSignals(database, scope, now) { services.operations.refresh() }
+                // Coaching reads the same readings; the services that refresh it are built below.
+                var readingsImported = {}
+                val healthSignals = AppleHealthSignals(database, scope, now) { readingsImported() }
                 val body =
                     SharedBodyMeasurementsCoordinator(
                         SqliteBodyMeasurements(database, now, newId),
@@ -227,6 +228,8 @@ private constructor(
                     )
                 val draft = GoalDraftCoordinator(scope, services.operations, services.profile)
                 goalDraft = draft
+                readingsImported = { services.operations.refresh() }
+                healthSignals.export.follow(services.operations.state)
                 recording.restoreInterrupted()
                 services.operations.refresh()
                 return AppleCoachSession(

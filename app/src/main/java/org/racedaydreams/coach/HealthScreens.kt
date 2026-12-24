@@ -3,14 +3,17 @@ package org.racedaydreams.coach
 import android.content.ActivityNotFoundException
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import org.racedaydreams.coach.health.*
+import org.racedaydreams.domain.health.HealthExportKind
 import org.racedaydreams.domain.health.HealthMeasure
 import org.racedaydreams.health.HealthConnectGateway
+import org.racedaydreams.health.signals.HealthConnectExportTarget
 import org.racedaydreams.health.signals.HealthConnectSignalSource
 
 private val moment = DateTimeFormatter.ofPattern("d MMM, HH:mm", Locale.UK)
@@ -22,8 +25,17 @@ private fun rememberHealthActions(model: CoachViewModel): HealthScreenActions {
         rememberLauncherForActivityResult(model.health.permissionContract()) {
             model.healthSignals.accessChanged()
         }
-    LaunchedEffect(model) { model.healthSignals.refresh() }
-    return remember(model, launcher) {
+    var adding by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    val writeLauncher =
+        rememberLauncherForActivityResult(model.health.permissionContract()) {
+            model.healthExport.choose(adding.map(HealthExportKind::valueOf).toSet())
+        }
+    val export by model.healthExport.state.collectAsStateWithLifecycle()
+    LaunchedEffect(model) {
+        model.healthSignals.refresh()
+        model.healthExport.refresh()
+    }
+    return remember(model, launcher, writeLauncher, export) {
         HealthScreenActions(
             provider = "Health Connect",
             hidesRefusal = false,
@@ -50,6 +62,18 @@ private fun rememberHealthActions(model: CoachViewModel): HealthScreenActions {
             forgetTurnedOff = model.healthSignals::forgetTurnedOff,
             moment = { it.atZone(ZoneId.systemDefault()).format(moment) },
             zone = androidZone,
+            export =
+                HealthExportActions(
+                    export,
+                    { kinds ->
+                        if ((kinds - export.allowed).isEmpty()) model.healthExport.choose(kinds)
+                        else {
+                            adding = kinds.map { it.name }
+                            writeLauncher.launch(HealthConnectExportTarget.permissions(kinds))
+                        }
+                    },
+                    model.healthExport::removeAll,
+                ),
         )
     }
 }

@@ -36,6 +36,8 @@ class HealthScreenActions(
     /** Date and time of the last update. */
     val moment: (Instant) -> String,
     val zone: LocalZone,
+    /** Null where nothing can be added to the health app. */
+    val export: HealthExportActions? = null,
 )
 
 private enum class HealthGroup(
@@ -133,6 +135,7 @@ fun SharedHealthOverview(
         }
     }
     HealthAccessPanel(state, actions)
+    actions.export?.let { HealthExportPanel(actions.provider, it) }
     QuietNote(CONTEXT_NOTE)
 }
 

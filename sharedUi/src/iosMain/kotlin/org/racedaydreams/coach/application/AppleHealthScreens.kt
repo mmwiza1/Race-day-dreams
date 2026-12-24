@@ -17,30 +17,41 @@ private fun rememberActions(
 ): HealthScreenActions {
     val scope = rememberCoroutineScope()
     val signals = session.healthSignals
-    LaunchedEffect(signals) { signals.coordinator.refresh() }
-    return remember(signals) {
+    val export by signals.export.state.collectAsState()
+    LaunchedEffect(signals) {
+        signals.coordinator.refresh()
+        signals.export.refresh()
+    }
+    fun ask(request: suspend () -> Unit) {
+        scope.launch {
+            failed(null)
+            try {
+                request()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                failed("Could not ask Apple Health for access. Nothing was changed.")
+            }
+        }
+    }
+    return remember(signals, export) {
         HealthScreenActions(
             provider = "Apple Health",
             hidesRefusal = true,
             measures = signals.coordinator.measures,
-            connect = { chosen ->
-                scope.launch {
-                    failed(null)
-                    try {
-                        signals.choose(chosen)
-                    } catch (cancelled: CancellationException) {
-                        throw cancelled
-                    } catch (failure: Exception) {
-                        failed(failure.message ?: "Could not ask Apple Health for access.")
-                    }
-                }
-            },
+            connect = { chosen -> ask { signals.choose(chosen) } },
             manage = null,
             refresh = { signals.coordinator.sync() },
             readAgain = { signals.coordinator.sync(readAgain = true) },
             forgetTurnedOff = signals.coordinator::forgetTurnedOff,
             moment = ::appleMoment,
             zone = LocalZone.SYSTEM,
+            export =
+                HealthExportActions(
+                    export,
+                    { kinds -> ask { signals.chooseExport(kinds) } },
+                    signals.export::removeAll,
+                ),
         )
     }
 }

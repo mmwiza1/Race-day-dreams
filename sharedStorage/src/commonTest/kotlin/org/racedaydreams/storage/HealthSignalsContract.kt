@@ -49,6 +49,61 @@ abstract class HealthSignalsContract {
         )!!
     }
 
+    @Test
+    fun deletingAWorkoutMarksItsCopyForRemovalAndOnlyOwnWorkoutsAreOffered() = using { db, _ ->
+        val exports = SqliteHealthExports(db) { now }
+        val activities = SqliteActivities(db) { now }
+        fun run(id: String, provider: String, startHour: Int) =
+            org.racedaydreams.domain.activity.ActivityRecord(
+                id,
+                org.racedaydreams.domain.activity.SourceIdentity(provider, id, null),
+                Instants.ofEpochSecond(now.getEpochSecond() - startHour * 3600L),
+                Instants.ofEpochSecond(now.getEpochSecond() - startHour * 3600L + 1800),
+                Offsets.ofTotalSeconds(0),
+                Offsets.ofTotalSeconds(0),
+                5_000.0,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                emptyList(),
+                emptyList(),
+                null,
+                null,
+            )
+        activities.upsertManualActivity(run("typed", "manual", 4))
+        activities.applyImport(
+            "health-connect",
+            listOf(run("import", "health-connect", 8)),
+            emptyList(),
+            null,
+        )
+        // A watch recorded this typed-in run as well.
+        activities.upsertManualActivity(run("both", "manual", 8))
+        assertEquals(listOf("rdd:manual:typed"), exports.workouts().map { it.id })
+        val written =
+            HealthExportRecord(
+                "rdd:manual:typed",
+                HealthExportKind.RUN,
+                5,
+                exports.workouts().single().fingerprint,
+                HealthExportRecord.State.WRITTEN,
+                now,
+            )
+        exports.save(written)
+        assertEquals(listOf(written), exports.records())
+        activities.deleteRun("typed")
+        assertEquals(
+            listOf(written.copy(state = HealthExportRecord.State.DELETING)),
+            exports.records(),
+        )
+        val report = DiagnosticReportSections.healthReadings(emptyList(), exports.records())
+        assertFalse("typed" in report.toString())
+    }
+
     private fun state(measure: HealthMeasure, cursor: String? = "m1") =
         HealthImportState(
             measure,

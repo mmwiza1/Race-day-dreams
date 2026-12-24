@@ -9,6 +9,7 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.toKotlinInstant
 import kotlinx.datetime.toNSDate
+import org.racedaydreams.domain.health.HealthExports
 import org.racedaydreams.health.body.BodyReadWindow
 import org.racedaydreams.health.body.HealthReadAuthorizationRequest
 import org.racedaydreams.health.healthReadFailure
@@ -107,6 +108,12 @@ class HealthKitRunningReader(
                                 if (
                                     workout.workoutActivityType != HKWorkoutActivityTypeRunning ||
                                         origin == ownBundleIdentifier ||
+                                        // A copy signed again by another Apple account has another
+                                        // identifier; its workouts are still this app's own.
+                                        HealthExports.owns(
+                                            workout.metadata?.get(HKMetadataKeyExternalUUID)
+                                                as? String
+                                        ) ||
                                         !window.contains(start) ||
                                         end > window.until
                                 )

@@ -295,6 +295,10 @@ class SqliteGymExecutions(
                 "Finish or discard the unfinished gym workout first."
             }
             sources.acknowledgeChange(id, null, now())
+            SqliteHealthExports.deleted(
+                database,
+                org.racedaydreams.domain.health.HealthExports.strengthId(id),
+            )
             database.execute("DELETE FROM strength_executions WHERE id=?", texts(id))
             database.execute(
                 "DELETE FROM strength_association_targets WHERE actual_id=?",

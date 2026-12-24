@@ -7,6 +7,7 @@ import androidx.health.connect.client.records.DistanceRecord
 import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.health.connect.client.records.HeartRateRecord
 import java.time.Instant
+import org.racedaydreams.domain.health.HealthExports
 import org.racedaydreams.domain.activity.ActivityRecord
 
 /** Ordered changes behind a single staged transaction. No provider I/O occurs here. */
@@ -107,6 +108,7 @@ internal class RunChanges(
         deferred.remove(id)
         if (
             writer == "org.racedaydreams" ||
+                HealthExports.owns(record.metadata.clientRecordId) ||
                 record.exerciseType !in
                     setOf(
                         ExerciseSessionRecord.EXERCISE_TYPE_RUNNING,

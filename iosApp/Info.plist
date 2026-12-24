@@ -32,7 +32,9 @@
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>Race Day Dreams can record heart rate from a monitor you choose during a run.</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>Race Day Dreams can read the workouts and body measurements you choose to import.</string>
+	<string>Race Day Dreams can read the workouts, body measurements, sleep, heart, fitness and activity readings you choose to import.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Race Day Dreams can add the runs, strength workouts and climbs you record to Apple Health, if you turn this on.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Race Day Dreams uses your location during an outdoor run you start, including when the screen is locked.</string>
 	<key>UTImportedTypeDeclarations</key>
