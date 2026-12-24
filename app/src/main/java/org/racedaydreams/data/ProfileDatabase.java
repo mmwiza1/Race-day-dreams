@@ -9,7 +9,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 /** Owns the local schema. Future versions must supply explicit, non-destructive migrations. */
 final class ProfileDatabase extends SQLiteOpenHelper {
     static final String NAME = "racedaydreams.db";
-    static final int VERSION = 22;
+    static final int VERSION = 23;
     private static ProfileDatabase shared;
 
     /** A shared helper ensures confirmed reset closes every repository's connection pool. */
@@ -63,6 +63,7 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         migrateNineteenToTwenty(db);
         migrateTwentyToTwentyOne(db);
         migrateTwentyOneToTwentyTwo(db);
+        migrateTwentyTwoToTwentyThree(db);
         // Only truly new databases receive the new-install default. Upgrades stay protected.
         db.execSQL(
                 "UPDATE detail_retention_preferences SET policy='LAST_24_MONTHS',"
@@ -656,10 +657,19 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         // V22_SCHEMA_END
     }
 
+    private static void migrateTwentyTwoToTwentyThree(SQLiteDatabase db) {
+        // V23_SCHEMA_BEGIN - strength goals. No earlier programme or workout is turned into one.
+        db.execSQL(
+                "CREATE TABLE strength_goals (id TEXT PRIMARY KEY NOT NULL, status TEXT NOT NULL"
+                        + " CHECK(status IN ('ACTIVE','PAUSED','COMPLETED','ARCHIVED')), payload"
+                        + " TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 524288))");
+        // V23_SCHEMA_END
+    }
+
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         // Reject unsupported paths before executing any DDL or touching existing rows.
-        if (newVersion != VERSION || (oldVersion < 1 || oldVersion > 21)) {
+        if (newVersion != VERSION || (oldVersion < 1 || oldVersion > 22)) {
             throw new SQLiteException(
                     "An explicit migration is required from schema "
                             + oldVersion
@@ -687,6 +697,7 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         if (oldVersion <= 18) migrateEighteenToNineteen(db);
         if (oldVersion <= 19) migrateNineteenToTwenty(db);
         if (oldVersion <= 20) migrateTwentyToTwentyOne(db);
-        migrateTwentyOneToTwentyTwo(db);
+        if (oldVersion <= 21) migrateTwentyOneToTwentyTwo(db);
+        migrateTwentyTwoToTwentyThree(db);
     }
 }

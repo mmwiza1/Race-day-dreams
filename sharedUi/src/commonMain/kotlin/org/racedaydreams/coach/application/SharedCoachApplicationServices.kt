@@ -144,6 +144,15 @@ class SharedCoachApplicationServices<File>(
             today,
             newId,
         )
+    /** 0.33: the athlete's strength goals. */
+    val strengthGoals =
+        StrengthGoalCoordinator(
+            operations,
+            SqliteStrengthGoals(database),
+            now,
+            LocalZone.SYSTEM::offsetAt,
+            newId,
+        )
     val runningEvidence =
         RunningEvidenceCoordinator(
             support,

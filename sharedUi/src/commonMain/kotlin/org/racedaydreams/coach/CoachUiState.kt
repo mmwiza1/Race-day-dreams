@@ -45,6 +45,9 @@ data class CoachUiState(
     val climbingSessions: List<org.racedaydreams.domain.climbing.ClimbingSession> = emptyList(),
     val plannedClimbs: List<org.racedaydreams.domain.climbing.PlannedClimb> = emptyList(),
     val climbingProjects: List<org.racedaydreams.domain.climbing.ClimbingProject> = emptyList(),
+    /** 0.33: every strength goal; [GoalInputs] turns them into guidance. */
+    val strengthGoals: org.racedaydreams.domain.strength.StrengthGoals =
+        org.racedaydreams.domain.strength.StrengthGoals.EMPTY,
     /** 0.31: how home-screen widgets behave and look. */
     val widgetSetups: org.racedaydreams.coach.widgets.WidgetSetups =
         org.racedaydreams.coach.widgets.WidgetSetups(),

@@ -40,10 +40,65 @@ object StrengthTargetProgression {
             "Advice[action=$action, reason=$reason, proposedTarget=$proposedTarget, supportingSessionIds=$supportingSessionIds]"
     }
 
+    /** One step longer for a timed set: 5 seconds, or 1 for a hold under 30 seconds. */
+    fun nextSeconds(seconds: Long): Long = seconds + if (seconds >= 30) 5 else 1
+
     private data class Evidence(
         val session: StrengthSession,
         val sets: List<StrengthSession.SetEntry>,
     )
+
+    /** 0.33: [guide] is what an active goal adds. It can make a step up wait, never create one. */
+    @JvmStatic
+    fun review(
+        slot: GymWorkoutDefinition.Slot,
+        history: List<StrengthSession>,
+        asOf: Instant,
+        guide: StrengthGoalCoaching.Guide?,
+    ): Advice {
+        if (guide == null) return review(slot, history, asOf)
+        val target = slot.target()
+        val seconds = target?.seconds()?.toInt()
+        val low = seconds ?: target?.minimumReps()
+        val rpe =
+            target?.effort()?.let {
+                if (it.scale() == GymWorkoutDefinition.EffortScale.RIR) 10 - it.minimum()
+                else it.maximum()
+            }
+        val evidence =
+            if (low == null || rpe == null) null
+            else
+                guide.evidence(
+                    slot.exercise().id(),
+                    low..(seconds ?: target.maximumReps() ?: low),
+                    rpe,
+                    seconds != null,
+                    history,
+                )
+        val result = review(slot, evidence?.sessions ?: history, asOf)
+        if (
+            evidence?.unclear == true &&
+                result.action() == StrengthProgressionAdvisor.Action.REDUCE_OR_SIMPLIFY
+        )
+            return Advice(
+                StrengthProgressionAdvisor.Action.HOLD,
+                StrengthProgressionAdvisor.UNCLEAR,
+                null,
+                result.supportingSessionIds(),
+            )
+        val hold = guide.hold
+        return if (
+            hold == null || result.action() != StrengthProgressionAdvisor.Action.CONSIDER_INCREASE
+        )
+            result
+        else
+            Advice(
+                StrengthProgressionAdvisor.Action.HOLD,
+                "$hold Your recent sets would otherwise support a step up, so keep the current target for now.",
+                null,
+                result.supportingSessionIds(),
+            )
+    }
 
     @JvmStatic
     fun review(
@@ -260,7 +315,7 @@ object StrengthTargetProgression {
         if (high != null && high < 500) {
             low = low!! + 1
             high++
-        } else if (seconds != null && seconds <= 43195) seconds += if (seconds >= 30) 5 else 1
+        } else if (seconds != null && seconds <= 43195) seconds = nextSeconds(seconds)
         else if (metres != null && metres <= 99995) metres += if (metres >= 20) 5 else 1
         else
             return Advice(

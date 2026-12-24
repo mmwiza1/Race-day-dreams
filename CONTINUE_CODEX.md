@@ -20,7 +20,23 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.32.0-test1 / 48 published
+## Current checkpoint — 0.33 strength goals, in progress
+
+- The owner authorised 17A–17G together, with merge and publication of 0.33.0-test1 / 49 once the mandatory checks pass.
+  Branch `feature/0.33-strength-goals`, one draft PR. State of each part: `docs/strength-goals-0.33/IMPLEMENTATION_PLAN.md`.
+- **17A done:** sources, audit and design in `17A-RESEARCH-AND-ARCHITECTURE.md`. Goals reuse `StrengthSetFacts`,
+  `StrengthRecords` and the progression advisor; one goal policy feeds both existing programme builders.
+- **17B done:** goal model, comparable evidence, feasibility, schema 23 and backup 16 (`StrengthGoal*.kt`,
+  `SqliteStrengthGoals`, `AndroidStrengthGoals`). Android instrumentation and iPhone tests for them run in the final CI phase.
+- **17C done:** `StrengthGoalPolicy` shapes both builders and Gym Now; `StrengthGoalConflicts` explains trade-offs.
+- **17D done:** `StrengthGoalCoaching`, holds in both progression advisers, goals in Gym Now (`GoalInputs`).
+- 17E done: goal screens on both platforms, eleven-athlete screenshots, corrected "level" rule. iPhone sources type-check on Linux; Mac jobs still to run.
+- 17F done: 5,760 weeks and 117 journeys simulated; progression across a goal's two days corrected.
+- 17G started: version 49, notes and README done; fixed missing goals table on new Android installs (found locally, never published).
+  Next: consolidated CI on PR #101, rehearse promotion, merge with a clean title, verify the publication.
+- Not in scope: 0.34 circuits and multi-metric logging, 0.35 HYROX coaching.
+
+## Previous checkpoint — 0.32.0-test1 / 48 published
 
 - **Finished.** Merged as `7be957244` (PR #98), published and verified 24 December 2026. Results, sizes and which tests were
   reused: `docs/health-intelligence-0.32/PUBLICATION_EVIDENCE.md`. No 0.32 work is left to build.

@@ -33,6 +33,7 @@ listed several finished iPhone features as missing.
 | Live workouts, Gym Now, programmes, templates, library, custom exercises, warm-ups | Same | – |
 | Past-workout log | Same | One form since 0.31. iPhone keeps an unfinished one after leaving; Android asks first |
 | History, records, personal bests and older bests, analytics, recovery | Same | – |
+| Strength goals: overview, detail, form, history, programme and Gym Now (0.33) | Same | – |
 | Mobility routines | Same | – |
 | Bouldering: sessions, planned climbs, projects, history, analytics | Same | – |
 
@@ -41,8 +42,8 @@ listed several finished iPhone features as missing.
 | Feature | Status | Difference |
 | --- | --- | --- |
 | Health import | Same | Health Connect on Android, Apple Health on iPhone |
-| Health trends | Android only | Planned with wearables in 0.32 |
-| Saving recorded runs to the health app | Android only | Left out of 0.31; needs a real iPhone to verify |
+| Health and recovery trends | Same | Since 0.32. Exercise minutes on iPhone only |
+| Adding workouts to the health app | Same | Since 0.32; not yet checked on a real iPhone |
 | Home, Plan, Calendar, Progress, milestones, body measurements, shoes | Same | – |
 | Setup | Partial | Different screens, same choices |
 | Backup and restore, storage settings, reminders | Same | – |

@@ -133,9 +133,10 @@ object GymNowWorkouts {
         request: Request,
         favourites: Set<String> = emptySet(),
         excluded: Set<String> = emptySet(),
+        goals: StrengthGoalPolicy = StrengthGoalPolicy.NONE,
     ): Suggestion {
         if (request.muscleGroups().isNotEmpty())
-            return focusedWorkout(workoutId, createdAt, request, favourites, excluded)
+            return focusedWorkout(workoutId, createdAt, request, favourites, excluded, goals)
         val frequency = if (request.focus() == Focus.FULL_BODY) 1 else 4
         val days =
             if (frequency == 1) Immutable.set(DayOfWeek.MONDAY)
@@ -170,6 +171,7 @@ object GymNowWorkouts {
                     emptyList(),
                     Immutable.copySet(favourites),
                     Immutable.copySet(excluded),
+                    goals.forOneSession(),
                 )
         val prefix =
             when (request.focus()) {
@@ -363,6 +365,7 @@ object GymNowWorkouts {
         request: Request,
         favourites: Set<String>,
         excluded: Set<String>,
+        goals: StrengthGoalPolicy,
     ): Suggestion {
         val selected = MuscleGroup.entries.filter { it in request.muscleGroups() }
         val equipment = capabilities(request.equipment())
@@ -402,6 +405,25 @@ object GymNowWorkouts {
             }
         val proposed = linkedSetOf<String>()
         val gained = mutableSetOf<MuscleGroup>()
+        // 0.33: a goal exercise that trains a chosen muscle group comes first.
+        val placements =
+            goals
+                .place(
+                    listOf(StrengthGoalPolicy.Shape(emptySet(), null)),
+                    { id ->
+                        id !in excluded &&
+                            ExerciseMetadataCatalog.find(id)?.let { metadata ->
+                                metadata.equipment().availableWith(equipment) &&
+                                    selected.any { it.matches(metadata) }
+                            } == true
+                    },
+                )
+                .single()
+        for (placement in placements) {
+            proposed.add(placement.exerciseId)
+            val metadata = ExerciseMetadataCatalog.require(placement.exerciseId)
+            gained.addAll(selected.filter { it.matches(metadata) })
+        }
         // Round-robin through the selected groups and fit the result once to the whole budget.
         repeat(ProgrammeTime.maxExercises(request.minutes())) { round ->
             for (group in selected) {
@@ -434,6 +456,8 @@ object GymNowWorkouts {
                 proposed.toList(),
                 favourites,
                 conservativeTimeBudget = true,
+                goals = goals,
+                placements = placements,
             )
         require(prescriptions.isNotEmpty()) {
             "No exercise fits the selected muscle groups, equipment and experience."

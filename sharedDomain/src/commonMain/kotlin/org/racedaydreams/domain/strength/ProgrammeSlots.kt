@@ -511,6 +511,32 @@ internal object ProgrammeSlots {
                     .suitability()
                     .appropriateFor(settings.experience())
             }
+        // 0.33: an optional extra above the athlete's level is left out, and a beginner whose
+        // equipment has no suitable overhead press gets a suitable horizontal press instead.
+        if (suitable.isEmpty() && slot.kind == Kind.ACCESSORY && slot !== upperBack) return null
+        if (
+            suitable.isEmpty() &&
+                Role.VERTICAL_PUSH in slot.roles &&
+                settings.experience() == GymProgramme.Experience.BEGINNER
+        ) {
+            val press =
+                Slot(slot.name, slot.kind, pushHorizontal, setOf(Role.HORIZONTAL_PUSH), slot.rotate)
+            val options =
+                (press.preferred + catalogueByRole[Role.HORIZONTAL_PUSH].orEmpty()).distinct()
+            options
+                .firstOrNull {
+                    it !in used &&
+                        eligible(it, settings, excluded, oneOffEquipment) &&
+                        ExerciseMetadataCatalog.require(it)
+                            .suitability()
+                            .appropriateFor(settings.experience())
+                }
+                ?.let {
+                    notes +=
+                        "No overhead press suited to beginner experience fits this equipment, so a suitable horizontal press is used."
+                    return it
+                }
+        }
         val ranked =
             suitable.ifEmpty {
                 if (slot.kind != Kind.ACCESSORY)

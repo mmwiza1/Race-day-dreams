@@ -1,3 +1,16 @@
+# 0.33.0-test1 / 49: checks on a real phone
+
+Only a person with the phone can tick these. The 0.32 health checks below are still open.
+
+- [ ] Update over 0.32. Runs, workouts, climbs, programmes, races, settings, widgets and health connections are all still there.
+- [ ] Strength, Your goals: add a goal you care about. The latest recorded set is right.
+- [ ] Make a new programme. The goal exercise is in it, and the reason makes sense.
+- [ ] Log a workout with that exercise. The goal page updates.
+- [ ] Pause the goal, resume it, change the target, and find the old target in its history.
+- [ ] Make a complete backup and restore it. The goal and its history are still there.
+- [ ] Turn on TalkBack or VoiceOver and read a goal page and the form.
+- [ ] Use the largest text size. Nothing is cut off.
+
 # 0.32.0-test1 / 48: checks on a real phone
 
 Only a person with the phone can tick these.

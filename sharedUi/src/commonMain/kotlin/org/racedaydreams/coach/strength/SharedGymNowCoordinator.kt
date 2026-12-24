@@ -12,6 +12,7 @@ import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
 import org.racedaydreams.domain.diagnostics.Diagnostics
 import org.racedaydreams.domain.preparation.*
 import org.racedaydreams.domain.presentation.MassText
+import org.racedaydreams.domain.recovery.HybridCoordination
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.strength.ExerciseMetadata.Equipment
 import org.racedaydreams.domain.time.*
@@ -209,6 +210,10 @@ class SharedGymNowCoordinator(
     private val settings = SqliteSettings(database)
     private val userChoices = SqliteStrengthChoices(database)
     private val exclusions = SqliteExerciseExclusions(database)
+    private val goalInputs =
+        GoalInputs(database, recentActual, now) {
+            now().let { CalendarDates.atOffset(it, offsetAt(it)) }
+        }
     private val associations =
         GymAssociationCoordinator(associationRepository, { now() }, { newId() })
     private val mutex = Mutex()
@@ -1523,6 +1528,39 @@ class SharedGymNowCoordinator(
         }
     }
 
+    /** 0.33: active goals that suit a one-off today, read beside the programme and other sports. */
+    private fun goalsForToday(): org.racedaydreams.domain.strength.StrengthGoalCoaching.Today {
+        if (goalInputs.goals().active.isEmpty())
+            return StrengthGoalCoaching.Today(StrengthGoalPolicy.NONE, emptyList())
+        val reference = programming.currentReference()
+        val authored =
+            if (reference?.owner() == StrengthProgrammingRepository.Owner.AUTHORED)
+                programming.programme(reference.id(), reference.revision())
+            else null
+        val planned =
+            authored?.workouts()?.map { workout ->
+                workout.date() to workout.definition().slots().map { it.exercise().id() }
+            }
+                ?: currentProgramme()?.sessions()?.map { session ->
+                    session.date() to session.exercises().map { it.exerciseId() }
+                }
+                ?: emptyList()
+        val season = SqliteSeason(database)
+        val nearby =
+            coaching.current()?.plan()?.workouts().orEmpty().map(HybridCoordination::run) +
+                SqliteClimbing(database).sessions().map(HybridCoordination::climb) +
+                season
+                    .climbs()
+                    .filter {
+                        it.state == org.racedaydreams.domain.climbing.PlannedClimb.State.PLANNED
+                    }
+                    .map(HybridCoordination::climb)
+        return goalInputs.today(
+            planned.groupBy({ it.first }, { it.second }).mapValues { it.value.flatten().toSet() },
+            nearby,
+        )
+    }
+
     private var generatedRequest: GymNowWorkouts.Request? = null
 
     fun generate(request: GymNowWorkouts.Request) = command {
@@ -1530,8 +1568,10 @@ class SharedGymNowCoordinator(
         mutable.update { it.copy(generated = null, generatedSwap = null) }
         val excluded =
             mutable.value.archivedExerciseIds + exclusions.exclusions().map { it.exerciseId() }
+        val goals = goalsForToday()
         val requestContext =
             mapOf(
+                "goalsConsidered" to goals.policy.goals.size,
                 "requestedMinutes" to request.minutes(),
                 "focus" to runCatching { request.focus().name }.getOrNull(),
                 "goal" to runCatching { request.goal().name }.getOrNull(),
@@ -1561,12 +1601,14 @@ class SharedGymNowCoordinator(
                 },
             ) {
                 GymNowWorkouts.generate(
-                    newId(),
-                    now(),
-                    request,
-                    mutable.value.favouriteExerciseIds,
-                    excluded,
-                )
+                        newId(),
+                        now(),
+                        request,
+                        mutable.value.favouriteExerciseIds,
+                        excluded,
+                        goals.policy,
+                    )
+                    .let { it.copy(limitations = goals.notes + it.limitations()) }
             }
         mutable.update {
             it.copy(

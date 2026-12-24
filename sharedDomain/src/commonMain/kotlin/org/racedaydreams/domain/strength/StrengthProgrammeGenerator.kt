@@ -31,6 +31,8 @@ class StrengthProgrammeGenerator {
         val otherRaces: Map<LocalDate, Long> = emptyMap(),
         /** 0.30: days still inside a race's easy-only window. */
         val recoveryDays: Set<LocalDate> = emptySet(),
+        /** 0.33: active goals; none keeps the usual programme. */
+        val goals: StrengthGoalPolicy = StrengthGoalPolicy.NONE,
     ) {
         init {
             GymWorkoutDefinition.requireId(id, "programme")
@@ -108,6 +110,30 @@ class StrengthProgrammeGenerator {
                     "The current catalogue has no beginner-classified ballistic option for this setup. This preview builds stable strength and movement practice instead of inventing power exposure."
                 )
         }
+        val goals = request.goals
+        val placements =
+            if (goals.isEmpty) List(settings.frequency()) { emptyList() }
+            else {
+                tradeoffs.addAll(goals.notes(settings.frequency()))
+                goals.place(
+                    (0 until settings.frequency()).map { day ->
+                        val lower =
+                            split == Split.UPPER_LOWER && day % 2 == 1 ||
+                                split == Split.PUSH_PULL_LEGS && day % 3 == 2
+                        StrengthGoalPolicy.Shape(
+                            layout(split, day, settings.goal()).roles.toSet(),
+                            if (split == Split.FULL_BODY) null else lower,
+                        )
+                    },
+                    {
+                        it !in request.exclusions() &&
+                            ExerciseMetadataCatalog.find(it)
+                                ?.equipment()
+                                ?.availableWith(settings.equipment()) == true
+                    },
+                    tradeoffs,
+                )
+            }
         val blocks = mutableListOf<Block>()
         var start = request.start()
         var blockIndex = 0
@@ -189,21 +215,41 @@ class StrengthProgrammeGenerator {
                         required++
                     required = minOf(required, minOf(limit, roles.size))
                     var roleIndex = 0
-                    for (role in roles) {
+                    fun usual(role: ExerciseMetadata.Role) =
+                        select(
+                            role,
+                            seen,
+                            settings,
+                            request,
+                            day,
+                            layout.title.startsWith("Push"),
+                            tradeoffs,
+                        )
+                    val planned =
+                        goalOrder(
+                            roles,
+                            goals,
+                            placements[day],
+                            if (split == Split.FULL_BODY) null else lowerSession,
+                            request,
+                            ::usual,
+                        )
+                    for ((role, chosen) in planned) {
                         val reservedMinutes = maxOf(0, required - roleIndex++ - 1) * 2
                         if (slots.size >= limit) break
-                        val exercise =
-                            select(
-                                role,
-                                seen,
-                                settings,
-                                request,
-                                day,
-                                layout.title.startsWith("Push"),
-                                tradeoffs,
-                            ) ?: continue
+                        val exercise = chosen ?: usual(role) ?: continue
+                        if (exercise.id() in seen) continue
                         var target =
                             target(exercise, role, slots.isEmpty(), phase.phase, settings, raceWeek)
+                        if (goals.maintenance)
+                            target =
+                                sets(
+                                    target,
+                                    minOf(target.sets(), StrengthGoalPolicy.MAINTENANCE_SETS),
+                                )
+                        goals.placed(exercise.id(), placements[day])?.let {
+                            target = goalTarget(target, goals, it, settings, phase.phase)
+                        }
                         var estimate = StrengthWorkoutBudget.exerciseMinutes(target)
                         val initialSets = target.sets()
                         while (
@@ -254,7 +300,7 @@ class StrengthProgrammeGenerator {
                             date,
                             minutes,
                             GymWorkoutDefinition(id, 1, request.at(), layout.title, slots),
-                            "Use manageable working loads. ${phaseExplanation(phase.phase)}${if (sessionContext.isEmpty()) "" else " $sessionContext"}",
+                            "Use manageable working loads. ${phaseExplanation(phase.phase)}${goalNote(goals, placements[day], slots, phase.phase)}${if (sessionContext.isEmpty()) "" else " $sessionContext"}",
                         )
                     )
                 }
@@ -272,6 +318,14 @@ class StrengthProgrammeGenerator {
             )
             start = start.plusWeeks(phase.weeks.toLong())
         }
+        goals
+            .missingMuscles(
+                blocks
+                    .flatMap { it.workouts() }
+                    .flatMap { it.definition().slots() }
+                    .map { it.exercise().id() }
+            )
+            ?.let { tradeoffs.add(it) }
         var summary = tradeoffs.toMutableList()
         if (summary.size > 100) {
             val remaining = summary.size - 99
@@ -292,6 +346,82 @@ class StrengthProgrammeGenerator {
             "Athlete requested a preview; nothing is activated until explicitly accepted.",
             summary,
         )
+    }
+
+    /**
+     * The session's roles in order, with goal exercises in place of the usual choice for the same
+     * movement. Without a goal every role keeps its place and its usual choice.
+     */
+    private fun goalOrder(
+        roles: List<ExerciseMetadata.Role>,
+        goals: StrengthGoalPolicy,
+        placements: List<StrengthGoalPolicy.Placement>,
+        lower: Boolean?,
+        request: Request,
+        usual: (ExerciseMetadata.Role) -> StrengthExercise?,
+    ): List<Pair<ExerciseMetadata.Role, StrengthExercise?>> {
+        if (goals.isEmpty) return roles.map { it to null }
+        val chosen = roles.distinct().mapNotNull { role -> usual(role)?.let { it.id() to role } }
+        val byId = chosen.toMap()
+        return goals
+            .arrange(chosen.map { it.first }, placements, lower) { area ->
+                StrengthGoalPolicy.directExercise(area, request.settings().experience()) {
+                    it !in request.exclusions() &&
+                        ExerciseMetadataCatalog.require(it)
+                            .equipment()
+                            .availableWith(request.settings().equipment())
+                }
+            }
+            .map {
+                (byId[it] ?: ExerciseMetadataCatalog.require(it).primaryRole()) to
+                    ExerciseCatalog.definition(it)!!.exercise()
+            }
+    }
+
+    private fun goalTarget(
+        usual: GymWorkoutDefinition.Target,
+        goals: StrengthGoalPolicy,
+        placement: StrengthGoalPolicy.Placement,
+        settings: Settings,
+        phase: Phase,
+    ): GymWorkoutDefinition.Target {
+        val effort = usual.effort() ?: return usual
+        val dose =
+            goals.dose(
+                placement,
+                settings.experience() == GymProgramme.Experience.BEGINNER,
+                phase,
+                effort.minimum().toInt(),
+                effort.maximum().toInt(),
+            ) ?: return usual
+        return GymWorkoutDefinition.Target(
+            usual.sets(),
+            dose.minimumReps,
+            dose.maximumReps,
+            dose.seconds?.toLong(),
+            null,
+            effort,
+            dose.restSeconds,
+            null,
+        )
+    }
+
+    private fun goalNote(
+        goals: StrengthGoalPolicy,
+        placements: List<StrengthGoalPolicy.Placement>,
+        slots: List<GymWorkoutDefinition.Slot>,
+        phase: Phase,
+    ): String {
+        val planned = placements.filter { p -> slots.any { it.exercise().id() == p.exerciseId } }
+        if (planned.isEmpty()) return ""
+        val text =
+            planned.joinToString("") { p ->
+                val name = slots.first { it.exercise().id() == p.exerciseId }.exercise().name()
+                " $name: ${goals.reason(p)}"
+            }
+        return if (phase == Phase.RECOVERY_ASSESSMENT)
+            "$text If you feel fresh, one comfortable set shows where you are. Stop with 2 or more repetitions in reserve; no maximum attempt is needed."
+        else text
     }
 
     private data class PhaseLength(val phase: Phase, val weeks: Int)

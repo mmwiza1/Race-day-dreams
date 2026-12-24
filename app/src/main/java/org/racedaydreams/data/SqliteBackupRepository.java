@@ -197,6 +197,7 @@ public final class SqliteBackupRepository extends SqliteStoreAccess implements B
             out.put("detailRetention", SqliteDetailRetentionRepository.exportData(db));
             out.put("climbing", AndroidClimbingBackup.exportData(db));
             out.put("season", AndroidSeasonBackup.exportData(db));
+            out.put("strengthGoals", AndroidStrengthGoals.exportData(db));
             db.setTransactionSuccessful();
             return out;
         } catch (JSONException e) {
@@ -252,7 +253,8 @@ public final class SqliteBackupRepository extends SqliteStoreAccess implements B
             SqliteDetailRetentionRepository.Snapshot detailRetention,
             JSONObject support,
             org.racedaydreams.storage.ClimbingArchiveJson.Snapshot climbing,
-            org.racedaydreams.storage.SeasonArchiveJson.Snapshot season) {}
+            org.racedaydreams.storage.SeasonArchiveJson.Snapshot season,
+            org.racedaydreams.domain.strength.StrengthGoals goals) {}
 
     private record SourceKey(String provider, String recordId) {}
 
@@ -487,7 +489,11 @@ public final class SqliteBackupRepository extends SqliteStoreAccess implements B
                     AndroidClimbingBackup.validate(
                             data.has("climbing") ? data.getJSONObject("climbing") : null),
                     AndroidSeasonBackup.validate(
-                            data.has("season") ? data.getJSONObject("season") : null));
+                            data.has("season") ? data.getJSONObject("season") : null),
+                    AndroidStrengthGoals.validate(
+                            data.has("strengthGoals")
+                                    ? data.getJSONObject("strengthGoals")
+                                    : null));
         } catch (JSONException | java.time.DateTimeException e) {
             throw FeatureJson.invalid(e);
         }
@@ -645,6 +651,7 @@ public final class SqliteBackupRepository extends SqliteStoreAccess implements B
             SqliteDetailRetentionRepository.restore(db, snapshot.detailRetention());
             AndroidClimbingBackup.restore(db, snapshot.climbing());
             AndroidSeasonBackup.restore(db, snapshot.season(), snapshot.profile());
+            AndroidStrengthGoals.restore(db, snapshot.goals());
             SupportStore.restore(db, snapshot.support());
             Release08Store.restore(db, data.optJSONObject("release08"));
             RecordingStore.restoreRetainedSamples(db);

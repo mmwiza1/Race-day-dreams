@@ -355,6 +355,7 @@ internal fun IosRouteScreen(
                     ProgressLink.MILESTONES,
                     ProgressLink.HEALTH,
                     ProgressLink.BODY_GUIDANCE,
+                    ProgressLink.STRENGTH_GOALS,
                     ProgressLink.STRENGTH_ANALYTICS,
                 ),
                 openRun = openActivity,
@@ -372,6 +373,7 @@ internal fun IosRouteScreen(
                         ProgressLink.PBS -> IosRoute.Results
                         ProgressLink.WEEKLY_REVIEW -> IosRoute.Weekly
                         ProgressLink.MILESTONES -> IosRoute.Achievements
+                        ProgressLink.STRENGTH_GOALS -> IosRoute.StrengthGoals
                         ProgressLink.STRENGTH_ANALYTICS -> IosRoute.StrengthAnalytics
                         ProgressLink.HEALTH -> IosRoute.Health
                         ProgressLink.HISTORY -> IosRoute.Calendar()
@@ -399,6 +401,7 @@ internal fun IosRouteScreen(
                     StrengthLink.MILESTONES,
                     StrengthLink.HISTORY,
                     StrengthLink.EXERCISES,
+                    StrengthLink.GOALS,
                     StrengthLink.RECOVERY,
                     StrengthLink.BOULDERING,
                 ),
@@ -410,6 +413,7 @@ internal fun IosRouteScreen(
                             StrengthLink.MILESTONES -> IosRoute.Achievements
                             StrengthLink.HISTORY -> IosRoute.StrengthHistory
                             StrengthLink.EXERCISES -> IosRoute.Exercises
+                            StrengthLink.GOALS -> IosRoute.StrengthGoals
                             StrengthLink.RECOVERY -> IosRoute.TrainingRecovery
                             StrengthLink.BOULDERING -> IosRoute.Bouldering
                             StrengthLink.LOG -> IosRoute.StrengthLog()
@@ -424,8 +428,40 @@ internal fun IosRouteScreen(
                 gradeSystem = climbingState.gradeSystem,
                 climbingScales = climbingState.scales,
                 openExercise = { nav.open(IosRoute.ExerciseProgress(it)) },
+                openGoal = { nav.open(IosRoute.StrengthGoal(it)) },
             )
         }
+        IosRoute.StrengthGoals ->
+            org.racedaydreams.coach.strength.SharedStrengthGoals(
+                state,
+                appleGoalPresentation,
+                openGoal = { nav.open(IosRoute.StrengthGoal(it)) },
+                addGoal = { nav.open(IosRoute.StrengthGoalForm()) },
+            )
+        is IosRoute.StrengthGoal ->
+            org.racedaydreams.coach.strength.SharedStrengthGoalDetail(
+                state,
+                route.goalId,
+                appleGoalPresentation,
+                session.services.strengthGoals,
+                edit = { nav.open(IosRoute.StrengthGoalForm(goalId = route.goalId)) },
+                replace = { nav.open(IosRoute.StrengthGoalForm(replaces = route.goalId)) },
+                openExercise = { nav.open(IosRoute.ExerciseProgress(it)) },
+                openWorkout = { nav.open(IosRoute.StrengthRecord(it)) },
+                close = { nav.back() },
+            )
+        is IosRoute.StrengthGoalForm ->
+            org.racedaydreams.coach.strength.SharedStrengthGoalForm(
+                state,
+                route.goalId,
+                route.replaces,
+                appleGoalPresentation,
+                session.services.strengthGoals,
+                { label, value, change ->
+                    AppleDateField(label, "$label (YYYY-MM-DD)", value, change)
+                },
+                close = { nav.back() },
+            )
         IosRoute.Bouldering ->
             org.racedaydreams.coach.climbing.SharedBoulderingHome(
                 session.bouldering,
@@ -914,3 +950,10 @@ private fun IosHealthChoice(label: String, checked: Boolean, onChange: (Boolean)
         Text(label)
     }
 }
+
+private val appleGoalPresentation =
+    org.racedaydreams.coach.strength.GoalPresentation(
+        AppleCalendarDates,
+        { AppleRecordingClock.now() },
+        AppleCalendarDates::label,
+    )

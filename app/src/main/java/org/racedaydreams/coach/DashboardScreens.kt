@@ -47,6 +47,7 @@ import org.racedaydreams.domain.UnitSystem
             StrengthLink.MILESTONES -> "achievements"
             StrengthLink.HISTORY -> "history?kind=STRENGTH"
             StrengthLink.EXERCISES -> "exercises"
+            StrengthLink.GOALS -> "strength/goals"
             StrengthLink.RECOVERY -> "strength/recovery"
             StrengthLink.BOULDERING -> "bouldering"
         }
@@ -56,6 +57,7 @@ import org.racedaydreams.domain.UnitSystem
     climbing = climbing?.sessions.orEmpty(),
     climbingDraft = climbing?.draft != null,
     openExercise = { open(exerciseProgressRoute(it)) },
+    openGoal = { open("strength/goal/${android.net.Uri.encode(it)}") },
     gradeSystem = climbing?.gradeSystem ?: org.racedaydreams.domain.climbing.GradeSystem.V_SCALE,
     climbingScales = climbing?.scales ?: org.racedaydreams.domain.climbing.GymScales(),
 )
@@ -96,6 +98,7 @@ import org.racedaydreams.domain.UnitSystem
             ProgressLink.HEALTH -> "progress/health"
             ProgressLink.BODY_WEIGHT -> "progress/weight"
             ProgressLink.BODY_GUIDANCE -> "progress/body"
+            ProgressLink.STRENGTH_GOALS -> "strength/goals"
             ProgressLink.STRENGTH_ANALYTICS -> "strength/analytics"
         }
     )

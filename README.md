@@ -41,6 +41,11 @@ Log sets, rest, drop sets and effort. The app suggests the next weight only when
 
 <a href="docs/screenshots/strength-home.png"><img src="docs/screenshots/strength-home.png" alt="Strength Today with the planned full-body workout and its exercises" width="280"></a> <a href="docs/screenshots/gym-workout.png"><img src="docs/screenshots/gym-workout.png" alt="Logging bench press sets with weight, repetitions, effort and plate calculator" width="280"></a>
 
+Set a **strength goal**, such as squatting 100 kg for 10 or your first ten pull-ups. Your programme makes room for it,
+and holds back around races. Only a set you really recorded completes it.
+
+<a href="docs/strength-goals-0.33/screenshots/strength-tab.png"><img src="docs/strength-goals-0.33/screenshots/strength-tab.png" alt="Strength tab with a main goal, its target and the latest recorded set" width="280"></a> <a href="docs/strength-goals-0.33/screenshots/11-race-season-1.png"><img src="docs/strength-goals-0.33/screenshots/11-race-season-1.png" alt="A squat goal being held because a race is close, with the reason" width="280"></a>
+
 **516 illustrated exercises, stretches and mobility drills**, each with steps, common mistakes and the muscles worked.
 
 <a href="docs/screenshots/exercise-bulgarian-howto.png"><img src="docs/screenshots/exercise-bulgarian-howto.png" alt="Bulgarian split squat guide with an illustration and instructions" width="280"></a> <a href="docs/screenshots/exercise-024-stretch-map.png"><img src="docs/screenshots/exercise-024-stretch-map.png" alt="Stretch guide with front and back muscle map" width="280"></a>

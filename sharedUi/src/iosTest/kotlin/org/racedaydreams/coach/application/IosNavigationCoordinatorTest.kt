@@ -108,8 +108,8 @@ class IosNavigationCoordinatorTest {
         val samples = IosRoute.samples(CalendarDates.of(2026, 12, 7))
         // 34 former pages, the two 0.24 Part 7D strength routes, 0.25 exercise progress and
         // 0.25 historical PBs; later additions are marked in the list. 0.32 added the health
-        // overview and the page for one measure.
-        assertEquals(47, IosRoute.legacyPages.size)
+        // overview and the page for one measure. 0.33 added strength goals, one goal and its form.
+        assertEquals(50, IosRoute.legacyPages.size)
         assertEquals(IosRoute.legacyPages.toSet(), samples.map { it.legacyPage }.toSet())
         assertEquals(IosRoute.legacyPages.size, samples.size)
         for (route in samples) {

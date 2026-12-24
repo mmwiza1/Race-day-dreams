@@ -153,6 +153,50 @@ fun NavGraphBuilder.strengthGraph(
             onBack = { nav.popBackStack() },
         )
     }
+    composable("strength/goals") {
+        SharedStrengthGoals(
+            readState(),
+            goalPresentation,
+            openGoal = { nav.navigate("strength/goal/${Uri.encode(it)}") },
+            addGoal = { nav.navigate("strength/goal-form") },
+        )
+    }
+    composable("strength/goal/{id}") { d ->
+        val id = d.arguments?.getString("id").orEmpty()
+        SharedStrengthGoalDetail(
+            readState(),
+            id,
+            goalPresentation,
+            model.strengthGoals,
+            edit = { nav.navigate("strength/goal-form?id=${Uri.encode(id)}") },
+            replace = { nav.navigate("strength/goal-form?replaces=${Uri.encode(id)}") },
+            openExercise = { nav.navigate(exerciseProgressRoute(it)) },
+            openWorkout = { nav.navigate("strength/source/${Uri.encode(it)}") },
+            close = { nav.popBackStack() },
+        )
+    }
+    composable(
+        "strength/goal-form?id={id}&replaces={replaces}",
+        arguments =
+            listOf("id", "replaces").map {
+                navArgument(it) {
+                    type = NavType.StringType
+                    nullable = true
+                    defaultValue = null
+                }
+            },
+    ) { d ->
+        SharedStrengthGoalForm(
+            readState(),
+            d.arguments?.getString("id"),
+            d.arguments?.getString("replaces"),
+            goalPresentation,
+            model.strengthGoals,
+            { label, value, change -> DateInput(label, value, change) },
+        ) {
+            nav.popBackStack()
+        }
+    }
     composable("strength/pbs/history") { StrengthScreen(readState(), model, section = "pbs") }
 
     composable("strength/source/{id}") { d ->
@@ -228,3 +272,6 @@ fun NavGraphBuilder.strengthGraph(
         }
     }
 }
+
+private val goalPresentation =
+    GoalPresentation(AndroidCoachCalendarDates, { java.time.Instant.now() }, ::shortDate)

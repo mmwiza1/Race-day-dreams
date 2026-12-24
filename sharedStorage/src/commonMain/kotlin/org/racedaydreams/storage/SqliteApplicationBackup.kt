@@ -69,6 +69,10 @@ class SqliteApplicationBackup(private val database: SqlDatabase) {
             // Saved sessions and grading preference; an unsaved draft stays on this device only.
             section("climbing", ClimbingArchiveJson.element(SqliteClimbing(database).snapshot()))
             section("season", SeasonArchiveJson.element(SqliteSeason(database).snapshot()))
+            section(
+                "strengthGoals",
+                StrengthGoalArchiveJson.element(SqliteStrengthGoals(database).goals()),
+            )
             val root = JsonObject(values)
             val text = root.toString()
             require(text.encodeToByteArray().size <= BackupEnvelopeJson.MAX_BYTES) {

@@ -27,6 +27,8 @@ class SharedGymProgrammeOperations(
         actualStrength: List<StrengthSession>,
         favourites: Set<String>,
         excluded: Set<String> = emptySet(),
+        goals: org.racedaydreams.domain.strength.StrengthGoalPolicy =
+            org.racedaydreams.domain.strength.StrengthGoalPolicy.NONE,
     ): GymProgramme {
         val actionClock = clockForAction()
         return GymProgrammeGenerator()
@@ -41,6 +43,7 @@ class SharedGymProgrammeOperations(
                 actualStrength,
                 favourites,
                 excluded,
+                goals,
             )
     }
 
