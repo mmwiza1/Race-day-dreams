@@ -70,6 +70,7 @@ class CoachViewModel(application: Application, private val savedState: SavedStat
             viewModelScope,
             java.time.Instant::now,
             androidZone,
+            imported = ::refresh,
         )
     private var draftJob: Job? = null
     private var draftWritesSuspended = false

@@ -171,7 +171,8 @@ private fun tile(
     val typical = summary.typical
     val earlier = summary.earlier
     return Kpi(
-        summary.measure.label,
+        if (summary.measure == HealthMeasure.SLEEP_MINUTES) "Time asleep"
+        else summary.measure.label,
         typical?.let { text.value(summary.measure, it) } ?: "None recorded",
         if (typical == null) "Latest ${text.value(summary.measure, summary.latest.value)}"
         else "${if (summary.average) "Average" else "Middle value"} · ${text.coverage(summary)}",

@@ -95,7 +95,8 @@ private constructor(
                         now,
                         newId,
                     )
-                val healthSignals = AppleHealthSignals(database, scope, now)
+                val healthSignals =
+                    AppleHealthSignals(database, scope, now) { services.operations.refresh() }
                 val body =
                     SharedBodyMeasurementsCoordinator(
                         SqliteBodyMeasurements(database, now, newId),

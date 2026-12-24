@@ -26,8 +26,14 @@ object CheckInGuidance {
         val proposals: List<Proposal>,
     )
 
-    fun review(checkIn: CheckIn, planned: List<Session>, today: LocalDate): Guidance {
-        val days = if (checkIn.feeling == Feeling.MILD) 0L else 1L
+    /** [lasting]: health readings agree, so someone a bit tired may also ease tomorrow (0.32). */
+    fun review(
+        checkIn: CheckIn,
+        planned: List<Session>,
+        today: LocalDate,
+        lasting: Boolean = false,
+    ): Guidance {
+        val days = if (checkIn.feeling == Feeling.MILD && !lasting) 0L else 1L
         val near =
             planned
                 .filter {
@@ -52,7 +58,9 @@ object CheckInGuidance {
                 Feeling.MILD ->
                     "Normal training tiredness" to
                         if (proposals.isEmpty())
-                            "Nothing planned today needs changing. Go by feel and stop early if you need to."
+                            "Nothing planned ${if (lasting) "today or tomorrow" else "today"} needs changing. Go by feel and stop early if you need to."
+                        else if (lasting)
+                            "You can carry on as planned or make the next two days easier. Both are fine."
                         else "You can carry on as planned or make today easier. Both are fine."
                 Feeling.SIGNIFICANT ->
                     "Take it easier for a day or two" to
@@ -106,6 +114,18 @@ object CheckInGuidance {
             Sport.STRENGTH -> listOf(Option.FEWER_SETS)
             Sport.CLIMB -> listOf(Option.LIGHTER)
         }
+
+    /** What a lighter choice could look like, before anyone has answered (0.32). Races never. */
+    fun preview(planned: List<Session>, today: LocalDate): List<Proposal> =
+        planned
+            .filter {
+                !it.done &&
+                    !it.race &&
+                    it.demanding &&
+                    it.date.toEpochDay() - today.toEpochDay() in 0..1L
+            }
+            .sortedBy { it.date.toEpochDay() }
+            .map { Proposal(it, lighter(it)) }
 
     const val NOTE = "Changed after your check-in."
 

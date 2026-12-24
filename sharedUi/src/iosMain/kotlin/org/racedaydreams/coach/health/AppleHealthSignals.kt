@@ -13,7 +13,12 @@ import platform.Foundation.NSUserDefaults
 import platform.HealthKit.HKHealthStore
 
 /** The optional Apple Health readings: what the person asked for, and the shared import. */
-class AppleHealthSignals(database: SqlDatabase, scope: CoroutineScope, now: () -> Instant) {
+class AppleHealthSignals(
+    database: SqlDatabase,
+    scope: CoroutineScope,
+    now: () -> Instant,
+    imported: () -> Unit,
+) {
     private val preferences = NSUserDefaults.standardUserDefaults
     private val store = SqliteHealthSignals(database)
     private val source = HealthKitSignalSource(now, ::asked)
@@ -25,6 +30,7 @@ class AppleHealthSignals(database: SqlDatabase, scope: CoroutineScope, now: () -
             scope,
             now,
             LocalZone.SYSTEM,
+            imported = imported,
         )
 
     /** Kept on this iPhone only: a restored backup must ask Apple Health again. */

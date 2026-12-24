@@ -99,8 +99,10 @@ object RecoveryCoaching {
         if (highRunningLoad) reasons.add("Recent running load is above your usual workload.")
         if (repeatedHighRpe) reasons.add("Several recent sessions had high reported effort.")
         if (hardLowerBody) reasons.add("Hard lower-body strength was recorded recently.")
+        // Two different lasting signals agree, or one agrees with the training it fits (0.32).
         val suggest =
-            sleep && rhr && highRunningLoad ||
+            listOf(sleep, rhr, hrv).count { it } >= 2 ||
+                rhr && (highRunningLoad || repeatedHighRpe) ||
                 hrv && repeatedHighRpe ||
                 sleep && repeatedHighRpe && hardLowerBody
         if (reasons.isEmpty())

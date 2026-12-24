@@ -61,7 +61,6 @@ fun SharedPlannedWorkoutScreen(
     startRun: (String, String) -> Unit,
     routine: (String, String?) -> Unit,
     dateInput: @Composable (String, String, (String) -> Unit) -> Unit,
-    recovery: @Composable (String?) -> Unit,
     warmup: @Composable (String, String, () -> Unit) -> Unit,
     input: @Composable (String, String, (String) -> Unit, Boolean) -> Unit,
     preparation: org.racedaydreams.coach.application.PreparationSettingsCoordinator? = null,
@@ -120,7 +119,7 @@ fun SharedPlannedWorkoutScreen(
                 workout.date().toEpochDay() >= dates.today().toEpochDay() &&
                     state.activities.none { it.plannedWorkoutId() == workout.id() }
             )
-                recovery(if (workout.category() == WorkoutCategory.RACE) null else workout.id())
+                PlannedRecovery(state, workout, dates.today(), runningPlan::chooseEasy)
             HeroPrimaryAction(Discipline.RUNNING, "Start with Live Coach") {
                 startRun(version.id(), workout.id())
             }

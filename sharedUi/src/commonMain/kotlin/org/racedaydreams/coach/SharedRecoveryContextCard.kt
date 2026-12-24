@@ -6,6 +6,28 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.domain.health.RecoveryCoaching
+import org.racedaydreams.domain.recovery.RecoverySignals
+
+/** Only on a demanding session today or tomorrow, and only while lasting signals agree (0.32). */
+@Composable
+internal fun PlannedRecovery(
+    state: CoachUiState,
+    workout: org.racedaydreams.domain.PlannedWorkout,
+    today: org.racedaydreams.domain.time.LocalDate,
+    chooseEasy: (String, String) -> Unit,
+) {
+    val prompt = remember(state, today) { state.signalPrompt(today) } ?: return
+    if (prompt.preview.none { it.session.id == workout.id() }) return
+    SharedRecoveryContextCard(
+        RecoveryCoaching.Context(
+            prompt.insight.observations + RecoverySignals.UNCERTAINTY,
+            listOf("Keep planned workout", "Choose easy instead"),
+            true,
+        )
+    ) {
+        chooseEasy(workout.id(), it)
+    }
+}
 
 /** Existing preview/keep/accept interaction; never applies a replacement without athlete choice. */
 @Composable

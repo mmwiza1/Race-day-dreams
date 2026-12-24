@@ -76,7 +76,6 @@ fun PlannedWorkoutScreen(
         startRun,
         routine,
         { label, value, change -> DateInput(label, value, change) },
-        { workoutId -> RecoveryContextSection(state, model, workoutId) },
         { id, related, open -> WarmupSupportLink(id, related, open) },
         { label, value, change, decimal -> CoachInput(label, value, change, decimal) },
         model.preparation,

@@ -35,6 +35,8 @@ class SharedHealthSignalsCoordinator(
     private val now: () -> Instant,
     private val zone: LocalZone,
     private val io: CoroutineDispatcher = applicationIoDispatcher(),
+    /** After an import, so that coaching reads the same readings. */
+    private val imported: () -> Unit = {},
 ) {
     private val import = importer(store)
     private val mutable = MutableStateFlow(HealthSignalsState())
@@ -90,6 +92,7 @@ class SharedHealthSignalsCoordinator(
                     mutable.update { it.copy(busy = false) }
                 }
                 load()
+                imported()
             }
     }
 

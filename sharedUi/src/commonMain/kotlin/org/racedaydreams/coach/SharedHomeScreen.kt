@@ -362,7 +362,7 @@ private fun RunningTodayScreen(
             }
     }
 
-    if (hasRoute("check-in")) HomeCheckInCard(state, currentDate) { quick("check-in") }
+    if (hasRoute("check-in")) HomeCheckInCard(state, currentDate, keepNote) { quick("check-in") }
     // 0.30: at most one note about sessions that sit badly together; the plan never moves itself.
     advice?.let { note ->
         HybridAdviceCard(

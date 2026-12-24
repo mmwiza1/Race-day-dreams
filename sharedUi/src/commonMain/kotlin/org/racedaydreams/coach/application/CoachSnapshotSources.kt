@@ -30,6 +30,11 @@ interface CoachSnapshotSources {
     /** 0.30: every race, past and ahead. */
     fun races(): List<org.racedaydreams.domain.race.SeasonRace> = emptyList()
 
+    /** Sleep, heart and step readings of the last five weeks; empty when nothing is shared. */
+    fun healthObservations(
+        today: org.racedaydreams.domain.time.LocalDate
+    ): List<org.racedaydreams.domain.health.HealthIntelligence.Observation> = emptyList()
+
     fun checkIns(): List<org.racedaydreams.domain.wellbeing.CheckIn> = emptyList()
 
     fun adjustments(): List<org.racedaydreams.domain.wellbeing.AcceptedAdjustment> = emptyList()

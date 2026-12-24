@@ -47,6 +47,8 @@ data class PersonalRange(val centre: Double, val margin: Double, val days: Int) 
                 HealthMeasure.STEPS,
                 HealthMeasure.ACTIVE_ENERGY,
                 HealthMeasure.EXERCISE_MINUTES -> 0.25
+                // Watches misjudge a night by more than the 8% used for steadier readings.
+                HealthMeasure.SLEEP_MINUTES -> 0.10
                 else -> 0.08
             }
 

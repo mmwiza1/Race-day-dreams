@@ -145,7 +145,7 @@ abstract class StorageContract {
                     db.query("SELECT value FROM retained").single().single(),
                 )
                 assertEquals(
-                    SqlValue.Integer(if (future) 22 else 0),
+                    SqlValue.Integer(if (future) ApplicationSchema.VERSION + 1L else 0),
                     db.query("PRAGMA user_version").single().single(),
                 )
             } finally {

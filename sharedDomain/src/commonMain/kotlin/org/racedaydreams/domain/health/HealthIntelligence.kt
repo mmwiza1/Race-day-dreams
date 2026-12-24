@@ -137,24 +137,16 @@ object HealthIntelligence {
             }
             // The newest source only: after a change of device, coaching waits for a new baseline.
             val source = rows.first().source()
-            val days = mutableMapOf<LocalDate, Observation>()
-            for (row in rows) if (row.source() == source) {
-                if (metric == Metric.SLEEP_MINUTES) {
-                    val old = days[row.date()]
-                    if (old == null || row.value() > old.value()) days[row.date()] = row
-                } else if (!days.containsKey(row.date())) days[row.date()] = row
-            }
             val recent = mutableListOf<Double>()
             val base = mutableListOf<Double>()
-            for ((date, row) in days.entries.sortedBy { it.key.toEpochDay() }) if (
-                date.toEpochDay() >= today.minusDays(6).toEpochDay()
+            for (row in days(rows, metric, source, today)) if (
+                row.date().toEpochDay() >= today.minusDays(6).toEpochDay()
             )
                 recent.add(row.value())
             else base.add(row.value())
             val r = PersonalRange.median(recent)
             val b = PersonalRange.median(base)
-            val noise = if (metric.variability) 0.15 else if (metric == Metric.STEPS) 0.25 else 0.08
-            val range = PersonalRange.of(base, noise)
+            val range = PersonalRange.of(base, noise(metric))
             val state =
                 if (range == null || r == null || recent.size < PersonalRange.MINIMUM_RECENT)
                     "Insufficient evidence"
@@ -178,5 +170,40 @@ object HealthIntelligence {
             )
         }
         return coachingReadOnlyList(out)
+    }
+
+    /** Differences smaller than this share of the usual value are ordinary variation. */
+    internal fun noise(metric: Metric): Double =
+        PersonalRange.noise(
+            when (metric) {
+                Metric.SLEEP_MINUTES -> HealthMeasure.SLEEP_MINUTES
+                Metric.RESTING_HR -> HealthMeasure.RESTING_HR
+                Metric.HRV_RMSSD -> HealthMeasure.HRV_RMSSD
+                Metric.HRV_SDNN -> HealthMeasure.HRV_SDNN
+                Metric.STEPS -> HealthMeasure.STEPS
+            }
+        )
+
+    /** One value a day from one source in the last 35 days, oldest first; a night, not a nap. */
+    internal fun days(
+        input: List<Observation>,
+        metric: Metric,
+        source: String,
+        today: LocalDate,
+    ): List<Observation> {
+        val days = mutableMapOf<LocalDate, Observation>()
+        input
+            .filter {
+                it.metric() == metric &&
+                    it.source() == source &&
+                    it.date().toEpochDay() in today.minusDays(34).toEpochDay()..today.toEpochDay()
+            }
+            .sortedByDescending { it.start() }
+            .forEach { row ->
+                val old = days[row.date()]
+                if (old == null || metric == Metric.SLEEP_MINUTES && row.value() > old.value())
+                    days[row.date()] = row
+            }
+        return days.values.sortedBy { it.date().toEpochDay() }
     }
 }

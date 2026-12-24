@@ -38,6 +38,7 @@ class SqliteCoachSnapshotSources(
     private val exclusions = SqliteExerciseExclusions(database)
     private val season = org.racedaydreams.storage.SqliteSeason(database)
     private val climbing = SqliteClimbing(database)
+    private val signals = SqliteHealthSignals(database)
     private val support = SqliteRunningSupportArchives(database)
 
     override fun primaryFocus() = focus.load()
@@ -45,6 +46,9 @@ class SqliteCoachSnapshotSources(
     override fun profile() = profiles.load()
 
     override fun races() = season.season().races
+
+    override fun healthObservations(today: org.racedaydreams.domain.time.LocalDate) =
+        signals.recent(today)
 
     override fun checkIns() = season.checkIns()
 

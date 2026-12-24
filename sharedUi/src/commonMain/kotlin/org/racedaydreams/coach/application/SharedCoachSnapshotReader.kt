@@ -178,6 +178,14 @@ class SharedCoachSnapshotReader(
                         )
                 CoachUiState(
                     loading = false,
+                    recoverySignals =
+                        org.racedaydreams.domain.recovery.RecoverySignals.review(
+                            sources.healthObservations(today),
+                            activities,
+                            strength,
+                            now,
+                            today,
+                        ),
                     disciplineColours =
                         org.racedaydreams.domain.settings.DisciplineColours.read(settings),
                     startingPath = settings.getSetting("starting.path"),
