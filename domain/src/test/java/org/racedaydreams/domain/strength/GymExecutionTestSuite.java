@@ -98,7 +98,7 @@ public final class GymExecutionTestSuite {
     }
 
     private static void allMeasurementsRemainActualEvidence() {
-        for (var profile : StrengthExercise.MeasurementProfile.values()) {
+        for (var profile : StrengthExercise.MeasurementProfile.definitions()) {
             var mode =
                     profile.usesLoad()
                             ? StrengthExercise.Mode.WEIGHTED

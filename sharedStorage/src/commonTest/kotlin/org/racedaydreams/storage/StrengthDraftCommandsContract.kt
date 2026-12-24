@@ -255,7 +255,7 @@ abstract class StrengthDraftCommandsContract {
     @Test
     fun customModalitiesPersistWithTheirLoggingMirrorWithoutCreatingEvidence(): Unit =
         storage { db, commands, records ->
-            for (profile in StrengthExercise.MeasurementProfile.entries) {
+            for (profile in StrengthExercise.MeasurementProfile.definitions()) {
                 val c = custom(profile)
                 commands.saveCustom(c, null)
                 commands.saveCustom(c, c.copy(notes = "Stale expected but identical value"))

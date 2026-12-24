@@ -31,6 +31,9 @@ object StrengthMeasurements {
                     if (units == UnitSystem.IMPERIAL) distance / 0.9144 else distance,
                     if (units == UnitSystem.IMPERIAL) "yd" else "m",
                 )
+        set.mainCalories()?.let {
+            return "$prefix$it cal"
+        }
         return prefix + set.reps() + " reps"
     }
 }

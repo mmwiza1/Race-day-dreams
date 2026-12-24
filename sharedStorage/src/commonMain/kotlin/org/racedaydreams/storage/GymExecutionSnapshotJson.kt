@@ -216,7 +216,7 @@ object GymExecutionSnapshotJson {
         )
         return SetDetailsJson.read(
             row,
-            StrengthSession.SetEntry(
+            StrengthSession.SetEntry.measured(
                 text(row, "id", 256),
                 integer(row, "reps"),
                 number(row, "kilograms"),
@@ -225,6 +225,7 @@ object GymExecutionSnapshotJson {
                 nullableLong(row, "durationSeconds"),
                 nullableNumber(row, "distanceMetres"),
                 nullableNumber(row, "repetitionsInReserve"),
+                SetDetailsJson.measures(row),
             ),
         )
     }

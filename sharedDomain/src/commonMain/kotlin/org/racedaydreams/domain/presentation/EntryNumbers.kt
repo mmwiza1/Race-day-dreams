@@ -39,6 +39,7 @@ object EntryNumbers {
         metres: String,
         effort: String,
         requireComplete: Boolean = false,
+        calories: String = "",
     ): String? {
         if (loaded && profile.usesLoad() && kilograms.isNotBlank()) {
             val value = decimal(kilograms) ?: return "Load: enter a number, for example 22.5."
@@ -67,6 +68,11 @@ object EntryNumbers {
                 val value = decimal(metres) ?: return "Distance: enter a number of metres."
                 if (value <= 0) return "Distance: enter more than zero metres."
             }
+        }
+        if (profile.usesCalories()) {
+            if (calories.isBlank()) {
+                if (requireComplete) return "Calories: enter the figure on the machine."
+            } else if ((whole(calories) ?: -1) < 0) return "Calories: enter a whole number."
         }
         if (effort.isNotBlank()) {
             val value = decimal(effort) ?: return "Effort: enter a number from 0 to 10."

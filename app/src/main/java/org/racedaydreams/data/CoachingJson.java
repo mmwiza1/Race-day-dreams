@@ -29,7 +29,7 @@ final class CoachingJson {
         for (int i=0;i<rows.length();i++) { JSONObject e=rows.getJSONObject(i); JSONArray sets=e.getJSONArray("sets");
             if (sets.length()>100) throw new IllegalArgumentException("Too many sets.");
             List<StrengthSession.SetEntry> values=new ArrayList<>();
-            for(int k=0;k<sets.length();k++) {JSONObject v=sets.getJSONObject(k);values.add(GymSetDetailsJson.read(v,new StrengthSession.SetEntry(required(v,"id"),requiredInteger(v,"reps"),requiredNumber(v,"kg"),number(v,"rpe"),bool(v,"warmUp"),v.isNull("seconds")?null:requiredLong(v,"seconds"),number(v,"metres"),number(v,"rir"))));}
+            for(int k=0;k<sets.length();k++) {JSONObject v=sets.getJSONObject(k);values.add(GymSetDetailsJson.read(v,StrengthSession.SetEntry.measured(required(v,"id"),requiredInteger(v,"reps"),requiredNumber(v,"kg"),number(v,"rpe"),bool(v,"warmUp"),v.isNull("seconds")?null:requiredLong(v,"seconds"),number(v,"metres"),number(v,"rir"),GymSetDetailsJson.measures(v))));}
             exercises.add(new StrengthSession.ExerciseSets(exercise(e.getJSONObject("exercise")),values));
         }
         return new StrengthSession(required(j,"id"),Instant.parse(required(j,"startedAt")),ZoneOffset.of(required(j,"offset")),Duration.parse(required(j,"duration")),number(j,"rpe"),prose(j,"notes"),exercises);

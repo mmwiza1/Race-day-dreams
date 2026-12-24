@@ -249,6 +249,8 @@ fun SharedProgrammeProgressionContent(
                                                             )
                                                         distanceMetres != null ->
                                                             "${StrengthPrescriptionText.number(distanceMetres)} metres"
+                                                        set.mainCalories() != null ->
+                                                            "${set.mainCalories()} calories"
                                                         else -> "${set.reps()} repetitions"
                                                     }
                                                 val load =

@@ -26,7 +26,7 @@ public final class GymExecutionJsonTest extends AndroidTestCase {
 
     public void testWorkoutRoundTripPreservesEveryMeasurementOpenSlotAndSuperset() {
         var slots = new ArrayList<GymWorkoutDefinition.Slot>();
-        for (var measurement : StrengthExercise.MeasurementProfile.values()) {
+        for (var measurement : StrengthExercise.MeasurementProfile.definitions()) {
             var exercise = exercise("custom-" + measurement.name(), measurement);
             boolean reps = measurement.usesReps();
             var target =
@@ -186,7 +186,7 @@ public final class GymExecutionJsonTest extends AndroidTestCase {
                         ZoneOffset.UTC,
                         tick(0));
         int sequence = 0;
-        for (var measurement : StrengthExercise.MeasurementProfile.values()) {
+        for (var measurement : StrengthExercise.MeasurementProfile.definitions()) {
             String slot = measurement.name();
             var exercise = exercise(slot, measurement);
             engine.addExercises(

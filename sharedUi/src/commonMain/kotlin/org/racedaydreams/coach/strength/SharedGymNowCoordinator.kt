@@ -48,6 +48,8 @@ data class GymSetDraft(
     /** 0.24 Part 7D: "EACH_IMPLEMENT" or "TOTAL" for mixed-equipment exercises; blank = default. */
     val loadBasis: String = "",
     val configuration: String? = null,
+    /** 0.34: other measurements typed for the same effort. */
+    val measures: MeasureDraft = MeasureDraft(),
 )
 
 data class GymBuilderDraft(
@@ -1187,6 +1189,18 @@ class SharedGymNowCoordinator(
 
     private fun initialSwapEquipment(labels: Set<String>) = GymNowWorkouts.capabilities(labels)
 
+    /**
+     * 0.34: records the selected exercise by another measurement, such as a SkiErg by distance.
+     * Sets already saved keep the measurement they were entered with.
+     */
+    fun measureBy(profile: StrengthExercise.MeasurementProfile) = command {
+        val slot = selectedSlot() ?: error("Choose an exercise.")
+        coordinator.replaceExercise(
+            slot.id(),
+            ExerciseMeasurements.recordedBy(slot.exercise(), profile),
+        )
+    }
+
     fun pause() = command { coordinator.pause() }
 
     fun resume() = command { coordinator.resume() }
@@ -1379,6 +1393,7 @@ class SharedGymNowCoordinator(
                         dropSet = set.dropSet(),
                         loadBasis = set.loadBasis()?.name.orEmpty(),
                         configuration = set.configuration(),
+                        measures = MeasureDraft.of(set.measures()),
                     ),
             )
         }
@@ -1441,6 +1456,7 @@ class SharedGymNowCoordinator(
                         setting = draft.setting,
                         loadBasis = draft.loadBasis,
                         configuration = draft.configuration,
+                        measures = MeasureDraft(sledIncluded = draft.measures.sledIncluded),
                     )
             saveForm(formKey, clean)
             mutable.update { it.copy(form = clean) }
@@ -2005,13 +2021,13 @@ class SharedGymNowCoordinator(
                 form.dropSet.toString(),
                 form.loadBasis,
                 form.configuration.orEmpty(),
-            )
+            ) + form.measures.strings()
     }
 
     private fun readForm(slotId: String): GymSetDraft {
         val values = retained.strings("gym.form.$slotId") ?: return newForm()
         // Keep both prior draft shapes readable. The twelfth value is optional on older drafts.
-        return if (values.size == 8 || values.size == 11 || values.size == 12)
+        return if (values.size == 8 || values.size == 11 || values.size == 12 || values.size == 17)
             GymSetDraft(
                 values[0],
                 values[1],
@@ -2025,6 +2041,7 @@ class SharedGymNowCoordinator(
                 values.getOrNull(9)?.toBooleanStrictOrNull() ?: false,
                 values.getOrNull(10).orEmpty(),
                 values.getOrNull(11)?.takeIf(String::isNotBlank),
+                MeasureDraft.of(values.drop(12)),
             )
         else newForm()
     }
@@ -2043,8 +2060,12 @@ class SharedGymNowCoordinator(
             val profile = exercise.measurement()
             val effort = optionalNumber(draft.effort, "effort")
             val useRir = profile.usesReps() && draft.rir
+            if (profile.usesCalories())
+                require(draft.measures.calories.isNotBlank()) {
+                    "Calories: enter the figure on the machine."
+                }
             val base =
-                StrengthSession.SetEntry(
+                StrengthSession.SetEntry.measured(
                     draft.id,
                     if (profile.usesReps()) whole(draft.repetitions, "repetitions") else 0,
                     if (profile.usesLoad() && exercise.mode() != StrengthExercise.Mode.BODYWEIGHT)
@@ -2057,6 +2078,7 @@ class SharedGymNowCoordinator(
                     if (profile.usesDistance()) number(draft.metres, "distance in metres")
                     else null,
                     if (useRir) effort else null,
+                    draft.measures.parse(exercise),
                 )
             val load = ExerciseConventions.Load.entries.firstOrNull { it.name == draft.loadBasis }
             if (original != null)

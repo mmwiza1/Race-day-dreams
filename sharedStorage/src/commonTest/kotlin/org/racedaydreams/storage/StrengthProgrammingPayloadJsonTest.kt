@@ -231,7 +231,7 @@ class StrengthProgrammingPayloadJsonTest {
 
     @Test
     fun customModalitiesEquipmentAlternativesAndNotesStayAthleteAuthored() {
-        for (profile in StrengthExercise.MeasurementProfile.entries) {
+        for (profile in StrengthExercise.MeasurementProfile.definitions()) {
             val original = custom(profile)
             val decoded =
                 StrengthProgrammingPayloadJson.decodeCustom(

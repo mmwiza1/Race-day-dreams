@@ -143,7 +143,12 @@ object ExerciseCatalog {
         if (exercise == null) return false
         val current = definition(exercise.id()) ?: return false
         return current.exercise() == exercise ||
-            priorDefinitions[exercise.id()].orEmpty().any { it == exercise }
+            priorDefinitions[exercise.id()].orEmpty().any { it == exercise } ||
+            // 0.34: a cardio machine may be recorded by time, distance or calories.
+            ExerciseMeasurements.isMachine(exercise.id()) &&
+                exercise.measurement() in ExerciseMeasurements.profiles(exercise.id()) &&
+                ExerciseMeasurements.recordedBy(current.exercise(), exercise.measurement()) ==
+                    exercise
     }
 
     /**

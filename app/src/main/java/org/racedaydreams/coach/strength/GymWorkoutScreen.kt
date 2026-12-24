@@ -78,6 +78,7 @@ internal fun gymActualDescription(
                 org.racedaydreams.domain.strength.SetDetailsPolicy.countSuffix(actual)
         else
             actual.durationSeconds()?.let { "${it}s" }
+                ?: actual.mainCalories()?.let { "$it cal" }
                 ?: ("${gymDecimal(actual.distanceMetres()!!)} m" +
                     if (SetDetailsPolicy.distancePerDirection(exercise.id())) " per direction"
                     else "")

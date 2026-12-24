@@ -386,6 +386,9 @@ fun SharedGymWorkoutScreen(
                     canEdit,
                     update = model::updateForm,
                 )
+                MeasuredByChoice(slot.exercise(), canEdit && state.editingSetId == null) {
+                    model.measureBy(it)
+                }
                 val entryProblem =
                     org.racedaydreams.domain.presentation.EntryNumbers.setProblem(
                         slot.exercise().measurement(),
@@ -395,7 +398,8 @@ fun SharedGymWorkoutScreen(
                         state.form.seconds,
                         state.form.metres,
                         state.form.effort,
-                    )
+                        calories = state.form.measures.calories,
+                    ) ?: state.form.measures.problem(slot.exercise())
                 // 0.28 UX26-032: a saved set can be corrected in place or removed.
                 val editingIndex =
                     currentSets
@@ -492,6 +496,20 @@ fun SharedGymWorkoutScreen(
                                             KeyboardType.Decimal,
                                         )
                                         .takeIf { profile.usesDistance() },
+                                    StrengthEntryCell(
+                                            "Machine calories",
+                                            state.form.measures.calories,
+                                            { value ->
+                                                model.updateForm {
+                                                    it.copy(
+                                                        measures =
+                                                            it.measures.copy(calories = value)
+                                                    )
+                                                }
+                                            },
+                                            KeyboardType.Number,
+                                        )
+                                        .takeIf { profile.usesCalories() },
                                 ),
                             commitLabel = if (correcting) "Save correction" else "Save actual set",
                             onCommit = model::saveSet,
@@ -500,6 +518,10 @@ fun SharedGymWorkoutScreen(
                             problem = entryProblem,
                         ),
                 )
+                if (measuresLead(slot.exercise()))
+                    MeasureFields(slot.exercise(), state.form.measures, canEdit) { typed ->
+                        model.updateForm { it.copy(measures = typed) }
+                    }
                 // 0.28 UX26-015: the next exercise is offered, never forced. It is the next slot
                 // in order that still has prescribed sets to do; the rest timer is unaffected.
                 if (active && !correcting) {
@@ -571,7 +593,8 @@ fun SharedGymWorkoutScreen(
                     state.form.kilograms.isBlank() &&
                         state.form.repetitions.isBlank() &&
                         state.form.seconds.isBlank() &&
-                        state.form.metres.isBlank()
+                        state.form.metres.isBlank() &&
+                        state.form.measures.copy(sledIncluded = null).isBlank()
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
                     verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
@@ -604,6 +627,10 @@ fun SharedGymWorkoutScreen(
                                                     .StrengthPrescriptionText
                                                     .number(it)
                                             } ?: it.metres,
+                                        measures =
+                                            repeat.mainCalories()?.let { shown ->
+                                                it.measures.copy(calories = shown.toString())
+                                            } ?: it.measures,
                                     )
                                 }
                             },
@@ -707,6 +734,10 @@ fun SharedGymWorkoutScreen(
                                 org.racedaydreams.domain.presentation.TrainingGlossary.Term.DROP_SET,
                             )
                         )
+                        if (!measuresLead(slot.exercise()))
+                            MeasureFields(slot.exercise(), state.form.measures, canEdit) { typed ->
+                                model.updateForm { it.copy(measures = typed) }
+                            }
                         // The whole row toggles, announced as one checkbox with its explanation.
                         Row(
                             Modifier.fillMaxWidth()

@@ -51,6 +51,10 @@ object PortableLegacyStrengthFingerprint : LegacyStrengthFingerprint {
                                     *(s.configuration()?.let {
                                         arrayOf("configuration" to quoted(it))
                                     } ?: emptyArray()),
+                                    // 0.34 measurements only when present.
+                                    *(s.measures()?.let {
+                                        arrayOf("measures" to quoted(it.toString()))
+                                    } ?: emptyArray()),
                                 )
                             },
                     )

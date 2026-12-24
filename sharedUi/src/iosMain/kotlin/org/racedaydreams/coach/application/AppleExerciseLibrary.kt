@@ -179,6 +179,9 @@ private fun displaySet(
             (if (imperial) " yd" else " m") +
             setExtras(set)
     }
+    set.mainCalories()?.let {
+        return "$prefix$it cal" + setExtras(set)
+    }
     return "$prefix${set.reps()} reps${SetDetailsPolicy.countSuffix(set)}" + setExtras(set)
 }
 

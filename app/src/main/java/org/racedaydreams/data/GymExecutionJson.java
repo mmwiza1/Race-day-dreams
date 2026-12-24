@@ -250,7 +250,7 @@ public final class GymExecutionJson {
                 "repetitionsInReserve");
         return GymSetDetailsJson.read(
                 json,
-                new StrengthSession.SetEntry(
+                StrengthSession.SetEntry.measured(
                         text(json, "id", 256),
                         integer(json, "reps"),
                         number(json, "kilograms"),
@@ -258,7 +258,8 @@ public final class GymExecutionJson {
                         bool(json, "warmUp"),
                         nullableLong(json, "durationSeconds"),
                         nullableNumber(json, "distanceMetres"),
-                        nullableNumber(json, "repetitionsInReserve")));
+                        nullableNumber(json, "repetitionsInReserve"),
+                        GymSetDetailsJson.measures(json)));
     }
 
     private static JSONObject session(StrengthSession session) {

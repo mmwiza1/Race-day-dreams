@@ -122,7 +122,7 @@ class SharedStrengthProgrammingCodecTest {
         assertThrows(IllegalArgumentException::class.java) {
             draft.preview(at, emptySet(), emptyMap())
         }
-        for (profile in StrengthExercise.MeasurementProfile.values()) {
+        for (profile in StrengthExercise.MeasurementProfile.definitions()) {
             val custom =
                 CustomStrengthExercise(
                     StrengthExercise(

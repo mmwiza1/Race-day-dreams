@@ -256,6 +256,7 @@ fun SharedHistoricalStrengthForm(
             enabled = !saving,
             editing = operation != null,
         )
+        MeasuredByChoice(exercise, !saving && operation == null, form::measureBy)
         // One table: the sets in this draft, then the set being entered (or edited) in place.
         val editable = operation == null && !form.dirty
         val weightLabel =
@@ -279,6 +280,7 @@ fun SharedHistoricalStrengthForm(
                             ?.let { " $it" }
                             .orEmpty())
                 profile.usesDuration() -> "Duration (seconds or m:ss)"
+                profile.usesCalories() -> "Machine calories"
                 else -> distanceLabel
             }
         val previousSets = previous.filterNot { it.warmUp() }
@@ -316,7 +318,8 @@ fun SharedHistoricalStrengthForm(
                                 form.measure,
                                 form::enterMeasure,
                                 if (profile.usesDuration()) KeyboardType.Text
-                                else if (profile.usesReps()) KeyboardType.Number
+                                else if (profile.usesReps() || profile.usesCalories())
+                                    KeyboardType.Number
                                 else KeyboardType.Decimal,
                             )
                         ),
@@ -355,6 +358,8 @@ fun SharedHistoricalStrengthForm(
                 }
             }
         }
+        if (measuresLead(exercise))
+            MeasureFields(exercise, form.measures, !saving, yards, form::enterMeasures)
         form.setError?.let { message ->
             Surface(
                 color = MaterialTheme.colorScheme.errorContainer,
@@ -444,6 +449,8 @@ fun SharedHistoricalStrengthForm(
                     org.racedaydreams.domain.presentation.TrainingGlossary.Term.DROP_SET,
                 )
             )
+            if (!measuresLead(exercise))
+                MeasureFields(exercise, form.measures, !saving, yards, form::enterMeasures)
             CheckRow("Warm-up set", form.warmUp, onCheckedChange = form::markWarmUp)
             if (!form.warmUp)
                 CheckRow(
@@ -687,6 +694,7 @@ internal fun strengthSetSummary(
             seconds != null -> StrengthMeasurementPolicy.duration(seconds)
             metres != null ->
                 if (imperial) "${tenths(metres / 0.9144)} yd" else "${tenths(metres)} m"
+            set.mainCalories() != null -> "${set.mainCalories()} cal"
             else -> "${set.reps()} reps"
         }
 }
@@ -718,6 +726,7 @@ internal fun historicalSetText(
                 "${decimal(it)} m" +
                     if (SetDetailsPolicy.distancePerDirection(exerciseId)) " per direction" else ""
             }
+            ?: set.mainCalories()?.let { "$it cal" }
             ?: "${set.reps()} reps${SetDetailsPolicy.countSuffix(set)}"
     val extras = SetDetailsPolicy.extras(set, exerciseId)
     return (if (set.warmUp()) "Warm-up · " else "") +

@@ -358,7 +358,8 @@ object StrengthTargetProgression {
         if (t.minimumReps() != null) s.reps() >= t.minimumReps()!!
         else if (t.seconds() != null)
             s.durationSeconds() != null && s.durationSeconds()!! >= t.seconds()!!
-        else s.distanceMetres() != null && s.distanceMetres()!! >= t.metres()!!
+        else
+            t.metres() != null && s.distanceMetres() != null && s.distanceMetres()!! >= t.metres()!!
 
     private fun reachedTop(s: StrengthSession.SetEntry, t: GymWorkoutDefinition.Target): Boolean =
         if (t.maximumReps() != null) s.reps() >= t.maximumReps()!! else reachedMinimum(s, t)

@@ -49,6 +49,8 @@ data class StrengthSession(
          * single configuration and for every set saved before 0.25.
          */
         private val configuration: String? = null,
+        /** 0.34: what else was measured in this effort. Null for every earlier set. */
+        private val measures: SetMeasures? = null,
     ) {
         constructor(
             id: String?,
@@ -91,9 +93,16 @@ data class StrengthSession(
             require(
                 (if (reps > 0) 1 else 0) +
                     (if (durationSeconds != null) 1 else 0) +
-                    (if (distanceMetres != null) 1 else 0) == 1
+                    (if (distanceMetres != null) 1 else 0) == 1 ||
+                    reps == 0 &&
+                        durationSeconds == null &&
+                        distanceMetres == null &&
+                        measures?.calories != null
             ) {
                 "Record exactly one of repetitions, duration or distance."
+            }
+            require(measures == null || !measures.isEmpty()) {
+                "Leave additional measurements out when there are none."
             }
             require(
                 repetitionsInReserve == null ||
@@ -147,7 +156,42 @@ data class StrengthSession(
                 countBasis,
                 loadBasis,
                 configuration,
+                measures,
             )
+
+        fun measures(): SetMeasures? = measures
+
+        /** The same set with other measurements; values and identity are unchanged. */
+        fun withMeasures(measures: SetMeasures?): SetEntry =
+            SetEntry(
+                id,
+                reps,
+                kilograms,
+                rpe,
+                warmUp,
+                durationSeconds,
+                distanceMetres,
+                repetitionsInReserve,
+                setting,
+                dropSet,
+                countBasis,
+                loadBasis,
+                configuration,
+                measures?.takeUnless { it.isEmpty() },
+            )
+
+        /** Time of the effort, whether it was the main measurement or an additional one. */
+        fun anySeconds(): Long? = durationSeconds ?: measures?.seconds
+
+        fun anyMetres(): Double? = distanceMetres ?: measures?.metres
+
+        fun anyRepetitions(): Int? = reps.takeIf { it > 0 } ?: measures?.repetitions
+
+        fun calories(): Int? = measures?.calories
+
+        /** Calories when they are what the effort was recorded by, otherwise null. */
+        fun mainCalories(): Int? =
+            if (reps == 0 && durationSeconds == null && distanceMetres == null) calories() else null
 
         fun setting(): String? = setting
 
@@ -192,6 +236,7 @@ data class StrengthSession(
                 countBasis,
                 loadBasis,
                 configuration,
+                measures,
             )
 
         fun coachingRpe(): Double? = rpe ?: repetitionsInReserve?.let { 10 - it }
@@ -218,7 +263,35 @@ data class StrengthSession(
                     ", setting=$setting, dropSet=$dropSet, countBasis=$countBasis, loadBasis=$loadBasis" +
                         (if (configuration != null) ", configuration=$configuration" else "")
                 else "") +
+                (if (measures != null) ", measures=$measures" else "") +
                 "]"
+
+        companion object {
+            /** A set read with its other [measures], which may hold its main measurement. */
+            @JvmStatic
+            fun measured(
+                id: String?,
+                reps: Int,
+                kilograms: Double,
+                rpe: Double?,
+                warmUp: Boolean,
+                durationSeconds: Long?,
+                distanceMetres: Double?,
+                repetitionsInReserve: Double?,
+                measures: SetMeasures?,
+            ): SetEntry =
+                SetEntry(
+                    id,
+                    reps,
+                    kilograms,
+                    rpe,
+                    warmUp,
+                    durationSeconds,
+                    distanceMetres,
+                    repetitionsInReserve,
+                    measures = measures,
+                )
+        }
     }
 
     data class ExerciseSets(
@@ -237,6 +310,9 @@ data class StrengthSession(
                         profile.usesDistance() == (set.distanceMetres() != null)
                 ) {
                     "Set does not match the exercise measurement profile."
+                }
+                ExerciseMeasurements.problem(exercise, set.measures())?.let {
+                    throw IllegalArgumentException(it)
                 }
                 require(profile.usesLoad() || set.kilograms() == 0.0) {
                     "This exercise does not use external load."

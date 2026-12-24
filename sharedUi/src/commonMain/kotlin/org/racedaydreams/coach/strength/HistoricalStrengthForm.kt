@@ -84,6 +84,10 @@ class HistoricalStrengthForm(
     var configuration by mutableStateOf<String?>(null)
         private set
 
+    /** 0.34: other measurements typed for the set being entered. */
+    var measures by mutableStateOf(MeasureDraft())
+        private set
+
     var editingSet by mutableStateOf<Int?>(null)
         private set
 
@@ -163,6 +167,21 @@ class HistoricalStrengthForm(
 
     fun enterMeasure(value: String) = typed { measure = value }
 
+    fun enterMeasures(value: MeasureDraft) = typed { measures = value }
+
+    /** 0.34: a machine effort recorded another way starts its own list of sets. */
+    fun measureBy(profile: StrengthExercise.MeasurementProfile) {
+        if (exercise.measurement() == profile) return
+        if (sets.isNotEmpty() || pendingEntry) {
+            setError = "Save or clear these sets before measuring another way."
+            return
+        }
+        exercise = ExerciseMeasurements.recordedBy(exercise, profile)
+        active = -1
+        exerciseSaved = false
+        clearEntry()
+    }
+
     fun enterEffort(value: String) = typed { effort = value }
 
     fun chooseEffortScale(reserve: Boolean) = typed {
@@ -189,6 +208,7 @@ class HistoricalStrengthForm(
         setError = null
         load = ""
         measure = ""
+        measures = MeasureDraft()
         effort = ""
         warmUp = false
         dropSet = false
@@ -203,7 +223,12 @@ class HistoricalStrengthForm(
         measure =
             set.durationSeconds()?.toString()
                 ?: set.distanceMetres()?.let { (it / metresPerUnit(yards)).toString() }
+                ?: set.mainCalories()?.toString()
                 ?: set.reps().toString()
+        // An earlier effort's time or distance is never copied into a new one.
+        measures =
+            if (index == null) MeasureDraft(sledIncluded = set.measures()?.sledIncluded)
+            else MeasureDraft.of(set.measures(), yards)
         warmUp = index != null && set.warmUp()
         effort =
             if (index == null) ""
@@ -253,7 +278,7 @@ class HistoricalStrengthForm(
             val effortValue = effort.takeIf { it.isNotBlank() }?.toDouble()
             val original = operation?.let { sets[it] }
             val entered =
-                StrengthSession.SetEntry(
+                StrengthSession.SetEntry.measured(
                     original?.id() ?: newId(),
                     if (profile.usesReps()) measure.toInt() else 0,
                     if (profile.usesLoad()) enteredUnit.toKilograms(load.toDouble()) else 0.0,
@@ -263,6 +288,8 @@ class HistoricalStrengthForm(
                     else null,
                     if (profile.usesDistance()) measure.toDouble() * metresPerUnit(yards) else null,
                     effortValue.takeIf { usingRir },
+                    (if (profile.usesCalories()) measures.copy(calories = measure) else measures)
+                        .parse(exercise, yards),
                 )
             val basis = ExerciseConventions.Load.entries.firstOrNull { it.name == loadBasis }
             // Editing keeps the basis a set was entered with (none for older sets); a new set is
@@ -418,6 +445,7 @@ class HistoricalStrengthForm(
                     "unit" to enteredUnit.name,
                     "measure" to measure,
                     "effort" to effort,
+                    "measures" to measures.strings().joinToString("\n"),
                     "rir" to rir.toString(),
                     "warmUp" to warmUp.toString(),
                     "dropSet" to dropSet.toString(),
@@ -446,6 +474,7 @@ class HistoricalStrengthForm(
         enteredUnit = MassUnit.entries.firstOrNull { it.name == entry["unit"] } ?: enteredUnit
         measure = entry["measure"].orEmpty()
         effort = entry["effort"].orEmpty()
+        measures = MeasureDraft.of(entry["measures"].orEmpty().split("\n"))
         rir = entry["rir"] == "true"
         warmUp = entry["warmUp"] == "true"
         dropSet = entry["dropSet"] == "true"

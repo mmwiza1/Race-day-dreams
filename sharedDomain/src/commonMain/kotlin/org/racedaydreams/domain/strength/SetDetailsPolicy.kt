@@ -212,6 +212,23 @@ object SetDetailsPolicy {
                 "Drop set".takeIf { set.dropSet() },
                 set.setting(),
                 ExerciseConfigurations.historyLabel(exerciseId, set.configuration()),
+                set.measures()?.let { measures(set, it) },
+            )
+            .joinToString(" · ")
+            .ifEmpty { null }
+
+    /** 0.34: the other measurements of an effort, never repeating its main one. */
+    private fun measures(set: StrengthSession.SetEntry, also: SetMeasures): String? =
+        listOfNotNull(
+                also.seconds?.let { StrengthMeasurementPolicy.duration(it) },
+                also.metres?.let {
+                    "${org.racedaydreams.domain.presentation.StrengthPrescriptionText.number(it)} m"
+                },
+                also.repetitions?.let { "$it reps" },
+                also.calories
+                    ?.takeIf { set.mainCalories() == null }
+                    ?.let { "$it cal on the machine" },
+                also.sledIncluded?.let { if (it) "sled included" else "added weight only" },
             )
             .joinToString(" · ")
             .ifEmpty { null }

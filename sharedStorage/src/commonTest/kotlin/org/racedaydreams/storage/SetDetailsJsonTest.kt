@@ -179,4 +179,48 @@ class SetDetailsJsonTest {
         assertFalse("configuration" in StrengthEvidenceJson.encodeSession(session(plain, detailed)))
         assertFailsWith<IllegalArgumentException> { plain.withConfiguration("Not Valid") }
     }
+
+    /** 0.34: several measurements of one effort, including calories as the main one. */
+    @Test
+    fun otherMeasurementsRoundTripAndAreStrict() {
+        val ski = ExerciseCatalog.definition("ski-erg")!!.exercise()
+        val calories =
+            ExerciseMeasurements.recordedBy(ski, StrengthExercise.MeasurementProfile.CALORIES)
+        fun effort(id: String, seconds: Long?, also: SetMeasures?) =
+            StrengthSession.SetEntry.measured(id, 0, 0.0, null, false, seconds, null, null, also)
+        val saved =
+            StrengthSession(
+                "s",
+                Instants.ofEpochSecond(1794218400),
+                Offsets.ofTotalSeconds(0),
+                Durations.ofMinutes(30),
+                null,
+                null,
+                listOf(
+                    StrengthSession.ExerciseSets(
+                        ski,
+                        listOf(
+                            effort("a", 30, SetMeasures(metres = 141.5, calories = 0)),
+                            effort("b", 30, null),
+                        ),
+                    ),
+                    StrengthSession.ExerciseSets(
+                        calories,
+                        listOf(effort("c", null, SetMeasures(calories = 20, seconds = 65))),
+                    ),
+                ),
+            )
+        val text = StrengthEvidenceJson.encodeSession(saved)
+        assertEquals(saved, StrengthEvidenceJson.decodeSession(text))
+        assertEquals(saved, StrengthEvidenceJson.decodeAcceptedSession(text))
+        assertEquals(2, Regex("\"measures\"").findAll(text).count())
+        for (bad in
+            listOf(
+                "\"calories\":\"0\"",
+                "\"calories\":0,\"heart\":1",
+                "\"calories\":1.5",
+            )) assertFails(bad) {
+            StrengthEvidenceJson.decodeAcceptedSession(text.replace("\"calories\":0", bad))
+        }
+    }
 }

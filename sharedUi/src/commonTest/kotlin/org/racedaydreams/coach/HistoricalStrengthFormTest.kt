@@ -317,4 +317,62 @@ class HistoricalStrengthFormTest {
             form.finish().exercises().flatMap { it.sets() }.map { it.id() },
         )
     }
+
+    /** 0.34: SkiErg 100 m with its time, then 30 seconds with distance and calories. */
+    @Test
+    fun oneMachineCanBeLoggedTwoWaysAndCorrected() {
+        val form = form()
+        form.openExercise("ski-erg")
+        form.measureBy(StrengthExercise.MeasurementProfile.DISTANCE)
+        form.enterMeasure("100")
+        form.enterMeasures(MeasureDraft(time = "0:21"))
+        assertTrue(form.commitSet(false), form.setError)
+        assertTrue(form.saveExercise(false))
+        form.openExercise("ski-erg")
+        form.enterMeasure("30")
+        form.enterMeasures(MeasureDraft(distance = "140", calories = "9"))
+        assertTrue(form.commitSet(false), form.setError)
+        form.editSet(0, false)
+        assertEquals("140", form.measures.distance)
+        form.enterMeasures(form.measures.copy(calories = "10"))
+        assertTrue(form.commitSet(false), form.setError)
+        assertTrue(form.saveExercise(false))
+        val saved = form.finish().exercises()
+        assertEquals(listOf("ski-erg", "ski-erg"), saved.map { it.exercise().id() })
+        assertEquals(SetMeasures(seconds = 21), saved[0].sets().single().measures())
+        assertEquals(
+            SetMeasures(metres = 140.0, calories = 10),
+            saved[1].sets().single().measures(),
+        )
+    }
+
+    @Test
+    fun anUnsavedMachineEffortSurvivesRestoringTheDraft() {
+        val form = form()
+        form.openExercise("ski-erg")
+        form.measureBy(StrengthExercise.MeasurementProfile.CALORIES)
+        form.enterMeasure("20")
+        form.enterMeasures(MeasureDraft(time = "1:05"))
+        val again = form()
+        again.restore(form.snapshot())
+        assertEquals("1:05", again.measures.time)
+        assertTrue(again.commitSet(false), again.setError)
+        assertEquals(20, again.sets.single().mainCalories())
+        assertEquals(65L, again.sets.single().anySeconds())
+    }
+
+    @Test
+    fun wrongMeasurementsAreNamedAndYardsAreConverted() {
+        val exercise =
+            ExerciseMeasurements.recordedBy(
+                exercises.first { it.id() == "ski-erg" },
+                StrengthExercise.MeasurementProfile.DURATION,
+            )
+        assertEquals(
+            "Calories: enter a whole number.",
+            MeasureDraft(calories = "nine").problem(exercise),
+        )
+        assertEquals(91.44, MeasureDraft(distance = "100").parse(exercise, true)!!.metres)
+        assertNull(MeasureDraft().parse(exercise))
+    }
 }

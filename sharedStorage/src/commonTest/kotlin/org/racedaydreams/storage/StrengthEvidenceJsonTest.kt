@@ -78,7 +78,7 @@ class StrengthEvidenceJsonTest {
 
     @Test
     fun everySupportedModalityAndWeightedBodyweightPreserveTheirActualMeasurements() {
-        for (profile in StrengthExercise.MeasurementProfile.entries) {
+        for (profile in StrengthExercise.MeasurementProfile.definitions()) {
             val original =
                 session(
                     listOf(StrengthSession.ExerciseSets(exercise(profile), listOf(set(profile))))
@@ -267,7 +267,7 @@ class StrengthEvidenceJsonTest {
 
     @Test
     fun acceptedActualsRoundTripEachModalityWithoutReinterpretingWorkingEvidence() {
-        for (profile in StrengthExercise.MeasurementProfile.entries) {
+        for (profile in StrengthExercise.MeasurementProfile.definitions()) {
             val actual =
                 session(
                     listOf(StrengthSession.ExerciseSets(exercise(profile), listOf(set(profile))))

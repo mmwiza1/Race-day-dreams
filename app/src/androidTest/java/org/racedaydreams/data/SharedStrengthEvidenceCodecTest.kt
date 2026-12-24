@@ -57,7 +57,7 @@ class SharedStrengthEvidenceCodecTest {
     @Test
     fun allModalityAndEffortPayloadsReadBothWaysWithoutChangingRecordedEvidence() {
         val profiles =
-            StrengthExercise.MeasurementProfile.values().map { session(it) } +
+            StrengthExercise.MeasurementProfile.definitions().map { session(it) } +
                 session(
                     StrengthExercise.MeasurementProfile.LOAD_REPS,
                     StrengthExercise.Mode.WEIGHTED_BODYWEIGHT,
@@ -109,7 +109,7 @@ class SharedStrengthEvidenceCodecTest {
 
     @Test
     fun acceptedActualSectionsAgreeWithOriginalStrictReaderForAllModalities() {
-        for (profile in StrengthExercise.MeasurementProfile.values()) {
+        for (profile in StrengthExercise.MeasurementProfile.definitions()) {
             val actual = session(profile)
             assertEquals(
                 actual,

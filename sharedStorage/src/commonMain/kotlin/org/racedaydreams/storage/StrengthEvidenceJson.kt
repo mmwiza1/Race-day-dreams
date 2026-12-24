@@ -131,7 +131,7 @@ object StrengthEvidenceJson {
         SetDetailsJson.read(row, readBaseSet(row))
 
     private fun readBaseSet(row: JsonObject): StrengthSession.SetEntry =
-        StrengthSession.SetEntry(
+        StrengthSession.SetEntry.measured(
             row.required("id"),
             row.requiredInteger("reps"),
             row.requiredNumber("kg"),
@@ -141,6 +141,7 @@ object StrengthEvidenceJson {
             else row.exactLong("seconds"),
             row.number("metres"),
             row.number("rir"),
+            SetDetailsJson.measures(row),
         )
 
     /** New engine/association sections require every field, unlike historical coaching payloads. */

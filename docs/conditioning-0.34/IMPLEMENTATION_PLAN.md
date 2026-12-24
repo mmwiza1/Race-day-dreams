@@ -8,7 +8,7 @@ Baseline: published 0.33.0-test1 / 49, built from `6a08598be`, released as `f039
 | Part | Content | State |
 | --- | --- | --- |
 | 18A | Research, policy, architecture, measurements | Done: `18A-RESEARCH-AND-POLICY.md` |
-| 18B | Several measurements in one effort | |
+| 18B | Several measurements in one effort | Done: `SetMeasures`, `ExerciseMeasurements`; both forms, both encoders. Android device test written, run in 18G |
 | 18C | Blocks, circuits, AMRAP, EMOM, intervals, ladders, for time | |
 | 18D | Time-first builder, templates, live workout, history | |
 | 18E | Conditioning progress and personal bests | |

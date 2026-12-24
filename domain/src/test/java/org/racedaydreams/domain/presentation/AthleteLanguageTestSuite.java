@@ -12,7 +12,7 @@ public final class AthleteLanguageTestSuite {
     }
 
     public static void main(String[] args) {
-        for (var profile : StrengthExercise.MeasurementProfile.values()) {
+        for (var profile : StrengthExercise.MeasurementProfile.definitions()) {
             var exercise =
                     new StrengthExercise(
                             "custom",

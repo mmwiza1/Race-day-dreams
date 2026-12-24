@@ -182,6 +182,7 @@ private fun actual(
                 "${set.reps()} repetitions" +
                     org.racedaydreams.domain.strength.SetDetailsPolicy.countSuffix(set)
             set.durationSeconds() != null -> "${set.durationSeconds()} seconds"
+            set.mainCalories() != null -> "${set.mainCalories()} machine calories"
             else ->
                 "${number(requireNotNull(set.distanceMetres()))} metres" +
                     if (SetDetailsPolicy.distancePerDirection(exercise.id())) " per direction"

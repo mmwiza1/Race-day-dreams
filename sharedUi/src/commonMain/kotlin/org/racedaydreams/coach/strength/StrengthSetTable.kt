@@ -91,12 +91,14 @@ private class SetColumns(val exercise: StrengthExercise, val mass: MassUnit, yar
         when {
             profile.usesDuration() -> "Time"
             profile.usesDistance() -> "Distance ($distanceUnit)"
+            profile.usesCalories() -> "Machine calories"
             else -> "Reps"
         }
     val amountHeading =
         when {
             profile.usesDuration() -> "Time"
             profile.usesDistance() -> if (perDirection) "m/dir" else distanceUnit
+            profile.usesCalories() -> "Cal"
             else -> "Reps"
         }
 
@@ -109,6 +111,7 @@ private class SetColumns(val exercise: StrengthExercise, val mass: MassUnit, yar
             seconds != null -> StrengthPrescriptionText.duration(seconds)
             metres != null ->
                 StrengthPrescriptionText.number(if (yards) metres / 0.9144 else metres)
+            set.mainCalories() != null -> set.mainCalories().toString()
             else -> set.reps().toString()
         }
     }
@@ -117,7 +120,8 @@ private class SetColumns(val exercise: StrengthExercise, val mass: MassUnit, yar
     fun compactPrevious(set: ActualSet): String {
         val amount =
             if (profile.usesReps()) set.reps().toString()
-            else if (profile.usesDistance()) "${amount(set)} $distanceUnit" else amount(set)
+            else if (profile.usesDistance()) "${amount(set)} $distanceUnit"
+            else if (profile.usesCalories()) "${amount(set)} cal" else amount(set)
         return if (loadLabel != null) "${load(set)} × $amount"
         else "× $amount".takeIf { profile.usesReps() } ?: amount
     }
@@ -126,7 +130,8 @@ private class SetColumns(val exercise: StrengthExercise, val mass: MassUnit, yar
         listOfNotNull(
                 MassText.label(set.kilograms(), mass).takeIf { loadLabel != null },
                 if (profile.usesReps()) "${set.reps()} reps"
-                else if (profile.usesDistance()) "${amount(set)} $distanceUnit" else amount(set),
+                else if (profile.usesDistance()) "${amount(set)} $distanceUnit"
+                else if (profile.usesCalories()) "${amount(set)} cal" else amount(set),
             )
             .joinToString(" · ")
 }
