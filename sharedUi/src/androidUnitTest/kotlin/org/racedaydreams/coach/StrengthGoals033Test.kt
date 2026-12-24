@@ -12,7 +12,7 @@ import org.racedaydreams.coach.application.StrengthGoalCoordinator
 import org.racedaydreams.coach.application.StrengthGoalCoordinator.Entry
 import org.racedaydreams.coach.strength.GoalInputs
 import org.racedaydreams.coach.strength.StrengthGoalText
-import org.racedaydreams.coach.strength.goalHold
+import org.racedaydreams.coach.strength.goalGuide
 import org.racedaydreams.coach.strength.goalNumber
 import org.racedaydreams.coach.strength.weeksRacesComeFirst
 import org.racedaydreams.domain.*
@@ -182,16 +182,19 @@ class StrengthGoals033Test {
         )
         runner.refresh()
         val inputs = GoalInputs(db, { sessions }, { now }, { today })
-        assertNotNull(inputs.hold("back-squat"))
-        assertEquals(inputs.hold("back-squat"), runner.current.goalHold("back-squat", today, now))
-        assertNull(inputs.hold("bench-press"))
+        assertNotNull(inputs.guide("back-squat")?.hold)
+        assertEquals(
+            inputs.guide("back-squat")?.hold,
+            runner.current.goalGuide("back-squat", today, now)?.hold,
+        )
+        assertNull(inputs.guide("bench-press")?.hold)
         assertEquals(1, inputs.policy().goals.size)
         assertTrue(inputs.today(emptyMap(), emptyList()).policy.goals.isEmpty())
         ok { goals.pause(id) }
-        assertNull(inputs.hold("back-squat"))
+        assertNull(inputs.guide("back-squat")?.hold)
         assertTrue(inputs.policy().isEmpty)
         ok { goals.resume(id) }
-        assertNotNull(inputs.hold("back-squat"))
+        assertNotNull(inputs.guide("back-squat")?.hold)
     }
 
     @Test

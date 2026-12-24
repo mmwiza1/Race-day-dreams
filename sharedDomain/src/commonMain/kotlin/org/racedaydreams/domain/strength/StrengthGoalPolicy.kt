@@ -129,6 +129,23 @@ private constructor(
         return out
     }
 
+    /**
+     * The placement for [exerciseId] in a session. A goal exercise that a session also has by its
+     * usual choice builds towards the goal there, rather than following a third, unrelated range.
+     */
+    fun placed(exerciseId: String, placements: List<Placement>): Placement? =
+        placements.firstOrNull { it.exerciseId == exerciseId }
+            ?: goals
+                .firstOrNull { it.exerciseId == exerciseId }
+                ?.let {
+                    Placement(
+                        it.id,
+                        exerciseId,
+                        Emphasis.BUILDING,
+                        it.priority == StrengthGoal.Priority.PRIMARY,
+                    )
+                }
+
     private fun candidates(id: String, sessions: List<Shape>): List<Int> {
         val metadata = ExerciseMetadataCatalog.find(id) ?: return emptyList()
         val lower = lowerBody(id)
@@ -258,15 +275,16 @@ private constructor(
                 target.kilograms != null && reps <= 5 ->
                 when {
                     beginner || phase == StrengthProgramme.Phase.FOUNDATION -> dose(5, 8, 150)
-                    !specific -> dose(5, 8, 150)
+                    !specific -> dose(6, 8, 150)
                     phase == StrengthProgramme.Phase.INTENSIFICATION -> dose(2, 4, 180)
                     else -> dose(3, 5, 180)
                 }
             target.kilograms != null && reps < StrengthGoal.ENDURANCE_REPETITIONS ->
                 // One session practises the goal's own count; the other uses fewer repetitions,
-                // which leaves room for a heavier weight.
-                if (specific) dose(maxOf(4, reps - 2), reps, 150)
-                else dose(maxOf(4, reps / 2), maxOf(6, reps * 7 / 10), 150)
+                // which leaves room for a heavier weight. The ranges never overlap, so each day has
+                // its own progression; low counts leave no room for a second range.
+                if (specific || reps < 8) dose(maxOf(4, reps - 2), reps, 150)
+                else dose(maxOf(4, reps / 2), minOf(maxOf(6, reps * 7 / 10), reps - 3), 150)
             else -> {
                 // Many repetitions, or bodyweight: several easy sets rather than one to the limit.
                 val from = best ?: ceil(reps * 0.5).toInt()

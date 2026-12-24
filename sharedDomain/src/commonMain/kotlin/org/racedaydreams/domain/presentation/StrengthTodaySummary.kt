@@ -87,8 +87,8 @@ constructor(
             asOf: Instant,
             runs: List<org.racedaydreams.domain.PlannedWorkout> = emptyList(),
             chosenRest: Set<String> = emptySet(),
-            /** 0.33: why a step up for an exercise should wait, from an active goal. */
-            holds: (String) -> String? = { null },
+            /** 0.33: what an active goal adds for an exercise. */
+            guides: (String) -> StrengthGoalCoaching.Guide? = { null },
         ): StrengthTodaySummary {
             val actual = history.filter { !it.startedAt().isAfter(asOf) }
             val actualIds = actual.map { it.id() }.toSet()
@@ -135,7 +135,7 @@ constructor(
                 week.count { it.id() in completed },
                 actualThisWeek,
                 recentPbs,
-                recommendation(programme, actual, today, asOf, holds),
+                recommendation(programme, actual, today, asOf, guides),
                 null,
                 programme?.let {
                     MissedStrengthSessions.review(it, completed, actual, runs, today, chosenRest)
@@ -151,7 +151,7 @@ constructor(
             associations: List<Association>,
             today: LocalDate,
             asOf: Instant,
-            holds: (String) -> String? = { null },
+            guides: (String) -> StrengthGoalCoaching.Guide? = { null },
         ): StrengthTodaySummary {
             val actualSummary = from(null, history, emptyList(), today, asOf)
             val actualIds = history.filter { !it.startedAt().isAfter(asOf) }.map { it.id() }.toSet()
@@ -179,7 +179,7 @@ constructor(
                         slot,
                         history,
                         asOf,
-                        holds(slot.exercise().id()),
+                        guides(slot.exercise().id()),
                     )
                 if (actionable(result.action()))
                     advice.add(
@@ -224,7 +224,7 @@ constructor(
             actual: List<StrengthSession>,
             today: LocalDate,
             asOf: Instant,
-            holds: (String) -> String?,
+            guides: (String) -> StrengthGoalCoaching.Guide?,
         ): Recommendation? {
             if (programme == null) return null
             val recent =
@@ -239,11 +239,11 @@ constructor(
                     .filter { it.date().toEpochDay() >= today.toEpochDay() }
                     .sortedBy { it.date().toEpochDay() }) for (p in session.exercises()) {
                 if (!considered.add(p.exerciseId())) continue
-                val result = StrengthProgressionAdvisor.review(p, recent)
-                val waits =
-                    result.action() == StrengthProgressionAdvisor.Action.CONSIDER_INCREASE &&
-                        holds(p.exerciseId()) != null
-                if (actionable(result.action()) && !waits)
+                val guide = guides(p.exerciseId())
+                val result =
+                    if (guide == null) StrengthProgressionAdvisor.review(p, recent)
+                    else StrengthProgressionAdvisor.review(p, recent, asOf, guide)
+                if (actionable(result.action()))
                     advice.add(Recommendation(p.exerciseId(), result.action(), result.reason()))
             }
             return prioritise(advice)

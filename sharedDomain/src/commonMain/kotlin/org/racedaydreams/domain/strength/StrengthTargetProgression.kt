@@ -48,15 +48,45 @@ object StrengthTargetProgression {
         val sets: List<StrengthSession.SetEntry>,
     )
 
-    /** 0.33: [hold] is why an active goal asks a step up to wait; it never adds one. */
+    /** 0.33: [guide] is what an active goal adds. It can make a step up wait, never create one. */
     @JvmStatic
     fun review(
         slot: GymWorkoutDefinition.Slot,
         history: List<StrengthSession>,
         asOf: Instant,
-        hold: String?,
+        guide: StrengthGoalCoaching.Guide?,
     ): Advice {
-        val result = review(slot, history, asOf)
+        if (guide == null) return review(slot, history, asOf)
+        val target = slot.target()
+        val seconds = target?.seconds()?.toInt()
+        val low = seconds ?: target?.minimumReps()
+        val rpe =
+            target?.effort()?.let {
+                if (it.scale() == GymWorkoutDefinition.EffortScale.RIR) 10 - it.minimum()
+                else it.maximum()
+            }
+        val evidence =
+            if (low == null || rpe == null) null
+            else
+                guide.evidence(
+                    slot.exercise().id(),
+                    low..(seconds ?: target.maximumReps() ?: low),
+                    rpe,
+                    seconds != null,
+                    history,
+                )
+        val result = review(slot, evidence?.sessions ?: history, asOf)
+        if (
+            evidence?.unclear == true &&
+                result.action() == StrengthProgressionAdvisor.Action.REDUCE_OR_SIMPLIFY
+        )
+            return Advice(
+                StrengthProgressionAdvisor.Action.HOLD,
+                StrengthProgressionAdvisor.UNCLEAR,
+                null,
+                result.supportingSessionIds(),
+            )
+        val hold = guide.hold
         return if (
             hold == null || result.action() != StrengthProgressionAdvisor.Action.CONSIDER_INCREASE
         )

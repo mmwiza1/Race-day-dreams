@@ -165,8 +165,8 @@ class SharedCoachSnapshotReader(
                         checkIn = CheckInGuidance.current(sources.checkIns(), today),
                         recoveryCaution = signals.askHowTheyFeel,
                     )
-                val goalHolds = { exercise: String ->
-                    org.racedaydreams.domain.strength.StrengthGoalCoaching.holdReason(
+                val goalGuides = { exercise: String ->
+                    org.racedaydreams.domain.strength.StrengthGoalCoaching.guide(
                         exercise,
                         strengthGoals,
                         strength,
@@ -181,7 +181,7 @@ class SharedCoachSnapshotReader(
                             associations,
                             today,
                             now,
-                            goalHolds,
+                            goalGuides,
                         )
                     else
                         org.racedaydreams.domain.presentation.StrengthTodaySummary.from(
@@ -201,7 +201,7 @@ class SharedCoachSnapshotReader(
                                 }
                                 .map { it.targetId }
                                 .toSet(),
-                            goalHolds,
+                            goalGuides,
                         )
                 CoachUiState(
                     loading = false,

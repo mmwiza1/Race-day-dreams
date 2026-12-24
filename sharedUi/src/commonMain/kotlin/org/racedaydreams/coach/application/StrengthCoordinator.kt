@@ -1,6 +1,6 @@
 package org.racedaydreams.coach.application
 
-import org.racedaydreams.coach.strength.goalHold
+import org.racedaydreams.coach.strength.goalGuide
 import org.racedaydreams.domain.coaching.CoachingRepository
 import org.racedaydreams.domain.coaching.CoachingTransaction
 import org.racedaydreams.domain.strength.ExerciseCatalog
@@ -106,7 +106,7 @@ class StrengthCoordinator(
                     prescription,
                     actual,
                     now(),
-                    operations.current.goalHold(exerciseId, today(), now()),
+                    operations.current.goalGuide(exerciseId, today(), now()),
                 )
             val evidence =
                 advice.reason() +

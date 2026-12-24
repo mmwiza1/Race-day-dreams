@@ -401,19 +401,107 @@ object StrengthGoalCoaching {
     }
 
     /**
-     * Why a suggested step up for [exerciseId] should wait, or null. Only an active goal for that
-     * exercise is considered, so progression without a goal stays exactly as it was.
+     * What an active goal adds to a progression review of its exercise: a reason to wait, and which
+     * workouts say something about this prescription.
      */
+    class Guide internal constructor(val hold: String?) {
+        /**
+         * The workouts that say something about this prescription. A main goal is practised on two
+         * days with different counts, so the other day's workout is neither a failure nor a success
+         * here and is set aside. A workout that was too hard always stays.
+         */
+        class Evidence(
+            val sessions: List<StrengthSession>,
+            /**
+             * The newest workout had fewer repetitions at a weight that is not heavier, and no
+             * effort. It may be the other day or a miss, so nothing should change.
+             */
+            val unclear: Boolean,
+        )
+
+        fun evidence(
+            exerciseId: String,
+            counts: IntRange,
+            maximumRpe: Number,
+            timed: Boolean,
+            sessions: List<StrengthSession>,
+        ): Evidence {
+            fun count(set: StrengthSession.SetEntry) =
+                if (timed) set.durationSeconds()?.toInt() ?: 0 else set.reps()
+            val working =
+                sessions.associateWith { session ->
+                    session
+                        .exercises()
+                        .filter { it.exercise().id() == exerciseId }
+                        .flatMap { block ->
+                            block.sets().filter {
+                                StrengthProgressionAdvisor.evidence(block.exercise(), it)
+                            }
+                        }
+                }
+            val onTarget = working.values.filter { sets -> sets.any { count(it) in counts } }
+            fun hard(sets: List<StrengthSession.SetEntry>) =
+                sets.any { (it.coachingRpe() ?: 0.0) > maximumRpe.toDouble() + .5 }
+            fun fewer(sets: List<StrengthSession.SetEntry>) =
+                sets.isNotEmpty() &&
+                    sets.all { count(it) < counts.first && count(it) >= counts.first * FEWER }
+            fun explained(sets: List<StrengthSession.SetEntry>): Boolean {
+                val load = sets.maxOf { it.kilograms() }
+                return load <= 0 ||
+                    sets.all { it.coachingRpe() != null } ||
+                    onTarget.all { other -> other.all { it.kilograms() < load } }
+            }
+            fun otherDay(sets: List<StrengthSession.SetEntry>): Boolean {
+                if (sets.isEmpty() || hard(sets)) return false
+                if (fewer(sets)) return explained(sets)
+                val load = sets.maxOf { it.kilograms() }
+                return sets.all { count(it) > counts.last } &&
+                    onTarget.any { other -> other.all { it.kilograms() > load } }
+            }
+            val kept = sessions.filterNot { otherDay(working.getValue(it)) }
+            val newest =
+                kept
+                    .filter { working.getValue(it).isNotEmpty() }
+                    .maxWithOrNull(compareBy { it.startedAt() })
+                    ?.let(working::getValue)
+            return Evidence(kept, newest != null && fewer(newest) && !hard(newest))
+        }
+    }
+
+    /**
+     * Guidance for [exerciseId], or null without a current or recent goal for it, so that
+     * progression without a goal stays exactly as it was.
+     */
+    fun guide(
+        exerciseId: String,
+        goals: StrengthGoals,
+        sessions: List<StrengthSession>,
+        context: Context,
+    ): Guide? {
+        val goal = goals.active.firstOrNull { it.exerciseId == exerciseId }
+        if (goal == null) {
+            // A programme built around the goal keeps its two days after a pause or a finish.
+            val from = context.today.minusDays(PROGRAMME_DAYS).toEpochDay()
+            val recent =
+                goals.all.any { past ->
+                    past.exerciseId == exerciseId &&
+                        past.changes.lastOrNull()?.let {
+                            CalendarDates.atOffset(it.at, past.offset).toEpochDay() >= from
+                        } == true
+                }
+            return if (recent) Guide(null) else null
+        }
+        val reading = read(goal, sessions, context)
+        return Guide(if (reading.holds) "${reading.headline}. ${reading.why}" else null)
+    }
+
+    /** Why a suggested step up should wait, or null. */
     fun holdReason(
         exerciseId: String,
         goals: StrengthGoals,
         sessions: List<StrengthSession>,
         context: Context,
-    ): String? {
-        val goal = goals.active.firstOrNull { it.exerciseId == exerciseId } ?: return null
-        val reading = read(goal, sessions, context)
-        return if (reading.holds) "${reading.headline}. ${reading.why}" else null
-    }
+    ): String? = guide(exerciseId, goals, sessions, context)?.hold
 
     private fun areas(goal: StrengthGoal): Set<BodyArea> =
         ExerciseMetadataCatalog.find(goal.exerciseId)?.primaryAreas()?.toSet() ?: emptySet()
@@ -427,8 +515,12 @@ object StrengthGoalCoaching {
     // Our choices, not research findings.
     const val PLATEAU_WORKOUTS = 4
     const val PLATEAU_WEEKS = 3
+    /** A planned lower count is at least this share of the other day's. */
+    private const val FEWER = 0.4
     private const val HARD_WORKOUTS = 2
     private const val TOO_HARD = 9.0
     private const val BACK_AFTER = 3
     private const val CLOSE_RACES = 28L
+    /** The longest generated programme, 26 weeks. */
+    private const val PROGRAMME_DAYS = 182L
 }

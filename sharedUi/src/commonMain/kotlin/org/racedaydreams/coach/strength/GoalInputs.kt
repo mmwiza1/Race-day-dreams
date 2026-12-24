@@ -19,11 +19,15 @@ internal fun CoachUiState.goalContext(today: LocalDate, now: Instant) =
         recoverySignals?.askHowTheyFeel == true,
     )
 
-/** Why a step up for an exercise should wait because of an active goal, or null. */
-fun CoachUiState.goalHold(exerciseId: String, today: LocalDate, now: Instant): String? =
-    if (strengthGoals.active.none { it.exerciseId == exerciseId }) null
+/** What an active goal adds to an exercise's progression, or null without one. */
+fun CoachUiState.goalGuide(
+    exerciseId: String,
+    today: LocalDate,
+    now: Instant,
+): StrengthGoalCoaching.Guide? =
+    if (strengthGoals.all.none { it.exerciseId == exerciseId }) null
     else
-        StrengthGoalCoaching.holdReason(
+        StrengthGoalCoaching.guide(
             exerciseId,
             strengthGoals,
             strengthSessions,
@@ -61,10 +65,10 @@ internal class GoalInputs(
         else StrengthGoalPolicy.of(goals, history(), now(), today())
     }
 
-    fun hold(exerciseId: String): String? {
+    fun guide(exerciseId: String): StrengthGoalCoaching.Guide? {
         val goals = goals()
-        return if (goals.active.none { it.exerciseId == exerciseId }) null
-        else StrengthGoalCoaching.holdReason(exerciseId, goals, history(), context())
+        return if (goals.all.none { it.exerciseId == exerciseId }) null
+        else StrengthGoalCoaching.guide(exerciseId, goals, history(), context())
     }
 
     /** Goals that suit a one-off workout now. The programme is only read. */

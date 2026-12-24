@@ -10,7 +10,7 @@ mandatory checks pass. No approval stops between checkpoints. `[skip ci]` until 
 | 17C | Specialist policies in both existing builders, beginner correction | Done |
 | 17D | Progression, plateau, achievement, running, bouldering, Gym Now | Done |
 | 17E | Goal screens inside Strength and Progress, both platforms | Done |
-| 17F | Before and after simulations, regressions, consolidated validation | |
+| 17F | Before and after simulations, regressions, consolidated validation | Done |
 | 17G | Signed 48 to 49, merge, publish | |
 
 Not in scope: circuits, supersets, rep ladders, multi-metric logging (0.34) and HYROX coaching (0.35).
@@ -74,3 +74,8 @@ Not in scope: circuits, supersets, rep ladders, multi-metric logging (0.34) and 
 - Checks: shared, storage, health and interface unit tests, the domain suite, the Python gates and iPhone type-checking passed.
   `StrengthGoals033ScreenTest` (4 tests) passed on an Android 9 emulator and wrote the pictures in `screenshots/`: eleven invented
   athletes, light, dark and double-size text. A person has not checked the screens with TalkBack or VoiceOver.
+
+## 17F: simulations
+
+Results, five corrections and the regression map: `17F-SIMULATIONS-AND-VALIDATION.md`. Shared, storage, health, interface and domain
+suites passed and the iPhone sources type-check. The Android and Mac jobs run once in 17G.

@@ -247,9 +247,9 @@ class StrengthProgrammeGenerator {
                                     target,
                                     minOf(target.sets(), StrengthGoalPolicy.MAINTENANCE_SETS),
                                 )
-                        placements[day]
-                            .firstOrNull { it.exerciseId == exercise.id() }
-                            ?.let { target = goalTarget(target, goals, it, settings, phase.phase) }
+                        goals.placed(exercise.id(), placements[day])?.let {
+                            target = goalTarget(target, goals, it, settings, phase.phase)
+                        }
                         var estimate = StrengthWorkoutBudget.exerciseMinutes(target)
                         val initialSets = target.sets()
                         while (

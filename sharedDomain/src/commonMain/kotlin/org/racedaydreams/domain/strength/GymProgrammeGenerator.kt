@@ -696,9 +696,9 @@ class GymProgrammeGenerator internal constructor(private val oneOffEquipment: Se
                 if (out.size >= exerciseCap) break
                 val prescription =
                     prescription(settings, id, sets, favourites).let { usual ->
-                        placements
-                            .firstOrNull { it.exerciseId == id }
-                            ?.let { goalPrescription(settings, usual, goals, it) } ?: usual
+                        goals.placed(id, placements)?.let {
+                            goalPrescription(settings, usual, goals, it)
+                        } ?: usual
                     }
                 val cost = ProgrammeTime.exerciseSeconds(prescription)
                 if (used + cost > budget && out.isNotEmpty()) continue

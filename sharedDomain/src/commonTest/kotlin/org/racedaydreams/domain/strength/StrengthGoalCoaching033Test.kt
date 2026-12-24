@@ -225,8 +225,8 @@ class StrengthGoalCoaching033Test {
         val sets = squats(Triple(1, 80.0, 8), Triple(5, 80.0, 8))
         val races = context(6, listOf(race(12, RacePriority.A)))
         val goals = StrengthGoals(listOf(squat))
-        val hold = StrengthGoalCoaching.holdReason("back-squat", goals, sets, races)
-        assertNotNull(hold)
+        val hold = StrengthGoalCoaching.guide("back-squat", goals, sets, races)
+        assertNotNull(hold?.hold)
         val usual = StrengthProgressionAdvisor.review(prescription, sets, day(6))
         assertEquals(StrengthProgressionAdvisor.Action.CONSIDER_INCREASE, usual.action())
         val held = StrengthProgressionAdvisor.review(prescription, sets, day(6), hold)
@@ -293,5 +293,59 @@ class StrengthGoalCoaching033Test {
         val goals = StrengthGoals(listOf(squat.paused(day(2))))
         assertTrue(StrengthGoalPolicy.of(goals, emptyList(), day(3), date(3)).isEmpty)
         assertEquals(Stage.PAUSED, stage(emptyList(), context(3), goals.all.single()))
+    }
+
+    @Test
+    fun theOtherGoalDayIsNeitherAFailureNorProgress() {
+        fun day(low: Int, high: Int) =
+            GymProgramme.Prescription("back-squat", 3, low, high, null, null, 6, 8, 120, "x")
+        val volume = day(8, 10)
+        val heavy = day(5, 7)
+        fun review(
+            p: GymProgramme.Prescription,
+            sets: List<StrengthSession>,
+            guided: Boolean = true,
+        ) =
+            StrengthProgressionAdvisor.review(
+                p,
+                sets,
+                day(20),
+                if (guided)
+                    StrengthGoalCoaching.guide(
+                        "back-squat",
+                        StrengthGoals(listOf(squat)),
+                        sets,
+                        context(20),
+                    )
+                else null,
+            )
+        val alternating =
+            squats(
+                Triple(3, 85.0, 10),
+                Triple(7, 95.0, 7),
+                Triple(10, 85.0, 10),
+                Triple(14, 95.0, 7),
+            )
+        assertEquals(
+            StrengthProgressionAdvisor.Action.REDUCE_OR_SIMPLIFY,
+            review(volume, alternating, guided = false).action(),
+        )
+        assertEquals(87.5, review(volume, alternating).suggestedKilograms())
+        assertEquals(97.5, review(heavy, alternating).suggestedKilograms())
+        // Too hard still counts on either day.
+        val hard = alternating + squats(Triple(17, 95.0, 6), rpe = 9.5)
+        assertEquals(
+            StrengthProgressionAdvisor.Action.REDUCE_OR_SIMPLIFY,
+            review(volume, hard).action(),
+        )
+        // Short at the same weight without effort could be either, so the weight stays.
+        val short = squats(Triple(3, 85.0, 10), Triple(10, 85.0, 6), rpe = null)
+        assertEquals(StrengthProgressionAdvisor.Action.HOLD, review(volume, short).action())
+        assertNull(review(volume, short).suggestedKilograms())
+        // A paused goal keeps its programme's two days, and no longer holds anything.
+        val paused = StrengthGoals(listOf(squat.paused(day(15))))
+        val guide = StrengthGoalCoaching.guide("back-squat", paused, alternating, context(20))
+        assertNotNull(guide)
+        assertNull(guide.hold)
     }
 }

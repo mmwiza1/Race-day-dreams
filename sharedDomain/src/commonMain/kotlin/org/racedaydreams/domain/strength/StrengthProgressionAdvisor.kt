@@ -36,15 +36,34 @@ object StrengthProgressionAdvisor {
             "Advice[action=$action, reason=$reason, previousKilograms=$previousKilograms, suggestedKilograms=$suggestedKilograms, options=$options]"
     }
 
-    /** 0.33: [hold] is why an active goal asks a step up to wait; it never adds one. */
+    /**
+     * 0.33: [guide] is what an active goal adds. It can make a step up wait, never create a load.
+     */
     @JvmStatic
     fun review(
         prescription: GymProgramme.Prescription,
         history: List<StrengthSession>,
         asOf: Instant,
-        hold: String?,
+        guide: StrengthGoalCoaching.Guide?,
     ): Advice {
-        val result = review(prescription, history, asOf)
+        if (guide == null) return review(prescription, history, asOf)
+        val seconds = prescription.seconds()
+        val counts =
+            seconds?.let { it..it } ?: prescription.minimumReps()..prescription.maximumReps()
+        val evidence =
+            if (counts.first <= 0) null
+            else
+                guide.evidence(
+                    prescription.exerciseId(),
+                    counts,
+                    prescription.maximumRpe(),
+                    seconds != null,
+                    history,
+                )
+        val result = review(prescription, evidence?.sessions ?: history, asOf)
+        if (evidence?.unclear == true && result.action() == Action.REDUCE_OR_SIMPLIFY)
+            return advice(Action.HOLD, UNCLEAR, result.previousKilograms(), null)
+        val hold = guide.hold
         return if (hold == null || result.action() != Action.CONSIDER_INCREASE) result
         else
             advice(
@@ -255,6 +274,10 @@ object StrengthProgressionAdvisor {
             null,
         )
     }
+
+    /** 0.33: a goal's lighter-count day and a miss look the same without recorded effort. */
+    internal const val UNCLEAR =
+        "Your latest workout had fewer repetitions and no effort was recorded, so keep the weight. Recording effort shows whether it was a planned shorter set or a hard one."
 
     /** Above this share of the current load, the next weight is too big a jump (0.28 PA26-027). */
     private const val MAX_RELATIVE_STEP = 0.15
