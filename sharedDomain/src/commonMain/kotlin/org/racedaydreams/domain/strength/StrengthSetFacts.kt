@@ -208,8 +208,10 @@ object StrengthSetFacts {
         val externalLoadKg: Double?,
         /** True when the set may stand as a personal-best performance. */
         val recordEligible: Boolean,
-        /** True when the set counts towards strength analytics at all (not mobility). */
+        /** True when the set counts towards strength totals: not mobility, not conditioning. */
         val strength: Boolean,
+        /** 0.34: done in a conditioning block, so it is an effort and not another working set. */
+        val conditioning: Boolean = false,
     )
 
     /** Implements lifted per counted repetition for hand-held exercises whose guide uses one. */
@@ -326,11 +328,14 @@ object StrengthSetFacts {
     @JvmStatic
     fun facts(session: StrengthSession): List<SetFact> {
         val out = ArrayList<SetFact>()
+        val conditioning = ConditioningAnalytics.conditioningSets(session)
         for (block in session.exercises()) {
             val exercise = block.exercise()
-            val strength = ExerciseCatalog.countsTowardsStrengthAnalytics(exercise.id())
+            val counts = ExerciseCatalog.countsTowardsStrengthAnalytics(exercise.id())
             var previous: SetFact? = null
             for ((index, set) in block.sets().withIndex()) {
+                val effort = set.id() in conditioning
+                val strength = counts && !effort
                 val loadBasis = effectiveLoadBasis(exercise, set)
                 val countBasis = effectiveCountBasis(exercise, set)
                 val reps =
@@ -381,7 +386,9 @@ object StrengthSetFacts {
                                 null
                             else load * reps,
                         recordEligible =
-                            strength &&
+                            // Bikes, ropes and the like have only the records of one exact
+                            // distance or time (StrengthRecords.conditioning).
+                            (counts || exercise.id() in CatalogueAdditions0311.conditioningOnly) &&
                                 !set.warmUp() &&
                                 validStage &&
                                 !RopeEquipment.isSpecialistExercise(exercise.id()) &&
@@ -391,6 +398,7 @@ object StrengthSetFacts {
                                         set.configuration(),
                                     ) != null),
                         strength = strength,
+                        conditioning = effort,
                     )
                 out += fact
                 previous = fact

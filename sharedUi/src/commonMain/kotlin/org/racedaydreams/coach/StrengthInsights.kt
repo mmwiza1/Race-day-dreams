@@ -309,6 +309,11 @@ internal class StrengthFormat(
             StrengthRecords.Kind.DURATION -> StrengthMeasurementPolicy.duration(value.toLong())
             StrengthRecords.Kind.DISTANCE -> "${decimal(value)} m"
             StrengthRecords.Kind.ESTIMATED_ONE_REP_MAX -> "~${mass(value)}"
+            StrengthRecords.Kind.FASTEST_DISTANCE ->
+                StrengthMeasurementPolicy.duration(value.toLong())
+            StrengthRecords.Kind.DISTANCE_IN_TIME -> "${decimal(value)} m"
+            StrengthRecords.Kind.REPETITIONS_IN_TIME -> plural(value.toInt(), "repetition")
+            StrengthRecords.Kind.LOAD_FOR_DISTANCE -> mass(value)
         }
 
     fun day(date: LocalDate, today: LocalDate): String =
@@ -1538,7 +1543,7 @@ internal fun ExerciseAnalyticsContent(
     val tiles = mutableListOf<Kpi>()
     for (point in model.best) tiles +=
         Kpi(
-            shortRecordTitle(point),
+            shortRecordTitle(point, format),
             format.records.compactValue(point),
             point.date()?.let { format.friendlyDate(it) } ?: "Date unknown",
         )
@@ -1631,12 +1636,18 @@ internal fun ExerciseAnalyticsContent(
         )
 }
 
-private fun shortRecordTitle(point: StrengthRecords.Point): String =
+private fun shortRecordTitle(point: StrengthRecords.Point, format: StrengthFormat): String =
     when (point.key()!!.kind()!!) {
         StrengthRecords.Kind.HEAVIEST_LOAD -> "Best set"
         StrengthRecords.Kind.BODYWEIGHT_REPETITIONS -> "Most repetitions"
         StrengthRecords.Kind.DURATION -> "Longest hold"
         StrengthRecords.Kind.DISTANCE -> "Furthest"
+        StrengthRecords.Kind.FASTEST_DISTANCE -> "Fastest ${format.records.over(point.key()!!)}"
+        StrengthRecords.Kind.DISTANCE_IN_TIME -> "Furthest in ${format.records.over(point.key()!!)}"
+        StrengthRecords.Kind.REPETITIONS_IN_TIME ->
+            "Most reps in ${format.records.over(point.key()!!)}"
+        StrengthRecords.Kind.LOAD_FOR_DISTANCE ->
+            "Heaviest over ${format.records.over(point.key()!!)}"
         else -> "Record"
     }
 

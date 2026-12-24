@@ -1318,7 +1318,7 @@ private fun GymCompletion(
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
-        execution.completedSession()?.let { WorkoutBlockResults(it.blocks()) }
+        execution.completedSession()?.let { WorkoutBlockResults(it.blocks(), state.blockResults) }
         WorkoutPbSummary(state.recognised, state.massUnit) {
             org.racedaydreams.domain.presentation.StrengthPrescriptionText.number(it)
         }

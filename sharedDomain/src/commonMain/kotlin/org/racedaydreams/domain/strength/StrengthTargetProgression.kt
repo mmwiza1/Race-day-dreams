@@ -130,9 +130,10 @@ object StrengthTargetProgression {
                 emptyList(),
             )
         val recent =
-            history.sortedWith(
-                compareByDescending<StrengthSession> { it.startedAt() }.thenBy { it.id() }
-            )
+            ConditioningAnalytics.strengthOnly(history)
+                .sortedWith(
+                    compareByDescending<StrengthSession> { it.startedAt() }.thenBy { it.id() }
+                )
         val evidence = mutableListOf<Evidence>()
         val seen = mutableSetOf<String>()
         var configuration: String? = null

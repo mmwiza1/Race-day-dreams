@@ -2,6 +2,7 @@ package org.racedaydreams.domain.polish
 
 import kotlin.jvm.JvmStatic
 import kotlin.math.floor
+import org.racedaydreams.domain.strength.ConditioningAnalytics
 import org.racedaydreams.domain.strength.GymProgramme
 import org.racedaydreams.domain.strength.StrengthExercise
 import org.racedaydreams.domain.strength.StrengthSession
@@ -31,7 +32,7 @@ object StartingLoad {
     ): Reference? {
         if (p.minimumReps() < 1) return null
         val eligible =
-            history
+            ConditioningAnalytics.strengthOnly(history)
                 .filter {
                     !it.startedAt().isAfter(now) &&
                         !it.startedAt()

@@ -123,6 +123,8 @@ data class GymNowState(
     val generatedEstimateMinutes: Int? = null,
     /** 0.31.1: new PBs and first benchmarks in the open or just finished workout. */
     val recognised: List<StrengthAchievements.Recognition> = emptyList(),
+    /** 0.34: how the finished workout's blocks compare with earlier ones, by block. */
+    val blockResults: Map<String, ConditioningAnalytics.Attempt> = emptyMap(),
     /** 0.34: saved arrangements of blocks. */
     val structures: List<StructureTemplate> = emptyList(),
     /** 0.34: the round being recorded in the current block. */
@@ -260,6 +262,7 @@ class SharedGymNowCoordinator(
         val startedAt: Instant,
         val offset: ZoneOffset,
         val sets: List<GymExecutionSet>,
+        val finished: StrengthSession?,
     )
 
     /** 0.31.1: the full history is read once per workout; saved sets are then judged in memory. */
@@ -283,9 +286,27 @@ class SharedGymNowCoordinator(
                     key.offset,
                 )
             }
+        val blocks =
+            key.finished
+                ?.takeIf { it.blocks().isNotEmpty() }
+                ?.let { finished ->
+                    val history =
+                        withContext(ioDispatcher) { mutex.withLock { coaching.strength() } }
+                    withContext(Dispatchers.Default) {
+                        ConditioningAnalytics.benchmarks(
+                                history.filter {
+                                    it.id() != key.id && it.startedAt().isBefore(key.startedAt)
+                                } + finished
+                            )
+                            .flatMap { it.attempts }
+                            .filter { it.workoutId == key.id }
+                            .associateBy { it.record.block.id }
+                    }
+                }
+                .orEmpty()
         mutable.update { current ->
             if (current.view?.observed()?.id() != key.id) current
-            else current.copy(recognised = found)
+            else current.copy(recognised = found, blockResults = blocks)
         }
     }
 
@@ -311,14 +332,25 @@ class SharedGymNowCoordinator(
                                 it.status() != GymExecution.Status.DISCARDED
                         }
                         ?.let {
-                            RecognitionKey(it.id(), it.startedAt(), it.offset(), it.actualSets())
+                            RecognitionKey(
+                                it.id(),
+                                it.startedAt(),
+                                it.offset(),
+                                it.actualSets(),
+                                it.completedSession(),
+                            )
                         }
                 }
                 .distinctUntilChanged()
                 .collectLatest { key ->
                     if (key == null) {
-                        if (mutable.value.recognised.isNotEmpty())
-                            mutable.update { it.copy(recognised = emptyList()) }
+                        if (
+                            mutable.value.recognised.isNotEmpty() ||
+                                mutable.value.blockResults.isNotEmpty()
+                        )
+                            mutable.update {
+                                it.copy(recognised = emptyList(), blockResults = emptyMap())
+                            }
                         return@collectLatest
                     }
                     try {

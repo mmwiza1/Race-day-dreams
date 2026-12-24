@@ -554,7 +554,10 @@ internal fun RoundDialog(model: SharedGymNowCoordinator, state: GymNowState) {
 
 /** The blocks of a finished workout, as they were done. */
 @Composable
-fun WorkoutBlockResults(blocks: List<BlockRecord>) {
+fun WorkoutBlockResults(
+    blocks: List<BlockRecord>,
+    compared: Map<String, ConditioningAnalytics.Attempt> = emptyMap(),
+) {
     if (blocks.isEmpty()) return
     Column(
         Modifier.testTag("block-results"),
@@ -577,6 +580,15 @@ fun WorkoutBlockResults(blocks: List<BlockRecord>) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(WorkoutBlockText.result(record), style = MaterialTheme.typography.bodyMedium)
+                val attempt = compared[record.block.id]
+                if (attempt?.value != null && (attempt.improvement || attempt.previous == null))
+                    SetBadgeText(
+                        SetBadge(
+                            if (attempt.improvement) "New best for this block"
+                            else "First benchmark for this block",
+                            attempt.improvement,
+                        )
+                    )
             }
         }
     }

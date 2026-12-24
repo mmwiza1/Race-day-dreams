@@ -107,15 +107,22 @@ class StrengthRecordPolicyTest {
                     )
                 )
                 .single()
-        val carryPoint =
+        val carried =
             history(
-                    session(
-                        "carry",
-                        carry,
-                        listOf(StrengthSession.SetEntry("d", 0, 20.0, null, false, null, 25.5)),
-                    )
+                session(
+                    "carry",
+                    carry,
+                    listOf(StrengthSession.SetEntry("d", 0, 20.0, null, false, null, 25.5)),
                 )
-                .single()
+            )
+        // 0.34: a carry has its distance at that load, and its load over that distance.
+        val carryPoint = carried.first()
+        val loadPoint = carried.last()
+        assertEquals(2, carried.size)
+        assertEquals(StrengthRecords.Kind.LOAD_FOR_DISTANCE, loadPoint.key()!!.kind())
+        assertEquals(25.5, loadPoint.key()!!.metres())
+        assertNull(loadPoint.key()!!.load())
+        assertEquals(20.0, loadPoint.value())
         assertEquals(StrengthRecords.Kind.DURATION, timedPoint.key()!!.kind())
         assertEquals(StrengthRecords.Kind.DISTANCE, carryPoint.key()!!.kind())
         assertEquals(20.0, timedPoint.key()!!.load())

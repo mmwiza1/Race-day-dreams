@@ -258,7 +258,12 @@ object ExerciseAnalytics {
             rows
                 .groupBy { it.session.id() }
                 .map { (workoutId, sets) ->
-                    val working = sets.filter { it.working }
+                    // An effort in a circuit or interval is still this exercise's performance.
+                    val working =
+                        sets.filter {
+                            it.working ||
+                                it.conditioning && it.recordEligible && it.set.countsAsWorkingSet()
+                        }
                     val loaded = working.filter { it.set.kilograms() > 0.0 }
                     val top =
                         loaded.maxWithOrNull(

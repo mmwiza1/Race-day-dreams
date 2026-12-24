@@ -385,6 +385,10 @@ fun SharedProgressDashboard(
 
     // Tabs per discipline (Strava/Garmin-style). The person's focus opens first; every analytic
     // stays one tab away. Without strength data (no asOf), Progress is running-only, as before.
+    val conditioned =
+        remember(state.strengthSessions) {
+            org.racedaydreams.domain.strength.ConditioningAnalytics.any(state.strengthSessions)
+        }
     val tabs =
         when {
             asOf == null -> emptyList()
@@ -394,6 +398,7 @@ fun SharedProgressDashboard(
                 listOf(ProgressTab.STRENGTH, ProgressTab.RUNNING)
             else -> listOf(ProgressTab.RUNNING, ProgressTab.STRENGTH)
         } +
+            (if (asOf != null && conditioned) listOf(ProgressTab.CONDITIONING) else emptyList()) +
             if (asOf != null && climbing.isNotEmpty()) listOf(ProgressTab.BOULDERING)
             else emptyList()
     var tabName by rememberSaveable(tabs) { mutableStateOf(tabs.firstOrNull()?.name) }
@@ -403,6 +408,7 @@ fun SharedProgressDashboard(
         Discipline.PROGRESS,
         when (tab) {
             ProgressTab.STRENGTH -> Glyph.DUMBBELL
+            ProgressTab.CONDITIONING -> Glyph.TIMER
             ProgressTab.BOULDERING -> Glyph.PEAK
             else -> Glyph.TREND
         },
@@ -537,6 +543,17 @@ fun SharedProgressDashboard(
             )
             runningKpis()
         }
+        ProgressTab.CONDITIONING -> {
+            periodSelector()
+            ConditioningProgress(
+                state.strengthSessions,
+                today,
+                period,
+                strengthFormat,
+                openExercise,
+                openWorkout,
+            )
+        }
         ProgressTab.BOULDERING -> {
             periodSelector()
             BoulderingProgress(
@@ -564,6 +581,7 @@ internal enum class ProgressTab(val label: String) {
     RUNNING("Running"),
     // Not "Strength": that exact label belongs to the bottom navigation destination.
     STRENGTH("Strength"),
+    CONDITIONING("Conditioning"),
     BOULDERING("Bouldering"),
 }
 
