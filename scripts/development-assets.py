@@ -7,6 +7,7 @@ import re
 import shutil
 
 ALIAS = 'Race-Day-Dreams-latest-test.apk'
+RUN_URL = r'https://github.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/actions/runs/\d+'
 
 
 def names(version):
@@ -316,20 +317,41 @@ def verify_sizes(listing_text, directory):
     return len(files)
 
 
-def build_info(version, code, commit, run_url, digests, android_certificate=None):
+def origin_lines(provenance, commit, run_url):
+    """One line for each platform: the commit its files were built from, and why that still applies."""
+    if provenance['release_commit'] != commit:
+        raise ValueError('The provenance record is for another release commit')
+    lines = []
+    for key, label in (('android', 'Android'), ('ios', 'iPhone and simulator')):
+        entry = provenance[key]
+        if not re.fullmatch(r'[0-9a-f]{40}', entry['build_commit']) or not re.fullmatch(RUN_URL, entry['run_url']):
+            raise ValueError(f'Incomplete {key} provenance')
+        if entry['reused']:
+            lines.append(f"{label} files: built from commit {entry['build_commit']} in {entry['run_url']} and reused. "
+                         'No file that affects them differs from the release commit '
+                         f"({entry['unrelated_files_changed']} unrelated files do).")
+        elif (entry['build_commit'], entry['run_url']) == (commit, run_url):
+            lines.append(f'{label} files: built from the release commit in the publishing run.')
+        else:
+            raise ValueError(f'Inconsistent {key} provenance')
+    return lines
+
+
+def build_info(version, code, commit, run_url, digests, android_certificate=None, provenance=None):
     names(version)
     if not re.fullmatch(r'[0-9a-f]{40}', commit):
         raise ValueError('Full commit SHA required')
-    if not re.fullmatch(r'https://github.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/actions/runs/\d+', run_url):
+    if not re.fullmatch(RUN_URL, run_url):
         raise ValueError('Actions evidence link required')
     if android_certificate is not None and not re.fullmatch(r'[0-9a-f]{64}', android_certificate):
         raise ValueError('Android certificate SHA-256 required')
     lines = [
         'Race Day Dreams development/test build information',
         f'Version: {version} / versionCode {code} (iOS {bundle_version(version)} / build {code})',
-        f'Source commit: {commit}',
-        f'Verified CI run: {run_url}',
-        'All binaries below were built and verified from this one commit in this one run.',
+        f'Release commit: {commit}',
+        f'Publishing run: {run_url}',
+        *(origin_lines(provenance, commit, run_url) if provenance else
+          ['All files below were built from the release commit in the publishing run.']),
         '',
     ]
     labels = {

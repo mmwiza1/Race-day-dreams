@@ -8,7 +8,7 @@ This file is a durable recovery procedure, not a frozen task list. Live reposito
 
 ## Permanent validation reminder (23 December 2026)
 
-Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs/DEVELOPMENT_WORKFLOW.md. Historical checkpoint instructions requiring repeat full CI are not standing policy. Record applicable tests, successful source-bound evidence, equivalence after merge, outstanding release checks and limitations; do not repeat successful equivalent tests or run native iOS simulator tests without iOS functional impact. Existing enforced gates remain until safely migrated.
+Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs/DEVELOPMENT_WORKFLOW.md. Historical checkpoint instructions requiring repeat full CI are not standing policy. Record applicable tests, successful source-bound evidence, equivalence after merge, outstanding release checks and limitations; do not repeat successful equivalent tests, rebuild equivalent release files or run native iOS simulator tests without iOS functional impact. Existing enforced gates remain until safely migrated.
 
 
 ## Mandatory first steps — every resumed session
@@ -24,8 +24,9 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 
 - **Finished.** Merged as `7be957244` (PR #98), published and verified 24 December 2026. Results, sizes and which tests were
   reused: `docs/health-intelligence-0.32/PUBLICATION_EVIDENCE.md`. No 0.32 work is left to build.
-- **Authorised next, one small PR:** build once, verify and promote. Reuse the APK and both iPhone files already built and checked
-  on the PR when they are provably equivalent. No version change, no new publication of 0.32.
+- **Release files are now built once** (after 0.32, no version change): `main` reuses the APK and iPhone files the pull request
+  built. Rules: `docs/DEVELOPMENT_WORKFLOW.md`, "Reusing release files". Record: `docs/release-engineering/BUILD_ONCE.md`.
+  The next release is the first real use, so run the rehearsal before merging it and read `release-ready` afterwards.
 - Waiting on the owner: physical-phone checks (`TEST_BUILD.md`), the GitHub About text, and one correction on the old 0.31 page.
 - **Lesson:** a renamed label breaks older on-screen tests. Search `app/src/androidTest`, `sharedUi/src/iosTest` and
   `iosApp/UITests` for every label a change removes, and run `scripts/test-android-gate.py`, before asking for the full checks.

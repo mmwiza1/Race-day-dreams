@@ -3,6 +3,11 @@ on:
   # main and v* tags call this from android.yml, so release publication can require the Android
   # matrix and these Apple jobs from ONE run of ONE commit.
   workflow_call:
+    inputs:
+      promoted_ios_files:
+        description: The iPhone files were already built and checked from the same source
+        type: boolean
+        default: false
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
@@ -21,6 +26,10 @@ on:
         type: choice
         options: ['35', '28', '36']
         default: '35'
+      rehearse_promotion:
+        description: Only show which release files main could reuse from this branch (publishes nothing)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -33,7 +42,7 @@ concurrency:
 jobs:
   android-shared:
     # Focused draft gate. Ready PRs and main run the unfiltered superset in android.yml instead.
-    if: (github.event_name == 'pull_request' && github.event.pull_request.draft == true) || github.event_name == 'workflow_dispatch'
+    if: (github.event_name == 'pull_request' && github.event.pull_request.draft == true) || (github.event_name == 'workflow_dispatch' && !inputs.rehearse_promotion)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -63,6 +72,7 @@ jobs:
           python3 scripts/test-release-tools.py
           python3 scripts/test-release-notes.py
           python3 scripts/test-development-assets.py
+          python3 scripts/test-release-artifacts.py
           python3 scripts/test-android-gate.py
           cmp THIRD_PARTY.md app/src/main/assets/third_party.md
           java -cp domain/build/offline-tests scripts/ExerciseGuidanceAudit.java
@@ -115,6 +125,34 @@ jobs:
             sharedHealth/build/test-results/
             sharedStorage/build/test-results/
 
+  promotion-rehearsal:
+    # Before a release merge: run the real decision, download and checks on this branch. It holds no
+    # signing key, has read access only and publishes nothing.
+    if: github.event_name == 'workflow_dispatch' && inputs.rehearse_promotion
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    env:
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Decide, download and check
+        id: promote
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/release-artifacts.py --promote --repository "$GITHUB_REPOSITORY" --commit "$GITHUB_SHA" --run-url "$RUN_URL" --directory build/promoted
+      - name: Repeat the publishing job's check
+        if: steps.promote.outputs.android == 'true' && steps.promote.outputs.ios == 'true'
+        env:
+          PROVENANCE: ${{ steps.promote.outputs.provenance }}
+        run: |
+          python3 scripts/release-artifacts.py --verify --commit "$GITHUB_SHA" --run-url "$RUN_URL" \
+            --apk build/promoted/Race-Day-Dreams-release-api-35/app-release-unsigned.apk \
+            --ios-device build/promoted/experimental-ios-device-unsigned \
+            --ios-simulator build/promoted/ios-simulator-universal-unsigned --provenance build/provenance.json
+
   ios-evidence:
     # Owner policy (0.31): a merge alone does not invalidate a passed test. Only main looks for
     # evidence; pull requests, tags and manual runs always run the suite. Any doubt runs it too.
@@ -138,7 +176,7 @@ jobs:
     # A manual optimised-Android run tests Android packaging only.
     # On main, a suite that already passed on the same iOS source is not repeated (ios-evidence).
     needs: ios-evidence
-    if: ${{ !cancelled() && !inputs.optimised_android && needs.ios-evidence.outputs.reuse != 'true' }}
+    if: ${{ !cancelled() && !inputs.optimised_android && !inputs.rehearse_promotion && needs.ios-evidence.outputs.reuse != 'true' }}
     # Intel runs 48860033861 attempts 1 and 2 hit the simulator UI limit with
     # event-loop, launch and termination delays. Use the native arm64 simulator.
     permissions:
@@ -589,9 +627,10 @@ jobs:
           if-no-files-found: ignore
 
   apple-device:
+    # main skips this only when release-ready promoted the files a pull request built from the same source.
     if: >-
       (github.event_name == 'workflow_dispatch' && inputs.verify_ios_device_build) ||
-      github.event_name == 'push' ||
+      (github.event_name == 'push' && !inputs.promoted_ios_files) ||
       (github.event_name == 'pull_request' && github.event.pull_request.draft == false)
     # Intel, although it is slower (42 minutes in run 51389030750). On Apple silicon this job competed
     # with apple-shared for the same runners, and GitHub cancelled it unstarted after 15 minutes in
@@ -606,6 +645,10 @@ jobs:
       - name: Verify the pinned Xcode
         run: xcodebuild -version | tee /dev/stderr | grep -qx 'Build version 17F113'
       - uses: actions/checkout@v5
+        with:
+          # The real pull request commit, not GitHub's temporary merge commit: these files may be
+          # promoted after the merge, and the commit recorded inside them must stay findable.
+          ref: ${{ github.event.pull_request.head.sha }}
       - uses: actions/setup-java@v5
         with:
           distribution: temurin

@@ -66,7 +66,7 @@ def size_table(version, code, url, sizes, before=None, previous=None):
 
 
 def render(root, commit, run_url, development=False, tag=None, signing_certificate=None,
-           sizes=None, before=None, previous=None):
+           sizes=None, before=None, previous=None, provenance=None):
     build = (root / 'app/build.gradle').read_text()
     name = re.search(r"versionName\s+'([^']+)'", build).group(1)
     code = re.search(r'versionCode\s+(\d+)', build).group(1)
@@ -152,7 +152,7 @@ checksum. The checksum file can be used to verify download integrity.
 ### Unsigned iOS developer/test builds
 
 These are **unsigned engineering builds, not installable consumer apps**. There is no App Store
-or TestFlight version. All come from the same verified commit as the Android APK.
+or TestFlight version. **Build information** below names the commit they were built from.
 
 - **[iOS Simulator app]({assets_url}/Race-Day-Dreams-{name}-ios-simulator.zip)** — universal
   arm64 + x86_64, for Xcode's iOS Simulator on a Mac
@@ -168,8 +168,8 @@ or TestFlight version. All come from the same verified commit as the Android APK
   the same app plus its home-screen widgets. Your signing tool must also sign the widget and give both
   the same App Group. Not tested on a physical iPhone; if it does not install, use the standard file
   ([SHA-256]({assets_url}/{file_name(name, 'ipa-widgets')}.sha256))
-- **[Build information]({assets_url}/Race-Day-Dreams-{name}-build-info.txt)** — version, source
-  commit, CI run and SHA-256 of every binary
+- **[Build information]({assets_url}/Race-Day-Dreams-{name}-build-info.txt)** — version, commits,
+  CI runs and SHA-256 of every binary
 
 Simulator: unzip, boot a simulator in Xcode, then run
 `xcrun simctl install booted RaceDayDreams.app`. The iPhone build cannot be installed on a phone
@@ -210,19 +210,22 @@ backup/reinstall/restore path above.
    only contacts GitHub to check for and download updates (optional, in Settings).
 '''
 
+    origins = (assets.origin_lines(provenance, commit, run_url) if provenance else
+               ['Published files: built from this commit in the publishing run.'])
+    built = ''.join(f'- {line}\n' for line in origins)
     build_info = f'''## Build information
 
 - Version: {name} / versionCode {code}
 - Commit: `{commit}`
-- [Publishing run]({run_url}): built, signed and checked the published files, and tested the update from
+- [Publishing run]({run_url}): signed the Android app, checked every published file and tested the update from
   the previous version.
-- Android 9, 15 and 16, shared code and backup tests passed in that run or, when no Android source or test
+{built}- Android 9, 15 and 16, shared code and backup tests passed in that run or, when no Android source or test
   changed since, in the earlier run named by its `release-ready` job.
 - Physical Galaxy S24 acceptance remains a separate human checklist in TEST_BUILD.md;
   emulator success does not establish outdoor GNSS, BLE, audio or battery behaviour.
 '''
     if development:
-        build_info += '''- iOS: the unsigned iPhone builds were made and checked in this run. The Native tests, simulator
+        build_info += '''- iOS: the Native tests, simulator
   startup and XCUITests passed in this run or, when no iOS source or test changed since, in the
   earlier run named by its `ios-evidence` job. iOS builds are unsigned and untested on physical iPhones.
 '''
@@ -245,10 +248,11 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--signing-certificate')
     parser.add_argument('--assets', type=Path, help='the files about to be published')
+    parser.add_argument('--provenance', type=Path, help='checked record from release-artifacts.py --verify')
     parser.add_argument('--live-assets', type=Path)
     parser.add_argument('--live-manifest', type=Path)
     args = parser.parse_args()
-    extra = {}
+    extra = {'provenance': json.loads(args.provenance.read_text())} if args.provenance else {}
     if args.development:
         if not args.assets:
             parser.error('--development needs --assets, so the page shows real sizes')

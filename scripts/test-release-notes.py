@@ -109,7 +109,17 @@ class ReleaseNotesTest(unittest.TestCase):
                        '-build-info.txt'):
             self.assertIn(base + suffix, result)
         self.assertIn('unsigned engineering builds, not installable consumer apps', result)
-        self.assertIn('same verified commit as the Android APK', result)
+        self.assertIn('Published files: built from this commit in the publishing run.', result)
+
+    def test_reused_files_name_the_commit_and_run_that_built_them(self):
+        built = {'reused': True, 'build_commit': 'c' * 40, 'run_url': self.url + '9', 'unrelated_files_changed': 4}
+        here = {'reused': False, 'build_commit': self.sha, 'run_url': self.url}
+        record = {'release_commit': self.sha, 'android': built, 'ios': here}
+        result = notes.render(self.root, self.sha, self.url, development=True, provenance=record)
+        self.assertIn(f'- Commit: `{self.sha}`', result)
+        self.assertIn(f"- Android files: built from commit {'c' * 40} in {self.url}9 and reused.", result)
+        self.assertIn('- iPhone and simulator files: built from the release commit in the publishing run.', result)
+        self.assertNotIn('Published files: built from this commit', result)
         self.assertLess(result.index('### Unsigned iOS'), result.index('## Installation and first launch'))
 
     def test_previews_use_existing_commit_pinned_images_and_direct_download(self):

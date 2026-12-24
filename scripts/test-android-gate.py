@@ -251,7 +251,7 @@ class AndroidGateTest(unittest.TestCase):
         self.assertLess(build.index('script: sh scripts/run-android-gate.sh &&'),
                         build.index('script: sh scripts/optimised-android-gate.sh'))
         publish = workflow.split('\n  publish-test-release:', 1)[1]
-        self.assertIn('needs: [build, guidance-completeness, formatting, apple]', publish)
+        self.assertIn('needs: [release-ready, build, guidance-completeness, formatting, apple]', publish)
 
     def test_development_filter_failure_preserves_exit_and_cleans_reader(self):
         code, _, _ = self.run_gate(RDD_FOCUSED_CLASSES='org.racedaydreams.coach.MaterialThemeTest', RDD_GATE_TEST_GUARD_EXIT='7')

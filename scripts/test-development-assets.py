@@ -82,7 +82,7 @@ class DevelopmentAssetsTest(unittest.TestCase):
     def test_publisher_keeps_gate_serialisation_and_verifies_downloaded_pairs(self):
         workflow = (ROOT / '.github/workflows/android.yml').read_text()
         publisher = workflow.split('  publish-test-release:', 1)[1]
-        self.assertIn('needs: [build, guidance-completeness, formatting, apple]', publisher)
+        self.assertIn('needs: [release-ready, build, guidance-completeness, formatting, apple]', publisher)
         self.assertIn('group: release-publication', publisher)
         self.assertIn('cancel-in-progress: false', publisher)
         self.assertIn('live', publisher)
@@ -187,7 +187,7 @@ class DevelopmentAssetsTest(unittest.TestCase):
         text = assets.build_info('0.13.0-test1', 20, 'c' * 40,
                                  'https://github.com/mmwiza1/Race-day-dreams/actions/runs/7',
                                  {'android-apk': '1' * 64, 'ios-simulator': '2' * 64, 'iphoneos-unsigned': '3' * 64, 'ipa': '4' * 64, 'ipa-widgets': '5' * 64})
-        self.assertIn('Source commit: ' + 'c' * 40, text)
+        self.assertIn('Release commit: ' + 'c' * 40, text)
         self.assertIn('iOS 0.13.0 / build 20', text)
         self.assertEqual(text.count('UNSIGNED'), 4)
         self.assertIn('EXPERIMENTAL', text)
