@@ -6,9 +6,11 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.racedaydreams.domain.strength.GymWorkoutDefinition;
 import org.racedaydreams.domain.strength.StrengthExercise;
+import org.racedaydreams.storage.WorkoutStructureJson;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 /** Explicit v1 frozen workout payload, independent of the current canonical exercise catalogue. */
 public final class GymWorkoutJson {
@@ -24,30 +26,48 @@ public final class GymWorkoutJson {
 
     public static JSONObject encode(GymWorkoutDefinition workout) {
         if (workout == null) throw invalid("workout");
-        return object(
-                "version",
-                GymWorkoutDefinition.FORMAT_VERSION,
-                "id",
-                workout.id(),
-                "revision",
-                workout.revision(),
-                "createdAt",
-                workout.createdAt().toString(),
-                "title",
-                workout.title(),
-                "slots",
-                slots(workout.slots()));
+        JSONObject result =
+                object(
+                        "version",
+                        GymWorkoutDefinition.FORMAT_VERSION,
+                        "id",
+                        workout.id(),
+                        "revision",
+                        workout.revision(),
+                        "createdAt",
+                        workout.createdAt().toString(),
+                        "title",
+                        workout.title(),
+                        "slots",
+                        slots(workout.slots()));
+        return workout.structure() == null
+                ? result
+                : with(
+                        result,
+                        "structure",
+                        WorkoutStructureJson.writeStructure(workout.structure()));
     }
 
     public static GymWorkoutDefinition decode(JSONObject json) {
-        fields(json, "version", "id", "revision", "createdAt", "title", "slots");
+        fieldsWith(
+                json,
+                Set.of("structure"),
+                "version",
+                "id",
+                "revision",
+                "createdAt",
+                "title",
+                "slots");
         version(json, GymWorkoutDefinition.FORMAT_VERSION);
         return new GymWorkoutDefinition(
                 text(json, "id", 256),
                 integer(json, "revision"),
                 instant(json, "createdAt"),
                 text(json, "title", 120),
-                slots(array(json, "slots", 100)));
+                slots(array(json, "slots", 100)),
+                json.has("structure")
+                        ? WorkoutStructureJson.readStructure(child(json, "structure").toString())
+                        : null);
     }
 
     static JSONArray slots(List<GymWorkoutDefinition.Slot> slots) {
@@ -112,36 +132,42 @@ public final class GymWorkoutJson {
 
     private static JSONObject target(GymWorkoutDefinition.Target target) {
         var effort = target.effort();
-        return object(
-                "sets",
-                target.sets(),
-                "minimumReps",
-                target.minimumReps(),
-                "maximumReps",
-                target.maximumReps(),
-                "seconds",
-                target.seconds(),
-                "metres",
-                target.metres(),
-                "effort",
-                effort == null
-                        ? null
-                        : object(
-                                "scale",
-                                effort.scale().name(),
-                                "minimum",
-                                effort.minimum(),
-                                "maximum",
-                                effort.maximum()),
-                "restSeconds",
-                target.restSeconds(),
-                "referenceLoadKg",
-                target.referenceLoadKg());
+        JSONObject result =
+                object(
+                        "sets",
+                        target.sets(),
+                        "minimumReps",
+                        target.minimumReps(),
+                        "maximumReps",
+                        target.maximumReps(),
+                        "seconds",
+                        target.seconds(),
+                        "metres",
+                        target.metres(),
+                        "effort",
+                        effort == null
+                                ? null
+                                : object(
+                                        "scale",
+                                        effort.scale().name(),
+                                        "minimum",
+                                        effort.minimum(),
+                                        "maximum",
+                                        effort.maximum()),
+                        "restSeconds",
+                        target.restSeconds(),
+                        "referenceLoadKg",
+                        target.referenceLoadKg());
+        if (target.calories() != null) with(result, "calories", target.calories().toString());
+        if (!target.ladder().isEmpty())
+            with(result, "ladder", WorkoutStructureJson.writeLadder(target.ladder()));
+        return result;
     }
 
     private static GymWorkoutDefinition.Target target(JSONObject json) {
-        fields(
+        fieldsWith(
                 json,
+                Set.of("calories", "ladder"),
                 "sets",
                 "minimumReps",
                 "maximumReps",
@@ -168,6 +194,10 @@ public final class GymWorkoutJson {
                 nullableNumber(json, "metres"),
                 effort,
                 nullableInteger(json, "restSeconds"),
-                nullableNumber(json, "referenceLoadKg"));
+                nullableNumber(json, "referenceLoadKg"),
+                json.has("calories") ? (Integer) integer(json, "calories") : null,
+                json.has("ladder")
+                        ? WorkoutStructureJson.readLadder(array(json, "ladder", 30).toString())
+                        : List.of());
     }
 }

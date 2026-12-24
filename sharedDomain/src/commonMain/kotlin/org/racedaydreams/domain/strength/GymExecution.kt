@@ -1,11 +1,14 @@
 package org.racedaydreams.domain.strength
 
+import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 import org.racedaydreams.domain.coaching.Immutable
 import org.racedaydreams.domain.time.*
 
 /** A persistable snapshot. Unfinished actuals are not completed StrengthSession evidence. */
-data class GymExecution(
+data class GymExecution
+@JvmOverloads
+constructor(
     private val id: String?,
     private val origin: Origin?,
     private val prescription: GymWorkoutDefinition?,
@@ -22,6 +25,8 @@ data class GymExecution(
     private var events: List<Event>?,
     private val completedSession: StrengthSession?,
     private val partial: Boolean,
+    /** 0.34: blocks started in a structured workout. Always empty for an ordinary one. */
+    private var blocks: List<BlockProgress>? = emptyList(),
 ) {
     enum class Origin {
         PLANNED,
@@ -61,6 +66,15 @@ data class GymExecution(
 
         /** 0.28 UX26-032: a saved set was removed during the live workout. */
         SET_REMOVED,
+
+        /** 0.34: a block of a structured workout began. */
+        BLOCK_STARTED,
+
+        /** 0.34: rounds, an interval or the time of a block was recorded or changed. */
+        BLOCK_CHANGED,
+
+        /** 0.34: a block ended, with an outcome the athlete chose. */
+        BLOCK_ENDED,
         PAUSED,
         RESUMED,
         RECOVERED_WITH_GAP,
@@ -126,7 +140,9 @@ data class GymExecution(
             "Tick[continuityId=$continuityId, monotonicMillis=$monotonicMillis, wallTime=$wallTime]"
     }
 
-    data class Event(
+    data class Event
+    @JvmOverloads
+    constructor(
         private val sequence: Int,
         private val type: EventType?,
         private val slotId: String?,
@@ -134,6 +150,8 @@ data class GymExecution(
         private val recordedElapsedMillis: Long,
         private val activeMillis: Long,
         private val observedAt: Instant?,
+        /** 0.34: the block a block event is about. */
+        private val blockId: String? = null,
     ) {
         init {
             require(
@@ -166,7 +184,13 @@ data class GymExecution(
             ) {
                 "Exercise events require the affected slot identity."
             }
+            if (blockId != null) GymWorkoutDefinition.requireId(blockId, "workout block")
+            require((type in BLOCK_EVENTS) == (blockId != null)) {
+                "Block events require the affected block."
+            }
         }
+
+        fun blockId(): String? = blockId
 
         fun sequence(): Int = sequence
 
@@ -183,7 +207,9 @@ data class GymExecution(
         fun observedAt(): Instant = observedAt!!
 
         override fun toString(): String =
-            "Event[sequence=$sequence, type=$type, slotId=$slotId, actualSetId=$actualSetId, recordedElapsedMillis=$recordedElapsedMillis, activeMillis=$activeMillis, observedAt=$observedAt]"
+            "Event[sequence=$sequence, type=$type, slotId=$slotId, actualSetId=$actualSetId, recordedElapsedMillis=$recordedElapsedMillis, activeMillis=$activeMillis, observedAt=$observedAt" +
+                (if (blockId != null) ", blockId=$blockId" else "") +
+                "]"
     }
 
     init {
@@ -248,6 +274,23 @@ data class GymExecution(
             actualById[set.actual().id()] = set
         }
         actualBlocks(actualSets!!)
+        blocks = Immutable.copyList(blocks ?: throw NullPointerException())
+        for (block in blocks!!) {
+            require(prescription?.structure()?.block(block.blockId) != null) {
+                "A block belongs to the workout being done."
+            }
+            require(
+                block.startedAtMillis <= activeMillis && (block.endedAtMillis ?: 0) <= activeMillis
+            ) {
+                "Invalid block timing."
+            }
+        }
+        require(
+            blocks!!.map { it.blockId }.toSet().size == blocks!!.size &&
+                blocks!!.count { it.endedAtMillis == null } <= 1
+        ) {
+            "Only one block can be in progress."
+        }
         events = Immutable.copyList(events ?: throw NullPointerException())
         require(events!!.isNotEmpty() && events!!.size <= 50000) { "Invalid gym event history." }
         // 0.28 UX26-032: removed sets keep their save event for provenance; they are the only
@@ -307,6 +350,12 @@ data class GymExecution(
                     "A set can only be corrected or removed after it was saved."
                 }
         }
+        require(
+            events!!.filter { it.type() == EventType.BLOCK_STARTED }.map { it.blockId() }.toSet() ==
+                blocks!!.map { it.blockId }.toSet()
+        ) {
+            "Block events are incomplete."
+        }
         require(savedEvents - removedIds == setIds) { "Actual set events are incomplete." }
         require(events!![0].type() == EventType.WORKOUT_STARTED) { "Missing workout start event." }
         require(status == replayed) { "Workout status disagrees with event transitions." }
@@ -364,7 +413,9 @@ data class GymExecution(
                 count++
             }
             require(count == actualSets!!.size) { "Completed evidence omitted actual sets." }
-            require(partial || !hasUnfinishedTargets(prescription, slots!!, actualSets!!)) {
+            require(
+                partial || !hasUnfinishedTargets(prescription, slots!!, actualSets!!, blocks!!)
+            ) {
                 "Unfinished prescribed work cannot be labelled fully complete."
             }
         }
@@ -405,10 +456,18 @@ data class GymExecution(
     fun plannedAssociation(): SourceReference? =
         if (origin == Origin.PLANNED && status == Status.FINISHED) source else null
 
-    fun hasUnfinishedTargets(): Boolean = hasUnfinishedTargets(prescription, slots!!, actualSets!!)
+    fun hasUnfinishedTargets(): Boolean =
+        hasUnfinishedTargets(prescription, slots!!, actualSets!!, blocks!!)
+
+    fun blocks(): List<BlockProgress> = blocks!!
+
+    /** The block in progress, or null. */
+    fun openBlock(): BlockProgress? = blocks!!.firstOrNull { it.endedAtMillis == null }
 
     override fun toString(): String =
-        "GymExecution[id=$id, origin=$origin, prescription=$prescription, source=$source, startedAt=$startedAt, offset=$offset, status=$status, lastTick=$lastTick, recordedElapsedMillis=$recordedElapsedMillis, activeMillis=$activeMillis, selectedSlotId=$selectedSlotId, slots=$slots, actualSets=$actualSets, events=$events, completedSession=$completedSession, partial=$partial]"
+        "GymExecution[id=$id, origin=$origin, prescription=$prescription, source=$source, startedAt=$startedAt, offset=$offset, status=$status, lastTick=$lastTick, recordedElapsedMillis=$recordedElapsedMillis, activeMillis=$activeMillis, selectedSlotId=$selectedSlotId, slots=$slots, actualSets=$actualSets, events=$events, completedSession=$completedSession, partial=$partial" +
+            (if (blocks!!.isNotEmpty()) ", blocks=$blocks" else "") +
+            "]"
 
     private data class BlockKey(val slotId: String, val exercise: StrengthExercise)
 
@@ -459,13 +518,40 @@ data class GymExecution(
         }
 
         @JvmStatic
+        @JvmOverloads
         fun hasUnfinishedTargets(
             prescription: GymWorkoutDefinition?,
             slots: List<GymWorkoutDefinition.Slot>,
             sets: List<GymExecutionSet>,
+            blocks: List<BlockProgress> = emptyList(),
+        ): Boolean {
+            val structure = prescription?.structure()
+            if (structure != null) {
+                if (
+                    structure.blocks.any { block ->
+                        WorkoutBlocks.unfinished(
+                            block,
+                            slots,
+                            sets,
+                            blocks.firstOrNull { it.blockId == block.id },
+                        )
+                    }
+                )
+                    return true
+                // Exercises added during the workout are extra, so they are never missing work.
+                return false
+            }
+            return unfinishedSlots(slots, sets, if (prescription == null) 0 else 1)
+        }
+
+        /** True when a slot has fewer working sets than its target, or than [open] without one. */
+        internal fun unfinishedSlots(
+            slots: List<GymWorkoutDefinition.Slot>,
+            sets: List<GymExecutionSet>,
+            open: Int,
         ): Boolean {
             for (slot in slots) {
-                val expected = slot.target()?.sets() ?: if (prescription == null) 0 else 1
+                val expected = slot.target()?.sets() ?: open
                 val performed =
                     sets.count {
                         it.slotId() == slot.id() &&
@@ -476,6 +562,9 @@ data class GymExecution(
             }
             return false
         }
+
+        private val BLOCK_EVENTS =
+            setOf(EventType.BLOCK_STARTED, EventType.BLOCK_CHANGED, EventType.BLOCK_ENDED)
 
         private val SET_EVENTS =
             setOf(EventType.SET_SAVED, EventType.SET_EDITED, EventType.SET_REMOVED)

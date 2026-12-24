@@ -21,7 +21,8 @@ final class CoachingJson {
             for (var set : e.sets()) sets.put(GymSetDetailsJson.write(json("id",set.id(),"reps",set.reps(),"kg",set.kilograms(),"rpe",set.rpe(),"warmUp",set.warmUp(),"seconds",set.durationSeconds(),"metres",set.distanceMetres(),"rir",set.repetitionsInReserve()),set));
             exercises.put(json("exercise",exercise(e.exercise()),"sets",sets));
         }
-        return json("id",s.id(),"startedAt",s.startedAt().toString(),"offset",s.offset().toString(),"duration",s.duration().toString(),"rpe",s.rpe(),"notes",s.notes(),"exercises",exercises);
+        JSONObject result = json("id",s.id(),"startedAt",s.startedAt().toString(),"offset",s.offset().toString(),"duration",s.duration().toString(),"rpe",s.rpe(),"notes",s.notes(),"exercises",exercises);
+        return s.blocks().isEmpty() ? result : GymJsonSupport.with(result, "blocks", org.racedaydreams.storage.WorkoutStructureJson.writeRecords(s.blocks()));
     }
     static StrengthSession strength(JSONObject j) throws JSONException {
         List<StrengthSession.ExerciseSets> exercises = new ArrayList<>(); JSONArray rows = j.getJSONArray("exercises");
@@ -32,7 +33,7 @@ final class CoachingJson {
             for(int k=0;k<sets.length();k++) {JSONObject v=sets.getJSONObject(k);values.add(GymSetDetailsJson.read(v,StrengthSession.SetEntry.measured(required(v,"id"),requiredInteger(v,"reps"),requiredNumber(v,"kg"),number(v,"rpe"),bool(v,"warmUp"),v.isNull("seconds")?null:requiredLong(v,"seconds"),number(v,"metres"),number(v,"rir"),GymSetDetailsJson.measures(v))));}
             exercises.add(new StrengthSession.ExerciseSets(exercise(e.getJSONObject("exercise")),values));
         }
-        return new StrengthSession(required(j,"id"),Instant.parse(required(j,"startedAt")),ZoneOffset.of(required(j,"offset")),Duration.parse(required(j,"duration")),number(j,"rpe"),prose(j,"notes"),exercises);
+        return new StrengthSession(required(j,"id"),Instant.parse(required(j,"startedAt")),ZoneOffset.of(required(j,"offset")),Duration.parse(required(j,"duration")),number(j,"rpe"),prose(j,"notes"),exercises,j.has("blocks")?org.racedaydreams.storage.WorkoutStructureJson.readRecords(j.getJSONArray("blocks").toString()):List.of());
     }
     static JSONObject version(PlanVersion v) {
         JSONArray phases=new JSONArray(), workouts=new JSONArray();

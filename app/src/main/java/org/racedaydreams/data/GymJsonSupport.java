@@ -44,6 +44,26 @@ final class GymJsonSupport {
         for (String name : names) if (!json.has(name)) throw invalid("missing " + name);
     }
 
+    /** 0.34: exactly the expected fields, plus any of {@code optional}. */
+    static void fieldsWith(JSONObject json, Set<String> optional, String... expected) {
+        if (json == null) throw invalid("object");
+        Set<String> names = new HashSet<>(Arrays.asList(expected));
+        for (String name : names) if (!json.has(name)) throw invalid("missing " + name);
+        for (Iterator<String> keys = json.keys(); keys.hasNext(); ) {
+            String key = keys.next();
+            if (!names.contains(key) && !optional.contains(key)) throw invalid("unknown field");
+        }
+    }
+
+    /** 0.34: adds a value written by the shared encoder; {@code text} is an object or array. */
+    static JSONObject with(JSONObject json, String key, String text) {
+        try {
+            return json.put(key, new JSONTokener(text).nextValue());
+        } catch (JSONException invalid) {
+            throw new IllegalArgumentException("Invalid gym JSON value.", invalid);
+        }
+    }
+
     static Object value(JSONObject json, String key) {
         if (!json.has(key)) throw invalid("missing " + key);
         return json.opt(key);

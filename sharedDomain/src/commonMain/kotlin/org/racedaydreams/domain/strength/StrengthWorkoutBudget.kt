@@ -9,6 +9,12 @@ object StrengthWorkoutBudget {
     @JvmStatic
     fun exerciseMinutes(target: GymWorkoutDefinition.Target?): Int {
         require(target != null) { "An open exercise has no calculable time budget." }
+        target.calories()?.let { calories ->
+            // About ten calories a minute at a steady effort.
+            val rest = target.restSeconds() ?: 60
+            return ceil((target.sets() * calories * 6 + (target.sets() - 1) * rest + 60) / 60.0)
+                .toInt()
+        }
         val metres = target.metres()
         val working =
             target.seconds()
@@ -25,6 +31,14 @@ object StrengthWorkoutBudget {
     @JvmStatic
     fun workoutMinutes(slots: List<GymWorkoutDefinition.Slot>): Int =
         4 + slots.sumOf { exerciseMinutes(it.target()) }
+
+    /** 0.34: a workout in blocks is timed by its blocks, never by adding their exercises again. */
+    internal fun workoutMinutes(
+        slots: List<GymWorkoutDefinition.Slot>,
+        structure: WorkoutStructure?,
+    ): Int =
+        if (structure == null) workoutMinutes(slots)
+        else maxOf(1, (WorkoutDuration.structuredSeconds(slots, structure) + 59) / 60)
 
     @JvmStatic
     fun explanation(): String =

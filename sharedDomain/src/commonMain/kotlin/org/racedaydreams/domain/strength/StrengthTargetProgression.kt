@@ -108,6 +108,13 @@ object StrengthTargetProgression {
     ): Advice {
         val target = slot.target()
         val exercise = slot.exercise()
+        if (target != null && (target.ladder().isNotEmpty() || target.calories() != null))
+            return Advice(
+                StrengthProgressionAdvisor.Action.HOLD,
+                "Ladders and calorie targets are not changed automatically. Edit the target yourself when you want more.",
+                null,
+                emptyList(),
+            )
         val canonical = ExerciseCatalog.definition(exercise.id())
         if (
             target == null ||

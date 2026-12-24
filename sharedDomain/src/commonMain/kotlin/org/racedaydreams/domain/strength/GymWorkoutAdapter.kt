@@ -55,6 +55,7 @@ object GymWorkoutAdapter {
                 programme.createdAt(),
                 workout.definition().title(),
                 workout.definition().slots(),
+                workout.definition().structure(),
             ),
             source,
         )
@@ -186,8 +187,70 @@ object GymWorkoutAdapter {
                 )
             }
         return PreparedWorkout(
-            GymWorkoutDefinition(workoutId, revision, createdAt, title, slots),
+            GymWorkoutDefinition(
+                workoutId,
+                revision,
+                createdAt,
+                title,
+                slots,
+                covering(previous.prescription()?.structure(), slots),
+            ),
             SourceReference(SourceKind.ACTUAL_SESSION, previous.completedSession()!!.id(), 0, null),
+        )
+    }
+
+    /** [structure] with exercises added during the workout in one more block of sets. */
+    private fun covering(
+        structure: WorkoutStructure?,
+        slots: List<GymWorkoutDefinition.Slot>,
+    ): WorkoutStructure? {
+        if (structure == null) return null
+        val known = structure.blocks.flatMap { it.slotIds }.toSet()
+        val added = slots.map { it.id() }.filter { it !in known }
+        if (added.isEmpty()) return structure
+        // Beyond the block limits the exercises are still repeated, simply without blocks.
+        if (added.size > 20 || structure.blocks.size == 20) return null
+        val id = generateSequence("added") { "$it-more" }.first { structure.block(it) == null }
+        return structure.copy(
+            blocks =
+                structure.blocks +
+                    WorkoutBlock(id, "Added exercises", WorkoutBlock.Kind.SETS, slotIds = added)
+        )
+    }
+
+    /**
+     * 0.34: a workout that was entered later with blocks, ready to do again. The blocks and their
+     * targets return; nothing that was recorded does. Null when the workout has no blocks.
+     */
+    @JvmStatic
+    fun recordedBlocks(
+        workoutId: String?,
+        createdAt: Instant?,
+        title: String?,
+        previous: StrengthSession,
+    ): GymWorkoutDefinition? {
+        val records =
+            previous.blocks().ifEmpty {
+                return null
+            }
+        val slots =
+            records
+                .flatMap { it.stations }
+                .map {
+                    GymWorkoutDefinition.Slot(
+                        it.id(),
+                        it.exercise(),
+                        it.target()?.withoutLoadReference(),
+                        it.supersetGroup(),
+                    )
+                }
+        return GymWorkoutDefinition(
+            workoutId,
+            1,
+            createdAt,
+            title,
+            slots,
+            WorkoutStructure(null, 0, 0, records.map { it.block }),
         )
     }
 

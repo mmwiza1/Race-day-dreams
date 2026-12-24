@@ -144,6 +144,25 @@ class GymWorkoutSessionCoordinator(repository: GymExecutionRepository?, ticks: T
             persist(Operation.SAVE, engine.snapshot(), accepted!!.revision())
         }
 
+    /** 0.34: block operations use the same persistence, retry and recovery rules as a set. */
+    fun startBlock(blockId: String?): View = blocks { startBlock(blockId, it) }
+
+    fun saveRound(rows: List<GymExecutionSet>): View = blocks { saveRound(rows, it) }
+
+    fun changeBlock(changed: BlockProgress): View = blocks { changeBlock(changed, it) }
+
+    fun endBlock(outcome: BlockOutcome, partialRepetitions: Int?): View = blocks {
+        endBlock(outcome, partialRepetitions, it)
+    }
+
+    fun skipBlock(blockId: String?): View = blocks { skipBlock(blockId, it) }
+
+    private fun blocks(change: GymExecutionEngine.(GymExecution.Tick) -> GymExecution): View =
+        monitor.locked {
+            requireReady()
+            persist(Operation.SAVE, engine!!.change(ticks.now()), accepted!!.revision())
+        }
+
     fun selectExercise(slotId: String?): View =
         monitor.locked {
             requireReady()

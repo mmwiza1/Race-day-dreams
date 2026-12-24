@@ -42,6 +42,91 @@ object WorkoutDuration {
         preparationSeconds: Int? = null,
     ): Int = maxOf(1, (estimatedSeconds(slots, requestedMinutes, preparationSeconds) + 30) / 60)
 
+    /** 0.34: the estimate for a workout, by its blocks when it has them. */
+    @JvmStatic
+    @JvmOverloads
+    fun estimatedSeconds(
+        definition: GymWorkoutDefinition,
+        requestedMinutes: Int? = null,
+        preparationSeconds: Int? = null,
+    ): Int =
+        definition.structure()?.let {
+            structuredSeconds(definition.slots(), it, preparationSeconds)
+        } ?: estimatedSeconds(definition.slots(), requestedMinutes, preparationSeconds)
+
+    @JvmStatic
+    @JvmOverloads
+    fun estimatedMinutes(
+        definition: GymWorkoutDefinition,
+        requestedMinutes: Int? = null,
+        preparationSeconds: Int? = null,
+    ): Int =
+        maxOf(1, (estimatedSeconds(definition, requestedMinutes, preparationSeconds) + 30) / 60)
+
+    /**
+     * Preparation, every block once, the set-up time between blocks, and cooldown. A block that
+     * runs to a clock takes exactly that long, whatever its exercises are.
+     */
+    internal fun structuredSeconds(
+        slots: List<GymWorkoutDefinition.Slot>,
+        structure: WorkoutStructure,
+        preparationSeconds: Int? = null,
+    ): Int {
+        val byId = slots.associateBy { it.id() }
+        return (preparationSeconds ?: structure.preparationSeconds) +
+            structure.cooldownSeconds +
+            structure.blocks.withIndex().sumOf { (index, block) ->
+                blockSeconds(block, block.slotIds.mapNotNull(byId::get)) +
+                    if (index < structure.blocks.lastIndex) block.transitionSeconds else 0
+            }
+    }
+
+    /** How long [block] is likely to take, without the set-up time after it. */
+    @JvmStatic
+    fun blockSeconds(block: WorkoutBlock, stations: List<GymWorkoutDefinition.Slot>): Int {
+        block.fixedSeconds()?.let {
+            return it
+        }
+        if (stations.isEmpty()) return block.seconds ?: 0
+        if (block.kind == WorkoutBlock.Kind.SETS) return stations.sumOf(::slotSeconds)
+        val round =
+            stations.sumOf(::effortSeconds) +
+                (stations.size - 1) * (block.stationRestSeconds ?: STATION_CHANGE)
+        val rounds = block.rounds!!
+        val total = rounds * round + (rounds - 1) * (block.restSeconds ?: 0)
+        return if (block.kind == WorkoutBlock.Kind.FOR_TIME && block.seconds != null)
+            minOf(total, block.seconds)
+        else total
+    }
+
+    /** One continuous effort inside a circuit: no ramp-up sets and no separate set-up. */
+    private fun effortSeconds(slot: GymWorkoutDefinition.Slot): Int {
+        val target = slot.target()
+        val sides =
+            if (
+                ExerciseConventions.count(slot.exercise().id()) ==
+                    ExerciseConventions.Count.EACH_SIDE
+            )
+                2
+            else 1
+        val metres = target?.metres()
+        return sides *
+            when {
+                target?.seconds() != null -> target.seconds()!!.toInt()
+                target?.calories() != null -> target.calories()!! * 6
+                metres != null -> maxOf(10, (metres * secondsPerMetre(slot)).toInt())
+                target?.minimumReps() != null ->
+                    (target.minimumReps()!! + target.maximumReps()!!) * 3 / 2
+                else -> 30
+            }
+    }
+
+    /** Machines cover a metre in about 0.3 seconds; carries, sleds and lunges in about one. */
+    private fun secondsPerMetre(slot: GymWorkoutDefinition.Slot): Double =
+        if (ExerciseMeasurements.isMachine(slot.exercise().id())) 0.3 else 1.0
+
+    private const val STATION_CHANGE = 10
+
     private fun slotSeconds(slot: GymWorkoutDefinition.Slot): Int {
         val target = slot.target()
         val measurement = slot.exercise().measurement()
@@ -49,10 +134,14 @@ object WorkoutDuration {
         val maxReps = maxOf(minReps, target?.maximumReps() ?: minReps)
         val seconds =
             target?.seconds()?.toInt()
+                ?: target?.calories()?.let { it * 6 }
                 ?: if (target?.minimumReps() == null && measurement.usesDuration()) 30 else null
         val metres =
-            target?.metres()
-                ?: if (target?.minimumReps() == null && measurement.usesDistance()) 30.0 else null
+            if (target?.calories() != null) null
+            else
+                target?.metres()
+                    ?: if (target?.minimumReps() == null && measurement.usesDistance()) 30.0
+                    else null
         return ProgrammeTime.exerciseSeconds(
             slot.exercise().id(),
             maxOf(1, target?.sets() ?: 3),

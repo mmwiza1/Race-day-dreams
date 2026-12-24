@@ -59,6 +59,9 @@ object PortableLegacyStrengthFingerprint : LegacyStrengthFingerprint {
                             },
                     )
                 },
+            // 0.34 blocks only when present.
+            *(if (actual.blocks().isEmpty()) emptyArray()
+            else arrayOf("blocks" to quoted(WorkoutStructureJson.writeRecords(actual.blocks())))),
         )
 
     fun inputBytes(actual: StrengthSession): ByteArray = javaUtf8(input(actual))

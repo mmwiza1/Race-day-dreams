@@ -7,10 +7,12 @@ import org.json.JSONObject;
 import org.racedaydreams.domain.strength.GymExecution;
 import org.racedaydreams.domain.strength.GymExecutionSet;
 import org.racedaydreams.domain.strength.StrengthSession;
+import org.racedaydreams.storage.WorkoutStructureJson;
 
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 /**
  * V1 execution staging codec. It preserves original, today-only and actual exercise definitions
@@ -44,8 +46,8 @@ public final class GymExecutionJson {
                             "actual",
                             set(row.actual())));
         JSONArray events = new JSONArray();
-        for (var event : execution.events())
-            events.put(
+        for (var event : execution.events()) {
+            JSONObject row =
                     object(
                             "sequence",
                             event.sequence(),
@@ -60,49 +62,59 @@ public final class GymExecutionJson {
                             "activeMillis",
                             event.activeMillis(),
                             "observedAt",
-                            event.observedAt().toString()));
-        return object(
-                "version",
-                GymExecution.FORMAT_VERSION,
-                "id",
-                execution.id(),
-                "origin",
-                execution.origin().name(),
-                "prescription",
-                execution.prescription() == null
-                        ? null
-                        : GymWorkoutJson.encode(execution.prescription()),
-                "source",
-                execution.source() == null ? null : source(execution.source()),
-                "startedAt",
-                execution.startedAt().toString(),
-                "offset",
-                execution.offset().toString(),
-                "status",
-                execution.status().name(),
-                "lastTick",
-                tick(execution.lastTick()),
-                "recordedElapsedMillis",
-                execution.recordedElapsedMillis(),
-                "activeMillis",
-                execution.activeMillis(),
-                "selectedSlotId",
-                execution.selectedSlotId(),
-                "slots",
-                GymWorkoutJson.slots(execution.slots()),
-                "actualSets",
-                actual,
-                "events",
-                events,
-                "completedSession",
-                execution.completedSession() == null ? null : session(execution.completedSession()),
-                "partial",
-                execution.partial());
+                            event.observedAt().toString());
+            if (event.blockId() != null) with(row, "blockId", JSONObject.quote(event.blockId()));
+            events.put(row);
+        }
+        JSONObject result =
+                object(
+                        "version",
+                        GymExecution.FORMAT_VERSION,
+                        "id",
+                        execution.id(),
+                        "origin",
+                        execution.origin().name(),
+                        "prescription",
+                        execution.prescription() == null
+                                ? null
+                                : GymWorkoutJson.encode(execution.prescription()),
+                        "source",
+                        execution.source() == null ? null : source(execution.source()),
+                        "startedAt",
+                        execution.startedAt().toString(),
+                        "offset",
+                        execution.offset().toString(),
+                        "status",
+                        execution.status().name(),
+                        "lastTick",
+                        tick(execution.lastTick()),
+                        "recordedElapsedMillis",
+                        execution.recordedElapsedMillis(),
+                        "activeMillis",
+                        execution.activeMillis(),
+                        "selectedSlotId",
+                        execution.selectedSlotId(),
+                        "slots",
+                        GymWorkoutJson.slots(execution.slots()),
+                        "actualSets",
+                        actual,
+                        "events",
+                        events,
+                        "completedSession",
+                        execution.completedSession() == null
+                                ? null
+                                : session(execution.completedSession()),
+                        "partial",
+                        execution.partial());
+        return execution.blocks().isEmpty()
+                ? result
+                : with(result, "blocks", WorkoutStructureJson.writeProgress(execution.blocks()));
     }
 
     public static GymExecution decode(JSONObject json) {
-        fields(
+        fieldsWith(
                 json,
+                Set.of("blocks"),
                 "version",
                 "id",
                 "origin",
@@ -136,8 +148,9 @@ public final class GymExecutionJson {
         rows = array(json, "events", 50000);
         for (int i = 0; i < rows.length(); i++) {
             var row = row(rows, i);
-            fields(
+            fieldsWith(
                     row,
+                    Set.of("blockId"),
                     "sequence",
                     "type",
                     "slotId",
@@ -153,7 +166,8 @@ public final class GymExecutionJson {
                             nullableText(row, "actualSetId", 256),
                             whole(row, "recordedElapsedMillis"),
                             whole(row, "activeMillis"),
-                            instant(row, "observedAt")));
+                            instant(row, "observedAt"),
+                            row.has("blockId") ? text(row, "blockId", 256) : null));
         }
         return new GymExecution(
                 text(json, "id", 256),
@@ -173,7 +187,10 @@ public final class GymExecutionJson {
                 actual,
                 events,
                 isNull(json, "completedSession") ? null : session(child(json, "completedSession")),
-                bool(json, "partial"));
+                bool(json, "partial"),
+                json.has("blocks")
+                        ? WorkoutStructureJson.readProgress(array(json, "blocks", 20).toString())
+                        : List.of());
     }
 
     private static JSONObject source(GymExecution.SourceReference source) {
@@ -269,25 +286,38 @@ public final class GymExecutionJson {
             for (var actual : block.sets()) sets.put(set(actual));
             blocks.put(object("exercise", GymWorkoutJson.exercise(block.exercise()), "sets", sets));
         }
-        return object(
-                "id",
-                session.id(),
-                "startedAt",
-                session.startedAt().toString(),
-                "offset",
-                session.offset().toString(),
-                "durationMillis",
-                session.duration().toMillis(),
-                "rpe",
-                session.rpe(),
-                "notes",
-                session.notes(),
-                "exercises",
-                blocks);
+        JSONObject result =
+                object(
+                        "id",
+                        session.id(),
+                        "startedAt",
+                        session.startedAt().toString(),
+                        "offset",
+                        session.offset().toString(),
+                        "durationMillis",
+                        session.duration().toMillis(),
+                        "rpe",
+                        session.rpe(),
+                        "notes",
+                        session.notes(),
+                        "exercises",
+                        blocks);
+        return session.blocks().isEmpty()
+                ? result
+                : with(result, "blocks", WorkoutStructureJson.writeRecords(session.blocks()));
     }
 
     private static StrengthSession session(JSONObject json) {
-        fields(json, "id", "startedAt", "offset", "durationMillis", "rpe", "notes", "exercises");
+        fieldsWith(
+                json,
+                Set.of("blocks"),
+                "id",
+                "startedAt",
+                "offset",
+                "durationMillis",
+                "rpe",
+                "notes",
+                "exercises");
         List<StrengthSession.ExerciseSets> blocks = new ArrayList<>();
         JSONArray rows = array(json, "exercises", 100);
         for (int i = 0; i < rows.length(); i++) {
@@ -309,6 +339,9 @@ public final class GymExecutionJson {
                 Duration.ofMillis(millis),
                 nullableNumber(json, "rpe"),
                 text(json, "notes", 10000),
-                blocks);
+                blocks,
+                json.has("blocks")
+                        ? WorkoutStructureJson.readRecords(array(json, "blocks", 20).toString())
+                        : List.of());
     }
 }

@@ -9,7 +9,7 @@ Baseline: published 0.33.0-test1 / 49, built from `6a08598be`, released as `f039
 | --- | --- | --- |
 | 18A | Research, policy, architecture, measurements | Done: `18A-RESEARCH-AND-POLICY.md` |
 | 18B | Several measurements in one effort | Done: `SetMeasures`, `ExerciseMeasurements`; both forms, both encoders. Android device test written, run in 18G |
-| 18C | Blocks, circuits, AMRAP, EMOM, intervals, ladders, for time | |
+| 18C | Blocks, circuits, AMRAP, EMOM, intervals, ladders, for time | Done: `WorkoutStructure`, block events in `GymExecutionEngine`, `BlockRecord` in the finished workout, ladders, one shared encoder (`WorkoutStructureJson`) |
 | 18D | Time-first builder, templates, live workout, history | |
 | 18E | Conditioning progress and personal bests | |
 | 18F | Coaching, catalogue gaps, simulations | |

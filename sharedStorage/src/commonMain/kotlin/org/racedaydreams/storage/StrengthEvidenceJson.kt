@@ -65,6 +65,8 @@ object StrengthEvidenceJson {
                 )
             },
         )
+        if (session.blocks().isNotEmpty())
+            put(WorkoutStructureJson.BLOCKS, WorkoutStructureJson.records(session.blocks()))
     }
 
     internal fun set(set: StrengthSession.SetEntry): JsonObject = buildJsonObject {
@@ -125,6 +127,7 @@ object StrengthEvidenceJson {
                     item.array("sets", 100).map { readSet(it.row()) },
                 )
             },
+            WorkoutStructureJson.optionalRecords(row),
         )
 
     internal fun readSet(row: JsonObject): StrengthSession.SetEntry =
@@ -153,7 +156,17 @@ object StrengthEvidenceJson {
 
     internal fun readAcceptedSession(value: JsonObject): StrengthSession {
         with(GymStoredJson) {
-            fields(value, "id", "startedAt", "offset", "duration", "rpe", "notes", "exercises")
+            WorkoutStructureJson.fieldsWith(
+                value,
+                setOf(WorkoutStructureJson.BLOCKS),
+                "id",
+                "startedAt",
+                "offset",
+                "duration",
+                "rpe",
+                "notes",
+                "exercises",
+            )
             text(value, "id", 256)
             text(value, "startedAt", 64)
             text(value, "offset", 16)

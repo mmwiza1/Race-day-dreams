@@ -111,7 +111,7 @@ data class StrengthProgramme(
          * 0.28 PA26-001: the estimated execution time shown everywhere, from the one estimator
          * ([WorkoutDuration]). Open exercises without targets use its defaults.
          */
-        fun estimatedMinutes(): Int = WorkoutDuration.estimatedMinutes(definition().slots())
+        fun estimatedMinutes(): Int = WorkoutDuration.estimatedMinutes(definition())
 
         fun definition(): GymWorkoutDefinition = definition!!
 

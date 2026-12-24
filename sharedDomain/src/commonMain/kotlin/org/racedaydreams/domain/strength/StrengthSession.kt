@@ -6,7 +6,9 @@ import org.racedaydreams.domain.coaching.Immutable
 import org.racedaydreams.domain.time.*
 
 /** Actual retained workout evidence. Prescriptions and recommendations do not create these sets. */
-data class StrengthSession(
+data class StrengthSession
+@JvmOverloads
+constructor(
     private val id: String?,
     private val startedAt: Instant?,
     private val offset: ZoneOffset?,
@@ -14,6 +16,8 @@ data class StrengthSession(
     private val rpe: Double?,
     private var notes: String?,
     private var exercises: List<ExerciseSets>?,
+    /** 0.34: the blocks of a structured workout as they were done. Empty for an ordinary one. */
+    private var blocks: List<BlockRecord>? = emptyList(),
 ) {
     data class SetEntry
     @JvmOverloads
@@ -349,6 +353,14 @@ data class StrengthSession(
         for (exercise in exercises!!) for (set in exercise.sets()) require(ids.add(set.id())) {
             "Set IDs must be unique within a workout."
         }
+        blocks = Immutable.copyList(blocks ?: throw NullPointerException())
+        require(blocks!!.size <= 20 && blocks!!.map { it.block.id }.toSet().size == blocks!!.size) {
+            "Record each block once."
+        }
+        val owned = blocks!!.flatMap { it.setIds }
+        require(owned.toSet().size == owned.size && ids.containsAll(owned)) {
+            "Recorded blocks refer only to efforts of this workout, once each."
+        }
     }
 
     fun id(): String = id!!
@@ -367,8 +379,12 @@ data class StrengthSession(
 
     fun exercises(): List<ExerciseSets> = exercises!!
 
+    fun blocks(): List<BlockRecord> = blocks!!
+
     override fun toString(): String =
-        "StrengthSession[id=$id, startedAt=$startedAt, offset=$offset, duration=$duration, rpe=$rpe, notes=$notes, exercises=$exercises]"
+        "StrengthSession[id=$id, startedAt=$startedAt, offset=$offset, duration=$duration, rpe=$rpe, notes=$notes, exercises=$exercises" +
+            (if (blocks!!.isNotEmpty()) ", blocks=$blocks" else "") +
+            "]"
 
     companion object {
         // The established archive requires a positive duration. Real live evidence is
