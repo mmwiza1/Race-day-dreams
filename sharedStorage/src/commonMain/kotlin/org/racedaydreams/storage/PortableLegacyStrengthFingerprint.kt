@@ -51,10 +51,17 @@ object PortableLegacyStrengthFingerprint : LegacyStrengthFingerprint {
                                     *(s.configuration()?.let {
                                         arrayOf("configuration" to quoted(it))
                                     } ?: emptyArray()),
+                                    // 0.34 measurements only when present.
+                                    *(s.measures()?.let {
+                                        arrayOf("measures" to quoted(it.toString()))
+                                    } ?: emptyArray()),
                                 )
                             },
                     )
                 },
+            // 0.34 blocks only when present.
+            *(if (actual.blocks().isEmpty()) emptyArray()
+            else arrayOf("blocks" to quoted(WorkoutStructureJson.writeRecords(actual.blocks())))),
         )
 
     fun inputBytes(actual: StrengthSession): ByteArray = javaUtf8(input(actual))

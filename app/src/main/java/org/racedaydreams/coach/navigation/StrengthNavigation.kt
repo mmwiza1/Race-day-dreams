@@ -91,6 +91,7 @@ fun NavGraphBuilder.strengthGraph(
                 nav.popBackStack()
             },
             openLibrary = { nav.navigate("exercises") },
+            recoveryCaution = readState().recoverySignals?.askHowTheyFeel == true,
         )
     }
 

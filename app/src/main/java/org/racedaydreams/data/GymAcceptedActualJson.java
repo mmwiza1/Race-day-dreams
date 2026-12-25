@@ -15,7 +15,16 @@ final class GymAcceptedActualJson {
     private GymAcceptedActualJson() {}
 
     static StrengthSession read(JSONObject json) {
-        fields(json, "id", "startedAt", "offset", "duration", "rpe", "notes", "exercises");
+        fieldsWith(
+                json,
+                java.util.Set.of("blocks"),
+                "id",
+                "startedAt",
+                "offset",
+                "duration",
+                "rpe",
+                "notes",
+                "exercises");
         text(json, "id", 256);
         text(json, "startedAt", 64);
         text(json, "offset", 16);

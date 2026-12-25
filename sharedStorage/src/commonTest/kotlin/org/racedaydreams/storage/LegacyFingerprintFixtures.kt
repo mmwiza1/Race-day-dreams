@@ -41,7 +41,7 @@ internal object LegacyFingerprintFixtures {
     fun session(
         notes: String = "Recorded / \\ \" 🏋️\u0000\t\b\n\r\u000c\u001f\u2028\u2029"
     ): StrengthSession {
-        val profiles = StrengthExercise.MeasurementProfile.entries
+        val profiles = StrengthExercise.MeasurementProfile.definitions()
         val exercises =
             profiles.mapIndexed { i, p ->
                 val e =

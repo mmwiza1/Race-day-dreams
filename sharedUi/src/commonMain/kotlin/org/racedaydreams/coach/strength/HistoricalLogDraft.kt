@@ -27,6 +27,8 @@ class HistoricalLogDraft(private val store: GymNowRetainedState, editingId: Stri
         val exerciseSaved: Boolean = false,
         /** What is typed for the set being entered, by field name. */
         val entry: Map<String, String> = emptyMap(),
+        /** 0.34: the blocks the exercises were done in. */
+        val blocks: List<org.racedaydreams.domain.strength.BlockRecord> = emptyList(),
     )
 
     private val prefix = "log.${editingId ?: "new"}."
@@ -61,6 +63,9 @@ class HistoricalLogDraft(private val store: GymNowRetainedState, editingId: Stri
                         (store["${prefix}entry.$field"] as? String)?.let { field to it }
                     }
                     .toMap(),
+                (store[prefix + "blocks"] as? String)
+                    ?.let(org.racedaydreams.storage.WorkoutStructureJson::readRecords)
+                    .orEmpty(),
             )
         } catch (_: IllegalArgumentException) {
             clear()
@@ -89,6 +94,10 @@ class HistoricalLogDraft(private val store: GymNowRetainedState, editingId: Stri
         store[prefix + "rpe"] = snapshot.rpe
         store[prefix + "active"] = snapshot.active.toString()
         store[prefix + "exerciseSaved"] = snapshot.exerciseSaved.toString()
+        if (snapshot.blocks.isEmpty()) store.remove(prefix + "blocks")
+        else
+            store[prefix + "blocks"] =
+                org.racedaydreams.storage.WorkoutStructureJson.writeRecords(snapshot.blocks)
         ENTRY_FIELDS.forEach { field ->
             val value = snapshot.entry[field]
             if (value.isNullOrEmpty()) store.remove("${prefix}entry.$field")
@@ -107,6 +116,7 @@ class HistoricalLogDraft(private val store: GymNowRetainedState, editingId: Stri
                 "rpe",
                 "active",
                 "exerciseSaved",
+                "blocks",
             ) + ENTRY_FIELDS.map { "entry.$it" })
             .forEach { store.remove(prefix + it) }
     }
@@ -118,6 +128,7 @@ class HistoricalLogDraft(private val store: GymNowRetainedState, editingId: Stri
                 "unit",
                 "measure",
                 "effort",
+                "measures",
                 "rir",
                 "warmUp",
                 "dropSet",

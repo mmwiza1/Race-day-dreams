@@ -313,7 +313,7 @@ class SharedStrengthProgrammeCoordinator(
             }
             val day =
                 it.blocks().first { b -> b.id() == blockId }.days().first { d -> d.id() == dayId }
-            val slot = gymSlotFromInput(slotId, exercise, input, newId)
+            val slot = gymSlotFromInput(slotId, exercise, input, newId = newId)
             val rows = day.slots().toMutableList()
             val index = rows.indexOfFirst { old -> old.id() == slot.id() }
             if (index < 0) rows.add(slot)

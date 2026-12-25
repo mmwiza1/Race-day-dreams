@@ -168,13 +168,14 @@ object ConcreteStrengthProgrammeEditor {
                             StrengthProgramme.Workout(
                                 workout.id(),
                                 workout.date(),
-                                StrengthWorkoutBudget.workoutMinutes(slots),
+                                StrengthWorkoutBudget.workoutMinutes(slots, definition.structure()),
                                 GymWorkoutDefinition(
                                     definition.id(),
                                     nextConcreteRevision(definition.revision()),
                                     at,
                                     definition.title(),
                                     slots,
+                                    definition.structure(),
                                 ),
                                 workout.notes(),
                             )

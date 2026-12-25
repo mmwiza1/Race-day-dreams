@@ -85,8 +85,8 @@ internal object PullGuides {
             guide(
                 "dumbbell-row",
                 "A one-arm row with the other hand and knee supported on a bench. The support lets you focus on one side of the back at a time.",
-                "Flat bench and one dumbbell.",
-                "Place one knee and the same-side hand on the bench, and the other foot on the floor. Hold the dumbbell in the free hand, arm straight below your shoulder, back flat.",
+                "Flat bench and one dumbbell or kettlebell. Without a bench, use a sturdy chair that cannot slide.",
+                "Place one knee and the same-side hand on the bench, and the other foot on the floor. Hold the weight in the free hand, arm straight below your shoulder, back flat. With a chair, keep both feet on the floor, one in front of the other, and rest only your free hand on the seat.",
                 listOf(
                     "Pull the dumbbell up towards your hip, elbow close to your body.",
                     "Pause briefly at the top.",

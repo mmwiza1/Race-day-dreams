@@ -90,6 +90,8 @@ object TrainingRecovery {
             var working = 0
             var effort = 0
             var demanding = 0
+            // 0.34: a bike or rope workout has no strength sets, but its recorded effort counts.
+            val conditioned = ConditioningAnalytics.summary(session).conditioned
             for (block in session.exercises()) for (set in block.sets()) if (
                 !set.warmUp() &&
                     org.racedaydreams.domain.strength.ExerciseCatalog
@@ -103,7 +105,7 @@ object TrainingRecovery {
                 )
                     demanding++
             }
-            if (working == 0) continue
+            if (working == 0 && !(conditioned && session.rpe() != null)) continue
             val recordedEffort = session.rpe() != null || effort > 0
             if (recordedEffort) knownEffort++ else unknownEffort++
             val exposure =

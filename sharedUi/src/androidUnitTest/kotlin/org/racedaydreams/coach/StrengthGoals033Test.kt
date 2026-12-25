@@ -181,7 +181,14 @@ class StrengthGoals033Test {
             today,
         )
         runner.refresh()
-        val inputs = GoalInputs(db, { sessions }, { now }, { today })
+        val inputs =
+            GoalInputs(
+                db,
+                // Storage refuses to read more than this; asking for more broke goals in 0.33.
+                { limit -> sessions.also { assertTrue(limit in 1..RECENT_LIMIT) } },
+                { now },
+                { today },
+            )
         assertNotNull(inputs.guide("back-squat")?.hold)
         assertEquals(
             inputs.guide("back-squat")?.hold,

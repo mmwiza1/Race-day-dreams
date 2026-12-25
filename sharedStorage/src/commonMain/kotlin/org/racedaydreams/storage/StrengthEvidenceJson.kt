@@ -65,6 +65,8 @@ object StrengthEvidenceJson {
                 )
             },
         )
+        if (session.blocks().isNotEmpty())
+            put(WorkoutStructureJson.BLOCKS, WorkoutStructureJson.records(session.blocks()))
     }
 
     internal fun set(set: StrengthSession.SetEntry): JsonObject = buildJsonObject {
@@ -125,13 +127,14 @@ object StrengthEvidenceJson {
                     item.array("sets", 100).map { readSet(it.row()) },
                 )
             },
+            WorkoutStructureJson.optionalRecords(row),
         )
 
     internal fun readSet(row: JsonObject): StrengthSession.SetEntry =
         SetDetailsJson.read(row, readBaseSet(row))
 
     private fun readBaseSet(row: JsonObject): StrengthSession.SetEntry =
-        StrengthSession.SetEntry(
+        StrengthSession.SetEntry.measured(
             row.required("id"),
             row.requiredInteger("reps"),
             row.requiredNumber("kg"),
@@ -141,6 +144,7 @@ object StrengthEvidenceJson {
             else row.exactLong("seconds"),
             row.number("metres"),
             row.number("rir"),
+            SetDetailsJson.measures(row),
         )
 
     /** New engine/association sections require every field, unlike historical coaching payloads. */
@@ -152,7 +156,17 @@ object StrengthEvidenceJson {
 
     internal fun readAcceptedSession(value: JsonObject): StrengthSession {
         with(GymStoredJson) {
-            fields(value, "id", "startedAt", "offset", "duration", "rpe", "notes", "exercises")
+            WorkoutStructureJson.fieldsWith(
+                value,
+                setOf(WorkoutStructureJson.BLOCKS),
+                "id",
+                "startedAt",
+                "offset",
+                "duration",
+                "rpe",
+                "notes",
+                "exercises",
+            )
             text(value, "id", 256)
             text(value, "startedAt", 64)
             text(value, "offset", 16)

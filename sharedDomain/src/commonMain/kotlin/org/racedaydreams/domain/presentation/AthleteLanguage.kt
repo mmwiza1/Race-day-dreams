@@ -25,6 +25,8 @@ object AthleteLanguage {
                 "Record how far you travel during the exercise."
             StrengthExercise.MeasurementProfile.LOAD_DISTANCE ->
                 "Record $weight and how far you move it."
+            StrengthExercise.MeasurementProfile.CALORIES ->
+                "Record the calories shown by the machine. They describe work done on that machine, not the energy your body used."
         }
     }
 

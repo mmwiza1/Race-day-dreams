@@ -52,4 +52,38 @@ public final class GymSetDetailsJsonTest extends AndroidTestCase {
                 detailed,
                 GymAcceptedActualJson.read(CoachingJson.strength(detailed)));
     }
+
+    /** 0.34: several measurements of one effort, including calories as the main one. */
+    public void testOtherMeasurementsMatchTheSharedFormat() throws Exception {
+        var ski = org.racedaydreams.domain.strength.ExerciseCatalog.definition("ski-erg").exercise();
+        var byCalories =
+                org.racedaydreams.domain.strength.ExerciseMeasurements.recordedBy(
+                        ski, StrengthExercise.MeasurementProfile.CALORIES);
+        var timed =
+                StrengthSession.SetEntry.measured(
+                        "a", 0, 0.0, null, false, 30L, null, null,
+                        new org.racedaydreams.domain.strength.SetMeasures(
+                                null, 141.5, null, 0, null));
+        var counted =
+                StrengthSession.SetEntry.measured(
+                        "b", 0, 0.0, null, false, null, null, null,
+                        new org.racedaydreams.domain.strength.SetMeasures(
+                                65L, null, null, 20, null));
+        var saved =
+                new StrengthSession(
+                        "s",
+                        Instant.parse("2026-12-05T18:00:00Z"),
+                        ZoneOffset.UTC,
+                        Duration.ofMinutes(45),
+                        null,
+                        null,
+                        List.of(
+                                new StrengthSession.ExerciseSets(ski, List.of(timed)),
+                                new StrengthSession.ExerciseSets(byCalories, List.of(counted))));
+        String text = CoachingJson.strength(saved).toString();
+        assertEquals(saved, CoachingJson.strength(new JSONObject(text)));
+        assertEquals(saved, GymAcceptedActualJson.read(new JSONObject(text)));
+        assertEquals(
+                saved, org.racedaydreams.storage.StrengthEvidenceJson.INSTANCE.decodeSession(text));
+    }
 }

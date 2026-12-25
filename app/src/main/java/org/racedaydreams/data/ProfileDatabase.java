@@ -9,7 +9,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 /** Owns the local schema. Future versions must supply explicit, non-destructive migrations. */
 final class ProfileDatabase extends SQLiteOpenHelper {
     static final String NAME = "racedaydreams.db";
-    static final int VERSION = 23;
+    static final int VERSION = 24;
     private static ProfileDatabase shared;
 
     /** A shared helper ensures confirmed reset closes every repository's connection pool. */
@@ -64,6 +64,7 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         migrateTwentyToTwentyOne(db);
         migrateTwentyOneToTwentyTwo(db);
         migrateTwentyTwoToTwentyThree(db);
+        migrateTwentyThreeToTwentyFour(db);
         // Only truly new databases receive the new-install default. Upgrades stay protected.
         db.execSQL(
                 "UPDATE detail_retention_preferences SET policy='LAST_24_MONTHS',"
@@ -666,10 +667,18 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         // V23_SCHEMA_END
     }
 
+    private static void migrateTwentyThreeToTwentyFour(SQLiteDatabase db) {
+        // V24_SCHEMA_BEGIN - saved session structures. Earlier workouts stay as they are.
+        db.execSQL(
+                "CREATE TABLE workout_structures (id TEXT PRIMARY KEY NOT NULL, payload"
+                        + " TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 262144))");
+        // V24_SCHEMA_END
+    }
+
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         // Reject unsupported paths before executing any DDL or touching existing rows.
-        if (newVersion != VERSION || (oldVersion < 1 || oldVersion > 22)) {
+        if (newVersion != VERSION || (oldVersion < 1 || oldVersion > 23)) {
             throw new SQLiteException(
                     "An explicit migration is required from schema "
                             + oldVersion
@@ -698,6 +707,7 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         if (oldVersion <= 19) migrateNineteenToTwenty(db);
         if (oldVersion <= 20) migrateTwentyToTwentyOne(db);
         if (oldVersion <= 21) migrateTwentyOneToTwentyTwo(db);
-        migrateTwentyTwoToTwentyThree(db);
+        if (oldVersion <= 22) migrateTwentyTwoToTwentyThree(db);
+        migrateTwentyThreeToTwentyFour(db);
     }
 }

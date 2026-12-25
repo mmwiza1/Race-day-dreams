@@ -6,7 +6,9 @@ import org.racedaydreams.domain.coaching.Immutable
 import org.racedaydreams.domain.time.*
 
 /** Actual retained workout evidence. Prescriptions and recommendations do not create these sets. */
-data class StrengthSession(
+data class StrengthSession
+@JvmOverloads
+constructor(
     private val id: String?,
     private val startedAt: Instant?,
     private val offset: ZoneOffset?,
@@ -14,6 +16,8 @@ data class StrengthSession(
     private val rpe: Double?,
     private var notes: String?,
     private var exercises: List<ExerciseSets>?,
+    /** 0.34: the blocks of a structured workout as they were done. Empty for an ordinary one. */
+    private var blocks: List<BlockRecord>? = emptyList(),
 ) {
     data class SetEntry
     @JvmOverloads
@@ -49,6 +53,8 @@ data class StrengthSession(
          * single configuration and for every set saved before 0.25.
          */
         private val configuration: String? = null,
+        /** 0.34: what else was measured in this effort. Null for every earlier set. */
+        private val measures: SetMeasures? = null,
     ) {
         constructor(
             id: String?,
@@ -91,9 +97,16 @@ data class StrengthSession(
             require(
                 (if (reps > 0) 1 else 0) +
                     (if (durationSeconds != null) 1 else 0) +
-                    (if (distanceMetres != null) 1 else 0) == 1
+                    (if (distanceMetres != null) 1 else 0) == 1 ||
+                    reps == 0 &&
+                        durationSeconds == null &&
+                        distanceMetres == null &&
+                        measures?.calories != null
             ) {
                 "Record exactly one of repetitions, duration or distance."
+            }
+            require(measures == null || !measures.isEmpty()) {
+                "Leave additional measurements out when there are none."
             }
             require(
                 repetitionsInReserve == null ||
@@ -147,7 +160,42 @@ data class StrengthSession(
                 countBasis,
                 loadBasis,
                 configuration,
+                measures,
             )
+
+        fun measures(): SetMeasures? = measures
+
+        /** The same set with other measurements; values and identity are unchanged. */
+        fun withMeasures(measures: SetMeasures?): SetEntry =
+            SetEntry(
+                id,
+                reps,
+                kilograms,
+                rpe,
+                warmUp,
+                durationSeconds,
+                distanceMetres,
+                repetitionsInReserve,
+                setting,
+                dropSet,
+                countBasis,
+                loadBasis,
+                configuration,
+                measures?.takeUnless { it.isEmpty() },
+            )
+
+        /** Time of the effort, whether it was the main measurement or an additional one. */
+        fun anySeconds(): Long? = durationSeconds ?: measures?.seconds
+
+        fun anyMetres(): Double? = distanceMetres ?: measures?.metres
+
+        fun anyRepetitions(): Int? = reps.takeIf { it > 0 } ?: measures?.repetitions
+
+        fun calories(): Int? = measures?.calories
+
+        /** Calories when they are what the effort was recorded by, otherwise null. */
+        fun mainCalories(): Int? =
+            if (reps == 0 && durationSeconds == null && distanceMetres == null) calories() else null
 
         fun setting(): String? = setting
 
@@ -192,6 +240,7 @@ data class StrengthSession(
                 countBasis,
                 loadBasis,
                 configuration,
+                measures,
             )
 
         fun coachingRpe(): Double? = rpe ?: repetitionsInReserve?.let { 10 - it }
@@ -218,7 +267,35 @@ data class StrengthSession(
                     ", setting=$setting, dropSet=$dropSet, countBasis=$countBasis, loadBasis=$loadBasis" +
                         (if (configuration != null) ", configuration=$configuration" else "")
                 else "") +
+                (if (measures != null) ", measures=$measures" else "") +
                 "]"
+
+        companion object {
+            /** A set read with its other [measures], which may hold its main measurement. */
+            @JvmStatic
+            fun measured(
+                id: String?,
+                reps: Int,
+                kilograms: Double,
+                rpe: Double?,
+                warmUp: Boolean,
+                durationSeconds: Long?,
+                distanceMetres: Double?,
+                repetitionsInReserve: Double?,
+                measures: SetMeasures?,
+            ): SetEntry =
+                SetEntry(
+                    id,
+                    reps,
+                    kilograms,
+                    rpe,
+                    warmUp,
+                    durationSeconds,
+                    distanceMetres,
+                    repetitionsInReserve,
+                    measures = measures,
+                )
+        }
     }
 
     data class ExerciseSets(
@@ -237,6 +314,9 @@ data class StrengthSession(
                         profile.usesDistance() == (set.distanceMetres() != null)
                 ) {
                     "Set does not match the exercise measurement profile."
+                }
+                ExerciseMeasurements.problem(exercise, set.measures())?.let {
+                    throw IllegalArgumentException(it)
                 }
                 require(profile.usesLoad() || set.kilograms() == 0.0) {
                     "This exercise does not use external load."
@@ -273,6 +353,14 @@ data class StrengthSession(
         for (exercise in exercises!!) for (set in exercise.sets()) require(ids.add(set.id())) {
             "Set IDs must be unique within a workout."
         }
+        blocks = Immutable.copyList(blocks ?: throw NullPointerException())
+        require(blocks!!.size <= 20 && blocks!!.map { it.block.id }.toSet().size == blocks!!.size) {
+            "Record each block once."
+        }
+        val owned = blocks!!.flatMap { it.setIds }
+        require(owned.toSet().size == owned.size && ids.containsAll(owned)) {
+            "Recorded blocks refer only to efforts of this workout, once each."
+        }
     }
 
     fun id(): String = id!!
@@ -291,8 +379,12 @@ data class StrengthSession(
 
     fun exercises(): List<ExerciseSets> = exercises!!
 
+    fun blocks(): List<BlockRecord> = blocks!!
+
     override fun toString(): String =
-        "StrengthSession[id=$id, startedAt=$startedAt, offset=$offset, duration=$duration, rpe=$rpe, notes=$notes, exercises=$exercises]"
+        "StrengthSession[id=$id, startedAt=$startedAt, offset=$offset, duration=$duration, rpe=$rpe, notes=$notes, exercises=$exercises" +
+            (if (blocks!!.isNotEmpty()) ", blocks=$blocks" else "") +
+            "]"
 
     companion object {
         // The established archive requires a positive duration. Real live evidence is

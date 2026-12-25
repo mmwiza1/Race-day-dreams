@@ -2,6 +2,7 @@ package org.racedaydreams.storage
 
 import kotlinx.serialization.json.*
 import org.racedaydreams.domain.strength.ExerciseConventions
+import org.racedaydreams.domain.strength.SetMeasures
 import org.racedaydreams.domain.strength.StrengthSession
 
 /**
@@ -15,7 +16,10 @@ internal object SetDetailsJson {
     const val LOAD_BASIS = "loadBasis"
     /** 0.25 Part 8C: equipment configuration identifier, written only when present. */
     const val CONFIGURATION = "configuration"
-    val keys = setOf(SETTING, DROP_SET, COUNT_BASIS, LOAD_BASIS, CONFIGURATION)
+    /** 0.34: other measurements of the same effort, written only when present. */
+    const val MEASURES = "measures"
+    val keys = setOf(SETTING, DROP_SET, COUNT_BASIS, LOAD_BASIS, CONFIGURATION, MEASURES)
+    private val measureKeys = setOf("seconds", "metres", "reps", "calories", "sledIncluded")
 
     fun write(builder: JsonObjectBuilder, set: StrengthSession.SetEntry) {
         set.setting()?.let { builder.put(SETTING, it) }
@@ -23,6 +27,15 @@ internal object SetDetailsJson {
         set.countBasis()?.let { builder.put(COUNT_BASIS, it.name) }
         set.loadBasis()?.let { builder.put(LOAD_BASIS, it.name) }
         set.configuration()?.let { builder.put(CONFIGURATION, it) }
+        set.measures()?.let { also ->
+            builder.putJsonObject(MEASURES) {
+                also.seconds?.let { put("seconds", it) }
+                also.metres?.let { put("metres", it) }
+                also.repetitions?.let { put("reps", it) }
+                also.calories?.let { put("calories", it) }
+                also.sledIncluded?.let { put("sledIncluded", it) }
+            }
+        }
     }
 
     /** Strict guard: exactly [base] plus any subset of the optional detail keys. */
@@ -32,6 +45,25 @@ internal object SetDetailsJson {
             GymStoredJson.invalid("required/unknown fields")
     }
 
+    fun measures(row: JsonObject): SetMeasures? {
+        val value = row[MEASURES] ?: return null
+        val also = value as? JsonObject ?: GymStoredJson.invalid(MEASURES)
+        if (also.isEmpty() || !measureKeys.containsAll(also.keys)) GymStoredJson.invalid(MEASURES)
+        fun <T> read(key: String, convert: (JsonPrimitive) -> T?): T? =
+            also[key]?.let {
+                (it as? JsonPrimitive)?.takeUnless { p -> p.isString }?.let(convert)
+                    ?: GymStoredJson.invalid(key)
+            }
+        return SetMeasures(
+            read("seconds") { it.longOrNull },
+            read("metres") { it.doubleOrNull },
+            read("reps") { it.intOrNull },
+            read("calories") { it.intOrNull },
+            read("sledIncluded") { it.booleanOrNull },
+        )
+    }
+
+    /** [set] must already carry its [measures], because calories may be its main measurement. */
     fun read(row: JsonObject, set: StrengthSession.SetEntry): StrengthSession.SetEntry {
         if (keys.none { it in row }) return set
         val setting =

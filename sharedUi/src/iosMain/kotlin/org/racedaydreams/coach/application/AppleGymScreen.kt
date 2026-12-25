@@ -35,6 +35,7 @@ internal fun AppleGymScreen(
     openExercise: ((String) -> Unit)? = null,
     openRoutine: ((String) -> Unit)? = null,
     openLibrary: (() -> Unit)? = null,
+    recoveryCaution: Boolean = false,
     back: () -> Unit,
 ) {
     val model = session.gym
@@ -69,6 +70,7 @@ internal fun AppleGymScreen(
                 appBarBack = org.racedaydreams.coach.LocalHostProvidesNavigation.current,
                 backHandler = { _, _ -> },
                 openLibrary = openLibrary,
+                recoveryCaution = recoveryCaution,
             )
         GymPage.BUILDER ->
             SharedGymWorkoutBuilderScreen(
@@ -146,6 +148,14 @@ internal fun AppleGymScreen(
                 },
                 onGuide = openExercise,
                 onMobility = openRoutine,
+                onCue = { cues ->
+                    // 1057 is the short system "tink"; the silent switch still applies.
+                    if (cues.sound) platform.AudioToolbox.AudioServicesPlaySystemSound(1057u)
+                    if (cues.vibration)
+                        platform.AudioToolbox.AudioServicesPlaySystemSound(
+                            platform.AudioToolbox.kSystemSoundID_Vibrate
+                        )
+                },
             )
         }
     }
@@ -182,6 +192,7 @@ private fun actual(
                 "${set.reps()} repetitions" +
                     org.racedaydreams.domain.strength.SetDetailsPolicy.countSuffix(set)
             set.durationSeconds() != null -> "${set.durationSeconds()} seconds"
+            set.mainCalories() != null -> "${set.mainCalories()} machine calories"
             else ->
                 "${number(requireNotNull(set.distanceMetres()))} metres" +
                     if (SetDetailsPolicy.distancePerDirection(exercise.id())) " per direction"

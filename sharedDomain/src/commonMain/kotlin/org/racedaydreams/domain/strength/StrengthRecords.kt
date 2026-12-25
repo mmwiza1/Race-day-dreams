@@ -26,7 +26,32 @@ object StrengthRecords {
         DURATION,
         DISTANCE,
         ESTIMATED_ONE_REP_MAX,
+
+        /** 0.34: least time over exactly one distance (and load). The only kind where less wins. */
+        FASTEST_DISTANCE,
+
+        /** 0.34: most metres in exactly one length of time. */
+        DISTANCE_IN_TIME,
+
+        /** 0.34: most repetitions in exactly one length of time (and load). */
+        REPETITIONS_IN_TIME,
+
+        /** 0.34: heaviest load carried, pushed or pulled over exactly one distance. */
+        LOAD_FOR_DISTANCE,
     }
+
+    /** True for the record kinds that compare efforts of one exact distance or time. */
+    @JvmStatic
+    fun conditioning(kind: Kind?): Boolean =
+        kind == Kind.FASTEST_DISTANCE ||
+            kind == Kind.DISTANCE_IN_TIME ||
+            kind == Kind.REPETITIONS_IN_TIME ||
+            kind == Kind.LOAD_FOR_DISTANCE
+
+    /** The one comparison of two values of the same history. */
+    @JvmStatic
+    fun better(kind: Kind?, value: Double, than: Double): Boolean =
+        if (kind == Kind.FASTEST_DISTANCE) value < than - 0.0000001 else value > than + 0.0000001
 
     data class Key(
         private val exerciseId: String?,
@@ -50,7 +75,18 @@ object StrengthRecords {
         private val configuration: String? = null,
         /** 0.25: true for a repetition record whose count meaning is unknown (before 0.24). */
         private val countUnknown: Boolean = false,
+        /** 0.34: the exact distance or time an effort is compared over. */
+        private val metres: Double? = null,
+        private val seconds: Long? = null,
+        /** 0.34: whether a sled's own weight is in the load; null when not said. */
+        private val sledIncluded: Boolean? = null,
     ) {
+        fun metres(): Double? = metres
+
+        fun seconds(): Long? = seconds
+
+        fun sledIncluded(): Boolean? = sledIncluded
+
         fun countUnknown(): Boolean = countUnknown
 
         fun loadBasis(): StrengthSetFacts.LoadBasis? = loadBasis
@@ -72,7 +108,11 @@ object StrengthRecords {
         fun load(): Double? = load
 
         override fun toString(): String =
-            "Key[exerciseId=$exerciseId, mode=$mode, measurement=$measurement, kind=$kind, repetitions=$repetitions, load=$load, loadBasis=$loadBasis, countBasis=$countBasis, configuration=$configuration, countUnknown=$countUnknown]"
+            "Key[exerciseId=$exerciseId, mode=$mode, measurement=$measurement, kind=$kind, repetitions=$repetitions, load=$load, loadBasis=$loadBasis, countBasis=$countBasis, configuration=$configuration, countUnknown=$countUnknown" +
+                (metres?.let { ", metres=$it" } ?: "") +
+                (seconds?.let { ", seconds=$it" } ?: "") +
+                (sledIncluded?.let { ", sledIncluded=$it" } ?: "") +
+                "]"
     }
 
     data class Point(
@@ -125,8 +165,10 @@ object StrengthRecords {
                 if (!fact.recordEligible) continue
                 val exercise = fact.exercise
                 val set = fact.set
-                fun award(kind: Kind, reps: Int?, load: Double?, value: Double) =
-                    award(result, best, fact, kind, reps, load, value)
+                val counts = ExerciseCatalog.countsTowardsStrengthAnalytics(exercise.id())
+                fun award(kind: Kind, reps: Int?, load: Double?, value: Double) {
+                    if (counts) award(result, best, fact, kind, reps, load, value)
+                }
                 val load =
                     if (exercise.measurement().usesLoad())
                         round(set.kilograms() * 1000000) / 1000000
@@ -162,6 +204,26 @@ object StrengthRecords {
                     award(Kind.DURATION, null, load, set.durationSeconds()!!.toDouble())
                 else if (exercise.measurement().usesDistance())
                     award(Kind.DISTANCE, null, load, set.distanceMetres()!!)
+                // 0.34: efforts over the same distance or time. Both must have been recorded.
+                val metres = set.distanceMetres() ?: set.measures()?.metres
+                val seconds = set.durationSeconds() ?: set.measures()?.seconds
+                fun fixed(kind: Kind, value: Double, metres: Double?, seconds: Long?) {
+                    val weight = load.takeIf { kind != Kind.LOAD_FOR_DISTANCE }
+                    award(result, best, fact, kind, null, weight, value, metres, seconds)
+                }
+                val machine = ExerciseMeasurements.isMachine(exercise.id())
+                if (metres != null && set.distanceMetres() != null) {
+                    if (seconds != null && (machine || (load ?: 0.0) > 0))
+                        fixed(Kind.FASTEST_DISTANCE, seconds.toDouble(), metres, null)
+                    if ((load ?: 0.0) > 0) fixed(Kind.LOAD_FOR_DISTANCE, load!!, metres, null)
+                }
+                if (machine && metres != null && set.durationSeconds() != null)
+                    fixed(Kind.DISTANCE_IN_TIME, metres, null, seconds)
+                val repetitions =
+                    if (exercise.measurement().usesReps()) set.reps()
+                    else set.measures()?.repetitions
+                if (repetitions != null && repetitions > 0 && seconds != null)
+                    fixed(Kind.REPETITIONS_IN_TIME, repetitions.toDouble(), null, seconds)
             }
         }
         return Immutable.copyList(result)
@@ -175,6 +237,8 @@ object StrengthRecords {
         reps: Int?,
         load: Double?,
         value: Double,
+        metres: Double? = null,
+        seconds: Long? = null,
     ) {
         val exercise = fact.exercise
         // A custom exercise has one user-defined meaning, so it keeps a single history.
@@ -186,7 +250,8 @@ object StrengthRecords {
         val repetitionValued =
             kind == Kind.BODYWEIGHT_REPETITIONS ||
                 kind == Kind.REPETITIONS_AT_LOAD ||
-                kind == Kind.EXACT_REPETITIONS_LOAD
+                kind == Kind.EXACT_REPETITIONS_LOAD ||
+                kind == Kind.REPETITIONS_IN_TIME
         val count =
             if (!repetitionValued || fact.countBasis == ExerciseConventions.Count.STANDARD) null
             else fact.countBasis
@@ -206,8 +271,12 @@ object StrengthRecords {
                 count,
                 fact.configuration,
                 repetitionValued && fact.countBasis == null,
+                metres,
+                seconds,
+                fact.set.measures()?.sledIncluded,
             )
-        if (value <= 0 || value <= (best[key] ?: -1.0) + 0.0000001) return
+        val earlier = best[key]
+        if (value <= 0 || earlier != null && !better(kind, value, earlier)) return
         best[key] = value
         val session = fact.session
         result.add(
@@ -256,6 +325,7 @@ object StrengthRecords {
                 else -> null
             },
             if (key.countUnknown()) "count as recorded" else null,
+            key.sledIncluded()?.let { if (it) "sled included" else "sled not included" },
         )
 
     /** Kinds counted as new personal bests in summaries; the others are detail records. */
@@ -264,7 +334,8 @@ object StrengthRecords {
         kind == Kind.HEAVIEST_LOAD ||
             kind == Kind.BODYWEIGHT_REPETITIONS ||
             kind == Kind.DURATION ||
-            kind == Kind.DISTANCE
+            kind == Kind.DISTANCE ||
+            conditioning(kind)
 
     @JvmStatic
     fun improvements(history: List<Point>): List<Point> {
@@ -277,7 +348,8 @@ object StrengthRecords {
         val best = linkedMapOf<Key?, Point>()
         for (point in history) {
             val previous = best[point.key()]
-            if (previous == null || point.value() > previous.value()) best[point.key()] = point
+            if (previous == null || better(point.key()?.kind(), point.value(), previous.value()))
+                best[point.key()] = point
         }
         return Immutable.copyList(best.values)
     }

@@ -41,7 +41,7 @@ public final class StrengthPrescriptionTextTestSuite {
     public static void main(String[] args) {
         var rpe = new GymWorkoutDefinition.EffortRange(GymWorkoutDefinition.EffortScale.RPE, 5, 7);
         var rir = new GymWorkoutDefinition.EffortRange(GymWorkoutDefinition.EffortScale.RIR, 2, 3);
-        for (var profile : StrengthExercise.MeasurementProfile.values()) {
+        for (var profile : StrengthExercise.MeasurementProfile.definitions()) {
             var slot = slot(profile, rpe);
             var old = slot.target();
             String text = String.join(" ", StrengthPrescriptionText.instructions(slot));

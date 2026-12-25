@@ -8,6 +8,7 @@ import org.racedaydreams.domain.activity.RecordedWeek
 import org.racedaydreams.domain.activity.RecordedWeekAggregation
 import org.racedaydreams.domain.activity.RecordingEvidence
 import org.racedaydreams.domain.coaching.WorkoutDecision
+import org.racedaydreams.domain.strength.ConditioningAnalytics
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseMetadata
 import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
@@ -735,7 +736,8 @@ object DashboardAnalytics {
         // Count each working set at most once per group, and only where that group is not already
         // a primary area of the exercise, so secondary involvement never duplicates the shares.
         val secondary = mutableMapOf<MuscleGroup, Int>()
-        for (session in inPeriod) for (block in session.exercises()) {
+        val strengthOnly = ConditioningAnalytics.strengthOnly(inPeriod)
+        for (session in strengthOnly) for (block in session.exercises()) {
             if (!ExerciseCatalog.countsTowardsStrengthAnalytics(block.exercise().id())) continue
             val meta = metadata(block.exercise()) ?: continue
             if (meta.primaryAreas().isEmpty()) continue
@@ -793,7 +795,7 @@ object DashboardAnalytics {
                     ?.sum() ?: 0.0
         val exerciseVolume = linkedMapOf<String, VolumeTotals>()
         val groupNames = mutableMapOf<MuscleGroup, MutableSet<String>>()
-        for (session in inPeriod) {
+        for (session in ConditioningAnalytics.strengthOnly(inPeriod)) {
             for (block in session.exercises()) {
                 val exercise = block.exercise()
                 if (!ExerciseCatalog.countsTowardsStrengthAnalytics(exercise.id())) continue

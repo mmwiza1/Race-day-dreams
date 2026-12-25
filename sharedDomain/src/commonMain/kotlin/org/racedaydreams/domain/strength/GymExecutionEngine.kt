@@ -360,6 +360,148 @@ class GymExecutionEngine private constructor(private var state: GymExecution) {
         return state
     }
 
+    /** 0.34: begins a block. Its clock is this workout's active time from now on. */
+    fun startBlock(blockId: String?, at: Tick?): GymExecution {
+        requireActive()
+        val block = block(blockId)
+        require(state.openBlock() == null) { "Finish the current block first." }
+        require(state.blocks().none { it.blockId == block.id }) { "This block is already done." }
+        val timing = timing(at)
+        return changeBlocks(
+            EventType.BLOCK_STARTED,
+            block,
+            timing,
+            state.blocks() + BlockProgress(block.id, timing.activeMillis),
+            block.slotIds.firstOrNull { id -> state.slots().any { it.id() == id } },
+        )
+    }
+
+    /**
+     * 0.34: one whole round done, with the efforts the athlete confirmed. The round and its sets
+     * are saved together, so a retry can never count one without the other.
+     */
+    fun saveRound(rows: List<GymExecutionSet>, at: Tick?): GymExecution {
+        requireActive()
+        val progress = requireNotNull(state.openBlock()) { "Start a block first." }
+        val block = block(progress.blockId)
+        val ids = rows.map { it.actual().id() }
+        val known = state.actualSets().associateBy { it.actual().id() }
+        if (ids.isNotEmpty() && ids.all { it in known }) {
+            require(rows.all { known[it.actual().id()] == it }) {
+                "An actual set ID cannot be reused with different evidence."
+            }
+            return state
+        }
+        require(rows.all { it.slotId() in block.slotIds }) {
+            "A round holds only this block's exercises."
+        }
+        val before = state
+        try {
+            for (row in rows) saveSet(row, at)
+            return changeBlock(progress.copy(rounds = progress.rounds + 1), at)
+        } catch (wrong: IllegalArgumentException) {
+            // A round is saved whole or not at all.
+            state = before
+            throw wrong
+        }
+    }
+
+    /** 0.34: corrects what was recorded about a block, including one that has ended. */
+    fun changeBlock(changed: BlockProgress, at: Tick?): GymExecution {
+        requireActive()
+        val old =
+            requireNotNull(state.blocks().firstOrNull { it.blockId == changed.blockId }) {
+                "This block has not been started."
+            }
+        require(
+            changed.startedAtMillis == old.startedAtMillis &&
+                changed.endedAtMillis == old.endedAtMillis
+        ) {
+            "The recorded time of a block is kept."
+        }
+        if (changed == old) return state
+        return changeBlocks(
+            EventType.BLOCK_CHANGED,
+            block(changed.blockId),
+            timing(at),
+            state.blocks().map { if (it.blockId == changed.blockId) changed else it },
+            state.selectedSlotId(),
+        )
+    }
+
+    /** 0.34: ends the block in progress with the outcome the athlete chose. */
+    fun endBlock(outcome: BlockOutcome, partialRepetitions: Int?, at: Tick?): GymExecution {
+        requireActive()
+        val progress = requireNotNull(state.openBlock()) { "No block is in progress." }
+        val block = block(progress.blockId)
+        val timing = timing(at)
+        val length =
+            (block.fixedSeconds() ?: block.seconds.takeIf { block.kind.clocked() })?.let {
+                (it + progress.adjustmentSeconds).coerceAtLeast(0) * 1000L
+            }
+        // A clocked block never lasts longer than its clock, however late it is acknowledged.
+        val end =
+            minOf(
+                timing.activeMillis,
+                length?.let { progress.startedAtMillis + it } ?: timing.activeMillis,
+            )
+        if (outcome == BlockOutcome.COMPLETED && block.kind == WorkoutBlock.Kind.FOR_TIME)
+            require(length == null || timing.activeMillis - progress.startedAtMillis <= length) {
+                "The time cap was reached before you finished."
+            }
+        return changeBlocks(
+            EventType.BLOCK_ENDED,
+            block,
+            timing,
+            state.blocks().map {
+                if (it.blockId == block.id)
+                    progress.copy(
+                        endedAtMillis = end,
+                        outcome = outcome,
+                        partialRepetitions = partialRepetitions,
+                    )
+                else it
+            },
+            state.selectedSlotId(),
+        )
+    }
+
+    /** 0.34: leaves a block out. It is recorded as skipped, never as done. */
+    fun skipBlock(blockId: String?, at: Tick?): GymExecution {
+        startBlock(blockId, at)
+        return endBlock(BlockOutcome.SKIPPED, null, at)
+    }
+
+    private fun block(blockId: String?): WorkoutBlock =
+        requireNotNull(state.prescription()?.structure()?.block(blockId)) {
+            "Unknown workout block."
+        }
+
+    private fun changeBlocks(
+        type: EventType,
+        block: WorkoutBlock,
+        timing: Timing,
+        blocks: List<BlockProgress>,
+        selected: String?,
+    ): GymExecution {
+        state =
+            withEvent(
+                state.status(),
+                timing,
+                selected ?: state.selectedSlotId(),
+                state.slots(),
+                state.actualSets(),
+                type,
+                null,
+                null,
+                null,
+                false,
+                blocks,
+                block.id,
+            )
+        return state
+    }
+
     fun workingSets(slotId: String?): Int {
         val selected = slot(slotId)
         return state.actualSets().count {
@@ -386,12 +528,20 @@ class GymExecutionEngine private constructor(private var state: GymExecution) {
             "Record an actual set or discard this unfinished workout."
         }
         val timing = timing(at)
+        // A block still running when the workout ends was stopped, never completed.
+        val ended =
+            state.blocks().map {
+                if (it.endedAtMillis == null)
+                    it.copy(endedAtMillis = timing.activeMillis, outcome = BlockOutcome.PARTIAL)
+                else it
+            }
         val partial =
             finishEarly ||
                 GymExecution.hasUnfinishedTargets(
                     state.prescription(),
                     state.slots(),
                     state.actualSets(),
+                    ended,
                 )
         val session =
             StrengthSession(
@@ -402,6 +552,7 @@ class GymExecutionEngine private constructor(private var state: GymExecution) {
                 sessionRpe,
                 notes,
                 GymExecution.actualBlocks(state.actualSets()),
+                WorkoutBlocks.records(state, timing.activeMillis),
             )
         state =
             withEvent(
@@ -415,6 +566,7 @@ class GymExecutionEngine private constructor(private var state: GymExecution) {
                 null,
                 session,
                 partial,
+                blocks = ended,
             )
         return state
     }
@@ -484,6 +636,8 @@ class GymExecutionEngine private constructor(private var state: GymExecution) {
         actualId: String?,
         completed: StrengthSession?,
         partial: Boolean,
+        blocks: List<BlockProgress> = state.blocks(),
+        eventBlock: String? = null,
     ): GymExecution {
         val events =
             state.events() +
@@ -495,8 +649,9 @@ class GymExecutionEngine private constructor(private var state: GymExecution) {
                     timing.elapsedMillis,
                     timing.activeMillis,
                     timing.at.wallTime(),
+                    eventBlock,
                 )
-        return snapshot(status, timing, selected, slots, sets, events, completed, partial)
+        return snapshot(status, timing, selected, slots, sets, events, completed, partial, blocks)
     }
 
     private fun snapshot(
@@ -508,6 +663,7 @@ class GymExecutionEngine private constructor(private var state: GymExecution) {
         events: List<Event>,
         completed: StrengthSession?,
         partial: Boolean,
+        blocks: List<BlockProgress> = state.blocks(),
     ): GymExecution =
         GymExecution(
             state.id(),
@@ -526,5 +682,6 @@ class GymExecutionEngine private constructor(private var state: GymExecution) {
             events,
             completed,
             partial,
+            blocks,
         )
 }

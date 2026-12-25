@@ -10,6 +10,7 @@ import org.racedaydreams.domain.coaching.RaceSeasonPlanner
 import org.racedaydreams.domain.race.RacePriority
 import org.racedaydreams.domain.race.RaceSeason
 import org.racedaydreams.domain.race.RaceState
+import org.racedaydreams.domain.recovery.HybridCoordination
 import org.racedaydreams.domain.settings.PrimaryFocus
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.*
@@ -38,6 +39,7 @@ class SharedStrengthGenerationCoordinator(
     private val exclusions = SqliteExerciseExclusions(database)
     private val profiles = SqliteAthleteProfile(database)
     private val season = SqliteSeason(database)
+    private val climbing = SqliteClimbing(database)
     private val settings = SqliteSettings(database)
     private val focus = SqlitePrimaryFocus(settings)
     private val goals = GoalInputs(database, recentActual, now, today)
@@ -408,16 +410,36 @@ class SharedStrengthGenerationCoordinator(
     private fun withSlots(
         workout: StrengthProgramme.Workout,
         slots: List<GymWorkoutDefinition.Slot>,
+    ): StrengthProgramme.Workout = withLayout(workout, WorkoutLayout(slots, null))
+
+    /** 0.34: a dated workout with blocks keeps them, and their time, through every edit. */
+    private fun withLayout(
+        workout: StrengthProgramme.Workout,
+        layout: WorkoutLayout,
     ): StrengthProgramme.Workout {
         val old = workout.definition()
+        val ready = layout.structure?.let { layout.ready() } ?: layout
+        val next =
+            GymWorkoutDefinition(
+                old.id(),
+                nextRevision(old.revision()),
+                now(),
+                old.title(),
+                ready.slots,
+                ready.structure,
+            )
         return StrengthProgramme.Workout(
             workout.id(),
             workout.date(),
-            StrengthWorkoutBudget.workoutMinutes(slots),
-            GymWorkoutDefinition(old.id(), nextRevision(old.revision()), now(), old.title(), slots),
+            if (ready.structure == null) StrengthWorkoutBudget.workoutMinutes(ready.slots)
+            else WorkoutDuration.estimatedMinutes(next),
+            next,
             workout.notes(),
         )
     }
+
+    private fun layout(workout: StrengthProgramme.Workout): WorkoutLayout? =
+        workout.definition().structure()?.let { WorkoutLayout(workout.definition().slots(), it) }
 
     fun putSlot(
         workoutId: String,
@@ -451,9 +473,13 @@ class SharedStrengthGenerationCoordinator(
                     "Use a reviewed programme substitution to change this exercise."
                 }
             }
-            val slot = gymSlotFromInput(slotId, exercise, input, newId)
+            val slot = gymSlotFromInput(slotId, exercise, input, newId = newId)
             val index = rows.indexOfFirst { it.id() == slot.id() }
             if (slotId != null) require(index >= 0) { "Reload the changed workout." }
+            layout(workout)?.let { plan ->
+                val block = plan.structure!!.blockOf(slot.id()) ?: plan.structure!!.blocks.last()
+                return@edit withLayout(workout, plan.put(slot, block.id))
+            }
             if (index < 0) rows.add(slot) else rows[index] = slot
             withSlots(workout, rows)
         }
@@ -462,6 +488,9 @@ class SharedStrengthGenerationCoordinator(
         edit(workoutId) { workout ->
             require(workout.definition().slots().any { it.id() == slotId }) {
                 "Reload the changed workout."
+            }
+            layout(workout)?.let {
+                return@edit withLayout(workout, it.remove(slotId))
             }
             withSlots(workout, workout.definition().slots().filterNot { it.id() == slotId })
         }
@@ -473,10 +502,63 @@ class SharedStrengthGenerationCoordinator(
             require(index >= 0 && index + delta in rows.indices) {
                 "Choose an adjacent exercise position."
             }
+            layout(workout)?.let {
+                return@edit withLayout(workout, it.move(slotId, delta))
+            }
             val slot = rows.removeAt(index)
             rows.add(index + delta, slot)
             withSlots(workout, rows)
         }
+
+    /** 0.34: makes one workout a week of the open preview conditioning, when asked. */
+    fun addConditioning(objective: ConditioningCoach.Objective) = command { before ->
+        check(!before.accepted && !before.superseded) {
+            "Accepted programming is immutable. Prepare a future revision instead."
+        }
+        val old = before.draft ?: error("Open a preview first.")
+        val programme = old.programme()
+        val planned = climbing.sessions().map { HybridCoordination.climb(it).date }
+        val climbs =
+            season
+                .climbs()
+                .filter { it.state == org.racedaydreams.domain.climbing.PlannedClimb.State.PLANNED }
+                .map { HybridCoordination.climb(it).date }
+        val runs =
+            coaching
+                .current()
+                ?.plan()
+                ?.workouts()
+                .orEmpty()
+                .map(HybridCoordination::run)
+                .filter { HybridCoordination.Demand.LOWER_BODY in it.demands }
+                .map { it.date }
+        val result =
+            ConditioningProgramme.weekly(
+                programme,
+                objective,
+                ConditioningProgramme.Inputs(
+                    now(),
+                    today(),
+                    goals.conditioning(emptyList()),
+                    runs.toSet(),
+                    (planned + climbs).toSet(),
+                    season.season().races.map { it.date }.toSet(),
+                    if (programme.parentRevision() > 0)
+                        programmeProtectedIds(programmes.reviewRevision(old.before()!!))
+                    else emptySet(),
+                    exclusions.exclusions().map { it.exerciseId() }.toSet() +
+                        user.choices().filter { it.archived() }.map { it.exerciseId() },
+                    before.favourites,
+                ),
+            )
+        val next = old.withProgramme(result.programme, old.substitutions())
+        repository.save(next, old.revision())
+        before.copy(
+            draft = next,
+            notice =
+                "${result.changed} ${if (result.changed == 1) "workout is" else "workouts are"} now conditioning. Every other workout is unchanged.",
+        )
+    }
 
     private fun programmeSwapContext(
         current: StrengthGenerationState,
@@ -580,7 +662,8 @@ class SharedStrengthGenerationCoordinator(
             val preserved = programmes.reviewRevision(draft.before()!!)
             val changedTarget =
                 target?.let {
-                    gymSlotFromInput(review.slotId, suggestion.exercise(), it, newId).target()
+                    gymSlotFromInput(review.slotId, suggestion.exercise(), it, newId = newId)
+                        .target()
                 }
             val next =
                 ConcreteStrengthProgrammeEditor.substitute(

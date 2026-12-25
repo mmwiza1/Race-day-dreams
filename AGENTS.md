@@ -137,6 +137,16 @@ now and in future. Normal GitHub Actions CI execution is not affected.
 - Never interfere with a branch actively being developed by Codex or another developer.
 - Keep pushes to a minimum, and do not manually trigger expensive workflows unless necessary.
 
+## Research before coaching — permanent owner rule (24 December 2026)
+
+For any new coaching discipline: research the training method, write evidence-informed policies, record the limits, and only then
+generate workouts.
+
+- Every significant coaching rule needs a source or a written reason. Say which it is: evidence, coaching convention or our own judgement.
+- Never claim that a generated workout is scientifically proven because its principles are supported.
+- Do not repeat research that is still covered by a maintained document. Conditioning: `docs/conditioning-0.34/18A-RESEARCH-AND-POLICY.md`.
+  Strength goals: `docs/strength-goals-0.33/17A-RESEARCH-AND-ARCHITECTURE.md`.
+
 ## Progress updates — standing owner preference
 
 Keep the owner informed throughout implementation, including when resuming work.

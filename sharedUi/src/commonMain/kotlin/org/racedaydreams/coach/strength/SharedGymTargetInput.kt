@@ -17,7 +17,35 @@ data class GymSlotInput(
     val rir: Boolean = false,
     val restSeconds: String = "",
     val referenceKilograms: String = "",
+    /** 0.34: machine calories for one effort. */
+    val calories: String = "",
+    /** 0.34: "10, 8, 6" or "10x65, 8x70"; blank for the same repetitions every set. */
+    val ladder: String = "",
 )
+
+/** 0.34: the typed ladder, with any loads converted from [unit]. */
+fun ladderSteps(text: String, unit: MassUnit): List<GymWorkoutDefinition.LadderStep> =
+    text
+        .split(',', ';')
+        .map { it.trim() }
+        .filter { it.isNotEmpty() }
+        .map { step ->
+            val parts = step.lowercase().split('x', '×', '@').map { it.trim() }
+            val repetitions = parts[0].toIntOrNull()
+            require(repetitions != null && parts.size <= 2) {
+                "Ladder: write the repetitions of each set, such as 10, 8, 6."
+            }
+            GymWorkoutDefinition.LadderStep(
+                repetitions,
+                parts.getOrNull(1)?.let { MassText.parse(it, unit, "ladder load") },
+            )
+        }
+
+fun ladderText(target: GymWorkoutDefinition.Target?, unit: MassUnit): String =
+    target?.ladder().orEmpty().joinToString(", ") { step ->
+        step.repetitions.toString() +
+            step.kilograms?.let { "x${MassText.number(it, unit)}" }.orEmpty()
+    }
 
 /**
  * A reference load typed in [unit], as the kilogram text [gymSlotFromInput] parses (audit B-05).
@@ -39,6 +67,7 @@ fun gymSlotFromInput(
     slotId: String?,
     exercise: StrengthExercise,
     input: GymSlotInput,
+    unit: MassUnit = MassUnit.KG,
     newId: () -> String,
 ): GymWorkoutDefinition.Slot {
     val target =
@@ -50,10 +79,20 @@ fun gymSlotFromInput(
             require((lower == null) == (upper == null)) {
                 "Complete both effort bounds, or leave both blank."
             }
+            val steps =
+                if (profile.usesReps() && input.ladder.isNotBlank())
+                    ladderSteps(input.ladder, unit).also {
+                        require(it.size in 2..30) { "A ladder has 2 to 30 sets." }
+                    }
+                else emptyList()
             GymWorkoutDefinition.Target(
-                whole(input.sets, "working sets"),
-                if (profile.usesReps()) whole(input.minimumReps, "minimum repetitions") else null,
-                if (profile.usesReps()) whole(input.maximumReps, "maximum repetitions") else null,
+                if (steps.isNotEmpty()) steps.size else whole(input.sets, "working sets"),
+                if (steps.isNotEmpty()) steps.minOf { it.repetitions }
+                else if (profile.usesReps()) whole(input.minimumReps, "minimum repetitions")
+                else null,
+                if (steps.isNotEmpty()) steps.maxOf { it.repetitions }
+                else if (profile.usesReps()) whole(input.maximumReps, "maximum repetitions")
+                else null,
                 if (profile.usesDuration()) wholeLong(input.seconds, "duration in seconds")
                 else null,
                 if (profile.usesDistance()) number(input.metres, "distance in metres") else null,
@@ -69,6 +108,8 @@ fun gymSlotFromInput(
                 if (profile.usesLoad() && exercise.mode() != StrengthExercise.Mode.BODYWEIGHT)
                     optionalNumber(input.referenceKilograms, "reference load")
                 else null,
+                if (profile.usesCalories()) whole(input.calories, "machine calories") else null,
+                steps,
             )
         }
     return GymWorkoutDefinition.Slot(slotId ?: newId(), exercise, target, null)

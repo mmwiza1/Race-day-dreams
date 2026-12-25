@@ -78,6 +78,8 @@ fun SharedGymWorkoutScreen(
     onMobility: ((String) -> Unit)? = null,
     /** 0.28 UX26-015: the exercise's existing guide artwork; null on platforms without it. */
     exerciseThumbnail: (@Composable (String) -> Unit)? = null,
+    /** 0.34: gives the chosen signal when an interval or block changes; null hides the choice. */
+    onCue: ((org.racedaydreams.storage.BlockCues) -> Unit)? = null,
 ) {
     var chooseExercise by rememberSaveable { mutableStateOf(false) }
     var confirmRemoval by rememberSaveable { mutableStateOf<String?>(null) }
@@ -214,6 +216,20 @@ fun SharedGymWorkoutScreen(
                     )
                 }
 
+            if (active) LiveBlocks(model, state, execution, enabled, onCue)
+            // 0.34: while a block is open, only its exercises and unplanned ones are offered.
+            val openBlock =
+                execution.openBlock()?.let {
+                    execution.prescription()?.structure()?.block(it.blockId)
+                }
+            val shownSlots =
+                if (openBlock == null) execution.slots()
+                else
+                    execution.slots().filter {
+                        it.id() in openBlock.slotIds ||
+                            execution.prescription()?.structure()?.blockOf(it.id()) == null
+                    }
+
             // Exercise navigation once there is more than one exercise; Add exercise ends the
             // strip.
             if (execution.slots().size > 1)
@@ -223,7 +239,7 @@ fun SharedGymWorkoutScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     if (execution.slots().size > 1)
-                        for (exerciseSlot in execution.slots()) {
+                        for (exerciseSlot in shownSlots) {
                             val current = exerciseSlot.id() == execution.selectedSlotId()
                             CoachFilterChip(
                                 selected = current,
@@ -271,8 +287,15 @@ fun SharedGymWorkoutScreen(
                     ExerciseCatalog.countsTowardsStrengthAnalytics(slot.exercise().id())
                 val singular = if (countsAsStrength) "working set" else "bout"
                 val plural = if (countsAsStrength) "working sets" else "bouts"
+                val slotBlock =
+                    execution.prescription()?.structure()?.blockOf(slot.id())?.takeIf {
+                        it.kind != org.racedaydreams.domain.strength.WorkoutBlock.Kind.SETS
+                    }
                 val progress =
-                    if (target == null) "$working ${if (working == 1) singular else plural} saved"
+                    if (slotBlock != null)
+                        "$working ${if (working == 1) "effort" else "efforts"} saved in ${slotBlock.title}"
+                    else if (target == null)
+                        "$working ${if (working == 1) singular else plural} saved"
                     else "$working of ${target.sets()} $plural"
                 val position =
                     if (execution.slots().size > 1)
@@ -296,8 +319,13 @@ fun SharedGymWorkoutScreen(
                     progress = position + progress,
                     target =
                         target?.let {
-                            org.racedaydreams.domain.presentation.StrengthPrescriptionText
-                                .compactTarget(it, slot.exercise().id())
+                            if (slotBlock != null && it.ladder().isEmpty())
+                                "Target each round: " +
+                                    org.racedaydreams.domain.presentation.StrengthPrescriptionText
+                                        .task(it, slot.exercise().id())
+                            else
+                                org.racedaydreams.domain.presentation.StrengthPrescriptionText
+                                    .compactTarget(it, slot.exercise().id())
                         },
                 ) {
                     if (active)
@@ -386,6 +414,9 @@ fun SharedGymWorkoutScreen(
                     canEdit,
                     update = model::updateForm,
                 )
+                MeasuredByChoice(slot.exercise(), canEdit && state.editingSetId == null) {
+                    model.measureBy(it)
+                }
                 val entryProblem =
                     org.racedaydreams.domain.presentation.EntryNumbers.setProblem(
                         slot.exercise().measurement(),
@@ -395,7 +426,8 @@ fun SharedGymWorkoutScreen(
                         state.form.seconds,
                         state.form.metres,
                         state.form.effort,
-                    )
+                        calories = state.form.measures.calories,
+                    ) ?: state.form.measures.problem(slot.exercise())
                 // 0.28 UX26-032: a saved set can be corrected in place or removed.
                 val editingIndex =
                     currentSets
@@ -492,6 +524,20 @@ fun SharedGymWorkoutScreen(
                                             KeyboardType.Decimal,
                                         )
                                         .takeIf { profile.usesDistance() },
+                                    StrengthEntryCell(
+                                            "Machine calories",
+                                            state.form.measures.calories,
+                                            { value ->
+                                                model.updateForm {
+                                                    it.copy(
+                                                        measures =
+                                                            it.measures.copy(calories = value)
+                                                    )
+                                                }
+                                            },
+                                            KeyboardType.Number,
+                                        )
+                                        .takeIf { profile.usesCalories() },
                                 ),
                             commitLabel = if (correcting) "Save correction" else "Save actual set",
                             onCommit = model::saveSet,
@@ -500,19 +546,33 @@ fun SharedGymWorkoutScreen(
                             problem = entryProblem,
                         ),
                 )
+                if (measuresLead(slot.exercise()))
+                    MeasureFields(slot.exercise(), state.form.measures, canEdit) { typed ->
+                        model.updateForm { it.copy(measures = typed) }
+                    }
                 // 0.28 UX26-015: the next exercise is offered, never forced. It is the next slot
                 // in order that still has prescribed sets to do; the rest timer is unaffected.
                 if (active && !correcting) {
                     val slots = execution.slots()
                     val here = slots.indexOf(slot)
                     val next =
-                        (slots.drop(here + 1) + slots.take(maxOf(0, here))).firstOrNull { other ->
-                            val done =
-                                execution.actualSets().count {
-                                    it.slotId() == other.id() && it.actual().countsAsWorkingSet()
-                                }
-                            other.id() != slot.id() && done < (other.target()?.sets() ?: 1)
-                        }
+                        if (slotBlock != null)
+                            org.racedaydreams.domain.strength.WorkoutBlocks.nextStation(
+                                    slotBlock,
+                                    execution.actualSets(),
+                                )
+                                ?.let { id -> slots.firstOrNull { it.id() == id } }
+                                ?.takeIf { it.id() != slot.id() }
+                        else
+                            (slots.drop(here + 1) + slots.take(maxOf(0, here))).firstOrNull { other
+                                ->
+                                val done =
+                                    execution.actualSets().count {
+                                        it.slotId() == other.id() &&
+                                            it.actual().countsAsWorkingSet()
+                                    }
+                                other.id() != slot.id() && done < (other.target()?.sets() ?: 1)
+                            }
                     if (next != null)
                         StrengthChipAction(
                             "Next: ${next.exercise().name()}",
@@ -571,7 +631,8 @@ fun SharedGymWorkoutScreen(
                     state.form.kilograms.isBlank() &&
                         state.form.repetitions.isBlank() &&
                         state.form.seconds.isBlank() &&
-                        state.form.metres.isBlank()
+                        state.form.metres.isBlank() &&
+                        state.form.measures.copy(sledIncluded = null).isBlank()
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
                     verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
@@ -604,6 +665,10 @@ fun SharedGymWorkoutScreen(
                                                     .StrengthPrescriptionText
                                                     .number(it)
                                             } ?: it.metres,
+                                        measures =
+                                            repeat.mainCalories()?.let { shown ->
+                                                it.measures.copy(calories = shown.toString())
+                                            } ?: it.measures,
                                     )
                                 }
                             },
@@ -707,6 +772,10 @@ fun SharedGymWorkoutScreen(
                                 org.racedaydreams.domain.presentation.TrainingGlossary.Term.DROP_SET,
                             )
                         )
+                        if (!measuresLead(slot.exercise()))
+                            MeasureFields(slot.exercise(), state.form.measures, canEdit) { typed ->
+                                model.updateForm { it.copy(measures = typed) }
+                            }
                         // The whole row toggles, announced as one checkbox with its explanation.
                         Row(
                             Modifier.fillMaxWidth()
@@ -890,6 +959,7 @@ fun SharedGymWorkoutScreen(
         )
     }
 
+    if (execution != null && !terminal) RoundDialog(model, state)
     if (state.finishEarlyRequired) {
         AlertDialog(
             onDismissRequest = model::clearFinishPrompt,
@@ -1139,7 +1209,7 @@ internal fun GymSetOptions(
 }
 
 @Composable
-private fun GymActualField(
+internal fun GymActualField(
     value: String,
     change: (String) -> Unit,
     label: String,
@@ -1237,7 +1307,14 @@ private fun GymCompletion(
         StrengthStatRow(
             listOf(
                 exercises.toString() to if (exercises == 1) "Exercise" else "Exercises",
-                working.toString() to if (working == 1) "Working set" else "Working sets",
+                working.toString() to
+                    when {
+                        // Rounds of a circuit are recorded efforts, not strength sets.
+                        !execution.completedSession()?.blocks().isNullOrEmpty() ->
+                            if (working == 1) "Effort" else "Efforts"
+                        working == 1 -> "Working set"
+                        else -> "Working sets"
+                    },
                 formatElapsed(execution.activeMillis()) to "Active time",
             )
         )
@@ -1248,6 +1325,7 @@ private fun GymCompletion(
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
+        execution.completedSession()?.let { WorkoutBlockResults(it.blocks(), state.blockResults) }
         WorkoutPbSummary(state.recognised, state.massUnit) {
             org.racedaydreams.domain.presentation.StrengthPrescriptionText.number(it)
         }

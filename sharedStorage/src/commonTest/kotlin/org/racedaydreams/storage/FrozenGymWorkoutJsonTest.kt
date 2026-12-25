@@ -59,7 +59,7 @@ class FrozenGymWorkoutJsonTest {
 
     @Test
     fun frozenWorkoutsAcrossAllMeasurementProfilesKeepTargetsSeparateFromActuals() {
-        for (profile in StrengthExercise.MeasurementProfile.entries) {
+        for (profile in StrengthExercise.MeasurementProfile.definitions()) {
             val original = workout(listOf(slot(profile = profile)))
             assertEquals(
                 original,

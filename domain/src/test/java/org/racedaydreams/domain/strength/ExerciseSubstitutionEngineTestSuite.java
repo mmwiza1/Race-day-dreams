@@ -205,8 +205,8 @@ public final class ExerciseSubstitutionEngineTestSuite {
     }
 
     private static void measurementFamiliesAreHonest() {
-        for (var original : StrengthExercise.MeasurementProfile.values())
-            for (var replacement : StrengthExercise.MeasurementProfile.values()) {
+        for (var original : StrengthExercise.MeasurementProfile.definitions())
+            for (var replacement : StrengthExercise.MeasurementProfile.definitions()) {
                 boolean expected =
                         original.usesReps() && replacement.usesReps()
                                 || original.usesDuration() && replacement.usesDuration()

@@ -72,18 +72,22 @@ object GymExecutionSnapshotJson {
                         put("recordedElapsedMillis", event.recordedElapsedMillis())
                         put("activeMillis", event.activeMillis())
                         put("observedAt", event.observedAt().toString())
+                        event.blockId()?.let { put(WorkoutStructureJson.BLOCK_ID, it) }
                     }
                 )
             },
         )
         put("completedSession", execution.completedSession()?.let { session(it) } ?: JsonNull)
         put("partial", execution.partial())
+        if (execution.blocks().isNotEmpty())
+            put(WorkoutStructureJson.BLOCKS, WorkoutStructureJson.progress(execution.blocks()))
     }
 
     /** Parent syntax/size must be checked before this DOM entry. State replay stays unchanged. */
     fun decode(value: JsonObject): GymExecution {
-        fields(
+        WorkoutStructureJson.fieldsWith(
             value,
+            setOf(WorkoutStructureJson.BLOCKS),
             "version",
             "id",
             "origin",
@@ -116,8 +120,9 @@ object GymExecutionSnapshotJson {
         val events =
             array(value, "events", 50000).map {
                 val e = row(it)
-                fields(
+                WorkoutStructureJson.fieldsWith(
                     e,
+                    setOf(WorkoutStructureJson.BLOCK_ID),
                     "sequence",
                     "type",
                     "slotId",
@@ -134,6 +139,9 @@ object GymExecutionSnapshotJson {
                     whole(e, "recordedElapsedMillis"),
                     whole(e, "activeMillis"),
                     StoredInstant.parse(text(e, "observedAt", 64)),
+                    if (WorkoutStructureJson.BLOCK_ID in e)
+                        text(e, WorkoutStructureJson.BLOCK_ID, 256)
+                    else null,
                 )
             }
         return GymExecution(
@@ -155,6 +163,9 @@ object GymExecutionSnapshotJson {
             if (isNull(value, "completedSession")) null
             else readSession(child(value, "completedSession")),
             bool(value, "partial"),
+            if (WorkoutStructureJson.BLOCKS in value)
+                WorkoutStructureJson.readProgress(array(value, WorkoutStructureJson.BLOCKS, 20))
+            else emptyList(),
         )
     }
 
@@ -216,7 +227,7 @@ object GymExecutionSnapshotJson {
         )
         return SetDetailsJson.read(
             row,
-            StrengthSession.SetEntry(
+            StrengthSession.SetEntry.measured(
                 text(row, "id", 256),
                 integer(row, "reps"),
                 number(row, "kilograms"),
@@ -225,6 +236,7 @@ object GymExecutionSnapshotJson {
                 nullableLong(row, "durationSeconds"),
                 nullableNumber(row, "distanceMetres"),
                 nullableNumber(row, "repetitionsInReserve"),
+                SetDetailsJson.measures(row),
             ),
         )
     }
@@ -247,10 +259,22 @@ object GymExecutionSnapshotJson {
                 )
             },
         )
+        if (session.blocks().isNotEmpty())
+            put(WorkoutStructureJson.BLOCKS, WorkoutStructureJson.records(session.blocks()))
     }
 
     private fun readSession(row: JsonObject): StrengthSession {
-        fields(row, "id", "startedAt", "offset", "durationMillis", "rpe", "notes", "exercises")
+        WorkoutStructureJson.fieldsWith(
+            row,
+            setOf(WorkoutStructureJson.BLOCKS),
+            "id",
+            "startedAt",
+            "offset",
+            "durationMillis",
+            "rpe",
+            "notes",
+            "exercises",
+        )
         val rows =
             array(row, "exercises", 100).map {
                 val item = row(it)
@@ -270,6 +294,7 @@ object GymExecutionSnapshotJson {
             nullableNumber(row, "rpe"),
             text(row, "notes", 10000),
             rows,
+            WorkoutStructureJson.optionalRecords(row),
         )
     }
 }

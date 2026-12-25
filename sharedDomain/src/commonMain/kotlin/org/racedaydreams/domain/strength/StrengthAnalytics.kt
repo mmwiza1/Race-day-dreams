@@ -160,6 +160,11 @@ object StrengthAnalytics {
                             (if (exercise.measurement().usesLoad()) " at ${set.kilograms()} kg"
                             else "")
                     StrengthRecords.Kind.REPETITIONS_AT_LOAD -> null
+                    // The older list has no words for a distance or time held constant.
+                    StrengthRecords.Kind.FASTEST_DISTANCE,
+                    StrengthRecords.Kind.DISTANCE_IN_TIME,
+                    StrengthRecords.Kind.REPETITIONS_IN_TIME,
+                    StrengthRecords.Kind.LOAD_FOR_DISTANCE -> null
                 } ?: continue
             val qualifier = StrengthRecords.qualifiers(key)
             val category =

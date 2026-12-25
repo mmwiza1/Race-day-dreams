@@ -108,6 +108,13 @@ object StrengthTargetProgression {
     ): Advice {
         val target = slot.target()
         val exercise = slot.exercise()
+        if (target != null && (target.ladder().isNotEmpty() || target.calories() != null))
+            return Advice(
+                StrengthProgressionAdvisor.Action.HOLD,
+                "Ladders and calorie targets are not changed automatically. Edit the target yourself when you want more.",
+                null,
+                emptyList(),
+            )
         val canonical = ExerciseCatalog.definition(exercise.id())
         if (
             target == null ||
@@ -123,9 +130,10 @@ object StrengthTargetProgression {
                 emptyList(),
             )
         val recent =
-            history.sortedWith(
-                compareByDescending<StrengthSession> { it.startedAt() }.thenBy { it.id() }
-            )
+            ConditioningAnalytics.strengthOnly(history)
+                .sortedWith(
+                    compareByDescending<StrengthSession> { it.startedAt() }.thenBy { it.id() }
+                )
         val evidence = mutableListOf<Evidence>()
         val seen = mutableSetOf<String>()
         var configuration: String? = null
@@ -358,7 +366,8 @@ object StrengthTargetProgression {
         if (t.minimumReps() != null) s.reps() >= t.minimumReps()!!
         else if (t.seconds() != null)
             s.durationSeconds() != null && s.durationSeconds()!! >= t.seconds()!!
-        else s.distanceMetres() != null && s.distanceMetres()!! >= t.metres()!!
+        else
+            t.metres() != null && s.distanceMetres() != null && s.distanceMetres()!! >= t.metres()!!
 
     private fun reachedTop(s: StrengthSession.SetEntry, t: GymWorkoutDefinition.Target): Boolean =
         if (t.maximumReps() != null) s.reps() >= t.maximumReps()!! else reachedMinimum(s, t)

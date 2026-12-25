@@ -50,7 +50,7 @@ class SharedFrozenGymWorkoutCodecTest {
     @Test
     fun originalAndSharedReadersAgreeAcrossAllModalitiesAndOpenTargets() {
         val all =
-            StrengthExercise.MeasurementProfile.values().map {
+            StrengthExercise.MeasurementProfile.definitions().map {
                 workout(listOf(slot(profile = it)))
             } + workout(listOf(slot().copy(target = null)))
         for (original in all) {

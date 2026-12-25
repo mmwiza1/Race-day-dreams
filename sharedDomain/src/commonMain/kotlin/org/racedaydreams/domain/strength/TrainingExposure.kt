@@ -86,6 +86,19 @@ object TrainingExposure {
         var total = 0.0
         var effort = session.rpe() != null
         val names = linkedSetOf<String>()
+        // 0.34: a timed block may hold one recorded effort for several rounds. Its whole rounds
+        // are work that was done, so each exercise counts once a round and never twice.
+        val unrecorded = mutableMapOf<String, Int>()
+        val exerciseOf =
+            session
+                .exercises()
+                .flatMap { g -> g.sets().map { it.id() to g.exercise().id() } }
+                .toMap()
+        for (record in session.blocks()) for ((_, ids) in
+            record.setIds.filter { it in exerciseOf }.groupBy(exerciseOf::getValue)) {
+            val more = (record.rounds ?: 0) - ids.size
+            if (more > 0) unrecorded[ids.first()!!] = more
+        }
         for (block in session.exercises()) {
             val exercise = block.exercise()
             val demand = demand(exercise)
@@ -94,12 +107,39 @@ object TrainingExposure {
                 if (!workingSet(exercise.id(), set)) continue
                 working++
                 if (set.rpe() != null || set.repetitionsInReserve() != null) effort = true
-                total += demand.weight
-                if (isLower) lower += demand.weight
+                val efforts = 1 + (unrecorded[set.id()] ?: 0)
+                total += demand.weight * efforts
+                if (isLower) lower += demand.weight * efforts
                 if (demand >= RecoveryDemand.MODERATE) names += exercise.name()
             }
         }
         return Summary(working, lower, total, effort, names.toList())
+    }
+
+    /** Prescribed sets, or the rounds a timed block is likely to hold. */
+    private fun plannedEfforts(
+        definition: GymWorkoutDefinition,
+        slot: GymWorkoutDefinition.Slot,
+    ): Int? {
+        val sets = slot.target()?.sets() ?: return null
+        val block = definition.structure()?.blockOf(slot.id()) ?: return sets
+        return when (block.kind) {
+            WorkoutBlock.Kind.TIMED,
+            WorkoutBlock.Kind.AMRAP -> {
+                val own = definition.slots().filter { it.id() in block.slotIds }
+                val round =
+                    WorkoutDuration.blockSeconds(
+                        block.copy(kind = WorkoutBlock.Kind.ROUNDS, rounds = 1, seconds = null),
+                        own,
+                    )
+                maxOf(sets, block.seconds!! / maxOf(1, round))
+            }
+            WorkoutBlock.Kind.EMOM,
+            WorkoutBlock.Kind.INTERVALS ->
+                if (block.kind == WorkoutBlock.Kind.EMOM && !block.alternating) block.rounds!!
+                else maxOf(sets, block.rounds!! / block.slotIds.size)
+            else -> sets
+        }
     }
 
     /** Lower-body weighted sets of a planned workout, from its prescribed sets. */
@@ -107,7 +147,7 @@ object TrainingExposure {
     fun plannedLower(definition: GymWorkoutDefinition): Double {
         var lower = 0.0
         for (slot in definition.slots()) {
-            val sets = slot.target()?.sets() ?: continue
+            val sets = plannedEfforts(definition, slot) ?: continue
             if (!ExerciseCatalog.countsTowardsStrengthAnalytics(slot.exercise().id())) continue
             if (lowerBody(slot.exercise())) lower += sets * demand(slot.exercise()).weight
         }

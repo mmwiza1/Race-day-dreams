@@ -194,7 +194,7 @@ public final class GymAssociationRepositoryTest extends AndroidTestCase {
         var envelope = new JSONObject(new String(bytes, StandardCharsets.UTF_8));
         envelope.remove(
                 "integrity"); // backups before 0.27 and edited fixtures carry no integrity value
-        assertEquals(16, envelope.getInt("version"));
+        assertEquals(17, envelope.getInt("version"));
         assertEquals(
                 2,
                 envelope.getJSONObject("data").getJSONObject("strengthEngine").getInt("version"));

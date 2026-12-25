@@ -245,6 +245,10 @@ internal fun prescriptionBadge(
     target ?: return null
     val sets = target.sets()
     return when {
+        target.ladder().isNotEmpty() ->
+            org.racedaydreams.domain.presentation.StrengthPrescriptionText.ladder(target) to
+                "Ladder · reps"
+        target.calories() != null -> "$sets × ${target.calories()} cal" to "Sets × calories"
         target.minimumReps() != null -> {
             val low = target.minimumReps()!!
             val high = target.maximumReps() ?: low
@@ -371,6 +375,8 @@ internal fun NumberedExerciseHeader(
     number: Int,
     name: String,
     slot: org.racedaydreams.domain.strength.GymWorkoutDefinition.Slot,
+    /** 0.34: inside a circuit or timed block the badge shows one round, not sets. */
+    inBlock: Boolean = false,
 ) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(org.racedaydreams.coach.CoachSpace.Card),
@@ -396,12 +402,26 @@ internal fun NumberedExerciseHeader(
             style = MaterialTheme.typography.titleMedium,
             fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
         )
-        prescriptionBadge(slot.target())?.let { (value, caption) ->
+        val badge =
+            slot
+                .target()
+                ?.takeIf { inBlock && it.ladder().isEmpty() }
+                ?.let {
+                    org.racedaydreams.domain.presentation.StrengthPrescriptionText.task(
+                        it,
+                        slot.exercise().id(),
+                    ) to "Each round"
+                } ?: prescriptionBadge(slot.target())
+        badge?.let { (value, caption) ->
             PrescriptionBadge(
                 value,
                 caption,
-                org.racedaydreams.domain.presentation.StrengthPrescriptionText.instructions(slot)
-                    .first(),
+                if (inBlock) null
+                else
+                    org.racedaydreams.domain.presentation.StrengthPrescriptionText.instructions(
+                            slot
+                        )
+                        .first(),
             )
         }
     }

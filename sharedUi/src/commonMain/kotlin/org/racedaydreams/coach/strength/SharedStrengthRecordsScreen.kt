@@ -291,7 +291,21 @@ internal class RecordText(
                 "Furthest recorded distance" +
                     (record.key()!!.load()?.let { " at ${mass(it)}" } ?: "")
             StrengthRecords.Kind.ESTIMATED_ONE_REP_MAX -> "Estimated one-repetition maximum"
+            StrengthRecords.Kind.FASTEST_DISTANCE -> "Fastest ${over(record.key()!!)}"
+            StrengthRecords.Kind.DISTANCE_IN_TIME -> "Furthest in ${over(record.key()!!)}"
+            StrengthRecords.Kind.REPETITIONS_IN_TIME ->
+                "Most repetitions in ${over(record.key()!!)}"
+            StrengthRecords.Kind.LOAD_FOR_DISTANCE -> "Heaviest over ${over(record.key()!!)}"
         }
+
+    /** The exact distance or time a record is for, with its load: "40 m at 24 kg". */
+    fun over(key: StrengthRecords.Key): String =
+        listOfNotNull(
+                key.metres()?.let { "${decimal(it)} m" },
+                key.seconds()?.let { StrengthMeasurementPolicy.duration(it) },
+                key.load()?.takeIf { it > 0 }?.let { "at ${mass(it)}" },
+            )
+            .joinToString(" ")
 
     /** Short form for tiles and rows, such as "75 kg × 5"; [value] spells it out. */
     fun compactValue(record: StrengthRecords.Point): String =
@@ -313,7 +327,12 @@ internal class RecordText(
             StrengthRecords.Kind.BODYWEIGHT_REPETITIONS -> "${value.toLong()} reps"
             StrengthRecords.Kind.DURATION -> StrengthMeasurementPolicy.duration(value.toLong())
             StrengthRecords.Kind.DISTANCE -> "${decimal(value)} m"
-            StrengthRecords.Kind.ESTIMATED_ONE_REP_MAX -> mass(value)
+            StrengthRecords.Kind.ESTIMATED_ONE_REP_MAX,
+            StrengthRecords.Kind.LOAD_FOR_DISTANCE -> mass(value)
+            StrengthRecords.Kind.FASTEST_DISTANCE ->
+                StrengthMeasurementPolicy.duration(value.toLong())
+            StrengthRecords.Kind.DISTANCE_IN_TIME -> "${decimal(value)} m"
+            StrengthRecords.Kind.REPETITIONS_IN_TIME -> "${value.toLong()} reps"
         }
 
     fun value(record: StrengthRecords.Point): String =
@@ -326,6 +345,10 @@ internal class RecordText(
             StrengthRecords.Kind.DURATION ->
                 StrengthMeasurementPolicy.duration(record.value().toLong())
             StrengthRecords.Kind.DISTANCE -> "${decimal(record.value())} m"
+            StrengthRecords.Kind.FASTEST_DISTANCE,
+            StrengthRecords.Kind.DISTANCE_IN_TIME,
+            StrengthRecords.Kind.REPETITIONS_IN_TIME,
+            StrengthRecords.Kind.LOAD_FOR_DISTANCE -> previous(record, record.value())
             StrengthRecords.Kind.ESTIMATED_ONE_REP_MAX ->
                 "${kotlin.math.round(unit.fromKilograms(record.value())).toLong()} ${unit.name.lowercase()}"
         }

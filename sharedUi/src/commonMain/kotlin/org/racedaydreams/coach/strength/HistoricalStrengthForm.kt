@@ -44,6 +44,50 @@ class HistoricalStrengthForm(
     var groups by mutableStateOf(existing)
         private set
 
+    /** 0.34: the blocks this workout was done in; empty for an ordinary one. */
+    var blocks by mutableStateOf(editing?.blocks().orEmpty())
+        private set
+
+    private val withoutBlock =
+        editing
+            ?.let { session ->
+                val owned = session.blocks().flatMap { it.setIds }.toSet()
+                existing.flatMap { group -> group.sets().map { it.id() } }.filter { it !in owned }
+            }
+            .orEmpty()
+            .toSet()
+
+    // A set taken out of a removed block does not join another one by itself.
+    private var released by mutableStateOf(emptySet<String>())
+
+    fun reconciledBlocks(): List<BlockRecord> =
+        HistoricalBlocks.reconciled(blocks, draftGroups(), withoutBlock + released)
+
+    /** Adds a block, or corrects the one with [id]. Returns what to correct, or null. */
+    fun saveBlock(id: String?, entry: PastBlockEntry): String? =
+        try {
+            val now = reconciledBlocks()
+            val record =
+                HistoricalBlocks.record(
+                    entry,
+                    now.firstOrNull { it.block.id == id },
+                    groups,
+                    now.filter { it.block.id != id },
+                    newId,
+                )
+            blocks =
+                if (id == null) now + record else now.map { if (it.block.id == id) record else it }
+            null
+        } catch (e: IllegalArgumentException) {
+            e.message ?: "Check this block."
+        }
+
+    fun removeBlock(id: String) {
+        val now = reconciledBlocks()
+        released = released + now.filter { it.block.id == id }.flatMap { it.setIds }
+        blocks = now.filter { it.block.id != id }
+    }
+
     var active by mutableStateOf(if (existing.isEmpty()) -1 else 0)
         private set
 
@@ -84,6 +128,10 @@ class HistoricalStrengthForm(
     var configuration by mutableStateOf<String?>(null)
         private set
 
+    /** 0.34: other measurements typed for the set being entered. */
+    var measures by mutableStateOf(MeasureDraft())
+        private set
+
     var editingSet by mutableStateOf<Int?>(null)
         private set
 
@@ -117,6 +165,7 @@ class HistoricalStrengthForm(
         get() =
             pendingEntry ||
                 draftGroups() != existing ||
+                blocks != editing?.blocks().orEmpty() ||
                 date != originalDate ||
                 notes != originalNotes ||
                 rpe != originalRpe ||
@@ -163,6 +212,21 @@ class HistoricalStrengthForm(
 
     fun enterMeasure(value: String) = typed { measure = value }
 
+    fun enterMeasures(value: MeasureDraft) = typed { measures = value }
+
+    /** 0.34: a machine effort recorded another way starts its own list of sets. */
+    fun measureBy(profile: StrengthExercise.MeasurementProfile) {
+        if (exercise.measurement() == profile) return
+        if (sets.isNotEmpty() || pendingEntry) {
+            setError = "Save or clear these sets before measuring another way."
+            return
+        }
+        exercise = ExerciseMeasurements.recordedBy(exercise, profile)
+        active = -1
+        exerciseSaved = false
+        clearEntry()
+    }
+
     fun enterEffort(value: String) = typed { effort = value }
 
     fun chooseEffortScale(reserve: Boolean) = typed {
@@ -189,6 +253,7 @@ class HistoricalStrengthForm(
         setError = null
         load = ""
         measure = ""
+        measures = MeasureDraft()
         effort = ""
         warmUp = false
         dropSet = false
@@ -203,7 +268,12 @@ class HistoricalStrengthForm(
         measure =
             set.durationSeconds()?.toString()
                 ?: set.distanceMetres()?.let { (it / metresPerUnit(yards)).toString() }
+                ?: set.mainCalories()?.toString()
                 ?: set.reps().toString()
+        // An earlier effort's time or distance is never copied into a new one.
+        measures =
+            if (index == null) MeasureDraft(sledIncluded = set.measures()?.sledIncluded)
+            else MeasureDraft.of(set.measures(), yards)
         warmUp = index != null && set.warmUp()
         effort =
             if (index == null) ""
@@ -253,7 +323,7 @@ class HistoricalStrengthForm(
             val effortValue = effort.takeIf { it.isNotBlank() }?.toDouble()
             val original = operation?.let { sets[it] }
             val entered =
-                StrengthSession.SetEntry(
+                StrengthSession.SetEntry.measured(
                     original?.id() ?: newId(),
                     if (profile.usesReps()) measure.toInt() else 0,
                     if (profile.usesLoad()) enteredUnit.toKilograms(load.toDouble()) else 0.0,
@@ -263,6 +333,8 @@ class HistoricalStrengthForm(
                     else null,
                     if (profile.usesDistance()) measure.toDouble() * metresPerUnit(yards) else null,
                     effortValue.takeIf { usingRir },
+                    (if (profile.usesCalories()) measures.copy(calories = measure) else measures)
+                        .parse(exercise, yards),
                 )
             val basis = ExerciseConventions.Load.entries.firstOrNull { it.name == loadBasis }
             // Editing keeps the basis a set was entered with (none for older sets); a new set is
@@ -397,6 +469,7 @@ class HistoricalStrengthForm(
             sessionEffort,
             notes,
             kept,
+            reconciledBlocks(),
         )
     }
 
@@ -418,6 +491,7 @@ class HistoricalStrengthForm(
                     "unit" to enteredUnit.name,
                     "measure" to measure,
                     "effort" to effort,
+                    "measures" to measures.strings().joinToString("\n"),
                     "rir" to rir.toString(),
                     "warmUp" to warmUp.toString(),
                     "dropSet" to dropSet.toString(),
@@ -427,6 +501,7 @@ class HistoricalStrengthForm(
                     "editing" to editingSet?.toString().orEmpty(),
                     "dirty" to dirty.toString(),
                 ),
+            blocks,
         )
 
     fun restore(saved: HistoricalLogDraft.Snapshot) {
@@ -435,6 +510,8 @@ class HistoricalStrengthForm(
         notes = saved.notes
         rpe = saved.rpe
         groups = saved.groups
+        blocks = saved.blocks
+        released = emptySet()
         val current = saved.current
         exercise = current ?: definition(exercise.id()) ?: exercises.first()
         active = saved.active.takeIf { current != null && it in groups.indices } ?: -1
@@ -446,6 +523,7 @@ class HistoricalStrengthForm(
         enteredUnit = MassUnit.entries.firstOrNull { it.name == entry["unit"] } ?: enteredUnit
         measure = entry["measure"].orEmpty()
         effort = entry["effort"].orEmpty()
+        measures = MeasureDraft.of(entry["measures"].orEmpty().split("\n"))
         rir = entry["rir"] == "true"
         warmUp = entry["warmUp"] == "true"
         dropSet = entry["dropSet"] == "true"
@@ -470,6 +548,7 @@ class HistoricalStrengthForm(
                 originalRpe,
                 if (existing.isEmpty()) -1 else 0,
                 existing.isNotEmpty(),
+                blocks = editing?.blocks().orEmpty(),
             )
         )
         notice = null

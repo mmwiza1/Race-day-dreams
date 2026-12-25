@@ -167,7 +167,7 @@ class DevelopmentArchiveJsonTest {
 
     @Test
     fun historicalMeasurementProfilesAndDatePrecisionRemainIndependentEvidence() {
-        for (profile in StrengthExercise.MeasurementProfile.entries) {
+        for (profile in StrengthExercise.MeasurementProfile.definitions()) {
             val exercise =
                 StrengthExercise(
                     "historical",

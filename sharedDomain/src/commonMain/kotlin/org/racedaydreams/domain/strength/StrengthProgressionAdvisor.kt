@@ -42,10 +42,11 @@ object StrengthProgressionAdvisor {
     @JvmStatic
     fun review(
         prescription: GymProgramme.Prescription,
-        history: List<StrengthSession>,
+        recorded: List<StrengthSession>,
         asOf: Instant,
         guide: StrengthGoalCoaching.Guide?,
     ): Advice {
+        val history = ConditioningAnalytics.strengthOnly(recorded)
         if (guide == null) return review(prescription, history, asOf)
         val seconds = prescription.seconds()
         val counts =
@@ -77,9 +78,10 @@ object StrengthProgressionAdvisor {
     @JvmStatic
     fun review(
         prescription: GymProgramme.Prescription,
-        history: List<StrengthSession>,
+        recorded: List<StrengthSession>,
         asOf: Instant,
     ): Advice {
+        val history = ConditioningAnalytics.strengthOnly(recorded)
         val earliest =
             Instants.ofEpochSecond(
                 asOf.getEpochSecond() - 28L * 24 * 60 * 60,
@@ -108,9 +110,10 @@ object StrengthProgressionAdvisor {
     @JvmStatic
     fun review(prescription: GymProgramme.Prescription, history: List<StrengthSession>): Advice {
         val sessions =
-            history.sortedWith(
-                compareByDescending<StrengthSession> { it.startedAt() }.thenBy { it.id() }
-            )
+            ConditioningAnalytics.strengthOnly(history)
+                .sortedWith(
+                    compareByDescending<StrengthSession> { it.startedAt() }.thenBy { it.id() }
+                )
         val observations = mutableListOf<List<StrengthSession.SetEntry>>()
         var configuration: String? = null
         for (session in sessions) {

@@ -73,6 +73,10 @@ class SqliteApplicationBackup(private val database: SqlDatabase) {
                 "strengthGoals",
                 StrengthGoalArchiveJson.element(SqliteStrengthGoals(database).goals()),
             )
+            section(
+                "structureTemplates",
+                StructureTemplateJson.element(SqliteStructureTemplates(database).all()),
+            )
             val root = JsonObject(values)
             val text = root.toString()
             require(text.encodeToByteArray().size <= BackupEnvelopeJson.MAX_BYTES) {

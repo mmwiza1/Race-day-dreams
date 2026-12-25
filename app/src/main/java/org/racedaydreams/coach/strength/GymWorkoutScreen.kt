@@ -27,6 +27,7 @@ fun GymWorkoutScreen(
     BackHandler(onBack = onBack)
     val state by model.state.collectAsStateWithLifecycle()
     val owner = LocalLifecycleOwner.current
+    val context = androidx.compose.ui.platform.LocalContext.current.applicationContext
     DisposableEffect(owner, model) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_START) model.setWorkoutVisible(true)
@@ -52,6 +53,7 @@ fun GymWorkoutScreen(
         onGuide = openExercise,
         onMobility = openRoutine,
         exerciseThumbnail = { org.racedaydreams.coach.ExerciseLibraryThumbnail(it) },
+        onCue = { cues -> GymBlockCue.play(context, cues) },
     )
 }
 
@@ -78,6 +80,7 @@ internal fun gymActualDescription(
                 org.racedaydreams.domain.strength.SetDetailsPolicy.countSuffix(actual)
         else
             actual.durationSeconds()?.let { "${it}s" }
+                ?: actual.mainCalories()?.let { "$it cal" }
                 ?: ("${gymDecimal(actual.distanceMetres()!!)} m" +
                     if (SetDetailsPolicy.distancePerDirection(exercise.id())) " per direction"
                     else "")

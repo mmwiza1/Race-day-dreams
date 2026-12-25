@@ -67,6 +67,7 @@ object StrengthProgrammeEditor {
                             at,
                             d.title(),
                             d.slots(),
+                            d.structure(),
                         ),
                         workout.notes(),
                     )
@@ -260,13 +261,14 @@ object StrengthProgrammeEditor {
             StrengthProgramme.Workout(
                 original.id(),
                 original.date(),
-                StrengthWorkoutBudget.workoutMinutes(slots),
+                StrengthWorkoutBudget.workoutMinutes(slots, original.definition().structure()),
                 GymWorkoutDefinition(
                     original.definition().id(),
                     original.definition().revision() + 1,
                     at,
                     original.definition().title(),
                     slots,
+                    original.definition().structure(),
                 ),
                 original.notes(),
             )

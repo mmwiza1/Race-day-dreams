@@ -17,7 +17,9 @@ data class StrengthExercise(
         DURATION,
         LOAD_DURATION,
         DISTANCE,
-        LOAD_DISTANCE;
+        LOAD_DISTANCE,
+        /** 0.34: calories shown by a cardio machine, kept in [SetMeasures.calories]. */
+        CALORIES;
 
         fun usesLoad(): Boolean =
             this == LOAD_REPS || this == LOAD_DURATION || this == LOAD_DISTANCE
@@ -27,6 +29,16 @@ data class StrengthExercise(
         fun usesDuration(): Boolean = this == DURATION || this == LOAD_DURATION
 
         fun usesDistance(): Boolean = this == DISTANCE || this == LOAD_DISTANCE
+
+        fun usesCalories(): Boolean = this == CALORIES
+
+        companion object {
+            /**
+             * The measurements an exercise can be defined with. Calories are only another way to
+             * record a cardio machine (see [ExerciseMeasurements]), never a definition.
+             */
+            @JvmStatic fun definitions(): List<MeasurementProfile> = entries - CALORIES
+        }
     }
 
     enum class Region {

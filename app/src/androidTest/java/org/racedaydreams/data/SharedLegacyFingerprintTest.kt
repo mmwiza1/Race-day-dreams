@@ -17,7 +17,7 @@ class SharedLegacyFingerprintTest {
 
     private fun session(notes: String): StrengthSession {
         val exercises =
-            StrengthExercise.MeasurementProfile.entries.mapIndexed { i, p ->
+            StrengthExercise.MeasurementProfile.definitions().mapIndexed { i, p ->
                 val exercise =
                     StrengthExercise(
                         "exercise-$i",

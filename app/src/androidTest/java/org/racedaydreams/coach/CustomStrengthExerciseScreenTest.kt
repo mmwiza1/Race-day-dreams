@@ -126,7 +126,7 @@ class CustomStrengthExerciseScreenTest {
             )
         io { CoachingStore(app).saveExercise(legacy) }
         val ids = mutableSetOf<String>()
-        StrengthExercise.MeasurementProfile.values().forEach { profile ->
+        StrengthExercise.MeasurementProfile.definitions().forEach { profile ->
             var created: String? = null
             compose.runOnIdle {
                 model.createCustom(

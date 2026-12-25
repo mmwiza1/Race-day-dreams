@@ -153,5 +153,8 @@ internal object SchemaStatements {
             listOf(
                 "CREATE TABLE strength_goals (id TEXT PRIMARY KEY NOT NULL, status TEXT NOT NULL CHECK(status IN ('ACTIVE','PAUSED','COMPLETED','ARCHIVED')), payload TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 524288))"
             ),
+            listOf(
+                "CREATE TABLE workout_structures (id TEXT PRIMARY KEY NOT NULL, payload TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 262144))"
+            ),
         )
 }

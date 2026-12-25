@@ -807,7 +807,7 @@ private fun CustomExerciseDialog(
                     horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
                     verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
                 ) {
-                    StrengthExercise.MeasurementProfile.values().forEach { value ->
+                    StrengthExercise.MeasurementProfile.definitions().forEach { value ->
                         CoachFilterChip(
                             selected = profile == value.name,
                             onClick = { profile = value.name },

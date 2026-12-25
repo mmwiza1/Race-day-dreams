@@ -11,7 +11,8 @@ import org.racedaydreams.domain.time.ZoneOffset
  * Today, the Strength dashboard, Progress and per-exercise analytics all read new bests through
  * this object so their counts cannot disagree.
  * - Only a **headline** record ([StrengthRecords.headline]: heaviest load, bodyweight repetitions,
- *   duration, distance) is a new PB. Estimates and repetition-specific records are detail.
+ *   duration, distance, and since 0.34 efforts over one exact distance or time) is a new PB.
+ *   Estimates and repetition-specific records are detail.
  * - Only an **improvement** counts: the first point of a history is a starting record, not a PB.
  * - Successive better sets of one history in one workout are one new PB, reported with the best
  *   value of that workout.
@@ -78,12 +79,14 @@ object StrengthAchievements {
                 val key = point.key() ?: continue
                 if (!counts(key.kind())) continue
                 val current = top[key]
-                if (current == null || point.value() > current.value()) top[key] = point
+                if (current == null || better(key, point.value(), current.value())) top[key] = point
             }
             for ((key, point) in top) {
                 val earlier = best[key]
-                if (earlier != null && point.value() > earlier) out += Achievement(point, earlier)
-                if (earlier == null || point.value() > earlier) best[key] = point.value()
+                if (earlier != null && better(key, point.value(), earlier))
+                    out += Achievement(point, earlier)
+                if (earlier == null || better(key, point.value(), earlier))
+                    best[key] = point.value()
             }
             index = end
         }
@@ -97,6 +100,9 @@ object StrengthAchievements {
         start: LocalDate,
         end: LocalDate,
     ): List<Achievement> = all(points).filter { dated(it, start, end) }
+
+    private fun better(key: StrengthRecords.Key, value: Double, than: Double): Boolean =
+        StrengthRecords.better(key.kind(), value, than)
 
     private fun dated(achievement: Achievement, start: LocalDate, end: LocalDate): Boolean {
         val date = achievement.date() ?: return false
@@ -163,7 +169,8 @@ object StrengthAchievements {
         for (point in StrengthRecords.progression(earlier, startedAt)) {
             val key = point.key() ?: continue
             if (!StrengthRecords.headline(key.kind())) continue
-            if (point.value() > (best[key] ?: 0.0)) best[key] = point.value()
+            val current = best[key]
+            if (current == null || better(key, point.value(), current)) best[key] = point.value()
         }
         return best
     }
@@ -199,7 +206,7 @@ object StrengthAchievements {
         }
         return top.mapNotNull { (key, point) ->
             val previous = earlierBests[key]
-            if (previous != null && point.value() <= previous) null
+            if (previous != null && !better(key, point.value(), previous)) null
             else Recognition(point, previous)
         }
     }

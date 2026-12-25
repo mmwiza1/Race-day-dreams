@@ -379,7 +379,7 @@ public final class GymExecutionRepositoryTest extends AndroidTestCase {
         rejects(() -> gym.favouriteWorkouts(0));
         rejects(() -> gym.favouriteWorkouts(51));
         rejects(() -> gym.favouriteWorkouts(1, -1));
-        rejects(() -> gym.recentActual(21));
+        rejects(() -> gym.recentActual(101));
         assertTrue(gym.unfinished().isEmpty());
     }
 

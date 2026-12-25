@@ -774,7 +774,14 @@ object ExerciseMetadataCatalog {
             areas(UPPER_BACK, LATS),
             areas(BICEPS, TRUNK),
             BEGINNER_FRIENDLY,
-            setup(DUMBBELLS, BENCH),
+            // 0.34: one kettlebell works the same way, and a chair that cannot slide supports the
+            // hand, so people without a bench still have a supported row.
+            alternatives(
+                set(DUMBBELLS, BENCH),
+                set(KETTLEBELLS, BENCH),
+                set(DUMBBELLS, STABLE_CHAIR),
+                set(KETTLEBELLS, STABLE_CHAIR),
+            ),
             UNILATERAL,
         )
         define(

@@ -152,6 +152,41 @@ class SharedStrengthGenerationCoordinatorTest {
             assertNull(f.programmes.currentReference())
         }
 
+    /** 0.34: conditioning is added only when asked, is saved, and keeps its blocks when edited. */
+    private fun goal(now: org.racedaydreams.domain.time.Instant) =
+        StrengthGoal(
+            "goal",
+            StrengthGoalKind.LOAD_AND_REPETITIONS,
+            StrengthGoalTarget.Performance("bench-press", 80.0, ExerciseConventions.Load.TOTAL, 8),
+            StrengthGoal.Priority.PRIMARY,
+            now,
+            ZoneOffset.UTC,
+        )
+
+    @Test
+    fun anActiveGoalStillGetsAProgramme() = fixture { f ->
+        SqliteStrengthGoals(f.db).save(goal(now), now)
+        assertTrue(generate(f).programme().workouts().isNotEmpty())
+    }
+
+    @Test
+    fun conditioningIsAddedOnRequestAndSurvivesSavingAndEditing() = fixture { f ->
+        val plain = generate(f)
+        assertTrue(plain.programme().workouts().none { it.definition().structure() != null })
+        val added = command(f) { f.model.addConditioning(ConditioningCoach.Objective.GENERAL) }
+        assertNull(added.error)
+        val saved = f.drafts.get(plain.id())!!
+        assertEquals(added.draft, saved)
+        val workout = saved.programme().workouts().first { it.definition().structure() != null }
+        val blocks = workout.definition().structure()!!.blocks
+        val slot = workout.definition().slots().first()
+        val edited = command(f) { f.model.removeSlot(workout.id(), slot.id()) }
+        assertNull(edited.error)
+        val after = edited.draft!!.programme().workouts().first { it.id() == workout.id() }
+        assertEquals(blocks.map { it.id }, after.definition().structure()!!.blocks.map { it.id })
+        assertTrue(after.definition().slots().none { it.id() == slot.id() })
+    }
+
     @Test
     fun futureTargetEditsRequireFreshActivationAndRetainPreviousPrescriptionWithoutActuals() =
         fixture { f ->

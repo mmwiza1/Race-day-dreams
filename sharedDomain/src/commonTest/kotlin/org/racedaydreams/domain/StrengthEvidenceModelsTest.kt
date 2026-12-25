@@ -38,7 +38,7 @@ class StrengthEvidenceModelsTest {
 
     @Test
     fun allMeasurementModalitiesRetainActualEvidenceAndProfileValidation() {
-        for (profile in MeasurementProfile.values()) {
+        for (profile in MeasurementProfile.definitions()) {
             val exercise =
                 StrengthExercise(
                     "retained",

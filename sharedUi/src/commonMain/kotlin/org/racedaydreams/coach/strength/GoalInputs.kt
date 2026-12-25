@@ -82,8 +82,14 @@ internal class GoalInputs(
         else StrengthGoalCoaching.today(goals, history(), planned, context(nearby))
     }
 
+    /** 0.34: the same facts for a suggested conditioning workout. */
+    fun conditioning(
+        nearby: List<org.racedaydreams.domain.recovery.HybridCoordination.Session>
+    ): ConditioningCoach.Context =
+        ConditioningCoach.Context.of(context(nearby), history(), policy())
+
     private companion object {
-        /** Enough for eight weeks of near-daily training, the window goals compare. */
-        const val HISTORY = 100
+        /** The most storage gives, and never more than it allows. */
+        const val HISTORY = org.racedaydreams.storage.RECENT_LIMIT
     }
 }

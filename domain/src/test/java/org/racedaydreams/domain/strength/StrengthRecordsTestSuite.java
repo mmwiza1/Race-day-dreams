@@ -118,7 +118,18 @@ public final class StrengthRecordsTestSuite {
                                                                 "heavy", 0, 40, null, false, null,
                                                                 30.0)))),
                                 NOW));
-        eq(2, carries.size());
+        // Two distances at their own loads and, since 0.34, two loads over their own distances.
+        eq(4, carries.size());
+        eq(
+                2L,
+                carries.stream()
+                        .filter(p -> p.key().kind() == StrengthRecords.Kind.DISTANCE)
+                        .count());
+        eq(
+                2L,
+                carries.stream()
+                        .filter(p -> p.key().kind() == StrengthRecords.Kind.LOAD_FOR_DISTANCE)
+                        .count());
         check(carries.stream().noneMatch(StrengthRecords.Point::estimated));
         var body = ExerciseCatalog.definition("push-up").exercise();
         var bw =

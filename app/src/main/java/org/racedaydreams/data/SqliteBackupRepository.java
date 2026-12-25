@@ -198,6 +198,7 @@ public final class SqliteBackupRepository extends SqliteStoreAccess implements B
             out.put("climbing", AndroidClimbingBackup.exportData(db));
             out.put("season", AndroidSeasonBackup.exportData(db));
             out.put("strengthGoals", AndroidStrengthGoals.exportData(db));
+            out.put("structureTemplates", AndroidStructureTemplates.exportData(db));
             db.setTransactionSuccessful();
             return out;
         } catch (JSONException e) {
@@ -254,7 +255,8 @@ public final class SqliteBackupRepository extends SqliteStoreAccess implements B
             JSONObject support,
             org.racedaydreams.storage.ClimbingArchiveJson.Snapshot climbing,
             org.racedaydreams.storage.SeasonArchiveJson.Snapshot season,
-            org.racedaydreams.domain.strength.StrengthGoals goals) {}
+            org.racedaydreams.domain.strength.StrengthGoals goals,
+            List<org.racedaydreams.domain.strength.StructureTemplate> structures) {}
 
     private record SourceKey(String provider, String recordId) {}
 
@@ -491,8 +493,10 @@ public final class SqliteBackupRepository extends SqliteStoreAccess implements B
                     AndroidSeasonBackup.validate(
                             data.has("season") ? data.getJSONObject("season") : null),
                     AndroidStrengthGoals.validate(
-                            data.has("strengthGoals")
-                                    ? data.getJSONObject("strengthGoals")
+                            data.has("strengthGoals") ? data.getJSONObject("strengthGoals") : null),
+                    AndroidStructureTemplates.validate(
+                            data.has("structureTemplates")
+                                    ? data.getJSONObject("structureTemplates")
                                     : null));
         } catch (JSONException | java.time.DateTimeException e) {
             throw FeatureJson.invalid(e);
@@ -652,6 +656,7 @@ public final class SqliteBackupRepository extends SqliteStoreAccess implements B
             AndroidClimbingBackup.restore(db, snapshot.climbing());
             AndroidSeasonBackup.restore(db, snapshot.season(), snapshot.profile());
             AndroidStrengthGoals.restore(db, snapshot.goals());
+            AndroidStructureTemplates.restore(db, snapshot.structures());
             SupportStore.restore(db, snapshot.support());
             Release08Store.restore(db, data.optJSONObject("release08"));
             RecordingStore.restoreRetainedSamples(db);

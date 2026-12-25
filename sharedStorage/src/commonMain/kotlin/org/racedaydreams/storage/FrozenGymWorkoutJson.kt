@@ -35,10 +35,22 @@ object FrozenGymWorkoutJson {
         put("createdAt", workout.createdAt().toString())
         put("title", workout.title())
         put("slots", slots(workout.slots()))
+        workout.structure()?.let {
+            put(WorkoutStructureJson.STRUCTURE, WorkoutStructureJson.structure(it))
+        }
     }
 
     internal fun decode(row: JsonObject): GymWorkoutDefinition {
-        fields(row, "version", "id", "revision", "createdAt", "title", "slots")
+        WorkoutStructureJson.fieldsWith(
+            row,
+            setOf(WorkoutStructureJson.STRUCTURE),
+            "version",
+            "id",
+            "revision",
+            "createdAt",
+            "title",
+            "slots",
+        )
         version(row, GymWorkoutDefinition.FORMAT_VERSION)
         return GymWorkoutDefinition(
             text(row, "id", 256),
@@ -46,6 +58,9 @@ object FrozenGymWorkoutJson {
             StoredInstant.parse(text(row, "createdAt", 64)),
             text(row, "title", 120),
             readSlots(array(row, "slots", 100)),
+            if (WorkoutStructureJson.STRUCTURE in row)
+                WorkoutStructureJson.readStructure(child(row, WorkoutStructureJson.STRUCTURE))
+            else null,
         )
     }
 
@@ -116,11 +131,15 @@ object FrozenGymWorkoutJson {
         )
         put("restSeconds", target.restSeconds()?.let { JsonPrimitive(it) } ?: JsonNull)
         put("referenceLoadKg", StoredJson.nullable(target.referenceLoadKg()))
+        target.calories()?.let { put(WorkoutStructureJson.CALORIES, it) }
+        if (target.ladder().isNotEmpty())
+            put(WorkoutStructureJson.LADDER, WorkoutStructureJson.ladder(target.ladder()))
     }
 
     private fun readTarget(row: JsonObject): GymWorkoutDefinition.Target {
-        fields(
+        WorkoutStructureJson.fieldsWith(
             row,
+            setOf(WorkoutStructureJson.CALORIES, WorkoutStructureJson.LADDER),
             "sets",
             "minimumReps",
             "maximumReps",
@@ -150,6 +169,11 @@ object FrozenGymWorkoutJson {
             effort,
             nullableInteger(row, "restSeconds"),
             nullableNumber(row, "referenceLoadKg"),
+            if (WorkoutStructureJson.CALORIES in row) integer(row, WorkoutStructureJson.CALORIES)
+            else null,
+            if (WorkoutStructureJson.LADDER in row)
+                WorkoutStructureJson.readLadder(array(row, WorkoutStructureJson.LADDER, 30))
+            else emptyList(),
         )
     }
 }
