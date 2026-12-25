@@ -26,6 +26,8 @@ data class HealthExportWorkout(
     val distanceMetres: Double? = null,
     val indoor: Boolean = false,
     val typedIn: Boolean = false,
+    /** 0.35: runs and stations in one workout. It is written once, as one mixed workout. */
+    val mixed: Boolean = false,
 ) {
     init {
         require(HealthExports.owns(id) && end.isAfter(start))
@@ -33,7 +35,9 @@ data class HealthExportWorkout(
 
     /** Changes only when something that is written changes. */
     val fingerprint: String
-        get() = "$start|$end|$offsetSeconds|${distanceMetres ?: "-"}|$indoor|$typedIn"
+        get() =
+            "$start|$end|$offsetSeconds|${distanceMetres ?: "-"}|$indoor|$typedIn" +
+                if (mixed) "|mixed" else ""
 }
 
 data class HealthExportRecord(
@@ -99,9 +103,27 @@ object HealthExports {
             run.source().provider() == "manual",
         )
 
-    fun strength(sessions: List<StrengthSession>): List<HealthExportWorkout> =
+    /**
+     * One record for each workout. A mixed workout that was also recorded as a run is already in
+     * the health app as that run, so it is not written a second time over the same minutes.
+     */
+    fun strength(
+        sessions: List<StrengthSession>,
+        runs: List<ActivityRecord> = emptyList(),
+    ): List<HealthExportWorkout> =
         sessions
             .filter { it.duration().getSeconds() > 0 }
+            .filter { session ->
+                !mixed(session) ||
+                    runs.none { run ->
+                        val start = session.startedAt().getEpochSecond()
+                        val length = session.duration().getSeconds()
+                        val shared =
+                            minOf(run.end().getEpochSecond(), start + length) -
+                                maxOf(run.start().getEpochSecond(), start)
+                        shared * 2 > length
+                    }
+            }
             .map {
                 HealthExportWorkout(
                     strengthId(it.id()),
@@ -109,8 +131,14 @@ object HealthExports {
                     it.startedAt(),
                     after(it.startedAt(), it.duration().getSeconds()),
                     it.offset().getTotalSeconds(),
+                    mixed = mixed(it),
                 )
             }
+
+    private fun mixed(session: StrengthSession): Boolean =
+        session.exercises().any {
+            org.racedaydreams.domain.hyrox.RunSegment.matches(it.exercise().id())
+        }
 
     fun climbs(sessions: List<ClimbingSession>): List<HealthExportWorkout> =
         sessions

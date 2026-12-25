@@ -309,7 +309,8 @@ internal class StrengthFormat(
             StrengthRecords.Kind.DURATION -> StrengthMeasurementPolicy.duration(value.toLong())
             StrengthRecords.Kind.DISTANCE -> "${decimal(value)} m"
             StrengthRecords.Kind.ESTIMATED_ONE_REP_MAX -> "~${mass(value)}"
-            StrengthRecords.Kind.FASTEST_DISTANCE ->
+            StrengthRecords.Kind.FASTEST_DISTANCE,
+            StrengthRecords.Kind.FASTEST_REPETITIONS ->
                 StrengthMeasurementPolicy.duration(value.toLong())
             StrengthRecords.Kind.DISTANCE_IN_TIME -> "${decimal(value)} m"
             StrengthRecords.Kind.REPETITIONS_IN_TIME -> plural(value.toInt(), "repetition")
@@ -1642,7 +1643,8 @@ private fun shortRecordTitle(point: StrengthRecords.Point, format: StrengthForma
         StrengthRecords.Kind.BODYWEIGHT_REPETITIONS -> "Most repetitions"
         StrengthRecords.Kind.DURATION -> "Longest hold"
         StrengthRecords.Kind.DISTANCE -> "Furthest"
-        StrengthRecords.Kind.FASTEST_DISTANCE -> "Fastest ${format.records.over(point.key()!!)}"
+        StrengthRecords.Kind.FASTEST_DISTANCE,
+        StrengthRecords.Kind.FASTEST_REPETITIONS -> "Fastest ${format.records.over(point.key()!!)}"
         StrengthRecords.Kind.DISTANCE_IN_TIME -> "Furthest in ${format.records.over(point.key()!!)}"
         StrengthRecords.Kind.REPETITIONS_IN_TIME ->
             "Most reps in ${format.records.over(point.key()!!)}"

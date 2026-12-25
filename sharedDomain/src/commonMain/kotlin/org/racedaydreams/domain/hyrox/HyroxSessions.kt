@@ -25,10 +25,21 @@ object RunSegment {
             StrengthExercise.MeasurementProfile.DISTANCE,
         )
 
+    /** The same run, prescribed and recorded by time. Its distance may be added. */
+    val timed =
+        StrengthExercise(
+            ID,
+            "Run",
+            StrengthExercise.Region.LOWER,
+            StrengthExercise.Mode.BODYWEIGHT,
+            false,
+            StrengthExercise.MeasurementProfile.DURATION,
+        )
+
     @JvmStatic fun matches(exerciseId: String?): Boolean = exerciseId == ID
 
     /** The app's own definition, unchanged: storage accepts nothing else under this identity. */
-    @JvmStatic fun isRun(value: StrengthExercise?): Boolean = value == exercise
+    @JvmStatic fun isRun(value: StrengthExercise?): Boolean = value == exercise || value == timed
 }
 
 /** Stored with each block of a workout, so a session's kind is never guessed from its title. */

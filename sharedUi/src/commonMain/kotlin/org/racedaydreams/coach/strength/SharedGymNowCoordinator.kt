@@ -77,6 +77,16 @@ data class RoundEntry(
     val skipped: Boolean = false,
 )
 
+/** 0.35: the result of one run or station being entered or corrected. */
+data class PartEntry(
+    val blockId: String,
+    val round: Int,
+    val row: RoundEntry,
+    /** When the part ended, from the start of the block. Null while correcting an older one. */
+    val endedMillis: Long?,
+    val outcome: BlockPart.Outcome = BlockPart.Outcome.COMPLETED,
+)
+
 data class GymNowState(
     val restPreferences: GymRestTimer.Preferences = GymRestTimer.Preferences.defaults(),
     val restTimer: GymRestTimer? = null,
@@ -129,6 +139,8 @@ data class GymNowState(
     val structures: List<StructureTemplate> = emptyList(),
     /** 0.34: the round being recorded in the current block. */
     val round: List<RoundEntry>? = null,
+    /** 0.35: the run or station whose result is being entered. */
+    val part: PartEntry? = null,
     val cues: BlockCues = BlockCues(),
 )
 
@@ -1439,48 +1451,42 @@ class SharedGymNowCoordinator(
         val row =
             mutable.value.view?.observed()?.actualSets()?.firstOrNull { it.actual().id() == setId }
                 ?: return
+        mutable.update { it.copy(editingSetId = setId, form = formOf(row)) }
+    }
+
+    /** A saved result as it was typed. */
+    private fun formOf(row: GymExecutionSet): GymSetDraft {
         val set = row.actual()
         val unit = mutable.value.massUnit
         val profile = row.exercise().measurement()
-        mutable.update {
-            it.copy(
-                editingSetId = setId,
-                form =
-                    GymSetDraft(
-                        id = set.id(),
-                        kilograms =
-                            if (profile.usesLoad() && set.kilograms() > 0)
-                                org.racedaydreams.domain.presentation.MassText.number(
-                                    set.kilograms(),
-                                    unit,
-                                )
-                            else "",
-                        repetitions = if (profile.usesReps()) set.reps().toString() else "",
-                        seconds = set.durationSeconds()?.toString().orEmpty(),
-                        metres =
-                            set.distanceMetres()
-                                ?.let {
-                                    org.racedaydreams.domain.presentation.StrengthPrescriptionText
-                                        .number(it)
-                                }
-                                .orEmpty(),
-                        effort =
-                            (set.repetitionsInReserve() ?: set.rpe())
-                                ?.let {
-                                    org.racedaydreams.domain.presentation.StrengthPrescriptionText
-                                        .number(it)
-                                }
-                                .orEmpty(),
-                        rir = set.repetitionsInReserve() != null,
-                        warmUp = set.warmUp(),
-                        setting = set.setting().orEmpty(),
-                        dropSet = set.dropSet(),
-                        loadBasis = set.loadBasis()?.name.orEmpty(),
-                        configuration = set.configuration(),
-                        measures = MeasureDraft.of(set.measures()),
-                    ),
-            )
-        }
+        return GymSetDraft(
+            id = set.id(),
+            kilograms =
+                if (profile.usesLoad() && set.kilograms() > 0)
+                    org.racedaydreams.domain.presentation.MassText.number(set.kilograms(), unit)
+                else "",
+            repetitions = if (profile.usesReps()) set.reps().toString() else "",
+            seconds = set.durationSeconds()?.toString().orEmpty(),
+            metres =
+                set.distanceMetres()
+                    ?.let {
+                        org.racedaydreams.domain.presentation.StrengthPrescriptionText.number(it)
+                    }
+                    .orEmpty(),
+            effort =
+                (set.repetitionsInReserve() ?: set.rpe())
+                    ?.let {
+                        org.racedaydreams.domain.presentation.StrengthPrescriptionText.number(it)
+                    }
+                    .orEmpty(),
+            rir = set.repetitionsInReserve() != null,
+            warmUp = set.warmUp(),
+            setting = set.setting().orEmpty(),
+            dropSet = set.dropSet(),
+            loadBasis = set.loadBasis()?.name.orEmpty(),
+            configuration = set.configuration(),
+            measures = MeasureDraft.of(set.measures()),
+        )
     }
 
     /** 0.28 UX26-032: leaves correction without changing the saved set. */
@@ -1516,7 +1522,7 @@ class SharedGymNowCoordinator(
             outcome,
             optionalWhole(partialRepetitions, "repetitions of the unfinished round"),
         )
-        mutable.update { it.copy(round = null) }
+        mutable.update { it.copy(round = null, part = null) }
     }
 
     private fun openBlock(): BlockProgress =
@@ -1652,12 +1658,203 @@ class SharedGymNowCoordinator(
                             if (!profile.usesCalories()) ""
                             else target?.calories()?.toString().orEmpty(),
                         sledIncluded = last?.measures()?.sledIncluded,
+                        target = MeasureDraft.of(last?.measures()).target,
+                        source = last?.measures()?.distanceSource,
                     ),
                 setting = last?.setting().orEmpty(),
                 loadBasis = last?.loadBasis()?.name.orEmpty(),
                 configuration = last?.configuration(),
             )
     }
+
+    /** 0.35: starts the next run or station. Its time runs from this moment. */
+    fun startPart(step: BlockParts.Step) = command {
+        coordinator.startPart(step.slotId, step.round)
+    }
+
+    fun skipPart(step: BlockParts.Step) = command { coordinator.skipPart(step.slotId, step.round) }
+
+    /** 0.35: a part started or left out by mistake comes next again. */
+    fun undoPart(step: BlockParts.Step) = command { coordinator.undoPart(step.slotId, step.round) }
+
+    fun restBetweenParts() = command { coordinator.startRest() }
+
+    /**
+     * 0.35: the part in progress as one tap would save it, without its time. Null while something
+     * only the athlete knows is missing.
+     */
+    fun readyPart(): RoundEntry? {
+        val row = currentPart()?.second ?: return null
+        val load =
+            !row.exercise.measurement().usesLoad() ||
+                row.exercise.mode() == StrengthExercise.Mode.BODYWEIGHT ||
+                row.form.kilograms.isNotBlank()
+        return row.takeIf {
+            load &&
+                runCatching { gymDraftSet(it.exercise, it.form, mutable.value.massUnit) }.isSuccess
+        }
+    }
+
+    private fun currentPart(): Pair<BlockPart, RoundEntry>? {
+        val execution = mutable.value.view?.observed() ?: return null
+        val part =
+            execution.openBlock()?.segments?.lastOrNull {
+                it.endMillis == null && it.slotId != null
+            } ?: return null
+        val slot = execution.slots().firstOrNull { it.id() == part.slotId } ?: return null
+        val done = execution.actualSets().filter { it.slotId() == part.slotId }
+        // A run is the same distance as another run of the workout, so its source carries over.
+        val last =
+            done.lastOrNull()
+                ?: execution.actualSets().lastOrNull {
+                    BlockParts.isRun(slot) && it.exercise() == slot.exercise()
+                }
+        return part to
+            RoundEntry(
+                slot.id(),
+                slot.exercise(),
+                roundForm(slot, last?.actual(), part.round, mutable.value.massUnit),
+            )
+    }
+
+    /** The measured time belongs to the result unless the athlete typed another one. */
+    private fun timed(row: RoundEntry, part: BlockPart, endedMillis: Long): RoundEntry {
+        val seconds = ((endedMillis - part.startMillis) / 1000).coerceAtLeast(1)
+        val form = row.form
+        return row.copy(
+            form =
+                if (row.exercise.measurement().usesDuration())
+                    form.copy(seconds = seconds.toString())
+                else
+                    form.copy(
+                        measures =
+                            form.measures.copy(
+                                time =
+                                    org.racedaydreams.domain.presentation.WorkoutBlockText.clock(
+                                        seconds * 1000
+                                    )
+                            )
+                    )
+        )
+    }
+
+    private fun blockMillis(): Long {
+        val execution = requireNotNull(coordinator.observe().observed())
+        return openBlock().elapsedMillis(execution.activeMillis())
+    }
+
+    /** 0.35: the part was done as shown. Saves the result with the time until now. */
+    fun confirmPart(row: RoundEntry) {
+        val part = currentPart()?.first ?: return
+        command {
+            val ended = blockMillis()
+            coordinator.finishPart(
+                result(timed(row, part, ended)),
+                BlockPart.Outcome.COMPLETED,
+                ended,
+            )
+        }
+    }
+
+    /** Reads the clock once, as the visible workout does every second. */
+    internal fun observeNow() = command { coordinator.observe() }
+
+    /** 0.35: stops the clock of the part and opens its result. Nothing is saved until confirmed. */
+    fun openPart() {
+        val (part, row) = currentPart() ?: return
+        val execution = mutable.value.view?.observed() ?: return
+        val open = execution.openBlock() ?: return
+        val ended = open.elapsedMillis(execution.activeMillis())
+        mutable.update {
+            it.copy(
+                error = null,
+                part = PartEntry(open.blockId, part.round, timed(row, part, ended), ended),
+            )
+        }
+    }
+
+    /** 0.35: opens a finished part, to correct what was recorded or add what was not. */
+    fun correctPart(blockId: String, step: BlockParts.Step) {
+        val execution = mutable.value.view?.observed() ?: return
+        val part =
+            execution
+                .blocks()
+                .firstOrNull { it.blockId == blockId }
+                ?.segments
+                ?.firstOrNull { it.slotId == step.slotId && it.round == step.round } ?: return
+        val slot = execution.slots().firstOrNull { it.id() == step.slotId } ?: return
+        val saved = execution.actualSets().firstOrNull { it.actual().id() == part.setId }
+        val row =
+            if (saved != null) RoundEntry(step.slotId, saved.exercise(), formOf(saved))
+            else
+                timed(
+                    RoundEntry(
+                        step.slotId,
+                        slot.exercise(),
+                        roundForm(slot, null, step.round, mutable.value.massUnit),
+                    ),
+                    part,
+                    part.endMillis ?: return,
+                )
+        mutable.update {
+            it.copy(
+                error = null,
+                part =
+                    PartEntry(
+                        blockId,
+                        step.round,
+                        row,
+                        null,
+                        part.outcome ?: BlockPart.Outcome.COMPLETED,
+                    ),
+            )
+        }
+    }
+
+    fun changePart(entry: PartEntry) {
+        if (!mutable.value.busy) mutable.update { it.copy(part = entry) }
+    }
+
+    fun closePart() {
+        if (!mutable.value.busy) mutable.update { it.copy(part = null) }
+    }
+
+    /** 0.35: saves the entered result, or only that the part was cut short. */
+    fun savePart() {
+        val entry = mutable.value.part ?: return
+        command(onSuccess = { mutable.update { it.copy(part = null) } }) {
+            if (entry.endedMillis != null)
+                coordinator.finishPart(
+                    if (entry.row.skipped) null else result(entry.row),
+                    if (entry.row.skipped) BlockPart.Outcome.PARTIAL else entry.outcome,
+                    entry.endedMillis,
+                )
+            else {
+                val saved =
+                    coordinator.view().observed()?.actualSets()?.firstOrNull {
+                        it.actual().id() == entry.row.form.id
+                    }
+                coordinator.correctPart(
+                    entry.blockId,
+                    entry.row.slotId,
+                    entry.round,
+                    result(entry.row, saved?.actual()),
+                    entry.outcome,
+                )
+            }
+        }
+    }
+
+    private fun result(row: RoundEntry, original: StrengthSession.SetEntry? = null) =
+        GymExecutionSet(
+            row.slotId,
+            row.exercise,
+            try {
+                gymDraftSet(row.exercise, row.form, mutable.value.massUnit, original)
+            } catch (wrong: IllegalArgumentException) {
+                throw IllegalArgumentException("${row.exercise.name()}: ${wrong.message}")
+            },
+        )
 
     fun changeRound(entry: RoundEntry) {
         if (mutable.value.busy) return
@@ -1678,23 +1875,7 @@ class SharedGymNowCoordinator(
     private fun saveRound(rows: List<RoundEntry>) {
         val unit = mutable.value.massUnit
         command(onSuccess = { mutable.update { it.copy(round = null) } }) {
-            coordinator.saveRound(
-                rows
-                    .filterNot { it.skipped }
-                    .map {
-                        GymExecutionSet(
-                            it.slotId,
-                            it.exercise,
-                            try {
-                                gymDraftSet(it.exercise, it.form, unit)
-                            } catch (wrong: IllegalArgumentException) {
-                                throw IllegalArgumentException(
-                                    "${it.exercise.name()}: ${wrong.message}"
-                                )
-                            },
-                        )
-                    }
-            )
+            coordinator.saveRound(rows.filterNot { it.skipped }.map { result(it) })
         }
     }
 
@@ -1733,7 +1914,7 @@ class SharedGymNowCoordinator(
                         setting = draft.setting,
                         loadBasis = draft.loadBasis,
                         configuration = draft.configuration,
-                        measures = MeasureDraft(sledIncluded = draft.measures.sledIncluded),
+                        measures = draft.measures.equipment(),
                     )
             saveForm(formKey, clean)
             mutable.update { it.copy(form = clean) }
@@ -2520,7 +2701,7 @@ class SharedGymNowCoordinator(
     private fun readForm(slotId: String): GymSetDraft {
         val values = retained.strings("gym.form.$slotId") ?: return newForm()
         // Keep both prior draft shapes readable. The twelfth value is optional on older drafts.
-        return if (values.size == 8 || values.size == 11 || values.size == 12 || values.size == 17)
+        return if (values.size in setOf(8, 11, 12, 17, 18, 19))
             GymSetDraft(
                 values[0],
                 values[1],

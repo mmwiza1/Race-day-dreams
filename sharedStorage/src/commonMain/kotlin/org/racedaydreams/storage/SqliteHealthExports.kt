@@ -34,10 +34,12 @@ class SqliteHealthExports(private val database: SqlDatabase, private val now: ()
         )
 
     /** Every finished workout that may be written; imported ones are never among them. */
-    fun workouts(): List<HealthExportWorkout> =
-        HealthExports.runs(SqliteActivities(database, now).activitySummaries()) +
-            HealthExports.strength(SqliteCoachSnapshotReads(database, now).strength()) +
+    fun workouts(): List<HealthExportWorkout> {
+        val runs = SqliteActivities(database, now).activitySummaries()
+        return HealthExports.runs(runs) +
+            HealthExports.strength(SqliteCoachSnapshotReads(database, now).strength(), runs) +
             HealthExports.climbs(SqliteClimbing(database).sessions())
+    }
 
     companion object {
         /** Part of deleting a workout here, so the health app's copy cannot be forgotten. */

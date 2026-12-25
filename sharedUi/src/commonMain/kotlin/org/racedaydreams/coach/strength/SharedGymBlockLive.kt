@@ -39,7 +39,9 @@ internal fun LiveBlocks(
     val open = execution.openBlock()
     val block = plan.block(open?.blockId)
     if (open != null && block != null) {
-        OpenBlock(model, state, execution, plan, block, open, enabled, onCue)
+        if (BlockParts.applies(block, execution.slots()))
+            OpenParts(model, state, execution, plan, block, open, enabled)
+        else OpenBlock(model, state, execution, plan, block, open, enabled, onCue)
         return
     }
     val waiting = plan.blocks.filter { b -> execution.blocks().none { it.blockId == b.id } }
@@ -82,7 +84,7 @@ internal fun LiveBlocks(
 
 /** What is done and what is still to come. */
 @Composable
-private fun BlockOverview(execution: GymExecution, plan: WorkoutStructure) {
+internal fun BlockOverview(execution: GymExecution, plan: WorkoutStructure) {
     if (plan.blocks.size < 2) return
     WhyDetails("All blocks") {
         plan.blocks.forEachIndexed { index, block ->
@@ -104,7 +106,7 @@ private fun BlockOverview(execution: GymExecution, plan: WorkoutStructure) {
     }
 }
 
-private fun stationLine(
+internal fun stationLine(
     slot: GymWorkoutDefinition.Slot,
     block: WorkoutBlock,
     done: Int,
@@ -377,7 +379,7 @@ private fun OpenBlock(
 }
 
 /** What one tap will save for an exercise, in the athlete's own unit. */
-private fun savedLine(row: RoundEntry, state: GymNowState): String {
+internal fun savedLine(row: RoundEntry, state: GymNowState): String {
     val form = row.form
     return row.exercise.name() +
         " " +
@@ -459,18 +461,21 @@ private fun IntervalRow(
 }
 
 @Composable
-private fun EndBlockDialog(
+internal fun EndBlockDialog(
     block: WorkoutBlock,
     timeUp: Boolean,
     onDismiss: () -> Unit,
+    /** Whether repetitions of an unfinished round can be entered. */
+    partial: Boolean = true,
     onEnd: (BlockOutcome, String) -> Unit,
 ) {
     var repetitions by rememberSaveable { mutableStateOf("") }
     val rounds =
-        block.kind == WorkoutBlock.Kind.AMRAP ||
-            block.kind == WorkoutBlock.Kind.TIMED ||
-            block.kind == WorkoutBlock.Kind.FOR_TIME ||
-            block.kind == WorkoutBlock.Kind.ROUNDS
+        partial &&
+            (block.kind == WorkoutBlock.Kind.AMRAP ||
+                block.kind == WorkoutBlock.Kind.TIMED ||
+                block.kind == WorkoutBlock.Kind.FOR_TIME ||
+                block.kind == WorkoutBlock.Kind.ROUNDS)
     val outcomes =
         when {
             timeUp &&
@@ -519,12 +524,78 @@ private fun EndBlockDialog(
     )
 }
 
+/** What was done in one effort. Shared by a round and by a single run or station. */
+@Composable
+internal fun EntryFields(
+    row: RoundEntry,
+    state: GymNowState,
+    enabled: Boolean,
+    /** Also offers the added measurements of an exercise counted in repetitions. */
+    everything: Boolean = false,
+    onChange: (RoundEntry) -> Unit,
+) {
+    val profile = row.exercise.measurement()
+    val symbol = MassText.symbol(state.massUnit)
+    fun change(form: GymSetDraft) = onChange(row.copy(form = form))
+    if (profile.usesLoad() && row.exercise.mode() != StrengthExercise.Mode.BODYWEIGHT)
+        GymActualField(
+            row.form.kilograms,
+            { change(row.form.copy(kilograms = it)) },
+            "Load" +
+                SetDetailsPolicy.loadEntryQualifier(
+                        row.exercise.id(),
+                        row.form.loadBasis,
+                        row.form.configuration,
+                    )
+                    ?.let { ", $it" }
+                    .orEmpty() +
+                " · $symbol",
+            KeyboardType.Decimal,
+            enabled,
+        )
+    if (profile.usesReps())
+        GymActualField(
+            row.form.repetitions,
+            { change(row.form.copy(repetitions = it)) },
+            repetitionsLabel(row.exercise.id()),
+            KeyboardType.Number,
+            enabled,
+        )
+    if (profile.usesDuration())
+        GymActualField(
+            row.form.seconds,
+            { change(row.form.copy(seconds = it)) },
+            "Time · seconds",
+            KeyboardType.Number,
+            enabled,
+        )
+    if (profile.usesDistance())
+        GymActualField(
+            row.form.metres,
+            { change(row.form.copy(metres = it)) },
+            "Distance · metres",
+            KeyboardType.Decimal,
+            enabled,
+        )
+    if (profile.usesCalories())
+        GymActualField(
+            row.form.measures.calories,
+            { change(row.form.copy(measures = row.form.measures.copy(calories = it))) },
+            "Machine calories",
+            KeyboardType.Number,
+            enabled,
+        )
+    if (everything || measuresLead(row.exercise))
+        MeasureFields(row.exercise, row.form.measures, enabled) {
+            change(row.form.copy(measures = it))
+        }
+}
+
 /** Check and save one round. The values are a starting point; only what is saved is recorded. */
 @Composable
 internal fun RoundDialog(model: SharedGymNowCoordinator, state: GymNowState) {
     val rows = state.round ?: return
     val enabled = !state.busy && state.view?.pending() == null
-    val symbol = MassText.symbol(state.massUnit)
     val round = (state.view?.observed()?.openBlock()?.rounds ?: 0) + 1
     AlertDialog(
         onDismissRequest = model::closeRound,
@@ -536,75 +607,13 @@ internal fun RoundDialog(model: SharedGymNowCoordinator, state: GymNowState) {
             ) {
                 state.error?.let { SemanticCard(Tile.Warning) { Text(it) } }
                 rows.forEach { row ->
-                    val profile = row.exercise.measurement()
                     val name = row.exercise.name()
-                    fun change(form: GymSetDraft) = model.changeRound(row.copy(form = form))
                     Text(name, style = MaterialTheme.typography.titleMedium)
                     BlockCheck("Left out this round", row.skipped, enabled) {
                         model.changeRound(row.copy(skipped = it))
                     }
                     if (!row.skipped) {
-                        if (
-                            profile.usesLoad() &&
-                                row.exercise.mode() != StrengthExercise.Mode.BODYWEIGHT
-                        )
-                            GymActualField(
-                                row.form.kilograms,
-                                { change(row.form.copy(kilograms = it)) },
-                                "Load" +
-                                    SetDetailsPolicy.loadEntryQualifier(
-                                            row.exercise.id(),
-                                            row.form.loadBasis,
-                                            row.form.configuration,
-                                        )
-                                        ?.let { ", $it" }
-                                        .orEmpty() +
-                                    " · $symbol",
-                                KeyboardType.Decimal,
-                                enabled,
-                            )
-                        if (profile.usesReps())
-                            GymActualField(
-                                row.form.repetitions,
-                                { change(row.form.copy(repetitions = it)) },
-                                repetitionsLabel(row.exercise.id()),
-                                KeyboardType.Number,
-                                enabled,
-                            )
-                        if (profile.usesDuration())
-                            GymActualField(
-                                row.form.seconds,
-                                { change(row.form.copy(seconds = it)) },
-                                "Time · seconds",
-                                KeyboardType.Number,
-                                enabled,
-                            )
-                        if (profile.usesDistance())
-                            GymActualField(
-                                row.form.metres,
-                                { change(row.form.copy(metres = it)) },
-                                "Distance · metres",
-                                KeyboardType.Decimal,
-                                enabled,
-                            )
-                        if (profile.usesCalories())
-                            GymActualField(
-                                row.form.measures.calories,
-                                {
-                                    change(
-                                        row.form.copy(
-                                            measures = row.form.measures.copy(calories = it)
-                                        )
-                                    )
-                                },
-                                "Machine calories",
-                                KeyboardType.Number,
-                                enabled,
-                            )
-                        if (measuresLead(row.exercise))
-                            MeasureFields(row.exercise, row.form.measures, enabled) {
-                                change(row.form.copy(measures = it))
-                            }
+                        EntryFields(row, state, enabled) { model.changeRound(it) }
                     }
                 }
             }
@@ -627,6 +636,7 @@ internal fun RoundDialog(model: SharedGymNowCoordinator, state: GymNowState) {
 fun WorkoutBlockResults(
     blocks: List<BlockRecord>,
     compared: Map<String, ConditioningAnalytics.Attempt> = emptyMap(),
+    session: StrengthSession? = null,
 ) {
     if (blocks.isEmpty()) return
     Column(
@@ -650,6 +660,11 @@ fun WorkoutBlockResults(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(WorkoutBlockText.result(record), style = MaterialTheme.typography.bodyMedium)
+                session?.let { whole ->
+                    WorkoutBlockText.partTimes(BlockParts.time(record, whole)).forEach {
+                        Text(it, style = MaterialTheme.typography.bodySmall)
+                    }
+                }
                 val attempt = compared[record.block.id]
                 if (attempt?.value != null && (attempt.improvement || attempt.previous == null))
                     SetBadgeText(

@@ -31,6 +31,7 @@ class CriticalJourneysTest {
     private val ids = AtomicInteger()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
     private var seconds = 0L
+    private var process = "process"
 
     private fun now(): Instant = start.plusSeconds(seconds)
 
@@ -81,7 +82,7 @@ class CriticalJourneysTest {
                         (values[key] as? List<*>)?.map { it as String }
                 },
                 scope,
-                { GymExecution.Tick("process", seconds * 1000, now()) },
+                { GymExecution.Tick(process, seconds * 1000, now()) },
                 { GymRestTimer.Clock("boot", seconds * 1000) },
                 { _, _ -> },
                 ::now,
@@ -304,6 +305,189 @@ class CriticalJourneysTest {
         assertEquals(listOf(stored), restored.gym.recentActual(5))
         assertEquals(race, SqliteSeason(restored.db).season().races.single())
         assertEquals(update.programme(), restored.programmes.programme(update.programme().id(), 2))
+    }
+
+    /**
+     * 0.35: runs and stations of the athlete's own workout, one at a time: built, saved, started,
+     * interrupted by a restart, corrected, finished, corrected again afterwards and restored.
+     */
+    @Test
+    fun runsAndStationsAreRecordedOneAtATime() {
+        val app = App()
+        app.act { app.model.refresh() }
+        app.act { app.model.newBuilder() }
+        app.act {
+            app.model.builderAddBlock(WorkoutBlock.Kind.FOR_TIME, WorkoutBlock.Purpose.CONDITIONING)
+        }
+        app.act { app.model.builderTitle("Run and carry") }
+        val made = app.state.builder.structure!!.blocks.single()
+        app.act { app.model.builderChangeBlock(made.copy(rounds = 2, seconds = null)) }
+        fun put(exercise: StrengthExercise, input: GymSlotInput) =
+            app.act {
+                assertTrue(
+                    app.model.builderPutSlot(null, exercise, input, made.id),
+                    app.state.error,
+                )
+            }
+        put(RunSegment.exercise, GymSlotInput(sets = "1", metres = "400"))
+        put(
+            ExerciseCatalog.definition("farmers-carry")!!.exercise(),
+            GymSlotInput(sets = "1", metres = "50", referenceKilograms = "16"),
+        )
+        put(RunSegment.timed, GymSlotInput(sets = "1", seconds = "60"))
+        app.act { app.model.saveBuilderFavourite() }
+        app.act { app.model.startFavourite(app.gym.favourites(10, 0).single()) {} }
+        val block = app.execution.prescription()!!.structure()!!.blocks.single()
+        assertTrue(BlockParts.applies(block, app.execution.slots()))
+        app.open(block)
+        val steps = BlockParts.steps(block)
+        fun next(on: App) = BlockParts.next(block, on.execution.openBlock()!!)!!
+
+        assertNull(app.model.readyPart(), "Nothing is in progress yet")
+        app.act { app.model.startPart(next(app)) }
+        seconds += 120
+        app.act { app.model.confirmPart(app.model.readyPart()!!) }
+        val ran = app.execution.actualSets().single().actual()
+        assertEquals(400.0 to 120L, ran.distanceMetres() to ran.measures()!!.seconds)
+        seconds += 15
+        app.act { app.model.startPart(next(app)) }
+        seconds += 45
+        app.act { app.model.observeNow() }
+        app.model.openPart()
+        val typed = app.state.part!!
+        seconds += 9
+        app.model.changePart(
+            typed.copy(
+                outcome = BlockPart.Outcome.PARTIAL,
+                row = typed.row.copy(form = typed.row.form.copy(metres = "30")),
+            )
+        )
+        app.act { app.model.savePart() }
+        assertNull(app.state.part)
+        app.act { app.model.restBetweenParts() }
+        seconds += 60
+        app.act { app.model.startPart(next(app)) }
+        seconds += 20
+
+        // The phone restarts: another process, an unknown amount of time, nothing completed by it.
+        process = "after-restart"
+        seconds = 5000
+        val again = App(app.db)
+        again.act { again.model.refresh() }
+        again.act { again.model.recover(again.gym.unfinished().single().id()!!) {} }
+        // Nothing counts until the athlete says they are back.
+        seconds += 30
+        again.act { again.model.resume() }
+        val kept = again.execution.openBlock()!!.segments
+        assertEquals(4, kept.size)
+        assertNull(kept.last().endMillis)
+        seconds += 40
+        again.act { again.model.confirmPart(again.model.readyPart()!!) }
+        val timed = again.execution.actualSets().last().actual()
+        assertTrue(timed.durationSeconds()!! in 40..60, "Time away is not training time: $timed")
+        again.act { again.model.correctPart(block.id, steps[1]) }
+        val row = again.state.part!!
+        assertEquals("30", row.row.form.metres)
+        again.model.changePart(
+            row.copy(
+                outcome = BlockPart.Outcome.COMPLETED,
+                row = row.row.copy(form = row.row.form.copy(metres = "50")),
+            )
+        )
+        again.act { again.model.savePart() }
+        assertEquals(1, again.execution.openBlock()!!.rounds)
+        repeat(3) {
+            again.act { again.model.startPart(next(again)) }
+            seconds += 100
+            again.act { again.model.confirmPart(again.model.readyPart()!!) }
+        }
+        again.act { again.model.endBlock(BlockOutcome.COMPLETED) }
+        again.act { again.model.finish() }
+        assertFalse(again.state.finishEarlyRequired)
+
+        val stored = again.gym.recentActual(5).single()
+        val record = stored.blocks().single()
+        assertEquals(BlockOutcome.COMPLETED to 2, record.outcome to record.rounds)
+        val time = BlockParts.time(record, stored)
+        assertEquals(
+            time.total!!,
+            time.running!! + time.stations!! + time.transitions!! + time.rest!! + time.unknown!!,
+            .01,
+        )
+        assertEquals(145.0, time.stations!!, 1.0)
+        assertEquals(60.0, time.rest!!, 1.0)
+        assertEquals(.8, BlockParts.extraKilometres(listOf(stored), emptyList()), 1e-9)
+        val exported = SqliteHealthExports(again.db, ::now).workouts().single()
+        assertTrue(exported.mixed)
+
+        // Corrected in history: a removed result leaves its part, and nothing else moves.
+        val form =
+            HistoricalStrengthForm(
+                stored,
+                today(),
+                ExerciseCatalog.exercises(),
+                MassUnit.KG,
+                false,
+                ::id,
+            )
+        val index = form.groups.indexOfFirst { it.exercise() == RunSegment.timed }
+        form.removeExercise(index)
+        again.coaching.saveStrength(form.finish(stored.id(), now(), LocalZone.SYSTEM))
+        val corrected = again.gym.recentActual(5).single()
+        assertEquals(6, corrected.blocks().single().segments.count { it.slotId != null })
+        assertEquals(4, corrected.blocks().single().segments.count { it.setId != null })
+
+        var bytes = ByteArray(0)
+        again.lifecycle.withApplicationBackup(now()) { bytes = it }
+        val restored = App()
+        restored.lifecycle.restoreApplication(bytes)
+        assertEquals(listOf(corrected), restored.gym.recentActual(5))
+    }
+
+    /** 0.35: a race or class entered afterwards, with only what is remembered. */
+    @Test
+    fun aMixedWorkoutIsEnteredAfterwards() {
+        val app = App()
+        val form =
+            HistoricalStrengthForm(
+                null,
+                today(),
+                ExerciseCatalog.exercises(),
+                MassUnit.KG,
+                false,
+                ::id,
+            )
+        form.openExercise(RunSegment.ID)
+        form.enterMeasure("1000")
+        form.enterMeasures(MeasureDraft(time = "5:30", source = DistanceSource.TREADMILL))
+        assertTrue(form.commitSet(false), form.setError)
+        form.enterMeasure("1000")
+        assertTrue(form.commitSet(false), form.setError)
+        assertTrue(form.saveExercise(false))
+        assertNull(
+            form.saveBlock(
+                null,
+                PastBlockEntry(
+                    "Class",
+                    WorkoutBlock.Kind.FOR_TIME,
+                    planned = "2",
+                    rounds = "2",
+                    elapsed = "20:00",
+                    transitions = "1:30",
+                    exercises = setOf(0),
+                ),
+            )
+        )
+        form.minutes = "30"
+        app.coaching.saveStrength(form.finish("past", now(), LocalZone.SYSTEM))
+        val stored = app.gym.recentActual(5).single()
+        val sets = stored.exercises().single().sets()
+        assertEquals(DistanceSource.TREADMILL, sets[0].measures()!!.distanceSource)
+        val time = BlockParts.time(stored.blocks().single(), stored)
+        // One run has no time, so the running time is unknown rather than too short.
+        assertNull(time.running)
+        assertEquals(90.0, time.transitions)
+        assertEquals(2.0, BlockParts.extraKilometres(listOf(stored), emptyList()), 1e-9)
     }
 
     /** 0.35: a programme with conditioning can be accepted, not only previewed. */

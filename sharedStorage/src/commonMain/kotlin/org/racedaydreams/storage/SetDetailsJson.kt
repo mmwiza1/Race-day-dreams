@@ -1,6 +1,7 @@
 package org.racedaydreams.storage
 
 import kotlinx.serialization.json.*
+import org.racedaydreams.domain.strength.DistanceSource
 import org.racedaydreams.domain.strength.ExerciseConventions
 import org.racedaydreams.domain.strength.SetMeasures
 import org.racedaydreams.domain.strength.StrengthSession
@@ -19,7 +20,16 @@ internal object SetDetailsJson {
     /** 0.34: other measurements of the same effort, written only when present. */
     const val MEASURES = "measures"
     val keys = setOf(SETTING, DROP_SET, COUNT_BASIS, LOAD_BASIS, CONFIGURATION, MEASURES)
-    private val measureKeys = setOf("seconds", "metres", "reps", "calories", "sledIncluded")
+    private val measureKeys =
+        setOf(
+            "seconds",
+            "metres",
+            "reps",
+            "calories",
+            "sledIncluded",
+            "targetMetres",
+            "distanceSource",
+        )
 
     fun write(builder: JsonObjectBuilder, set: StrengthSession.SetEntry) {
         set.setting()?.let { builder.put(SETTING, it) }
@@ -34,6 +44,8 @@ internal object SetDetailsJson {
                 also.repetitions?.let { put("reps", it) }
                 also.calories?.let { put("calories", it) }
                 also.sledIncluded?.let { put("sledIncluded", it) }
+                also.targetMetres?.let { put("targetMetres", it) }
+                also.distanceSource?.let { put("distanceSource", it.name) }
             }
         }
     }
@@ -60,6 +72,8 @@ internal object SetDetailsJson {
             read("reps") { it.intOrNull },
             read("calories") { it.intOrNull },
             read("sledIncluded") { it.booleanOrNull },
+            read("targetMetres") { it.doubleOrNull },
+            also["distanceSource"]?.let { choice<DistanceSource>(it, "distanceSource") },
         )
     }
 

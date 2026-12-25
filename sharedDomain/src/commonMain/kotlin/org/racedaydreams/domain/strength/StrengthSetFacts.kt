@@ -388,7 +388,9 @@ object StrengthSetFacts {
                         recordEligible =
                             // Bikes, ropes and the like have only the records of one exact
                             // distance or time (StrengthRecords.conditioning).
-                            (counts || exercise.id() in CatalogueAdditions0311.conditioningOnly) &&
+                            (counts ||
+                                exercise.id() in CatalogueAdditions0311.conditioningOnly ||
+                                ExerciseMeasurements.isMachine(exercise.id())) &&
                                 !set.warmUp() &&
                                 validStage &&
                                 !RopeEquipment.isSpecialistExercise(exercise.id()) &&

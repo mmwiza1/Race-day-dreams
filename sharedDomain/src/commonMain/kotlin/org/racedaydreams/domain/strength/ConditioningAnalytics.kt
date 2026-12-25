@@ -33,10 +33,18 @@ object ConditioningAnalytics {
                     block.kind == WorkoutBlock.Kind.FOR_TIME
         }
 
+    /** 0.35: a block with a run in it is conditioning too, whatever it is called. */
+    @JvmStatic
+    fun conditioning(record: BlockRecord): Boolean =
+        conditioning(record.block) ||
+            record.stations.any {
+                org.racedaydreams.domain.hyrox.RunSegment.matches(it.exercise().id())
+            }
+
     /** The efforts of [session] that are conditioning because of the block they were done in. */
     @JvmStatic
     fun conditioningSets(session: StrengthSession): Set<String> =
-        session.blocks().filter { conditioning(it.block) }.flatMap { it.setIds }.toSet()
+        session.blocks().filter(::conditioning).flatMap { it.setIds }.toSet()
 
     /**
      * [history] without conditioning efforts, for anything that suggests a strength weight: a light
@@ -70,7 +78,9 @@ object ConditioningAnalytics {
 
     /** Machines and exercises that are only ever conditioning, in a block or not. */
     private fun conditioningExercise(id: String?): Boolean =
-        ExerciseMeasurements.isMachine(id) || id in CatalogueAdditions0311.conditioningOnly
+        ExerciseMeasurements.isMachine(id) ||
+            org.racedaydreams.domain.hyrox.RunSegment.matches(id) ||
+            id in CatalogueAdditions0311.conditioningOnly
 
     data class Summary(
         val workoutId: String,
@@ -100,7 +110,7 @@ object ConditioningAnalytics {
         val facts = StrengthSetFacts.facts(session).filter { !it.set.warmUp() }
         val blocks = session.blocks()
         val inBlocks = blocks.flatMap { it.setIds }.toSet()
-        val own = blocks.filter { conditioning(it.block) && it.outcome != BlockOutcome.SKIPPED }
+        val own = blocks.filter { conditioning(it) && it.outcome != BlockOutcome.SKIPPED }
         // Machines and ropes used outside any block are conditioning too.
         val loose =
             facts.filter { it.set.id() !in inBlocks && conditioningExercise(it.exercise.id()) }
@@ -199,7 +209,9 @@ object ConditioningAnalytics {
                                 .joinToString(","),
                         done.mapNotNull { it.configuration }.distinct().sorted().joinToString(","),
                         done
-                            .mapNotNull { it.set.measures()?.sledIncluded }
+                            .mapNotNull {
+                                it.set.measures()?.let { m -> m.sledIncluded ?: m.targetMetres }
+                            }
                             .distinct()
                             .joinToString(","),
                     )

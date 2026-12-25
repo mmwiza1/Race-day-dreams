@@ -643,12 +643,21 @@ class SharedStrengthGenerationCoordinator(
                 Instants.ofEpochSecond(until.getEpochSecond() - 84 * 86400L),
                 until,
             )
-        return BaselineEngine.applyManualOverlay(
-                derived,
-                baselines.savedManualBaseline(),
-                baselines.manualBaselineRecordedAt(),
-            )
-            .weeklyDistanceKm()
+        val usual =
+            BaselineEngine.applyManualOverlay(
+                    derived,
+                    baselines.savedManualBaseline(),
+                    baselines.manualBaselineRecordedAt(),
+                )
+                .weeklyDistanceKm()
+        // 0.35: runs inside recent workouts are running too, unless a recorded run holds them.
+        val month = until.getEpochSecond() - 28 * 86400L
+        val inside =
+            BlockParts.extraKilometres(
+                recentActual(RECENT_LIMIT).filter { it.startedAt().getEpochSecond() >= month },
+                activities.activitySummaries(),
+            ) / 4
+        return if (inside > 0) (usual ?: 0.0) + inside else usual
     }
 
     /** 0.35: gives chosen gym days of the open preview station work, or fits them to new facts. */

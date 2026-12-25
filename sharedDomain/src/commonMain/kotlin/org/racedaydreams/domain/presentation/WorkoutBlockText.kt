@@ -76,6 +76,24 @@ object WorkoutBlockText {
         )
     }
 
+    /** 0.35: running, stations and the time around them. Nothing when none of it is known. */
+    fun partTimes(time: BlockParts.Time): List<String> {
+        fun line(label: String, seconds: Double?) =
+            seconds?.let { "$label ${clock((it * 1000).toLong())}" }
+        val known =
+            listOfNotNull(
+                line("Running", time.running),
+                line("Stations", time.stations),
+                line("Between parts", time.transitions),
+                line("Rest", time.rest),
+            )
+        if (known.isEmpty() || time.running == null && time.transitions == null) return emptyList()
+        return listOfNotNull(
+            known.joinToString(" · "),
+            line("Not explained by what was recorded:", time.unknown?.takeIf { it >= 5 }),
+        )
+    }
+
     /** A finished block: how it ended, then only what was recorded. */
     fun result(record: BlockRecord): String =
         listOfNotNull(

@@ -164,6 +164,7 @@ object StrengthAnalytics {
                     StrengthRecords.Kind.FASTEST_DISTANCE,
                     StrengthRecords.Kind.DISTANCE_IN_TIME,
                     StrengthRecords.Kind.REPETITIONS_IN_TIME,
+                    StrengthRecords.Kind.FASTEST_REPETITIONS,
                     StrengthRecords.Kind.LOAD_FOR_DISTANCE -> null
                 } ?: continue
             val qualifier = StrengthRecords.qualifiers(key)

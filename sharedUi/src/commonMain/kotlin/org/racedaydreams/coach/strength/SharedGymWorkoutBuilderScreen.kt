@@ -61,6 +61,7 @@ import org.racedaydreams.coach.Tile
 import org.racedaydreams.coach.hostDialogKeyboard
 import org.racedaydreams.coach.rememberHostDialogKeyboard
 import org.racedaydreams.domain.body.MassUnit
+import org.racedaydreams.domain.hyrox.RunSegment
 import org.racedaydreams.domain.presentation.MassText
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseMeasurements
@@ -438,7 +439,8 @@ fun SharedGymSlotEditor(
         }
     val selected =
         (exercises.firstOrNull { it.id() == selectedId }
-                ?: slot?.exercise()?.takeIf { it.id() == selectedId })
+                ?: slot?.exercise()?.takeIf { it.id() == selectedId }
+                ?: RunSegment.exercise.takeIf { RunSegment.matches(selectedId) })
             ?.let { exercise ->
                 ExerciseMeasurements.profiles(exercise.id())
                     .firstOrNull { it.name == measuredBy }
@@ -458,6 +460,13 @@ fun SharedGymSlotEditor(
                 )
                 .filter { query.isNotBlank() || it.id() !in excluded }
                 .take(12)
+                .plus(
+                    listOfNotNull(
+                        RunSegment.exercise.takeIf {
+                            allowExerciseChange && it.name().contains(query.trim(), true)
+                        }
+                    )
+                )
         }
 
     val keyboard = rememberHostDialogKeyboard()

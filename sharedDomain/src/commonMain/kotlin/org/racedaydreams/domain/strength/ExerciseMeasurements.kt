@@ -18,6 +18,10 @@ data class SetMeasures(
     val calories: Int? = null,
     /** For a sled: true when the load includes the sled itself, false when it is added weight. */
     val sledIncluded: Boolean? = null,
+    /** 0.35: height of a wall ball target, when the athlete recorded it. */
+    val targetMetres: Double? = null,
+    /** 0.35: how the distance of a run inside a workout is known. */
+    val distanceSource: DistanceSource? = null,
 ) {
     init {
         require(seconds == null || seconds in 1..43200) { "Check the time." }
@@ -25,6 +29,9 @@ data class SetMeasures(
             "Check the distance."
         }
         require(repetitions == null || repetitions in 1..500) { "Check the repetitions." }
+        require(targetMetres == null || targetMetres.isFinite() && targetMetres in 1.0..5.0) {
+            "The target height is 1 to 5 metres."
+        }
         require(calories == null || calories in 0..5000) { "Calories must be from 0 to 5000." }
     }
 
@@ -46,6 +53,8 @@ object ExerciseMeasurements {
         REPETITIONS,
         CALORIES,
         SLED_INCLUDED,
+        TARGET_HEIGHT,
+        DISTANCE_SOURCE,
     }
 
     private val timeDistanceCalories =
@@ -86,7 +95,10 @@ object ExerciseMeasurements {
     /** Every measurement [id] can be recorded by, the usual one first. */
     @JvmStatic
     fun profiles(id: String?): List<MeasurementProfile> =
-        machines[id] ?: listOfNotNull(ExerciseCatalog.definition(id)?.exercise()?.measurement())
+        machines[id]
+            ?: if (org.racedaydreams.domain.hyrox.RunSegment.matches(id))
+                listOf(MeasurementProfile.DISTANCE, MeasurementProfile.DURATION)
+            else listOfNotNull(ExerciseCatalog.definition(id)?.exercise()?.measurement())
 
     /** [exercise] recorded by [profile] instead; the identity, name and body area stay the same. */
     @JvmStatic
@@ -118,6 +130,11 @@ object ExerciseMeasurements {
                     out += Extra.DISTANCE
                 if (profile != MeasurementProfile.CALORIES) out += Extra.CALORIES
             }
+            org.racedaydreams.domain.hyrox.RunSegment.matches(id) -> {
+                if (!profile.usesDistance()) out += Extra.DISTANCE
+                out += Extra.DISTANCE_SOURCE
+            }
+            id == "wall-ball" -> out += Extra.TARGET_HEIGHT
             isSled(id) -> out += Extra.SLED_INCLUDED
             // The equipment of a person's own exercise is unknown, so a time may hold a distance.
             ExerciseCatalog.definition(id) == null && profile.usesDuration() ->

@@ -314,9 +314,32 @@ class GymExecutionEngine private constructor(private var state: GymExecution) {
                     row.actual().id(),
                     null,
                     false,
+                    state.blocks().map { withoutResult(it, row.actual().id()) },
                 )
         }
         return removed.map { it.actual().id() }
+    }
+
+    /** The time of a part stays when its result is removed; it is no longer complete. */
+    private fun withoutResult(progress: BlockProgress, setId: String): BlockProgress {
+        if (progress.segments.none { it.setId == setId }) return progress
+        val block = block(progress.blockId)
+        val parts =
+            progress.segments.map {
+                if (it.setId == setId) it.copy(setId = null, outcome = BlockPart.Outcome.PARTIAL)
+                else it
+            }
+        val rounds =
+            progress.rounds + BlockParts.finishedRounds(block, parts) -
+                BlockParts.finishedRounds(block, progress.segments)
+        return progress.copy(
+            segments = parts,
+            rounds = rounds,
+            outcome =
+                if (progress.outcome == BlockOutcome.COMPLETED && rounds < progress.rounds)
+                    BlockOutcome.PARTIAL
+                else progress.outcome,
+        )
     }
 
     /** Skipping preserves the target. Completion may honestly be partial. */
@@ -406,6 +429,183 @@ class GymExecutionEngine private constructor(private var state: GymExecution) {
         }
     }
 
+    /** 0.35: starts one run or station of the open block. A rest that was going on ends. */
+    fun startPart(slotId: String, round: Int, at: Tick?): GymExecution =
+        parts(at) { block, progress, now ->
+            require(slotId in block.slotIds && round in 0 until (block.rounds ?: 1)) {
+                "This part is not in the block."
+            }
+            require(progress.segments.none { it.slotId == slotId && it.round == round }) {
+                "This part is already done."
+            }
+            rested(progress, now) + BlockPart(BlockPart.Kind.WORK, slotId, round, now)
+        }
+
+    /** 0.35: a rest the athlete chose to take, until the next part starts. */
+    fun startRest(at: Tick?): GymExecution =
+        parts(at) { block, progress, now ->
+            val round = BlockParts.next(block, progress)?.round ?: 0
+            rested(progress, now) + BlockPart(BlockPart.Kind.REST, null, round, now)
+        }
+
+    /** 0.35: leaves one run or station out. It takes no time and has no result. */
+    fun skipPart(slotId: String, round: Int, at: Tick?): GymExecution =
+        parts(at) { block, progress, now ->
+            require(slotId in block.slotIds && round in 0 until (block.rounds ?: 1)) {
+                "This part is not in the block."
+            }
+            rested(progress, now) +
+                BlockPart(BlockPart.Kind.WORK, slotId, round, now, now, BlockPart.Outcome.SKIPPED)
+        }
+
+    /**
+     * 0.35: ends the run or station in progress with what the athlete confirmed. The time and the
+     * result are saved together, so a retry can never keep one without the other.
+     */
+    fun finishPart(
+        row: GymExecutionSet?,
+        outcome: BlockPart.Outcome,
+        /** When it ended, from the start of the block; null is now. Never later than now. */
+        endedMillis: Long?,
+        at: Tick?,
+    ): GymExecution {
+        requireActive()
+        val open = requireNotNull(state.openBlock()) { "Start a block first." }
+        if (row != null && open.segments.any { it.setId == row.actual().id() }) {
+            require(state.actualSets().any { it == row }) {
+                "An actual set ID cannot be reused with different evidence."
+            }
+            return state
+        }
+        val current =
+            requireNotNull(open.segments.lastOrNull { it.endMillis == null && it.slotId != null }) {
+                "Start this part first."
+            }
+        require(outcome != BlockPart.Outcome.COMPLETED || row != null) {
+            "Record what you did, or say that it was not finished."
+        }
+        require(row == null || row.slotId() == current.slotId) {
+            "The result belongs to another part."
+        }
+        val before = state
+        try {
+            if (row != null) saveSet(row, at)
+            return parts(at) { _, progress, now ->
+                progress.segments.map {
+                    if (it != current) it
+                    else
+                        it.copy(
+                            endMillis =
+                                (endedMillis ?: now).coerceIn(
+                                    it.startMillis,
+                                    maxOf(now, it.startMillis),
+                                ),
+                            outcome = outcome,
+                            setId =
+                                row?.actual()?.id()?.takeIf { outcome != BlockPart.Outcome.SKIPPED },
+                        )
+                }
+            }
+        } catch (wrong: IllegalArgumentException) {
+            state = before
+            throw wrong
+        }
+    }
+
+    /**
+     * 0.35: takes back a part that was started or left out by mistake, so it can be done after all.
+     * A part with a result is corrected instead.
+     */
+    fun undoPart(slotId: String, round: Int, at: Tick?): GymExecution =
+        parts(at) { _, progress, _ ->
+            val part =
+                requireNotNull(
+                    progress.segments.firstOrNull { it.slotId == slotId && it.round == round }
+                ) {
+                    "This part has not been started."
+                }
+            require(part.setId == null) { "Correct the result instead." }
+            progress.segments - part
+        }
+
+    /** 0.35: corrects the result of a part that is over. Its time stays as it was measured. */
+    fun correctPart(
+        blockId: String,
+        slotId: String,
+        round: Int,
+        row: GymExecutionSet,
+        outcome: BlockPart.Outcome,
+        at: Tick?,
+    ): GymExecution {
+        requireActive()
+        val progress =
+            requireNotNull(state.blocks().firstOrNull { it.blockId == blockId }) {
+                "This block has not been started."
+            }
+        val block = block(blockId)
+        val part =
+            requireNotNull(
+                progress.segments.firstOrNull {
+                    it.slotId == slotId && it.round == round && it.endMillis != null
+                }
+            ) {
+                "This part is not finished."
+            }
+        require(row.slotId() == slotId) { "The result belongs to another part." }
+        require(outcome != BlockPart.Outcome.SKIPPED && part.outcome != BlockPart.Outcome.SKIPPED) {
+            "Take the skipped part back first."
+        }
+        require(part.setId == null || part.setId == row.actual().id()) {
+            "A correction keeps the result it corrects."
+        }
+        val before = state
+        try {
+            if (part.setId == null) saveSet(row, at) else editSet(row, at)
+            val parts =
+                progress.segments.map {
+                    if (it == part) it.copy(outcome = outcome, setId = row.actual().id()) else it
+                }
+            val rounds =
+                progress.rounds + BlockParts.finishedRounds(block, parts) -
+                    BlockParts.finishedRounds(block, progress.segments)
+            return changeBlock(progress.copy(segments = parts, rounds = rounds), at)
+        } catch (wrong: IllegalArgumentException) {
+            state = before
+            throw wrong
+        }
+    }
+
+    private fun rested(progress: BlockProgress, now: Long): List<BlockPart> {
+        require(progress.segments.none { it.endMillis == null && it.slotId != null }) {
+            "Finish the current part first."
+        }
+        return progress.segments.map { if (it.endMillis == null) it.copy(endMillis = now) else it }
+    }
+
+    private fun parts(
+        at: Tick?,
+        change: (WorkoutBlock, BlockProgress, Long) -> List<BlockPart>,
+    ): GymExecution {
+        requireActive()
+        val progress = requireNotNull(state.openBlock()) { "Start a block first." }
+        val block = block(progress.blockId)
+        require(BlockParts.applies(block, state.slots())) { "This block is not done part by part." }
+        val timing = timing(at)
+        val before = BlockParts.finishedRounds(block, progress.segments)
+        val next = change(block, progress, progress.elapsedMillis(timing.activeMillis))
+        val rounds = progress.rounds + BlockParts.finishedRounds(block, next) - before
+        val changed = progress.copy(segments = next, rounds = rounds)
+        return changeBlocks(
+            EventType.BLOCK_CHANGED,
+            block,
+            timing,
+            state.blocks().map { if (it.blockId == block.id) changed else it },
+            BlockParts.next(block, changed)?.slotId?.takeIf { id ->
+                state.slots().any { it.id() == id }
+            },
+        )
+    }
+
     /** 0.34: corrects what was recorded about a block, including one that has ended. */
     fun changeBlock(changed: BlockProgress, at: Tick?): GymExecution {
         requireActive()
@@ -449,6 +649,11 @@ class GymExecutionEngine private constructor(private var state: GymExecution) {
             require(length == null || timing.activeMillis - progress.startedAtMillis <= length) {
                 "The time cap was reached before you finished."
             }
+        // 0.35: a run or station that was left out or cut short means the block was not completed.
+        val incomplete =
+            outcome == BlockOutcome.COMPLETED &&
+                progress.segments.isNotEmpty() &&
+                progress.rounds < (block.rounds ?: 1)
         // 0.34.1: a block with a set length that is ended early was not completed.
         val early =
             outcome == BlockOutcome.COMPLETED &&
@@ -462,8 +667,10 @@ class GymExecutionEngine private constructor(private var state: GymExecution) {
                 if (it.blockId == block.id)
                     progress.copy(
                         endedAtMillis = end,
-                        outcome = if (early) BlockOutcome.PARTIAL else outcome,
+                        outcome = if (early || incomplete) BlockOutcome.PARTIAL else outcome,
                         partialRepetitions = partialRepetitions,
+                        segments =
+                            BlockParts.closed(progress.segments, end - progress.startedAtMillis),
                     )
                 else it
             },
@@ -537,7 +744,12 @@ class GymExecutionEngine private constructor(private var state: GymExecution) {
         val ended =
             state.blocks().map {
                 if (it.endedAtMillis == null)
-                    it.copy(endedAtMillis = timing.activeMillis, outcome = BlockOutcome.PARTIAL)
+                    it.copy(
+                        endedAtMillis = timing.activeMillis,
+                        outcome = BlockOutcome.PARTIAL,
+                        segments =
+                            BlockParts.closed(it.segments, it.elapsedMillis(timing.activeMillis)),
+                    )
                 else it
             }
         val partial =

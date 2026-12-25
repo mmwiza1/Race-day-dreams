@@ -27,6 +27,9 @@ object WorkoutStructureJson {
     const val BLOCK_ID = "blockId"
     const val CALORIES = "calories"
     const val LADDER = "ladder"
+    /** 0.35: parts of a block done one by one, and the time between them entered later. */
+    const val SEGMENTS = "segments"
+    const val TRANSITIONS = "transitionSeconds"
 
     /** Exactly [base], plus any of [optional]. */
     internal fun fieldsWith(row: JsonObject, optional: Set<String>, vararg base: String) {
@@ -125,6 +128,7 @@ object WorkoutStructureJson {
                 put("partialRepetitions", number(value.partialRepetitions))
                 put("intervals", intervals(value.intervals))
                 put("adjustmentSeconds", value.adjustmentSeconds)
+                if (value.segments.isNotEmpty()) put(SEGMENTS, segments(value.segments))
             }
         )
     }
@@ -133,8 +137,9 @@ object WorkoutStructureJson {
         if (values.size > 20) invalid("block limit")
         return values.map {
             val row = row(it)
-            fields(
+            fieldsWith(
                 row,
+                setOf(SEGMENTS),
                 BLOCK_ID,
                 "startedAtMillis",
                 "endedAtMillis",
@@ -154,6 +159,7 @@ object WorkoutStructureJson {
                 nullableInteger(row, "partialRepetitions"),
                 readIntervals(row),
                 integer(row, "adjustmentSeconds"),
+                readSegments(row),
             )
         }
     }
@@ -173,6 +179,8 @@ object WorkoutStructureJson {
                 put("partialRepetitions", number(value.partialRepetitions))
                 put("intervals", intervals(value.intervals))
                 put("setIds", buildJsonArray { value.setIds.forEach { add(it) } })
+                if (value.segments.isNotEmpty()) put(SEGMENTS, segments(value.segments))
+                value.transitionSeconds?.let { put(TRANSITIONS, it) }
             }
         )
     }
@@ -181,8 +189,9 @@ object WorkoutStructureJson {
         if (values.size > 20) invalid("block limit")
         return values.map {
             val row = row(it)
-            fields(
+            fieldsWith(
                 row,
+                setOf(SEGMENTS, TRANSITIONS),
                 "block",
                 "stations",
                 "outcome",
@@ -201,6 +210,8 @@ object WorkoutStructureJson {
                 nullableInteger(row, "partialRepetitions"),
                 readIntervals(row),
                 ids(row, "setIds", 10000),
+                readSegments(row),
+                if (TRANSITIONS in row) integer(row, TRANSITIONS) else null,
             )
         }
     }
@@ -230,6 +241,42 @@ object WorkoutStructureJson {
             val row = row(it)
             fields(row, "reps", "kg")
             GymWorkoutDefinition.LadderStep(integer(row, "reps"), nullableNumber(row, "kg"))
+        }
+    }
+
+    private fun segments(values: List<BlockPart>): JsonArray = buildJsonArray {
+        for (value in values) add(
+            buildJsonObject {
+                put("kind", value.kind.name)
+                put("slotId", value.slotId?.let { JsonPrimitive(it) } ?: JsonNull)
+                put("round", value.round)
+                put("startMillis", value.startMillis)
+                put("endMillis", number(value.endMillis))
+                put("outcome", value.outcome?.let { JsonPrimitive(it.name) } ?: JsonNull)
+                put("setId", value.setId?.let { JsonPrimitive(it) } ?: JsonNull)
+            }
+        )
+    }
+
+    private fun readSegments(row: JsonObject): List<BlockPart> {
+        if (SEGMENTS !in row) return emptyList()
+        val rows = array(row, SEGMENTS, 500)
+        if (rows.isEmpty()) invalid(SEGMENTS)
+        return rows.map {
+            val value = row(it)
+            fields(value, "kind", "slotId", "round", "startMillis", "endMillis", "outcome", "setId")
+            fun optional(key: String) =
+                if (GymStoredJson.isNull(value, key)) null else text(value, key, 256)
+            BlockPart(
+                choice(value, "kind"),
+                optional("slotId"),
+                integer(value, "round"),
+                whole(value, "startMillis"),
+                nullableLong(value, "endMillis"),
+                if (GymStoredJson.isNull(value, "outcome")) null
+                else choice<BlockPart.Outcome>(value, "outcome"),
+                optional("setId"),
+            )
         }
     }
 

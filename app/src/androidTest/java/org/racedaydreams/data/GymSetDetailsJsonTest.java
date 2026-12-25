@@ -63,12 +63,13 @@ public final class GymSetDetailsJsonTest extends AndroidTestCase {
                 StrengthSession.SetEntry.measured(
                         "a", 0, 0.0, null, false, 30L, null, null,
                         new org.racedaydreams.domain.strength.SetMeasures(
-                                null, 141.5, null, 0, null));
+                                null, 141.5, null, 0, null, 2.7,
+                                org.racedaydreams.domain.strength.DistanceSource.TRACK));
         var counted =
                 StrengthSession.SetEntry.measured(
                         "b", 0, 0.0, null, false, null, null, null,
                         new org.racedaydreams.domain.strength.SetMeasures(
-                                65L, null, null, 20, null));
+                                65L, null, null, 20, null, null, null));
         var saved =
                 new StrengthSession(
                         "s",

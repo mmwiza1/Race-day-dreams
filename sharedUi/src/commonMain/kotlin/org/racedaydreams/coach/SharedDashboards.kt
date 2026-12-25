@@ -206,6 +206,27 @@ fun SharedProgressDashboard(
             ),
             "kpi-Distance",
         )
+        // 0.35: runs inside strength workouts are shown beside the runs, never mixed into them.
+        val inside =
+            remember(state.strengthSessions, state.activities, overview.window) {
+                org.racedaydreams.domain.strength.BlockParts.extraKilometres(
+                    state.strengthSessions.filter {
+                        overview.window.contains(
+                            org.racedaydreams.domain.time.CalendarDates.atOffset(
+                                it.startedAt(),
+                                it.offset(),
+                            )
+                        )
+                    },
+                    state.activities,
+                )
+            }
+        if (inside > 0)
+            Text(
+                "Also ${distance(inside * 1000)} run inside mixed workouts.",
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.testTag("mixed-running"),
+            )
         if (thisWeek) PlannedDistance(plannedWeek, currentDistance ?: 0.0, distance)
     }
     val runningKpis: @Composable () -> Unit = {

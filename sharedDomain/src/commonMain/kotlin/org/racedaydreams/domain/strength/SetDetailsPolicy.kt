@@ -228,6 +228,10 @@ object SetDetailsPolicy {
                 also.calories
                     ?.takeIf { set.mainCalories() == null }
                     ?.let { "$it cal on the machine" },
+                also.targetMetres?.let {
+                    "${org.racedaydreams.domain.presentation.StrengthPrescriptionText.number(it)} m target"
+                },
+                also.distanceSource?.let { it.label.lowercase().replace("gps", "GPS") },
                 also.sledIncluded?.let { if (it) "sled included" else "added weight only" },
             )
             .joinToString(" · ")

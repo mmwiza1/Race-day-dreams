@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.setValue
 import org.racedaydreams.domain.body.MassUnit
+import org.racedaydreams.domain.hyrox.RunSegment
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.*
 
@@ -159,6 +160,7 @@ class HistoricalStrengthForm(
     fun definition(id: String): StrengthExercise? =
         existing.firstOrNull { it.exercise().id() == id }?.exercise()
             ?: exercises.firstOrNull { it.id() == id }
+            ?: RunSegment.exercise.takeIf { RunSegment.matches(id) }
 
     /** Something would be lost by leaving. */
     val changed: Boolean
@@ -272,7 +274,7 @@ class HistoricalStrengthForm(
                 ?: set.reps().toString()
         // An earlier effort's time or distance is never copied into a new one.
         measures =
-            if (index == null) MeasureDraft(sledIncluded = set.measures()?.sledIncluded)
+            if (index == null) MeasureDraft.of(set.measures()).equipment()
             else MeasureDraft.of(set.measures(), yards)
         warmUp = index != null && set.warmUp()
         effort =
@@ -364,6 +366,8 @@ class HistoricalStrengthForm(
                 else sets.mapIndexed { i, set -> if (i == operation) pending else set }
             StrengthSession.ExerciseSets(exercise, revised)
             changeSets(revised)
+            // The next effort has its own time and distance; only the equipment carries over.
+            measures = measures.equipment()
             dirty = false
             editingSet = null
             setError = null
