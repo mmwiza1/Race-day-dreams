@@ -28,3 +28,9 @@ Imported health readings are left out of backups by design. Other exclusions are
 
 Block sounds and vibration in a gym, battery use over a long workout, TalkBack and VoiceOver on real devices, and health app entries.
 See `TEST_BUILD.md`.
+
+## First full run (`66102fdb0`)
+
+- iPhone: the simulator suite and the device build passed (run 51698905219).
+- Android 9, 15 and 16: one failure each, the same test. `BodyMeasurementsRepositoryTest` used 17 as a backup version from the future, and 0.34 made 17 current. The app was right to accept it. The test now uses the app's own version plus one.
+- `scripts/test-evidence.py` treats a changed Android test as a difference for the iPhone suite, so both suites run again on the corrected commit. The rule was left as it is.
