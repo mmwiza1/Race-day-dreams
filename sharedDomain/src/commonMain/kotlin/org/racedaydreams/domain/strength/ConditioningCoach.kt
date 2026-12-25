@@ -76,6 +76,8 @@ object ConditioningCoach {
          * own, so the workout is conditioning only.
          */
         val capabilities: Set<Equipment>? = null,
+        /** 0.34.1: timed blocks of these lengths, done at the athlete's own pace. */
+        val pattern: SessionPlan.Preset? = null,
     ) {
         internal val kit: Set<Equipment>
             get() = capabilities ?: GymNowWorkouts.capabilities(equipment)
@@ -86,6 +88,7 @@ object ConditioningCoach {
                 "Choose the equipment you have."
             }
             require(blocks == null || blocks in 1..MAX_BLOCKS) { "Choose 1 to $MAX_BLOCKS blocks." }
+            require(pattern == null || pattern.minutes.isNotEmpty()) { "Choose timed blocks." }
             require(variant >= 0)
         }
     }
@@ -250,6 +253,14 @@ object ConditioningCoach {
     /** Repeated jumps or fast landings (rule 4). */
     internal val impact = setOf("jumping-jack", "squat-thrust")
 
+    /** The same movement with another weight: fine on another day, no variety in one workout. */
+    private val twins =
+        listOf(
+            setOf("goblet-squat", "kettlebell-goblet-squat"),
+            setOf("dumbbell-floor-press", "kettlebell-floor-press"),
+            setOf("reverse-lunge", "reverse-lunge-bodyweight"),
+        )
+
     private val gripHeavy =
         setOf(
             "kettlebell-sumo-deadlift",
@@ -334,6 +345,17 @@ object ConditioningCoach {
             notes += "You said you are very tired, so this is an easy session."
             return Type.EASY
         }
+        // Timed blocks fill the session, so strength sets and machine intervals have no part in it.
+        if (request.pattern != null)
+            when (request.objective) {
+                Objective.GENERAL -> return Type.FULL_BODY
+                Objective.AEROBIC -> return Type.LOW_IMPACT
+                Objective.STRENGTH_AND_FITNESS -> {
+                    notes += "These timed blocks fill the workout, so there are no strength sets."
+                    return Type.UPPER_LOWER
+                }
+                else -> Unit
+            }
         return when (request.objective) {
             Objective.GENERAL ->
                 if (
@@ -579,8 +601,15 @@ object ConditioningCoach {
         val block: WorkoutBlock,
         val slots: List<Slot>,
         val movements: List<Movement>,
+        /** True when only a heavier weight, which the athlete chooses, is left to change. */
+        val heavier: Boolean = false,
     )
 
+    /**
+     * One workout for today. Each request has [VERSIONS] versions with the same purpose. The one
+     * done longest ago comes first, so a week varies while each version returns often enough to
+     * progress. "Another version" moves to the next.
+     */
     @JvmStatic
     fun suggest(
         workoutId: String,
@@ -589,6 +618,138 @@ object ConditioningCoach {
         context: Context = Context(),
         excluded: Set<String> = emptySet(),
         favourites: Set<String> = emptySet(),
+    ): GymNowWorkouts.Suggestion {
+        fun version(variant: Int) =
+            build(
+                workoutId,
+                createdAt,
+                request.copy(variant = variant),
+                context,
+                excluded,
+                favourites,
+            )
+        val recent = recentStations(context)
+        // A programme plans its own variety, and intervals progress best on one machine.
+        if (
+            request.capabilities != null ||
+                recent.isEmpty() ||
+                request.objective == Objective.AEROBIC && request.pattern == null
+        )
+            return version(request.variant)
+        val versions = (0 until VERSIONS).map(::version)
+        val stations = versions.map(::stations)
+        // Each recorded workout counts as the version it shares most with, if at least half.
+        val lastDone = arrayOfNulls<Long>(VERSIONS)
+        for ((at, done) in recent) {
+            val shared = stations.map { it.intersect(done).size }
+            val nearest = shared.indices.maxBy { shared[it] }
+            if (shared[nearest] * 2 >= minOf(stations[nearest].size, done.size))
+                lastDone[nearest] = maxOf(lastDone[nearest] ?: Long.MIN_VALUE, at)
+        }
+        val order = versions.indices.sortedBy { lastDone[it] ?: Long.MIN_VALUE }
+        return versions[order[request.variant % VERSIONS]]
+    }
+
+    private const val VERSIONS = 3
+
+    private fun stations(suggestion: GymNowWorkouts.Suggestion): Set<String> {
+        val definition = suggestion.definition()
+        return definition
+            .slots()
+            .filter { definition.structure()!!.blockOf(it.id())!!.kind != WorkoutBlock.Kind.SETS }
+            .map { it.exercise().id()!! }
+            .toSet()
+    }
+
+    /** When recent conditioning was done, and with which exercises. */
+    private fun recentStations(context: Context): List<Pair<Long, Set<String>>> {
+        val now = context.asOf?.getEpochSecond() ?: return emptyList()
+        return context.history.mapNotNull { session ->
+            val at = session.startedAt().getEpochSecond()
+            val ids =
+                session
+                    .blocks()
+                    .filter {
+                        it.block.kind != WorkoutBlock.Kind.SETS &&
+                            it.outcome != BlockOutcome.SKIPPED
+                    }
+                    .flatMap { record -> record.stations.map { it.exercise().id()!! } }
+                    .toSet()
+            if (now - at in 0..28 * DAY && ids.isNotEmpty()) at to ids else null
+        }
+    }
+
+    /** How the time is divided. */
+    private class Timing(
+        val preparation: Int,
+        val cooldown: Int,
+        val change: Int,
+        val finisher: Int,
+        /** Seconds of each block when the athlete chose a pattern. */
+        val blocks: List<Int>? = null,
+    )
+
+    /**
+     * The chosen timed blocks as they are if they fit. Otherwise, in order: a minute to change
+     * equipment, the shortest usual preparation and cooldown, no finisher, and last fewer blocks.
+     */
+    private fun patternTiming(
+        request: Request,
+        plan: Plan,
+        change: Int,
+        finisher: Int,
+        notes: MutableList<String>,
+    ): Timing {
+        val beginner = request.experience == GymProgramme.Experience.BEGINNER
+        val longest = if (beginner) LONGEST_BEGINNER else LONGEST
+        val asked = request.pattern!!.minutes.map { minOf(it * 60, longest) }
+        if (request.pattern.minutes.max() * 60 > longest)
+            notes += "Blocks are at most ${longest / 60} minutes while you are new to this."
+        val total = request.minutes * 60
+        for (count in asked.size downTo 1) {
+            val blocks = asked.take(count)
+            val finishers =
+                if (finisher > 0 && count == asked.size) listOf(finisher, 0) else listOf(0)
+            for (last in finishers) for ((preparation, cooldown, between) in
+                listOf(
+                    Triple(plan.preparation, plan.cooldown, change),
+                    Triple(plan.preparation, plan.cooldown, 60),
+                    Triple(minOf(plan.preparation, 300), minOf(plan.cooldown, 180), 60),
+                )) {
+                val changes = (count - 1 + if (last > 0) 1 else 0) * between
+                val fits =
+                    preparation + cooldown + blocks.sum() + changes + last <= total &&
+                        blocks.sum() + last <= clockLimit(request.experience)
+                if (!fits) continue
+                if (count < asked.size)
+                    notes +=
+                        "${request.pattern.label} would be too much for this time or your experience, so there ${if (count == 1) "is one block" else "are $count blocks"}."
+                else if (last < finisher) notes += "The finisher is left out so the blocks fit."
+                return Timing(preparation, cooldown, between, last, blocks)
+            }
+        }
+        throw IllegalArgumentException(
+            "These blocks don't fit in ${request.minutes} minutes. Choose shorter blocks or a longer session."
+        )
+    }
+
+    /**
+     * Time on the clock in self-paced blocks the athlete asked for. About a quarter of such a block
+     * goes on changing station and easy breaths, so it is not all work. Beginners, who are still
+     * learning to pace, keep the whole block inside their limit.
+     */
+    @JvmStatic
+    fun clockLimit(experience: GymProgramme.Experience): Int =
+        if (experience == GymProgramme.Experience.BEGINNER) workLimit(experience)
+        else workLimit(experience) * 4 / 3
+
+    private fun build(
+        workoutId: String,
+        createdAt: Instant,
+        request: Request,
+        context: Context,
+        excluded: Set<String>,
+        favourites: Set<String>,
     ): GymNowWorkouts.Suggestion {
         require(context.feeling != Feeling.PAIN) {
             "You reported pain or a possible injury, so no conditioning is suggested today. A health professional can help."
@@ -608,24 +769,61 @@ object ConditioningCoach {
         }
         val plan = plan(request.minutes)
         val total = request.minutes * 60
-        val change =
+        val pattern = request.pattern != null && type != Type.EASY
+        val usualChange =
             if (
                 request.capabilities?.isEmpty()
                     ?: request.equipment.all { it == EquipmentChoices.BODYWEIGHT }
             )
                 60
             else 120
-        val finisher =
+        val wantsFinisher =
             type == Type.STRENGTH_FINISHER ||
                 request.finisher && type != Type.EASY && type != Type.INTERVALS
-        val finisherSeconds = if (!finisher) 0 else if (request.minutes >= 60) 300 else 180
+        val usualFinisher = if (!wantsFinisher) 0 else if (request.minutes >= 60) 300 else 180
+        var wanted: Int? = request.blocks.takeIf { type != Type.INTERVALS }
+        val timing =
+            if (pattern) patternTiming(request, plan, usualChange, usualFinisher, notes)
+            else if (wanted == null || type == Type.STRENGTH_FINISHER || type.strengthFirst)
+                Timing(plan.preparation, plan.cooldown, usualChange, usualFinisher)
+            else {
+                // Asking for more blocks than fit gives shorter or fewer ones, never a refusal.
+                val asked = wanted
+                fun each(count: Int, change: Int, finisher: Int) =
+                    (total -
+                        plan.preparation -
+                        plan.cooldown -
+                        (if (finisher > 0) finisher + change else 0) -
+                        (count - 1) * change) / count
+                val (count, change, finisher) =
+                    (asked downTo 1).firstNotNullOf { count ->
+                        listOf(
+                                Triple(count, usualChange, usualFinisher),
+                                Triple(count, 60, usualFinisher),
+                                Triple(count, usualChange, 0),
+                                Triple(count, 60, 0),
+                            )
+                            .firstOrNull { each(it.first, it.second, it.third) >= SHORTEST }
+                    }
+                wanted = count
+                if (count < asked)
+                    notes +=
+                        "$asked blocks would be under three minutes each in ${request.minutes} minutes, so there ${if (count == 1) "is one" else "are $count"}."
+                if (finisher < usualFinisher)
+                    notes += "The finisher is left out to give the blocks enough time."
+                Timing(plan.preparation, plan.cooldown, change, finisher)
+            }
+        val change = timing.change
+        val finisherSeconds = timing.finisher
+        val finisher = finisherSeconds > 0
         val strength =
             type.strengthFirst ||
-                request.blocks == null &&
+                !pattern &&
+                    request.blocks == null &&
                     request.capabilities == null &&
                     request.minutes >= 75 &&
                     (type == Type.FULL_BODY || type == Type.UPPER_LOWER || type == Type.ENDURANCE)
-        var available = total - plan.preparation - plan.cooldown
+        var available = total - timing.preparation - timing.cooldown
         if (finisher) available -= finisherSeconds + change
         val built = mutableListOf<Built>()
         val used = mutableSetOf<String>()
@@ -637,7 +835,8 @@ object ConditioningCoach {
                         available / 2,
                         available - workLimit(request.experience) * 2,
                         // The shortest useful strength session, if a block still fits after it.
-                        if (available >= 1800) 1200 else 0,
+                        // An hour has room for a fuller one: half the session or a little more.
+                        if (available >= 2700) 1800 else if (available >= 1800) 1200 else 0,
                     )
             strengthBlock(request, context, favourites, excluded, share)?.let {
                 built += it
@@ -651,42 +850,68 @@ object ConditioningCoach {
                 "There isn't enough time or equipment for separate strength sets today, so this is conditioning only."
         var work =
             if (type == Type.EASY) minOf(900, workLimit(request.experience))
-            else workLimit(request.experience) - finisherSeconds
+            else
+                (if (pattern) clockLimit(request.experience) else workLimit(request.experience)) -
+                    finisherSeconds
         if (type == Type.INTERVALS) {
             built += intervals(request, context, effort, available, notes)
         } else if (type != Type.STRENGTH_FINISHER) {
-            val wanted =
-                request.blocks
+            val count =
+                timing.blocks?.size
+                    ?: wanted
                     ?: if (built.isNotEmpty() && available < 900) 1
                     else if (type.strengthFirst) minOf(2, plan.blocks) else plan.blocks
             val layouts =
-                if (wanted == 1 && type in setOf(Type.FULL_BODY, Type.UPPER_LOWER, Type.ENDURANCE))
+                if (count == 1 && type in setOf(Type.FULL_BODY, Type.UPPER_LOWER, Type.ENDURANCE))
                     listOf(single)
                 else patterns.getValue(type)
-            val each = (available - (wanted - 1) * change) / wanted
+            val each = (available - (count - 1) * change) / count
             require(each >= SHORTEST) {
-                "There isn't enough time for $wanted blocks. Choose fewer blocks or a longer session."
+                "There isn't enough time for $count blocks. Choose fewer blocks or a longer session."
             }
-            for (index in 0 until wanted) {
-                val block =
+            // Two whole rounds seldom fit in so little time; working at your own pace does.
+            val own =
+                if (
+                    pattern ||
+                        request.blocks != null && each < 360 && request.style == Style.RECOMMENDED
+                )
+                    request.copy(style = Style.TIMED)
+                else request
+            for (index in 0 until count) {
+                val seconds = timing.blocks?.get(index) ?: each
+                fun attempt(taken: Set<String>, how: Request) =
                     circuit(
                         "block-${index + 1}",
                         layouts[index % layouts.size],
                         type,
-                        request,
+                        how,
                         context,
                         effort,
-                        each,
-                        work / (wanted - index),
-                        used,
+                        seconds,
+                        if (pattern) seconds else work / (count - index),
+                        taken,
                         excluded,
                         favourites,
-                    ) ?: continue
+                    )
+                val block =
+                    attempt(used, own)
+                        // With little equipment, exercises return after a block without them.
+                        ?: (if (pattern)
+                            attempt(built.last().slots.map { it.exercise().id()!! }.toSet(), own)
+                                ?: attempt(emptySet(), own)
+                        else null)
+                        ?: (if (index == 0 && request.blocks != null)
+                                attempt(used, request.copy(style = Style.TIMED))
+                            else null)
+                            ?.also {
+                                notes += "There isn't time for whole rounds, so the block is timed."
+                            }
+                        ?: continue
                 work -= workSeconds(block.block, block.slots)
                 used += block.slots.map { it.exercise().id() }
                 built += block
             }
-            if (built.count { it.block.kind != WorkoutBlock.Kind.SETS } < wanted)
+            if (built.count { it.block.kind != WorkoutBlock.Kind.SETS } < count)
                 notes +=
                     "Your equipment and today's limits leave room for fewer different blocks than usual."
         }
@@ -728,11 +953,19 @@ object ConditioningCoach {
                 )
             }
         val slots = built.flatMap { it.slots }
-        val structure = WorkoutStructure(total, plan.preparation, plan.cooldown, blocks)
+        val structure = WorkoutStructure(total, timing.preparation, timing.cooldown, blocks)
         val definition = GymWorkoutDefinition(workoutId, 1, createdAt, type.title, slots, structure)
         val unused = total - WorkoutDuration.structuredSeconds(slots, structure)
         check(unused >= 0) { "The suggested workout is longer than the time chosen." }
         notes += missing(type, built, strength, request, context)
+        built
+            .filter { it.heavier }
+            .takeIf { it.isNotEmpty() }
+            ?.let { ready ->
+                notes +=
+                    "${ready.joinToString(" and ") { it.block.title }}: you have repeated this at its highest repetitions. If it still feels controlled, choose a slightly heavier weight."
+            }
+        goalLeftOut(type, slots, request, context)?.let { notes += it }
         if (unused >= 300)
             notes +=
                 "About ${unused / 60} minutes are left over. This is enough conditioning for one session; use the time to rest longer, or finish early."
@@ -807,6 +1040,8 @@ object ConditioningCoach {
     }
 
     private const val SHORTEST = 180
+    private const val LONGEST = 840
+    private const val LONGEST_BEGINNER = 600
 
     private fun kit(item: Built): Set<ExerciseMetadata.EquipmentGroup> =
         item.slots
@@ -902,10 +1137,21 @@ object ConditioningCoach {
             val best =
                 if (movement == layout.last() && chosen.size > 1 && grip(chosen.first().second))
                     possible.filterNot(::grip)
+                else if (
+                    // A row at the end is worth more than a grip-heavy hinge at the start.
+                    chosen.isEmpty() &&
+                        layout.last() == Movement.PULL &&
+                        candidates(Movement.PULL, request, context, type, excluded + used)
+                            .any(::grip)
+                )
+                    possible.filterNot(::grip).ifEmpty { possible }
                 else possible
             if (best.isEmpty()) continue
+            val seen = used + chosen.map { it.second }
+            val fresh =
+                best.sortedBy { id -> twins.any { id in it && it.any { other -> other in seen } } }
             // "Another version" moves through the best three; a favourite comes first at the start.
-            val short = best.take(3)
+            val short = fresh.take(3)
             val pick =
                 if (request.variant == 0) short.firstOrNull { it in favourites } ?: short.first()
                 else short[request.variant % short.size]
@@ -977,7 +1223,8 @@ object ConditioningCoach {
         return when (kind) {
             WorkoutBlock.Kind.TIMED,
             WorkoutBlock.Kind.AMRAP -> {
-                val length = minOf(seconds, work, if (beginner) 600 else 840) / 30 * 30
+                val length =
+                    minOf(seconds, work, if (beginner) LONGEST_BEGINNER else LONGEST) / 30 * 30
                 if (length < 120) null
                 else
                     Built(
@@ -1149,6 +1396,8 @@ object ConditioningCoach {
                     record.rounds == null ||
                     record.rounds >= record.block.rounds!!) &&
                 record.intervals.none { it.outcome != IntervalResult.Outcome.COMPLETED }
+        fun conditioned(record: BlockRecord): Boolean =
+            record.block.kind != WorkoutBlock.Kind.SETS && record.outcome != BlockOutcome.SKIPPED
         fun hard(session: StrengthSession) = (session.rpe() ?: 0.0) > effort.last + .5
         val latest = again(fresh, last, effort)
         fun fits(item: Built) =
@@ -1156,9 +1405,27 @@ object ConditioningCoach {
                 workSeconds(item.block, item.slots) <= work
         val repeat = if (fits(latest)) latest else fresh
         val recent = earlier.take(2)
+        // Two such workouts in a row count too, even when they were different versions.
+        val lastTwo =
+            context.history
+                .filter { session ->
+                    session.blocks().any(::conditioned) &&
+                        (context.asOf == null ||
+                            context.asOf.getEpochSecond() - session.startedAt().getEpochSecond() in
+                                0..14 * DAY)
+                }
+                .sortedByDescending { it.startedAt() }
+                .take(2)
         if (
             recent.size == 2 &&
-                recent.all { (session, record) -> hard(session) || !finished(record) }
+                recent.all { (session, record) -> hard(session) || !finished(record) } ||
+                lastTwo.size == 2 &&
+                    lastTwo.all { session ->
+                        hard(session) ||
+                            session.blocks().filter(::conditioned).any {
+                                !it.block.optional && !finished(it)
+                            }
+                    }
         )
             return eased(repeat).takeIf(::fits) ?: repeat
         val same =
@@ -1170,20 +1437,42 @@ object ConditioningCoach {
                     record.stations.map { it.target() } == last.stations.map { it.target() }
             }
         val rated = same.take(2).count { it.first.rpe() != null } == 2
-        val held =
-            context.caution ||
-                context.feeling == Feeling.MILD ||
-                context.spareLegs != null ||
-                context.spareGrip != null
-        if (held || !(rated || same.size >= 3)) return repeat
-        return stepped(repeat, type, request.experience).takeIf(::fits) ?: repeat
+        // After more than two weeks away the last level comes first again.
+        val away =
+            context.asOf != null &&
+                context.asOf.getEpochSecond() - earlier.first().first.startedAt().getEpochSecond() >
+                    14 * DAY
+        val held = away || context.caution || context.feeling == Feeling.MILD
+        if (held || same.isEmpty()) return repeat
+        // Rounds taken away after hard weeks come back first, one after each good workout: the
+        // athlete has managed them before.
+        val usual = fresh.block.rounds
+        if (type != Type.INTERVALS && usual != null && repeat.block.rounds!! < usual) {
+            val step = if (repeat.block.kind == WorkoutBlock.Kind.ROUNDS) 1 else ids.size
+            rounds(repeat, repeat.block.rounds + step).takeIf(::fits)?.let {
+                return it
+            }
+        }
+        if (!(rated || same.size >= 3)) return repeat
+        // Near a hard run or a climb only repetitions grow, and never those of the legs.
+        val protect = context.spareLegs != null || context.spareGrip != null
+        val next = stepped(repeat, type, request.experience, context.spareLegs != null, protect)
+        if (next !== repeat && fits(next)) return next
+        val loaded = repeat.slots.any { it.exercise().measurement().usesLoad() }
+        return Built(
+            repeat.block,
+            repeat.slots,
+            repeat.movements,
+            loaded && next === repeat && !protect,
+        )
     }
 
     /** Last time's prescription with today's identities and effort. */
     private fun again(fresh: Built, last: BlockRecord, effort: IntRange): Built =
         Built(
             fresh.block.copy(
-                seconds = last.block.seconds,
+                // A timed block follows today's plan; its rounds show the progress.
+                seconds = fresh.block.seconds,
                 rounds = last.block.rounds,
                 workSeconds = last.block.workSeconds,
                 restSeconds = last.block.restSeconds,
@@ -1255,8 +1544,18 @@ object ConditioningCoach {
         }
     }
 
-    private fun stepped(item: Built, type: Type, experience: GymProgramme.Experience): Built {
+    private val legs =
+        setOf(Movement.SQUAT, Movement.SINGLE_LEG, Movement.HINGE, Movement.CALF, Movement.CARDIO)
+
+    private fun stepped(
+        item: Built,
+        type: Type,
+        experience: GymProgramme.Experience,
+        holdLegs: Boolean,
+        repetitionsOnly: Boolean,
+    ): Built {
         val block = item.block
+        if (type == Type.INTERVALS && repetitionsOnly) return item
         if (type == Type.INTERVALS) {
             val more = rounds(item, block.rounds!! + 1)
             if (workSeconds(more.block, more.slots) <= INTERVAL_WORK) return more
@@ -1280,7 +1579,12 @@ object ConditioningCoach {
                     ExerciseConventions.count(slot.exercise().id()) ==
                         ExerciseConventions.Count.EACH_SIDE
                 val next =
-                    if (target.minimumReps() == null || movement == Movement.CARDIO) null
+                    if (
+                        target.minimumReps() == null ||
+                            movement == Movement.CARDIO ||
+                            holdLegs && movement in legs
+                    )
+                        null
                     else reps(type, sides).firstOrNull { it.first > target.minimumReps()!! }
                 if (next == null) slot
                 else {
@@ -1289,6 +1593,7 @@ object ConditioningCoach {
                 }
             }
         if (moved) return Built(block, slots, item.movements)
+        if (repetitionsOnly) return item
         if (type == Type.ENDURANCE && (block.stationRestSeconds ?: 0) > 30)
             return Built(block.copy(stationRestSeconds = 30), slots, item.movements)
         val most = if (experience == GymProgramme.Experience.BEGINNER) 4 else 5
@@ -1298,6 +1603,22 @@ object ConditioningCoach {
     }
 
     // ---- Words ----
+
+    /** Conditioning never trains a goal lift, so an athlete with one is told where it belongs. */
+    private fun goalLeftOut(
+        type: Type,
+        slots: List<Slot>,
+        request: Request,
+        context: Context,
+    ): String? {
+        if (type == Type.EASY || request.capabilities != null) return null
+        val done = slots.map { it.exercise().id() }.toSet()
+        val lift =
+            context.goals.goals.mapNotNull { it.exerciseId }.firstOrNull { it !in done }
+                ?: return null
+        val name = ExerciseCatalog.definition(lift)?.exercise()?.name() ?: return null
+        return "Your $name goal isn't practised in this workout. A strength workout trains it, and so does Strength and fitness when time and equipment allow."
+    }
 
     private fun missing(
         type: Type,

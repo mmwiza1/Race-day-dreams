@@ -332,6 +332,10 @@ fun SharedStrengthGenerationScreen(
                                 ?.blockOf(slot.id())
                                 ?.takeIf { it.slotIds.first() == slot.id() }
                                 ?.let { GeneratedBlockHeading(it) }
+                            val inBlock =
+                                structure?.blockOf(slot.id())?.kind?.let {
+                                    it != org.racedaydreams.domain.strength.WorkoutBlock.Kind.SETS
+                                } == true
                             val name = slot.exercise().name()
                             // One card per exercise, as in the workout builder: number, name and
                             // prescription badge, the instructions, then compact named actions.
@@ -369,14 +373,16 @@ fun SharedStrengthGenerationScreen(
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold,
                                         )
-                                        prescriptionBadge(slot.target())?.let { (value, caption) ->
+                                        slotBadge(slot, inBlock)?.let { (value, caption) ->
                                             PrescriptionBadge(
                                                 value,
                                                 caption,
-                                                org.racedaydreams.domain.presentation
-                                                    .StrengthPrescriptionText
-                                                    .instructions(slot)
-                                                    .first(),
+                                                if (inBlock) null
+                                                else
+                                                    org.racedaydreams.domain.presentation
+                                                        .StrengthPrescriptionText
+                                                        .instructions(slot)
+                                                        .first(),
                                             )
                                         }
                                     }

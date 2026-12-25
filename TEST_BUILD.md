@@ -1,3 +1,14 @@
+# 0.34.1-test1 / 51: checks on a real phone
+
+Only a person with the phone can tick these. The 0.32 to 0.34 checks below are still open.
+
+- [ ] Update over 0.34. Workouts, saved structures, goals, runs and settings are all still there.
+- [ ] Ask Gym Now for three 10-minute blocks. The pace feels like one you can keep.
+- [ ] Record rounds with one tap between exercises, with sweaty hands. The saved weights and repetitions are right.
+- [ ] Stop a block early. History says it was partly done.
+- [ ] Ask for a second conditioning workout. It is different from the first.
+- [ ] After the workout, "Where the time went" makes sense.
+
 # 0.34.0-test1 / 50: checks on a real phone
 
 Only a person with the phone can tick these. The 0.32 and 0.33 checks below are still open.

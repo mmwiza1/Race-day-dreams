@@ -147,6 +147,55 @@ class Conditioning034SimulationTest {
         )
     }
 
+    /** 0.34.1: every pattern of timed blocks for every athlete, by the same rules. */
+    @Test
+    fun timedPatternsKeepTheirLengthAndTheRules() {
+        val expected = setOf("repeated exercise", "over the work limit")
+        val patterns = SessionPlan.Preset.entries.filter { it.minutes.isNotEmpty() }
+        for (experience in Experience.entries) for (kit in kits.values) for (time in
+            minutes) for (objective in Objective.entries) for (pattern in patterns) for (variant in
+            0..2) {
+            val request =
+                Request(
+                    time,
+                    kit,
+                    experience,
+                    objective,
+                    finisher = true,
+                    variant = variant,
+                    pattern = pattern,
+                )
+            val made = suggest(request)
+            val problems = problems(request.copy(objective = Objective.GENERAL), made) - expected
+            assertTrue(problems.isEmpty(), "$request $problems")
+            if (objective == Objective.EASY) continue
+            val main =
+                made.definition().structure()!!.blocks.filter {
+                    it.purpose != WorkoutBlock.Purpose.FINISHER
+                }
+            val longest = if (experience == Experience.BEGINNER) 600 else 840
+            assertEquals(
+                pattern.minutes.take(main.size).map { minOf(it * 60, longest) },
+                main.map { it.seconds },
+                "$request",
+            )
+            assertTrue(main.all { it.kind == WorkoutBlock.Kind.TIMED && it.rounds == null })
+            assertTrue(
+                made.definition().structure()!!.blocks.sumOf { it.seconds!! } <=
+                    ConditioningCoach.clockLimit(experience)
+            )
+            // Everything asked for fits an hour once the athlete is past the beginner limit.
+            if (time >= 60 && experience != Experience.BEGINNER) {
+                assertEquals(pattern.minutes.size, main.size, "$request")
+                assertEquals(
+                    main.size + 1,
+                    made.definition().structure()!!.blocks.size,
+                    "$request finisher",
+                )
+            }
+        }
+    }
+
     @Test
     fun representativeWorkouts() {
         val out = StringBuilder()
@@ -220,6 +269,19 @@ class Conditioning034SimulationTest {
         show(
             "Experienced, five blocks, 45 min",
             Request(45, kit("full gym"), e, blocks = 5, style = Style.TIMED),
+        )
+        for (time in listOf(45, 60)) for (pattern in
+            SessionPlan.Preset.entries.filter { it.minutes.isNotEmpty() }) show(
+            "Intermediate, $time min, ${pattern.label} and a finisher",
+            Request(time, kit("full gym"), i, finisher = true, pattern = pattern),
+        )
+        show(
+            "Beginner, bodyweight, 45 min, five 5-minute blocks",
+            Request(45, kit("bodyweight"), b, pattern = SessionPlan.Preset.FIVE_BY_FIVE),
+        )
+        show(
+            "Intermediate, dumbbells, 20 min, three blocks and a finisher",
+            Request(20, kit("dumbbells"), i, blocks = 3, finisher = true),
         )
         show(
             "Experienced, EMOM, 30 min",
@@ -301,7 +363,8 @@ class Conditioning034SimulationTest {
         ConditioningCoach.suggest(
             "w",
             now,
-            request,
+            // 0.34.1: with this version just done, the other two come first.
+            if (request.objective == Objective.AEROBIC) request else request.copy(variant = 2),
             Context(sessions.toList(), now.plusSeconds(12 * 86400L), caution = caution),
         )
 

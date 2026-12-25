@@ -128,6 +128,18 @@ Preparation, blocks, rest and cooldown all fit inside the time chosen. Block len
 - Double the time is not double the work. Unused time is shown and is fine.
 - Between blocks: 1 minute, or 2 when equipment changes (`J`).
 
+**Timed, self-paced blocks (0.34.1, `J`).** An athlete can ask for fixed lengths: 5 × 5, 3 × 10, 2 × 14 or 14, 7, 7 and 3 minutes, with a finisher.
+
+- The stations repeat at a pace the athlete can keep until the time is up. There is no number of rounds to reach. An AMRAP asks for as much
+  work as possible; a timed block does not.
+- About a quarter of a self-paced block goes on changing station and easy breathing. So the clock time of the blocks may reach **4/3 of the
+  work limit** for intermediate and experienced athletes. Beginners keep the plain limit and no block over 10 minutes.
+- If the lengths do not fit, the app shortens changes, then preparation and cooldown (never below 5 and 3 minutes), then leaves out the
+  finisher, then a block, and says so. It never shortens a block that was asked for, except a beginner's.
+- With little equipment an exercise may return in a later block.
+
+**Requested number of blocks (0.34.1).** The same order applies. Blocks under 6 minutes are timed, because two whole rounds seldom fit.
+
 ## 7. Progression
 
 One variable at a time, after two comparable sessions finished as planned at or under the planned effort (`A`):
@@ -139,6 +151,12 @@ One variable at a time, after two comparable sessions finished as planned at or 
 | Intervals | One more interval, to 20 min of work | Longer intervals | Harder and longer together |
 | Easy movement | – | – | Progress |
 
+- A round taken away after hard workouts **comes back one at a time** after good ones (0.34.1). Before, it never did.
+- After more than 14 days away, everything holds once (0.34.1).
+- Near a run or climb, only repetitions of exercises that spare the legs or the grip may grow (0.34.1). Before, regular runners never progressed.
+- At the top of a repetition range the app suggests a slightly heavier weight. The athlete chooses it.
+- **Variety (0.34.1, `J`):** three versions take turns; the one done longest ago comes first, so each returns often enough to
+  progress. One workout does not use the same lift twice under two names when the gym has another.
 - Faster is not better if reps were missed, a time cap was reached or the workout changed.
 - Two hard or unfinished sessions: repeat or ease, never step up.
 - Races, tapering, recovery, return after a break and tired check-ins hold progression, through the 0.33 rules.

@@ -1561,31 +1561,56 @@ class SharedGymNowCoordinator(
      * time in this workout, or from its target; nothing counts until the athlete saves it.
      */
     fun openRound() {
-        val execution = mutable.value.view?.observed() ?: return
-        val open = execution.openBlock() ?: return
-        val block = execution.prescription()?.structure()?.block(open.blockId) ?: return
-        val unit = mutable.value.massUnit
-        mutable.update { state ->
-            state.copy(
-                error = null,
-                round =
-                    block.slotIds.mapNotNull { id ->
-                        val slot = execution.slots().firstOrNull { it.id() == id }
-                        slot?.let {
-                            val done =
-                                execution.actualSets().filter { row ->
-                                    row.slotId() == id && row.actual().countsAsWorkingSet()
-                                }
-                            RoundEntry(
-                                id,
-                                slot.exercise(),
-                                roundForm(slot, done.lastOrNull()?.actual(), done.size, unit),
-                            )
+        val rows = nextRound() ?: return
+        mutable.update { it.copy(error = null, round = rows) }
+    }
+
+    private fun nextRound(): List<RoundEntry>? {
+        val execution = mutable.value.view?.observed() ?: return null
+        val open = execution.openBlock() ?: return null
+        val block = execution.prescription()?.structure()?.block(open.blockId) ?: return null
+        return block.slotIds.mapNotNull { id ->
+            execution
+                .slots()
+                .firstOrNull { it.id() == id }
+                ?.let { slot ->
+                    val done =
+                        execution.actualSets().filter { row ->
+                            row.slotId() == id && row.actual().countsAsWorkingSet()
                         }
-                    },
-            )
+                    RoundEntry(
+                        id,
+                        slot.exercise(),
+                        roundForm(
+                            slot,
+                            done.lastOrNull()?.actual(),
+                            done.size,
+                            mutable.value.massUnit,
+                        ),
+                    )
+                }
         }
     }
+
+    /**
+     * 0.34.1: the next round exactly as it would be saved, for confirming with one tap. Null while
+     * something only the athlete knows, such as a weight, has not been entered yet.
+     */
+    fun readyRound(): List<RoundEntry>? {
+        val unit = mutable.value.massUnit
+        return nextRound()?.takeIf { rows ->
+            rows.isNotEmpty() &&
+                rows.all { row ->
+                    (!row.exercise.measurement().usesLoad() ||
+                        row.exercise.mode() == StrengthExercise.Mode.BODYWEIGHT ||
+                        row.form.kilograms.isNotBlank()) &&
+                        runCatching { gymDraftSet(row.exercise, row.form, unit) }.isSuccess
+                }
+        }
+    }
+
+    /** 0.34.1: saves [rows], which the athlete saw on the screen and confirmed. */
+    fun confirmRound(rows: List<RoundEntry>) = saveRound(rows)
 
     private fun roundForm(
         slot: GymWorkoutDefinition.Slot,
@@ -1647,7 +1672,10 @@ class SharedGymNowCoordinator(
 
     /** 0.34: saves the round and its efforts together, or nothing. */
     fun saveRound() {
-        val rows = mutable.value.round ?: return
+        saveRound(mutable.value.round ?: return)
+    }
+
+    private fun saveRound(rows: List<RoundEntry>) {
         val unit = mutable.value.massUnit
         command(onSuccess = { mutable.update { it.copy(round = null) } }) {
             coordinator.saveRound(
@@ -1850,6 +1878,7 @@ class SharedGymNowCoordinator(
                             "style" to request.style.name,
                             "blocks" to request.blocks,
                             "finisher" to request.finisher,
+                            "pattern" to request.pattern?.name,
                             "experience" to request.experience.name,
                             "equipmentCount" to request.equipment.size,
                             "excludedExercises" to excluded.size,

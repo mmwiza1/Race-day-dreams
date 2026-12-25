@@ -34,6 +34,11 @@ Choose the lowest safe tier based on actual impact, **not prompt length**. Escal
 6. **Finish:** owner-authorised release → green applicable source-bound checks → merge PR → verify equivalence and outstanding release-specific checks → verify version-matched published APK and SHA-256. Ordinary documentation/wording work does **not** require a release unless explicitly requested.
 7. **Resume efficiently:** if interrupted, record changed files, the smallest next action, pending targeted tests, and *which* completed results are still valid. The one-line resume prompt stays `Read CONTINUE_CODEX.md and continue from the current repo state`.
 
+## Real-storage journeys (permanent, 0.34.1)
+
+Significant new functionality adds a journey with real production persistence to `CriticalJourneysTest`; see AGENTS.md. Stand-ins are for speed and rare errors, never the
+only evidence for a critical path. Run with `./gradlew :sharedUi:testDebugUnitTest --tests '*CriticalJourneys*'`.
+
 ## CI architecture (existing automation; broader risk-based migration pending)
 
 Implemented in PR #23 after the shared Android/iOS migration (PR #24) merged:

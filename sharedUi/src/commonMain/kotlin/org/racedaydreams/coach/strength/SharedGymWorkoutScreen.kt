@@ -45,6 +45,8 @@ import org.racedaydreams.coach.WhyDetails
 import org.racedaydreams.coach.hostDialogKeyboard
 import org.racedaydreams.coach.rememberHostDialogKeyboard
 import org.racedaydreams.domain.preparation.PreparationText
+import org.racedaydreams.domain.presentation.WorkoutBlockText
+import org.racedaydreams.domain.strength.ConditioningAnalytics
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseConventions
 import org.racedaydreams.domain.strength.ExerciseSearch
@@ -161,10 +163,10 @@ fun SharedGymWorkoutScreen(
                                 fontWeight = FontWeight.Bold,
                                 fontFeatureSettings = "tnum",
                             ),
+                        maxLines = 1,
+                        softWrap = false,
                         modifier =
-                            Modifier.semantics {
-                                contentDescription = "Active workout time $activeTime"
-                            },
+                            Modifier.semantics { contentDescription = "Workout time $activeTime" },
                     )
                 },
             )
@@ -213,6 +215,9 @@ fun SharedGymWorkoutScreen(
                         enabled = enabled,
                         onGuide = onGuide,
                         onUseWarmUpStep = if (active) model::useWarmUpStep else null,
+                        // Once training has begun it steps back; it can still be opened.
+                        quiet =
+                            execution.blocks().isNotEmpty() || execution.actualSets().isNotEmpty(),
                     )
                 }
 
@@ -1315,7 +1320,7 @@ private fun GymCompletion(
                         working == 1 -> "Working set"
                         else -> "Working sets"
                     },
-                formatElapsed(execution.activeMillis()) to "Active time",
+                formatElapsed(execution.activeMillis()) to "Workout time",
             )
         )
         if (execution.partial())
@@ -1325,7 +1330,16 @@ private fun GymCompletion(
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
-        execution.completedSession()?.let { WorkoutBlockResults(it.blocks(), state.blockResults) }
+        execution.completedSession()?.let { session ->
+            WorkoutBlockResults(session.blocks(), state.blockResults)
+            ConditioningAnalytics.timeUse(session)?.let { time ->
+                org.racedaydreams.coach.WhyDetails("Where the time went") {
+                    WorkoutBlockText.timeUse(time).forEach {
+                        Text(it, style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
+        }
         WorkoutPbSummary(state.recognised, state.massUnit) {
             org.racedaydreams.domain.presentation.StrengthPrescriptionText.number(it)
         }
