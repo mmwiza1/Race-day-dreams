@@ -229,11 +229,12 @@ class UpgradePathTest {
             )
         )
         climbing.gradeSystem(GradeSystem.FONTAINEBLEAU)
+        // Before the workout that is deliberately left unfinished: only one can be open.
+        seedStructuredWorkouts(today)
         seedDecisionsAndDrafts(today)
         seedCorrectionsAndUnfinishedWork(today)
         seedSeason(today)
         seedRecordingAndChoices(today)
-        seedStructuredWorkouts(today)
         context
             .getSharedPreferences(org.racedaydreams.coach.theme.APPEARANCE_PREFERENCES, 0)
             .edit()
@@ -607,7 +608,17 @@ class UpgradePathTest {
         fun run(id: String, definition: GymWorkoutDefinition, day: Long, act: GymExecutionEngine.((Long) -> GymExecution.Tick) -> Unit) {
             val start = today.minusDays(day).atTime(18, 0).toInstant(ZoneOffset.UTC)
             fun at(seconds: Long) = GymExecution.Tick("upgrade-boot", 1_000L + seconds * 1000, start.plusSeconds(seconds))
-            val engine = GymExecutionEngine.start(id, GymExecution.Origin.FAVOURITE, definition, null, ZoneOffset.UTC, at(0))
+            // The saved template keeps its source; the stations were built for the day.
+            val saved = definition.id() == benchmark.id()
+            val engine =
+                GymExecutionEngine.start(
+                    id,
+                    if (saved) GymExecution.Origin.FAVOURITE else GymExecution.Origin.CUSTOM,
+                    definition,
+                    if (saved) GymExecution.SourceReference(GymExecution.SourceKind.SAVED_WORKOUT, definition.id(), 1, null) else null,
+                    ZoneOffset.UTC,
+                    at(0),
+                )
             val stored = workouts.start(engine.snapshot())!!
             engine.act(::at)
             workouts.finish(engine.finish(at(1500), 7.0, "Synthetic structured workout", true), stored.revision())
