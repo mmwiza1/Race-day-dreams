@@ -22,6 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.*
+import org.racedaydreams.domain.hyrox.simulation
 import org.racedaydreams.domain.presentation.EntryNumbers
 import org.racedaydreams.domain.presentation.WorkoutBlockText
 import org.racedaydreams.domain.strength.*
@@ -661,13 +662,17 @@ private fun BlockEditor(
                     Modifier.selectableGroup(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    WorkoutBlock.Purpose.entries.forEach { option ->
-                        CoachFilterChip(
-                            option.name == purposeName,
-                            { purposeName = option.name },
-                            { Text(option.label) },
-                        )
-                    }
+                    // Only the app's own plans call a workout a simulation, so a shorter one is
+                    // never labelled as the full race.
+                    WorkoutBlock.Purpose.entries
+                        .filter { !it.simulation || it.name == purposeName }
+                        .forEach { option ->
+                            CoachFilterChip(
+                                option.name == purposeName,
+                                { purposeName = option.name },
+                                { Text(option.label) },
+                            )
+                        }
                 }
                 BlockCheck("Optional: leaving it out is not missed work", optional) {
                     optional = it

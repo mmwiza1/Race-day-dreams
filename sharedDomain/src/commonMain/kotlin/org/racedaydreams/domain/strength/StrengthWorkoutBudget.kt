@@ -38,7 +38,19 @@ object StrengthWorkoutBudget {
         structure: WorkoutStructure?,
     ): Int =
         if (structure == null) workoutMinutes(slots)
-        else maxOf(1, (WorkoutDuration.structuredSeconds(slots, structure) + 59) / 60)
+        else maxOf(1, (WorkoutDuration.structuredSeconds(slots, structure) + 30) / 60)
+
+    /**
+     * Whether a workout still carries its own time estimate. Workouts in blocks saved before 0.35
+     * were rounded in two ways, so those may differ by one minute.
+     */
+    @JvmStatic
+    fun isCurrent(workout: StrengthProgramme.Workout): Boolean {
+        val definition = workout.definition()
+        val minutes = workoutMinutes(definition.slots(), definition.structure())
+        val difference = workout.expectedMinutes() - minutes
+        return if (definition.structure() == null) difference == 0 else difference in -1..1
+    }
 
     @JvmStatic
     fun explanation(): String =

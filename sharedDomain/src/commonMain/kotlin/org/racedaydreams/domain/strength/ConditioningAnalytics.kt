@@ -19,7 +19,11 @@ object ConditioningAnalytics {
     fun conditioning(block: WorkoutBlock): Boolean =
         when (block.purpose) {
             WorkoutBlock.Purpose.CONDITIONING,
-            WorkoutBlock.Purpose.FINISHER -> true
+            WorkoutBlock.Purpose.FINISHER,
+            WorkoutBlock.Purpose.STATIONS,
+            WorkoutBlock.Purpose.RUN_AND_STATIONS,
+            WorkoutBlock.Purpose.PART_SIMULATION,
+            WorkoutBlock.Purpose.FULL_SIMULATION -> true
             WorkoutBlock.Purpose.STRENGTH,
             WorkoutBlock.Purpose.CORE -> false
             WorkoutBlock.Purpose.MAIN ->

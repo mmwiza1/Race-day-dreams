@@ -299,7 +299,7 @@ class CheckInCarryOver(
         val review = programming.reviewRevision(reference)
         // A session already started or finished is the athlete's own record now.
         if (planned.id in review.completedWorkoutIds()) return 0
-        if (workout.definition().slots().none { (it.target()?.sets() ?: 0) > 1 })
+        if (!RecoveryProgrammeProposal.canReduce(workout.definition()))
             return save(choice, found.copy(status = Status.ALREADY_EASIER))
         programming.activate(
             RecoveryProgrammeProposal.fewerSets(

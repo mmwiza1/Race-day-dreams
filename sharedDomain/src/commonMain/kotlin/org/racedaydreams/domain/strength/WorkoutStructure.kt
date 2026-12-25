@@ -53,6 +53,11 @@ data class WorkoutBlock(
         CONDITIONING("Conditioning"),
         CORE("Core"),
         FINISHER("Finisher"),
+        /** 0.35: kinds of HYROX training. A simulation is never a race result. */
+        STATIONS("Station practice"),
+        RUN_AND_STATIONS("Runs and stations"),
+        PART_SIMULATION("Part simulation"),
+        FULL_SIMULATION("Full simulation"),
     }
 
     init {

@@ -9,8 +9,14 @@ import java.util.concurrent.atomic.AtomicInteger
 import kotlin.test.*
 import kotlinx.coroutines.*
 import org.racedaydreams.coach.strength.*
+import org.racedaydreams.domain.GoalMode
+import org.racedaydreams.domain.RaceDistance
+import org.racedaydreams.domain.RaceGoal
 import org.racedaydreams.domain.body.MassUnit
+import org.racedaydreams.domain.hyrox.*
 import org.racedaydreams.domain.presentation.WorkoutBlockText
+import org.racedaydreams.domain.race.RacePriority
+import org.racedaydreams.domain.race.SeasonRace
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.LocalZone
 import org.racedaydreams.storage.*
@@ -151,51 +157,200 @@ class CriticalJourneysTest {
         fun open(block: WorkoutBlock) = act { model.startBlock(block.id) }
     }
 
+    private fun planner(app: App): SharedStrengthGenerationCoordinator {
+        val retained = arrayOfNulls<String>(1)
+        return SharedStrengthGenerationCoordinator(
+            app.db,
+            app.drafts,
+            app.programmes,
+            app.coaching,
+            app.gym,
+            app.gym::recentActual,
+            scope,
+            { retained[0] },
+            { retained[0] = it },
+            ::now,
+            ::today,
+            ::id,
+            Dispatchers.Unconfined,
+        )
+    }
+
+    private fun settle(
+        model: SharedStrengthGenerationCoordinator,
+        action: SharedStrengthGenerationCoordinator.() -> Unit,
+    ): StrengthGenerationState {
+        model.action()
+        runBlocking {
+            withTimeout(20_000) {
+                while (model.state.value.busy || model.state.value.loading) delay(5)
+            }
+        }
+        assertNull(model.state.value.error, model.state.value.error)
+        return model.state.value
+    }
+
+    private fun plan(
+        model: SharedStrengthGenerationCoordinator,
+        weeks: Int,
+        days: Set<DayOfWeek>,
+        template: String?,
+        equipment: Set<ExerciseMetadata.Equipment> = ExerciseMetadata.Equipment.entries.toSet(),
+    ) =
+        settle(model) {
+            generate(
+                "Journey",
+                today(),
+                weeks,
+                StrengthProgramme.Settings(
+                    GymProgramme.Goal.GENERAL,
+                    GymProgramme.Priority.STRENGTH_FIRST,
+                    GymProgramme.Experience.INTERMEDIATE,
+                    days,
+                    days.size,
+                    45,
+                    equipment,
+                ),
+                template,
+                false,
+                {},
+            )
+        }
+
+    /**
+     * 0.35: a race, a plan for it, one workout of runs and stations, and the plan updated from the
+     * result: all through real storage, with nothing done twice and nothing lost.
+     */
+    @Test
+    fun aHyroxRaceLeadsToAPlanAWorkoutAndAnUpdate() {
+        val app = App()
+        val race =
+            SeasonRace(
+                "race",
+                RaceGoal(
+                    RaceDistance.HYROX,
+                    "City race",
+                    today().plusWeeks(6),
+                    GoalMode.FINISH,
+                    null,
+                ),
+                RacePriority.A,
+                hyrox = HyroxRace.starting(HyroxDivision.WOMEN),
+            )
+        SqliteSeason(app.db).saveRace(race, today())
+        val model = planner(app)
+        val days = setOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY)
+        // The programme never mentions a sled; the race says there is one.
+        plan(
+            model,
+            7,
+            days,
+            null,
+            ExerciseMetadata.Equipment.entries.filter { it.name != "SLED" }.toSet(),
+        )
+        val plain = model.state.value.draft!!.programme()
+        settle(model) { addHyrox() }
+        val draft = model.state.value.draft!!
+        assertEquals(draft, app.drafts.get(draft.id()))
+        val ours = draft.programme().workouts().filter { it.definition().isHyrox }
+        assertTrue(ours.size >= 6)
+        assertEquals(
+            plain.workouts().filter { row -> ours.none { it.id() == row.id() } },
+            draft.programme().workouts().filter { !it.definition().isHyrox },
+        )
+        settle(model) { activate(draft, "accept", {}) }
+
+        val mixed =
+            ours.first {
+                it.definition().structure()!!.blocks.single().purpose ==
+                    WorkoutBlock.Purpose.RUN_AND_STATIONS
+            }
+        seconds = 86400L * (mixed.date().toEpochDay() - today().toEpochDay())
+        app.act { app.model.refresh() }
+        app.act { app.model.startPlanned(mixed.id()) {} }
+        val block = app.execution.prescription()!!.structure()!!.blocks.single()
+        app.open(block)
+        repeat(block.rounds!!) {
+            seconds += 400
+            app.round()
+        }
+        app.act { app.model.endBlock(BlockOutcome.COMPLETED) }
+        app.act { app.model.finish() }
+        assertFalse(app.state.finishEarlyRequired)
+
+        val stored = app.gym.recentActual(5).single()
+        assertEquals(WorkoutBlock.Purpose.RUN_AND_STATIONS, stored.blocks().single().block.purpose)
+        val runs = stored.exercises().single { RunSegment.matches(it.exercise().id()) }
+        assertEquals(block.rounds!!, runs.sets().size)
+        assertTrue(runs.sets().all { it.distanceMetres() == 400.0 })
+        // Running inside a workout is never strength work.
+        assertFalse(ExerciseCatalog.countsTowardsStrengthAnalytics(runs.exercise().id()))
+        assertTrue(HyroxAssessment.efforts(listOf(stored)).isNotEmpty())
+
+        // The plan is updated from this result only when asked, and the finished day stays.
+        val accepted = app.programmes.currentReference()
+        settle(model) { prepareFuture({}) }
+        assertEquals(accepted, app.programmes.currentReference())
+        settle(model) { addHyrox() }
+        val update = model.state.value.draft!!
+        assertEquals(mixed, update.programme().workouts().first { it.id() == mixed.id() })
+        settle(model) { activate(update, "update", {}) }
+        assertEquals(2, app.programmes.currentReference()!!.revision())
+
+        var bytes = ByteArray(0)
+        app.lifecycle.withApplicationBackup(now()) { bytes = it }
+        val restored = App()
+        restored.lifecycle.restoreApplication(bytes)
+        assertEquals(listOf(stored), restored.gym.recentActual(5))
+        assertEquals(race, SqliteSeason(restored.db).season().races.single())
+        assertEquals(update.programme(), restored.programmes.programme(update.programme().id(), 2))
+    }
+
+    /** 0.35: a programme with conditioning can be accepted, not only previewed. */
+    @Test
+    fun aProgrammeWithConditioningCanBeActivated() {
+        val app = App()
+        val model = planner(app)
+        plan(model, 4, setOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY), null)
+        settle(model) { addConditioning(ConditioningCoach.Objective.GENERAL) }
+        val draft = model.state.value.draft!!
+        settle(model) { activate(draft, "accept", {}) }
+        assertEquals(
+            draft.programme(),
+            app.programmes.programme(draft.programme().id(), draft.programme().revision()),
+        )
+        // Easing one day after a check-in keeps the rest of that workout, and can be accepted too.
+        val block =
+            draft.programme().workouts().first { row ->
+                row.definition().structure() != null &&
+                    row.definition().slots().any { it.target()!!.sets() > 1 }
+            }
+        val eased =
+            org.racedaydreams.domain.recovery.RecoveryProgrammeProposal.fewerSets(
+                    draft.programme(),
+                    block.id(),
+                    today(),
+                    now(),
+                    emptySet(),
+                )
+                .proposed()
+                .workouts()
+                .first { it.id() == block.id() }
+        assertEquals(
+            block.definition().structure()!!.blocks.map { it.id to it.slotIds },
+            eased.definition().structure()!!.blocks.map { it.id to it.slotIds },
+        )
+        assertTrue(StrengthWorkoutBudget.isCurrent(eased))
+    }
+
     @Test
     fun anActiveGoalWithALongHistoryStillGetsAProgramme() {
         val app = App()
         app.activeGoal()
         // More than one page of history, so the real limit on recent workouts is reached.
         repeat(120) { app.gym.saveActual(bench(it)) }
-        val retained = arrayOfNulls<String>(1)
-        val model =
-            SharedStrengthGenerationCoordinator(
-                app.db,
-                app.drafts,
-                app.programmes,
-                app.coaching,
-                app.gym,
-                app.gym::recentActual,
-                scope,
-                { retained[0] },
-                { retained[0] = it },
-                ::now,
-                ::today,
-                ::id,
-                Dispatchers.Unconfined,
-            )
-        model.generate(
-            "With a goal",
-            today(),
-            4,
-            StrengthProgramme.Settings(
-                GymProgramme.Goal.GENERAL,
-                GymProgramme.Priority.STRENGTH_FIRST,
-                GymProgramme.Experience.INTERMEDIATE,
-                setOf(DayOfWeek.TUESDAY, DayOfWeek.FRIDAY),
-                2,
-                45,
-                ExerciseMetadata.Equipment.entries.toSet(),
-            ),
-            "full-body-2",
-            false,
-            {},
-        )
-        runBlocking {
-            withTimeout(20_000) {
-                while (model.state.value.busy || model.state.value.loading) delay(5)
-            }
-        }
+        val model = planner(app)
+        plan(model, 4, setOf(DayOfWeek.TUESDAY, DayOfWeek.FRIDAY), "full-body-2")
         assertNull(model.state.value.error, model.state.value.error)
         val draft = model.state.value.draft!!
         assertEquals(draft, app.drafts.get(draft.id()))

@@ -75,7 +75,9 @@ object ExerciseCatalog {
         id !in MobilityCatalogue024.analyticsExcluded() &&
             id !in MobilityCatalogue025.analyticsExcluded() &&
             id !in PreparationCatalogue026.ids() &&
-            id !in CatalogueAdditions0311.conditioningOnly
+            id !in CatalogueAdditions0311.conditioningOnly &&
+            // 0.35: running inside a workout is running.
+            !org.racedaydreams.domain.hyrox.RunSegment.matches(id)
 
     /**
      * Exercises Gym Now and the programme generators never choose automatically: the 0.24 additions

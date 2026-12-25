@@ -18,6 +18,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.*
 import org.racedaydreams.coach.DestructiveConfirmation
+import org.racedaydreams.domain.hyrox.isHyrox
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.*
 
@@ -268,6 +269,15 @@ fun SharedStrengthGenerationScreen(
                                     if (programme.parentRevision() > 0)
                                         "Regenerate future programme"
                                     else "Generate another preview"
+                                )
+                            }
+                            state.hyroxRace?.let { race ->
+                                ProgrammeHyrox(
+                                    race,
+                                    state.hyroxReasons,
+                                    programme.workouts().any { it.definition().isHyrox },
+                                    enabled,
+                                    model::addHyrox,
                                 )
                             }
                             if (programme.workouts().none { it.definition().structure() != null })

@@ -161,6 +161,35 @@ internal fun GeneratedBlockHeading(block: WorkoutBlock) =
     }
 
 /** 0.34: an athlete can make one workout a week of a preview conditioning. Nothing is assumed. */
+/** 0.35: station and mixed days for the HYROX race ahead, inside the ordinary programme. */
+@Composable
+internal fun ProgrammeHyrox(
+    race: org.racedaydreams.domain.race.SeasonRace,
+    reasons: List<String>,
+    planned: Boolean,
+    enabled: Boolean,
+    add: () -> Unit,
+) {
+    Text(
+        if (planned) "Training for ${race.title}" else "Train for ${race.title}",
+        style = MaterialTheme.typography.titleMedium,
+    )
+    reasons.forEach { Text("• $it") }
+    Text(
+        if (planned)
+            "Update the station workouts from your latest results and race details. Workouts you changed, finished workouts and all other days stay as they are."
+        else
+            "Some gym days become station practice, or runs and stations together, building towards your race. Goal lifts and the day before a hard run are left alone, and at least one strength day stays."
+    )
+    OutlinedButton(
+        onClick = add,
+        enabled = enabled,
+        modifier = Modifier.fillMaxWidth().testTag("programme-hyrox-add"),
+    ) {
+        Text(if (planned) "Update HYROX workouts" else "Add HYROX workouts")
+    }
+}
+
 @Composable
 internal fun ProgrammeConditioning(enabled: Boolean, add: (ConditioningCoach.Objective) -> Unit) {
     var objective by rememberSaveable { mutableStateOf(ConditioningCoach.Objective.GENERAL.name) }

@@ -40,4 +40,7 @@ data class StrengthGenerationState(
     val archived: Set<String> = emptySet(),
     /** UX26-004: strength days chosen during setup; a new programme starts from them. */
     val chosenDays: Set<org.racedaydreams.domain.time.DayOfWeek> = emptySet(),
+    /** 0.35: the HYROX race ahead, and why an earlier plan for it no longer fits. */
+    val hyroxRace: org.racedaydreams.domain.race.SeasonRace? = null,
+    val hyroxReasons: List<String> = emptyList(),
 )

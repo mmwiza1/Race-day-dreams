@@ -154,7 +154,7 @@ Runs come from the running programme and gym days from the strength programme, a
 - **One thing at a time:** distance or repetitions first, then load, then density, then running before it. The first step is easy repetition with a clean result.
 - **Starting work (new athlete):** about a quarter of the race distance in short pieces, at a comfortable load. A share of the race load is offered only
   after the athlete has recorded that station. The race load is always shown separately, labelled "Race".
-- Growth of at most about 10–20% of station work a week `J`; none after a hard or incomplete session; reduced work returns step by step.
+- Station work grows one step of a fixed ladder at a time, and distance grows before load `J`. The first steps are small amounts, so one step can be more than 20%, but a volume cap for each station limits every workout; none after a hard or incomplete session; reduced work returns step by step.
 - Burpee broad jumps and lunges are limited to one session a week for new athletes and never in the last 5 days before a race.
 - Regular running never blocks strength progress (0.34.1 fix kept).
 

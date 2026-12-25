@@ -135,7 +135,15 @@ object WorkoutDuration {
 
     /** Machines cover a metre in about 0.3 seconds; carries, sleds and lunges in about one. */
     private fun secondsPerMetre(slot: GymWorkoutDefinition.Slot): Double =
-        if (ExerciseMeasurements.isMachine(slot.exercise().id())) 0.3 else 1.0
+        when (slot.exercise().id()) {
+            // 0.35: usual race-floor speeds, on the slow side.
+            org.racedaydreams.domain.hyrox.RunSegment.ID -> 0.36
+            "sled-push",
+            "sled-rope-pull" -> 2.5
+            "burpee-broad-jump" -> 4.0
+            "sandbag-walking-lunge" -> 3.0
+            else -> if (ExerciseMeasurements.isMachine(slot.exercise().id())) 0.3 else 1.0
+        }
 
     private const val STATION_CHANGE = 10
 
