@@ -149,7 +149,7 @@ class HyroxRehearsalTest {
         return StrengthSession(
             id,
             Instants.ofEpochSecond((today.toEpochDay() - daysAgo) * 86400 + 36000),
-            ZoneOffset.UTC,
+            Offsets.ofTotalSeconds(0),
             Durations.ofSeconds(clock / 1000),
             7.0,
             null,

@@ -15,7 +15,7 @@ class HyroxStationTest {
         StrengthSession(
             "s$day",
             Instants.ofEpochSecond(now.getEpochSecond() - (100 - day) * 86400L),
-            ZoneOffset.UTC,
+            Offsets.ofTotalSeconds(0),
             Durations.ofMinutes(30),
             null,
             null,

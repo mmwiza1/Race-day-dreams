@@ -28,6 +28,8 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
   merge, verify the published files, then `docs/hyrox-0.35/PUBLICATION_EVIDENCE.md`.
 - One season, programme, workout store, best engine and run recorder. HYROX reads them; do not add a second of any.
 - After 0.35 the owner plans a full product audit: `docs/hyrox-0.35/NEXT_AUDIT.md`. **Do not start it without an instruction.**
+- Shared *tests* must also compile for iPhone: use `Offsets.ofTotalSeconds(0)`, never `ZoneOffset.UTC`, which only exists on Android. Type-check
+  tests as well as app code for iPhone after the last test is written.
 - A change of database or backup version needs the Android tests in `org.racedaydreams.data` and `portability` run locally first. The shared
   tests do not use Android's `BackupManager`.
 - Mark the PR ready **before** the final push, or only the reduced checks run.
