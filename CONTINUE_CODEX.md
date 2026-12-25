@@ -20,16 +20,20 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.34 conditioning, in progress
+## Current checkpoint — 0.34.0-test1 / 50 published
 
-- The owner authorised 18A–18G together, with merge and publication of 0.34.0-test1 / 50. Branch `feature/0.34-conditioning`, one draft PR.
-  State of each part: `docs/conditioning-0.34/IMPLEMENTATION_PLAN.md`.
-- Rules and design: `docs/conditioning-0.34/18A-RESEARCH-AND-POLICY.md`. Extend the existing workout; no second workout store, timer,
-  personal-best or progression engine.
-- 18A–18F are done. 18G is running: `docs/conditioning-0.34/18G-VALIDATION.md` maps each behaviour to its test.
-- **Lesson:** test a new coaching path once with real storage. In 0.33 a stand-in hid a storage limit, so an active goal stopped new
-  programmes and Gym Now. Fixed in 0.34 (`RECENT_LIMIT`).
-- Not in scope: 0.35 HYROX coaching.
+- Conditioning and functional fitness, 18A–18G, are complete. PR #103, release commit `999fa5628`, built from `75ad43bb1`.
+- Start with `docs/conditioning-0.34/`: `18A-RESEARCH-AND-POLICY.md`, `IMPLEMENTATION_PLAN.md`, `TIMERS.md`, `18F-SIMULATIONS.md`,
+  `18G-VALIDATION.md` and `PUBLICATION_EVIDENCE.md`.
+- One workout store, timer, personal-best engine and conditioning engine. Do not add a second of any of them.
+- **Lessons:** test a new coaching path once with real storage; a stand-in hid a 0.33 storage limit (`RECENT_LIMIT`). When the backup version
+  goes up, search tests for the new number used as a "future" version. After the Android run passes, a workflow commits refreshed
+  screenshots to the branch: fetch before merging.
+- A changed Android test makes `scripts/test-evidence.py` repeat the iPhone suite. `release-artifacts.py` already treats those files as
+  unrelated, so the two could be aligned in a small separate change, if the owner wants it.
+- Open: physical-phone checks (`TEST_BUILD.md`), USER-BUG-001, Android 17, Apple Health on a phone, the iPhone recording test stall, deferred
+  pictures, cautious strength progression and two programme builders.
+- **Nothing further is authorised.** 0.35 (HYROX) needs the owner's instruction.
 
 ## Previous checkpoint — 0.33.0-test1 / 49 published
 

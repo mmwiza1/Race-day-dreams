@@ -8,12 +8,12 @@ Baseline: published 0.33.0-test1 / 49, built from `6a08598be`, released as `f039
 | Part | Content | State |
 | --- | --- | --- |
 | 18A | Research, policy, architecture, measurements | Done: `18A-RESEARCH-AND-POLICY.md` |
-| 18B | Several measurements in one effort | Done: `SetMeasures`, `ExerciseMeasurements`; both forms, both encoders. Android device test written, run in 18G |
+| 18B | Several measurements in one effort | Done: `SetMeasures`, `ExerciseMeasurements`; both forms, both encoders. Android device tests passed in 18G |
 | 18C | Blocks, circuits, AMRAP, EMOM, intervals, ladders, for time | Done: `WorkoutStructure`, block events in `GymExecutionEngine`, `BlockRecord` in the finished workout, ladders, one shared encoder (`WorkoutStructureJson`) |
-| 18D | Time-first builder, templates, live workout, history | Done: `SessionPlan`, `WorkoutLayout`, saved structures (schema 24, backup 17), `SharedGymBlockBuilder`, `SharedGymBlockLive`, `HistoricalBlocks`; clock rules in `TIMERS.md`; the four owner sessions in `OwnerSessions034Test`. Device screens run in 18G |
+| 18D | Time-first builder, templates, live workout, history | Done: `SessionPlan`, `WorkoutLayout`, saved structures (schema 24, backup 17), `SharedGymBlockBuilder`, `SharedGymBlockLive`, `HistoricalBlocks`; clock rules in `TIMERS.md`; the four owner sessions in `OwnerSessions034Test`. Device screens passed in 18G |
 | 18E | Conditioning progress and personal bests | Done: four record kinds in `StrengthRecords`, `ConditioningAnalytics` (summaries, repeated blocks, report), Conditioning view in Progress for people who have done some. Health write-back unchanged: one record a workout, no energy use |
 | 18F | Coaching, catalogue gaps, simulations | Done: [simulations](18F-SIMULATIONS.md) |
-| 18G | Checks, signed 49 to 50, merge, publish | Candidate ready: `18G-VALIDATION.md`, `screenshots/`. Device runs found and fixed a 0.33 fault (active goals stopped programmes and Gym Now) |
+| 18G | Checks, signed 49 to 50, merge, publish | Done, published 25 December 2026: `PUBLICATION_EVIDENCE.md`, `18G-VALIDATION.md`, `screenshots/`. Device runs found and fixed a 0.33 fault (active goals stopped programmes and Gym Now) |
 
 ## Conditioning records (18E)
 
