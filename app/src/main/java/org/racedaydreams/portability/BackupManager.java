@@ -35,7 +35,8 @@ public final class BackupManager {
     // v9 requires typed authored programmes, drafts, custom metadata and explicit activation
     // history.
     // Readers for envelopes1–8 remain supported; older apps reject9 before losing authoring data.
-    public static final int VERSION = 17;
+    // The shared envelope owns the number, so both readers always accept the same backups.
+    public static final int VERSION = org.racedaydreams.storage.BackupEnvelopeJson.VERSION;
     // Gym execution retains both staged and completed actual evidence. Keep allocation bounded
     // while allowing multi-year strength history beyond the previous8MiB/200k-token ceiling.
     public static final int MAX_BYTES = 32 * 1024 * 1024;

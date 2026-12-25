@@ -357,6 +357,50 @@ class Conditioning034ScreenTest {
         assertEquals(BlockOutcome.PARTIAL, stored.outcome)
         assertEquals(2, stored.segments.count { it.setId != null })
         capture("34-summary")
+
+        // Android's own backup screen: its reader must accept everything 0.35 stores.
+        val workout = gym.recentActual(5).single()
+        val race =
+            SeasonRace(
+                "race",
+                RaceGoal(
+                    RaceDistance.HYROX,
+                    "City HYROX",
+                    today.plusWeeks(6),
+                    GoalMode.FINISH,
+                    null,
+                ),
+                RacePriority.A,
+                hyrox = HyroxRace.starting(HyroxDivision.WOMEN),
+            )
+        runBlocking(Dispatchers.IO) {
+            val preferences = org.racedaydreams.data.SqliteUserPreferencesRepository(context)
+            preferences.clear()
+            try {
+                val season = SqliteSeason(AndroidSqlConnection.forApplication(context))
+                val store = org.racedaydreams.data.CoachingStore(context)
+                season.saveRace(race, today)
+                store.saveStrength(workout)
+                val backups =
+                    org.racedaydreams.portability.BackupManager(
+                        context,
+                        org.racedaydreams.data.SqliteBackupRepository(context),
+                    )
+                val file = java.io.ByteArrayOutputStream()
+                backups.exportTo(file)
+                assertEquals(
+                    BackupEnvelopeJson.VERSION,
+                    org.json.JSONObject(file.toString("UTF-8")).getInt("version"),
+                )
+                preferences.clear()
+                assertTrue(season.season().races.isEmpty())
+                backups.restoreFrom(file.toByteArray().inputStream())
+                assertEquals(listOf(race), season.season().races)
+                assertEquals(listOf(workout), store.strength())
+            } finally {
+                preferences.clear()
+            }
+        }
     }
 
     @Test

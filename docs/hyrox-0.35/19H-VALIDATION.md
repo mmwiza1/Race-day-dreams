@@ -26,6 +26,9 @@ Each of these failed on the faulty code and passes now:
 - During a run, the advice treated the run in progress as the previous one. "Your legs may feel heavy after the sled" was never shown live.
 - "Choose your category" stayed on the form after a category was chosen.
 - A result just saved was briefly shown with old figures.
+- **Android's own backup reader still stopped at format 17.** It would have refused an iPhone 0.35 backup and written HYROX data under the old
+  number. The first full run caught it (11 Android 16 tests; the shared tests use other code). Android now takes the number from the shared
+  code, and `Conditioning034ScreenTest` backs up and restores a HYROX race and workout with the app's real backup screen code.
 - Coaching faults found by following athletes week by week: see "19H notes" in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
 ## Speed and storage

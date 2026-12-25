@@ -28,6 +28,8 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
   merge, verify the published files, then `docs/hyrox-0.35/PUBLICATION_EVIDENCE.md`.
 - One season, programme, workout store, best engine and run recorder. HYROX reads them; do not add a second of any.
 - After 0.35 the owner plans a full product audit: `docs/hyrox-0.35/NEXT_AUDIT.md`. **Do not start it without an instruction.**
+- A change of database or backup version needs the Android tests in `org.racedaydreams.data` and `portability` run locally first. The shared
+  tests do not use Android's `BackupManager`.
 - Mark the PR ready **before** the final push, or only the reduced checks run.
 - Installing on an emulator without hardware acceleration can take over ten minutes. Confirm the installed file is the new one before trusting a result.
 

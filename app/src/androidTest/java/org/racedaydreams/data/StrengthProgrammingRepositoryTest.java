@@ -372,7 +372,7 @@ public final class StrengthProgrammingRepositoryTest extends AndroidTestCase {
         db.setVersion(13);
         helper.close();
         db = helper.getWritableDatabase();
-        assertEquals(24, db.getVersion());
+        assertEquals(25, db.getVersion());
         for (String table :
                 new String[] {"strength_sessions", "strength_user_state", "strength_exclusions"}) {
             try (var c = db.rawQuery("SELECT COUNT(*) FROM " + table, null)) {
@@ -400,7 +400,7 @@ public final class StrengthProgrammingRepositoryTest extends AndroidTestCase {
                 new JSONObject(output.toString(java.nio.charset.StandardCharsets.UTF_8.name()));
         previous.remove(
                 "integrity"); // backups before 0.27 and edited fixtures carry no integrity value
-        assertEquals(17, previous.getInt("version"));
+        assertEquals(18, previous.getInt("version"));
         previous.put(
                 "version", 9); // Retain the explicit previous-release v9 authoring requirement.
         previous.getJSONObject("data").remove("gymTools");
