@@ -1,5 +1,6 @@
 package org.racedaydreams.domain.hyrox
 
+import org.racedaydreams.domain.race.RacePriority
 import org.racedaydreams.domain.race.SeasonRace
 import org.racedaydreams.domain.time.LocalDate
 
@@ -124,14 +125,17 @@ enum class HyroxPhase(val label: String, val aim: String) {
 object HyroxPhases {
     data class Span(val phase: HyroxPhase, val start: LocalDate, val end: LocalDate)
 
-    fun taperDays(weeks: Long, beginner: Boolean): Long = if (weeks >= 12 && !beginner) 14 else 7
-
     /** From [start] to the day before [race], oldest first; empty when the race is not ahead. */
-    fun plan(start: LocalDate, race: LocalDate, beginner: Boolean): List<Span> {
+    fun plan(
+        start: LocalDate,
+        race: LocalDate,
+        beginner: Boolean,
+        priority: RacePriority = RacePriority.A,
+    ): List<Span> {
         val days = race.toEpochDay() - start.toEpochDay()
         if (days <= 0) return emptyList()
         val weeks = days / 7
-        val taper = minOf(days, taperDays(weeks, beginner))
+        val taper = minOf(days, HyroxTaper.days(weeks, beginner, priority))
         val before = days - taper
         val specific =
             minOf(
@@ -164,8 +168,14 @@ object HyroxPhases {
         return spans
     }
 
-    fun on(date: LocalDate, start: LocalDate, race: LocalDate, beginner: Boolean): HyroxPhase? =
-        plan(start, race, beginner)
+    fun on(
+        date: LocalDate,
+        start: LocalDate,
+        race: LocalDate,
+        beginner: Boolean,
+        priority: RacePriority = RacePriority.A,
+    ): HyroxPhase? =
+        plan(start, race, beginner, priority)
             .firstOrNull {
                 date.toEpochDay() >= it.start.toEpochDay() &&
                     date.toEpochDay() <= it.end.toEpochDay()

@@ -43,6 +43,11 @@ internal fun CoachUiState.hyroxFeasibility(
                 .ahead(today)
                 .filter { it.id != id }
                 .map { it.title to it.date.toEpochDay() - date.toEpochDay() },
+            HyroxTimePlan.outlook(
+                    HyroxTimePlan.Inputs(today, details, strengthSessions, season.races)
+                )
+                .estimate
+                ?.let { it.low..it.high },
         ),
     )
 

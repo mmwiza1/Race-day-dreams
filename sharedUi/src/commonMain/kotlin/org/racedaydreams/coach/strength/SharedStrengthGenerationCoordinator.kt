@@ -631,6 +631,19 @@ class SharedStrengthGenerationCoordinator(
                 user.choices().filter { it.archived() }.map { it.exerciseId() },
             // Only what the athlete says eases the plan; readings from a watch never do.
             feeling != null && feeling != org.racedaydreams.domain.wellbeing.Feeling.GOOD,
+            season
+                .season()
+                .races
+                .filter {
+                    it.state == RaceState.COMPLETED && it.date.toEpochDay() <= day.toEpochDay()
+                }
+                .mapNotNull { race ->
+                    PostRaceRecovery.window(
+                            PostRaceRecovery.CompletedRace(race.date, race.distance, race.effort)
+                        )
+                        ?.let { race.date.plusDays(it.easyOnlyDays.toLong()) }
+                }
+                .maxByOrNull { it.toEpochDay() },
         )
     }
 
@@ -683,7 +696,7 @@ class SharedStrengthGenerationCoordinator(
                 ),
             )
         val next =
-            if (result.added + result.updated == 0) old
+            if (result.added + result.updated + result.eased == 0) old
             else
                 old.withProgramme(result.programme, old.substitutions()).also {
                     repository.save(it, old.revision())

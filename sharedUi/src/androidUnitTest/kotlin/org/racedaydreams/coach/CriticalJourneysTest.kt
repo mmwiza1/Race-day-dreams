@@ -255,10 +255,18 @@ class CriticalJourneysTest {
         assertEquals(draft, app.drafts.get(draft.id()))
         val ours = draft.programme().workouts().filter { it.definition().isHyrox }
         assertTrue(ours.size >= 6)
+        val ordinary = draft.programme().workouts().filter { !it.definition().isHyrox }
         assertEquals(
-            plain.workouts().filter { row -> ours.none { it.id() == row.id() } },
-            draft.programme().workouts().filter { !it.definition().isHyrox },
+            plain
+                .workouts()
+                .filter { row -> ours.none { it.id() == row.id() } }
+                .map { row -> row.definition().slots().map { it.exercise() } },
+            ordinary.map { row -> row.definition().slots().map { it.exercise() } },
         )
+        // Only the days close to the race are lighter; all others stay exactly as they were.
+        for (row in ordinary) if (race.date.toEpochDay() - row.date().toEpochDay() > 7)
+            assertEquals(plain.workouts().first { it.id() == row.id() }, row)
+        else assertTrue(row.definition().slots().all { it.target()!!.sets() <= 2 })
         settle(model) { activate(draft, "accept", {}) }
 
         val mixed =

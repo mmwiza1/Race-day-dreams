@@ -220,6 +220,8 @@ object HyroxSessions {
         val ease: Boolean = false,
         /** Existing strength exercises to keep in front of the stations. */
         val strength: List<Slot> = emptyList(),
+        /** The athlete's own simulation. Its length is theirs, so [minutes] does not limit it. */
+        val setup: HyroxSimulations.Setup? = null,
     )
 
     data class Session(
@@ -373,7 +375,7 @@ object HyroxSessions {
                 if (distance == null) exercise
                 else ExerciseMeasurements.recordedBy(exercise, distance)
             val amount =
-                if (race) state.prescription.metres ?: state.prescription.repetitions!!
+                if (race) HyroxSimulations.amount(state.prescription, request.setup?.share ?: 1.0)
                 else dose.work
             // The app never writes a race weight the athlete has not used into their workout.
             val load = dose.loadKg?.takeIf { shown.measurement().usesLoad() }
@@ -494,8 +496,10 @@ object HyroxSessions {
                 WorkoutStructure(null, preparation, cooldown, listOfNotNull(lifting, stamped))
             val all = request.strength + slots
             val seconds = WorkoutDuration.structuredSeconds(all, structure)
-            if (request.kind != Kind.FULL && seconds > total) return null
-            val modified = request.kind == Kind.FULL && (swapped.isNotEmpty() || slots.size != 16)
+            if (request.kind != Kind.FULL && request.setup == null && seconds > total) return null
+            val modified =
+                request.kind == Kind.FULL &&
+                    (swapped.isNotEmpty() || slots.size != 16 || request.setup?.full == false)
             val title =
                 when {
                     modified -> "HYROX modified simulation"
@@ -609,22 +613,27 @@ object HyroxSessions {
             }
             Kind.PART,
             Kind.FULL -> {
-                val counts = if (request.kind == Kind.FULL) listOf(8) else listOf(4, 3, 2)
+                val setup = request.setup
+                val counts =
+                    if (setup != null) listOf(setup.stations.size)
+                    else if (request.kind == Kind.FULL) listOf(8) else listOf(4, 3, 2)
                 val runs =
-                    if (request.kind == Kind.FULL) listOf(1000)
+                    if (setup != null) listOf(setup.runMetres)
+                    else if (request.kind == Kind.FULL) listOf(1000)
                     else if (request.race.beginner) listOf(800, 600, 400)
                     else listOf(1000, 800, 600)
                 for (count in counts) for (metres in runs) {
                     // Four in race order: the first half one time, the second half the next.
                     val chosen =
-                        if (count == 8) HyroxStation.entries.toList()
+                        if (setup != null) setup.stations
+                        else if (count == 8) HyroxStation.entries.toList()
                         else
                             HyroxStation.entries
                                 .drop(if (request.part % 2 == 0) 0 else 4)
                                 .take(4)
                                 .filter { it !in request.avoid }
                                 .take(count)
-                    val works = works(chosen, 1, request.kind == Kind.FULL)
+                    val works = works(chosen, 1, request.kind == Kind.FULL || setup != null)
                     if (works.size < minOf(2, count)) continue
                     val slots = mutableListOf<Slot>()
                     works.forEach { (_, work) ->

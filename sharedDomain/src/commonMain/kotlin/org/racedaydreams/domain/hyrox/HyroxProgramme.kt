@@ -1,5 +1,6 @@
 package org.racedaydreams.domain.hyrox
 
+import org.racedaydreams.domain.race.RacePriority
 import org.racedaydreams.domain.race.SeasonRace
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.*
@@ -67,6 +68,8 @@ object HyroxProgramme {
         val excluded: Set<String> = emptySet(),
         /** The athlete says they are tired, or readings suggest an easier day. Advice only. */
         val ease: Boolean = false,
+        /** Easy days after a finished race end on this day. */
+        val recoverUntil: LocalDate? = null,
     )
 
     data class Result(
@@ -77,6 +80,8 @@ object HyroxProgramme {
         val kept: Int,
         val emphasis: HyroxEmphasis,
         val notes: List<String>,
+        /** Ordinary strength workouts with fewer sets because of the race. */
+        val eased: Int = 0,
     )
 
     /** Station or mixed days wanted in a week with [days] gym days, hardest last. */
@@ -177,6 +182,7 @@ object HyroxProgramme {
                                     programme.start(),
                                     race.date,
                                     details.beginner,
+                                    race.priority,
                                 )
                                 ?.label ?: "-"
                         ) == false && HyroxSessions.untouched(it.definition())
@@ -275,6 +281,14 @@ object HyroxProgramme {
         var updated = 0
         var kept = 0
         var blocked = 0
+        var eased = 0
+        val stationWork =
+            inputs.history.count { session ->
+                session.blocks().any { it.block.purpose.hyrox } &&
+                    inputs.today.toEpochDay() -
+                        CalendarDates.atOffset(session.startedAt(), session.offset())
+                            .toEpochDay() in 0..42
+            }
         var turn = 0
         var parts = 0
         var simulatedOn: LocalDate? = null
@@ -305,8 +319,13 @@ object HyroxProgramme {
                         days.firstOrNull { it.date().toEpochDay() < race.date.toEpochDay() }
                             ?: continue
                     val phase =
-                        HyroxPhases.on(anchor.date(), start, race.date, details.beginner)
-                            ?: continue
+                        HyroxPhases.on(
+                            anchor.date(),
+                            start,
+                            race.date,
+                            details.beginner,
+                            race.priority,
+                        ) ?: continue
                     val existing = days.filter { it.definition().isHyrox }
                     val mine =
                         existing.filter { open(it) && HyroxSessions.untouched(it.definition()) }
@@ -365,6 +384,10 @@ object HyroxProgramme {
                             inputs.otherRaces.none {
                                 it.toEpochDay() - workout.date().toEpochDay() in -14..14
                             }
+                        val recovering =
+                            inputs.recoverUntil?.let {
+                                workout.date().toEpochDay() <= it.toEpochDay()
+                            } == true
                         // Easier work for the week after a full simulation.
                         val after =
                             simulatedOn?.let {
@@ -372,9 +395,14 @@ object HyroxProgramme {
                             } == true
                         val kind =
                             when {
-                                before <= 4 || nearRace -> HyroxSessions.Kind.EASY
+                                before <= 4 || nearRace || recovering -> HyroxSessions.Kind.EASY
                                 phase == HyroxPhase.TAPER -> kinds.last()
                                 details.fullSimulation &&
+                                    race.priority == RacePriority.A &&
+                                    // Never the first demanding thing someone does.
+                                    turn + stationWork >= 4 &&
+                                    !struggling &&
+                                    !inputs.ease &&
                                     race.date.toEpochDay() - start.toEpochDay() >= 42 &&
                                     !goals(workout) &&
                                     !details.beginner &&
@@ -496,7 +524,15 @@ object HyroxProgramme {
                             )
                     }
                 }
-                block.copy(workouts = block.workouts().map { changed[it.id()] ?: it })
+                block.copy(
+                    workouts =
+                        block.workouts().map { workout ->
+                            changed[workout.id()]
+                                ?: easier(workout, race, start, programme.effectiveFrom(), inputs)
+                                    ?.also { eased++ }
+                                ?: workout
+                        }
+                )
             }
         val notes = mutableListOf(emphasis.advice)
         if (struggling)
@@ -508,6 +544,9 @@ object HyroxProgramme {
         if (kept > 0)
             notes +=
                 "$kept ${if (kept == 1) "workout you changed was" else "workouts you changed were"} kept."
+        if (eased > 0)
+            notes +=
+                "$eased strength ${if (eased == 1) "workout has" else "workouts have"} at most two sets of each exercise, to keep you fresh for the race and to recover after it."
         val next = programme.copy(settings = settings, blocks = blocks)
         require(
             added + updated + kept > 0 ||
@@ -515,7 +554,63 @@ object HyroxProgramme {
         ) {
             "No gym day can hold station work without moving a goal lift or a hard run. Add a gym day, or move one."
         }
-        return Result(next, added, updated, kept, emphasis, notes)
+        return Result(next, added, updated, kept, emphasis, notes, eased)
+    }
+
+    /**
+     * Ordinary strength work in the taper and in the easy days after the race keeps its exercises
+     * and weights with at most two sets each. Null when nothing changes.
+     */
+    private fun easier(
+        workout: StrengthProgramme.Workout,
+        race: SeasonRace,
+        start: LocalDate,
+        from: LocalDate,
+        inputs: Inputs,
+    ): StrengthProgramme.Workout? {
+        val day = workout.date().toEpochDay()
+        val before = race.date.toEpochDay() - day
+        val days =
+            HyroxTaper.days(
+                (race.date.toEpochDay() - start.toEpochDay()) / 7,
+                race.hyrox!!.beginner,
+                race.priority,
+            )
+        if (
+            workout.id() in inputs.protectedIds ||
+                day < inputs.today.toEpochDay() ||
+                day < from.toEpochDay() ||
+                workout.definition().structure() != null ||
+                before !in -HyroxRecovery.window(race).easyOnlyDays.toLong()..days
+        )
+            return null
+        val slots =
+            workout.definition().slots().map { slot ->
+                var target = slot.target() ?: return@map slot
+                while (target.sets() > 2) target = target.oneSetFewer()
+                if (target == slot.target()) slot
+                else
+                    GymWorkoutDefinition.Slot(
+                        slot.id(),
+                        slot.exercise(),
+                        target,
+                        slot.supersetGroup(),
+                    )
+            }
+        if (slots == workout.definition().slots()) return null
+        return StrengthProgramme.Workout(
+            workout.id(),
+            workout.date(),
+            StrengthWorkoutBudget.workoutMinutes(slots, null),
+            GymWorkoutDefinition(
+                workout.definition().id(),
+                workout.definition().revision() + 1,
+                inputs.now,
+                workout.definition().title(),
+                slots,
+            ),
+            workout.notes(),
+        )
     }
 
     /** Stations most in need of practice: those with two poor results or none at all. */

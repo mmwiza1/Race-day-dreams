@@ -104,8 +104,17 @@ class HyroxProgrammeTest {
         val old = base.workouts().associateBy { it.id() }
         for (w in p.workouts()) {
             assertEquals(old.getValue(w.id()).date(), w.date())
-            if (!w.definition().isHyrox) assertEquals(old.getValue(w.id()), w)
-            else {
+            if (!w.definition().isHyrox) {
+                val before = race.date.toEpochDay() - w.date().toEpochDay()
+                // Close to the race the exercises and weights stay, with at most two sets each.
+                if (before in -5L..14L && old.getValue(w.id()) != w) {
+                    val was = old.getValue(w.id()).definition().slots()
+                    val slots = w.definition().slots()
+                    assertEquals(was.map { it.exercise() }, slots.map { it.exercise() })
+                    assertTrue(slots.all { it.target()!!.sets() <= 2 })
+                    assertTrue(w.estimatedMinutes() < old.getValue(w.id()).estimatedMinutes())
+                } else assertEquals(old.getValue(w.id()), w)
+            } else {
                 val full =
                     w.definition().structure()!!.blocks.any {
                         it.purpose == WorkoutBlock.Purpose.FULL_SIMULATION
@@ -150,11 +159,10 @@ class HyroxProgrammeTest {
                             it.purpose == WorkoutBlock.Purpose.FULL_SIMULATION
                         }
                     }
-                assertEquals(
-                    if (beginner || weeks < 6) 0 else 1,
-                    fulls.size,
-                    "$days $minutes $weeks",
-                )
+                if (beginner || weeks < 6) assertEquals(0, fulls.size)
+                if (!beginner && weeks == 12) assertEquals(1, fulls.size, "$days $minutes")
+                // A whole rehearsal is never among the first four station workouts.
+                for (full in fulls) assertTrue(ours.indexOf(full) >= 4, "$days $minutes $weeks")
                 for (w in ours) {
                     val before = race.date.toEpochDay() - w.date().toEpochDay()
                     val purpose = w.definition().structure()!!.blocks.last().purpose
@@ -293,8 +301,49 @@ class HyroxProgrammeTest {
         assertTrue(
             update.programme
                 .workouts()
-                .filter { it.date().toEpochDay() >= moved.date.toEpochDay() }
+                .filter { it.date().toEpochDay() > moved.date.toEpochDay() + 5 }
                 .all { w -> w == first.programme.workouts().first { it.id() == w.id() } }
+        )
+    }
+
+    @Test
+    fun taperAndRecoveryFollowThePriority() {
+        val base = race(12) { copy(experience = HyroxExperience.EXPERIENCED) }
+        val eased =
+            RacePriority.entries.associateWith { priority ->
+                val race = base.copy(priority = priority)
+                val before = programme(4, 14, race = race)
+                val made = HyroxProgramme.apply(before, race, inputs())
+                // Applying it again changes nothing more.
+                assertEquals(
+                    made.programme,
+                    HyroxProgramme.apply(made.programme, race, inputs()).programme,
+                )
+                val fulls =
+                    made.programme.workouts().count { w ->
+                        w.definition().structure()?.blocks.orEmpty().any {
+                            it.purpose == WorkoutBlock.Purpose.FULL_SIMULATION
+                        }
+                    }
+                assertEquals(0, fulls)
+                HyroxTaper.days(12, false, priority)
+            }
+        assertEquals(listOf(14L, 4L, 2L), eased.values.toList())
+        val race = base.copy(priority = RacePriority.B)
+        // Coming back from another race: nothing but easy practice until its easy days are over.
+        val until = monday.plusDays(8)
+        val back =
+            HyroxProgramme.apply(
+                    programme(3, 13, race = race),
+                    race,
+                    inputs().copy(recoverUntil = until),
+                )
+                .programme
+        assertTrue(
+            back
+                .workouts()
+                .filter { it.definition().isHyrox && it.date().toEpochDay() <= until.toEpochDay() }
+                .all { it.definition().title() == "Easy station practice" }
         )
     }
 

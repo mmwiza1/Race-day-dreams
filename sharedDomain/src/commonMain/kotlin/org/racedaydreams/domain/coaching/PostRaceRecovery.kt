@@ -49,7 +49,8 @@ object PostRaceRecovery {
      */
     fun window(race: CompletedRace): Window? {
         val base = window(race.distance) ?: return null
-        val long = race.distance.kilometres() > 10
+        // A HYROX is far more than its 8 km of running, so it is never shortened either.
+        val long = race.distance.kilometres() > 10 || race.distance == RaceDistance.HYROX
         return when (race.effort) {
             RaceEffort.UNKNOWN,
             RaceEffort.HARD -> base

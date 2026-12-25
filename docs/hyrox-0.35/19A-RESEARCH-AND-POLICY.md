@@ -189,7 +189,7 @@ convention, and facilities differ, so the app says so. Athletes without a sled, 
 - The athlete's target is theirs. The app divides it into runs, stations and transitions as a **plan, not a prediction**.
 - The split starts from the athlete's own results. Without them it uses the 11-person study's shares (about 60% running, 38% stations, the rest transitions),
   says so, and shows ranges.
-- An estimate is offered only with a recent running result and results at six or more stations on race work. Otherwise: "Not enough to estimate".
+- An estimate is offered only with three recent timed runs right after a station and results at six or more stations on race work, or a comparable recent race. Otherwise: "Not enough to estimate".
 - Never a probability, readiness score, invented split or running race time for the 8 km.
 
 ## 9. Architecture

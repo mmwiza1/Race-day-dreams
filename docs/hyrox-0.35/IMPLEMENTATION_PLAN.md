@@ -12,8 +12,8 @@ Baseline: published 0.34.1-test1 / 51, built from `c17c8aa6f`; `main` at `6e6ab1
 | 19C | Programme: phases, weeks, progress, recovery | Done: `HyroxSessions`, `HyroxProgramme`, "Add/Update HYROX workouts" in the programme preview |
 | 19D | Station coaching, substitutes, benchmarks | Done in the domain and set entry: `HyroxStationCoaching`, `HyroxBenchmarks`. Its screen comes with 19G |
 | 19E | Runs and stations in one workout | Done: `BlockParts`, live parts, past entry, totals, health export |
-| 19F | Simulations, pacing, time plan, taper, recovery | Next |
-| 19G | Progress, results, race day, widgets | |
+| 19F | Simulations, pacing, time plan, taper, recovery | Done in the domain and the programme. Its screens come with 19G |
+| 19G | Progress, results, race day, widgets | Next |
 | 19H | Simulations, checks, signed 51 to 52, merge, publish | Update test data extended early (structured workouts and saved structures) |
 
 ## 19B notes
@@ -66,3 +66,19 @@ Baseline: published 0.34.1-test1 / 51, built from `c17c8aa6f`; `main` at `6e6ab1
 - **Also fixed:** when a past workout was typed in, the time of one set stayed in the entry for the next one (published since 0.34).
 - Checks: 2,307 shared tests, Python checks, Android test sources compile, iPhone type check. The journeys `runsAndStationsAreRecordedOneAtATime`
   and `aMixedWorkoutIsEnteredAfterwards` use real storage, a restart in the middle and a backup. Locked phones and device restarts: not tested on a device.
+
+## 19F notes
+
+- `HyroxSimulations` builds five kinds: station practice, short, part, whole but reduced, whole at race amounts. What a finished one really was is
+  read from its recorded sets. Any missing run, distance, weight, station or order makes it modified, and no simulation is ever a race result.
+- `fits` names cautions and suggests one kind. The whole race is never suggested. The programme adds one only when the athlete asked for it, for
+  an A race, 21 to 28 days before it, after at least four station workouts, and never when they are tired or struggling.
+- `HyroxTimePlan` divides a target. It adds up to the target exactly. Sources, in order: a comparable race with full splits, own results at six or
+  more stations, the 11-person study. Doubles get no split until they have a doubles race with splits.
+- An estimate needs six stations at race work **and three timed runs of 800 m or more right after a station**, or a comparable race within four
+  months. This is stricter than the policy written in 19A: no evidence gives a slowdown for a fresh run, so none is assumed. The 5% and 15%
+  margins are product judgement and are shown as such.
+- `HyroxPacing.difference` compares runs after a station with the first run of the same workout: at least three runs in two workouts.
+- Taper: A race 14 or 7 days, B 4, C 2. Ordinary strength workouts keep exercises and weights with at most two sets each, also in the easy days
+  after the race. Nothing is doubled when the plan is updated again.
+- Recovery uses the one post-race table. A HYROX counts there as a long race: harder than expected makes it longer, easy never makes it shorter.
