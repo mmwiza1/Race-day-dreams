@@ -24,8 +24,9 @@ not an audit of the whole app.
 | 15 | Ready-made structures filled the builder | Usability | Closed until opened |
 | 16 | The bar showing planned time had no labels | Usability | Names and times below it |
 | 17 | Large text squeezed the title beside the clock; the clock could wrap | Usability | Title and clock are stacked; the clock stays on one line |
-| 18 | Double counting, invented results, lost part rounds, unfair bests, strength totals raised by conditioning | No issue found | Tests added |
-| 19 | Sound, vibration, screen readers, battery and gym use on a real phone | Physical-device check | Open, see `TEST_BUILD.md` |
+| 18 | Suggested blocks showed "1 × 8–10, sets × reps" although the exercise returns every round | Usability | "8–10 reps, each round" |
+| 19 | Double counting, invented results, lost part rounds, unfair bests, strength totals raised by conditioning | No issue found | Tests added |
+| 20 | Sound, vibration, screen readers, battery and gym use on a real phone | Physical-device check | Open, see `TEST_BUILD.md` |
 
 ## Real storage
 

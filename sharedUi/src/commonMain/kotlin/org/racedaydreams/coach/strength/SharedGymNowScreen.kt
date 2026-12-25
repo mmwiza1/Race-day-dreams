@@ -76,6 +76,7 @@ import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
 import org.racedaydreams.domain.strength.GymNowWorkouts
 import org.racedaydreams.domain.strength.GymProgramme
 import org.racedaydreams.domain.strength.SessionPlan
+import org.racedaydreams.domain.strength.WorkoutBlock
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.LocalDate
 
@@ -1004,6 +1005,8 @@ private fun OneOffWorkoutPicker(
                     exerciseThumbnail,
                     enabled,
                     suggestion.reasons[slot.id()],
+                    structure?.blockOf(slot.id())?.kind?.let { it != WorkoutBlock.Kind.SETS } ==
+                        true,
                 ) {
                     model.openGeneratedAlternatives(slot.id())
                 }
@@ -1073,6 +1076,7 @@ private fun GeneratedExerciseCard(
     thumbnail: (@Composable (String) -> Unit)?,
     enabled: Boolean,
     reason: String? = null,
+    inBlock: Boolean = false,
     findAlternative: () -> Unit,
 ) {
     val colours = MaterialTheme.colorScheme
@@ -1121,25 +1125,28 @@ private fun GeneratedExerciseCard(
                     }
                 }
                 if (!large)
-                    prescriptionBadge(slot.target())?.let { (value, caption) ->
+                    slotBadge(slot, inBlock)?.let { (value, caption) ->
                         PrescriptionBadge(
                             value,
                             caption,
-                            org.racedaydreams.domain.presentation.StrengthPrescriptionText
-                                .instructions(slot)
-                                .first(),
+                            if (inBlock) null
+                            else
+                                org.racedaydreams.domain.presentation.StrengthPrescriptionText
+                                    .instructions(slot)
+                                    .first(),
                         )
                     }
             }
             if (large)
-                prescriptionBadge(slot.target())?.let { (value, caption) ->
+                slotBadge(slot, inBlock)?.let { (value, caption) ->
                     PrescriptionBadge(
                         value,
                         caption,
-                        org.racedaydreams.domain.presentation.StrengthPrescriptionText.instructions(
-                                slot
-                            )
-                            .first(),
+                        if (inBlock) null
+                        else
+                            org.racedaydreams.domain.presentation.StrengthPrescriptionText
+                                .instructions(slot)
+                                .first(),
                     )
                 }
             SharedCompactWorkoutTarget(slot, formatTarget)

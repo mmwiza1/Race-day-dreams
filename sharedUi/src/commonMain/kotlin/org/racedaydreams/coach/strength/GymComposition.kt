@@ -262,6 +262,21 @@ internal fun prescriptionBadge(
     }
 }
 
+/** In a block the exercise returns every round, so a number of sets would mislead. */
+internal fun slotBadge(
+    slot: org.racedaydreams.domain.strength.GymWorkoutDefinition.Slot,
+    inBlock: Boolean,
+): Pair<String, String>? =
+    slot
+        .target()
+        ?.takeIf { inBlock && it.ladder().isEmpty() }
+        ?.let {
+            org.racedaydreams.domain.presentation.StrengthPrescriptionText.task(
+                it,
+                slot.exercise().id(),
+            ) to "Each round"
+        } ?: prescriptionBadge(slot.target())
+
 @Composable
 internal fun PrescriptionBadge(value: String, caption: String, spoken: String? = null) {
     Surface(
@@ -402,17 +417,7 @@ internal fun NumberedExerciseHeader(
             style = MaterialTheme.typography.titleMedium,
             fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
         )
-        val badge =
-            slot
-                .target()
-                ?.takeIf { inBlock && it.ladder().isEmpty() }
-                ?.let {
-                    org.racedaydreams.domain.presentation.StrengthPrescriptionText.task(
-                        it,
-                        slot.exercise().id(),
-                    ) to "Each round"
-                } ?: prescriptionBadge(slot.target())
-        badge?.let { (value, caption) ->
+        slotBadge(slot, inBlock)?.let { (value, caption) ->
             PrescriptionBadge(
                 value,
                 caption,

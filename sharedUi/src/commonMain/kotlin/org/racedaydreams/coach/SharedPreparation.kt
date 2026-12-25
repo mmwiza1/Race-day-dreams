@@ -43,17 +43,16 @@ fun PreparationSection(
     extra: @Composable ColumnScope.() -> Unit = {},
 ) {
     var open by rememberSaveable(progress.workoutKey) { mutableStateOf(false) }
+    val choice =
+        options?.let { PreparationPreferences.resolve(preference, progress.override, it.levels) }
     Column(modifier.fillMaxWidth().testTag("preparation-section")) {
-        if (options == null) {
+        if (options == null || choice == null)
             Text(
                 "Optional preparation · preparing suggestions…",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            return@Column
-        }
-        val choice = PreparationPreferences.resolve(preference, progress.override, options.levels)
-        if (!choice.visible) {
+        else if (!choice.visible)
             TextButton(
                 onClick = {
                     onProgress(progress.choose(PreparationLevel.STANDARD))
@@ -64,10 +63,7 @@ fun PreparationSection(
             ) {
                 Text("Preparation suggestions are hidden · Show for this workout")
             }
-            return@Column
-        }
-        val plan = options.plan(choice.level)
-        if (quiet && !open) {
+        else if (quiet && !open)
             TextButton(
                 onClick = { open = true },
                 modifier =
@@ -78,45 +74,46 @@ fun PreparationSection(
             ) {
                 Text("Show optional preparation")
             }
-            return@Column
-        }
-        SemanticCard(tile) {
-            TextButton(
-                onClick = { open = !open },
-                // A pill's round ends would cut the first letters of a wrapped header.
-                shape = MaterialTheme.shapes.medium,
-                modifier =
-                    Modifier.fillMaxWidth().heightIn(min = CoachSpace.Touch).semantics {
-                        stateDescription = if (open) "Expanded" else "Collapsed"
-                        role = Role.Button
-                    },
-                contentPadding = PaddingValues(horizontal = 12.dp),
-            ) {
-                Text(
-                    PreparationText.summary(
+        else {
+            val plan = options.plan(choice.level)
+            SemanticCard(tile) {
+                TextButton(
+                    onClick = { open = !open },
+                    // A pill's round ends would cut the first letters of a wrapped header.
+                    shape = MaterialTheme.shapes.medium,
+                    modifier =
+                        Modifier.fillMaxWidth().heightIn(min = CoachSpace.Touch).semantics {
+                            stateDescription = if (open) "Expanded" else "Collapsed"
+                            role = Role.Button
+                        },
+                    contentPadding = PaddingValues(horizontal = 12.dp),
+                ) {
+                    Text(
+                        PreparationText.summary(
+                            plan,
+                            progress,
+                            recordedWarmUpExercises,
+                            options.sameForEveryLevel(),
+                        ),
+                        style = MaterialTheme.typography.titleSmall,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(if (open) "▴" else "▾", modifier = Modifier.clearAndSetSemantics {})
+                }
+                if (open)
+                    PreparationDetails(
+                        options,
                         plan,
                         progress,
+                        onProgress,
                         recordedWarmUpExercises,
-                        options.sameForEveryLevel(),
-                    ),
-                    style = MaterialTheme.typography.titleSmall,
-                    modifier = Modifier.weight(1f),
-                )
-                Text(if (open) "▴" else "▾", modifier = Modifier.clearAndSetSemantics {})
+                        massUnit,
+                        enabled,
+                        onGuide,
+                        onUseWarmUpStep,
+                        extra,
+                    )
             }
-            if (open)
-                PreparationDetails(
-                    options,
-                    plan,
-                    progress,
-                    onProgress,
-                    recordedWarmUpExercises,
-                    massUnit,
-                    enabled,
-                    onGuide,
-                    onUseWarmUpStep,
-                    extra,
-                )
         }
     }
 }
