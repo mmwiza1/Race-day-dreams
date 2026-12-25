@@ -184,6 +184,8 @@ class UpgradePathTest {
         goals().run {
             save(upgradeGoal, upgradeGoal.createdAt)
             save(finishedGoal, upgradeGoal.createdAt)
+            save(pausedGoal, upgradeGoal.createdAt)
+            save(archivedGoal, upgradeGoal.createdAt)
         }
         val store = FeatureStore(context)
         store.putSetting("baseline.reviewed", "true")
@@ -610,11 +612,40 @@ class UpgradePathTest {
                 StrengthGoalResult(Instant.parse("2026-11-10T11:00:00Z"), LocalDate.of(2026, 11, 10), "upgrade-strength", "s", seconds = 65),
             )
 
+    /** Changed, then paused: its history must survive an update as well as its state. */
+    private val pausedGoal =
+        StrengthGoal(
+                "upgrade-paused-goal",
+                StrengthGoalKind.BODYWEIGHT_REPETITIONS,
+                StrengthGoalTarget.Performance("pull-up", repetitions = 10),
+                StrengthGoal.Priority.SECONDARY,
+                Instant.parse("2026-11-02T12:00:00Z"),
+                ZoneOffset.UTC,
+                sessionsPerWeek = 2,
+                note = "Paused while travelling",
+            )
+            .paused(Instant.parse("2026-11-12T12:00:00Z"))
+
+    private val archivedGoal =
+        StrengthGoal(
+                "upgrade-archived-goal",
+                StrengthGoalKind.RUNNING_SUPPORT,
+                StrengthGoalTarget.None,
+                StrengthGoal.Priority.SECONDARY,
+                Instant.parse("2026-11-03T12:00:00Z"),
+                ZoneOffset.UTC,
+            )
+            .archived(Instant.parse("2026-11-13T12:00:00Z"))
+
     /** An app older than 0.33 has no goals: none may be invented, and one can be saved at once. */
     private fun assertGoals() {
         val saved = goals().goals()
         if (saved.all.isNotEmpty()) {
-            assertEquals(listOf(upgradeGoal, finishedGoal), saved.all)
+            assertEquals(
+                setOf(upgradeGoal, finishedGoal, pausedGoal, archivedGoal),
+                saved.all.toSet(),
+            )
+            assertEquals(4, saved.all.size)
             return
         }
         goals().save(upgradeGoal, upgradeGoal.createdAt)

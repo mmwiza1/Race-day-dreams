@@ -207,10 +207,12 @@ fun StrengthWorkoutTitle(
                 modifier = Modifier.semantics { heading() },
             )
             if (caption != null)
-                Row(
+            // Wraps under large text instead of squeezing the words into a column.
+            FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    content = caption,
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    itemVerticalAlignment = Alignment.CenterVertically,
+                    content = { caption() },
                 )
         }
         trailing?.invoke()

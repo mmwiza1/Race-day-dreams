@@ -5,6 +5,9 @@ import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.strength.GymExecutionRepository.*
 import org.racedaydreams.domain.time.Instant
 
+/** Enough for eight weeks of near-daily training, the longest window coaching compares. */
+const val RECENT_LIMIT = 100
+
 /**
  * Original append-only execution, atomic finalization and explicit actual edits on the same DB19.
  * No host may enable this until its REQUIRED legacy fingerprint provider is verified compatible.
@@ -37,7 +40,7 @@ class SqliteGymExecutions(
 
     /** Original indexed, bounded actual selection; never hydrate execution/set/event histories. */
     fun recentActual(limit: Int): List<StrengthSession> {
-        require(limit in 1..20) { "Choose 1–20 recent actual workouts." }
+        require(limit in 1..RECENT_LIMIT) { "Choose 1–$RECENT_LIMIT recent actual workouts." }
         val epoch = "CAST(ROUND((julianday(started_at)-2440587.5)*86400000) AS INTEGER)"
         return database
             .query(

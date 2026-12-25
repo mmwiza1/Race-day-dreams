@@ -928,7 +928,7 @@ abstract class GymExecutionCommandsContract {
             )
             assertEquals(listOf(actual), r.recentActual(1))
             assertFails { r.recentActual(0) }
-            assertFails { r.recentActual(21) }
+            assertFails { r.recentActual(RECENT_LIMIT + 1) }
             assertFails { r.recentActual(2) }
             assertEquals(3, db.query("SELECT id FROM strength_sessions").size)
         }

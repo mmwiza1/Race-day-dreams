@@ -1307,7 +1307,14 @@ private fun GymCompletion(
         StrengthStatRow(
             listOf(
                 exercises.toString() to if (exercises == 1) "Exercise" else "Exercises",
-                working.toString() to if (working == 1) "Working set" else "Working sets",
+                working.toString() to
+                    when {
+                        // Rounds of a circuit are recorded efforts, not strength sets.
+                        !execution.completedSession()?.blocks().isNullOrEmpty() ->
+                            if (working == 1) "Effort" else "Efforts"
+                        working == 1 -> "Working set"
+                        else -> "Working sets"
+                    },
                 formatElapsed(execution.activeMillis()) to "Active time",
             )
         )

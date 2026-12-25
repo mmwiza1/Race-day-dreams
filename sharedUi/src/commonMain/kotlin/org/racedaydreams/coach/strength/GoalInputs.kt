@@ -89,7 +89,7 @@ internal class GoalInputs(
         ConditioningCoach.Context.of(context(nearby), history(), policy())
 
     private companion object {
-        /** Enough for eight weeks of near-daily training, the window goals compare. */
-        const val HISTORY = 100
+        /** The most storage gives, and never more than it allows. */
+        const val HISTORY = org.racedaydreams.storage.RECENT_LIMIT
     }
 }

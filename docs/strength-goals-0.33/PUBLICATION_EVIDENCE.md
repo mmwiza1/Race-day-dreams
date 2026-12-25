@@ -66,3 +66,10 @@ planned exercise 22 ms, choosing goals for Gym Now 11 ms. A phone will be slower
 Nothing was tested on a physical phone. Goal screens have not been checked by a person using TalkBack or VoiceOver. Android 17, Health
 Connect with Samsung Health and Apple Health remain open, and so does USER-BUG-001. iPhone builds are unsigned.
 Simulations show what the coaching advises, not what an athlete will achieve.
+
+## Found after publication (24 December 2026)
+
+- **An active strength goal stopped new programmes and Gym Now suggestions** with "Choose 1–20 recent actual workouts." Goals asked
+  storage for 100 workouts and storage allowed 20. No record was changed or lost. With every goal paused, both work. Fixed in 0.34.
+- Why it was missed: the unit test used a stand-in for storage that had no limit, and no test on a device generated a workout while a
+  goal was active. Both now exist (`anActiveGoalStillGetsASuggestion`, `anActiveGoalStillGetsAProgramme`).

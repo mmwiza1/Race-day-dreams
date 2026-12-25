@@ -345,6 +345,39 @@ class SharedGymNowCoordinatorTest {
     }
 
     /** 0.34: suggested, swapped, opened in the builder and started, with its blocks throughout. */
+    private fun goal(now: org.racedaydreams.domain.time.Instant) =
+        StrengthGoal(
+            "goal",
+            StrengthGoalKind.LOAD_AND_REPETITIONS,
+            StrengthGoalTarget.Performance("bench-press", 80.0, ExerciseConventions.Load.TOTAL, 8),
+            StrengthGoal.Priority.PRIMARY,
+            now,
+            ZoneOffset.UTC,
+        )
+
+    /** 0.33 asked storage for more history than it allows, so a goal stopped every suggestion. */
+    @Test
+    fun anActiveGoalStillGetsASuggestion() = fixture { f ->
+        SqliteStrengthGoals(f.db).save(goal(now), now)
+        command(f) { f.model.refresh() }
+        val made =
+            command(f) {
+                f.model.generate(
+                    GymNowWorkouts.Request(
+                        45,
+                        setOf("full gym"),
+                        GymNowWorkouts.Focus.FULL_BODY,
+                        GymProgramme.Goal.GENERAL,
+                        GymProgramme.Experience.INTERMEDIATE,
+                        GymProgramme.Priority.BALANCED,
+                        GymProgramme.Effort.RPE,
+                    )
+                )
+            }
+        assertNull(made.error)
+        assertNotNull(made.generated)
+    }
+
     @Test
     fun conditioningSuggestionKeepsItsBlocksUntilItIsDone() = fixture { f ->
         command(f) { f.model.refresh() }

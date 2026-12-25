@@ -153,6 +153,22 @@ class SharedStrengthGenerationCoordinatorTest {
         }
 
     /** 0.34: conditioning is added only when asked, is saved, and keeps its blocks when edited. */
+    private fun goal(now: org.racedaydreams.domain.time.Instant) =
+        StrengthGoal(
+            "goal",
+            StrengthGoalKind.LOAD_AND_REPETITIONS,
+            StrengthGoalTarget.Performance("bench-press", 80.0, ExerciseConventions.Load.TOTAL, 8),
+            StrengthGoal.Priority.PRIMARY,
+            now,
+            ZoneOffset.UTC,
+        )
+
+    @Test
+    fun anActiveGoalStillGetsAProgramme() = fixture { f ->
+        SqliteStrengthGoals(f.db).save(goal(now), now)
+        assertTrue(generate(f).programme().workouts().isNotEmpty())
+    }
+
     @Test
     fun conditioningIsAddedOnRequestAndSurvivesSavingAndEditing() = fixture { f ->
         val plain = generate(f)

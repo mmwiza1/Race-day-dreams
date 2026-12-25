@@ -26,9 +26,9 @@
 		</dict>
 	</array>
 	<key>CFBundleShortVersionString</key>
-	<string>0.33.0</string>
+	<string>0.34.0</string>
 	<key>CFBundleVersion</key>
-	<string>49</string>
+	<string>50</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>Race Day Dreams can record heart rate from a monitor you choose during a run.</string>
 	<key>NSHealthShareUsageDescription</key>

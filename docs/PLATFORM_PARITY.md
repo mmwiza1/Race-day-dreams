@@ -34,6 +34,8 @@ listed several finished iPhone features as missing.
 | Past-workout log | Same | One form since 0.31. iPhone keeps an unfinished one after leaving; Android asks first |
 | History, records, personal bests and older bests, analytics, recovery | Same | – |
 | Strength goals: overview, detail, form, history, programme and Gym Now (0.33) | Same | – |
+| Workout blocks: builder, templates, circuits, EMOM, AMRAP, live timers, history (0.34) | Same | – |
+| Conditioning in Gym Now, programmes and Progress (0.34) | Same | – |
 | Mobility routines | Same | – |
 | Bouldering: sessions, planned climbs, projects, history, analytics | Same | – |
 

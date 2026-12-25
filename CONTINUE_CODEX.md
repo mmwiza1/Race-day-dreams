@@ -26,6 +26,9 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
   State of each part: `docs/conditioning-0.34/IMPLEMENTATION_PLAN.md`.
 - Rules and design: `docs/conditioning-0.34/18A-RESEARCH-AND-POLICY.md`. Extend the existing workout; no second workout store, timer,
   personal-best or progression engine.
+- 18A–18F are done. 18G is running: `docs/conditioning-0.34/18G-VALIDATION.md` maps each behaviour to its test.
+- **Lesson:** test a new coaching path once with real storage. In 0.33 a stand-in hid a storage limit, so an active goal stopped new
+  programmes and Gym Now. Fixed in 0.34 (`RECENT_LIMIT`).
 - Not in scope: 0.35 HYROX coaching.
 
 ## Previous checkpoint — 0.33.0-test1 / 49 published

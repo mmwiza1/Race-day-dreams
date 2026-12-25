@@ -1,3 +1,20 @@
+# 0.34.0-test1 / 50: checks on a real phone
+
+Only a person with the phone can tick these. The 0.32 and 0.33 checks below are still open.
+
+- [ ] Update over 0.33. Workouts, programmes, goals, runs, climbs, races, settings, widgets and health connections are all still there.
+- [ ] Build your own gym class with "Plan by time or blocks". The planned time matches the class.
+- [ ] Do a timed block with the screen locked for a few minutes. The clock is right when you come back.
+- [ ] Turn on sound and vibration for blocks. You notice the change of interval in a noisy gym.
+- [ ] Take a phone call in the middle of a block, then carry on. No round is lost or added.
+- [ ] Record a SkiErg or rower station with distance, time and calories from the machine.
+- [ ] Ask Gym Now for conditioning. The exercises suit the gym you chose and the time is realistic.
+- [ ] Finish the workout. It appears once in history, and once in your phone's health app if you add workouts there.
+- [ ] Progress, Conditioning: repeat the same block another day and compare.
+- [ ] Battery use over a one-hour workout looks the same as before.
+- [ ] Turn on TalkBack or VoiceOver and run one block. The clock is not read out every second.
+- [ ] Use the largest text size while recording a round. Nothing is cut off.
+
 # 0.33.0-test1 / 49: checks on a real phone
 
 Only a person with the phone can tick these. The 0.32 health checks below are still open.

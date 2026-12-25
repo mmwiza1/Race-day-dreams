@@ -6,7 +6,7 @@
     "health-sync-state.xml"
   ],
   "seeded": {
-    "strength_goals": "A main strength goal and a finished one",
+    "strength_goals": "An active, a paused, a completed and an archived strength goal, with their changes",
     "activities": "Runs from two sources and the GPS recording",
     "activity_annotations": "Notes and corrections on a run",
     "assessment_results": "A completed fitness assessment",

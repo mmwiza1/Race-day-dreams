@@ -13,7 +13,7 @@ Baseline: published 0.33.0-test1 / 49, built from `6a08598be`, released as `f039
 | 18D | Time-first builder, templates, live workout, history | Done: `SessionPlan`, `WorkoutLayout`, saved structures (schema 24, backup 17), `SharedGymBlockBuilder`, `SharedGymBlockLive`, `HistoricalBlocks`; clock rules in `TIMERS.md`; the four owner sessions in `OwnerSessions034Test`. Device screens run in 18G |
 | 18E | Conditioning progress and personal bests | Done: four record kinds in `StrengthRecords`, `ConditioningAnalytics` (summaries, repeated blocks, report), Conditioning view in Progress for people who have done some. Health write-back unchanged: one record a workout, no energy use |
 | 18F | Coaching, catalogue gaps, simulations | Done: [simulations](18F-SIMULATIONS.md) |
-| 18G | Checks, signed 49 to 50, merge, publish | |
+| 18G | Checks, signed 49 to 50, merge, publish | Candidate ready: `18G-VALIDATION.md`, `screenshots/`. Device runs found and fixed a 0.33 fault (active goals stopped programmes and Gym Now) |
 
 ## Conditioning records (18E)
 

@@ -61,7 +61,7 @@ discarded.
 
 A backup is an explicit user-chosen JSON file. It contains app-owned profile,
 goals, preferences, manual/assessment entries, shoes, notes, results, derived PB
-metadata and plan/settings data, including goal/evidence snapshots, complete coaching version/decision history, strength sessions/custom exercises, strength goals with their history (0.33) and run responses. Raw imported Health Connect activities,
+metadata and plan/settings data, including goal/evidence snapshots, complete coaching version/decision history, strength sessions/custom exercises, strength goals with their history (0.33), workout structures with their saved templates and recorded blocks (0.34) and run responses. Raw imported Health Connect activities,
 HR, samples and live checkpoints are excluded. Their local source references can
 preserve annotations and derived PB history until records are re-imported.
 

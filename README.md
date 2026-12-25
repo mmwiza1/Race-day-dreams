@@ -46,6 +46,11 @@ and holds back around races. Only a set you really recorded completes it.
 
 <a href="docs/strength-goals-0.33/screenshots/strength-tab.png"><img src="docs/strength-goals-0.33/screenshots/strength-tab.png" alt="Strength tab with a main goal, its target and the latest recorded set" width="280"></a> <a href="docs/strength-goals-0.33/screenshots/11-race-season-1.png"><img src="docs/strength-goals-0.33/screenshots/11-race-season-1.png" alt="A squat goal being held because a race is close, with the reason" width="280"></a>
 
+**Short on time or training like a gym class?** Plan by the clock: supersets, circuits, EMOM, AMRAP and finishers. The timer
+runs each block and you record the rounds you really did. Gym Now can suggest a conditioning workout and says why it chose it.
+
+<a href="docs/conditioning-0.34/screenshots/02-time.png"><img src="docs/conditioning-0.34/screenshots/02-time.png" alt="Planning a one-hour workout as three timed blocks with preparation and cooldown" width="280"></a> <a href="docs/conditioning-0.34/screenshots/11-circuit.png"><img src="docs/conditioning-0.34/screenshots/11-circuit.png" alt="A timed circuit with the time left, rounds recorded and targets for each exercise" width="280"></a>
+
 **516 illustrated exercises, stretches and mobility drills**, each with steps, common mistakes and the muscles worked.
 
 <a href="docs/screenshots/exercise-bulgarian-howto.png"><img src="docs/screenshots/exercise-bulgarian-howto.png" alt="Bulgarian split squat guide with an illustration and instructions" width="280"></a> <a href="docs/screenshots/exercise-024-stretch-map.png"><img src="docs/screenshots/exercise-024-stretch-map.png" alt="Stretch guide with front and back muscle map" width="280"></a>
@@ -112,7 +117,6 @@ you control, and read every line of the code.
 
 - GPS, heart-rate straps, health readings and battery use still need checking on more real phones. See the [device checklist](TEST_BUILD.md).
 - A Health Connect import problem reported on a Samsung phone is still being investigated.
-- Supersets and circuits can't be logged as one block yet.
 - This is training guidance, not medical advice.
 
 ## Installation
