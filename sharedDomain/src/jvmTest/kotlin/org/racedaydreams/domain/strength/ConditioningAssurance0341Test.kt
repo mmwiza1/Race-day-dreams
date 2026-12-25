@@ -309,4 +309,30 @@ class ConditioningAssurance0341Test {
                 "$made made\n\n" + refused.map { "- ${it.value} × ${it.key}" }.joinToString("\n")
             )
     }
+
+    /** With other choices in the gym, one workout does not use the same lift under two names. */
+    @Test
+    fun oneWorkoutDoesNotRepeatALiftWithAnotherWeight() {
+        for (variant in 0..2) {
+            val made =
+                ConditioningCoach.suggest(
+                    "w",
+                    start,
+                    Request(
+                        60,
+                        setOf("full gym"),
+                        Experience.INTERMEDIATE,
+                        variant = variant,
+                        pattern = SessionPlan.Preset.FIVE_BY_FIVE,
+                    ),
+                    Context(asOf = start),
+                )
+            val ids = made.definition()!!.slots().map { it.exercise().id() }
+            for (pair in
+                listOf(
+                    listOf("goblet-squat", "kettlebell-goblet-squat"),
+                    listOf("dumbbell-floor-press", "kettlebell-floor-press"),
+                )) assertFalse(ids.containsAll(pair), "$variant: $ids")
+        }
+    }
 }

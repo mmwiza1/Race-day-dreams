@@ -82,6 +82,16 @@ actions and persistence boundaries. Where the application saves after each modif
 tests must also save and verify after each modification rather than batching all changes into one
 final save.
 
+## Real-storage journeys — permanent standard (0.34.1)
+
+Significant new functionality needs representative integration tests that use the real production persistence and the service boundaries
+it crosses, with real schema, repositories and limits. Replace only the clock, ids and hardware. Mocked unit tests remain valuable but must not be
+the sole evidence for critical end-to-end functionality.
+
+- Add the journey to `sharedUi/src/androidUnitTest/.../CriticalJourneysTest.kt`: it runs on every build in seconds. Use a history longer than any page.
+- Cover the actual sequence: make, do, save, reopen, correct, reuse, back up and restore, as far as the feature reaches.
+- Prove a regression test once: put the defect back, see it fail, and take it out again.
+
 ## Mandatory UI design and visual acceptance
 
 Follow [docs/UI_DESIGN_STANDARDS.md](docs/UI_DESIGN_STANDARDS.md) and consult the

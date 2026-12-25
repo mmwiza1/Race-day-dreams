@@ -253,6 +253,14 @@ object ConditioningCoach {
     /** Repeated jumps or fast landings (rule 4). */
     internal val impact = setOf("jumping-jack", "squat-thrust")
 
+    /** The same movement with another weight: fine on another day, no variety in one workout. */
+    private val twins =
+        listOf(
+            setOf("goblet-squat", "kettlebell-goblet-squat"),
+            setOf("dumbbell-floor-press", "kettlebell-floor-press"),
+            setOf("reverse-lunge", "reverse-lunge-bodyweight"),
+        )
+
     private val gripHeavy =
         setOf(
             "kettlebell-sumo-deadlift",
@@ -1139,8 +1147,11 @@ object ConditioningCoach {
                     possible.filterNot(::grip).ifEmpty { possible }
                 else possible
             if (best.isEmpty()) continue
+            val seen = used + chosen.map { it.second }
+            val fresh =
+                best.sortedBy { id -> twins.any { id in it && it.any { other -> other in seen } } }
             // "Another version" moves through the best three; a favourite comes first at the start.
-            val short = best.take(3)
+            val short = fresh.take(3)
             val pick =
                 if (request.variant == 0) short.firstOrNull { it in favourites } ?: short.first()
                 else short[request.variant % short.size]
