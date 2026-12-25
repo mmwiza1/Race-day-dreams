@@ -291,7 +291,16 @@ class Conditioning034ScreenTest {
         act { model.newBuilder() }
         compose.onNodeWithTag("builder-plan-by-time").performScrollTo().performClick()
         settle()
-        compose.onNodeWithText("Choose a structure").performScrollTo()
+        // Ready-made structures stay closed until they are wanted.
+        assertEquals(
+            0,
+            compose
+                .onAllNodesWithText(SessionPlan.Preset.THREE_BY_TEN.label)
+                .fetchSemanticsNodes()
+                .size,
+        )
+        compose.onNodeWithText("Ready-made structures").performScrollTo().performClick()
+        compose.onNodeWithText(SessionPlan.Preset.THREE_BY_TEN.label).performScrollTo()
         capture("01-structures")
         threeBlocks()
         val planned = state.builder.structure!!
@@ -346,6 +355,8 @@ class Conditioning034ScreenTest {
         // The second rung of the ladder is offered for the second round.
         assertEquals("8", state.round!!.first().form.repetitions)
         captureDialog("12-ladder-round")
+        // Before the time is up this block can only be stopped early.
+        assertEquals(0, compose.onAllNodesWithTag("live-finish-block").fetchSemanticsNodes().size)
         act { model.saveRound() }
         pass(510)
         text("Time is up").assertExists()
@@ -394,6 +405,9 @@ class Conditioning034ScreenTest {
         compose.onNodeWithText("Working sets").assertDoesNotExist()
         compose.onNodeWithTag("block-results").performScrollTo()
         capture("15-summary")
+        click("Where the time went")
+        text("Pauses are not counted").performScrollTo()
+        capture("16-time")
     }
 
     @Test
@@ -469,6 +483,63 @@ class Conditioning034ScreenTest {
         click("Change in the builder")
         assertEquals(structure.blocks, state.builder.structure!!.blocks)
         capture("35-builder")
+    }
+
+    /** 0.34.1: a self-paced session made by Gym Now, with rounds confirmed by one tap. */
+    @Test
+    fun gymNowMakesTimedBlocksAndARoundTakesOneTap() {
+        install()
+        click("Design a workout for me")
+        click("Conditioning")
+        click("45 min")
+        click("Dumbbells")
+        click("Intermediate")
+        click("Blocks and finisher")
+        click(SessionPlan.Preset.FIVE_BY_FIVE.label)
+        text("at a pace you can keep").performScrollTo()
+        capture("50-timed-choice")
+        compose.onNodeWithText("Review suggested workout").performScrollTo().performClick()
+        compose.waitUntil(30_000) { (state.generated != null || state.error != null) && !state.busy }
+        assertNull(state.error, state.error)
+        val blocks = state.generated!!.definition().structure()!!.blocks
+        assertEquals(List(5) { 300 }, blocks.take(5).map { it.seconds })
+        assertTrue(blocks.take(5).all { it.kind == WorkoutBlock.Kind.TIMED })
+        text("Block 2").performScrollTo()
+        capture("51-timed-suggestion")
+        act { model.startGenerated(true) { page = "workout" } }
+        startBlock()
+        pass(60)
+        // The first weight is the athlete's own; after that a round is one tap.
+        if (model.readyRound() == null) {
+            act { model.openRound() }
+            for (row in state.round!!) if (
+                row.exercise.measurement().usesLoad() && row.form.kilograms.isBlank()
+            )
+                act { model.changeRound(row.copy(form = row.form.copy(kilograms = "12"))) }
+            act { model.saveRound() }
+        } else compose.onNodeWithTag("live-confirm-round").performScrollTo().performClick()
+        settle()
+        pass(60)
+        compose.onNodeWithTag("live-confirm-round").performScrollTo()
+        capture("52-one-tap")
+        val before = state.view!!.observed()!!.actualSets().size
+        compose.onNodeWithTag("live-confirm-round").performClick()
+        settle()
+        val open = state.view!!.observed()!!
+        assertEquals(2, open.openBlock()!!.rounds)
+        assertEquals(before * 2, open.actualSets().size)
+        dark = true
+        scale = 2f
+        capture("53-large-dark")
+        dark = false
+        scale = 1f
+        pass(200)
+        compose.onNodeWithTag("live-part-round").performScrollTo()
+        capture("54-time-up")
+        act { model.endBlock(BlockOutcome.COMPLETED, "6") }
+        val done = state.view!!.observed()!!.blocks().first()
+        assertEquals(BlockOutcome.COMPLETED, done.outcome)
+        assertEquals(6, done.partialRepetitions)
     }
 
     // ---- Progress ----

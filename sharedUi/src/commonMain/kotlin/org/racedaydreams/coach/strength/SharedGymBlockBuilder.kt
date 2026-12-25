@@ -52,7 +52,6 @@ internal fun SessionTimeSection(
         ExpressiveSection("Plan by time", Glyph.TIMER, ChartHue.PLUM) {
             Text("How long do you have?", style = MaterialTheme.typography.titleMedium)
             MinuteChoice(minutes, enabled) { minutes = it }
-            Text("Choose a structure", style = MaterialTheme.typography.titleMedium)
             StructureChoice(model, state, enabled, minutes) { choosing = false }
             TextButton(onClick = { choosing = false }, modifier = Modifier.heightIn(min = 48.dp)) {
                 Text("Keep a plain list of exercises")
@@ -208,11 +207,19 @@ private fun StructureChoice(
     onChosen: () -> Unit,
 ) {
     var renaming by rememberSaveable { mutableStateOf<String?>(null) }
-    SessionPlan.Preset.entries.forEach { preset ->
-        ChoiceRow(preset.label, preset.explanation, enabled) {
-            if (model.builderPreset(preset, minutes?.times(60))) onChosen()
+    ExpandableSection(
+        title = "Ready-made structures",
+        summary = "Timed blocks, or strength with a finisher",
+        tag = "builder-presets",
+    ) {
+        SessionPlan.Preset.entries.forEach { preset ->
+            ChoiceRow(preset.label, preset.explanation, enabled) {
+                if (model.builderPreset(preset, minutes?.times(60))) onChosen()
+            }
         }
     }
+    if (state.structures.isNotEmpty())
+        Text("Your structures", style = MaterialTheme.typography.titleMedium)
     state.structures.forEach { saved ->
         ChoiceRow(
             saved.name,
@@ -321,6 +328,26 @@ private fun SessionTimeline(plan: WorkoutStructure, budget: SessionPlan.Budget) 
     ) {
         shown.forEach { (_, seconds, colour) ->
             Box(Modifier.weight(seconds.toFloat()).fillMaxHeight().background(colour))
+        }
+    }
+    // The same parts by name, in order; the bar itself is too narrow for words.
+    FlowRow(
+        Modifier.clearAndSetSemantics {}.testTag("builder-timeline-key"),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+        itemVerticalAlignment = Alignment.CenterVertically,
+    ) {
+        shown.forEach { (name, seconds, colour) ->
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(Modifier.size(10.dp).clip(RoundedCornerShape(3.dp)).background(colour))
+                Text(
+                    "$name ${WorkoutBlockText.time(seconds)}",
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
         }
     }
 }

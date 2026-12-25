@@ -38,6 +38,8 @@ fun PreparationSection(
     enabled: Boolean = true,
     onGuide: ((String) -> Unit)? = null,
     onUseWarmUpStep: ((WarmUpSets, WarmUpStep) -> Unit)? = null,
+    /** 0.34.1: one plain line while training, so the work in hand stands out. */
+    quiet: Boolean = false,
     extra: @Composable ColumnScope.() -> Unit = {},
 ) {
     var open by rememberSaveable(progress.workoutKey) { mutableStateOf(false) }
@@ -65,6 +67,19 @@ fun PreparationSection(
             return@Column
         }
         val plan = options.plan(choice.level)
+        if (quiet && !open) {
+            TextButton(
+                onClick = { open = true },
+                modifier =
+                    Modifier.heightIn(min = CoachSpace.Touch).semantics {
+                        stateDescription = "Collapsed"
+                    },
+                contentPadding = PaddingValues(horizontal = 12.dp),
+            ) {
+                Text("Show optional preparation")
+            }
+            return@Column
+        }
         SemanticCard(tile) {
             TextButton(
                 onClick = { open = !open },

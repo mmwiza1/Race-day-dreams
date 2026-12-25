@@ -15,6 +15,7 @@ import org.racedaydreams.coach.ExpandableSection
 import org.racedaydreams.domain.presentation.WorkoutBlockText
 import org.racedaydreams.domain.strength.ConditioningCoach
 import org.racedaydreams.domain.strength.GymProgramme
+import org.racedaydreams.domain.strength.SessionPlan
 import org.racedaydreams.domain.strength.WorkoutBlock
 
 /** One question answered by a row of chips. */
@@ -51,6 +52,8 @@ internal fun ConditioningChoices(
     onStyle: (String) -> Unit,
     onBlocks: (Int) -> Unit,
     onFinisher: (Boolean) -> Unit,
+    pattern: String,
+    onPattern: (String) -> Unit,
     changed: () -> Unit,
 ) {
     Text("Goal", style = MaterialTheme.typography.titleMedium)
@@ -76,27 +79,51 @@ internal fun ConditioningChoices(
         summary = "Optional · Chosen for you unless you change them",
         tag = "gym-now-conditioning-blocks",
     ) {
-        Text("Block type", style = MaterialTheme.typography.titleMedium)
-        ChoiceChips(ConditioningCoach.Style.entries.map { it.name to it.label }, style, enabled) {
-            onStyle(it)
+        Text("Timed blocks", style = MaterialTheme.typography.titleMedium)
+        ChoiceChips(
+            listOf("" to "No fixed lengths") +
+                SessionPlan.Preset.entries
+                    .filter { it.minutes.isNotEmpty() }
+                    .map { it.name to it.label },
+            pattern,
+            enabled,
+        ) {
+            onPattern(it)
             changed()
         }
-        ConditioningCoach.Style.valueOf(style).explanation()?.let {
+        if (pattern.isNotEmpty())
             Text(
-                it,
+                "Repeat the exercises of each block at a pace you can keep until its time is up. Rest when you need to; there is no number of rounds to reach.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-        }
-        Text("Number of blocks", style = MaterialTheme.typography.titleMedium)
-        ChoiceChips(
-            listOf(0 to "Recommended") +
-                (1..ConditioningCoach.MAX_BLOCKS).map { it to it.toString() },
-            blocks,
-            enabled,
-        ) {
-            onBlocks(it)
-            changed()
+        else {
+            Text("Block type", style = MaterialTheme.typography.titleMedium)
+            ChoiceChips(
+                ConditioningCoach.Style.entries.map { it.name to it.label },
+                style,
+                enabled,
+            ) {
+                onStyle(it)
+                changed()
+            }
+            ConditioningCoach.Style.valueOf(style).explanation()?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Text("Number of blocks", style = MaterialTheme.typography.titleMedium)
+            ChoiceChips(
+                listOf(0 to "Recommended") +
+                    (1..ConditioningCoach.MAX_BLOCKS).map { it to it.toString() },
+                blocks,
+                enabled,
+            ) {
+                onBlocks(it)
+                changed()
+            }
         }
         Text("Finisher", style = MaterialTheme.typography.titleMedium)
         ChoiceChips(listOf(false to "None", true to "Add a short finisher"), finisher, enabled) {

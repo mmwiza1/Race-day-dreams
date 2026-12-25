@@ -191,6 +191,14 @@ fun StrengthWorkoutTitle(
     caption: (@Composable RowScope.() -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
 ) {
+    // Beside a title in large text the time would leave it a narrow column of broken words.
+    if (trailing != null && LocalDensity.current.fontScale >= 1.3f) {
+        Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Related)) {
+            StrengthWorkoutTitle(title, caption)
+            trailing()
+        }
+        return
+    }
     Row(
         Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(CoachSpace.Card),

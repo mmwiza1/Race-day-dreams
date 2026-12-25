@@ -75,6 +75,7 @@ import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
 import org.racedaydreams.domain.strength.GymNowWorkouts
 import org.racedaydreams.domain.strength.GymProgramme
+import org.racedaydreams.domain.strength.SessionPlan
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.LocalDate
 
@@ -648,6 +649,7 @@ private fun OneOffWorkoutPicker(
         rememberSaveable(quick) { mutableStateOf(ConditioningCoach.Style.RECOMMENDED.name) }
     var blockCount by rememberSaveable(quick) { mutableIntStateOf(0) }
     var finisher by rememberSaveable(quick) { mutableStateOf(false) }
+    var pattern by rememberSaveable(quick) { mutableStateOf("") }
     var minutes by rememberSaveable(quick) { mutableStateOf(30) }
     var equipment by rememberSaveable(quick) { mutableStateOf(listOf("bodyweight")) }
     var focus by rememberSaveable(quick) { mutableStateOf(GymNowWorkouts.Focus.FULL_BODY.name) }
@@ -675,6 +677,7 @@ private fun OneOffWorkoutPicker(
                         blockCount.takeIf { it > 0 },
                         finisher,
                         variant,
+                        pattern = SessionPlan.Preset.entries.firstOrNull { it.name == pattern },
                     )
                 variant++
                 error = null
@@ -790,6 +793,8 @@ private fun OneOffWorkoutPicker(
                 onStyle = { style = it },
                 onBlocks = { blockCount = it },
                 onFinisher = { finisher = it },
+                pattern = pattern,
+                onPattern = { pattern = it },
             ) {
                 variant = 0
                 showPreview = false

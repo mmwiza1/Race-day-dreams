@@ -193,6 +193,8 @@ private fun OpenBlock(
                     fontWeight = FontWeight.Bold,
                     fontFeatureSettings = "tnum",
                 ),
+            maxLines = 1,
+            softWrap = false,
             modifier = Modifier.testTag("live-block-clock"),
         )
         if (clock.interval != null)
@@ -229,15 +231,43 @@ private fun OpenBlock(
         }
         if (counted) {
             val allRounds = block.rounds != null && progress.rounds >= block.rounds!!
-            if (!allRounds)
+            // One tap for a round done as shown; the form is for anything else.
+            val ready =
+                remember(block.id, progress.rounds, execution.actualSets(), state.massUnit) {
+                    model.readyRound()
+                }
+            if (!allRounds && ready != null) {
                 Button(
-                    onClick = model::openRound,
+                    onClick = { model.confirmRound(ready) },
                     enabled = enabled,
                     modifier =
-                        Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("live-record-round"),
+                        Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("live-confirm-round"),
                 ) {
-                    Text("Record round ${progress.rounds + 1}")
+                    Text("Round ${progress.rounds + 1} done")
                 }
+                Text(
+                    "Saves " + ready.joinToString(", ") { savedLine(it, state) } + ".",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.testTag("live-confirm-values"),
+                )
+            }
+            val record: @Composable () -> Unit = {
+                Text(
+                    if (ready == null) "Record round ${progress.rounds + 1}"
+                    else "Change what I did"
+                )
+            }
+            val wide = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("live-record-round")
+            if (!allRounds)
+                if (ready == null)
+                    Button(onClick = model::openRound, enabled = enabled, modifier = wide) {
+                        record()
+                    }
+                else
+                    OutlinedButton(onClick = model::openRound, enabled = enabled, modifier = wide) {
+                        record()
+                    }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (!allRounds)
                     TextButton(
@@ -265,17 +295,30 @@ private fun OpenBlock(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            // Before its time is up, a block with a set length can only be stopped early.
+            val finishable = timeUp || block.fixedSeconds() == null
             val direct =
                 block.kind != WorkoutBlock.Kind.AMRAP &&
                     !(timeUp && block.kind == WorkoutBlock.Kind.FOR_TIME)
-            FilledTonalButton(
-                onClick = { if (direct) model.endBlock(BlockOutcome.COMPLETED) else ending = true },
-                enabled = enabled,
-                modifier = Modifier.heightIn(min = 56.dp).testTag("live-finish-block"),
-            ) {
-                Text("Finish block")
-            }
-            if (direct)
+            if (finishable)
+                FilledTonalButton(
+                    onClick = {
+                        if (direct) model.endBlock(BlockOutcome.COMPLETED) else ending = true
+                    },
+                    enabled = enabled,
+                    modifier = Modifier.heightIn(min = 56.dp).testTag("live-finish-block"),
+                ) {
+                    Text("Finish block")
+                }
+            if (timeUp && block.kind == WorkoutBlock.Kind.TIMED)
+                OutlinedButton(
+                    onClick = { ending = true },
+                    enabled = enabled,
+                    modifier = Modifier.heightIn(min = 56.dp).testTag("live-part-round"),
+                ) {
+                    Text("Add part of a round")
+                }
+            else if (direct || !finishable)
                 OutlinedButton(
                     onClick = { ending = true },
                     enabled = enabled,
@@ -331,6 +374,31 @@ private fun OpenBlock(
             ending = false
             model.endBlock(outcome, repetitions)
         }
+}
+
+/** What one tap will save for an exercise, in the athlete's own unit. */
+private fun savedLine(row: RoundEntry, state: GymNowState): String {
+    val form = row.form
+    return row.exercise.name() +
+        " " +
+        listOfNotNull(
+                form.repetitions
+                    .ifBlank { null }
+                    ?.let {
+                        it +
+                            if (
+                                ExerciseConventions.count(row.exercise.id()) ==
+                                    ExerciseConventions.Count.EACH_SIDE
+                            )
+                                " each side"
+                            else ""
+                    },
+                form.seconds.ifBlank { null }?.let { "$it s" },
+                form.metres.ifBlank { null }?.let { "$it m" },
+                form.measures.calories.ifBlank { null }?.let { "$it cal" },
+                form.kilograms.ifBlank { null }?.let { "× $it ${MassText.symbol(state.massUnit)}" },
+            )
+            .joinToString(" ")
 }
 
 /** Nothing is assumed about an interval that has passed: the athlete says how it went. */
@@ -400,11 +468,13 @@ private fun EndBlockDialog(
     var repetitions by rememberSaveable { mutableStateOf("") }
     val rounds =
         block.kind == WorkoutBlock.Kind.AMRAP ||
+            block.kind == WorkoutBlock.Kind.TIMED ||
             block.kind == WorkoutBlock.Kind.FOR_TIME ||
             block.kind == WorkoutBlock.Kind.ROUNDS
     val outcomes =
         when {
-            block.kind == WorkoutBlock.Kind.AMRAP ->
+            timeUp &&
+                (block.kind == WorkoutBlock.Kind.AMRAP || block.kind == WorkoutBlock.Kind.TIMED) ->
                 listOf(BlockOutcome.COMPLETED, BlockOutcome.ABANDONED)
             block.kind == WorkoutBlock.Kind.FOR_TIME && timeUp ->
                 listOf(BlockOutcome.CAP_REACHED, BlockOutcome.ABANDONED)

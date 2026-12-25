@@ -449,6 +449,11 @@ class GymExecutionEngine private constructor(private var state: GymExecution) {
             require(length == null || timing.activeMillis - progress.startedAtMillis <= length) {
                 "The time cap was reached before you finished."
             }
+        // 0.34.1: a block with a set length that is ended early was not completed.
+        val early =
+            outcome == BlockOutcome.COMPLETED &&
+                block.fixedSeconds() != null &&
+                timing.activeMillis - progress.startedAtMillis < length!!
         return changeBlocks(
             EventType.BLOCK_ENDED,
             block,
@@ -457,7 +462,7 @@ class GymExecutionEngine private constructor(private var state: GymExecution) {
                 if (it.blockId == block.id)
                     progress.copy(
                         endedAtMillis = end,
-                        outcome = outcome,
+                        outcome = if (early) BlockOutcome.PARTIAL else outcome,
                         partialRepetitions = partialRepetitions,
                     )
                 else it

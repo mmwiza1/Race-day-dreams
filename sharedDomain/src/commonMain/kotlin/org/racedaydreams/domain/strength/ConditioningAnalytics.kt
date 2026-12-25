@@ -131,6 +131,33 @@ object ConditioningAnalytics {
     }
 
     /**
+     * 0.34.1: where a finished workout's time went, as far as it is known. The parts of [workout]
+     * are [inBlocks] and [outside]; [measured] lies within them and is never added again.
+     */
+    data class TimeUse(
+        /** From start to finish without pauses. */
+        val workout: Double,
+        /** Clock time of the blocks, with the rest inside them. */
+        val inBlocks: Double,
+        /** Before, between and after blocks. */
+        val outside: Double,
+        /** Time of single efforts, only where it was recorded. The rest is not known. */
+        val measured: Double?,
+    )
+
+    /** Null when the workout or one of its blocks has no recorded time. */
+    @JvmStatic
+    fun timeUse(session: StrengthSession): TimeUse? {
+        if (!session.hasRecordedDuration()) return null
+        val done = session.blocks().filter { it.outcome != BlockOutcome.SKIPPED }
+        if (done.isEmpty() || done.any { it.elapsedSeconds == null }) return null
+        val workout = session.duration().toMillis() / 1000.0
+        // Times are kept to the second, so a sum may pass the whole by a moment.
+        val inBlocks = minOf(workout, done.sumOf { it.elapsedSeconds!! })
+        return TimeUse(workout, inBlocks, workout - inBlocks, summary(session).activeSeconds)
+    }
+
+    /**
      * Everything about a block that changes how hard it is: its kind, times and rounds, and each
      * exercise with its target, equipment and the loads really used. Two results compare only when
      * this text is the same. Names and set-up time do not matter. Null when the block was entered

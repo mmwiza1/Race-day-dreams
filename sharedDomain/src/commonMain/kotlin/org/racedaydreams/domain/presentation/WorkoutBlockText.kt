@@ -63,6 +63,19 @@ object WorkoutBlockText {
             WorkoutBlock.Kind.FOR_TIME -> "Complete the rounds; the clock counts up."
         }
 
+    /** 0.34.1: a finished workout's time in words, without guessing how much of it was work. */
+    fun timeUse(time: ConditioningAnalytics.TimeUse): List<String> {
+        fun clock(seconds: Double) = clock((seconds * 1000).toLong())
+        return listOf(
+            "Whole workout: ${clock(time.workout)}. Pauses are not counted.",
+            "In blocks: ${clock(time.inBlocks)}. This includes any rest you took inside them.",
+            "Before, between and after blocks: ${clock(time.outside)}.",
+            time.measured?.let {
+                "Efforts you recorded with a time: ${clock(it)}. The rest is not split into work and rest."
+            } ?: "No effort was recorded with a time, so work and rest are not told apart.",
+        )
+    }
+
     /** A finished block: how it ended, then only what was recorded. */
     fun result(record: BlockRecord): String =
         listOfNotNull(
