@@ -176,6 +176,7 @@ class SqliteStrengthDrafts(private val database: SqlDatabase) {
     private fun checkExercise(exercise: StrengthExercise) {
         require(
             ExerciseCatalog.definition(exercise.id()) != null ||
+                org.racedaydreams.domain.hyrox.RunSegment.isRun(exercise) ||
                 records.customExercise(exercise.id()) != null
         ) {
             "Draft custom exercise metadata is missing."

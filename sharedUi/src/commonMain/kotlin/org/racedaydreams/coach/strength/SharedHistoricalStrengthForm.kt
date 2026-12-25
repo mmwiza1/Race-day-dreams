@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.*
 import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.body.MassUnit
+import org.racedaydreams.domain.hyrox.RunSegment
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.CalendarDates
 import org.racedaydreams.domain.time.Instant
@@ -212,6 +213,13 @@ fun SharedHistoricalStrengthForm(
                 verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
             ) {
                 exercisePicker(exercise.id(), "Change exercise", true) { switchExercise(it) }
+                if (!RunSegment.matches(exercise.id()))
+                    StrengthChipAction(
+                        "Add a run",
+                        Glyph.RUN,
+                        onClick = { switchExercise(RunSegment.ID) },
+                        modifier = Modifier.testTag("past-add-run"),
+                    )
                 if (previous.isNotEmpty())
                     StrengthChipAction(
                         "Copy all sets from last time",

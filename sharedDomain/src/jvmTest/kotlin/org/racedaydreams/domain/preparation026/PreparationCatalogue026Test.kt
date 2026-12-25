@@ -108,7 +108,8 @@ class PreparationCatalogue026Test {
             )
         val facts = StrengthSetFacts.facts(workout).single()
         assertEquals(120L, facts.set.durationSeconds())
-        assertFalse(facts.recordEligible)
+        // 0.35: like every machine, it can set a best over an exact distance; time alone sets none.
+        assertTrue(facts.recordEligible)
         assertFalse(facts.strength)
         assertNull(facts.externalLoadKg)
         assertTrue(StrengthRecords.progression(listOf(workout), now).isEmpty())

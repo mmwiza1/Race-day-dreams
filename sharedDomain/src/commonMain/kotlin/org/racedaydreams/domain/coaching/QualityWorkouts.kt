@@ -96,7 +96,8 @@ internal object QualityWorkouts {
         if (!specific || week % 3 == 2) return Template.THRESHOLD
         return when (distance) {
             RaceDistance.FIVE_K -> Template.INTERVALS_5K
-            RaceDistance.TEN_K -> Template.INTERVALS_10K
+            RaceDistance.TEN_K,
+            RaceDistance.HYROX -> Template.INTERVALS_10K
             RaceDistance.HALF_MARATHON -> Template.HALF_PACE
             RaceDistance.MARATHON -> Template.MARATHON_PACE
             else -> Template.THRESHOLD

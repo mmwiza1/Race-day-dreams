@@ -95,7 +95,7 @@ class SharedTrainingRecoveryCoordinator(
                     w.date().toEpochDay() >= today.toEpochDay() &&
                         w.date().toEpochDay() <= today.plusDays(6).toEpochDay() &&
                         w.id() !in protected &&
-                        w.definition().slots().any { (it.target()?.sets() ?: 0) > 1 }
+                        RecoveryProgrammeProposal.canReduce(w.definition())
                 }
         return Snapshot(
             TrainingRecoveryState(false, review, programme, conflicts, dates, canReduce),

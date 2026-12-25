@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import org.racedaydreams.coach.*
+import org.racedaydreams.domain.RaceDistance
 
 /** What the platform is asked to draw. It uses the widget's real views, never a second drawing. */
 data class WidgetPreview(
@@ -174,12 +175,14 @@ fun WidgetSetupEditor(
                 WidgetPage.RACE -> if (racesAhead.isEmpty()) "Hidden until you add a race" else null
                 else -> null
             }
+        val hyrox = racesAhead.any { it.distance == RaceDistance.HYROX.label() }
+        val offered = WidgetPage.entries.filter { !it.hyrox || hyrox || it in chosen }
         if (mode == WidgetMode.FIXED)
-            WidgetPage.entries.forEach { page ->
+            offered.forEach { page ->
                 Option(page.label, note(page), chosen.firstOrNull() == page) { pages = page.name }
             }
         else {
-            val rows = chosen + (WidgetPage.entries - chosen.toSet())
+            val rows = chosen + (offered - chosen.toSet())
             rows.forEach { page ->
                 val at = chosen.indexOf(page)
                 fun move(by: Int) {

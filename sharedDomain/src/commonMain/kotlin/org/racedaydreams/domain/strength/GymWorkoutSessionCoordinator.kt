@@ -155,6 +155,29 @@ class GymWorkoutSessionCoordinator(repository: GymExecutionRepository?, ticks: T
         endBlock(outcome, partialRepetitions, it)
     }
 
+    /** 0.35: one run, station or rest at a time. */
+    fun startPart(slotId: String, round: Int): View = blocks { startPart(slotId, round, it) }
+
+    fun skipPart(slotId: String, round: Int): View = blocks { skipPart(slotId, round, it) }
+
+    fun undoPart(slotId: String, round: Int): View = blocks { undoPart(slotId, round, it) }
+
+    fun startRest(): View = blocks { startRest(it) }
+
+    fun finishPart(
+        row: GymExecutionSet?,
+        outcome: BlockPart.Outcome,
+        endedMillis: Long? = null,
+    ): View = blocks { finishPart(row, outcome, endedMillis, it) }
+
+    fun correctPart(
+        blockId: String,
+        slotId: String,
+        round: Int,
+        row: GymExecutionSet,
+        outcome: BlockPart.Outcome,
+    ): View = blocks { correctPart(blockId, slotId, round, row, outcome, it) }
+
     fun skipBlock(blockId: String?): View = blocks { skipBlock(blockId, it) }
 
     private fun blocks(change: GymExecutionEngine.(GymExecution.Tick) -> GymExecution): View =

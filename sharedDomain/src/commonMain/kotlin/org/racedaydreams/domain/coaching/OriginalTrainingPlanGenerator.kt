@@ -196,7 +196,8 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
             when (goal.distance()) {
                 RaceDistance.MARATHON -> 28.0
                 RaceDistance.HALF_MARATHON -> 16.0
-                RaceDistance.TEN_K -> 12.0
+                RaceDistance.TEN_K,
+                RaceDistance.HYROX -> 12.0
                 RaceDistance.FIVE_K -> 8.0
                 else -> 0.0
             }
@@ -206,7 +207,8 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
             when (goal.distance()) {
                 RaceDistance.MARATHON -> 180
                 RaceDistance.HALF_MARATHON -> 150
-                RaceDistance.TEN_K -> 105
+                RaceDistance.TEN_K,
+                RaceDistance.HYROX -> 105
                 RaceDistance.FIVE_K -> 90
                 else -> 120
             }
@@ -243,7 +245,8 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                 when (goal.distance()) {
                     RaceDistance.MARATHON -> if (historicalBase >= 45) 21 else 14
                     RaceDistance.HALF_MARATHON -> 14
-                    RaceDistance.TEN_K -> 10
+                    RaceDistance.TEN_K,
+                    RaceDistance.HYROX -> 10
                     else -> 7
                 }
         taperDays = min(taperDays, max(0, days(start, end).toInt()))
@@ -283,7 +286,8 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
             when (goal.distance()) {
                 RaceDistance.MARATHON -> 55.0
                 RaceDistance.HALF_MARATHON -> 40.0
-                RaceDistance.TEN_K -> 35.0
+                RaceDistance.TEN_K,
+                RaceDistance.HYROX -> 35.0
                 RaceDistance.FIVE_K -> 28.0
                 else -> 30.0
             } *
@@ -319,7 +323,8 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                 when (goal.distance()) {
                     RaceDistance.MARATHON -> 32.0
                     RaceDistance.HALF_MARATHON -> if (base >= 40) 21.0 else 19.0
-                    RaceDistance.TEN_K -> 14.0
+                    RaceDistance.TEN_K,
+                    RaceDistance.HYROX -> 14.0
                     RaceDistance.FIVE_K -> 10.0
                     else -> 14.0
                 },
@@ -729,7 +734,8 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                     when (goal.distance()) {
                         RaceDistance.MARATHON -> 90
                         RaceDistance.HALF_MARATHON -> 70
-                        RaceDistance.TEN_K -> 50
+                        RaceDistance.TEN_K,
+                        RaceDistance.HYROX -> 50
                         RaceDistance.FIVE_K -> 35
                         // General fitness: the longer session grows only with Distance First.
                         else -> if (gentleProgression) 40 else 30
@@ -1004,6 +1010,8 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                         "keep to easy running for about a week, and avoid hard sessions for about ten days."
                     RaceDistance.TEN_K ->
                         "keep to easy running for about five days before any harder session."
+                    RaceDistance.HYROX ->
+                        "keep to easy running and leave the stations alone for about five days, and avoid hard sessions for about a week."
                     else -> "keep to easy running for a few days before any harder session."
                 } +
                 " Recovery varies from person to person; take longer if you are sore or tired. Set your next goal when you feel recovered, and your new plan starts from your recent running."
@@ -1099,6 +1107,7 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                 RaceDistance.MARATHON -> 28
                 RaceDistance.HALF_MARATHON -> 21
                 RaceDistance.TEN_K,
+                RaceDistance.HYROX,
                 RaceDistance.FIVE_K -> 14
                 RaceDistance.GENERAL_FITNESS -> 0
             }

@@ -263,7 +263,7 @@ public final class MainActivity extends Activity {
         line(card, getString(R.string.goal_mode, goal.mode().label()), false);
         if (goal.mode() == GoalMode.TARGET_TIME) {
             line(card, getString(R.string.target_time, PaceCalculator.formatTime(goal.targetTime())), false);
-            line(card, getString(R.string.target_pace,
+            if (goal.distance().isRunningRace()) line(card, getString(R.string.target_pace,
                     PaceCalculator.targetPace(goal.targetTime(), goal.distance(), profile.preferences().units())), false);
         }
         if (goal.raceDate() != null) {

@@ -53,6 +53,11 @@ data class WorkoutBlock(
         CONDITIONING("Conditioning"),
         CORE("Core"),
         FINISHER("Finisher"),
+        /** 0.35: kinds of HYROX training. A simulation is never a race result. */
+        STATIONS("Station practice"),
+        RUN_AND_STATIONS("Runs and stations"),
+        PART_SIMULATION("Part simulation"),
+        FULL_SIMULATION("Full simulation"),
     }
 
     init {
@@ -195,6 +200,8 @@ data class BlockProgress(
     val intervals: List<IntervalResult> = emptyList(),
     /** Time added to (or taken from) the block during the workout. */
     val adjustmentSeconds: Int = 0,
+    /** 0.35: runs, stations and rests done one by one. Empty for every other block. */
+    val segments: List<BlockPart> = emptyList(),
 ) {
     init {
         GymWorkoutDefinition.requireId(blockId, "workout block")
@@ -210,6 +217,10 @@ data class BlockProgress(
             "An interval has one result."
         }
         require(adjustmentSeconds in -14400..14400)
+        requireSegments(segments)
+        require(segments.count { it.endMillis == null } <= if (endedAtMillis == null) 1 else 0) {
+            "Only one part can be in progress."
+        }
     }
 
     fun elapsedMillis(activeMillis: Long): Long =
@@ -232,6 +243,10 @@ data class BlockRecord(
     val intervals: List<IntervalResult> = emptyList(),
     /** The recorded efforts that belong to this block. */
     val setIds: List<String> = emptyList(),
+    /** 0.35: the parts in the order they were done, when they were done live. */
+    val segments: List<BlockPart> = emptyList(),
+    /** 0.35: all time between parts, when only that was entered afterwards. */
+    val transitionSeconds: Int? = null,
 ) {
     init {
         require(stations.map { it.id() } == block.slotIds) {
@@ -248,11 +263,39 @@ data class BlockRecord(
         }
         require(intervals.map { it.index }.toSet().size == intervals.size)
         require(setIds.toSet().size == setIds.size) { "An effort belongs to a block once." }
+        requireSegments(segments)
+        require(segments.all { it.endMillis != null }) { "A finished block has finished parts." }
+        require(transitionSeconds == null || transitionSeconds in 0..43200) {
+            "Check the time between parts."
+        }
     }
 
     /** The same record without efforts that were later deleted from the workout. */
     fun keeping(existing: Set<String>): BlockRecord =
-        copy(setIds = setIds.filter { it in existing })
+        copy(
+            setIds = setIds.filter { it in existing },
+            segments = segments.map { if (it.setId in existing) it else it.copy(setId = null) },
+        )
+}
+
+private fun requireSegments(segments: List<BlockPart>) {
+    require(segments.size <= 500) { "A block has up to 500 parts." }
+    require(
+        segments
+            .filter { it.kind == BlockPart.Kind.WORK }
+            .map { it.slotId to it.round }
+            .let { it.toSet().size == it.size }
+    ) {
+        "Each part is done once a round."
+    }
+    require(segments.mapNotNull { it.setId }.let { it.toSet().size == it.size }) {
+        "A result belongs to one part."
+    }
+    require(
+        segments.zipWithNext().all { (a, b) -> a.endMillis != null && b.startMillis >= a.endMillis }
+    ) {
+        "Parts follow each other."
+    }
 }
 
 /** 0.34: where a block's clock stands. A pure function of time, so a restart cannot change it. */
@@ -373,6 +416,10 @@ object WorkoutBlocks {
                     progress?.partialRepetitions,
                     progress?.intervals.orEmpty(),
                     own.map { it.actual().id() },
+                    BlockParts.closed(
+                        progress?.segments.orEmpty(),
+                        progress?.elapsedMillis(activeMillis) ?: 0,
+                    ),
                 )
             }
         )

@@ -35,34 +35,8 @@ object RecoveryProgrammeProposal {
                     workouts.add(w)
                     continue
                 }
-                val slots = mutableListOf<GymWorkoutDefinition.Slot>()
-                var different = false
-                for (slot in w.definition().slots()) {
-                    var t = slot.target()
-                    if (t != null && t.sets() > 1) {
-                        t =
-                            GymWorkoutDefinition.Target(
-                                t.sets() - 1,
-                                t.minimumReps(),
-                                t.maximumReps(),
-                                t.seconds(),
-                                t.metres(),
-                                t.effort(),
-                                t.restSeconds(),
-                                t.referenceLoadKg(),
-                            )
-                        different = true
-                    }
-                    slots.add(
-                        GymWorkoutDefinition.Slot(
-                            slot.id(),
-                            slot.exercise(),
-                            t,
-                            slot.supersetGroup(),
-                        )
-                    )
-                }
-                if (!different) {
+                val less = fewer(w.definition())
+                if (less == null) {
                     workouts.add(w)
                     continue
                 }
@@ -71,13 +45,14 @@ object RecoveryProgrammeProposal {
                     StrengthProgramme.Workout(
                         w.id(),
                         w.date(),
-                        StrengthWorkoutBudget.workoutMinutes(slots),
+                        StrengthWorkoutBudget.workoutMinutes(less.first, less.second),
                         GymWorkoutDefinition(
                             w.definition().id(),
                             nextConcreteRevision(w.definition().revision()),
                             now,
                             w.definition().title(),
-                            slots,
+                            less.first,
+                            less.second,
                         ),
                         w.notes(),
                     )
@@ -107,33 +82,13 @@ object RecoveryProgrammeProposal {
         protectedIds: Set<String>,
     ): StrengthProgrammeEditor.Proposal {
         val w = changeable(previous, workoutId, today, protectedIds)
-        val slots =
-            w.definition().slots().map { slot ->
-                val t = slot.target()
-                if (t == null || t.sets() <= 1) slot
-                else
-                    GymWorkoutDefinition.Slot(
-                        slot.id(),
-                        slot.exercise(),
-                        GymWorkoutDefinition.Target(
-                            t.sets() - 1,
-                            t.minimumReps(),
-                            t.maximumReps(),
-                            t.seconds(),
-                            t.metres(),
-                            t.effort(),
-                            t.restSeconds(),
-                            t.referenceLoadKg(),
-                        ),
-                        slot.supersetGroup(),
-                    )
-            }
-        require(slots != w.definition().slots()) { "This session already has the fewest sets." }
+        val (slots, structure) =
+            requireNotNull(fewer(w.definition())) { "This session already has the fewest sets." }
         return replaceDefinition(
             previous,
             w,
             slots,
-            StrengthWorkoutBudget.workoutMinutes(slots),
+            structure,
             today,
             now,
             protectedIds,
@@ -161,13 +116,59 @@ object RecoveryProgrammeProposal {
             previous,
             w,
             wanted,
-            StrengthWorkoutBudget.workoutMinutes(wanted),
+            original.definition().structure(),
             today,
             now,
             protectedIds,
             "Athlete undid the change made after a check-in.",
         )
     }
+
+    /** Whether [fewerSets] has anything to take away. */
+    fun canReduce(definition: GymWorkoutDefinition): Boolean = fewer(definition) != null
+
+    /**
+     * One set fewer for each exercise done in sets, and one round fewer of a circuit or for-time
+     * block. Work against the clock stays as it is. Null when nothing can be reduced.
+     */
+    private fun fewer(
+        definition: GymWorkoutDefinition
+    ): Pair<List<GymWorkoutDefinition.Slot>, WorkoutStructure?>? {
+        val blocks = definition.structure()?.blocks.orEmpty()
+        val structure =
+            definition.structure()?.let { old ->
+                old.copy(
+                    blocks =
+                        old.blocks.map {
+                            if (inRounds(it) && it.rounds!! > 1) it.copy(rounds = it.rounds - 1)
+                            else it
+                        }
+                )
+            }
+        val slots =
+            definition.slots().map { slot ->
+                val block = blocks.firstOrNull { slot.id() in it.slotIds }
+                if (
+                    slot.target() == null ||
+                        block != null && block.kind != WorkoutBlock.Kind.SETS && !inRounds(block)
+                )
+                    slot
+                else
+                    GymWorkoutDefinition.Slot(
+                        slot.id(),
+                        slot.exercise(),
+                        slot.target()!!.oneSetFewer(),
+                        slot.supersetGroup(),
+                    )
+            }
+        return (slots to structure).takeIf {
+            slots != definition.slots() || structure != definition.structure()
+        }
+    }
+
+    private fun inRounds(block: WorkoutBlock) =
+        block.rounds != null &&
+            (block.kind == WorkoutBlock.Kind.ROUNDS || block.kind == WorkoutBlock.Kind.FOR_TIME)
 
     private fun changeable(
         p: StrengthProgramme,
@@ -190,7 +191,7 @@ object RecoveryProgrammeProposal {
         previous: StrengthProgramme,
         w: StrengthProgramme.Workout,
         slots: List<GymWorkoutDefinition.Slot>,
-        minutes: Int,
+        structure: WorkoutStructure?,
         today: LocalDate,
         now: Instant,
         protectedIds: Set<String>,
@@ -203,8 +204,16 @@ object RecoveryProgrammeProposal {
                 now,
                 w.definition().title(),
                 slots,
+                structure,
             )
-        val changed = StrengthProgramme.Workout(w.id(), w.date(), minutes, definition, w.notes())
+        val changed =
+            StrengthProgramme.Workout(
+                w.id(),
+                w.date(),
+                StrengthWorkoutBudget.workoutMinutes(slots, structure),
+                definition,
+                w.notes(),
+            )
         return proposal(
             previous,
             previous.blocks().map { block ->

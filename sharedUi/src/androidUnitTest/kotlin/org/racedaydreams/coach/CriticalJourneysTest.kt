@@ -9,8 +9,19 @@ import java.util.concurrent.atomic.AtomicInteger
 import kotlin.test.*
 import kotlinx.coroutines.*
 import org.racedaydreams.coach.strength.*
+import org.racedaydreams.coach.widgets.WidgetPage
+import org.racedaydreams.coach.widgets.WidgetScene
+import org.racedaydreams.coach.widgets.WidgetSnapshot
+import org.racedaydreams.domain.GoalMode
+import org.racedaydreams.domain.RaceDistance
+import org.racedaydreams.domain.RaceGoal
 import org.racedaydreams.domain.body.MassUnit
+import org.racedaydreams.domain.hyrox.*
 import org.racedaydreams.domain.presentation.WorkoutBlockText
+import org.racedaydreams.domain.race.RaceEffort
+import org.racedaydreams.domain.race.RacePriority
+import org.racedaydreams.domain.race.RaceState
+import org.racedaydreams.domain.race.SeasonRace
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.LocalZone
 import org.racedaydreams.storage.*
@@ -25,6 +36,7 @@ class CriticalJourneysTest {
     private val ids = AtomicInteger()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
     private var seconds = 0L
+    private var process = "process"
 
     private fun now(): Instant = start.plusSeconds(seconds)
 
@@ -75,7 +87,7 @@ class CriticalJourneysTest {
                         (values[key] as? List<*>)?.map { it as String }
                 },
                 scope,
-                { GymExecution.Tick("process", seconds * 1000, now()) },
+                { GymExecution.Tick(process, seconds * 1000, now()) },
                 { GymRestTimer.Clock("boot", seconds * 1000) },
                 { _, _ -> },
                 ::now,
@@ -151,51 +163,581 @@ class CriticalJourneysTest {
         fun open(block: WorkoutBlock) = act { model.startBlock(block.id) }
     }
 
+    private fun planner(app: App): SharedStrengthGenerationCoordinator {
+        val retained = arrayOfNulls<String>(1)
+        return SharedStrengthGenerationCoordinator(
+            app.db,
+            app.drafts,
+            app.programmes,
+            app.coaching,
+            app.gym,
+            app.gym::recentActual,
+            scope,
+            { retained[0] },
+            { retained[0] = it },
+            ::now,
+            ::today,
+            ::id,
+            Dispatchers.Unconfined,
+        )
+    }
+
+    private fun settle(
+        model: SharedStrengthGenerationCoordinator,
+        action: SharedStrengthGenerationCoordinator.() -> Unit,
+    ): StrengthGenerationState {
+        model.action()
+        runBlocking {
+            withTimeout(20_000) {
+                while (model.state.value.busy || model.state.value.loading) delay(5)
+            }
+        }
+        assertNull(model.state.value.error, model.state.value.error)
+        return model.state.value
+    }
+
+    private fun plan(
+        model: SharedStrengthGenerationCoordinator,
+        weeks: Int,
+        days: Set<DayOfWeek>,
+        template: String?,
+        equipment: Set<ExerciseMetadata.Equipment> = ExerciseMetadata.Equipment.entries.toSet(),
+    ) =
+        settle(model) {
+            generate(
+                "Journey",
+                today(),
+                weeks,
+                StrengthProgramme.Settings(
+                    GymProgramme.Goal.GENERAL,
+                    GymProgramme.Priority.STRENGTH_FIRST,
+                    GymProgramme.Experience.INTERMEDIATE,
+                    days,
+                    days.size,
+                    45,
+                    equipment,
+                ),
+                template,
+                false,
+                {},
+            )
+        }
+
+    /**
+     * 0.35: a race, a plan for it, one workout of runs and stations, and the plan updated from the
+     * result: all through real storage, with nothing done twice and nothing lost.
+     */
+    @Test
+    fun aHyroxRaceLeadsToAPlanAWorkoutAndAnUpdate() {
+        val app = App()
+        val race =
+            SeasonRace(
+                "race",
+                RaceGoal(
+                    RaceDistance.HYROX,
+                    "City race",
+                    today().plusWeeks(6),
+                    GoalMode.FINISH,
+                    null,
+                ),
+                RacePriority.A,
+                hyrox = HyroxRace.starting(HyroxDivision.WOMEN),
+            )
+        SqliteSeason(app.db).saveRace(race, today())
+        val model = planner(app)
+        val days = setOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY)
+        // The programme never mentions a sled; the race says there is one.
+        plan(
+            model,
+            7,
+            days,
+            null,
+            ExerciseMetadata.Equipment.entries.filter { it.name != "SLED" }.toSet(),
+        )
+        val plain = model.state.value.draft!!.programme()
+        settle(model) { addHyrox() }
+        val draft = model.state.value.draft!!
+        assertEquals(draft, app.drafts.get(draft.id()))
+        val ours = draft.programme().workouts().filter { it.definition().isHyrox }
+        assertTrue(ours.size >= 6)
+        val ordinary = draft.programme().workouts().filter { !it.definition().isHyrox }
+        assertEquals(
+            plain
+                .workouts()
+                .filter { row -> ours.none { it.id() == row.id() } }
+                .map { row -> row.definition().slots().map { it.exercise() } },
+            ordinary.map { row -> row.definition().slots().map { it.exercise() } },
+        )
+        // Only the days close to the race are lighter; all others stay exactly as they were.
+        for (row in ordinary) if (race.date.toEpochDay() - row.date().toEpochDay() > 7)
+            assertEquals(plain.workouts().first { it.id() == row.id() }, row)
+        else assertTrue(row.definition().slots().all { it.target()!!.sets() <= 2 })
+        settle(model) { activate(draft, "accept", {}) }
+
+        // The widgets read the accepted plan; without the race there is nothing HYROX to show.
+        fun widgets(vararg races: SeasonRace) =
+            WidgetSnapshot.build(
+                CoachUiState(
+                    loading = false,
+                    races = races.toList(),
+                    authoredGymProgramme =
+                        app.programmes.currentReference()!!.let {
+                            app.programmes.programme(it.id(), it.revision())
+                        },
+                ),
+                today().toEpochDay(),
+                "UTC",
+            )
+        val shown = widgets(race)
+        val day = shown.days.first()
+        val next = shown.scene(day, WidgetPage.HYROX) as WidgetScene.Day
+        assertEquals(ours.minBy { it.date().toEpochDay() }.id(), next.items.single().id)
+        assertTrue(next.items.single().context in HyroxPhase.entries.map { it.label })
+        val week = shown.scene(day, WidgetPage.HYROX_WEEK) as WidgetScene.Week
+        assertEquals("HYROX this week" to 0.0, week.name to week.value)
+        assertEquals(shown, WidgetSnapshot.decode(shown.encode()))
+        assertTrue(widgets().days.none { row -> row.pages.keys.any { it.hyrox } })
+
+        val mixed =
+            ours.first {
+                it.definition().structure()!!.blocks.single().purpose ==
+                    WorkoutBlock.Purpose.RUN_AND_STATIONS
+            }
+        seconds = 86400L * (mixed.date().toEpochDay() - today().toEpochDay())
+        app.act { app.model.refresh() }
+        app.act { app.model.startPlanned(mixed.id()) {} }
+        val block = app.execution.prescription()!!.structure()!!.blocks.single()
+        app.open(block)
+        repeat(block.rounds!!) {
+            seconds += 400
+            app.round()
+        }
+        app.act { app.model.endBlock(BlockOutcome.COMPLETED) }
+        app.act { app.model.finish() }
+        assertFalse(app.state.finishEarlyRequired)
+
+        val stored = app.gym.recentActual(5).single()
+        assertEquals(WorkoutBlock.Purpose.RUN_AND_STATIONS, stored.blocks().single().block.purpose)
+        val runs = stored.exercises().single { RunSegment.matches(it.exercise().id()) }
+        assertEquals(block.rounds!!, runs.sets().size)
+        assertTrue(runs.sets().all { it.distanceMetres() == 400.0 })
+        // Running inside a workout is never strength work.
+        assertFalse(ExerciseCatalog.countsTowardsStrengthAnalytics(runs.exercise().id()))
+        assertTrue(HyroxAssessment.efforts(listOf(stored)).isNotEmpty())
+
+        // The plan is updated from this result only when asked, and the finished day stays.
+        val accepted = app.programmes.currentReference()
+        settle(model) { prepareFuture({}) }
+        assertEquals(accepted, app.programmes.currentReference())
+        settle(model) { addHyrox() }
+        val update = model.state.value.draft!!
+        assertEquals(mixed, update.programme().workouts().first { it.id() == mixed.id() })
+        settle(model) { activate(update, "update", {}) }
+        assertEquals(2, app.programmes.currentReference()!!.revision())
+
+        var bytes = ByteArray(0)
+        app.lifecycle.withApplicationBackup(now()) { bytes = it }
+        val restored = App()
+        restored.lifecycle.restoreApplication(bytes)
+        assertEquals(listOf(stored), restored.gym.recentActual(5))
+        assertEquals(race, SqliteSeason(restored.db).season().races.single())
+        assertEquals(update.programme(), restored.programmes.programme(update.programme().id(), 2))
+    }
+
+    /**
+     * 0.35: the athlete's own part simulation, reviewed before it starts and never replacing other
+     * work, then the race's result, entered, corrected and restored.
+     */
+    @Test
+    fun aSimulationIsReviewedAndARaceResultIsKept() {
+        val app = App()
+        val season = SqliteSeason(app.db)
+        val race =
+            SeasonRace(
+                "race",
+                RaceGoal(RaceDistance.HYROX, "City", today().plusWeeks(5), GoalMode.FINISH, null),
+                RacePriority.A,
+                hyrox = HyroxRace.starting(HyroxDivision.MEN),
+            )
+        season.saveRace(race, today())
+        val definition =
+            HyroxSimulations.build(
+                    HyroxSimulations.Type.PART,
+                    HyroxSimulations.Setup(listOf(HyroxStation.SKI, HyroxStation.ROW), 400, .5),
+                    60,
+                    HyroxSimulations.Situation(today(), race),
+                    GymNowWorkouts.capabilities(setOf("full gym")),
+                    emptySet(),
+                    "practice",
+                    now(),
+                )
+                .definition
+        app.act { app.model.refresh() }
+        assertNull(app.model.review(definition))
+        assertEquals(definition.slots().size, app.state.builder.slots.size)
+        assertEquals(emptyList(), app.gym.recentActual(5), "Reviewing records nothing")
+        // Unsaved work in the builder is never replaced.
+        val waiting = app.state.builder
+        assertNotNull(app.model.review(definition))
+        assertEquals(waiting, app.state.builder)
+        app.act { app.model.startBuilder {} }
+        val block = app.execution.prescription()!!.structure()!!.blocks.single { it.purpose.hyrox }
+        app.open(block)
+        assertNotNull(app.model.review(definition), "A live workout is never replaced")
+        repeat(4) {
+            app.act { app.model.startPart(BlockParts.next(block, app.execution.openBlock()!!)!!) }
+            seconds += 150
+            app.act { app.model.confirmPart(app.model.readyPart()!!) }
+        }
+        app.act { app.model.endBlock(BlockOutcome.COMPLETED) }
+        app.act { app.model.finish() }
+        val stored = app.gym.recentActual(5).single()
+        val simulation = HyroxSimulations.completed(stored, race.hyrox!!)!!
+        assertEquals(HyroxSimulations.Outcome.PART, simulation.outcome)
+
+        seconds = 86400L * 36
+        val first =
+            race.copy(
+                state = RaceState.COMPLETED,
+                effort = RaceEffort.HARD,
+                hyrox =
+                    race.hyrox!!.copy(
+                        result = HyroxResults.Entry("1:30:00", List(8) { "5:10" }).result()
+                    ),
+            )
+        season.saveRace(first, today())
+        assertEquals(first, SqliteSeason(app.db).season().races.single())
+        val typed = HyroxResults.Entry.of(first.hyrox!!.result)
+        val corrected =
+            first.copy(hyrox = first.hyrox!!.copy(result = typed.copy(finish = "1:31:05").result()))
+        season.saveRace(corrected, today())
+        val kept = season.season().races.single()
+        assertEquals(5465L, kept.hyrox!!.result!!.finishSeconds)
+        assertEquals(8, kept.hyrox!!.result!!.runSeconds.size)
+        assertEquals(race.hyrox!!.standardId, kept.hyrox!!.standardId)
+        val seen = HyroxResults.analyse(kept, listOf(kept), listOf(stored))!!
+        assertEquals(stored.id(), seen.simulation!!.workoutId)
+        assertNull(seen.stations)
+
+        var bytes = ByteArray(0)
+        app.lifecycle.withApplicationBackup(now()) { bytes = it }
+        val restored = App()
+        restored.lifecycle.restoreApplication(bytes)
+        assertEquals(kept, SqliteSeason(restored.db).season().races.single())
+        assertEquals(listOf(stored), restored.gym.recentActual(5))
+    }
+
+    /**
+     * 0.35: runs and stations of the athlete's own workout, one at a time: built, saved, started,
+     * interrupted by a restart, corrected, finished, corrected again afterwards and restored.
+     */
+    @Test
+    fun runsAndStationsAreRecordedOneAtATime() {
+        val app = App()
+        app.act { app.model.refresh() }
+        app.act { app.model.newBuilder() }
+        app.act {
+            app.model.builderAddBlock(WorkoutBlock.Kind.FOR_TIME, WorkoutBlock.Purpose.CONDITIONING)
+        }
+        app.act { app.model.builderTitle("Run and carry") }
+        val made = app.state.builder.structure!!.blocks.single()
+        app.act { app.model.builderChangeBlock(made.copy(rounds = 2, seconds = null)) }
+        fun put(exercise: StrengthExercise, input: GymSlotInput) =
+            app.act {
+                assertTrue(
+                    app.model.builderPutSlot(null, exercise, input, made.id),
+                    app.state.error,
+                )
+            }
+        put(RunSegment.exercise, GymSlotInput(sets = "1", metres = "400"))
+        put(
+            ExerciseCatalog.definition("farmers-carry")!!.exercise(),
+            GymSlotInput(sets = "1", metres = "50", referenceKilograms = "16"),
+        )
+        put(RunSegment.timed, GymSlotInput(sets = "1", seconds = "60"))
+        app.act { app.model.saveBuilderFavourite() }
+        app.act { app.model.startFavourite(app.gym.favourites(10, 0).single()) {} }
+        val block = app.execution.prescription()!!.structure()!!.blocks.single()
+        assertTrue(BlockParts.applies(block, app.execution.slots()))
+        app.open(block)
+        val steps = BlockParts.steps(block)
+        fun next(on: App) = BlockParts.next(block, on.execution.openBlock()!!)!!
+
+        assertNull(app.model.readyPart(), "Nothing is in progress yet")
+        app.act { app.model.startPart(next(app)) }
+        seconds += 120
+        app.act { app.model.confirmPart(app.model.readyPart()!!) }
+        val ran = app.execution.actualSets().single().actual()
+        assertEquals(400.0 to 120L, ran.distanceMetres() to ran.measures()!!.seconds)
+        seconds += 15
+        app.act { app.model.startPart(next(app)) }
+        seconds += 45
+        app.act { app.model.observeNow() }
+        app.model.openPart()
+        val typed = app.state.part!!
+        seconds += 9
+        app.model.changePart(
+            typed.copy(
+                outcome = BlockPart.Outcome.PARTIAL,
+                row = typed.row.copy(form = typed.row.form.copy(metres = "30")),
+            )
+        )
+        app.act { app.model.savePart() }
+        assertNull(app.state.part)
+        app.act { app.model.restBetweenParts() }
+        seconds += 60
+        app.act { app.model.startPart(next(app)) }
+        seconds += 20
+
+        // The phone restarts: another process, an unknown amount of time, nothing completed by it.
+        process = "after-restart"
+        seconds = 5000
+        val again = App(app.db)
+        again.act { again.model.refresh() }
+        again.act { again.model.recover(again.gym.unfinished().single().id()!!) {} }
+        // Nothing counts until the athlete says they are back.
+        seconds += 30
+        again.act { again.model.resume() }
+        val kept = again.execution.openBlock()!!.segments
+        assertEquals(4, kept.size)
+        assertNull(kept.last().endMillis)
+        seconds += 40
+        again.act { again.model.confirmPart(again.model.readyPart()!!) }
+        val timed = again.execution.actualSets().last().actual()
+        assertTrue(timed.durationSeconds()!! in 40..60, "Time away is not training time: $timed")
+        again.act { again.model.correctPart(block.id, steps[1]) }
+        val row = again.state.part!!
+        assertEquals("30", row.row.form.metres)
+        again.model.changePart(
+            row.copy(
+                outcome = BlockPart.Outcome.COMPLETED,
+                row = row.row.copy(form = row.row.form.copy(metres = "50")),
+            )
+        )
+        again.act { again.model.savePart() }
+        assertEquals(1, again.execution.openBlock()!!.rounds)
+        repeat(3) {
+            again.act { again.model.startPart(next(again)) }
+            seconds += 100
+            again.act { again.model.confirmPart(again.model.readyPart()!!) }
+        }
+        again.act { again.model.endBlock(BlockOutcome.COMPLETED) }
+        again.act { again.model.finish() }
+        assertFalse(again.state.finishEarlyRequired)
+
+        val stored = again.gym.recentActual(5).single()
+        val record = stored.blocks().single()
+        assertEquals(BlockOutcome.COMPLETED to 2, record.outcome to record.rounds)
+        val time = BlockParts.time(record, stored)
+        assertEquals(
+            time.total!!,
+            time.running!! + time.stations!! + time.transitions!! + time.rest!! + time.unknown!!,
+            .01,
+        )
+        assertEquals(145.0, time.stations!!, 1.0)
+        assertEquals(60.0, time.rest!!, 1.0)
+        assertEquals(.8, BlockParts.extraKilometres(listOf(stored), emptyList()), 1e-9)
+        val exported = SqliteHealthExports(again.db, ::now).workouts().single()
+        assertTrue(exported.mixed)
+
+        // Corrected in history: a removed result leaves its part, and nothing else moves.
+        val form =
+            HistoricalStrengthForm(
+                stored,
+                today(),
+                ExerciseCatalog.exercises(),
+                MassUnit.KG,
+                false,
+                ::id,
+            )
+        val index = form.groups.indexOfFirst { it.exercise() == RunSegment.timed }
+        form.removeExercise(index)
+        again.coaching.saveStrength(form.finish(stored.id(), now(), LocalZone.SYSTEM))
+        val corrected = again.gym.recentActual(5).single()
+        assertEquals(6, corrected.blocks().single().segments.count { it.slotId != null })
+        assertEquals(4, corrected.blocks().single().segments.count { it.setId != null })
+
+        var bytes = ByteArray(0)
+        again.lifecycle.withApplicationBackup(now()) { bytes = it }
+        val restored = App()
+        restored.lifecycle.restoreApplication(bytes)
+        assertEquals(listOf(corrected), restored.gym.recentActual(5))
+    }
+
+    /** 0.35: like-for-like station bests from storage, through a correction and a changed race. */
+    @Test
+    fun stationBestsFollowTheRaceAndItsCorrections() {
+        val app = App()
+        val season = SqliteSeason(app.db)
+        val race =
+            SeasonRace(
+                "race",
+                RaceGoal(RaceDistance.HYROX, "City", today().plusWeeks(12), GoalMode.FINISH, null),
+                RacePriority.A,
+                hyrox = HyroxRace.starting(HyroxDivision.WOMEN),
+            )
+        season.saveRace(race, today())
+        fun form(from: StrengthSession?) =
+            HistoricalStrengthForm(
+                from,
+                today(),
+                ExerciseCatalog.exercises(),
+                MassUnit.KG,
+                false,
+                ::id,
+            )
+        fun ski(id: String, metres: String, time: String) {
+            seconds += 86400
+            val form = form(null)
+            form.openExercise(HyroxStation.SKI.exerciseId)
+            // The form opens with time first; the distance is the second measurement.
+            form.enterMeasure(time)
+            form.enterMeasures(MeasureDraft(distance = metres))
+            assertTrue(form.commitSet(false), form.setError)
+            assertTrue(form.saveExercise(false))
+            form.minutes = "20"
+            app.coaching.saveStrength(form.finish(id, now(), LocalZone.SYSTEM))
+        }
+        ski("first", "1000", "5:20")
+        ski("short", "500", "2:10")
+        ski("better", "1000", "5:05")
+        seconds += 86400
+        fun best(): HyroxBenchmarks.Benchmark =
+            HyroxBenchmarks.of(
+                    HyroxStation.SKI,
+                    season.season().races.single().hyrox!!,
+                    app.gym.recentActual(20),
+                    now(),
+                )
+                .single { it.raceStandard }
+        // A quicker 500 m is another distance, so it is never the 1,000 m best.
+        assertEquals("better", best().best.workoutId())
+        assertTrue(best().improved)
+
+        // The better time was a typing mistake. The earlier best returns.
+        val wrong = app.gym.recentActual(20).single { it.id() == "better" }
+        val fix = form(wrong)
+        fix.removeExercise(0)
+        fix.openExercise(HyroxStation.SKI.exerciseId)
+        fix.enterMeasure("6:05")
+        fix.enterMeasures(MeasureDraft(distance = "1000"))
+        assertTrue(fix.commitSet(false), fix.setError)
+        assertTrue(fix.saveExercise(false))
+        app.coaching.saveStrength(fix.finish("better", now(), LocalZone.SYSTEM))
+        assertEquals("first", best().best.workoutId())
+
+        // A new category, date and target replace the goal once, and change no recorded work.
+        val before = app.gym.recentActual(20)
+        val changed =
+            race.copy(
+                goal =
+                    RaceGoal(
+                        RaceDistance.HYROX,
+                        "City",
+                        today().plusWeeks(14),
+                        GoalMode.TARGET_TIME,
+                        Duration.ofMinutes(85),
+                    ),
+                hyrox = race.hyrox!!.copy(division = HyroxDivision.WOMEN_PRO),
+            )
+        season.saveRace(changed, today())
+        assertEquals(changed, SqliteSeason(app.db).season().races.single())
+        assertEquals(before, app.gym.recentActual(20))
+        // The SkiErg is the same distance in both categories, so its best still counts.
+        assertEquals("first", best().best.workoutId())
+    }
+
+    /** 0.35: a race or class entered afterwards, with only what is remembered. */
+    @Test
+    fun aMixedWorkoutIsEnteredAfterwards() {
+        val app = App()
+        val form =
+            HistoricalStrengthForm(
+                null,
+                today(),
+                ExerciseCatalog.exercises(),
+                MassUnit.KG,
+                false,
+                ::id,
+            )
+        form.openExercise(RunSegment.ID)
+        form.enterMeasure("1000")
+        form.enterMeasures(MeasureDraft(time = "5:30", source = DistanceSource.TREADMILL))
+        assertTrue(form.commitSet(false), form.setError)
+        form.enterMeasure("1000")
+        assertTrue(form.commitSet(false), form.setError)
+        assertTrue(form.saveExercise(false))
+        assertNull(
+            form.saveBlock(
+                null,
+                PastBlockEntry(
+                    "Class",
+                    WorkoutBlock.Kind.FOR_TIME,
+                    planned = "2",
+                    rounds = "2",
+                    elapsed = "20:00",
+                    transitions = "1:30",
+                    exercises = setOf(0),
+                ),
+            )
+        )
+        form.minutes = "30"
+        app.coaching.saveStrength(form.finish("past", now(), LocalZone.SYSTEM))
+        val stored = app.gym.recentActual(5).single()
+        val sets = stored.exercises().single().sets()
+        assertEquals(DistanceSource.TREADMILL, sets[0].measures()!!.distanceSource)
+        val time = BlockParts.time(stored.blocks().single(), stored)
+        // One run has no time, so the running time is unknown rather than too short.
+        assertNull(time.running)
+        assertEquals(90.0, time.transitions)
+        assertEquals(2.0, BlockParts.extraKilometres(listOf(stored), emptyList()), 1e-9)
+    }
+
+    /** 0.35: a programme with conditioning can be accepted, not only previewed. */
+    @Test
+    fun aProgrammeWithConditioningCanBeActivated() {
+        val app = App()
+        val model = planner(app)
+        plan(model, 4, setOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY), null)
+        settle(model) { addConditioning(ConditioningCoach.Objective.GENERAL) }
+        val draft = model.state.value.draft!!
+        settle(model) { activate(draft, "accept", {}) }
+        assertEquals(
+            draft.programme(),
+            app.programmes.programme(draft.programme().id(), draft.programme().revision()),
+        )
+        // Easing one day after a check-in keeps the rest of that workout, and can be accepted too.
+        val block =
+            draft.programme().workouts().first { row ->
+                row.definition().structure() != null &&
+                    row.definition().slots().any { it.target()!!.sets() > 1 }
+            }
+        val eased =
+            org.racedaydreams.domain.recovery.RecoveryProgrammeProposal.fewerSets(
+                    draft.programme(),
+                    block.id(),
+                    today(),
+                    now(),
+                    emptySet(),
+                )
+                .proposed()
+                .workouts()
+                .first { it.id() == block.id() }
+        assertEquals(
+            block.definition().structure()!!.blocks.map { it.id to it.slotIds },
+            eased.definition().structure()!!.blocks.map { it.id to it.slotIds },
+        )
+        assertTrue(StrengthWorkoutBudget.isCurrent(eased))
+    }
+
     @Test
     fun anActiveGoalWithALongHistoryStillGetsAProgramme() {
         val app = App()
         app.activeGoal()
         // More than one page of history, so the real limit on recent workouts is reached.
         repeat(120) { app.gym.saveActual(bench(it)) }
-        val retained = arrayOfNulls<String>(1)
-        val model =
-            SharedStrengthGenerationCoordinator(
-                app.db,
-                app.drafts,
-                app.programmes,
-                app.coaching,
-                app.gym,
-                app.gym::recentActual,
-                scope,
-                { retained[0] },
-                { retained[0] = it },
-                ::now,
-                ::today,
-                ::id,
-                Dispatchers.Unconfined,
-            )
-        model.generate(
-            "With a goal",
-            today(),
-            4,
-            StrengthProgramme.Settings(
-                GymProgramme.Goal.GENERAL,
-                GymProgramme.Priority.STRENGTH_FIRST,
-                GymProgramme.Experience.INTERMEDIATE,
-                setOf(DayOfWeek.TUESDAY, DayOfWeek.FRIDAY),
-                2,
-                45,
-                ExerciseMetadata.Equipment.entries.toSet(),
-            ),
-            "full-body-2",
-            false,
-            {},
-        )
-        runBlocking {
-            withTimeout(20_000) {
-                while (model.state.value.busy || model.state.value.loading) delay(5)
-            }
-        }
+        val model = planner(app)
+        plan(model, 4, setOf(DayOfWeek.TUESDAY, DayOfWeek.FRIDAY), "full-body-2")
         assertNull(model.state.value.error, model.state.value.error)
         val draft = model.state.value.draft!!
         assertEquals(draft, app.drafts.get(draft.id()))

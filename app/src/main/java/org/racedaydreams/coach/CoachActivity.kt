@@ -347,6 +347,7 @@ private fun CoachApp(
                         },
                         connect = connect,
                         providerUpdate = providerUpdate,
+                        gymModel = gymModel,
                     )
                     strengthGraph({ state }, model, nav, gymModel, programmeModel, boulderingModel)
                     progressGraph(

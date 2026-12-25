@@ -131,11 +131,24 @@ object HybridCoordination {
 
     fun strength(workout: StrengthProgramme.Workout): Session =
         strength(
-            workout.id(),
-            workout.date(),
-            workout.definition().title(),
-            workout.definition().slots().map { it.exercise() to (it.target()?.sets() ?: 0) },
+                workout.id(),
+                workout.date(),
+                workout.definition().title(),
+                workout.definition().slots().map { it.exercise() to (it.target()?.sets() ?: 0) },
+            )
+            .with(workout.definition().structure()?.blocks.orEmpty())
+
+    /** 0.35: runs and stations together are one hard session, not a run and a gym workout. */
+    private fun Session.with(blocks: List<WorkoutBlock>): Session =
+        if (
+            blocks.any {
+                it.purpose == WorkoutBlock.Purpose.RUN_AND_STATIONS ||
+                    it.purpose == WorkoutBlock.Purpose.PART_SIMULATION ||
+                    it.purpose == WorkoutBlock.Purpose.FULL_SIMULATION
+            }
         )
+            copy(demands = demands + Demand.LOWER_BODY + Demand.HIGH_INTENSITY)
+        else this
 
     fun strength(session: GymProgramme.Session): Session =
         strength(
@@ -156,7 +169,9 @@ object HybridCoordination {
                 block.exercise() to
                     block.sets().count { TrainingExposure.workingSet(block.exercise().id(), it) }
             }
-        return strength(session.id(), date, "Strength workout", sets).copy(done = true)
+        return strength(session.id(), date, "Strength workout", sets)
+            .with(session.blocks().filter { it.outcome != BlockOutcome.SKIPPED }.map { it.block })
+            .copy(done = true)
     }
 
     /**

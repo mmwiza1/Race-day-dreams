@@ -33,7 +33,54 @@ class RaceSeason030Test {
             priority,
             state,
             effort = effort,
+            hyrox =
+                if (distance == RaceDistance.HYROX)
+                    org.racedaydreams.domain.hyrox.HyroxRace.starting(
+                        org.racedaydreams.domain.hyrox.HyroxDivision.WOMEN
+                    )
+                else null,
         )
+
+    /** 0.35: HYROX races use the same season rules as running races. */
+    @Test
+    fun hyroxRacesFitTheSameSeason() {
+        val start = day(1, 4)
+        for ((hyrox, half) in
+            listOf(
+                day(4, 24) to day(5, 16),
+                day(4, 24) to day(4, 11),
+                day(5, 29) to day(5, 9),
+                day(3, 20) to day(6, 13),
+            )) for ((a, b) in
+            listOf(
+                RacePriority.A to RacePriority.B,
+                RacePriority.B to RacePriority.A,
+                RacePriority.A to RacePriority.A,
+            )) {
+            val races =
+                listOf(
+                    race("hyrox", RaceDistance.HYROX, hyrox, a),
+                    race("half", RaceDistance.HALF_MARATHON, half, b),
+                )
+            val season = RaceSeason(races)
+            check(RaceSeasonPlanner.build(request(start, season.races.first()), season).plan, races)
+        }
+        val only = race("hyrox", RaceDistance.HYROX, day(4, 24), RacePriority.A)
+        val plan = RaceSeasonPlanner.build(request(start, only), RaceSeason(listOf(only))).plan
+        check(plan, listOf(only))
+        // The running stays 10K-like, and is never judged against a finishing time.
+        assertTrue(plan.workouts().mapNotNull { it.distanceKm() }.max() <= 14.01)
+        val timed =
+            RaceGoal(
+                RaceDistance.HYROX,
+                "",
+                only.date,
+                GoalMode.TARGET_TIME,
+                Durations.ofSeconds(4000),
+            )
+        val text = PlanFeasibility.assess(plan, timed, prefs)!!
+        assertFalse("race time" in (text.reasons() + text.headline()).joinToString())
+    }
 
     private fun request(
         start: LocalDate,

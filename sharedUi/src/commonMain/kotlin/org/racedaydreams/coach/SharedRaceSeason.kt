@@ -14,9 +14,13 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import org.racedaydreams.coach.hyrox.*
 import org.racedaydreams.domain.*
 import org.racedaydreams.domain.activity.ActivityDates
 import org.racedaydreams.domain.coaching.RaceSeasonPlanner
+import org.racedaydreams.domain.hyrox.HyroxDivision
+import org.racedaydreams.domain.hyrox.HyroxRace
+import org.racedaydreams.domain.hyrox.isHyrox
 import org.racedaydreams.domain.race.*
 import org.racedaydreams.domain.time.LocalDate
 
@@ -82,6 +86,7 @@ fun SharedRaceSeason(
     val open = editing
     if (open != null) {
         RaceForm(
+            state,
             season,
             season.races.firstOrNull { it.id == open },
             open,
@@ -167,7 +172,9 @@ fun SharedRaceSeason(
             ) {
                 past.forEach { race ->
                     ActionRow(race.title, "${dates.label(race.date)} · ${race.state.label}") {
-                        editing = race.id
+                        // A HYROX result and its splits have their own screen.
+                        if (race.isHyrox && race.state == RaceState.COMPLETED) openRaceDay(race.id)
+                        else editing = race.id
                     }
                 }
             }
@@ -270,6 +277,7 @@ private fun RaceCard(
                         ?: race.goal.mode().label()),
                 style = MaterialTheme.typography.bodyMedium,
             )
+            race.hyroxLine()?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
             Text(
                 raceInfluence(state, race),
                 style = MaterialTheme.typography.bodyMedium,
@@ -278,7 +286,7 @@ private fun RaceCard(
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TextButton({ openRaceDay(race.id) }, Modifier.heightIn(min = 48.dp)) {
-                Text("Race Day plan")
+                Text(if (race.isHyrox) "HYROX plan" else "Race Day plan")
             }
             TextButton(edit, Modifier.heightIn(min = 48.dp)) { Text("Edit race") }
         }
@@ -310,7 +318,7 @@ private fun RaceOutcome(
                 CoachFilterChip(effort == it, { effort = it }, { Text(it.label) })
             }
         }
-        if (runs.isNotEmpty()) {
+        if (runs.isNotEmpty() && !race.isHyrox) {
             Text("Which run was it?")
             runs.forEach { run ->
                 CheckRow(
@@ -333,7 +341,7 @@ private fun RaceOutcome(
                 save(
                     race.copy(
                         state = RaceState.COMPLETED,
-                        activityId = linked,
+                        activityId = linked.takeIf { !race.isHyrox },
                         effort = effort ?: RaceEffort.UNKNOWN,
                     ),
                     {},
@@ -343,14 +351,14 @@ private fun RaceOutcome(
             enabled = !busy,
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         ) {
-            Text("I ran it")
+            Text(if (race.isHyrox) "I raced it" else "I ran it")
         }
         TextButton(
             onClick = { save(race.copy(state = RaceState.MISSED), {}, failed) },
             enabled = !busy,
             modifier = Modifier.heightIn(min = 48.dp),
         ) {
-            Text("I didn't run it")
+            Text(if (race.isHyrox) "I didn't race" else "I didn't run it")
         }
     }
 }
@@ -361,6 +369,7 @@ private fun org.racedaydreams.domain.activity.ActivityRecord.on(date: LocalDate)
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun RaceForm(
+    state: CoachUiState,
     season: RaceSeason,
     existing: SeasonRace?,
     id: String,
@@ -389,11 +398,19 @@ private fun RaceForm(
                     ?: if (season.ahead(today).isEmpty()) RacePriority.A else RacePriority.B
             )
         }
+    var hyrox by
+        rememberSaveable(id, stateSaver = HyroxRaceSaver) {
+            mutableStateOf(existing?.hyrox ?: HyroxRace.starting(HyroxDivision.WOMEN))
+        }
+    // A new HYROX race never assumes a category: the athlete picks one before saving.
+    var chosen by rememberSaveable(id) { mutableStateOf(existing?.hyrox != null) }
+    val isHyrox = distance == RaceDistance.HYROX
     var error by remember { mutableStateOf<String?>(null) }
     var removing by rememberSaveable(id) { mutableStateOf(false) }
 
     /** Throws a readable message while the answers are incomplete. */
     fun entered(): SeasonRace {
+        require(!isHyrox || chosen) { "Choose your category." }
         require(date.isNotBlank()) { "Choose the race date." }
         val goal =
             RaceGoal(
@@ -408,7 +425,11 @@ private fun RaceForm(
                 if (mode == GoalMode.TARGET_TIME) PaceCalculator.parseTime(target) else null,
             )
         val race =
-            existing?.copy(goal = goal, priority = priority) ?: SeasonRace(id, goal, priority)
+            (existing ?: SeasonRace(id, goal, priority, hyrox = hyrox.takeIf { isHyrox })).copy(
+                goal = goal,
+                priority = priority,
+                hyrox = hyrox.takeIf { isHyrox },
+            )
         require(race.state != RaceState.UPCOMING || race.date.toEpochDay() >= today.toEpochDay()) {
             "Choose today or a later date."
         }
@@ -434,7 +455,7 @@ private fun RaceForm(
             if (existing == null) "Add a race" else "Edit race",
         )
         Panel {
-            Text("Distance", style = MaterialTheme.typography.titleMedium)
+            Text(if (isHyrox) "Race" else "Distance", style = MaterialTheme.typography.titleMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 RaceDistance.entries
                     .filter { it != RaceDistance.GENERAL_FITNESS }
@@ -452,6 +473,26 @@ private fun RaceForm(
             }
             if (mode == GoalMode.TARGET_TIME)
                 CoachTextInput("Target time (HH:MM:SS)", target, { target = it })
+        }
+        if (isHyrox) {
+            HyroxDetailsForm(hyrox, chosen) {
+                hyrox = it
+                chosen = true
+                error = null
+            }
+            val known = candidate
+            if (known != null)
+                HyroxFeasibilityCard(
+                    remember(known, state.strengthSessions, state.baseline) {
+                        state.hyroxFeasibility(
+                            id,
+                            hyrox,
+                            known.date,
+                            known.goal.targetTime()?.getSeconds(),
+                            today,
+                        )
+                    }
+                )
         }
         SectionLabel("How important is it?", Glyph.FLAG, ChartHue.VIOLET)
         Panel(contentPadding = PaddingValues(vertical = 8.dp)) {

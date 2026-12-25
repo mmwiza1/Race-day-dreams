@@ -63,7 +63,7 @@ public final class DetailRetentionRepositoryTest extends AndroidTestCase {
         db.setVersion(18);
         ProfileDatabase.get(getContext()).close();
         db = ProfileDatabase.get(getContext()).getWritableDatabase();
-        assertEquals(24, db.getVersion());
+        assertEquals(25, db.getVersion());
         assertEquals(DetailRetention.Preferences.existing(), repo.preferences());
         var preview = repo.preview(DetailRetention.Policy.LAST_24_MONTHS, NOW);
         rejects(() -> repo.approve(preview, NOW));
@@ -245,7 +245,7 @@ public final class DetailRetentionRepositoryTest extends AndroidTestCase {
         var json = new JSONObject(new String(appBackup(), StandardCharsets.UTF_8));
         json.remove(
                 "integrity"); // backups before 0.27 and edited fixtures carry no integrity value
-        assertEquals(17, json.getInt("version"));
+        assertEquals(18, json.getInt("version"));
         json.put("version", 12);
         json.getJSONObject("data").remove("detailRetention");
         manager()

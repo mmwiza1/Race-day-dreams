@@ -96,6 +96,7 @@ enum WidgetRules {
         case .day: return snapshot.idle(day)
         case .run, .runWeek: return message("No run planned", "Open your running plan")
         case .strength, .strengthWeek: return message("No strength planned", "Open Strength")
+        case .hyrox, .hyroxWeek: return message("No HYROX planned", "Open Strength")
         case .climb, .climbProgress: return message("No climbs yet", "Open Bouldering")
         case .race:
             return setup.race == "ONE" ? message("Choose another race", "Hold this widget to edit it")

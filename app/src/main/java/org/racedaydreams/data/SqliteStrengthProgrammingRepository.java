@@ -6,6 +6,7 @@ import android.content.*;
 import android.database.sqlite.SQLiteDatabase;
 
 import org.json.*;
+import org.racedaydreams.domain.hyrox.RunSegment;
 import org.racedaydreams.domain.strength.*;
 import org.racedaydreams.domain.strength.StrengthProgrammingRepository.*;
 
@@ -253,6 +254,7 @@ public final class SqliteStrengthProgrammingRepository extends SqliteStoreAccess
                 for (var d : b.days()) {
                     for (var slot : d.slots()) {
                         if (ExerciseCatalog.definition(slot.exercise().id()) == null
+                                && !RunSegment.isRun(slot.exercise())
                                 && custom(db, slot.exercise().id()) == null) {
                             throw invalid("draft custom metadata");
                         }
@@ -575,6 +577,7 @@ public final class SqliteStrengthProgrammingRepository extends SqliteStoreAccess
             for (var slot : w.definition().slots()) {
                 if (slot.target() == null || excluded.contains(slot.exercise().id()))
                     throw invalid("missing target or excluded exercise");
+                if (RunSegment.isRun(slot.exercise())) continue;
                 var m = ExerciseMetadataCatalog.find(slot.exercise().id());
                 if (m != null) {
                     if (!ExerciseCatalog.recognises(slot.exercise())
@@ -588,7 +591,7 @@ public final class SqliteStrengthProgrammingRepository extends SqliteStoreAccess
                         throw invalid("custom exercise setup");
                 }
             }
-            if (w.expectedMinutes() != StrengthWorkoutBudget.workoutMinutes(w.definition().slots()))
+            if (!StrengthWorkoutBudget.isCurrent(w))
                 throw invalid("review the changed workout time estimate");
         }
     }

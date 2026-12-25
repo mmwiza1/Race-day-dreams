@@ -154,7 +154,16 @@ class FeatureNavigationTest {
                 val graph =
                     nav.createGraph(startDestination = "home") {
                         homeGraph({ state }, model, nav)
-                        runningGraph({ state }, model, nav, { null }, {}, { _, _ -> }, {})
+                        runningGraph(
+                            { state },
+                            model,
+                            nav,
+                            { null },
+                            {},
+                            { _, _ -> },
+                            {},
+                            { error("not used") },
+                        )
                         strengthGraph({ state }, model, nav)
                         progressGraph({ state }, model, nav)
                         settingsGraph(

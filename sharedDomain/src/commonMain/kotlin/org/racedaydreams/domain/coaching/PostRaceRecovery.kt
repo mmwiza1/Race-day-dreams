@@ -38,6 +38,8 @@ object PostRaceRecovery {
             RaceDistance.HALF_MARATHON -> Window(7, 10, 8.0, 12.0)
             RaceDistance.TEN_K -> Window(5, 5, 8.0, 12.0)
             RaceDistance.FIVE_K -> Window(3, 3, 8.0, 12.0)
+            // 0.35: no HYROX recovery time has been established; between a 10K and a half.
+            RaceDistance.HYROX -> Window(5, 7, 8.0, 12.0)
             RaceDistance.GENERAL_FITNESS -> null
         }
 
@@ -47,7 +49,8 @@ object PostRaceRecovery {
      */
     fun window(race: CompletedRace): Window? {
         val base = window(race.distance) ?: return null
-        val long = race.distance.kilometres() > 10
+        // A HYROX is far more than its 8 km of running, so it is never shortened either.
+        val long = race.distance.kilometres() > 10 || race.distance == RaceDistance.HYROX
         return when (race.effort) {
             RaceEffort.UNKNOWN,
             RaceEffort.HARD -> base

@@ -4,17 +4,30 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import org.racedaydreams.coach.application.applicationIoDispatcher
 import org.racedaydreams.domain.WorkoutCategory
+import org.racedaydreams.domain.baseline.BaselineEngine
 import org.racedaydreams.domain.coaching.CoachingRepository
 import org.racedaydreams.domain.coaching.PostRaceRecovery
 import org.racedaydreams.domain.coaching.RaceSeasonPlanner
+import org.racedaydreams.domain.hyrox.HyroxProgramme
 import org.racedaydreams.domain.race.RacePriority
 import org.racedaydreams.domain.race.RaceSeason
 import org.racedaydreams.domain.race.RaceState
+import org.racedaydreams.domain.race.SeasonRace
 import org.racedaydreams.domain.recovery.HybridCoordination
 import org.racedaydreams.domain.settings.PrimaryFocus
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.*
 import org.racedaydreams.storage.*
+
+/** 0.35: the HYROX race gym training prepares for. */
+internal fun hyroxRace(season: RaceSeason, today: LocalDate): SeasonRace? =
+    // The most important one ahead; the nearest when two matter the same.
+    season
+        .ahead(today)
+        .filter { it.hyrox != null }
+        .minWithOrNull(
+            compareBy<SeasonRace> { it.priority.ordinal }.thenBy { it.date.toEpochDay() }
+        )
 
 /**
  * Original concrete-preview, revision, substitution and optional progression application
@@ -36,6 +49,8 @@ class SharedStrengthGenerationCoordinator(
     private val ioDispatcher: CoroutineDispatcher = applicationIoDispatcher(),
 ) {
     private val user = SqliteStrengthChoices(database)
+    private val activities = SqliteActivities(database, now)
+    private val baselines = SqliteBaselines(database, now)
     private val exclusions = SqliteExerciseExclusions(database)
     private val profiles = SqliteAthleteProfile(database)
     private val season = SqliteSeason(database)
@@ -69,7 +84,26 @@ class SharedStrengthGenerationCoordinator(
                 ?.let { programmes.reviewRevision(it) }
         val history =
             if (value.historyOpen) programmes.versions(21, value.historyPage * 20) else emptyList()
+        val race = hyroxRace(season.season(), today())
         return value.copy(
+            hyroxRace = race,
+            hyroxReasons =
+                value.draft
+                    ?.programme()
+                    ?.takeIf { race != null && it.parentRevision() > 0 && preserved == null }
+                    ?.let {
+                        HyroxProgramme.reasons(
+                            it,
+                            race!!,
+                            hyroxInputs(
+                                baseReview
+                                    ?.let { review -> programmeProtectedIds(review) }
+                                    .orEmpty(),
+                                emptySet(),
+                            ),
+                        )
+                    }
+                    .orEmpty(),
             history = history.take(20),
             historyMore = history.size > 20,
             saved = rows.take(20),
@@ -557,6 +591,132 @@ class SharedStrengthGenerationCoordinator(
             draft = next,
             notice =
                 "${result.changed} ${if (result.changed == 1) "workout is" else "workouts are"} now conditioning. Every other workout is unchanged.",
+        )
+    }
+
+    /** 0.35: what HYROX planning reads, gathered once. */
+    private fun hyroxInputs(protected: Set<String>, goalLifts: Set<String>): HyroxProgramme.Inputs {
+        val day = today()
+        val runs =
+            coaching
+                .current()
+                ?.plan()
+                ?.workouts()
+                .orEmpty()
+                .map(HybridCoordination::run)
+                .filter { HybridCoordination.Demand.LOWER_BODY in it.demands }
+                .map { it.date }
+        val climbs =
+            season
+                .climbs()
+                .filter { it.state == org.racedaydreams.domain.climbing.PlannedClimb.State.PLANNED }
+                .map { HybridCoordination.climb(it).date }
+        val feeling = goals.conditioning(emptyList()).feeling
+        return HyroxProgramme.Inputs(
+            now(),
+            day,
+            recentActual(RECENT_LIMIT),
+            weeklyKm(),
+            goalLifts,
+            runs.toSet(),
+            climbs.toSet(),
+            season
+                .season()
+                .races
+                .filter { it.hyrox == null || !it.isAhead(day) }
+                .map { it.date }
+                .toSet(),
+            protected,
+            exclusions.exclusions().map { it.exerciseId() }.toSet() +
+                user.choices().filter { it.archived() }.map { it.exerciseId() },
+            // Only what the athlete says eases the plan; readings from a watch never do.
+            feeling != null && feeling != org.racedaydreams.domain.wellbeing.Feeling.GOOD,
+            season
+                .season()
+                .races
+                .filter {
+                    it.state == RaceState.COMPLETED && it.date.toEpochDay() <= day.toEpochDay()
+                }
+                .mapNotNull { race ->
+                    PostRaceRecovery.window(
+                            PostRaceRecovery.CompletedRace(race.date, race.distance, race.effort)
+                        )
+                        ?.let { race.date.plusDays(it.easyOnlyDays.toLong()) }
+                }
+                .maxByOrNull { it.toEpochDay() },
+        )
+    }
+
+    /** The runner's own usual week, as every other screen reads it. */
+    private fun weeklyKm(): Double? {
+        val until = now()
+        val derived =
+            BaselineEngine.derive(
+                activities.activitySummaries(),
+                Instants.ofEpochSecond(until.getEpochSecond() - 84 * 86400L),
+                until,
+            )
+        val usual =
+            BaselineEngine.applyManualOverlay(
+                    derived,
+                    baselines.savedManualBaseline(),
+                    baselines.manualBaselineRecordedAt(),
+                )
+                .weeklyDistanceKm()
+        // 0.35: runs inside recent workouts are running too, unless a recorded run holds them.
+        val month = until.getEpochSecond() - 28 * 86400L
+        val inside =
+            BlockParts.extraKilometres(
+                recentActual(RECENT_LIMIT).filter { it.startedAt().getEpochSecond() >= month },
+                activities.activitySummaries(),
+            ) / 4
+        return if (inside > 0) (usual ?: 0.0) + inside else usual
+    }
+
+    /** 0.35: gives chosen gym days of the open preview station work, or fits them to new facts. */
+    fun addHyrox() = command { before ->
+        check(!before.accepted && !before.superseded) {
+            "Accepted programming is immutable. Prepare a future revision instead."
+        }
+        val old = before.draft ?: error("Open a preview first.")
+        val programme = old.programme()
+        val race =
+            requireNotNull(hyroxRace(season.season(), today())) {
+                "Add a HYROX race in Your races first."
+            }
+        val result =
+            HyroxProgramme.apply(
+                programme,
+                race,
+                hyroxInputs(
+                    if (programme.parentRevision() > 0)
+                        programmeProtectedIds(programmes.reviewRevision(old.before()!!))
+                    else emptySet(),
+                    goals.policy().goals.mapNotNull { it.exerciseId }.toSet(),
+                ),
+            )
+        val next =
+            if (result.added + result.updated + result.eased == 0) old
+            else
+                old.withProgramme(result.programme, old.substitutions()).also {
+                    repository.save(it, old.revision())
+                }
+        val counted =
+            listOfNotNull(
+                result.added
+                    .takeIf { it > 0 }
+                    ?.let {
+                        "$it ${if (it == 1) "workout now trains" else "workouts now train"} for ${race.title}."
+                    },
+                result.updated
+                    .takeIf { it > 0 }
+                    ?.let { "$it ${if (it == 1) "workout was" else "workouts were"} updated." },
+            )
+        before.copy(
+            draft = next,
+            notice =
+                (counted.ifEmpty { listOf("Your station workouts already fit.") } + result.notes)
+                    .joinToString(" "),
         )
     }
 

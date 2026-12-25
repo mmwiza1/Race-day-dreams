@@ -3,6 +3,7 @@ package org.racedaydreams.coach
 import android.app.Application
 import androidx.compose.material3.*
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -180,6 +181,78 @@ class StrengthGenerationScreenTest {
             .onNodeWithText(workout.definition().slots().first().exercise().name())
             .performScrollTo()
         compose.reviewRootCapture(app, "programme-dated-workout")
+    }
+
+    @Test
+    fun hyroxWorkoutsJoinAReviewedProgrammeAndNothingStartsByItself() {
+        io {
+            org.racedaydreams.storage
+                .SqliteSeason(AndroidSqlConnection.forApplication(app))
+                .saveRace(
+                    org.racedaydreams.domain.race.SeasonRace(
+                        "hyrox",
+                        org.racedaydreams.domain.RaceGoal(
+                            org.racedaydreams.domain.RaceDistance.HYROX,
+                            "City HYROX",
+                            LocalDate.now().plusWeeks(14),
+                            org.racedaydreams.domain.GoalMode.FINISH,
+                            null,
+                        ),
+                        org.racedaydreams.domain.race.RacePriority.A,
+                        hyrox =
+                            org.racedaydreams.domain.hyrox.HyroxRace.starting(
+                                org.racedaydreams.domain.hyrox.HyroxDivision.WOMEN
+                            ),
+                    ),
+                    LocalDate.now(),
+                )
+        }
+        install()
+        generate()
+        val before = model.state.value.draft!!.programme()
+        assertEquals("hyrox", model.state.value.hyroxRace?.id)
+        click("Open Development preview")
+        compose.waitUntil(20_000) {
+            compose.onAllNodesWithTag("programme-hyrox-add").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("programme-hyrox-add").performScrollTo()
+        picture("20-programme-offer")
+        compose.onNodeWithTag("programme-hyrox-add").performClick()
+        await { model.state.value.draft!!.revision() > 1 }
+        val after = model.state.value.draft!!.programme()
+        val ours = after.workouts().filter { it.definition().structure() != null }
+        assertTrue(ours.isNotEmpty())
+        assertEquals(before.workouts().map { it.date() }, after.workouts().map { it.date() })
+        val mixed = ours.first { it.definition().title() == "HYROX runs and stations" }
+        val row =
+            "${friendlyDate(mixed.date())} · ${mixed.definition().title()} · about ${mixed.estimatedMinutes()} min"
+        // Each block first lists its next six workouts.
+        while (compose.onAllNodesWithText(row).fetchSemanticsNodes().isEmpty()) compose
+            .onAllNodesWithText("Show more dated workouts")
+            .onFirst()
+            .performScrollTo()
+            .performClick()
+        compose.onNodeWithText(row).performScrollTo()
+        picture("21-programme")
+        click(row)
+        compose
+            .onAllNodesWithText(mixed.definition().slots().first().exercise().name())
+            .onFirst()
+            .performScrollTo()
+        picture("22-compromised-running")
+        assertNull(io { programmes.currentReference() })
+    }
+
+    private fun picture(name: String) {
+        compose.waitForIdle()
+        val folder = java.io.File(app.filesDir, "hyrox-0.35").apply { mkdirs() }
+        java.io.File(folder, "$name.png").outputStream().use {
+            compose
+                .onRoot()
+                .captureToImage()
+                .asAndroidBitmap()
+                .compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
+        }
     }
 
     @Test

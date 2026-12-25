@@ -26,6 +26,7 @@ fun NavGraphBuilder.runningGraph(
     startSpontaneous: (String?) -> Unit,
     connect: (Boolean, Boolean) -> Unit,
     providerUpdate: () -> Unit,
+    gymModel: () -> org.racedaydreams.coach.strength.GymNowViewModel,
 ) {
     composable("run-now") {
         RunNowScreen(
@@ -74,6 +75,15 @@ fun NavGraphBuilder.runningGraph(
             { nav.navigate("exercise/${Uri.encode(it)}") },
             d.arguments?.getString("id"),
             { nav.navigate("races") { launchSingleTop = true } },
+            org.racedaydreams.coach.hyrox.HyroxActions(
+                review = { workout ->
+                    gymModel().review(workout).also {
+                        if (it == null) nav.navigate("gym-workout-builder")
+                    }
+                },
+                save = { race, saved, failed -> model.runningPlan.saveRace(race, saved, failed) },
+                openExercise = { nav.navigate("exercise/${Uri.encode(it)}") },
+            ),
         )
     }
 

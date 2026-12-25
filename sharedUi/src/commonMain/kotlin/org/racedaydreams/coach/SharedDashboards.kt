@@ -78,6 +78,8 @@ fun SharedProgressDashboard(
     openBouldering: (() -> Unit)? = null,
     /** Opens an exercise's Progress page; null hides those links. */
     openExercise: ((String) -> Unit)? = null,
+    /** 0.35: opens a HYROX race; shown only to people who have one. */
+    openRace: ((String) -> Unit)? = null,
     open: (ProgressLink) -> Unit,
 ) = CoachPage {
     val today = presentation.currentDate()
@@ -206,6 +208,27 @@ fun SharedProgressDashboard(
             ),
             "kpi-Distance",
         )
+        // 0.35: runs inside strength workouts are shown beside the runs, never mixed into them.
+        val inside =
+            remember(state.strengthSessions, state.activities, overview.window) {
+                org.racedaydreams.domain.strength.BlockParts.extraKilometres(
+                    state.strengthSessions.filter {
+                        overview.window.contains(
+                            org.racedaydreams.domain.time.CalendarDates.atOffset(
+                                it.startedAt(),
+                                it.offset(),
+                            )
+                        )
+                    },
+                    state.activities,
+                )
+            }
+        if (inside > 0)
+            Text(
+                "Also ${distance(inside * 1000)} run inside mixed workouts.",
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.testTag("mixed-running"),
+            )
         if (thisWeek) PlannedDistance(plannedWeek, currentDistance ?: 0.0, distance)
     }
     val runningKpis: @Composable () -> Unit = {
@@ -568,6 +591,7 @@ fun SharedProgressDashboard(
             )
         }
     }
+    openRace?.let { org.racedaydreams.coach.hyrox.HyroxCard(state, today, it) }
     ProgressDrillDowns(
         moreLinks
             .map { (group, items) -> group to items.filter { it in links } }
@@ -895,6 +919,8 @@ fun SharedStrengthDashboard(
     openExercise: ((String) -> Unit)? = null,
     /** 0.33: opens one goal; null hides that link. */
     openGoal: ((String) -> Unit)? = null,
+    /** 0.35: opens a HYROX race; shown only to people who have one. */
+    openRace: ((String) -> Unit)? = null,
 ) = CoachPage {
     // 0.25 Part 8F.2: an action-oriented dashboard. What is next, what was trained and how it
     // went, where the work went, what to consider, then recent PBs and workouts. Every figure is
@@ -951,6 +977,8 @@ fun SharedStrengthDashboard(
     )
 
     NextStrengthSessionCard(next, schedule != null, today, format, links, open)
+
+    openRace?.let { org.racedaydreams.coach.hyrox.HyroxCard(state, today, it) }
 
     if (StrengthLink.GOALS in links && openGoal != null)
         org.racedaydreams.coach.strength.StrengthGoalsCard(

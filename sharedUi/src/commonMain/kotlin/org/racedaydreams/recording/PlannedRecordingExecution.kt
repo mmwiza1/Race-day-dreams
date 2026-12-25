@@ -33,6 +33,16 @@ class PlannedRecordingExecution(
         version.plan().workouts().firstOrNull { it.id() == workoutId }
             ?: throw IllegalArgumentException("This workout is no longer in the selected plan.")
     private val goal = version.goalFor(workout, races)
+
+    init {
+        require(
+            workout.category() != WorkoutCategory.RACE ||
+                goal.distance() != org.racedaydreams.domain.RaceDistance.HYROX
+        ) {
+            "A HYROX race is not recorded as a run."
+        }
+    }
+
     private val race = workout.category() == WorkoutCategory.RACE
     private val steps =
         if (race) {

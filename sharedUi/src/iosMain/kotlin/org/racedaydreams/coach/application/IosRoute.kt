@@ -157,7 +157,7 @@ sealed class IosRoute(
 
     // Strength.
     /** Gym Now; with a [date], the dated (planned or historical) strength session. */
-    data class Gym(val date: LocalDate? = null) :
+    data class Gym(val date: LocalDate? = null, val builder: Boolean = false) :
         IosRoute(
             if (date == null) "Gym now" else "Strength session",
             ColourDiscipline.STRENGTH,

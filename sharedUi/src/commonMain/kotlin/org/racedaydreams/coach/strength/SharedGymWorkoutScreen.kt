@@ -237,7 +237,13 @@ fun SharedGymWorkoutScreen(
 
             // Exercise navigation once there is more than one exercise; Add exercise ends the
             // strip.
-            if (execution.slots().size > 1)
+            val byParts =
+                openBlock != null &&
+                    org.racedaydreams.domain.strength.BlockParts.applies(
+                        openBlock,
+                        execution.slots(),
+                    )
+            if (execution.slots().size > 1 && !byParts)
                 Row(
                     Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
@@ -264,7 +270,8 @@ fun SharedGymWorkoutScreen(
                         )
                 }
 
-            if (slot != null) {
+            // 0.35: runs and stations are entered where they are timed.
+            if (slot != null && !byParts) {
                 val previous =
                     remember(state.recent, slot.exercise(), execution.id()) {
                         state.recent
@@ -637,7 +644,7 @@ fun SharedGymWorkoutScreen(
                         state.form.repetitions.isBlank() &&
                         state.form.seconds.isBlank() &&
                         state.form.metres.isBlank() &&
-                        state.form.measures.copy(sledIncluded = null).isBlank()
+                        state.form.measures.copy(sledIncluded = null, target = "").isBlank()
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
                     verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
@@ -964,7 +971,10 @@ fun SharedGymWorkoutScreen(
         )
     }
 
-    if (execution != null && !terminal) RoundDialog(model, state)
+    if (execution != null && !terminal) {
+        RoundDialog(model, state)
+        PartDialog(model, state)
+    }
     if (state.finishEarlyRequired) {
         AlertDialog(
             onDismissRequest = model::clearFinishPrompt,
@@ -1133,15 +1143,26 @@ private fun GymExercisePicker(
                     "Recent and favourite exercises appear first. Search to explore all.",
                     style = MaterialTheme.typography.bodySmall,
                 )
-                if (candidates.isEmpty()) Text("No matching exercises.")
-                candidates.forEach { exercise ->
-                    TextButton(
-                        onClick = { onChoose(exercise) },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                    ) {
-                        Text(exercise.name())
+                if (
+                    candidates.isEmpty() &&
+                        query.isNotBlank() &&
+                        !"run".contains(query.trim(), true)
+                )
+                    Text("No matching exercises.")
+                (candidates +
+                        listOfNotNull(
+                            org.racedaydreams.domain.hyrox.RunSegment.exercise.takeIf {
+                                it.name().contains(query.trim(), true)
+                            }
+                        ))
+                    .forEach { exercise ->
+                        TextButton(
+                            onClick = { onChoose(exercise) },
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                        ) {
+                            Text(exercise.name())
+                        }
                     }
-                }
             }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
@@ -1331,7 +1352,7 @@ private fun GymCompletion(
                 )
             }
         execution.completedSession()?.let { session ->
-            WorkoutBlockResults(session.blocks(), state.blockResults)
+            WorkoutBlockResults(session.blocks(), state.blockResults, session)
             ConditioningAnalytics.timeUse(session)?.let { time ->
                 org.racedaydreams.coach.WhyDetails("Where the time went") {
                     WorkoutBlockText.timeUse(time).forEach {

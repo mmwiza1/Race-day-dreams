@@ -1,6 +1,7 @@
 package org.racedaydreams.storage
 
 import kotlinx.serialization.json.*
+import org.racedaydreams.domain.hyrox.RunSegment
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.strength.StrengthProgrammingRepository.*
 import org.racedaydreams.domain.time.Instant
@@ -300,6 +301,7 @@ class SqliteStrengthProgramming(
                 require(slot.target() != null && slot.exercise().id() !in excluded) {
                     "Review a target and the excluded exercise choices."
                 }
+                if (RunSegment.isRun(slot.exercise())) continue
                 val metadata = ExerciseMetadataCatalog.find(slot.exercise().id())
                 if (metadata != null)
                     require(
@@ -319,9 +321,7 @@ class SqliteStrengthProgramming(
                     }
                 }
             }
-            require(
-                w.expectedMinutes() == StrengthWorkoutBudget.workoutMinutes(w.definition().slots())
-            ) {
+            require(StrengthWorkoutBudget.isCurrent(w)) {
                 "Review the changed workout time estimate."
             }
         }

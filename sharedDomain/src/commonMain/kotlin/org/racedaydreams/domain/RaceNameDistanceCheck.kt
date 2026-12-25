@@ -32,5 +32,5 @@ object RaceNameDistanceCheck {
     /** The distance the name suggests when it differs from [selected]; null when consistent. */
     @JvmStatic
     fun conflict(raceName: String?, selected: RaceDistance): RaceDistance? =
-        named(raceName)?.takeIf { it != selected && selected != RaceDistance.GENERAL_FITNESS }
+        named(raceName)?.takeIf { it != selected && selected.isRunningRace() }
 }

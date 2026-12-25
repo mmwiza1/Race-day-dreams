@@ -89,11 +89,16 @@ data class StrengthProgramme(
             if (definition == null) throw NullPointerException()
             require(expectedMinutes in 1..180) { "Choose a realistic session duration." }
             notes = text(notes, 2000, true, "workout notes")
-            require(definition.slots().size <= 12) {
+            // 0.35: runs come back between stations, so they are not counted as exercises.
+            val stations =
+                definition.slots().filter {
+                    !org.racedaydreams.domain.hyrox.RunSegment.matches(it.exercise().id())
+                }
+            require(stations.size <= 12 && definition.slots().size <= 20) {
                 "A programme workout supports up to 12 exercises."
             }
             val ids = mutableSetOf<String>()
-            for (slot in definition.slots()) require(ids.add(slot.exercise().id())) {
+            for (slot in stations) require(ids.add(slot.exercise().id())) {
                 "Combine repeated exercise sets in one slot."
             }
         }

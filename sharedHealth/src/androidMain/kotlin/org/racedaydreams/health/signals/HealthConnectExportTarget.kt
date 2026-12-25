@@ -50,15 +50,19 @@ class HealthConnectExportTarget(private val client: () -> HealthConnectClient) :
                                 if (workout.indoor)
                                     ExerciseSessionRecord.EXERCISE_TYPE_RUNNING_TREADMILL
                                 else ExerciseSessionRecord.EXERCISE_TYPE_RUNNING
+                            // Health Connect has no type for runs and stations together.
                             HealthExportKind.STRENGTH ->
-                                ExerciseSessionRecord.EXERCISE_TYPE_STRENGTH_TRAINING
+                                if (workout.mixed) ExerciseSessionRecord.EXERCISE_TYPE_OTHER_WORKOUT
+                                else ExerciseSessionRecord.EXERCISE_TYPE_STRENGTH_TRAINING
                             HealthExportKind.CLIMB ->
                                 ExerciseSessionRecord.EXERCISE_TYPE_ROCK_CLIMBING
                         },
                     title =
                         when (workout.kind) {
                             HealthExportKind.RUN -> "Race Day Dreams run"
-                            HealthExportKind.STRENGTH -> "Race Day Dreams strength"
+                            HealthExportKind.STRENGTH ->
+                                if (workout.mixed) "Race Day Dreams runs and stations"
+                                else "Race Day Dreams strength"
                             HealthExportKind.CLIMB -> "Race Day Dreams bouldering"
                         },
                     metadata = metadata("session"),

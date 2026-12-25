@@ -117,7 +117,11 @@ internal fun AppleCalendar(
                     val completed =
                         state.runResponses.any { it.plannedWorkoutId() == runId } ||
                             state.activities.any { it.plannedWorkoutId() == runId }
-                    if (state.currentPlan != null && !completed) {
+                    val hyroxRace =
+                        workout.category() == org.racedaydreams.domain.WorkoutCategory.RACE &&
+                            state.currentPlan?.goalFor(workout, state.races)?.distance() ==
+                                org.racedaydreams.domain.RaceDistance.HYROX
+                    if (state.currentPlan != null && !completed && !hyroxRace) {
                         CoachButton("Start with Live Coach") { startPlanned(runId) }
                     }
                     val plan = state.currentPlan

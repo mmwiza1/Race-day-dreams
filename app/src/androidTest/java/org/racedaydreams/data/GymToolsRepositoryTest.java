@@ -131,7 +131,7 @@ public final class GymToolsRepositoryTest extends AndroidTestCase {
         var envelope = new JSONObject(out.toString("UTF-8"));
         envelope.remove(
                 "integrity"); // backups before 0.27 and edited fixtures carry no integrity value
-        assertEquals(17, envelope.getInt("version"));
+        assertEquals(18, envelope.getInt("version"));
         tools.preferences(new GymRestTimer.Preferences(300, false, false, false, false));
         envelope.put("version", 10); // Retain the previous envelope's required gym-tools contract.
         envelope.getJSONObject("data").remove("gymTools");
@@ -160,7 +160,7 @@ public final class GymToolsRepositoryTest extends AndroidTestCase {
         db.setVersion(15);
         helper.close();
         db = helper.getWritableDatabase();
-        assertEquals(24, db.getVersion());
+        assertEquals(25, db.getVersion());
         assertEquals("yes", new SqliteSettingsRepository(getContext()).getSetting("preserved"));
         try (var c =
                 db.rawQuery("SELECT payload FROM strength_sessions WHERE id='history'", null)) {

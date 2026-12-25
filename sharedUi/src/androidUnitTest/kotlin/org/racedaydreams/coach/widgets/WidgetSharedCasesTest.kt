@@ -135,6 +135,18 @@ class WidgetSharedCasesTest {
                     WidgetScene.Day(emptyList(), long, rest = true),
                     WidgetScene.Day(emptyList(), message = "Nothing scheduled", hint = "Open plan"),
                     WidgetScene.Climb("", 0, "", "Fri 25 Dec", emptyList()),
+                    WidgetScene.Week(
+                        WidgetSport.GYM,
+                        "1",
+                        "of 2",
+                        "sessions",
+                        "of 2",
+                        1.0,
+                        2.0,
+                        "Race-specific",
+                        "Next session on Fri",
+                        "HYROX this week",
+                    ),
                 )
             val every =
                 mapOf(
@@ -146,6 +158,8 @@ class WidgetSharedCasesTest {
                     STRENGTH_WEEK to 5,
                     CLIMB_PROGRESS to 6,
                     WEEK_PLAN to 7,
+                    HYROX to 2,
+                    HYROX_WEEK to 12,
                 )
             fun day(
                 n: Int,
@@ -172,7 +186,7 @@ class WidgetSharedCasesTest {
                     day(0, every, listOf(DAY, STRENGTH), done, true, "Main 10K"),
                     day(1, every + (DAY to 1), listOf(RUN), done, false, "Main 10K"),
                     day(2, every + (DAY to 8), emptyList(), done, true, "Main 10K"),
-                    day(3, every + (DAY to 9), emptyList(), listOf(DAY), false, null),
+                    day(3, every + (DAY to 9), emptyList(), listOf(HYROX_WEEK, DAY), false, null),
                     day(4, mapOf(DAY to 10), emptyList(), emptyList(), false, "Main 10K"),
                     day(5, mapOf(CLIMB_PROGRESS to 11), emptyList(), emptyList(), false, null),
                     day(6, emptyMap(), emptyList(), emptyList(), false, null),
@@ -204,6 +218,7 @@ class WidgetSharedCasesTest {
                                 .copy(race = WidgetRaceChoice.ONE, raceId = "Training 5K"),
                         ),
                         WidgetSetups.Named("plan", "Week", WidgetSetup.fixed(WEEK_PLAN)),
+                        WidgetSetups.Named("hyrox", "HYROX", WidgetSetup.fixed(HYROX_WEEK)),
                         WidgetSetups.Named("runs", "Runs", WidgetSetup.fixed(RUN_WEEK)),
                     ),
                 ),

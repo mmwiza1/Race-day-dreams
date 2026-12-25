@@ -77,6 +77,7 @@ enum WidgetMark: String, Decodable {
 enum WidgetPage: String {
     case day = "DAY", run = "RUN", strength = "STRENGTH", climb = "CLIMB", runWeek = "RUN_WEEK"
     case strengthWeek = "STRENGTH_WEEK", race = "RACE", climbProgress = "CLIMB_PROGRESS", weekPlan = "WEEK_PLAN"
+    case hyrox = "HYROX", hyroxWeek = "HYROX_WEEK"
 }
 
 private extension KeyedDecodingContainer {
@@ -238,8 +239,10 @@ struct WidgetWeekScene: Decodable {
     let of: Double
     let sessions: String
     let next: String
+    /// 0.35: a week of one kind of session has its own name.
+    let title: String
 
-    private enum Keys: String, CodingKey { case sport, done, unit, target, brief, value, of, sessions, next }
+    private enum Keys: String, CodingKey { case sport, done, unit, target, brief, value, of, sessions, next, title }
 
     init(from decoder: Decoder) throws {
         let row = try decoder.container(keyedBy: Keys.self)
@@ -252,9 +255,10 @@ struct WidgetWeekScene: Decodable {
         of = try row.decode(Double.self, forKey: .of)
         sessions = try row.text(.sessions)
         next = try row.text(.next)
+        title = try row.text(.title)
     }
 
-    var name: String { sport == .gym ? "Strength this week" : "Running this week" }
+    var name: String { !title.isEmpty ? title : sport == .gym ? "Strength this week" : "Running this week" }
 }
 
 struct WidgetPlanScene: Decodable {

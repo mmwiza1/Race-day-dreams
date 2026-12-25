@@ -86,6 +86,7 @@ object StrengthProgrammingArchiveJson {
         fun checkExercises(p: StrengthProgramme) {
             for (w in p.workouts()) for (s in w.definition().slots()) require(
                 ExerciseCatalog.definition(s.exercise().id()) != null ||
+                    org.racedaydreams.domain.hyrox.RunSegment.isRun(s.exercise()) ||
                     s.exercise().id() in customIds
             ) {
                 "Programme custom metadata reference."

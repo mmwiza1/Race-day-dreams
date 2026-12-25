@@ -16,6 +16,7 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.*
+import org.racedaydreams.domain.hyrox.RunSegment
 import org.racedaydreams.domain.presentation.WorkoutBlockText
 import org.racedaydreams.domain.strength.*
 
@@ -35,6 +36,8 @@ data class PastBlockEntry(
     val partial: String = "",
     /** Time really spent, as minutes:seconds. */
     val elapsed: String = "",
+    /** 0.35: all the time between runs and stations, as minutes:seconds. */
+    val transitions: String = "",
     /** Positions of the draft's exercises that were in the block. */
     val exercises: Set<Int> = emptySet(),
 )
@@ -61,6 +64,7 @@ object HistoricalBlocks {
                 .orEmpty(),
             record.partialRepetitions?.toString().orEmpty(),
             clockText(record.elapsedSeconds?.toInt()),
+            clockText(record.transitionSeconds),
             groups.indices.filter { i -> groups[i].sets().any { it.id() in record.setIds } }.toSet(),
         )
     }
@@ -79,6 +83,13 @@ object HistoricalBlocks {
         val rounds = whole(entry.rounds, "rounds done")
         val partial = whole(entry.partial, "reps of the unfinished round")
         val elapsed = time(entry.elapsed, "time taken")
+        // Measured parts keep their own times; a typed total is only for a workout without them.
+        val transitions =
+            if (original?.segments?.isNotEmpty() == true) null
+            else time(entry.transitions, "time between parts")
+        require(transitions == null || elapsed == null || transitions <= elapsed) {
+            "The time between parts is longer than the block."
+        }
         require(rounds == null || entry.outcome != BlockOutcome.SKIPPED) {
             "A skipped block has no rounds."
         }
@@ -95,6 +106,7 @@ object HistoricalBlocks {
                         original.rounds
                     else rounds,
                 partialRepetitions = partial,
+                transitionSeconds = transitions,
             )
         }
         require(entry.title.isNotBlank()) { "Name the block, for example “Block 1”." }
@@ -155,6 +167,7 @@ object HistoricalBlocks {
             partial,
             emptyList(),
             own.flatMap { group -> group.sets().map { it.id() } },
+            transitionSeconds = transitions,
         )
     }
 
@@ -383,6 +396,19 @@ private fun PastBlockDialog(
                 Entry("Time taken · minutes:seconds, if known", entry.elapsed, clock) {
                     entry = entry.copy(elapsed = it)
                 }
+                val runs =
+                    original?.stations?.any { BlockParts.isRun(it) } == true ||
+                        entry.exercises.any {
+                            RunSegment.matches(form.groups.getOrNull(it)?.exercise()?.id())
+                        }
+                if (runs && original?.segments.isNullOrEmpty())
+                    Entry(
+                        "All time between runs and stations · minutes:seconds, if known",
+                        entry.transitions,
+                        clock,
+                    ) {
+                        entry = entry.copy(transitions = it)
+                    }
             }
         },
         confirmButton = {

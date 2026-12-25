@@ -9,7 +9,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 /** Owns the local schema. Future versions must supply explicit, non-destructive migrations. */
 final class ProfileDatabase extends SQLiteOpenHelper {
     static final String NAME = "racedaydreams.db";
-    static final int VERSION = 24;
+    static final int VERSION = 25;
     private static ProfileDatabase shared;
 
     /** A shared helper ensures confirmed reset closes every repository's connection pool. */
@@ -65,6 +65,7 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         migrateTwentyOneToTwentyTwo(db);
         migrateTwentyTwoToTwentyThree(db);
         migrateTwentyThreeToTwentyFour(db);
+        migrateTwentyFourToTwentyFive(db);
         // Only truly new databases receive the new-install default. Upgrades stay protected.
         db.execSQL(
                 "UPDATE detail_retention_preferences SET policy='LAST_24_MONTHS',"
@@ -675,10 +676,36 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         // V24_SCHEMA_END
     }
 
+    private static void migrateTwentyFourToTwentyFive(SQLiteDatabase db) {
+        // V25_SCHEMA_BEGIN - HYROX races in the season. Every earlier race is copied unchanged.
+        db.execSQL(
+                "CREATE TABLE season_races_next (id TEXT PRIMARY KEY NOT NULL, distance"
+                        + " TEXT NOT NULL CHECK(distance IN"
+                        + " ('FIVE_K','TEN_K','HALF_MARATHON','MARATHON','HYROX')), race_name TEXT"
+                        + " NOT NULL CHECK(length(race_name) <= 200), race_date TEXT NOT NULL,"
+                        + " goal_mode TEXT NOT NULL, target_seconds INTEGER, priority TEXT NOT NULL"
+                        + " CHECK(priority IN ('A','B','C')), state TEXT NOT NULL CHECK(state IN"
+                        + " ('UPCOMING','COMPLETED','CANCELLED','MISSED')), activity_id TEXT,"
+                        + " effort TEXT NOT NULL CHECK(effort IN"
+                        + " ('UNKNOWN','EASY','HARD','VERY_HARD')), hyrox TEXT CHECK(hyrox IS NULL"
+                        + " OR length(CAST(hyrox AS BLOB)) <= 65536), CHECK((distance='HYROX') ="
+                        + " (hyrox IS NOT NULL)))");
+        db.execSQL(
+                "INSERT INTO season_races_next SELECT"
+                    + " id,distance,race_name,race_date,goal_mode,target_seconds,priority,state,activity_id,effort,NULL"
+                    + " FROM season_races");
+        db.execSQL("DROP TABLE season_races");
+        db.execSQL("ALTER TABLE season_races_next RENAME TO season_races");
+        db.execSQL(
+                "CREATE UNIQUE INDEX season_races_one_a_day ON season_races(race_date)"
+                        + " WHERE state <> 'CANCELLED'");
+        // V25_SCHEMA_END
+    }
+
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         // Reject unsupported paths before executing any DDL or touching existing rows.
-        if (newVersion != VERSION || (oldVersion < 1 || oldVersion > 23)) {
+        if (newVersion != VERSION || (oldVersion < 1 || oldVersion > 24)) {
             throw new SQLiteException(
                     "An explicit migration is required from schema "
                             + oldVersion
@@ -708,6 +735,7 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         if (oldVersion <= 20) migrateTwentyToTwentyOne(db);
         if (oldVersion <= 21) migrateTwentyOneToTwentyTwo(db);
         if (oldVersion <= 22) migrateTwentyTwoToTwentyThree(db);
-        migrateTwentyThreeToTwentyFour(db);
+        if (oldVersion <= 23) migrateTwentyThreeToTwentyFour(db);
+        migrateTwentyFourToTwentyFive(db);
     }
 }

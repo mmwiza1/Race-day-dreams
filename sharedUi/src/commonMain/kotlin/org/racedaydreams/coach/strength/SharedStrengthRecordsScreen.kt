@@ -295,6 +295,7 @@ internal class RecordText(
             StrengthRecords.Kind.DISTANCE_IN_TIME -> "Furthest in ${over(record.key()!!)}"
             StrengthRecords.Kind.REPETITIONS_IN_TIME ->
                 "Most repetitions in ${over(record.key()!!)}"
+            StrengthRecords.Kind.FASTEST_REPETITIONS -> "Fastest ${over(record.key()!!)}"
             StrengthRecords.Kind.LOAD_FOR_DISTANCE -> "Heaviest over ${over(record.key()!!)}"
         }
 
@@ -302,6 +303,9 @@ internal class RecordText(
     fun over(key: StrengthRecords.Key): String =
         listOfNotNull(
                 key.metres()?.let { "${decimal(it)} m" },
+                key.repetitions()
+                    ?.takeIf { key.kind() == StrengthRecords.Kind.FASTEST_REPETITIONS }
+                    ?.let { "$it repetitions" },
                 key.seconds()?.let { StrengthMeasurementPolicy.duration(it) },
                 key.load()?.takeIf { it > 0 }?.let { "at ${mass(it)}" },
             )
@@ -329,7 +333,8 @@ internal class RecordText(
             StrengthRecords.Kind.DISTANCE -> "${decimal(value)} m"
             StrengthRecords.Kind.ESTIMATED_ONE_REP_MAX,
             StrengthRecords.Kind.LOAD_FOR_DISTANCE -> mass(value)
-            StrengthRecords.Kind.FASTEST_DISTANCE ->
+            StrengthRecords.Kind.FASTEST_DISTANCE,
+            StrengthRecords.Kind.FASTEST_REPETITIONS ->
                 StrengthMeasurementPolicy.duration(value.toLong())
             StrengthRecords.Kind.DISTANCE_IN_TIME -> "${decimal(value)} m"
             StrengthRecords.Kind.REPETITIONS_IN_TIME -> "${value.toLong()} reps"
@@ -346,6 +351,7 @@ internal class RecordText(
                 StrengthMeasurementPolicy.duration(record.value().toLong())
             StrengthRecords.Kind.DISTANCE -> "${decimal(record.value())} m"
             StrengthRecords.Kind.FASTEST_DISTANCE,
+            StrengthRecords.Kind.FASTEST_REPETITIONS,
             StrengthRecords.Kind.DISTANCE_IN_TIME,
             StrengthRecords.Kind.REPETITIONS_IN_TIME,
             StrengthRecords.Kind.LOAD_FOR_DISTANCE -> previous(record, record.value())

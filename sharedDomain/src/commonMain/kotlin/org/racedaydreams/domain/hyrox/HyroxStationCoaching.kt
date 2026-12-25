@@ -1,0 +1,207 @@
+package org.racedaydreams.domain.hyrox
+
+/**
+ * 0.35: what the app teaches about each station. Written for this app from the official movement
+ * rules and ordinary coaching practice (19A §1, §3 and §6). No amount here is a race requirement;
+ * those come only from [HyroxStandards].
+ */
+data class StationCoaching(
+    val station: HyroxStation,
+    val trains: String,
+    /** What the race asks for, in words, without its numbers. */
+    val rule: String,
+    val measure: String,
+    /** First sessions, regular training, and close to race level. */
+    val starting: String,
+    val developing: String,
+    val advanced: String,
+    val technique: List<String>,
+    val strength: String,
+    val endurance: String,
+    val recovery: String,
+    /** What another exercise does and does not prepare. */
+    val substitute: String,
+    val cannotReplace: String,
+    /** Whether trying the real station before race day matters. */
+    val tryFirst: Boolean,
+    val limits: String,
+)
+
+object HyroxStationCoaching {
+    private const val NO_TRIALS =
+        "No training study of HYROX athletes was found, so this follows ordinary coaching practice."
+
+    val all: List<StationCoaching> =
+        listOf(
+            StationCoaching(
+                HyroxStation.SKI,
+                "Pulling with the back, trunk and hips while breathing hard.",
+                "Both feet stay on the base of the machine until the distance is done.",
+                "Record metres and time, or time and metres. The app works out your pace per 500 m from the two. Machine calories are a machine figure, not your energy use.",
+                "Short pieces with easy breathing, learning to use the hips and not only the arms.",
+                "Longer pieces at a pace you could hold, then the same pace with less rest.",
+                "One steady effort over the race distance, at a pace that leaves you able to run.",
+                listOf(
+                    "Reach tall, then hinge and let your body weight start the pull.",
+                    "Finish with the hands beside the thighs, and return without rushing.",
+                    "Breathe out on the pull.",
+                ),
+                "Rows, pull-downs and trunk work support it.",
+                "Repeated pieces of 250 to 1,000 m.",
+                "Kind to the legs. Allow for tired arms before climbing or heavy pulling.",
+                "A rower or bike trains the breathing. Pull-downs and rows train the muscles.",
+                "The standing pull and its rhythm. Never compare a rower's pace with a SkiErg's.",
+                false,
+                NO_TRIALS,
+            ),
+            StationCoaching(
+                HyroxStation.SLED_PUSH,
+                "Leg drive and a braced trunk.",
+                "The whole sled must cross each line.",
+                "Record weight, metres and time, and say whether the weight includes the sled itself. Race weights include it. Add the floor or gym in the notes, because the same weight can feel very different on another surface.",
+                "Short pushes with a light sled, walking, with full rest.",
+                "Longer pushes first, then more weight. Not both in the same week.",
+                "Race distance in lengths, near race weight, with short steady steps.",
+                listOf(
+                    "Lean in with a straight back and arms bent or straight, whichever holds.",
+                    "Take short steps and keep the sled moving. Starting again costs the most.",
+                    "Look at the floor just ahead.",
+                ),
+                "Squats, leg press and step-ups.",
+                "Several lengths with planned pauses.",
+                "Hard on the legs. Keep it away from the day before a hard run.",
+                "Leg press, step-ups and squats build the legs.",
+                "Pushing low against friction. Expect the first real push to feel harder than your numbers suggest.",
+                true,
+                "Friction differs between floors and nobody can convert one to another. $NO_TRIALS",
+            ),
+            StationCoaching(
+                HyroxStation.SLED_PULL,
+                "Back, grip and legs together.",
+                "Standing and staying in the box, pull the sled by its rope until all of it crosses the line.",
+                "Record weight, metres and time, and whether the sled is included. Pulling hand over hand and dragging a sled while walking backwards are different exercises here, with separate results.",
+                "Short pulls with a light sled, learning to sit back and step.",
+                "The full rope length, then more weight.",
+                "Several lengths near race weight without losing the rope.",
+                listOf(
+                    "Sit back with straight arms and let the legs do the work.",
+                    "Take long pulls hand over hand, and keep the loose rope away from your feet.",
+                    "Relax the grip for a moment between pulls.",
+                ),
+                "Rows, hinges and grip work.",
+                "Several lengths with short rests.",
+                "Tiring for the hands and back. Leave a day before climbing or heavy pulling.",
+                "Rows build the back and arms.",
+                "Handling the rope and moving the sled. A backward drag trains the legs and is not this station.",
+                true,
+                "Rope, sled and floor all change the effort. $NO_TRIALS",
+            ),
+            StationCoaching(
+                HyroxStation.BURPEE_BROAD_JUMP,
+                "Getting down, up and forwards again and again without stopping.",
+                "Chest to the floor, then a jump from two feet to two feet, with no extra steps.",
+                "Record metres. Count repetitions and time as well if you like. Jump length differs between people, so the app never turns repetitions into metres.",
+                "A few metres at a time, stepping back and up instead of jumping if you need to.",
+                "Longer stretches at a rhythm you can keep.",
+                "Half the race distance or more at an even pace. The full distance rarely.",
+                listOf(
+                    "Choose a jump you can repeat, not your longest.",
+                    "Land softly on both feet with bent knees.",
+                    "Step the feet in when you are tired. It saves energy.",
+                ),
+                "Push-ups and squats are enough.",
+                "Steady sets with short rests.",
+                "Repeated landings need time to get used to. New athletes do it at most once a week, and nobody in the last five days before a race.",
+                "Ordinary burpees train the same work without the jump.",
+                "Moving forwards with a legal jump. You only need some floor, so practise the real one.",
+                false,
+                NO_TRIALS,
+            ),
+            StationCoaching(
+                HyroxStation.ROW,
+                "Legs, back and steady breathing in the middle of the race.",
+                "You stay seated until the distance is confirmed.",
+                "Record metres and time. The app works out your pace per 500 m. It does not work out power, and it does not compare a rower with a SkiErg.",
+                "Short, relaxed pieces, learning legs, then body, then arms.",
+                "Longer pieces at an even pace.",
+                "One even effort over the race distance after a run.",
+                listOf(
+                    "Push with the legs first, then swing, then pull.",
+                    "Come back slowly. The return is the rest.",
+                    "Use a pace that settles your breathing.",
+                ),
+                "Leg and back strength from ordinary lifting.",
+                "Pieces of 250 to 1,000 m.",
+                "Gentle on the joints. Watch a tired lower back.",
+                "A SkiErg or bike trains the breathing.",
+                "The rowing stroke itself.",
+                false,
+                NO_TRIALS,
+            ),
+            StationCoaching(
+                HyroxStation.FARMERS_CARRY,
+                "Grip, shoulders and an upright trunk while walking fast.",
+                "Both kettlebells are carried with straight arms. You may put them down and rest.",
+                "Record the weight in one hand, metres and time. Results with the weight in each hand and in both hands together are kept apart.",
+                "Short walks with a weight you never have to drop.",
+                "Longer walks, then a heavier pair.",
+                "The race distance with at most one short stop.",
+                listOf(
+                    "Stand tall with the shoulders down.",
+                    "Take quick, short steps.",
+                    "Put the weights down before the grip fails, not after.",
+                ),
+                "Deadlifts, holds and rows.",
+                "Repeated walks with short rests.",
+                "Tiring for the grip. Leave a day before climbing.",
+                "Dumbbells are nearly the same. A carry on one side or a plank trains the trunk.",
+                "The feel of kettlebell handles, which are thicker and swing.",
+                false,
+                "In a small study, grip strength was not linked with a faster finish. $NO_TRIALS",
+            ),
+            StationCoaching(
+                HyroxStation.SANDBAG_LUNGE,
+                "One leg at a time, late in the race.",
+                "The knee touches the floor, you stand up fully, legs alternate, and the bag stays on both shoulders.",
+                "Record weight and metres, and repetitions or time if you like. Lunges with dumbbells, a barbell or no weight are separate exercises with separate results.",
+                "Short stretches without weight, then with a light bag.",
+                "Longer stretches first, then a heavier bag.",
+                "Half the race distance or more at race weight without taking the bag off.",
+                listOf(
+                    "Rest the bag high across the shoulders.",
+                    "Touch the knee down gently and stand all the way up.",
+                    "Keep one steady step length.",
+                ),
+                "Split squats, step-ups and lunges.",
+                "Unbroken stretches that slowly get longer.",
+                "Often makes legs sore for days. Add it slowly, and never close to a long or hard run.",
+                "Dumbbell or bodyweight walking lunges train the legs.",
+                "The weight across the shoulders, which makes breathing and balance harder.",
+                true,
+                NO_TRIALS,
+            ),
+            StationCoaching(
+                HyroxStation.WALL_BALL,
+                "Squatting many times while the shoulders and breathing are tired.",
+                "Start standing, squat until the hips are below the knees, and hit the target with the ball.",
+                "Record the ball, the repetitions and the time, and the target height if you know it. Count only repetitions that were deep enough and hit the target. If you stop early, record what you did.",
+                "Small sets with a light ball and a target you reach every time.",
+                "Bigger sets with short, planned rests.",
+                "The race number in planned sets, after running.",
+                listOf(
+                    "Stand close enough to catch the ball high.",
+                    "Let the legs throw the ball.",
+                    "Rest with the ball held or down before the sets fall apart.",
+                ),
+                "Squats and light presses.",
+                "Sets of 10 to 25 with short rests.",
+                "Hard on the thighs. Keep it away from the day before a hard run.",
+                "Light thrusters or squats train the legs and shoulders.",
+                "The throw, the catch and judging the target.",
+                true,
+                "In a small simulated race this was the hardest station; people differ. $NO_TRIALS",
+            ),
+        )
+
+    fun of(station: HyroxStation): StationCoaching = all.first { it.station == station }
+}

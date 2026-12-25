@@ -27,7 +27,15 @@ final class GymSetDetailsJson {
                             "configuration",
                             "measures"));
     private static final Set<String> MEASURE_KEYS =
-            new HashSet<>(Arrays.asList("seconds", "metres", "reps", "calories", "sledIncluded"));
+            new HashSet<>(
+                    Arrays.asList(
+                            "seconds",
+                            "metres",
+                            "reps",
+                            "calories",
+                            "sledIncluded",
+                            "targetMetres",
+                            "distanceSource"));
 
     private GymSetDetailsJson() {}
 
@@ -47,6 +55,10 @@ final class GymSetDetailsJson {
                 if (also.getCalories() != null) value.put("calories", also.getCalories());
                 if (also.getSledIncluded() != null)
                     value.put("sledIncluded", also.getSledIncluded());
+                if (also.getTargetMetres() != null)
+                    value.put("targetMetres", also.getTargetMetres());
+                if (also.getDistanceSource() != null)
+                    value.put("distanceSource", also.getDistanceSource().name());
                 row.put("measures", value);
             }
             return row;
@@ -88,10 +100,21 @@ final class GymSetDetailsJson {
                     also.has("calories")
                             ? (Integer) Math.toIntExact(whole(also, "calories"))
                             : null,
-                    also.has("sledIncluded") ? (Boolean) bool(also, "sledIncluded") : null);
+                    also.has("sledIncluded") ? (Boolean) bool(also, "sledIncluded") : null,
+                    also.has("targetMetres") ? (Double) decimal(also, "targetMetres") : null,
+                    source(also));
         } catch (JSONException | ArithmeticException invalid) {
             throw new IllegalArgumentException("Invalid gym JSON: measures.", invalid);
         }
+    }
+
+    private static org.racedaydreams.domain.strength.DistanceSource source(JSONObject row)
+            throws JSONException {
+        if (!row.has("distanceSource")) return null;
+        Object value = row.get("distanceSource");
+        if (!(value instanceof String))
+            throw new IllegalArgumentException("Invalid gym JSON: distanceSource.");
+        return org.racedaydreams.domain.strength.DistanceSource.valueOf((String) value);
     }
 
     private static long whole(JSONObject row, String key) throws JSONException {

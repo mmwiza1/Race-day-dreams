@@ -7,6 +7,7 @@ import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 
 import org.json.*;
+import org.racedaydreams.domain.hyrox.RunSegment;
 import org.racedaydreams.domain.strength.*;
 import org.racedaydreams.domain.strength.StrengthProgrammingRepository.*;
 
@@ -238,6 +239,7 @@ public final class SqliteConcreteStrengthProgrammeDraftRepository extends Sqlite
         for (var w : draft.programme().workouts())
             for (var slot : w.definition().slots())
                 if (ExerciseCatalog.definition(slot.exercise().id()) == null
+                        && !RunSegment.isRun(slot.exercise())
                         && SqliteStrengthProgrammingRepository.custom(db, slot.exercise().id())
                                 == null) throw invalid("concrete draft custom metadata");
     }

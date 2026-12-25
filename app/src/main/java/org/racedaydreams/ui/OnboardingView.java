@@ -332,11 +332,18 @@ public final class OnboardingView extends ScrollView {
         post(() -> scrollTo(0, keepScroll ? scroll : 0));
     }
 
+    /** HYROX races are made in Your races; one that is already the goal stays selectable. */
+    private RaceDistance[] goalDistances() {
+        java.util.List<RaceDistance> all = new java.util.ArrayList<>(RaceDistance.running());
+        if (!all.contains(draft.distance)) all.add(draft.distance);
+        return all.toArray(new RaceDistance[0]);
+    }
+
     private void goalStep() {
         note(R.string.onboarding_privacy);
         section(R.string.onboarding_distance);
         radioOptions(
-                RaceDistance.values(),
+                goalDistances(),
                 draft.distance,
                 RaceDistance::label,
                 value -> {

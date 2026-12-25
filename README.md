@@ -51,6 +51,17 @@ runs each block and you record the rounds you really did. Gym Now can suggest a 
 
 <a href="docs/conditioning-0.34/screenshots/02-time.png"><img src="docs/conditioning-0.34/screenshots/02-time.png" alt="Planning a one-hour workout as three timed blocks with preparation and cooldown" width="280"></a> <a href="docs/conditioning-0.34/screenshots/11-circuit.png"><img src="docs/conditioning-0.34/screenshots/11-circuit.png" alt="A timed circuit with the time left, rounds recorded and targets for each exercise" width="280"></a>
 
+### HYROX
+
+Set your race and category, and some gym days become station practice or runs and stations together. Record each part live,
+rehearse some or all of the race, plan your pace and keep your result. The app says what it does not know yet instead of guessing.
+Race Day Dreams is not connected with HYROX.
+
+<a href="docs/hyrox-0.35/screenshots/01-overview.png"><img src="docs/hyrox-0.35/screenshots/01-overview.png" alt="HYROX race page with days to go, target, category and what helps most now" width="280"></a> <a href="docs/hyrox-0.35/screenshots/02-station.png"><img src="docs/hyrox-0.35/screenshots/02-station.png" alt="SkiErg page with the best result, the latest effort and a chart of times" width="280"></a>
+<a href="docs/hyrox-0.35/screenshots/32-live-station.png"><img src="docs/hyrox-0.35/screenshots/32-live-station.png" alt="A live workout at a station with its clock and target" width="280"></a> <a href="docs/hyrox-0.35/screenshots/09-result.png"><img src="docs/hyrox-0.35/screenshots/09-result.png" alt="A race result compared with the target, with unknown splits left out" width="280"></a>
+
+### Exercise library
+
 **516 illustrated exercises, stretches and mobility drills**, each with steps, common mistakes and the muscles worked.
 
 <a href="docs/screenshots/exercise-bulgarian-howto.png"><img src="docs/screenshots/exercise-bulgarian-howto.png" alt="Bulgarian split squat guide with an illustration and instructions" width="280"></a> <a href="docs/screenshots/exercise-024-stretch-map.png"><img src="docs/screenshots/exercise-024-stretch-map.png" alt="Stretch guide with front and back muscle map" width="280"></a>

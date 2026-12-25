@@ -36,6 +36,8 @@ listed several finished iPhone features as missing.
 | Strength goals: overview, detail, form, history, programme and Gym Now (0.33) | Same | – |
 | Workout blocks: builder, templates, circuits, EMOM, AMRAP, live timers, history (0.34) | Same | – |
 | Conditioning in Gym Now, programmes and Progress (0.34) | Same | – |
+| HYROX: race, programme, runs and stations, practice, pacing, results and race day (0.35) | Same | – |
+| HYROX widget pages (0.35) | Same | iPhone widgets are in the experimental file |
 | Mobility routines | Same | – |
 | Bouldering: sessions, planned climbs, projects, history, analytics | Same | – |
 

@@ -201,7 +201,7 @@ class OnboardingGoalCardsTest {
             val view = OnboardingView(context, null, null, false, Calls())
             layOut(view, width, (640 * density).toInt())
             val cards = descendants(view).filterIsInstance<OnboardingView.ChoiceCard>()
-            assertEquals(RaceDistance.values().size + 1, cards.size)
+            assertEquals(RaceDistance.running().size + 1, cards.size)
             val column = view.getChildAt(0) as ViewGroup
             val available = column.width - column.paddingLeft - column.paddingRight
             for (choice in cards) {

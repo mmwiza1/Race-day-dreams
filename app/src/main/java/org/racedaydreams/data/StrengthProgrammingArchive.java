@@ -3,6 +3,7 @@ package org.racedaydreams.data;
 import static org.racedaydreams.data.GymJsonSupport.*;
 
 import org.json.*;
+import org.racedaydreams.domain.hyrox.RunSegment;
 import org.racedaydreams.domain.strength.*;
 import org.racedaydreams.domain.strength.StrengthProgrammingRepository.*;
 
@@ -75,6 +76,7 @@ final class StrengthProgrammingArchive {
             for (var workout : programme.workouts())
                 for (var slot : workout.definition().slots())
                     if (ExerciseCatalog.definition(slot.exercise().id()) == null
+                            && !RunSegment.isRun(slot.exercise())
                             && !customIds.contains(slot.exercise().id()))
                         throw invalid("programme custom metadata reference");
         var drafts = new ArrayList<StrengthProgrammeDraft>();
@@ -92,6 +94,7 @@ final class StrengthProgrammingArchive {
                 for (var day : b.days())
                     for (var slot : day.slots())
                         if (ExerciseCatalog.definition(slot.exercise().id()) == null
+                                && !RunSegment.isRun(slot.exercise())
                                 && !customIds.contains(slot.exercise().id()))
                             throw invalid("draft custom metadata reference");
             drafts.add(d);
@@ -113,6 +116,7 @@ final class StrengthProgrammingArchive {
             for (var workout : d.programme().workouts())
                 for (var slot : workout.definition().slots())
                     if (ExerciseCatalog.definition(slot.exercise().id()) == null
+                            && !RunSegment.isRun(slot.exercise())
                             && !customIds.contains(slot.exercise().id()))
                         throw invalid("concrete draft custom metadata reference");
             concreteDrafts.add(d);

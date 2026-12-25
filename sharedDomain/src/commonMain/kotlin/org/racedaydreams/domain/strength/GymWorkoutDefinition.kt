@@ -154,6 +154,26 @@ constructor(
                 ladder.map { it.copy(kilograms = null) },
             )
 
+        /**
+         * The same target with one set fewer; a ladder loses its last step. Never below one set.
+         */
+        fun oneSetFewer(): Target {
+            if (sets <= 1) return this
+            val steps = ladder.dropLast(1)
+            return Target(
+                sets - 1,
+                if (steps.isEmpty()) minimumReps else steps.minOf { it.repetitions },
+                if (steps.isEmpty()) maximumReps else steps.maxOf { it.repetitions },
+                seconds,
+                metres,
+                effort,
+                restSeconds,
+                referenceLoadKg,
+                calories,
+                steps.takeIf { it.size > 1 }.orEmpty(),
+            )
+        }
+
         override fun toString(): String =
             "Target[sets=$sets, minimumReps=$minimumReps, maximumReps=$maximumReps, seconds=$seconds, metres=$metres, effort=$effort, restSeconds=$restSeconds, referenceLoadKg=$referenceLoadKg" +
                 (if (calories != null) ", calories=$calories" else "") +

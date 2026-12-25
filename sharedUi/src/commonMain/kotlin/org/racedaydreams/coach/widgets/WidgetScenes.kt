@@ -92,9 +92,14 @@ sealed interface WidgetScene {
         val of: Double,
         val sessions: String,
         val next: String,
+        /** 0.35: a week of one kind of session has its own name. */
+        val title: String = "",
     ) : WidgetScene {
         val name: String
-            get() = if (sport == WidgetSport.GYM) "Strength this week" else "Running this week"
+            get() =
+                title.ifEmpty {
+                    if (sport == WidgetSport.GYM) "Strength this week" else "Running this week"
+                }
     }
 
     data class Cell(

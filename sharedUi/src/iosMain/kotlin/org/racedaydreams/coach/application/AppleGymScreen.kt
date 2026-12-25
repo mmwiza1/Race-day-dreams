@@ -36,13 +36,15 @@ internal fun AppleGymScreen(
     openRoutine: ((String) -> Unit)? = null,
     openLibrary: (() -> Unit)? = null,
     recoveryCaution: Boolean = false,
+    /** 0.35: a prepared workout is waiting in the builder. */
+    builder: Boolean = false,
     back: () -> Unit,
 ) {
     val model = session.gym
     val state by model.state.collectAsState()
     val scope = rememberCoroutineScope()
     var alertError by remember { mutableStateOf<String?>(null) }
-    var page by rememberSaveable { mutableStateOf(GymPage.ENTRY) }
+    var page by rememberSaveable { mutableStateOf(if (builder) GymPage.BUILDER else GymPage.ENTRY) }
     val workout = { page = GymPage.WORKOUT }
     val entry = {
         page = GymPage.ENTRY

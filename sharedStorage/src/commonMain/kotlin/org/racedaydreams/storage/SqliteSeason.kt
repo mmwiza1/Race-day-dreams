@@ -26,7 +26,7 @@ class SqliteSeason(private val database: SqlDatabase) {
         RaceSeason(
             database
                 .query(
-                    "SELECT id,distance,race_name,race_date,goal_mode,target_seconds,priority,state,activity_id,effort FROM season_races"
+                    "SELECT id,distance,race_name,race_date,goal_mode,target_seconds,priority,state,activity_id,effort,hyrox FROM season_races"
                 )
                 .map { r ->
                     SeasonRace(
@@ -42,6 +42,7 @@ class SqliteSeason(private val database: SqlDatabase) {
                         RaceState.valueOf(r[7].sqlText()),
                         (r[8] as? SqlValue.Text)?.value,
                         RaceEffort.valueOf(r[9].sqlText()),
+                        (r[10] as? SqlValue.Text)?.let { HyroxRaceJson.decode(it.value) },
                     )
                 }
         )
@@ -82,9 +83,9 @@ class SqliteSeason(private val database: SqlDatabase) {
                 val sameDay = season.on(date)
                 when {
                     sameDay != null && sameDay.state == RaceState.UPCOMING ->
-                        write(sameDay.copy(goal = goal))
+                        write(sameDay.withGoal(goal))
                     sameDay != null -> Unit
-                    edited != null && edited.isAhead(today) -> write(edited.copy(goal = goal))
+                    edited != null && edited.isAhead(today) -> write(edited.withGoal(goal))
                     else -> write(SeasonRace(newId(), goal))
                 }
             }
@@ -96,7 +97,7 @@ class SqliteSeason(private val database: SqlDatabase) {
 
     private fun write(race: SeasonRace) =
         database.execute(
-            "INSERT OR REPLACE INTO season_races(id,distance,race_name,race_date,goal_mode,target_seconds,priority,state,activity_id,effort) VALUES(?,?,?,?,?,?,?,?,?,?)",
+            "INSERT OR REPLACE INTO season_races(id,distance,race_name,race_date,goal_mode,target_seconds,priority,state,activity_id,effort,hyrox) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
             listOf(
                 SqlValue.Text(race.id),
                 SqlValue.Text(race.distance.name),
@@ -108,6 +109,7 @@ class SqliteSeason(private val database: SqlDatabase) {
                 SqlValue.Text(race.state.name),
                 sqlText(race.activityId),
                 SqlValue.Text(race.effort.name),
+                sqlText(race.hyrox?.let { HyroxRaceJson.encode(it) }),
             ),
         )
 

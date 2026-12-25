@@ -55,7 +55,8 @@ class HealthKitExportTarget(private val store: HKHealthStore = HKHealthStore()) 
                     when (workout.kind) {
                         HealthExportKind.RUN -> HKWorkoutActivityTypeRunning
                         HealthExportKind.STRENGTH ->
-                            HKWorkoutActivityTypeTraditionalStrengthTraining
+                            if (workout.mixed) HKWorkoutActivityTypeCrossTraining
+                            else HKWorkoutActivityTypeTraditionalStrengthTraining
                         HealthExportKind.CLIMB -> HKWorkoutActivityTypeClimbing
                     }
                 if (workout.indoor) locationType = HKWorkoutSessionLocationTypeIndoor

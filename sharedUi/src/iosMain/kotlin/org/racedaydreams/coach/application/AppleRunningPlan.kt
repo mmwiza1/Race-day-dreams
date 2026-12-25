@@ -183,7 +183,14 @@ private fun AppleGoalForm(session: AppleCoachSession<*>, state: CoachUiState, ba
                 Text("Discard these answers")
             }
         }
-        options("Distance", RaceDistance.entries, distance, { it.label() }) { distance = it }
+        options(
+            "Distance",
+            (RaceDistance.running() + distance).distinct(),
+            distance,
+            { it.label() },
+        ) {
+            distance = it
+        }
         if (distance != RaceDistance.GENERAL_FITNESS) {
             field("Race name (optional)", name) { name = it }
             AppleDateField(

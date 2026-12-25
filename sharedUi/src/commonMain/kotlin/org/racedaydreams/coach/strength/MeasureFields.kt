@@ -21,8 +21,16 @@ data class MeasureDraft(
     val repetitions: String = "",
     val calories: String = "",
     val sledIncluded: Boolean? = null,
+    /** Height of a wall ball target in metres. */
+    val target: String = "",
+    /** How the distance of a run is known. */
+    val source: DistanceSource? = null,
 ) {
     fun isBlank(): Boolean = this == MeasureDraft()
+
+    /** The equipment, which usually stays the same for the next set; never a result. */
+    fun equipment(): MeasureDraft =
+        MeasureDraft(sledIncluded = sledIncluded, target = target, source = source)
 
     /** The typed values, or an [IllegalArgumentException] that names the field to correct. */
     fun parse(exercise: StrengthExercise, yards: Boolean = false): SetMeasures? {
@@ -52,6 +60,10 @@ data class MeasureDraft(
                         "Calories: enter a whole number."
                     },
                 sledIncluded.takeIf { Extra.SLED_INCLUDED in offered },
+                read(Extra.TARGET_HEIGHT, target) {
+                    requireNotNull(EntryNumbers.decimal(it)) { "Target height: enter a number." }
+                },
+                source.takeIf { Extra.DISTANCE_SOURCE in offered },
             )
             .takeUnless { it.isEmpty() }
     }
@@ -65,13 +77,21 @@ data class MeasureDraft(
         }
 
     fun strings(): List<String> =
-        listOf(time, distance, repetitions, calories, sledIncluded?.toString().orEmpty())
+        listOf(
+            time,
+            distance,
+            repetitions,
+            calories,
+            sledIncluded?.toString().orEmpty(),
+            target,
+            source?.name.orEmpty(),
+        )
 
     companion object {
         const val METRES_PER_YARD = 0.9144
 
         fun of(values: List<String>): MeasureDraft =
-            if (values.size != 5) MeasureDraft()
+            if (values.size !in 5..7) MeasureDraft()
             else
                 MeasureDraft(
                     values[0],
@@ -79,6 +99,8 @@ data class MeasureDraft(
                     values[2],
                     values[3],
                     values[4].toBooleanStrictOrNull(),
+                    values.getOrElse(5) { "" },
+                    DistanceSource.entries.firstOrNull { it.name == values.getOrNull(6) },
                 )
 
         fun of(measures: SetMeasures?, yards: Boolean = false): MeasureDraft =
@@ -94,6 +116,8 @@ data class MeasureDraft(
                     measures.repetitions?.toString().orEmpty(),
                     measures.calories?.toString().orEmpty(),
                     measures.sledIncluded,
+                    measures.targetMetres?.let { StrengthPrescriptionText.number(it) }.orEmpty(),
+                    measures.distanceSource,
                 )
 
         /** "75" stays readable as "1:15"; the entry accepts both. */
@@ -203,6 +227,18 @@ internal fun MeasureFields(
                     )
                 }
             else null,
+            if (Extra.TARGET_HEIGHT in offered)
+                { modifier ->
+                    StrengthEntryField(
+                        "Target height · metres",
+                        draft.target,
+                        { update(draft.copy(target = it)) },
+                        KeyboardType.Decimal,
+                        modifier.testTag("measure-target"),
+                        enabled,
+                    )
+                }
+            else null,
         )
     Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Related)) {
         if (fields.isNotEmpty()) {
@@ -212,6 +248,24 @@ internal fun MeasureFields(
                 else pair[0](Modifier.fillMaxWidth())
             }
         }
+        if (Extra.DISTANCE_SOURCE in offered)
+            Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny)) {
+                Text("How do you know the distance?", style = MaterialTheme.typography.labelLarge)
+                FlowRow(
+                    Modifier.selectableGroup().testTag("measure-source"),
+                    horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                    verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                ) {
+                    (DistanceSource.entries + null).forEach { value ->
+                        CoachFilterChip(
+                            selected = draft.source == value,
+                            onClick = { update(draft.copy(source = value)) },
+                            label = { Text(value?.label ?: "Not stated") },
+                            enabled = enabled,
+                        )
+                    }
+                }
+            }
         if (Extra.SLED_INCLUDED in offered)
             Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny)) {
                 Text("The weight entered is", style = MaterialTheme.typography.labelLarge)

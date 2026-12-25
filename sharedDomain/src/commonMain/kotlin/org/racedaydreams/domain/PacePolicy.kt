@@ -39,6 +39,9 @@ object PacePolicy {
         require(distance != RaceDistance.GENERAL_FITNESS) {
             "General fitness has no target race pace."
         }
+        require(distance != RaceDistance.HYROX) {
+            "A HYROX finishing time includes the stations, so it is not a pace."
+        }
         val unitsInRace =
             if (units == UnitSystem.METRIC) distance.kilometres()
             else distance.kilometres() / KILOMETRES_PER_MILE
