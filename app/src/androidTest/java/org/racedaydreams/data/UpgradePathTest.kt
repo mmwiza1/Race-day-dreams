@@ -87,13 +87,15 @@ class UpgradePathTest {
         assertTrue(development.reviewKnown("upgrade-legacy-open"))
         assertEquals(WorkoutDecision.Kind.SKIPPED, development.sessionDecisions().single().kind())
         assertEquals(
-            setOf("upgrade-strength", "upgrade-corrected-workout", "upgrade-matched-workout"),
+            setOf("upgrade-strength", "upgrade-corrected-workout", "upgrade-matched-workout",
+                "upgrade-benchmark-first", "upgrade-benchmark-second", "upgrade-stations"),
             coaching.strength().map { it.id() }.toSet(),
         )
         assertCorrectionsAndUnfinishedWork()
         assertSeason()
         assertGoals()
         assertRecordingAndChoices()
+        assertStructuredWorkouts()
         assertDecisionsAndDrafts()
         assertNotNull(GymProgrammeStore(context).current())
         assertTrue(SupportStore.exportData(ProfileDatabase.get(context).readableDatabase).toString().contains("upgrade-running"))
@@ -231,6 +233,7 @@ class UpgradePathTest {
         seedCorrectionsAndUnfinishedWork(today)
         seedSeason(today)
         seedRecordingAndChoices(today)
+        seedStructuredWorkouts(today)
         context
             .getSharedPreferences(org.racedaydreams.coach.theme.APPEARANCE_PREFERENCES, 0)
             .edit()
@@ -570,7 +573,10 @@ class UpgradePathTest {
             0.0,
         )
         assertEquals("upgrade-climb-draft", SqliteClimbing(AndroidSqlConnection.forApplication(context)).draft()!!.id)
-        assertEquals(listOf("upgrade-saved-workout"), SqliteGymExecutionRepository(context).favouriteWorkouts(10).map { it.id() })
+        assertEquals(
+            setOf("upgrade-saved-workout", "upgrade-benchmark"),
+            SqliteGymExecutionRepository(context).favouriteWorkouts(10).map { it.id() }.toSet(),
+        )
         assertEquals(75, SqliteGymToolsRepository(context).preferences().defaultSeconds())
         val choices = StrengthUserStore(context)
         assertTrue(choices.choices().single { it.exerciseId() == "romanian-deadlift" }.favourite())
@@ -584,6 +590,119 @@ class UpgradePathTest {
         assertEquals("Upgrade programme", programmes.programme("upgrade-accepted", 1)!!.name())
         assertEquals(setOf("upgrade-accept", "upgrade-stop"), programmes.decisions().map { it.id() }.toSet())
     }
+
+    /**
+     * 0.35: what 0.34 stores beyond ordinary sets: a full template, a structure without exercises, a
+     * benchmark done twice (whole rounds, part of a round, a better second result) and stations with
+     * several measurements, one of them stopped early.
+     */
+    private fun seedStructuredWorkouts(today: LocalDate) {
+        val workouts = SqliteGymExecutionRepository(context)
+        val created = today.minusDays(20).atTime(9, 0).toInstant(ZoneOffset.UTC)
+        val benchmark = benchmark(created)
+        workouts.saveWorkout(benchmark, null)
+        workouts.savePreference(GymExecutionRepository.Preference(benchmark.id(), 1, true))
+        structures().save(savedStructure(created))
+
+        fun run(id: String, definition: GymWorkoutDefinition, day: Long, act: GymExecutionEngine.((Long) -> GymExecution.Tick) -> Unit) {
+            val start = today.minusDays(day).atTime(18, 0).toInstant(ZoneOffset.UTC)
+            fun at(seconds: Long) = GymExecution.Tick("upgrade-boot", 1_000L + seconds * 1000, start.plusSeconds(seconds))
+            val engine = GymExecutionEngine.start(id, GymExecution.Origin.FAVOURITE, definition, null, ZoneOffset.UTC, at(0))
+            val stored = workouts.start(engine.snapshot())!!
+            engine.act(::at)
+            workouts.finish(engine.finish(at(1500), 7.0, "Synthetic structured workout", true), stored.revision())
+        }
+        fun round(definition: GymWorkoutDefinition, id: String, number: Int) =
+            definition.slots().map {
+                GymExecutionSet(it.id(), it.exercise(), StrengthSession.SetEntry("$id-${it.id()}-$number", 10, 0.0, null, false))
+            }
+        for ((id, day, rounds) in listOf(Triple("upgrade-benchmark-first", 12L, 3), Triple("upgrade-benchmark-second", 8L, 4)))
+            run(id, benchmark, day) { at ->
+                startBlock("amrap", at(5))
+                for (n in 1..rounds) saveRound(round(benchmark, id, n), at(5L + n * 60))
+                endBlock(BlockOutcome.COMPLETED, 7, at(700))
+            }
+        run("upgrade-stations", stations(created), 4) { at ->
+            startBlock("ski", at(5))
+            saveSet(GymExecutionSet("ski-slot", skiErg(), stationSet()), at(260))
+            endBlock(BlockOutcome.COMPLETED, null, at(270))
+            startBlock("timed", at(330))
+            saveRound(
+                listOf(GymExecutionSet("squat-slot", squat(), StrengthSession.SetEntry("upgrade-squat-1", 15, 0.0, null, false))),
+                at(400),
+            )
+            // Four of its ten minutes: stored as partly done.
+            endBlock(BlockOutcome.COMPLETED, 6, at(570))
+        }
+    }
+
+    private fun assertStructuredWorkouts() {
+        val workouts = SqliteGymExecutionRepository(context)
+        val created = LocalDate.of(2026, 11, 18).minusDays(20).atTime(9, 0).toInstant(ZoneOffset.UTC)
+        assertEquals(benchmark(created), workouts.favouriteWorkouts(10).single { it.id() == "upgrade-benchmark" })
+        assertEquals(listOf(savedStructure(created)), structures().all())
+        val history = CoachingStore(context).strength()
+        val stations = history.single { it.id() == "upgrade-stations" }
+        assertEquals(listOf(BlockOutcome.COMPLETED, BlockOutcome.PARTIAL), stations.blocks().map { it.outcome })
+        assertEquals(listOf(1, 6), stations.blocks()[1].let { listOf(it.rounds, it.partialRepetitions) })
+        assertEquals(240.0, stations.blocks()[1].elapsedSeconds!!, 0.0)
+        assertEquals(stations(created).structure()!!.blocks, stations.blocks().map { it.block })
+        assertEquals(stationSet(), stations.exercises().single { it.exercise().id() == "ski-erg" }.sets().single())
+        val best = ConditioningAnalytics.benchmarks(history).single { it.attempts.size == 2 }
+        assertEquals(listOf(false, true), best.attempts.map { it.improvement })
+        assertEquals(4 to 7, best.best!!.record.rounds to best.best!!.record.partialRepetitions)
+    }
+
+    private fun structures() =
+        org.racedaydreams.storage.SqliteStructureTemplates(AndroidSqlConnection.forApplication(context))
+
+    private fun squat() = ExerciseCatalog.definition("bodyweight-squat")!!.exercise()
+
+    private fun skiErg() =
+        ExerciseMeasurements.recordedBy(
+            ExerciseCatalog.definition("ski-erg")!!.exercise(),
+            StrengthExercise.MeasurementProfile.DISTANCE,
+        )
+
+    /** A distance with its time and the calories the machine showed. */
+    private fun stationSet() =
+        StrengthSession.SetEntry(
+            "upgrade-ski", 0, 0.0, null, false, null, 1000.0, null, measures = SetMeasures(seconds = 255, calories = 60),
+        )
+
+    private fun benchmark(at: Instant) =
+        GymWorkoutDefinition(
+            "upgrade-benchmark", 1, at, "Upgrade benchmark",
+            listOf("push-up", "bodyweight-squat").map {
+                GymWorkoutDefinition.Slot(
+                    "$it-slot", ExerciseCatalog.definition(it)!!.exercise(),
+                    GymWorkoutDefinition.Target(1, 10, 10, null, null, null, null, null), null,
+                )
+            },
+            WorkoutStructure(
+                900, 0, 0,
+                listOf(WorkoutBlock("amrap", "Ten minutes", WorkoutBlock.Kind.AMRAP, WorkoutBlock.Purpose.CONDITIONING, listOf("push-up-slot", "bodyweight-squat-slot"), seconds = 600)),
+            ),
+        )
+
+    private fun stations(at: Instant) =
+        GymWorkoutDefinition(
+            "upgrade-station-workout", 1, at, "Upgrade stations",
+            listOf(
+                GymWorkoutDefinition.Slot("ski-slot", skiErg(), GymWorkoutDefinition.Target(1, null, null, null, 1000.0, null, null, null), null),
+                GymWorkoutDefinition.Slot("squat-slot", squat(), GymWorkoutDefinition.Target(1, 15, 15, null, null, null, null, null), null),
+            ),
+            WorkoutStructure(
+                1500, 300, 120,
+                listOf(
+                    WorkoutBlock("ski", "SkiErg", WorkoutBlock.Kind.FOR_TIME, WorkoutBlock.Purpose.CONDITIONING, listOf("ski-slot"), rounds = 1, transitionSeconds = 60),
+                    WorkoutBlock("timed", "Steady squats", WorkoutBlock.Kind.TIMED, WorkoutBlock.Purpose.CONDITIONING, listOf("squat-slot"), seconds = 600),
+                ),
+            ),
+        )
+
+    private fun savedStructure(at: Instant) =
+        StructureTemplate("upgrade-structure", "Upgrade structure", StructureTemplate.emptied(stations(at).structure()!!), at, at)
 
     private fun goals() = org.racedaydreams.storage.SqliteStrengthGoals(AndroidSqlConnection.forApplication(context))
 
