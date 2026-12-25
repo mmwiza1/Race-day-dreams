@@ -10,14 +10,16 @@ file (the widget's prepared content, which the app rewrites when it runs) as a c
 `match-schema FIXTURE BASELINE` prepares seeded data for an older published app. When the seed was
 written with a newer schema than BASELINE's own database, the tables BASELINE does not have are
 dropped and user_version is set back, so the published app opens data it could have written itself.
-Every shared table must be defined identically; anything else is refused.
+A shared table may only have gained columns at the end: it is rebuilt with BASELINE's own definition,
+without the rows that use a new column. Every other difference is refused.
 
 `compare BEFORE AFTER --mode identical|preserved` compares two snapshots:
   identical  every table and preference file is exactly the same (before the new version runs);
   preserved  every row and preference key that existed before still exists unchanged (after the
              new version has run, which may add rows, for example its weekly review). The same
              holds for diagnostic events, whose repeat count may rise; other device-local files
-             are only compared in identical mode.
+             are only compared in identical mode. A table may gain columns at the end, which must
+             be empty in every existing row.
 
 `coverage SNAPSHOT MANIFEST` checks the seeded data against scripts/upgrade-fixture.json, which
 names every table as seeded or not seeded with the reason. It fails when a table is unnamed, when
@@ -154,6 +156,35 @@ def _definitions(connection):
     }
 
 
+def _columns(connection, table):
+    return [row[1] for row in connection.execute(f'PRAGMA table_info("{table}")')]
+
+
+def _original(connection, kind, table):
+    """The exact statements of BASELINE: normalised text could differ inside a quoted value."""
+    return [sql for sql, in connection.execute(
+        'SELECT sql FROM sqlite_master WHERE type=? AND tbl_name=? AND sql IS NOT NULL', (kind, table))]
+
+
+def _without_new_columns(new, old, table):
+    """Rebuilds one table as BASELINE defines it; returns how many rows used a new column."""
+    kept, now = _columns(old, table), _columns(new, table)
+    names = ', '.join(f'"{name}"' for name in kept)
+    unused = ' AND '.join(f'"{name}" IS NULL' for name in now[len(kept):])
+    rows = new.execute(f'SELECT {names} FROM "{table}" WHERE {unused}').fetchall()
+    total = new.execute(f'SELECT COUNT(*) FROM "{table}"').fetchone()[0]
+    new.execute(f'DROP TABLE "{table}"')
+    for sql in _original(old, 'table', table) + _original(old, 'index', table) + _original(old, 'trigger', table):
+        new.execute(sql)
+    new.executemany(f'INSERT INTO "{table}" ({names}) VALUES ({", ".join("?" * len(kept))})', rows)
+    return total - len(rows)
+
+
+def _only_gained_columns(new, old, table):
+    kept, now = _columns(old, table), _columns(new, table)
+    return len(now) > len(kept) and now[:len(kept)] == kept
+
+
 def match_schema(fixture, baseline):
     for path in sorted((Path(fixture) / 'databases').glob('*')):
         if not path.is_file() or path.name.endswith(('-wal', '-shm', '-journal')):
@@ -173,18 +204,24 @@ def match_schema(fixture, baseline):
             extra = {key for key in found if key not in wanted}
             dropped = {name for kind, name in extra if kind == 'table'}
             differs = [key for key in wanted if found.get(key) != wanted[key]]
+            grown = [name for kind, name in differs
+                     if kind == 'table' and (kind, name) in found and _only_gained_columns(new, old, name)]
+            differs = [key for key in differs if key[1] not in grown]
             differs += [key for key in extra if key[0] != 'table' and found[key][0] not in dropped]
             if differs:
                 raise SystemExit(f'UPGRADE_SCHEMA {path.name}: shared definitions differ: {differs}')
             new.execute('PRAGMA foreign_keys = OFF')
             for name in sorted(dropped):
                 new.execute(f'DROP TABLE "{name}"')
+            for name in grown:
+                unused = _without_new_columns(new, old, name)
+                print(f'UPGRADE_SCHEMA {path.name}: {name} without its new columns and the {unused} rows that use them')
             new.execute(f'PRAGMA user_version = {version}')
             new.commit()
             if _definitions(new) != wanted or new.execute('PRAGMA foreign_key_check').fetchall():
                 raise SystemExit(f'UPGRADE_SCHEMA {path.name}: could not match the published schema')
             print(f'UPGRADE_SCHEMA {path.name}: seed {seeded} -> published {version}, '
-                  f'without {", ".join(sorted(dropped))}')
+                  f'without {", ".join(sorted(dropped)) or "any table"}')
         finally:
             old.close()
             new.close()
@@ -275,12 +312,18 @@ def compare(before, after, mode):
             if current is None:
                 problems.append(f'{name}.{table} is missing')
                 continue
-            if current['columns'] != rows['columns']:
+            expected = rows['rows']
+            gained = current['columns'][len(rows['columns']):]
+            if current['columns'][:len(rows['columns'])] != rows['columns'] or gained and mode == 'identical':
                 problems.append(f'{name}.{table} columns changed')
                 continue
+            if gained:
+                empty = [None] * len(gained)
+                expected = [json.dumps(json.loads(row) + empty, ensure_ascii=False) for row in expected]
+                added.append(f'{name}.{table} gained {", ".join(gained)}, empty in existing rows')
             remaining = list(current['rows'])
             missing = 0
-            for row in rows['rows']:
+            for row in expected:
                 try:
                     remaining.remove(row)
                 except ValueError:
