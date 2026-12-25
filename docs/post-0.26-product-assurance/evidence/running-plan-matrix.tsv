@@ -1,0 +1,97 @@
+RUNPLAN	distance	baseline	days	weeks	week1_km	peak_km	peak_long_km	max_long_share	max_wow_increase	quality_per_wk	taper_weeks	flags
+RUNPLAN	FIVE_K	none	3	8	0.0	0.0	0.0	0.00	0.00	0.00	7	
+RUNPLAN	FIVE_K	none	3	12	0.0	0.0	0.0	0.00	0.00	0.00	11	
+RUNPLAN	FIVE_K	none	3	18	0.0	0.0	0.0	0.00	0.00	0.00	17	
+RUNPLAN	FIVE_K	none	5	8	0.0	0.0	0.0	0.00	0.00	0.00	7	
+RUNPLAN	FIVE_K	none	5	12	0.0	0.0	0.0	0.00	0.00	0.00	11	
+RUNPLAN	FIVE_K	none	5	18	0.0	0.0	0.0	0.00	0.00	0.00	17	
+RUNPLAN	FIVE_K	beginner-8km	3	8	0.0	0.0	0.0	0.00	0.00	0.00	7	
+RUNPLAN	FIVE_K	beginner-8km	3	12	0.0	0.0	0.0	0.00	0.00	0.00	11	
+RUNPLAN	FIVE_K	beginner-8km	3	18	0.0	0.0	0.0	0.00	0.00	0.00	17	
+RUNPLAN	FIVE_K	beginner-8km	5	8	0.0	0.0	0.0	0.00	0.00	0.00	7	
+RUNPLAN	FIVE_K	beginner-8km	5	12	0.0	0.0	0.0	0.00	0.00	0.00	11	
+RUNPLAN	FIVE_K	beginner-8km	5	18	0.0	0.0	0.0	0.00	0.00	0.00	17	
+RUNPLAN	FIVE_K	intermediate-22km	3	8	22.0	28.6	10.0	0.45	0.32	0.88	1	wow>25%
+RUNPLAN	FIVE_K	intermediate-22km	3	12	22.0	28.6	10.0	0.45	0.34	0.92	2	wow>25%
+RUNPLAN	FIVE_K	intermediate-22km	3	18	22.0	28.6	10.0	0.45	0.34	0.94	4	wow>25%
+RUNPLAN	FIVE_K	intermediate-22km	5	8	22.0	30.8	10.0	0.45	0.34	0.38	1	wow>25%
+RUNPLAN	FIVE_K	intermediate-22km	5	12	22.0	32.0	10.0	0.45	0.34	0.50	3	wow>25%
+RUNPLAN	FIVE_K	intermediate-22km	5	18	22.0	32.0	10.0	0.45	0.34	0.61	5	wow>25%
+RUNPLAN	FIVE_K	experienced-55km	3	8	33.1	42.9	23.1	0.70	0.32	0.88	1	wow>25%,long>50%
+RUNPLAN	FIVE_K	experienced-55km	3	12	33.1	42.9	23.1	0.70	0.34	0.92	2	wow>25%,long>50%
+RUNPLAN	FIVE_K	experienced-55km	3	18	33.1	42.9	23.1	0.70	0.34	0.94	4	wow>25%,long>50%
+RUNPLAN	FIVE_K	experienced-55km	5	8	55.2	70.0	24.0	0.43	0.31	0.88	1	wow>25%
+RUNPLAN	FIVE_K	experienced-55km	5	12	55.2	71.6	24.0	0.43	0.31	0.92	2	wow>25%
+RUNPLAN	FIVE_K	experienced-55km	5	18	55.2	71.6	24.0	0.43	0.31	0.94	4	wow>25%
+RUNPLAN	TEN_K	none	3	8	0.0	0.0	0.0	0.00	0.00	0.00	7	
+RUNPLAN	TEN_K	none	3	12	0.0	0.0	0.0	0.00	0.00	0.00	11	
+RUNPLAN	TEN_K	none	3	18	0.0	0.0	0.0	0.00	0.00	0.00	17	
+RUNPLAN	TEN_K	none	5	8	0.0	0.0	0.0	0.00	0.00	0.00	7	
+RUNPLAN	TEN_K	none	5	12	0.0	0.0	0.0	0.00	0.00	0.00	11	
+RUNPLAN	TEN_K	none	5	18	0.0	0.0	0.0	0.00	0.00	0.00	17	
+RUNPLAN	TEN_K	beginner-8km	3	8	0.0	0.0	0.0	0.00	0.00	0.00	7	
+RUNPLAN	TEN_K	beginner-8km	3	12	0.0	0.0	0.0	0.00	0.00	0.00	11	
+RUNPLAN	TEN_K	beginner-8km	3	18	0.0	0.0	0.0	0.00	0.00	0.00	17	
+RUNPLAN	TEN_K	beginner-8km	5	8	0.0	0.0	0.0	0.00	0.00	0.00	7	
+RUNPLAN	TEN_K	beginner-8km	5	12	0.0	0.0	0.0	0.00	0.00	0.00	11	
+RUNPLAN	TEN_K	beginner-8km	5	18	0.0	0.0	0.0	0.00	0.00	0.00	17	
+RUNPLAN	TEN_K	intermediate-22km	3	8	22.0	29.8	13.4	0.50	0.33	0.88	1	wow>25%
+RUNPLAN	TEN_K	intermediate-22km	3	12	22.0	29.8	13.4	0.50	0.33	0.92	2	wow>25%
+RUNPLAN	TEN_K	intermediate-22km	3	18	22.0	29.8	13.4	0.50	0.33	0.94	4	wow>25%
+RUNPLAN	TEN_K	intermediate-22km	5	8	22.0	30.8	12.0	0.45	0.33	0.25	1	wow>25%
+RUNPLAN	TEN_K	intermediate-22km	5	12	22.0	37.7	12.5	0.45	0.34	0.42	1	wow>25%
+RUNPLAN	TEN_K	intermediate-22km	5	18	22.0	39.5	13.1	0.45	0.34	0.61	4	wow>25%
+RUNPLAN	TEN_K	experienced-55km	3	8	33.1	42.9	23.1	0.70	0.32	0.88	1	wow>25%,long>50%
+RUNPLAN	TEN_K	experienced-55km	3	12	33.1	42.9	23.1	0.70	0.34	0.92	2	wow>25%,long>50%
+RUNPLAN	TEN_K	experienced-55km	3	18	33.1	42.9	23.1	0.70	0.34	0.94	4	wow>25%,long>50%
+RUNPLAN	TEN_K	experienced-55km	5	8	55.2	70.0	24.0	0.43	0.31	0.88	1	wow>25%
+RUNPLAN	TEN_K	experienced-55km	5	12	55.2	71.6	24.0	0.43	0.31	0.92	2	wow>25%
+RUNPLAN	TEN_K	experienced-55km	5	18	55.2	71.6	24.0	0.43	0.31	0.94	4	wow>25%
+RUNPLAN	HALF_MARATHON	none	3	8	0.0	0.0	0.0	0.00	0.00	0.00	7	
+RUNPLAN	HALF_MARATHON	none	3	12	0.0	0.0	0.0	0.00	0.00	0.00	11	
+RUNPLAN	HALF_MARATHON	none	3	18	0.0	0.0	0.0	0.00	0.00	0.00	17	
+RUNPLAN	HALF_MARATHON	none	5	8	0.0	0.0	0.0	0.00	0.00	0.00	7	
+RUNPLAN	HALF_MARATHON	none	5	12	0.0	0.0	0.0	0.00	0.00	0.00	11	
+RUNPLAN	HALF_MARATHON	none	5	18	0.0	0.0	0.0	0.00	0.00	0.00	17	
+RUNPLAN	HALF_MARATHON	beginner-8km	3	8	0.0	0.0	0.0	0.00	0.00	0.00	7	
+RUNPLAN	HALF_MARATHON	beginner-8km	3	12	0.0	0.0	0.0	0.00	0.00	0.00	11	
+RUNPLAN	HALF_MARATHON	beginner-8km	3	18	0.0	0.0	0.0	0.00	0.00	0.00	17	
+RUNPLAN	HALF_MARATHON	beginner-8km	5	8	0.0	0.0	0.0	0.00	0.00	0.00	7	
+RUNPLAN	HALF_MARATHON	beginner-8km	5	12	0.0	0.0	0.0	0.00	0.00	0.00	11	
+RUNPLAN	HALF_MARATHON	beginner-8km	5	18	0.0	0.0	0.0	0.00	0.00	0.00	17	
+RUNPLAN	HALF_MARATHON	intermediate-22km	3	8	22.0	28.8	14.4	0.50	0.34	0.88	2	wow>25%,long>50%
+RUNPLAN	HALF_MARATHON	intermediate-22km	3	12	22.0	34.0	16.0	0.50	0.34	0.92	2	wow>25%,long>50%
+RUNPLAN	HALF_MARATHON	intermediate-22km	3	18	22.0	34.0	16.0	0.50	0.34	0.94	4	wow>25%,long>50%
+RUNPLAN	HALF_MARATHON	intermediate-22km	5	8	22.0	29.0	13.0	0.45	0.33	0.00	2	wow>25%
+RUNPLAN	HALF_MARATHON	intermediate-22km	5	12	22.0	35.5	15.9	0.45	0.33	0.33	2	wow>25%
+RUNPLAN	HALF_MARATHON	intermediate-22km	5	18	22.0	39.6	16.0	0.45	0.34	0.56	5	wow>25%
+RUNPLAN	HALF_MARATHON	experienced-55km	3	8	33.1	42.7	23.1	0.70	0.32	0.88	2	wow>25%,long>50%
+RUNPLAN	HALF_MARATHON	experienced-55km	3	12	33.1	42.9	23.1	0.70	0.34	0.92	2	wow>25%,long>50%
+RUNPLAN	HALF_MARATHON	experienced-55km	3	18	33.1	42.9	23.1	0.70	0.34	0.94	4	wow>25%,long>50%
+RUNPLAN	HALF_MARATHON	experienced-55km	5	8	55.2	67.2	24.0	0.43	0.31	0.88	2	wow>25%
+RUNPLAN	HALF_MARATHON	experienced-55km	5	12	55.2	71.6	24.0	0.43	0.31	0.92	2	wow>25%
+RUNPLAN	HALF_MARATHON	experienced-55km	5	18	55.2	71.6	24.0	0.43	0.31	0.94	4	wow>25%
+RUNPLAN	MARATHON	none	3	8	0.0	0.0	0.0	0.00	0.00	0.00	7	marathon-long<26km
+RUNPLAN	MARATHON	none	3	12	0.0	0.0	0.0	0.00	0.00	0.00	11	marathon-long<26km
+RUNPLAN	MARATHON	none	3	18	0.0	0.0	0.0	0.00	0.00	0.00	17	marathon-long<26km
+RUNPLAN	MARATHON	none	5	8	0.0	0.0	0.0	0.00	0.00	0.00	7	marathon-long<26km
+RUNPLAN	MARATHON	none	5	12	0.0	0.0	0.0	0.00	0.00	0.00	11	marathon-long<26km
+RUNPLAN	MARATHON	none	5	18	0.0	0.0	0.0	0.00	0.00	0.00	17	marathon-long<26km
+RUNPLAN	MARATHON	beginner-8km	3	8	0.0	0.0	0.0	0.00	0.00	0.00	7	marathon-long<26km
+RUNPLAN	MARATHON	beginner-8km	3	12	0.0	0.0	0.0	0.00	0.00	0.00	11	marathon-long<26km
+RUNPLAN	MARATHON	beginner-8km	3	18	0.0	0.0	0.0	0.00	0.00	0.00	17	marathon-long<26km
+RUNPLAN	MARATHON	beginner-8km	5	8	0.0	0.0	0.0	0.00	0.00	0.00	7	marathon-long<26km
+RUNPLAN	MARATHON	beginner-8km	5	12	0.0	0.0	0.0	0.00	0.00	0.00	11	marathon-long<26km
+RUNPLAN	MARATHON	beginner-8km	5	18	0.0	0.0	0.0	0.00	0.00	0.00	17	marathon-long<26km
+RUNPLAN	MARATHON	intermediate-22km	3	8	22.0	28.8	15.0	0.52	0.34	0.88	2	wow>25%,long>50%,marathon-long<26km
+RUNPLAN	MARATHON	intermediate-22km	3	12	22.0	35.4	18.4	0.52	0.34	0.92	2	wow>25%,long>50%,marathon-long<26km
+RUNPLAN	MARATHON	intermediate-22km	3	18	22.0	39.6	20.6	0.52	0.34	0.94	4	wow>25%,long>50%,marathon-long<26km
+RUNPLAN	MARATHON	intermediate-22km	5	8	22.0	29.0	13.0	0.45	0.33	0.00	2	wow>25%,marathon-long<26km
+RUNPLAN	MARATHON	intermediate-22km	5	12	22.0	35.5	15.9	0.45	0.33	0.33	2	wow>25%,marathon-long<26km
+RUNPLAN	MARATHON	intermediate-22km	5	18	22.0	39.4	17.8	0.45	0.33	0.56	4	wow>25%,marathon-long<26km
+RUNPLAN	MARATHON	experienced-55km	3	8	33.1	43.3	23.1	0.70	0.34	0.88	2	wow>25%,long>50%,marathon-long<26km
+RUNPLAN	MARATHON	experienced-55km	3	12	33.1	46.7	24.3	0.70	0.34	0.92	2	wow>25%,long>50%,marathon-long<26km
+RUNPLAN	MARATHON	experienced-55km	3	18	33.1	46.7	24.3	0.70	0.34	0.94	4	wow>25%,long>50%,marathon-long<26km
+RUNPLAN	MARATHON	experienced-55km	5	8	55.2	64.0	28.0	0.45	0.31	0.88	3	wow>25%
+RUNPLAN	MARATHON	experienced-55km	5	12	55.2	69.6	28.0	0.45	0.31	0.92	3	wow>25%
+RUNPLAN	MARATHON	experienced-55km	5	18	55.2	71.4	28.6	0.45	0.31	0.94	4	wow>25%

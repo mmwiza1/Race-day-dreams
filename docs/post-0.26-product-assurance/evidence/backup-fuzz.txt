@@ -1,0 +1,26 @@
+cases=600
+accepted=18
+changed_after_failure=0
+outcomes={IllegalArgumentException=402, MalformedInputException=178, accepted:rename-key=18, IllegalStateException=1, NoSuchElementException=1}
+foreign_key_violations=0
+integrity=[[Text(value=ok)]]
+ACCEPTED rename-key:current
+ACCEPTED rename-key:unit
+ACCEPTED rename-key:startOffset
+ACCEPTED rename-key:distanceMetres
+ACCEPTED rename-key:manualBaseline
+ACCEPTED rename-key:cadence
+ACCEPTED rename-key:averageHeartRate
+ACCEPTED rename-key:manualBaselineRecordedAt
+ACCEPTED rename-key:rpe
+ACCEPTED rename-key:draft
+ACCEPTED rename-key:startOffset
+ACCEPTED rename-key:manualBaseline
+ACCEPTED rename-key:profile
+UNUSUAL rename-key:rows IllegalStateException: Missing support field: rows
+ACCEPTED rename-key:distanceMetres
+ACCEPTED rename-key:movingTime
+ACCEPTED rename-key:manualBaselineRecordedAt
+ACCEPTED rename-key:movingTime
+UNUSUAL rename-key:settings NoSuchElementException: Key settings is missing in the map.
+ACCEPTED rename-key:startOffset
