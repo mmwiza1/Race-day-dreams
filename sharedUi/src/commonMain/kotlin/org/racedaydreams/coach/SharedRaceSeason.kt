@@ -478,6 +478,7 @@ private fun RaceForm(
             HyroxDetailsForm(hyrox, chosen) {
                 hyrox = it
                 chosen = true
+                error = null
             }
             val known = candidate
             if (known != null)

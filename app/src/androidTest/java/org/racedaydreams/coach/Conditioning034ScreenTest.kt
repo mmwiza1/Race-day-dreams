@@ -33,6 +33,12 @@ import org.racedaydreams.domain.settings.ColourDiscipline
 import org.racedaydreams.coach.theme.*
 import org.racedaydreams.data.AndroidSqlConnection
 import org.racedaydreams.data.createAndroidSchemaFixture
+import org.racedaydreams.domain.GoalMode
+import org.racedaydreams.domain.RaceDistance
+import org.racedaydreams.domain.RaceGoal
+import org.racedaydreams.domain.hyrox.*
+import org.racedaydreams.domain.race.RacePriority
+import org.racedaydreams.domain.race.SeasonRace
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.storage.*
 
@@ -191,13 +197,15 @@ class Conditioning034ScreenTest {
         compose.runOnIdle { model.setWorkoutVisible(true) }
     }
 
+    private var folderName = "conditioning-0.34"
+
     private fun capture(
         name: String,
         take: () -> Bitmap = { compose.onRoot().captureToImage().asAndroidBitmap() },
     ) {
         compose.waitForIdle()
         val image = take()
-        val folder = File(context.filesDir, "conditioning-0.34").apply { mkdirs() }
+        val folder = File(context.filesDir, folderName).apply { mkdirs() }
         File(folder, "$name.png").outputStream().use {
             image.compress(Bitmap.CompressFormat.PNG, 100, it)
         }
@@ -282,6 +290,73 @@ class Conditioning034ScreenTest {
         exerciseSets.forEachIndexed { index, stations ->
             for ((id, input) in stations) put(id, index, input)
         }
+    }
+
+    /** 0.35: a run, a station, and the split between them, with real storage and a restart. */
+    @Test
+    fun runsAndStationsAreDoneOneAtATime() {
+        folderName = "hyrox-0.35"
+        install()
+        val made =
+            HyroxSimulations.build(
+                HyroxSimulations.Type.PART,
+                HyroxSimulations.Setup(listOf(HyroxStation.SKI, HyroxStation.SLED_PUSH), 400, .5),
+                60,
+                HyroxSimulations.Situation(
+                    today,
+                    SeasonRace(
+                        "race",
+                        RaceGoal(
+                            RaceDistance.HYROX,
+                            "City HYROX",
+                            today.plusWeeks(6),
+                            GoalMode.FINISH,
+                            null,
+                        ),
+                        RacePriority.A,
+                        hyrox = HyroxRace.starting(HyroxDivision.WOMEN),
+                    ),
+                ),
+                GymNowWorkouts.capabilities(setOf("full gym")),
+                emptySet(),
+                "practice",
+                now(),
+            )
+        act { assertNull(model.review(made.definition)) }
+        page = "builder"
+        compose.waitForIdle()
+        capture("30-simulation-review")
+        act { model.startBuilder { page = "workout" } }
+        val block =
+            state.view!!.observed()!!.prescription()!!.structure()!!.blocks.single {
+                it.purpose.hyrox
+            }
+        while (state.view!!.observed()!!.openBlock()?.blockId != block.id) startBlock()
+        fun next() = BlockParts.next(block, state.view!!.observed()!!.openBlock()!!)!!
+        act { model.startPart(next()) }
+        pass(110)
+        compose.onNodeWithTag("live-parts").performScrollTo()
+        capture("31-live-run")
+        compose.onNodeWithTag("live-part-done").performScrollTo().performClick()
+        settle()
+        assertEquals(1, state.view!!.observed()!!.openBlock()!!.segments.size)
+        act { model.startPart(next()) }
+        pass(125)
+        compose.onNodeWithTag("live-parts").performScrollTo()
+        capture("32-live-station")
+        dark = true
+        scale = 2f
+        compose.onNodeWithTag("live-parts").performScrollTo()
+        capture("33-live-large-dark")
+        dark = false
+        scale = 1f
+        act { model.confirmPart(model.readyPart()!!) }
+        act { model.endBlock(BlockOutcome.PARTIAL) }
+        act { model.finish(early = true) }
+        val stored = gym.recentActual(5).single().blocks().single { it.block.purpose.hyrox }
+        assertEquals(BlockOutcome.PARTIAL, stored.outcome)
+        assertEquals(2, stored.segments.count { it.setId != null })
+        capture("34-summary")
     }
 
     @Test

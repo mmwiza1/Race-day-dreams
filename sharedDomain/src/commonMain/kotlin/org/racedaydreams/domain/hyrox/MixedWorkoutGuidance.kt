@@ -33,7 +33,10 @@ object MixedWorkoutGuidance {
         val before =
             progress.segments
                 .lastOrNull {
-                    it.kind == BlockPart.Kind.WORK && it.outcome != BlockPart.Outcome.SKIPPED
+                    // The part being done now is not the one before it.
+                    it.kind == BlockPart.Kind.WORK &&
+                        it.endMillis != null &&
+                        it.outcome != BlockPart.Outcome.SKIPPED
                 }
                 ?.let { part -> slots.firstOrNull { it.id() == part.slotId } }
         val advice =

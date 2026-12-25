@@ -564,6 +564,89 @@ class CriticalJourneysTest {
         assertEquals(listOf(corrected), restored.gym.recentActual(5))
     }
 
+    /** 0.35: like-for-like station bests from storage, through a correction and a changed race. */
+    @Test
+    fun stationBestsFollowTheRaceAndItsCorrections() {
+        val app = App()
+        val season = SqliteSeason(app.db)
+        val race =
+            SeasonRace(
+                "race",
+                RaceGoal(RaceDistance.HYROX, "City", today().plusWeeks(12), GoalMode.FINISH, null),
+                RacePriority.A,
+                hyrox = HyroxRace.starting(HyroxDivision.WOMEN),
+            )
+        season.saveRace(race, today())
+        fun form(from: StrengthSession?) =
+            HistoricalStrengthForm(
+                from,
+                today(),
+                ExerciseCatalog.exercises(),
+                MassUnit.KG,
+                false,
+                ::id,
+            )
+        fun ski(id: String, metres: String, time: String) {
+            seconds += 86400
+            val form = form(null)
+            form.openExercise(HyroxStation.SKI.exerciseId)
+            // The form opens with time first; the distance is the second measurement.
+            form.enterMeasure(time)
+            form.enterMeasures(MeasureDraft(distance = metres))
+            assertTrue(form.commitSet(false), form.setError)
+            assertTrue(form.saveExercise(false))
+            form.minutes = "20"
+            app.coaching.saveStrength(form.finish(id, now(), LocalZone.SYSTEM))
+        }
+        ski("first", "1000", "5:20")
+        ski("short", "500", "2:10")
+        ski("better", "1000", "5:05")
+        seconds += 86400
+        fun best(): HyroxBenchmarks.Benchmark =
+            HyroxBenchmarks.of(
+                    HyroxStation.SKI,
+                    season.season().races.single().hyrox!!,
+                    app.gym.recentActual(20),
+                    now(),
+                )
+                .single { it.raceStandard }
+        // A quicker 500 m is another distance, so it is never the 1,000 m best.
+        assertEquals("better", best().best.workoutId())
+        assertTrue(best().improved)
+
+        // The better time was a typing mistake. The earlier best returns.
+        val wrong = app.gym.recentActual(20).single { it.id() == "better" }
+        val fix = form(wrong)
+        fix.removeExercise(0)
+        fix.openExercise(HyroxStation.SKI.exerciseId)
+        fix.enterMeasure("6:05")
+        fix.enterMeasures(MeasureDraft(distance = "1000"))
+        assertTrue(fix.commitSet(false), fix.setError)
+        assertTrue(fix.saveExercise(false))
+        app.coaching.saveStrength(fix.finish("better", now(), LocalZone.SYSTEM))
+        assertEquals("first", best().best.workoutId())
+
+        // A new category, date and target replace the goal once, and change no recorded work.
+        val before = app.gym.recentActual(20)
+        val changed =
+            race.copy(
+                goal =
+                    RaceGoal(
+                        RaceDistance.HYROX,
+                        "City",
+                        today().plusWeeks(14),
+                        GoalMode.TARGET_TIME,
+                        Duration.ofMinutes(85),
+                    ),
+                hyrox = race.hyrox!!.copy(division = HyroxDivision.WOMEN_PRO),
+            )
+        season.saveRace(changed, today())
+        assertEquals(changed, SqliteSeason(app.db).season().races.single())
+        assertEquals(before, app.gym.recentActual(20))
+        // The SkiErg is the same distance in both categories, so its best still counts.
+        assertEquals("first", best().best.workoutId())
+    }
+
     /** 0.35: a race or class entered afterwards, with only what is remembered. */
     @Test
     fun aMixedWorkoutIsEnteredAfterwards() {

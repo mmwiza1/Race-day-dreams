@@ -209,6 +209,17 @@ class BlockPartsTest {
             )!!
         assertTrue("Slower than a fresh run is expected" in text)
         assertTrue(text.none(Char::isDigit), "No pace is made up: $text")
+        // The advice stays the same once the run has started.
+        val started = BlockPart(BlockPart.Kind.WORK, "run", 1, 1500)
+        fun during(vararg parts: BlockPart) =
+            MixedWorkoutGuidance.forStep(
+                BlockParts.Step(1, "run"),
+                listOf(run, lunge),
+                BlockProgress("b", 0, segments = parts.toList()),
+                emptyList(),
+            )
+        assertEquals(text, during(part, started))
+        assertEquals("Start easier than you feel able to, and hold that effort.", during(started))
         assertEquals("5:00 per km", MixedWorkoutGuidance.paceText(400.0, 120))
         assertNull(MixedWorkoutGuidance.paceText(null, 120))
     }

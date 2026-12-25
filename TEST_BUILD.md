@@ -1,3 +1,21 @@
+# 0.35.0-test1 / 52: checks on a real phone
+
+Only a person with the phone can tick these. The 0.32 to 0.34 checks below are still open.
+
+- [ ] Update over 0.34.1. Workouts, saved structures, goals, runs, climbs, races, settings and widgets are all still there.
+- [ ] Add a HYROX race. Your category's distances and weights match the official rulebook.
+- [ ] Add HYROX workouts to a programme preview. The days, stations and times suit your week and your gym.
+- [ ] Do a workout of runs and stations with the screen locked during a run. The part's time is right when you come back.
+- [ ] Take a phone call in the middle of a station, then carry on. No part is lost or added.
+- [ ] Tap "Done" with sweaty hands between a run and a station. The buttons are easy to hit.
+- [ ] Record a run with your watch during the same workout. It counts once in your week.
+- [ ] The workout appears once in your phone's health app, if you add workouts there.
+- [ ] Do a part simulation. The HYROX page shows it as practice, not as a race.
+- [ ] Type a race result, correct it, then make a backup and restore it.
+- [ ] Add the "Next HYROX session" and "HYROX this week" widget pages. They change after you finish a workout.
+- [ ] Turn on TalkBack or VoiceOver and do one run and one station.
+- [ ] Use the largest text size on the HYROX pages and during a workout. Nothing is cut off.
+
 # 0.34.1-test1 / 51: checks on a real phone
 
 Only a person with the phone can tick these. The 0.32 to 0.34 checks below are still open.

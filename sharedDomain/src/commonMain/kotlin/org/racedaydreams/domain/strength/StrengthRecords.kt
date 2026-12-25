@@ -231,8 +231,13 @@ object StrengthRecords {
                         fixed(Kind.FASTEST_DISTANCE, seconds.toDouble(), metres, null)
                     if ((load ?: 0.0) > 0) fixed(Kind.LOAD_FOR_DISTANCE, load!!, metres, null)
                 }
-                if (machine && metres != null && set.durationSeconds() != null)
+                if (machine && metres != null && set.durationSeconds() != null) {
                     fixed(Kind.DISTANCE_IN_TIME, metres, null, seconds)
+                    // 0.35: 1,000 m in 5:20 is the same result whichever was typed first. Other
+                    // distances are where the clock happened to stop.
+                    if (metres > 0 && metres % 500 == 0.0)
+                        fixed(Kind.FASTEST_DISTANCE, seconds!!.toDouble(), metres, null)
+                }
                 if (seconds != null && set.reps() > 0 && exercise.id() == "wall-ball")
                     award(
                         result,

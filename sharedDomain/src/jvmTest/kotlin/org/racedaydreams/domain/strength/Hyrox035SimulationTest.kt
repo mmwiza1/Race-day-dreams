@@ -693,4 +693,73 @@ class Hyrox035SimulationTest {
             w.definition().title(),
         )
     }
+
+    /** Times on a development computer with three years of workouts. A phone is slower. */
+    @Test
+    fun largeHistoriesStayQuick() {
+        val p = follow(athletes[2])
+        val history =
+            (0 until 25).flatMap { n ->
+                p.history.map { s ->
+                    s.copy(
+                        id = "$n-${s.id()}",
+                        startedAt = s.startedAt().minusSeconds(n * 45L * 86400),
+                    )
+                }
+            }
+        val today = p.race.date.minusWeeks(6)
+        val known =
+            history.filter { it.startedAt().getEpochSecond() < instant(today).getEpochSecond() }
+        val base = StrengthProgrammeGenerator().generate(requestFor(today, p.race))
+        val out = StringBuilder("${known.size} workouts\n")
+        fun time(name: String, limit: Long, work: () -> Unit) {
+            repeat(5) { work() }
+            val times = (1..9).map { kotlin.system.measureNanoTime(work) / 1_000_000.0 }.sorted()
+            out.append(
+                "$name: ${"%.1f".format(times[4])} ms (slowest ${"%.1f".format(times[8])})\n"
+            )
+            assertTrue(times[4] < limit, "$name took ${times[4]} ms")
+        }
+        time("Add or update HYROX workouts", 2000) {
+            HyroxProgramme.apply(base, p.race, HyroxProgramme.Inputs(instant(today), today, known))
+        }
+        time("Assess all stations", 1000) { HyroxAssessment.of(p.race.hyrox!!, known, today) }
+        time("Overview", 1000) {
+            HyroxProgress.overview(p.race, known, base, emptySet(), today, 20.0, instant(today))
+        }
+        time("Station bests", 2000) {
+            for (station in HyroxStation.entries) HyroxBenchmarks.of(
+                station,
+                p.race.hyrox!!,
+                known,
+                instant(today),
+            )
+        }
+        File("build/hyrox035/performance.txt").writeText(out.toString())
+    }
+
+    private fun requestFor(day: LocalDate, race: SeasonRace) =
+        StrengthProgrammeGenerator.Request(
+            "timing",
+            instant(day),
+            "Gym",
+            StrengthProgramme.Settings(
+                GymProgramme.Goal.GENERAL,
+                GymProgramme.Priority.BALANCED,
+                advanced,
+                setOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY),
+                3,
+                60,
+                gym,
+            ),
+            day,
+            7,
+            null,
+            PrimaryFocus.HYBRID,
+            emptySet(),
+            race.date,
+            emptySet(),
+            emptySet(),
+            false,
+        )
 }

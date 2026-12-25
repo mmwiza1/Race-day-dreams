@@ -89,6 +89,28 @@ class TrainingWidgetIntegrationTest {
                 "Fri 25 Dec",
                 listOf(WidgetScene.Project("a", "Blue arête", "14 attempts")),
             ),
+            WidgetScene.Day(
+                listOf(
+                    lift.copy(
+                        title = "HYROX runs and stations",
+                        figure = "3 rounds",
+                        detail = "600 m runs · ~48 min",
+                        context = "Race-specific",
+                    )
+                )
+            ),
+            WidgetScene.Week(
+                WidgetSport.GYM,
+                "1",
+                "of 2",
+                "sessions",
+                "of 2",
+                1.0,
+                2.0,
+                "Race-specific",
+                "Next session on Fri",
+                "HYROX this week",
+            ),
         )
     private val race =
         WidgetScene.Race(
@@ -107,6 +129,8 @@ class TrainingWidgetIntegrationTest {
             WidgetPage.RUN_WEEK to 2,
             WidgetPage.WEEK_PLAN to 3,
             WidgetPage.CLIMB_PROGRESS to 4,
+            WidgetPage.HYROX to 5,
+            WidgetPage.HYROX_WEEK to 6,
         )
     private val day =
         WidgetSnapshot.Day(
@@ -179,6 +203,31 @@ class TrainingWidgetIntegrationTest {
             }
         }
         assertTrue(problems.joinToString("\n"), problems.isEmpty())
+    }
+
+    /** 0.35: pictures of the real widgets for review. */
+    @Test
+    fun hyroxPagesAreDrawn() {
+        val folder = java.io.File(context.filesDir, "hyrox-0.35").apply { mkdirs() }
+        instrumentation.runOnMainSync {
+            for (page in listOf(WidgetPage.HYROX, WidgetPage.HYROX_WEEK)) {
+                val setup = WidgetSetup(pages = listOf(page))
+                val (views, shown) =
+                    TrainingWidgets.preview(context, snapshot, day, setup, 324, 150, page)
+                assertEquals(page, shown.page)
+                val host = laidOut(views, 324, 150)
+                val image =
+                    android.graphics.Bitmap.createBitmap(
+                        host.width,
+                        host.height,
+                        android.graphics.Bitmap.Config.ARGB_8888,
+                    )
+                host.draw(android.graphics.Canvas(image))
+                java.io.File(folder, "40-widget-${page.name.lowercase()}.png").outputStream().use {
+                    image.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
+                }
+            }
+        }
     }
 
     @Test

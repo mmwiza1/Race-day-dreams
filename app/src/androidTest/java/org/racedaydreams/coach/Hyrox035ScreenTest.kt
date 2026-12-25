@@ -214,6 +214,75 @@ class Hyrox035ScreenTest {
     }
 
     @Test
+    fun aNewRaceAsksForItsCategoryAndWhatTheAthleteCanDo() {
+        val saved = mutableListOf<SeasonRace>()
+        val real = LocalDate.now()
+        state =
+            CoachUiState(
+                loading = false,
+                profile =
+                    UserProfile(
+                        race(98).goal,
+                        TrainingPreferences(
+                            TrainingStrategy.BALANCED,
+                            setOf(java.time.DayOfWeek.TUESDAY, java.time.DayOfWeek.SUNDAY),
+                            2,
+                            java.time.DayOfWeek.SUNDAY,
+                            emptySet(),
+                            ScheduleType.FIXED,
+                            UnitSystem.METRIC,
+                        ),
+                        false,
+                    ),
+                races = emptyList(),
+            )
+        compose.setContent {
+            RaceDayTheme(dynamicColour = false) {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    SharedRaceSeason(
+                        state,
+                        AndroidCoachCalendarDates,
+                        RaceSeasonActions(
+                            { "new" },
+                            { race, done, _ ->
+                                saved += race
+                                done()
+                            },
+                            {},
+                            {},
+                            {},
+                        ),
+                        {},
+                        {},
+                    ) { label, value, change ->
+                        CoachTextInput(label, value, change)
+                    }
+                }
+            }
+        }
+        compose.onAllNodesWithText("Add a race").onLast().performScrollTo().performClick()
+        compose.onAllNodesWithText("HYROX").onFirst().performScrollTo().performClick()
+        compose.onNodeWithText("Race date").performScrollTo().performTextInput("${real.plusWeeks(14)}")
+        capture("10-race-goal")
+        // Saving without a category explains what is missing.
+        compose.onNodeWithText("Save race").performScrollTo().performClick()
+        see("Choose your category").assertIsDisplayed()
+        assertTrue(saved.isEmpty())
+        compose.onNodeWithText("Women", substring = false).performScrollTo().performClick()
+        // The message goes once the category is chosen.
+        compose.onAllNodesWithText("Choose your category.").assertCountEquals(0)
+        capture("11-category")
+        compose.onNodeWithText("Minutes for a gym session").performScrollTo()
+        capture("12-assessment")
+        compose.onNodeWithText("Save race").performScrollTo()
+        capture("13-feasibility")
+        compose.onNodeWithText("Save race").performClick()
+        compose.waitForIdle()
+        assertEquals(HyroxDivision.WOMEN, saved.single().hyrox!!.division)
+        assertEquals(HyroxStandards.SEASON_2026_27.id, saved.single().hyrox!!.standardId)
+    }
+
+    @Test
     fun aResultIsTypedCheckedSavedAndCorrected() {
         show(race(-1))
         compose.onNodeWithTag("hyrox-page-PRACTICE").assertDoesNotExist()

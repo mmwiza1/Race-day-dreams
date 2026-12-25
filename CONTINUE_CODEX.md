@@ -24,6 +24,10 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 
 - Authorised by the owner (25 December 2026): 19A–19H, then merge and publish 0.35.0-test1 / 52. Branch `feature/0.35-hyrox`.
 - Start with `docs/hyrox-0.35/19A-RESEARCH-AND-POLICY.md` and `IMPLEMENTATION_PLAN.md`, which holds the state of each part.
+- 19A–19G are complete. 19H: local checks are done (`19H-VALIDATION.md`, `19H-SIMULATIONS.md`) and the version is set. Next: full run on PR #107,
+  merge, verify the published files, then `docs/hyrox-0.35/PUBLICATION_EVIDENCE.md`.
+- One season, programme, workout store, best engine and run recorder. HYROX reads them; do not add a second of any.
+- After 0.35 the owner plans a full product audit: `docs/hyrox-0.35/NEXT_AUDIT.md`. **Do not start it without an instruction.**
 - Mark the PR ready **before** the final push, or only the reduced checks run.
 - Installing on an emulator without hardware acceleration can take over ten minutes. Confirm the installed file is the new one before trusting a result.
 
