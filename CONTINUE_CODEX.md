@@ -20,12 +20,11 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.35 HYROX in progress
+## Current checkpoint — 0.35.0-test1 / 52 published
 
-- Authorised by the owner (25 December 2026): 19A–19H, then merge and publish 0.35.0-test1 / 52. Branch `feature/0.35-hyrox`.
-- Start with `docs/hyrox-0.35/19A-RESEARCH-AND-POLICY.md` and `IMPLEMENTATION_PLAN.md`, which holds the state of each part.
-- 19A–19G are complete. 19H: local checks are done (`19H-VALIDATION.md`, `19H-SIMULATIONS.md`) and the version is set. Next: full run on PR #107,
-  merge, verify the published files, then `docs/hyrox-0.35/PUBLICATION_EVIDENCE.md`.
+- HYROX competition coaching, 19A–19H, is complete. PRs #107 and #108, release commit `b52f5b550`, built from `a080a7e6a`.
+- Start with `docs/hyrox-0.35/`: `19A-RESEARCH-AND-POLICY.md`, `IMPLEMENTATION_PLAN.md`, `19H-SIMULATIONS.md`, `19H-VALIDATION.md` and
+  `PUBLICATION_EVIDENCE.md`. Nothing further is authorised.
 - One season, programme, workout store, best engine and run recorder. HYROX reads them; do not add a second of any.
 - After 0.35 the owner plans a full product audit: `docs/hyrox-0.35/NEXT_AUDIT.md`. **Do not start it without an instruction.**
 - Shared *tests* must also compile for iPhone: use `Offsets.ofTotalSeconds(0)`, never `ZoneOffset.UTC`, which only exists on Android. Type-check
@@ -36,6 +35,7 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 - A change of database or backup version needs the Android tests in `org.racedaydreams.data` and `portability` run locally first. The shared
   tests do not use Android's `BackupManager`.
 - Mark the PR ready **before** the final push, or only the reduced checks run.
+- Run the promotion rehearsal only after the whole Android run is complete, or it reports "nothing reusable".
 - Installing on an emulator without hardware acceleration can take over ten minutes. Confirm the installed file is the new one before trusting a result.
 
 ## Previous checkpoint — 0.34.1-test1 / 51 published

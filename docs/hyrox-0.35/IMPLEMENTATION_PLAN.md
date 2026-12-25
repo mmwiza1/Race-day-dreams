@@ -14,7 +14,7 @@ Baseline: published 0.34.1-test1 / 51, built from `c17c8aa6f`; `main` at `6e6ab1
 | 19E | Runs and stations in one workout | Done: `BlockParts`, live parts, past entry, totals, health export |
 | 19F | Simulations, pacing, time plan, taper, recovery | Done in the domain and the programme. Its screens come with 19G |
 | 19G | Progress, results, race day, widgets | Done: `HyroxProgress`, `HyroxResults`, the race's HYROX screen, two widget pages |
-| 19H | Simulations, checks, signed 51 to 52, merge, publish | Local checks done: `19H-SIMULATIONS.md`, `19H-VALIDATION.md`. Next: full run, merge, publish |
+| 19H | Simulations, checks, signed 51 to 52, merge, publish | Done and published: `19H-SIMULATIONS.md`, `19H-VALIDATION.md`, `PUBLICATION_EVIDENCE.md` |
 
 ## 19B notes
 
