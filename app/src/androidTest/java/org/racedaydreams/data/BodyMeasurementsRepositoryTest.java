@@ -172,7 +172,7 @@ public final class BodyMeasurementsRepositoryTest extends AndroidTestCase {
         assertTrue(body.heights(20, 0).isEmpty());
         assertEquals(BodyMeasurementsRepository.Preferences.defaults(), body.preferences());
         assertEquals(Immutable.list(w), body.weights());
-        var future = new JSONObject(envelope.toString()).put("version", 17);
+        var future = new JSONObject(envelope.toString()).put("version", BackupManager.VERSION + 1);
         try {
             manager.restoreFrom(
                     new java.io.ByteArrayInputStream(
