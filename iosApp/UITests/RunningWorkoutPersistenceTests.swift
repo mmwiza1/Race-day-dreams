@@ -367,6 +367,15 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
             let sheetHeader = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.09))
             let belowSheet = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.84))
             sheetHeader.press(forDuration: 0.05, thenDragTo: belowSheet)
+            // A loaded CI simulator can ignore the drag and leave the picker open (PR run 51823608168).
+            // Drag again only while it is still open; the cancelled message itself is still required.
+            let cancelled = control("GPX export cancelled.", in: app)
+            var retries = 0
+            while !cancelled.waitForExistence(timeout: 20) && retries < 2 {
+                guard control("Save", in: app).exists else { break }
+                sheetHeader.press(forDuration: 0.05, thenDragTo: belowSheet)
+                retries += 1
+            }
         }
         XCTAssertTrue(control("GPX export cancelled.", in: app).waitForExistence(timeout: 20))
 

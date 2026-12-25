@@ -92,9 +92,54 @@ class UpgradeSnapshotTest(unittest.TestCase):
         db.close()
 
     def test_a_changed_shared_table_is_refused(self):
-        seed = self.database('seed', self.GOAL.replace('TEXT', 'TEXT, extra TEXT'), version=21)
+        published = self.database('published', self.GOAL)
+        changes = {
+            'type': self.GOAL.replace('race_date TEXT', 'race_date BLOB'),
+            'renamed': self.GOAL.replace('race_date', 'day'),
+            'middle': self.GOAL.replace('race_date', 'extra TEXT, race_date'),
+            'removed': 'CREATE TABLE race_goal (user_id INTEGER PRIMARY KEY)',
+        }
+        for name, statement in changes.items():
+            with self.subTest(name), self.assertRaises(SystemExit):
+                snapshot.match_schema(self.database(name, statement, version=21), published)
+
+    def test_a_table_that_gained_a_column_is_rebuilt_as_published(self):
+        index = "CREATE UNIQUE INDEX one_a_day ON season_races(race_date) WHERE id <> 'a  b'"
+        published = self.database('published', self.SEASON, index)
+        seed = self.database(
+            'seed', self.SEASON.replace('race_date TEXT', 'race_date TEXT, hyrox TEXT'), index,
+            "INSERT INTO season_races VALUES ('a', '2027-02-10', NULL)",
+            "INSERT INTO season_races VALUES ('h', '2027-03-10', '{}')", version=21,
+        )
+        snapshot.match_schema(seed, published)
+        with sqlite3.connect(seed / 'databases' / 'coach.db') as db:
+            self.assertEqual([('a', '2027-02-10')], db.execute('SELECT * FROM season_races').fetchall())
+            self.assertIn((index,), db.execute('SELECT sql FROM sqlite_master').fetchall())
+            with self.assertRaises(sqlite3.IntegrityError):
+                db.execute("INSERT INTO season_races VALUES ('c', '2027-02-10')")
+
+    def test_a_gained_column_must_be_empty_in_every_existing_row(self):
+        def saved(name, columns, *rows):
+            tables = {'season_races': {'columns': columns, 'rows': [json.dumps(row) for row in rows]}}
+            path = self.root / f'{name}.json'
+            path.write_text(json.dumps({
+                'databases': {'coach.db': {'user_version': 1, 'tables': tables}},
+                'preferences': {}, 'device': {'events': [], 'others': {}}}))
+            return path
+
+        before = saved('before', ['id', 'day'], ['a', '1'])
+        snapshot.compare(before, saved('good', ['id', 'day', 'hyrox'], ['a', '1', None]), 'preserved')
+        bad = {
+            'filled': (['id', 'day', 'hyrox'], ['a', '1', '{}']),
+            'changed': (['id', 'day', 'hyrox'], ['a', '2', None]),
+            'lost': (['id', 'day', 'hyrox'],),
+            'middle': (['id', 'hyrox', 'day'], ['a', None, '1']),
+        }
+        for name, (columns, *rows) in bad.items():
+            with self.subTest(name), self.assertRaises(SystemExit):
+                snapshot.compare(before, saved(name, columns, *rows), 'preserved')
         with self.assertRaises(SystemExit):
-            snapshot.match_schema(seed, self.database('published', self.GOAL))
+            snapshot.compare(before, self.root / 'good.json', 'identical')
 
     def test_the_saved_race_must_reach_the_season_with_its_objective(self):
         columns = ['id', 'distance', 'race_name', 'race_date', 'goal_mode', 'target_seconds']

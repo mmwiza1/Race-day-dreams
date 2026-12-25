@@ -24,6 +24,19 @@ emulator, with 196 other storage, backup and screen tests. GitHub had no Mac fre
 The second run (`0dc6c67aa`) stopped its iPhone tests at compiling: two new test files used `ZoneOffset.UTC`, which only exists on Android.
 App code was not affected. All shared tests now type-check for iPhone.
 
+The third run (`388b735b1`) passed Android 9, 15 and 16 and both iPhone builds. One of 36 iPhone tests failed once: the simulator ignored
+the drag that closes Apple's Files window. The one permitted repeat passed all 36. The test now drags again if the window is still open.
+
+## The first publishing run was stopped
+
+PR #107 was merged as `8d7c1f8d0`. The signed update check then stopped the release before anything was published. 0.35 adds a `hyrox`
+column to the existing `season_races` table, and the check could only prepare 0.34.1 data when a release adds whole tables. The database
+change itself was correct. The check now also handles columns added at the end of a table: it leaves out rows that use them before the
+update, and requires them to be empty in every existing row after it. Any other change to a shared table is still refused.
+
+The full check then passed on a local Android 9 emulator with the published 0.34.1 APK and a 0.35 release build, both signed with a
+throwaway key: 257 rows, every preference and 4 diagnostic events kept.
+
 ## Tests shown to catch the fault
 
 Each of these failed on the faulty code and passes now:
