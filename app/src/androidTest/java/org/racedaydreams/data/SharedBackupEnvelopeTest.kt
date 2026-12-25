@@ -1027,7 +1027,7 @@ class SharedBackupEnvelopeTest {
     fun originalOldCurrentAndSharedExportsPassTheSameCompleteSnapshotValidator() {
         val source = repository.exportUserData()
         assertCoreCaptureMatchesOriginal(source)
-        for (version in 1..17) {
+        for (version in 1..18) {
             val data = JSONObject(source.toString())
             for ((section, minimum) in introduced) if (version < minimum) data.remove(section)
             val bytes = envelope(data, version)

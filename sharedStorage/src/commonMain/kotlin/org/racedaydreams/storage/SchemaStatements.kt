@@ -156,5 +156,12 @@ internal object SchemaStatements {
             listOf(
                 "CREATE TABLE workout_structures (id TEXT PRIMARY KEY NOT NULL, payload TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 262144))"
             ),
+            listOf(
+                "CREATE TABLE season_races_next (id TEXT PRIMARY KEY NOT NULL, distance TEXT NOT NULL CHECK(distance IN ('FIVE_K','TEN_K','HALF_MARATHON','MARATHON','HYROX')), race_name TEXT NOT NULL CHECK(length(race_name) <= 200), race_date TEXT NOT NULL, goal_mode TEXT NOT NULL, target_seconds INTEGER, priority TEXT NOT NULL CHECK(priority IN ('A','B','C')), state TEXT NOT NULL CHECK(state IN ('UPCOMING','COMPLETED','CANCELLED','MISSED')), activity_id TEXT, effort TEXT NOT NULL CHECK(effort IN ('UNKNOWN','EASY','HARD','VERY_HARD')), hyrox TEXT CHECK(hyrox IS NULL OR length(CAST(hyrox AS BLOB)) <= 65536), CHECK((distance='HYROX') = (hyrox IS NOT NULL)))",
+                "INSERT INTO season_races_next SELECT id,distance,race_name,race_date,goal_mode,target_seconds,priority,state,activity_id,effort,NULL FROM season_races",
+                "DROP TABLE season_races",
+                "ALTER TABLE season_races_next RENAME TO season_races",
+                "CREATE UNIQUE INDEX season_races_one_a_day ON season_races(race_date) WHERE state <> 'CANCELLED'",
+            ),
         )
 }

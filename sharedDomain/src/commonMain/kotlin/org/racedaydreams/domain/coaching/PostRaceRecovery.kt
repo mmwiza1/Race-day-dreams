@@ -38,6 +38,8 @@ object PostRaceRecovery {
             RaceDistance.HALF_MARATHON -> Window(7, 10, 8.0, 12.0)
             RaceDistance.TEN_K -> Window(5, 5, 8.0, 12.0)
             RaceDistance.FIVE_K -> Window(3, 3, 8.0, 12.0)
+            // 0.35: no HYROX recovery time has been established; between a 10K and a half.
+            RaceDistance.HYROX -> Window(5, 7, 8.0, 12.0)
             RaceDistance.GENERAL_FITNESS -> null
         }
 

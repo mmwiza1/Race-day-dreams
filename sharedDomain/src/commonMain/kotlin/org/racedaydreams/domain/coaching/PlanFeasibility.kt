@@ -91,6 +91,7 @@ object PlanFeasibility {
     private fun reference(distance: RaceDistance): Reference? =
         when (distance) {
             RaceDistance.FIVE_K -> Reference(4.0, 0.0, 12.0, 0, "about 4–8 km", 6)
+            RaceDistance.HYROX -> Reference(8.0, 5.0, 20.0, 20, "about 8–14 km", 8)
             RaceDistance.TEN_K -> Reference(8.0, 5.0, 20.0, 20, "about 8–14 km", 8)
             RaceDistance.HALF_MARATHON -> Reference(15.0, 10.0, 28.0, 60, "about 16–19 km", 12)
             RaceDistance.MARATHON -> Reference(26.0, 20.0, 40.0, 120, "about 26–32 km", 16)
@@ -112,7 +113,9 @@ object PlanFeasibility {
     ): Assessment? {
         val race = goal.raceDate() ?: return null
         val ref = reference(goal.distance()) ?: return null
-        val label = goal.distance().label()
+        // 0.35: this looks at running only. HyroxFeasibility looks at the stations and the target.
+        val hyrox = goal.distance() == RaceDistance.HYROX
+        val label = if (hyrox) "HYROX race's running" else goal.distance().label()
         // 0.30: in a season with several races, only training before this one prepares for it.
         val training =
             plan.workouts().filter {
@@ -205,7 +208,7 @@ object PlanFeasibility {
         // realistic.
         var targetUnsupported = false
         val target = goal.targetTime()
-        if (goal.mode() == GoalMode.TARGET_TIME && target != null) {
+        if (goal.mode() == GoalMode.TARGET_TIME && target != null && !hyrox) {
             val predicted = predictedSeconds(baseline, goal.distance().kilometres())
             val targetSeconds = target.getSeconds().toDouble()
             if (predicted == null) {
@@ -286,7 +289,8 @@ object PlanFeasibility {
         when (distance) {
             RaceDistance.MARATHON -> RaceDistance.HALF_MARATHON
             RaceDistance.HALF_MARATHON -> RaceDistance.TEN_K
-            RaceDistance.TEN_K -> RaceDistance.FIVE_K
+            RaceDistance.TEN_K,
+            RaceDistance.HYROX -> RaceDistance.FIVE_K
             else -> null
         }
 

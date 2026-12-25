@@ -40,6 +40,7 @@ class SupportStore(context:Context) {
         val workout=version.plan().workouts().first{it.id()==workoutId}
         val race=workout.category()==org.racedaydreams.domain.WorkoutCategory.RACE
         val goal=version.goalFor(workout,org.racedaydreams.storage.SqliteSeason(AndroidSqlConnection{db}).season().races)
+        require(!race||goal.distance()!=org.racedaydreams.domain.RaceDistance.HYROX){"A HYROX race is not recorded as a run."}
         val steps=if(race)org.racedaydreams.domain.race.RaceStrategyEngine.create(goal.distance().kilometres()*1000,goal.targetTime()?.seconds,hilly).map{stage->WorkoutExecutionEngine.Step(stage.guidance(),WorkoutSegment.Kind.RUN,stage.to()-stage.from(),null,stage.fastPace(),stage.slowPace(),null)}else WorkoutExecutionEngine.from(workout)
         val rows=JSONArray();steps.forEach{rows.put(step(it))}
         val j=JSONObject().put("version",1).put("mode",if(race)"race"else"workout").put("planVersion",versionId).put("workoutId",workoutId).put("workout",FeatureJson.planned(workout)).put("steps",rows).put("goalMetres",goal.distance().kilometres()*1000).put("raceName",goal.raceName()).put("targetSeconds",goal.targetTime()?.seconds as Any?).put("hilly",hilly)

@@ -105,6 +105,7 @@ object SeasonArchiveJson {
         put("state", value.state.name)
         put("activityId", nullable(value.activityId))
         put("effort", value.effort.name)
+        value.hyrox?.let { put("hyrox", HyroxRaceJson.element(it)) }
     }
 
     private fun race(r: JsonObject): SeasonRace {
@@ -120,6 +121,7 @@ object SeasonArchiveJson {
             "state",
             "activityId",
             "effort",
+            *(if ("hyrox" in r) arrayOf("hyrox") else emptyArray()),
         )
         return SeasonRace(
             text(r, "id", 256),
@@ -134,6 +136,7 @@ object SeasonArchiveJson {
             choice<RaceState>(r, "state"),
             nullableText(r, "activityId", 1024),
             choice<RaceEffort>(r, "effort"),
+            if ("hyrox" in r) HyroxRaceJson.decode(row(r.getValue("hyrox"))) else null,
         )
     }
 

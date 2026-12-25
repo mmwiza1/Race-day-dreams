@@ -78,7 +78,7 @@ abstract class StorageContract {
     fun freshInstallationHasExactSchemaAndExplicitDefault() {
         val db = opened()
         try {
-            assertEquals(listOf(SqlValue.Integer(24)), db.query("PRAGMA user_version").single())
+            assertEquals(listOf(SqlValue.Integer(25)), db.query("PRAGMA user_version").single())
             assertEquals(
                 listOf(
                     SqlValue.Text("LAST_24_MONTHS"),
@@ -97,7 +97,7 @@ abstract class StorageContract {
 
     @Test
     fun allHistoricalUpgradesKeepExistingSettingsAndProtectedRetention() {
-        for (version in 1 until 24) {
+        for (version in 1 until 25) {
             val db = database()
             try {
                 db.execute("PRAGMA foreign_keys=ON")

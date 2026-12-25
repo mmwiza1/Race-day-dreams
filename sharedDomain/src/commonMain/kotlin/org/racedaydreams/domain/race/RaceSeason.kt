@@ -2,6 +2,7 @@ package org.racedaydreams.domain.race
 
 import org.racedaydreams.domain.RaceDistance
 import org.racedaydreams.domain.RaceGoal
+import org.racedaydreams.domain.hyrox.HyroxRace
 import org.racedaydreams.domain.time.LocalDate
 
 /**
@@ -41,8 +42,13 @@ data class SeasonRace(
     val state: RaceState = RaceState.UPCOMING,
     val activityId: String? = null,
     val effort: RaceEffort = RaceEffort.UNKNOWN,
+    /** 0.35: division, rules, preparation and result of a HYROX race; null for a running race. */
+    val hyrox: HyroxRace? = null,
 ) {
     init {
+        require((goal.distance() == RaceDistance.HYROX) == (hyrox != null)) {
+            "Only a HYROX race has a division, and it always needs one."
+        }
         require(id.isNotBlank() && id.length <= 200) { "Check the race." }
         require(goal.raceDate() != null && goal.distance() != RaceDistance.GENERAL_FITNESS) {
             "Choose a race distance and date."
@@ -52,6 +58,9 @@ data class SeasonRace(
         ) {
             "Only a completed race has a result."
         }
+        require(state == RaceState.COMPLETED || hyrox?.result == null) {
+            "Only a completed race has a result."
+        }
     }
 
     val date: LocalDate
@@ -59,6 +68,10 @@ data class SeasonRace(
 
     val distance: RaceDistance
         get() = goal.distance()
+
+    /** Changes the goal; HYROX details stay only while it is still a HYROX race. */
+    fun withGoal(goal: RaceGoal): SeasonRace =
+        copy(goal = goal, hyrox = hyrox.takeIf { goal.distance() == RaceDistance.HYROX })
 
     /** The runner's name for it, or the distance. */
     val title: String

@@ -120,9 +120,15 @@ fun SharedPlannedWorkoutScreen(
                     state.activities.none { it.plannedWorkoutId() == workout.id() }
             )
                 PlannedRecovery(state, workout, dates.today(), runningPlan::chooseEasy)
-            HeroPrimaryAction(Discipline.RUNNING, "Start with Live Coach") {
-                startRun(version.id(), workout.id())
-            }
+            // Phones are not allowed during a HYROX race, and its stations are not a run.
+            if (goal.distance() == RaceDistance.HYROX && workout.category() == WorkoutCategory.RACE)
+                QuietNote(
+                    "Your race. Open Race Day for the plan; phones are not allowed on the course."
+                )
+            else
+                HeroPrimaryAction(Discipline.RUNNING, "Start with Live Coach") {
+                    startRun(version.id(), workout.id())
+                }
             val warm =
                 org.racedaydreams.domain.support.RunningRoutines.warmup(
                     workout.category(),

@@ -9,6 +9,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.racedaydreams.coach.hyrox.HyroxRaceDay
 import org.racedaydreams.domain.PaceCalculator
 import org.racedaydreams.domain.RaceGoal
 import org.racedaydreams.domain.coaching.goalFor
@@ -112,6 +113,10 @@ fun SharedRaceDay(
         ScreenHeader(Discipline.RUNNING, Glyph.FLAG, "Your race", "Race Day")
         QuietNote("Add a race with a date to prepare for an event. Recording works without a race.")
         allRaces?.let { CoachButton("Your races", it) }
+        return@CoachPage
+    }
+    selected?.hyrox?.let {
+        HyroxRaceDay(state, selected, today, dateLabel, allRaces)
         return@CoachPage
     }
     val metres = goal.distance().kilometres() * 1000

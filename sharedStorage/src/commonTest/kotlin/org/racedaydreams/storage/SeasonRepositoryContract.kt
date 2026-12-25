@@ -4,6 +4,7 @@ import kotlin.test.*
 import kotlinx.serialization.json.*
 import org.racedaydreams.domain.*
 import org.racedaydreams.domain.climbing.*
+import org.racedaydreams.domain.hyrox.*
 import org.racedaydreams.domain.race.*
 import org.racedaydreams.domain.time.*
 import org.racedaydreams.domain.wellbeing.*
@@ -77,6 +78,92 @@ abstract class SeasonRepositoryContract {
         season.deleteRace("b", today)
         assertNull(profiles.load()!!.raceGoal().raceDate())
         assertEquals(RaceDistance.HALF_MARATHON, profiles.load()!!.raceGoal().distance())
+    }
+
+    private val details =
+        HyroxRace(
+            HyroxDivision.MEN_PRO,
+            "2026-27",
+            HyroxExperience.SOME,
+            3,
+            45,
+            HyroxStation.entries.toSet() - HyroxStation.SLED_PULL,
+            mapOf(HyroxStation.ROW to StationConfidence.RACE_READY),
+            true,
+            "Away the last week of April",
+        )
+
+    @Test
+    fun aHyroxRaceKeepsItsDetailsThroughEditsResultsAndBackup() = storage { season, db ->
+        val profiles = SqliteAthleteProfile(db) { today }
+        profiles.save(profile(goal(RaceDistance.TEN_K, day(4, 18), "Run")))
+        val upcoming =
+            SeasonRace(
+                "hyrox",
+                RaceGoal(
+                    RaceDistance.HYROX,
+                    "City",
+                    day(6, 5),
+                    GoalMode.TARGET_TIME,
+                    Durations.ofSeconds(5400),
+                ),
+                RacePriority.B,
+                hyrox = details,
+            )
+        season.saveRace(upcoming, today)
+        assertEquals(upcoming, season.season().races.last())
+        // Completed with half of its splits: what is missing stays missing.
+        val done =
+            upcoming.copy(
+                state = RaceState.COMPLETED,
+                effort = RaceEffort.HARD,
+                hyrox =
+                    details.copy(
+                        result =
+                            HyroxResult(
+                                5521,
+                                mapOf(1 to 300, 8 to 390),
+                                mapOf(HyroxStation.WALL_BALL to 401),
+                                480,
+                                15,
+                                notes = "Lane 4",
+                            )
+                    ),
+            )
+        season.saveRace(done, today)
+        val saved = SeasonArchiveJson.decode(SeasonArchiveJson.element(season.snapshot()))
+        assertEquals(done, saved.races.last())
+        assertNull(saved.races.last().hyrox!!.result!!.runSeconds[2])
+        season.replaceFromBackup(saved, null)
+        assertEquals(done, season.season().races.last())
+    }
+
+    @Test
+    fun goalSetupNeverLosesOrInventsHyroxDetails() = storage { season, db ->
+        val profiles = SqliteAthleteProfile(db) { today }
+        profiles.save(profile(goal(RaceDistance.GENERAL_FITNESS, null)))
+        val race = SeasonRace("h", goal(RaceDistance.HYROX, day(6, 5)), hyrox = details)
+        season.saveRace(race, today)
+        // It becomes the goal, and saving that same setup again leaves the race as it was.
+        assertEquals(RaceDistance.HYROX, profiles.load()!!.raceGoal().distance())
+        profiles.save(profiles.load()!!)
+        assertEquals(race, season.season().races.single())
+        // Changed to a running race: the HYROX part goes with it.
+        profiles.save(profile(goal(RaceDistance.TEN_K, day(6, 5))))
+        assertNull(season.season().races.single().hyrox)
+    }
+
+    @Test
+    fun aRulebookThisVersionDoesNotKnowIsRefused() {
+        val stored = HyroxRaceJson.element(details)
+        assertEquals(details, HyroxRaceJson.decode(stored))
+        for (bad in
+            listOf(
+                stored + ("standard" to JsonPrimitive("2031-32")),
+                stored + ("division" to JsonPrimitive("RELAY")),
+                stored + ("extra" to JsonPrimitive(1)),
+                stored - "experience",
+            )) assertFails { HyroxRaceJson.decode(JsonObject(bad)) }
     }
 
     @Test
