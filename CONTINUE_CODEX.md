@@ -20,12 +20,14 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.34.1-test1 / 51, conditioning assurance
+## Current checkpoint — 0.34.1-test1 / 51 published
 
-- Branch `feature/0.34.1-conditioning-assurance`. Findings, evidence and readiness for HYROX: `docs/conditioning-0.34/ASSURANCE_0_34_1.md`.
+- PR #105, release commit `230cc2bac`, built from `c17c8aa6f`. Evidence: `docs/conditioning-0.34/PUBLICATION_EVIDENCE_0_34_1.md`.
+- Findings, evidence and readiness for HYROX: `docs/conditioning-0.34/ASSURANCE_0_34_1.md`.
 - Significant new functionality adds a journey to `CriticalJourneysTest` with real storage (AGENTS.md).
 - A block with a set length that ends early is stored as partly done, whatever the screen asks for (`GymExecutionEngine.endBlock`).
 - Unexplained: one Compose crash on an API 28 emulator while a test screen closed; see "Open technical question" in the assurance report.
+- Before the next storage change, add a structured workout and a saved structure to the signed update test's data.
 - **0.35 (HYROX) needs the owner's instruction.**
 
 ## Previous checkpoint — 0.34.0-test1 / 50 published
