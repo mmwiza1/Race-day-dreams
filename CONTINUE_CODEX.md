@@ -25,6 +25,7 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 - Branch `feature/0.34.1-conditioning-assurance`. Findings, evidence and readiness for HYROX: `docs/conditioning-0.34/ASSURANCE_0_34_1.md`.
 - Significant new functionality adds a journey to `CriticalJourneysTest` with real storage (AGENTS.md).
 - A block with a set length that ends early is stored as partly done, whatever the screen asks for (`GymExecutionEngine.endBlock`).
+- Unexplained: one Compose crash on an API 28 emulator while a test screen closed; see "Open technical question" in the assurance report.
 - **0.35 (HYROX) needs the owner's instruction.**
 
 ## Previous checkpoint — 0.34.0-test1 / 50 published

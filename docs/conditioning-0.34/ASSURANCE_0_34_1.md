@@ -190,6 +190,18 @@ summary now explains where the time went.
 - For a finished workout, recovery uses recorded sets, counted rounds and the effort given. An estimate of a timed block is used only for a
   workout still planned, never for one that is done.
 
+## Open technical question
+
+During the first emulator run (Android 9, busy computer) the app process crashed once while a Gym Now test screen was closing, inside the Compose
+library. The error that came first was not captured. The same build then passed 4 full runs, and the final build passed 4 more with
+error capture on, two of them under load. No cause was found, so this is **not fixed, only not seen again**. As a precaution the preparation panel no longer leaves
+its layout early. If it returns, look for the first exception, not the one from closing the screen.
+
+## Screenshots
+
+New or changed in `screenshots/`: 01 structures closed until opened, 02 and 05 labelled time, 11 one-tap round, 14 and 53 large text, 15 and 16 summary,
+32 to 34 per-round targets, 50 and 51 timed blocks in Gym Now, 52 and 54 a live timed block.
+
 ## Ready for HYROX?
 
 **Yes for the structure:** one workout store, one clock, blocks with whole and part rounds, machine distances and times, loads per set, repeatable
