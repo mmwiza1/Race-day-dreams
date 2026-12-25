@@ -163,23 +163,50 @@ object SessionPlan {
     }
 
     /** A ready-made arrangement of time. It never chooses exercises. */
-    enum class Preset(val label: String, val explanation: String) {
-        FIVE_BY_FIVE("Five 5-minute blocks", "Five timed blocks and an optional finisher."),
-        THREE_BY_TEN("Three 10-minute blocks", "Three timed blocks and an optional finisher."),
-        TWO_BY_FOURTEEN("Two 14-minute blocks", "Two timed blocks and an optional finisher."),
-        MIXED("14, 7, 7 and 3 minutes", "Four timed blocks of different lengths."),
-        STRENGTH("Strength and a finisher", "Sets and rest as usual, then an optional finisher."),
+    enum class Preset(
+        val label: String,
+        val explanation: String,
+        /** Minutes of each timed block; empty when the preset has none. */
+        val minutes: List<Int>,
+    ) {
+        FIVE_BY_FIVE(
+            "Five 5-minute blocks",
+            "Five timed blocks and an optional finisher.",
+            listOf(5, 5, 5, 5, 5),
+        ),
+        THREE_BY_TEN(
+            "Three 10-minute blocks",
+            "Three timed blocks and an optional finisher.",
+            listOf(10, 10, 10),
+        ),
+        TWO_BY_FOURTEEN(
+            "Two 14-minute blocks",
+            "Two timed blocks and an optional finisher.",
+            listOf(14, 14),
+        ),
+        MIXED(
+            "14, 7, 7 and 3 minutes",
+            "Four timed blocks of different lengths.",
+            listOf(14, 7, 7, 3),
+        ),
+        STRENGTH(
+            "Strength and a finisher",
+            "Sets and rest as usual, then an optional finisher.",
+            emptyList(),
+        ),
     }
 
     fun preset(preset: Preset, totalSeconds: Int?, newId: () -> String): WorkoutStructure {
-        fun timed(title: String, minutes: Int) =
-            WorkoutBlock(
-                newId(),
-                title,
-                WorkoutBlock.Kind.TIMED,
-                seconds = minutes * 60,
-                transitionSeconds = 60,
-            )
+        val timed =
+            preset.minutes.mapIndexed { index, minutes ->
+                WorkoutBlock(
+                    newId(),
+                    "Block ${index + 1}",
+                    WorkoutBlock.Kind.TIMED,
+                    seconds = minutes * 60,
+                    transitionSeconds = 60,
+                )
+            }
         fun finisher() =
             WorkoutBlock(
                 newId(),
@@ -191,13 +218,10 @@ object SessionPlan {
             )
         val blocks =
             when (preset) {
-                Preset.FIVE_BY_FIVE -> (1..5).map { timed("Block $it", 5) } + finisher()
-                Preset.THREE_BY_TEN -> (1..3).map { timed("Block $it", 10) } + finisher()
-                Preset.TWO_BY_FOURTEEN -> (1..2).map { timed("Block $it", 14) } + finisher()
-                Preset.MIXED ->
-                    listOf(14, 7, 7, 3).mapIndexed { i, minutes ->
-                        timed("Block ${i + 1}", minutes)
-                    }
+                Preset.FIVE_BY_FIVE,
+                Preset.THREE_BY_TEN,
+                Preset.TWO_BY_FOURTEEN -> timed + finisher()
+                Preset.MIXED -> timed
                 Preset.STRENGTH ->
                     listOf(
                         WorkoutBlock(
