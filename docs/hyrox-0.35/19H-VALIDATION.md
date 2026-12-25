@@ -18,6 +18,9 @@ All tests use invented data. Results of the full Android and iPhone runs, the si
 On an Android 9 emulator, the race form, programme preview, live run and station, simulation review, result form, race day and widgets were
 opened with the app's real screens, in light and dark and at 200% text for the main ones. Pictures: [screenshots](screenshots).
 
+The first full run (`5862c0c57`) failed the same 11 tests on Android 9, 15 and 16. After the fixes all 11 pass on a local Android 9
+emulator, with 196 other storage, backup and screen tests. GitHub had no Mac free for that run's iPhone tests, so they did not start.
+
 ## Tests shown to catch the fault
 
 Each of these failed on the faulty code and passes now:
