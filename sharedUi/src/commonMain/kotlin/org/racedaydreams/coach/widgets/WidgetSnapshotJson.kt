@@ -93,6 +93,7 @@ internal object WidgetSnapshotJson {
                 put("of", scene.of)
                 text("sessions", scene.sessions)
                 text("next", scene.next)
+                text("title", scene.title)
             }
             is WidgetScene.Plan -> {
                 put("kind", "plan")
@@ -245,6 +246,7 @@ internal object WidgetSnapshotJson {
                     scene.getValue("of").jsonPrimitive.double,
                     scene.text("sessions"),
                     scene.text("next"),
+                    scene.text("title"),
                 )
             "plan" ->
                 WidgetScene.Plan(

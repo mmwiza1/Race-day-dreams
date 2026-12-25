@@ -15,6 +15,8 @@ import org.racedaydreams.domain.climbing.ClimbOutcome
 import org.racedaydreams.domain.climbing.ClimbingProjectHistory
 import org.racedaydreams.domain.climbing.PlannedClimb
 import org.racedaydreams.domain.coaching.WorkoutDecision
+import org.racedaydreams.domain.hyrox.HyroxPhases
+import org.racedaydreams.domain.hyrox.isHyrox
 import org.racedaydreams.domain.presentation.CalendarData
 import org.racedaydreams.domain.race.RacePriority
 import org.racedaydreams.domain.settings.AccentColour
@@ -337,6 +339,8 @@ data class WidgetSnapshot(
                         put(WidgetPage.STRENGTH_WEEK, strengthWeek(date))
                         put(WidgetPage.CLIMB_PROGRESS, climb(date))
                         put(WidgetPage.WEEK_PLAN, plan(date))
+                        put(WidgetPage.HYROX, hyrox(date))
+                        put(WidgetPage.HYROX_WEEK, hyroxWeek(date))
                     }
                     .mapNotNull { (page, scene) -> scene?.let { page to index(it) } }
                     .toMap()
@@ -348,7 +352,8 @@ data class WidgetSnapshot(
                     left.isEmpty() -> emptyList()
                     list.size > 1 -> listOf(WidgetPage.DAY)
                     else ->
-                        listOf(
+                        listOfNotNull(
+                            WidgetPage.HYROX.takeIf { left.first().id in hyroxWorkouts },
                             when (left.first().sport) {
                                 WidgetSport.GYM -> WidgetPage.STRENGTH
                                 WidgetSport.CLIMB -> WidgetPage.CLIMB
@@ -361,7 +366,11 @@ data class WidgetSnapshot(
                 when {
                     left.isNotEmpty() -> emptyList()
                     list.isNotEmpty() ->
-                        listOf(
+                        listOfNotNull(
+                            WidgetPage.HYROX_WEEK.takeIf {
+                                lastFinished(date, list) == WidgetSport.GYM &&
+                                    list.any { it.id in hyroxWorkouts }
+                            },
                             when (lastFinished(date, list)) {
                                 WidgetSport.GYM -> WidgetPage.STRENGTH_WEEK
                                 WidgetSport.CLIMB -> WidgetPage.CLIMB_PROGRESS
@@ -543,6 +552,58 @@ data class WidgetSnapshot(
                     setText,
                     next,
                 )
+        }
+
+        /** Planned HYROX workouts, by id; empty for people without a HYROX race ahead. */
+        private val hyroxWorkouts =
+            if (season.ahead(now).none { it.isHyrox }) emptyMap()
+            else
+                state.authoredGymProgramme
+                    ?.workouts()
+                    .orEmpty()
+                    .filter { it.definition().isHyrox }
+                    .associateBy { it.id() }
+
+        private fun hyroxPhase(date: Long): String {
+            val day = CalendarDates.ofEpochDay(date)
+            val race = season.ahead(day).firstOrNull { it.isHyrox } ?: return ""
+            val start = state.authoredGymProgramme?.start() ?: return ""
+            return HyroxPhases.plan(start, race.date, race.hyrox!!.beginner, race.priority)
+                .firstOrNull { date in it.start.toEpochDay()..it.end.toEpochDay() }
+                ?.phase
+                ?.label
+                .orEmpty()
+        }
+
+        private fun hyrox(date: Long): WidgetScene.Day? =
+            ahead(date)
+                .firstOrNull { it.sport == WidgetSport.GYM && it.id in hyroxWorkouts }
+                ?.let { WidgetScene.Day(listOf(it.copy(context = hyroxPhase(it.date)))) }
+
+        private fun hyroxWeek(date: Long): WidgetScene.Week? {
+            val start = weekOf(date)
+            val planned = hyroxWorkouts.values.filter { it.date().toEpochDay() in start..start + 6 }
+            if (planned.isEmpty()) return null
+            val done = programmeSchedule(state)!!.second
+            val completed = planned.count { it.id() in done }
+            val next = ahead(date).firstOrNull { it.id in hyroxWorkouts && it.date < date + 7 }
+            return WidgetScene.Week(
+                WidgetSport.GYM,
+                "$completed",
+                "of ${planned.size}",
+                "sessions",
+                "of ${planned.size}",
+                completed.toDouble(),
+                planned.size.toDouble(),
+                hyroxPhase(date).ifEmpty { "HYROX" },
+                when {
+                    next == null -> ""
+                    next.date == date -> "Next session today"
+                    next.date == date + 1 -> "Next session tomorrow"
+                    else -> "Next session on ${WidgetDates.weekday(next.date)}"
+                },
+                WidgetPage.HYROX_WEEK.label,
+            )
         }
 
         private fun plan(date: Long): WidgetScene.Plan? {

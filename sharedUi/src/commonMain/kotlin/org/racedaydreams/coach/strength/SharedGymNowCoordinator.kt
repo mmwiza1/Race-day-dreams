@@ -2119,6 +2119,27 @@ class SharedGymNowCoordinator(
         )
     }
 
+    /**
+     * 0.35: opens a prepared workout in the builder. A draft or a live workout is never replaced.
+     */
+    fun review(definition: GymWorkoutDefinition): String? {
+        val current = mutable.value
+        if (current.busy) return "Wait a moment and try again."
+        if (current.view?.pending() != null) return "Finish or discard your open workout first."
+        if (current.builder.slots.isNotEmpty() && current.builder.savedRevision == null)
+            return "You have an unfinished workout in the builder. Finish or clear it first."
+        publishBuilder(
+            GymBuilderDraft(
+                newId(),
+                createdAt = now(),
+                title = definition.title(),
+                slots = definition.slots(),
+                structure = definition.structure(),
+            )
+        )
+        return null
+    }
+
     fun generate(request: GymNowWorkouts.Request) = command {
         generatedConditioning = null
         generatedRequest = request

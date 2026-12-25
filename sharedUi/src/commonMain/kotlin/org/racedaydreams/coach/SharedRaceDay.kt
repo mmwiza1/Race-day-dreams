@@ -105,6 +105,9 @@ fun SharedRaceDay(
     /** 0.30: the race to show; null means the next one. */
     raceId: String? = null,
     allRaces: (() -> Unit)? = null,
+    /** 0.35: what the HYROX screen can start and save. */
+    hyrox: org.racedaydreams.coach.hyrox.HyroxActions =
+        org.racedaydreams.coach.hyrox.HyroxActions(openExercise = openExercise),
 ) = CoachPage {
     val selected = raceDayRace(state, today, raceId)
     val goal = selected?.goal ?: state.profile?.raceGoal()
@@ -116,7 +119,9 @@ fun SharedRaceDay(
         return@CoachPage
     }
     selected?.hyrox?.let {
-        HyroxRaceDay(state, selected, today, dateLabel, allRaces)
+        HyroxRaceDay(state, selected, today, dateLabel, decimal, allRaces, hyrox) {
+            checklist(goal)
+        }
         return@CoachPage
     }
     val metres = goal.distance().kilometres() * 1000

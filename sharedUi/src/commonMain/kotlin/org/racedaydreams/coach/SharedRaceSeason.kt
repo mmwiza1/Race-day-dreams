@@ -172,7 +172,9 @@ fun SharedRaceSeason(
             ) {
                 past.forEach { race ->
                     ActionRow(race.title, "${dates.label(race.date)} · ${race.state.label}") {
-                        editing = race.id
+                        // A HYROX result and its splits have their own screen.
+                        if (race.isHyrox && race.state == RaceState.COMPLETED) openRaceDay(race.id)
+                        else editing = race.id
                     }
                 }
             }
@@ -284,7 +286,7 @@ private fun RaceCard(
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TextButton({ openRaceDay(race.id) }, Modifier.heightIn(min = 48.dp)) {
-                Text("Race Day plan")
+                Text(if (race.isHyrox) "HYROX plan" else "Race Day plan")
             }
             TextButton(edit, Modifier.heightIn(min = 48.dp)) { Text("Edit race") }
         }

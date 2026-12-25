@@ -295,6 +295,7 @@ internal fun IosRouteScreen(
                             openRoutine = { nav.open(IosRoute.Routine(it)) },
                             openLibrary = { nav.open(IosRoute.Exercises) },
                             recoveryCaution = state.recoverySignals?.askHowTheyFeel == true,
+                            builder = route.builder,
                         ) {
                             nav.back()
                         }
@@ -366,6 +367,7 @@ internal fun IosRouteScreen(
                 climbingGradeSystem = climbingState.gradeSystem,
                 climbingScales = climbingState.scales,
                 openBouldering = { nav.open(IosRoute.Bouldering) },
+                openRace = { nav.open(IosRoute.RaceDay(it)) },
                 openExercise = { nav.open(IosRoute.ExerciseProgress(it)) },
             ) { link ->
                 nav.open(
@@ -430,6 +432,7 @@ internal fun IosRouteScreen(
                 climbingScales = climbingState.scales,
                 openExercise = { nav.open(IosRoute.ExerciseProgress(it)) },
                 openGoal = { nav.open(IosRoute.StrengthGoal(it)) },
+                openRace = { nav.open(IosRoute.RaceDay(it)) },
             )
         }
         IosRoute.StrengthGoals ->
@@ -555,6 +558,18 @@ internal fun IosRouteScreen(
                 openExercise = { nav.open(IosRoute.ExerciseProgress(it, "Overview")) },
                 raceId = (route as? IosRoute.RaceDay)?.raceId,
                 allRaces = { nav.open(IosRoute.Races) },
+                hyrox =
+                    org.racedaydreams.coach.hyrox.HyroxActions(
+                        review = { workout ->
+                            session.gym.review(workout).also {
+                                if (it == null) nav.open(IosRoute.Gym(builder = true))
+                            }
+                        },
+                        save = { race, saved, failed ->
+                            session.services.runningPlan.saveRace(race, saved, failed)
+                        },
+                        openExercise = { nav.open(IosRoute.ExerciseProgress(it, "Overview")) },
+                    ),
                 checklist = { goal ->
                     SharedRaceChecklist(
                         goal,

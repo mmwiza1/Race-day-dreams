@@ -13,8 +13,8 @@ Baseline: published 0.34.1-test1 / 51, built from `c17c8aa6f`; `main` at `6e6ab1
 | 19D | Station coaching, substitutes, benchmarks | Done in the domain and set entry: `HyroxStationCoaching`, `HyroxBenchmarks`. Its screen comes with 19G |
 | 19E | Runs and stations in one workout | Done: `BlockParts`, live parts, past entry, totals, health export |
 | 19F | Simulations, pacing, time plan, taper, recovery | Done in the domain and the programme. Its screens come with 19G |
-| 19G | Progress, results, race day, widgets | Next |
-| 19H | Simulations, checks, signed 51 to 52, merge, publish | Update test data extended early (structured workouts and saved structures) |
+| 19G | Progress, results, race day, widgets | Done: `HyroxProgress`, `HyroxResults`, the race's HYROX screen, two widget pages |
+| 19H | **Next.** Simulations, checks, signed 51 to 52, merge, publish | Update test data extended early (structured workouts and saved structures) |
 
 ## 19B notes
 
@@ -82,3 +82,32 @@ Baseline: published 0.34.1-test1 / 51, built from `c17c8aa6f`; `main` at `6e6ab1
 - Taper: A race 14 or 7 days, B 4, C 2. Ordinary strength workouts keep exercises and weights with at most two sets each, also in the easy days
   after the race. Nothing is doubled when the plan is updated again.
 - Recovery uses the one post-race table. A HYROX counts there as a long race: harder than expected makes it longer, easy never makes it shorter.
+
+## 19G notes
+
+- A HYROX race has one screen, opened from its race card, Home's countdown, and a HYROX card on Strength and Progress. Its pages are Overview,
+  Stations, Pacing, Practice, Race day and Result. There is no new bottom tab. People without a HYROX race see none of it, also in widget settings.
+- There is no readiness score. The overview lists facts, what is unknown, and at most three priorities with the reason they exist.
+- A trend compares only the same work, weight and weight meaning. Substitutes never appear as station results.
+- Practice opens the ordinary workout builder (`SharedGymNowCoordinator.review`). It refuses when a workout is open or the builder holds unsaved
+  work. Nothing starts or is saved until the athlete does so.
+- A result is typed by the athlete. "4" is refused as unclear, empty parts stay unknown, and there is no online lookup. A correction replaces the
+  result; the category and rules version stay. Comparison with an earlier race needs the same format and the same work at all eight stations.
+- The plan beside a result is made from what was known before that race.
+- The race-day checklist for HYROX has no phone item, and the screen says the app is for before and after the race.
+- Widget pages: `HYROX` (next session with its phase) and `HYROX_WEEK` (sessions done, phase, next day). Both come from the same snapshot, without
+  extra updates. The countdown already covered HYROX races.
+- New tests: the journey `aSimulationIsReviewedAndARaceResultIsKept`, widget checks in the plan journey, shared Kotlin and Swift widget cases, and
+  `Hyrox035ScreenTest` for the real screens in light, dark and large text.
+
+## 19H notes
+
+- `Hyrox035SimulationTest` follows 14 invented athletes week by week. Each week is recorded and the plan is updated from it. It found faults that
+  tests of a single plan cannot show. All are fixed, and the test now guards them:
+  - An update started the station turns again, so a weekly update repeated the first four stations. Turns now continue from recorded workouts.
+  - Amounts never grew when the plan was updated every week. Now: one step after two weeks at an amount.
+  - One long effort, such as a simulation, moved later work up by more than a step. Now one step at most, and at most twice the largest recent work.
+  - A station that waited its turn for over four weeks counted as a training break. While station work goes on, six weeks is allowed.
+  - Home equipment often gave a workout with one exercise. Stations that nothing can stand in for no longer take a turn.
+  - A part simulation could come in the first week. It now needs four station workouts first, like a full one.
+- Substitute exercises keep their repetitions; only real stations have a ladder. The athlete can change them.

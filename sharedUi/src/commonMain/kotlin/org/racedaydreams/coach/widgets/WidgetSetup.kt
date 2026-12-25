@@ -15,6 +15,13 @@ enum class WidgetPage(val label: String) {
     RACE("Race countdown"),
     CLIMB_PROGRESS("Bouldering"),
     WEEK_PLAN("Week plan"),
+
+    /** 0.35: offered only to people with a HYROX race. */
+    HYROX("Next HYROX session"),
+    HYROX_WEEK("HYROX this week");
+
+    val hyrox: Boolean
+        get() = this == HYROX || this == HYROX_WEEK
 }
 
 enum class WidgetMode(val label: String, val explanation: String) {

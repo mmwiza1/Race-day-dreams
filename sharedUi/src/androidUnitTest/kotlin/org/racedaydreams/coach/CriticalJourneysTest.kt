@@ -9,13 +9,18 @@ import java.util.concurrent.atomic.AtomicInteger
 import kotlin.test.*
 import kotlinx.coroutines.*
 import org.racedaydreams.coach.strength.*
+import org.racedaydreams.coach.widgets.WidgetPage
+import org.racedaydreams.coach.widgets.WidgetScene
+import org.racedaydreams.coach.widgets.WidgetSnapshot
 import org.racedaydreams.domain.GoalMode
 import org.racedaydreams.domain.RaceDistance
 import org.racedaydreams.domain.RaceGoal
 import org.racedaydreams.domain.body.MassUnit
 import org.racedaydreams.domain.hyrox.*
 import org.racedaydreams.domain.presentation.WorkoutBlockText
+import org.racedaydreams.domain.race.RaceEffort
 import org.racedaydreams.domain.race.RacePriority
+import org.racedaydreams.domain.race.RaceState
 import org.racedaydreams.domain.race.SeasonRace
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.LocalZone
@@ -269,6 +274,30 @@ class CriticalJourneysTest {
         else assertTrue(row.definition().slots().all { it.target()!!.sets() <= 2 })
         settle(model) { activate(draft, "accept", {}) }
 
+        // The widgets read the accepted plan; without the race there is nothing HYROX to show.
+        fun widgets(vararg races: SeasonRace) =
+            WidgetSnapshot.build(
+                CoachUiState(
+                    loading = false,
+                    races = races.toList(),
+                    authoredGymProgramme =
+                        app.programmes.currentReference()!!.let {
+                            app.programmes.programme(it.id(), it.revision())
+                        },
+                ),
+                today().toEpochDay(),
+                "UTC",
+            )
+        val shown = widgets(race)
+        val day = shown.days.first()
+        val next = shown.scene(day, WidgetPage.HYROX) as WidgetScene.Day
+        assertEquals(ours.minBy { it.date().toEpochDay() }.id(), next.items.single().id)
+        assertTrue(next.items.single().context in HyroxPhase.entries.map { it.label })
+        val week = shown.scene(day, WidgetPage.HYROX_WEEK) as WidgetScene.Week
+        assertEquals("HYROX this week" to 0.0, week.name to week.value)
+        assertEquals(shown, WidgetSnapshot.decode(shown.encode()))
+        assertTrue(widgets().days.none { row -> row.pages.keys.any { it.hyrox } })
+
         val mixed =
             ours.first {
                 it.definition().structure()!!.blocks.single().purpose ==
@@ -313,6 +342,89 @@ class CriticalJourneysTest {
         assertEquals(listOf(stored), restored.gym.recentActual(5))
         assertEquals(race, SqliteSeason(restored.db).season().races.single())
         assertEquals(update.programme(), restored.programmes.programme(update.programme().id(), 2))
+    }
+
+    /**
+     * 0.35: the athlete's own part simulation, reviewed before it starts and never replacing other
+     * work, then the race's result, entered, corrected and restored.
+     */
+    @Test
+    fun aSimulationIsReviewedAndARaceResultIsKept() {
+        val app = App()
+        val season = SqliteSeason(app.db)
+        val race =
+            SeasonRace(
+                "race",
+                RaceGoal(RaceDistance.HYROX, "City", today().plusWeeks(5), GoalMode.FINISH, null),
+                RacePriority.A,
+                hyrox = HyroxRace.starting(HyroxDivision.MEN),
+            )
+        season.saveRace(race, today())
+        val definition =
+            HyroxSimulations.build(
+                    HyroxSimulations.Type.PART,
+                    HyroxSimulations.Setup(listOf(HyroxStation.SKI, HyroxStation.ROW), 400, .5),
+                    60,
+                    HyroxSimulations.Situation(today(), race),
+                    GymNowWorkouts.capabilities(setOf("full gym")),
+                    emptySet(),
+                    "practice",
+                    now(),
+                )
+                .definition
+        app.act { app.model.refresh() }
+        assertNull(app.model.review(definition))
+        assertEquals(definition.slots().size, app.state.builder.slots.size)
+        assertEquals(emptyList(), app.gym.recentActual(5), "Reviewing records nothing")
+        // Unsaved work in the builder is never replaced.
+        val waiting = app.state.builder
+        assertNotNull(app.model.review(definition))
+        assertEquals(waiting, app.state.builder)
+        app.act { app.model.startBuilder {} }
+        val block = app.execution.prescription()!!.structure()!!.blocks.single { it.purpose.hyrox }
+        app.open(block)
+        assertNotNull(app.model.review(definition), "A live workout is never replaced")
+        repeat(4) {
+            app.act { app.model.startPart(BlockParts.next(block, app.execution.openBlock()!!)!!) }
+            seconds += 150
+            app.act { app.model.confirmPart(app.model.readyPart()!!) }
+        }
+        app.act { app.model.endBlock(BlockOutcome.COMPLETED) }
+        app.act { app.model.finish() }
+        val stored = app.gym.recentActual(5).single()
+        val simulation = HyroxSimulations.completed(stored, race.hyrox!!)!!
+        assertEquals(HyroxSimulations.Outcome.PART, simulation.outcome)
+
+        seconds = 86400L * 36
+        val first =
+            race.copy(
+                state = RaceState.COMPLETED,
+                effort = RaceEffort.HARD,
+                hyrox =
+                    race.hyrox!!.copy(
+                        result = HyroxResults.Entry("1:30:00", List(8) { "5:10" }).result()
+                    ),
+            )
+        season.saveRace(first, today())
+        assertEquals(first, SqliteSeason(app.db).season().races.single())
+        val typed = HyroxResults.Entry.of(first.hyrox!!.result)
+        val corrected =
+            first.copy(hyrox = first.hyrox!!.copy(result = typed.copy(finish = "1:31:05").result()))
+        season.saveRace(corrected, today())
+        val kept = season.season().races.single()
+        assertEquals(5465L, kept.hyrox!!.result!!.finishSeconds)
+        assertEquals(8, kept.hyrox!!.result!!.runSeconds.size)
+        assertEquals(race.hyrox!!.standardId, kept.hyrox!!.standardId)
+        val seen = HyroxResults.analyse(kept, listOf(kept), listOf(stored))!!
+        assertEquals(stored.id(), seen.simulation!!.workoutId)
+        assertNull(seen.stations)
+
+        var bytes = ByteArray(0)
+        app.lifecycle.withApplicationBackup(now()) { bytes = it }
+        val restored = App()
+        restored.lifecycle.restoreApplication(bytes)
+        assertEquals(kept, SqliteSeason(restored.db).season().races.single())
+        assertEquals(listOf(stored), restored.gym.recentActual(5))
     }
 
     /**

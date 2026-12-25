@@ -140,6 +140,69 @@ object HyroxSimulations {
             .sortedByDescending { it.startedAt().getEpochSecond() }
             .mapNotNull { completed(it, race) }
 
+    /**
+     * The workout for one kind, to review before anything starts. [setup] belongs to a part or a
+     * whole simulation; practice and short sessions choose stations the way the programme does.
+     */
+    fun build(
+        type: Type,
+        setup: Setup?,
+        minutes: Int,
+        situation: Situation,
+        equipment: Set<ExerciseMetadata.Equipment>,
+        excluded: Set<String>,
+        id: String,
+        now: Instant,
+    ): HyroxSessions.Session {
+        val race = requireNotNull(situation.race.hyrox) { "Choose a HYROX race." }
+        val recent = situation.sessions.count { row -> row.blocks().any { it.block.purpose.hyrox } }
+        val request =
+            HyroxSessions.Request(
+                when (type) {
+                    Type.PRACTICE -> HyroxSessions.Kind.STATIONS
+                    Type.SHORT -> HyroxSessions.Kind.MIXED
+                    Type.PART -> HyroxSessions.Kind.PART
+                    Type.REDUCED,
+                    Type.FULL -> HyroxSessions.Kind.FULL
+                },
+                race,
+                HyroxPhase.SPECIFIC,
+                minutes,
+                situation.today,
+                HyroxAssessment.of(race, situation.sessions, situation.today),
+                equipment,
+                excluded,
+                // Moves on with every workout, so repeated practice covers all stations.
+                turn = recent,
+                lastTurn = lastTurns(situation),
+                runLevel = HyroxProgramme.runLevel(situation.sessions, situation.today),
+                ease = situation.tired || situation.recovering,
+                setup =
+                    when (type) {
+                        Type.PRACTICE,
+                        Type.SHORT -> null
+                        Type.FULL -> Setup(HyroxStation.entries)
+                        else -> requireNotNull(setup) { "Choose the stations." }
+                    },
+            )
+        return requireNotNull(HyroxSessions.build(id, 1, now, request)) {
+            "Nothing useful fits with this time and equipment. Choose more minutes or other stations."
+        }
+    }
+
+    /** When each station was last trained, as a turn number that [HyroxSessions.choose] reads. */
+    private fun lastTurns(s: Situation): Map<HyroxStation, Int> {
+        val order =
+            s.sessions
+                .filter { row -> row.blocks().any { it.block.purpose.hyrox } }
+                .sortedBy { it.startedAt().getEpochSecond() }
+        return order
+            .flatMapIndexed { index, row ->
+                HyroxAssessment.efforts(listOf(row)).map { it.station to index }
+            }
+            .toMap()
+    }
+
     data class Fit(
         val type: Type,
         /** Reasons to choose something smaller today. The athlete may still go ahead. */

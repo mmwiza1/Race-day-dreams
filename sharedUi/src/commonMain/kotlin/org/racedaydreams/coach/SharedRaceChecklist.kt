@@ -18,12 +18,27 @@ private val raceChecklistLabels =
         "Kit & travel arrangements",
     )
 
+/** 0.35: no phone here, because a HYROX event may not allow one on the course. */
+private val hyroxChecklistLabels =
+    listOf(
+        "Shoes with grip & socks",
+        "Registration, photo ID & start time",
+        "Clothing you have trained in",
+        "Familiar food & drink",
+        "Your event's rules on gloves, tape & chalk read",
+        "Station order & weights known",
+        "Kit & travel arrangements",
+    )
+
 @Composable
 fun SharedRaceChecklist(
     goal: RaceGoal,
     load: suspend (String) -> Boolean,
     save: suspend (String, String, Boolean) -> Unit,
 ) {
+    val labels =
+        if (goal.distance() == org.racedaydreams.domain.RaceDistance.HYROX) hyroxChecklistLabels
+        else raceChecklistLabels
     val key = "${goal.raceDate()}:${goal.raceName()}"
     val scope = rememberCoroutineScope()
     var values by remember(key) { mutableStateOf<Map<String, Boolean>?>(null) }
@@ -33,7 +48,7 @@ fun SharedRaceChecklist(
     LaunchedEffect(key, attempt) {
         error = null
         try {
-            values = raceChecklistLabels.associateWith { load("$key:$it") }
+            values = labels.associateWith { load("$key:$it") }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
@@ -54,7 +69,7 @@ fun SharedRaceChecklist(
         }
         if (saved != null)
             Column {
-                raceChecklistLabels.forEach { label ->
+                labels.forEach { label ->
                     val checked = saved[label] == true
                     CheckRow(label, checked, enabled = !busy) { selected ->
                         if (!busy) {

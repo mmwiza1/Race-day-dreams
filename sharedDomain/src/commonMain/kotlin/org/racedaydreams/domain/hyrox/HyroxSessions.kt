@@ -120,12 +120,26 @@ object HyroxDose {
         planned: Int,
         ease: Boolean,
         rounds: Int = 1,
+        /** Station work goes on, so a station that waits six weeks for its turn is not a break. */
+        training: Boolean = false,
     ): Dose {
         val ladder = ladder(state.station)
-        val recent = state.efforts.filter { today.toEpochDay() - it.date.toEpochDay() <= 28 }
+        val recent =
+            state.efforts.filter {
+                today.toEpochDay() - it.date.toEpochDay() <= if (training) 42 else 28
+            }
         val source = recent.ifEmpty { state.efforts }
-        val best = source.mapNotNull { it.work }.maxOrNull()
-        val known = best?.let { work -> ladder.indexOfLast { it <= work }.coerceAtLeast(0) }
+        // One workout, such as a simulation, moves an amount up by one step at most.
+        val known =
+            source
+                .groupBy { it.workoutId }
+                .values
+                .mapNotNull { rows -> rows.mapNotNull { it.work }.maxOrNull() }
+                .map { work -> ladder.indexOfLast { it <= work }.coerceAtLeast(0) }
+                .sortedDescending()
+                .let { steps ->
+                    if (steps.size < 2) steps.firstOrNull() else minOf(steps[0], steps[1] + 1)
+                }
         val returning = known != null && recent.isEmpty()
         val base =
             when {
@@ -134,6 +148,23 @@ object HyroxDose {
                 race.confidence[state.station] == StationConfidence.PRACTISED -> 1
                 else -> 0
             }
+        // One step after two weeks at an amount that the latest workout reached again.
+        val done = recent.groupBy { it.workoutId }.values
+        val grow =
+            known != null &&
+                recent.any {
+                    (it.work ?: 0.0) >= ladder[known] &&
+                        today.toEpochDay() - it.date.toEpochDay() >= 14
+                } &&
+                done
+                    .maxBy { rows -> rows.maxOf { it.date.toEpochDay() } }
+                    .any { (it.work ?: 0.0) >= ladder[known] }
+        // Never more than twice the work of one station in the largest recent workout, so one long
+        // effort in a simulation does not become many of them.
+        val most = done.maxOfOrNull { rows -> rows.sumOf { it.work ?: 0.0 } }
+        val careful =
+            if (most == null) ladder.lastIndex
+            else ladder.indexOfLast { it * rounds <= most * 2 }.coerceAtLeast(0)
         // The race amount in one go belongs to the race-specific phase.
         val top =
             when (phase) {
@@ -146,7 +177,8 @@ object HyroxDose {
             if (phase == HyroxPhase.TAPER) top else maxOf(top, minOf(base, ladder.lastIndex - 1))
         val whole = ladder.last() * most(state.station, race.beginner)
         val room = ladder.indexOfLast { it * rounds <= whole }.coerceAtLeast(0)
-        val step = (base + planned - if (ease) 1 else 0).coerceIn(0, minOf(ceiling, room))
+        val from = minOf(base + if (grow) 1 else 0, careful)
+        val step = (from + planned - if (ease) 1 else 0).coerceIn(0, minOf(ceiling, room))
         val target = state.prescription.loadKg
         val sessions = recent.filter { it.loadKg != null }.groupBy { it.workoutId }.values
         val latest = sessions.firstOrNull()?.mapNotNull { it.loadKg }?.maxOrNull()
@@ -222,6 +254,8 @@ object HyroxSessions {
         val strength: List<Slot> = emptyList(),
         /** The athlete's own simulation. Its length is theirs, so [minutes] does not limit it. */
         val setup: HyroxSimulations.Setup? = null,
+        /** Station workouts were done in the last two weeks. */
+        val training: Boolean = false,
     )
 
     data class Session(
@@ -252,7 +286,8 @@ object HyroxSessions {
                     "banded-row",
                     "inverted-row",
                 ),
-            HyroxStation.BURPEE_BROAD_JUMP to listOf("burpee", "squat-thrust"),
+            HyroxStation.BURPEE_BROAD_JUMP to
+                listOf("burpee", "squat-thrust", "mountain-climber", "step-jack"),
             HyroxStation.ROW to
                 listOf("ski-erg", "air-bike", "stationary-bike", "curved-treadmill", "banded-row"),
             HyroxStation.FARMERS_CARRY to listOf("suitcase-carry", "sandbag-carry", "plank"),
@@ -287,6 +322,11 @@ object HyroxSessions {
                 metadata.suitability().appropriateFor(experience)
         }
 
+    /** The stations an exercise was training: the real one, or every one it can stand in for. */
+    internal fun trained(exerciseId: String?): Set<HyroxStation> =
+        HyroxStation.of(exerciseId)?.let { setOf(it) }
+            ?: substitutes.filterValues { exerciseId in it }.keys
+
     /** Hard on the legs the day before running, or for landing. */
     val legs =
         setOf(
@@ -304,10 +344,31 @@ object HyroxSessions {
             HyroxStation.FARMERS_CARRY,
         )
 
+    private fun level(request: Request) =
+        if (request.race.beginner) GymProgramme.Experience.BEGINNER
+        else GymProgramme.Experience.INTERMEDIATE
+
     /** Stations that take turns, limiting ones first, then those longest unseen. In race order. */
     fun choose(request: Request, count: Int): List<HyroxStation> {
-        val possible =
-            HyroxStation.entries.filter { it !in request.avoid }.ifEmpty { HyroxStation.entries }
+        // What would really be trained; a station nothing can stand in for does not take a turn.
+        val trains =
+            HyroxStation.entries
+                .associateWith { station ->
+                    if (
+                        station in request.race.equipment && station.exerciseId !in request.excluded
+                    )
+                        station.exerciseId
+                    else
+                        alternatives(
+                                station,
+                                request.equipment,
+                                request.excluded + request.strength.map { it.exercise().id() },
+                                level(request),
+                            )
+                            .firstOrNull()
+                }
+                .filterValues { it != null }
+        val possible = trains.keys.filter { it !in request.avoid }.ifEmpty { trains.keys.toList() }
         // A wanted station joins every second turn, not every one.
         val order = possible.sortedBy { request.lastTurn[it] ?: -1 }
         val wanted =
@@ -315,7 +376,7 @@ object HyroxSessions {
         val chosen = mutableListOf<HyroxStation>()
         for (station in wanted + order) {
             if (chosen.size == count) break
-            if (station in chosen) continue
+            if (station in chosen || chosen.any { trains[it] == trains[station] }) continue
             // One jumping or lunging station is enough for someone new.
             if (request.race.beginner && station in impactful && chosen.any { it in impactful })
                 continue
@@ -364,6 +425,7 @@ object HyroxSessions {
                 if (request.kind == Kind.EASY) 0 else request.planned / 3,
                 request.ease || request.kind == Kind.EASY,
                 sets,
+                request.training,
             )
         val real = station in request.race.equipment && station.exerciseId !in request.excluded
         if (real) {
@@ -390,11 +452,8 @@ object HyroxSessions {
                 state.prescription.loadLabel,
             )
         }
-        val experience =
-            if (request.race.beginner) GymProgramme.Experience.BEGINNER
-            else GymProgramme.Experience.INTERMEDIATE
         val id =
-            alternatives(station, request.equipment, request.excluded + used, experience)
+            alternatives(station, request.equipment, request.excluded + used, level(request))
                 .firstOrNull() ?: return null
         val exercise = ExerciseCatalog.definition(id)!!.exercise()
         val profile = exercise.measurement()

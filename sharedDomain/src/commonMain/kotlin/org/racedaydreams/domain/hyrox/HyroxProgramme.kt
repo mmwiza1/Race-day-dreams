@@ -282,17 +282,34 @@ object HyroxProgramme {
         var kept = 0
         var blocked = 0
         var eased = 0
-        val stationWork =
-            inputs.history.count { session ->
-                session.blocks().any { it.block.purpose.hyrox } &&
-                    inputs.today.toEpochDay() -
-                        CalendarDates.atOffset(session.startedAt(), session.offset())
-                            .toEpochDay() in 0..42
-            }
         var turn = 0
         var parts = 0
+        var training = false
         var simulatedOn: LocalDate? = null
         val lastTurn = mutableMapOf<HyroxStation, Int>()
+        // The turns go on from the workouts already done, so an update never starts them again.
+        inputs.history
+            .distinctBy { it.id() }
+            .filter { session ->
+                inputs.today.toEpochDay() -
+                    CalendarDates.atOffset(session.startedAt(), session.offset()).toEpochDay() in
+                    0..42
+            }
+            .sortedBy { it.startedAt().getEpochSecond() }
+            .forEach { session ->
+                val done = session.blocks().filter { it.block.purpose.hyrox }
+                if (done.isEmpty()) return@forEach
+                val day = CalendarDates.atOffset(session.startedAt(), session.offset())
+                if (inputs.today.toEpochDay() - day.toEpochDay() <= 14) training = true
+                if (done.any { it.block.purpose == WorkoutBlock.Purpose.PART_SIMULATION }) parts++
+                if (done.any { it.block.purpose == WorkoutBlock.Purpose.FULL_SIMULATION })
+                    simulatedOn = day
+                done
+                    .flatMap { it.stations }
+                    .flatMap { HyroxSessions.trained(it.exercise().id()) }
+                    .forEach { lastTurn[it] = turn }
+                turn++
+            }
         var simulated =
             inputs.history.any { session ->
                 session.blocks().any { it.block.purpose == WorkoutBlock.Purpose.FULL_SIMULATION } &&
@@ -400,7 +417,7 @@ object HyroxProgramme {
                                 details.fullSimulation &&
                                     race.priority == RacePriority.A &&
                                     // Never the first demanding thing someone does.
-                                    turn + stationWork >= 4 &&
+                                    turn >= 4 &&
                                     !struggling &&
                                     !inputs.ease &&
                                     race.date.toEpochDay() - start.toEpochDay() >= 42 &&
@@ -417,6 +434,7 @@ object HyroxProgramme {
                                     !lighter &&
                                     !struggling &&
                                     !after &&
+                                    turn >= 4 &&
                                     settings.sessionMinutes() >= 45 &&
                                     !goals(workout) &&
                                     frequency > 1 -> HyroxSessions.Kind.PART
@@ -484,6 +502,7 @@ object HyroxProgramme {
                                 runLevel,
                                 lighter || struggling || after || inputs.ease && planned == 0,
                                 strength,
+                                training = training,
                             )
                         val revision = workout.definition().revision() + 1
                         val lifts = strength.count { it.exercise().id() in inputs.goalLifts }
@@ -544,6 +563,8 @@ object HyroxProgramme {
         if (kept > 0)
             notes +=
                 "$kept ${if (kept == 1) "workout you changed was" else "workouts you changed were"} kept."
+        if (programme.workouts().any { it.date() == race.date && it.id() !in inputs.protectedIds })
+            notes += "A strength workout falls on race day. Skip it, or move it to another day."
         if (eased > 0)
             notes +=
                 "$eased strength ${if (eased == 1) "workout has" else "workouts have"} at most two sets of each exercise, to keep you fresh for the race and to recover after it."

@@ -58,6 +58,7 @@ import org.racedaydreams.domain.UnitSystem
     climbingDraft = climbing?.draft != null,
     openExercise = { open(exerciseProgressRoute(it)) },
     openGoal = { open("strength/goal/${android.net.Uri.encode(it)}") },
+    openRace = { open("race?id=${android.net.Uri.encode(it)}") },
     gradeSystem = climbing?.gradeSystem ?: org.racedaydreams.domain.climbing.GradeSystem.V_SCALE,
     climbingScales = climbing?.scales ?: org.racedaydreams.domain.climbing.GymScales(),
 )
@@ -87,6 +88,7 @@ import org.racedaydreams.domain.UnitSystem
     climbingScales = climbing?.scales ?: org.racedaydreams.domain.climbing.GymScales(),
     openBouldering = { open("bouldering") },
     openExercise = { open(exerciseProgressRoute(it)) },
+    openRace = { open("race?id=${android.net.Uri.encode(it)}") },
 ) { link ->
     open(
         when (link) {

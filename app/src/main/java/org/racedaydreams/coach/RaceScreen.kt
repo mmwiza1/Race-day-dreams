@@ -13,6 +13,8 @@ fun RaceScreen(
     openExercise: ((String) -> Unit)? = null,
     raceId: String? = null,
     allRaces: (() -> Unit)? = null,
+    hyrox: org.racedaydreams.coach.hyrox.HyroxActions =
+        org.racedaydreams.coach.hyrox.HyroxActions(openExercise = openExercise),
 ) =
     SharedRaceDay(
         state,
@@ -28,6 +30,7 @@ fun RaceScreen(
         openExercise = openExercise,
         raceId = raceId,
         allRaces = allRaces,
+        hyrox = hyrox,
     )
 
 @Composable

@@ -140,6 +140,8 @@ object WidgetRules {
             WidgetPage.RUN_WEEK -> message("No run planned", "Open your running plan")
             WidgetPage.STRENGTH,
             WidgetPage.STRENGTH_WEEK -> message("No strength planned", "Open Strength")
+            WidgetPage.HYROX,
+            WidgetPage.HYROX_WEEK -> message("No HYROX planned", "Open Strength")
             WidgetPage.CLIMB,
             WidgetPage.CLIMB_PROGRESS -> message("No climbs yet", "Open Bouldering")
             WidgetPage.RACE ->

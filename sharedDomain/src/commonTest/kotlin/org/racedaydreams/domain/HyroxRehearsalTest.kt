@@ -393,4 +393,176 @@ class HyroxRehearsalTest {
         assertNull(guide(30, RaceEffort.HARD))
         assertNull(HyroxRecovery.after(RaceSeason(listOf(race(-3))), today, false))
     }
+
+    private val asOf = Instants.ofEpochSecond((today.toEpochDay() + 2) * 86400)
+
+    @Test
+    fun progressNamesWhatIsUnknownAndCountsOnlyWhatWasDone() {
+        val empty =
+            HyroxProgress.overview(race(60), emptyList(), null, emptySet(), today, null, asOf)
+        assertEquals(HyroxStation.entries, empty.missing)
+        assertEquals(0 to 0, empty.recorded to empty.raceWork)
+        assertNull(empty.phase)
+        assertNull(empty.difference)
+        assertEquals(3, empty.priorities.size)
+        // Today is a Monday, so a workout yesterday belongs to last week.
+        val one = simulation("a", 1)
+        val two = simulation("b", 9, HyroxStation.entries.take(4))
+        val seen =
+            HyroxProgress.overview(
+                race(60),
+                listOf(one, two, one),
+                null,
+                emptySet(),
+                today,
+                30.0,
+                asOf,
+            )
+        assertEquals(listOf(0, 0, 0, 0, 0, 1, 1, 0), seen.weeks.map { it.workouts })
+        assertEquals(8, seen.weeks[6].stations)
+        assertEquals(8000.0, seen.weeks[6].runMetres)
+        assertEquals(8 to 8, seen.recorded to seen.raceWork)
+        assertEquals(2, seen.simulations.size)
+        assertEquals(6 + 4 + 0, seen.difference!!.runs)
+        // In race week nothing new is asked for.
+        val last = HyroxProgress.overview(race(3), emptyList(), null, emptySet(), today, null, asOf)
+        assertEquals(1, last.priorities.size)
+        val past = HyroxProgress.overview(race(-3), listOf(one), null, emptySet(), today, 1.0, asOf)
+        assertEquals(emptyList(), past.priorities)
+    }
+
+    @Test
+    fun aTrendComparesOnlyTheSameWork() {
+        fun trend(vararg sessions: StrengthSession) =
+            HyroxProgress.trend(
+                HyroxAssessment.of(details, sessions.toList(), today).first {
+                    it.station == HyroxStation.SLED_PUSH
+                }
+            )
+        val before = simulation("a", 20)
+        assertNull(trend(before))
+        val faster = trend(before, simulation("b", 5, stationSeconds = 225))!!
+        assertEquals("50 m: 0:15 faster than the time before" to true, faster.text to faster.better)
+        assertNull(trend(before, simulation("b", 5, stationSeconds = 200, share = .5)))
+        assertNull(
+            trend(
+                before,
+                simulation("b", 5, stationSeconds = 200, lighter = HyroxStation.SLED_PUSH),
+            )
+        )
+    }
+
+    @Test
+    fun aTypedResultIsKeptExactlyAndNothingIsInvented() {
+        assertEquals(272, HyroxResults.parse(" 4:32 ", "Run 1"))
+        assertEquals(5107, HyroxResults.parse("1:25:07", "Finish"))
+        assertNull(HyroxResults.parse("  ", "Run 1"))
+        for (wrong in
+            listOf("4", "4:7", "4:75", "-1:20", "1:75:00", "a:10", "4:32:10:1")) assertFailsWith<
+            IllegalArgumentException
+        >(
+            wrong
+        ) {
+            HyroxResults.parse(wrong, "Run 1")
+        }
+        val entry =
+            HyroxResults.Entry(
+                "1:25:07",
+                List(8) { if (it < 3) "5:0$it" else "" },
+                List(8) { if (it == 1) "3:40" else "" },
+                notes = " Cold hall ",
+            )
+        val result = entry.result()
+        assertEquals(mapOf(1 to 300L, 2 to 301L, 3 to 302L), result.runSeconds)
+        assertEquals(mapOf(HyroxStation.SLED_PUSH to 220L), result.stationSeconds)
+        assertNull(result.totalRunSeconds)
+        assertNull(result.transitionSeconds)
+        assertEquals(entry.copy(notes = "Cold hall"), HyroxResults.Entry.of(result))
+        // Without hours it would be read as a race of 85 minutes: "85:07" is accepted, "25:07" too.
+        assertFailsWith<IllegalArgumentException> { HyroxResults.Entry("4:32").result() }
+        assertFailsWith<IllegalArgumentException> { HyroxResults.Entry().result() }
+        val stopped = HyroxResults.Entry("1:25:07", finished = false).result()
+        assertNull(stopped.finishSeconds)
+        assertFalse(stopped.finished)
+    }
+
+    @Test
+    fun aResultIsComparedWithTheTargetAndOnlyWithTheSameRace() {
+        fun done(days: Long, division: HyroxDivision, finish: Long, target: Long?, runs: Long) =
+            race(days, state = RaceState.COMPLETED)
+                .copy(
+                    id = "$days",
+                    goal =
+                        RaceGoal(
+                            RaceDistance.HYROX,
+                            "Race $days",
+                            today.plusDays(days),
+                            if (target == null) GoalMode.FINISH else GoalMode.TARGET_TIME,
+                            target?.let(Durations::ofSeconds),
+                        ),
+                    hyrox =
+                        HyroxRace.starting(division)
+                            .copy(
+                                result =
+                                    HyroxResult(
+                                        finish,
+                                        (1..8).associateWith { runs + if (it > 5) 30 else 0 },
+                                        HyroxStation.entries.associateWith { 240L },
+                                    )
+                            ),
+                )
+        val before = done(-90, HyroxDivision.WOMEN, 6000, null, 360)
+        val pro = done(-60, HyroxDivision.WOMEN_PRO, 5000, null, 300)
+        val now = done(-2, HyroxDivision.WOMEN, 5700, 5400, 330)
+        val seen = HyroxResults.analyse(now, listOf(before, pro, now), emptyList())!!
+        assertEquals(before, seen.previous)
+        assertEquals(16, seen.rows.size)
+        assertEquals(330L * 8 + 90, seen.running)
+        assertEquals(5700 - (330L * 8 + 90) - 1920, seen.transitions)
+        assertEquals(360L, seen.rows.first().previous)
+        assertTrue(seen.findings.first().startsWith("5:00 slower than your target"))
+        assertTrue(seen.findings.any { "5:00 faster than Race -90" in it })
+        assertTrue(seen.findings.any { "last three runs were 0:30 slower" in it })
+        // The plan is made from what was known before, never from this result.
+        assertEquals(HyroxTimePlan.Basis.RACE, seen.plan!!.basis)
+        assertEquals(5400L, seen.plan.parts.sumOf { it.seconds })
+        assertNull(HyroxResults.analyse(race(20), emptyList(), emptyList()))
+        val partial =
+            now.copy(hyrox = now.hyrox!!.copy(result = HyroxResult(5700, mapOf(1 to 300L))))
+        val little = HyroxResults.analyse(partial, listOf(partial), emptyList())!!
+        assertNull(little.running)
+        assertNull(little.stations)
+        assertNull(little.transitions)
+        assertTrue(little.findings.any { it.startsWith("15 parts have no time") })
+    }
+
+    @Test
+    fun everyKindOfPracticeCanBeReviewed() {
+        val situation = HyroxSimulations.Situation(today, race(60))
+        val gym = GymNowWorkouts.capabilities(setOf("full gym"))
+        fun build(type: HyroxSimulations.Type, setup: HyroxSimulations.Setup? = null) =
+            HyroxSimulations.build(type, setup, 60, situation, gym, emptySet(), "id", asOf)
+                .definition
+        fun stations(definition: GymWorkoutDefinition) =
+            definition.slots().mapNotNull { HyroxStation.of(it.exercise().id()) }
+        for (type in
+            listOf(HyroxSimulations.Type.PRACTICE, HyroxSimulations.Type.SHORT)) assertTrue(
+            stations(build(type)).isNotEmpty(),
+            type.name,
+        )
+        val chosen = listOf(HyroxStation.SKI, HyroxStation.ROW)
+        val part = build(HyroxSimulations.Type.PART, HyroxSimulations.Setup(chosen, 400, .5))
+        assertEquals(chosen, stations(part))
+        assertEquals(
+            listOf(400.0, 500.0, 400.0, 500.0),
+            part.slots().map { it.target()!!.metres() },
+        )
+        val full = build(HyroxSimulations.Type.FULL)
+        assertEquals(HyroxStation.entries.toList(), stations(full))
+        assertEquals(
+            WorkoutBlock.Purpose.FULL_SIMULATION,
+            full.structure()!!.blocks.single { it.purpose.hyrox }.purpose,
+        )
+        assertFailsWith<IllegalArgumentException> { build(HyroxSimulations.Type.PART) }
+    }
 }
