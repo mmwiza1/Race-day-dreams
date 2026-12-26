@@ -25,6 +25,30 @@
  },
  {
   "rank": 3,
+  "id": "FUNC-04",
+  "title": "On iPhone, a HYROX practice workout can never be started from Practice",
+  "kind": "Function",
+  "severity": "High",
+  "effort": "S",
+  "release": "0.35.1",
+  "depends_on": "None",
+  "athlete_impact": "The main training feature of 0.35 ends in a dead page on iPhone.",
+  "change": "Refresh when the builder opens on both platforms; add a test that starts from Practice with a new coordinator."
+ },
+ {
+  "rank": 4,
+  "id": "FUNC-05",
+  "title": "On iPhone, the widget settings are drawn on top of each other and cannot be used",
+  "kind": "Function",
+  "severity": "High",
+  "effort": "S",
+  "release": "0.35.1",
+  "depends_on": "None",
+  "athlete_impact": "Widget choice, a feature of 0.31, does not work on iPhone.",
+  "change": "Wrap both pages in the shared scrolling page; add a layout test that presses each row."
+ },
+ {
+  "rank": 5,
   "id": "NAV-01",
   "title": "Opening a planned gym workout from Calendar gives an empty past-workout form",
   "kind": "Navigation",
@@ -36,7 +60,7 @@
   "change": "Use one shared route for planned strength on both platforms, look in both programmes, and add a test for each. Fall back to the form only for a past day with no plan."
  },
  {
-  "rank": 4,
+  "rank": 6,
   "id": "FUNC-02",
   "title": "On Android, \"Create programme\" on the Strength tab opens the old six-week generator",
   "kind": "Function",
@@ -48,7 +72,19 @@
   "change": "Send every \"create\" button to the current generator. Keep old programmes readable, then retire the old generator."
  },
  {
-  "rank": 5,
+  "rank": 7,
+  "id": "UX-08",
+  "title": "On iPhone, choosing \"Train for a race\" leads to an empty Plan page and a form set to general fitness",
+  "kind": "User experience",
+  "severity": "High",
+  "effort": "M",
+  "release": "0.35.1",
+  "depends_on": "ARCH-01",
+  "athlete_impact": "A new runner's first minute on iPhone does not match their answer.",
+  "change": "Use the shared goal steps on iPhone and carry the first choice into them."
+ },
+ {
+  "rank": 8,
   "id": "COACH-05",
   "title": "Programmes largely ignore longer session lengths",
   "kind": "Coaching",
@@ -60,7 +96,7 @@
   "change": "Fill towards the asked time within safe weekly sets for the level (more exercises, warm-up, longer rest, optional conditioning), and say plainly when the app chooses to stay shorter."
  },
  {
-  "rank": 6,
+  "rank": 9,
   "id": "ARCH-02",
   "title": "Two programme generators and two programme types are both live",
   "kind": "Architecture",
@@ -72,7 +108,31 @@
   "change": "Convert old programmes into the current type once, keep the originals for history, and delete the old generator and its screens."
  },
  {
-  "rank": 7,
+  "rank": 10,
+  "id": "ACC-05",
+  "title": "On Android, the boxes for weight and repetitions have no name for a screen reader while empty",
+  "kind": "Accessibility",
+  "severity": "Medium",
+  "effort": "S",
+  "release": "0.35.1",
+  "depends_on": "None",
+  "athlete_impact": "Someone using TalkBack cannot tell which box is which. TalkBack itself was not run.",
+  "change": "Give the box a description on Android too, and check it with TalkBack."
+ },
+ {
+  "rank": 11,
+  "id": "DOC-01",
+  "title": "On iPhone, \"Privacy, safety and licences\" has no safety advice",
+  "kind": "Wording",
+  "severity": "Medium",
+  "effort": "S",
+  "release": "0.35.1",
+  "depends_on": "None",
+  "athlete_impact": "Health safety advice is missing where the page promises it.",
+  "change": "Move the text to shared code and show it on both."
+ },
+ {
+  "rank": 12,
   "id": "NAV-04",
   "title": "\"Open session\" on the Strength tab opens the whole programme, not the session",
   "kind": "Navigation",
@@ -84,9 +144,9 @@
   "change": "Link straight to the session."
  },
  {
-  "rank": 8,
+  "rank": 13,
   "id": "NAV-05",
-  "title": "Opening a recorded gym workout from Plan gives an empty form for that day",
+  "title": "Opening a recorded gym workout from Plan gives an empty form on Android and a blank page on iPhone",
   "kind": "Navigation",
   "severity": "Medium",
   "effort": "S",
@@ -96,7 +156,19 @@
   "change": "Pass the workout's identity; open its detail page."
  },
  {
-  "rank": 9,
+  "rank": 14,
+  "id": "NAV-06",
+  "title": "The Plan tab ignores an active strength programme when there is no running plan",
+  "kind": "Navigation",
+  "severity": "Medium",
+  "effort": "S",
+  "release": "0.35.1",
+  "depends_on": "None",
+  "athlete_impact": "Strength-only athletes have a tab that seems empty and offers a running plan.",
+  "change": "Draw the week when either kind of programme is active."
+ },
+ {
+  "rank": 15,
   "id": "UX-01",
   "title": "With a goal and a history but no plan, Home does not offer to create one",
   "kind": "User experience",
@@ -108,7 +180,7 @@
   "change": "Show \"Create your running plan\" when a goal exists without a plan."
  },
  {
-  "rank": 10,
+  "rank": 16,
   "id": "FUNC-01",
   "title": "HYROX cannot be chosen as the first goal",
   "kind": "Function",
@@ -120,7 +192,79 @@
   "change": "Offer HYROX in the first step and lead to the race form."
  },
  {
-  "rank": 11,
+  "rank": 17,
+  "id": "ACC-06",
+  "title": "On iPhone, many rows are read as plain text beside a button without a name",
+  "kind": "Accessibility",
+  "severity": "Medium",
+  "effort": "S",
+  "release": "0.35.2",
+  "depends_on": "None",
+  "athlete_impact": "VoiceOver users hear text that does not sound pressable. VoiceOver itself was not run.",
+  "change": "Join the texts on the button itself; test the tree on iPhone."
+ },
+ {
+  "rank": 18,
+  "id": "FUNC-06",
+  "title": "On iPhone, there is no page that lists the sessions of the active strength programme",
+  "kind": "Function",
+  "severity": "Medium",
+  "effort": "S",
+  "release": "0.35.2",
+  "depends_on": "None",
+  "athlete_impact": "An iPhone user cannot read their own programme after activating it, beyond the next session.",
+  "change": "Open the shared overview on iPhone."
+ },
+ {
+  "rank": 19,
+  "id": "FUNC-07",
+  "title": "On iPhone, a planned run cannot be moved, skipped or logged by hand",
+  "kind": "Function",
+  "severity": "Medium",
+  "effort": "S",
+  "release": "0.35.2",
+  "depends_on": "None",
+  "athlete_impact": "Missing a day cannot be put right on iPhone, so the plan stays wrong.",
+  "change": "Use the shared page on iPhone."
+ },
+ {
+  "rank": 20,
+  "id": "NAV-07",
+  "title": "Finished workouts open from some lists and not from others",
+  "kind": "Navigation",
+  "severity": "Medium",
+  "effort": "S",
+  "release": "0.35.2",
+  "depends_on": "NAV-05",
+  "athlete_impact": "People press rows that do nothing and cannot find a workout by date.",
+  "change": "One row component that always opens the workout, in date order, under \"Recorded workouts\"."
+ },
+ {
+  "rank": 21,
+  "id": "PRIV-01",
+  "title": "On iPhone, the app has no way to delete all its data",
+  "kind": "Privacy",
+  "severity": "Medium",
+  "effort": "S",
+  "release": "0.35.2",
+  "depends_on": "None",
+  "athlete_impact": "Weaker control over personal health and location data than on Android.",
+  "change": "Add the same confirmed deletion on iPhone."
+ },
+ {
+  "rank": 22,
+  "id": "UI-07",
+  "title": "Fixed links and doubled controls crowd the iPhone gym pages",
+  "kind": "User experience",
+  "severity": "Medium",
+  "effort": "S",
+  "release": "0.35.2",
+  "depends_on": "None",
+  "athlete_impact": "Less than two thirds of the page is left for logging sets.",
+  "change": "Remove the link row from working pages; keep one back control; show muscle and equipment in the picker."
+ },
+ {
+  "rank": 23,
   "id": "COACH-06",
   "title": "Few pulling choices for beginners without equipment, and 22 exercises without a substitute",
   "kind": "Coaching",
@@ -132,7 +276,7 @@
   "change": "Add a towel or table row, a band row and a prone pull, and fill the 22 gaps."
  },
  {
-  "rank": 12,
+  "rank": 24,
   "id": "UX-03",
   "title": "The same action has many names",
   "kind": "User experience",
@@ -144,7 +288,7 @@
   "change": "Agree a short word list and apply it everywhere; keep the shortcuts."
  },
  {
-  "rank": 13,
+  "rank": 25,
   "id": "UX-05",
   "title": "A goal lift that cannot be programmed is mentioned only behind \"Why this programme?\"",
   "kind": "User experience",
@@ -156,7 +300,19 @@
   "change": "Suggest equipment from recent workouts, and show a missing goal lift at the top of the preview with one button to fix it. Rename \"capabilities\"."
  },
  {
-  "rank": 14,
+  "rank": 26,
+  "id": "UX-11",
+  "title": "Programme forms ignore what the app already knows",
+  "kind": "User experience",
+  "severity": "Medium",
+  "effort": "S",
+  "release": "0.36",
+  "depends_on": "ARCH-02",
+  "athlete_impact": "An experienced athlete who presses on gets a beginner's 14-minute body-weight workout.",
+  "change": "Suggest level and equipment from recent workouts, and show that they were suggested."
+ },
+ {
+  "rank": 27,
   "id": "COACH-01",
   "title": "A hybrid athlete can be scheduled every day for months without being told there is no rest day",
   "kind": "Coaching",
@@ -168,7 +324,19 @@
   "change": "Count complete rest days across all sports; when none is left in 14 days, say so and offer to drop or merge a session. Keep it advice."
  },
  {
-  "rank": 15,
+  "rank": 28,
+  "id": "UX-02",
+  "title": "Home and the weekly review say \"Still learning your training\" however much is recorded, unless there is a running plan",
+  "kind": "User experience",
+  "severity": "Medium",
+  "effort": "S",
+  "release": "0.37",
+  "depends_on": "None",
+  "athlete_impact": "The athlete doubts that the app has their data",
+  "change": "When no run was planned, say \"No plan that week\" and describe the recorded training."
+ },
+ {
+  "rank": 29,
   "id": "COACH-02",
   "title": "Running jumps to its highest week of the season less than two weeks before the last race",
   "kind": "Coaching",
@@ -180,7 +348,7 @@
   "change": "Limit a post-race block to the earlier peak and to a bounded weekly rise from the bridge weeks; add a season test on week-to-week load."
  },
  {
-  "rank": 16,
+  "rank": 30,
   "id": "COACH-03",
   "title": "Long preparations stop building about half-way",
   "kind": "Coaching",
@@ -192,7 +360,7 @@
   "change": "Re-base the cap at each phase, or tell the athlete when a rebuild would let the plan grow; keep the weekly rise limits."
  },
  {
-  "rank": 17,
+  "rank": 31,
   "id": "UI-01",
   "title": "Some exercise pictures show shoes with marks that closely resemble a real brand's logo",
   "kind": "User experience",
@@ -204,7 +372,7 @@
   "change": "Paint out the marks in the named files and check shoes in the artwork checklist. Take legal advice before a public launch if unsure."
  },
  {
-  "rank": 18,
+  "rank": 32,
   "id": "ACC-02",
   "title": "Form errors are not marked on the field",
   "kind": "Accessibility",
@@ -216,7 +384,7 @@
   "change": "One shared field with label, unit, supporting text and error state; move forms to it in stages."
  },
  {
-  "rank": 19,
+  "rank": 33,
   "id": "ARCH-01",
   "title": "Android sets goals with an old Java view while iPhone uses the shared form",
   "kind": "Architecture",
@@ -228,7 +396,7 @@
   "change": "Use the shared form on Android and delete the Java view."
  },
  {
-  "rank": 20,
+  "rank": 34,
   "id": "ARCH-04",
   "title": "The Gym Now coordinator does too much",
   "kind": "Architecture",
@@ -240,7 +408,7 @@
   "change": "Split into suggestion, live workout and templates, with no change in behaviour."
  },
  {
-  "rank": 21,
+  "rank": 35,
   "id": "REL-03",
   "title": "Three tests or runs fail now and then for unknown reasons",
   "kind": "Reliability",
@@ -252,7 +420,7 @@
   "change": "Capture logs and a screen recording at the next failure; do not mute the tests."
  },
  {
-  "rank": 22,
+  "rank": 36,
   "id": "ARCH-03",
   "title": "Some storage rules exist twice, in Java and in shared code",
   "kind": "Architecture",
@@ -264,7 +432,7 @@
   "change": "Move one repository at a time, behind the existing upgrade fixture."
  },
  {
-  "rank": 23,
+  "rank": 37,
   "id": "INT-01",
   "title": "Runs inside mixed workouts have no GPS",
   "kind": "Longer term",
@@ -276,7 +444,31 @@
   "change": "Possible later: let a run part borrow the recorder's distance only, leaving the workout in charge. Needs battery and locked-screen proof on a phone first."
  },
  {
-  "rank": 24,
+  "rank": 38,
+  "id": "DATA-02",
+  "title": "Goal pages say effort was not recorded when repetitions in reserve were logged",
+  "kind": "Data",
+  "severity": "Low",
+  "effort": "S",
+  "release": "0.35.1",
+  "depends_on": "None",
+  "athlete_impact": "The message is untrue. Coaching itself is not affected.",
+  "change": "Use the same effort value as Progress."
+ },
+ {
+  "rank": 39,
+  "id": "UI-06",
+  "title": "Saving an empty historical personal best shows a programming message",
+  "kind": "User experience",
+  "severity": "Low",
+  "effort": "S",
+  "release": "0.35.1",
+  "depends_on": "ACC-02",
+  "athlete_impact": "Looks broken and does not say what to do.",
+  "change": "Use the shared form Android already has the parts for."
+ },
+ {
+  "rank": 40,
   "id": "UX-06",
   "title": "Home counts down to a B race before the main race",
   "kind": "User experience",
@@ -288,7 +480,7 @@
   "change": "Count down to the main race and name the next one."
  },
  {
-  "rank": 25,
+  "rank": 41,
   "id": "UX-07",
   "title": "Wording on easy and first runs does not match the run",
   "kind": "User experience",
@@ -300,7 +492,55 @@
   "change": "Show the warning only on hard days; describe strides by count; call a short first run by its purpose."
  },
  {
-  "rank": 26,
+  "rank": 42,
+  "id": "NAV-08",
+  "title": "The Strength tab does not mention an unfinished workout",
+  "kind": "Navigation",
+  "severity": "Low",
+  "effort": "S",
+  "release": "0.35.2",
+  "depends_on": "None",
+  "athlete_impact": "Someone who opens Strength may think the workout is lost.",
+  "change": "Show the same card on Strength."
+ },
+ {
+  "rank": 43,
+  "id": "PRIV-02",
+  "title": "The Android delete message leaves out much of what is deleted, and nothing says it worked",
+  "kind": "Privacy",
+  "severity": "Low",
+  "effort": "S",
+  "release": "0.35.2",
+  "depends_on": "None",
+  "athlete_impact": "People may lose more than they expected.",
+  "change": "Name every kind of data; colour Delete as a warning; return to the first page."
+ },
+ {
+  "rank": 44,
+  "id": "UI-09",
+  "title": "The iPhone Plan page repeats \"Optional movement support\" 14 times",
+  "kind": "User experience",
+  "severity": "Low",
+  "effort": "S",
+  "release": "0.35.2",
+  "depends_on": "None",
+  "athlete_impact": "Important controls are far down.",
+  "change": "Use the Android card."
+ },
+ {
+  "rank": 45,
+  "id": "UI-10",
+  "title": "iPhone shows dates, pace and distance in several styles",
+  "kind": "User experience",
+  "severity": "Low",
+  "effort": "S",
+  "release": "0.35.2",
+  "depends_on": "None",
+  "athlete_impact": "Looks inconsistent; dates can be misread.",
+  "change": "One formatter for each kind of value."
+ },
+ {
+  "rank": 46,
   "id": "UI-05",
   "title": "Page headers and main buttons differ on strength pages",
   "kind": "User experience",
@@ -312,7 +552,7 @@
   "change": "One page header and one primary button per sport."
  },
  {
-  "rank": 27,
+  "rank": 47,
   "id": "UX-04",
   "title": "Gym Now offers four ways to begin a workout before anything useful is shown",
   "kind": "User experience",
@@ -324,7 +564,7 @@
   "change": "Join the two generated choices, and hide the planned choice when no programme exists."
  },
  {
-  "rank": 28,
+  "rank": 48,
   "id": "COACH-04",
   "title": "HYROX preparation reaches only 1.2 km of running inside a workout",
   "kind": "Coaching",
@@ -336,7 +576,7 @@
   "change": "Say in the overview which kind of practice the calendar left out, and offer one longer run-and-station workout."
  },
  {
-  "rank": 29,
+  "rank": 49,
   "id": "DATA-01",
   "title": "The planned-distance percentage counts runs from before the plan existed",
   "kind": "Data",
@@ -348,7 +588,7 @@
   "change": "Count recorded distance from the plan's start date, or hide the percentage in a part week."
  },
  {
-  "rank": 30,
+  "rank": 50,
   "id": "NAV-03",
   "title": "Calendar opens on past training, not the coming days",
   "kind": "Navigation",
@@ -360,19 +600,7 @@
   "change": "Open on Week, or start the list at today. Correct the title."
  },
  {
-  "rank": 31,
-  "id": "UX-02",
-  "title": "The weekly review says \"0 of 0 planned runs\" and \"Still learning\" after a normal training week",
-  "kind": "User experience",
-  "severity": "Low",
-  "effort": "S",
-  "release": "0.37",
-  "depends_on": "None",
-  "athlete_impact": "The athlete doubts that the app has their data",
-  "change": "When no run was planned, say \"No plan that week\" and describe the recorded training."
- },
- {
-  "rank": 32,
+  "rank": 51,
   "id": "ACC-01",
   "title": "Goal set-up rows on Android are slightly under the 48 dp touch size",
   "kind": "Accessibility",
@@ -384,7 +612,7 @@
   "change": "Goes away with ARCH-01."
  },
  {
-  "rank": 33,
+  "rank": 52,
   "id": "ACC-03",
   "title": "Restoring a backup shows a bar without words",
   "kind": "Accessibility",
@@ -396,7 +624,7 @@
   "change": "Add text and an announcement."
  },
  {
-  "rank": 34,
+  "rank": 53,
   "id": "ACC-04",
   "title": "Two labels are cut off at the largest text size",
   "kind": "Accessibility",
@@ -408,7 +636,7 @@
   "change": "Let the row scroll or stack at large text."
  },
  {
-  "rank": 35,
+  "rank": 54,
   "id": "NAV-02",
   "title": "Every page is titled \"Race Day Dreams\"",
   "kind": "Navigation",
@@ -420,7 +648,7 @@
   "change": "Show the page name in the bar on sub-pages."
  },
  {
-  "rank": 36,
+  "rank": 55,
   "id": "UI-02",
   "title": "Lying Windshield Wipers shows stray selection brackets round the feet",
   "kind": "User experience",
@@ -432,7 +660,7 @@
   "change": "Repaint the picture."
  },
  {
-  "rank": 37,
+  "rank": 56,
   "id": "UI-03",
   "title": "Three pictures leave out part of the movement",
   "kind": "User experience",
@@ -444,7 +672,7 @@
   "change": "Correct when artwork is next edited."
  },
  {
-  "rank": 38,
+  "rank": 57,
   "id": "UI-04",
   "title": "Dates are entered in three different ways",
   "kind": "User experience",
@@ -456,7 +684,55 @@
   "change": "Use one shared date field with a picker."
  },
  {
-  "rank": 39,
+  "rank": 58,
+  "id": "UI-08",
+  "title": "Choice chips touch each other when they wrap, and some words break in the middle",
+  "kind": "User experience",
+  "severity": "Low",
+  "effort": "S",
+  "release": "0.38",
+  "depends_on": "None",
+  "athlete_impact": "Looks unfinished; easier to press the wrong chip.",
+  "change": "One chip group and one value box with the spacing built in."
+ },
+ {
+  "rank": 59,
+  "id": "UX-09",
+  "title": "Messages and buttons appear when there is nothing to act on",
+  "kind": "User experience",
+  "severity": "Low",
+  "effort": "S",
+  "release": "0.38",
+  "depends_on": "None",
+  "athlete_impact": "Advice becomes easier to ignore.",
+  "change": "Show each only when its condition holds."
+ },
+ {
+  "rank": 60,
+  "id": "UX-10",
+  "title": "Internal words reach the athlete",
+  "kind": "User experience",
+  "severity": "Low",
+  "effort": "S",
+  "release": "0.38",
+  "depends_on": "UX-03",
+  "athlete_impact": "Harder to understand for new users.",
+  "change": "Replace them using one word list."
+ },
+ {
+  "rank": 61,
+  "id": "UX-12",
+  "title": "A past run can be linked to a planned session on an unrelated day",
+  "kind": "User experience",
+  "severity": "Low",
+  "effort": "S",
+  "release": "0.38",
+  "depends_on": "None",
+  "athlete_impact": "Wrong links distort plan completion.",
+  "change": "Offer sessions within a day or two of the run first."
+ },
+ {
+  "rank": 62,
   "id": "ARCH-05",
   "title": "Unused entry points remain",
   "kind": "Architecture",
@@ -468,7 +744,7 @@
   "change": "Remove after one release with a check."
  },
  {
-  "rank": 40,
+  "rank": 63,
   "id": "SEC-01",
   "title": "The serialization library has a low-rated known weakness",
   "kind": "Security",
@@ -480,7 +756,7 @@
   "change": "Upgrade Kotlin and the library together in a maintenance release."
  },
  {
-  "rank": 41,
+  "rank": 64,
   "id": "FUNC-03",
   "title": "No watch app, workout videos or store listing",
   "kind": "Function",

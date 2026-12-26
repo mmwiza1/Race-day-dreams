@@ -21,6 +21,13 @@ def adb(*a, binary=False):
 def tree():
     for _ in range(4):
         x = adb("exec-out", "sh", "-c", "uiautomator dump /sdcard/u.xml >/dev/null 2>&1; cat /sdcard/u.xml; rm -f /sdcard/u.xml")
+        if "Pixel Launcher isn" in x and 'text="Wait"' in x:  # the emulator's home screen hung; a hang of the app itself is never dismissed
+            b = re.search(r'text="Wait".*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
+            a = list(map(int, b.groups()))
+            print("NOTE dismissed the emulator launcher's hang message")
+            adb("shell", "input", "tap", str((a[0] + a[2]) // 2), str((a[1] + a[3]) // 2))
+            time.sleep(3)
+            continue
         if "<hierarchy" in x:
             return x[x.index("<hierarchy"):]
         time.sleep(1.5)

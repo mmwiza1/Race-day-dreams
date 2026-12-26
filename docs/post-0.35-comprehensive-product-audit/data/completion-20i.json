@@ -19,7 +19,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a 51948764204/walk-ios-n",
   "states": "",
   "remaining": ""
  },
@@ -43,7 +43,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a 51948764204/walk-ios-n",
   "states": "",
   "remaining": ""
  },
@@ -115,7 +115,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a 51948764204/walk-ios-n",
   "states": "",
   "remaining": ""
  },
@@ -198,8 +198,8 @@
   "platform": "Android",
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
-  "evidence_20i": "Not needed",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51944172522/walk-android-run3",
   "states": "",
   "remaining": ""
  },
@@ -223,7 +223,7 @@
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51938696652/walk-android-start 51940010307/walk-android-gym 51940010307/walk-android-other 51940010307/walk-android-programme 51940010307/walk-android-run 51940010307/walk-android-start 51942294257/walk-android-deep 51942294257/walk-android-lengths 51942294257/walk-android-programme",
+  "walks": "51938696652/walk-android-start 51940010307/walk-android-gym 51940010307/walk-android-other 51940010307/walk-android-programme 51940010307/walk-android-run 51940010307/walk-android-start 51942294257/walk-android-deep 51942294257/walk-android-gym2 51942294257/walk-android-lengths 51942294257/walk-android-programme 51944172522/walk-android-live3 51944172522/walk-android-run3 51945096031/walk-android-extra4 51945096031/walk-android-prog4 51945668528/walk-android-fix5 51948764204/walk-android-last6 51949722423/walk-android-run7 51951362213/walk-android-close8 51952472837/walk-android-end9",
   "states": "",
   "remaining": ""
  },
@@ -235,7 +235,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a 51936890193/walk-ios-b 51942294257/walk-ios-d",
+  "walks": "51936890193/walk-ios-a 51936890193/walk-ios-b 51942294257/walk-ios-a 51942294257/walk-ios-b 51942294257/walk-ios-d 51942294257/walk-ios-e 51945668528/walk-ios-j 51945668528/walk-ios-k 51948764204/walk-ios-m 51948764204/walk-ios-n 51951203450/walk-ios-o",
   "states": "",
   "remaining": ""
  },
@@ -247,7 +247,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-run",
+  "walks": "51940010307/walk-android-run 51944172522/walk-android-run3",
   "states": "",
   "remaining": ""
  },
@@ -259,7 +259,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-b",
+  "walks": "51936890193/walk-ios-b 51942294257/walk-ios-b 51945668528/walk-ios-j",
   "states": "",
   "remaining": ""
  },
@@ -271,7 +271,7 @@
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-run",
+  "walks": "51940010307/walk-android-run 51944172522/walk-android-run3",
   "states": "",
   "remaining": ""
  },
@@ -283,7 +283,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-b",
+  "walks": "51936890193/walk-ios-b 51942294257/walk-ios-b 51945668528/walk-ios-j",
   "states": "",
   "remaining": ""
  },
@@ -319,7 +319,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-run",
+  "walks": "51940010307/walk-android-run 51944172522/walk-android-run3",
   "states": "",
   "remaining": ""
  },
@@ -331,7 +331,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-b",
+  "walks": "51936890193/walk-ios-b 51942294257/walk-ios-b 51945668528/walk-ios-j",
   "states": "",
   "remaining": ""
  },
@@ -343,7 +343,7 @@
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51938696652/walk-android-start 51940010307/walk-android-run 51940010307/walk-android-start 51942294257/walk-android-deep 51942294257/walk-android-programme",
+  "walks": "51938696652/walk-android-start 51940010307/walk-android-run 51940010307/walk-android-start 51942294257/walk-android-deep 51942294257/walk-android-programme 51944172522/walk-android-run3 51945096031/walk-android-prog4 51945668528/walk-android-fix5 51948764204/walk-android-last6 51949722423/walk-android-run7 51951362213/walk-android-close8",
   "states": "",
   "remaining": ""
  },
@@ -355,7 +355,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a 51936890193/walk-ios-b 51942294257/walk-ios-d",
+  "walks": "51936890193/walk-ios-a 51936890193/walk-ios-b 51942294257/walk-ios-a 51942294257/walk-ios-b 51942294257/walk-ios-d 51942294257/walk-ios-e 51945668528/walk-ios-j 51945668528/walk-ios-k 51948764204/walk-ios-m 51948764204/walk-ios-n 51951203450/walk-ios-o",
   "states": "",
   "remaining": ""
  },
@@ -367,7 +367,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-run",
+  "walks": "51940010307/walk-android-run 51944172522/walk-android-run3",
   "states": "",
   "remaining": ""
  },
@@ -379,7 +379,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-b",
+  "walks": "51936890193/walk-ios-b 51942294257/walk-ios-b 51945668528/walk-ios-j",
   "states": "",
   "remaining": ""
  },
@@ -415,7 +415,7 @@
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-run",
+  "walks": "51940010307/walk-android-run 51944172522/walk-android-run3",
   "states": "",
   "remaining": ""
  },
@@ -426,8 +426,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-b 51945668528/walk-ios-j",
   "states": "",
   "remaining": ""
  },
@@ -438,8 +438,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51944172522/walk-android-run3",
   "states": "",
   "remaining": ""
  },
@@ -450,8 +450,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-b 51945668528/walk-ios-j",
   "states": "",
   "remaining": ""
  },
@@ -463,7 +463,7 @@
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51938696652/walk-android-start 51940010307/walk-android-other 51940010307/walk-android-run 51940010307/walk-android-start 51942294257/walk-android-deep",
+  "walks": "51938696652/walk-android-start 51940010307/walk-android-other 51940010307/walk-android-run 51940010307/walk-android-start 51942294257/walk-android-deep 51944172522/walk-android-run3 51945096031/walk-android-prog4 51951362213/walk-android-close8",
   "states": "",
   "remaining": ""
  },
@@ -475,7 +475,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a 51936890193/walk-ios-b",
+  "walks": "51936890193/walk-ios-a 51936890193/walk-ios-b 51942294257/walk-ios-a 51942294257/walk-ios-b 51942294257/walk-ios-e 51945668528/walk-ios-j 51945668528/walk-ios-k 51948764204/walk-ios-m 51948764204/walk-ios-n 51951203450/walk-ios-o",
   "states": "",
   "remaining": ""
  },
@@ -499,7 +499,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a",
   "states": "",
   "remaining": ""
  },
@@ -523,7 +523,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a",
   "states": "",
   "remaining": ""
  },
@@ -535,7 +535,7 @@
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-other",
+  "walks": "51940010307/walk-android-other 51945096031/walk-android-prog4 51951362213/walk-android-close8",
   "states": "",
   "remaining": ""
  },
@@ -559,7 +559,7 @@
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-run",
+  "walks": "51940010307/walk-android-run 51944172522/walk-android-run3 51948764204/walk-android-last6 51949722423/walk-android-run7",
   "states": "",
   "remaining": ""
  },
@@ -570,8 +570,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-b 51945668528/walk-ios-j 51948764204/walk-ios-m 51951203450/walk-ios-o",
   "states": "",
   "remaining": ""
  },
@@ -583,7 +583,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-run",
+  "walks": "51940010307/walk-android-run 51944172522/walk-android-run3 51949722423/walk-android-run7",
   "states": "",
   "remaining": ""
  },
@@ -595,7 +595,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-b",
+  "walks": "51936890193/walk-ios-b 51942294257/walk-ios-b 51945668528/walk-ios-j",
   "states": "",
   "remaining": ""
  },
@@ -630,8 +630,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51948764204/walk-android-last6",
   "states": "",
   "remaining": ""
  },
@@ -642,8 +642,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51948764204/walk-ios-m 51951203450/walk-ios-o",
   "states": "",
   "remaining": ""
  },
@@ -655,7 +655,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-run",
+  "walks": "51940010307/walk-android-run 51944172522/walk-android-run3",
   "states": "",
   "remaining": ""
  },
@@ -667,7 +667,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-b",
+  "walks": "51936890193/walk-ios-b 51942294257/walk-ios-b 51945668528/walk-ios-j",
   "states": "",
   "remaining": ""
  },
@@ -691,7 +691,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a",
   "states": "",
   "remaining": ""
  },
@@ -715,7 +715,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a",
   "states": "",
   "remaining": ""
  },
@@ -739,7 +739,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a",
   "states": "",
   "remaining": ""
  },
@@ -762,8 +762,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-a",
   "states": "",
   "remaining": ""
  },
@@ -775,7 +775,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-other",
+  "walks": "51940010307/walk-android-other 51945096031/walk-android-extra4 51948764204/walk-android-last6",
   "states": "",
   "remaining": ""
  },
@@ -786,8 +786,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-a 51945096031/walk-ios-f 51945668528/walk-ios-i",
   "states": "",
   "remaining": ""
  },
@@ -810,8 +810,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-a",
   "states": "",
   "remaining": ""
  },
@@ -822,8 +822,8 @@
   "platform": "Android",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51945096031/walk-android-extra4",
   "states": "",
   "remaining": ""
  },
@@ -834,8 +834,8 @@
   "platform": "iPhone",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51945096031/walk-ios-f 51945668528/walk-ios-i",
   "states": "",
   "remaining": ""
  },
@@ -847,7 +847,7 @@
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-run",
+  "walks": "51940010307/walk-android-run 51944172522/walk-android-run3 51945096031/walk-android-extra4",
   "states": "",
   "remaining": ""
  },
@@ -859,7 +859,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-b",
+  "walks": "51936890193/walk-ios-b 51942294257/walk-ios-b 51945668528/walk-ios-j",
   "states": "",
   "remaining": ""
  },
@@ -870,8 +870,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51948764204/walk-android-last6",
   "states": "",
   "remaining": ""
  },
@@ -883,7 +883,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51938696652/walk-android-start 51940010307/walk-android-run 51940010307/walk-android-start",
+  "walks": "51938696652/walk-android-start 51940010307/walk-android-run 51940010307/walk-android-start 51944172522/walk-android-run3",
   "states": "",
   "remaining": ""
  },
@@ -895,7 +895,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a 51936890193/walk-ios-b",
+  "walks": "51936890193/walk-ios-a 51936890193/walk-ios-b 51942294257/walk-ios-a 51942294257/walk-ios-b 51945668528/walk-ios-j 51948764204/walk-ios-n",
   "states": "",
   "remaining": ""
  },
@@ -906,8 +906,8 @@
   "platform": "Android",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51949722423/walk-android-run7",
   "states": "",
   "remaining": ""
  },
@@ -930,8 +930,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51949722423/walk-android-run7",
   "states": "",
   "remaining": ""
  },
@@ -943,7 +943,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-b",
+  "walks": "51936890193/walk-ios-b 51942294257/walk-ios-b 51945668528/walk-ios-j",
   "states": "",
   "remaining": ""
  },
@@ -954,8 +954,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51949722423/walk-android-run7",
   "states": "",
   "remaining": ""
  },
@@ -967,7 +967,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-b",
+  "walks": "51936890193/walk-ios-b 51942294257/walk-ios-b 51945668528/walk-ios-j",
   "states": "",
   "remaining": ""
  },
@@ -990,8 +990,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-b 51945668528/walk-ios-j",
   "states": "",
   "remaining": ""
  },
@@ -1002,8 +1002,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51948764204/walk-android-last6 51949722423/walk-android-run7",
   "states": "",
   "remaining": ""
  },
@@ -1015,7 +1015,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-b",
+  "walks": "51936890193/walk-ios-b 51942294257/walk-ios-b 51945668528/walk-ios-j 51948764204/walk-ios-m 51951203450/walk-ios-o",
   "states": "",
   "remaining": ""
  },
@@ -1026,8 +1026,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51949722423/walk-android-run7",
   "states": "",
   "remaining": ""
  },
@@ -1038,8 +1038,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-b 51945668528/walk-ios-j",
   "states": "",
   "remaining": ""
  },
@@ -1050,8 +1050,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51949722423/walk-android-run7",
   "states": "",
   "remaining": ""
  },
@@ -1063,7 +1063,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-b",
+  "walks": "51936890193/walk-ios-b 51942294257/walk-ios-b 51945668528/walk-ios-j",
   "states": "",
   "remaining": ""
  },
@@ -1074,8 +1074,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51948764204/walk-android-last6",
   "states": "",
   "remaining": ""
  },
@@ -1086,8 +1086,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51948764204/walk-ios-m 51951203450/walk-ios-o",
   "states": "",
   "remaining": ""
  },
@@ -1099,7 +1099,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-run",
+  "walks": "51940010307/walk-android-run 51944172522/walk-android-run3 51949722423/walk-android-run7",
   "states": "",
   "remaining": ""
  },
@@ -1111,7 +1111,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-b",
+  "walks": "51936890193/walk-ios-b 51942294257/walk-ios-b 51945668528/walk-ios-j",
   "states": "",
   "remaining": ""
  },
@@ -1122,8 +1122,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51944172522/walk-android-run3",
   "states": "",
   "remaining": ""
  },
@@ -1134,8 +1134,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-b 51945668528/walk-ios-j",
   "states": "",
   "remaining": ""
  },
@@ -1146,8 +1146,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51944172522/walk-android-run3",
   "states": "",
   "remaining": ""
  },
@@ -1158,8 +1158,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-b 51945668528/walk-ios-j",
   "states": "",
   "remaining": ""
  },
@@ -1182,8 +1182,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-e 51945668528/walk-ios-j",
   "states": "",
   "remaining": ""
  },
@@ -1195,7 +1195,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-run",
+  "walks": "51940010307/walk-android-run 51944172522/walk-android-run3",
   "states": "",
   "remaining": ""
  },
@@ -1207,7 +1207,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-b",
+  "walks": "51936890193/walk-ios-b 51942294257/walk-ios-b 51945668528/walk-ios-j",
   "states": "",
   "remaining": ""
  },
@@ -1230,8 +1230,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-e 51945668528/walk-ios-j",
   "states": "",
   "remaining": ""
  },
@@ -1242,8 +1242,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51945096031/walk-android-extra4",
   "states": "",
   "remaining": ""
  },
@@ -1279,7 +1279,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a 51942294257/walk-ios-e 51945668528/walk-ios-j 51948764204/walk-ios-m 51948764204/walk-ios-n 51951203450/walk-ios-o",
   "states": "",
   "remaining": ""
  },
@@ -1303,7 +1303,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a",
   "states": "",
   "remaining": ""
  },
@@ -1315,7 +1315,7 @@
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-gym",
+  "walks": "51940010307/walk-android-gym 51942294257/walk-android-gym2",
   "states": "",
   "remaining": ""
  },
@@ -1327,7 +1327,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-c",
+  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-c",
   "states": "",
   "remaining": ""
  },
@@ -1338,8 +1338,8 @@
   "platform": "Android",
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
-  "evidence_20i": "Not needed",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51940010307/walk-android-other",
   "states": "",
   "remaining": ""
  },
@@ -1362,8 +1362,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51944172522/walk-android-run3",
   "states": "",
   "remaining": ""
  },
@@ -1375,7 +1375,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-b",
+  "walks": "51936890193/walk-ios-b 51942294257/walk-ios-b",
   "states": "",
   "remaining": ""
  },
@@ -1386,8 +1386,8 @@
   "platform": "Android",
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
-  "evidence_20i": "Not needed",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51945668528/walk-android-fix5 51948764204/walk-android-last6",
   "states": "",
   "remaining": ""
  },
@@ -1398,8 +1398,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51948764204/walk-ios-m 51951203450/walk-ios-o",
   "states": "",
   "remaining": ""
  },
@@ -1410,8 +1410,8 @@
   "platform": "Android",
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
-  "evidence_20i": "Not needed",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51945668528/walk-android-fix5",
   "states": "",
   "remaining": ""
  },
@@ -1422,8 +1422,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51945668528/walk-ios-i",
   "states": "",
   "remaining": ""
  },
@@ -1446,8 +1446,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-a",
   "states": "",
   "remaining": ""
  },
@@ -1483,7 +1483,7 @@
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51938696652/walk-android-start 51940010307/walk-android-gym 51940010307/walk-android-start 51942294257/walk-android-deep 51942294257/walk-android-programme",
+  "walks": "51938696652/walk-android-start 51940010307/walk-android-gym 51940010307/walk-android-start 51942294257/walk-android-deep 51942294257/walk-android-gym2 51942294257/walk-android-programme 51945096031/walk-android-prog4 51948764204/walk-android-last6 51951362213/walk-android-close8",
   "states": "",
   "remaining": ""
  },
@@ -1495,7 +1495,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a 51936890193/walk-ios-c 51942294257/walk-ios-d",
+  "walks": "51936890193/walk-ios-a 51936890193/walk-ios-c 51942294257/walk-ios-a 51942294257/walk-ios-c 51942294257/walk-ios-d 51942294257/walk-ios-e 51945668528/walk-ios-j 51945668528/walk-ios-k 51948764204/walk-ios-m 51948764204/walk-ios-n 51951203450/walk-ios-o",
   "states": "",
   "remaining": ""
  },
@@ -1507,7 +1507,7 @@
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51938696652/walk-android-start 51940010307/walk-android-gym 51940010307/walk-android-start",
+  "walks": "51938696652/walk-android-start 51940010307/walk-android-gym 51940010307/walk-android-start 51942294257/walk-android-gym2 51952472837/walk-android-end9",
   "states": "",
   "remaining": ""
  },
@@ -1519,7 +1519,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a 51942294257/walk-ios-c 51948764204/walk-ios-n",
   "states": "",
   "remaining": ""
  },
@@ -1531,7 +1531,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-gym 51942294257/walk-android-lengths",
+  "walks": "51940010307/walk-android-gym 51942294257/walk-android-gym2 51942294257/walk-android-lengths 51944172522/walk-android-live3",
   "states": "",
   "remaining": ""
  },
@@ -1542,8 +1542,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51951203450/walk-ios-p",
   "states": "",
   "remaining": ""
  },
@@ -1555,7 +1555,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-gym",
+  "walks": "51940010307/walk-android-gym 51942294257/walk-android-gym2",
   "states": "",
   "remaining": ""
  },
@@ -1579,7 +1579,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-gym",
+  "walks": "51940010307/walk-android-gym 51942294257/walk-android-gym2 51944172522/walk-android-live3 51948764204/walk-android-last6 51952472837/walk-android-end9",
   "states": "",
   "remaining": ""
  },
@@ -1591,7 +1591,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-c",
+  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-c 51945668528/walk-ios-h 51948764204/walk-ios-m 51951203450/walk-ios-o 51951203450/walk-ios-p",
   "states": "",
   "remaining": ""
  },
@@ -1602,8 +1602,8 @@
   "platform": "Android",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51945096031/walk-android-extra4",
   "states": "",
   "remaining": ""
  },
@@ -1614,8 +1614,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51945668528/walk-ios-i",
   "states": "",
   "remaining": ""
  },
@@ -1626,8 +1626,8 @@
   "platform": "Android",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51945096031/walk-android-extra4",
   "states": "",
   "remaining": ""
  },
@@ -1650,8 +1650,8 @@
   "platform": "Android",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51948764204/walk-android-last6",
   "states": "",
   "remaining": ""
  },
@@ -1675,7 +1675,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-gym",
+  "walks": "51940010307/walk-android-gym 51942294257/walk-android-gym2",
   "states": "",
   "remaining": ""
  },
@@ -1687,7 +1687,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-c",
+  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-c",
   "states": "",
   "remaining": ""
  },
@@ -1722,8 +1722,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51952472837/walk-android-end9",
   "states": "",
   "remaining": ""
  },
@@ -1746,8 +1746,8 @@
   "platform": "Android",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51951362213/walk-android-close8",
   "states": "",
   "remaining": ""
  },
@@ -1794,8 +1794,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51948764204/walk-android-last6",
   "states": "",
   "remaining": ""
  },
@@ -1806,8 +1806,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51945096031/walk-ios-f 51945668528/walk-ios-i 51948764204/walk-ios-m 51951203450/walk-ios-o",
   "states": "",
   "remaining": ""
  },
@@ -1819,7 +1819,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-gym",
+  "walks": "51940010307/walk-android-gym 51942294257/walk-android-gym2 51945096031/walk-android-extra4 51948764204/walk-android-last6",
   "states": "",
   "remaining": ""
  },
@@ -1831,7 +1831,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-c",
+  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-c 51945668528/walk-ios-i 51951203450/walk-ios-o",
   "states": "",
   "remaining": ""
  },
@@ -1842,8 +1842,8 @@
   "platform": "Android",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-android-gym2 51944172522/walk-android-live3 51951362213/walk-android-close8 51952472837/walk-android-end9",
   "states": "",
   "remaining": ""
  },
@@ -1854,8 +1854,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-c 51945668528/walk-ios-k 51948764204/walk-ios-m 51951203450/walk-ios-o",
   "states": "",
   "remaining": ""
  },
@@ -1867,7 +1867,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-gym",
+  "walks": "51940010307/walk-android-gym 51942294257/walk-android-gym2 51944172522/walk-android-live3 51948764204/walk-android-last6",
   "states": "",
   "remaining": ""
  },
@@ -1879,7 +1879,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-c",
+  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-c 51945668528/walk-ios-k 51948764204/walk-ios-m 51951203450/walk-ios-o",
   "states": "",
   "remaining": ""
  },
@@ -1890,8 +1890,8 @@
   "platform": "Android",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51948764204/walk-android-last6 51951362213/walk-android-close8",
   "states": "",
   "remaining": ""
  },
@@ -1902,8 +1902,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51948764204/walk-ios-m 51951203450/walk-ios-o",
   "states": "",
   "remaining": ""
  },
@@ -1915,7 +1915,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-gym",
+  "walks": "51940010307/walk-android-gym 51942294257/walk-android-gym2",
   "states": "",
   "remaining": ""
  },
@@ -1927,7 +1927,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-c",
+  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-c",
   "states": "",
   "remaining": ""
  },
@@ -1939,7 +1939,7 @@
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-gym",
+  "walks": "51940010307/walk-android-gym 51942294257/walk-android-gym2 51948764204/walk-android-last6",
   "states": "",
   "remaining": ""
  },
@@ -1951,7 +1951,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-c",
+  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-c 51948764204/walk-ios-m 51951203450/walk-ios-o",
   "states": "",
   "remaining": ""
  },
@@ -1962,8 +1962,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51952472837/walk-android-end9",
   "states": "",
   "remaining": ""
  },
@@ -1986,8 +1986,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51948764204/walk-android-last6",
   "states": "",
   "remaining": ""
  },
@@ -1998,8 +1998,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51945096031/walk-ios-f 51945668528/walk-ios-i 51951203450/walk-ios-o",
   "states": "",
   "remaining": ""
  },
@@ -2022,8 +2022,8 @@
   "platform": "iPhone",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51951203450/walk-ios-o",
   "states": "",
   "remaining": ""
  },
@@ -2034,8 +2034,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-android-gym2",
   "states": "",
   "remaining": ""
  },
@@ -2059,7 +2059,7 @@
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-programme 51942294257/walk-android-programme",
+  "walks": "51940010307/walk-android-programme 51942294257/walk-android-programme 51945096031/walk-android-prog4 51951362213/walk-android-close8",
   "states": "",
   "remaining": ""
  },
@@ -2071,7 +2071,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-d",
+  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-d 51945668528/walk-ios-k",
   "states": "",
   "remaining": ""
  },
@@ -2083,7 +2083,7 @@
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51942294257/walk-android-programme",
+  "walks": "51942294257/walk-android-programme 51945096031/walk-android-prog4 51951362213/walk-android-close8",
   "states": "",
   "remaining": ""
  },
@@ -2095,7 +2095,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51942294257/walk-ios-d",
+  "walks": "51942294257/walk-ios-d 51945668528/walk-ios-k",
   "states": "",
   "remaining": ""
  },
@@ -2107,7 +2107,7 @@
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51942294257/walk-android-programme",
+  "walks": "51942294257/walk-android-programme 51945096031/walk-android-prog4 51951362213/walk-android-close8",
   "states": "",
   "remaining": ""
  },
@@ -2119,7 +2119,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51942294257/walk-ios-d",
+  "walks": "51942294257/walk-ios-d 51945668528/walk-ios-k",
   "states": "",
   "remaining": ""
  },
@@ -2130,8 +2130,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51945096031/walk-android-prog4",
   "states": "",
   "remaining": ""
  },
@@ -2142,8 +2142,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51945668528/walk-ios-k",
   "states": "",
   "remaining": ""
  },
@@ -2155,7 +2155,7 @@
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-programme 51942294257/walk-android-programme",
+  "walks": "51940010307/walk-android-programme 51942294257/walk-android-programme 51945096031/walk-android-prog4 51948764204/walk-android-last6 51951362213/walk-android-close8",
   "states": "",
   "remaining": ""
  },
@@ -2167,7 +2167,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-d",
+  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-d 51945668528/walk-ios-k 51948764204/walk-ios-m 51951203450/walk-ios-o",
   "states": "",
   "remaining": ""
  },
@@ -2179,7 +2179,7 @@
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51942294257/walk-android-programme",
+  "walks": "51942294257/walk-android-programme 51945096031/walk-android-prog4 51951362213/walk-android-close8",
   "states": "",
   "remaining": ""
  },
@@ -2191,7 +2191,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51942294257/walk-ios-d",
+  "walks": "51942294257/walk-ios-d 51945668528/walk-ios-k",
   "states": "",
   "remaining": ""
  },
@@ -2202,8 +2202,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51945096031/walk-android-prog4 51951362213/walk-android-close8",
   "states": "",
   "remaining": ""
  },
@@ -2226,8 +2226,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51951362213/walk-android-close8",
   "states": "",
   "remaining": ""
  },
@@ -2250,8 +2250,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51951362213/walk-android-close8",
   "states": "",
   "remaining": ""
  },
@@ -2275,7 +2275,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-other",
+  "walks": "51940010307/walk-android-other 51942294257/walk-android-gym2",
   "states": "",
   "remaining": ""
  },
@@ -2286,8 +2286,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-a 51942294257/walk-ios-c",
   "states": "",
   "remaining": ""
  },
@@ -2299,7 +2299,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-gym",
+  "walks": "51940010307/walk-android-gym 51942294257/walk-android-gym2",
   "states": "",
   "remaining": ""
  },
@@ -2311,7 +2311,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-c",
+  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-c",
   "states": "",
   "remaining": ""
  },
@@ -2323,7 +2323,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-gym",
+  "walks": "51940010307/walk-android-gym 51942294257/walk-android-gym2 51944172522/walk-android-live3",
   "states": "",
   "remaining": ""
  },
@@ -2335,7 +2335,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-c",
+  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-c 51945668528/walk-ios-k",
   "states": "",
   "remaining": ""
  },
@@ -2347,7 +2347,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-gym",
+  "walks": "51940010307/walk-android-gym 51942294257/walk-android-gym2",
   "states": "",
   "remaining": ""
  },
@@ -2371,7 +2371,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-gym",
+  "walks": "51940010307/walk-android-gym 51942294257/walk-android-gym2 51944172522/walk-android-live3",
   "states": "",
   "remaining": ""
  },
@@ -2382,8 +2382,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51945668528/walk-ios-k",
   "states": "",
   "remaining": ""
  },
@@ -2394,8 +2394,8 @@
   "platform": "Android",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-android-gym2",
   "states": "",
   "remaining": ""
  },
@@ -2418,8 +2418,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-android-gym2 51944172522/walk-android-live3",
   "states": "",
   "remaining": ""
  },
@@ -2430,8 +2430,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51945668528/walk-ios-k",
   "states": "",
   "remaining": ""
  },
@@ -2443,7 +2443,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-gym",
+  "walks": "51940010307/walk-android-gym 51942294257/walk-android-gym2",
   "states": "",
   "remaining": ""
  },
@@ -2455,7 +2455,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-c",
+  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-c",
   "states": "",
   "remaining": ""
  },
@@ -2467,7 +2467,7 @@
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-gym",
+  "walks": "51940010307/walk-android-gym 51942294257/walk-android-gym2",
   "states": "",
   "remaining": ""
  },
@@ -2479,7 +2479,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-c",
+  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-c",
   "states": "",
   "remaining": ""
  },
@@ -2491,7 +2491,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-gym",
+  "walks": "51940010307/walk-android-gym 51942294257/walk-android-gym2 51944172522/walk-android-live3",
   "states": "",
   "remaining": ""
  },
@@ -2503,7 +2503,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-c",
+  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-c 51945668528/walk-ios-k",
   "states": "",
   "remaining": ""
  },
@@ -2515,7 +2515,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-gym",
+  "walks": "51940010307/walk-android-gym 51942294257/walk-android-gym2",
   "states": "",
   "remaining": ""
  },
@@ -2527,7 +2527,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-c",
+  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-c",
   "states": "",
   "remaining": ""
  },
@@ -2539,7 +2539,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-gym",
+  "walks": "51940010307/walk-android-gym 51942294257/walk-android-gym2",
   "states": "",
   "remaining": ""
  },
@@ -2551,7 +2551,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-c",
+  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-c",
   "states": "",
   "remaining": ""
  },
@@ -2563,7 +2563,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-gym",
+  "walks": "51940010307/walk-android-gym 51942294257/walk-android-gym2",
   "states": "",
   "remaining": ""
  },
@@ -2574,8 +2574,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-c",
   "states": "",
   "remaining": ""
  },
@@ -2586,8 +2586,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-android-gym2 51944172522/walk-android-live3",
   "states": "",
   "remaining": ""
  },
@@ -2598,8 +2598,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-c 51945668528/walk-ios-k",
   "states": "",
   "remaining": ""
  },
@@ -2610,8 +2610,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51945668528/walk-android-fix5",
   "states": "",
   "remaining": ""
  },
@@ -2623,7 +2623,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-c",
+  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-c",
   "states": "",
   "remaining": ""
  },
@@ -2646,8 +2646,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51945096031/walk-ios-f 51945668528/walk-ios-i",
   "states": "",
   "remaining": ""
  },
@@ -2671,7 +2671,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a",
   "states": "",
   "remaining": ""
  },
@@ -2694,8 +2694,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-a 51948764204/walk-ios-n",
   "states": "",
   "remaining": ""
  },
@@ -2718,8 +2718,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-a 51948764204/walk-ios-n",
   "states": "",
   "remaining": ""
  },
@@ -2742,8 +2742,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-a 51948764204/walk-ios-n",
   "states": "",
   "remaining": ""
  },
@@ -2766,8 +2766,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-a",
   "states": "",
   "remaining": ""
  },
@@ -2778,8 +2778,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51945668528/walk-android-fix5",
   "states": "",
   "remaining": ""
  },
@@ -2790,8 +2790,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-a 51945668528/walk-ios-i",
   "states": "",
   "remaining": ""
  },
@@ -2815,7 +2815,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a",
   "states": "",
   "remaining": ""
  },
@@ -2839,7 +2839,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a",
   "states": "",
   "remaining": ""
  },
@@ -2863,7 +2863,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a",
   "states": "",
   "remaining": ""
  },
@@ -2886,8 +2886,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-a",
   "states": "",
   "remaining": ""
  },
@@ -2911,7 +2911,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a",
   "states": "",
   "remaining": ""
  },
@@ -2935,7 +2935,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a 51942294257/walk-ios-e 51945668528/walk-ios-j",
   "states": "",
   "remaining": ""
  },
@@ -2947,7 +2947,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51942294257/walk-android-deep",
+  "walks": "51942294257/walk-android-deep 51945096031/walk-android-extra4",
   "states": "",
   "remaining": ""
  },
@@ -2958,8 +2958,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51945096031/walk-ios-f 51945668528/walk-ios-i",
   "states": "",
   "remaining": ""
  },
@@ -2983,7 +2983,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a",
   "states": "",
   "remaining": ""
  },
@@ -3031,7 +3031,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a",
   "states": "",
   "remaining": ""
  },
@@ -3055,7 +3055,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a",
   "states": "",
   "remaining": ""
  },
@@ -3079,7 +3079,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a",
   "states": "",
   "remaining": ""
  },
@@ -3091,7 +3091,7 @@
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51938696652/walk-android-gym 51938696652/walk-android-other 51938696652/walk-android-run 51938696652/walk-android-start 51939367843/walk-android-gym 51939367843/walk-android-other 51939367843/walk-android-run 51940010307/walk-android-gym 51940010307/walk-android-other 51940010307/walk-android-programme 51940010307/walk-android-run 51940010307/walk-android-start 51942294257/walk-android-deep 51942294257/walk-android-lengths 51942294257/walk-android-programme",
+  "walks": "51938696652/walk-android-gym 51938696652/walk-android-other 51938696652/walk-android-run 51938696652/walk-android-start 51939367843/walk-android-gym 51939367843/walk-android-other 51939367843/walk-android-run 51940010307/walk-android-gym 51940010307/walk-android-other 51940010307/walk-android-programme 51940010307/walk-android-run 51940010307/walk-android-start 51942294257/walk-android-deep 51942294257/walk-android-gym2 51942294257/walk-android-lengths 51942294257/walk-android-programme 51944172522/walk-android-live3 51944172522/walk-android-run3 51945096031/walk-android-extra4 51945096031/walk-android-prog4 51945668528/walk-android-fix5 51948764204/walk-android-last6 51949722423/walk-android-run7 51951362213/walk-android-close8 51952472837/walk-android-end9",
   "states": "",
   "remaining": ""
  },
@@ -3102,8 +3102,8 @@
   "platform": "iPhone",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51942294257/walk-ios-e 51945668528/walk-ios-j",
   "states": "",
   "remaining": ""
  },
@@ -3127,7 +3127,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a",
   "states": "",
   "remaining": ""
  },
@@ -3138,8 +3138,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51945096031/walk-android-extra4",
   "states": "",
   "remaining": ""
  },
@@ -3163,7 +3163,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51942294257/walk-android-deep",
+  "walks": "51942294257/walk-android-deep 51945668528/walk-android-fix5",
   "states": "",
   "remaining": ""
  },
@@ -3199,7 +3199,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a",
   "states": "",
   "remaining": ""
  },
@@ -3223,7 +3223,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a",
   "states": "",
   "remaining": ""
  },
@@ -3234,8 +3234,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51945668528/walk-android-fix5",
   "states": "",
   "remaining": ""
  },
@@ -3247,7 +3247,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a",
+  "walks": "51936890193/walk-ios-a 51942294257/walk-ios-a 51945668528/walk-ios-i",
   "states": "",
   "remaining": ""
  },
@@ -3258,8 +3258,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51951362213/walk-android-close8",
   "states": "",
   "remaining": ""
  },
@@ -3282,8 +3282,8 @@
   "platform": "Android",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51951362213/walk-android-close8",
   "states": "",
   "remaining": ""
  },
@@ -3366,8 +3366,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51945096031/walk-android-extra4 51948764204/walk-android-last6",
   "states": "",
   "remaining": ""
  },
@@ -3378,8 +3378,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51948764204/walk-android-last6 51949722423/walk-android-run7",
   "states": "",
   "remaining": ""
  },

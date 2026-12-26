@@ -1,0 +1,291 @@
+id,name,platform,original,Functional correctness,Usability,Information hierarchy,Accessibility,Data,Visual consistency,Responsiveness,total,weight_assessed,pictures_20i,changed,reason
+S001,Starting choice,Android,85,86,84,88,84,84,86,,85,95,7,,iPhone: the race choice leads to an empty Plan page (UX-08)
+S001,Starting choice,iPhone,,78,82,88,80,84,86,,82,95,6,,iPhone: the race choice leads to an empty Plan page (UX-08)
+S002,Baseline: running you already do,Android,75,82,70,66,78,74,78,,75,95,9,,iPhone has one baseline page and nothing leads a new user to it
+S002,Baseline: running you already do,iPhone,,72,66,66,76,74,78,,71,95,3,,iPhone has one baseline page and nothing leads a new user to it
+S003,Baseline: fill gaps,Android,,82,74,76,78,80,78,,78,95,3,,Five rows and a Continue; plain
+S003,Baseline: fill gaps,iPhone,,,,,,,,,,0,0,,Five rows and a Continue; plain
+S004,Baseline: optional assessment,Android,,82,72,74,74,84,76,,77,95,4,,Start time typed as HH:MM
+S004,Baseline: optional assessment,iPhone,,,,,,,,,,0,0,,Start time typed as HH:MM
+S005,Goal setup 1: goal,Android,78,86,78,80,72,80,62,,78,95,5,,"iPhone: one long form set to General Fitness, no steps, no verdict (UX-08)"
+S005,Goal setup 1: goal,iPhone,,62,58,62,76,70,72,,65,95,10,,"iPhone: one long form set to General Fitness, no steps, no verdict (UX-08)"
+S006,Goal setup 2: approach,Android,77,84,78,80,72,76,62,,77,95,2,,iPhone has no such step
+S006,Goal setup 2: approach,iPhone,,,,,,,,,,0,0,,iPhone has no such step
+S007,Goal setup 3: week,Android,76,84,74,76,76,78,62,,76,95,2,,iPhone has no such step
+S007,Goal setup 3: week,iPhone,,,,,,,,,,0,0,,iPhone has no such step
+S008,Goal setup 4: review and verdict,Android,81,88,80,84,78,88,62,,81,95,2,,iPhone has no such step
+S008,Goal setup 4: review and verdict,iPhone,,,,,,,,,,0,0,,iPhone has no such step
+S009,Date picker,Android,84,86,84,86,84,,74,,84,85,1,,iPhone was seen with Apple's own date picker only in other forms
+S009,Date picker,iPhone,,,,,,,,,,0,0,,iPhone was seen with Apple's own date picker only in other forms
+S010,Home (Today),Android,83,84,82,86,82,78,88,,83,95,79,,Both: five screens long. iPhone: some rows are nameless buttons (ACC-06)
+S010,Home (Today),iPhone,,82,80,84,78,78,88,,81,95,90,,Both: five screens long. iPhone: some rows are nameless buttons (ACC-06)
+S011,How am I doing (check-in),Android,85,86,86,86,82,,86,,85,85,8,,Wrapped choices touch (UI-08)
+S011,How am I doing (check-in),iPhone,,86,84,82,80,86,84,,84,95,15,,Wrapped choices touch (UI-08)
+S012,Weekly coaching review,Android,73,72,70,72,80,62,84,,73,95,4,,Says 'still learning' after years of runs (UX-02)
+S012,Weekly coaching review,iPhone,,72,70,72,80,60,84,,73,95,7,,Says 'still learning' after years of runs (UX-02)
+S013,Preview plan change,Android,,,,,,,,,,0,0,,
+S013,Preview plan change,iPhone,,,,,,,,,,0,0,,
+S014,Easier alternative after recovery,Android,,84,82,84,80,84,86,,83,95,2,,Says clearly that nothing changes until accepted
+S014,Easier alternative after recovery,iPhone,,84,82,84,80,84,86,,83,95,6,,Says clearly that nothing changes until accepted
+S020,Plan (this week),Android,78,72,76,82,80,78,88,,78,95,45,,"iPhone: 14 links in the middle, finished gym workout opens blank (UI-09, NAV-05); both ignore the gym programme (NAV-06)"
+S020,Plan (this week),iPhone,,64,62,58,78,74,84,,68,95,51,,"iPhone: 14 links in the middle, finished gym workout opens blank (UI-09, NAV-05); both ignore the gym programme (NAV-06)"
+S021,Whole running plan,Android,,84,78,80,80,84,86,,82,95,8,,Milestones clear; many 'Why?' rows
+S021,Whole running plan,iPhone,,84,78,78,80,84,86,,81,95,12,,Milestones clear; many 'Why?' rows
+S022,Rebuild remaining programme,Android,,,,,,,,,,0,0,,
+S022,Rebuild remaining programme,iPhone,,,,,,,,,,0,0,,
+S023,Planned workout,Android,80,84,76,78,80,78,86,,80,95,10,,"iPhone: cannot move, skip or log by hand (FUNC-07)"
+S023,Planned workout,iPhone,,60,66,78,80,72,82,,71,95,2,,"iPhone: cannot move, skip or log by hand (FUNC-07)"
+S024,Choose recorded run,Android,,82,80,82,80,84,82,,81,95,2,,iPhone has no such page; its picture is the planned workout
+S024,Choose recorded run,iPhone,,,,,,,,,,0,2,,iPhone has no such page; its picture is the planned workout
+S030,Calendar: list,Android,73,76,66,64,80,74,84,,73,95,23,,"All gym workouts first, then runs; iPhone shows a third date style (NAV-07, UI-10)"
+S030,Calendar: list,iPhone,,74,62,62,80,70,84,,71,95,36,,"All gym workouts first, then runs; iPhone shows a third date style (NAV-07, UI-10)"
+S031,Calendar: week,Android,85,86,82,86,84,84,86,,85,95,2,,Recorded gym rows do not open (NAV-07)
+S031,Calendar: week,iPhone,,82,80,86,82,84,86,,83,95,4,,Recorded gym rows do not open (NAV-07)
+S032,Calendar: month,Android,85,86,82,86,84,84,86,,85,95,2,,Key leaves out climbing
+S032,Calendar: month,iPhone,,86,82,86,82,82,86,,84,95,4,,Key leaves out climbing
+S033,Calendar: day details,Android,66,48,58,80,80,66,84,,66,95,3,,
+S033,Calendar: day details,iPhone,,,,,,,,,,0,0,,
+S040,Races (season),Android,86,90,84,82,82,90,86,,86,95,15,,Conflicts explained well on both
+S040,Races (season),iPhone,,88,84,82,80,90,86,,85,95,14,,Conflicts explained well on both
+S041,Add or edit a race,Android,81,84,76,82,76,84,82,,81,95,11,,Same form; choices touch
+S041,Add or edit a race,iPhone,,84,76,80,76,84,82,,80,95,9,,Same form; choices touch
+S042,Rebuild for the season,Android,,,,,,,,,,0,0,,
+S042,Rebuild for the season,iPhone,,,,,,,,,,0,0,,
+S043,Remove race,Android,,88,86,86,82,88,86,,86,95,1,,Says what stays and offers cancelling instead
+S043,Remove race,iPhone,,88,86,86,82,88,86,,86,95,2,,Says what stays and offers cancelling instead
+S044,Race day (running),Android,,82,78,80,80,82,84,,81,95,7,,Useful checklist; no pace estimate from training runs alone
+S044,Race day (running),iPhone,,82,78,80,80,82,84,,81,95,9,,Useful checklist; no pace estimate from training runs alone
+S045,HYROX set-up,Android,84,86,80,84,80,88,86,,84,95,2,,
+S045,HYROX set-up,iPhone,,86,80,84,78,88,86,,83,95,4,,
+S046,HYROX: Overview,Android,84,86,82,84,82,84,88,,84,95,4,,
+S046,HYROX: Overview,iPhone,,86,82,84,80,84,88,,84,95,8,,
+S047,HYROX: Stations,Android,85,88,82,84,82,88,88,,85,95,3,,
+S047,HYROX: Stations,iPhone,,88,82,84,80,88,88,,85,95,4,,
+S048,HYROX: Pacing,Android,82,86,78,80,80,86,86,,82,95,5,,
+S048,HYROX: Pacing,iPhone,,86,78,80,78,86,86,,82,95,4,,
+S049,HYROX: Practice,Android,80,70,68,76,78,84,84,,75,95,9,yes,Android: first press is refused. iPhone: the workout never becomes usable (FUNC-04)
+S049,HYROX: Practice,iPhone,,42,48,74,76,80,80,,62,95,12,,Android: first press is refused. iPhone: the workout never becomes usable (FUNC-04)
+S050,HYROX: Race day,Android,84,86,82,84,82,86,88,,84,95,5,,
+S050,HYROX: Race day,iPhone,,86,82,84,80,86,88,,84,95,5,,
+S051,HYROX: Result,Android,83,86,80,82,76,88,86,,83,95,4,,Times typed as text on both
+S051,HYROX: Result,iPhone,,86,80,82,74,88,86,,82,95,8,,Times typed as text on both
+S060,Run Now,Android,83,86,82,82,82,80,88,,83,95,9,,"iPhone: a flat list, location first; Android groups the choices"
+S060,Run Now,iPhone,,80,70,66,78,80,78,,75,95,3,,"iPhone: a flat list, location first; Android groups the choices"
+S061,Run Now: step editor,Android,,80,70,72,76,84,72,,76,95,1,,Many text buttons for each step
+S061,Run Now: step editor,iPhone,,80,70,72,76,84,72,,76,95,2,,Many text buttons for each step
+S062,Record a run: ready,Android,83,84,82,84,82,82,86,,83,95,12,,
+S062,Record a run: ready,iPhone,,84,80,80,80,82,82,,81,95,6,,
+S063,Location permission notice,Android,83,84,82,84,82,82,86,,83,95,2,,The simulator did not show the refused state
+S063,Location permission notice,iPhone,,,,,,,,,,0,0,,The simulator did not show the refused state
+S064,Record a run: live,Android,,88,86,88,82,86,86,,86,95,5,,Clear large figures; 'Pace unavailable' breaks inside a word when paused
+S064,Record a run: live,iPhone,,86,84,86,80,84,86,,84,95,12,,Clear large figures; 'Pace unavailable' breaks inside a word when paused
+S065,Finish this run,Android,,88,84,86,82,88,84,,85,95,1,,Discard looks like Keep recording
+S065,Finish this run,iPhone,,88,82,84,80,88,84,,84,95,4,,Discard looks like Keep recording
+S066,Discard this run,Android,,,,,,,,,,0,0,,Under 100 m explained
+S066,Discard this run,iPhone,,86,84,84,80,86,84,,84,95,2,,Under 100 m explained
+S067,Interrupted recording,Android,,88,86,88,82,90,86,,87,95,4,,Unfinished run found again after the app was killed
+S067,Interrupted recording,iPhone,,88,86,88,80,90,86,,86,95,10,,Unfinished run found again after the app was killed
+S068,Treadmill or manual run,Android,,86,82,82,78,86,82,,83,95,6,,Android and iPhone name the boxes differently
+S068,Treadmill or manual run,iPhone,,84,82,82,78,86,84,,83,95,4,,Android and iPhone name the boxes differently
+S069,How did it feel,Android,,84,80,80,80,86,84,,82,95,7,,iPhone shows the long detail at once
+S069,How did it feel,iPhone,,82,76,76,80,86,82,,80,95,18,,iPhone shows the long detail at once
+S070,Race run,Android,,82,78,78,80,82,82,,80,95,3,,iPhone does not name the race
+S070,Race run,iPhone,,76,72,72,78,78,78,,75,95,2,,iPhone does not name the race
+S080,Run detail,Android,80,84,74,74,80,88,84,,80,95,22,,Long; offers a route for a typed run; score rows without a score (UX-09)
+S080,Run detail,iPhone,,80,72,72,78,84,84,,78,95,29,,Long; offers a route for a typed run; score rows without a score (UX-09)
+S081,Correct distance or time,Android,,90,84,86,80,92,84,,86,95,4,,0 is refused with a reason; the original is kept
+S081,Correct distance or time,iPhone,,90,84,86,80,92,84,,86,95,8,,0 is refused with a reason; the original is kept
+S082,Delete this run,Android,,88,86,86,82,90,84,,86,95,2,,
+S082,Delete this run,iPhone,,88,86,86,80,90,86,,86,95,4,,
+S083,Assign a shoe,Android,,86,82,82,80,86,82,,83,95,2,,Only found low on the run page
+S083,Assign a shoe,iPhone,,86,80,80,78,86,82,,82,95,4,,Only found low on the run page
+S084,Compare runs,Android,,82,76,78,80,84,84,,80,95,8,,iPhone shows less than its subtitle says
+S084,Compare runs,iPhone,,78,74,76,78,84,84,,78,95,12,,iPhone shows less than its subtitle says
+S085,Link run to plan,Android,,78,66,70,78,74,80,,74,95,2,,Offers sessions days away from the run (UX-12)
+S085,Link run to plan,iPhone,,78,66,70,78,74,80,,74,95,4,,Offers sessions days away from the run (UX-12)
+S086,Workout and run history,Android,,84,80,82,80,84,84,,82,95,3,,Android only; no climbing
+S086,Workout and run history,iPhone,,,,,,,,,,0,0,,Android only; no climbing
+S090,Progress,Android,81,80,80,82,82,76,88,,81,95,32,,iPhone: nameless rows; Bouldering tab off the edge with larger text
+S090,Progress,iPhone,,80,78,82,74,76,88,,79,95,66,,iPhone: nameless rows; Bouldering tab off the edge with larger text
+S091,Personal bests (running),Android,81,84,78,78,80,86,84,,81,95,4,,
+S091,Personal bests (running),iPhone,,84,76,76,78,86,84,,80,95,8,,
+S092,Training trends,Android,84,86,82,84,82,88,86,,84,95,10,,Decimals differ between platforms
+S092,Training trends,iPhone,,86,82,84,80,86,86,,84,95,7,,Decimals differ between platforms
+S093,Recorded milestones,Android,81,84,78,78,82,76,84,,81,95,3,,
+S093,Recorded milestones,iPhone,,,,,,,,,,0,0,,
+S094,Shoes,Android,,84,74,78,80,86,82,,80,95,1,,"Hard to find: under Training on Android, Health on iPhone"
+S094,Shoes,iPhone,,84,76,78,78,86,82,,80,95,4,,"Hard to find: under Training on Android, Health on iPhone"
+S100,Weight,Android,83,80,78,80,78,80,80,,79,95,5,yes,Android accepted-value and one-press delete concerns; iPhone has two ways to the page
+S100,Weight,iPhone,,80,76,78,76,82,82,,79,95,4,,Android accepted-value and one-press delete concerns; iPhone has two ways to the page
+S101,Height and healthy-range settings,Android,77,80,72,74,80,72,82,,77,95,3,,
+S101,Height and healthy-range settings,iPhone,,78,72,72,78,76,82,,76,95,2,,
+S102,Health,Android,83,82,80,84,82,86,88,,83,95,3,,27 days of readings shown clearly
+S102,Health,iPhone,,84,80,84,78,88,88,,83,95,4,,27 days of readings shown clearly
+S103,Health measure detail,Android,83,82,80,84,82,86,88,,83,95,0,,
+S103,Health measure detail,iPhone,,,,,,,,,,0,0,,
+S110,Strength,Android,81,76,78,84,82,82,88,,81,95,41,,iPhone: 'More detail' rows are read as plain text (ACC-06); no word of an unfinished workout (NAV-08)
+S110,Strength,iPhone,,74,74,82,72,82,88,,77,95,64,,iPhone: 'More detail' rows are read as plain text (ACC-06); no word of an unfinished workout (NAV-08)
+S111,Gym Now: design a workout,Android,79,84,72,72,80,80,86,,79,95,28,,iPhone: five fixed links use the top (UI-07)
+S111,Gym Now: design a workout,iPhone,,82,66,62,76,80,80,,74,95,21,,iPhone: five fixed links use the top (UI-07)
+S112,Gym Now: preview,Android,83,86,80,82,80,86,88,,83,95,34,,Length falls short on both (COACH-05)
+S112,Gym Now: preview,iPhone,,84,74,74,78,86,82,,79,95,6,,Length falls short on both (COACH-05)
+S113,Replace an exercise,Android,,88,84,86,82,88,88,,86,95,4,,Alternatives with reasons
+S113,Replace an exercise,iPhone,,,,,,,,,,0,0,,Alternatives with reasons
+S114,Live strength workout,Android,83,84,80,82,66,86,86,,80,95,27,yes,Android: boxes without names (ACC-05). iPhone: about 510 of 874 points left for the workout (UI-07)
+S114,Live strength workout,iPhone,,84,72,70,78,86,82,,78,95,36,,Android: boxes without names (ACC-05). iPhone: about 510 of 874 points left for the workout (UI-07)
+S115,Live timed block,Android,85,88,82,84,80,88,86,,85,95,6,,
+S115,Live timed block,iPhone,,86,76,76,78,88,82,,81,95,3,,
+S116,End block and round editing,Android,85,88,82,84,80,88,86,,85,95,2,,
+S116,End block and round editing,iPhone,,,,,,,,,,0,0,,
+S117,"Runs and stations, one part at a time",Android,85,86,84,86,82,84,88,,85,95,3,,The iPhone page could not be reached from the practice list (FUNC-04)
+S117,"Runs and stations, one part at a time",iPhone,,,,,,,,,,0,0,,The iPhone page could not be reached from the practice list (FUNC-04)
+S118,Add an exercise,Android,,84,80,82,80,84,84,,82,95,4,,iPhone repeats each name and leaves out the muscle (UI-07)
+S118,Add an exercise,iPhone,,82,72,74,78,80,78,,77,95,3,,iPhone repeats each name and leaves out the muscle (UI-07)
+S119,Finish early,Android,,,,,,,,,,0,0,,
+S119,Finish early,iPhone,,,,,,,,,,0,0,,
+S120,Discard unfinished workout,Android,,,,,,,,,,0,1,,
+S120,Discard unfinished workout,iPhone,,,,,,,,,,0,0,,
+S121,Workout summary,Android,84,86,82,82,80,88,86,,84,95,1,,
+S121,Workout summary,iPhone,,,,,,,,,,0,0,,
+S122,Write failed: reload,Android,,,,,,,,,,0,0,,
+S122,Write failed: reload,iPhone,,,,,,,,,,0,0,,
+S123,Plate calculator,Android,,88,84,84,80,90,86,,85,95,1,,Target filled in; bar weight asked first
+S123,Plate calculator,iPhone,,88,84,84,80,90,86,,85,95,4,,Target filled in; bar weight asked first
+S124,Build a workout,Android,80,84,74,78,78,86,86,,80,95,15,,
+S124,Build a workout,iPhone,,82,68,68,76,86,80,,76,95,14,,
+S125,Build a workout: blocks,Android,80,84,74,78,78,86,86,,80,95,12,,
+S125,Build a workout: blocks,iPhone,,82,68,68,76,86,80,,76,95,12,,
+S126,Build a workout: exercise target,Android,,84,78,80,78,86,84,,81,95,13,,
+S126,Build a workout: exercise target,iPhone,,84,72,74,76,86,80,,78,95,14,,
+S127,Saved templates,Android,81,84,80,80,80,84,72,,81,95,2,,
+S127,Saved templates,iPhone,,84,74,74,78,84,72,,78,95,2,,
+S128,Choose exercise,Android,,86,82,82,80,86,84,,83,95,4,,iPhone repeats each name (UI-07)
+S128,Choose exercise,iPhone,,80,70,72,76,80,76,,76,95,4,,iPhone repeats each name (UI-07)
+S130,Log a past workout,Android,78,78,70,78,66,84,86,,76,95,7,yes,Android: an extra page first and boxes without names. iPhone opens at once and restores unsaved work
+S130,Log a past workout,iPhone,,82,76,80,78,86,86,,81,95,17,,Android: an extra page first and boxes without names. iPhone opens at once and restores unsaved work
+S131,Past workout: conditioning block,Android,,82,78,78,78,86,84,,81,95,2,,Asks to save the exercise first
+S131,Past workout: conditioning block,iPhone,,,,,,,,,,0,0,,Asks to save the exercise first
+S132,Past workout: guard dialogs,Android,,88,86,86,82,90,86,,86,95,1,,iPhone keeps the draft and does not ask
+S132,Past workout: guard dialogs,iPhone,,,,,,,,,,0,3,,iPhone keeps the draft and does not ask
+S133,Strength workout detail,Android,,,,,,,,,,0,0,,
+S133,Strength workout detail,iPhone,,,,,,,,,,0,1,,
+S134,Strength workout list,Android,,82,80,82,80,84,84,,82,95,2,,
+S134,Strength workout list,iPhone,,,,,,,,,,0,0,,
+S140,Strength programme,Android,71,72,62,64,80,78,72,,71,95,14,,iPhone: no list of the programme's sessions (FUNC-06)
+S140,Strength programme,iPhone,,56,58,62,78,72,72,,64,95,7,,iPhone: no list of the programme's sessions (FUNC-06)
+S141,Programme wizard,Android,67,56,60,72,78,72,78,,67,95,45,,iPhone goes straight to the current form; both ignore history (UX-11)
+S141,Programme wizard,iPhone,,74,66,72,76,70,78,,72,95,24,,iPhone goes straight to the current form; both ignore history (UX-11)
+S142,Programme preview,Android,72,72,66,64,78,80,78,,72,95,30,,Shorter than asked with no reason (COACH-05)
+S142,Programme preview,iPhone,,70,66,64,76,72,78,,70,95,10,,Shorter than asked with no reason (COACH-05)
+S143,"Swap, progression and history of an exercise",Android,,84,78,80,80,84,84,,81,95,4,,
+S143,"Swap, progression and history of an exercise",iPhone,,84,78,80,78,84,84,,81,95,4,,
+S144,Build my own programme,Android,,80,66,68,76,82,70,,74,95,16,,Four text buttons for each block and workout
+S144,Build my own programme,iPhone,,78,62,66,74,80,68,,71,95,18,,Four text buttons for each block and workout
+S145,Activate programme,Android,86,88,86,88,82,,86,,86,85,3,,
+S145,Activate programme,iPhone,,88,84,86,80,86,86,,85,95,2,,
+S146,Planned strength session,Android,,60,60,74,80,70,82,,69,95,10,,"From the calendar it opens an empty log form, not the session (NAV-05)"
+S146,Planned strength session,iPhone,,,,,,,,,,0,0,,"From the calendar it opens an empty log form, not the session (NAV-05)"
+S147,Move or skip a session,Android,,86,78,76,78,86,80,,81,95,4,,No message after skipping; iPhone has no way in for runs (FUNC-07)
+S147,Move or skip a session,iPhone,,,,,,,,,,0,0,,No message after skipping; iPhone has no way in for runs (FUNC-07)
+S148,Keep as extra workout,Android,,84,76,78,78,88,82,,81,95,1,,"Explains itself, in heavy wording"
+S148,Keep as extra workout,iPhone,,,,,,,,,,0,0,,"Explains itself, in heavy wording"
+S150,Strength progress,Android,,84,82,84,82,80,88,,83,95,12,,
+S150,Strength progress,iPhone,,84,82,84,76,80,88,,82,95,12,,
+S151,Strength personal bests,Android,,86,82,84,82,88,86,,84,95,8,,
+S151,Strength personal bests,iPhone,,86,82,84,78,88,86,,84,95,8,,
+S152,Earlier personal bests (typed in),Android,,68,70,70,76,80,70,,71,95,14,,Android shows a programming message when the box is empty (UI-06)
+S152,Earlier personal bests (typed in),iPhone,,82,74,76,76,84,78,,78,95,6,,Android shows a programming message when the box is empty (UI-06)
+S153,Strength goals,Android,84,86,82,84,82,84,84,,84,95,4,,
+S153,Strength goals,iPhone,,86,82,84,78,82,84,,83,95,3,,
+S154,Strength goal detail,Android,85,88,82,84,82,80,88,,84,95,18,yes,Data lowered: 'Effort: not recorded' although it was (DATA-02)
+S154,Strength goal detail,iPhone,,88,82,84,80,80,88,,84,95,2,,Data lowered: 'Effort: not recorded' although it was (DATA-02)
+S155,Strength goal form,Android,80,84,76,80,76,84,84,,80,95,2,,
+S155,Strength goal form,iPhone,,,,,,,,,,0,0,,
+S156,Delete goal,Android,,90,88,88,82,90,86,,88,95,2,,
+S156,Delete goal,iPhone,,90,88,88,80,90,86,,87,95,1,,
+S157,Recovery and muscle work,Android,,80,76,78,80,78,84,,79,95,7,,'Keep my current programme' without a programme (UX-09)
+S157,Recovery and muscle work,iPhone,,80,76,78,78,78,84,,79,95,6,,'Keep my current programme' without a programme (UX-09)
+S160,Exercise library,Android,84,86,82,84,82,84,88,,84,95,6,,
+S160,Exercise library,iPhone,,86,82,84,78,84,88,,84,95,6,,
+S161,Custom exercise,Android,,86,80,82,78,86,80,,82,95,6,,
+S161,Custom exercise,iPhone,,86,80,82,76,86,82,,82,95,6,,
+S162,Exercise: Overview,Android,86,88,84,86,82,86,90,,86,95,6,,"iPhone: two ways back, last tab cut off (UI-07)"
+S162,Exercise: Overview,iPhone,,86,78,82,78,86,88,,83,95,6,,"iPhone: two ways back, last tab cut off (UI-07)"
+S163,Exercise: How to,Android,86,88,84,86,82,86,90,,86,95,10,,
+S163,Exercise: How to,iPhone,,88,82,84,80,86,90,,85,95,10,,
+S164,Exercise: Progress,Android,,84,82,84,82,86,86,,84,95,13,,
+S164,Exercise: Progress,iPhone,,84,78,80,78,86,84,,81,95,8,,
+S165,Exclude an exercise,Android,,90,86,86,82,88,84,,86,95,4,,
+S165,Exclude an exercise,iPhone,,90,86,86,80,88,86,,86,95,4,,
+S166,Routines,Android,,86,82,84,82,84,86,,84,95,4,,
+S166,Routines,iPhone,,86,82,84,80,84,86,,84,95,6,,
+S167,Routine,Android,,,,,,,,,,0,0,,
+S167,Routine,iPhone,,86,84,86,80,84,88,,85,95,4,,
+S170,Bouldering home,Android,84,84,82,86,82,,88,,84,85,6,,
+S170,Bouldering home,iPhone,,84,82,86,80,84,88,,84,95,12,,
+S171,Bouldering session,Android,,86,84,84,80,86,86,,84,95,3,,Heading breaks inside a word on the small iPhone
+S171,Bouldering session,iPhone,,86,82,80,78,86,80,,82,95,6,,Heading breaks inside a word on the small iPhone
+S172,Add or edit problem,Android,85,82,80,86,82,78,88,,82,95,2,yes,Lowered: Save at once records a flash (UX-09)
+S172,Add or edit problem,iPhone,,82,80,86,80,78,88,,82,95,4,,Lowered: Save at once records a flash (UX-09)
+S173,Bouldering review,Android,,88,86,86,82,88,88,,86,95,4,,
+S173,Bouldering review,iPhone,,88,86,86,80,88,88,,86,95,9,,
+S174,Bouldering detail,Android,,,,,,,,,,0,0,,
+S174,Bouldering detail,iPhone,,86,82,84,80,88,86,,84,95,3,,
+S175,Bouldering history,Android,,84,82,84,80,86,86,,83,95,2,,
+S175,Bouldering history,iPhone,,84,82,84,78,86,86,,83,95,5,,
+S176,Climbing projects,Android,,84,82,84,80,84,86,,83,95,1,,
+S176,Climbing projects,iPhone,,84,82,84,78,84,86,,83,95,2,,
+S177,Climbing project,Android,83,84,82,84,80,82,88,,83,95,1,,
+S177,Climbing project,iPhone,,84,82,84,78,82,88,,83,95,2,,
+S178,Project editor,Android,83,84,82,84,80,82,88,,83,95,2,,
+S178,Project editor,iPhone,,84,82,84,78,82,88,,83,95,4,,
+S179,Plan a climbing day,Android,,80,70,78,78,82,82,,78,95,1,,Only one day earlier or later at a time
+S179,Plan a climbing day,iPhone,,80,70,78,76,82,82,,77,95,2,,Only one day earlier or later at a time
+S180,Gym colour grades,Android,,84,80,80,78,84,80,,81,95,1,,
+S180,Gym colour grades,iPhone,,84,80,80,76,84,80,,81,95,2,,
+S190,Settings,Android,84,86,82,84,82,,84,,84,85,7,,iPhone: Widgets and Training words have nameless buttons (ACC-06)
+S190,Settings,iPhone,,84,80,84,72,84,84,,81,95,12,,iPhone: Widgets and Training words have nameless buttons (ACC-06)
+S191,Settings: training,Android,,84,76,78,80,82,80,,80,95,8,,
+S191,Settings: training,iPhone,,84,76,76,78,82,80,,79,95,8,,
+S192,Settings: health connection,Android,,82,76,78,80,82,80,,80,95,4,,
+S192,Settings: health connection,iPhone,,82,76,78,78,82,82,,79,95,6,,
+S193,Settings: reminders,Android,,78,68,74,76,80,76,,75,95,3,,Runs only; time typed. iPhone has no reminders
+S193,Settings: reminders,iPhone,,,,,,,,,,0,0,,Runs only; time typed. iPhone has no reminders
+S194,Settings: appearance and updates,Android,,88,84,84,82,88,84,,85,95,4,,
+S194,Settings: appearance and updates,iPhone,,88,84,84,80,88,84,,85,95,4,,
+S195,Settings: training words,Android,,88,84,84,82,88,84,,85,95,2,,
+S195,Settings: training words,iPhone,,88,84,84,80,88,84,,85,95,12,,
+S196,Settings: backup and restore,Android,83,88,80,76,80,86,84,,83,95,5,,
+S196,Settings: backup and restore,iPhone,,86,78,74,78,86,84,,81,95,8,,
+S197,Restore confirmation and result,Android,85,88,82,86,78,90,84,,85,95,79,,"Counts match what was in the file, also for five years"
+S197,Restore confirmation and result,iPhone,,88,82,86,78,90,84,,85,95,2,,"Counts match what was in the file, also for five years"
+S198,Diagnostics review and export,Android,,86,80,80,80,90,80,,83,95,1,,
+S198,Diagnostics review and export,iPhone,,86,80,80,78,90,80,,82,95,2,,
+S199,Storage and recording detail,Android,,82,70,72,78,86,78,,77,95,4,,Hard words
+S199,Storage and recording detail,iPhone,,,,,,,,,,0,0,,Hard words
+S200,Delete local data,Android,,78,72,76,80,72,78,,76,95,4,,"Message leaves things out, nothing said afterwards (PRIV-02). iPhone has none (PRIV-01)"
+S200,Delete local data,iPhone,,,,,,,,,,0,0,,"Message leaves things out, nothing said afterwards (PRIV-02). iPhone has none (PRIV-01)"
+S201,"Privacy, safety and licences",Android,,86,80,80,80,86,80,,82,95,5,,iPhone page named 'safety' has no safety advice (DOC-01)
+S201,"Privacy, safety and licences",iPhone,,62,74,76,80,70,80,,72,95,8,,iPhone page named 'safety' has no safety advice (DOC-01)
+S202,Widget settings list,Android,,88,84,86,80,88,86,,85,95,3,,iPhone draws everything on top of everything (FUNC-05)
+S202,Widget settings list,iPhone,,20,14,10,20,60,10,,20,95,2,,iPhone draws everything on top of everything (FUNC-05)
+S203,Widget set-up with preview,Android,,88,82,84,78,88,88,,85,95,9,,Same cause (FUNC-05)
+S203,Widget set-up with preview,iPhone,,20,14,10,20,60,10,,20,95,3,,Same cause (FUNC-05)
+S204,Widget set-up from the launcher,Android,,84,82,84,80,84,84,,83,95,1,,
+S204,Widget set-up from the launcher,iPhone,,,,,,,,,,0,0,,
+S210,Widget: Stride,Android,,84,,84,80,86,88,,,75,1,,Placed on a launcher and seen with real data
+S210,Widget: Stride,iPhone,,,,,,,,,,0,0,,Placed on a launcher and seen with real data
+S211,Widget: Clear,Android,,82,,84,80,84,88,,,75,0,,
+S211,Widget: Clear,iPhone,,,,,,,,,,0,0,,
+S212,Widget: Agenda,Android,,82,,84,80,84,88,,,75,0,,
+S212,Widget: Agenda,iPhone,,,,,,,,,,0,0,,
+S213,Lock Screen widget,Android,,,,,,,,,,0,0,,
+S213,Lock Screen widget,iPhone,,,,,,,,,,0,0,,
+S220,Health permission rationale,Android,,82,74,74,80,86,72,,78,95,6,,Older look
+S220,Health permission rationale,iPhone,,,,,,,,,,0,0,,Older look
+S221,Recording notification,Android,,88,86,86,82,88,86,,86,95,2,,
+S221,Recording notification,iPhone,,,,,,,,,,0,0,,
+S222,Rest and reminder notifications,Android,,,,,,,,,,0,0,,
+S222,Rest and reminder notifications,iPhone,,,,,,,,,,0,0,,
+S223,Old main activity,Android,,,,,,,,,,0,0,,
+S223,Old main activity,iPhone,,,,,,,,,,0,0,,
