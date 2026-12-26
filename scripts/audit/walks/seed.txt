@@ -1,0 +1,21 @@
+== seed-years seed=empty android
+host:push hybrid-5-years.zip /sdcard/Download/hybrid-5-years.zip
+host:push hybrid-26-weeks.zip /sdcard/Download/hybrid-26-weeks.zip
+stap:Record my runs
+relaunch
+nav:Settings
+stap:Data and storage
+stap:Choose backup to restore
+wait:4
+shot:picker
+dump
+tap:hybrid-26-weeks
+wait:4
+pages:restore-ask:2
+stap:Validate and replace
+wait:15
+shot:restore-done
+maybe:OK
+tab:Home
+shot:restored-home
+host:save hybrid

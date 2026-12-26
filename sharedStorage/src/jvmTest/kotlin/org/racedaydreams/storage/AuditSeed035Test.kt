@@ -7,6 +7,7 @@ import org.racedaydreams.domain.*
 import org.racedaydreams.domain.activity.*
 import org.racedaydreams.domain.body.BodyWeight
 import org.racedaydreams.domain.climbing.*
+import org.racedaydreams.domain.health.*
 import org.racedaydreams.domain.hyrox.*
 import org.racedaydreams.domain.race.*
 import org.racedaydreams.domain.settings.PrimaryFocus
@@ -271,6 +272,86 @@ class AuditSeed035Test {
                     }
                 } finally {
                     file.close()
+                }
+            } finally {
+                db.close()
+            }
+        }
+    }
+
+    /**
+     * 20I: the same athlete as a database file for the iPhone simulator, with shoes and health
+     * readings.
+     */
+    @Test
+    fun writeDatabases() {
+        val dir = System.getenv("AUDIT_SEED_DIR") ?: return
+        val r = Random(20)
+        for ((name, weeks) in listOf("hybrid" to 26, "years" to 260)) {
+            val file = File(dir, "$name.sqlite").apply { delete() }
+            val db = JdbcDatabase("jdbc:sqlite:${file.path}")
+            try {
+                fill(db, weeks)
+                val shoes = SqliteShoes(db)
+                shoes.saveShoe(
+                    Shoe("shoe-1", "Example", "Daily", today.minusDays(200), 0.0, false, null, true)
+                )
+                shoes.saveShoe(
+                    Shoe(
+                        "shoe-2",
+                        "Example",
+                        "Race",
+                        today.minusDays(60),
+                        40000.0,
+                        false,
+                        null,
+                        false,
+                    )
+                )
+                val health = SqliteHealthSignals(db)
+                val usual =
+                    mapOf(
+                        HealthMeasure.SLEEP_MINUTES to 440.0,
+                        HealthMeasure.RESTING_HR to 52.0,
+                        HealthMeasure.HRV_SDNN to 62.0,
+                        HealthMeasure.VO2_MAX to 48.0,
+                        HealthMeasure.STEPS to 9000.0,
+                    )
+                for ((measure, centre) in usual) {
+                    val readings =
+                        (0L..89L).map { ago ->
+                            val day = today.minusDays(ago)
+                            // Three short nights just before today, so recovery wording has a
+                            // reason.
+                            val value =
+                                if (measure == HealthMeasure.SLEEP_MINUTES && ago in 0..2) 300.0
+                                else centre * (.94 + r.nextDouble() * .12)
+                            val end = at(day, if (measure == HealthMeasure.STEPS) 5.9 else 5.5)
+                            HealthReading(
+                                "${measure.prefix}:audit-$ago",
+                                measure,
+                                day,
+                                if (measure == HealthMeasure.SLEEP_MINUTES)
+                                    end.plusSeconds(-(value * 60).toLong())
+                                else end,
+                                end,
+                                value,
+                                "Example watch",
+                                now,
+                            )
+                        }
+                    health.commit(
+                        HealthSignalChange(measure, readings),
+                        HealthImportState(
+                            measure,
+                            HealthImportOutcome.entries.first(),
+                            now,
+                            now,
+                            null,
+                            today.minusDays(89),
+                            readings.size,
+                        ),
+                    )
                 }
             } finally {
                 db.close()

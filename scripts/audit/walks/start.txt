@@ -1,0 +1,57 @@
+== start-choice seed=empty audit
+pages:start-choice:3
+== start-race seed=empty audit
+stap:Train for a race
+pages:setup-goal:3
+top
+stap:Half
+stap:Next
+pages:setup-approach:3
+stap:Next
+pages:setup-week:4
+stap:Next
+pages:setup-verdict:4
+host:sql select type,count(*) from sqlite_master group by 1
+== start-resume seed=keep
+pages:setup-resume:2
+== start-strength seed=empty audit
+stap:Focus on strength
+pages:start-gym:3
+tab:Home
+pages:home-strengthonly:3
+tab:Plan
+pages:plan-empty:2
+tab:Progress
+pages:progress-empty:3
+tab:Strength
+pages:strength-empty:4
+tab:Calendar
+pages:calendar-empty:2
+== start-climb seed=empty
+stap:Go bouldering
+pages:start-climb:2
+stap:Start bouldering session
+pages:climb-live-empty:2
+stap:Add problem
+pages:climb-problem:3
+stap:Save problem
+shot:climb-live-1
+stap:Finish and review
+pages:climb-review:3
+stap:Save session
+wait:2
+pages:climb-saved:3
+host:sql select count(*) from climbing_sessions
+== start-runs seed=empty
+stap:Record my runs
+pages:start-record:3
+== start-hybrid seed=empty
+stap:Running + strength
+pages:start-hybrid:2
+== baseline seed=empty
+stap:Record my runs
+i relaunch
+tab:Home
+pages:home-new:5
+stap:Baseline
+pages:baseline-summary:3

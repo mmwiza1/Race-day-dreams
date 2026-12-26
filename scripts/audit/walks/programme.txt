@@ -1,0 +1,50 @@
+== prog-make seed=hybrid audit
+tab:Strength
+stap:Create programme
+pages:prog-home:4
+stap:Templates and generated
+pages:prog-wizard:7
+stap:Generate
+wait:10
+pages:prog-preview:8
+stap:Activate
+wait:3
+pages:prog-activate:3
+stap:Activate
+wait:4
+shot:prog-active
+host:save active
+== prog-day seed=active audit
+tab:Home
+pages:home-active:5
+tab:Strength
+pages:strength-active:3
+tab:Plan
+pages:plan-active:4
+== prog-nav-plan seed=active
+tab:Plan
+stap:Next week
+wait:1
+stap:Full body
+wait:2
+pages:nav-plan-gym:3
+== prog-nav-cal seed=active
+tab:Calendar
+tapx:Month
+wait:1
+tap:28 December
+wait:1
+shot:cal-day-gym
+stap:Full body
+wait:2
+pages:nav-cal-gym:4
+== prog-nav-done seed=active
+tab:Plan
+stap:Strength · 55
+wait:2
+pages:nav-plan-done:3
+== prog-custom seed=hybrid
+tab:Strength
+stap:Create programme
+stap:Build
+pages:prog-own:4

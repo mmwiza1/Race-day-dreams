@@ -1,0 +1,105 @@
+# Audit only (post-0.35 product audit, checkpoint 20I). Walks the PUBLISHED 0.35.0-test1 files on an iPhone
+# simulator and an Android emulator with invented data and keeps the pictures. It builds no app, has no secret,
+# cannot write to the repository and is not part of any release check.
+name: Product audit walks
+on:
+  push:
+    branches: [audit/post-0.35-product-audit]
+    paths: [scripts/audit/walks/plan.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: audit-walks-${{ github.run_id }}
+env:
+  FILES: https://github.com/${{ github.repository }}/releases/download/development
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ios: ${{ steps.p.outputs.ios }}
+      android: ${{ steps.p.outputs.android }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: p
+        run: python3 -c "import json;p=json.load(open('scripts/audit/walks/plan.json'));[print(f'{k}={json.dumps(p[k])}') for k in ('ios','android')]" >> "$GITHUB_OUTPUT"
+  ios:
+    needs: plan
+    if: needs.plan.outputs.ios != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.ios) }}
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+      TEST_RUNNER_AUDIT_DIR: /tmp/rdd-audit
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch the published simulator app
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o app.zip "$FILES/Race-Day-Dreams-0.35.0-test1-ios-simulator.zip"
+          echo "4c06a839b833717465c15228947930a2412611a350eca56273bc29133f247dac  app.zip" | shasum -a 256 -c
+          mkdir app && ditto -x -k app.zip app
+      - name: Walk
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/rdd-audit/shots /tmp/rdd-seeds
+          gunzip -c scripts/audit/seeds/hybrid.sqlite.gz > /tmp/rdd-seeds/hybrid.sqlite
+          gunzip -c scripts/audit/seeds/years.sqlite.gz > /tmp/rdd-seeds/years.sqlite
+          cp scripts/audit/seeds/*.zip /tmp/rdd-seeds/
+          runtime="$(xcrun simctl list runtimes -j | python3 -c 'import json,sys;print([r["identifier"] for r in json.load(sys.stdin)["runtimes"] if r["isAvailable"] and r["platform"]=="iOS"][-1])')"
+          device="$(xcrun simctl create audit "com.apple.CoreSimulator.SimDeviceType.${{ matrix.part.device }}" "$runtime")"
+          echo "$runtime ${{ matrix.part.device }}" | tee /tmp/rdd-audit/device.txt
+          (xcrun simctl boot "$device"; xcrun simctl bootstatus "$device" -b) &
+          xcodebuild build-for-testing -project scripts/audit/ios/AuditWalk.xcodeproj -scheme AuditWalk -destination "id=$device" -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO -quiet
+          wait
+          xcrun simctl install "$device" app/RaceDayDreams.app
+          xcrun simctl launch "$device" org.racedaydreams.ios; sleep 5; xcrun simctl terminate "$device" org.racedaydreams.ios
+          for w in ${{ matrix.part.walks }}; do cat "scripts/audit/walks/$w.txt"; echo; done > /tmp/rdd-audit/walks.txt
+          python3 scripts/audit/ios/host.py "$device" /tmp/rdd-audit /tmp/rdd-seeds > /tmp/rdd-audit/host.txt 2>&1 &
+          xcodebuild test-without-building -project scripts/audit/ios/AuditWalk.xcodeproj -scheme AuditWalk -destination "id=$device" -derivedDataPath /tmp/dd -parallel-testing-enabled NO > /tmp/rdd-audit/xcode.txt 2>&1 || true
+          touch /tmp/rdd-audit/stop; tail -30 /tmp/rdd-audit/xcode.txt; grep -E "^==|FAILED|DONE" /tmp/rdd-audit/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: walk-ios-${{ matrix.part.name }}
+          path: /tmp/rdd-audit
+          retention-days: 90
+  android:
+    needs: plan
+    if: needs.plan.outputs.android != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.android) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch the published app
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o app.apk "$FILES/Race-Day-Dreams-0.35.0-test1.apk"
+          echo "6e81a4c1a480bd0b938ef53e256e6f1098bcc20a644789d756c89ebd77dd7fd0  app.apk" | sha256sum -c
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.part.api }}
+          arch: x86_64
+          target: google_apis
+          profile: pixel_2
+          emulator-options: -no-window -gpu software -no-snapshot -noaudio -no-boot-anim
+          disable-animations: true
+          script: sh scripts/audit/run-android-walks.sh ${{ matrix.part.walks }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: walk-android-${{ matrix.part.name }}
+          path: audit-out
+          retention-days: 90
