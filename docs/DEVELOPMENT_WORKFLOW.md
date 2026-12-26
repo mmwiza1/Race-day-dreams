@@ -39,6 +39,19 @@ Choose the lowest safe tier based on actual impact, **not prompt length**. Escal
 Significant new functionality adds a journey with real production persistence to `CriticalJourneysTest`; see AGENTS.md. Stand-ins are for speed and rare errors, never the
 only evidence for a critical path. Run with `./gradlew :sharedUi:testDebugUnitTest --tests '*CriticalJourneys*'`.
 
+## Checking screens and routes
+
+How to meet the standard "Assurance of screens, routes and data" in AGENTS.md at the lowest cost:
+
+| Change | Smallest sufficient check |
+| --- | --- |
+| Data-changing journey | `CriticalJourneysTest` with real storage; an iPhone storage test when Apple code writes |
+| Route | A test that opens it with each kind of data it can meet: planned, finished, unfinished, old programme, missing record |
+| Screen | A render on each affected platform at normal and largest text, looked at. Include the platform's own page frame |
+| Whole journey | A text file for the walkers in `scripts/audit/walks/`, only for affected journeys. `scripts/audit/walks/plan.json` chooses what runs |
+
+Record in the handover which kind of evidence each check is. The walkers start with `audit-walks.yml` and are not a release gate.
+
 ## CI architecture (existing automation; broader risk-based migration pending)
 
 Implemented in PR #23 after the shared Android/iOS migration (PR #24) merged:

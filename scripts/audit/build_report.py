@@ -86,7 +86,7 @@ The table is the result of 20A to 20H, kept as it was. Surfaces include dialogs,
 
 {cov20}
 
-Automatic use with pictures is not the same as a person using a phone. Every screen that was not opened is listed with its reason in [COMPLETION_20I.md](COMPLETION_20I.md).
+Used is not the same as finished: 21 journeys were finished on Android and 14 on iPhone. Three more were tried on iPhone and could not be finished because of the app: HYROX practice, moving a run and\nwidget settings. Automatic use with pictures is not the same as a person using a phone. Every screen that was not opened is listed with its reason in [COMPLETION_20I.md](COMPLETION_20I.md).
 
 # Key findings
 
@@ -207,13 +207,13 @@ Simulated athletes show how the rules behave, not that people would improve. Res
 
 No competitor was used by hand. Table, prices and sources: [COMPETITORS.md](COMPETITORS.md).
 
-# Recommendations and proposed releases
+# Recommendations and releases
 
-Proposals only. Nothing has been started and the version numbers are suggestions. Sizes: S small, M medium, L large.
+The owner approved this order on 26 December 2026. Each release waits for its own start. Sizes: S small, M medium, L large.
 
 | Release | Aim | Findings | Size | Risk |
 |---|---|---|---|---|
-""" + "".join(f"| **{r['release']}** {r['title']} | {r['objective']} | {', '.join(r['findings'].split())} | {r['effort']} | {r['risk']} |\n" for r in RM) + """
+""" + "".join(f"| **{r['release']}** {r['title']} | {r['objective']} | {', '.join(r['findings'].split()) or '–'} | {r['effort']} | {r['risk']} |\n" for r in RM) + """
 Checks and finish lines for each: [ROADMAP.md](ROADMAP.md). Every finding in order: [BACKLOG.md](BACKLOG.md).
 
 # Limits of this audit

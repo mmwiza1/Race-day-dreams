@@ -4,8 +4,8 @@ Every finding, most important first: severity, then proposed release, then size.
 
 | # | Finding | Kind | Severity | Size | Release | Change |
 |---|---|---|---|---|---|---|
-| 1 | **REL-01** Health connections have not been proven on phones | Phone check | High | S | Owner, any time | Do checks 2 to 6 of the device checklist and keep a diagnostics file. |
-| 2 | **REL-02** Recording, timers, notifications, widgets and battery have not been proven on phones | Phone check | High | M | Owner, any time | Do checks 7, 8 and 12 to 16 of the device checklist. |
+| 1 | **REL-01** Health connections have not been proven on phones | Phone check | High | S | Phone check by the owner | Do checks 2 to 6 of the device checklist and keep a diagnostics file. |
+| 2 | **REL-02** Recording, timers, notifications, widgets and battery have not been proven on phones | Phone check | High | M | Phone check by the owner | Do checks 7, 8 and 12 to 16 of the device checklist. |
 | 3 | **FUNC-04** On iPhone, a HYROX practice workout can never be started from Practice | Function | High | S | 0.35.1 | Refresh when the builder opens on both platforms; add a test that starts from Practice with a new coordinator. |
 | 4 | **FUNC-05** On iPhone, the widget settings are drawn on top of each other and cannot be used | Function | High | S | 0.35.1 | Wrap both pages in the shared scrolling page; add a layout test that presses each row. |
 | 5 | **NAV-01** Opening a planned gym workout from Calendar gives an empty past-workout form | Navigation | High | S | 0.35.1 | Use one shared route for planned strength on both platforms, look in both programmes, and add a test for each. Fall back to the form only for a past day with no plan. |
@@ -14,17 +14,17 @@ Every finding, most important first: severity, then proposed release, then size.
 | 8 | **COACH-05** Programmes largely ignore longer session lengths | Coaching | High | M | 0.36 | Fill towards the asked time within safe weekly sets for the level (more exercises, warm-up, longer rest, optional conditioning), and say plainly when the app chooses to stay shorter. |
 | 9 | **ARCH-02** Two programme generators and two programme types are both live | Architecture | High | L | 0.36 | Convert old programmes into the current type once, keep the originals for history, and delete the old generator and its screens. |
 | 10 | **ACC-05** On Android, the boxes for weight and repetitions have no name for a screen reader while empty | Accessibility | Medium | S | 0.35.1 | Give the box a description on Android too, and check it with TalkBack. |
-| 11 | **DOC-01** On iPhone, "Privacy, safety and licences" has no safety advice | Wording | Medium | S | 0.35.1 | Move the text to shared code and show it on both. |
-| 12 | **NAV-04** "Open session" on the Strength tab opens the whole programme, not the session | Navigation | Medium | S | 0.35.1 | Link straight to the session. |
-| 13 | **NAV-05** Opening a recorded gym workout from Plan gives an empty form on Android and a blank page on iPhone | Navigation | Medium | S | 0.35.1 | Pass the workout's identity; open its detail page. |
-| 14 | **NAV-06** The Plan tab ignores an active strength programme when there is no running plan | Navigation | Medium | S | 0.35.1 | Draw the week when either kind of programme is active. |
-| 15 | **UX-01** With a goal and a history but no plan, Home does not offer to create one | User experience | Medium | S | 0.35.1 | Show "Create your running plan" when a goal exists without a plan. |
-| 16 | **FUNC-01** HYROX cannot be chosen as the first goal | Function | Medium | M | 0.35.1 | Offer HYROX in the first step and lead to the race form. |
-| 17 | **ACC-06** On iPhone, many rows are read as plain text beside a button without a name | Accessibility | Medium | S | 0.35.2 | Join the texts on the button itself; test the tree on iPhone. |
-| 18 | **FUNC-07** On iPhone, a planned run cannot be moved, skipped or logged by hand | Function | Medium | S | 0.35.2 | Use the shared page on iPhone. |
-| 19 | **NAV-07** Finished workouts open from some lists and not from others | Navigation | Medium | S | 0.35.2 | One row component that always opens the workout, in date order, under "Recorded workouts". |
-| 20 | **PRIV-01** On iPhone, the app has no way to delete all its data | Privacy | Medium | S | 0.35.2 | Add the same confirmed deletion on iPhone. |
-| 21 | **UI-07** Fixed links and doubled controls crowd the iPhone gym pages | User experience | Medium | S | 0.35.2 | Remove the link row from working pages; keep one back control; show muscle and equipment in the picker. |
+| 11 | **ACC-06** On iPhone, many rows are read as plain text beside a button without a name | Accessibility | Medium | S | 0.35.1 | Join the texts on the button itself; test the tree on iPhone. |
+| 12 | **DOC-01** On iPhone, "Privacy, safety and licences" has no safety advice | Wording | Medium | S | 0.35.1 | Move the text to shared code and show it on both. |
+| 13 | **FUNC-07** On iPhone, a planned run cannot be moved, skipped or logged by hand | Function | Medium | S | 0.35.1 | Use the shared page on iPhone. |
+| 14 | **NAV-04** "Open session" on the Strength tab opens the whole programme, not the session | Navigation | Medium | S | 0.35.1 | Link straight to the session. |
+| 15 | **NAV-05** Opening a recorded gym workout from Plan gives an empty form on Android and a blank page on iPhone | Navigation | Medium | S | 0.35.1 | Pass the workout's identity; open its detail page. |
+| 16 | **NAV-06** The Plan tab ignores an active strength programme when there is no running plan | Navigation | Medium | S | 0.35.1 | Draw the week when either kind of programme is active. |
+| 17 | **NAV-07** Finished workouts open from some lists and not from others | Navigation | Medium | S | 0.35.1 | One row component that always opens the workout, in date order, under "Recorded workouts". |
+| 18 | **PRIV-01** On iPhone, the app has no way to delete all its data | Privacy | Medium | S | 0.35.1 | Add the same confirmed deletion on iPhone. |
+| 19 | **UI-07** Fixed links and doubled controls crowd the iPhone gym pages | User experience | Medium | S | 0.35.1 | Remove the link row from working pages; keep one back control; show muscle and equipment in the picker. |
+| 20 | **UX-01** With a goal and a history but no plan, Home does not offer to create one | User experience | Medium | S | 0.35.1 | Show "Create your running plan" when a goal exists without a plan. |
+| 21 | **FUNC-01** HYROX cannot be chosen as the first goal | Function | Medium | M | 0.35.1 | Offer HYROX in the first step and lead to the race form. |
 | 22 | **COACH-06** Few pulling choices for beginners without equipment, and 22 exercises without a substitute | Coaching | Medium | S | 0.36 | Add a towel or table row, a band row and a prone pull, and fill the 22 gaps. |
 | 23 | **UX-03** The same action has many names | User experience | Medium | S | 0.36 | Agree a short word list and apply it everywhere; keep the shortcuts. |
 | 24 | **UX-05** A goal lift that cannot be programmed is mentioned only behind "Why this programme?" | User experience | Medium | S | 0.36 | Suggest equipment from recent workouts, and show a missing goal lift at the top of the preview with one button to fix it. Rename "capabilities". |
@@ -41,14 +41,14 @@ Every finding, most important first: severity, then proposed release, then size.
 | 35 | **ARCH-03** Some storage rules exist twice, in Java and in shared code | Architecture | Medium | L | 0.39 | Move one repository at a time, behind the existing upgrade fixture. |
 | 36 | **INT-01** Runs inside mixed workouts have no GPS | Longer term | Medium | L | Later | Possible later: let a run part borrow the recorder's distance only, leaving the workout in charge. Needs battery and locked-screen proof on a phone first. |
 | 37 | **DATA-02** Goal pages say effort was not recorded when repetitions in reserve were logged | Data | Low | S | 0.35.1 | Use the same effort value as Progress. |
-| 38 | **UI-06** Saving an empty historical personal best shows a programming message | User experience | Low | S | 0.35.1 | Use the shared form Android already has the parts for. |
-| 39 | **UX-06** Home counts down to a B race before the main race | User experience | Low | S | 0.35.1 | Count down to the main race and name the next one. |
-| 40 | **UX-07** Wording on easy and first runs does not match the run | User experience | Low | S | 0.35.1 | Show the warning only on hard days; describe strides by count; call a short first run by its purpose. |
-| 41 | **FUNC-06** On iPhone, the programme page does not show the programme's sessions; they are only under Gym now | Function | Low | S | 0.35.2 | Open the shared overview on iPhone. |
-| 42 | **NAV-08** The Strength tab does not mention an unfinished workout | Navigation | Low | S | 0.35.2 | Show the same card on Strength. |
-| 43 | **PRIV-02** The Android delete message leaves out much of what is deleted, and nothing says it worked | Privacy | Low | S | 0.35.2 | Name every kind of data; colour Delete as a warning; return to the first page. |
-| 44 | **UI-09** The iPhone Plan page repeats "Optional movement support" 14 times | User experience | Low | S | 0.35.2 | Use the Android card. |
-| 45 | **UI-10** iPhone shows dates, pace and distance in several styles | User experience | Low | S | 0.35.2 | One formatter for each kind of value. |
+| 38 | **FUNC-06** On iPhone, the programme page does not show the programme's sessions; they are only under Gym now | Function | Low | S | 0.35.1 | Open the shared overview on iPhone. |
+| 39 | **NAV-08** The Strength tab does not mention an unfinished workout | Navigation | Low | S | 0.35.1 | Show the same card on Strength. |
+| 40 | **PRIV-02** The Android delete message leaves out much of what is deleted, and nothing says it worked | Privacy | Low | S | 0.35.1 | Name every kind of data; colour Delete as a warning; return to the first page. |
+| 41 | **UI-06** Saving an empty historical personal best shows a programming message | User experience | Low | S | 0.35.1 | Use the shared form Android already has the parts for. |
+| 42 | **UI-09** The iPhone Plan page repeats "Optional movement support" 14 times | User experience | Low | S | 0.35.1 | Use the Android card. |
+| 43 | **UI-10** iPhone shows dates, pace and distance in several styles | User experience | Low | S | 0.35.1 | One formatter for each kind of value. |
+| 44 | **UX-06** Home counts down to a B race before the main race | User experience | Low | S | 0.35.1 | Count down to the main race and name the next one. |
+| 45 | **UX-07** Wording on easy and first runs does not match the run | User experience | Low | S | 0.35.1 | Show the warning only on hard days; describe strides by count; call a short first run by its purpose. |
 | 46 | **UI-05** Page headers and main buttons differ on strength pages | User experience | Low | S | 0.36 | One page header and one primary button per sport. |
 | 47 | **UX-04** Gym Now offers four ways to begin a workout before anything useful is shown | User experience | Low | S | 0.36 | Join the two generated choices, and hide the planned choice when no programme exists. |
 | 48 | **COACH-04** HYROX preparation reaches only 1.2 km of running inside a workout | Coaching | Low | S | 0.37 | Say in the overview which kind of practice the calendar left out, and offer one longer run-and-station workout. |

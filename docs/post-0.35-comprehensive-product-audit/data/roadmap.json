@@ -1,31 +1,19 @@
 [
  {
   "release": "0.35.1",
-  "title": "Open the right page, and repair the iPhone",
-  "objective": "Every link opens what it names, and nothing the app offers is unusable.",
-  "findings": "FUNC-04 FUNC-05 UX-08 NAV-01 NAV-05 NAV-04 NAV-06 FUNC-02 FUNC-01 DOC-01 ACC-05 DATA-02 UI-06 UX-01 UX-06 UX-07",
+  "title": "Functional reliability and platform parity",
+  "objective": "Every link opens what it names, nothing the app offers is unusable, and iPhone has the daily actions Android has.",
+  "findings": "FUNC-04 FUNC-05 UX-08 NAV-01 NAV-05 NAV-04 NAV-06 FUNC-02 FUNC-01 DOC-01 ACC-05 DATA-02 UI-06 UX-01 UX-06 UX-07 FUNC-07 FUNC-06 PRIV-01 PRIV-02 NAV-07 NAV-08 ACC-06 UI-07 UI-09 UI-10",
   "dependencies": "None",
-  "effort": "M",
-  "benefit": "HYROX practice, widgets and race set-up work on iPhone; plans can be followed from Calendar and Plan",
-  "risk": "Low to medium: routes, page frames and one start-up state",
-  "validation": "A test that opens the practice builder without refreshing first; route tests on both platforms with each kind of programme; the audit's iPhone and Android walks repeated",
-  "acceptance": "Start this workout can be pressed on the first try from HYROX practice on both platforms; no overlapping text on the two iPhone widget pages, at normal and largest text; choosing a race first leads to a form set to a race; each entry in ENTRY_POINTS.md opens the page it names; no page opens empty"
- },
- {
-  "release": "0.35.2",
-  "title": "iPhone catches up",
-  "objective": "Daily actions that only Android has.",
-  "findings": "FUNC-07 FUNC-06 PRIV-01 PRIV-02 NAV-07 NAV-08 ACC-06 UI-07 UI-09 UI-10",
-  "dependencies": "0.35.1",
-  "effort": "M",
-  "benefit": "iPhone athletes can move, skip and log a run, see their programme and erase their data",
-  "risk": "Medium: erasing data must be complete and must ask first",
-  "validation": "The parity table repeated; an erase test on real storage; Apple's accessibility audit repeated",
-  "acceptance": "Every row marked Missing on iPhone in PARITY.md is either done or accepted in writing; no row button without a name; erase leaves no athlete data and says so"
+  "effort": "L",
+  "benefit": "HYROX practice, widgets and race set-up work on iPhone; plans can be followed from Calendar and Plan; iPhone athletes can move, skip and log a run, see their programme and erase their data",
+  "risk": "Medium: routes and page frames; erasing data must be complete and must ask first",
+  "validation": "A test that opens the practice builder without refreshing first; route tests on both platforms with each kind of programme; an erase test on real storage; the affected audit walks and the parity table repeated",
+  "acceptance": "Start this workout can be pressed on the first try from HYROX practice on both platforms; no overlapping text on the two iPhone widget pages, at normal and largest text; choosing a race first leads to a form set to a race; each entry in ENTRY_POINTS.md opens the page it names; no page opens empty; every row marked Missing on iPhone in PARITY.md is done or accepted in writing; erase leaves no athlete data and says so"
  },
  {
   "release": "0.36",
-  "title": "One programme builder",
+  "title": "Unified programme intelligence",
   "objective": "One way to make a programme, with workouts of the length asked for.",
   "findings": "ARCH-02 COACH-05 UX-05 UX-03 UX-04 UI-05 COACH-06 UX-11",
   "dependencies": "0.35.1",
@@ -37,7 +25,7 @@
  },
  {
   "release": "0.37",
-  "title": "Season coaching",
+  "title": "Hybrid coaching and recovery",
   "objective": "Better long seasons.",
   "findings": "COACH-01 COACH-02 COACH-03 COACH-04 DATA-01 UX-02 NAV-03",
   "dependencies": "None; best after 0.36",
@@ -49,7 +37,7 @@
  },
  {
   "release": "0.38",
-  "title": "One set of forms",
+  "title": "Application-wide usability and accessibility",
   "objective": "Same fields everywhere, with errors a screen reader can find.",
   "findings": "ACC-02 ARCH-01 ACC-01 ACC-04 UI-04 NAV-02 ACC-03 UI-01 UI-02 UI-03 UI-08 UX-09 UX-10 UX-12 DATA-03",
   "dependencies": "None",
@@ -61,7 +49,7 @@
  },
  {
   "release": "0.39",
-  "title": "Tidy foundations",
+  "title": "Technical consolidation",
   "objective": "Less duplicated code.",
   "findings": "ARCH-03 ARCH-04 ARCH-05 SEC-01 REL-03",
   "dependencies": "0.36",
@@ -70,6 +58,18 @@
   "risk": "Medium: storage code",
   "validation": "Upgrade fixture from every published version; backup round trip",
   "acceptance": "One implementation of each storage rule; no known library notices"
+ },
+ {
+  "release": "0.40",
+  "title": "Consolidated product acceptance and regression review",
+  "objective": "Show that the remediation holds together.",
+  "findings": "",
+  "dependencies": "0.35.1 to 0.39 and the phone checks",
+  "effort": "M",
+  "benefit": "Confidence in the whole app",
+  "risk": "Low: review, not features",
+  "validation": "The affected audit walks, coaching simulations and phone checklist repeated",
+  "acceptance": "Every finding has a final status; no confirmed defect is open without the owner's decision"
  },
  {
   "release": "Later",

@@ -28,6 +28,16 @@ for n in ("features", "screens", "journeys"):
     for p in ("android_evidence", "iphone_evidence"):
         t = texts[f"{D}/COVERAGE.md"]; rows = [x for x in load(n) if x[p] != "Not applicable"]; need(f"(of {len(rows)})" in t, f"coverage {n} {p}")
 need(texts[f"{D}/COMPETITORS.md"].count("http") > 10, "competitor sources"); need(texts[f"{D}/COACHING.md"].count("http") >= 3 and texts[f"{D}/COACHING.md"].count("RESEARCH-AND") == 3, "coaching sources")
+C = load("completion-20i"); A = sum(r["type"] == "screen" and r["platform"] == "Android" and r["evidence_20i"].startswith("Automated native") for r in C); I = sum(r["type"] == "screen" and r["platform"] == "iPhone" and r["evidence_20i"].startswith("Automated native") for r in C)
+need(f"| {A} | {I} |" in texts[f"{D}/COVERAGE.md"] and f"| {A} | {I} |" in texts[f"{D}/REPORT.md"], "20I coverage differs between documents")
+total = round(sum(x["weight"] * x["score"] for x in load("scorecard")) / 100)
+for f in ("EXECUTIVE_SUMMARY.md", "SCORECARD.md", "REPORT.md"): need(re.search(rf"\b{total} of 100", texts[f"{D}/{f}"]), f"{f}: total is not {total}")
+need(f"{len(F)} findings:" in texts[f"{D}/REPORT.md"], "REPORT.md: number of findings")
+al = [i for r in load("roadmap") for i in r["findings"].split()] + ["REL-01", "REL-02"]; need(sorted(al) == sorted(F), "a finding has no place, or two")
+book = zipfile.ZipFile(f"{D}/AUDIT_WORKBOOK.xlsx"); word = zipfile.ZipFile(f"{D}/REPORT.docx").read("word/document.xml").decode(); need(f"{total} of 100" in re.sub("<[^>]+>", "", word), "REPORT.docx total")
+import openpyxl; wb = openpyxl.load_workbook(f"{D}/AUDIT_WORKBOOK.xlsx", read_only=True); need(sum(1 for _ in wb["Findings"].iter_rows()) - 1 == len(F), "workbook findings")
+import subprocess; pdf = subprocess.run(["pdftotext", f"{D}/REPORT.pdf", "-"], capture_output=True, text=True).stdout; need(f"{total} of 100" in pdf and f"{len(F)} findings:" in " ".join(pdf.split()), "REPORT.pdf figures")
+need("0.35.2" not in "".join(t for f, t in texts.items()), "0.35.2 is still mentioned")
 ix = texts[f"{D}/README.md"]
 for f in os.listdir(D):
     if f != "README.md": need(f in ix, f"not in index: {f}")

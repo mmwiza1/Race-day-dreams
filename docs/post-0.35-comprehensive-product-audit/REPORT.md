@@ -29,8 +29,8 @@ words. No account, no ads, everything on the device. A five-year history came ba
 
 ### What to do next
 
-First a repair release: every link opens what it names, and nothing the app offers is unusable. Then a release that gives iPhone the actions only Android has. After that, one programme builder that keeps to
-the time asked for. **No new sport or big feature is recommended until those are done.**
+The owner approved this order. **0.35.1** makes what exists work on both phones: right pages, no unusable parts, the daily actions iPhone lacks. **0.36** leaves one programme builder that keeps to the time
+asked for. **0.37** improves long seasons, **0.38** forms and accessibility, **0.39** the code beneath, and **0.40** checks the whole. **No new sport or big feature is recommended before 0.36 is done.**
 
 Meanwhile, the short phone checks in [DEVICE_CHECKLIST.md](DEVICE_CHECKLIST.md) would answer the biggest open questions.
 
@@ -68,7 +68,8 @@ The table is the result of 20A to 20H, kept as it was. Surfaces include dialogs,
 | Not possible here | 0 | 0 | 0 | 1 |
 | **In scope** | **144** | **141** | **28** | **28** |
 
-Automatic use with pictures is not the same as a person using a phone. Every screen that was not opened is listed with its reason in [COMPLETION_20I.md](COMPLETION_20I.md).
+Used is not the same as finished: 21 journeys were finished on Android and 14 on iPhone. Three more were tried on iPhone and could not be finished because of the app: HYROX practice, moving a run and
+widget settings. Automatic use with pictures is not the same as a person using a phone. Every screen that was not opened is listed with its reason in [COMPLETION_20I.md](COMPLETION_20I.md).
 
 # Key findings
 
@@ -366,18 +367,18 @@ reliability on real devices is worth more than any missing feature in this table
 
 No competitor was used by hand. Table, prices and sources: [COMPETITORS.md](COMPETITORS.md).
 
-# Recommendations and proposed releases
+# Recommendations and releases
 
-Proposals only. Nothing has been started and the version numbers are suggestions. Sizes: S small, M medium, L large.
+The owner approved this order on 26 December 2026. Each release waits for its own start. Sizes: S small, M medium, L large.
 
 | Release | Aim | Findings | Size | Risk |
-|---------------------------------------------------|------------------------------------------------------------|------------------------------------------------------------|-------|-----------------------------------------------------------|
-| **0.35.1** Open the right page, and repair the iPhone | Every link opens what it names, and nothing the app offers is unusable. | FUNC-04, FUNC-05, UX-08, NAV-01, NAV-05, NAV-04, NAV-06, FUNC-02, FUNC-01, DOC-01, ACC-05, DATA-02, UI-06, UX-01, UX-06, UX-07 | M | Low to medium: routes, page frames and one start-up state |
-| **0.35.2** iPhone catches up | Daily actions that only Android has. | FUNC-07, FUNC-06, PRIV-01, PRIV-02, NAV-07, NAV-08, ACC-06, UI-07, UI-09, UI-10 | M | Medium: erasing data must be complete and must ask first |
-| **0.36** One programme builder | One way to make a programme, with workouts of the length asked for. | ARCH-02, COACH-05, UX-05, UX-03, UX-04, UI-05, COACH-06, UX-11 | L | High: existing older programmes must keep working |
-| **0.37** Season coaching | Better long seasons. | COACH-01, COACH-02, COACH-03, COACH-04, DATA-01, UX-02, NAV-03 | M | Medium: changes training advice |
-| **0.38** One set of forms | Same fields everywhere, with errors a screen reader can find. | ACC-02, ARCH-01, ACC-01, ACC-04, UI-04, NAV-02, ACC-03, UI-01, UI-02, UI-03, UI-08, UX-09, UX-10, UX-12, DATA-03 | M | Medium: onboarding changes |
-| **0.39** Tidy foundations | Less duplicated code. | ARCH-03, ARCH-04, ARCH-05, SEC-01, REL-03 | L | Medium: storage code |
+|------------------------------------------------------------|------------------------------------------------------------|------------------------------------------------------------|-------|------------------------------------------------------------|
+| **0.35.1** Functional reliability and platform parity | Every link opens what it names, nothing the app offers is unusable, and iPhone has the daily actions Android has. | FUNC-04, FUNC-05, UX-08, NAV-01, NAV-05, NAV-04, NAV-06, FUNC-02, FUNC-01, DOC-01, ACC-05, DATA-02, UI-06, UX-01, UX-06, UX-07, FUNC-07, FUNC-06, PRIV-01, PRIV-02, NAV-07, NAV-08, ACC-06, UI-07, UI-09, UI-10 | L | Medium: routes and page frames; erasing data must be complete and must ask first |
+| **0.36** Unified programme intelligence | One way to make a programme, with workouts of the length asked for. | ARCH-02, COACH-05, UX-05, UX-03, UX-04, UI-05, COACH-06, UX-11 | L | High: existing older programmes must keep working |
+| **0.37** Hybrid coaching and recovery | Better long seasons. | COACH-01, COACH-02, COACH-03, COACH-04, DATA-01, UX-02, NAV-03 | M | Medium: changes training advice |
+| **0.38** Application-wide usability and accessibility | Same fields everywhere, with errors a screen reader can find. | ACC-02, ARCH-01, ACC-01, ACC-04, UI-04, NAV-02, ACC-03, UI-01, UI-02, UI-03, UI-08, UX-09, UX-10, UX-12, DATA-03 | M | Medium: onboarding changes |
+| **0.39** Technical consolidation | Less duplicated code. | ARCH-03, ARCH-04, ARCH-05, SEC-01, REL-03 | L | Medium: storage code |
+| **0.40** Consolidated product acceptance and regression review | Show that the remediation holds together. | – | M | Low: review, not features |
 | **Later** Owner decisions | Choose what is worth adding. | INT-01, FUNC-03 | L | Not assessed |
 
 Checks and finish lines for each: [ROADMAP.md](ROADMAP.md). Every finding in order: [BACKLOG.md](BACKLOG.md).

@@ -24,7 +24,7 @@ words. No account, no ads, everything on the device. A five-year history came ba
 
 ## What to do next
 
-First a repair release: every link opens what it names, and nothing the app offers is unusable. Then a release that gives iPhone the actions only Android has. After that, one programme builder that keeps to
-the time asked for. **No new sport or big feature is recommended until those are done.**
+The owner approved this order. **0.35.1** makes what exists work on both phones: right pages, no unusable parts, the daily actions iPhone lacks. **0.36** leaves one programme builder that keeps to the time
+asked for. **0.37** improves long seasons, **0.38** forms and accessibility, **0.39** the code beneath, and **0.40** checks the whole. **No new sport or big feature is recommended before 0.36 is done.**
 
 Meanwhile, the short phone checks in [DEVICE_CHECKLIST.md](DEVICE_CHECKLIST.md) would answer the biggest open questions.

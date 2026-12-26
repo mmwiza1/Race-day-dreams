@@ -32,18 +32,21 @@ SC = [("Running", 8, 76, 78, 70, "High", "Plans, GPS runs, corrections and links
 assert sum(x[1] for x in SC) == 100
 total = sum(x[1] * x[2] for x in SC) / 100; before = sum(x[1] * x[3] for x in SC) / 100
 # release, title, objective, findings, dependencies, effort, benefit, risk, validation, acceptance
-RM = [("0.35.1", "Open the right page, and repair the iPhone", "Every link opens what it names, and nothing the app offers is unusable.", "FUNC-04 FUNC-05 UX-08 NAV-01 NAV-05 NAV-04 NAV-06 FUNC-02 FUNC-01 DOC-01 ACC-05 DATA-02 UI-06 UX-01 UX-06 UX-07", "None", "M", "HYROX practice, widgets and race set-up work on iPhone; plans can be followed from Calendar and Plan", "Low to medium: routes, page frames and one start-up state",
- "A test that opens the practice builder without refreshing first; route tests on both platforms with each kind of programme; the audit's iPhone and Android walks repeated", "Start this workout can be pressed on the first try from HYROX practice on both platforms; no overlapping text on the two iPhone widget pages, at normal and largest text; choosing a race first leads to a form set to a race; each entry in ENTRY_POINTS.md opens the page it names; no page opens empty"),
-("0.35.2", "iPhone catches up", "Daily actions that only Android has.", "FUNC-07 FUNC-06 PRIV-01 PRIV-02 NAV-07 NAV-08 ACC-06 UI-07 UI-09 UI-10", "0.35.1", "M", "iPhone athletes can move, skip and log a run, see their programme and erase their data", "Medium: erasing data must be complete and must ask first",
- "The parity table repeated; an erase test on real storage; Apple's accessibility audit repeated", "Every row marked Missing on iPhone in PARITY.md is either done or accepted in writing; no row button without a name; erase leaves no athlete data and says so"),
-("0.36", "One programme builder", "One way to make a programme, with workouts of the length asked for.", "ARCH-02 COACH-05 UX-05 UX-03 UX-04 UI-05 COACH-06 UX-11", "0.35.1", "L", "The strength side becomes simple and trustworthy", "High: existing older programmes must keep working",
+RM = [("0.35.1", "Functional reliability and platform parity", "Every link opens what it names, nothing the app offers is unusable, and iPhone has the daily actions Android has.",
+ "FUNC-04 FUNC-05 UX-08 NAV-01 NAV-05 NAV-04 NAV-06 FUNC-02 FUNC-01 DOC-01 ACC-05 DATA-02 UI-06 UX-01 UX-06 UX-07 FUNC-07 FUNC-06 PRIV-01 PRIV-02 NAV-07 NAV-08 ACC-06 UI-07 UI-09 UI-10", "None", "L",
+ "HYROX practice, widgets and race set-up work on iPhone; plans can be followed from Calendar and Plan; iPhone athletes can move, skip and log a run, see their programme and erase their data", "Medium: routes and page frames; erasing data must be complete and must ask first",
+ "A test that opens the practice builder without refreshing first; route tests on both platforms with each kind of programme; an erase test on real storage; the affected audit walks and the parity table repeated",
+ "Start this workout can be pressed on the first try from HYROX practice on both platforms; no overlapping text on the two iPhone widget pages, at normal and largest text; choosing a race first leads to a form set to a race; each entry in ENTRY_POINTS.md opens the page it names; no page opens empty; every row marked Missing on iPhone in PARITY.md is done or accepted in writing; erase leaves no athlete data and says so"),
+("0.36", "Unified programme intelligence", "One way to make a programme, with workouts of the length asked for.", "ARCH-02 COACH-05 UX-05 UX-03 UX-04 UI-05 COACH-06 UX-11", "0.35.1", "L", "The strength side becomes simple and trustworthy", "High: existing older programmes must keep working",
  "Upgrade and backup with old programmes; duration table repeated; real-storage journeys; full release checks", "No new older-type programmes; planned time within 15% of the time asked, or a stated reason; old programmes still open and finish"),
-("0.37", "Season coaching", "Better long seasons.", "COACH-01 COACH-02 COACH-03 COACH-04 DATA-01 UX-02 NAV-03", "None; best after 0.36", "M", "Safer, more useful plans for several races", "Medium: changes training advice",
+("0.37", "Hybrid coaching and recovery", "Better long seasons.", "COACH-01 COACH-02 COACH-03 COACH-04 DATA-01 UX-02 NAV-03", "None; best after 0.36", "M", "Safer, more useful plans for several races", "Medium: changes training advice",
  "Research first; the audit's season and horizon simulations repeated", "Weeks without a rest day are pointed out; no peak in the last two weeks before a race; long plans build in waves"),
-("0.38", "One set of forms", "Same fields everywhere, with errors a screen reader can find.", "ACC-02 ARCH-01 ACC-01 ACC-04 UI-04 NAV-02 ACC-03 UI-01 UI-02 UI-03 UI-08 UX-09 UX-10 UX-12 DATA-03", "None", "M", "Easier set-up and real accessibility", "Medium: onboarding changes",
+("0.38", "Application-wide usability and accessibility", "Same fields everywhere, with errors a screen reader can find.", "ACC-02 ARCH-01 ACC-01 ACC-04 UI-04 NAV-02 ACC-03 UI-01 UI-02 UI-03 UI-08 UX-09 UX-10 UX-12 DATA-03", "None", "M", "Easier set-up and real accessibility", "Medium: onboarding changes",
  "Answers survive closing; large text; TalkBack on a phone", "Every field marks its error; no Java goal page; page names in the bar"),
-("0.39", "Tidy foundations", "Less duplicated code.", "ARCH-03 ARCH-04 ARCH-05 SEC-01 REL-03", "0.36", "L", "Faster, safer later releases", "Medium: storage code",
+("0.39", "Technical consolidation", "Less duplicated code.", "ARCH-03 ARCH-04 ARCH-05 SEC-01 REL-03", "0.36", "L", "Faster, safer later releases", "Medium: storage code",
  "Upgrade fixture from every published version; backup round trip", "One implementation of each storage rule; no known library notices"),
+("0.40", "Consolidated product acceptance and regression review", "Show that the remediation holds together.", "", "0.35.1 to 0.39 and the phone checks", "M", "Confidence in the whole app", "Low: review, not features",
+ "The affected audit walks, coaching simulations and phone checklist repeated", "Every finding has a final status; no confirmed defect is open without the owner's decision"),
 ("Later", "Owner decisions", "Choose what is worth adding.", "INT-01 FUNC-03", "Phone checks", "L", "Depends on the choice", "Not assessed", "Its own plan", "A written decision for each")]
 DEV = [k for k in F if k.startswith("REL-0") and k != "REL-03"]
 planned = [i for r in RM for i in r[3].split()]
@@ -52,7 +55,7 @@ REL = {i: r[0] for r in RM for i in r[3].split()}
 KIND = {"NAV": "Navigation", "FUNC": "Function", "COACH": "Coaching", "UX": "User experience", "UI": "User experience", "ACC": "Accessibility", "ARCH": "Architecture", "DATA": "Data", "SEC": "Security", "REL": "Reliability", "INT": "Longer term", "PRIV": "Privacy", "DOC": "Wording"}
 SEV = {"High": 0, "Medium": 1, "Low": 2, "Informational": 3}; EFF = {"S": 0, "M": 1, "L": 2}
 order = sorted(F, key=lambda i: (SEV[F[i]["severity"]], [r[0] for r in RM].index(REL[i]) if i in REL else -1, EFF[F[i]["effort"]], i))
-BL = [dict(rank=n, id=i, title=F[i]["title"], kind="Phone check" if i in DEV else KIND[i.split("-")[0]], severity=F[i]["severity"], effort=F[i]["effort"], release=REL.get(i, "Owner, any time"), depends_on=F[i]["dependencies"], athlete_impact=F[i]["impact"], change=F[i]["remediation"]) for n, i in enumerate(order, 1)]
+BL = [dict(rank=n, id=i, title=F[i]["title"], kind="Phone check" if i in DEV else KIND[i.split("-")[0]], severity=F[i]["severity"], effort=F[i]["effort"], release=REL.get(i, "Phone check by the owner"), depends_on=F[i]["dependencies"], athlete_impact=F[i]["impact"], change=F[i]["remediation"]) for n, i in enumerate(order, 1)]
 if __name__ == "__main__":
     dump("backlog", BL); dump("scorecard", [dict(area=a, weight=w, score=s, score_20h=b, score_026=o, confidence=c, evidence=e, held_back_by=h, why_changed=y) for a, w, s, b, o, c, e, h, y in SC])
     dump("roadmap", [dict(zip("release title objective findings dependencies effort benefit risk validation acceptance".split(), r)) for r in RM])
@@ -76,15 +79,16 @@ Coaching maturity by discipline is in [COACHING.md](COACHING.md).
     b = ["# Backlog\n\nEvery finding, most important first: severity, then proposed release, then size. S is small, M medium, L large. Sizes are relative, not dates.\n\n| # | Finding | Kind | Severity | Size | Release | Change |\n|---|---|---|---|---|---|---|\n"]
     b += [f"| {x['rank']} | **{x['id']}** {x['title']} | {x['kind']} | {x['severity']} | {x['effort']} | {x['release']} | {x['change']} |\n" for x in BL]
     open(f"{D}/BACKLOG.md", "w").write("".join(b))
-    m = ["# Proposed releases\n\n**A proposal. Nothing has been started, and the version numbers are suggestions.** Each release is one theme, so it can be tested and undone on its own.\nThe phone checks (" + ", ".join(sorted(DEV)) + ") can start now, beside any release.\n"]
+    m = ["# Remediation roadmap\n\n**Approved by the owner on 26 December 2026.** Each release starts only when the owner says so. [FINDINGS.md](FINDINGS.md) is the authoritative list of what to fix; [BACKLOG.md](BACKLOG.md) gives every finding its release.\nThe phone checks (" + ", ".join(sorted(DEV)) + ") can start now, beside any release.\n"]
     for r in RM: m.append(f"""
 ## {r[0]} {r[1]}
 
 - **Aim:** {r[2]}
-- **Findings:** {', '.join(r[3].split())}
+- **Findings ({len(r[3].split())}):** {', '.join(r[3].split()) or 'none of its own'}
 - **Needs first:** {r[4]}. **Size:** {r[5]}. **Risk:** {r[7]}.
 - **Athletes gain:** {r[6]}.
 - **Checks:** {r[8]}.
 - **Done when:** {r[9]}.
 """)
+    m.append(f"\n## Every finding has a place\n\n| Where | Findings |\n|---|---:|\n" + "".join(f"| {r[0]} {r[1]} | {len(r[3].split())} |\n" for r in RM) + f"| Phone checks by the owner ({', '.join(sorted(DEV))}) | {len(DEV)} |\n| **Total** | **{len(F)}** |\n")
     open(f"{D}/ROADMAP.md", "w").write("".join(m)); print(round(total, 1), len(BL), "backlog rows")

@@ -6,7 +6,7 @@
   "kind": "Phone check",
   "severity": "High",
   "effort": "S",
-  "release": "Owner, any time",
+  "release": "Phone check by the owner",
   "depends_on": "Owner's phone",
   "athlete_impact": "The most personal data path is unproven",
   "change": "Do checks 2 to 6 of the device checklist and keep a diagnostics file."
@@ -18,7 +18,7 @@
   "kind": "Phone check",
   "severity": "High",
   "effort": "M",
-  "release": "Owner, any time",
+  "release": "Phone check by the owner",
   "depends_on": "Owner's phone",
   "athlete_impact": "A lost long run is the worst failure this app could have",
   "change": "Do checks 7, 8 and 12 to 16 of the device checklist."
@@ -121,6 +121,18 @@
  },
  {
   "rank": 11,
+  "id": "ACC-06",
+  "title": "On iPhone, many rows are read as plain text beside a button without a name",
+  "kind": "Accessibility",
+  "severity": "Medium",
+  "effort": "S",
+  "release": "0.35.1",
+  "depends_on": "None",
+  "athlete_impact": "VoiceOver users hear text that does not sound pressable. VoiceOver itself was not run.",
+  "change": "Join the texts on the button itself; test the tree on iPhone."
+ },
+ {
+  "rank": 12,
   "id": "DOC-01",
   "title": "On iPhone, \"Privacy, safety and licences\" has no safety advice",
   "kind": "Wording",
@@ -132,7 +144,19 @@
   "change": "Move the text to shared code and show it on both."
  },
  {
-  "rank": 12,
+  "rank": 13,
+  "id": "FUNC-07",
+  "title": "On iPhone, a planned run cannot be moved, skipped or logged by hand",
+  "kind": "Function",
+  "severity": "Medium",
+  "effort": "S",
+  "release": "0.35.1",
+  "depends_on": "None",
+  "athlete_impact": "Missing a day cannot be put right on iPhone, so the plan stays wrong.",
+  "change": "Use the shared page on iPhone."
+ },
+ {
+  "rank": 14,
   "id": "NAV-04",
   "title": "\"Open session\" on the Strength tab opens the whole programme, not the session",
   "kind": "Navigation",
@@ -144,7 +168,7 @@
   "change": "Link straight to the session."
  },
  {
-  "rank": 13,
+  "rank": 15,
   "id": "NAV-05",
   "title": "Opening a recorded gym workout from Plan gives an empty form on Android and a blank page on iPhone",
   "kind": "Navigation",
@@ -156,7 +180,7 @@
   "change": "Pass the workout's identity; open its detail page."
  },
  {
-  "rank": 14,
+  "rank": 16,
   "id": "NAV-06",
   "title": "The Plan tab ignores an active strength programme when there is no running plan",
   "kind": "Navigation",
@@ -168,7 +192,43 @@
   "change": "Draw the week when either kind of programme is active."
  },
  {
-  "rank": 15,
+  "rank": 17,
+  "id": "NAV-07",
+  "title": "Finished workouts open from some lists and not from others",
+  "kind": "Navigation",
+  "severity": "Medium",
+  "effort": "S",
+  "release": "0.35.1",
+  "depends_on": "NAV-05",
+  "athlete_impact": "People press rows that do nothing and cannot find a workout by date.",
+  "change": "One row component that always opens the workout, in date order, under \"Recorded workouts\"."
+ },
+ {
+  "rank": 18,
+  "id": "PRIV-01",
+  "title": "On iPhone, the app has no way to delete all its data",
+  "kind": "Privacy",
+  "severity": "Medium",
+  "effort": "S",
+  "release": "0.35.1",
+  "depends_on": "None",
+  "athlete_impact": "Weaker control over personal health and location data than on Android.",
+  "change": "Add the same confirmed deletion on iPhone."
+ },
+ {
+  "rank": 19,
+  "id": "UI-07",
+  "title": "Fixed links and doubled controls crowd the iPhone gym pages",
+  "kind": "User experience",
+  "severity": "Medium",
+  "effort": "S",
+  "release": "0.35.1",
+  "depends_on": "None",
+  "athlete_impact": "Less than two thirds of the page is left for logging sets.",
+  "change": "Remove the link row from working pages; keep one back control; show muscle and equipment in the picker."
+ },
+ {
+  "rank": 20,
   "id": "UX-01",
   "title": "With a goal and a history but no plan, Home does not offer to create one",
   "kind": "User experience",
@@ -180,7 +240,7 @@
   "change": "Show \"Create your running plan\" when a goal exists without a plan."
  },
  {
-  "rank": 16,
+  "rank": 21,
   "id": "FUNC-01",
   "title": "HYROX cannot be chosen as the first goal",
   "kind": "Function",
@@ -190,66 +250,6 @@
   "depends_on": "ARCH-01",
   "athlete_impact": "An athlete who installs the app for HYROX sees no sign that it is supported",
   "change": "Offer HYROX in the first step and lead to the race form."
- },
- {
-  "rank": 17,
-  "id": "ACC-06",
-  "title": "On iPhone, many rows are read as plain text beside a button without a name",
-  "kind": "Accessibility",
-  "severity": "Medium",
-  "effort": "S",
-  "release": "0.35.2",
-  "depends_on": "None",
-  "athlete_impact": "VoiceOver users hear text that does not sound pressable. VoiceOver itself was not run.",
-  "change": "Join the texts on the button itself; test the tree on iPhone."
- },
- {
-  "rank": 18,
-  "id": "FUNC-07",
-  "title": "On iPhone, a planned run cannot be moved, skipped or logged by hand",
-  "kind": "Function",
-  "severity": "Medium",
-  "effort": "S",
-  "release": "0.35.2",
-  "depends_on": "None",
-  "athlete_impact": "Missing a day cannot be put right on iPhone, so the plan stays wrong.",
-  "change": "Use the shared page on iPhone."
- },
- {
-  "rank": 19,
-  "id": "NAV-07",
-  "title": "Finished workouts open from some lists and not from others",
-  "kind": "Navigation",
-  "severity": "Medium",
-  "effort": "S",
-  "release": "0.35.2",
-  "depends_on": "NAV-05",
-  "athlete_impact": "People press rows that do nothing and cannot find a workout by date.",
-  "change": "One row component that always opens the workout, in date order, under \"Recorded workouts\"."
- },
- {
-  "rank": 20,
-  "id": "PRIV-01",
-  "title": "On iPhone, the app has no way to delete all its data",
-  "kind": "Privacy",
-  "severity": "Medium",
-  "effort": "S",
-  "release": "0.35.2",
-  "depends_on": "None",
-  "athlete_impact": "Weaker control over personal health and location data than on Android.",
-  "change": "Add the same confirmed deletion on iPhone."
- },
- {
-  "rank": 21,
-  "id": "UI-07",
-  "title": "Fixed links and doubled controls crowd the iPhone gym pages",
-  "kind": "User experience",
-  "severity": "Medium",
-  "effort": "S",
-  "release": "0.35.2",
-  "depends_on": "None",
-  "athlete_impact": "Less than two thirds of the page is left for logging sets.",
-  "change": "Remove the link row from working pages; keep one back control; show muscle and equipment in the picker."
  },
  {
   "rank": 22,
@@ -445,6 +445,42 @@
  },
  {
   "rank": 38,
+  "id": "FUNC-06",
+  "title": "On iPhone, the programme page does not show the programme's sessions; they are only under Gym now",
+  "kind": "Function",
+  "severity": "Low",
+  "effort": "S",
+  "release": "0.35.1",
+  "depends_on": "None",
+  "athlete_impact": "The programme looks empty on the page named after it.",
+  "change": "Open the shared overview on iPhone."
+ },
+ {
+  "rank": 39,
+  "id": "NAV-08",
+  "title": "The Strength tab does not mention an unfinished workout",
+  "kind": "Navigation",
+  "severity": "Low",
+  "effort": "S",
+  "release": "0.35.1",
+  "depends_on": "None",
+  "athlete_impact": "Someone who opens Strength may think the workout is lost.",
+  "change": "Show the same card on Strength."
+ },
+ {
+  "rank": 40,
+  "id": "PRIV-02",
+  "title": "The Android delete message leaves out much of what is deleted, and nothing says it worked",
+  "kind": "Privacy",
+  "severity": "Low",
+  "effort": "S",
+  "release": "0.35.1",
+  "depends_on": "None",
+  "athlete_impact": "People may lose more than they expected.",
+  "change": "Name every kind of data; colour Delete as a warning; return to the first page."
+ },
+ {
+  "rank": 41,
   "id": "UI-06",
   "title": "Saving an empty historical personal best shows a programming message",
   "kind": "User experience",
@@ -456,7 +492,31 @@
   "change": "Use the shared form Android already has the parts for."
  },
  {
-  "rank": 39,
+  "rank": 42,
+  "id": "UI-09",
+  "title": "The iPhone Plan page repeats \"Optional movement support\" 14 times",
+  "kind": "User experience",
+  "severity": "Low",
+  "effort": "S",
+  "release": "0.35.1",
+  "depends_on": "None",
+  "athlete_impact": "Important controls are far down.",
+  "change": "Use the Android card."
+ },
+ {
+  "rank": 43,
+  "id": "UI-10",
+  "title": "iPhone shows dates, pace and distance in several styles",
+  "kind": "User experience",
+  "severity": "Low",
+  "effort": "S",
+  "release": "0.35.1",
+  "depends_on": "None",
+  "athlete_impact": "Looks inconsistent; dates can be misread.",
+  "change": "One formatter for each kind of value."
+ },
+ {
+  "rank": 44,
   "id": "UX-06",
   "title": "Home counts down to a B race before the main race",
   "kind": "User experience",
@@ -468,7 +528,7 @@
   "change": "Count down to the main race and name the next one."
  },
  {
-  "rank": 40,
+  "rank": 45,
   "id": "UX-07",
   "title": "Wording on easy and first runs does not match the run",
   "kind": "User experience",
@@ -478,66 +538,6 @@
   "depends_on": "None",
   "athlete_impact": "Small loss of trust in the coach",
   "change": "Show the warning only on hard days; describe strides by count; call a short first run by its purpose."
- },
- {
-  "rank": 41,
-  "id": "FUNC-06",
-  "title": "On iPhone, the programme page does not show the programme's sessions; they are only under Gym now",
-  "kind": "Function",
-  "severity": "Low",
-  "effort": "S",
-  "release": "0.35.2",
-  "depends_on": "None",
-  "athlete_impact": "The programme looks empty on the page named after it.",
-  "change": "Open the shared overview on iPhone."
- },
- {
-  "rank": 42,
-  "id": "NAV-08",
-  "title": "The Strength tab does not mention an unfinished workout",
-  "kind": "Navigation",
-  "severity": "Low",
-  "effort": "S",
-  "release": "0.35.2",
-  "depends_on": "None",
-  "athlete_impact": "Someone who opens Strength may think the workout is lost.",
-  "change": "Show the same card on Strength."
- },
- {
-  "rank": 43,
-  "id": "PRIV-02",
-  "title": "The Android delete message leaves out much of what is deleted, and nothing says it worked",
-  "kind": "Privacy",
-  "severity": "Low",
-  "effort": "S",
-  "release": "0.35.2",
-  "depends_on": "None",
-  "athlete_impact": "People may lose more than they expected.",
-  "change": "Name every kind of data; colour Delete as a warning; return to the first page."
- },
- {
-  "rank": 44,
-  "id": "UI-09",
-  "title": "The iPhone Plan page repeats \"Optional movement support\" 14 times",
-  "kind": "User experience",
-  "severity": "Low",
-  "effort": "S",
-  "release": "0.35.2",
-  "depends_on": "None",
-  "athlete_impact": "Important controls are far down.",
-  "change": "Use the Android card."
- },
- {
-  "rank": 45,
-  "id": "UI-10",
-  "title": "iPhone shows dates, pace and distance in several styles",
-  "kind": "User experience",
-  "severity": "Low",
-  "effort": "S",
-  "release": "0.35.2",
-  "depends_on": "None",
-  "athlete_impact": "Looks inconsistent; dates can be misread.",
-  "change": "One formatter for each kind of value."
  },
  {
   "rank": 46,

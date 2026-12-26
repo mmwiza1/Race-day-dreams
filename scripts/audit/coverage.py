@@ -27,7 +27,27 @@ name = {x["id"]: x["name"] for x in s}
 f = write("features", rows([dict(id=a, name=b, purpose=c, screens=d, architecture=e, platforms="Android and iPhone") for a, b, c, d, e in FEATURES], "feature"))
 j = write("journeys", rows([dict(id=a, name=b, platforms="Android and iPhone") for a, b in JOURNEYS], "journey"))
 write("coverage-matrix", [{k: x[k] for k in ("type", "id", "name", "platforms", "android_evidence", "iphone_evidence", "shots", "note")} for x in f + s + j])
-out = ["# Coverage\n\nMade by `scripts/audit/coverage.py`. Reading source is never counted as interactive.\n"]
+out = ["""# Coverage
+
+Made by `scripts/audit/coverage.py`. Reading source is never counted as interactive.
+
+## Final result, after checkpoint 20I
+
+"""]
+AUTO = "Automated native UI interaction with visual evidence"
+if os.path.exists(f"{D}/data/completion-20i.json"):
+    C = json.load(open(f"{D}/data/completion-20i.json")); Q = json.load(open(f"{D}/data/journeys-20i.json"))
+    kinds = [k for k in (AUTO, "Partial verification", "Applicable earlier automated evidence", "Source inspection only", "Blocked")]
+    out.append("| Screens and surfaces | Android | iPhone |\n| --- | ---: | ---: |\n")
+    n = lambda k, p: sum(r["type"] == "screen" and r["platform"] == p and (k is None or r["evidence_20i"] in ((k, "Not needed") if k == AUTO else (k,))) for r in C)
+    out += [f"| {k} | {n(k, 'Android')} | {n(k, 'iPhone')} |\n" for k in kinds if n(k, "Android") + n(k, "iPhone")]
+    out.append(f"| **In scope** | **{n(None, 'Android')}** | **{n(None, 'iPhone')}** |\n")
+    out.append("\nAn automatic walker did this with the published files on an emulator and simulators. No phone was used.\n\n| Journeys J01 to J28 | Android | iPhone |\n| --- | ---: | ---: |\n")
+    g = lambda ks, p: sum(x[p] in ks and x["id"][0] == "J" for x in Q)
+    for label, ks in (("**Finished**", ("Finished", "Finished, with a fault")), ("of those, with a fault on the way", ("Finished, with a fault",)), ("**Tried, not finished** because of the app", ("Could not be finished",)), ("**Partly walked**", ("Partly walked",)), ("**Not walked**, earlier tests only", ("Earlier evidence only",)), ("**Not possible here**", ("Not possible here",))):
+        out.append(f"| {label} | {g(ks, 'android')} | {g(ks, 'iphone')} |\n")
+    out.append("\nA journey that was tried is not a journey that works: each one is in [JOURNEYS_20I.md](JOURNEYS_20I.md). Screens still to verify, with reasons, are in\n[COMPLETION_20I.md](COMPLETION_20I.md); phone checks are in [DEVICE_CHECKLIST.md](DEVICE_CHECKLIST.md). Features were not counted again in 20I.\n")
+out.append("\n## Original result of 20A to 20H, kept for comparison\n")
 for label, d in (("Features", f), ("Screens and surfaces", s), ("Journeys", j)):
     for p in ("android", "iphone"):
         use = [x for x in d if x[p + "_evidence"] != "Not applicable"]
