@@ -178,7 +178,7 @@ a stap:Training trends
 a stap:View and manage shoes
 i nav:Settings
 i stapx:Training
-i stap:Your shoes
+i stap:Shoes and mileage
 wait:1
 pages:shoes:3
 == run-race-add seed=planned android

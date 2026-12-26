@@ -482,7 +482,10 @@ class CriticalJourneysTest {
         again.act { again.model.endBlock(BlockOutcome.PARTIAL) }
         again.act { again.model.finish(true) }
         val stored = again.gym.recentActual(5).single()
-        assertEquals(BlockOutcome.PARTIAL, stored.blocks().single { it.block.purpose.hyrox }.outcome)
+        assertEquals(
+            BlockOutcome.PARTIAL,
+            stored.blocks().single { it.block.purpose.hyrox }.outcome,
+        )
         assertEquals(2, stored.exercises().sumOf { it.sets().size })
         assertEquals(emptyList(), again.gym.unfinished())
         // Practising again is possible at once.
@@ -498,6 +501,27 @@ class CriticalJourneysTest {
      * 0.35: runs and stations of the athlete's own workout, one at a time: built, saved, started,
      * interrupted by a restart, corrected, finished, corrected again afterwards and restored.
      */
+    /** NAV-08: Home and Strength read this; one unfinished workout, before and after a restart. */
+    @Test
+    fun oneUnfinishedWorkoutIsOfferedAfterARestartUntilItIsFinished() {
+        val app = App()
+        fun waiting() = SqliteUnfinishedWork(app.db) { false }.read()
+        assertEquals(emptyList(), waiting())
+        app.act { app.model.startFree {} }
+        val shown = waiting().single()
+        assertEquals("Unfinished workout", shown.heading())
+
+        process = "after-restart"
+        seconds += 600
+        val again = App(app.db)
+        again.act { again.model.refresh() }
+        assertEquals(shown.startedAt, waiting().single().startedAt)
+        again.act { again.model.recover(again.gym.unfinished().single().id()!!) {} }
+        assertEquals(1, waiting().size, "Returning to it must not start another")
+        again.act { again.model.discardUnfinished(again.gym.unfinished().single().id()!!) }
+        assertEquals(emptyList(), waiting())
+    }
+
     @Test
     fun runsAndStationsAreRecordedOneAtATime() {
         val app = App()

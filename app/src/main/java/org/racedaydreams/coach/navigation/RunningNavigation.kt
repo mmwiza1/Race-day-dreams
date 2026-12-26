@@ -203,7 +203,7 @@ fun NavGraphBuilder.runningGraph(
             // The session's own page shows what was done once it is recorded (NAV-01).
             { nav.navigate("gym/session/${Uri.encode(it)}") },
             activity = { nav.navigate("activity/${Uri.encode(it)}") },
-            allStrength = { nav.navigate("history?kind=STRENGTH") },
+            openStrengthRecord = { nav.navigate("strength/source/${Uri.encode(it)}") },
             climb = {
                 nav.navigate(
                     it?.let { id -> "bouldering/detail/${Uri.encode(id)}" } ?: "bouldering"

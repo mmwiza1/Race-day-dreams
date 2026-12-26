@@ -37,7 +37,6 @@ import platform.Foundation.NSCalendarUnitYear
 import platform.Foundation.NSDate
 import platform.Foundation.NSDateComponents
 import platform.Foundation.NSDateFormatter
-import platform.Foundation.NSDateFormatterMediumStyle
 import platform.Foundation.NSDateFormatterNoStyle
 import platform.Foundation.NSDateFormatterShortStyle
 import platform.Foundation.NSLocale
@@ -148,17 +147,9 @@ internal object IosDateOnly {
     fun today(zone: NSTimeZone = NSTimeZone.localTimeZone, now: NSDate = NSDate()): String =
         dayIn(calendar(zone), now)
 
-    /** The date as the device's locale writes it (medium style), or null when not a valid date. */
-    fun label(iso: String, locale: NSLocale = NSLocale.currentLocale): String? {
-        val date = toDate(iso) ?: return null
-        val formatter = NSDateFormatter()
-        formatter.calendar = calendar()
-        formatter.timeZone = utc
-        formatter.locale = locale
-        formatter.dateStyle = NSDateFormatterMediumStyle
-        formatter.timeStyle = NSDateFormatterNoStyle
-        return formatter.stringFromDate(date)
-    }
+    /** The date as the rest of the app writes it, or null when it is not a valid date (UI-10). */
+    fun label(iso: String): String? =
+        toDate(iso)?.let { AppleCalendarDates.label(AppleCalendarDates.parse(iso)) }
 
     private fun dayIn(calendar: NSCalendar, date: NSDate): String {
         val parts =
@@ -171,14 +162,16 @@ internal object IosDateOnly {
     }
 }
 
-/** A moment as this device writes it, in its own time zone: a date and a short time. */
+/** A moment in this device's own time zone: the app's date and the device's short time. */
 internal fun appleMoment(at: org.racedaydreams.domain.time.Instant): String {
     val formatter = NSDateFormatter()
-    formatter.dateStyle = NSDateFormatterMediumStyle
+    formatter.dateStyle = NSDateFormatterNoStyle
     formatter.timeStyle = NSDateFormatterShortStyle
-    return formatter.stringFromDate(
-        NSDate.dateWithTimeIntervalSince1970(at.getEpochSecond().toDouble())
-    )
+    val time =
+        formatter.stringFromDate(
+            NSDate.dateWithTimeIntervalSince1970(at.getEpochSecond().toDouble())
+        )
+    return "${AppleCalendarDates.label(org.racedaydreams.domain.activity.ActivityDates.deviceDate(at))}, $time"
 }
 
 /**

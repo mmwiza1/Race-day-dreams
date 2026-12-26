@@ -297,7 +297,9 @@ private fun RunningTodayScreen(
             }
 
         // UX26-004: the same honest strength day beside a run or a climb.
-        if (intended && (today != null || climbing || noPlan) && hasRoute("gym-programme-templates"))
+        if (
+            intended && (today != null || climbing || noPlan) && hasRoute("gym-programme-templates")
+        )
             CompanionSession(
                 Discipline.STRENGTH,
                 Glyph.DUMBBELL,
@@ -417,8 +419,7 @@ private fun RunningTodayScreen(
         val main = state.season.primary(currentDate)
         // UX-06: the season's main race leads; a nearer one is named below it. A race that has
         // passed still comes first, until its outcome is given.
-        val shown =
-            next?.takeIf { it.date.toEpochDay() < currentDate.toEpochDay() } ?: main ?: next
+        val shown = next?.takeIf { it.date.toEpochDay() < currentDate.toEpochDay() } ?: main ?: next
         val nearer = next?.takeIf { it.id != shown?.id }
         val raceDate = shown?.date ?: goal.raceDate()
         if (raceDate != null) {
@@ -434,10 +435,9 @@ private fun RunningTodayScreen(
                 ActionGroup(null) {
                     ActionRow(
                         "Your races",
-                        nearer
-                            ?.let {
-                                "Next race: ${it.title} · ${daysAway(it.date.toEpochDay() - currentDate.toEpochDay()).lowercase()}"
-                            } ?: "${state.season.ahead(currentDate).size} coming up",
+                        nearer?.let {
+                            "Next race: ${it.title} · ${daysAway(it.date.toEpochDay() - currentDate.toEpochDay()).lowercase()}"
+                        } ?: "${state.season.ahead(currentDate).size} coming up",
                         tag = "home-races",
                     ) {
                         quick("races")

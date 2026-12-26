@@ -494,7 +494,10 @@ private fun CellField(cell: StrengthEntryCell, enabled: Boolean, modifier: Modif
                         contentDescription = cell.label
                         stateDescription = cell.value
                     } else {
-                        contentDescription = listOf(cell.label, cell.value).filter(String::isNotBlank).joinToString(" ")
+                        contentDescription =
+                            listOf(cell.label, cell.value)
+                                .filter(String::isNotBlank)
+                                .joinToString(" ")
                         text = AnnotatedString(cell.label)
                     }
                 },

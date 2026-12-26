@@ -1,7 +1,6 @@
 package org.racedaydreams.coach
 
 import org.racedaydreams.domain.*
-import org.racedaydreams.domain.time.CalendarDates
 import org.racedaydreams.domain.time.DayOfWeek
 import org.racedaydreams.domain.time.LocalDate
 
@@ -54,13 +53,10 @@ data class GoalSetup(
             answers.distance,
             answers.raceName.takeIf { answers.event },
             if (answers.event)
-                requireNotNull(isoDateOrNull(answers.raceDate)) {
-                    "Enter the date as YYYY-MM-DD."
-                }
+                requireNotNull(isoDateOrNull(answers.raceDate)) { "Enter the date as YYYY-MM-DD." }
             else null,
             mode,
-            if (mode == GoalMode.TARGET_TIME) PaceCalculator.parseTime(answers.targetTime)
-            else null,
+            if (mode == GoalMode.TARGET_TIME) PaceCalculator.parseTime(answers.targetTime) else null,
         )
     }
 

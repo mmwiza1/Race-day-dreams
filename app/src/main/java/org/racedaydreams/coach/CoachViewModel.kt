@@ -18,7 +18,6 @@ import org.racedaydreams.domain.activity.RecordedResult
 import org.racedaydreams.domain.activity.Shoe
 import org.racedaydreams.domain.baseline.ManualBaselineInput
 import org.racedaydreams.domain.coaching.AdjustmentProposal
-import org.racedaydreams.domain.reminders.ReminderPreferences
 import org.racedaydreams.domain.strength.GymProgramme
 import org.racedaydreams.domain.strength.HistoricalStrengthRecord
 import org.racedaydreams.domain.strength.StrengthExercise
@@ -72,6 +71,8 @@ class CoachViewModel(application: Application, private val savedState: SavedStat
             java.time.Instant::now,
             androidZone,
             imported = ::refresh,
+            automatic = { !org.racedaydreams.data.LocalDataDeletion.healthPaused(application) },
+            asked = { org.racedaydreams.data.LocalDataDeletion.resumeHealth(application) },
         )
     /** Opt-in: finished workouts added to Health Connect, corrected and removed with this app. */
     val healthExport =
@@ -222,6 +223,9 @@ class CoachViewModel(application: Application, private val savedState: SavedStat
         settings.restartSetup({ services.profile.clearDraft() }, onDone)
     }
 
+    /** PRIV-02: set once everything is gone, so the activity can start again from nothing. */
+    val dataDeleted = kotlinx.coroutines.flow.MutableStateFlow(false)
+
     fun reset() {
         if (!settings.canReset()) return
         suspendDraftWrites()
@@ -229,8 +233,12 @@ class CoachViewModel(application: Application, private val savedState: SavedStat
             onSuccess = {
                 clearRetainedDraft()
                 operations.update { it.copy(savedProfileRevision = 0) }
+                dataDeleted.value = true
             },
-            onFailure = { draftWritesSuspended = false },
+            onFailure = {
+                draftWritesSuspended = false
+                restoreOutcome.value = org.racedaydreams.domain.presentation.DeletionText.FAILED
+            },
         )
     }
 
@@ -379,9 +387,6 @@ class CoachViewModel(application: Application, private val savedState: SavedStat
     fun exportCompleteBackup(uri: Uri) = settings.exportCompleteBackup(uri)
 
     fun setMilestonesEnabled(enabled: Boolean) = settings.setMilestonesEnabled(enabled)
-
-    fun saveReminderPreferences(preferences: ReminderPreferences) =
-        settings.saveReminderPreferences(preferences.shared())
 }
 
 /** The phone's current time zone, asked each time so travel is followed. */

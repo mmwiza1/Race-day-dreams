@@ -29,15 +29,7 @@ internal fun GlossaryLink(terms: List<Term>, label: String = "What do these word
 @Composable
 fun GlossarySettingsRow() {
     var open by rememberSaveable { mutableStateOf(false) }
-    ActionGroup(null) {
-        ActionRow(
-            "Training words",
-            "What tempo, RIR, taper, flash and others mean",
-            tag = "settings-glossary",
-        ) {
-            open = true
-        }
-    }
+    SettingsPageLink(SettingsCategory.TRAINING_WORDS) { open = true }
     if (open) TrainingGlossaryDialog(emptyList()) { open = false }
 }
 

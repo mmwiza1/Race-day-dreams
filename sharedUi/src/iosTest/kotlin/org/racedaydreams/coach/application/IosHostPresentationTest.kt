@@ -10,7 +10,6 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import org.racedaydreams.coach.HostConfirmationRequest
 import platform.Foundation.NSDate
-import platform.Foundation.NSLocale
 import platform.Foundation.NSTimeZone
 import platform.Foundation.dateWithTimeIntervalSince1970
 import platform.Foundation.defaultTimeZone
@@ -78,16 +77,9 @@ class IosHostPresentationTest {
     }
 
     @Test
-    fun labelsFollowTheLocaleButNeverShiftTheDay() {
+    fun labelsMatchTheRestOfTheAppAndNeverShiftTheDay() {
         NSTimeZone.setDefaultTimeZone(zone("Pacific/Pago_Pago"))
-        assertEquals(
-            "7 Dec 2026",
-            IosDateOnly.label("2026-12-07", NSLocale(localeIdentifier = "en_GB")),
-        )
-        assertEquals(
-            "Dec 7, 2026",
-            IosDateOnly.label("2026-12-07", NSLocale(localeIdentifier = "en_US")),
-        )
+        assertEquals("7 Dec 2026", IosDateOnly.label("2026-12-07"))
     }
 
     @Test

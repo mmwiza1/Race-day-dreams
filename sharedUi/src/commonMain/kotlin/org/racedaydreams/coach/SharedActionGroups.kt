@@ -11,6 +11,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -71,8 +72,7 @@ fun ActionRow(
         Row(
             Modifier.fillMaxWidth()
                 .heightIn(min = 56.dp)
-                .padding(horizontal = 16.dp, vertical = 8.dp)
-                .semantics(mergeDescendants = true) {},
+                .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -145,56 +145,10 @@ fun ExpandableSection(
     var expanded by
         rememberSaveable(tag) { mutableStateOf(initiallyExpanded || lastOpened?.value == tag) }
     Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Card)) {
-        Surface(
-            onClick = {
-                expanded = !expanded
-                lastOpened?.let {
-                    if (expanded) it.value = tag else if (it.value == tag) it.value = null
-                }
-            },
-            shape = MaterialTheme.shapes.large,
-            color =
-                if (expanded) MaterialTheme.colorScheme.secondaryContainer
-                else MaterialTheme.colorScheme.surfaceContainerLow,
-            contentColor =
-                if (expanded) MaterialTheme.colorScheme.onSecondaryContainer
-                else MaterialTheme.colorScheme.onSurface,
-            modifier =
-                Modifier.fillMaxWidth().testTag(tag).semantics {
-                    role = androidx.compose.ui.semantics.Role.Button
-                    stateDescription = if (expanded) "Expanded" else "Collapsed"
-                },
-        ) {
-            Row(
-                Modifier.fillMaxWidth()
-                    .heightIn(min = 56.dp)
-                    .padding(horizontal = CoachSpace.Inset, vertical = CoachSpace.Related),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                if (glyph != null)
-                    Box(
-                        Modifier.size(40.dp)
-                            .clip(androidx.compose.foundation.shape.CircleShape)
-                            .background(MaterialTheme.colorScheme.primaryContainer)
-                            .clearAndSetSemantics {},
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        GlyphIcon(glyph, MaterialTheme.colorScheme.onPrimaryContainer, 22.dp)
-                    }
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(
-                        title,
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.semantics { heading() },
-                    )
-                    Text(summary, style = MaterialTheme.typography.bodyMedium)
-                }
-                Text(
-                    if (expanded) "▴" else "▾",
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.clearAndSetSemantics {},
-                )
+        SectionHeaderCard(title, summary, tag, glyph, expanded) {
+            expanded = !expanded
+            lastOpened?.let {
+                if (expanded) it.value = tag else if (it.value == tag) it.value = null
             }
         }
         if (expanded)
@@ -203,6 +157,70 @@ fun ExpandableSection(
                 verticalArrangement = Arrangement.spacedBy(CoachSpace.Card),
                 content = content,
             )
+    }
+}
+
+/**
+ * The one header of a group: mark, title, what is inside, and where it leads. A group that opens in
+ * place points down, or up while open; one that opens a page ([expanded] null) points right.
+ */
+@Composable
+internal fun SectionHeaderCard(
+    title: String,
+    summary: String,
+    tag: String,
+    glyph: Glyph?,
+    expanded: Boolean?,
+    onClick: () -> Unit,
+) {
+    val open = expanded == true
+    Surface(
+        onClick = onClick,
+        shape = MaterialTheme.shapes.large,
+        color =
+            if (open) MaterialTheme.colorScheme.secondaryContainer
+            else MaterialTheme.colorScheme.surfaceContainerLow,
+        contentColor =
+            if (open) MaterialTheme.colorScheme.onSecondaryContainer
+            else MaterialTheme.colorScheme.onSurface,
+        modifier =
+            Modifier.fillMaxWidth().testTag(tag).semantics {
+                role = androidx.compose.ui.semantics.Role.Button
+                if (expanded != null) stateDescription = if (open) "Expanded" else "Collapsed"
+            },
+    ) {
+        Row(
+            Modifier.fillMaxWidth()
+                .heightIn(min = 56.dp)
+                .padding(horizontal = CoachSpace.Inset, vertical = CoachSpace.Related),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            if (glyph != null)
+                Box(
+                    Modifier.size(40.dp)
+                        .clip(androidx.compose.foundation.shape.CircleShape)
+                        .background(MaterialTheme.colorScheme.primaryContainer)
+                        .clearAndSetSemantics {},
+                    contentAlignment = Alignment.Center,
+                ) {
+                    GlyphIcon(glyph, MaterialTheme.colorScheme.onPrimaryContainer, 22.dp)
+                }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    title,
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.semantics { heading() },
+                )
+                Text(summary, style = MaterialTheme.typography.bodyMedium)
+            }
+            Box(
+                Modifier.rotate(if (expanded == null) 0f else if (open) -90f else 90f)
+                    .clearAndSetSemantics {}
+            ) {
+                GlyphIcon(Glyph.CHEVRON, MaterialTheme.colorScheme.onSurfaceVariant, 24.dp)
+            }
+        }
     }
 }
 

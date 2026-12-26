@@ -127,7 +127,16 @@ fun NavGraphBuilder.strengthGraph(
     ) { destination ->
         val date = destination.arguments?.getString("date")
         if (date != null) StrengthScreen(readState(), model, date, onLeave = { nav.popBackStack() })
-        else StrengthDashboard(readState(), boulderingModel?.invoke()) { nav.navigate(it) }
+        else {
+            val state = readState()
+            StrengthDashboard(
+                state,
+                boulderingModel?.invoke(),
+                org.racedaydreams.coach.rememberUnfinishedWork(model::unfinishedWork, state),
+            ) {
+                nav.navigate(it)
+            }
+        }
     }
 
     boulderingModel?.let { owner -> boulderingGraph(nav) { owner().coordinator } }

@@ -5,10 +5,10 @@ import androidx.compose.runtime.Composable
 import kotlin.math.roundToLong
 import kotlinx.datetime.TimeZone
 import org.racedaydreams.coach.*
+import org.racedaydreams.coach.activity.RunDetailText
 import org.racedaydreams.domain.PaceCalculator
 import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.presentation.CalendarData
-import org.racedaydreams.domain.time.Durations
 import org.racedaydreams.reminders.KotlinxReminderCalendar
 
 internal fun appleHomePresentation(state: CoachUiState): HomePresentation {
@@ -20,7 +20,7 @@ internal fun appleHomePresentation(state: CoachUiState): HomePresentation {
         shortDate = AppleCalendarDates::label,
         workoutName = CalendarData::label,
         decimal = ::homeNumber,
-        paceSeconds = { PaceCalculator.formatTime(Durations.ofSeconds(it.roundToLong())) },
+        paceSeconds = RunDetailText::pace,
         activityDate = {
             AppleCalendarDates.label(
                 KotlinxReminderCalendar.at(it.start(), TimeZone.currentSystemDefault().id).date
@@ -59,8 +59,7 @@ internal fun AppleWeeklyReview(
                 val task =
                     workout.distanceKm()?.let { presentation.distance(it * 1_000) }
                         ?: workout.duration()?.let { "${it.getSeconds() / 60} min" }
-                listOfNotNull(presentation.workoutName(workout), task)
-                    .joinToString(" · ")
+                listOfNotNull(presentation.workoutName(workout), task).joinToString(" · ")
             },
             DisplayUnits.imperial(state),
             state.recentCheckInNote(AppleCalendarDates.today()),

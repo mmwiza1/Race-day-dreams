@@ -6,8 +6,8 @@ import org.racedaydreams.domain.time.LocalDate
 
 /**
  * Where a strength workout opens, whichever screen it is chosen on. Both platforms map these to
- * their own routes, so Plan, Calendar, Home, Strength, history and widgets cannot disagree
- * (NAV-01, NAV-04, NAV-05).
+ * their own routes, so Plan, Calendar, Home, Strength, history and widgets cannot disagree (NAV-01,
+ * NAV-04, NAV-05).
  */
 sealed interface StrengthDestination {
     /** What was done. */

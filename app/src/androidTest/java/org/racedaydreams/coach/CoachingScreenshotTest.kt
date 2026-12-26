@@ -4033,7 +4033,7 @@ class CoachingScreenshotTest {
             context.getSharedPreferences(org.racedaydreams.update.UpdatePreferencesStore.NAME, 0)
         fun openUpdates() {
             click("Settings")
-            openSettingsSection("settings-app")
+            openSettingsSection("settings-updates")
             await("App updates")
             alignHeadingOrPageEnd("App updates")
         }
@@ -4270,7 +4270,7 @@ class CoachingScreenshotTest {
                 if (suffix == "brand-light" && android.os.Build.VERSION.SDK_INT >= 31) {
                     // Exercise the real preference control, not only fixture writes.
                     click("Settings")
-                    openSettingsSection("settings-app")
+                    openSettingsSection("settings-appearance")
                     await("Appearance")
                     val deviceColours = compose.onNodeWithText("Use device colours")
                     deviceColours.performScrollTo().performClick()

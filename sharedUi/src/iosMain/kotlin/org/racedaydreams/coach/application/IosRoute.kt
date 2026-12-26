@@ -69,13 +69,10 @@ sealed class IosRoute(
 
     /**
      * The calendar. With no arguments it is the Calendar tab's root. With a planned workout or a
-     * strength session it is a detail pushed from the screen that opened it (Plan, Home or Strength),
-     * so Back returns there instead of leaving the person on another tab.
+     * strength session it is a detail pushed from the screen that opened it (Plan, Home or
+     * Strength), so Back returns there instead of leaving the person on another tab.
      */
-    data class Calendar(
-        val workoutId: String? = null,
-        val strengthId: String? = null,
-    ) :
+    data class Calendar(val workoutId: String? = null, val strengthId: String? = null) :
         IosRoute(
             if (workoutId == null && strengthId == null) "Calendar"
             else if (workoutId != null) "Planned workout" else "Strength session",

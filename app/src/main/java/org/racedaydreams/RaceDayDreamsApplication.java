@@ -11,6 +11,8 @@ public final class RaceDayDreamsApplication extends Application {
 
     @Override public void onCreate() {
         super.onCreate();
+        // Before anything opens the database: a confirmed deletion that was cut short is completed.
+        org.racedaydreams.data.LocalDataDeletion.finishInterrupted(this);
         // Local, bounded diagnostic history (0.26.1). Never blocks startup; never uploaded.
         org.racedaydreams.data.AndroidDiagnostics.install(this);
         profiles = new ProfileController(new SqliteUserPreferencesRepository(this));

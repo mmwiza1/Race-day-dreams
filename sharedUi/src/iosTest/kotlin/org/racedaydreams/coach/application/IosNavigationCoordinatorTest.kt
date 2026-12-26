@@ -129,10 +129,7 @@ class IosNavigationCoordinatorTest {
         val date = CalendarDates.of(2026, 12, 7)
         assertEquals(IosPresentation.TAB_ROOT, IosRoute.Calendar().presentation)
         assertEquals(IosPresentation.PUSH, IosRoute.Calendar(workoutId = "w1").presentation)
-        assertEquals(
-            IosPresentation.PUSH,
-            IosRoute.Calendar(strengthId = "gym-1").presentation,
-        )
+        assertEquals(IosPresentation.PUSH, IosRoute.Calendar(strengthId = "gym-1").presentation)
         assertEquals("GYM", IosRoute.Gym().legacyPage)
         assertEquals("DATED_GYM", IosRoute.Gym(date).legacyPage)
 

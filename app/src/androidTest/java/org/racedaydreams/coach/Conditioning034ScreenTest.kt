@@ -28,6 +28,7 @@ import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.racedaydreams.coach.gymExerciseContext
 import org.racedaydreams.coach.strength.*
 import org.racedaydreams.domain.settings.ColourDiscipline
 import org.racedaydreams.coach.theme.*

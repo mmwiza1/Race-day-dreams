@@ -157,24 +157,26 @@ internal fun HyroxPracticeForm(
                             type == HyroxSimulations.Type.REDUCED || it.name in stations
                         }
                     review(
-                            HyroxSimulations.build(
-                                    type,
-                                    if (
-                                        type == HyroxSimulations.Type.PART ||
-                                            type == HyroxSimulations.Type.REDUCED
-                                    )
-                                        HyroxSimulations.Setup(chosen, run, share / 100.0)
-                                    else null,
-                                    details.sessionMinutes,
-                                    situation,
-                                    state.authoredGymProgramme?.settings()?.equipment()
-                                        ?: GymNowWorkouts.capabilities(setOf("full gym")),
-                                    state.exerciseExclusions.map { it.exerciseId() }.toSet(),
-                                    "hyrox-practice",
-                                    Instants.ofEpochSecond(today.toEpochDay() * 86_400),
+                        HyroxSimulations.build(
+                                type,
+                                if (
+                                    type == HyroxSimulations.Type.PART ||
+                                        type == HyroxSimulations.Type.REDUCED
                                 )
-                                .definition
-                        ) { error = it }
+                                    HyroxSimulations.Setup(chosen, run, share / 100.0)
+                                else null,
+                                details.sessionMinutes,
+                                situation,
+                                state.authoredGymProgramme?.settings()?.equipment()
+                                    ?: GymNowWorkouts.capabilities(setOf("full gym")),
+                                state.exerciseExclusions.map { it.exerciseId() }.toSet(),
+                                "hyrox-practice",
+                                Instants.ofEpochSecond(today.toEpochDay() * 86_400),
+                            )
+                            .definition
+                    ) {
+                        error = it
+                    }
                 } catch (invalid: IllegalArgumentException) {
                     error = invalid.message ?: "Check your choices."
                 }

@@ -85,6 +85,10 @@ fun ExercisePicker(
                             ) {
                                 Column {
                                     Text(exercise.name())
+                                    Text(
+                                        gymExerciseContext(exercise),
+                                        style = MaterialTheme.typography.bodySmall,
+                                    )
                                     if (
                                         state.exerciseExclusions.any {
                                             it.exerciseId() == exercise.id()
@@ -104,3 +108,9 @@ fun ExercisePicker(
             confirmButton = { TextButton(onClick = { menu = false }) { Text("Cancel") } },
         )
 }
+
+/** Muscle group and equipment, shown under an exercise's name wherever one is chosen. */
+fun gymExerciseContext(exercise: StrengthExercise): String =
+    org.racedaydreams.domain.strength.ExerciseCatalog.definition(exercise.id())?.let {
+        "${it.category()} · ${it.equipment()}"
+    } ?: "Custom exercise · ${exercise.measurement().name.lowercase().replace('_', ' ')}"

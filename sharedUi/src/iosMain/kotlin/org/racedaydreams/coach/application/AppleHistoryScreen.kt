@@ -17,7 +17,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import kotlin.math.roundToLong
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -25,7 +24,6 @@ import kotlinx.datetime.TimeZone
 import org.racedaydreams.coach.*
 import org.racedaydreams.coach.activity.*
 import org.racedaydreams.coach.documents.AppleBackupDocuments
-import org.racedaydreams.domain.PaceCalculator
 import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.activity.ActivityRecord
 import org.racedaydreams.domain.activity.ActivitySources
@@ -40,31 +38,22 @@ import platform.UIKit.UIViewController
 @Composable
 fun AppleHistoryScreen(
     session: AppleCoachSession<*>,
+    openStrength: (String) -> Unit,
+    openClimb: (String) -> Unit,
     strengthOnly: Boolean = false,
     open: (String) -> Unit,
 ) {
     val state by session.services.operations.state.collectAsState()
     val imperial = state.profile?.preferences()?.units() == UnitSystem.IMPERIAL
-    var showStrength by remember { mutableStateOf(strengthOnly) }
-    if (showStrength) {
-        CoachPage {
-            CoachHeading("Strength history")
-            CoachButton("Back to history") { showStrength = false }
-            state.strengthSessions
-                .sortedByDescending { it.startedAt() }
-                .forEach { workout ->
-                    CoachCard {
-                        Text(dateLabel(workout.startedAt(), workout.offset()))
-                        workout.exercises().forEach { Text(it.exercise().name()) }
-                    }
-                }
-        }
+    if (strengthOnly) {
+        SharedStrengthHistory(state, ::dateLabel, openStrength)
         return
     }
     SharedActivityHistoryScreen(
         state = state,
         open = open,
-        allStrength = { showStrength = true },
+        openStrength = openStrength,
+        openClimb = openClimb,
         loadSummaryPage = { time, id, limit ->
             withContext(applicationIoDispatcher()) {
                 session.activities.activitySummaryPage(time, id, limit)
@@ -82,16 +71,14 @@ fun AppleHistoryScreen(
                         activity.elapsedTime().getSeconds() +
                             activity.elapsedTime().getNano() / 1_000_000_000.0
                     val unitMetres = if (miles) 1609.344 else 1000.0
-                    val pace =
-                        PaceCalculator.formatTime(
-                            Durations.ofSeconds((seconds * unitMetres / metres).roundToLong())
-                        )
-                    "$pace/${if (miles) "mi" else "km"}"
+                    "${RunDetailText.pace(seconds * unitMetres / metres)}/${if (miles) "mi" else "km"}"
                 }
         },
-        movingPace = { activity, miles -> sharedRecordedMovingPace(activity, miles, ::paceLabel) },
+        movingPace = { activity, miles ->
+            sharedRecordedMovingPace(activity, miles, RunDetailText::pace)
+        },
         emptyMessage =
-            "No completed runs yet. Record a run or import selected workouts from Apple Health.",
+            "No completed workouts yet. Record a run or import selected workouts from Apple Health.",
     )
 }
 
@@ -204,7 +191,7 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
                             val rounded = kotlin.math.round(seconds).toLong()
                             "${rounded / 60}:${(rounded % 60).toString().padStart(2, '0')}"
                         },
-                        sharedRecordedMovingPace(run, imperial, ::paceLabel),
+                        sharedRecordedMovingPace(run, imperial, RunDetailText::pace),
                     )
                     // UX26-006: the key figures first, as on Android; the rest is one tap away.
                     SharedRecordedHeartRateSummary(run) { it.toString().removeSuffix(".0") }
@@ -486,14 +473,9 @@ private fun AppleSimilarRuns(state: CoachUiState, run: ActivityRecord, imperial:
         imperial,
         { dateLabel(it) },
         { distanceLabel(it, imperial) },
-        ::paceLabel,
+        RunDetailText::pace,
         RunDetailText::decimal,
     )
-}
-
-private fun paceLabel(seconds: Double): String {
-    val rounded = kotlin.math.round(seconds).toLong()
-    return "${rounded / 60}:${(rounded % 60).toString().padStart(2, '0')}"
 }
 
 /** Runs use the shared dating rule: the source's offset, else the device zone (audit B-01). */
@@ -512,14 +494,9 @@ private fun dateLabel(run: ActivityRecord): String =
 private fun dateLabel(instant: Instant, offset: ZoneOffset?): String =
     dateText(org.racedaydreams.domain.activity.ActivityDates.localDate(instant, offset))
 
-private fun dateText(date: LocalDate): String {
-    val day = date.getDayOfMonth().toString().padStart(2, '0')
-    val month = date.getMonthValue().toString().padStart(2, '0')
-    return "$day/$month/${date.getYear()}"
-}
+/** One way of writing a date and a distance everywhere on iPhone, as on Android (UI-10). */
+private fun dateText(date: LocalDate): String = AppleCalendarDates.label(date)
 
-internal fun distanceLabel(metres: Double, miles: Boolean): String {
-    val hundredths = (metres / (if (miles) 1609.344 else 1000.0) * 100).roundToLong()
-    val fraction = (hundredths % 100).toString().padStart(2, '0')
-    return "${hundredths / 100}.$fraction ${if (miles) "mi" else "km"}"
-}
+internal fun distanceLabel(metres: Double, miles: Boolean): String =
+    if (miles) "${RunDetailText.decimal(metres / 1609.344)} mi"
+    else "${RunDetailText.decimal(metres / 1000)} km"

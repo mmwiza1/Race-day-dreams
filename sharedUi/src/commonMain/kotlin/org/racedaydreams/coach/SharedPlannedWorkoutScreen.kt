@@ -34,10 +34,7 @@ fun SharedWorkoutCard(
         Text(
             "${dates.label(workout.date())} · ${if (completed) "Completed" else if (workout.date().toEpochDay() < dates.today().toEpochDay()) "Workout not completed" else "Planned"}"
         )
-        Text(
-            presentation.workoutName(workout),
-            style = MaterialTheme.typography.titleMedium,
-        )
+        Text(presentation.workoutName(workout), style = MaterialTheme.typography.titleMedium)
         Text(
             workout.distanceKm()?.let { presentation.distance(it * 1000) }
                 ?: workout.duration()?.let { "${it.getSeconds() / 60} min" }
@@ -172,11 +169,12 @@ fun SharedPlannedWorkoutScreen(
             CoachHeading("Workout structure")
             workout.segments().forEachIndexed { index, segment ->
                 CoachCard {
+                    val strides = segment.strideText()
+                    // The easy running and the strides after it are both runs; name them apart.
                     Text(
-                        "${index + 1}. ${segment.kind().name.lowercase().replace('_',' ').replaceFirstChar{it.uppercase()}}",
+                        "${index + 1}. ${if (strides != null) "Strides" else segment.kind().name.lowercase().replace('_',' ').replaceFirstChar{it.uppercase()}}",
                         style = MaterialTheme.typography.titleMedium,
                     )
-                    val strides = segment.strideText()
                     // Strides are counted and timed; their distance is only an estimate.
                     if (strides != null) Text(strides)
                     else segment.distanceKm()?.let { Text(presentation.distance(it * 1000)) }

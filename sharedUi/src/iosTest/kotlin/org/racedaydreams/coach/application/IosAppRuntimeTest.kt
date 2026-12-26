@@ -108,4 +108,36 @@ class IosAppRuntimeTest {
         assertEquals(false, started)
         assertIs<IosAppRuntime.State.Opening>(runtime.state.value)
     }
+
+    @Test
+    fun deletingClosesTheSessionErasesAndOpensANewOne() {
+        runtime.start()
+        val first = Session(1)
+        opens.single().complete(first)
+        var closedBeforeErase = false
+        val results = mutableListOf<Exception?>()
+        assertTrue(
+            runtime.delete({ closedBeforeErase = closedSessions == listOf(first) }) {
+                results += it
+            }
+        )
+        assertTrue(closedBeforeErase)
+        assertTrue(results.isEmpty(), "The result waits for the new session")
+        val second = Session(2)
+        opens.last().complete(second)
+        assertEquals(IosAppRuntime.State.Ready(second, 2), runtime.state.value)
+        assertEquals(listOf<Exception?>(null), results)
+    }
+
+    @Test
+    fun aFailedDeletionStillReopensAndSaysSo() {
+        runtime.start()
+        assertEquals(false, runtime.delete({ error("must not run") }) { error("must not run") })
+        opens.single().complete(Session(1))
+        var problem: Exception? = null
+        runtime.delete({ throw IllegalStateException("The file is in use.") }) { problem = it }
+        opens.last().complete(Session(2))
+        assertEquals("The file is in use.", problem?.message)
+        assertIs<IosAppRuntime.State.Ready<Session>>(runtime.state.value)
+    }
 }

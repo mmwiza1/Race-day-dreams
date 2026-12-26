@@ -101,7 +101,7 @@ pages:set-training:4
 nav:Settings
 stap:Health and connected data
 pages:set-health:4
-== settings-remind seed=hybrid audit android
+== settings-remind seed=hybrid audit
 nav:Settings
 stap:Reminders
 pages:set-reminders:3
@@ -126,6 +126,10 @@ pages:set-diag:4
 nav:Settings
 stap:Privacy, safety
 pages:set-privacy:5
+== settings-updates seed=hybrid audit
+nav:Settings
+stap:App updates
+pages:set-updates:3
 == widgets seed=hybrid audit
 nav:Settings
 stap:Widgets

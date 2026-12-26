@@ -311,9 +311,11 @@ public final class OnboardingView extends ScrollView {
         Button next =
                 button(
                         draft.step == 3
-                                ? (saving ? R.string.onboarding_saving : newHyrox()
-                                        ? R.string.onboarding_save_hyrox
-                                        : R.string.onboarding_save)
+                                ? (saving
+                                        ? R.string.onboarding_saving
+                                        : newHyrox()
+                                                ? R.string.onboarding_save_hyrox
+                                                : R.string.onboarding_save)
                                 : R.string.onboarding_continue);
         next.setTag("onboarding-primary");
         buttons.addView(next, buttonParams());

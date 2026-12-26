@@ -6,6 +6,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -33,9 +36,13 @@ class SettingsRefinementTest {
             }
         }
         compose.onNodeWithText("Back").assertExists()
-        compose.onNodeWithText("Settings").assertDoesNotExist()
+        // The bar names the page; it is a title, not a link to itself.
+        compose.onNode(hasText("Settings") and isHeading()).assertExists()
+        compose.onNode(hasText("Settings") and hasClickAction()).assertDoesNotExist()
+        compose.onNodeWithText("Race Day Dreams").assertDoesNotExist()
         route = "shoes"
-        compose.onNodeWithText("Settings").assertExists()
+        compose.onNode(hasText("Settings") and hasClickAction()).assertExists()
+        compose.onNodeWithText("Race Day Dreams").assertExists()
     }
 
     @Test

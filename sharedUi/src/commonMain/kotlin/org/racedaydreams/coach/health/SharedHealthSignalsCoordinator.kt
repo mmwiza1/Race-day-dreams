@@ -37,6 +37,9 @@ class SharedHealthSignalsCoordinator(
     private val io: CoroutineDispatcher = applicationIoDispatcher(),
     /** After an import, so that coaching reads the same readings. */
     private val imported: () -> Unit = {},
+    /** False after all app data was deleted, until the person asks for readings again. */
+    private val automatic: () -> Boolean = { true },
+    private val asked: () -> Unit = {},
 ) {
     private val import = importer(store)
     private val mutable = MutableStateFlow(HealthSignalsState())
@@ -50,12 +53,20 @@ class SharedHealthSignalsCoordinator(
     }
 
     /** Opening the app checks at most every [AUTOMATIC_MINUTES]; nothing runs in the background. */
-    fun foreground() = start("foreground", false) { it.values.none(::recent) }
+    fun foreground() {
+        if (automatic()) start("foreground", false) { it.values.none(::recent) }
+    }
 
     /** After choosing measures: an earlier check, however recent, did not include them. */
-    fun accessChanged() = start("permission", false) { true }
+    fun accessChanged() {
+        asked()
+        start("permission", false) { true }
+    }
 
-    fun sync(readAgain: Boolean = false) = start("manual", readAgain) { true }
+    fun sync(readAgain: Boolean = false) {
+        asked()
+        start("manual", readAgain) { true }
+    }
 
     /** Deletes this app's copy of measures that are no longer turned on. */
     fun forgetTurnedOff() {

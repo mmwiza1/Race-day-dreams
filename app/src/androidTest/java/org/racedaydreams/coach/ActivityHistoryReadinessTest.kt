@@ -133,17 +133,17 @@ class ActivityHistoryReadinessTest {
             })
         } }
         waitForReady()
-        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Load more recorded runs"))
-        compose.onNodeWithText("Load more recorded runs").performClick()
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Load more workouts"))
+        compose.onNodeWithText("Load more workouts").performClick()
         compose.waitUntil(20000) { queries.get() == 2 && compose.onAllNodes(hasStateDescription("Recorded history ready")).fetchSemanticsNodes().isNotEmpty() }
         compose.runOnIdle { assertEquals(records[29].start() to records[29].id(), secondCursor) }
         // The first page remains in the same list after appending the final row.
         compose.onNode(hasScrollToIndexAction()).performScrollToIndex(0)
-        compose.onNodeWithText("Recorded runs · list view").assertExists()
+        compose.onNodeWithText("Recorded workouts · list view").assertExists()
         val recordedCard = hasClickAction() and (hasText("Recorded run") or hasAnyDescendant(hasText("Recorded run")))
         compose.onAllNodes(recordedCard)[0].performClick()
         compose.runOnIdle { assertEquals(records.first().id(), opened) }
-        compose.onNodeWithText("Load more recorded runs").assertDoesNotExist()
+        compose.onNodeWithText("Load more workouts").assertDoesNotExist()
     }
 
     @Test fun checkingStatusKeepsCachedHistoryUsable() = healthPresentation(false, 1f)

@@ -69,9 +69,7 @@ fun SharedGoalSetup(
     // Each step opens at its top.
     key(step) {
         CoachPage {
-            CoachHeading(
-                if (editing) "Update your goals and routine" else "Your running, your way"
-            )
+            CoachHeading(if (editing) "Update your goals and routine" else "Your running, your way")
             Text(
                 "Step ${step + 1} of 4 · ${GoalSetup.stepNames[step]}",
                 style = MaterialTheme.typography.titleMedium,
@@ -85,11 +83,7 @@ fun SharedGoalSetup(
                 SemanticCard(Tile.Insight) {
                     Column {
                         Text("Your unsaved answers are back.")
-                        TextButton(
-                            discard,
-                            Modifier.heightIn(min = 48.dp),
-                            enabled = !state.busy,
-                        ) {
+                        TextButton(discard, Modifier.heightIn(min = 48.dp), enabled = !state.busy) {
                             Text("Discard these answers")
                         }
                     }
@@ -284,11 +278,7 @@ private fun WeekStep(answers: GoalFormDraft, change: (GoalFormDraft) -> Unit) {
         )
     }
     QuietNote("Running and gym training can share a day. Gym days do not replace running days.")
-    ExpandableSection(
-        "More options",
-        "Long-run day, schedule and units",
-        "goal-week-options",
-    ) {
+    ExpandableSection("More options", "Long-run day, schedule and units", "goal-week-options") {
         Chips(
             "Preferred long-run day",
             listOf<DayOfWeek?>(null) + answers.runningDays.sortedBy { it.getValue() },
@@ -297,12 +287,7 @@ private fun WeekStep(answers: GoalFormDraft, change: (GoalFormDraft) -> Unit) {
         ) {
             change(answers.copy(longRunDay = it))
         }
-        Chips(
-            "Weekly schedule",
-            ScheduleType.entries,
-            { it == answers.schedule },
-            { it.label() },
-        ) {
+        Chips("Weekly schedule", ScheduleType.entries, { it == answers.schedule }, { it.label() }) {
             change(answers.copy(schedule = it))
         }
         Chips("Distance units", UnitSystem.entries, { it == answers.units }, { it.label() }) {

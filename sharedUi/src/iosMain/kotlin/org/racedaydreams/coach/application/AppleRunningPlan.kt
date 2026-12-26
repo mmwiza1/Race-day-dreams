@@ -4,13 +4,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.*
 import org.racedaydreams.domain.*
-import org.racedaydreams.domain.support.RunningRoutines
-import org.racedaydreams.domain.time.DayOfWeek
-import org.racedaydreams.domain.time.LocalDate
 
 @Composable
 internal fun AppleRunningPlan(
@@ -19,11 +14,12 @@ internal fun AppleRunningPlan(
     openStrength: (String) -> Unit,
     openRaces: () -> Unit,
     createStrength: () -> Unit,
+    routine: (String) -> Unit,
+    routines: () -> Unit,
 ) {
     val state by session.services.operations.state.collectAsState()
     val imperial = state.profile?.preferences()?.units() == UnitSystem.IMPERIAL
     var editing by rememberSaveable { mutableStateOf(false) }
-    var routineId by rememberSaveable { mutableStateOf<String?>(null) }
     // Decided once for each starting choice, so closing the form keeps it closed.
     var resumeChecked by rememberSaveable { mutableStateOf<String?>(null) }
     LaunchedEffect(state.loading, state.startingPath) {
@@ -33,7 +29,6 @@ internal fun AppleRunningPlan(
             if (state.goalSetupUnfinished() || state.goalSetupWaiting()) editing = true
         }
     }
-    val routine = routineId
     if (editing) {
         val close = { editing = false }
         AppleGoalForm(
@@ -46,21 +41,6 @@ internal fun AppleRunningPlan(
             saved = close,
             leave = close,
         )
-        return
-    }
-    if (routine != null) {
-        CoachPage {
-            CoachButton("Back to plan") { routineId = null }
-            val definition = RunningRoutines.get(routine)
-            CoachHeading(requireNotNull(definition.title()))
-            definition.movements().orEmpty().forEach { move ->
-                CoachCard {
-                    Text(requireNotNull(move.title()))
-                    Text(requireNotNull(move.dose()))
-                    Text(requireNotNull(move.instructions()))
-                }
-            }
-        }
         return
     }
     SharedTrainingPlanScreen(
@@ -78,16 +58,9 @@ internal fun AppleRunningPlan(
         open = openWorkout,
         editGoal = { editing = true },
         strength = openStrength,
-        routine = { id, _ -> routineId = id },
+        routine = { id, _ -> routine(id) },
         warmup = { _, _, open -> TextButton(onClick = open) { Text("View warm-up") } },
-        mobility = {
-            Text("Optional movement support", style = MaterialTheme.typography.titleMedium)
-            RunningRoutines.all().forEach { item ->
-                TextButton(onClick = { routineId = requireNotNull(item.id()) }) {
-                    Text(requireNotNull(item.title()))
-                }
-            }
-        },
+        mobility = { MobilitySupportCard(routines) },
         races = openRaces,
         createStrength = createStrength,
         strengthProgramme = createStrength,

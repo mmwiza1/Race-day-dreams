@@ -172,7 +172,7 @@ private fun appleProgrammePresentation(): ProgrammeScreenPresentation =
             val full = day.name.lowercase().replaceFirstChar { it.uppercase() }
             if (short) full.take(3) else full
         },
-        formatExercise = { it.name() },
+        formatExercise = ::gymExerciseContext,
         formatTarget = ::appleGymTarget,
         formatNumber = { it.toString().removeSuffix(".0") },
     )

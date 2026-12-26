@@ -19,7 +19,16 @@ class Reliability0351Test {
             "Full body",
             listOf(
                 GymProgramme.Prescription(
-                    "back-squat", 3, 5, 8, null, null, 6, 7, 120, "Controlled working sets",
+                    "back-squat",
+                    3,
+                    5,
+                    8,
+                    null,
+                    null,
+                    6,
+                    7,
+                    120,
+                    "Controlled working sets",
                 )
             ),
             "Original prescription",
@@ -66,7 +75,8 @@ class Reliability0351Test {
                         ),
                     )
                 ),
-            gymLinks = mapOf("actual" to StrengthTodaySummary.Association("actual", "gym:v1", "done")),
+            gymLinks =
+                mapOf("actual" to StrengthTodaySummary.Association("actual", "gym:v1", "done")),
         )
 
     @Test
@@ -83,8 +93,10 @@ class Reliability0351Test {
             StrengthDestination.Planned("done", today),
             state.copy(strengthSessions = emptyList()).strengthDestination("done"),
         )
-        for (id in listOf("gone", "", null))
-            assertEquals(StrengthDestination.Missing, state.strengthDestination(id))
+        for (id in listOf("gone", "", null)) assertEquals(
+            StrengthDestination.Missing,
+            state.strengthDestination(id),
+        )
         assertEquals(
             StrengthDestination.Missing,
             state.copy(gymProgramme = null).strengthDestination("next"),
@@ -97,8 +109,10 @@ class Reliability0351Test {
         val entries =
             days.values.flatten().filter { it.category() == CalendarData.Category.STRENGTH }
         assertEquals(2, entries.size)
-        for (entry in entries)
-            assertNotEquals(StrengthDestination.Missing, state.strengthDestination(entry.id()))
+        for (entry in entries) assertNotEquals(
+            StrengthDestination.Missing,
+            state.strengthDestination(entry.id()),
+        )
     }
 
     private fun run(category: WorkoutCategory, km: Double?, minutes: Long?) =

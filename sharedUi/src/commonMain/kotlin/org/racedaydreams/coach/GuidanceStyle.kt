@@ -69,3 +69,14 @@ fun GuidanceNote(
         Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
         Text(text, style = MaterialTheme.typography.bodyMedium)
     }
+
+/** One card for the optional routines; the library has the rest (UI-09). */
+@Composable
+fun MobilitySupportCard(open: () -> Unit) {
+    GuidanceCard(guidanceMint()) {
+        Text("Mobility this week", style = MaterialTheme.typography.titleMedium)
+        Text("2–4 short sessions suggested")
+        Text("Next: Hips & glutes · 8 min", style = MaterialTheme.typography.bodyMedium)
+        TextButton(onClick = open) { Text("View routines") }
+    }
+}

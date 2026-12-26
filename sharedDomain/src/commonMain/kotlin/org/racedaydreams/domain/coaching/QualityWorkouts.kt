@@ -370,16 +370,7 @@ internal object QualityWorkouts {
                 3.0,
                 "Easy conversational running.",
             ),
-            WorkoutSegment(
-                WorkoutSegment.Kind.RUN,
-                .4,
-                null,
-                null,
-                null,
-                null,
-                5.0,
-                STRIDES,
-            ),
+            WorkoutSegment(WorkoutSegment.Kind.RUN, .4, null, null, null, null, 5.0, STRIDES),
         )
 
     private fun round1(value: Double) = kotlin.math.round(value * 10) / 10.0

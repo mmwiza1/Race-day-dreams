@@ -306,9 +306,7 @@ private fun PlanWeek(
     routine: (String, String?) -> Unit,
 ) {
     val calendar =
-        remember(state, selectedWeek, today) {
-            sharedCalendarDays(state, selectedWeek, 7, today)
-        }
+        remember(state, selectedWeek, today) { sharedCalendarDays(state, selectedWeek, 7, today) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         repeat(7) { offset ->
             val day = selectedWeek.plusDays(offset.toLong())
@@ -322,10 +320,7 @@ private fun PlanWeek(
                         val warm =
                             org.racedaydreams.domain.support.RunningRoutines.warmup(
                                 workout.category(),
-                                version
-                                    .goalFor(workout, state.races)
-                                    .distance()
-                                    .kilometres(),
+                                version.goalFor(workout, state.races).distance().kilometres(),
                             )
                         warmup(warm, workout.id()) { routine(warm, workout.id()) }
                         if (

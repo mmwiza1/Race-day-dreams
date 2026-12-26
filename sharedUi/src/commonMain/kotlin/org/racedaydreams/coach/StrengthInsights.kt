@@ -1310,7 +1310,7 @@ internal fun VolumeByExerciseCard(
                     Modifier.fillMaxWidth()
                         .heightIn(min = CoachSpace.Touch)
                         .padding(vertical = 6.dp)
-                        .semantics(mergeDescendants = true) {},
+                        .readAsOne(insideButton = openExercise != null),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {

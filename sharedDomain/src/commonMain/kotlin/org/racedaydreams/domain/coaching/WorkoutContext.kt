@@ -63,8 +63,8 @@ object WorkoutContext {
             )
         return Briefing(
             if (hardGym || high >= 2)
-                // Only a demanding run has intensity to take care with (UX-07).
-                if (GymProgrammeGenerator.demanding(workout.category()))
+            // Only a demanding run has intensity to take care with (UX-07).
+            if (GymProgrammeGenerator.demanding(workout.category()))
                     "Take care with today's intensity"
                 else "Keep today's run easy"
             else if (recent.isEmpty()) "Start with the planned effort"

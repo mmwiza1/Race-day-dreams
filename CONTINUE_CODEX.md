@@ -26,7 +26,8 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 - Authorised: 0.35.1-test1 / 53 only, 26 findings, one remediation PR, checkpoints 21A to 21E. **There is no 0.35.2. Do not begin 0.36.**
 - Work is on `fix/0.35.1-reliability-parity`, one draft PR. What changed and how it was checked: `docs/reliability-parity-0.35.1/REMEDIATION.md`.
 - 21B (16 findings) is implemented and passes the shared, app unit and iPhone compile checks. Its screens are **not yet walked** on a device: that is 21D.
-- Next: 21C, 10 findings plus the owner's Settings request (nine categories, OWNER-SET-01), then 21D and 21E.
+- 21C (10 findings, OWNER-SET-01 Settings, data deletion) is implemented and passes the same checks; also **not yet walked**.
+- Next: 21D (walks, screenshots, large text, real storage, native iOS suite), then 21E (signed upgrade 52 to 53, publish).
 - New permanent rules: "Assurance of screens, routes and data" in AGENTS.md.
 
 ## Earlier checkpoint — 0.35.0-test1 / 52 published

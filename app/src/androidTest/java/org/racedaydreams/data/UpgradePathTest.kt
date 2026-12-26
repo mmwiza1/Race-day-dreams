@@ -164,6 +164,58 @@ class UpgradePathTest {
         foreign.delete()
     }
 
+    /** PRIV-01/02: with everything the app can hold, deleting leaves a new app, even if cut short. */
+    @Test
+    fun deletingAllAppDataLeavesNothingBehind() {
+        if (args.getString("upgradePhase") != null) return
+        val note = context.getSharedPreferences("local-data-deletion", 0)
+        val clear = { SqliteUserPreferencesRepository(context).clear() }
+        fun rows() =
+            tables().associateWith { table ->
+                ProfileDatabase.get(context).readableDatabase
+                    .rawQuery("SELECT COUNT(*) FROM \"$table\"", null)
+                    .use { it.moveToFirst(); it.getInt(0) }
+            }
+        fun assertNew(empty: Map<String, Int>) {
+            assertEquals(empty, rows())
+            assertNull(SqliteUserPreferencesRepository(context).load())
+            for (name in listOf("health-sync-state", "live-coach", "health_export", "widgets", "run-sensors", "recording-readiness"))
+                assertEquals(name, emptyMap<String, Any?>(), context.getSharedPreferences(name, 0).all)
+            assertEquals(emptyList<String>(), context.cacheDir.listFiles().orEmpty().filter { it.isFile }.map { it.name })
+            assertFalse(note.getBoolean("pending", false))
+            assertTrue("Health data must wait to be asked for", LocalDataDeletion.healthPaused(context))
+        }
+        clear()
+        val empty = rows()
+        try {
+            seed()
+            assertTrue("The fixture must fill most tables", rows().count { it.value > (empty[it.key] ?: 0) } > 20)
+            File(context.cacheDir, "unfinished-export").writeText("copy")
+            LocalDataDeletion.erase(context, clear)
+            assertNew(empty)
+            // Nothing pending: the next start removes nothing that was made since.
+            FeatureStore(context).putSetting("starting.path", "record")
+            LocalDataDeletion.finishInterrupted(context)
+            assertEquals("record", FeatureStore(context).getSetting("starting.path"))
+
+            // The process ends after the person confirmed and before anything was removed.
+            clear()
+            seed()
+            assertThrows(IllegalStateException::class.java) {
+                LocalDataDeletion.erase(context) { error("process ended") }
+            }
+            assertTrue(note.getBoolean("pending", false))
+            ProfileDatabase.get(context).close()
+            LocalDataDeletion.finishInterrupted(context)
+            assertNew(empty)
+            LocalDataDeletion.resumeHealth(context)
+            assertFalse(LocalDataDeletion.healthPaused(context))
+        } finally {
+            clear()
+            note.edit().clear().commit()
+        }
+    }
+
     private fun seed() {
         val today = LocalDate.of(2026, 11, 18)
         SqliteUserPreferencesRepository(context)

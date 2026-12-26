@@ -1,9 +1,13 @@
 package org.racedaydreams.coach
 
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 
@@ -42,22 +46,35 @@ fun CoachFilterChip(
     )
 }
 
-/** Scrollable Material tabs retain full labels at 200% without a cramped segmented grid. */
+/** Section tabs whose full labels always show, at any width and text size. */
 @Composable
 fun CoachSectionTabs(options: List<String>, selected: String, choose: (String) -> Unit) {
-    ScrollableTabRow(
-        selectedTabIndex = options.indexOf(selected).coerceAtLeast(0),
-        edgePadding = 0.dp,
-        containerColor = MaterialTheme.colorScheme.surface,
-        divider = {},
+    // Tabs wrap to another line instead of running off a narrow screen or large text (UI-07).
+    androidx.compose.foundation.layout.FlowRow(
+        Modifier.fillMaxWidth().selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
     ) {
         options.forEach { option ->
-            Tab(
-                selected = selected == option,
-                onClick = { choose(option) },
-                modifier = Modifier.heightIn(min = CoachSpace.Touch),
-                text = { Text(option) },
-            )
+            val chosen = option == selected
+            Column(
+                Modifier.width(IntrinsicSize.Max)
+                    .heightIn(min = CoachSpace.Touch)
+                    .selectable(chosen, role = Role.Tab, onClick = { choose(option) }),
+                verticalArrangement = Arrangement.Center,
+            ) {
+                Text(
+                    option,
+                    Modifier.padding(horizontal = 10.dp, vertical = 10.dp),
+                    style = MaterialTheme.typography.titleSmall,
+                    color =
+                        if (chosen) MaterialTheme.colorScheme.primary
+                        else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                HorizontalDivider(
+                    thickness = 3.dp,
+                    color = if (chosen) MaterialTheme.colorScheme.primary else Color.Transparent,
+                )
+            }
         }
     }
 }

@@ -95,9 +95,7 @@ else->"Planned programme run"}}"
             )
             candidates.forEach { w ->
                 TextButton(onClick = { selected = w }) {
-                    Text(
-                        "Count toward ${CalendarData.label(w)} · ${dateLabel(w.date())}"
-                    )
+                    Text("Count toward ${CalendarData.label(w)} · ${dateLabel(w.date())}")
                 }
             }
         }

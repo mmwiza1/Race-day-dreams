@@ -2,7 +2,7 @@ package org.racedaydreams.coach.strength
 
 import androidx.compose.runtime.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import java.util.Locale
+import org.racedaydreams.coach.gymExerciseContext
 import org.racedaydreams.domain.strength.*
 
 /** Android lifecycle and original numeric labels for the shared production builder/editor. */
@@ -51,10 +51,6 @@ internal fun GymSlotEditor(
         onDismiss,
         onSave,
     )
-
-internal fun gymExerciseContext(exercise: StrengthExercise): String =
-    ExerciseCatalog.definition(exercise.id())?.let { "${it.category()} · ${it.equipment()}" }
-        ?: "Custom exercise · ${exercise.measurement().name.lowercase(Locale.UK).replace('_', ' ')}"
 
 @JvmOverloads
 internal fun gymTargetDescription(

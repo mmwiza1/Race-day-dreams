@@ -193,13 +193,7 @@ object CalendarData {
             if (a != null) {
                 if (runDate(a) == date) {
                     out.add(
-                        Entry(
-                            category(w.category()),
-                            State.COMPLETED,
-                            label(w),
-                            w.id(),
-                            a.id(),
-                        )
+                        Entry(category(w.category()), State.COMPLETED, label(w), w.id(), a.id())
                     )
                     represent(a)
                 } else

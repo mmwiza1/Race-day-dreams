@@ -1,9 +1,9 @@
 package org.racedaydreams.domain.reminders
 
 import org.racedaydreams.domain.WorkoutCategory
-import org.racedaydreams.domain.presentation.CalendarData
 import org.racedaydreams.domain.coaching.coachingReadOnlyList
 import org.racedaydreams.domain.coaching.performanceDecimal
+import org.racedaydreams.domain.presentation.CalendarData
 import org.racedaydreams.domain.time.*
 
 /** Typed wall-clock facts, independent of Android/Apple notification and time-zone APIs. */

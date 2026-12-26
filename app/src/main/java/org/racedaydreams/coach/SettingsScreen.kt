@@ -7,24 +7,22 @@ import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import java.time.LocalTime
 import java.time.ZoneId
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.racedaydreams.R
-import org.racedaydreams.domain.reminders.ReminderPreferences
+import org.racedaydreams.domain.reminders.QuietWindow
+import org.racedaydreams.domain.reminders.ReminderSettings
 
 @Composable
 fun SettingsScreen(
@@ -46,41 +44,13 @@ fun SettingsScreen(
     widgets: () -> Unit = {},
     exportComplete: (() -> Unit)? = null,
 ) = CoachPage {
-    // Settings keeps its amber identity from the route's theme: a compact title with its mark.
-    Row(
-        Modifier.fillMaxWidth(),
-        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Box(
-            Modifier.size(44.dp)
-                .clip(androidx.compose.foundation.shape.CircleShape)
-                .background(MaterialTheme.colorScheme.primary),
-            contentAlignment = androidx.compose.ui.Alignment.Center,
-        ) {
-            GlyphIcon(Glyph.SETTINGS, MaterialTheme.colorScheme.onPrimary, 24.dp)
-        }
-        Column(Modifier.weight(1f)) {
-            CoachHeading("Settings")
-            Text(
-                "Grouped by what you are changing. Open a section to edit it.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
+    SettingsIntroduction()
     val context = LocalContext.current
     var showLicence by rememberSaveable { mutableStateOf(false) }
     var noticeAsset by rememberSaveable { mutableStateOf<String?>(null) }
     AppUpdatesSettings(card = false)
 
-    ExpandableSection(
-        "Training",
-        "Primary focus, race goal, baseline, shoes and session choices",
-        "settings-training",
-        lastOpened = model.settingsSection,
-        glyph = Glyph.FLAG,
-    ) {
+    SettingsSection(SettingsCategory.TRAINING, model.settingsSection) {
         SharedPrimaryFocusSettings(state) { model.settings.primaryFocus(it) }
         SharedPreparationSettings(model.preparation, enabled = !state.busy)
         ActionGroup(null) {
@@ -89,24 +59,20 @@ fun SettingsScreen(
             }
             ActionRow("Review running baseline", onClick = reviewBaseline)
             ActionRow("Shoes and mileage", onClick = shoes)
+        }
+        SchedulePreferences()
+        DreamPreferences()
+    }
+
+    SettingsSection(SettingsCategory.HEALTH, model.settingsSection) {
+        HealthConnectionCard(state, model, historyAvailable, connect, providerUpdate)
+        ActionGroup(null) {
             ActionRow(
                 "Health and recovery",
                 "Choose what your health app shares, and what this app adds",
                 onClick = healthContext,
             )
         }
-        SchedulePreferences()
-        DreamPreferences()
-    }
-
-    ExpandableSection(
-        "Health and connected data",
-        "Health Connect access, activity source and weight",
-        "settings-health",
-        lastOpened = model.settingsSection,
-        glyph = Glyph.HEART,
-    ) {
-        HealthConnectionCard(state, model, historyAvailable, connect, providerUpdate)
         Panel {
             Text(
                 "Activity data source",
@@ -148,49 +114,23 @@ fun SettingsScreen(
         }
     }
 
-    ExpandableSection(
-        "Reminders",
-        "Evening-before preparation for planned runs",
-        "settings-reminders",
-        lastOpened = model.settingsSection,
-        glyph = Glyph.CALENDAR,
-    ) {
-        ReminderSettings(state, model)
+    SettingsSection(SettingsCategory.REMINDERS, model.settingsSection) {
+        AndroidReminders(state, model)
     }
 
-    ExpandableSection(
-        "Appearance and updates",
-        "Colours and app updates",
-        "settings-app",
-        lastOpened = model.settingsSection,
-        glyph = Glyph.SPARK,
-    ) {
+    SettingsSection(SettingsCategory.APPEARANCE, model.settingsSection) {
         AppearanceSettings()
         org.racedaydreams.coach.theme.DisciplineColourSettings(
             state.disciplineColours,
             state.busy,
             model.settings::colour,
         )
-        AppUpdatesSettings(effects = false)
     }
 
-    ActionGroup(null) {
-        ActionRow(
-            "Widgets",
-            "What your home screen shows, and how it looks",
-            tag = "settings-widgets",
-            onClick = widgets,
-        )
-    }
+    SettingsPageLink(SettingsCategory.WIDGETS, widgets)
     GlossarySettingsRow()
 
-    ExpandableSection(
-        "Data and storage",
-        "Backup, restore, recording storage and diagnostics",
-        "settings-data",
-        lastOpened = model.settingsSection,
-        glyph = Glyph.LIST,
-    ) {
+    SettingsSection(SettingsCategory.DATA, model.settingsSection) {
         val recording by org.racedaydreams.recording.RunRecordingService.running.collectAsState()
         SharedBackupSettings(state.busy || recording, export, restore, exportComplete)
         if (recording) Text("Finish the current run before backing up or restoring.")
@@ -210,22 +150,10 @@ fun SettingsScreen(
             }
         }
         DiagnosticExport(state)
-        OutlinedButton(
-            reset,
-            enabled = !state.busy,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-        ) {
-            Text("Delete local app data")
-        }
+        DeleteDataAction(!state.busy, reset)
     }
 
-    ExpandableSection(
-        "Privacy, safety and licences",
-        "How your data is kept, fitness guidance and open-source notices",
-        "settings-about",
-        lastOpened = model.settingsSection,
-        glyph = Glyph.CHECK,
-    ) {
+    SettingsSection(SettingsCategory.PRIVACY, model.settingsSection) {
         CoachCard {
             Text("Privacy", style = MaterialTheme.typography.titleLarge)
             Text(
@@ -269,6 +197,10 @@ fun SettingsScreen(
             }
         }
     }
+
+    SettingsSection(SettingsCategory.UPDATES, model.settingsSection) {
+        AppUpdatesSettings(effects = false)
+    }
     if (showLicence)
         AlertDialog(
             onDismissRequest = { showLicence = false },
@@ -309,122 +241,62 @@ fun SettingsScreen(
     }
 }
 
+/** Android's part of the shared reminder form: asking to notify, and where to change it. */
 @Composable
-private fun ReminderSettings(state: CoachUiState, model: CoachViewModel) {
+private fun AndroidReminders(state: CoachUiState, model: CoachViewModel) {
     val context = LocalContext.current
-    val saved = ReminderPreferences.fromShared(state.reminderPreferences)
-    var mode by rememberSaveable(saved) { mutableStateOf(saved.mode().name) }
-    var time by rememberSaveable(saved) { mutableStateOf(saved.eveningTime().toString()) }
-    var quiet by rememberSaveable(saved) { mutableStateOf(saved.quietHours() != null) }
-    var quietStart by
-        rememberSaveable(saved) {
-            mutableStateOf(saved.quietHours()?.start()?.toString() ?: "22:00")
-        }
-    var quietEnd by
-        rememberSaveable(saved) { mutableStateOf(saved.quietHours()?.end()?.toString() ?: "07:00") }
-    var error by rememberSaveable { mutableStateOf<String?>(null) }
-    var permissionPending by rememberSaveable { mutableStateOf(false) }
-    fun preferences(): ReminderPreferences =
-        ReminderPreferences(
-            ReminderPreferences.Mode.valueOf(mode),
-            LocalTime.parse(time.trim()),
-            if (quiet)
-                ReminderPreferences.QuietHours(
-                    LocalTime.parse(quietStart.trim()),
-                    LocalTime.parse(quietEnd.trim()),
-                )
-            else null,
-            ZoneId.systemDefault(),
-        )
+    var notice by rememberSaveable { mutableStateOf<String?>(null) }
+    // Kept as text while Android's own question is on screen, which can recreate this one.
+    var waiting by rememberSaveable { mutableStateOf<List<String>?>(null) }
     val notificationPermission =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            if (permissionPending) {
-                permissionPending = false
-                try {
-                    val chosen = preferences()
-                    if (granted) model.saveReminderPreferences(chosen)
-                    else {
-                        model.saveReminderPreferences(
-                            ReminderPreferences(
-                                ReminderPreferences.Mode.DISABLED,
-                                chosen.eveningTime(),
-                                chosen.quietHours(),
-                                chosen.zone(),
-                            )
-                        )
-                        error =
-                            "Notification access was declined. Reminders remain disabled; every other feature is available."
-                    }
-                } catch (_: Exception) {
-                    error = "Check the reminder time and quiet hours before trying again."
-                }
-            }
-        }
-    CoachCard {
-        Text("Evening-before preparation", style = MaterialTheme.typography.titleLarge)
-        Text(
-            "Optional local reminders for actual scheduled runs. Moving, replacing or cancelling a workout updates the reminder; delivery checks the current workout again. Android may delay inexact alarms."
-        )
-        listOf(
-                ReminderPreferences.Mode.DISABLED to "Disabled",
-                ReminderPreferences.Mode.ALL to "Every planned run",
-                ReminderPreferences.Mode.LONG_HARD_ONLY to "Long or hard workouts only",
-            )
-            .forEach { (value, label) ->
-                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                    RadioButton(selected = mode == value.name, onClick = { mode = value.name })
-                    TextButton(onClick = { mode = value.name }) { Text(label) }
-                }
-            }
-        CoachField("Evening time (HH:MM, device local time)", time, { time = it })
-        CheckRow("Respect quiet hours", quiet) { quiet = it }
-        if (quiet) {
-            CoachField("Quiet hours begin (HH:MM)", quietStart, { quietStart = it })
-            CoachField("Quiet hours end (HH:MM)", quietEnd, { quietEnd = it })
-        }
-        if (state.plannedWorkouts.isEmpty())
-            Text(
-                "There are no scheduled workouts yet. These settings will apply when actual planned runs are available; enabling reminders does not create a training plan."
-            )
-        Text(
-            "Preparation messages use general advice about normal food, hydration, sleep and kit. They do not prescribe fluid volumes, supplements or universal carb-loading rules."
-        )
-        error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-        Button(
-            onClick = {
-                try {
-                    val chosen = preferences()
-                    error = null
-                    if (
-                        chosen.mode() != ReminderPreferences.Mode.DISABLED &&
-                            Build.VERSION.SDK_INT >= 33 &&
-                            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
-                                PackageManager.PERMISSION_GRANTED
-                    ) {
-                        permissionPending = true
-                        notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
-                    } else model.saveReminderPreferences(chosen)
-                } catch (_: Exception) {
-                    error =
-                        "Enter valid times in HH:MM format. Quiet hours must start and end at different times."
-                }
-            },
-            enabled = !state.busy,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-        ) {
-            Text("Save reminder choices")
-        }
-        TextButton(
-            onClick = {
-                context.startActivity(
-                    Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                        .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+            val (mode, evening, quiet, zone) = waiting ?: return@rememberLauncherForActivityResult
+            waiting = null
+            if (!granted)
+                notice =
+                    "Notification access was declined. Reminders remain disabled; every other feature is available."
+            model.settings.saveReminderPreferences(
+                ReminderSettings(
+                    if (granted) ReminderSettings.Mode.valueOf(mode)
+                    else ReminderSettings.Mode.DISABLED,
+                    evening.toLong(),
+                    quiet
+                        .takeIf { it.isNotEmpty() }
+                        ?.split('-')
+                        ?.let { QuietWindow(it[0].toLong(), it[1].toLong()) },
+                    zone,
                 )
-            }
-        ) {
-            Text("Open Android notification settings")
+            )
         }
-    }
+    SharedReminderSettings(
+        state,
+        ZoneId.systemDefault().id,
+        notice,
+        save = { chosen ->
+            notice = null
+            if (
+                chosen.mode != ReminderSettings.Mode.DISABLED &&
+                    Build.VERSION.SDK_INT >= 33 &&
+                    context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
+                        PackageManager.PERMISSION_GRANTED
+            ) {
+                waiting =
+                    listOf(
+                        chosen.mode.name,
+                        chosen.eveningNanoOfDay.toString(),
+                        chosen.quietHours?.let { "${it.start}-${it.end}" }.orEmpty(),
+                        chosen.zoneId,
+                    )
+                notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+            } else model.settings.saveReminderPreferences(chosen)
+        },
+        openNotificationSettings = {
+            context.startActivity(
+                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+            )
+        },
+    )
 }
 
 /** Uses a local display preference; changes neither athlete data nor portable backup formats. */

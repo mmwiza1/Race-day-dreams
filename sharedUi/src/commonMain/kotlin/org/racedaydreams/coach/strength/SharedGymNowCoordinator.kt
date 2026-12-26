@@ -2129,11 +2129,7 @@ class SharedGymNowCoordinator(
      * instead of asking the athlete to press again. Exactly one of the callbacks is called; a
      * second press while waiting is ignored.
      */
-    fun review(
-        definition: GymWorkoutDefinition,
-        refused: (String) -> Unit,
-        opened: () -> Unit,
-    ) {
+    fun review(definition: GymWorkoutDefinition, refused: (String) -> Unit, opened: () -> Unit) {
         if (reviewing) return
         reviewing = true
         scope.launch {

@@ -770,6 +770,7 @@ private fun IosHostedRoute(
                             CoachButton("Try again") { runtime.retry() }
                         }
                     IosAppRuntime.State.Restoring -> CoachPage { Text("Restoring app data…") }
+                    IosAppRuntime.State.Deleting -> CoachPage { Text("Deleting app data…") }
                 }
             }
         }

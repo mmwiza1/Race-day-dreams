@@ -30,6 +30,7 @@ class RecordedWorkoutPresentationTest {
     fun historyGroupsRunsUnderDateHeadingsWithLabelledFiguresAndOneTapTarget() {
         val run = run("labelled-run", 7200.0)
         var opened: String? = null
+        var openedStrength: String? = null
         compose.setContent {
             RaceDayTheme(
                 darkTheme =
@@ -44,6 +45,7 @@ class RecordedWorkoutPresentationTest {
                             strengthSessions = listOf(strength()),
                         ),
                         { opened = it },
+                        openStrength = { openedStrength = it },
                         loadSummaryPage = { _, _, _ -> listOf(run) },
                     )
                 }
@@ -55,11 +57,12 @@ class RecordedWorkoutPresentationTest {
                 .fetchSemanticsNodes()
                 .isNotEmpty()
         }
-        compose.onNode(hasText("Strength history") and isHeading()).assertExists()
-        compose.onNodeWithText("Strength workout").assertExists()
-        compose.onNodeWithText("50 min · 1 exercise").assertExists()
-        compose.onNodeWithText("Back Squat").assertExists()
-        val recordedHeading = hasText("Recorded runs") and isHeading()
+        // One list, newest first: the run of the 23rd stands above the strength workout of the 22nd.
+        val gym = hasClickAction() and hasText("Strength workout") and hasText("50 min · 1 exercise") and hasText("Back Squat")
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(gym)
+        compose.onNode(gym).performClick()
+        compose.runOnIdle { assertEquals("w4a-strength", openedStrength) }
+        val recordedHeading = hasText("Recorded workouts") and isHeading()
         compose.onNode(hasScrollToIndexAction()).performScrollToNode(recordedHeading)
         compose.onNode(recordedHeading).assertExists()
         val date = hasText("23 November 2026") and isHeading()

@@ -40,7 +40,7 @@ fun ActivityCalendarScreen(
     workout: (String) -> Unit,
     strength: (String) -> Unit,
     activity: (String) -> Unit,
-    allStrength: () -> Unit = {},
+    openStrengthRecord: (String) -> Unit = {},
     climb: (String?) -> Unit = {},
     createStrength: () -> Unit = {},
     openRaces: () -> Unit = {},
@@ -57,6 +57,12 @@ fun ActivityCalendarScreen(
         createStrength = createStrength,
         openRaces = openRaces,
         history = {
-            ActivityHistoryScreen(state, activity, allStrength, refreshHealth = model::syncHealth)
+            ActivityHistoryScreen(
+                state,
+                activity,
+                openStrengthRecord,
+                climb,
+                refreshHealth = model::syncHealth,
+            )
         },
     )

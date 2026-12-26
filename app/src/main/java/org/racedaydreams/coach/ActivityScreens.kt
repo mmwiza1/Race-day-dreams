@@ -22,7 +22,8 @@ import org.racedaydreams.domain.activity.SplitCalculator
 fun ActivityHistoryScreen(
     state: CoachUiState,
     open: (String) -> Unit,
-    allStrength: () -> Unit = {},
+    openStrength: (String) -> Unit = {},
+    openClimb: (String) -> Unit = {},
     loadSummaryPage: (suspend (java.time.Instant?, String?, Int) -> List<ActivityRecord>)? = null,
     refreshHealth: (() -> Unit)? = null,
 ) {
@@ -30,7 +31,8 @@ fun ActivityHistoryScreen(
     SharedActivityHistoryScreen(
         state,
         open,
-        allStrength,
+        openStrength,
+        openClimb,
         loadSummaryPage
             ?: { instant, id, limit ->
                 withContext(Dispatchers.IO) {
@@ -43,7 +45,7 @@ fun ActivityHistoryScreen(
         { instant, offset -> friendlyDate(instant.atOffset(offset).toLocalDate()) },
         { formatDistance(it, state) },
         ::recordedElapsedPace,
-        "No completed runs have been added. Connect Health Connect or enter an optional completed assessment to begin your history.",
+        "No completed workouts have been added. Connect Health Connect or enter an optional completed assessment to begin your history.",
         movingPace = ::recordedMovingPace,
         syncStatus = refreshHealth?.let { refresh -> { HealthActivityStatus(state, refresh) } },
     )

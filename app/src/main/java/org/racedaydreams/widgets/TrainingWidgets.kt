@@ -193,6 +193,12 @@ object TrainingWidgets {
         }
     }
 
+    /** All app data was deleted: widgets on the home screen say so at once. */
+    fun forget(context: Context) {
+        cache(context).delete()
+        refreshAppearance(context)
+    }
+
     private fun cache(context: Context) =
         AtomicFile(File(context.noBackupFilesDir, TrainingWidget.FILE_NAME))
 
