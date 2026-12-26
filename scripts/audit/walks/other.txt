@@ -26,7 +26,8 @@ pages:gym-grades:4
 == climb-history seed=hybrid audit
 tab:Strength
 stap:Bouldering
-stap:All sessions
+stap:See all
+wait:1
 pages:climb-history:3
 stap:Example wall
 pages:climb-detail:4
@@ -81,11 +82,15 @@ pages:body:5
 == calendar seed=hybrid audit
 tab:Calendar
 pages:cal-default:2
+wait:1
 tapx:Week
+wait:1
+top
 pages:cal-week:2
 tapx:Month
 pages:cal-month:2
-tap:21 December
+top
+stap:21 December
 pages:cal-day:2
 == settings seed=hybrid audit
 nav:Settings
@@ -96,7 +101,7 @@ pages:set-training:4
 nav:Settings
 stap:Health and connected data
 pages:set-health:4
-== settings-remind seed=hybrid audit
+== settings-remind seed=hybrid audit android
 nav:Settings
 stap:Reminders
 pages:set-reminders:3
@@ -125,5 +130,8 @@ pages:set-privacy:5
 nav:Settings
 stap:Widgets
 pages:widgets:4
-stap:Standard
+i xy:100,265
+i wait:1
+a stap:Standard setup
+a stap:New widgets start
 pages:widget-setup:6

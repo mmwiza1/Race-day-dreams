@@ -1,4 +1,4 @@
-== seed-years seed=empty android
+== seed-hybrid seed=empty android
 host:push hybrid-5-years.zip /sdcard/Download/hybrid-5-years.zip
 host:push hybrid-26-weeks.zip /sdcard/Download/hybrid-26-weeks.zip
 stap:Record my runs

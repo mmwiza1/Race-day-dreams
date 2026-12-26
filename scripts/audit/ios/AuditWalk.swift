@@ -66,16 +66,32 @@ final class AuditWalk: XCTestCase {
         usleep(500_000)
     }
 
+    /// An exact label first, then a button, then anything that contains the words.
+    private func ranked(_ hits: [Node], _ name: String, _ index: Int) -> [Node] {
+        if index > 0 { return hits }
+        let n = name.lowercased()
+        return hits.filter { $0.label.lowercased() == n } + hits.filter { $0.label.lowercased() != n && $0.type == 9 } + hits.filter { $0.label.lowercased() != n && $0.type != 9 }
+    }
+
     /// The first match in reading order that is on the visible page, scrolling when asked.
     private func tap(_ name: String, exact: Bool, index: Int = 0, seek: Bool, hold: Double = 0) throws {
-        let s = size; var down = true, last = ""
+        let s = size; var down = true, last = "", ended = ""
         for _ in 0..<(seek ? 24 : 3) {
             let all = nodes(), now = dump(all)
-            if seek, now == last { if !down { break }; down = false }  // The end of the page: look upwards.
+            if seek, now == last { if !down && ended == now { break }; if !down { ended = now }; down = false }  // The end of the page: look upwards.
             last = now
-            let hits = matches(name, exact: exact, all).filter { n in
-                n.frame.midY > 50 && n.frame.midY < s.height - (seek && n.type != 9 ? 40 : 5) && n.frame.midX > 0 && n.frame.midX < s.width
+            // Page content under the navigation bar or the floating tab bar is not pressable. A dialog
+            // may cover the tab bar, so the last look of a search accepts anything on the screen.
+            let bars = all.filter { $0.type == 21 || $0.type == 22 }.map(\.frame)
+            let final = seek ? (!down && now == ended) : true
+            func free(_ n: Node) -> Bool {
+                n.type == 9 && bars.contains { $0.contains(n.frame) } || !bars.contains { $0.contains(CGPoint(x: s.width / 2, y: n.frame.midY)) }
             }
+            let shown = matches(name, exact: exact, all).filter { n in
+                n.frame.midY > 50 && n.frame.midY < s.height - 5 && n.frame.midX > 0 && n.frame.midX < s.width
+            }
+            let open = shown.filter(free)
+            let hits = ranked(open.isEmpty && final ? shown : open, name, index)
             if hits.count > index {
                 let f = hits[index].frame
                 let c = at(f.midX, f.midY)
@@ -144,7 +160,9 @@ final class AuditWalk: XCTestCase {
             at(1, size.height / 2).press(forDuration: 0.05, thenDragTo: at(size.width * 0.9, size.height / 2)); sleep(1)
         case "down": scroll(down: true)
         case "up": scroll(down: false)
-        case "top": for _ in 0..<8 { scroll(down: false, by: 0.6) }
+        case "top": // Starts below the navigation bar, and stops when nothing moves.
+            var last = ""
+            for _ in 0..<14 { let now = dump(nodes()); if now == last { break }; last = now; scroll(down: false, by: 0.5) }
         case "left": at(size.width * 0.85, Double(a) ?? 300).press(forDuration: 0.03, thenDragTo: at(size.width * 0.15, Double(a) ?? 300)); sleep(1)
         case "wait": usleep(UInt32((Double(a) ?? 1) * 1_000_000))
         case "see":

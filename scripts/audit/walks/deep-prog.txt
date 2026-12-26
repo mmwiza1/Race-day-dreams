@@ -1,8 +1,12 @@
 == deep-draft seed=hybrid audit
 tab:Strength
 stap:Create programme
-stap:Templates and generated
-stap:Generate
+a stap:Build or review programmes
+stap:Templates & generated
+stap:Generate from my preferences
+wait:1
+pages:gen-form:5
+stap:Generate saved preview
 wait:10
 stap:Progression
 pages:prog-exercise:4
@@ -15,7 +19,8 @@ pages:prog-changes:3
 == deep-own seed=hybrid audit
 tab:Strength
 stap:Create programme
-stap:Build
+a stap:Build or review programmes
+stap:Build a programme from scratch
 stap:Add training block
 wait:1
 stap:Add workout

@@ -40,6 +40,7 @@ def tap(a, exact=False, seek=False, k=0, hold=False):
         if now == last: down = False  # The end of the page: look upwards.
         last = now
         h = [n for n in hits(a, exact, ns) if 60 < (n["b"][1] + n["b"][3]) / 2 < H - (150 if seek else 5)]
+        if k == 0: h.sort(key=lambda n: a.lower() not in (n["t"].lower(), n["d"].lower()))  # An exact label first.
         if len(h) > k:
             b = h[k]["b"]; x, y = str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2)
             sh("input", "swipe", x, y, x, y, "900") if hold else sh("input", "tap", x, y); time.sleep(1); return

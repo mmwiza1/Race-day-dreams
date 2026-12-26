@@ -2,15 +2,21 @@
 tab:Strength
 stap:Create programme
 pages:prog-home:4
-stap:Templates and generated
+a stap:Build or review programmes
+a wait:1
+a pages:prog-build:2
+stap:Templates & generated
 pages:prog-wizard:7
-stap:Generate
-wait:10
+stap:Generate from my preferences
+wait:1
+pages:gen-form:5
+stap:Generate saved preview
+wait:12
 pages:prog-preview:8
-stap:Activate
-wait:3
-pages:prog-activate:3
-stap:Activate
+stap:Review activation
+wait:2
+shot:prog-activate
+tap:Activate programme
 wait:4
 shot:prog-active
 host:save active
@@ -46,5 +52,20 @@ pages:nav-plan-done:3
 == prog-custom seed=hybrid
 tab:Strength
 stap:Create programme
-stap:Build
-pages:prog-own:4
+a stap:Build or review programmes
+stap:Build a programme from scratch
+wait:1
+pages:prog-own:6
+== prog-old seed=hybrid android audit
+tab:Strength
+stap:Create programme
+stap:Create a gym programme
+pages:old-form:4
+stap:Preview six-week block
+wait:3
+pages:old-preview:4
+stap:Cancel
+== prog-old-plan seed=hybrid android
+tab:Home
+stap:Strength day
+shot:home-strength-day

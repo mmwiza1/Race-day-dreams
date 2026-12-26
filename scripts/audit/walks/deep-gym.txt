@@ -78,7 +78,9 @@ stap:Save block
 shot:log-block-invalid
 == deep-detail-delete seed=hybrid
 tab:Strength
-stap:Workout history
+stap:Recent workouts
+stapn:2:See all
+wait:1
 stap:Back Squat
 stap:Delete workout
 shot:gym-delete-ask
@@ -86,8 +88,10 @@ tap:Keep
 shot:gym-delete-kept
 == deep-goal seed=hybrid audit
 tab:Strength
-stap:Your goals
-stap:Open
+stap:All goals
+wait:1
+stap:Open Back Squat
+wait:1
 stap:Pause
 wait:1
 shot:goal-paused

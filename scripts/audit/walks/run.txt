@@ -1,11 +1,3 @@
-== run-plan seed=hybrid audit
-tab:Plan
-pages:plan-seed:5
-top
-stap:Generate my programme
-wait:12
-pages:plan-made:6
-host:save planned
 == run-whole seed=planned audit
 tab:Plan
 stap:Programme details
@@ -27,7 +19,9 @@ stap:View workout
 pages:workout:6
 == run-treadmill seed=planned
 tab:Home
-stap:View workout
+a stap:View workout
+i tapx:Record
+i wait:1
 stap:Log an indoor treadmill run
 pages:treadmill-form:3
 stap:Actual distance
@@ -44,7 +38,7 @@ host:sql select id,source from activities order by rowid desc limit 2
 == run-choose seed=planned
 tab:Home
 stap:View workout
-stap:Choose recorded run
+a stap:Choose recorded run
 pages:choose-run:2
 == run-week seed=planned audit
 tab:Home
@@ -82,8 +76,8 @@ shot:run-paused
 stap:Resume
 wait:5
 stap:Finish
-pages:run-finish:2
-stap:Save
+pages:run-finish:1
+tap:Save recorded run
 wait:5
 pages:run-saved:6
 == run-discard seed=planned allow=1
@@ -93,7 +87,10 @@ tab:Home
 stap:Run now
 stap:Start recording
 wait:8
-stap:Discard
+stap:Finish
+wait:1
+tap:Discard run
+wait:1
 shot:run-discard
 == run-interrupted seed=planned allow=1
 host:privacy grant location
@@ -108,7 +105,8 @@ pages:interrupted-home:2
 host:privacy revoke location
 tab:Home
 stap:Run now
-stap:Start recording
+i stap:Allow location access
+a stap:Start recording
 wait:2
 i sysdump
 shot:run-denied
@@ -122,6 +120,7 @@ pages:run-detail:8
 tab:Calendar
 tapx:List
 stap:km
+i stap:Manage and source
 stap:Manage this run
 pages:run-manage:2
 stap:Correct distance or time
@@ -143,6 +142,7 @@ pages:run-corrected:2
 tab:Calendar
 tapx:List
 stap:km
+i stap:Manage and source
 stap:Manage this run
 stap:Delete run
 shot:run-delete-ask

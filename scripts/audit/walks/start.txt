@@ -1,6 +1,6 @@
 == start-choice seed=empty audit
 pages:start-choice:3
-== start-race seed=empty audit
+== start-race seed=empty audit android
 stap:Train for a race
 pages:setup-baseline:3
 stap:Looks right
@@ -19,7 +19,7 @@ stap:Create my programme
 wait:12
 pages:setup-made:4
 host:sql select type,count(*) from sqlite_master group by 1
-== start-resume seed=keep
+== start-resume seed=keep android
 pages:setup-resume:2
 == start-strength seed=empty audit
 stap:Focus on strength
@@ -60,13 +60,31 @@ stap:Record my runs
 i relaunch
 tab:Home
 pages:home-new:5
-stap:Baseline
+stap:Review running baseline
 pages:baseline-summary:3
-== baseline-fill seed=empty audit
+== baseline-fill seed=empty audit android
 stap:Train for a race
 stap:Fill gaps
 pages:baseline-fill:4
-== baseline-assess seed=empty audit
+== baseline-assess seed=empty audit android
 stap:Train for a race
 stap:Optional baseline assessment
 pages:baseline-assess:4
+== i-race seed=empty audit ios
+stap:Train for a race
+shot:i-race-landing
+stap:Generate my programme
+wait:3
+pages:i-goalform:5
+top
+stap:Half
+stap:Save goal
+wait:6
+pages:i-made:4
+== i-race-edit seed=empty ios
+stap:Train for a race
+stap:Edit goal and routine
+wait:1
+pages:i-goalform-edit:1
+relaunch
+pages:i-race-after:2
