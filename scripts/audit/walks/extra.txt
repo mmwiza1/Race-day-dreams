@@ -30,7 +30,7 @@ pages:hx-review:4
 stap:Start
 wait:4
 pages:hx-live:3
-stap:Start block
+stap:Start Runs and stations
 wait:2
 pages:hx-part:2
 == x-result seed=hybrid
@@ -76,6 +76,8 @@ tab:Strength
 top
 stap:Log workout
 wait:1
+a stap:Log strength workout
+wait:1
 stap:Fill in last
 wait:1
 back
@@ -106,7 +108,7 @@ top
 stap:Run now
 stap:Free run
 wait:2
-stap:Start recording
+maybe:Start recording
 wait:5
 shell:cmd statusbar expand-notifications
 wait:2
@@ -131,7 +133,7 @@ stapx:Training
 stap:Session preferences
 wait:1
 pages:set-session:4
-back
+i back
 stap:Dream Route settings
 wait:1
 pages:set-dream:3
@@ -139,6 +141,8 @@ pages:set-dream:3
 tab:Strength
 top
 stap:Log workout
+a stap:Log strength workout
+wait:1
 stap:Plates
 wait:1
 pages:plates:2

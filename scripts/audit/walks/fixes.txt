@@ -1,7 +1,8 @@
 == fix-race-remove seed=hybrid
 tab:Home
 stap:Your races
-stap:Example half 30 May
+stap:Coming up
+stapx:Example half 30 May
 wait:1
 pages:race-edit:4
 stap:Remove this race
@@ -15,7 +16,7 @@ tab:Progress
 stap:Body weight
 wait:1
 pages:body:3
-stap:Add
+stap:Record a measurement
 wait:1
 shot:body-add
 field:1

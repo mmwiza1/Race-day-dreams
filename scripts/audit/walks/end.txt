@@ -33,6 +33,8 @@ shot:finish-early-ask
 tap:Finish early and save
 wait:3
 pages:gym-summary:5
+stap:Done
+wait:2
 tab:Progress
 tap:Strength training
 pages:progress-after-gym:3

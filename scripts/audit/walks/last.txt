@@ -34,7 +34,7 @@ host:save live
 pages:recover-home:2
 tab:Strength
 pages:recover-strength:2
-stap:Continue workout
+stap:Review workout
 wait:2
 pages:recover-live:2
 stap:Discard unfinished workout
@@ -42,7 +42,9 @@ wait:1
 shot:live-discard-ask
 == last-finish seed=live
 tab:Strength
-stap:Continue workout
+stap:Review workout
+wait:2
+stap:Review unfinished workout
 wait:2
 stap:Finish and save workout
 wait:1
@@ -51,6 +53,8 @@ tap:Finish early and save
 wait:3
 pages:gym-summary:5
 host:sql select count(*) from strength_sessions
+stap:Done
+wait:2
 tab:Progress
 tap:Strength training
 pages:progress-after-gym:3
@@ -92,7 +96,7 @@ pages:log-block:3
 tab:Strength
 tap:Gym now
 stap:Build a workout
-i stap:Plan by time or blocks
+stap:Plan by time or blocks
 stap:45 min
 wait:1
 pages:blocks:3
