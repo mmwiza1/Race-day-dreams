@@ -137,7 +137,7 @@ class ExerciseLibraryDesignTest {
     }
 
     @Test
-    fun detailTabsScrollAndChangeActualSectionAtDoubleText() {
+    fun detailTabsWrapAndChangeActualSectionAtDoubleText() {
         compose.setContent {
             val density = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(density.density, 2f)) {
@@ -155,9 +155,9 @@ class ExerciseLibraryDesignTest {
                 }
             }
         }
-        compose.onNodeWithText("How to do it").performScrollTo().performClick().assertIsSelected()
+        compose.onNodeWithText("How to do it").assertIsDisplayed().performClick().assertIsSelected()
         compose.onNodeWithText("Section: How to do it").assertIsDisplayed()
-        compose.onNodeWithText("Progress").performScrollTo().performClick().assertIsSelected()
+        compose.onNodeWithText("Progress").assertIsDisplayed().performClick().assertIsSelected()
         compose.onNodeWithText("Section: Progress").assertIsDisplayed()
     }
 }

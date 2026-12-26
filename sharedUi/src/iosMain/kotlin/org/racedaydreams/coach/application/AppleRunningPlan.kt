@@ -16,6 +16,8 @@ internal fun AppleRunningPlan(
     createStrength: () -> Unit,
     routine: (String) -> Unit,
     routines: () -> Unit,
+    activity: (String) -> Unit,
+    climb: (String?) -> Unit,
 ) {
     val state by session.services.operations.state.collectAsState()
     val imperial = state.profile?.preferences()?.units() == UnitSystem.IMPERIAL
@@ -64,6 +66,8 @@ internal fun AppleRunningPlan(
         races = openRaces,
         createStrength = createStrength,
         strengthProgramme = createStrength,
+        activity = activity,
+        climb = climb,
     )
 }
 

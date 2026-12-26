@@ -4150,7 +4150,7 @@ class CoachingScreenshotTest {
     fun capturesPlainHealthAndRunningInstructionsInAllModes() {
         withRefinementCaptureModes { suffix ->
             click("Settings")
-            openSettingsSection("settings-training")
+            openSettingsSection("settings-health")
             compose.onNodeWithText("Health and recovery").performScrollTo().performClick()
             await("Resting heart rate")
             alignHeading("Heart and fitness")

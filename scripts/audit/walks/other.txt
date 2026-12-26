@@ -91,7 +91,7 @@ tapx:Month
 pages:cal-month:2
 top
 a stap:21 December
-i xy:32,622
+i xy:47,658
 pages:cal-day:2
 == settings seed=hybrid audit
 nav:Settings

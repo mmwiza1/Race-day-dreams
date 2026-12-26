@@ -19,6 +19,8 @@ fun TrainingPlanScreen(
     races: (() -> Unit)? = null,
     createStrength: () -> Unit = {},
     strengthProgramme: (() -> Unit)? = null,
+    activity: (String) -> Unit = {},
+    climb: (String?) -> Unit = {},
 ) =
     SharedTrainingPlanScreen(
         state,
@@ -38,6 +40,8 @@ fun TrainingPlanScreen(
         races,
         createStrength,
         strengthProgramme,
+        activity,
+        climb,
     )
 
 @Composable

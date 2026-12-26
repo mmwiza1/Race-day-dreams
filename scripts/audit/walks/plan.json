@@ -14,13 +14,18 @@
    "name": "live",
    "device": "iPhone-17",
    "walks": "fixes live end"
+  },
+  {
+   "name": "small",
+   "device": "iPhone-SE-3rd-generation",
+   "walks": "small"
   }
  ],
  "android": [
   {
    "name": "gym",
    "api": 35,
-   "walks": "seed programme close"
+   "walks": "seed programme close small"
   },
   {
    "name": "new",

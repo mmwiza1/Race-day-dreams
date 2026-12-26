@@ -196,6 +196,53 @@ class Reliability0351ScreenTest {
         compose.runOnIdle { assertEquals(listOf("create", "goal"), actions) }
     }
 
+    /** NAV-07: a run recorded in this week opens from Plan, as it does from Calendar. */
+    @Test
+    fun aRecordedRunOpensFromThePlanWeek() {
+        val start = day.atTime(6, 0).toInstant(ZoneOffset.UTC)
+        val run =
+            org.racedaydreams.domain.activity.ActivityRecord(
+                "run/today",
+                org.racedaydreams.domain.activity.SourceIdentity("manual", "run/today", null),
+                start,
+                start.plusSeconds(1800),
+                ZoneOffset.UTC,
+                ZoneOffset.UTC,
+                5000.0,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                emptyList(),
+                emptyList(),
+                null,
+                null,
+            )
+        val state = CoachUiState(loading = false, gymProgramme = gym, activities = listOf(run))
+        show {
+            SharedTrainingPlanScreen(
+                state,
+                AndroidCoachCalendarDates,
+                { "Week of $it" },
+                { formatDistance(it, state) },
+                {},
+                { _, _ -> },
+                {},
+                {},
+                {},
+                { _, _ -> },
+                { _, _, _ -> },
+                {},
+                activity = { actions.add("run:$it") },
+            )
+        }
+        press("Recorded · View run")
+        compose.runOnIdle { assertEquals(listOf("run:run/today"), actions) }
+    }
+
     /** NAV-01: a session that is gone says so and offers a way on. */
     @Test
     fun aMissingSessionIsExplained() {

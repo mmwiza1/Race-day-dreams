@@ -259,6 +259,8 @@ internal fun IosRouteScreen(
                 createStrength = { nav.open(IosRoute.Programmes) },
                 routine = { nav.open(IosRoute.Routine(it)) },
                 routines = { nav.open(IosRoute.Routines) },
+                activity = openActivity,
+                climb = { nav.open(it?.let(IosRoute::BoulderingDetail) ?: IosRoute.Bouldering) },
             )
         IosRoute.Goals ->
             AppleGoalForm(

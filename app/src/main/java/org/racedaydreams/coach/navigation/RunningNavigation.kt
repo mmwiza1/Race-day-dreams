@@ -238,5 +238,9 @@ private fun RunningPlanDestination(
         { nav.navigate("races") },
         { nav.navigate("gym-programme-templates") },
         { nav.navigate("gym") },
+        activity = { nav.navigate("activity/${Uri.encode(it)}") },
+        climb = {
+            nav.navigate(it?.let { id -> "bouldering/detail/${Uri.encode(id)}" } ?: "bouldering")
+        },
     )
 }

@@ -57,7 +57,21 @@ fun SharedTrainingPlanScreen(
     createStrength: () -> Unit = {},
     /** NAV-06: opens the whole strength programme. */
     strengthProgramme: (() -> Unit)? = null,
+    /** NAV-07: opens a recorded run. */
+    activity: (String) -> Unit = {},
+    /** NAV-07: opens a recorded or planned climb. */
+    climb: (String?) -> Unit = {},
 ) {
+    // As in Calendar: what a day shows can be opened (NAV-07).
+    fun opener(entry: CalendarData.Entry): (() -> Unit)? {
+        val recorded = entry.activityId()
+        return when {
+            recorded != null -> ({ activity(recorded) })
+            entry.category() == CalendarData.Category.CLIMB -> ({ climb(entry.id()) })
+            entry.category() == CalendarData.Category.RACE && entry.id() == null -> races
+            else -> null
+        }
+    }
     var confirm by rememberSaveable { mutableStateOf(false) }
     var details by rememberSaveable { mutableStateOf(false) }
     var week by rememberSaveable { mutableIntStateOf(0) }
@@ -89,6 +103,7 @@ fun SharedTrainingPlanScreen(
                         createStrength,
                         warmup,
                         routine,
+                        ::opener,
                     )
                 }
                 strengthProgramme?.let { StrengthProgrammeLink(it) }
@@ -220,6 +235,7 @@ fun SharedTrainingPlanScreen(
                 createStrength,
                 warmup,
                 routine,
+                ::opener,
             )
             strengthProgramme
                 ?.takeIf { state.authoredGymProgramme != null || state.gymProgramme != null }
@@ -319,6 +335,7 @@ private fun PlanWeek(
     createStrength: () -> Unit,
     warmup: @Composable (String, String, () -> Unit) -> Unit,
     routine: (String, String?) -> Unit,
+    opener: (CalendarData.Entry) -> (() -> Unit)?,
 ) {
     val calendar =
         remember(state, selectedWeek, today) { sharedCalendarDays(state, selectedWeek, 7, today) }
@@ -370,9 +387,10 @@ private fun PlanWeek(
                                 )
                             }
                         entry.label() == INTENDED_STRENGTH ->
-                            StrengthSession(entry, "Create a programme", createStrength)
+                            StrengthSession(entry, "Create a programme", onClick = createStrength)
                         entry.category() == CalendarData.Category.STRENGTH ->
                             StrengthSession(entry) { entry.id()?.let(strength) }
+                        opener(entry) != null -> OpenSession(entry) { opener(entry)?.invoke() }
                         else ->
                             SessionLine(entry.glyph(), entry.discipline(), entry.tone()) {
                                 Text(
@@ -744,9 +762,26 @@ private fun RunSession(
 
 /** A strength session: opens the day's strength workout, recorded or planned. */
 @Composable
+private fun OpenSession(entry: CalendarData.Entry, onClick: () -> Unit) =
+    StrengthSession(
+        entry,
+        when {
+            entry.state() == CalendarData.State.COMPLETED && entry.activityId() != null ->
+                "Recorded · View run"
+            entry.state() == CalendarData.State.COMPLETED -> "Recorded · View climbing"
+            entry.category() == CalendarData.Category.RACE -> "View your races"
+            else -> "View climbing"
+        },
+        strength = false,
+        onClick = onClick,
+    )
+
+/** One openable day entry; a strength workout unless [strength] is false. */
+@Composable
 private fun StrengthSession(
     entry: CalendarData.Entry,
     action: String? = null,
+    strength: Boolean = true,
     onClick: () -> Unit,
 ) {
     val done = entry.state() == CalendarData.State.COMPLETED
@@ -755,7 +790,11 @@ private fun StrengthSession(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        SessionDisc(Glyph.DUMBBELL, Discipline.STRENGTH, entry.tone())
+        SessionDisc(
+            if (strength) Glyph.DUMBBELL else entry.glyph(),
+            if (strength) Discipline.STRENGTH else entry.discipline() ?: Discipline.RUNNING,
+            entry.tone(),
+        )
         TextButton(
             onClick = onClick,
             modifier = Modifier.weight(1f).heightIn(min = 48.dp),
