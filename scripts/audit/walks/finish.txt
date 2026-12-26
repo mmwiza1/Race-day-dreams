@@ -54,3 +54,23 @@ stap:Add weight
 wait:1
 see:80.5
 shot:done-weight-kept
+== done-treadmill seed=planned
+host:sql select count(*) from activities
+tab:Home
+a stap:View workout
+a stap:Record actual run
+i tapx:Record
+wait:1
+stap:Log an indoor treadmill run
+stap:Actual distance
+type:5.0
+hide
+a stap:Actual duration
+i tap:Duration
+type:32:00
+hide
+shot:done-treadmill-filled
+tap:Save treadmill run
+wait:3
+pages:done-treadmill-saved:2
+host:sql select count(*) from activities
