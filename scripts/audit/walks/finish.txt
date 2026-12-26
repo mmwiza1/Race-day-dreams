@@ -1,0 +1,56 @@
+# Journeys that change saved data and then check what was really stored.
+== done-delete seed=hybrid
+host:sql select count(*) from strength_sessions
+tab:Strength
+stap:Recent workouts
+stapn:2:See all
+wait:1
+a stap:View recorded workout
+i stap:View supporting workout
+wait:2
+a stap:Workout options
+i stap:Edit
+i wait:2
+stap:Delete workout
+wait:1
+see:Delete this workout?
+shot:done-delete-ask
+tapx:Delete workout
+wait:3
+unseen:Delete this workout?
+pages:done-delete-after:2
+relaunch
+host:sql select count(*) from strength_sessions
+tab:Strength
+pages:done-delete-restart:2
+== done-weight seed=hybrid
+tab:Home
+stap:Add weight
+wait:1
+a stap:Record a measurement
+i stap:Measurement history & manual entry
+wait:1
+a stap:Weight (
+i stap:Body weight (
+clear
+type:900
+hide
+a stapx:Add weight
+i stap:Save body-weight measurement
+wait:1
+shot:done-weight-wrong
+a stap:Weight (
+i stap:Body weight (
+clear
+type:80.5
+hide
+a stapx:Add weight
+i stap:Save body-weight measurement
+wait:2
+pages:done-weight-saved:3
+relaunch
+tab:Home
+stap:Add weight
+wait:1
+see:80.5
+shot:done-weight-kept

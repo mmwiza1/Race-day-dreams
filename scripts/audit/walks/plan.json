@@ -3,19 +3,14 @@
   {
    "name": "live",
    "device": "iPhone-17",
-   "walks": "fixes live end again"
+   "walks": "fixes live end finish again"
   }
  ],
  "android": [
   {
-   "name": "retry-run",
+   "name": "finish",
    "api": 35,
-   "walks": "seed planned r351"
-  },
-  {
-   "name": "retry-gym",
-   "api": 35,
-   "walks": "seed programme planned close"
+   "walks": "seed end finish"
   }
  ]
 }
