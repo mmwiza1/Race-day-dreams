@@ -4,6 +4,11 @@
    "name": "race",
    "device": "iPhone-17",
    "walks": "race proof"
+  },
+  {
+   "name": "live",
+   "device": "iPhone-17",
+   "walks": "fixes live end finish again"
   }
  ],
  "android": [
