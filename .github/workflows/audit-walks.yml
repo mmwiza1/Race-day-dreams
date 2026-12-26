@@ -131,7 +131,6 @@ jobs:
           grep -q "WALKS DONE" /tmp/rdd-audit/log.txt
       - uses: actions/upload-artifact@v4
         if: always()
-        if: always()
         with:
           name: walk-ios-${{ matrix.part.name }}
           path: /tmp/rdd-audit
