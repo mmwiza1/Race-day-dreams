@@ -51,18 +51,21 @@ stap:Move or skip
 wait:1
 down
 shot:r-planned-options
-stap:Skip this
+stapx:Skip this session
 wait:2
+see:Session skipped
 shot:r-planned-skip
+tab:Plan
+pages:r-planned-skipped-plan:2
 == r-planned-move seed=planned
 tab:Home
 stap:View workout
 wait:1
 stap:Move or skip
 wait:1
-stap:Move to
+stapx:Move this workout only
 wait:2
-shot:r-planned-move
+shot:r-planned-move-same
 == r-delete-cancel seed=hybrid
 nav:Settings
 stap:Data and storage
@@ -93,7 +96,7 @@ nav:Settings
 stap:Training words
 wait:1
 shot:r-set-words
-back
+tapx:Close
 wait:1
 shot:r-set-words-back
 stap:Widgets

@@ -26,6 +26,9 @@ pages:plan-active:4
 == prog-nav-plan seed=active
 tab:Plan
 pages:plan-gym-only:2
+top
+stap:Next week
+wait:1
 stap:Full body
 wait:2
 pages:nav-plan-gym:3

@@ -254,6 +254,26 @@ class CarryOver030Test {
         }
     }
 
+    /** FUNC-07: the page itself says what a move or skip did, because iPhone has no message bar. */
+    @Test
+    fun movingAndSkippingReportTheirResultToThePage() {
+        val day = programme()
+        launch(day) {
+            val first = on(day)!!.id()
+            val taken = (1L..7L).map { day.plusDays(it) }.first { on(it) != null }
+            val told = mutableListOf<String>()
+            runCatching {
+                ok { plans.changeWorkout(first, taken, { told += "moved" }, { told += it }) }
+            }
+            assertEquals(listOf("A run is already planned on that date."), told)
+            assertEquals(first, on(day)!!.id())
+            told.clear()
+            ok { plans.changeWorkout(first, null, { told += "skipped" }, { told += it }) }
+            assertEquals(listOf("skipped"), told)
+            assertNull(on(day))
+        }
+    }
+
     @Test
     fun aSessionTheNewProgrammeDropsIsExplainedAndHarderTrainingIsNotBroughtInQuietly() {
         val day = programme()
