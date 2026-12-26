@@ -178,7 +178,7 @@ class UpgradePathTest {
             }
         fun assertNew(empty: Map<String, Int>) {
             assertEquals(empty, rows())
-            assertNull(SqliteUserPreferencesRepository(context).load())
+            assertFalse(SqliteUserPreferencesRepository(context).load().isPresent)
             for (name in listOf("health-sync-state", "live-coach", "health_export", "widgets", "run-sensors", "recording-readiness"))
                 assertEquals(name, emptyMap<String, Any?>(), context.getSharedPreferences(name, 0).all)
             assertEquals(emptyList<String>(), context.cacheDir.listFiles().orEmpty().filter { it.isFile }.map { it.name })

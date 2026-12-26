@@ -161,7 +161,7 @@ class SharedDashboardScreenTest {
 
         // Bench press beat its earlier best in this period; the PB opens its exercise analytics.
         compose
-            .onAllNodes(hasText("Bench Press") and hasAnyAncestor(hasClickAction()))
+            .onAllNodes(hasText("Bench Press") and hasClickAction())
             .onFirst()
             .performScrollTo()
             .performClick()
@@ -169,7 +169,7 @@ class SharedDashboardScreenTest {
 
         // Recent workouts open the actual recorded session.
         compose
-            .onNode(hasText("Back Squat, Overhead Press, My machine") and hasAnyAncestor(hasClickAction()))
+            .onNode(hasText("Back Squat, Overhead Press, My machine") and hasClickAction())
             .performScrollTo()
             .performClick()
         assertEquals("today", workouts.last())
@@ -373,7 +373,7 @@ class SharedDashboardScreenTest {
         compose.onNodeWithText("Distance this week").assertDoesNotExist()
         compose.onNodeWithTag("kpi-Distance").assertDoesNotExist()
         compose
-            .onAllNodes(hasText("Bench Press") and hasAnyAncestor(hasClickAction()))
+            .onAllNodes(hasText("Bench Press") and hasClickAction())
             .onFirst()
             .performScrollTo()
             .performClick()

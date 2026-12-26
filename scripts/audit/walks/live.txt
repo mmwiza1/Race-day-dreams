@@ -32,7 +32,7 @@ host:save live
 pages:recover-home:2
 tab:Strength
 pages:recover-strength:2
-stap:Continue workout
+stap:Review workout
 pages:recover-live:2
 stap:Discard
 shot:live-discard

@@ -562,8 +562,11 @@ class CoachingScreenshotTest {
             )
         val coaching = CoachingStore(context)
         coaching.saveCurrent(version)
+        val today = LocalDate.now()
         workouts
-            .filter { it.date() < monday }
+            // This week's Wednesday run is recorded too once it has passed: without it, a weekend
+            // is seven days after the last run and the review rightly offers a return instead.
+            .filter { it.date() < monday || it.date() == monday.plusDays(2) && it.date() < today }
             .forEach { workout ->
                 val date = workout.date().atTime(10, 0).toInstant(ZoneOffset.UTC)
                 val id = "piece5b-run-${workout.date()}"
@@ -1340,11 +1343,7 @@ class CoachingScreenshotTest {
             await("Strength")
             click("Strength")
             await("Next strength session")
-            // 0.29: the bouldering card with the same heading is always shown below this tile.
-            compose
-                .onNode(hasText("Bouldering") and hasClickAction())
-                .performScrollTo()
-                .performClick()
+            compose.onNodeWithTag("strength-bouldering-card").performScrollTo().performClick()
             await("Start bouldering session")
             capture("bouldering-empty")
             closeScenario()
@@ -5243,9 +5242,13 @@ class CoachingScreenshotTest {
         try {
             alignHeading(text)
         } catch (notAligned: AssertionError) {
-            val heading = compose.onNodeWithText(text)
+            val named = hasText(text) and isHeading() and !hasClickAction()
+            val target =
+                if (compose.onAllNodes(named).fetchSemanticsNodes().size == 1) named
+                else hasText(text)
+            val heading = compose.onNode(target)
             heading.assertIsDisplayed()
-            val container = compose.onNode(hasScrollAction() and hasAnyDescendant(hasText(text)))
+            val container = compose.onNode(hasScrollAction() and hasAnyDescendant(target))
             val range =
                 container.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange]
             Assert.assertTrue(
@@ -5451,7 +5454,8 @@ class CoachingScreenshotTest {
     private fun alignHeading(text: String) {
         // The strength logger also names the current exercise in its exercise switcher (a
         // selected chip), so when a heading with this text exists, align that heading.
-        val headingMatch = hasText(text) and isHeading()
+        // A Settings group can hold a card of the same name; its header is the pressable one.
+        val headingMatch = hasText(text) and isHeading() and !hasClickAction()
         val target =
             if (compose.onAllNodes(headingMatch).fetchSemanticsNodes().size == 1) headingMatch
             else hasText(text)
