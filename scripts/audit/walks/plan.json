@@ -8,9 +8,9 @@
  ],
  "android": [
   {
-   "name": "proof",
+   "name": "race",
    "api": 35,
-   "walks": "seed proof"
+   "walks": "race"
   }
  ]
 }
