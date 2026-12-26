@@ -8,17 +8,12 @@
   {
    "name": "gym",
    "device": "iPhone-17",
-   "walks": "programme gym"
+   "walks": "programme gym close"
   },
   {
-   "name": "new",
+   "name": "live",
    "device": "iPhone-17",
-   "walks": "start planned r351"
-  },
-  {
-   "name": "rest",
-   "device": "iPhone-17",
-   "walks": "fixes last other"
+   "walks": "r351 live end"
   }
  ],
  "android": [

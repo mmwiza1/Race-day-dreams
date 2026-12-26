@@ -83,7 +83,7 @@ jobs:
     if: ${{ !cancelled() && needs.plan.outputs.ios != '[]' && needs.ios-app.result != 'failure' }}
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 2 # A Mac that waits 15 minutes for its turn is cancelled.
       matrix:
         part: ${{ fromJSON(needs.plan.outputs.ios) }}
     runs-on: macos-26
