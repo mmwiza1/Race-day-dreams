@@ -140,7 +140,7 @@ Severity: Critical 0, High 2, Medium 8, Low 6, Informational 0. Total 16.
 - **Evidence:** data/season-hybrid.tsv weeks 22 to 25
 - **Source:** RaceSeasonPlanner.kt, OriginalTrainingPlanGenerator.kt
 - **Cause:** The block after the bridge is generated with its own volume target; nothing limits it to the season's earlier peak or to the rise from the recovery weeks.
-- **Impact:** Higher injury and fatigue risk before a race
+- **Impact:** More fatigue shortly before a race. Injury evidence is less clear: a 5,205-runner study links injuries to single runs longer than any in the past 30 days, which does not happen here, more than to weekly totals.
 - **Remediation:** Limit a post-race block to the earlier peak and to a bounded weekly rise from the bridge weeks; add a season test on week-to-week load.
 - **Effort:** M
 - **Dependencies:** None

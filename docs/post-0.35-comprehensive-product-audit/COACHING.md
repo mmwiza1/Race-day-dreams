@@ -1,0 +1,73 @@
+# Coaching assessment (checkpoint 20E)
+
+Simulated athletes show how the rules behave. They do not show that real people would improve.
+
+## Is the research honest?
+
+Yes, mostly. The policy documents for 0.33, 0.34 and 0.35 label each rule as evidence, adapted evidence, convention, own judgement or not enough evidence.
+Sources sit in those documents; 140 different links were collected. In this audit:
+
+- The current HYROX rulebooks (Singles, Doubles, Relay, Adaptive) are still at the linked addresses.
+- Three MDPI papers opened and match what is claimed. 23 PubMed Central links answered with a robot check, so **their content was not read again**.
+- New searches found nothing that contradicts the policies. A July 2026 review of 11 HYROX studies, not peer reviewed, again names running as the strongest factor
+  ([Preprints](https://www.preprints.org/manuscript/202607.1912/v1)); a 2025 study of 11 athletes agrees ([Brandt et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC11994925/)).
+  Neither supports a specific HYROX taper, and the app does not claim one.
+- [A study of 5,205 runners](https://pmc.ncbi.nlm.nih.gov/articles/PMC12421110) links injury to a single run over 10% longer than any in the past 30 days. The app limits
+  long runs, but no rule compares a run with the longest in 30 days. Worth adding.
+
+## Simulations
+
+| Set | What it covers | Result in this audit |
+|---|---|---|
+| `AuditSeason035Test` (new) | Three halves in May 2027, HYROX in June, squat goal, three gym days, four runs, sick week, missed sessions; running plans of 4 to 24 weeks | Findings COACH-01 to COACH-04 |
+| `StrengthGoal033*` | 480 programme weeks per goal; 13 athletes over 26 weeks: missed work, five weeks away, plateau, loss, illness | 13 tests passed |
+| `Conditioning034SimulationTest` | Sessions of different lengths and equipment, repeated over weeks | 10 passed |
+| `Hyrox035SimulationTest` | First-timers to experienced, short preparation, limited equipment, other races | 4 passed |
+| `SeasonReview030`, `HybridSeason030`, `RunningPolicyMatrix030`, `RecoverySignals`, `StrengthIntelligence028`, `Catalogue0311` | Seasons, running policies by level, health readings that conflict or go missing | 17 passed |
+
+All were run again on 26 December 2026.
+
+## The owner's season
+
+Synthetic assumptions: halves on 9 May (B), 16 May (A) and 30 May (B), HYROX on 26 June (B), plan from 4 January 2027.
+
+**Handled well.** All three halves stay in the plan. Conflicts between close races are explained in plain words with choices. No gym work falls on race days. Gym sets fall from
+36 to 18 around races. Hard running stays at one or two sessions a week. The gym plan eases for recovery after the HYROX.
+
+**Needs work.** No day without training for 127 days, without a warning. The highest running week comes less than two weeks before the HYROX. Runs inside workouts stop at 1.2 km.
+
+**Squat 87 to 100 kg for 10.** With steady training the invented athlete gets there on day 175. With three half marathons it is not reached within 26 weeks, because the app holds
+16 of the load steps around races. That protection is reasonable. The athlete should see the likely effect on the goal date when the races are added.
+
+## Is strength progression too cautious?
+
+Partly by design. A step needs two sessions at the top of the range at the planned effort, then the smallest real weight step. In steady training that gives 22 steps in 26 weeks.
+Without recorded effort it gives 15. A successful lifter is therefore not held back for long; a lifter who does not record effort is. The app should say that recording effort brings faster steps.
+
+## By discipline
+
+- **Running.** The strongest coaching here: levels, taper, several races, return after a break. Weakest at long preparations (COACH-03).
+- **Conditioning.** Good variety and honest duration estimates. Equipment changes inside circuits still depend on the athlete's gym.
+- **Bouldering.** Good tracking of attempts, sends and projects, and advice when climbing sits beside pulling work. It does **not** coach climbing: no climbing sessions are prescribed.
+- **HYROX.** Singles is well covered. Doubles covers rules and the athlete's own preparation only, and the app says so. Relay and adaptive divisions are not supported.
+- **Health.** Personal baselines, minimum coverage, and no mixing of heart-rate variability methods. Readings never change a plan by themselves. No medical claims found.
+
+## Coaching maturity
+
+Anchors: 90 excellent and proven in use; 80 very good; 70 good with clear gaps; 60 adequate; 40 weak. Nothing scores 90 or more, because no real athlete has completed a full cycle.
+Scores are judgements to the nearest five.
+
+| | Running | Strength | Conditioning | Bouldering | HYROX | Hybrid | Health |
+|---|---|---|---|---|---|---|---|
+| Research foundation | 80 | 85 | 75 | 60 | 75 | 70 | 80 |
+| Personal fit | 80 | 80 | 75 | 45 | 75 | 75 | 75 |
+| Programme structure | 75 | 80 | 75 | 30 | 75 | 70 | – |
+| Progression | 65 | 75 | 70 | 35 | 65 | 65 | – |
+| Adaptation | 75 | 75 | 65 | 45 | 70 | 70 | 70 |
+| Recovery | 75 | 80 | 70 | 60 | 75 | 60 | 75 |
+| Explained in plain words | 85 | 85 | 75 | 70 | 80 | 80 | 85 |
+| Equipment choices | – | 80 | 80 | – | 75 | – | – |
+| Works over months (simulated) | 65 | 75 | 70 | 35 | 65 | 60 | – |
+| **Mean, to the nearest five** | **75** | **80** | **75** | **50** | **75** | **70** | **75** |
+
+Highest-value improvements: see full rest days across sports, limit running after the last race, let long plans keep building, show the effect of races on a strength goal.

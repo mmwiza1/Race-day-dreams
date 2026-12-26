@@ -18,7 +18,7 @@ f("COACH-02", "Running jumps to its highest week of the season less than two wee
   "Weekly running goes 24.0, 32.3, 43.1 km after the last half marathon. 43.1 km is above the earlier peak of 41.5 km and falls 6 to 12 days before the HYROX.",
   "data/season-hybrid.tsv weeks 22 to 25", "RaceSeasonPlanner.kt, OriginalTrainingPlanGenerator.kt",
   "The block after the bridge is generated with its own volume target; nothing limits it to the season's earlier peak or to the rise from the recovery weeks.",
-  "Higher injury and fatigue risk before a race", "Limit a post-race block to the earlier peak and to a bounded weekly rise from the bridge weeks; add a season test on week-to-week load.",
+  "More fatigue shortly before a race. Injury evidence is less clear: a 5,205-runner study links injuries to single runs longer than any in the past 30 days, which does not happen here, more than to weekly totals.", "Limit a post-race block to the earlier peak and to a bounded weekly rise from the bridge weeks; add a season test on week-to-week load.",
   "M", "None", "High", "Automatically verified against production architecture")
 f("COACH-03", "Long preparations stop building about half-way", "Coaching quality issue", "Medium", "Both",
   "Running plan generation", "S020, S021", "J01", "25 km a week, four runs, longest run 10 km",
