@@ -222,6 +222,10 @@ class AuditSeason035Test {
                 "week\tmonday\trun km\trace km\truns\tquality\tlongest\tgym\tsets\tsquat sets\thyrox\tin-workout run m\tgym minutes\tdays trained\tlongest streak\tmissed gym\n"
             )
         val notes = linkedSetOf<String>()
+        val daily =
+            StringBuilder(
+                "date\tday\trun\trun km\tgym\tgym minutes\tlower-body sets\tgrip sets\tkind of day\n"
+            )
         var streak = 0
         for (week in 0L..25L) {
             val mon = start.plusWeeks(week)
@@ -258,6 +262,48 @@ class AuditSeason035Test {
             var longest = 0
             val days = (runs.map { it.date() } + gym.map { it.date() }).toSet()
             for (d in 0L..6L) {
+                val day = mon.plusDays(d)
+                val run = runs.filter { it.date() == day }
+                val lift = gym.filter { it.date() == day }
+                val slots = lift.flatMap { it.definition().slots() }
+                val lower =
+                    slots
+                        .filter { slot ->
+                            // A run inside a mixed workout has no exercise entry; it loads the
+                            // legs.
+                            ExerciseMetadataCatalog.find(slot.exercise().id())?.let {
+                                GymNowWorkouts.MuscleGroup.LEGS.matches(it)
+                            } ?: true
+                        }
+                        .sumOf { it.target()!!.sets() }
+                val grip =
+                    slots
+                        .filter { ConditioningCoach.grip(it.exercise().id()) }
+                        .sumOf { it.target()!!.sets() }
+                val hard = run.any { it.date() in demanding }
+                daily.append(
+                    listOf(
+                            day,
+                            day.getDayOfWeek(),
+                            run.joinToString("+") { it.category().name },
+                            "%.1f".format(run.sumOf { it.distanceKm() ?: 0.0 }),
+                            lift.joinToString("+") { it.definition().title() },
+                            lift.sumOf { it.estimatedMinutes() },
+                            lower,
+                            grip,
+                            when {
+                                run.any { it.category() == WorkoutCategory.RACE } ||
+                                    lift.any { it.date() == hyroxDay } -> "race"
+                                run.isEmpty() && lift.isEmpty() -> "rest"
+                                run.isNotEmpty() && lift.isNotEmpty() -> "run and gym"
+                                hard -> "demanding run"
+                                run.isNotEmpty() -> "easy run"
+                                lift.any { it.definition().isHyrox } -> "HYROX gym"
+                                else -> "strength gym"
+                            },
+                        )
+                        .joinToString("\t") + "\n"
+                )
                 streak = if (mon.plusDays(d) in days) streak + 1 else 0
                 longest = maxOf(longest, streak)
             }
@@ -329,6 +375,7 @@ class AuditSeason035Test {
         System.getenv("AUDIT_OUT_DIR")?.let {
             File(it).mkdirs()
             File(it, "season-hybrid.tsv").writeText(out.toString())
+            File(it, "season-hybrid-days.tsv").writeText(daily.toString())
             File(it, "season-hybrid-notes.txt")
                 .writeText(
                     (notes +

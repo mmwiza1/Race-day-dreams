@@ -84,3 +84,44 @@ Scores are judgements to the nearest five.
 | **Mean, to the nearest five** | **75** | **75** | **75** | **50** | **75** | **70** | **75** |
 
 Highest-value improvements: see full rest days across sports, limit running after the last race, let long plans keep building, show the effect of races on a strength goal.
+
+## Checked again in 20I
+
+All athletes, dates and priorities here are invented. The production rules were run; no phone was involved.
+
+### 127 days in a row
+
+Four runs and three gym days fill all seven days, so the athlete's own choices leave no free day. What the 127 days hold ([every day](data/season-hybrid-days.tsv)):
+
+| Kind of day | Days |
+| --- | ---: |
+| Long, threshold or race-pace run | 35 |
+| Strength workout | 37 |
+| HYROX gym workout | 18 |
+| Easy run | 36 |
+| Race | 1 |
+| Rest | 0 |
+
+- No day has two sessions, and most weeks have two easy runs, so this is not 127 hard days. After the races, rest days appear.
+- The concern is the pattern. In a normal week, Sunday to Wednesday is a long run, squats, a threshold run and HYROX stations: four demanding days in a row, all using the legs.
+- Workouts are cut to about 25 minutes around the half marathons. The last full squat workout is five days before the invented HYROX.
+- **Conclusion:** a notice is justified, but it should say "four demanding leg days in a row" and "no day off" as facts with a choice to change. It should not call the plan unsafe. COACH-01 stays Medium.
+
+### Workout length
+
+Mean planned minutes with a full gym ([every length, level, goal and equipment](data/duration-every-length.tsv)):
+
+| Asked for | 20 | 30 | 45 | 60 | 75 | 90 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Programme, beginner | 19 | 21 | 21 | 21 | 21 | 21 |
+| Gym Now, beginner | 21 | 30 | 44 | 44 | 44 | not offered |
+| Programme, intermediate | 27 | 35 | 49 | 49 | 49 | 49 |
+| Gym Now, intermediate | 21 | 29 | 44 | 60 | 67 | not offered |
+| Programme, experienced | 27 | 36 | 52 | 55 | 55 | 55 |
+| Gym Now, experienced | 21 | 29 | 44 | 60 | 75 | not offered |
+
+- **Legitimate limit:** Gym Now stops at 16 sets for a beginner or a running-first athlete, 24 for intermediate and 28 for experienced.
+- **Programme maker limit, not a safeguard:** a beginner's programme workout has about 7 sets at any length from 30 minutes up, while Gym Now gives the same beginner 16. A squat goal barely changes the length.
+- **Too long at 20 minutes:** intermediate and experienced programme workouts with a full gym take about 27.
+- **Missing choice:** an ordinary Gym Now workout has no 90-minute or custom length.
+- **Conclusion:** COACH-05 stays High, with stronger evidence.
