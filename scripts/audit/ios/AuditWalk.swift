@@ -68,9 +68,12 @@ final class AuditWalk: XCTestCase {
 
     /// The first match in reading order that is on the visible page, scrolling when asked.
     private func tap(_ name: String, exact: Bool, index: Int = 0, seek: Bool, hold: Double = 0) throws {
-        let s = size
-        for turn in 0..<(seek ? 14 : 3) {
-            let hits = matches(name, exact: exact, nodes()).filter { n in
+        let s = size; var down = true, last = ""
+        for _ in 0..<(seek ? 24 : 3) {
+            let all = nodes(), now = dump(all)
+            if seek, now == last { if !down { break }; down = false }  // The end of the page: look upwards.
+            last = now
+            let hits = matches(name, exact: exact, all).filter { n in
                 n.frame.midY > 50 && n.frame.midY < s.height - (seek && n.type != 9 ? 40 : 5) && n.frame.midX > 0 && n.frame.midX < s.width
             }
             if hits.count > index {
@@ -79,7 +82,7 @@ final class AuditWalk: XCTestCase {
                 if hold > 0 { c.press(forDuration: hold) } else { c.tap() }
                 usleep(1_100_000); return
             }
-            if seek { scroll(down: turn < 11) } else { sleep(1) }
+            if seek { scroll(down: down) } else { sleep(1) }
         }
         throw Stop(why: "not found: \(name)")
     }

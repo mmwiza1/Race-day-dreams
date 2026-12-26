@@ -2,15 +2,22 @@
 pages:start-choice:3
 == start-race seed=empty audit
 stap:Train for a race
+pages:setup-baseline:3
+stap:Looks right
 pages:setup-goal:3
-top
 stap:Half
-stap:Next
+stap:Continue
+wait:1
 pages:setup-approach:3
-stap:Next
+stap:Continue
+wait:1
 pages:setup-week:4
-stap:Next
+stap:Continue
+wait:1
 pages:setup-verdict:4
+stap:Create my programme
+wait:12
+pages:setup-made:4
 host:sql select type,count(*) from sqlite_master group by 1
 == start-resume seed=keep
 pages:setup-resume:2
@@ -55,3 +62,11 @@ tab:Home
 pages:home-new:5
 stap:Baseline
 pages:baseline-summary:3
+== baseline-fill seed=empty audit
+stap:Train for a race
+stap:Fill gaps
+pages:baseline-fill:4
+== baseline-assess seed=empty audit
+stap:Train for a race
+stap:Optional baseline assessment
+pages:baseline-assess:4

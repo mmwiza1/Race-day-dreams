@@ -16,6 +16,7 @@ stap:Validate and replace
 wait:15
 shot:restore-done
 maybe:OK
+relaunch
 tab:Home
 shot:restored-home
 host:save hybrid

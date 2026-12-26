@@ -33,12 +33,17 @@ def swipe(down, part=.45):
     a, b = (a, b) if down else (b, a)
     sh("input", "swipe", "540", str(a), "540", str(b), "500"); time.sleep(.6)
 def tap(a, exact=False, seek=False, k=0, hold=False):
-    for i in range(14 if seek else 4):
-        h = [n for n in hits(a, exact, nodes()) if 60 < (n["b"][1] + n["b"][3]) / 2 < H - (150 if seek else 5)]
+    down, last = True, None
+    for i in range(24 if seek else 4):
+        ns = nodes(); now = dump(ns)
+        if now == last and not down: break
+        if now == last: down = False  # The end of the page: look upwards.
+        last = now
+        h = [n for n in hits(a, exact, ns) if 60 < (n["b"][1] + n["b"][3]) / 2 < H - (150 if seek else 5)]
         if len(h) > k:
             b = h[k]["b"]; x, y = str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2)
             sh("input", "swipe", x, y, x, y, "900") if hold else sh("input", "tap", x, y); time.sleep(1); return
-        swipe(i < 11) if seek else time.sleep(.8)
+        swipe(down) if seek else time.sleep(.8)
     raise Stop("not found: " + a)
 def shot(n):
     x = tree(); open(f"{OUT}/shots/{n}.txt", "w").write(dump(nodes(x))); open(f"{OUT}/shots/{n}.png", "wb").write(adb("exec-out", "screencap", "-p", binary=True))

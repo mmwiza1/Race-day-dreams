@@ -9,12 +9,22 @@
     {
       "name": "gym",
       "api": 35,
-      "walks": "seed gym programme"
+      "walks": "seed gym"
+    },
+    {
+      "name": "programme",
+      "api": 35,
+      "walks": "seed programme"
     },
     {
       "name": "other",
       "api": 35,
       "walks": "seed other"
+    },
+    {
+      "name": "start",
+      "api": 35,
+      "walks": "seed start"
     }
   ]
 }
