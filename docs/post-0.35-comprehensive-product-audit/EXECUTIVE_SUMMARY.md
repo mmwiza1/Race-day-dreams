@@ -1,28 +1,30 @@
 # Executive summary
 
-Race Day Dreams 0.35 is a good product with an unusually wide reach. It scores **about 78 of 100**. Its strongest parts are keeping data safe, privacy, analytics and
-explaining its advice. Its weakest is finding your way through strength training, where the pieces were built at different times.
+Race Day Dreams 0.35 is a good product with an unusually wide reach. After using both apps it scores **about 76 of 100**; the first part of this audit, mostly on Android, gave 78. The app did not
+change: the difference is what the iPhone version showed when it was used for the first time. The strongest parts are keeping data safe, privacy, analytics and explaining its advice.
 
 **No critical problem was found.** No data loss, no security hole and nothing unsafe that needs action today.
 
 ## What matters most
 
-1. **Calendar and Plan open the wrong page for gym days on Android.** A planned workout, and a finished one, both open an empty form for logging a past workout (NAV-01, NAV-05).
-2. **There are two programme builders, and "Create programme" on the Android Strength tab opens the old one.** It writes six weeks and ignores HYROX and your other races.
-   The better one is five taps away (FUNC-02, ARCH-02).
-3. **Workouts ignore longer times.** Ask for 45 or 90 minutes as a beginner and you get about 21 either way. Experienced athletes get at most 55 (COACH-05).
-4. **Long, busy seasons need better advice.** In the simulated season with three half marathons and a HYROX, all four races were handled, but there were 127 days without a
-   rest day and no warning, and the biggest running week came less than two weeks before the last race (COACH-01, COACH-02).
-5. **It is still unproven on a phone.** Health Connect on the Galaxy S24, long recordings with a locked screen, battery and screen readers need your hands (REL-01, REL-02).
+1. **Three parts of the iPhone app do not work.** A HYROX practice workout can never be started (FUNC-04). The two widget settings pages draw every line on top of the others (FUNC-05). Choosing a race
+   first leads to an empty page and a form set to General Fitness (UX-08).
+2. **Gym days open the wrong page.** On Android, Calendar and Plan open an empty form (NAV-01, NAV-05). On iPhone, a finished workout opened from Plan is a blank page.
+3. **There are two programme builders, and Android offers the old one first** (FUNC-02, ARCH-02). For the same person they write very different workouts.
+4. **Workouts ignore longer times.** A beginner who asks a programme for 45 or 90 minutes gets about 21 either way (COACH-05).
+5. **Daily actions are missing on iPhone.** A planned run cannot be moved or skipped (FUNC-07), and the app cannot erase its data (PRIV-01).
+6. **It is still unproven on a phone.** Health data, long recordings with a locked screen, battery and screen readers need your hands (REL-01, REL-02).
+
+Long, busy seasons also need better advice: the simulated season had 127 days without a rest day and no word about it (COACH-01).
 
 ## What to keep
 
-One coaching engine for both phones. Plans change only when the athlete accepts. Reasons in plain words. No account, no ads, everything on the device. Four synthetic histories,
-up to five years, came back whole from a backup.
+One coaching engine for both phones; the shared pages behaved the same on both. Plans change only when the athlete accepts. Live workouts, runs and climbs survived the app being closed. Reasons in plain
+words. No account, no ads, everything on the device. A five-year history came back whole from a backup.
 
 ## What to do next
 
-Start with a small release that makes every link open the right page. Then merge the two programme builders and fix workout length in one larger release. Season coaching, shared
-forms and code clean-up follow. **No new sport or big feature is recommended until those are done.** Simpler will help athletes more than larger.
+First a repair release: every link opens what it names, and nothing the app offers is unusable. Then a release that gives iPhone the actions only Android has. After that, one programme builder that keeps to
+the time asked for. **No new sport or big feature is recommended until those are done.**
 
-Meanwhile, the eleven short phone checks in [DEVICE_CHECKLIST.md](DEVICE_CHECKLIST.md) would answer the biggest open questions.
+Meanwhile, the short phone checks in [DEVICE_CHECKLIST.md](DEVICE_CHECKLIST.md) would answer the biggest open questions.

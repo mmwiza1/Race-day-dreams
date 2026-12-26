@@ -5,11 +5,11 @@ Responsiveness is not scored, and no screen reader was used. **A gap means not a
 
 | | Android | iPhone |
 | --- | ---: | ---: |
-| Screens with a score | 129 | 103 |
-| Mean of those | 81.4 | 78.9 |
-| Mean of the 100 scored on both | 81.7 | 78.7 |
+| Screens with a score | 131 | 104 |
+| Mean of those | 81.4 | 78.8 |
+| Mean of the 101 scored on both | 81.6 | 78.6 |
 
-20A to 20H scored 70 screens, on Android only. 6 of those Android totals changed; the old total is shown beside the new one and the reason is in the last column.
+20A to 20H gave 66 screens a total, on Android only. 6 of those Android totals changed; the old total is shown beside the new one and the reason is in the last column.
 
 ## Largest differences between the platforms
 
@@ -20,15 +20,15 @@ Responsiveness is not scored, and no screen reader was used. **A gap means not a
 | S005 Goal setup 1: goal | 78 | 65 | iPhone: one long form set to General Fitness, no steps, no verdict (UX-08) |
 | S049 HYROX: Practice | 75 | 62 | Android: first press is refused. iPhone: the workout never becomes usable (FUNC-04) |
 | S020 Plan (this week) | 78 | 68 | iPhone: 14 links in the middle, finished gym workout opens blank (UI-09, NAV-05); both ignore the gym programme (NAV-06) |
+| S146 Planned strength session | 69 | 79 | Android: from the calendar it opens an empty log form, not the session (NAV-05) |
 | S201 Privacy, safety and licences | 82 | 72 | iPhone page named 'safety' has no safety advice (DOC-01) |
 | S023 Planned workout | 80 | 71 | iPhone: cannot move, skip or log by hand (FUNC-07) |
 | S060 Run Now | 83 | 75 | iPhone: a flat list, location first; Android groups the choices |
 | S128 Choose exercise | 83 | 76 | iPhone repeats each name (UI-07) |
-| S140 Strength programme | 71 | 64 | iPhone: no list of the programme's sessions (FUNC-06) |
+| S140 Strength programme | 71 | 64 | iPhone: the sessions are only listed under Gym now (FUNC-06) |
 | S152 Earlier personal bests (typed in) | 71 | 78 | Android shows a programming message when the box is empty (UI-06) |
 | S070 Race run | 80 | 75 | iPhone does not name the race |
 | S111 Gym Now: design a workout | 79 | 74 | iPhone: five fixed links use the top (UI-07) |
-| S118 Add an exercise | 82 | 77 | iPhone repeats each name and leaves out the muscle (UI-07) |
 
 ## All screens
 
@@ -70,7 +70,7 @@ F function, U usability, H hierarchy, A accessibility, D data, V visual.
 | S048 HYROX: Pacing | 82 | 82 | 86 78 80 80 86 86 | 82 | 86 78 80 78 86 86 |  |
 | S049 HYROX: Practice | 80 | 75 | 70 68 76 78 84 84 | 62 | 42 48 74 76 80 80 | Android: first press is refused. iPhone: the workout never becomes usable (FUNC-04) |
 | S050 HYROX: Race day | 84 | 84 | 86 82 84 82 86 88 | 84 | 86 82 84 80 86 88 |  |
-| S051 HYROX: Result | 83 | 83 | 86 80 82 76 88 86 | 82 | 86 80 82 74 88 86 | Times typed as text on both |
+| S051 HYROX: Result | 83 | 83 | 86 80 82 76 88 86 | – | – – – – – – | Not opened in 20I: it needs a race in the past |
 | S060 Run Now | 83 | 83 | 86 82 82 82 80 88 | 75 | 80 70 66 78 80 78 | iPhone: a flat list, location first; Android groups the choices |
 | S061 Run Now: step editor | – | 76 | 80 70 72 76 84 72 | 76 | 80 70 72 76 84 72 | Many text buttons for each step |
 | S062 Record a run: ready | 83 | 83 | 84 82 84 82 82 86 | 81 | 84 80 80 80 82 82 |  |
@@ -107,9 +107,9 @@ F function, U usability, H hierarchy, A accessibility, D data, V visual.
 | S116 End block and round editing | 85 | 85 | 88 82 84 80 88 86 | – | – – – – – – |  |
 | S117 Runs and stations, one part at a time | 85 | 85 | 86 84 86 82 84 88 | – | – – – – – – | The iPhone page could not be reached from the practice list (FUNC-04) |
 | S118 Add an exercise | – | 82 | 84 80 82 80 84 84 | 77 | 82 72 74 78 80 78 | iPhone repeats each name and leaves out the muscle (UI-07) |
-| S119 Finish early | – | – | – – – – – – | – | – – – – – – |  |
+| S119 Finish early | – | 85 | 86 86 84 82 90 86 | – | – – – – – – | Says that only what was done is saved |
 | S120 Discard unfinished workout | – | – | – – – – – – | – | – – – – – – |  |
-| S121 Workout summary | 84 | 84 | 86 82 82 80 88 86 | – | – – – – – – |  |
+| S121 Workout summary | 84 | 84 | 86 82 82 80 88 86 | 81 | 86 76 76 78 88 82 |  |
 | S122 Write failed: reload | – | – | – – – – – – | – | – – – – – – |  |
 | S123 Plate calculator | – | 85 | 88 84 84 80 90 86 | 85 | 88 84 84 80 90 86 | Target filled in; bar weight asked first |
 | S124 Build a workout | 80 | 80 | 84 74 78 78 86 86 | 76 | 82 68 68 76 86 80 |  |
@@ -120,17 +120,17 @@ F function, U usability, H hierarchy, A accessibility, D data, V visual.
 | S130 Log a past workout | 78 | 76 | 78 70 78 66 84 86 | 81 | 82 76 80 78 86 86 | Android: an extra page first and boxes without names. iPhone opens at once and restores unsaved work |
 | S131 Past workout: conditioning block | – | 81 | 82 78 78 78 86 84 | – | – – – – – – | Asks to save the exercise first |
 | S132 Past workout: guard dialogs | – | 86 | 88 86 86 82 90 86 | – | – – – – – – | iPhone keeps the draft and does not ask |
-| S133 Strength workout detail | – | – | – – – – – – | – | – – – – – – |  |
+| S133 Strength workout detail | – | 81 | 86 76 74 80 90 82 | – | – – – – – – | Every set with its effort; delete is behind 'Workout options' at the far end |
 | S134 Strength workout list | – | 82 | 82 80 82 80 84 84 | – | – – – – – – |  |
-| S140 Strength programme | 71 | 71 | 72 62 64 80 78 72 | 64 | 56 58 62 78 72 72 | iPhone: no list of the programme's sessions (FUNC-06) |
+| S140 Strength programme | 71 | 71 | 72 62 64 80 78 72 | 64 | 56 58 62 78 72 72 | iPhone: the sessions are only listed under Gym now (FUNC-06) |
 | S141 Programme wizard | 67 | 67 | 56 60 72 78 72 78 | 72 | 74 66 72 76 70 78 | iPhone goes straight to the current form; both ignore history (UX-11) |
 | S142 Programme preview | 72 | 72 | 72 66 64 78 80 78 | 70 | 70 66 64 76 72 78 | Shorter than asked with no reason (COACH-05) |
 | S143 Swap, progression and history of an exercise | – | 81 | 84 78 80 80 84 84 | 81 | 84 78 80 78 84 84 |  |
 | S144 Build my own programme | – | 74 | 80 66 68 76 82 70 | 71 | 78 62 66 74 80 68 | Four text buttons for each block and workout |
 | S145 Activate programme | 86 | 86 | 88 86 88 82 – 86 | 85 | 88 84 86 80 86 86 |  |
-| S146 Planned strength session | – | 69 | 60 60 74 80 70 82 | – | – – – – – – | From the calendar it opens an empty log form, not the session (NAV-05) |
+| S146 Planned strength session | – | 69 | 60 60 74 80 70 82 | 79 | 82 74 76 78 84 78 | Android: from the calendar it opens an empty log form, not the session (NAV-05) |
 | S147 Move or skip a session | – | 81 | 86 78 76 78 86 80 | – | – – – – – – | No message after skipping; iPhone has no way in for runs (FUNC-07) |
-| S148 Keep as extra workout | – | 81 | 84 76 78 78 88 82 | – | – – – – – – | Explains itself, in heavy wording |
+| S148 Keep as extra workout | – | 81 | 84 76 78 78 88 82 | 76 | 82 68 66 76 88 80 | Explains itself, in heavy wording; the iPhone text is much longer |
 | S150 Strength progress | – | 83 | 84 82 84 82 80 88 | 82 | 84 82 84 76 80 88 |  |
 | S151 Strength personal bests | – | 84 | 86 82 84 82 88 86 | 84 | 86 82 84 78 88 86 |  |
 | S152 Earlier personal bests (typed in) | – | 71 | 68 70 70 76 80 70 | 78 | 82 74 76 76 84 78 | Android shows a programming message when the box is empty (UI-06) |
@@ -165,7 +165,7 @@ F function, U usability, H hierarchy, A accessibility, D data, V visual.
 | S194 Settings: appearance and updates | – | 85 | 88 84 84 82 88 84 | 85 | 88 84 84 80 88 84 |  |
 | S195 Settings: training words | – | 85 | 88 84 84 82 88 84 | 85 | 88 84 84 80 88 84 |  |
 | S196 Settings: backup and restore | 83 | 83 | 88 80 76 80 86 84 | 81 | 86 78 74 78 86 84 |  |
-| S197 Restore confirmation and result | 85 | 85 | 88 82 86 78 90 84 | 85 | 88 82 86 78 90 84 | Counts match what was in the file, also for five years |
+| S197 Restore confirmation and result | 85 | 85 | 88 82 86 78 90 84 | – | – – – – – – | Counts match what was in the file, also for five years. iPhone: only the file page was reached |
 | S198 Diagnostics review and export | – | 83 | 86 80 80 80 90 80 | 82 | 86 80 80 78 90 80 |  |
 | S199 Storage and recording detail | – | 77 | 82 70 72 78 86 78 | – | – – – – – – | Hard words |
 | S200 Delete local data | – | 76 | 78 72 76 80 72 78 | – | – – – – – – | Message leaves things out, nothing said afterwards (PRIV-02). iPhone has none (PRIV-01) |

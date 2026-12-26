@@ -37,7 +37,7 @@ s("S043", "88 86 86 82 88 86", "88 86 86 82 88 86", "Says what stays and offers 
 s("S044", "82 78 80 80 82 84", "82 78 80 80 82 84", "Useful checklist; no pace estimate from training runs alone")
 s("S045", "=", "86 80 84 78 88 86", ""); s("S046", "=", "86 82 84 80 84 88", ""); s("S047", "=", "88 82 84 80 88 88", ""); s("S048", "=", "86 78 80 78 86 86", "")
 s("S049", "70 68 76 78 84 84", "42 48 74 76 80 80", "Android: first press is refused. iPhone: the workout never becomes usable (FUNC-04)")
-s("S050", "=", "86 82 84 80 86 88", ""); s("S051", "=", "86 80 82 74 88 86", "Times typed as text on both")
+s("S050", "=", "86 82 84 80 86 88", ""); s("S051", "=", "-", "Not opened in 20I: it needs a race in the past")
 s("S060", "=", "80 70 66 78 80 78", "iPhone: a flat list, location first; Android groups the choices")
 s("S061", "80 70 72 76 84 72", "80 70 72 76 84 72", "Many text buttons for each step")
 s("S062", "=", "84 80 80 80 82 82", ""); s("S063", "=", "-", "The simulator did not show the refused state")
@@ -68,6 +68,9 @@ s("S114", "84 80 82 66 86 86", "84 72 70 78 86 82", "Android: boxes without name
 s("S115", "=", "86 76 76 78 88 82", ""); s("S116", "=", "-", "")
 s("S117", "=", "-", "The iPhone page could not be reached from the practice list (FUNC-04)")
 s("S118", "84 80 82 80 84 84", "82 72 74 78 80 78", "iPhone repeats each name and leaves out the muscle (UI-07)")
+s("S121", "=", "86 76 76 78 88 82", "")
+s("S119", "86 86 84 82 90 86", "-", "Says that only what was done is saved")
+s("S133", "86 76 74 80 90 82", "-", "Every set with its effort; delete is behind 'Workout options' at the far end")
 s("S123", "88 84 84 80 90 86", "88 84 84 80 90 86", "Target filled in; bar weight asked first")
 s("S124", "=", "82 68 68 76 86 80", "")
 s("S125", "=", "82 68 68 76 86 80", "")
@@ -76,13 +79,13 @@ s("S127", "=", "84 74 74 78 84 72", ""); s("S128", "86 82 82 80 86 84", "80 70 7
 s("S130", "78 70 78 66 84 86", "82 76 80 78 86 86", "Android: an extra page first and boxes without names. iPhone opens at once and restores unsaved work")
 s("S131", "82 78 78 78 86 84", "-", "Asks to save the exercise first"); s("S132", "88 86 86 82 90 86", "-", "iPhone keeps the draft and does not ask")
 s("S134", "82 80 82 80 84 84", "-", "")
-s("S140", "=", "56 58 62 78 72 72", "iPhone: no list of the programme's sessions (FUNC-06)")
+s("S140", "=", "56 58 62 78 72 72", "iPhone: the sessions are only listed under Gym now (FUNC-06)")
 s("S141", "=", "74 66 72 76 70 78", "iPhone goes straight to the current form; both ignore history (UX-11)")
 s("S142", "=", "70 66 64 76 72 78", "Shorter than asked with no reason (COACH-05)")
 s("S143", "84 78 80 80 84 84", "84 78 80 78 84 84", "")
 s("S144", "80 66 68 76 82 70", "78 62 66 74 80 68", "Four text buttons for each block and workout")
-s("S145", "=", "88 84 86 80 86 86", ""); s("S146", "60 60 74 80 70 82", "-", "From the calendar it opens an empty log form, not the session (NAV-05)")
-s("S147", "86 78 76 78 86 80", "-", "No message after skipping; iPhone has no way in for runs (FUNC-07)"); s("S148", "84 76 78 78 88 82", "-", "Explains itself, in heavy wording")
+s("S145", "=", "88 84 86 80 86 86", ""); s("S146", "60 60 74 80 70 82", "82 74 76 78 84 78", "Android: from the calendar it opens an empty log form, not the session (NAV-05)")
+s("S147", "86 78 76 78 86 80", "-", "No message after skipping; iPhone has no way in for runs (FUNC-07)"); s("S148", "84 76 78 78 88 82", "82 68 66 76 88 80", "Explains itself, in heavy wording; the iPhone text is much longer")
 s("S150", "84 82 84 82 80 88", "84 82 84 76 80 88", ""); s("S151", "86 82 84 82 88 86", "86 82 84 78 88 86", "")
 s("S152", "68 70 70 76 80 70", "82 74 76 76 84 78", "Android shows a programming message when the box is empty (UI-06)")
 s("S153", "=", "86 82 84 78 82 84", ""); s("S154", "88 82 84 82 80 88", "88 82 84 80 80 88", "Data lowered: 'Effort: not recorded' although it was (DATA-02)")
@@ -100,7 +103,7 @@ s("S179", "80 70 78 78 82 82", "80 70 78 76 82 82", "Only one day earlier or lat
 s("S190", "=", "84 80 84 72 84 84", "iPhone: Widgets and Training words have nameless buttons (ACC-06)")
 s("S191", "84 76 78 80 82 80", "84 76 76 78 82 80", ""); s("S192", "82 76 78 80 82 80", "82 76 78 78 82 82", ""); s("S193", "78 68 74 76 80 76", "-", "Runs only; time typed. iPhone has no reminders")
 s("S194", "88 84 84 82 88 84", "88 84 84 80 88 84", ""); s("S195", "88 84 84 82 88 84", "88 84 84 80 88 84", "")
-s("S196", "=", "86 78 74 78 86 84", ""); s("S197", "=", "88 82 86 78 90 84", "Counts match what was in the file, also for five years")
+s("S196", "=", "86 78 74 78 86 84", ""); s("S197", "=", "-", "Counts match what was in the file, also for five years. iPhone: only the file page was reached")
 s("S198", "86 80 80 80 90 80", "86 80 80 78 90 80", ""); s("S199", "82 70 72 78 86 78", "-", "Hard words")
 s("S200", "78 72 76 80 72 78", "-", "Message leaves things out, nothing said afterwards (PRIV-02). iPhone has none (PRIV-01)")
 s("S201", "86 80 80 80 86 80", "62 74 76 80 70 80", "iPhone page named 'safety' has no safety advice (DOC-01)")
@@ -140,7 +143,7 @@ Responsiveness is not scored, and no screen reader was used. **A gap means not a
 | Mean of those | {mean['Android']:.1f} | {mean['iPhone']:.1f} |
 | Mean of the {len(both)} scored on both | {g('Android')} | {g('iPhone')} |
 
-20A to 20H scored {len(R)} screens, on Android only. {sum(t['changed'] == 'yes' for t in T)} of those Android totals changed; the old total is shown beside the new one and the reason is in the last column.
+20A to 20H gave {sum(t['original'] != '' for t in T)} screens a total, on Android only. {sum(t['changed'] == 'yes' for t in T)} of those Android totals changed; the old total is shown beside the new one and the reason is in the last column.
 
 ## Largest differences between the platforms
 

@@ -31,6 +31,6 @@ for f in glob.glob(f"{OUT}/*.webp"): assert os.path.basename(f)[:-5] in used, f
 with open(f"{D}/data/screenshots.csv", "w", newline="") as f:
     w = csv.DictWriter(f, rows[0].keys(), lineterminator="\n"); w.writeheader(); w.writerows(rows)
 new = [r for r in rows if r["source"].startswith("This")]
-o = [f"# Screenshot index\n\n{len(new)} pictures from this audit, full size, in `screenshots/`: Android 9 emulator, published app, invented data. {len(rows)-len(new)} earlier pictures are linked, not copied.\nNo iPhone pictures were taken in this audit. The same list is in `data/screenshots.csv`.\n\n| Picture | Screens | Journeys | Text, theme | From |\n|---|---|---|---|---|\n"]
+o = [f"# Screenshot index\n\n{len(new)} pictures from this audit, full size, in `screenshots/`: Android 9 emulator, published app, invented data. {len(rows)-len(new)} earlier pictures are linked, not copied.\nThese are from 20A to 20H. Pictures from 20I, with iPhone, are in [SCREENSHOTS_20I.md](SCREENSHOTS_20I.md). The same list is in `data/screenshots.csv`.\n\n| Picture | Screens | Journeys | Text, theme | From |\n|---|---|---|---|---|\n"]
 o += [f"| [{r['picture']}]({os.path.relpath(r['path'], D)}) | {'; '.join(i + ' ' + name[i] for i in r['screens'].split()) or '–'} | {r['journeys'] or '–'} | {r['text']}, {r['theme']} | {'this audit' if r in new else 'earlier'} |\n" for r in rows]
 open(f"{D}/SCREENSHOTS.md", "w").write("".join(o)); print(len(new), "new", len(rows) - len(new), "earlier")

@@ -65,3 +65,16 @@ released source. Items marked interactive in the coverage matrix were also seen 
 | 0.33 | Strength goals with feasibility and programme changes |
 | 0.34 | Structured conditioning, several measures per set, templates |
 | 0.35 | HYROX: divisions, programme, mixed workouts, pacing, results |
+
+## Checkpoint 20I: devices and runs
+
+Same published release, same commits. The files were downloaded from the release page and checked by SHA-256 before every walk.
+
+| | Android | iPhone |
+|---|---|---|
+| Device | Emulator, Android 15 (API 35) | iPhone 17 and iPhone SE (3rd generation) simulators, iOS 26.5 |
+| File | The signed APK | The simulator build made for the release; unsigned |
+| Data | Empty; 26 weeks; five years, all invented | The same |
+
+Runs of `audit-walks.yml`: 51936890193, 51938696652, 51940010307, 51942294257, 51944172522, 51945096031, 51945668528, 51948764204, 51949722423, 51951203450, 51951362213, 51952472837, 51954605061, 51955154773.
+Pictures are kept by GitHub for a limited time; the ones that matter are in `screenshots/20i`.

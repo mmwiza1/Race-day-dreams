@@ -55,6 +55,13 @@
    "states": [],
    "pictures": 3,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "iPhone has one baseline page"
   }
  },
  "S004": {
@@ -66,6 +73,13 @@
    "states": [],
    "pictures": 4,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Not linked from the iPhone set-up"
   }
  },
  "S005": {
@@ -100,6 +114,13 @@
    "states": [],
    "pictures": 2,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "iPhone has one long form instead (S005)"
   }
  },
  "S007": {
@@ -111,6 +132,13 @@
    "states": [],
    "pictures": 2,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "iPhone has one long form instead (S005)"
   }
  },
  "S008": {
@@ -122,6 +150,13 @@
    "states": [],
    "pictures": 2,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "iPhone has one long form instead (S005)"
   }
  },
  "S009": {
@@ -133,6 +168,13 @@
    "states": [],
    "pictures": 1,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "The race date uses Apple's picker; seen in other forms only"
   }
  },
  "S010": {
@@ -149,10 +191,11 @@
     "51945668528/walk-ios-k",
     "51948764204/walk-ios-m",
     "51948764204/walk-ios-n",
-    "51951203450/walk-ios-o"
+    "51951203450/walk-ios-o",
+    "51951362213/walk-ios-q"
    ],
    "states": [],
-   "pictures": 90,
+   "pictures": 95,
    "remaining": ""
   },
   "android": {
@@ -176,10 +219,11 @@
     "51948764204/walk-android-last6",
     "51949722423/walk-android-run7",
     "51951362213/walk-android-close8",
-    "51952472837/walk-android-end9"
+    "51952472837/walk-android-end9",
+    "51955154773/walk-android-end11"
    ],
    "states": [],
-   "pictures": 79,
+   "pictures": 80,
    "remaining": ""
   }
  },
@@ -266,10 +310,11 @@
     "51945668528/walk-ios-k",
     "51948764204/walk-ios-m",
     "51948764204/walk-ios-n",
-    "51951203450/walk-ios-o"
+    "51951203450/walk-ios-o",
+    "51951362213/walk-ios-q"
    ],
    "states": [],
-   "pictures": 51,
+   "pictures": 59,
    "remaining": ""
   },
   "android": {
@@ -338,16 +383,6 @@
   }
  },
  "S024": {
-  "iphone": {
-   "class": "Automated native UI interaction with visual evidence",
-   "walks": [
-    "51942294257/walk-ios-b",
-    "51945668528/walk-ios-j"
-   ],
-   "states": [],
-   "pictures": 2,
-   "remaining": ""
-  },
   "android": {
    "class": "Automated native UI interaction with visual evidence",
    "walks": [
@@ -356,6 +391,13 @@
    "states": [],
    "pictures": 2,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "No way in on iPhone (FUNC-07)"
   }
  },
  "S030": {
@@ -371,10 +413,11 @@
     "51945668528/walk-ios-k",
     "51948764204/walk-ios-m",
     "51948764204/walk-ios-n",
-    "51951203450/walk-ios-o"
+    "51951203450/walk-ios-o",
+    "51951362213/walk-ios-q"
    ],
    "states": [],
-   "pictures": 36,
+   "pictures": 38,
    "remaining": ""
   },
   "android": {
@@ -448,6 +491,13 @@
    "states": [],
    "pictures": 3,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "The day page did not open from the walker's press"
   }
  },
  "S040": {
@@ -671,27 +721,6 @@
    "remaining": ""
   }
  },
- "S051": {
-  "android": {
-   "class": "Automated native UI interaction with visual evidence",
-   "walks": [
-    "51945096031/walk-android-extra4"
-   ],
-   "states": [],
-   "pictures": 4,
-   "remaining": ""
-  },
-  "iphone": {
-   "class": "Automated native UI interaction with visual evidence",
-   "walks": [
-    "51945096031/walk-ios-f",
-    "51945668528/walk-ios-i"
-   ],
-   "states": [],
-   "pictures": 8,
-   "remaining": ""
-  }
- },
  "S060": {
   "iphone": {
    "class": "Automated native UI interaction with visual evidence",
@@ -774,6 +803,13 @@
    "states": [],
    "pictures": 2,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "The simulator's own settings page opened empty, so access could not be refused"
   }
  },
  "S064": {
@@ -830,6 +866,13 @@
    "states": [],
    "pictures": 2,
    "remaining": ""
+  },
+  "android": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Finish was tried on Android, discard on iPhone"
   }
  },
  "S067": {
@@ -1061,6 +1104,13 @@
    "states": [],
    "pictures": 3,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "iPhone has no combined history page; Calendar lists the same"
   }
  },
  "S090": {
@@ -1144,6 +1194,13 @@
    "states": [],
    "pictures": 3,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "The walker opened Trends instead"
   }
  },
  "S094": {
@@ -1243,10 +1300,11 @@
     "51945668528/walk-ios-k",
     "51948764204/walk-ios-m",
     "51948764204/walk-ios-n",
-    "51951203450/walk-ios-o"
+    "51951203450/walk-ios-o",
+    "51951362213/walk-ios-q"
    ],
    "states": [],
-   "pictures": 64,
+   "pictures": 67,
    "remaining": ""
   },
   "android": {
@@ -1287,10 +1345,11 @@
     "51940010307/walk-android-gym",
     "51940010307/walk-android-start",
     "51942294257/walk-android-gym2",
-    "51952472837/walk-android-end9"
+    "51952472837/walk-android-end9",
+    "51955154773/walk-android-end11"
    ],
    "states": [],
-   "pictures": 28,
+   "pictures": 30,
    "remaining": ""
   }
  },
@@ -1327,6 +1386,13 @@
    "states": [],
    "pictures": 4,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Shared page, seen on Android"
   }
  },
  "S114": {
@@ -1351,10 +1417,11 @@
     "51942294257/walk-android-gym2",
     "51944172522/walk-android-live3",
     "51948764204/walk-android-last6",
-    "51952472837/walk-android-end9"
+    "51952472837/walk-android-end9",
+    "51955154773/walk-android-end11"
    ],
    "states": [],
-   "pictures": 27,
+   "pictures": 29,
    "remaining": ""
   }
  },
@@ -1387,6 +1454,13 @@
    "states": [],
    "pictures": 2,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Shared page, seen on Android; the iPhone block was started but not finished"
   }
  },
  "S117": {
@@ -1398,6 +1472,13 @@
    "states": [],
    "pictures": 3,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Cannot be reached from practice on iPhone (FUNC-04)"
   }
  },
  "S118": {
@@ -1422,22 +1503,58 @@
    "remaining": ""
   }
  },
- "S120": {
+ "S119": {
   "android": {
    "class": "Automated native UI interaction with visual evidence",
    "walks": [
-    "51952472837/walk-android-end9"
+    "51955154773/walk-android-end11"
    ],
    "states": [],
    "pictures": 1,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Shared question, seen on Android; the iPhone run of this walk got no Mac"
+  }
+ },
+ "S120": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51952472837/walk-android-end9",
+    "51955154773/walk-android-end11"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Shared question, seen on Android"
   }
  },
  "S121": {
   "android": {
    "class": "Automated native UI interaction with visual evidence",
    "walks": [
-    "51951362213/walk-android-close8"
+    "51951362213/walk-android-close8",
+    "51955154773/walk-android-end11"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51951362213/walk-ios-q"
    ],
    "states": [],
    "pictures": 1,
@@ -1473,11 +1590,10 @@
    "walks": [
     "51936890193/walk-ios-c",
     "51942294257/walk-ios-c",
-    "51945668528/walk-ios-i",
-    "51951203450/walk-ios-o"
+    "51945668528/walk-ios-i"
    ],
    "states": [],
-   "pictures": 14,
+   "pictures": 9,
    "remaining": ""
   },
   "android": {
@@ -1500,10 +1616,11 @@
     "51942294257/walk-android-gym2",
     "51944172522/walk-android-live3",
     "51951362213/walk-android-close8",
-    "51952472837/walk-android-end9"
+    "51952472837/walk-android-end9",
+    "51955154773/walk-android-end11"
    ],
    "states": [],
-   "pictures": 12,
+   "pictures": 19,
    "remaining": ""
   },
   "iphone": {
@@ -1512,10 +1629,11 @@
     "51942294257/walk-ios-c",
     "51945668528/walk-ios-k",
     "51948764204/walk-ios-m",
-    "51951203450/walk-ios-o"
+    "51951203450/walk-ios-o",
+    "51951362213/walk-ios-q"
    ],
    "states": [],
-   "pictures": 12,
+   "pictures": 15,
    "remaining": ""
   }
  },
@@ -1561,10 +1679,11 @@
    "class": "Automated native UI interaction with visual evidence",
    "walks": [
     "51948764204/walk-ios-m",
-    "51951203450/walk-ios-o"
+    "51951203450/walk-ios-o",
+    "51951362213/walk-ios-q"
    ],
    "states": [],
-   "pictures": 2,
+   "pictures": 3,
    "remaining": ""
   }
  },
@@ -1600,7 +1719,7 @@
     "51951203450/walk-ios-o"
    ],
    "states": [],
-   "pictures": 17,
+   "pictures": 16,
    "remaining": ""
   },
   "android": {
@@ -1619,11 +1738,18 @@
   "android": {
    "class": "Automated native UI interaction with visual evidence",
    "walks": [
-    "51952472837/walk-android-end9"
+    "51955154773/walk-android-end11"
    ],
    "states": [],
-   "pictures": 2,
+   "pictures": 3,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Shared page, seen on Android"
   }
  },
  "S132": {
@@ -1631,11 +1757,10 @@
    "class": "Automated native UI interaction with visual evidence",
    "walks": [
     "51945096031/walk-ios-f",
-    "51945668528/walk-ios-i",
-    "51951203450/walk-ios-o"
+    "51945668528/walk-ios-i"
    ],
    "states": [],
-   "pictures": 3,
+   "pictures": 2,
    "remaining": ""
   },
   "android": {
@@ -1649,14 +1774,21 @@
   }
  },
  "S133": {
-  "iphone": {
+  "android": {
    "class": "Automated native UI interaction with visual evidence",
    "walks": [
-    "51951203450/walk-ios-o"
+    "51955154773/walk-android-end11"
    ],
    "states": [],
-   "pictures": 1,
+   "pictures": 2,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Applicable earlier automated evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Shared page, seen on Android; the iPhone run of this walk got no Mac"
   }
  },
  "S134": {
@@ -1668,6 +1800,13 @@
    "states": [],
    "pictures": 2,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Shared list, seen on Android"
   }
  },
  "S140": {
@@ -1676,10 +1815,11 @@
    "walks": [
     "51936890193/walk-ios-c",
     "51942294257/walk-ios-d",
-    "51945668528/walk-ios-k"
+    "51945668528/walk-ios-k",
+    "51951362213/walk-ios-q"
    ],
    "states": [],
-   "pictures": 7,
+   "pictures": 9,
    "remaining": ""
   },
   "android": {
@@ -1711,10 +1851,11 @@
    "class": "Automated native UI interaction with visual evidence",
    "walks": [
     "51942294257/walk-ios-d",
-    "51945668528/walk-ios-k"
+    "51945668528/walk-ios-k",
+    "51951362213/walk-ios-q"
    ],
    "states": [],
-   "pictures": 24,
+   "pictures": 35,
    "remaining": ""
   }
  },
@@ -1734,10 +1875,11 @@
    "class": "Automated native UI interaction with visual evidence",
    "walks": [
     "51942294257/walk-ios-d",
-    "51945668528/walk-ios-k"
+    "51945668528/walk-ios-k",
+    "51951362213/walk-ios-q"
    ],
    "states": [],
-   "pictures": 10,
+   "pictures": 15,
    "remaining": ""
   }
  },
@@ -1769,10 +1911,11 @@
     "51942294257/walk-ios-d",
     "51945668528/walk-ios-k",
     "51948764204/walk-ios-m",
-    "51951203450/walk-ios-o"
+    "51951203450/walk-ios-o",
+    "51951362213/walk-ios-q"
    ],
    "states": [],
-   "pictures": 18,
+   "pictures": 21,
    "remaining": ""
   },
   "android": {
@@ -1805,10 +1948,11 @@
    "class": "Automated native UI interaction with visual evidence",
    "walks": [
     "51942294257/walk-ios-d",
-    "51945668528/walk-ios-k"
+    "51945668528/walk-ios-k",
+    "51951362213/walk-ios-q"
    ],
    "states": [],
-   "pictures": 2,
+   "pictures": 3,
    "remaining": ""
   }
  },
@@ -1822,6 +1966,15 @@
    "states": [],
    "pictures": 10,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51951362213/walk-ios-q"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
   }
  },
  "S147": {
@@ -1833,6 +1986,13 @@
    "states": [],
    "pictures": 4,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "No way in for runs on iPhone (FUNC-07); gym days offered no move here"
   }
  },
  "S148": {
@@ -1840,6 +2000,15 @@
    "class": "Automated native UI interaction with visual evidence",
    "walks": [
     "51951362213/walk-android-close8"
+   ],
+   "states": [],
+   "pictures": 1,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51951362213/walk-ios-q"
    ],
    "states": [],
    "pictures": 1,
@@ -1966,6 +2135,13 @@
    "states": [],
    "pictures": 2,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Shared form, seen on Android"
   }
  },
  "S156": {
@@ -2175,6 +2351,13 @@
    "states": [],
    "pictures": 4,
    "remaining": ""
+  },
+  "android": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Shared page, seen on iPhone"
   }
  },
  "S170": {
@@ -2270,6 +2453,13 @@
    "states": [],
    "pictures": 3,
    "remaining": ""
+  },
+  "android": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Shared page, seen on iPhone"
   }
  },
  "S175": {
@@ -2473,6 +2663,13 @@
    "states": [],
    "pictures": 3,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "iPhone has no reminders"
   }
  },
  "S194": {
@@ -2566,21 +2763,22 @@
     "51948764204/walk-android-last6",
     "51949722423/walk-android-run7",
     "51951362213/walk-android-close8",
-    "51952472837/walk-android-end9"
+    "51952472837/walk-android-end9",
+    "51955154773/walk-android-end11"
    ],
    "states": [],
-   "pictures": 79,
+   "pictures": 82,
    "remaining": ""
   },
   "iphone": {
-   "class": "Automated native UI interaction with visual evidence",
+   "class": "Partial verification",
    "walks": [
     "51942294257/walk-ios-e",
     "51945668528/walk-ios-j"
    ],
    "states": [],
    "pictures": 2,
-   "remaining": ""
+   "remaining": "Only Apple's file page was reached; Apple's picker cannot be driven here. The release tests restore on the simulator"
   }
  },
  "S198": {
@@ -2613,6 +2811,13 @@
    "states": [],
    "pictures": 4,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "A part of Settings on iPhone, not opened"
   }
  },
  "S200": {
@@ -2625,6 +2830,13 @@
    "states": [],
    "pictures": 4,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Does not exist on iPhone (PRIV-01)"
   }
  },
  "S201": {
@@ -2700,6 +2912,13 @@
    "states": [],
    "pictures": 1,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Needs a signed build"
   }
  },
  "S210": {
@@ -2711,6 +2930,13 @@
    "states": [],
    "pictures": 1,
    "remaining": ""
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Needs a signed build; drawn by the release's widget tests"
   }
  },
  "S220": {
@@ -2734,6 +2960,1016 @@
    ],
    "states": [],
    "pictures": 2,
+   "remaining": ""
+  }
+ },
+ "S013": {
+  "android": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Appears only when the week's review suggests a change; none arose with this data"
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Appears only when the week's review suggests a change; none arose with this data"
+  }
+ },
+ "S022": {
+  "android": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Appears only after a plan's inputs change"
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Appears only after a plan's inputs change"
+  }
+ },
+ "S042": {
+  "android": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Appears only when a change of season needs a new plan"
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Appears only when a change of season needs a new plan"
+  }
+ },
+ "S051": {
+  "android": {
+   "class": "Applicable earlier automated evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Needs a race in the past, which the made-up athlete does not have"
+  },
+  "iphone": {
+   "class": "Applicable earlier automated evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Needs a race in the past, which the made-up athlete does not have"
+  }
+ },
+ "S103": {
+  "android": {
+   "class": "Applicable earlier automated evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "One reading's own page was not opened"
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "One reading's own page was not opened"
+  }
+ },
+ "S122": {
+  "android": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Needs a failing disk; storage tests cover it"
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Needs a failing disk; storage tests cover it"
+  }
+ },
+ "S211": {
+  "android": {
+   "class": "Applicable earlier automated evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Style shown in the app's preview; only Stride was placed on a launcher"
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Style shown in the app's preview; only Stride was placed on a launcher"
+  }
+ },
+ "S212": {
+  "android": {
+   "class": "Applicable earlier automated evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Style shown in the app's preview; only Stride was placed on a launcher"
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Style shown in the app's preview; only Stride was placed on a launcher"
+  }
+ },
+ "S213": {
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Needs a signed build"
+  }
+ },
+ "S222": {
+  "android": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Needs waiting with the screen off; phone check 7"
+  },
+  "iphone": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Needs waiting with the screen off; phone check 7"
+  }
+ },
+ "S223": {
+  "android": {
+   "class": "Source inspection only",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "No athlete can reach it"
+  }
+ },
+ "J01": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "J02": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "J03": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "J04": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Partial verification",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Partly walked. iPhone: data was put in place directly, because Apple's file page cannot be driven here"
+  }
+ },
+ "J05": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "J06": {
+  "android": {
+   "class": "Partial verification",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Partly walked. Form opened and read on both, not saved: the walker looked for a label that is worded differently"
+  },
+  "iphone": {
+   "class": "Partial verification",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Partly walked. Form opened and read on both, not saved: the walker looked for a label that is worded differently"
+  }
+ },
+ "J07": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "J08": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Partial verification",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Partly walked. iPhone: live block and favourite seen, end of the block not"
+  }
+ },
+ "J09": {
+  "android": {
+   "class": "Partial verification",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Partly walked. Logging walked on both; opening a workout and the delete question on Android. The change itself rests on the storage tests of 20C"
+  },
+  "iphone": {
+   "class": "Partial verification",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Partly walked. Logging walked on both; opening a workout and the delete question on Android. The change itself rests on the storage tests of 20C"
+  }
+ },
+ "J10": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "J11": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Partial verification",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Partly walked. iPhone: goal page used, form not opened"
+  }
+ },
+ "J12": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "J13": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Could not be finished. iPhone: the practice workout can never be started"
+  }
+ },
+ "J14": {
+  "android": {
+   "class": "Applicable earlier automated evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Earlier evidence only. Needs a race in the past, which the made-up athlete does not have; real-storage journey test rerun in 20C"
+  },
+  "iphone": {
+   "class": "Applicable earlier automated evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Earlier evidence only. Needs a race in the past, which the made-up athlete does not have; real-storage journey test rerun in 20C"
+  }
+ },
+ "J15": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "J16": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "J17": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "J18": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "J19": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Could not be finished. iPhone has no way to do it for runs"
+  }
+ },
+ "J20": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "J21": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Blocked",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Not possible here. iPhone: Apple's file page cannot be driven, and there is no erase"
+  }
+ },
+ "J22": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Could not be finished. iPhone settings pages unreadable; placing one needs a signed build"
+  }
+ },
+ "J23": {
+  "android": {
+   "class": "Applicable earlier automated evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Earlier evidence only. Android: signed update in run 51860018931. iPhone: storage tests"
+  },
+  "iphone": {
+   "class": "Applicable earlier automated evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Earlier evidence only. Android: signed update in run 51860018931. iPhone: storage tests"
+  }
+ },
+ "J24": {
+  "android": {
+   "class": "Partial verification",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Partly walked. Made-up readings shown. Real Health Connect and Apple Health need a phone"
+  },
+  "iphone": {
+   "class": "Partial verification",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Partly walked. Made-up readings shown. Real Health Connect and Apple Health need a phone"
+  }
+ },
+ "J25": {
+  "android": {
+   "class": "Applicable earlier automated evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Earlier evidence only. Simulated in 20E; not walked"
+  },
+  "iphone": {
+   "class": "Applicable earlier automated evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Earlier evidence only. Simulated in 20E; not walked"
+  }
+ },
+ "J26": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "J27": {
+  "android": {
+   "class": "Partial verification",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Partly walked. Review opened; the file was not sent anywhere"
+  },
+  "iphone": {
+   "class": "Partial verification",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Partly walked. Review opened; the file was not sent anywhere"
+  }
+ },
+ "J28": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "N01": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "N02": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "N03": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "N04": {
+  "android": {
+   "class": "Partial verification",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Partly walked. Not activated"
+  },
+  "iphone": {
+   "class": "Partial verification",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Partly walked. Not activated"
+  }
+ },
+ "N05": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "N06": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "STATE:Empty": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "STATE:Sparse history": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "STATE:Populated": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "STATE:Extensive history": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "STATE:Loading": {
+  "android": {
+   "class": "Partial verification",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Too short to photograph; iPhone shows one that never ends (FUNC-04)"
+  },
+  "iphone": {
+   "class": "Partial verification",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Too short to photograph; iPhone shows one that never ends (FUNC-04)"
+  }
+ },
+ "STATE:Error": {
+  "android": {
+   "class": "Partial verification",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Refused files and failed writes rest on tests; no fault could be caused without changing the app"
+  },
+  "iphone": {
+   "class": "Partial verification",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "Refused files and failed writes rest on tests; no fault could be caused without changing the app"
+  }
+ },
+ "STATE:Invalid input": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "STATE:Missing permission": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Partial verification",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "The simulator did not show the refused state"
+  }
+ },
+ "STATE:Active workout": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "STATE:Interrupted workout": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "STATE:Partial workout": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "STATE:Completed workout": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "STATE:Several goals": {
+  "android": {
+   "class": "Partial verification",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "One strength goal beside several races; two strength goals rest on tests"
+  },
+  "iphone": {
+   "class": "Partial verification",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": "One strength goal beside several races; two strength goals rest on tests"
+  }
+ },
+ "STATE:Archived goals": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "STATE:Fatigue adjustment": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "STATE:Light": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "STATE:Dark": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "STATE:Large text": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  }
+ },
+ "STATE:Small screen": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [],
+   "states": [],
+   "pictures": 0,
    "remaining": ""
   }
  }

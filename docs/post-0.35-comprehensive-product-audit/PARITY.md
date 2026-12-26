@@ -1,6 +1,6 @@
 # Android and iPhone compared (checkpoint 20I)
 
-Made by `scripts/audit/parity_20i.py` from the published app on both platforms: an Android 15 emulator and iPhone 17 and iPhone SE simulators. 48 capabilities compared: 19 same, 15 differs, 5 broken on one, 7 missing on iphone, 2 platform's own way.
+Made by `scripts/audit/parity_20i.py` from the published app on both platforms: an Android 15 emulator and iPhone 17 and iPhone SE simulators. 48 capabilities compared: 18 same, 17 differs, 5 broken on one, 5 missing on iphone, 3 platform's own way.
 
 **In short:** the shared parts match closely: plans, coaching, live workouts, bests and climbing behave the same. The faults sit in the frames each platform builds for itself.
 Most missing iPhone actions already exist as shared pages that only Android opens.
@@ -20,7 +20,7 @@ Most missing iPhone actions already exist as shared pages that only Android open
 | Plan | Finished gym workout opened from Plan | Broken on one | Empty log form | Blank page | NAV-05 | Open the workout |
 | Races | Season, race form, conflicts, removal, race day | Same | Works | Works | – | – |
 | Races | Start of a race recording | Differs | Names the race | General heading | – | Name the race |
-| HYROX | Overview, stations, pacing, race day, result | Same | Works | Works | – | – |
+| HYROX | Overview, stations, pacing, race day | Same | Works | Works | – | – |
 | HYROX | Practice workout | Broken on one | Refused once, then starts | Never starts | FUNC-04 | Load before opening |
 | Running | Record page | Differs | Choices in groups | Flat list, location first | – | Use the groups |
 | Running | GPS run: pace, pause, finish, discard, recovery | Same | Works | Works | – | – |
@@ -38,7 +38,7 @@ Most missing iPhone actions already exist as shared pages that only Android open
 | Strength | Exercise picker | Differs | Name and muscle | Name twice | UI-07 | Pass the full text |
 | Strength | New programme form, preview, activation | Same | Works, after an extra page | Works, opens at once | COACH-05 UX-11 | – |
 | Strength | Older programme form | Differs | Still offered first in several places | Not offered | FUNC-02 ARCH-02 | Remove its entries |
-| Strength | Sessions of the active programme | Missing on iPhone | Blocks, weeks and dates | Only its name and Stop | FUNC-06 | Share the page |
+| Strength | Sessions of the active programme | Differs | On the programme page, with blocks and weeks | Only under Gym now, Planned workouts | FUNC-06 | Share the page |
 | Strength | Goals, bests, trends, recovery | Same | Works | Works | DATA-02 | – |
 | Strength | Earlier best saved with an empty box | Broken on one | Programming message | "Choose an exercise." | UI-06 | Follow iPhone |
 | Strength | Library, guide, custom, exclude, routines | Same | Works | Works; two ways back | UI-07 | – |
@@ -50,8 +50,8 @@ Most missing iPhone actions already exist as shared pages that only Android open
 | Settings | Reminders | Missing on iPhone | Runs only | None | – | Decide |
 | Settings | Safety advice | Missing on iPhone | Shown | Title only | DOC-01 | Show it |
 | Settings | Erase all data | Missing on iPhone | Works; message leaves things out | "Unavailable" | PRIV-01 PRIV-02 | Add it |
-| Settings | Storage page | Missing on iPhone | Shown | Not reached | – | Decide |
-| Settings | Backup and restore | Same | Works | Works | – | – |
+| Settings | Recording storage | Differs | A page of its own | A part of Settings | – | – |
+| Settings | Backup and restore | Platform's own way | Restored with exact counts | File page opened; restore proven by the release tests only | – | – |
 | Whole app | Page name in the top bar | Differs | Always the app's name | The page's name | NAV-02 | Follow iPhone |
 | Whole app | Names for screen readers | Differs | Set boxes without a name | Many rows without a name | ACC-05 ACC-06 | Fix each |
 | Whole app | Dates | Differs | One style | Three or more styles | UI-10 | One style |

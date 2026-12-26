@@ -71,3 +71,22 @@ A person using TalkBack and VoiceOver on a phone is still needed: reading order,
 
 Guidance used: [Android accessibility](https://developer.android.com/guide/topics/ui/accessibility/apps),
 [Apple accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility) and [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
+
+## Accessibility and design, checked again in 20I
+
+Android 15 emulator, iPhone 17 and iPhone SE simulators, published app. **Still no screen reader:** neither TalkBack nor VoiceOver was run.
+
+| Check | Android | iPhone |
+|---|---|---|
+| Names for controls | Boxes for weight and repetitions have none while empty (ACC-05) | Apple's own audit reports an element without a description on 104 of 569 audited pictures; many list rows are plain text beside a nameless button (ACC-06). Some of these are pictures and headings that need no name |
+| Touch size | As above in 20D | Apple's audit marks 94 of 569 pictures. Many are rows cut by the page edge, so this is a list to look through, not 94 faults |
+| Contrast | As above in 20D | No clear failure; 9 close calls on 6 pictures |
+| Largest text | Five main tabs and Settings: nothing lost. Bouldering, the last Progress tab, slides off the edge without a hint | The same |
+| Dark theme | Main pages readable | The same |
+| Small screen | Not tried | iPhone SE: first-start, gym and climbing pages fit. One heading breaks inside a word; the fixed links in Gym now take about 200 points (UI-07, UI-08) |
+| Sideways, outside keyboard, reduced motion | Not tested | Not tested |
+
+**Consistency.** The shared pages look the same on both. What stands out: programme pages with a different button colour (UI-05), choices that touch each other when they wrap (UI-08), three or more
+date styles on iPhone (UI-10), and hard words such as "prescription", "evidence" and "retained" on pages meant for everyone (UX-10).
+
+**Proposals, not built.** One card for movement routines on the iPhone Plan. No fixed links while a workout is running. One date style. A plain word for each hard one, kept in one list.

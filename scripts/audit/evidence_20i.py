@@ -16,7 +16,7 @@ MAP = {
  "S020": "plan-made plan-active dark-plan large-plan plan-empty plan-seed plan-skipped huge-plan plan-gym-only", "S021": "plan-details", "S022": "rebuild-dialog", "S023": "workout", "S024": "choose-run",
  "S030": "cal-default cal-list years-list dark-calendar large-calendar calendar-empty huge-calendar nav-plan-done", "S031": "cal-week", "S032": "cal-month years-month", "S033": "cal-day cal-day-gym",
  "S040": "races race-added race-removed season", "S041": "race-form race-edit race-form-invalid", "S042": "season-rebuild-ask season-rebuilt", "S043": "race-remove-ask", "S044": "raceday",
- "S045": "hyrox-race", "S046": "hyrox-overview", "S047": "hyrox-stations", "S048": "hyrox-pacing", "S049": "hyrox-practice hx-practice hx-first-press", "S050": "hyrox-raceday", "S051": "hx-result hx-races",
+ "S045": "hyrox-race", "S046": "hyrox-overview", "S047": "hyrox-stations", "S048": "hyrox-pacing", "S049": "hyrox-practice hx-practice hx-first-press", "S050": "hyrox-raceday", "S051": "hx-result",
  "S060": "run-now runnow", "S061": "run-step run-builder", "S062": "start-record run-now", "S063": "run-denied run-permission", "S064": "run-live run-paused run-live-route run-live-back", "S065": "run-finish", "S066": "run-discard", "S067": "interrupted-home recover-home",
  "S068": "treadmill-form treadmill-filled treadmill-saved record-run", "S069": "run-saved run-finish", "S070": "race-run",
  "S080": "run-detail run-saved", "S081": "run-correct run-correct-invalid run-corrected", "S082": "run-delete-ask run-delete-kept", "S083": "shoe-assign", "S084": "run-compare", "S085": "run-link", "S086": "run-history",
@@ -41,13 +41,31 @@ MAP = {
 INVALID = {
  "51936890193/walk-ios-c": "design ex-progress", "51936890193/walk-ios-a": "milestones health body",
  "51940010307/walk-android-other": "health widget-setup set-training",
- "51942294257/walk-ios-a": "health body milestones", "51942294257/walk-ios-b": "run-denied",
+ "51952472837/walk-android-end9": "log-block", "51942294257/walk-ios-a": "health body milestones", 
  "51942294257/walk-ios-c": "design goals gym-history gym-detail", "51942294257/walk-ios-d": "length-20 length-30 length-45 length-60 length-75", "51942294257/walk-ios-e": "years-month",
  "51945096031/walk-android-extra4": "widget-configure hx-live hx-review", "51945096031/walk-ios-f": "storage dream hx-live hx-review",
- "51945668528/walk-ios-i": "hx-review hx-live storage dream race-edit", "51945668528/walk-android-fix5": "race-edit", "51945668528/walk-ios-j": "run-denied years-month",
+ "51951203450/walk-ios-o": "gym-detail log-after-restart log-guard hx-review2", "51936890193/walk-ios-b": "choose-run", "51942294257/walk-ios-b": "run-denied choose-run",
+ "51945668528/walk-ios-i": "hx-review hx-live storage dream race-edit", "51945668528/walk-android-fix5": "race-edit", "51945668528/walk-ios-j": "run-denied years-month choose-run",
  "51948764204/walk-android-last6": "gym-detail log-after-restart", "51948764204/walk-ios-m": "gym-detail log-after-restart log-guard hx-review2",
 }
-NOTE = {}  # (screen, platform): what is still missing, added after review.
+NOTE = {("S197", "iphone"): "Only Apple's file page was reached; Apple's picker cannot be driven here. The release tests restore on the simulator"}  # (screen, platform): what is still missing, added after review.
+# Not seen in 20I: what stands instead, and why.
+SRC, OLD = "Source inspection only", "Applicable earlier automated evidence"
+WHY = {
+ ("S003", "iphone"): (SRC, "iPhone has one baseline page"), ("S004", "iphone"): (SRC, "Not linked from the iPhone set-up"), ("S006", "iphone"): (SRC, "iPhone has one long form instead (S005)"),
+ ("S007", "iphone"): (SRC, "iPhone has one long form instead (S005)"), ("S008", "iphone"): (SRC, "iPhone has one long form instead (S005)"), ("S009", "iphone"): (SRC, "The race date uses Apple's picker; seen in other forms only"),
+ ("S013", "both"): (OLD, "Appears only when the week's review suggests a change; none arose with this data"), ("S022", "both"): (OLD, "Appears only after a plan's inputs change"), ("S042", "both"): (OLD, "Appears only when a change of season needs a new plan"),
+ ("S024", "iphone"): (SRC, "No way in on iPhone (FUNC-07)"), ("S147", "iphone"): (SRC, "No way in for runs on iPhone (FUNC-07); gym days offered no move here"), ("S033", "iphone"): (SRC, "The day page did not open from the walker's press"),
+ ("S051", "both"): (OLD, "Needs a race in the past, which the made-up athlete does not have"), ("S063", "iphone"): (SRC, "The simulator's own settings page opened empty, so access could not be refused"), ("S066", "android"): (OLD, "Finish was tried on Android, discard on iPhone"),
+ ("S086", "iphone"): (SRC, "iPhone has no combined history page; Calendar lists the same"), ("S093", "iphone"): (OLD, "The walker opened Trends instead"), ("S103", "both"): (OLD, "One reading's own page was not opened"),
+ ("S113", "iphone"): (OLD, "Shared page, seen on Android"), ("S116", "iphone"): (OLD, "Shared page, seen on Android; the iPhone block was started but not finished"), ("S117", "iphone"): (OLD, "Cannot be reached from practice on iPhone (FUNC-04)"),
+ ("S119", "iphone"): (OLD, "Shared question, seen on Android; the iPhone run of this walk got no Mac"), ("S120", "iphone"): (OLD, "Shared question, seen on Android"), ("S122", "both"): (OLD, "Needs a failing disk; storage tests cover it"),
+ ("S131", "iphone"): (OLD, "Shared page, seen on Android"), ("S133", "iphone"): (OLD, "Shared page, seen on Android; the iPhone run of this walk got no Mac"), ("S134", "iphone"): (OLD, "Shared list, seen on Android"),
+ ("S155", "iphone"): (OLD, "Shared form, seen on Android"), ("S167", "android"): (OLD, "Shared page, seen on iPhone"), ("S174", "android"): (OLD, "Shared page, seen on iPhone"),
+ ("S193", "iphone"): (SRC, "iPhone has no reminders"), ("S199", "iphone"): (SRC, "A part of Settings on iPhone, not opened"), ("S200", "iphone"): (SRC, "Does not exist on iPhone (PRIV-01)"),
+ ("S204", "iphone"): (SRC, "Needs a signed build"), ("S210", "iphone"): (OLD, "Needs a signed build; drawn by the release's widget tests"), ("S211", "both"): (OLD, "Style shown in the app's preview; only Stride was placed on a launcher"), ("S212", "both"): (OLD, "Style shown in the app's preview; only Stride was placed on a launcher"),
+ ("S213", "iphone"): (OLD, "Needs a signed build"), ("S222", "both"): (OLD, "Needs waiting with the screen off; phone check 7"), ("S223", "android"): (SRC, "No athlete can reach it"),
+}
 def main(root):
     find = collections.defaultdict(lambda: collections.defaultdict(list)); index = []
     owner = collections.defaultdict(list)
@@ -61,10 +79,18 @@ def main(root):
                 if stem in bad: continue
                 index.append(dict(run=run, job=job, platform=p, picture=f, screens=" ".join(ids)))
                 for s in ids: find[s][p].append(f"{run}/{job}/{f}")
-    out = {s: {p: {"class": AUTO, "walks": sorted({x.rsplit("/", 1)[0] for x in v}), "states": [], "pictures": len(v), "remaining": NOTE.get((s, p), "")} for p, v in ps.items()} for s, ps in sorted(find.items())}
+    out = {s: {p: {"class": "Partial verification" if (s, p) in NOTE else AUTO, "walks": sorted({x.rsplit("/", 1)[0] for x in v}), "states": [], "pictures": len(v), "remaining": NOTE.get((s, p), "")} for p, v in ps.items()} for s, ps in sorted(find.items())}
+    was = {x["id"]: x for x in json.load(open(f"{D}/data/coverage-original-20h.json"))}
+    for (s, p), (c, why) in WHY.items():
+        for q in ("android", "iphone") if p == "both" else (p,):
+            if c == OLD and was[s][q + "_evidence"] == "Source inspected only": k, w = SRC, why
+            else: k, w = c, why
+            if q not in out.get(s, {}): out.setdefault(s, {})[q] = {"class": k, "walks": [], "states": [], "pictures": 0, "remaining": w}
+    from journeys_20i import evidence
+    out.update(evidence())
     json.dump(out, open(f"{D}/data/evidence-20i.json", "w"), indent=1)
     with open(f"{D}/data/screenshots-20i.csv", "w", newline="") as f:
         w = csv.DictWriter(f, index[0].keys(), lineterminator="\n"); w.writeheader(); w.writerows(index)
-    print(len(index), "pictures;", {p: sum(p in v for v in out.values()) for p in ("android", "iphone")}, "screens")
+    print(len(index), "pictures;", {p: sum(p in v and v[p]["pictures"] > 0 for v in out.values()) for p in ("android", "iphone")}, "screens")
     print("unmapped names:", sorted({re.sub(r"-\d+$", "", r["picture"][:-4]) for r in index if not r["screens"]}))
 if __name__ == "__main__": main(sys.argv[1])

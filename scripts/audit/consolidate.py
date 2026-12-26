@@ -26,8 +26,8 @@ SC = [("Running", 8, 76, 78, 70, "High", "Plans, GPS runs, corrections and links
 ("Performance", 3, 82, 82, 80, "Low", "Storage timed with five years of data on a computer", "No phone timings", ""),
 ("Security", 4, 86, 86, 80, "Medium", "Permissions, network, signing and libraries checked", "One low-rated library notice (SEC-01)", ""),
 ("Privacy", 4, 85, 90, 80, "High", "No account, analytics or ads; data stays on the device", "iPhone cannot erase its data from inside the app (PRIV-01)", "PRIV-01, PRIV-02"),
-("Android maturity", 5, 76, 74, 78, "High", "130 of 144 surfaces used or seen in the published app", "Links to wrong pages; phone checks open", "Many more journeys completed without a fault"),
-("iOS maturity", 3, 55, 62, 64, "High", "106 of 141 surfaces used or seen in the published app, on a simulator", "Three serious faults (FUNC-04, FUNC-05, UX-08) and missing pages; unsigned; never on a phone", "First time the iPhone app was used in this audit"),
+("Android maturity", 5, 76, 74, 78, "High", "131 of 144 surfaces used or seen in the published app", "Links to wrong pages; phone checks open", "Many more journeys completed without a fault"),
+("iOS maturity", 3, 55, 62, 64, "High", "104 of 141 surfaces used or seen in the published app, on a simulator", "Three serious faults (FUNC-04, FUNC-05, UX-08) and missing pages; unsigned; never on a phone", "First time the iPhone app was used in this audit"),
 ("Release engineering", 5, 85, 86, 78, "High", "Published, verified and promoted files", "Three unstable tests (REL-03); one test hides FUNC-04", "CriticalJourneysTest refreshes first, so it cannot see FUNC-04")]
 assert sum(x[1] for x in SC) == 100
 total = sum(x[1] * x[2] for x in SC) / 100; before = sum(x[1] * x[3] for x in SC) / 100
@@ -40,7 +40,7 @@ RM = [("0.35.1", "Open the right page, and repair the iPhone", "Every link opens
  "Upgrade and backup with old programmes; duration table repeated; real-storage journeys; full release checks", "No new older-type programmes; planned time within 15% of the time asked, or a stated reason; old programmes still open and finish"),
 ("0.37", "Season coaching", "Better long seasons.", "COACH-01 COACH-02 COACH-03 COACH-04 DATA-01 UX-02 NAV-03", "None; best after 0.36", "M", "Safer, more useful plans for several races", "Medium: changes training advice",
  "Research first; the audit's season and horizon simulations repeated", "Weeks without a rest day are pointed out; no peak in the last two weeks before a race; long plans build in waves"),
-("0.38", "One set of forms", "Same fields everywhere, with errors a screen reader can find.", "ACC-02 ARCH-01 ACC-01 ACC-04 UI-04 NAV-02 ACC-03 UI-01 UI-02 UI-03 UI-08 UX-09 UX-10 UX-12", "None", "M", "Easier set-up and real accessibility", "Medium: onboarding changes",
+("0.38", "One set of forms", "Same fields everywhere, with errors a screen reader can find.", "ACC-02 ARCH-01 ACC-01 ACC-04 UI-04 NAV-02 ACC-03 UI-01 UI-02 UI-03 UI-08 UX-09 UX-10 UX-12 DATA-03", "None", "M", "Easier set-up and real accessibility", "Medium: onboarding changes",
  "Answers survive closing; large text; TalkBack on a phone", "Every field marks its error; no Java goal page; page names in the bar"),
 ("0.39", "Tidy foundations", "Less duplicated code.", "ARCH-03 ARCH-04 ARCH-05 SEC-01 REL-03", "0.36", "L", "Faster, safer later releases", "Medium: storage code",
  "Upgrade fixture from every published version; backup round trip", "One implementation of each storage rule; no known library notices"),

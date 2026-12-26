@@ -193,7 +193,7 @@
   "score_20h": 74,
   "score_026": 78,
   "confidence": "High",
-  "evidence": "130 of 144 surfaces used or seen in the published app",
+  "evidence": "131 of 144 surfaces used or seen in the published app",
   "held_back_by": "Links to wrong pages; phone checks open",
   "why_changed": "Many more journeys completed without a fault"
  },
@@ -204,7 +204,7 @@
   "score_20h": 62,
   "score_026": 64,
   "confidence": "High",
-  "evidence": "106 of 141 surfaces used or seen in the published app, on a simulator",
+  "evidence": "104 of 141 surfaces used or seen in the published app, on a simulator",
   "held_back_by": "Three serious faults (FUNC-04, FUNC-05, UX-08) and missing pages; unsigned; never on a phone",
   "why_changed": "First time the iPhone app was used in this audit"
  },

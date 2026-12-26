@@ -1,5 +1,7 @@
 # Screens reviewed and scored (checkpoint 20D)
 
+**Android only, kept as first scored.** Checkpoint 20I scored both platforms: [SCREEN_SCORES_20I.md](SCREEN_SCORES_20I.md).
+
 66 of 145 surfaces have a total. The others are **unassessed**, not passed or failed: most are dialogs or states that were not opened again.
 Scores are one reviewer's judgement on Android pages, from this audit's pictures or, where marked, earlier pictures of pages that have not changed.
 

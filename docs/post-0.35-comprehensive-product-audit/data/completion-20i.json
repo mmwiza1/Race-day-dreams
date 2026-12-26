@@ -66,10 +66,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "iPhone has one baseline page"
  },
  {
   "type": "screen",
@@ -90,10 +90,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Not linked from the iPhone set-up"
  },
  {
   "type": "screen",
@@ -138,10 +138,10 @@
   "platform": "iPhone",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "iPhone has one long form instead (S005)"
  },
  {
   "type": "screen",
@@ -162,10 +162,10 @@
   "platform": "iPhone",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "iPhone has one long form instead (S005)"
  },
  {
   "type": "screen",
@@ -186,10 +186,10 @@
   "platform": "iPhone",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "iPhone has one long form instead (S005)"
  },
  {
   "type": "screen",
@@ -210,10 +210,10 @@
   "platform": "iPhone",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "The race date uses Apple's picker; seen in other forms only"
  },
  {
   "type": "screen",
@@ -223,7 +223,7 @@
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51938696652/walk-android-start 51940010307/walk-android-gym 51940010307/walk-android-other 51940010307/walk-android-programme 51940010307/walk-android-run 51940010307/walk-android-start 51942294257/walk-android-deep 51942294257/walk-android-gym2 51942294257/walk-android-lengths 51942294257/walk-android-programme 51944172522/walk-android-live3 51944172522/walk-android-run3 51945096031/walk-android-extra4 51945096031/walk-android-prog4 51945668528/walk-android-fix5 51948764204/walk-android-last6 51949722423/walk-android-run7 51951362213/walk-android-close8 51952472837/walk-android-end9",
+  "walks": "51938696652/walk-android-start 51940010307/walk-android-gym 51940010307/walk-android-other 51940010307/walk-android-programme 51940010307/walk-android-run 51940010307/walk-android-start 51942294257/walk-android-deep 51942294257/walk-android-gym2 51942294257/walk-android-lengths 51942294257/walk-android-programme 51944172522/walk-android-live3 51944172522/walk-android-run3 51945096031/walk-android-extra4 51945096031/walk-android-prog4 51945668528/walk-android-fix5 51948764204/walk-android-last6 51949722423/walk-android-run7 51951362213/walk-android-close8 51952472837/walk-android-end9 51955154773/walk-android-end11",
   "states": "",
   "remaining": ""
  },
@@ -235,7 +235,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a 51936890193/walk-ios-b 51942294257/walk-ios-a 51942294257/walk-ios-b 51942294257/walk-ios-d 51942294257/walk-ios-e 51945668528/walk-ios-j 51945668528/walk-ios-k 51948764204/walk-ios-m 51948764204/walk-ios-n 51951203450/walk-ios-o",
+  "walks": "51936890193/walk-ios-a 51936890193/walk-ios-b 51942294257/walk-ios-a 51942294257/walk-ios-b 51942294257/walk-ios-d 51942294257/walk-ios-e 51945668528/walk-ios-j 51945668528/walk-ios-k 51948764204/walk-ios-m 51948764204/walk-ios-n 51951203450/walk-ios-o 51951362213/walk-ios-q",
   "states": "",
   "remaining": ""
  },
@@ -294,10 +294,10 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Appears only when the week's review suggests a change; none arose with this data"
  },
  {
   "type": "screen",
@@ -306,10 +306,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Appears only when the week's review suggests a change; none arose with this data"
  },
  {
   "type": "screen",
@@ -355,7 +355,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a 51936890193/walk-ios-b 51942294257/walk-ios-a 51942294257/walk-ios-b 51942294257/walk-ios-d 51942294257/walk-ios-e 51945668528/walk-ios-j 51945668528/walk-ios-k 51948764204/walk-ios-m 51948764204/walk-ios-n 51951203450/walk-ios-o",
+  "walks": "51936890193/walk-ios-a 51936890193/walk-ios-b 51942294257/walk-ios-a 51942294257/walk-ios-b 51942294257/walk-ios-d 51942294257/walk-ios-e 51945668528/walk-ios-j 51945668528/walk-ios-k 51948764204/walk-ios-m 51948764204/walk-ios-n 51951203450/walk-ios-o 51951362213/walk-ios-q",
   "states": "",
   "remaining": ""
  },
@@ -390,10 +390,10 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Appears only after a plan's inputs change"
  },
  {
   "type": "screen",
@@ -402,10 +402,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Appears only after a plan's inputs change"
  },
  {
   "type": "screen",
@@ -450,10 +450,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51942294257/walk-ios-b 51945668528/walk-ios-j",
+  "evidence_20i": "Source inspection only",
+  "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "No way in on iPhone (FUNC-07)"
  },
  {
   "type": "screen",
@@ -475,7 +475,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a 51936890193/walk-ios-b 51942294257/walk-ios-a 51942294257/walk-ios-b 51942294257/walk-ios-e 51945668528/walk-ios-j 51945668528/walk-ios-k 51948764204/walk-ios-m 51948764204/walk-ios-n 51951203450/walk-ios-o",
+  "walks": "51936890193/walk-ios-a 51936890193/walk-ios-b 51942294257/walk-ios-a 51942294257/walk-ios-b 51942294257/walk-ios-e 51945668528/walk-ios-j 51945668528/walk-ios-k 51948764204/walk-ios-m 51948764204/walk-ios-n 51951203450/walk-ios-o 51951362213/walk-ios-q",
   "states": "",
   "remaining": ""
  },
@@ -546,10 +546,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "The day page did not open from the walker's press"
  },
  {
   "type": "screen",
@@ -606,10 +606,10 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Appears only when a change of season needs a new plan"
  },
  {
   "type": "screen",
@@ -618,10 +618,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Appears only when a change of season needs a new plan"
  },
  {
   "type": "screen",
@@ -822,10 +822,10 @@
   "platform": "Android",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51945096031/walk-android-extra4",
+  "evidence_20i": "Applicable earlier automated evidence",
+  "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Needs a race in the past, which the made-up athlete does not have"
  },
  {
   "type": "screen",
@@ -834,10 +834,10 @@
   "platform": "iPhone",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51945096031/walk-ios-f 51945668528/walk-ios-i",
+  "evidence_20i": "Applicable earlier automated evidence",
+  "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Needs a race in the past, which the made-up athlete does not have"
  },
  {
   "type": "screen",
@@ -918,10 +918,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "The simulator's own settings page opened empty, so access could not be refused"
  },
  {
   "type": "screen",
@@ -978,10 +978,10 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Finish was tried on Android, discard on iPhone"
  },
  {
   "type": "screen",
@@ -1254,10 +1254,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "iPhone has no combined history page; Calendar lists the same"
  },
  {
   "type": "screen",
@@ -1350,10 +1350,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "The walker opened Trends instead"
  },
  {
   "type": "screen",
@@ -1458,10 +1458,10 @@
   "platform": "Android",
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
-  "evidence_20i": "Not needed",
+  "evidence_20i": "Applicable earlier automated evidence",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "One reading's own page was not opened"
  },
  {
   "type": "screen",
@@ -1470,10 +1470,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "One reading's own page was not opened"
  },
  {
   "type": "screen",
@@ -1495,7 +1495,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-a 51936890193/walk-ios-c 51942294257/walk-ios-a 51942294257/walk-ios-c 51942294257/walk-ios-d 51942294257/walk-ios-e 51945668528/walk-ios-j 51945668528/walk-ios-k 51948764204/walk-ios-m 51948764204/walk-ios-n 51951203450/walk-ios-o",
+  "walks": "51936890193/walk-ios-a 51936890193/walk-ios-c 51942294257/walk-ios-a 51942294257/walk-ios-c 51942294257/walk-ios-d 51942294257/walk-ios-e 51945668528/walk-ios-j 51945668528/walk-ios-k 51948764204/walk-ios-m 51948764204/walk-ios-n 51951203450/walk-ios-o 51951362213/walk-ios-q",
   "states": "",
   "remaining": ""
  },
@@ -1507,7 +1507,7 @@
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51938696652/walk-android-start 51940010307/walk-android-gym 51940010307/walk-android-start 51942294257/walk-android-gym2 51952472837/walk-android-end9",
+  "walks": "51938696652/walk-android-start 51940010307/walk-android-gym 51940010307/walk-android-start 51942294257/walk-android-gym2 51952472837/walk-android-end9 51955154773/walk-android-end11",
   "states": "",
   "remaining": ""
  },
@@ -1566,10 +1566,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Shared page, seen on Android"
  },
  {
   "type": "screen",
@@ -1579,7 +1579,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51940010307/walk-android-gym 51942294257/walk-android-gym2 51944172522/walk-android-live3 51948764204/walk-android-last6 51952472837/walk-android-end9",
+  "walks": "51940010307/walk-android-gym 51942294257/walk-android-gym2 51944172522/walk-android-live3 51948764204/walk-android-last6 51952472837/walk-android-end9 51955154773/walk-android-end11",
   "states": "",
   "remaining": ""
  },
@@ -1638,10 +1638,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Shared page, seen on Android; the iPhone block was started but not finished"
  },
  {
   "type": "screen",
@@ -1662,10 +1662,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Cannot be reached from practice on iPhone (FUNC-04)"
  },
  {
   "type": "screen",
@@ -1698,8 +1698,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51955154773/walk-android-end11",
   "states": "",
   "remaining": ""
  },
@@ -1710,10 +1710,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Shared question, seen on Android; the iPhone run of this walk got no Mac"
  },
  {
   "type": "screen",
@@ -1723,7 +1723,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51952472837/walk-android-end9",
+  "walks": "51952472837/walk-android-end9 51955154773/walk-android-end11",
   "states": "",
   "remaining": ""
  },
@@ -1734,10 +1734,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Shared question, seen on Android"
  },
  {
   "type": "screen",
@@ -1747,7 +1747,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51951362213/walk-android-close8",
+  "walks": "51951362213/walk-android-close8 51955154773/walk-android-end11",
   "states": "",
   "remaining": ""
  },
@@ -1758,8 +1758,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51951362213/walk-ios-q",
   "states": "",
   "remaining": ""
  },
@@ -1770,10 +1770,10 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Needs a failing disk; storage tests cover it"
  },
  {
   "type": "screen",
@@ -1782,10 +1782,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Needs a failing disk; storage tests cover it"
  },
  {
   "type": "screen",
@@ -1831,7 +1831,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-c 51945668528/walk-ios-i 51951203450/walk-ios-o",
+  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-c 51945668528/walk-ios-i",
   "states": "",
   "remaining": ""
  },
@@ -1843,7 +1843,7 @@
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51942294257/walk-android-gym2 51944172522/walk-android-live3 51951362213/walk-android-close8 51952472837/walk-android-end9",
+  "walks": "51942294257/walk-android-gym2 51944172522/walk-android-live3 51951362213/walk-android-close8 51952472837/walk-android-end9 51955154773/walk-android-end11",
   "states": "",
   "remaining": ""
  },
@@ -1855,7 +1855,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51942294257/walk-ios-c 51945668528/walk-ios-k 51948764204/walk-ios-m 51951203450/walk-ios-o",
+  "walks": "51942294257/walk-ios-c 51945668528/walk-ios-k 51948764204/walk-ios-m 51951203450/walk-ios-o 51951362213/walk-ios-q",
   "states": "",
   "remaining": ""
  },
@@ -1903,7 +1903,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51948764204/walk-ios-m 51951203450/walk-ios-o",
+  "walks": "51948764204/walk-ios-m 51951203450/walk-ios-o 51951362213/walk-ios-q",
   "states": "",
   "remaining": ""
  },
@@ -1963,7 +1963,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51952472837/walk-android-end9",
+  "walks": "51955154773/walk-android-end11",
   "states": "",
   "remaining": ""
  },
@@ -1974,10 +1974,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Shared page, seen on Android"
  },
  {
   "type": "screen",
@@ -1999,7 +1999,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51945096031/walk-ios-f 51945668528/walk-ios-i 51951203450/walk-ios-o",
+  "walks": "51945096031/walk-ios-f 51945668528/walk-ios-i",
   "states": "",
   "remaining": ""
  },
@@ -2010,8 +2010,8 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51955154773/walk-android-end11",
   "states": "",
   "remaining": ""
  },
@@ -2022,10 +2022,10 @@
   "platform": "iPhone",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51951203450/walk-ios-o",
+  "evidence_20i": "Applicable earlier automated evidence",
+  "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Shared page, seen on Android; the iPhone run of this walk got no Mac"
  },
  {
   "type": "screen",
@@ -2046,10 +2046,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Shared list, seen on Android"
  },
  {
   "type": "screen",
@@ -2071,7 +2071,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-d 51945668528/walk-ios-k",
+  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-d 51945668528/walk-ios-k 51951362213/walk-ios-q",
   "states": "",
   "remaining": ""
  },
@@ -2095,7 +2095,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51942294257/walk-ios-d 51945668528/walk-ios-k",
+  "walks": "51942294257/walk-ios-d 51945668528/walk-ios-k 51951362213/walk-ios-q",
   "states": "",
   "remaining": ""
  },
@@ -2119,7 +2119,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51942294257/walk-ios-d 51945668528/walk-ios-k",
+  "walks": "51942294257/walk-ios-d 51945668528/walk-ios-k 51951362213/walk-ios-q",
   "states": "",
   "remaining": ""
  },
@@ -2167,7 +2167,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-d 51945668528/walk-ios-k 51948764204/walk-ios-m 51951203450/walk-ios-o",
+  "walks": "51936890193/walk-ios-c 51942294257/walk-ios-d 51945668528/walk-ios-k 51948764204/walk-ios-m 51951203450/walk-ios-o 51951362213/walk-ios-q",
   "states": "",
   "remaining": ""
  },
@@ -2191,7 +2191,7 @@
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51942294257/walk-ios-d 51945668528/walk-ios-k",
+  "walks": "51942294257/walk-ios-d 51945668528/walk-ios-k 51951362213/walk-ios-q",
   "states": "",
   "remaining": ""
  },
@@ -2214,8 +2214,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51951362213/walk-ios-q",
   "states": "",
   "remaining": ""
  },
@@ -2238,10 +2238,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "No way in for runs on iPhone (FUNC-07); gym days offered no move here"
  },
  {
   "type": "screen",
@@ -2262,8 +2262,8 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
-  "walks": "",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "walks": "51951362213/walk-ios-q",
   "states": "",
   "remaining": ""
  },
@@ -2406,10 +2406,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Shared form, seen on Android"
  },
  {
   "type": "screen",
@@ -2634,10 +2634,10 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Shared page, seen on iPhone"
  },
  {
   "type": "screen",
@@ -2754,10 +2754,10 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Shared page, seen on iPhone"
  },
  {
   "type": "screen",
@@ -3006,10 +3006,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "iPhone has no reminders"
  },
  {
   "type": "screen",
@@ -3091,7 +3091,7 @@
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
   "evidence_20i": "Automated native UI interaction with visual evidence",
-  "walks": "51938696652/walk-android-gym 51938696652/walk-android-other 51938696652/walk-android-run 51938696652/walk-android-start 51939367843/walk-android-gym 51939367843/walk-android-other 51939367843/walk-android-run 51940010307/walk-android-gym 51940010307/walk-android-other 51940010307/walk-android-programme 51940010307/walk-android-run 51940010307/walk-android-start 51942294257/walk-android-deep 51942294257/walk-android-gym2 51942294257/walk-android-lengths 51942294257/walk-android-programme 51944172522/walk-android-live3 51944172522/walk-android-run3 51945096031/walk-android-extra4 51945096031/walk-android-prog4 51945668528/walk-android-fix5 51948764204/walk-android-last6 51949722423/walk-android-run7 51951362213/walk-android-close8 51952472837/walk-android-end9",
+  "walks": "51938696652/walk-android-gym 51938696652/walk-android-other 51938696652/walk-android-run 51938696652/walk-android-start 51939367843/walk-android-gym 51939367843/walk-android-other 51939367843/walk-android-run 51940010307/walk-android-gym 51940010307/walk-android-other 51940010307/walk-android-programme 51940010307/walk-android-run 51940010307/walk-android-start 51942294257/walk-android-deep 51942294257/walk-android-gym2 51942294257/walk-android-lengths 51942294257/walk-android-programme 51944172522/walk-android-live3 51944172522/walk-android-run3 51945096031/walk-android-extra4 51945096031/walk-android-prog4 51945668528/walk-android-fix5 51948764204/walk-android-last6 51949722423/walk-android-run7 51951362213/walk-android-close8 51952472837/walk-android-end9 51955154773/walk-android-end11",
   "states": "",
   "remaining": ""
  },
@@ -3102,10 +3102,10 @@
   "platform": "iPhone",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Automated native UI interaction with visual evidence",
+  "evidence_20i": "Partial verification",
   "walks": "51942294257/walk-ios-e 51945668528/walk-ios-j",
   "states": "",
-  "remaining": ""
+  "remaining": "Only Apple's file page was reached; Apple's picker cannot be driven here. The release tests restore on the simulator"
  },
  {
   "type": "screen",
@@ -3150,10 +3150,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "A part of Settings on iPhone, not opened"
  },
  {
   "type": "screen",
@@ -3174,10 +3174,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Does not exist on iPhone (PRIV-01)"
  },
  {
   "type": "screen",
@@ -3270,10 +3270,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Needs a signed build"
  },
  {
   "type": "screen",
@@ -3294,10 +3294,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Needs a signed build; drawn by the release's widget tests"
  },
  {
   "type": "screen",
@@ -3306,10 +3306,10 @@
   "platform": "Android",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Applicable earlier automated evidence",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Style shown in the app's preview; only Stride was placed on a launcher"
  },
  {
   "type": "screen",
@@ -3318,10 +3318,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Style shown in the app's preview; only Stride was placed on a launcher"
  },
  {
   "type": "screen",
@@ -3330,10 +3330,10 @@
   "platform": "Android",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Applicable earlier automated evidence",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Style shown in the app's preview; only Stride was placed on a launcher"
  },
  {
   "type": "screen",
@@ -3342,10 +3342,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Style shown in the app's preview; only Stride was placed on a launcher"
  },
  {
   "type": "screen",
@@ -3354,10 +3354,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Needs a signed build"
  },
  {
   "type": "screen",
@@ -3390,10 +3390,10 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Needs waiting with the screen off; phone check 7"
  },
  {
   "type": "screen",
@@ -3402,10 +3402,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Needs waiting with the screen off; phone check 7"
  },
  {
   "type": "screen",
@@ -3414,10 +3414,10 @@
   "platform": "Android",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Source inspection only",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "No athlete can reach it"
  },
  {
   "type": "journey",
@@ -3426,7 +3426,7 @@
   "platform": "Android",
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
-  "evidence_20i": "Not needed",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3438,7 +3438,7 @@
   "platform": "iPhone",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3450,7 +3450,7 @@
   "platform": "Android",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3462,7 +3462,7 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3474,7 +3474,7 @@
   "platform": "Android",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3486,7 +3486,7 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3498,7 +3498,7 @@
   "platform": "Android",
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
-  "evidence_20i": "Not needed",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3510,10 +3510,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Partial verification",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Partly walked. iPhone: data was put in place directly, because Apple's file page cannot be driven here"
  },
  {
   "type": "journey",
@@ -3522,7 +3522,7 @@
   "platform": "Android",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3534,7 +3534,7 @@
   "platform": "iPhone",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3546,10 +3546,10 @@
   "platform": "Android",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Partial verification",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Partly walked. Form opened and read on both, not saved: the walker looked for a label that is worded differently"
  },
  {
   "type": "journey",
@@ -3558,10 +3558,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Partial verification",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Partly walked. Form opened and read on both, not saved: the walker looked for a label that is worded differently"
  },
  {
   "type": "journey",
@@ -3570,7 +3570,7 @@
   "platform": "Android",
   "original_evidence": "Partially verified",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3582,7 +3582,7 @@
   "platform": "iPhone",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3594,7 +3594,7 @@
   "platform": "Android",
   "original_evidence": "Automatically verified against production architecture",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3606,10 +3606,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Partial verification",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Partly walked. iPhone: live block and favourite seen, end of the block not"
  },
  {
   "type": "journey",
@@ -3618,10 +3618,10 @@
   "platform": "Android",
   "original_evidence": "Partially verified",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Partial verification",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Partly walked. Logging walked on both; opening a workout and the delete question on Android. The change itself rests on the storage tests of 20C"
  },
  {
   "type": "journey",
@@ -3630,10 +3630,10 @@
   "platform": "iPhone",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Partial verification",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Partly walked. Logging walked on both; opening a workout and the delete question on Android. The change itself rests on the storage tests of 20C"
  },
  {
   "type": "journey",
@@ -3642,7 +3642,7 @@
   "platform": "Android",
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
-  "evidence_20i": "Not needed",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3654,7 +3654,7 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3666,7 +3666,7 @@
   "platform": "Android",
   "original_evidence": "Automatically verified against production architecture",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3678,10 +3678,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Partial verification",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Partly walked. iPhone: goal page used, form not opened"
  },
  {
   "type": "journey",
@@ -3690,7 +3690,7 @@
   "platform": "Android",
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
-  "evidence_20i": "Not needed",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3702,7 +3702,7 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3714,7 +3714,7 @@
   "platform": "Android",
   "original_evidence": "Automatically verified against production architecture",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3726,10 +3726,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Could not be finished. iPhone: the practice workout can never be started"
  },
  {
   "type": "journey",
@@ -3738,10 +3738,10 @@
   "platform": "Android",
   "original_evidence": "Automatically verified against production architecture",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Applicable earlier automated evidence",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Earlier evidence only. Needs a race in the past, which the made-up athlete does not have; real-storage journey test rerun in 20C"
  },
  {
   "type": "journey",
@@ -3750,10 +3750,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Applicable earlier automated evidence",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Earlier evidence only. Needs a race in the past, which the made-up athlete does not have; real-storage journey test rerun in 20C"
  },
  {
   "type": "journey",
@@ -3762,7 +3762,7 @@
   "platform": "Android",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3774,7 +3774,7 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3786,7 +3786,7 @@
   "platform": "Android",
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
-  "evidence_20i": "Not needed",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3798,7 +3798,7 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3810,7 +3810,7 @@
   "platform": "Android",
   "original_evidence": "Partially verified",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3822,7 +3822,7 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3834,7 +3834,7 @@
   "platform": "Android",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3846,7 +3846,7 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3858,7 +3858,7 @@
   "platform": "Android",
   "original_evidence": "Partially verified",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3870,10 +3870,10 @@
   "platform": "iPhone",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Could not be finished. iPhone has no way to do it for runs"
  },
  {
   "type": "journey",
@@ -3882,7 +3882,7 @@
   "platform": "Android",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3894,7 +3894,7 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3906,7 +3906,7 @@
   "platform": "Android",
   "original_evidence": "Interactively verified",
   "needed": "Keep; score if unscored",
-  "evidence_20i": "Not needed",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3918,10 +3918,10 @@
   "platform": "iPhone",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Blocked",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Not possible here. iPhone: Apple's file page cannot be driven, and there is no erase"
  },
  {
   "type": "journey",
@@ -3930,7 +3930,7 @@
   "platform": "Android",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -3942,10 +3942,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Could not be finished. iPhone settings pages unreadable; placing one needs a signed build"
  },
  {
   "type": "journey",
@@ -3954,10 +3954,10 @@
   "platform": "Android",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Applicable earlier automated evidence",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Earlier evidence only. Android: signed update in run 51860018931. iPhone: storage tests"
  },
  {
   "type": "journey",
@@ -3966,10 +3966,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Applicable earlier automated evidence",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Earlier evidence only. Android: signed update in run 51860018931. iPhone: storage tests"
  },
  {
   "type": "journey",
@@ -3978,10 +3978,10 @@
   "platform": "Android",
   "original_evidence": "Blocked by environment or device limitations",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Partial verification",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Partly walked. Made-up readings shown. Real Health Connect and Apple Health need a phone"
  },
  {
   "type": "journey",
@@ -3990,10 +3990,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Partial verification",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Partly walked. Made-up readings shown. Real Health Connect and Apple Health need a phone"
  },
  {
   "type": "journey",
@@ -4002,10 +4002,10 @@
   "platform": "Android",
   "original_evidence": "Automatically verified against production architecture",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Applicable earlier automated evidence",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Earlier evidence only. Simulated in 20E; not walked"
  },
  {
   "type": "journey",
@@ -4014,10 +4014,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Applicable earlier automated evidence",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Earlier evidence only. Simulated in 20E; not walked"
  },
  {
   "type": "journey",
@@ -4026,7 +4026,7 @@
   "platform": "Android",
   "original_evidence": "Partially verified",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4038,7 +4038,7 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4050,10 +4050,10 @@
   "platform": "Android",
   "original_evidence": "Verified using applicable prior evidence",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Partial verification",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Partly walked. Review opened; the file was not sent anywhere"
  },
  {
   "type": "journey",
@@ -4062,10 +4062,10 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Partial verification",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Partly walked. Review opened; the file was not sent anywhere"
  },
  {
   "type": "journey",
@@ -4074,7 +4074,7 @@
   "platform": "Android",
   "original_evidence": "Automatically verified against production architecture",
   "needed": "Check the earlier evidence still applies; open where practical",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4086,7 +4086,7 @@
   "platform": "iPhone",
   "original_evidence": "Source inspected only",
   "needed": "Open, use and look at it",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4098,7 +4098,7 @@
   "platform": "Android",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4110,7 +4110,7 @@
   "platform": "iPhone",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4122,7 +4122,7 @@
   "platform": "Android",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4134,7 +4134,7 @@
   "platform": "iPhone",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4146,7 +4146,7 @@
   "platform": "Android",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4158,7 +4158,7 @@
   "platform": "iPhone",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4170,7 +4170,7 @@
   "platform": "Android",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4182,7 +4182,7 @@
   "platform": "iPhone",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4194,10 +4194,10 @@
   "platform": "Android",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Partial verification",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Too short to photograph; iPhone shows one that never ends (FUNC-04)"
  },
  {
   "type": "state",
@@ -4206,10 +4206,10 @@
   "platform": "iPhone",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Partial verification",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Too short to photograph; iPhone shows one that never ends (FUNC-04)"
  },
  {
   "type": "state",
@@ -4218,10 +4218,10 @@
   "platform": "Android",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Partial verification",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Refused files and failed writes rest on tests; no fault could be caused without changing the app"
  },
  {
   "type": "state",
@@ -4230,10 +4230,10 @@
   "platform": "iPhone",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Partial verification",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "Refused files and failed writes rest on tests; no fault could be caused without changing the app"
  },
  {
   "type": "state",
@@ -4242,7 +4242,7 @@
   "platform": "Android",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4254,7 +4254,7 @@
   "platform": "iPhone",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4266,7 +4266,7 @@
   "platform": "Android",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4278,10 +4278,10 @@
   "platform": "iPhone",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Partial verification",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "The simulator did not show the refused state"
  },
  {
   "type": "state",
@@ -4290,7 +4290,7 @@
   "platform": "Android",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4302,7 +4302,7 @@
   "platform": "iPhone",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4314,7 +4314,7 @@
   "platform": "Android",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4326,7 +4326,7 @@
   "platform": "iPhone",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4338,7 +4338,7 @@
   "platform": "Android",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4350,7 +4350,7 @@
   "platform": "iPhone",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4362,7 +4362,7 @@
   "platform": "Android",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4374,7 +4374,7 @@
   "platform": "iPhone",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4386,10 +4386,10 @@
   "platform": "Android",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Partial verification",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "One strength goal beside several races; two strength goals rest on tests"
  },
  {
   "type": "state",
@@ -4398,10 +4398,10 @@
   "platform": "iPhone",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Partial verification",
   "walks": "",
   "states": "",
-  "remaining": ""
+  "remaining": "One strength goal beside several races; two strength goals rest on tests"
  },
  {
   "type": "state",
@@ -4410,7 +4410,7 @@
   "platform": "Android",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4422,7 +4422,7 @@
   "platform": "iPhone",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4434,7 +4434,7 @@
   "platform": "Android",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4446,7 +4446,7 @@
   "platform": "iPhone",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4458,7 +4458,7 @@
   "platform": "Android",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4470,7 +4470,7 @@
   "platform": "iPhone",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4482,7 +4482,7 @@
   "platform": "Android",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4494,7 +4494,7 @@
   "platform": "iPhone",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4506,7 +4506,7 @@
   "platform": "Android",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4518,7 +4518,7 @@
   "platform": "iPhone",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4530,7 +4530,7 @@
   "platform": "Android",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""
@@ -4542,7 +4542,7 @@
   "platform": "iPhone",
   "original_evidence": "See SYNTHETIC_ATHLETES.md",
   "needed": "Shown on the screens it matters to",
-  "evidence_20i": "Outstanding",
+  "evidence_20i": "Automated native UI interaction with visual evidence",
   "walks": "",
   "states": "",
   "remaining": ""

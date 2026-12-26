@@ -46,8 +46,8 @@ for kind, label in (("screen", "Screens and surfaces"), ("journey", "Journeys"),
         c = [sum(r["evidence_20i"] == k for r in n[p]) for p in n]
         if any(c): o.append(f"| 20I: {'already used by hand before 20I' if k == 'Not needed' else k.lower()} | {c[0]} | {c[1]} |\n")
 for p in ("Android", "iPhone"):
-    left = [r for r in rows if r["platform"] == p and (r["evidence_20i"] in ("Outstanding", "Source inspection only", "Partial verification", "Unverified", "Blocked"))]
-    o.append(f"\n## Not finished, {p} ({len(left)})\n\n| ID | What | 20I | Why |\n| --- | --- | --- | --- |\n")
-    o += [f"| {r['id']} | {r['name']} | {r['evidence_20i']} | {r['remaining'] or 'Not started'} |\n" for r in left]
+    left = [r for r in rows if r["platform"] == p and (r["evidence_20i"] in ("Outstanding", "Source inspection only", "Partial verification", "Unverified", "Blocked", "Applicable earlier automated evidence"))]
+    o.append(f"\n## Not used or not finished in 20I, {p} ({len(left)})\n\n| ID | What | 20I | Why |\n| --- | --- | --- | --- |\n")
+    o += [f"| {r['id']} | {r['name']} | {r['evidence_20i']} | {r['remaining'] or 'NOT EXPLAINED'} |\n" for r in left]
 open(f"{D}/COMPLETION_20I.md", "w").write("".join(o))
 print("".join(o)[:2300])

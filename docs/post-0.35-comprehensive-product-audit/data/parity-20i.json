@@ -111,11 +111,11 @@
  },
  {
   "area": "HYROX",
-  "capability": "Overview, stations, pacing, race day, result",
+  "capability": "Overview, stations, pacing, race day",
   "state": "Same",
   "android": "Works",
   "iphone": "Works",
-  "screens": "S046 S047 S048 S050 S051",
+  "screens": "S046 S047 S048 S050",
   "findings": "",
   "advice": ""
  },
@@ -292,9 +292,9 @@
  {
   "area": "Strength",
   "capability": "Sessions of the active programme",
-  "state": "Missing on iPhone",
-  "android": "Blocks, weeks and dates",
-  "iphone": "Only its name and Stop",
+  "state": "Differs",
+  "android": "On the programme page, with blocks and weeks",
+  "iphone": "Only under Gym now, Planned workouts",
   "screens": "S140",
   "findings": "FUNC-06",
   "advice": "Share the page"
@@ -411,20 +411,20 @@
  },
  {
   "area": "Settings",
-  "capability": "Storage page",
-  "state": "Missing on iPhone",
-  "android": "Shown",
-  "iphone": "Not reached",
+  "capability": "Recording storage",
+  "state": "Differs",
+  "android": "A page of its own",
+  "iphone": "A part of Settings",
   "screens": "S199",
   "findings": "",
-  "advice": "Decide"
+  "advice": ""
  },
  {
   "area": "Settings",
   "capability": "Backup and restore",
-  "state": "Same",
-  "android": "Works",
-  "iphone": "Works",
+  "state": "Platform's own way",
+  "android": "Restored with exact counts",
+  "iphone": "File page opened; restore proven by the release tests only",
   "screens": "S196 S197",
   "findings": "",
   "advice": ""

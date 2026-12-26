@@ -42,6 +42,14 @@ cnt = lambda k, v, L=F: sum(1 for x in L if x[k] == v)
 scored = [x for x in SS if x["overall"] is not None]; top = sorted(scored, key=lambda x: (-x["overall"], x["id"]))
 total = round(sum(x["weight"] * x["score"] for x in SC) / 100)
 def cov(L, p): return ", ".join(f"{sum(1 for x in L if x[p] == s)} {w}" for s, w in (("Interactively verified", "by hand"), ("Automatically verified against production architecture", "by tests on real storage"), ("Partially verified", "partly"), ("Verified using applicable prior evidence", "by earlier evidence"), ("Source inspected only", "source only"), ("Blocked by environment or device limitations", "blocked")) if any(x[p] == s for x in L))
+C20 = load("completion-20i"); P20 = load("parity-20i"); J20 = load("journeys-20i"); S20 = list(csv.DictReader(open(f"{D}/data/screen-scores-20i.csv")))
+def c20(kind, plat, cl): return sum(r["type"] == kind and r["platform"] == plat and r["evidence_20i"] in cl for r in C20)
+rowsof = (("Used in the real app, with pictures", ("Automated native UI interaction with visual evidence", "Not needed")), ("Partly", ("Partial verification",)), ("Earlier tests only", ("Applicable earlier automated evidence",)), ("Source only", ("Source inspection only",)), ("Not possible here", ("Blocked",)))
+cov20 = "| | Android screens | iPhone screens | Android journeys | iPhone journeys |\n|---|---|---|---|---|\n" + "".join(f"| {n} | " + " | ".join(str(c20(k, p, c)) for k in ("screen", "journey") for p in ("Android", "iPhone")) + " |\n" for n, c in rowsof) + "| **In scope** | " + " | ".join(f"**{sum(r['type'] == k and r['platform'] == p for r in C20)}**" for k in ("screen", "journey") for p in ("Android", "iPhone")) + " |"
+tot = {p: [int(x["total"]) for x in S20 if x["platform"] == p and x["total"]] for p in ("Android", "iPhone")}
+sc20 = f"Scored by platform in 20I: {len(tot['Android'])} Android pages with a mean of {sum(tot['Android'])/len(tot['Android']):.0f}, and {len(tot['iPhone'])} iPhone pages with a mean of {sum(tot['iPhone'])/len(tot['iPhone']):.0f}. The iPhone widget pages are the lowest, at 20."
+diff = [x for x in P20 if x["state"].startswith(("Broken", "Missing"))]
+par20 = f"{len(P20)} capabilities were compared; {sum(x['state'] == 'Same' for x in P20)} gave the same result. Faults and gaps:\n\n| What | Android | iPhone | Finding |\n|---|---|---|---|\n" + "".join(f"| {x['capability']} | {x['android']} | {x['iphone']} | {x['findings'] or '–'} |\n" for x in diff) + "\n![HYROX practice: Android ready to start, iPhone waiting for ever](report-assets/parity-practice.jpg)\n\n![Widget settings on Android and iPhone](report-assets/parity-widgets.jpg)\n\nAll rows: [PARITY.md](PARITY.md)."
 R = f"""---
 title: "Race Day Dreams: product audit after 0.35"
 subtitle: "0.35.0-test1, version code 52. December 2026"
@@ -58,8 +66,9 @@ subtitle: "0.35.0-test1, version code 52. December 2026"
 The audit covers the published 0.35.0-test1 and the source it was built from: features, journeys, screens, coaching, data, architecture, performance, security,
 accessibility and competitors. No app code was changed and nothing was fixed. All data was invented.
 
-The published Android app was used by hand on an Android 9 emulator with 26 weeks of synthetic training. Tests used the app's own database code. Coaching was
-simulated over whole seasons. The iPhone side rests on source reading and the 36 simulator tests of the release. **No phone, watch or screen reader was used.**
+20A to 20H used the published Android app by hand on an Android 9 emulator with 26 weeks of synthetic training. Checkpoint 20I then sent an automatic walker through the published Android app
+(Android 15 emulator) and, for the first time, the published iPhone app (iPhone 17 and iPhone SE simulators, iOS 26.5). It pressed, typed, saved and restarted; every picture was looked at. Tests used the
+app's own database code. Coaching was simulated over whole seasons. **No phone, watch or screen reader was used.**
 
 Built and tested commit `a080a7e6a`, release commit `b52f5b550`. Details: [BASELINE_AND_HISTORY.md](BASELINE_AND_HISTORY.md).
 
@@ -71,12 +80,19 @@ Built and tested commit `a080a7e6a`, release commit `b52f5b550`. Details: [BASEL
 | Screens and surfaces | {len(SH)} | {cov(SH,'android_evidence')} | {cov(SH,'iphone_evidence')} |
 | Journeys | {len(J)} | {cov(J,'android_evidence')} | {cov(J,'iphone_evidence')} |
 
-Surfaces include dialogs, widgets and system pages; a few exist on one platform only. About half were read in source only, so this is **not** full hands-on coverage. {len(scored)} have a score.
+The table is the result of 20A to 20H, kept as it was. Surfaces include dialogs, widgets and system pages.
+
+**After checkpoint 20I:**
+
+{cov20}
+
+Automatic use with pictures is not the same as a person using a phone. Every screen that was not opened is listed with its reason in [COMPLETION_20I.md](COMPLETION_20I.md).
 
 # Key findings
 
 {len(F)} findings: {cnt('severity','Critical')} critical, {cnt('severity','High')} high, {cnt('severity','Medium')} medium, {cnt('severity','Low')} low, {cnt('severity','Informational')} for information. Of these, {cnt('classification','Confirmed defect')} are confirmed defects.
 The rest are coaching, usability, accessibility and structural issues, missing features and phone checks. No closed finding was confirmed as broken again.
+{len(F)-41} are new in 20I; every changed severity or text is in `data/findings-changes-20i.csv`.
 
 | Finding | What happens | What to do |
 |---|---|---|
@@ -118,9 +134,15 @@ session. The trouble is naming, and links that open something else.
 
 More: [JOURNEYS.md](JOURNEYS.md), [NAVIGATION.md](NAVIGATION.md), [ENTRY_POINTS.md](ENTRY_POINTS.md).
 
+# Android and iPhone compared
+
+{par20}
+
 # Screens
 
-Mean of {len(scored)} scored pages: {round(sum(x['overall'] for x in scored)/len(scored))}.
+{sc20}
+
+The highest and lowest pages of the first review, on Android:
 
 | Highest | Score | Lowest | Score |
 |---|---|---|---|
@@ -129,7 +151,7 @@ Mean of {len(scored)} scored pages: {round(sum(x['overall'] for x in scored)/len
 
 ![The older programme form, the current one, and its preview with a 14-minute workout for a 45-minute request](report-assets/fig-builders.jpg)
 
-All scores: [SCREENS.md](SCREENS.md). Dashboards, design and forms: [DESIGN.md](DESIGN.md).
+All scores: [SCREENS.md](SCREENS.md) and, by platform, [SCREEN_SCORES_20I.md](SCREEN_SCORES_20I.md). Dashboards, design and forms: [DESIGN.md](DESIGN.md).
 
 # Coaching
 
@@ -140,6 +162,8 @@ All scores: [SCREENS.md](SCREENS.md). Dashboards, design and forms: [DESIGN.md](
 ## Workout length
 
 {part('COACHING.md','## Does a workout fill','## By discipline')}
+
+{part('COACHING.md','### The two programme builders','### Research')}
 
 ## Maturity by discipline
 
@@ -173,6 +197,8 @@ Simulated athletes show how the rules behave, not that people would improve. Res
 
 {part('DESIGN.md','## Accessibility','Guidance used')}
 
+{part('DESIGN.md','## Accessibility and design, checked again','**Proposals')}
+
 ![Largest text with the dark theme](report-assets/fig-large.jpg)
 
 # Competitors
@@ -193,16 +219,16 @@ Checks and finish lines for each: [ROADMAP.md](ROADMAP.md). Every finding in ord
 # Limits of this audit
 
 - No phone, watch or real health data. Speed, battery, GPS and screen readers are unknown.
-- Android 9 emulator only for hands-on work. Android 15 and 16, and iPhone, rest on release tests.
-- About half of the surfaces were read, not opened.
+- An emulator and simulators only. The iPhone file is unsigned, so Apple Health and widgets on a Home Screen could not be tried.
+- 13 Android and 37 iPhone surfaces were not opened or not finished; each has a written reason.
 - Scores are one reviewer's judgement.
-- 23 linked papers could not be opened again.
+- One linked paper of 28 could not be read again.
 - Competitor facts come from their pages, stores and reviews.
 
 # Conclusion
 
 The base is sound: data is safe, the coaching is explained and honest, and one engine serves both phones. What stands between this app and a very good one is not another
-feature. It is one clear way to make a strength programme, links that open the right page, workouts of the length asked for, and proof on a real phone.
+feature. It is an iPhone app where everything works, links that open the right page, one clear way to make a strength programme, workouts of the length asked for, and proof on a real phone.
 """
 def widths(m):
     rows = [[re.sub(r"[*`]|\]\(.*?\)", "", c) for c in l.strip("|").split("|")] for l in m[0].strip().split("\n")]
@@ -247,8 +273,10 @@ def sheet(name, rows, cols):
     for row in w.iter_rows(min_row=2):
         for c in row: c.alignment = Alignment(wrap_text=True, vertical="top")
     w.freeze_panes = "C2"; w.auto_filter.ref = w.dimensions; return w
-w = sheet("Scorecard", SC, ["area", "weight", "score", "score_026", "confidence", "evidence", "held_back_by"]); n = len(SC) + 1
-w.append([]); w.append(["Weighted total", f"=SUM(B2:B{n})", f"=SUMPRODUCT(B2:B{n},C2:C{n})/B{n+2}"]); w.cell(n + 2, 3).number_format = "0"; w.auto_filter.ref = f"A1:G{n}"
+w = sheet("Scorecard", SC, ["area", "weight", "score", "score_20h", "score_026", "confidence", "evidence", "held_back_by", "why_changed"]); n = len(SC) + 1
+w.append([]); w.append(["Weighted total", f"=SUM(B2:B{n})", f"=SUMPRODUCT(B2:B{n},C2:C{n})/B{n+2}"]); w.cell(n + 2, 3).number_format = "0"; w.auto_filter.ref = f"A1:I{n}"
 sheet("Backlog", BL, list(BL[0])); sheet("Findings", F, list(F[0])); sheet("Roadmap", RM, list(RM[0]))
 sheet("Screen scores", SS, [c for c in SS[0]]); sheet("Features", FE, list(FE[0])); sheet("Journeys", J, list(J[0]))
-wb.save("AUDIT_WORKBOOK.xlsx"); print("report built", len(R.split()), "words")
+sheet("20I completion", C20, list(C20[0])); sheet("20I platform scores", S20, list(S20[0])); sheet("20I parity", P20, list(P20[0])); sheet("20I journeys", J20, list(J20[0]))
+with open("data/findings-changes-20i.csv") as fh: ch = list(csv.DictReader(fh))
+sheet("20I finding changes", ch, list(ch[0])); wb.save("AUDIT_WORKBOOK.xlsx"); print("report built", len(R.split()), "words")

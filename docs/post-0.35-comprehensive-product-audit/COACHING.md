@@ -8,7 +8,7 @@ Yes, mostly. The policy documents for 0.33, 0.34 and 0.35 label each rule as evi
 Sources sit in those documents ([strength](../strength-goals-0.33/17A-RESEARCH-AND-ARCHITECTURE.md), [conditioning](../conditioning-0.34/18A-RESEARCH-AND-POLICY.md), [HYROX](../hyrox-0.35/19A-RESEARCH-AND-POLICY.md)); 140 different links were collected. In this audit:
 
 - The current HYROX rulebooks (Singles, Doubles, Relay, Adaptive) are still at the linked addresses.
-- Three MDPI papers opened and match what is claimed. 23 PubMed Central links answered with a robot check, so **their content was not read again**.
+- Three MDPI papers opened and match what is claimed. 23 PubMed Central links answered with a robot check in 20E. In 20I all but one were read in full text elsewhere: see the end.
 - New searches found nothing that contradicts the policies. A July 2026 review of 11 HYROX studies, not peer reviewed, again names running as the strongest factor
   ([Preprints](https://www.preprints.org/manuscript/202607.1912/v1)); a 2025 study of 11 athletes agrees ([Brandt et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC11994925/)).
   Neither supports a specific HYROX taper, and the app does not claim one.
@@ -125,3 +125,26 @@ Mean planned minutes with a full gym ([every length, level, goal and equipment](
 - **Too long at 20 minutes:** intermediate and experienced programme workouts with a full gym take about 27.
 - **Missing choice:** an ordinary Gym Now workout has no 90-minute or custom length.
 - **Conclusion:** COACH-05 stays High, with stronger evidence.
+
+**Seen in the app too.** With body weight only, 75 minutes asked gave about 33 on both platforms; with a full gym, 45. The page says "(75 requested)" but not why. Practice for HYROX asked for 60 and planned
+23 minutes 58 seconds.
+
+### The two programme builders
+
+The same made-up beginner, body weight, 45 minutes, three days, in the published Android app:
+
+| | Older builder | Current builder |
+| --- | --- | --- |
+| Exercises in a workout | 6 to 7 | 4 |
+| Sets of each | 2 to 3 | 1 in the first weeks |
+| Time shown | None | About 14 minutes, later 25 |
+| Reads the running plan, strength goals, favourites, exclusions | Yes | Yes |
+| Reads the HYROX race | No | Yes |
+| Offered on iPhone | No | Yes |
+
+One is too full to know its length and the other too short for what was asked. Joining them (ARCH-02) and fixing the length (COACH-05) belong in the same release. Neither fills in the form from recorded training (UX-11).
+
+### Research
+
+27 of the 28 linked PubMed Central papers were opened and read in full text, through an open copy of the same articles. Nothing in them contradicts the app's policies. One could not be found there:
+PMC9362893, on climbing recovery, which supports only a note that is already labelled as weak evidence.

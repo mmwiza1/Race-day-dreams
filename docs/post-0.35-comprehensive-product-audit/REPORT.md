@@ -5,32 +5,34 @@ subtitle: "0.35.0-test1, version code 52. December 2026"
 
 # Executive summary
 
-Race Day Dreams 0.35 is a good product with an unusually wide reach. It scores **about 78 of 100**. Its strongest parts are keeping data safe, privacy, analytics and
-explaining its advice. Its weakest is finding your way through strength training, where the pieces were built at different times.
+Race Day Dreams 0.35 is a good product with an unusually wide reach. After using both apps it scores **about 76 of 100**; the first part of this audit, mostly on Android, gave 78. The app did not
+change: the difference is what the iPhone version showed when it was used for the first time. The strongest parts are keeping data safe, privacy, analytics and explaining its advice.
 
 **No critical problem was found.** No data loss, no security hole and nothing unsafe that needs action today.
 
 ### What matters most
 
-1. **Calendar and Plan open the wrong page for gym days on Android.** A planned workout, and a finished one, both open an empty form for logging a past workout (NAV-01, NAV-05).
-2. **There are two programme builders, and "Create programme" on the Android Strength tab opens the old one.** It writes six weeks and ignores HYROX and your other races.
-   The better one is five taps away (FUNC-02, ARCH-02).
-3. **Workouts ignore longer times.** Ask for 45 or 90 minutes as a beginner and you get about 21 either way. Experienced athletes get at most 55 (COACH-05).
-4. **Long, busy seasons need better advice.** In the simulated season with three half marathons and a HYROX, all four races were handled, but there were 127 days without a
-   rest day and no warning, and the biggest running week came less than two weeks before the last race (COACH-01, COACH-02).
-5. **It is still unproven on a phone.** Health Connect on the Galaxy S24, long recordings with a locked screen, battery and screen readers need your hands (REL-01, REL-02).
+1. **Three parts of the iPhone app do not work.** A HYROX practice workout can never be started (FUNC-04). The two widget settings pages draw every line on top of the others (FUNC-05). Choosing a race
+   first leads to an empty page and a form set to General Fitness (UX-08).
+2. **Gym days open the wrong page.** On Android, Calendar and Plan open an empty form (NAV-01, NAV-05). On iPhone, a finished workout opened from Plan is a blank page.
+3. **There are two programme builders, and Android offers the old one first** (FUNC-02, ARCH-02). For the same person they write very different workouts.
+4. **Workouts ignore longer times.** A beginner who asks a programme for 45 or 90 minutes gets about 21 either way (COACH-05).
+5. **Daily actions are missing on iPhone.** A planned run cannot be moved or skipped (FUNC-07), and the app cannot erase its data (PRIV-01).
+6. **It is still unproven on a phone.** Health data, long recordings with a locked screen, battery and screen readers need your hands (REL-01, REL-02).
+
+Long, busy seasons also need better advice: the simulated season had 127 days without a rest day and no word about it (COACH-01).
 
 ### What to keep
 
-One coaching engine for both phones. Plans change only when the athlete accepts. Reasons in plain words. No account, no ads, everything on the device. Four synthetic histories,
-up to five years, came back whole from a backup.
+One coaching engine for both phones; the shared pages behaved the same on both. Plans change only when the athlete accepts. Live workouts, runs and climbs survived the app being closed. Reasons in plain
+words. No account, no ads, everything on the device. A five-year history came back whole from a backup.
 
 ### What to do next
 
-Start with a small release that makes every link open the right page. Then merge the two programme builders and fix workout length in one larger release. Season coaching, shared
-forms and code clean-up follow. **No new sport or big feature is recommended until those are done.** Simpler will help athletes more than larger.
+First a repair release: every link opens what it names, and nothing the app offers is unusable. Then a release that gives iPhone the actions only Android has. After that, one programme builder that keeps to
+the time asked for. **No new sport or big feature is recommended until those are done.**
 
-Meanwhile, the eleven short phone checks in [DEVICE_CHECKLIST.md](DEVICE_CHECKLIST.md) would answer the biggest open questions.
+Meanwhile, the short phone checks in [DEVICE_CHECKLIST.md](DEVICE_CHECKLIST.md) would answer the biggest open questions.
 
 ![Scores by area. One reviewer's judgement, to about five points either way.](report-assets/scores.png)
 
@@ -39,8 +41,9 @@ Meanwhile, the eleven short phone checks in [DEVICE_CHECKLIST.md](DEVICE_CHECKLI
 The audit covers the published 0.35.0-test1 and the source it was built from: features, journeys, screens, coaching, data, architecture, performance, security,
 accessibility and competitors. No app code was changed and nothing was fixed. All data was invented.
 
-The published Android app was used by hand on an Android 9 emulator with 26 weeks of synthetic training. Tests used the app's own database code. Coaching was
-simulated over whole seasons. The iPhone side rests on source reading and the 36 simulator tests of the release. **No phone, watch or screen reader was used.**
+20A to 20H used the published Android app by hand on an Android 9 emulator with 26 weeks of synthetic training. Checkpoint 20I then sent an automatic walker through the published Android app
+(Android 15 emulator) and, for the first time, the published iPhone app (iPhone 17 and iPhone SE simulators, iOS 26.5). It pressed, typed, saved and restarted; every picture was looked at. Tests used the
+app's own database code. Coaching was simulated over whole seasons. **No phone, watch or screen reader was used.**
 
 Built and tested commit `a080a7e6a`, release commit `b52f5b550`. Details: [BASELINE_AND_HISTORY.md](BASELINE_AND_HISTORY.md).
 
@@ -52,21 +55,38 @@ Built and tested commit `a080a7e6a`, release commit `b52f5b550`. Details: [BASEL
 | Screens and surfaces | 145 | 39 by hand, 31 by earlier evidence, 74 source only | 26 by earlier evidence, 115 source only |
 | Journeys | 28 | 6 by hand, 6 by tests on real storage, 5 partly, 10 by earlier evidence, 1 blocked | 6 by earlier evidence, 22 source only |
 
-Surfaces include dialogs, widgets and system pages; a few exist on one platform only. About half were read in source only, so this is **not** full hands-on coverage. 66 have a score.
+The table is the result of 20A to 20H, kept as it was. Surfaces include dialogs, widgets and system pages.
+
+**After checkpoint 20I:**
+
+| | Android screens | iPhone screens | Android journeys | iPhone journeys |
+|-------------------------------------|-----------------|----------------|------------------|-----------------|
+| Used in the real app, with pictures | 131 | 104 | 21 | 17 |
+| Partly | 0 | 1 | 4 | 7 |
+| Earlier tests only | 4 | 2 | 3 | 3 |
+| Source only | 9 | 34 | 0 | 0 |
+| Not possible here | 0 | 0 | 0 | 1 |
+| **In scope** | **144** | **141** | **28** | **28** |
+
+Automatic use with pictures is not the same as a person using a phone. Every screen that was not opened is listed with its reason in [COMPLETION_20I.md](COMPLETION_20I.md).
 
 # Key findings
 
-41 findings: 0 critical, 6 high, 17 medium, 17 low, 1 for information. Of these, 6 are confirmed defects.
+65 findings: 0 critical, 9 high, 27 medium, 28 low, 1 for information. Of these, 13 are confirmed defects.
 The rest are coaching, usability, accessibility and structural issues, missing features and phone checks. No closed finding was confirmed as broken again.
+24 are new in 20I; every changed severity or text is in `data/findings-changes-20i.csv`.
 
 | Finding | What happens | What to do |
 |------------------------------------------------------------|------------------------------------------------------------|------------------------------------------------------------|
 | **ARCH-02** Two programme generators and two programme types are both live | Defects return in one path after being fixed in the other; every new feature costs twice or misses one path | Convert old programmes into the current type once, keep the originals for history, and delete the old generator and its screens. |
 | **COACH-05** Programmes largely ignore longer session lengths | The first programme looks broken to a beginner who asked for 45 minutes, and an experienced athlete is under-served | Fill towards the asked time within safe weekly sets for the level (more exercises, warm-up, longer rest, optional conditioning), and say plainly when the app chooses to stay shorter. |
 | **FUNC-02** On Android, "Create programme" on the Strength tab opens the old six-week generator | An athlete with a HYROX or several races can end up with a programme that ignores them, depending on which button they pressed | Send every "create" button to the current generator. Keep old programmes readable, then retire the old generator. |
+| **FUNC-04** On iPhone, a HYROX practice workout can never be started from Practice | The main training feature of 0.35 ends in a dead page on iPhone. | Refresh when the builder opens on both platforms; add a test that starts from Practice with a new coordinator. |
+| **FUNC-05** On iPhone, the widget settings are drawn on top of each other and cannot be used | Widget choice, a feature of 0.31, does not work on iPhone. | Wrap both pages in the shared scrolling page; add a layout test that presses each row. |
 | **NAV-01** Opening a planned gym workout from Calendar gives an empty past-workout form | An athlete cannot start their plan from the calendar, and may log the wrong workout on the wrong day | Use one shared route for planned strength on both platforms, look in both programmes, and add a test for each. Fall back to the form only for a past day with no plan. |
 | **REL-01** Health connections have not been proven on phones | The most personal data path is unproven | Do checks 2 to 6 of the device checklist and keep a diagnostics file. |
 | **REL-02** Recording, timers, notifications, widgets and battery have not been proven on phones | A lost long run is the worst failure this app could have | Do checks 7, 8 and 12 to 16 of the device checklist. |
+| **UX-08** On iPhone, choosing "Train for a race" leads to an empty Plan page and a form set to general fitness | A new runner's first minute on iPhone does not match their answer. | Use the shared goal steps on iPhone and carry the first choice into them. |
 
 ![Left: Monday's planned gym day in Calendar. Middle: what opens on Android. Right: the session list that should have been used.](report-assets/fig-calendar.jpg)
 
@@ -74,30 +94,30 @@ All findings with steps, evidence and source lines: [FINDINGS.md](FINDINGS.md).
 
 # Product maturity
 
-Weighted total **78 of 100**. Weights were fixed before scoring.
+Weighted total **76 of 100**. Weights were fixed before scoring.
 
 | Area | Score | 0.26 | Confidence | Held back by |
 |---------------------|--------|-------|-------------|------------------------------------------------------------|
-| Running | 78 | 70 | High | Long preparations plateau; last weeks of a long season (COACH-02, COACH-03) |
-| Strength | 74 | 69 | High | Two builders; workouts far shorter than asked (FUNC-02, COACH-05) |
-| Conditioning | 78 | – | Medium | Not repeated by hand here |
-| Bouldering | 74 | 70 | Medium | Tracks well, coaches little |
-| HYROX | 78 | – | Medium | Not a first goal; short runs in workouts (FUNC-01, COACH-04) |
+| Running | 76 | 70 | High | iPhone cannot move or skip a planned run (FUNC-07); long plans plateau (COACH-02, COACH-03) |
+| Strength | 72 | 69 | High | Two builders; workouts far shorter than asked (FUNC-02, COACH-05); forms ignore history (UX-11) |
+| Conditioning | 78 | – | High | Two places to log during a circuit |
+| Bouldering | 76 | 70 | High | Tracks well, coaches little |
+| HYROX | 70 | – | High | Practice workout never starts on iPhone, and is refused once on Android (FUNC-04); not a first goal (FUNC-01) |
 | Health intelligence | 68 | – | Low | Never proven on a phone (REL-01) |
 | Hybrid coaching | 74 | 62 | High | No word about rest days (COACH-01) |
-| Analytics | 84 | 84 | High | Pre-plan runs counted (DATA-01) |
-| User experience | 76 | 70 | Medium | Programme pages; names (UX-03) |
-| Navigation | 66 | – | High | Wrong pages from Calendar, Plan and Strength (NAV-01, NAV-04, NAV-05) |
-| Accessibility | 74 | 66 | Medium | Form errors; no screen reader used (ACC-02) |
-| Visual consistency | 80 | 78 | High | Older goal set-up; strength headers (ARCH-01, UI-05) |
+| Analytics | 82 | 84 | High | Effort shown as missing when it was recorded (DATA-02) |
+| User experience | 73 | 70 | High | iPhone race start (UX-08); Programme pages (UX-03); hard words (UX-10) |
+| Navigation | 61 | – | High | Wrong or blank pages from Calendar and Plan (NAV-01, NAV-05); Plan ignores gym programmes (NAV-06) |
+| Accessibility | 68 | 66 | Medium | Boxes and rows without names (ACC-05, ACC-06); form errors (ACC-02); no screen reader used |
+| Visual consistency | 75 | 78 | High | iPhone widget pages unreadable (FUNC-05); older goal set-up (ARCH-01) |
 | Data integrity | 90 | 84 | High | Nothing serious found |
-| Architecture | 74 | 70 | High | Duplicate builders and storage rules (ARCH-02, ARCH-03) |
+| Architecture | 73 | 70 | High | Duplicate builders and storage rules (ARCH-02, ARCH-03); iPhone has its own copies of pages |
 | Performance | 82 | 80 | Low | No phone timings |
 | Security | 86 | 80 | Medium | One low-rated library notice (SEC-01) |
-| Privacy | 90 | 80 | High | Nothing serious found |
-| Android maturity | 74 | 78 | Medium | Routes that differ from iPhone; phone checks open |
-| iOS maturity | 62 | 64 | Low | Unsigned; never on a phone |
-| Release engineering | 86 | 78 | High | Three unstable tests (REL-03) |
+| Privacy | 85 | 80 | High | iPhone cannot erase its data from inside the app (PRIV-01) |
+| Android maturity | 76 | 78 | High | Links to wrong pages; phone checks open |
+| iOS maturity | 55 | 64 | High | Three serious faults (FUNC-04, FUNC-05, UX-08) and missing pages; unsigned; never on a phone |
+| Release engineering | 85 | 78 | High | Three unstable tests (REL-03); one test hides FUNC-04 |
 
 Notes on comparing with 0.26 are in [SCORECARD.md](SCORECARD.md).
 
@@ -137,9 +157,34 @@ session. The trouble is naming, and links that open something else.
 
 More: [JOURNEYS.md](JOURNEYS.md), [NAVIGATION.md](NAVIGATION.md), [ENTRY_POINTS.md](ENTRY_POINTS.md).
 
+# Android and iPhone compared
+
+48 capabilities were compared; 18 gave the same result. Faults and gaps:
+
+| What | Android | iPhone | Finding |
+|----------------------------------------------------------|----------------------------------|---------------------------------------|-----------------|
+| Planned run: move, skip, log by hand, choose a recording | All present | Start only | FUNC-07 |
+| Finished gym workout opened from Plan | Empty log form | Blank page | NAV-05 |
+| Practice workout | Refused once, then starts | Never starts | FUNC-04 |
+| Planned gym day | Opens a log form | Opens the session | NAV-01 |
+| Combined workout and run history | One list with filters | Calendar list only | – |
+| Earlier best saved with an empty box | Programming message | "Choose an exercise." | UI-06 |
+| Widgets pages | Clear, with preview | Everything drawn on top of everything | FUNC-05 |
+| Reminders | Runs only | None | – |
+| Safety advice | Shown | Title only | DOC-01 |
+| Erase all data | Works; message leaves things out | "Unavailable" | PRIV-01 PRIV-02 |
+
+![HYROX practice: Android ready to start, iPhone waiting for ever](report-assets/parity-practice.jpg)
+
+![Widget settings on Android and iPhone](report-assets/parity-widgets.jpg)
+
+All rows: [PARITY.md](PARITY.md).
+
 # Screens
 
-Mean of 66 scored pages: 81.
+Scored by platform in 20I: 131 Android pages with a mean of 81, and 104 iPhone pages with a mean of 79. The iPhone widget pages are the lowest, at 20.
+
+The highest and lowest pages of the first review, on Android:
 
 | Highest | Score | Lowest | Score |
 |---------------------------|--------|----------------------------------|--------|
@@ -155,7 +200,7 @@ Mean of 66 scored pages: 81.
 
 ![The older programme form, the current one, and its preview with a 14-minute workout for a 45-minute request](report-assets/fig-builders.jpg)
 
-All scores: [SCREENS.md](SCREENS.md). Dashboards, design and forms: [DESIGN.md](DESIGN.md).
+All scores: [SCREENS.md](SCREENS.md) and, by platform, [SCREEN_SCORES_20I.md](SCREEN_SCORES_20I.md). Dashboards, design and forms: [DESIGN.md](DESIGN.md).
 
 # Coaching
 
@@ -183,6 +228,19 @@ No, for 45 minutes and more (COACH-05). Mean planned minutes over a 12-week prog
 | Full gym, experienced | 27 | 52 | 55 | 55 |
 
 A short beginner workout can be right. Asking for a time and then not using it, without a word, is not. It is the other side of an earlier finding (PA26-002), when workouts ran over.
+
+The same made-up beginner, body weight, 45 minutes, three days, in the published Android app:
+
+| | Older builder | Current builder |
+|------------------------------------------------------------|---------------|----------------------------|
+| Exercises in a workout | 6 to 7 | 4 |
+| Sets of each | 2 to 3 | 1 in the first weeks |
+| Time shown | None | About 14 minutes, later 25 |
+| Reads the running plan, strength goals, favourites, exclusions | Yes | Yes |
+| Reads the HYROX race | No | Yes |
+| Offered on iPhone | No | Yes |
+
+One is too full to know its length and the other too short for what was asked. Joining them (ARCH-02) and fixing the length (COACH-05) belong in the same release. Neither fills in the form from recorded training (UX-11).
 
 ## Maturity by discipline
 
@@ -276,6 +334,21 @@ an athlete with a second-by-second trace for every run will have a much larger f
 
 A person using TalkBack and VoiceOver on a phone is still needed: reading order, the live workout, timers and charts first.
 
+Android 15 emulator, iPhone 17 and iPhone SE simulators, published app. **Still no screen reader:** neither TalkBack nor VoiceOver was run.
+
+| Check | Android | iPhone |
+|--------------------------------------------|------------------------------------------------------------|------------------------------------------------------------|
+| Names for controls | Boxes for weight and repetitions have none while empty (ACC-05) | Apple's own audit reports an element without a description on 104 of 569 audited pictures; many list rows are plain text beside a nameless button (ACC-06). Some of these are pictures and headings that need no name |
+| Touch size | As above in 20D | Apple's audit marks 94 of 569 pictures. Many are rows cut by the page edge, so this is a list to look through, not 94 faults |
+| Contrast | As above in 20D | No clear failure; 9 close calls on 6 pictures |
+| Largest text | Five main tabs and Settings: nothing lost. Bouldering, the last Progress tab, slides off the edge without a hint | The same |
+| Dark theme | Main pages readable | The same |
+| Small screen | Not tried | iPhone SE: first-start, gym and climbing pages fit. One heading breaks inside a word; the fixed links in Gym now take about 200 points (UI-07, UI-08) |
+| Sideways, outside keyboard, reduced motion | Not tested | Not tested |
+
+**Consistency.** The shared pages look the same on both. What stands out: programme pages with a different button colour (UI-05), choices that touch each other when they wrap (UI-08), three or more
+date styles on iPhone (UI-10), and hard words such as "prescription", "evidence" and "retained" on pages meant for everyone (UX-10).
+
 ![Largest text with the dark theme](report-assets/fig-large.jpg)
 
 # Competitors
@@ -298,11 +371,12 @@ No competitor was used by hand. Table, prices and sources: [COMPETITORS.md](COMP
 Proposals only. Nothing has been started and the version numbers are suggestions. Sizes: S small, M medium, L large.
 
 | Release | Aim | Findings | Size | Risk |
-|----------------------------|------------------------------------------------------------|------------------------------------------------------------|-------|---------------------------------------------------|
-| **0.35.1** Open the right page | Every link to a gym session or workout opens that session or workout. | NAV-01, NAV-05, NAV-04, FUNC-02, UX-06, UX-07, UX-01, FUNC-01 | S | Low: routes and wording |
-| **0.36** One programme builder | One way to make a programme, with workouts of the length asked for. | ARCH-02, COACH-05, UX-05, UX-03, UX-04, UI-05, COACH-06 | L | High: existing older programmes must keep working |
+|---------------------------------------------------|------------------------------------------------------------|------------------------------------------------------------|-------|-----------------------------------------------------------|
+| **0.35.1** Open the right page, and repair the iPhone | Every link opens what it names, and nothing the app offers is unusable. | FUNC-04, FUNC-05, UX-08, NAV-01, NAV-05, NAV-04, NAV-06, FUNC-02, FUNC-01, DOC-01, ACC-05, DATA-02, UI-06, UX-01, UX-06, UX-07 | M | Low to medium: routes, page frames and one start-up state |
+| **0.35.2** iPhone catches up | Daily actions that only Android has. | FUNC-07, FUNC-06, PRIV-01, PRIV-02, NAV-07, NAV-08, ACC-06, UI-07, UI-09, UI-10 | M | Medium: erasing data must be complete and must ask first |
+| **0.36** One programme builder | One way to make a programme, with workouts of the length asked for. | ARCH-02, COACH-05, UX-05, UX-03, UX-04, UI-05, COACH-06, UX-11 | L | High: existing older programmes must keep working |
 | **0.37** Season coaching | Better long seasons. | COACH-01, COACH-02, COACH-03, COACH-04, DATA-01, UX-02, NAV-03 | M | Medium: changes training advice |
-| **0.38** One set of forms | Same fields everywhere, with errors a screen reader can find. | ACC-02, ARCH-01, ACC-01, ACC-04, UI-04, NAV-02, ACC-03, UI-01, UI-02, UI-03 | M | Medium: onboarding changes |
+| **0.38** One set of forms | Same fields everywhere, with errors a screen reader can find. | ACC-02, ARCH-01, ACC-01, ACC-04, UI-04, NAV-02, ACC-03, UI-01, UI-02, UI-03, UI-08, UX-09, UX-10, UX-12, DATA-03 | M | Medium: onboarding changes |
 | **0.39** Tidy foundations | Less duplicated code. | ARCH-03, ARCH-04, ARCH-05, SEC-01, REL-03 | L | Medium: storage code |
 | **Later** Owner decisions | Choose what is worth adding. | INT-01, FUNC-03 | L | Not assessed |
 
@@ -311,13 +385,13 @@ Checks and finish lines for each: [ROADMAP.md](ROADMAP.md). Every finding in ord
 # Limits of this audit
 
 - No phone, watch or real health data. Speed, battery, GPS and screen readers are unknown.
-- Android 9 emulator only for hands-on work. Android 15 and 16, and iPhone, rest on release tests.
-- About half of the surfaces were read, not opened.
+- An emulator and simulators only. The iPhone file is unsigned, so Apple Health and widgets on a Home Screen could not be tried.
+- 13 Android and 37 iPhone surfaces were not opened or not finished; each has a written reason.
 - Scores are one reviewer's judgement.
-- 23 linked papers could not be opened again.
+- One linked paper of 28 could not be read again.
 - Competitor facts come from their pages, stores and reviews.
 
 # Conclusion
 
 The base is sound: data is safe, the coaching is explained and honest, and one engine serves both phones. What stands between this app and a very good one is not another
-feature. It is one clear way to make a strength programme, links that open the right page, workouts of the length asked for, and proof on a real phone.
+feature. It is an iPhone app where everything works, links that open the right page, one clear way to make a strength programme, workouts of the length asked for, and proof on a real phone.

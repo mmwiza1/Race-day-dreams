@@ -10,7 +10,7 @@ Plan,"Planned run: move, skip, log by hand, choose a recording",Missing on iPhon
 Plan,Finished gym workout opened from Plan,Broken on one,Empty log form,Blank page,S133,NAV-05,Open the workout
 Races,"Season, race form, conflicts, removal, race day",Same,Works,Works,S040 S041 S043 S044,,
 Races,Start of a race recording,Differs,Names the race,General heading,S070,,Name the race
-HYROX,"Overview, stations, pacing, race day, result",Same,Works,Works,S046 S047 S048 S050 S051,,
+HYROX,"Overview, stations, pacing, race day",Same,Works,Works,S046 S047 S048 S050,,
 HYROX,Practice workout,Broken on one,"Refused once, then starts",Never starts,S049 S124 S117,FUNC-04,Load before opening
 Running,Record page,Differs,Choices in groups,"Flat list, location first",S060 S062,,Use the groups
 Running,"GPS run: pace, pause, finish, discard, recovery",Same,Works,Works,S064 S065 S066 S067,,
@@ -28,7 +28,7 @@ Strength,Log a past workout,Differs,Extra page first; asks before leaving,Opens 
 Strength,Exercise picker,Differs,Name and muscle,Name twice,S118 S128,UI-07,Pass the full text
 Strength,"New programme form, preview, activation",Same,"Works, after an extra page","Works, opens at once",S141 S142 S145,COACH-05 UX-11,
 Strength,Older programme form,Differs,Still offered first in several places,Not offered,S140 S141,FUNC-02 ARCH-02,Remove its entries
-Strength,Sessions of the active programme,Missing on iPhone,"Blocks, weeks and dates",Only its name and Stop,S140,FUNC-06,Share the page
+Strength,Sessions of the active programme,Differs,"On the programme page, with blocks and weeks","Only under Gym now, Planned workouts",S140,FUNC-06,Share the page
 Strength,"Goals, bests, trends, recovery",Same,Works,Works,S150 S151 S153 S154 S157,DATA-02,
 Strength,Earlier best saved with an empty box,Broken on one,Programming message,"""Choose an exercise.""",S152,UI-06,Follow iPhone
 Strength,"Library, guide, custom, exclude, routines",Same,Works,Works; two ways back,S160 S161 S162 S163 S165 S166,UI-07,
@@ -40,8 +40,8 @@ Settings,Widgets pages,Broken on one,"Clear, with preview",Everything drawn on t
 Settings,Reminders,Missing on iPhone,Runs only,None,S193,,Decide
 Settings,Safety advice,Missing on iPhone,Shown,Title only,S201,DOC-01,Show it
 Settings,Erase all data,Missing on iPhone,Works; message leaves things out,"""Unavailable""",S200,PRIV-01 PRIV-02,Add it
-Settings,Storage page,Missing on iPhone,Shown,Not reached,S199,,Decide
-Settings,Backup and restore,Same,Works,Works,S196 S197,,
+Settings,Recording storage,Differs,A page of its own,A part of Settings,S199,,
+Settings,Backup and restore,Platform's own way,Restored with exact counts,File page opened; restore proven by the release tests only,S196 S197,,
 Whole app,Page name in the top bar,Differs,Always the app's name,The page's name,S010,NAV-02,Follow iPhone
 Whole app,Names for screen readers,Differs,Set boxes without a name,Many rows without a name,S114 S190,ACC-05 ACC-06,Fix each
 Whole app,Dates,Differs,One style,Three or more styles,S010 S030 S130,UI-10,One style

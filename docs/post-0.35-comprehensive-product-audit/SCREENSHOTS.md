@@ -1,7 +1,7 @@
 # Screenshot index
 
 114 pictures from this audit, full size, in `screenshots/`: Android 9 emulator, published app, invented data. 60 earlier pictures are linked, not copied.
-No iPhone pictures were taken in this audit. The same list is in `data/screenshots.csv`.
+These are from 20A to 20H. Pictures from 20I, with iPhone, are in [SCREENSHOTS_20I.md](SCREENSHOTS_20I.md). The same list is in `data/screenshots.csv`.
 
 | Picture | Screens | Journeys | Text, theme | From |
 |---|---|---|---|---|

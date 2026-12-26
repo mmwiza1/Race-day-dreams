@@ -95,6 +95,11 @@ f("ACC-06", "On iPhone, many rows are read as plain text beside a button without
   "data/a11y-20i.json; tree of the settings picture", "SharedActionGroups.kt:56", "The row joins its texts inside the button instead of on it, so iPhone sees two things.",
   "VoiceOver users hear text that does not sound pressable. VoiceOver itself was not run.", "Join the texts on the button itself; test the tree on iPhone.", "S", "None", "Medium", SEEN)
 
+f("DATA-03", "On Android, any positive body weight is accepted, and a measurement is deleted without a question", "Usability issue", "Low", "Android", "Body weight", "S100", "J24",
+  "None", "Add 900 kg; press Delete beside a measurement", "A check for unlikely values and a question before deleting, as elsewhere in the app", "The form only refuses zero, negative numbers and text. Delete acts at once.",
+  "Read in the source; not pressed, because the walker did not reach the form", "ReviewAndWeightScreens.kt:84 and :87", "An older page from before the shared form rules.",
+  "A slip spoils the weight chart and the healthy range until it is noticed.", "Ask when a weight is far from the last one or outside 30 to 300 kg; ask before deleting.", "S", "None", "Medium", "Source inspected only")
+
 RUNS = "Checkpoint 20I used the app itself"
 change("UX-02", RUNS + ": Home shows the same untrue message after 26 weeks and after five years of training, on both platforms.", severity="Medium",
   title="Home and the weekly review say \"Still learning your training\" however much is recorded, unless there is a running plan",
@@ -112,3 +117,7 @@ change("ACC-04", RUNS + ": two more tabs are cut on iPhone.", actual="\"Month\" 
 change("NAV-05", RUNS + ": the same link fails on iPhone in a different way.", platforms="Both", title="Opening a recorded gym workout from Plan gives an empty form on Android and a blank page on iPhone",
   actual="Android: \"Planned strength, 21 December 2026. Log what you actually did\" with an empty Back Squat form. iPhone: a page with only \"Planned strength\" and the date.",
   evidence="Screenshots plan-1, plan-2; 20I picture gym-detail on both platforms (runs 51948764204)")
+RUNQ = "20I run 51951362213, iPhone: Gym now > Start planned workout lists every session with its date and exercises."
+change("FUNC-06", RUNQ, severity="Low", title="On iPhone, the programme page does not show the programme's sessions; they are only under Gym now",
+  classification="Usability issue", actual="Strength > Gym programme shows only \"Preserved programme identity\" and \"Stop programming\". The list exists at Gym now > Start planned workout, without blocks or weeks.",
+  impact="The programme looks empty on the page named after it.")

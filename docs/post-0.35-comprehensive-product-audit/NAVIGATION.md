@@ -1,7 +1,7 @@
 # Navigation (checkpoint 20B)
 
 Taken from the published source (`app/src/main/java/org/racedaydreams/coach/navigation/`, 64 destinations) and checked against the running
-Android app where screenshots exist. iPhone uses its own typed routes (`IosScreens.kt`) to the same shared screens; its maps are from source only.
+Android app where screenshots exist. iPhone uses its own typed routes (`IosScreens.kt`) to the same shared screens; its maps were drawn from source and then walked in 20I (see the end).
 
 ## Overall
 
@@ -110,3 +110,35 @@ Every screen's route is in the *route* column of [`data/screens.csv`](data/scree
 | Where do I start? | Home covers run, gym and climb. Good. |
 
 A sixth tab is not recommended. Renaming Plan to "Running plan", or making it cover all sports, would remove the overlap. See NAV findings.
+
+## Walked in 20I
+
+The same destination was opened from every entry the app offers, on both platforms.
+
+| Destination | From | Android | iPhone |
+|---|---|---|---|
+| Planned gym workout | Home, Strength, Gym now | Opens it | Opens it |
+| Planned gym workout | Calendar | **Empty log form (NAV-01)** | Opens it, by route test; the day did not open for the walker |
+| Finished gym workout | Strength, Progress | Opens it | Opens it |
+| Finished gym workout | Plan | **Empty log form (NAV-05)** | **Blank page (NAV-05)** |
+| Finished gym workout | Calendar | **Does not open (NAV-07)** | **Does not open (NAV-07)** |
+| Finished run | Calendar | Opens it | Opens it |
+| Finished run | Plan | **Does not open (NAV-07)** | **Does not open (NAV-07)** |
+| Unfinished workout | Home, Gym now | Offered | Offered |
+| Unfinished workout | Strength | **Not mentioned (NAV-08)** | **Not mentioned (NAV-08)** |
+| Active gym programme | Strength, Home, Calendar | Shown | Shown |
+| Active gym programme | Plan | **Not mentioned (NAV-06)** | **Not mentioned (NAV-06)** |
+| HYROX practice workout | HYROX page | Refused once, then opens (FUNC-04) | **Never usable (FUNC-04)** |
+| Race set-up | First start | Guided steps | **Empty Plan page (UX-08)** |
+
+Back always returned to the page before. On iPhone, exercise and workout-builder pages offer two ways back, one above the other (UI-07).
+
+```mermaid
+flowchart LR
+  subgraph iPhone now
+    A[First start: train for a race] --> B[Empty Plan page] --> C[Edit goal and routine] --> D[Long form set to General Fitness]
+  end
+  subgraph Proposed, not built
+    E[First start: train for a race] --> F[Your running] --> G[Race, approach, week] --> H[Verdict and first week]
+  end
+```
