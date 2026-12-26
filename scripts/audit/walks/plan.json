@@ -1,10 +1,15 @@
 {
- "ios": [],
- "android": [
+ "ios": [
   {
-   "name": "run7",
-   "api": 35,
-   "walks": "seed planned androidrun"
+   "name": "o",
+   "device": "iPhone-17",
+   "walks": "planned last"
+  },
+  {
+   "name": "p",
+   "device": "iPhone-17",
+   "walks": "live lengths lengths-gym"
   }
- ]
+ ],
+ "android": []
 }

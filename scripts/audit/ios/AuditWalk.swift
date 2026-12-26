@@ -124,6 +124,11 @@ final class AuditWalk: XCTestCase {
         }
     }
 
+    /// Typing without a focused box ends the whole test, so ask first.
+    private var focused: Bool {
+        app.descendants(matching: .any).matching(NSPredicate(format: "hasKeyboardFocus == true")).firstMatch.exists
+    }
+
     private func run(_ step: String) throws {
         let parts = step.split(separator: ":", maxSplits: 1).map(String.init)
         let c = parts[0], a = parts.count > 1 ? parts[1] : ""
@@ -150,14 +155,21 @@ final class AuditWalk: XCTestCase {
                 let bars = nodes().filter { $0.type == 21 || $0.type == 22 }.map(\.frame)
                 let f = nodes().filter { n in [49, 50, 52].contains(n.type) && n.frame.height > 20 && n.frame.midY > 60
                     && n.frame.midY < size.height - 40 && !bars.contains { $0.contains(CGPoint(x: n.frame.midX, y: n.frame.midY)) } }
-                if f.count >= Int(a)! { let r = f[Int(a)! - 1].frame; at(r.midX, r.midY).tap(); usleep(900_000); return }
+                if f.count >= Int(a)! { let r = f[Int(a)! - 1].frame; at(r.midX, r.midY).tap(); usleep(900_000)
+                    if focused { return }
+                    // Fixed links can cover the box after scrolling, so bring it lower and press again.
+                    scroll(down: false, by: 0.2); continue }
                 scroll(down: true, by: 0.3)
             }
             throw Stop(why: "no field \(a)")
         case "xy":
             let p = a.split(separator: ",").compactMap { Double($0) }; at(p[0], p[1]).tap(); usleep(900_000)
-        case "type": app.typeText(a); usleep(500_000)
-        case "clear": app.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: Int(a) ?? 12)); usleep(400_000)
+        case "type":
+            if !focused { throw Stop(why: "nothing has the keyboard") }
+            app.typeText(a); usleep(500_000)
+        case "clear":
+            if !focused { throw Stop(why: "nothing has the keyboard") }
+            app.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: Int(a) ?? 12)); usleep(400_000)
         case "hide": // Leave the keyboard through its own control.
             for n in ["Done", "Close", "Hide keyboard"] where app.buttons[n].exists && app.keyboards.count > 0 { app.buttons[n].firstMatch.tap(); break }
             usleep(500_000)
