@@ -1,14 +1,14 @@
 {
  "ios": [
   {
-   "name": "r",
+   "name": "s",
    "device": "iPhone-17",
    "walks": "end"
   }
  ],
  "android": [
   {
-   "name": "end9",
+   "name": "end10",
    "api": 35,
    "walks": "seed end"
   }

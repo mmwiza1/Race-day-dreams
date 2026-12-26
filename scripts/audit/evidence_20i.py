@@ -36,8 +36,13 @@ MAP = {
 }
 # RUN/JOB: picture names that do not show what they are named after.
 INVALID = {
- "51936890193/walk-ios-c": "design ex-progress", "51936890193/walk-ios-b": "", "51936890193/walk-ios-a": "milestones health body",
+ "51936890193/walk-ios-c": "design ex-progress", "51936890193/walk-ios-a": "milestones health body",
  "51940010307/walk-android-other": "health widget-setup set-training",
+ "51942294257/walk-ios-a": "health body milestones", "51942294257/walk-ios-b": "run-denied",
+ "51942294257/walk-ios-c": "design goals gym-history gym-detail", "51942294257/walk-ios-d": "length-20 length-30 length-45 length-60 length-75", "51942294257/walk-ios-e": "years-month",
+ "51945096031/walk-android-extra4": "widget-configure hx-live hx-review", "51945096031/walk-ios-f": "storage dream hx-live hx-review",
+ "51945668528/walk-ios-i": "hx-review hx-live storage dream race-edit", "51945668528/walk-android-fix5": "race-edit", "51945668528/walk-ios-j": "run-denied years-month",
+ "51948764204/walk-android-last6": "gym-detail log-after-restart", "51948764204/walk-ios-m": "gym-detail log-after-restart log-guard hx-review2",
 }
 NOTE = {}  # (screen, platform): what is still missing, added after review.
 def main(root):

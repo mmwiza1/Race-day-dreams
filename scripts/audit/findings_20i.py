@@ -79,6 +79,22 @@ f("UI-09", "The iPhone Plan page repeats \"Optional movement support\" 14 times"
 f("UI-10", "iPhone shows dates, pace and distance in several styles", "Usability issue", "Low", "iPhone", "All", "S030 S080 S092 S141", "All",
   "None", "Compare Home, Calendar list, a date button and run detail", "One style", "\"26 Dec 2026\", \"Dec 26, 2026\", \"21/11/2026\" and \"26/12/2026\"; pace as 0:05:49/km and 5:49/km; 14.52 km where Android shows 14.5.", "Pictures home-new, cal-list, run-detail, trends, prog-wizard", "Separate formatters", "Each page formats for itself.", "Looks inconsistent; dates can be misread.", "One formatter for each kind of value.", "S", "None", "High", SEEN)
 
+f("FUNC-07", "On iPhone, a planned run cannot be moved, skipped or logged by hand", "Missing capability", "Medium", "iPhone", "Running plan", "S023 S024 S147", "J06 J19",
+  "A running plan", "Home > View workout", "\"Move or skip this session\", a form for what was done, and linking, as on Android", "The page has only Start, preparation and the steps. Both steps of an easy run are called \"Run\".",
+  "Pictures workout and choose-run (iPhone); workout and record-run (Android)", "SharedPlannedWorkoutScreen.kt is used only by Android; nothing in iosMain calls changeWorkout()", "iPhone has its own, shorter page.",
+  "Missing a day cannot be put right on iPhone, so the plan stays wrong.", "Use the shared page on iPhone.", "S", "None", "High", SEEN)
+f("NAV-08", "The Strength tab does not mention an unfinished workout", "Usability issue", "Low", "Both", "Strength", "S110 S114", "J20",
+  "A workout started and the app closed", "Open the Strength tab", "A way back to the workout", "Only Home shows \"Unfinished workout\". Strength shows its normal page.",
+  "Pictures recover-home and recover-strength on both platforms", "Strength page", "The card was built for Home only.", "Someone who opens Strength may think the workout is lost.", "Show the same card on Strength.", "S", "None", "High", SEEN)
+f("ACC-05", "On Android, the boxes for weight and repetitions have no name for a screen reader while empty", "Accessibility issue", "Medium", "Android", "Strength logging", "S114 S130", "J07 J09 J26",
+  "A live or past workout", "Read the page's accessibility tree", "\"Weight\" and \"Repetitions\"", "The box is reported without text or description, and Android's own tool marks it as not accessible. When filled, only the number is there.",
+  "Tree in the last6 walk log, run 51948764204; picture live-empty-tap", "StrengthSetTable.kt, CellField", "Android gets the name as text, which the box's own empty value replaces. iPhone gets a description and is correct.",
+  "Someone using TalkBack cannot tell which box is which. TalkBack itself was not run.", "Give the box a description on Android too, and check it with TalkBack.", "S", "None", "High", SEEN)
+f("ACC-06", "On iPhone, many rows are read as plain text beside a button without a name", "Accessibility issue", "Medium", "iPhone", "Settings, Strength, Progress, Home", "S010 S090 S110 S190", "J26",
+  "None", "Run Apple's accessibility audit and read the page tree", "Each row is one named button", "Apple's audit reports elements without a description on 104 of 569 audited pictures. In Settings, Widgets and Training words appear as text, with a separate button that has no name.",
+  "data/a11y-20i.json; tree of the settings picture", "SharedActionGroups.kt:56", "The row joins its texts inside the button instead of on it, so iPhone sees two things.",
+  "VoiceOver users hear text that does not sound pressable. VoiceOver itself was not run.", "Join the texts on the button itself; test the tree on iPhone.", "S", "None", "Medium", SEEN)
+
 RUNS = "Checkpoint 20I used the app itself"
 change("UX-02", RUNS + ": Home shows the same untrue message after 26 weeks and after five years of training, on both platforms.", severity="Medium",
   title="Home and the weekly review say \"Still learning your training\" however much is recorded, unless there is a running plan",
@@ -93,3 +109,6 @@ change("COACH-05", RUNS + ": Gym Now shows the same limit as programmes.", scree
   evidence="data/programme-duration.tsv; 20I pictures: Gym Now with body weight, asked 20/30/45/60/75 minutes, gave about 17/27/31/33/33; with a full gym, asked 45/60/75, gave 44/45/45. A 60-minute HYROX practice gave 24. The page says how much was asked but not why it is shorter. 90 cannot be chosen.",
   status="Interactively verified")
 change("ACC-04", RUNS + ": two more tabs are cut on iPhone.", actual="\"Month\" reads \"Mont\" and the \"Strength\" tab of Progress reads \"Strengt\" at the largest text. On iPhone the exercise tab \"Progress\" reads \"Progres\" at normal size, and the Progress tabs run off the edge at larger text with no hint of more.")
+change("NAV-05", RUNS + ": the same link fails on iPhone in a different way.", platforms="Both", title="Opening a recorded gym workout from Plan gives an empty form on Android and a blank page on iPhone",
+  actual="Android: \"Planned strength, 21 December 2026. Log what you actually did\" with an empty Back Squat form. iPhone: a page with only \"Planned strength\" and the date.",
+  evidence="Screenshots plan-1, plan-2; 20I picture gym-detail on both platforms (runs 51948764204)")
