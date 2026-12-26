@@ -1,0 +1,29 @@
+id,name,platforms,android_evidence,iphone_evidence,shots,note,type
+J01,New runner sets up and gets a plan,Android and iPhone,Not verified,Source only,,,journey
+J02,New strength athlete starts without running questions,Android and iPhone,Not verified,Source only,,,journey
+J03,New climber records a first session,Android and iPhone,Not verified,Source only,,,journey
+J04,Hybrid athlete restores a history and builds a plan,Android and iPhone,Not verified,Source only,,,journey
+J05,Record a GPS run and review it,Android and iPhone,Not verified,Source only,,,journey
+J06,Log a treadmill run,Android and iPhone,Not verified,Source only,,,journey
+J07,"Gym Now: design, start, finish, see it in Progress",Android and iPhone,Not verified,Source only,,,journey
+J08,"Build a timed workout, do it, reuse it",Android and iPhone,Not verified,Source only,,,journey
+J09,"Log a past workout, edit it, delete it",Android and iPhone,Not verified,Source only,,,journey
+J10,Create a strength programme and activate it,Android and iPhone,Not verified,Source only,,,journey
+J11,Set a strength goal and see it change the programme,Android and iPhone,Not verified,Source only,,,journey
+J12,Enter three half marathons and a HYROX,Android and iPhone,Not verified,Source only,,,journey
+J13,HYROX preparation from set-up to pacing,Android and iPhone,Not verified,Source only,,,journey
+J14,HYROX result,Android and iPhone,Not verified,Source only,,,journey
+J15,Check in when tired and accept a change,Android and iPhone,Not verified,Source only,,,journey
+J16,Weekly review,Android and iPhone,Not verified,Source only,,,journey
+J17,Find an exercise and learn it,Android and iPhone,Not verified,Source only,,,journey
+J18,Bouldering session with a project,Android and iPhone,Not verified,Source only,,,journey
+J19,Move and skip sessions,Android and iPhone,Not verified,Source only,,,journey
+J20,Interrupted workout is recovered,Android and iPhone,Not verified,Source only,,,journey
+J21,"Back up, erase, restore",Android and iPhone,Not verified,Source only,,,journey
+J22,Widget is set up and matches the app,Android and iPhone,Not verified,Source only,,,journey
+J23,Update from the previous version,Android and iPhone,Not verified,Source only,,,journey
+J24,"Health data connected, denied and revoked",Android and iPhone,Not verified,Source only,,,journey
+J25,Returning after a break,Android and iPhone,Not verified,Source only,,,journey
+J26,Large text and small screen,Android and iPhone,Not verified,Source only,,,journey
+J27,Diagnostics exported and reviewed,Android and iPhone,Not verified,Source only,,,journey
+J28,Season of several years stays usable,Android and iPhone,Not verified,Source only,,,journey

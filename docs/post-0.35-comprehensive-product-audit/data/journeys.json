@@ -1,0 +1,282 @@
+[
+ {
+  "id": "J01",
+  "name": "New runner sets up and gets a plan",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J02",
+  "name": "New strength athlete starts without running questions",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J03",
+  "name": "New climber records a first session",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J04",
+  "name": "Hybrid athlete restores a history and builds a plan",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J05",
+  "name": "Record a GPS run and review it",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J06",
+  "name": "Log a treadmill run",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J07",
+  "name": "Gym Now: design, start, finish, see it in Progress",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J08",
+  "name": "Build a timed workout, do it, reuse it",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J09",
+  "name": "Log a past workout, edit it, delete it",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J10",
+  "name": "Create a strength programme and activate it",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J11",
+  "name": "Set a strength goal and see it change the programme",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J12",
+  "name": "Enter three half marathons and a HYROX",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J13",
+  "name": "HYROX preparation from set-up to pacing",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J14",
+  "name": "HYROX result",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J15",
+  "name": "Check in when tired and accept a change",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J16",
+  "name": "Weekly review",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J17",
+  "name": "Find an exercise and learn it",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J18",
+  "name": "Bouldering session with a project",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J19",
+  "name": "Move and skip sessions",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J20",
+  "name": "Interrupted workout is recovered",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J21",
+  "name": "Back up, erase, restore",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J22",
+  "name": "Widget is set up and matches the app",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J23",
+  "name": "Update from the previous version",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J24",
+  "name": "Health data connected, denied and revoked",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J25",
+  "name": "Returning after a break",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J26",
+  "name": "Large text and small screen",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J27",
+  "name": "Diagnostics exported and reviewed",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ },
+ {
+  "id": "J28",
+  "name": "Season of several years stays usable",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": "",
+  "type": "journey"
+ }
+]

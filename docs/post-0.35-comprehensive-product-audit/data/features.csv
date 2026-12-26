@@ -1,0 +1,52 @@
+id,name,purpose,screens,architecture,platforms,android_evidence,iphone_evidence,shots,note,type
+F01,Onboarding and starting choice,Start with one sport; everything stays available,S001 S002 S003 S004 S005 S006 S007 S008 S009,"SharedStartingPath, OnboardingView",Android and iPhone,Not verified,Source only,,,feature
+F02,Today,"What to do now, next seven days, unfinished work, quick starts",S010 S014,SharedHomeScreen,Android and iPhone,Not verified,Source only,,,feature
+F03,Fatigue check-in,One question with reversible choices,S011,domain/wellbeing,Android and iPhone,Not verified,Source only,,,feature
+F04,Weekly review and adjustments,"Read the week, offer changes",S012 S013,"AdaptiveCoach, SharedWeeklyReviewContent",Android and iPhone,Not verified,Source only,,,feature
+F05,Running plan,Generated race or fitness plan,S020 S021 S022 S023 S024,"OriginalTrainingPlanGenerator, RaceSeasonPlanner",Android and iPhone,Not verified,Source only,,,feature
+F06,Calendar,All sports by day,S030 S031 S032 S033,SharedActivityCalendarScreen,Android and iPhone,Not verified,Source only,,,feature
+F07,Race goals and seasons,Several races with priorities,S040 S041 S042 S043 S044,"RaceSeason, SqliteSeason",Android and iPhone,Not verified,Source only,,,feature
+F08,HYROX race and division,"Division, standards, experience, stations",S045 S046 S047,domain/hyrox,Android and iPhone,Not verified,Source only,,,feature
+F09,HYROX programme,Station work inside the strength programme,S049,HyroxProgramme,Android and iPhone,Not verified,Source only,,,feature
+F10,HYROX pacing and race day,"Splits, plan and checklist",S048 S050,HyroxPacing,Android and iPhone,Not verified,Source only,,,feature
+F11,HYROX results and simulations,"Results, comparison, simulation review",S051,HyroxResults,Android and iPhone,Not verified,Source only,,,feature
+F12,Run Now,Start or build a run,S060 S061,"RunNowScreen, SpontaneousRun",Android and iPhone,Not verified,Source only,,,feature
+F13,GPS run recording and Live Coach,Record with spoken coaching,S062 S063 S064 S065 S066 S067 S070 S221,"RunRecordingService, AppleRunRecorder",Android and iPhone,Not verified,Source only,,,feature
+F14,Treadmill and past runs,Enter without GPS,S068,shared indoor form,Android and iPhone,Not verified,Source only,,,feature
+F15,Run detail and editing,"Splits, route, feeling, correction",S069 S080 S081 S082 S083 S085,SharedRunDetailSections,Android and iPhone,Not verified,Source only,,,feature
+F16,Run comparison,Compare similar runs,S084,SharedRunComparison,Android and iPhone,Not verified,Source only,,,feature
+F17,Running imports,"Health Connect, Apple Health, GPX and FIT",S192 S086,sharedHealth,Android and iPhone,Not verified,Source only,,,feature
+F18,Running progress,"Trends, PBs, milestones, shoes",S090 S091 S092 S093 S094,RunningAnalytics,Android and iPhone,Not verified,Source only,,,feature
+F19,Gym Now,"Workout from time, equipment and recovery",S110 S111 S112 S113,SharedGymNowCoordinator,Android and iPhone,Not verified,Source only,,,feature
+F20,Live strength workout,"Sets, rest, correction, plates",S114 S118 S119 S120 S121 S122 S123,GymExecutionEngine,Android and iPhone,Not verified,Source only,,,feature
+F21,Workout builder and templates,"Own workouts, saved for reuse",S124 S125 S126 S127 S128,"GymPlanEditor, SqliteStructureTemplates",Android and iPhone,Not verified,Source only,,,feature
+F22,Structured conditioning,"Supersets, circuits, AMRAP, EMOM, intervals, ladders",S115 S116 S125,"WorkoutStructure, ConditioningCoach",Android and iPhone,Not verified,Source only,,,feature
+F23,Mixed running and station workouts,Runs and stations one part at a time,S117,"BlockParts, RunSegment",Android and iPhone,Not verified,Source only,,,feature
+F24,Multi-metric logging,"Load, reps, time, distance, calories",S114 S130,ExerciseMeasurements,Android and iPhone,Not verified,Source only,,,feature
+F25,Past workout logging,Enter and edit history,S130 S131 S132 S133,SharedHistoricalStrengthForm,Android and iPhone,Not verified,Source only,,,feature
+F26,Strength programme,"Wizard, preview, session, moves",S140 S141 S142 S143 S145 S146 S147 S148,StrengthProgrammeGenerator,Android and iPhone,Not verified,Source only,,,feature
+F27,Build my own programme,Manual programme editor,S144,"ConcreteStrengthProgrammeEditor, GymProgrammeGenerator",Android and iPhone,Not verified,Source only,,,feature
+F28,Strength goals,"Target, feasibility, adjustment",S153 S154 S155 S156,StrengthGoalPolicy,Android and iPhone,Not verified,Source only,,,feature
+F29,Strength progress,"Volume, muscles, exercise trends",S150 S164,StrengthAnalyticsEngine,Android and iPhone,Not verified,Source only,,,feature
+F30,Strength and conditioning personal bests,Recognised records and typed-in ones,S151 S152,StrengthRecordPolicy,Android and iPhone,Not verified,Source only,,,feature
+F31,Recovery and muscle work,What was trained and how recently,S157,TrainingRecovery,Android and iPhone,Not verified,Source only,,,feature
+F32,Exercise library and search,511 exercises,S160 S161 S165,"ExerciseCatalog, ExerciseSearch",Android and iPhone,Not verified,Source only,,,feature
+F33,Exercise guides and muscle maps,"Picture, steps, cues, muscles",S162 S163,ExerciseGuideLibrary,Android and iPhone,Not verified,Source only,,,feature
+F34,"Preparation, mobility and cooldown",Warm-ups and routines,S166 S167,"WarmUpSetPlanner, preparation",Android and iPhone,Not verified,Source only,,,feature
+F35,Bouldering sessions,"Timer, problems, grades",S170 S171 S172 S173 S174 S175 S179,domain/climbing,Android and iPhone,Not verified,Source only,,,feature
+F36,Climbing projects,Problems tried over time,S176 S177 S178,ClimbingProjects,Android and iPhone,Not verified,Source only,,,feature
+F37,Gym colour grades,A gym's own scale,S180,GymScale,Android and iPhone,Not verified,Source only,,,feature
+F38,Health data,"Sleep, heart and body readings",S102 S103 S192,HealthSignals,Android and iPhone,Not verified,Source only,,,feature
+F39,Weight and height,Entry and trend,S100 S101,SqliteBodyMeasurements,Android and iPhone,Not verified,Source only,,,feature
+F40,Hybrid coordination,Spacing of hard days across sports,S010 S020 S030,HybridCoordination,Android and iPhone,Not verified,Source only,,,feature
+F41,Widgets,Home Screen widgets and set-up,S202 S203 S204 S210 S211 S212 S213,WidgetSnapshot,Android and iPhone,Not verified,Source only,,,feature
+F42,Reminders and notifications,"Evening-before, rest timer",S193 S222,reminders,Android and iPhone,Not verified,Source only,,,feature
+F43,"Settings, units and appearance",Preferences,S190 S191 S194 S195 S201,Settings,Android and iPhone,Not verified,Source only,,,feature
+F44,Backup and restore,Local and complete files,S196 S197,"SqliteBackupRepository, SqliteCompleteBackup",Android and iPhone,Not verified,Source only,,,feature
+F45,Storage and retention,Remove detailed recordings,S199,RetentionPolicy,Android and iPhone,Not verified,Source only,,,feature
+F46,Diagnostics,"Reviewed export, no personal content",S198,DiagnosticStore,Android and iPhone,Not verified,Source only,,,feature
+F47,Application updates,Signed update check in the app,S194,AppUpdateManifest,Android and iPhone,Not verified,Source only,,,feature
+F48,Delete local data,Erase everything on the phone,S200,SqliteDataLifecycle,Android and iPhone,Not verified,Source only,,,feature
+F49,Training glossary,Plain meanings,S195,TrainingGlossary,Android and iPhone,Not verified,Source only,,,feature
+F50,Dream route map,A city route shown on Home while preparing,S010,DreamRouteExperience,Android and iPhone,Not verified,Source only,,,feature
+F51,Writing to Health Connect and Apple Health,Save finished runs and workouts,S192,SharedHealthExportPanel,Android and iPhone,Not verified,Source only,,,feature

@@ -1,0 +1,146 @@
+id,name,kind,reach,platforms,android,iphone,source,needs,android_evidence,iphone_evidence,shots,note,type
+S001,Starting choice,step,Conditional,Android and iPhone,welcome,welcome in IosScreens,"Release08Screens.kt, shared",first start,Not verified,Source only,,,screen
+S002,Baseline: running you already do,step,Conditional,Android and iPhone,baseline,Baseline,"BaselineScreens.kt, SharedBaseline*",running start,Not verified,Source only,,,screen
+S003,Baseline: fill gaps,form,Reachable,Android and iPhone,manual,ManualBaseline,SharedManualBaselineScreen.kt,,Not verified,Source only,,,screen
+S004,Baseline: optional assessment,form,Reachable,Android and iPhone,assessment,Assessment,SharedAssessment*,,Not verified,Source only,,,screen
+S005,Goal setup 1: goal,step,Reachable,Android and iPhone,goals,goal form,"OnboardingView.java (Android), shared form (iPhone)",,Not verified,Source only,,,screen
+S006,Goal setup 2: approach,step,Reachable,Android and iPhone,goals,goal form,"OnboardingView.java, shared",,Not verified,Source only,,,screen
+S007,Goal setup 3: week,step,Reachable,Android and iPhone,goals,goal form,"OnboardingView.java, shared",,Not verified,Source only,,,screen
+S008,Goal setup 4: review and verdict,step,Reachable,Android and iPhone,goals,goal form,"OnboardingView.java, shared",,Not verified,Source only,,,screen
+S009,Date picker,dialog,Reachable,Android and iPhone,FriendlyUi.kt,shared date picker,FriendlyUi.kt,,Not verified,Source only,,,screen
+S010,Home (Today),tab,Reachable,Android and iPhone,home,Home,SharedHomeScreen.kt,,Not verified,Source only,,,screen
+S011,How am I doing (check-in),form,Reachable,Android and iPhone,check-in,CheckIn,SharedCheckIn.kt,,Not verified,Source only,,,screen
+S012,Weekly coaching review,screen,Reachable,Android and iPhone,weekly,Weekly,SharedWeeklyReviewContent.kt,,Not verified,Source only,,,screen
+S013,Preview plan change,dialog,Conditional,Android and iPhone,weekly,Weekly,SharedWeeklyReviewContent.kt,a proposal,Not verified,Source only,,,screen
+S014,Easier alternative after recovery,dialog,Conditional,Android and iPhone,home,Home,SharedRecoveryContextCard.kt,recent hard training,Not verified,Source only,,,screen
+S020,Plan (this week),tab,Reachable,Android and iPhone,plan,Plan,SharedTrainingPlanScreen.kt,,Not verified,Source only,,,screen
+S021,Whole running plan,screen,Conditional,Android and iPhone,running-plan,Plan,SharedTrainingPlanScreen.kt,a plan,Not verified,Source only,,,screen
+S022,Rebuild remaining programme,dialog,Conditional,Android and iPhone,plan,Plan,SharedTrainingPlanScreen.kt,a plan,Not verified,Source only,,,screen
+S023,Planned workout,screen,Conditional,Android and iPhone,workout/{id},PlannedWorkout,SharedPlannedWorkoutScreen.kt,a plan,Not verified,Source only,,,screen
+S024,Choose recorded run,dialog,Conditional,Android and iPhone,workout/{id},PlannedWorkout,SharedPlannedWorkoutScreen.kt,a plan and a run,Not verified,Source only,,,screen
+S030,Calendar: list,tab,Reachable,Android and iPhone,calendar,Calendar,SharedActivityCalendarScreen.kt,,Not verified,Source only,,,screen
+S031,Calendar: week,tab,Reachable,Android and iPhone,calendar,Calendar,SharedActivityCalendarScreen.kt,,Not verified,Source only,,,screen
+S032,Calendar: month,tab,Reachable,Android and iPhone,calendar,Calendar,SharedActivityCalendarScreen.kt,,Not verified,Source only,,,screen
+S033,Calendar: day details,sheet,Reachable,Android and iPhone,calendar,Calendar,SharedActivityCalendarScreen.kt,,Not verified,Source only,,,screen
+S040,Races (season),screen,Reachable,Android and iPhone,races,Races,SharedRaceSeason.kt,,Not verified,Source only,,,screen
+S041,Add or edit a race,form,Reachable,Android and iPhone,races,Races,SharedRaceSeason.kt,,Not verified,Source only,,,screen
+S042,Rebuild for the season,dialog,Conditional,Android and iPhone,races,Races,SharedRaceSeason.kt,a plan,Not verified,Source only,,,screen
+S043,Remove race,dialog,Conditional,Android and iPhone,races,Races,SharedRaceSeason.kt,a race,Not verified,Source only,,,screen
+S044,Race day (running),screen,Conditional,Android and iPhone,race?id=,RaceDay,SharedRaceDay.kt,a race,Not verified,Source only,,,screen
+S045,HYROX set-up,form,Conditional,Android and iPhone,races,Races,HyroxRaceForm.kt,a HYROX race,Not verified,Source only,,,screen
+S046,HYROX: Overview,screen,Conditional,Android and iPhone,race?id=,RaceDay,HyroxRaceDay.kt,a HYROX race,Not verified,Source only,,,screen
+S047,HYROX: Stations,screen,Conditional,Android and iPhone,race?id=,RaceDay,HyroxRaceDay.kt,a HYROX race,Not verified,Source only,,,screen
+S048,HYROX: Pacing,screen,Conditional,Android and iPhone,race?id=,RaceDay,HyroxRaceDay.kt,a HYROX race,Not verified,Source only,,,screen
+S049,HYROX: Practice,screen,Conditional,Android and iPhone,race?id=,RaceDay,HyroxRaceDay.kt,a HYROX race,Not verified,Source only,,,screen
+S050,HYROX: Race day,screen,Conditional,Android and iPhone,race?id=,RaceDay,HyroxRaceDay.kt,a HYROX race,Not verified,Source only,,,screen
+S051,HYROX: Result,form,Conditional,Android and iPhone,race?id=,RaceDay,HyroxRaceDay.kt,a HYROX race,Not verified,Source only,,,screen
+S060,Run Now,screen,Reachable,Android and iPhone,run-now,Recording (choices on its first page),"RunNowScreen.kt, AppleRecordingScreen.kt",,Not verified,Source only,,,screen
+S061,Run Now: step editor,dialog,Conditional,Android,run-now,-,RunNowScreen.kt,custom workout,Not verified,Not applicable,,,screen
+S062,Record a run: ready,screen,Reachable,Android and iPhone,"spontaneous-run, record-run, execute/",Recording,"RecordingScreen.kt, AppleRecordingScreen.kt",,Not verified,Source only,,,screen
+S063,Location permission notice,system,Conditional,Android and iPhone,record-run,Recording,RecordingReadiness.kt,permission denied,Not verified,Source only,,,screen
+S064,Record a run: live,screen,Conditional,Android and iPhone,record-run,Recording,SharedActiveRunPanel.kt,location permission,Not verified,Source only,,,screen
+S065,Finish this run,dialog,Conditional,Android and iPhone,record-run,Recording,SharedActiveRunPanel.kt,a live run,Not verified,Source only,,,screen
+S066,Discard this run,dialog,Conditional,Android and iPhone,record-run,Recording,SharedActiveRunPanel.kt,a live run,Not verified,Source only,,,screen
+S067,Interrupted recording,dialog,Conditional,Android and iPhone,record-run,Recording,"RecordingScreen.kt, AppleRecordingScreen.kt",a recording cut short,Not verified,Source only,,,screen
+S068,Treadmill or manual run,form,Reachable,Android and iPhone,run-now,Recording,shared indoor run form,,Not verified,Source only,,,screen
+S069,How did it feel,form,Conditional,Android and iPhone,after a run,after a run,RunFeedbackScreen.kt,a finished run,Not verified,Source only,,,screen
+S070,Race run,screen,Conditional,Android and iPhone,race-run/,Recording,RecordingScreen.kt,race day,Not verified,Source only,,,screen
+S080,Run detail,screen,Conditional,Android and iPhone,activity/{id},Activity,"ActivityScreens.kt, SharedRunDetailSections.kt",a run,Not verified,Source only,,,screen
+S081,Correct distance or time,dialog,Conditional,Android and iPhone,activity/{id},Activity,SharedRunManagement.kt,a run,Not verified,Source only,,,screen
+S082,Delete this run,dialog,Conditional,Android and iPhone,activity/{id},Activity,SharedRunManagement.kt,a run,Not verified,Source only,,,screen
+S083,Assign a shoe,dialog,Conditional,Android and iPhone,activity/{id},Activity,ActivityScreens.kt,a run and a shoe,Not verified,Source only,,,screen
+S084,Compare runs,screen,Conditional,Android and iPhone,activity/{id},Activity,SharedRunComparison*.kt,two runs,Not verified,Source only,,,screen
+S085,Link run to plan,dialog,Conditional,Android and iPhone,activity/{id},Activity,SharedSpontaneousAssociation.kt,a plan and a run,Not verified,Source only,,,screen
+S086,Workout and run history,screen,Reachable,Android and iPhone,history?kind=,Results,WorkoutHistoryScreen.kt,,Not verified,Source only,,,screen
+S090,Progress,tab,Reachable,Android and iPhone,progress,Progress,"DashboardScreens.kt, SharedDashboards.kt",,Not verified,Source only,,,screen
+S091,Personal bests (running),screen,Reachable,Android and iPhone,progress/pbs,Results,ProgressScreens.kt,,Not verified,Source only,,,screen
+S092,Training trends,screen,Reachable,Android and iPhone,progress/trends,RunningTrends,SharedDashboards.kt,,Not verified,Source only,,,screen
+S093,Recorded milestones,screen,Reachable,Android and iPhone,achievements,Achievements,shared,,Not verified,Source only,,,screen
+S094,Shoes,screen,Reachable,Android and iPhone,shoes,Shoes,SupportingTrainingScreens.kt,,Not verified,Source only,,,screen
+S100,Weight,screen,Reachable,Android and iPhone,"progress/weight, progress/body",Body,body/,,Not verified,Source only,,,screen
+S101,Height and healthy-range settings,form,Reachable,Android and iPhone,progress/body,Body,body/,,Not verified,Source only,,,screen
+S102,Health,screen,Reachable,Android and iPhone,progress/health,Health,HealthScreens.kt,,Not verified,Source only,,,screen
+S103,Health measure detail,screen,Conditional,Android and iPhone,progress/health/{measure},HealthDetail,HealthScreens.kt,health data,Not verified,Source only,,,screen
+S110,Strength,tab,Reachable,Android and iPhone,strength,Strength,SharedStrengthTodayScreen.kt,,Not verified,Source only,,,screen
+S111,Gym Now: design a workout,screen,Reachable,Android and iPhone,gym-now,Gym,SharedGymNowScreen.kt,,Not verified,Source only,,,screen
+S112,Gym Now: preview,screen,Reachable,Android and iPhone,gym-now,Gym,SharedGymNowScreen.kt,,Not verified,Source only,,,screen
+S113,Replace an exercise,sheet,Conditional,Android and iPhone,"gym-now, gym-workout",Gym,SharedGymSubstitutionSheet.kt,a workout,Not verified,Source only,,,screen
+S114,Live strength workout,screen,Conditional,Android and iPhone,gym-workout,Gym,SharedGymWorkoutScreen.kt,a started workout,Not verified,Source only,,,screen
+S115,Live timed block,screen,Conditional,Android and iPhone,gym-workout,Gym,SharedGymBlockLive.kt,a block,Not verified,Source only,,,screen
+S116,End block and round editing,dialog,Conditional,Android and iPhone,gym-workout,Gym,SharedGymBlockLive.kt,a block,Not verified,Source only,,,screen
+S117,"Runs and stations, one part at a time",screen,Conditional,Android and iPhone,gym-workout,Gym,SharedGymPartsLive.kt,a mixed workout,Not verified,Source only,,,screen
+S118,Add an exercise,dialog,Conditional,Android and iPhone,gym-workout,Gym,SharedGymWorkoutScreen.kt,a started workout,Not verified,Source only,,,screen
+S119,Finish early,dialog,Conditional,Android and iPhone,gym-workout,Gym,SharedGymWorkoutScreen.kt,a started workout,Not verified,Source only,,,screen
+S120,Discard unfinished workout,dialog,Conditional,Android and iPhone,gym-workout,Gym,SharedGymWorkoutScreen.kt,a started workout,Not verified,Source only,,,screen
+S121,Workout summary,screen,Conditional,Android and iPhone,gym-workout,Gym,SharedGymWorkoutScreen.kt,a finished workout,Not verified,Source only,,,screen
+S122,Write failed: reload,dialog,Conditional,Android and iPhone,gym-workout,Gym,SharedGymWorkoutScreen.kt,a storage error,Not verified,Source only,,,screen
+S123,Plate calculator,dialog,Conditional,Android and iPhone,gym-workout,Gym,PlateCalculatorDialog.kt,a barbell exercise,Not verified,Source only,,,screen
+S124,Build a workout,screen,Reachable,Android and iPhone,gym-workout-builder,Gym(builder),SharedGymWorkoutBuilderScreen.kt,,Not verified,Source only,,,screen
+S125,Build a workout: blocks,form,Reachable,Android and iPhone,gym-workout-builder,Gym(builder),SharedGymBlockBuilder.kt,,Not verified,Source only,,,screen
+S126,Build a workout: exercise target,dialog,Conditional,Android and iPhone,gym-workout-builder,Gym(builder),SharedGymWorkoutBuilderScreen.kt,an exercise,Not verified,Source only,,,screen
+S127,Saved templates,screen,Reachable,Android and iPhone,gym-workout-builder,Gym(builder),SharedGymBlockBuilder.kt,,Not verified,Source only,,,screen
+S128,Choose exercise,dialog,Reachable,Android and iPhone,ExercisePicker.kt,shared picker,ExercisePicker.kt,,Not verified,Source only,,,screen
+S130,Log a past workout,form,Reachable,Android and iPhone,"strength/log, strength?date=",StrengthLog,SharedHistoricalStrengthForm.kt,,Not verified,Source only,,,screen
+S131,Past workout: conditioning block,dialog,Reachable,Android and iPhone,strength/log,StrengthLog,HistoricalBlocks.kt,,Not verified,Source only,,,screen
+S132,Past workout: guard dialogs,dialog,Conditional,Android and iPhone,strength/log,StrengthLog,SharedHistoricalStrengthForm.kt,unsaved changes,Not verified,Source only,,,screen
+S133,Strength workout detail,screen,Conditional,Android and iPhone,strength/source/{id},StrengthRecord,StrengthScreens.kt,a workout,Not verified,Source only,,,screen
+S134,Strength workout list,screen,Conditional,Android and iPhone,strength/history,StrengthHistory,StrengthScreens.kt,iPhone only in practice: nothing opens the Android route,Not verified,Source only,,,screen
+S140,Strength programme,screen,Reachable,Android and iPhone,gym,Programmes,GymProgrammeScreens.kt,,Not verified,Source only,,,screen
+S141,Programme wizard,form,Reachable,Android and iPhone,gym-programme-templates,Programmes,SharedStrengthGenerationScreen.kt,,Not verified,Source only,,,screen
+S142,Programme preview,screen,Conditional,Android and iPhone,gym-programme-review/{id},Programmes,SharedStrengthGenerationScreen.kt,a draft,Not verified,Source only,,,screen
+S143,"Swap, progression and history of an exercise",dialog,Conditional,Android and iPhone,gym-programme-review/,Programmes,SharedProgramme*Dialogs.kt,a draft,Not verified,Source only,,,screen
+S144,Build my own programme,screen,Reachable,Android and iPhone,gym-programme-builder,Programmes,SharedStrengthProgrammeBuilderScreen.kt,,Not verified,Source only,,,screen
+S145,Activate programme,dialog,Conditional,Android and iPhone,gym-programme-review/,Programmes,SharedStrengthGenerationScreen.kt,a draft,Not verified,Source only,,,screen
+S146,Planned strength session,screen,Conditional,Android and iPhone,gym/session/{id},Gym(date),GymProgrammeScreens.kt,a programme,Not verified,Source only,,,screen
+S147,Move or skip a session,dialog,Conditional,Android and iPhone,gym/session/{id},Gym(date),GymProgrammeScreens.kt,a programme,Not verified,Source only,,,screen
+S148,Keep as extra workout,dialog,Conditional,Android and iPhone,gym-workout,Gym,SharedGymAssociationCard.kt,a programme,Not verified,Source only,,,screen
+S150,Strength progress,screen,Reachable,Android and iPhone,strength/analytics,StrengthAnalytics,"SharedDashboards.kt, StrengthInsights.kt",,Not verified,Source only,,,screen
+S151,Strength personal bests,screen,Reachable,Android and iPhone,strength/pbs,StrengthRecords,shared,,Not verified,Source only,,,screen
+S152,Earlier personal bests (typed in),form,Reachable,Android and iPhone,strength/pbs/history,StrengthHistoricalPbs,SharedHistoricalPbScreen.kt,,Not verified,Source only,,,screen
+S153,Strength goals,screen,Reachable,Android and iPhone,strength/goals,StrengthGoals,SharedStrengthGoals.kt,,Not verified,Source only,,,screen
+S154,Strength goal detail,screen,Conditional,Android and iPhone,strength/goal/{id},StrengthGoal,SharedStrengthGoals.kt,a goal,Not verified,Source only,,,screen
+S155,Strength goal form,form,Reachable,Android and iPhone,strength/goal-form,StrengthGoalForm,SharedStrengthGoals.kt,,Not verified,Source only,,,screen
+S156,Delete goal,dialog,Conditional,Android and iPhone,strength/goal/{id},StrengthGoal,SharedStrengthGoals.kt,a goal,Not verified,Source only,,,screen
+S157,Recovery and muscle work,screen,Reachable,Android and iPhone,strength/recovery,TrainingRecovery,shared,,Not verified,Source only,,,screen
+S160,Exercise library,screen,Reachable,Android and iPhone,exercises,Exercises,SharedExerciseBrowseScreen.kt,,Not verified,Source only,,,screen
+S161,Custom exercise,form,Reachable,Android and iPhone,strength-custom-exercise,Exercises,SharedExerciseBrowseScreen.kt,,Not verified,Source only,,,screen
+S162,Exercise: Overview,screen,Reachable,Android and iPhone,exercise/{id},ExerciseProgress,SharedExerciseDetail.kt,,Not verified,Source only,,,screen
+S163,Exercise: How to,screen,Reachable,Android and iPhone,exercise/{id}?section=,ExerciseProgress,SharedExerciseDetail.kt,,Not verified,Source only,,,screen
+S164,Exercise: Progress,screen,Reachable,Android and iPhone,exercise/{id}?section=,ExerciseProgress,SharedExerciseDetail.kt,,Not verified,Source only,,,screen
+S165,Exclude an exercise,dialog,Reachable,Android and iPhone,exercise/{id},ExerciseProgress,ExerciseExclusionControl.kt,,Not verified,Source only,,,screen
+S166,Routines,screen,Reachable,Android and iPhone,routines,Routines,SupportingTrainingScreens.kt,,Not verified,Source only,,,screen
+S167,Routine,screen,Reachable,Android and iPhone,routine/{id},Routine,SupportingTrainingScreens.kt,,Not verified,Source only,,,screen
+S170,Bouldering home,screen,Reachable,Android and iPhone,bouldering,Bouldering,SharedBouldering.kt,,Not verified,Source only,,,screen
+S171,Bouldering session,screen,Reachable,Android and iPhone,bouldering/session,BoulderingSession,SharedBouldering.kt,,Not verified,Source only,,,screen
+S172,Add or edit problem,dialog,Conditional,Android and iPhone,bouldering/session,BoulderingSession,SharedBouldering.kt,a session,Not verified,Source only,,,screen
+S173,Bouldering review,form,Conditional,Android and iPhone,bouldering/review,BoulderingReview,SharedBouldering.kt,a session,Not verified,Source only,,,screen
+S174,Bouldering detail,screen,Conditional,Android and iPhone,bouldering/detail/{id},BoulderingDetail,SharedBouldering.kt,a saved session,Not verified,Source only,,,screen
+S175,Bouldering history,screen,Reachable,Android and iPhone,bouldering/history,BoulderingHistory,SharedBouldering.kt,,Not verified,Source only,,,screen
+S176,Climbing projects,screen,Reachable,Android and iPhone,bouldering/projects,ClimbingProjects,SharedClimbingProjects.kt,,Not verified,Source only,,,screen
+S177,Climbing project,screen,Conditional,Android and iPhone,bouldering/project/{id},ClimbingProject,SharedClimbingProjects.kt,a project,Not verified,Source only,,,screen
+S178,Project editor,dialog,Reachable,Android and iPhone,bouldering/projects,ClimbingProjects,SharedClimbingProjects.kt,,Not verified,Source only,,,screen
+S179,Plan a climbing day,dialog,Reachable,Android and iPhone,bouldering,Bouldering,SharedClimbingProjects.kt,,Not verified,Source only,,,screen
+S180,Gym colour grades,form,Reachable,Android and iPhone,bouldering,Bouldering,GymScaleScreens.kt,,Not verified,Source only,,,screen
+S190,Settings,screen,Reachable,Android and iPhone,settings,Settings sheet,"SettingsScreen.kt, AppleSettingsScreen.kt",,Not verified,Source only,,,screen
+S191,Settings: training,screen,Reachable,Android and iPhone,settings,Settings sheet,"SettingsScreen.kt, AppleSettingsScreen.kt",,Not verified,Source only,,,screen
+S192,Settings: health connection,screen,Reachable,Android and iPhone,settings,Settings sheet,"SettingsScreen.kt, AppleSettingsScreen.kt",,Not verified,Source only,,,screen
+S193,Settings: reminders,screen,Reachable,Android and iPhone,settings,Settings sheet,"SettingsScreen.kt, AppleSettingsScreen.kt",,Not verified,Source only,,,screen
+S194,Settings: appearance and updates,screen,Reachable,Android and iPhone,settings,Settings sheet,AppUpdatesSettings.kt,,Not verified,Source only,,,screen
+S195,Settings: training words,dialog,Reachable,Android and iPhone,settings,Settings sheet,TrainingGlossaryDialog.kt,,Not verified,Source only,,,screen
+S196,Settings: backup and restore,screen,Reachable,Android and iPhone,settings,Settings sheet,"SettingsScreen.kt, AppleSettingsScreen.kt",,Not verified,Source only,,,screen
+S197,Restore confirmation and result,dialog,Conditional,Android and iPhone,settings,Settings sheet,"CoachActivity.kt, AppleSettingsScreen.kt",a file,Not verified,Source only,,,screen
+S198,Diagnostics review and export,dialog,Reachable,Android and iPhone,settings,Settings sheet,"DiagnosticReview.kt, DiagnosticExport.kt",,Not verified,Source only,,,screen
+S199,Storage and recording detail,screen,Reachable,Android and iPhone,settings/storage,Settings sheet,StorageManagementScreen.kt,,Not verified,Source only,,,screen
+S200,Delete local data,dialog,Reachable,Android and iPhone,settings,Settings sheet,CoachActivity.kt,,Not verified,Source only,,,screen
+S201,"Privacy, safety and licences",screen,Reachable,Android and iPhone,settings,Settings sheet,SettingsScreen.kt,,Not verified,Source only,,,screen
+S202,Widget settings list,screen,Reachable,Android and iPhone,settings/widgets,Widgets,WidgetScreens.kt,,Not verified,Source only,,,screen
+S203,Widget set-up with preview,screen,Conditional,Android and iPhone,settings/widgets/{id},WidgetSetup,"WidgetScreens.kt, WidgetSetup.kt",a placed widget (standard set-up always),Not verified,Source only,,,screen
+S204,Widget set-up from the launcher,system,Conditional,Android and iPhone,WidgetConfigureActivity,widget edit menu,WidgetScreens.kt,a launcher,Not verified,Source only,,,screen
+S210,Widget: Stride,widget,Conditional,Android and iPhone,StrideWidget.kt,TrainingWidget.swift,widgets/,a launcher; iPhone needs the widget build,Not verified,Source only,,,screen
+S211,Widget: Clear,widget,Conditional,Android and iPhone,ClearWidget.kt,TrainingWidget.swift,widgets/,a launcher,Not verified,Source only,,,screen
+S212,Widget: Agenda,widget,Conditional,Android and iPhone,AgendaWidget.kt,TrainingWidget.swift,widgets/,a launcher,Not verified,Source only,,,screen
+S213,Lock Screen widget,widget,Conditional,iPhone,-,TrainingWidget.swift,iosApp/TrainingWidget,iPhone widget build,Not applicable,Source only,,,screen
+S220,Health permission rationale,system,Conditional,Android,HealthPermissionRationaleActivity,-,HealthPermissionRationaleActivity.kt,Health Connect,Not verified,Not applicable,,,screen
+S221,Recording notification,system,Conditional,Android,RunRecordingService,-,RunRecordingService.kt,a live run,Not verified,Not applicable,,,screen
+S222,Rest and reminder notifications,system,Conditional,Android and iPhone,"GymRestAlarmReceiver, reminders",local notifications,reminders,permission,Not verified,Source only,,,screen
+S223,Old main activity,screen,Unreachable,Android,ui.MainActivity,-,ui/MainActivity.java,nothing starts it,Not verified,Not applicable,,,screen

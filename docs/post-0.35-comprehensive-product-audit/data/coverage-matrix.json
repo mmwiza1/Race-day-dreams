@@ -1,0 +1,2242 @@
+[
+ {
+  "type": "feature",
+  "id": "F01",
+  "name": "Onboarding and starting choice",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F02",
+  "name": "Today",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F03",
+  "name": "Fatigue check-in",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F04",
+  "name": "Weekly review and adjustments",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F05",
+  "name": "Running plan",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F06",
+  "name": "Calendar",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F07",
+  "name": "Race goals and seasons",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F08",
+  "name": "HYROX race and division",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F09",
+  "name": "HYROX programme",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F10",
+  "name": "HYROX pacing and race day",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F11",
+  "name": "HYROX results and simulations",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F12",
+  "name": "Run Now",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F13",
+  "name": "GPS run recording and Live Coach",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F14",
+  "name": "Treadmill and past runs",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F15",
+  "name": "Run detail and editing",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F16",
+  "name": "Run comparison",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F17",
+  "name": "Running imports",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F18",
+  "name": "Running progress",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F19",
+  "name": "Gym Now",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F20",
+  "name": "Live strength workout",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F21",
+  "name": "Workout builder and templates",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F22",
+  "name": "Structured conditioning",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F23",
+  "name": "Mixed running and station workouts",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F24",
+  "name": "Multi-metric logging",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F25",
+  "name": "Past workout logging",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F26",
+  "name": "Strength programme",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F27",
+  "name": "Build my own programme",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F28",
+  "name": "Strength goals",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F29",
+  "name": "Strength progress",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F30",
+  "name": "Strength and conditioning personal bests",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F31",
+  "name": "Recovery and muscle work",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F32",
+  "name": "Exercise library and search",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F33",
+  "name": "Exercise guides and muscle maps",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F34",
+  "name": "Preparation, mobility and cooldown",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F35",
+  "name": "Bouldering sessions",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F36",
+  "name": "Climbing projects",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F37",
+  "name": "Gym colour grades",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F38",
+  "name": "Health data",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F39",
+  "name": "Weight and height",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F40",
+  "name": "Hybrid coordination",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F41",
+  "name": "Widgets",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F42",
+  "name": "Reminders and notifications",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F43",
+  "name": "Settings, units and appearance",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F44",
+  "name": "Backup and restore",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F45",
+  "name": "Storage and retention",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F46",
+  "name": "Diagnostics",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F47",
+  "name": "Application updates",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F48",
+  "name": "Delete local data",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F49",
+  "name": "Training glossary",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F50",
+  "name": "Dream route map",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "feature",
+  "id": "F51",
+  "name": "Writing to Health Connect and Apple Health",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S001",
+  "name": "Starting choice",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S002",
+  "name": "Baseline: running you already do",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S003",
+  "name": "Baseline: fill gaps",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S004",
+  "name": "Baseline: optional assessment",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S005",
+  "name": "Goal setup 1: goal",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S006",
+  "name": "Goal setup 2: approach",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S007",
+  "name": "Goal setup 3: week",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S008",
+  "name": "Goal setup 4: review and verdict",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S009",
+  "name": "Date picker",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S010",
+  "name": "Home (Today)",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S011",
+  "name": "How am I doing (check-in)",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S012",
+  "name": "Weekly coaching review",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S013",
+  "name": "Preview plan change",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S014",
+  "name": "Easier alternative after recovery",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S020",
+  "name": "Plan (this week)",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S021",
+  "name": "Whole running plan",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S022",
+  "name": "Rebuild remaining programme",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S023",
+  "name": "Planned workout",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S024",
+  "name": "Choose recorded run",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S030",
+  "name": "Calendar: list",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S031",
+  "name": "Calendar: week",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S032",
+  "name": "Calendar: month",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S033",
+  "name": "Calendar: day details",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S040",
+  "name": "Races (season)",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S041",
+  "name": "Add or edit a race",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S042",
+  "name": "Rebuild for the season",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S043",
+  "name": "Remove race",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S044",
+  "name": "Race day (running)",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S045",
+  "name": "HYROX set-up",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S046",
+  "name": "HYROX: Overview",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S047",
+  "name": "HYROX: Stations",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S048",
+  "name": "HYROX: Pacing",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S049",
+  "name": "HYROX: Practice",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S050",
+  "name": "HYROX: Race day",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S051",
+  "name": "HYROX: Result",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S060",
+  "name": "Run Now",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S061",
+  "name": "Run Now: step editor",
+  "platforms": "Android",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Not applicable",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S062",
+  "name": "Record a run: ready",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S063",
+  "name": "Location permission notice",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S064",
+  "name": "Record a run: live",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S065",
+  "name": "Finish this run",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S066",
+  "name": "Discard this run",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S067",
+  "name": "Interrupted recording",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S068",
+  "name": "Treadmill or manual run",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S069",
+  "name": "How did it feel",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S070",
+  "name": "Race run",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S080",
+  "name": "Run detail",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S081",
+  "name": "Correct distance or time",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S082",
+  "name": "Delete this run",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S083",
+  "name": "Assign a shoe",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S084",
+  "name": "Compare runs",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S085",
+  "name": "Link run to plan",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S086",
+  "name": "Workout and run history",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S090",
+  "name": "Progress",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S091",
+  "name": "Personal bests (running)",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S092",
+  "name": "Training trends",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S093",
+  "name": "Recorded milestones",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S094",
+  "name": "Shoes",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S100",
+  "name": "Weight",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S101",
+  "name": "Height and healthy-range settings",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S102",
+  "name": "Health",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S103",
+  "name": "Health measure detail",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S110",
+  "name": "Strength",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S111",
+  "name": "Gym Now: design a workout",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S112",
+  "name": "Gym Now: preview",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S113",
+  "name": "Replace an exercise",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S114",
+  "name": "Live strength workout",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S115",
+  "name": "Live timed block",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S116",
+  "name": "End block and round editing",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S117",
+  "name": "Runs and stations, one part at a time",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S118",
+  "name": "Add an exercise",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S119",
+  "name": "Finish early",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S120",
+  "name": "Discard unfinished workout",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S121",
+  "name": "Workout summary",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S122",
+  "name": "Write failed: reload",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S123",
+  "name": "Plate calculator",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S124",
+  "name": "Build a workout",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S125",
+  "name": "Build a workout: blocks",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S126",
+  "name": "Build a workout: exercise target",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S127",
+  "name": "Saved templates",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S128",
+  "name": "Choose exercise",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S130",
+  "name": "Log a past workout",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S131",
+  "name": "Past workout: conditioning block",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S132",
+  "name": "Past workout: guard dialogs",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S133",
+  "name": "Strength workout detail",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S134",
+  "name": "Strength workout list",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S140",
+  "name": "Strength programme",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S141",
+  "name": "Programme wizard",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S142",
+  "name": "Programme preview",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S143",
+  "name": "Swap, progression and history of an exercise",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S144",
+  "name": "Build my own programme",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S145",
+  "name": "Activate programme",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S146",
+  "name": "Planned strength session",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S147",
+  "name": "Move or skip a session",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S148",
+  "name": "Keep as extra workout",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S150",
+  "name": "Strength progress",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S151",
+  "name": "Strength personal bests",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S152",
+  "name": "Earlier personal bests (typed in)",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S153",
+  "name": "Strength goals",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S154",
+  "name": "Strength goal detail",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S155",
+  "name": "Strength goal form",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S156",
+  "name": "Delete goal",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S157",
+  "name": "Recovery and muscle work",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S160",
+  "name": "Exercise library",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S161",
+  "name": "Custom exercise",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S162",
+  "name": "Exercise: Overview",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S163",
+  "name": "Exercise: How to",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S164",
+  "name": "Exercise: Progress",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S165",
+  "name": "Exclude an exercise",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S166",
+  "name": "Routines",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S167",
+  "name": "Routine",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S170",
+  "name": "Bouldering home",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S171",
+  "name": "Bouldering session",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S172",
+  "name": "Add or edit problem",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S173",
+  "name": "Bouldering review",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S174",
+  "name": "Bouldering detail",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S175",
+  "name": "Bouldering history",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S176",
+  "name": "Climbing projects",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S177",
+  "name": "Climbing project",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S178",
+  "name": "Project editor",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S179",
+  "name": "Plan a climbing day",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S180",
+  "name": "Gym colour grades",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S190",
+  "name": "Settings",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S191",
+  "name": "Settings: training",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S192",
+  "name": "Settings: health connection",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S193",
+  "name": "Settings: reminders",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S194",
+  "name": "Settings: appearance and updates",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S195",
+  "name": "Settings: training words",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S196",
+  "name": "Settings: backup and restore",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S197",
+  "name": "Restore confirmation and result",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S198",
+  "name": "Diagnostics review and export",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S199",
+  "name": "Storage and recording detail",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S200",
+  "name": "Delete local data",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S201",
+  "name": "Privacy, safety and licences",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S202",
+  "name": "Widget settings list",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S203",
+  "name": "Widget set-up with preview",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S204",
+  "name": "Widget set-up from the launcher",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S210",
+  "name": "Widget: Stride",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S211",
+  "name": "Widget: Clear",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S212",
+  "name": "Widget: Agenda",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S213",
+  "name": "Lock Screen widget",
+  "platforms": "iPhone",
+  "android_evidence": "Not applicable",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S220",
+  "name": "Health permission rationale",
+  "platforms": "Android",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Not applicable",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S221",
+  "name": "Recording notification",
+  "platforms": "Android",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Not applicable",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S222",
+  "name": "Rest and reminder notifications",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "screen",
+  "id": "S223",
+  "name": "Old main activity",
+  "platforms": "Android",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Not applicable",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J01",
+  "name": "New runner sets up and gets a plan",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J02",
+  "name": "New strength athlete starts without running questions",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J03",
+  "name": "New climber records a first session",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J04",
+  "name": "Hybrid athlete restores a history and builds a plan",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J05",
+  "name": "Record a GPS run and review it",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J06",
+  "name": "Log a treadmill run",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J07",
+  "name": "Gym Now: design, start, finish, see it in Progress",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J08",
+  "name": "Build a timed workout, do it, reuse it",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J09",
+  "name": "Log a past workout, edit it, delete it",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J10",
+  "name": "Create a strength programme and activate it",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J11",
+  "name": "Set a strength goal and see it change the programme",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J12",
+  "name": "Enter three half marathons and a HYROX",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J13",
+  "name": "HYROX preparation from set-up to pacing",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J14",
+  "name": "HYROX result",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J15",
+  "name": "Check in when tired and accept a change",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J16",
+  "name": "Weekly review",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J17",
+  "name": "Find an exercise and learn it",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J18",
+  "name": "Bouldering session with a project",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J19",
+  "name": "Move and skip sessions",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J20",
+  "name": "Interrupted workout is recovered",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J21",
+  "name": "Back up, erase, restore",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J22",
+  "name": "Widget is set up and matches the app",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J23",
+  "name": "Update from the previous version",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J24",
+  "name": "Health data connected, denied and revoked",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J25",
+  "name": "Returning after a break",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J26",
+  "name": "Large text and small screen",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J27",
+  "name": "Diagnostics exported and reviewed",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ },
+ {
+  "type": "journey",
+  "id": "J28",
+  "name": "Season of several years stays usable",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Not verified",
+  "iphone_evidence": "Source only",
+  "shots": "",
+  "note": ""
+ }
+]
