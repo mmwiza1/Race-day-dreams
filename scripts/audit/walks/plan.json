@@ -1,16 +1,16 @@
 {
  "ios": [
   {
-   "name": "q",
+   "name": "r",
    "device": "iPhone-17",
-   "walks": "planned programme close"
+   "walks": "end"
   }
  ],
  "android": [
   {
-   "name": "close8",
+   "name": "end9",
    "api": 35,
-   "walks": "seed planned programme close"
+   "walks": "seed end"
   }
  ]
 }
