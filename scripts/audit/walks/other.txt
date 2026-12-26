@@ -125,7 +125,7 @@ stap:Review diagnostics
 pages:set-diag:4
 == settings-privacy seed=hybrid audit
 nav:Settings
-stap:Privacy, safety
+stapx:Privacy, safety and licences
 pages:set-privacy:5
 == settings-updates seed=hybrid audit
 nav:Settings

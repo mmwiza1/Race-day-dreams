@@ -3,14 +3,14 @@
   {
    "name": "race",
    "device": "iPhone-17",
-   "walks": "race"
+   "walks": "race proof"
   }
  ],
  "android": [
   {
-   "name": "finish",
+   "name": "proof",
    "api": 35,
-   "walks": "seed end finish"
+   "walks": "seed proof"
   }
  ]
 }
