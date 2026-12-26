@@ -44,7 +44,7 @@ jobs:
           set -euo pipefail
           curl -fsSL --retry 3 -o app.zip "$FILES/Race-Day-Dreams-0.35.0-test1-ios-simulator.zip"
           echo "4c06a839b833717465c15228947930a2412611a350eca56273bc29133f247dac  app.zip" | shasum -a 256 -c
-          mkdir app && ditto -x -k app.zip app
+          mkdir /tmp/published && ditto -x -k app.zip /tmp/published
       - name: Walk
         run: |
           set -euo pipefail
@@ -58,7 +58,7 @@ jobs:
           (xcrun simctl boot "$device"; xcrun simctl bootstatus "$device" -b) &
           xcodebuild build-for-testing -project scripts/audit/ios/AuditWalk.xcodeproj -scheme AuditWalk -destination "id=$device" -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO -quiet
           wait
-          xcrun simctl install "$device" app/RaceDayDreams.app
+          xcrun simctl install "$device" /tmp/published/RaceDayDreams.app
           xcrun simctl launch "$device" org.racedaydreams.ios; sleep 5; xcrun simctl terminate "$device" org.racedaydreams.ios
           for w in ${{ matrix.part.walks }}; do cat "scripts/audit/walks/$w.txt"; echo; done > /tmp/rdd-audit/walks.txt
           python3 scripts/audit/ios/host.py "$device" /tmp/rdd-audit /tmp/rdd-seeds > /tmp/rdd-audit/host.txt 2>&1 &
