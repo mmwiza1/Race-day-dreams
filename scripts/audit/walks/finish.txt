@@ -74,3 +74,10 @@ tap:Save treadmill run
 wait:3
 pages:done-treadmill-saved:2
 host:sql select count(*) from activities
+== done-settings-training seed=hybrid
+nav:Settings
+top
+tapx:Training
+wait:1
+see:Primary focus
+pages:done-settings-training:5
