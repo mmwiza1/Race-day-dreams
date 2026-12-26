@@ -46,7 +46,8 @@ fun SharedTrainingPlanScreen(
     decide: (AdjustmentProposal, String) -> Unit,
     open: (String) -> Unit,
     editGoal: () -> Unit,
-    strength: (LocalDate) -> Unit,
+    /** Opens a recorded or planned strength workout by its identity. */
+    strength: (String) -> Unit,
     routine: (String, String?) -> Unit,
     warmup: @Composable (String, String, () -> Unit) -> Unit,
     mobility: @Composable () -> Unit,
@@ -54,6 +55,8 @@ fun SharedTrainingPlanScreen(
     races: (() -> Unit)? = null,
     /** UX26-004: sets up strength training for the chosen days. */
     createStrength: () -> Unit = {},
+    /** NAV-06: opens the whole strength programme. */
+    strengthProgramme: (() -> Unit)? = null,
 ) {
     var confirm by rememberSaveable { mutableStateOf(false) }
     var details by rememberSaveable { mutableStateOf(false) }
@@ -61,23 +64,62 @@ fun SharedTrainingPlanScreen(
     val version = state.currentPlan
     val today = dates.today()
     CoachPage {
+        val strengthDates =
+            state.authoredGymProgramme?.let { it.start() to it.end() }
+                ?: state.gymProgramme?.let { it.start() to it.end() }
         if (version == null) {
-            ScreenHeader(Discipline.RUNNING, Glyph.FLAG, "Your programme", "Plan")
+            if (strengthDates != null) {
+                StrengthOnlyWeeks(
+                    state,
+                    dates,
+                    weekRangeLabel,
+                    strengthDates.first,
+                    strengthDates.second,
+                    week,
+                    { week = it },
+                ) { selected ->
+                    PlanWeek(
+                        state,
+                        null,
+                        selected,
+                        today,
+                        distanceLabel,
+                        open,
+                        strength,
+                        createStrength,
+                        warmup,
+                        routine,
+                    )
+                }
+                strengthProgramme?.let { StrengthProgrammeLink(it) }
+            } else ScreenHeader(Discipline.RUNNING, Glyph.FLAG, "Your programme", "Plan")
+            races?.let { open -> SeasonRow(state, today, open) }
             Panel {
                 Text(
-                    "Your next chapter",
+                    if (strengthDates != null) "Running" else "Your next chapter",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                 )
                 Text(
-                    "Create a programme from your goal and availability, or record runs without a plan."
+                    if (state.profile?.needsHyroxRace() == true)
+                        "Your goal is HYROX. Add your race first, and the programme is built towards it."
+                    else
+                        "Create a programme from your goal and availability, or record runs without a plan."
                 )
-                CoachButton("Generate my programme") { generate() }
+                if (state.profile?.needsHyroxRace() == true && races != null)
+                    CoachButton("Add my HYROX race", races)
+                else
+                    CoachButton(
+                        if (state.profile == null) "Set my goal" else "Generate my programme"
+                    ) {
+                        // A programme needs a goal first.
+                        if (state.profile == null) editGoal() else generate()
+                    }
             }
             WhyDetails(
                 "Missing or stale workload evidence starts with short conversational run/walk sessions. A short race horizon never triggers a catch-up build."
             )
-            CoachButton("Edit goal and routine", editGoal)
+            if (state.profile != null) CoachButton("Edit goal and routine", editGoal)
         } else {
             val plan = version.plan()
             val goal = version.goalAt(today, state.races)
@@ -152,83 +194,21 @@ fun SharedTrainingPlanScreen(
                         Text("Current week")
                     }
             }
-            val calendar =
-                remember(state, selectedWeek, today) {
-                    sharedCalendarDays(state, selectedWeek, 7, today)
-                }
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                repeat(7) { offset ->
-                    val day = selectedWeek.plusDays(offset.toLong())
-                    val entries = calendar.getValue(day)
-                    val runs = plan.workouts().filter { it.date() == day }
-                    // Calendar remains the authority for explicit rest, moved and skipped states.
-                    PlanDay(day, day == today, entries) { entry ->
-                        val workout = runs.firstOrNull { it.id() == entry.id() }
-                        if (workout != null)
-                            RunSession(entry, workout, distanceLabel, open) {
-                                val warm =
-                                    org.racedaydreams.domain.support.RunningRoutines.warmup(
-                                        workout.category(),
-                                        version
-                                            .goalFor(workout, state.races)
-                                            .distance()
-                                            .kilometres(),
-                                    )
-                                warmup(warm, workout.id()) { routine(warm, workout.id()) }
-                                if (
-                                    workout.category() == WorkoutCategory.LONG_RUN ||
-                                        AdaptiveCoaching.isQuality(workout.category()) ||
-                                        workout.category() == WorkoutCategory.RACE
-                                )
-                                    TextButton(
-                                        onClick = { routine("cool-demanding", workout.id()) },
-                                        contentPadding = PaddingValues(horizontal = 4.dp),
-                                    ) {
-                                        Text(
-                                            "Cool-down · 6 min",
-                                            style = MaterialTheme.typography.labelMedium,
-                                        )
-                                    }
-                            }
-                        else
-                            when {
-                                entry.category() == CalendarData.Category.REST ->
-                                    SessionLine(Glyph.SPARK, null, DiscTone.MUTED) {
-                                        Text(
-                                            "Rest Day",
-                                            style = MaterialTheme.typography.titleMedium,
-                                            fontWeight = FontWeight.SemiBold,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        )
-                                        Text(
-                                            "Recover and prepare for your next session.",
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        )
-                                    }
-                                entry.label() == INTENDED_STRENGTH ->
-                                    StrengthSession(entry, "Create a programme", createStrength)
-                                entry.category() == CalendarData.Category.STRENGTH ->
-                                    StrengthSession(entry) { strength(day) }
-                                else ->
-                                    SessionLine(entry.glyph(), entry.discipline(), entry.tone()) {
-                                        Text(
-                                            requireNotNull(entry.label()),
-                                            style = MaterialTheme.typography.titleMedium,
-                                        )
-                                        Text(
-                                            requireNotNull(entry.state())
-                                                .name
-                                                .lowercase()
-                                                .replace('_', ' '),
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        )
-                                    }
-                            }
-                    }
-                }
-            }
+            PlanWeek(
+                state,
+                version,
+                selectedWeek,
+                today,
+                distanceLabel,
+                open,
+                strength,
+                createStrength,
+                warmup,
+                routine,
+            )
+            strengthProgramme
+                ?.takeIf { state.authoredGymProgramme != null || state.gymProgramme != null }
+                ?.let { StrengthProgrammeLink(it) }
             mobility()
             state.proposals.forEach { proposal ->
                 AdjustmentCard(proposal, state.busy) { decide(proposal, it) }
@@ -309,6 +289,157 @@ fun SharedTrainingPlanScreen(
                 TextButton(onClick = { confirm = false }) { Text("Keep current plan") }
             },
         )
+}
+
+/** The seven days from [selectedWeek], from the running plan, the strength programme or both. */
+@Composable
+private fun PlanWeek(
+    state: CoachUiState,
+    version: PlanVersion?,
+    selectedWeek: LocalDate,
+    today: LocalDate,
+    distanceLabel: (Double) -> String,
+    open: (String) -> Unit,
+    strength: (String) -> Unit,
+    createStrength: () -> Unit,
+    warmup: @Composable (String, String, () -> Unit) -> Unit,
+    routine: (String, String?) -> Unit,
+) {
+    val calendar =
+        remember(state, selectedWeek, today) {
+            sharedCalendarDays(state, selectedWeek, 7, today)
+        }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        repeat(7) { offset ->
+            val day = selectedWeek.plusDays(offset.toLong())
+            val entries = calendar.getValue(day)
+            val runs = version?.plan()?.workouts().orEmpty().filter { it.date() == day }
+            // Calendar remains the authority for explicit rest, moved and skipped states.
+            PlanDay(day, day == today, entries) { entry ->
+                val workout = runs.firstOrNull { it.id() == entry.id() }
+                if (workout != null && version != null)
+                    RunSession(entry, workout, distanceLabel, open) {
+                        val warm =
+                            org.racedaydreams.domain.support.RunningRoutines.warmup(
+                                workout.category(),
+                                version
+                                    .goalFor(workout, state.races)
+                                    .distance()
+                                    .kilometres(),
+                            )
+                        warmup(warm, workout.id()) { routine(warm, workout.id()) }
+                        if (
+                            workout.category() == WorkoutCategory.LONG_RUN ||
+                                AdaptiveCoaching.isQuality(workout.category()) ||
+                                workout.category() == WorkoutCategory.RACE
+                        )
+                            TextButton(
+                                onClick = { routine("cool-demanding", workout.id()) },
+                                contentPadding = PaddingValues(horizontal = 4.dp),
+                            ) {
+                                Text(
+                                    "Cool-down · 6 min",
+                                    style = MaterialTheme.typography.labelMedium,
+                                )
+                            }
+                    }
+                else
+                    when {
+                        entry.category() == CalendarData.Category.REST ->
+                            SessionLine(Glyph.SPARK, null, DiscTone.MUTED) {
+                                Text(
+                                    "Rest Day",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                Text(
+                                    "Recover and prepare for your next session.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        entry.label() == INTENDED_STRENGTH ->
+                            StrengthSession(entry, "Create a programme", createStrength)
+                        entry.category() == CalendarData.Category.STRENGTH ->
+                            StrengthSession(entry) { entry.id()?.let(strength) }
+                        else ->
+                            SessionLine(entry.glyph(), entry.discipline(), entry.tone()) {
+                                Text(
+                                    requireNotNull(entry.label()),
+                                    style = MaterialTheme.typography.titleMedium,
+                                )
+                                Text(
+                                    requireNotNull(entry.state())
+                                        .name
+                                        .lowercase()
+                                        .replace('_', ' '),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                    }
+            }
+        }
+    }
+}
+
+@Composable
+private fun StrengthProgrammeLink(open: () -> Unit) =
+    ActionGroup(null) {
+        ActionRow(
+            "Your strength programme",
+            "Every block and session",
+            tag = "plan-strength-programme",
+            onClick = open,
+        )
+    }
+
+/**
+ * NAV-06: a strength programme without a running plan. The week is shown exactly as it is beside a
+ * running plan, and a running programme stays an offer.
+ */
+@Composable
+private fun StrengthOnlyWeeks(
+    state: CoachUiState,
+    dates: CoachCalendarDates,
+    weekRangeLabel: (LocalDate) -> String,
+    first: LocalDate,
+    last: LocalDate,
+    week: Int,
+    change: (Int) -> Unit,
+    content: @Composable (LocalDate) -> Unit,
+) {
+    val today = dates.today()
+    val start = dates.weekStart(first).toEpochDay()
+    val end = dates.weekStart(last).toEpochDay()
+    val base = dates.weekStart(today).toEpochDay().coerceIn(start, end)
+    val selected = CalendarDates.ofEpochDay((base + week * 7L).coerceIn(start, end))
+    ScreenHeader(
+        Discipline.STRENGTH,
+        Glyph.DUMBBELL,
+        "Your programme",
+        state.authoredGymProgramme?.name() ?: "Gym programme",
+    )
+    SectionLabel(
+        "This week",
+        Glyph.CALENDAR,
+        ChartHue.PLUM,
+        if (selected == dates.weekStart(today)) "The week you are in"
+        else "Week ${(selected.toEpochDay() - start) / 7 + 1} of ${(end - start) / 7 + 1}",
+    )
+    WeekNavigator(
+        label = weekRangeLabel(selected),
+        previousEnabled = selected.toEpochDay() > start,
+        nextEnabled = selected.toEpochDay() < end,
+        previous = { change(week - 1) },
+        next = { change(week + 1) },
+    )
+    if (week != 0)
+        TextButton(onClick = { change(0) }, modifier = Modifier.heightIn(min = 48.dp)) {
+            Text("Current week")
+        }
+    content(selected)
 }
 
 /** One line on the season, and whether the programme still needs to catch up with it. */

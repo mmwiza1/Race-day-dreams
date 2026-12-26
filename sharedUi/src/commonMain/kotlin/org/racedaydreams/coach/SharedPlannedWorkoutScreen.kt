@@ -35,7 +35,7 @@ fun SharedWorkoutCard(
             "${dates.label(workout.date())} · ${if (completed) "Completed" else if (workout.date().toEpochDay() < dates.today().toEpochDay()) "Workout not completed" else "Planned"}"
         )
         Text(
-            presentation.workoutName(workout.category()),
+            presentation.workoutName(workout),
             style = MaterialTheme.typography.titleMedium,
         )
         Text(
@@ -99,7 +99,7 @@ fun SharedPlannedWorkoutScreen(
                     state.weeklyReview,
                 )
             HeroSurface(Discipline.RUNNING, Glyph.RUN, dates.label(workout.date())) {
-                HeroTitle(presentation.workoutName(workout.category()))
+                HeroTitle(presentation.workoutName(workout))
                 StatRow(listOf(Stat("Planned target", target)))
                 Text(requireNotNull(briefing.title()), style = MaterialTheme.typography.bodyLarge)
                 if (estimatedDistance)
@@ -176,7 +176,10 @@ fun SharedPlannedWorkoutScreen(
                         "${index + 1}. ${segment.kind().name.lowercase().replace('_',' ').replaceFirstChar{it.uppercase()}}",
                         style = MaterialTheme.typography.titleMedium,
                     )
-                    segment.distanceKm()?.let { Text(presentation.distance(it * 1000)) }
+                    val strides = segment.strideText()
+                    // Strides are counted and timed; their distance is only an estimate.
+                    if (strides != null) Text(strides)
+                    else segment.distanceKm()?.let { Text(presentation.distance(it * 1000)) }
                     segment.duration()?.let {
                         val seconds = it.getSeconds()
                         val minutes = seconds / 60

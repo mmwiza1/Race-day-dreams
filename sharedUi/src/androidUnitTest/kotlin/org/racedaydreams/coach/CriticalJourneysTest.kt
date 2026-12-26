@@ -372,18 +372,24 @@ class CriticalJourneysTest {
                     now(),
                 )
                 .definition
-        app.act { app.model.refresh() }
-        assertNull(app.model.review(definition))
+        // The first press comes before anything has read saved workouts, as from the race page.
+        assertTrue(app.state.loading)
+        fun review(): String? {
+            var answer: String? = "Nothing happened"
+            app.act { app.model.review(definition, { answer = it }) { answer = null } }
+            return answer
+        }
+        assertNull(review())
         assertEquals(definition.slots().size, app.state.builder.slots.size)
         assertEquals(emptyList(), app.gym.recentActual(5), "Reviewing records nothing")
         // Unsaved work in the builder is never replaced.
         val waiting = app.state.builder
-        assertNotNull(app.model.review(definition))
+        assertNotNull(review())
         assertEquals(waiting, app.state.builder)
         app.act { app.model.startBuilder {} }
         val block = app.execution.prescription()!!.structure()!!.blocks.single { it.purpose.hyrox }
         app.open(block)
-        assertNotNull(app.model.review(definition), "A live workout is never replaced")
+        assertNotNull(review(), "A live workout is never replaced")
         repeat(4) {
             app.act { app.model.startPart(BlockParts.next(block, app.execution.openBlock()!!)!!) }
             seconds += 150
@@ -425,6 +431,67 @@ class CriticalJourneysTest {
         restored.lifecycle.restoreApplication(bytes)
         assertEquals(kept, SqliteSeason(restored.db).season().races.single())
         assertEquals(listOf(stored), restored.gym.recentActual(5))
+    }
+
+    /**
+     * FUNC-04: a practice opened from the race page, interrupted by a restart, and ended after one
+     * station. What was done is kept, and it counts as part of a practice, never as a whole one.
+     */
+    @Test
+    fun aPracticeSurvivesARestartAndIsKeptWhenOnlyPartlyDone() {
+        val app = App()
+        val race =
+            SeasonRace(
+                "race",
+                RaceGoal(RaceDistance.HYROX, "City", today().plusWeeks(5), GoalMode.FINISH, null),
+                RacePriority.A,
+                hyrox = HyroxRace.starting(HyroxDivision.WOMEN),
+            )
+        SqliteSeason(app.db).saveRace(race, today())
+        val definition =
+            HyroxSimulations.build(
+                    HyroxSimulations.Type.PART,
+                    HyroxSimulations.Setup(listOf(HyroxStation.SKI, HyroxStation.ROW), 400, .5),
+                    60,
+                    HyroxSimulations.Situation(today(), race),
+                    GymNowWorkouts.capabilities(setOf("full gym")),
+                    emptySet(),
+                    "practice",
+                    now(),
+                )
+                .definition
+        var refused: String? = null
+        app.act { app.model.review(definition, { refused = it }) {} }
+        assertNull(refused)
+        app.act { app.model.startBuilder {} }
+        val block = app.execution.prescription()!!.structure()!!.blocks.single { it.purpose.hyrox }
+        app.open(block)
+        repeat(2) {
+            app.act { app.model.startPart(BlockParts.next(block, app.execution.openBlock()!!)!!) }
+            seconds += 150
+            app.act { app.model.confirmPart(app.model.readyPart()!!) }
+        }
+
+        process = "after-restart"
+        seconds += 600
+        val again = App(app.db)
+        again.act { again.model.refresh() }
+        again.act { again.model.recover(again.gym.unfinished().single().id()!!) {} }
+        again.act { again.model.resume() }
+        assertEquals(2, again.execution.openBlock()!!.segments.size)
+        again.act { again.model.endBlock(BlockOutcome.PARTIAL) }
+        again.act { again.model.finish(true) }
+        val stored = again.gym.recentActual(5).single()
+        assertEquals(BlockOutcome.PARTIAL, stored.blocks().single { it.block.purpose.hyrox }.outcome)
+        assertEquals(2, stored.exercises().sumOf { it.sets().size })
+        assertEquals(emptyList(), again.gym.unfinished())
+        // Practising again is possible at once.
+        assertEquals(
+            HyroxSimulations.Outcome.UNFINISHED,
+            HyroxSimulations.completed(stored, race.hyrox!!)!!.outcome,
+        )
+        again.act { again.model.review(definition, { refused = it }) {} }
+        assertNull(refused)
     }
 
     /**

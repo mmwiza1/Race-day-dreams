@@ -151,7 +151,7 @@ class SharedDashboardScreenTest {
             .assert(hasAnyDescendant(hasText("No strength programme", substring = true)))
         compose.onAllNodesWithText("Log workout").assertCountEquals(1)
         compose.onNodeWithText("Create programme").performScrollTo().performClick()
-        assertEquals(StrengthLink.PROGRAMME, links.last())
+        assertEquals(StrengthLink.CREATE, links.last())
 
         // Muscle coverage is the shared anatomical map with a text equivalent and the overlap
         // caveat: region counts never add up to the workout's working sets.

@@ -73,7 +73,9 @@ fun SharedStrengthTodayScreen(
                     else "No gym session is planned today. Rest or train independently."
                 )
                 if (!hasProgramme)
-                    HeroPrimaryAction(Discipline.STRENGTH, "Create a gym programme") { open("gym") }
+                    HeroPrimaryAction(Discipline.STRENGTH, "Create a gym programme") {
+                        open("gym-programme-templates")
+                    }
                 else HeroSecondaryActions(listOf("View gym programme" to { open("gym") }))
             } else {
                 HeroTitle(session.title())

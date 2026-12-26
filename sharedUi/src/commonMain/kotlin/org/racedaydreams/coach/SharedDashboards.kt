@@ -51,6 +51,8 @@ enum class StrengthLink(val title: String, val summary: String) {
     GYM_NOW("Gym now", "Start a planned or spontaneous workout"),
     LOG("Log workout", "Record what you actually did"),
     PROGRAMME("Gym programme", "Your strength programme"),
+    /** Only offered while there is no programme. */
+    CREATE("Create programme", "Goal, days, time and equipment"),
     ANALYTICS("Strength trends", "Working sets and exercise frequency"),
     PBS("PBs & progression", "Recorded bests and history"),
     MILESTONES("Recorded milestones", "Recognition from genuine training"),
@@ -921,6 +923,8 @@ fun SharedStrengthDashboard(
     openGoal: ((String) -> Unit)? = null,
     /** 0.35: opens a HYROX race; shown only to people who have one. */
     openRace: ((String) -> Unit)? = null,
+    /** 0.35.1: opens a planned or recorded session by its identity. */
+    openSession: (String) -> Unit = {},
 ) = CoachPage {
     // 0.25 Part 8F.2: an action-oriented dashboard. What is next, what was trained and how it
     // went, where the work went, what to consider, then recent PBs and workouts. Every figure is
@@ -976,7 +980,7 @@ fun SharedStrengthDashboard(
                 .map { link -> link.title to { open(link) } },
     )
 
-    NextStrengthSessionCard(next, schedule != null, today, format, links, open)
+    NextStrengthSessionCard(next, schedule != null, today, format, links, open, openSession)
 
     openRace?.let { org.racedaydreams.coach.hyrox.HyroxCard(state, today, it) }
 

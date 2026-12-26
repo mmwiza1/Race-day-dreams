@@ -205,10 +205,21 @@ internal fun IosRouteScreen(
             AppleCalendar(
                 session,
                 route.workoutId,
-                route.strengthDate,
                 strengthId = route.strengthId,
                 startPlanned = { nav.open(IosRoute.Recording(workoutId = it)) },
-                logPlannedStrength = openDatedGym,
+                startStrength = openDatedGym,
+                openStrength = { nav.open(IosRoute.Calendar(strengthId = it)) },
+                strengthHistory = { nav.open(IosRoute.StrengthHistory) },
+                record = { id ->
+                    AppleStrengthRecord(
+                        state,
+                        id,
+                        edit = { nav.open(IosRoute.StrengthLog(id)) },
+                        openExercise = { nav.open(IosRoute.ExerciseProgress(it)) },
+                    ) {
+                        nav.back()
+                    }
+                },
                 activity = openActivity,
                 openExercise = { nav.open(IosRoute.ExerciseProgress(it, "Overview")) },
                 climb = { nav.open(it?.let(IosRoute::BoulderingDetail) ?: IosRoute.Bouldering) },
@@ -219,9 +230,20 @@ internal fun IosRouteScreen(
             AppleRunningPlan(
                 session,
                 openWorkout = { nav.open(IosRoute.Calendar(workoutId = it)) },
-                openStrength = { nav.open(IosRoute.Calendar(strengthDate = it.toString())) },
+                openStrength = { nav.open(IosRoute.Calendar(strengthId = it)) },
                 openRaces = { nav.open(IosRoute.Races) },
                 createStrength = { nav.open(IosRoute.Programmes) },
+            )
+        IosRoute.Goals ->
+            AppleGoalForm(
+                session,
+                state,
+                addRace = { nav.replace(IosRoute.Goals, IosRoute.Races) },
+                saved = {
+                    nav.back()
+                    nav.open(IosRoute.Plan)
+                },
+                leave = nav::back,
             )
         IosRoute.Races ->
             SharedRaceSeason(
@@ -229,7 +251,7 @@ internal fun IosRouteScreen(
                 AppleCalendarDates,
                 remember(session) { RaceSeasonActions(session.services.runningPlan) },
                 openRaceDay = { nav.open(IosRoute.RaceDay(it)) },
-                setUpGoal = { nav.open(IosRoute.Plan) },
+                setUpGoal = { nav.open(IosRoute.Goals) },
             ) { label, value, change ->
                 AppleDateField(label, "$label (YYYY-MM-DD)", value, change)
             }
@@ -237,7 +259,7 @@ internal fun IosRouteScreen(
             SharedCheckIn(state, AppleCalendarDates, session.services.checkIns) {
                 nav.open(IosRoute.Weekly)
             }
-        IosRoute.Weekly -> AppleWeeklyReview(session, state) { nav.open(IosRoute.Plan) }
+        IosRoute.Weekly -> AppleWeeklyReview(session, state) { nav.open(IosRoute.Goals) }
         IosRoute.Baseline ->
             AppleBaselineSummary(
                 state,
@@ -325,7 +347,13 @@ internal fun IosRouteScreen(
         }
         is IosRoute.RecoveryPreview ->
             AppleStrengthProgrammes(session, route.draftId) { nav.back() }
-        IosRoute.Programmes -> AppleStrengthProgrammes(session) { nav.back() }
+        IosRoute.Programmes ->
+            AppleStrengthProgrammes(
+                session,
+                openSession = { nav.open(IosRoute.Calendar(strengthId = it)) },
+            ) {
+                nav.back()
+            }
         IosRoute.Exercises -> AppleExerciseLibrary(session) { nav.back() }
         is IosRoute.ExerciseProgress ->
             AppleExerciseLibrary(session, route.exerciseId, route.section) { nav.back() }
@@ -411,7 +439,8 @@ internal fun IosRouteScreen(
                 open = { link ->
                     nav.open(
                         when (link) {
-                            StrengthLink.PROGRAMME -> IosRoute.Programmes
+                            StrengthLink.PROGRAMME,
+                            StrengthLink.CREATE -> IosRoute.Programmes
                             StrengthLink.ANALYTICS -> IosRoute.StrengthAnalytics
                             StrengthLink.MILESTONES -> IosRoute.Achievements
                             StrengthLink.HISTORY -> IosRoute.StrengthHistory
@@ -426,6 +455,7 @@ internal fun IosRouteScreen(
                     )
                 },
                 openWorkout = { nav.open(IosRoute.StrengthRecord(it)) },
+                openSession = { nav.open(IosRoute.Calendar(strengthId = it)) },
                 climbing = climbingState.sessions,
                 climbingDraft = climbingState.draft != null,
                 gradeSystem = climbingState.gradeSystem,
@@ -560,9 +590,9 @@ internal fun IosRouteScreen(
                 allRaces = { nav.open(IosRoute.Races) },
                 hyrox =
                     org.racedaydreams.coach.hyrox.HyroxActions(
-                        review = { workout ->
-                            session.gym.review(workout).also {
-                                if (it == null) nav.open(IosRoute.Gym(builder = true))
+                        review = { workout, refused ->
+                            session.gym.review(workout, refused) {
+                                nav.open(IosRoute.Gym(builder = true))
                             }
                         },
                         save = { race, saved, failed ->
@@ -752,14 +782,14 @@ private fun IosHome(
     } else if (firstRun) {
         SharedStartingPath(
             record = { session.services.settings.startingPath("record") { record() } },
-            race = { session.services.settings.startingPath("race") { nav.open(IosRoute.Plan) } },
+            race = { session.services.settings.startingPath("race") { nav.open(IosRoute.Goals) } },
             strength = {
                 session.services.settings.primaryFocus(PrimaryFocus.STRENGTH) {
                     nav.open(IosRoute.Gym())
                 }
             },
             hybrid = {
-                session.services.settings.startingPath("hybrid") { nav.open(IosRoute.Plan) }
+                session.services.settings.startingPath("hybrid") { nav.open(IosRoute.Goals) }
             },
             bouldering = {
                 session.services.settings.primaryFocus(PrimaryFocus.STRENGTH) {
@@ -778,7 +808,8 @@ private fun IosHome(
             open = { route ->
                 nav.open(
                     when {
-                        route == "gym" -> IosRoute.Programmes
+                        route == "gym" || route == "gym-programme-templates" ->
+                            IosRoute.Programmes
                         route == "exercises" || route == "strength/pbs" -> IosRoute.Exercises
                         route.startsWith("history") -> IosRoute.StrengthHistory
                         route == "strength/recovery" -> IosRoute.TrainingRecovery
@@ -787,7 +818,7 @@ private fun IosHome(
                     }
                 )
             },
-            openSession = { nav.open(IosRoute.Calendar(strengthDate = today.toString())) },
+            openSession = { nav.open(IosRoute.Calendar(strengthId = it)) },
             gymNow = { nav.open(IosRoute.Gym()) },
             week =
                 WeekAtAGlance.nextSevenDays(
@@ -846,7 +877,7 @@ internal fun iosQuickRoute(state: CoachUiState, route: String): IosRoute? =
                 IosRoute.Recording(workoutId = route.removePrefix(prefix))
             else null
         }
-        route == "goals" -> IosRoute.Plan
+        route == "goals" -> IosRoute.Goals
         route == "races" -> IosRoute.Races
         route == "check-in" -> IosRoute.CheckIn
         route == "calendar" -> IosRoute.Calendar()
@@ -854,11 +885,7 @@ internal fun iosQuickRoute(state: CoachUiState, route: String): IosRoute? =
         route == "bouldering" -> IosRoute.Bouldering
         route.startsWith("activity/") -> IosRoute.Activity(route.removePrefix("activity/"))
         route.startsWith("gym/session/") -> {
-            val id = route.removePrefix("gym/session/")
-            val date =
-                state.authoredGymProgramme?.workouts()?.firstOrNull { it.id() == id }?.date()
-                    ?: state.gymProgramme?.sessions()?.firstOrNull { it.id() == id }?.date()
-            IosRoute.Calendar(strengthDate = date?.toString())
+            IosRoute.Calendar(strengthId = route.removePrefix("gym/session/"))
         }
         route.startsWith("strength?date=") ->
             IosRoute.Gym(AppleCalendarDates.parse(route.removePrefix("strength?date=")))

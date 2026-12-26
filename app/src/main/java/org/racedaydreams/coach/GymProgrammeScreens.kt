@@ -15,7 +15,12 @@ import org.racedaydreams.domain.settings.PrimaryFocus
 import org.racedaydreams.coach.strength.AuthoredProgrammeOverview
 import org.racedaydreams.coach.strength.AuthoredProgrammeWorkout
 
-@Composable fun GymProgrammeScreen(state:CoachUiState,model:CoachViewModel,author:(()->Unit)?=null,open:(String)->Unit){
+/**
+ * The current programme. FUNC-02: new programmes come from the current generator ([create]). The
+ * older six-week blocks stay readable and changeable here for people who already have one; that
+ * compatibility is removed with the programme consolidation in 0.36.
+ */
+@Composable fun GymProgrammeScreen(state:CoachUiState,model:CoachViewModel,create:()->Unit,author:(()->Unit)?=null,open:(String)->Unit){
     state.authoredGymProgramme?.let { AuthoredProgrammeOverview(it, open, author); return }
     var setup by rememberSaveable{mutableStateOf(false)};var preview by remember{mutableStateOf<GymProgramme?>(null)};var error by rememberSaveable{mutableStateOf<String?>(null)}
     val current=state.gymProgramme
@@ -24,7 +29,7 @@ import org.racedaydreams.coach.strength.AuthoredProgrammeWorkout
     CoachPage{
         ScreenHeader(Discipline.STRENGTH, Glyph.CALENDAR, "Strength programme", "Gym programme")
         if(author!=null)CoachButton("Build or review programmes",author)
-        if(current==null&&!setup){Text("No generated gym programme. Manual logging, PBs and running context work independently.");CoachButton("Create a gym programme"){setup=true};TextButton(onClick={model.strength.disableGym()}){Text("I manage my own strength training")}}
+        if(current==null&&!setup){Text("No gym programme yet. Manual logging, PBs and running context work independently.");CoachButton("Create a gym programme",create);TextButton(onClick={model.strength.disableGym()}){Text("I manage my own strength training")}}
         if(!setup&&state.gymVersions.isNotEmpty()){
             var history by rememberSaveable{mutableStateOf(false)};TextButton(onClick={history=!history}){Text(if(history)"Hide preserved versions"else "View preserved versions")}
             if(history)state.gymVersions.take(20).forEach{version->CoachCard{Text("Version ${version.version()} · ${friendlyDate(version.start())}",style=MaterialTheme.typography.titleMedium);Text(version.reason());var details by rememberSaveable(version.id(),version.version()){mutableStateOf(false)};TextButton(onClick={details=!details}){Text(if(details)"Hide prescriptions"else "View original prescriptions")};if(details)version.sessions().forEach{session->Text("${friendlyDate(session.date())} · ${session.title()}");session.exercises().forEach{e->Text("${ExerciseCatalog.definition(e.exerciseId())?.exercise()?.name()?:"Archived exercise"} · ${prescription(e,version.settings().effort())}")}}}}

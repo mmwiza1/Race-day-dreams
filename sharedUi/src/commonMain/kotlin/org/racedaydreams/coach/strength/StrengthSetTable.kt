@@ -488,11 +488,15 @@ private fun CellField(cell: StrengthEntryCell, enabled: Boolean, modifier: Modif
                 .onFocusChanged { focused = it.isFocused }
                 .semantics {
                     // iPhone names a field only from its description; without one VoiceOver reads
-                    // the typed value alone, and nothing at all while the field is empty.
+                    // the typed value alone, and nothing at all while the field is empty. On
+                    // Android the field's own empty value hides a name given as text (ACC-05).
                     if (hostNames) {
                         contentDescription = cell.label
                         stateDescription = cell.value
-                    } else text = AnnotatedString(cell.label)
+                    } else {
+                        contentDescription = listOf(cell.label, cell.value).filter(String::isNotBlank).joinToString(" ")
+                        text = AnnotatedString(cell.label)
+                    }
                 },
         decorationBox = { field ->
             Surface(

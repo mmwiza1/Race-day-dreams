@@ -56,7 +56,7 @@ else->"Planned programme run"}}"
         SemanticCard(Tile.Insight) {
             Text("Review tomorrow's demand", style = MaterialTheme.typography.titleMedium)
             Text(
-                "You recorded an extra run before ${CalendarData.label(tomorrow.category())}. It may feel more demanding. Your plan is unchanged."
+                "You recorded an extra run before ${CalendarData.label(tomorrow)}. It may feel more demanding. Your plan is unchanged."
             )
             var preview by remember { mutableStateOf(false) }
             TextButton(onClick = { preview = true }) { Text("Preview easy alternative") }
@@ -96,7 +96,7 @@ else->"Planned programme run"}}"
             candidates.forEach { w ->
                 TextButton(onClick = { selected = w }) {
                     Text(
-                        "Count toward ${CalendarData.label(w.category())} · ${dateLabel(w.date())}"
+                        "Count toward ${CalendarData.label(w)} · ${dateLabel(w.date())}"
                     )
                 }
             }

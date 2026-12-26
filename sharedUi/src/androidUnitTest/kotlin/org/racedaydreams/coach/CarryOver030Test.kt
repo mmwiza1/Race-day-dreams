@@ -384,4 +384,50 @@ class CarryOver030Test {
             assertTrue(on(day)!!.category() in structured)
         }
     }
+
+    /**
+     * FUNC-01: HYROX as the very first goal. The goal is saved without a race, nothing is planned
+     * from a race that does not exist, and adding the race makes one goal and one programme.
+     */
+    @Test
+    fun hyroxAsTheFirstGoalContinuesToOneRaceAndOneProgramme() {
+        val answers =
+            GoalSetup.first().let {
+                GoalSetup(it, performanceEligible = false).choose(RaceDistance.HYROX)
+            }
+        launch {
+            profiles.save(GoalSetup(answers, false).profile(day))
+            ok { runner.refresh() }
+        }
+        launch {
+            assertTrue(state.profile!!.needsHyroxRace())
+            assertTrue(state.races.isEmpty())
+            assertNull(state.currentPlan)
+            val race =
+                SeasonRace(
+                    "hyrox",
+                    RaceGoal(RaceDistance.HYROX, "City", day.plusWeeks(10), GoalMode.FINISH, null),
+                    RacePriority.A,
+                    hyrox =
+                        org.racedaydreams.domain.hyrox.HyroxRace.starting(
+                            org.racedaydreams.domain.hyrox.HyroxDivision.WOMEN
+                        ),
+                )
+            ok { plans.saveRace(race) }
+            assertEquals(listOf(race), state.races)
+            ok { plans.generatePlan() }
+        }
+        launch {
+            val profile = state.profile!!
+            assertFalse(profile.needsHyroxRace())
+            assertEquals(RaceDistance.HYROX, profile.raceGoal().distance())
+            assertEquals(day.plusWeeks(10), profile.raceGoal().raceDate())
+            assertEquals(1, state.races.size)
+            assertEquals(1, state.planVersions.size)
+            assertEquals(answers.runningDays, profile.preferences().runningDays())
+            assertTrue(workouts().any { it.category() == WorkoutCategory.RACE })
+            val strides = workouts().flatMap { it.segments() }.mapNotNull { it.strideText() }
+            assertTrue(strides.all { it == "6 × 20-second strides" })
+        }
+    }
 }

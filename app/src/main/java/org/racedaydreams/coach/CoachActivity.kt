@@ -203,6 +203,8 @@ private fun CoachApp(
                 popUpTo(nav.graph.id) { inclusive = true }
                 launchSingleTop = true
             }
+            // FUNC-01: a first HYROX goal continues with the race itself.
+            if (state.profile?.needsHyroxRace() == true) nav.navigate("races")
             model.acknowledgeProfileSaved(state.savedProfileRevision)
         }
     }

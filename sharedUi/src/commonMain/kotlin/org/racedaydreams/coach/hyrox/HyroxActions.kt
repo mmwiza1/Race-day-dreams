@@ -23,7 +23,7 @@ import org.racedaydreams.domain.time.LocalDate
 /** What the HYROX screen can do outside itself. Each host gives what it supports. */
 class HyroxActions(
     /** Opens a workout in the builder, or says why not. Nothing starts and nothing is saved. */
-    val review: ((GymWorkoutDefinition) -> String?)? = null,
+    val review: ((GymWorkoutDefinition, refused: (String) -> Unit) -> Unit)? = null,
     val save: ((SeasonRace, onSaved: () -> Unit, onFailure: (String) -> Unit) -> Unit)? = null,
     val openExercise: ((String) -> Unit)? = null,
 )
@@ -156,8 +156,7 @@ internal fun HyroxPracticeForm(
                         HyroxStation.entries.filter {
                             type == HyroxSimulations.Type.REDUCED || it.name in stations
                         }
-                    error =
-                        review(
+                    review(
                             HyroxSimulations.build(
                                     type,
                                     if (
@@ -175,7 +174,7 @@ internal fun HyroxPracticeForm(
                                     Instants.ofEpochSecond(today.toEpochDay() * 86_400),
                                 )
                                 .definition
-                        )
+                        ) { error = it }
                 } catch (invalid: IllegalArgumentException) {
                     error = invalid.message ?: "Check your choices."
                 }

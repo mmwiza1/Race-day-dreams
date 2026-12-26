@@ -31,7 +31,11 @@ internal fun GoalForm(state: CoachUiState, model: CoachViewModel, onCancel: () -
                                 // Only this save disables the form; a failure re-enables it with
                                 // the reason in place. Success navigates away from the form.
                                 form?.setSaving(true)
-                                model.saveProfile(profile, createPlan = true) { message ->
+                                model.saveProfile(
+                                    profile,
+                                    // A HYROX programme starts from the race, added next.
+                                    createPlan = !profile.needsHyroxRace(),
+                                ) { message ->
                                     form?.saveFailed(message)
                                 }
                             }

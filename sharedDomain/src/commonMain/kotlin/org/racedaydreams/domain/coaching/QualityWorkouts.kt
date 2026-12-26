@@ -378,7 +378,7 @@ internal object QualityWorkouts {
                 null,
                 null,
                 5.0,
-                "6 × 20-second strides: quick but relaxed, not sprints; walk or jog back to recover fully between them.",
+                STRIDES,
             ),
         )
 
@@ -400,3 +400,10 @@ internal object QualityWorkouts {
         else "$m:${s.toString().padStart(2, '0')}"
     }
 }
+
+private const val STRIDES =
+    "6 × 20-second strides: quick but relaxed, not sprints; walk or jog back to recover fully between them."
+
+/** What a stride part asks for, by count and time; null for any other part (UX-07). */
+fun WorkoutSegment.strideText(): String? =
+    guidance()?.takeIf { it == STRIDES }?.substringBefore(':')

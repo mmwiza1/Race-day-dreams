@@ -305,7 +305,7 @@ fun SharedRaceDay(
             )
             taper?.forEach {
                 Text(
-                    "${dateLabel(it.date())} · ${CalendarData.label(it.category())}",
+                    "${dateLabel(it.date())} · ${CalendarData.label(it)}",
                     style = MaterialTheme.typography.bodyLarge,
                 )
             }

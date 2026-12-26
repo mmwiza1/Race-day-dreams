@@ -666,10 +666,17 @@ private fun CalendarEntryRow(
                 action({ open.climb(entry.id()) }, text)
             entry.category() == CalendarData.Category.RACE && entry.id() == null ->
                 action(open.races, text)
-            entry.category() == CalendarData.Category.STRENGTH &&
-                entry.state() == CalendarData.State.PLANNED ->
-                action({ open.strength(d.toString()) }, "$text · $strengthAction")
-            entry.category() == CalendarData.Category.STRENGTH -> plain()
+            entry.category() == CalendarData.Category.STRENGTH -> {
+                // Planned, missed and recorded workouts all open: the entry says which one it is.
+                val id = entry.id()
+                if (id == null) plain()
+                else
+                    action(
+                        { open.strength(id) },
+                        if (entry.state() == CalendarData.State.PLANNED) "$text · $strengthAction"
+                        else text,
+                    )
+            }
             entry.id() != null && entry.state() != CalendarData.State.SKIPPED ->
                 action({ open.workout(requireNotNull(entry.id())) }, text)
             else -> plain()

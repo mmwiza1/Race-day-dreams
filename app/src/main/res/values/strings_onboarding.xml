@@ -13,6 +13,9 @@
     <string name="onboarding_event">I have a specific race in mind</string>
     <string name="onboarding_event_hint">A race date will anchor your future training plan.</string>
     <string name="onboarding_general_event_hint">General fitness does not need a race or finishing-time target.</string>
+    <string name="onboarding_hyrox_hint">Eight 1 km runs, each followed by a station. First choose your running days. Then add your race: date, category and the equipment you can use.</string>
+    <string name="onboarding_hyrox_target_hint">You can set a target time when you add your race.</string>
+    <string name="onboarding_save_hyrox">Save and add my race</string>
     <string name="onboarding_race_name">Race name (optional)</string>
     <string name="onboarding_race_date">Race date</string>
     <string name="onboarding_choose_date">Choose race date</string>

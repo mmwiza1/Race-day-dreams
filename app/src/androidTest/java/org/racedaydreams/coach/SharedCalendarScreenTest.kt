@@ -196,7 +196,7 @@ class SharedCalendarScreenTest {
             .onNodeWithText("Lower body strength · programmed strength · Planned · Log workout")
             .performScrollTo()
             .performClick()
-        compose.runOnIdle { assertEquals(today.toString(), strength.get()) }
+        compose.runOnIdle { assertEquals("gym/today", strength.get()) }
         compose.runOnIdle {
             assertEquals(planned, state.value.plannedWorkouts.single())
             assertTrue(state.value.strengthSessions.isEmpty())

@@ -196,7 +196,7 @@ object CalendarData {
                         Entry(
                             category(w.category()),
                             State.COMPLETED,
-                            label(w.category()),
+                            label(w),
                             w.id(),
                             a.id(),
                         )
@@ -207,7 +207,7 @@ object CalendarData {
                         Entry(
                             category(w.category()),
                             State.MOVED,
-                            "${label(w.category())} · completed on another day",
+                            "${label(w)} · completed on another day",
                             w.id(),
                             a.id(),
                         )
@@ -217,7 +217,7 @@ object CalendarData {
                     Entry(
                         category(w.category()),
                         if (before(date, today)) State.NOT_COMPLETED else State.PLANNED,
-                        label(w.category()),
+                        label(w),
                         w.id(),
                         null,
                     )
@@ -230,7 +230,7 @@ object CalendarData {
                 Entry(
                     if (w == null) Category.RUN else category(w.category()),
                     State.COMPLETED,
-                    if (w == null) "Recorded run" else label(w.category()),
+                    if (w == null) "Recorded run" else label(w),
                     a.plannedWorkoutId(),
                     a.id(),
                 )
@@ -304,6 +304,20 @@ object CalendarData {
         CalendarDates.atOffset(s.startedAt(), s.offset())
 
     private fun before(a: LocalDate, b: LocalDate): Boolean = a.toEpochDay() < b.toEpochDay()
+
+    /** A "long run" so short that the name would mislead: a new runner's first weeks. */
+    fun shortEndurance(w: PlannedWorkout): Boolean =
+        w.category() == WorkoutCategory.LONG_RUN &&
+            (w.distanceKm()?.let { it < SHORT_ENDURANCE_KM }
+                ?: w.duration()?.let { it.getSeconds() < SHORT_ENDURANCE_SECONDS }
+                ?: false)
+
+    /** The name of one planned run. */
+    fun label(w: PlannedWorkout): String =
+        if (shortEndurance(w)) "Easy endurance run" else label(w.category())
+
+    private const val SHORT_ENDURANCE_KM = 4.0
+    private const val SHORT_ENDURANCE_SECONDS = 30 * 60L
 
     @JvmStatic
     fun label(c: WorkoutCategory): String =

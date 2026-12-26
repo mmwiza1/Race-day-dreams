@@ -235,16 +235,7 @@ fun SettingsScreen(
                 "The local database relies on Android’s application storage and device protection. Exported backups are not encrypted by the app; store them somewhere you trust."
             )
         }
-        CoachCard {
-            Text("Fitness guidance", style = MaterialTheme.typography.titleLarge)
-            Text("The app recommends. The runner decides. The plan adapts.")
-            Text(
-                "This app provides fitness guidance, not medical care. Recommendations and estimates are not guarantees and do not promise to prevent injury."
-            )
-            Text(
-                "If you experience chest pain, fainting, severe difficulty breathing or serious injury symptoms, stop exercise and seek appropriate medical advice."
-            )
-        }
+        FitnessGuidanceCard()
         CoachCard {
             Text("About and licences", style = MaterialTheme.typography.titleLarge)
             Text("Race Day Dreams · free and open source · original code under the MIT License.")

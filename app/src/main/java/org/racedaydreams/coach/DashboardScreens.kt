@@ -42,6 +42,7 @@ import org.racedaydreams.domain.UnitSystem
             StrengthLink.GYM_NOW -> "gym-now"
             StrengthLink.LOG -> "strength/log"
             StrengthLink.PROGRAMME -> "gym"
+            StrengthLink.CREATE -> "gym-programme-templates"
             StrengthLink.ANALYTICS -> "strength/analytics"
             StrengthLink.PBS -> "strength/pbs"
             StrengthLink.MILESTONES -> "achievements"
@@ -54,6 +55,7 @@ import org.racedaydreams.domain.UnitSystem
     )
     },
     openWorkout = { open("strength/source/${android.net.Uri.encode(it)}") },
+    openSession = { open("gym/session/${android.net.Uri.encode(it)}") },
     climbing = climbing?.sessions.orEmpty(),
     climbingDraft = climbing?.draft != null,
     openExercise = { open(exerciseProgressRoute(it)) },

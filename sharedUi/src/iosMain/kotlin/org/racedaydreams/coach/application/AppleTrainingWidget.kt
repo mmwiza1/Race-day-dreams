@@ -136,20 +136,10 @@ internal fun attachAppleWidgets(
                     }
                     Discipline.STRENGTH -> {
                         nav.select(IosTab.STRENGTH)
-                        val id = target.id
-                        val date =
-                            state.authoredGymProgramme
-                                ?.workouts()
-                                ?.firstOrNull { it.id() == id }
-                                ?.date()
-                                ?: state.gymProgramme
-                                    ?.sessions()
-                                    ?.firstOrNull { it.id() == id }
-                                    ?.date()
-                        if (date != null) {
+                        target.id?.let {
                             nav.open(
                                 IosContext.Tab(IosTab.STRENGTH),
-                                IosRoute.Calendar(strengthDate = date.toString(), strengthId = id),
+                                IosRoute.Calendar(strengthId = it),
                             )
                         }
                     }

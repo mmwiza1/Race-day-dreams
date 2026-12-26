@@ -2793,7 +2793,7 @@ class CoachingScreenshotTest {
                         context.resources.configuration.uiMode and
                             android.content.res.Configuration.UI_MODE_NIGHT_MASK,
                     )
-                compose.onNodeWithText("Create a gym programme").performScrollTo().performClick()
+                compose.onNodeWithText("Plan").performClick()
                 await("Build or review programmes")
                 compose
                     .onNodeWithText("Build or review programmes")
@@ -2899,16 +2899,6 @@ class CoachingScreenshotTest {
                 scenario = ActivityScenario.launch(CoachActivity::class.java)
                 await("Your strength training")
                 compose.onNodeWithText("Create a gym programme").performScrollTo().performClick()
-                await("Build or review programmes")
-                compose
-                    .onNodeWithText("Build or review programmes")
-                    .performScrollTo()
-                    .performClick()
-                await("Saved drafts")
-                compose
-                    .onNodeWithText("Templates & generated programmes")
-                    .performScrollTo()
-                    .performClick()
                 await("Templates & generation")
                 if (suffix == "-large-font")
                     Assert.assertTrue(context.resources.configuration.fontScale >= 1.99f)

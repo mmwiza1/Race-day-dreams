@@ -13,11 +13,12 @@ fun TrainingPlanScreen(
     model: CoachViewModel,
     open: (String) -> Unit,
     editGoal: () -> Unit,
-    strength: (LocalDate) -> Unit = {},
+    strength: (String) -> Unit = {},
     routines: () -> Unit = {},
     routine: (String, String?) -> Unit = { _, _ -> },
     races: (() -> Unit)? = null,
     createStrength: () -> Unit = {},
+    strengthProgramme: (() -> Unit)? = null,
 ) =
     SharedTrainingPlanScreen(
         state,
@@ -36,6 +37,7 @@ fun TrainingPlanScreen(
         { MobilitySupportCard(routines) },
         races,
         createStrength,
+        strengthProgramme,
     )
 
 @Composable

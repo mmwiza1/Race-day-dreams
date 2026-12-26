@@ -2119,25 +2119,53 @@ class SharedGymNowCoordinator(
         )
     }
 
+    private var reviewing = false
+
     /**
      * 0.35: opens a prepared workout in the builder. A draft or a live workout is never replaced.
+     *
+     * The first press may arrive before saved workouts have been read, as this page can be the
+     * first strength screen of the visit. It waits for that reading (starting it when nobody has)
+     * instead of asking the athlete to press again. Exactly one of the callbacks is called; a
+     * second press while waiting is ignored.
      */
-    fun review(definition: GymWorkoutDefinition): String? {
-        val current = mutable.value
-        if (current.busy) return "Wait a moment and try again."
-        if (current.view?.pending() != null) return "Finish or discard your open workout first."
-        if (current.builder.slots.isNotEmpty() && current.builder.savedRevision == null)
-            return "You have an unfinished workout in the builder. Finish or clear it first."
-        publishBuilder(
-            GymBuilderDraft(
-                newId(),
-                createdAt = now(),
-                title = definition.title(),
-                slots = definition.slots(),
-                structure = definition.structure(),
-            )
-        )
-        return null
+    fun review(
+        definition: GymWorkoutDefinition,
+        refused: (String) -> Unit,
+        opened: () -> Unit,
+    ) {
+        if (reviewing) return
+        reviewing = true
+        scope.launch {
+            try {
+                if (mutable.value.loading && !mutable.value.busy) refresh()
+                val current = mutable.first { !it.busy && !it.loading }
+                val problem =
+                    when {
+                        current.view?.pending() != null ->
+                            "Finish or discard your open workout first."
+                        current.builder.slots.isNotEmpty() &&
+                            current.builder.savedRevision == null ->
+                            "You have an unfinished workout in the builder. Finish or clear it first."
+                        else -> null
+                    }
+                if (problem != null) refused(problem)
+                else {
+                    publishBuilder(
+                        GymBuilderDraft(
+                            newId(),
+                            createdAt = now(),
+                            title = definition.title(),
+                            slots = definition.slots(),
+                            structure = definition.structure(),
+                        )
+                    )
+                    opened()
+                }
+            } finally {
+                reviewing = false
+            }
+        }
     }
 
     fun generate(request: GymNowWorkouts.Request) = command {

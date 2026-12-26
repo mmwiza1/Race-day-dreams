@@ -129,7 +129,8 @@ object WeekAtAGlance {
                             past -> SessionMark.MISSED
                             else -> SessionMark.PLANNED
                         },
-                        workoutName(workout.category()),
+                        if (org.racedaydreams.domain.presentation.CalendarData.shortEndurance(workout)) org.racedaydreams.domain.presentation.CalendarData.label(workout)
+                        else workoutName(workout.category()),
                     )
             }
             repeat(unplannedRuns.count { it == day }) {

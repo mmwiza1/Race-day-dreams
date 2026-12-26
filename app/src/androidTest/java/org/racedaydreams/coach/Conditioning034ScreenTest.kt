@@ -322,7 +322,7 @@ class Conditioning034ScreenTest {
                 "practice",
                 now(),
             )
-        act { assertNull(model.review(made.definition)) }
+        act { model.review(made.definition, { throw AssertionError(it) }) {} }
         page = "builder"
         compose.waitForIdle()
         capture("30-simulation-review")

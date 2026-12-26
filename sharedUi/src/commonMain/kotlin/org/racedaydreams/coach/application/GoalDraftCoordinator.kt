@@ -54,7 +54,12 @@ class GoalDraftCoordinator(
     }
 
     /** Saves the goal; the same transaction removes the draft. A second tap does nothing. */
-    fun save(goal: UserProfile, eligible: Boolean, onSuccess: () -> Unit) {
+    fun save(
+        goal: UserProfile,
+        eligible: Boolean,
+        onFailure: (String) -> Unit = {},
+        onSuccess: () -> Unit,
+    ) {
         if (saving) return
         saving = true
         write?.cancel()
@@ -68,6 +73,7 @@ class GoalDraftCoordinator(
             onFailure = {
                 saving = false
                 latest.value?.let(::store)
+                onFailure(it)
             },
         ) {
             profile.save(goal, eligible)

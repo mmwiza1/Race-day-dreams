@@ -131,7 +131,7 @@ class IosNavigationCoordinatorTest {
         assertEquals(IosPresentation.PUSH, IosRoute.Calendar(workoutId = "w1").presentation)
         assertEquals(
             IosPresentation.PUSH,
-            IosRoute.Calendar(strengthDate = "2026-12-07").presentation,
+            IosRoute.Calendar(strengthId = "gym-1").presentation,
         )
         assertEquals("GYM", IosRoute.Gym().legacyPage)
         assertEquals("DATED_GYM", IosRoute.Gym(date).legacyPage)

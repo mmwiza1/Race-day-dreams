@@ -59,7 +59,7 @@ internal fun AppleWeeklyReview(
                 val task =
                     workout.distanceKm()?.let { presentation.distance(it * 1_000) }
                         ?: workout.duration()?.let { "${it.getSeconds() / 60} min" }
-                listOfNotNull(presentation.workoutName(workout.category()), task)
+                listOfNotNull(presentation.workoutName(workout), task)
                     .joinToString(" · ")
             },
             DisplayUnits.imperial(state),

@@ -76,10 +76,8 @@ fun NavGraphBuilder.runningGraph(
             d.arguments?.getString("id"),
             { nav.navigate("races") { launchSingleTop = true } },
             org.racedaydreams.coach.hyrox.HyroxActions(
-                review = { workout ->
-                    gymModel().review(workout).also {
-                        if (it == null) nav.navigate("gym-workout-builder")
-                    }
+                review = { workout, refused ->
+                    gymModel().review(workout, refused) { nav.navigate("gym-workout-builder") }
                 },
                 save = { race, saved, failed -> model.runningPlan.saveRace(race, saved, failed) },
                 openExercise = { nav.navigate("exercise/${Uri.encode(it)}") },
@@ -152,7 +150,12 @@ fun NavGraphBuilder.runningGraph(
         if (state.primaryFocus == PrimaryFocus.STRENGTH) {
             Column(Modifier.fillMaxSize()) {
                 Box(Modifier.weight(1f)) {
-                    GymProgrammeScreen(state, model) {
+                    GymProgrammeScreen(
+                        state,
+                        model,
+                        create = { nav.navigate("gym-programme-templates") },
+                        author = { nav.navigate("gym-programme-builder") },
+                    ) {
                         nav.navigate("gym/session/${Uri.encode(it)}")
                     }
                 }
@@ -197,15 +200,8 @@ fun NavGraphBuilder.runningGraph(
             readState(),
             model,
             { nav.navigate("workout/${Uri.encode(it)}") },
-            { date ->
-                val gym =
-                    readState().gymProgramme?.sessions()?.firstOrNull { s ->
-                        s.date().toString() == date
-                    }
-                nav.navigate(
-                    gym?.let { "gym/session/${Uri.encode(it.id())}" } ?: "strength?date=$date"
-                )
-            },
+            // The session's own page shows what was done once it is recorded (NAV-01).
+            { nav.navigate("gym/session/${Uri.encode(it)}") },
             activity = { nav.navigate("activity/${Uri.encode(it)}") },
             allStrength = { nav.navigate("history?kind=STRENGTH") },
             climb = {
@@ -234,15 +230,13 @@ private fun RunningPlanDestination(
         model,
         { nav.navigate("workout/${Uri.encode(it)}") },
         { nav.navigate("goals") },
-        {
-            val gym = readState().gymProgramme?.sessions()?.firstOrNull { s -> s.date() == it }
-            nav.navigate(gym?.let { "gym/session/${Uri.encode(it.id())}" } ?: "strength?date=$it")
-        },
+        { nav.navigate("gym/session/${Uri.encode(it)}") },
         { nav.navigate("routines") },
         { id, related ->
             nav.navigate("routine/${Uri.encode(id)}?related=${Uri.encode(related?:"")}")
         },
         { nav.navigate("races") },
         { nav.navigate("gym-programme-templates") },
+        { nav.navigate("gym") },
     )
 }
