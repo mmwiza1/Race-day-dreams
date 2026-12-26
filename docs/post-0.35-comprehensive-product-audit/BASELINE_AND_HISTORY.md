@@ -76,5 +76,5 @@ Same published release, same commits. The files were downloaded from the release
 | File | The signed APK | The simulator build made for the release; unsigned |
 | Data | Empty; 26 weeks; five years, all invented | The same |
 
-Runs of `audit-walks.yml`: 51936890193, 51938696652, 51940010307, 51942294257, 51944172522, 51945096031, 51945668528, 51948764204, 51949722423, 51951203450, 51951362213, 51952472837, 51954605061, 51955154773.
+Runs of `audit-walks.yml` (16; 29 Android jobs with about 9 hours in all, 21 iPhone jobs with about 8 hours 35 minutes; no release checks were run): 51935639748, 51936890193, 51938696652, 51939367843, 51940010307, 51942294257, 51944172522, 51945096031, 51945668528, 51948764204, 51949722423, 51951203450, 51951362213, 51952472837, 51954605061, 51955154773.
 Pictures are kept by GitHub for a limited time; the ones that matter are in `screenshots/20i`.
