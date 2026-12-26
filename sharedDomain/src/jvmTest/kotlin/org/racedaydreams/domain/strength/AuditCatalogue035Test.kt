@@ -14,7 +14,10 @@ class AuditCatalogue035Test {
                 "id\tname\tcategory\tequipment\tregion\tmode\tprofile\taliases\tselectable\tduplicate_of\tautomatic\tcounts_in_strength\trole\tareas\tsuitability\tsetups\tartwork\tartwork_phases\tartwork_description\tguide_words\tsteps\tcues\tmistakes\tbreathing\tsafety\tprimary_muscles\tsecondary_muscles\tcontradictions\tcount\tload\tsubstitutes_full_gym\tfirst_substitutes"
             )
         val gym = Equipment.entries.toSet()
-        val selectable = ExerciseCatalog.definitions().filter { ExerciseCatalog.legacyDuplicateOf(it.exercise().id()) == null }
+        val selectable =
+            ExerciseCatalog.definitions().filter {
+                ExerciseCatalog.legacyDuplicateOf(it.exercise().id()) == null
+            }
         for (d in ExerciseCatalog.definitions()) {
             val e = d.exercise()
             val id = e.id()
@@ -68,7 +71,9 @@ class AuditCatalogue035Test {
                         g?.safety() != null,
                         t?.primary()?.joinToString("; ") ?: "",
                         t?.secondary()?.joinToString("; ") ?: "",
-                        if (t != null && m != null) MuscleTargetPolicy.contradictions(t, m).joinToString("; ") else "no guide",
+                        if (t != null && m != null)
+                            MuscleTargetPolicy.contradictions(t, m).joinToString("; ")
+                        else "no guide",
                         ExerciseConventions.count(id) ?: "",
                         ExerciseConventions.load(id) ?: "",
                         subs?.size ?: -1,

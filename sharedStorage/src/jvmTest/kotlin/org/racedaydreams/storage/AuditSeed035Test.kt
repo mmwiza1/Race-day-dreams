@@ -60,8 +60,7 @@ class AuditSeed035Test {
                     val day = monday.plusDays(d.toLong())
                     if (day.toEpochDay() >= today.toEpochDay()) return@forEachIndexed
                     val metres = km * 1000 * (.95 + r.nextDouble() * .1)
-                    val pace =
-                        (if (i == 1) 315 else 360) - 15 * progress + r.nextDouble() * 10
+                    val pace = (if (i == 1) 315 else 360) - 15 * progress + r.nextDouble() * 10
                     val seconds = (metres / 1000 * pace).toLong()
                     val step = 30
                     val samples =
@@ -101,9 +100,24 @@ class AuditSeed035Test {
                 val squat = 60.0 + 27.0 * progress
                 val plans =
                     listOf(
-                        0 to listOf("back-squat" to squat, "bench-press" to 50 + 12 * progress, "seated-cable-row" to 45.0),
-                        2 to listOf("romanian-deadlift" to 60 + 20 * progress, "overhead-press" to 30 + 6 * progress, "lat-pulldown" to 45 + 8 * progress),
-                        4 to listOf("back-squat" to squat * .9, "dumbbell-row" to 22.0, "push-up" to 0.0),
+                        0 to
+                            listOf(
+                                "back-squat" to squat,
+                                "bench-press" to 50 + 12 * progress,
+                                "seated-cable-row" to 45.0,
+                            ),
+                        2 to
+                            listOf(
+                                "romanian-deadlift" to 60 + 20 * progress,
+                                "overhead-press" to 30 + 6 * progress,
+                                "lat-pulldown" to 45 + 8 * progress,
+                            ),
+                        4 to
+                            listOf(
+                                "back-squat" to squat * .9,
+                                "dumbbell-row" to 22.0,
+                                "push-up" to 0.0,
+                            ),
                     )
                 for ((d, moves) in plans) {
                     val day = monday.plusDays(d.toLong())
@@ -158,7 +172,15 @@ class AuditSeed035Test {
                         )
                     )
                 body.saveWeight(
-                    BodyWeight("w-$w", 82 - 2 * progress, at(monday, 7.0), utc, "manual", "w-$w", null)
+                    BodyWeight(
+                        "w-$w",
+                        82 - 2 * progress,
+                        at(monday, 7.0),
+                        utc,
+                        "manual",
+                        "w-$w",
+                        null,
+                    )
                 )
             }
             SqliteAthleteProfile(db)
@@ -167,7 +189,12 @@ class AuditSeed035Test {
                         half(9, RacePriority.B).goal,
                         TrainingPreferences(
                             TrainingStrategy.BALANCED,
-                            setOf(DayOfWeek.TUESDAY, DayOfWeek.THURSDAY, DayOfWeek.SATURDAY, DayOfWeek.SUNDAY),
+                            setOf(
+                                DayOfWeek.TUESDAY,
+                                DayOfWeek.THURSDAY,
+                                DayOfWeek.SATURDAY,
+                                DayOfWeek.SUNDAY,
+                            ),
                             4,
                             DayOfWeek.SUNDAY,
                             setOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY),
@@ -190,9 +217,17 @@ class AuditSeed035Test {
         season.saveRace(
             SeasonRace(
                 "hyrox",
-                RaceGoal(RaceDistance.HYROX, "Example HYROX", CalendarDates.of(2027, 6, 26), GoalMode.FINISH, null),
+                RaceGoal(
+                    RaceDistance.HYROX,
+                    "Example HYROX",
+                    CalendarDates.of(2027, 6, 26),
+                    GoalMode.FINISH,
+                    null,
+                ),
                 RacePriority.B,
-                hyrox = HyroxRace.starting(HyroxDivision.MEN).copy(experience = HyroxExperience.FIRST, gymDays = 3),
+                hyrox =
+                    HyroxRace.starting(HyroxDivision.MEN)
+                        .copy(experience = HyroxExperience.FIRST, gymDays = 3),
             ),
             today,
         )
@@ -201,7 +236,12 @@ class AuditSeed035Test {
                 StrengthGoal(
                     "goal",
                     StrengthGoalKind.LOAD_AND_REPETITIONS,
-                    StrengthGoalTarget.Performance("back-squat", 100.0, ExerciseConventions.Load.TOTAL, 10),
+                    StrengthGoalTarget.Performance(
+                        "back-squat",
+                        100.0,
+                        ExerciseConventions.Load.TOTAL,
+                        10,
+                    ),
                     StrengthGoal.Priority.PRIMARY,
                     now,
                     utc,
