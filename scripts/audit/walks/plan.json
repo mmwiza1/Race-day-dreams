@@ -3,7 +3,7 @@
   {
    "name": "plan",
    "device": "iPhone-17",
-   "walks": "planned run"
+   "walks": "planned r351 run"
   },
   {
    "name": "gym",
@@ -13,7 +13,7 @@
   {
    "name": "live",
    "device": "iPhone-17",
-   "walks": "r351 live end"
+   "walks": "fixes live end"
   }
  ],
  "android": [
@@ -35,7 +35,7 @@
   {
    "name": "small",
    "api": 35,
-   "walks": "seed fixes extra"
+   "walks": "seed planned fixes extra"
   }
  ]
 }
