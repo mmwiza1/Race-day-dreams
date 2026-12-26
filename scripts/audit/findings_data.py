@@ -72,3 +72,31 @@ f("ARCH-01", "Android sets goals with an old Java view while iPhone uses the sha
   "Onboarding, goal editing", "S005, S006, S007, S008", "J01", "None", "Compare the goal screens on both platforms.", "One shared form",
   "Android embeds a 1,208-line Java view with its own look, dates and validation.", "Screenshots onb-05 to onb-12", "OnboardingView.java; GoalFormScreen.kt",
   "Left from before the shared interface", "Double work, a dated look and a risk of different rules", "Use the shared form on Android and delete the Java view.", "L", "None", "High", "Interactively verified")
+f("FUNC-02", "On Android, \"Create programme\" on the Strength tab opens the old six-week generator", "Confirmed defect", "High", "Android",
+  "Strength programmes, HYROX, conditioning", "Strength tab, Gym programme", "J09, J13", "No gym programme yet",
+  "Strength tab, Create programme, Create a gym programme.",
+  "The current programme maker, as from Home and Calendar and as on iPhone",
+  "A page offers \"Build or review programmes\" and \"Create a gym programme\" without saying how they differ. The second is the older generator: six weeks only, no HYROX stations, no conditioning, and no view of the race calendar. Home and Calendar open the newer one.",
+  "Screenshots tmpl-1, wiz-1 to wiz-4", "GymProgrammeScreens.kt; StrengthCoordinator.previewGenerated; StrengthNavigation.kt \"gym\"",
+  "Two generators exist. The Strength tab still links to the page of the first one; iPhone links only to the second.",
+  "An athlete with a HYROX or several races can end up with a programme that ignores them, depending on which button they pressed",
+  "Send every \"create\" button to the current generator. Keep old programmes readable, then retire the old generator.", "M", "ARCH-02", "High", "Interactively verified")
+f("ARCH-02", "Two programme generators and two programme types are both live", "Architectural debt", "High", "Both",
+  "Strength programmes", "Gym programme, builder, calendar, Home", "J09", "None", "Read the source.", "One generator, one stored programme type, one editor",
+  "GymProgrammeGenerator (965 lines) and StrengthProgrammeGenerator (763 lines) have separate models, storage, editors and screens. Every screen that shows a planned session handles both, and mistakes such as FUNC-02 and NAV-01 follow.",
+  "Source; line counts in ARCHITECTURE.md", "GymProgrammeGenerator.kt, StrengthProgrammeGenerator.kt, CoachUiState.kt",
+  "The second was added beside the first and never replaced it.", "Defects return in one path after being fixed in the other; every new feature costs twice or misses one path",
+  "Convert old programmes into the current type once, keep the originals for history, and delete the old generator and its screens.", "L", "Data migration and backup tests", "High", "Source inspected only", "Known debt, wider effect newly shown")
+f("UX-02", "The weekly review says \"0 of 0 planned runs\" and \"Still learning\" after a normal training week", "Usability issue", "Low", "Both",
+  "Weekly review", "Weekly review", "J20", "A week of recorded runs before a plan existed", "Open Progress, Weekly coaching review.",
+  "A review of the four runs done, or a plain statement that there was no plan that week",
+  "\"Still learning your training\", \"0 of 0 planned runs completed\", \"More recorded training will help\" although 35.1 km and 104 earlier runs are recorded.",
+  "Screenshot weekly-1", "WeeklyReviewData.kt headline; SharedWeeklyReviewContent.kt:73", "The headline counts completed planned runs, not recorded ones.",
+  "The athlete doubts that the app has their data", "When no run was planned, say \"No plan that week\" and describe the recorded training.", "S", "None", "High", "Interactively verified")
+f("UX-03", "The same action has many names", "Usability issue", "Medium", "Both", "Strength, programmes", "Home, Strength, Calendar, Plan", "J08, J09, J10", "None",
+  "Compare the buttons that record a past gym workout or make a programme.", "One name for one action", "Seven labels for recording a past gym workout and six for making a programme. \"Gym\", \"strength\", \"workout\" and \"session\" are mixed.",
+  "ENTRY_POINTS.md", "SharedHomeScreen.kt, SharedStrengthTodayScreen.kt, StrengthInsights.kt, SharedActivityCalendarScreen.kt, SharedTrainingPlanScreen.kt",
+  "Labels were written release by release.", "Athletes cannot tell whether two buttons do the same thing", "Agree a short word list and apply it everywhere; keep the shortcuts.", "S", "None", "High", "Interactively verified")
+f("UX-04", "Gym Now offers four ways to begin a workout before anything useful is shown", "Usability issue", "Low", "Both", "Gym Now", "Gym Now", "J08", "None",
+  "Open Gym Now.", "The likeliest choice first, with similar ones joined", "Start open workout, Start planned workout, Design a workout for me, Quick workout, Build a workout, favourites and repeat. \"Design a workout for me\" and \"Quick workout\" sound the same.",
+  "Screenshots gymnow-1 to gymnow-3", "SharedGymNowScreen.kt", "Each release added its own entry.", "A slower start in the gym", "Join the two generated choices, and hide the planned choice when no programme exists.", "S", "None", "High", "Interactively verified")
