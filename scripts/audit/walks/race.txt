@@ -1,0 +1,21 @@
+# From the first choice to a saved running programme on iPhone, on its own so it can be run again quickly.
+== race-setup seed=empty audit ios
+stap:Train for a race
+wait:1
+pages:setup-goal:3
+top
+stapx:Half Marathon
+stap:Continue
+wait:1
+pages:setup-approach:3
+stap:Continue
+wait:1
+pages:setup-week:4
+stap:Continue
+wait:1
+pages:setup-verdict:4
+stap:Create my programme
+wait:12
+pages:setup-made:4
+relaunch
+shot:setup-relaunch

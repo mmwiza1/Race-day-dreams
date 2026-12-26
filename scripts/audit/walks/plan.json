@@ -1,9 +1,9 @@
 {
  "ios": [
   {
-   "name": "live",
+   "name": "race",
    "device": "iPhone-17",
-   "walks": "fixes live end finish again"
+   "walks": "race"
   }
  ],
  "android": [
