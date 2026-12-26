@@ -100,3 +100,48 @@ f("UX-03", "The same action has many names", "Usability issue", "Medium", "Both"
 f("UX-04", "Gym Now offers four ways to begin a workout before anything useful is shown", "Usability issue", "Low", "Both", "Gym Now", "Gym Now", "J08", "None",
   "Open Gym Now.", "The likeliest choice first, with similar ones joined", "Start open workout, Start planned workout, Design a workout for me, Quick workout, Build a workout, favourites and repeat. \"Design a workout for me\" and \"Quick workout\" sound the same.",
   "Screenshots gymnow-1 to gymnow-3", "SharedGymNowScreen.kt", "Each release added its own entry.", "A slower start in the gym", "Join the two generated choices, and hide the planned choice when no programme exists.", "S", "None", "High", "Interactively verified")
+f("COACH-05", "Programmes largely ignore longer session lengths", "Coaching quality issue", "High", "Both",
+  "Strength programmes", "Programme wizard, preview", "J10", "Asking for 45 minutes or more",
+  "Generate a 12-week programme, three days a week, for 20, 45, 60 and 90 minutes, three levels and three equipment sets.",
+  "Workouts close to the time asked for, or a clear statement that they will be shorter",
+  "Mean planned time in minutes when 45, 60 or 90 are asked for: beginners 21 to 23 every time; intermediates 41 to 49; experienced 42 to 55. In the app, 45 minutes gave workouts of 14 and 15 minutes.",
+  "data/programme-duration.tsv; screenshot gprev-3", "StrengthProgrammeGenerator.kt lines 168 to 270",
+  "The number of exercises is fixed by level and goal. The time asked for can only remove sets; nothing adds work, warm-up or optional exercises to fill it.",
+  "The first programme looks broken to a beginner who asked for 45 minutes, and an experienced athlete is under-served",
+  "Fill towards the asked time within safe weekly sets for the level (more exercises, warm-up, longer rest, optional conditioning), and say plainly when the app chooses to stay shorter.",
+  "M", "ARCH-02", "High", "Automatically verified against production architecture")
+f("UX-05", "A goal lift that cannot be programmed is mentioned only behind \"Why this programme?\"", "Usability issue", "Medium", "Both",
+  "Strength goals, programmes", "Programme preview", "J11", "A squat goal and no barbell chosen in the form",
+  "Generate a preview without opening the equipment list.", "A visible warning before activation, and equipment already filled in from what the athlete has used",
+  "The form starts at \"Available equipment · 0 capabilities\" although the history is full of barbell work. The preview then leaves out Back Squat; the note is inside a closed section.",
+  "Screenshots pref-4, gprev-1 to gprev-3, gprev-why", "SharedStrengthGenerationScreen.kt", "Equipment is not carried over from recorded training, and trade-offs are treated as detail.",
+  "An athlete can activate 12 weeks that never train their goal", "Suggest equipment from recent workouts, and show a missing goal lift at the top of the preview with one button to fix it. Rename \"capabilities\".", "S", "None", "High", "Interactively verified")
+f("ACC-01", "Goal set-up rows on Android are slightly under the 48 dp touch size", "Accessibility issue", "Low", "Android", "Onboarding", "S005, S006", "J01", "None",
+  "Measure clickable rows in the captured page trees.", "At least 48 dp", "The goal, approach and race rows are 46 dp high. Other measured controls meet the size, apart from rows cut off by the page edge.",
+  "Page trees of onb-05 to onb-08; 938 controls on 100 captured pages measured", "OnboardingView.java", "The old Java view sets its own padding.", "Slightly harder to hit", "Goes away with ARCH-01.", "S", "ARCH-01", "High", "Interactively verified")
+f("NAV-01", "Opening a planned gym workout from Calendar gives an empty past-workout form", "Confirmed defect", "High", "Android",
+  "Calendar, Plan, strength programmes", "S033, S130, S146", "J10, J19", "A programme from the current generator is active",
+  "Calendar, Month, Monday 28 December, tap \"Full body 1 · programmed strength · Planned\".",
+  "The planned workout, with its exercises and Start",
+  "The \"Log strength workout\" form opens, dated today and showing Back Squat, which is not in the programme. The planned exercises and Start are not offered.",
+  "Screenshots cal-day and nav01-result", "app/.../navigation/RunningNavigation.kt lines 202 to 206 and 238 to 239",
+  "Android looks for the session only in the old generator's programme. That is empty when a current programme is active, so it falls back to the form. The iPhone route checks both. Calendar was walked; Plan uses the same source and was read only.",
+  "An athlete cannot start their plan from the calendar, and may log the wrong workout on the wrong day",
+  "Use one shared route for planned strength on both platforms, look in both programmes, and add a test for each. Fall back to the form only for a past day with no plan.",
+  "S", "None", "High", "Interactively verified")
+f("NAV-02", "Every page is titled \"Race Day Dreams\"", "Usability issue", "Low", "Both", "Navigation", "Most sub-pages", "All", "None",
+  "Open any sub-page and read the top bar.", "The page's own name in the bar", "The bar says \"Race Day Dreams\" on all captured pages. The page's name is inside the scrolling content, so it disappears.",
+  "All captured page trees", "Shared app bar", "The bar was designed for the five tabs.", "Harder to know where you are, for screen-reader users above all", "Show the page name in the bar on sub-pages.", "S", "None", "High", "Interactively verified")
+f("NAV-03", "Calendar opens on past training, not the coming days", "Usability issue", "Low", "Both", "Calendar", "S030", "J19", "First opening",
+  "Open Calendar.", "Today and what is planned next", "The first view is a list of recorded training, titled \"Recorded runs · list view\" while it also lists gym work. Planned days need Week or Month.",
+  "Screenshots cal-a, cal-month", "SharedActivityCalendarScreen.kt", "The list view began as a run history.", "The plan seems missing", "Open on Week, or start the list at today. Correct the title.", "S", "None", "High", "Interactively verified")
+f("NAV-04", "\"Open session\" on the Strength tab opens the whole programme, not the session", "Usability issue", "Medium", "Android",
+  "Strength tab", "S110, S140, S146", "J10", "An active programme", "Strength, tap \"Open session\" under \"Next strength session\".",
+  "The next session, with its exercises and Start", "The Gym programme page opens at the top: revision, trade-offs and blocks. The athlete must scroll and find the session again.",
+  "Screenshots str-prog-1, sess-1, sess-2", "StrengthInsights.kt line 626", "The card links to the programme page", "Two or more extra steps before each planned workout", "Link straight to the session.", "S", "NAV-01", "High", "Interactively verified")
+f("ACC-02", "Form errors are not marked on the field", "Accessibility issue", "Medium", "Both",
+  "All forms", "S003, S041, S100, S124 to S126, S130, S155, S161", "J09, J11, J26", "None", "Search production code for fields that mark an error.",
+  "The field in error is marked and its message is read with it",
+  "Of 40 text fields in shared and Android code, one uses the error state. Elsewhere the message is separate text, or the save button simply stays off.",
+  "Source search on the baseline", "sharedUi/src/commonMain and app/src/main", "No shared form field exists, so each form does its own.",
+  "A screen-reader user is not told which field is wrong", "One shared field with label, unit, supporting text and error state; move forms to it in stages.", "M", "None", "High", "Source inspected only")

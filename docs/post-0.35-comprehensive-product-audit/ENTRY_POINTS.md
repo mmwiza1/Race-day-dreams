@@ -5,7 +5,7 @@
 | Run now | Home "Run now"; planned run "Start"; check-in | Yes. One recorder; a planned run also carries its targets. |
 | Enter a run by hand | Planned run "Log an indoor treadmill run"; history; calendar | Yes. One activity record. |
 | Lift now, no plan | Home "Gym now" or "Start strength workout"; Strength "Gym now"; widget | Yes. One live workout. |
-| Do today's planned gym session | Home; Plan; Calendar; Gym programme; Gym now "Planned workouts"; widget | **To verify:** see NAV-01. |
+| Do today's planned gym session | Home; Plan; Calendar; Gym programme; Gym now "Planned workouts"; widget | Calendar opens the wrong page on Android (NAV-01, proven). Plan uses the same code. |
 | Build my own workout | Gym now "Build a workout"; HYROX page | Yes. One builder. |
 | Repeat something | Gym now "Repeat previous workout", favourites, templates | Yes. |
 | Record a past gym workout | Strength "Log workout"; Home "Log strength"; Calendar; planned session | Yes. One form, but seven different labels. |
