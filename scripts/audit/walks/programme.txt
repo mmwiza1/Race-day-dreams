@@ -29,8 +29,7 @@ tab:Plan
 pages:plan-active:4
 == prog-nav-plan seed=active
 tab:Plan
-stap:Next week
-wait:1
+pages:plan-gym-only:2
 stap:Full body
 wait:2
 pages:nav-plan-gym:3
@@ -38,14 +37,16 @@ pages:nav-plan-gym:3
 tab:Calendar
 tapx:Month
 wait:1
-tap:28 December
+stap:28 December
 wait:1
 shot:cal-day-gym
 stap:Full body
 wait:2
 pages:nav-cal-gym:4
 == prog-nav-done seed=active
-tab:Plan
+tab:Calendar
+tapx:Week
+wait:1
 stap:Strength · 55
 wait:2
 pages:nav-plan-done:3

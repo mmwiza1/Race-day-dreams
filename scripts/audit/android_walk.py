@@ -50,7 +50,11 @@ def shot(n):
     x = tree(); open(f"{OUT}/shots/{n}.txt", "w").write(dump(nodes(x))); open(f"{OUT}/shots/{n}.png", "wb").write(adb("exec-out", "screencap", "-p", binary=True))
 def ready(): 
     for _ in range(20):
-        if any(n["p"] == PKG and n["t"] for n in nodes()): return
+        ns = nodes()
+        hung = next((n["t"] for n in ns if "isn't responding" in n["t"]), None)
+        if hung:  # The emulator's own dialog. The name is logged, so our app hanging would show.
+            log("  SYSTEM DIALOG " + hung); tap("Wait", True); continue
+        if any(n["p"] == PKG and n["t"] for n in ns): return
         time.sleep(1)
     raise Stop("the app did not come to the front")
 def launch(): log("  " + " ".join(sh("am", "start", "-W", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.LAUNCHER", "-n", PKG + "/.coach.CoachActivity").split())[-150:]); ready(); time.sleep(1)

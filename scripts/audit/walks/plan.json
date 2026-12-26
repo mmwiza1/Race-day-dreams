@@ -1,20 +1,26 @@
 {
-  "ios": [],
-  "android": [
+  "ios": [
     {
-      "name": "run3",
-      "api": 35,
-      "walks": "seed planned run"
+      "name": "f",
+      "device": "iPhone-17",
+      "walks": "extra"
     },
     {
-      "name": "extra3",
+      "name": "g",
+      "device": "iPhone-17",
+      "walks": "live lengths-gym"
+    }
+  ],
+  "android": [
+    {
+      "name": "extra4",
       "api": 35,
       "walks": "seed extra"
     },
     {
-      "name": "live3",
+      "name": "prog4",
       "api": 35,
-      "walks": "seed live deep-gym lengths-gym"
+      "walks": "seed programme deep-prog"
     }
   ]
 }
