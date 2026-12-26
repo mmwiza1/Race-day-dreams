@@ -10,6 +10,7 @@ shot:run-move-same
 stap:Skip this session
 wait:3
 pages:run-skipped:2
+relaunch
 tab:Home
 pages:home-skipped:2
 tab:Plan
