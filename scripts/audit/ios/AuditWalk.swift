@@ -85,7 +85,7 @@ final class AuditWalk: XCTestCase {
             let bars = all.filter { $0.type == 21 || $0.type == 22 }.map(\.frame)
             let final = seek ? (!down && now == ended) : true
             func free(_ n: Node) -> Bool {
-                n.type == 9 && bars.contains { $0.contains(n.frame) } || !bars.contains { $0.contains(CGPoint(x: s.width / 2, y: n.frame.midY)) }
+                n.type == 9 && n.frame.width < 130 && n.frame.height > 20 && bars.contains { $0.contains(n.frame) } || !bars.contains { $0.contains(CGPoint(x: s.width / 2, y: n.frame.midY)) }
             }
             let shown = matches(name, exact: exact, all).filter { n in
                 n.frame.midY > 50 && n.frame.midY < s.height - 5 && n.frame.midX > 0 && n.frame.midX < s.width

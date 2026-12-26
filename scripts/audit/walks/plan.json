@@ -1,26 +1,31 @@
 {
   "ios": [
     {
-      "name": "f",
+      "name": "h",
       "device": "iPhone-17",
-      "walks": "extra"
+      "walks": "live gym lengths lengths-gym"
     },
     {
-      "name": "g",
+      "name": "i",
       "device": "iPhone-17",
-      "walks": "live lengths-gym"
+      "walks": "extra fixes"
+    },
+    {
+      "name": "j",
+      "device": "iPhone-17",
+      "walks": "planned run deep-other"
+    },
+    {
+      "name": "k",
+      "device": "iPhone-17",
+      "walks": "programme deep-prog deep-gym"
     }
   ],
   "android": [
     {
-      "name": "extra4",
+      "name": "fix5",
       "api": 35,
-      "walks": "seed extra"
-    },
-    {
-      "name": "prog4",
-      "api": 35,
-      "walks": "seed programme deep-prog"
+      "walks": "seed planned fixes"
     }
   ]
 }

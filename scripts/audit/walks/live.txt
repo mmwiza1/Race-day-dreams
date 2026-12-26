@@ -22,7 +22,8 @@ pages:live-set-saved:2
 stap:Finish and save workout
 wait:1
 shot:finish-early
-back
+tap:Keep training
+wait:1
 stap:Pause workout
 shot:live-paused
 stap:Resume workout
