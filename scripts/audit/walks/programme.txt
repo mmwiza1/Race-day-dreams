@@ -39,7 +39,7 @@ wait:2
 pages:prog-page:5
 == prog-plan-run seed=active
 tab:Plan
-stapx:Recorded run
+stap:Recorded run
 wait:2
 pages:nav-plan-run:2
 == prog-nav-cal seed=active

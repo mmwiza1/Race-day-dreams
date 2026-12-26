@@ -27,6 +27,9 @@ DOCUMENTS = (
     re.compile(r'scripts/(test-)?release-artifacts\.py'),
     # Writes the release page only. Its own test runs in release-ready every time.
     re.compile(r'scripts/(test-)?release-notes\.py'),
+    # Walks finished apps and keeps pictures. No build, test or release job reads these files.
+    re.compile(r'scripts/audit/.+'),
+    re.compile(r'\.github/workflows/audit-walks\.yml'),
 )
 ANDROID, MULTIPLATFORM = '.github/workflows/android.yml', '.github/workflows/multiplatform.yml'
 

@@ -55,6 +55,7 @@ stapx:Skip this session
 wait:2
 see:Session skipped
 shot:r-planned-skip
+relaunch
 tab:Plan
 pages:r-planned-skipped-plan:2
 == r-planned-move seed=planned

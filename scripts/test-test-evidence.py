@@ -33,6 +33,7 @@ class EvidenceTest(unittest.TestCase):
     def test_documents_and_screenshots_do_not_matter(self):
         for suite in (IOS, DROID):
             self.assertEqual([], differs(suite, 'docs/screenshots/home.png', 'docs/a/B.md', 'CONTINUE_CODEX.md',
+                                         'scripts/audit/walks/plan.json', '.github/workflows/audit-walks.yml',
                                          'scripts/test-evidence.py', 'scripts/release-notes.py'))
 
     def test_source_dependencies_resources_and_test_inputs_always_matter(self):

@@ -4,63 +4,18 @@
    "name": "live",
    "device": "iPhone-17",
    "walks": "fixes live end again"
-  },
-  {
-   "name": "plan",
-   "device": "iPhone-17",
-   "walks": "planned r351 run"
-  },
-  {
-   "name": "settings",
-   "device": "iPhone-17",
-   "walks": "other"
-  },
-  {
-   "name": "gym",
-   "device": "iPhone-17",
-   "walks": "programme gym close"
-  },
-  {
-   "name": "setup",
-   "device": "iPhone-17",
-   "walks": "start"
-  },
-  {
-   "name": "small",
-   "device": "iPhone-SE-3rd-generation",
-   "walks": "small"
   }
  ],
  "android": [
   {
-   "name": "gym",
+   "name": "retry-run",
    "api": 35,
-   "walks": "seed programme close small"
+   "walks": "seed planned r351"
   },
   {
-   "name": "new",
+   "name": "retry-gym",
    "api": 35,
-   "walks": "seed planned r351 androidrun"
-  },
-  {
-   "name": "live",
-   "api": 35,
-   "walks": "seed end last"
-  },
-  {
-   "name": "small",
-   "api": 35,
-   "walks": "seed planned fixes extra"
-  },
-  {
-   "name": "setup",
-   "api": 35,
-   "walks": "start"
-  },
-  {
-   "name": "settings",
-   "api": 35,
-   "walks": "seed other"
+   "walks": "seed programme planned close"
   }
  ]
 }
