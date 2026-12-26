@@ -39,10 +39,11 @@ def tap(a, exact=False, seek=False, k=0, hold=False):
 def shot(n):
     x = tree(); open(f"{OUT}/shots/{n}.txt", "w").write(dump(nodes(x))); open(f"{OUT}/shots/{n}.png", "wb").write(adb("exec-out", "screencap", "-p", binary=True))
 def ready(): 
-    for _ in range(40):
+    for _ in range(20):
         if any(n["p"] == PKG and n["t"] for n in nodes()): return
         time.sleep(1)
-def launch(): sh("am", "start", "-W", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.LAUNCHER", "-p", PKG); ready(); time.sleep(1)
+    raise Stop("the app did not come to the front")
+def launch(): log("  " + " ".join(sh("am", "start", "-W", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.LAUNCHER", "-n", PKG + "/.coach.CoachActivity").split())[-150:]); ready(); time.sleep(1)
 def save(name):
     sh("am", "force-stop", PKG); print(sh(f"cd /data/data/{PKG} && tar -cf /data/local/tmp/{name}.tar databases shared_prefs files no_backup 2>/dev/null; ls -la /data/local/tmp/{name}.tar"))
 def load(name):
@@ -143,7 +144,7 @@ def main():
                 if bad: continue
                 log(f"== {l[3:]} @{int(time.time())}")
                 try: H = int(dict(x.split("=", 1) for x in p if "=" in x).get("size", "0x1920").split("x")[1]); reset(p[1:]); launch()
-                except Exception as e: log(f"FAILED {walk} reset {e}"); bad = True; failed.append(walk)
+                except Exception as e: log(f"FAILED {walk} reset {e}"); shot("fail-" + walk); bad = True; failed.append(walk)
                 continue
             if bad: continue
             n += 1

@@ -1,20 +1,25 @@
 {
-  "ios": [
+  "ios": [],
+  "android": [
     {
-      "name": "a",
-      "device": "iPhone-17",
-      "walks": "start other"
+      "name": "start",
+      "api": 35,
+      "walks": "seed start"
     },
     {
-      "name": "b",
-      "device": "iPhone-17",
-      "walks": "run"
+      "name": "run",
+      "api": 35,
+      "walks": "seed run"
     },
     {
-      "name": "c",
-      "device": "iPhone-17",
-      "walks": "gym programme"
+      "name": "gym",
+      "api": 35,
+      "walks": "seed gym programme"
+    },
+    {
+      "name": "other",
+      "api": 35,
+      "walks": "seed other"
     }
-  ],
-  "android": []
+  ]
 }
