@@ -12,6 +12,9 @@ on:
       files:
         description: published, branch, or the CI run number whose files to walk
         default: published
+      platform:
+        description: ios, android or both
+        default: both
 permissions:
   contents: read
   actions: read
@@ -31,12 +34,13 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - id: p
-        run: python3 -c "import json;p=json.load(open('scripts/audit/walks/plan.json'));[print(f'{k}={json.dumps(p[k])}') for k in ('ios','android')]" >> "$GITHUB_OUTPUT"
+        run: python3 -c "import json;p=json.load(open('scripts/audit/walks/plan.json'));w='${{ inputs.platform || 'both' }}';[print(f'{k}={json.dumps(p[k] if w in (k,\"both\") else [])}') for k in ('ios','android')]" >> "$GITHUB_OUTPUT"
   ios-app:
     needs: plan
     if: inputs.files == 'branch' && needs.plan.outputs.ios != '[]'
-    runs-on: macos-26
-    timeout-minutes: 45
+    # Intel: Apple silicon runners are often cancelled unstarted (see multiplatform.yml, apple-device).
+    runs-on: macos-26-intel
+    timeout-minutes: 60
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
     steps:
