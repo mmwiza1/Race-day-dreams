@@ -11,6 +11,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.*
+import org.racedaydreams.coach.WeekAtAGlance
 import org.racedaydreams.domain.hyrox.*
 import org.racedaydreams.domain.race.SeasonRace
 import org.racedaydreams.domain.time.LocalDate
@@ -91,7 +92,7 @@ internal fun HyroxStandardsTable(details: HyroxRace) {
             }
         }
         QuietNote(
-            "From the official ${standard.season} rulebook, checked ${standard.verifiedOn}. These are race amounts, not where training starts. Rules can change: check your event's own information."
+            "From the official ${standard.season} rulebook, checked in ${WeekAtAGlance.monthAndYear(standard.verifiedOn)}. These are race amounts, not where training starts. Rules can change: check your event's own information."
         )
     }
 }

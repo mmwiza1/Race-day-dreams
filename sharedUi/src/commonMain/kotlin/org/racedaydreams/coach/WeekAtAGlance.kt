@@ -38,6 +38,10 @@ object WeekAtAGlance {
             "December",
         )
 
+    /** "December 2026", where the day does not matter. */
+    fun monthAndYear(date: LocalDate): String =
+        "${monthNames[date.getMonthValue() - 1]} ${date.getYear()}"
+
     fun weekStart(today: LocalDate): LocalDate =
         today.minusDays((today.getDayOfWeek().getValue() - 1).toLong())
 
