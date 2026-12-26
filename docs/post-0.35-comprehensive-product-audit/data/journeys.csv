@@ -1,29 +1,29 @@
 id,name,platforms,android_evidence,iphone_evidence,shots,note,type
-J01,New runner sets up and gets a plan,Android and iPhone,Not verified,Source only,,,journey
-J02,New strength athlete starts without running questions,Android and iPhone,Not verified,Source only,,,journey
-J03,New climber records a first session,Android and iPhone,Not verified,Source only,,,journey
-J04,Hybrid athlete restores a history and builds a plan,Android and iPhone,Not verified,Source only,,,journey
-J05,Record a GPS run and review it,Android and iPhone,Not verified,Source only,,,journey
-J06,Log a treadmill run,Android and iPhone,Not verified,Source only,,,journey
-J07,"Gym Now: design, start, finish, see it in Progress",Android and iPhone,Not verified,Source only,,,journey
-J08,"Build a timed workout, do it, reuse it",Android and iPhone,Not verified,Source only,,,journey
-J09,"Log a past workout, edit it, delete it",Android and iPhone,Not verified,Source only,,,journey
-J10,Create a strength programme and activate it,Android and iPhone,Not verified,Source only,,,journey
-J11,Set a strength goal and see it change the programme,Android and iPhone,Not verified,Source only,,,journey
-J12,Enter three half marathons and a HYROX,Android and iPhone,Not verified,Source only,,,journey
-J13,HYROX preparation from set-up to pacing,Android and iPhone,Not verified,Source only,,,journey
-J14,HYROX result,Android and iPhone,Not verified,Source only,,,journey
-J15,Check in when tired and accept a change,Android and iPhone,Not verified,Source only,,,journey
-J16,Weekly review,Android and iPhone,Not verified,Source only,,,journey
-J17,Find an exercise and learn it,Android and iPhone,Not verified,Source only,,,journey
-J18,Bouldering session with a project,Android and iPhone,Not verified,Source only,,,journey
-J19,Move and skip sessions,Android and iPhone,Not verified,Source only,,,journey
-J20,Interrupted workout is recovered,Android and iPhone,Not verified,Source only,,,journey
-J21,"Back up, erase, restore",Android and iPhone,Not verified,Source only,,,journey
-J22,Widget is set up and matches the app,Android and iPhone,Not verified,Source only,,,journey
-J23,Update from the previous version,Android and iPhone,Not verified,Source only,,,journey
-J24,"Health data connected, denied and revoked",Android and iPhone,Not verified,Source only,,,journey
-J25,Returning after a break,Android and iPhone,Not verified,Source only,,,journey
-J26,Large text and small screen,Android and iPhone,Not verified,Source only,,,journey
-J27,Diagnostics exported and reviewed,Android and iPhone,Not verified,Source only,,,journey
-J28,Season of several years stays usable,Android and iPhone,Not verified,Source only,,,journey
+J01,New runner sets up and gets a plan,Android and iPhone,Interactively verified,Verified using applicable prior evidence,onb-01 onb-05 onb-09 onb-10 onb-13 onb-15 empty-home-1,Walked in the published app,journey
+J02,New strength athlete starts without running questions,Android and iPhone,Verified using applicable prior evidence,Source inspected only,onb-01 empty-strength-1,0.29 pictures and instrumented tests; the choice page was seen here,journey
+J03,New climber records a first session,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:hybrid-coaching-0.30/12-flash-by-default,Instrumented and contract tests; 8 climbing contract tests rerun,journey
+J04,Hybrid athlete restores a history and builds a plan,Android and iPhone,Interactively verified,Source inspected only,restore-confirm restore-result-2 home-1 plan-1,Walked in the published app,journey
+J05,Record a GPS run and review it,Android and iPhone,Verified using applicable prior evidence,Verified using applicable prior evidence,planned-1 p:user-experience-0.29/14-location-off p:user-experience-0.29/20-gps-run-detail,Android run 51845454344 and iPhone run 51845454330; no phone,journey
+J06,Log a treadmill run,Android and iPhone,Verified using applicable prior evidence,Source inspected only,runnow-1,TreadmillEntryTest; entry page seen here,journey
+J07,"Gym Now: design, start, finish, see it in Progress",Android and iPhone,Partially verified,Verified using applicable prior evidence,gymnow-1 p:conditioning-0.34/32-suggestion p:conditioning-0.34/15-summary,Choices walked; start to finish proven on real storage by CriticalJourneysTest,journey
+J08,"Build a timed workout, do it, reuse it",Android and iPhone,Automatically verified against production architecture,Source inspected only,p:conditioning-0.34/02-time p:conditioning-0.34/54-time-up p:conditioning-0.34/07-saved,CriticalJourneysTest and 10 conditioning tests rerun,journey
+J09,"Log a past workout, edit it, delete it",Android and iPhone,Partially verified,Verified using applicable prior evidence,nav01-result plan-2,Form opened here; correction and deletion proven by the storage audit test,journey
+J10,Create a strength programme and activate it,Android and iPhone,Interactively verified,Source inspected only,wiz-1 bld-1 gen-1 pref-1 pref-4 gprev-1 act-1 sess-1 cal-day nav01-result,Made and activated in the published app; the session itself was not started here,journey
+J11,Set a strength goal and see it change the programme,Android and iPhone,Automatically verified against production architecture,Source inspected only,str-3 p:strength-goals-0.33/form-new p:strength-goals-0.33/02-experienced-1,13 goal tests and two critical journeys rerun,journey
+J12,Enter three half marathons and a HYROX,Android and iPhone,Interactively verified,Source inspected only,races-1 races-2 races-3 plan-1,"Walked, and simulated for the whole season",journey
+J13,HYROX preparation from set-up to pacing,Android and iPhone,Automatically verified against production architecture,Source inspected only,p:hyrox-0.35/01-overview p:hyrox-0.35/20-programme-offer p:hyrox-0.35/31-live-run p:hyrox-0.35/03-pacing,Five critical journeys and 43 HYROX tests rerun,journey
+J14,HYROX result,Android and iPhone,Automatically verified against production architecture,Source inspected only,p:hyrox-0.35/08-result-form p:hyrox-0.35/09-result,CriticalJourneysTest rerun,journey
+J15,Check in when tired and accept a change,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:hybrid-coaching-0.30/03-check-in p:hybrid-coaching-0.30/04-check-in-suggestions,HybridCoaching030Test in run 51845454344,journey
+J16,Weekly review,Android and iPhone,Interactively verified,Source inspected only,weekly-1 weekly-2 weekly-3,Walked in the published app,journey
+J17,Find an exercise and learn it,Android and iPhone,Partially verified,Source inspected only,lib-1 p:user-experience-0.29/10-mobility-guide-overview,Library opened; all pictures reviewed; catalogue checked,journey
+J18,Bouldering session with a project,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:hybrid-coaching-0.30/10-new-project p:hybrid-coaching-0.30/14-project-history,Contract tests rerun; screens from 0.30,journey
+J19,Move and skip sessions,Android and iPhone,Partially verified,Verified using applicable prior evidence,cal-month cal-day,Calendar walked; moving is covered by instrumented tests,journey
+J20,Interrupted workout is recovered,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:user-experience-0.29/02-home-unfinished-session,Instrumented tests; no phone,journey
+J21,"Back up, erase, restore",Android and iPhone,Interactively verified,Verified using applicable prior evidence,settings-data settings-data-2 restore-confirm restore-result restore-result-2,Restore walked; four histories went through real storage and back,journey
+J22,Widget is set up and matches the app,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:hyrox-0.35/40-widget-hyrox,Widget tests; not placed in this audit,journey
+J23,Update from the previous version,Android and iPhone,Verified using applicable prior evidence,Source inspected only,,Signed update in run 51860018931,journey
+J24,"Health data connected, denied and revoked",Android and iPhone,Blocked by environment or device limitations,Source inspected only,health-1 p:health-intelligence-0.32/health-overview-light,Stand-in providers only; not available on the emulator,journey
+J25,Returning after a break,Android and iPhone,Automatically verified against production architecture,Source inspected only,weekly-3,"Policy simulations rerun; page seen, not completed",journey
+J26,Large text and small screen,Android and iPhone,Partially verified,Source inspected only,p:hyrox-0.35/06-overview-large p:conditioning-0.34/14-large-dark,Main tabs at 200% and dark here where captured; other pages from earlier releases; no screen reader,journey
+J27,Diagnostics exported and reviewed,Android and iPhone,Verified using applicable prior evidence,Source inspected only,settings-data-2,0.31 tests,journey
+J28,Season of several years stays usable,Android and iPhone,Automatically verified against production architecture,Source inspected only,,Generated history through real storage; not a phone,journey

@@ -9,10 +9,10 @@
   "iphone": "welcome in IosScreens",
   "source": "Release08Screens.kt, shared",
   "needs": "first start",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "onb-01 onb-02",
+  "note": "First start",
   "type": "screen"
  },
  {
@@ -25,10 +25,10 @@
   "iphone": "Baseline",
   "source": "BaselineScreens.kt, SharedBaseline*",
   "needs": "running start",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "onb-03 onb-04",
+  "note": "No history",
   "type": "screen"
  },
  {
@@ -41,10 +41,10 @@
   "iphone": "ManualBaseline",
   "source": "SharedManualBaselineScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -57,10 +57,10 @@
   "iphone": "Assessment",
   "source": "SharedAssessment*",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -73,10 +73,10 @@
   "iphone": "goal form",
   "source": "OnboardingView.java (Android), shared form (iPhone)",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "onb-05 onb-06 onb-07",
+  "note": "New, race chosen",
   "type": "screen"
  },
  {
@@ -89,10 +89,10 @@
   "iphone": "goal form",
   "source": "OnboardingView.java, shared",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "onb-09",
+  "note": "New",
   "type": "screen"
  },
  {
@@ -105,10 +105,10 @@
   "iphone": "goal form",
   "source": "OnboardingView.java, shared",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "onb-10 onb-11 onb-12",
+  "note": "New, more options open",
   "type": "screen"
  },
  {
@@ -121,10 +121,10 @@
   "iphone": "goal form",
   "source": "OnboardingView.java, shared",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "onb-13 onb-14 onb-15",
+  "note": "Not feasible",
   "type": "screen"
  },
  {
@@ -137,10 +137,10 @@
   "iphone": "shared date picker",
   "source": "FriendlyUi.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "onb-08",
+  "note": "New",
   "type": "screen"
  },
  {
@@ -153,10 +153,10 @@
   "iphone": "Home",
   "source": "SharedHomeScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "empty-home-1 home-plan-1 home-plan-2 home-plan-3 home-restored-1 home-1 home-2 home-3 home-4 big-home-1 big-home-2 dark-home-1",
+  "note": "No plan, plan, restored history, large text",
   "type": "screen"
  },
  {
@@ -169,10 +169,10 @@
   "iphone": "CheckIn",
   "source": "SharedCheckIn.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hybrid-coaching-0.30/03-check-in p:hybrid-coaching-0.30/04-check-in-suggestions",
+  "note": "Answers, suggestions",
   "type": "screen"
  },
  {
@@ -185,10 +185,10 @@
   "iphone": "Weekly",
   "source": "SharedWeeklyReviewContent.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "weekly-1 weekly-2 weekly-3",
+  "note": "History, no plan",
   "type": "screen"
  },
  {
@@ -201,10 +201,10 @@
   "iphone": "Weekly",
   "source": "SharedWeeklyReviewContent.kt",
   "needs": "a proposal",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -217,10 +217,10 @@
   "iphone": "Home",
   "source": "SharedRecoveryContextCard.kt",
   "needs": "recent hard training",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -233,10 +233,10 @@
   "iphone": "Plan",
   "source": "SharedTrainingPlanScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "plan-noplan-1 empty-plan-1 plan-1 plan-3 plan-gym-1 plan-week2 big-plan-1",
+  "note": "None, not feasible, active plan with gym",
   "type": "screen"
  },
  {
@@ -249,10 +249,10 @@
   "iphone": "Plan",
   "source": "SharedTrainingPlanScreen.kt",
   "needs": "a plan",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -265,10 +265,10 @@
   "iphone": "Plan",
   "source": "SharedTrainingPlanScreen.kt",
   "needs": "a plan",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -281,10 +281,10 @@
   "iphone": "PlannedWorkout",
   "source": "SharedPlannedWorkoutScreen.kt",
   "needs": "a plan",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "planned-1 planned-2 planned-3",
+  "note": "Easy run",
   "type": "screen"
  },
  {
@@ -297,10 +297,10 @@
   "iphone": "PlannedWorkout",
   "source": "SharedPlannedWorkoutScreen.kt",
   "needs": "a plan and a run",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -313,10 +313,10 @@
   "iphone": "Calendar",
   "source": "SharedActivityCalendarScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "empty-calendar-1 cal-a cal-b",
+  "note": "Empty, history",
   "type": "screen"
  },
  {
@@ -329,10 +329,10 @@
   "iphone": "Calendar",
   "source": "SharedActivityCalendarScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "cal-month cal-month-2 big-cal-1",
+  "note": "History and plan",
   "type": "screen"
  },
  {
@@ -345,10 +345,10 @@
   "iphone": "Calendar",
   "source": "SharedActivityCalendarScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "cal-month cal-month-2 big-cal-1",
+  "note": "History and plan",
   "type": "screen"
  },
  {
@@ -361,10 +361,10 @@
   "iphone": "Calendar",
   "source": "SharedActivityCalendarScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "cal-day nav01-result",
+  "note": "Planned gym day",
   "type": "screen"
  },
  {
@@ -377,10 +377,10 @@
   "iphone": "Races",
   "source": "SharedRaceSeason.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "races-1 races-2 races-3",
+  "note": "Four races with conflicts",
   "type": "screen"
  },
  {
@@ -393,10 +393,10 @@
   "iphone": "Races",
   "source": "SharedRaceSeason.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "p:hyrox-0.35/10-race-goal p:hybrid-coaching-0.30/09-edit-race-priority",
+  "note": "New race, HYROX, priority",
   "type": "screen"
  },
  {
@@ -409,10 +409,10 @@
   "iphone": "Races",
   "source": "SharedRaceSeason.kt",
   "needs": "a plan",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -425,10 +425,10 @@
   "iphone": "Races",
   "source": "SharedRaceSeason.kt",
   "needs": "a race",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -441,10 +441,10 @@
   "iphone": "RaceDay",
   "source": "SharedRaceDay.kt",
   "needs": "a race",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -457,10 +457,10 @@
   "iphone": "Races",
   "source": "HyroxRaceForm.kt",
   "needs": "a HYROX race",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hyrox-0.35/11-category p:hyrox-0.35/12-assessment",
+  "note": "New",
   "type": "screen"
  },
  {
@@ -473,10 +473,10 @@
   "iphone": "RaceDay",
   "source": "HyroxRaceDay.kt",
   "needs": "a HYROX race",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "hyrox-3 p:hyrox-0.35/01-overview p:hyrox-0.35/06-overview-large",
+  "note": "Little data, large text",
   "type": "screen"
  },
  {
@@ -489,10 +489,10 @@
   "iphone": "RaceDay",
   "source": "HyroxRaceDay.kt",
   "needs": "a HYROX race",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hyrox-0.35/02-station p:hyrox-0.35/07-stations-large",
+  "note": "Assessed, unassessed",
   "type": "screen"
  },
  {
@@ -505,10 +505,10 @@
   "iphone": "RaceDay",
   "source": "HyroxRaceDay.kt",
   "needs": "a HYROX race",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hyrox-0.35/03-pacing",
+  "note": "Target, thin data",
   "type": "screen"
  },
  {
@@ -521,10 +521,10 @@
   "iphone": "RaceDay",
   "source": "HyroxRaceDay.kt",
   "needs": "a HYROX race",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hyrox-0.35/04-practice",
+  "note": "Part of the race",
   "type": "screen"
  },
  {
@@ -537,10 +537,10 @@
   "iphone": "RaceDay",
   "source": "HyroxRaceDay.kt",
   "needs": "a HYROX race",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hyrox-0.35/05-race-day-dark",
+  "note": "Dark",
   "type": "screen"
  },
  {
@@ -553,10 +553,10 @@
   "iphone": "RaceDay",
   "source": "HyroxRaceDay.kt",
   "needs": "a HYROX race",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "p:hyrox-0.35/08-result-form p:hyrox-0.35/09-result",
+  "note": "Form, saved",
   "type": "screen"
  },
  {
@@ -569,10 +569,10 @@
   "iphone": "Recording (choices on its first page)",
   "source": "RunNowScreen.kt, AppleRecordingScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "runnow-1 runnow-2",
+  "note": "Ready",
   "type": "screen"
  },
  {
@@ -585,10 +585,10 @@
   "iphone": "-",
   "source": "RunNowScreen.kt",
   "needs": "custom workout",
-  "android_evidence": "Not verified",
+  "android_evidence": "Source inspected only",
   "iphone_evidence": "Not applicable",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -601,10 +601,10 @@
   "iphone": "Recording",
   "source": "RecordingScreen.kt, AppleRecordingScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "p:user-experience-0.29/14-location-off",
+  "note": "Location off",
   "type": "screen"
  },
  {
@@ -617,10 +617,10 @@
   "iphone": "Recording",
   "source": "RecordingReadiness.kt",
   "needs": "permission denied",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:user-experience-0.29/14-location-off",
+  "note": "Location off",
   "type": "screen"
  },
  {
@@ -633,10 +633,10 @@
   "iphone": "Recording",
   "source": "SharedActiveRunPanel.kt",
   "needs": "location permission",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -649,10 +649,10 @@
   "iphone": "Recording",
   "source": "SharedActiveRunPanel.kt",
   "needs": "a live run",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -665,10 +665,10 @@
   "iphone": "Recording",
   "source": "SharedActiveRunPanel.kt",
   "needs": "a live run",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -681,10 +681,10 @@
   "iphone": "Recording",
   "source": "RecordingScreen.kt, AppleRecordingScreen.kt",
   "needs": "a recording cut short",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -697,10 +697,10 @@
   "iphone": "Recording",
   "source": "shared indoor run form",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -713,10 +713,10 @@
   "iphone": "after a run",
   "source": "RunFeedbackScreen.kt",
   "needs": "a finished run",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -729,10 +729,10 @@
   "iphone": "Recording",
   "source": "RecordingScreen.kt",
   "needs": "race day",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -745,10 +745,10 @@
   "iphone": "Activity",
   "source": "ActivityScreens.kt, SharedRunDetailSections.kt",
   "needs": "a run",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:user-experience-0.29/20-gps-run-detail p:user-experience-0.29/21-gps-run-detail-200-dark",
+  "note": "GPS run, large and dark",
   "type": "screen"
  },
  {
@@ -761,10 +761,10 @@
   "iphone": "Activity",
   "source": "SharedRunManagement.kt",
   "needs": "a run",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -777,10 +777,10 @@
   "iphone": "Activity",
   "source": "SharedRunManagement.kt",
   "needs": "a run",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -793,10 +793,10 @@
   "iphone": "Activity",
   "source": "ActivityScreens.kt",
   "needs": "a run and a shoe",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -809,10 +809,10 @@
   "iphone": "Activity",
   "source": "SharedRunComparison*.kt",
   "needs": "two runs",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -825,10 +825,10 @@
   "iphone": "Activity",
   "source": "SharedSpontaneousAssociation.kt",
   "needs": "a plan and a run",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -841,10 +841,10 @@
   "iphone": "Results",
   "source": "WorkoutHistoryScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -857,10 +857,10 @@
   "iphone": "Progress",
   "source": "DashboardScreens.kt, SharedDashboards.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "empty-progress-1 prog-1 prog-2 prog-3 prog-4 prog-5 prog-6 big-prog-1",
+  "note": "Empty, 26 weeks",
   "type": "screen"
  },
  {
@@ -873,10 +873,10 @@
   "iphone": "Results",
   "source": "ProgressScreens.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "pbs-run",
+  "note": "History",
   "type": "screen"
  },
  {
@@ -889,10 +889,10 @@
   "iphone": "RunningTrends",
   "source": "SharedDashboards.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "trends",
+  "note": "History",
   "type": "screen"
  },
  {
@@ -905,10 +905,10 @@
   "iphone": "Achievements",
   "source": "shared",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "milestones",
+  "note": "History",
   "type": "screen"
  },
  {
@@ -921,10 +921,10 @@
   "iphone": "Shoes",
   "source": "SupportingTrainingScreens.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -937,10 +937,10 @@
   "iphone": "Body",
   "source": "body/",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "weight-1",
+  "note": "Four readings",
   "type": "screen"
  },
  {
@@ -953,10 +953,10 @@
   "iphone": "Body",
   "source": "body/",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "body-1",
+  "note": "Off",
   "type": "screen"
  },
  {
@@ -969,10 +969,10 @@
   "iphone": "Health",
   "source": "HealthScreens.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "health-1 p:health-intelligence-0.32/health-overview-light p:health-intelligence-0.32/health-overview-large p:health-intelligence-0.32/health-empty-light p:health-intelligence-0.32/health-resting-light",
+  "note": "Empty, no provider, populated, large, dark",
   "type": "screen"
  },
  {
@@ -985,10 +985,10 @@
   "iphone": "HealthDetail",
   "source": "HealthScreens.kt",
   "needs": "health data",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "health-1 p:health-intelligence-0.32/health-overview-light p:health-intelligence-0.32/health-overview-large p:health-intelligence-0.32/health-empty-light p:health-intelligence-0.32/health-resting-light",
+  "note": "Empty, no provider, populated, large, dark",
   "type": "screen"
  },
  {
@@ -1001,10 +1001,10 @@
   "iphone": "Strength",
   "source": "SharedStrengthTodayScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "empty-strength-1 empty-strength-2 str-1 str-2 str-3 str-prog-1 str-prog-2 str-prog-3 big-str-1 dark-str-1",
+  "note": "Empty, history, active programme",
   "type": "screen"
  },
  {
@@ -1017,10 +1017,10 @@
   "iphone": "Gym",
   "source": "SharedGymNowScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "gymnow-1 gymnow-2 gymnow-3 big-gym-1 p:conditioning-0.34/30-choices p:conditioning-0.34/31-choices",
+  "note": "Choices",
   "type": "screen"
  },
  {
@@ -1033,10 +1033,10 @@
   "iphone": "Gym",
   "source": "SharedGymNowScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:conditioning-0.34/32-suggestion p:conditioning-0.34/34-suggestion-large-dark",
+  "note": "Conditioning, large, dark",
   "type": "screen"
  },
  {
@@ -1049,10 +1049,10 @@
   "iphone": "Gym",
   "source": "SharedGymSubstitutionSheet.kt",
   "needs": "a workout",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1065,10 +1065,10 @@
   "iphone": "Gym",
   "source": "SharedGymWorkoutScreen.kt",
   "needs": "a started workout",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "p:conditioning-0.34/10-ready p:conditioning-0.34/20-superset",
+  "note": "Blocks, sets",
   "type": "screen"
  },
  {
@@ -1081,10 +1081,10 @@
   "iphone": "Gym",
   "source": "SharedGymBlockLive.kt",
   "needs": "a block",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:conditioning-0.34/11-circuit p:conditioning-0.34/22-emom p:conditioning-0.34/23-amrap p:conditioning-0.34/54-time-up p:conditioning-0.34/14-large-dark p:conditioning-0.34/12-ladder-round",
+  "note": "Circuit, EMOM, AMRAP, time up, large, dark",
   "type": "screen"
  },
  {
@@ -1097,10 +1097,10 @@
   "iphone": "Gym",
   "source": "SharedGymBlockLive.kt",
   "needs": "a block",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:conditioning-0.34/11-circuit p:conditioning-0.34/22-emom p:conditioning-0.34/23-amrap p:conditioning-0.34/54-time-up p:conditioning-0.34/14-large-dark p:conditioning-0.34/12-ladder-round",
+  "note": "Circuit, EMOM, AMRAP, time up, large, dark",
   "type": "screen"
  },
  {
@@ -1113,10 +1113,10 @@
   "iphone": "Gym",
   "source": "SharedGymPartsLive.kt",
   "needs": "a mixed workout",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hyrox-0.35/31-live-run p:hyrox-0.35/32-live-station p:hyrox-0.35/33-live-large-dark",
+  "note": "Run, station, large, dark",
   "type": "screen"
  },
  {
@@ -1129,10 +1129,10 @@
   "iphone": "Gym",
   "source": "SharedGymWorkoutScreen.kt",
   "needs": "a started workout",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1145,10 +1145,10 @@
   "iphone": "Gym",
   "source": "SharedGymWorkoutScreen.kt",
   "needs": "a started workout",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1161,10 +1161,10 @@
   "iphone": "Gym",
   "source": "SharedGymWorkoutScreen.kt",
   "needs": "a started workout",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1177,10 +1177,10 @@
   "iphone": "Gym",
   "source": "SharedGymWorkoutScreen.kt",
   "needs": "a finished workout",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:conditioning-0.34/15-summary p:conditioning-0.34/16-time p:hyrox-0.35/34-summary",
+  "note": "Finished early",
   "type": "screen"
  },
  {
@@ -1193,10 +1193,10 @@
   "iphone": "Gym",
   "source": "SharedGymWorkoutScreen.kt",
   "needs": "a storage error",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1209,10 +1209,10 @@
   "iphone": "Gym",
   "source": "PlateCalculatorDialog.kt",
   "needs": "a barbell exercise",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1225,10 +1225,10 @@
   "iphone": "Gym(builder)",
   "source": "SharedGymWorkoutBuilderScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "p:conditioning-0.34/01-structures p:conditioning-0.34/02-time p:conditioning-0.34/03-blocks p:conditioning-0.34/04-over p:conditioning-0.34/05-time-large-dark",
+  "note": "Empty, filled, over time, large",
   "type": "screen"
  },
  {
@@ -1241,10 +1241,10 @@
   "iphone": "Gym(builder)",
   "source": "SharedGymBlockBuilder.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:conditioning-0.34/01-structures p:conditioning-0.34/02-time p:conditioning-0.34/03-blocks p:conditioning-0.34/04-over p:conditioning-0.34/05-time-large-dark",
+  "note": "Empty, filled, over time, large",
   "type": "screen"
  },
  {
@@ -1257,10 +1257,10 @@
   "iphone": "Gym(builder)",
   "source": "SharedGymWorkoutBuilderScreen.kt",
   "needs": "an exercise",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1273,10 +1273,10 @@
   "iphone": "Gym(builder)",
   "source": "SharedGymBlockBuilder.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:conditioning-0.34/07-saved",
+  "note": "One saved",
   "type": "screen"
  },
  {
@@ -1289,10 +1289,10 @@
   "iphone": "shared picker",
   "source": "ExercisePicker.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1305,10 +1305,10 @@
   "iphone": "StrengthLog",
   "source": "SharedHistoricalStrengthForm.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "nav01-result",
+  "note": "Prefilled",
   "type": "screen"
  },
  {
@@ -1321,10 +1321,10 @@
   "iphone": "StrengthLog",
   "source": "HistoricalBlocks.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1337,10 +1337,10 @@
   "iphone": "StrengthLog",
   "source": "SharedHistoricalStrengthForm.kt",
   "needs": "unsaved changes",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1353,10 +1353,10 @@
   "iphone": "StrengthRecord",
   "source": "StrengthScreens.kt",
   "needs": "a workout",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1369,10 +1369,10 @@
   "iphone": "StrengthHistory",
   "source": "StrengthScreens.kt",
   "needs": "iPhone only in practice: nothing opens the Android route",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1385,10 +1385,10 @@
   "iphone": "Programmes",
   "source": "GymProgrammeScreens.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "tmpl-1 act-3 sess-1 sess-2",
+  "note": "None, active",
   "type": "screen"
  },
  {
@@ -1401,10 +1401,10 @@
   "iphone": "Programmes",
   "source": "SharedStrengthGenerationScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "wiz-1 wiz-2 wiz-3 wiz-4 gen-1 gen-2 gen-3 pref-1 pref-2 pref-3 pref-4",
+  "note": "Older and current form",
   "type": "screen"
  },
  {
@@ -1417,10 +1417,10 @@
   "iphone": "Programmes",
   "source": "SharedStrengthGenerationScreen.kt",
   "needs": "a draft",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "gprev-1 gprev-2 gprev-3 gprev-why",
+  "note": "New preview",
   "type": "screen"
  },
  {
@@ -1433,10 +1433,10 @@
   "iphone": "Programmes",
   "source": "SharedProgramme*Dialogs.kt",
   "needs": "a draft",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1449,10 +1449,10 @@
   "iphone": "Programmes",
   "source": "SharedStrengthProgrammeBuilderScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "bld-1",
+  "note": "Start page only",
   "type": "screen"
  },
  {
@@ -1465,10 +1465,10 @@
   "iphone": "Programmes",
   "source": "SharedStrengthGenerationScreen.kt",
   "needs": "a draft",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "act-1",
+  "note": "Confirm",
   "type": "screen"
  },
  {
@@ -1481,10 +1481,10 @@
   "iphone": "Gym(date)",
   "source": "GymProgrammeScreens.kt",
   "needs": "a programme",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1497,10 +1497,10 @@
   "iphone": "Gym(date)",
   "source": "GymProgrammeScreens.kt",
   "needs": "a programme",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1513,10 +1513,10 @@
   "iphone": "Gym",
   "source": "SharedGymAssociationCard.kt",
   "needs": "a programme",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1529,10 +1529,10 @@
   "iphone": "StrengthAnalytics",
   "source": "SharedDashboards.kt, StrengthInsights.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1545,10 +1545,10 @@
   "iphone": "StrengthRecords",
   "source": "shared",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1561,10 +1561,10 @@
   "iphone": "StrengthHistoricalPbs",
   "source": "SharedHistoricalPbScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1577,10 +1577,10 @@
   "iphone": "StrengthGoals",
   "source": "SharedStrengthGoals.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:strength-goals-0.33/overview-empty p:strength-goals-0.33/overview-dark-large",
+  "note": "Empty, several, large, dark",
   "type": "screen"
  },
  {
@@ -1593,10 +1593,10 @@
   "iphone": "StrengthGoal",
   "source": "SharedStrengthGoals.kt",
   "needs": "a goal",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:strength-goals-0.33/02-experienced-1 p:strength-goals-0.33/large-goal-1",
+  "note": "Experienced, race season, large",
   "type": "screen"
  },
  {
@@ -1609,10 +1609,10 @@
   "iphone": "StrengthGoalForm",
   "source": "SharedStrengthGoals.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:strength-goals-0.33/form-new p:strength-goals-0.33/form-large",
+  "note": "New, edit, large",
   "type": "screen"
  },
  {
@@ -1625,10 +1625,10 @@
   "iphone": "StrengthGoal",
   "source": "SharedStrengthGoals.kt",
   "needs": "a goal",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1641,10 +1641,10 @@
   "iphone": "TrainingRecovery",
   "source": "shared",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1657,10 +1657,10 @@
   "iphone": "Exercises",
   "source": "SharedExerciseBrowseScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "lib-1",
+  "note": "Starting points",
   "type": "screen"
  },
  {
@@ -1673,10 +1673,10 @@
   "iphone": "Exercises",
   "source": "SharedExerciseBrowseScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1689,10 +1689,10 @@
   "iphone": "ExerciseProgress",
   "source": "SharedExerciseDetail.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:user-experience-0.29/10-mobility-guide-overview",
+  "note": "Mobility guide",
   "type": "screen"
  },
  {
@@ -1705,10 +1705,10 @@
   "iphone": "ExerciseProgress",
   "source": "SharedExerciseDetail.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:user-experience-0.29/10-mobility-guide-overview",
+  "note": "Mobility guide",
   "type": "screen"
  },
  {
@@ -1721,10 +1721,10 @@
   "iphone": "ExerciseProgress",
   "source": "SharedExerciseDetail.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1737,10 +1737,10 @@
   "iphone": "ExerciseProgress",
   "source": "ExerciseExclusionControl.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1753,10 +1753,10 @@
   "iphone": "Routines",
   "source": "SupportingTrainingScreens.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1769,10 +1769,10 @@
   "iphone": "Routine",
   "source": "SupportingTrainingScreens.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1785,10 +1785,10 @@
   "iphone": "Bouldering",
   "source": "SharedBouldering.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "climb-1",
+  "note": "Empty",
   "type": "screen"
  },
  {
@@ -1801,10 +1801,10 @@
   "iphone": "BoulderingSession",
   "source": "SharedBouldering.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1817,10 +1817,10 @@
   "iphone": "BoulderingSession",
   "source": "SharedBouldering.kt",
   "needs": "a session",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hybrid-coaching-0.30/12-flash-by-default",
+  "note": "New problem",
   "type": "screen"
  },
  {
@@ -1833,10 +1833,10 @@
   "iphone": "BoulderingReview",
   "source": "SharedBouldering.kt",
   "needs": "a session",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1849,10 +1849,10 @@
   "iphone": "BoulderingDetail",
   "source": "SharedBouldering.kt",
   "needs": "a saved session",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1865,10 +1865,10 @@
   "iphone": "BoulderingHistory",
   "source": "SharedBouldering.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1881,10 +1881,10 @@
   "iphone": "ClimbingProjects",
   "source": "SharedClimbingProjects.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1897,10 +1897,10 @@
   "iphone": "ClimbingProject",
   "source": "SharedClimbingProjects.kt",
   "needs": "a project",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hybrid-coaching-0.30/14-project-history p:hybrid-coaching-0.30/10-new-project",
+  "note": "Sent, new",
   "type": "screen"
  },
  {
@@ -1913,10 +1913,10 @@
   "iphone": "ClimbingProjects",
   "source": "SharedClimbingProjects.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hybrid-coaching-0.30/14-project-history p:hybrid-coaching-0.30/10-new-project",
+  "note": "Sent, new",
   "type": "screen"
  },
  {
@@ -1929,10 +1929,10 @@
   "iphone": "Bouldering",
   "source": "SharedClimbingProjects.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1945,10 +1945,10 @@
   "iphone": "Bouldering",
   "source": "GymScaleScreens.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1961,10 +1961,10 @@
   "iphone": "Settings sheet",
   "source": "SettingsScreen.kt, AppleSettingsScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "settings-1 settings-2 settings-3",
+  "note": "All sections",
   "type": "screen"
  },
  {
@@ -1977,10 +1977,10 @@
   "iphone": "Settings sheet",
   "source": "SettingsScreen.kt, AppleSettingsScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -1993,10 +1993,10 @@
   "iphone": "Settings sheet",
   "source": "SettingsScreen.kt, AppleSettingsScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -2009,10 +2009,10 @@
   "iphone": "Settings sheet",
   "source": "SettingsScreen.kt, AppleSettingsScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -2025,10 +2025,10 @@
   "iphone": "Settings sheet",
   "source": "AppUpdatesSettings.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -2041,10 +2041,10 @@
   "iphone": "Settings sheet",
   "source": "TrainingGlossaryDialog.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -2057,10 +2057,10 @@
   "iphone": "Settings sheet",
   "source": "SettingsScreen.kt, AppleSettingsScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "settings-data settings-data-2 restore-result",
+  "note": "Populated",
   "type": "screen"
  },
  {
@@ -2073,10 +2073,10 @@
   "iphone": "Settings sheet",
   "source": "CoachActivity.kt, AppleSettingsScreen.kt",
   "needs": "a file",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "restore-confirm restore-result restore-result-2",
+  "note": "Confirm, working, done",
   "type": "screen"
  },
  {
@@ -2089,10 +2089,10 @@
   "iphone": "Settings sheet",
   "source": "DiagnosticReview.kt, DiagnosticExport.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -2105,10 +2105,10 @@
   "iphone": "Settings sheet",
   "source": "StorageManagementScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -2121,10 +2121,10 @@
   "iphone": "Settings sheet",
   "source": "CoachActivity.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -2137,10 +2137,10 @@
   "iphone": "Settings sheet",
   "source": "SettingsScreen.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -2153,10 +2153,10 @@
   "iphone": "Widgets",
   "source": "WidgetScreens.kt",
   "needs": "",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -2169,10 +2169,10 @@
   "iphone": "WidgetSetup",
   "source": "WidgetScreens.kt, WidgetSetup.kt",
   "needs": "a placed widget (standard set-up always)",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -2185,10 +2185,10 @@
   "iphone": "widget edit menu",
   "source": "WidgetScreens.kt",
   "needs": "a launcher",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -2201,10 +2201,10 @@
   "iphone": "TrainingWidget.swift",
   "source": "widgets/",
   "needs": "a launcher; iPhone needs the widget build",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:product-maturity-0.31/widget-previews/1-clear-dark-small p:hyrox-0.35/40-widget-hyrox",
+  "note": "Previews, dark, large text",
   "type": "screen"
  },
  {
@@ -2217,10 +2217,10 @@
   "iphone": "TrainingWidget.swift",
   "source": "widgets/",
   "needs": "a launcher",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:product-maturity-0.31/widget-previews/1-clear-dark-small p:hyrox-0.35/40-widget-hyrox",
+  "note": "Previews, dark, large text",
   "type": "screen"
  },
  {
@@ -2233,10 +2233,10 @@
   "iphone": "TrainingWidget.swift",
   "source": "widgets/",
   "needs": "a launcher",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": "",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:product-maturity-0.31/widget-previews/1-clear-dark-small p:hyrox-0.35/40-widget-hyrox",
+  "note": "Previews, dark, large text",
   "type": "screen"
  },
  {
@@ -2250,9 +2250,9 @@
   "source": "iosApp/TrainingWidget",
   "needs": "iPhone widget build",
   "android_evidence": "Not applicable",
-  "iphone_evidence": "Source only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -2265,10 +2265,10 @@
   "iphone": "-",
   "source": "HealthPermissionRationaleActivity.kt",
   "needs": "Health Connect",
-  "android_evidence": "Not verified",
+  "android_evidence": "Source inspected only",
   "iphone_evidence": "Not applicable",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -2281,10 +2281,10 @@
   "iphone": "-",
   "source": "RunRecordingService.kt",
   "needs": "a live run",
-  "android_evidence": "Not verified",
+  "android_evidence": "Source inspected only",
   "iphone_evidence": "Not applicable",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -2297,10 +2297,10 @@
   "iphone": "local notifications",
   "source": "reminders",
   "needs": "permission",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  },
  {
@@ -2313,10 +2313,10 @@
   "iphone": "-",
   "source": "ui/MainActivity.java",
   "needs": "nothing starts it",
-  "android_evidence": "Not verified",
+  "android_evidence": "Source inspected only",
   "iphone_evidence": "Not applicable",
   "shots": "",
-  "note": "",
+  "note": "Not opened in this audit",
   "type": "screen"
  }
 ]

@@ -27,7 +27,7 @@ Sources sit in those documents; 140 different links were collected. In this audi
 
 All were run again on 26 December 2026.
 
-## The owner's season
+## A season with three half marathons and a HYROX
 
 Synthetic assumptions: halves on 9 May (B), 16 May (A) and 30 May (B), HYROX on 26 June (B), plan from 4 January 2027.
 

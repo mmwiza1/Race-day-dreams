@@ -14,15 +14,17 @@ class AuditDuration035Test {
     fun requestedAndPlannedMinutes() {
         val out = System.getenv("AUDIT_OUT_DIR") ?: return
         val text =
-            StringBuilder("equipment\tlevel\tasked min\tweek 1 mean min\twhole plan mean min\tfraction\n")
+            StringBuilder(
+                "equipment\tlevel\tasked min\tweek 1 mean min\twhole plan mean min\tfraction\n"
+            )
         val sets =
             mapOf(
                 "bodyweight only" to setOf("bodyweight"),
                 "dumbbells and bench" to setOf("bodyweight", "dumbbells", "bench"),
                 "full gym" to setOf("full gym"),
             )
-        for ((name, equipment) in sets) for (level in GymProgramme.Experience.entries) for (minutes in
-            listOf(20, 45, 60, 90)) {
+        for ((name, equipment) in sets) for (level in
+            GymProgramme.Experience.entries) for (minutes in listOf(20, 45, 60, 90)) {
             val settings =
                 StrengthProgramme.Settings(
                     GymProgramme.Goal.GENERAL,

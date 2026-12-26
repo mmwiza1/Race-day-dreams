@@ -4,1910 +4,1910 @@
   "id": "F01",
   "name": "Onboarding and starting choice",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F02",
   "name": "Today",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F03",
   "name": "Fatigue check-in",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F04",
   "name": "Weekly review and adjustments",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F05",
   "name": "Running plan",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F06",
   "name": "Calendar",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F07",
   "name": "Race goals and seasons",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F08",
   "name": "HYROX race and division",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F09",
   "name": "HYROX programme",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F10",
   "name": "HYROX pacing and race day",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F11",
   "name": "HYROX results and simulations",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F12",
   "name": "Run Now",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F13",
   "name": "GPS run recording and Live Coach",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F14",
   "name": "Treadmill and past runs",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F15",
   "name": "Run detail and editing",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F16",
   "name": "Run comparison",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F17",
   "name": "Running imports",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F18",
   "name": "Running progress",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F19",
   "name": "Gym Now",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F20",
   "name": "Live strength workout",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F21",
   "name": "Workout builder and templates",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F22",
   "name": "Structured conditioning",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F23",
   "name": "Mixed running and station workouts",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F24",
   "name": "Multi-metric logging",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F25",
   "name": "Past workout logging",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F26",
   "name": "Strength programme",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F27",
   "name": "Build my own programme",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F28",
   "name": "Strength goals",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F29",
   "name": "Strength progress",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F30",
   "name": "Strength and conditioning personal bests",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F31",
   "name": "Recovery and muscle work",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F32",
   "name": "Exercise library and search",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F33",
   "name": "Exercise guides and muscle maps",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F34",
   "name": "Preparation, mobility and cooldown",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F35",
   "name": "Bouldering sessions",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F36",
   "name": "Climbing projects",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F37",
   "name": "Gym colour grades",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F38",
   "name": "Health data",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F39",
   "name": "Weight and height",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F40",
   "name": "Hybrid coordination",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F41",
   "name": "Widgets",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F42",
   "name": "Reminders and notifications",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F43",
   "name": "Settings, units and appearance",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F44",
   "name": "Backup and restore",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F45",
   "name": "Storage and retention",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F46",
   "name": "Diagnostics",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F47",
   "name": "Application updates",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F48",
   "name": "Delete local data",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F49",
   "name": "Training glossary",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F50",
   "name": "Dream route map",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "feature",
   "id": "F51",
   "name": "Writing to Health Connect and Apple Health",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "From its screens"
  },
  {
   "type": "screen",
   "id": "S001",
   "name": "Starting choice",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "onb-01 onb-02",
+  "note": "First start"
  },
  {
   "type": "screen",
   "id": "S002",
   "name": "Baseline: running you already do",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "onb-03 onb-04",
+  "note": "No history"
  },
  {
   "type": "screen",
   "id": "S003",
   "name": "Baseline: fill gaps",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S004",
   "name": "Baseline: optional assessment",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S005",
   "name": "Goal setup 1: goal",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "onb-05 onb-06 onb-07",
+  "note": "New, race chosen"
  },
  {
   "type": "screen",
   "id": "S006",
   "name": "Goal setup 2: approach",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "onb-09",
+  "note": "New"
  },
  {
   "type": "screen",
   "id": "S007",
   "name": "Goal setup 3: week",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "onb-10 onb-11 onb-12",
+  "note": "New, more options open"
  },
  {
   "type": "screen",
   "id": "S008",
   "name": "Goal setup 4: review and verdict",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "onb-13 onb-14 onb-15",
+  "note": "Not feasible"
  },
  {
   "type": "screen",
   "id": "S009",
   "name": "Date picker",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "onb-08",
+  "note": "New"
  },
  {
   "type": "screen",
   "id": "S010",
   "name": "Home (Today)",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "empty-home-1 home-plan-1 home-plan-2 home-plan-3 home-restored-1 home-1 home-2 home-3 home-4 big-home-1 big-home-2 dark-home-1",
+  "note": "No plan, plan, restored history, large text"
  },
  {
   "type": "screen",
   "id": "S011",
   "name": "How am I doing (check-in)",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hybrid-coaching-0.30/03-check-in p:hybrid-coaching-0.30/04-check-in-suggestions",
+  "note": "Answers, suggestions"
  },
  {
   "type": "screen",
   "id": "S012",
   "name": "Weekly coaching review",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "weekly-1 weekly-2 weekly-3",
+  "note": "History, no plan"
  },
  {
   "type": "screen",
   "id": "S013",
   "name": "Preview plan change",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S014",
   "name": "Easier alternative after recovery",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S020",
   "name": "Plan (this week)",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "plan-noplan-1 empty-plan-1 plan-1 plan-3 plan-gym-1 plan-week2 big-plan-1",
+  "note": "None, not feasible, active plan with gym"
  },
  {
   "type": "screen",
   "id": "S021",
   "name": "Whole running plan",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S022",
   "name": "Rebuild remaining programme",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S023",
   "name": "Planned workout",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "planned-1 planned-2 planned-3",
+  "note": "Easy run"
  },
  {
   "type": "screen",
   "id": "S024",
   "name": "Choose recorded run",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S030",
   "name": "Calendar: list",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "empty-calendar-1 cal-a cal-b",
+  "note": "Empty, history"
  },
  {
   "type": "screen",
   "id": "S031",
   "name": "Calendar: week",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "cal-month cal-month-2 big-cal-1",
+  "note": "History and plan"
  },
  {
   "type": "screen",
   "id": "S032",
   "name": "Calendar: month",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "cal-month cal-month-2 big-cal-1",
+  "note": "History and plan"
  },
  {
   "type": "screen",
   "id": "S033",
   "name": "Calendar: day details",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "cal-day nav01-result",
+  "note": "Planned gym day"
  },
  {
   "type": "screen",
   "id": "S040",
   "name": "Races (season)",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "races-1 races-2 races-3",
+  "note": "Four races with conflicts"
  },
  {
   "type": "screen",
   "id": "S041",
   "name": "Add or edit a race",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "p:hyrox-0.35/10-race-goal p:hybrid-coaching-0.30/09-edit-race-priority",
+  "note": "New race, HYROX, priority"
  },
  {
   "type": "screen",
   "id": "S042",
   "name": "Rebuild for the season",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S043",
   "name": "Remove race",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S044",
   "name": "Race day (running)",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S045",
   "name": "HYROX set-up",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hyrox-0.35/11-category p:hyrox-0.35/12-assessment",
+  "note": "New"
  },
  {
   "type": "screen",
   "id": "S046",
   "name": "HYROX: Overview",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "hyrox-3 p:hyrox-0.35/01-overview p:hyrox-0.35/06-overview-large",
+  "note": "Little data, large text"
  },
  {
   "type": "screen",
   "id": "S047",
   "name": "HYROX: Stations",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hyrox-0.35/02-station p:hyrox-0.35/07-stations-large",
+  "note": "Assessed, unassessed"
  },
  {
   "type": "screen",
   "id": "S048",
   "name": "HYROX: Pacing",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hyrox-0.35/03-pacing",
+  "note": "Target, thin data"
  },
  {
   "type": "screen",
   "id": "S049",
   "name": "HYROX: Practice",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hyrox-0.35/04-practice",
+  "note": "Part of the race"
  },
  {
   "type": "screen",
   "id": "S050",
   "name": "HYROX: Race day",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hyrox-0.35/05-race-day-dark",
+  "note": "Dark"
  },
  {
   "type": "screen",
   "id": "S051",
   "name": "HYROX: Result",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "p:hyrox-0.35/08-result-form p:hyrox-0.35/09-result",
+  "note": "Form, saved"
  },
  {
   "type": "screen",
   "id": "S060",
   "name": "Run Now",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "runnow-1 runnow-2",
+  "note": "Ready"
  },
  {
   "type": "screen",
   "id": "S061",
   "name": "Run Now: step editor",
   "platforms": "Android",
-  "android_evidence": "Not verified",
+  "android_evidence": "Source inspected only",
   "iphone_evidence": "Not applicable",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S062",
   "name": "Record a run: ready",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "p:user-experience-0.29/14-location-off",
+  "note": "Location off"
  },
  {
   "type": "screen",
   "id": "S063",
   "name": "Location permission notice",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:user-experience-0.29/14-location-off",
+  "note": "Location off"
  },
  {
   "type": "screen",
   "id": "S064",
   "name": "Record a run: live",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S065",
   "name": "Finish this run",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S066",
   "name": "Discard this run",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S067",
   "name": "Interrupted recording",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S068",
   "name": "Treadmill or manual run",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S069",
   "name": "How did it feel",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S070",
   "name": "Race run",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S080",
   "name": "Run detail",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:user-experience-0.29/20-gps-run-detail p:user-experience-0.29/21-gps-run-detail-200-dark",
+  "note": "GPS run, large and dark"
  },
  {
   "type": "screen",
   "id": "S081",
   "name": "Correct distance or time",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S082",
   "name": "Delete this run",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S083",
   "name": "Assign a shoe",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S084",
   "name": "Compare runs",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S085",
   "name": "Link run to plan",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S086",
   "name": "Workout and run history",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S090",
   "name": "Progress",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "empty-progress-1 prog-1 prog-2 prog-3 prog-4 prog-5 prog-6 big-prog-1",
+  "note": "Empty, 26 weeks"
  },
  {
   "type": "screen",
   "id": "S091",
   "name": "Personal bests (running)",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "pbs-run",
+  "note": "History"
  },
  {
   "type": "screen",
   "id": "S092",
   "name": "Training trends",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "trends",
+  "note": "History"
  },
  {
   "type": "screen",
   "id": "S093",
   "name": "Recorded milestones",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "milestones",
+  "note": "History"
  },
  {
   "type": "screen",
   "id": "S094",
   "name": "Shoes",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S100",
   "name": "Weight",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "weight-1",
+  "note": "Four readings"
  },
  {
   "type": "screen",
   "id": "S101",
   "name": "Height and healthy-range settings",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "body-1",
+  "note": "Off"
  },
  {
   "type": "screen",
   "id": "S102",
   "name": "Health",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "health-1 p:health-intelligence-0.32/health-overview-light p:health-intelligence-0.32/health-overview-large p:health-intelligence-0.32/health-empty-light p:health-intelligence-0.32/health-resting-light",
+  "note": "Empty, no provider, populated, large, dark"
  },
  {
   "type": "screen",
   "id": "S103",
   "name": "Health measure detail",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "health-1 p:health-intelligence-0.32/health-overview-light p:health-intelligence-0.32/health-overview-large p:health-intelligence-0.32/health-empty-light p:health-intelligence-0.32/health-resting-light",
+  "note": "Empty, no provider, populated, large, dark"
  },
  {
   "type": "screen",
   "id": "S110",
   "name": "Strength",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "empty-strength-1 empty-strength-2 str-1 str-2 str-3 str-prog-1 str-prog-2 str-prog-3 big-str-1 dark-str-1",
+  "note": "Empty, history, active programme"
  },
  {
   "type": "screen",
   "id": "S111",
   "name": "Gym Now: design a workout",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "gymnow-1 gymnow-2 gymnow-3 big-gym-1 p:conditioning-0.34/30-choices p:conditioning-0.34/31-choices",
+  "note": "Choices"
  },
  {
   "type": "screen",
   "id": "S112",
   "name": "Gym Now: preview",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:conditioning-0.34/32-suggestion p:conditioning-0.34/34-suggestion-large-dark",
+  "note": "Conditioning, large, dark"
  },
  {
   "type": "screen",
   "id": "S113",
   "name": "Replace an exercise",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S114",
   "name": "Live strength workout",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "p:conditioning-0.34/10-ready p:conditioning-0.34/20-superset",
+  "note": "Blocks, sets"
  },
  {
   "type": "screen",
   "id": "S115",
   "name": "Live timed block",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:conditioning-0.34/11-circuit p:conditioning-0.34/22-emom p:conditioning-0.34/23-amrap p:conditioning-0.34/54-time-up p:conditioning-0.34/14-large-dark p:conditioning-0.34/12-ladder-round",
+  "note": "Circuit, EMOM, AMRAP, time up, large, dark"
  },
  {
   "type": "screen",
   "id": "S116",
   "name": "End block and round editing",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:conditioning-0.34/11-circuit p:conditioning-0.34/22-emom p:conditioning-0.34/23-amrap p:conditioning-0.34/54-time-up p:conditioning-0.34/14-large-dark p:conditioning-0.34/12-ladder-round",
+  "note": "Circuit, EMOM, AMRAP, time up, large, dark"
  },
  {
   "type": "screen",
   "id": "S117",
   "name": "Runs and stations, one part at a time",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hyrox-0.35/31-live-run p:hyrox-0.35/32-live-station p:hyrox-0.35/33-live-large-dark",
+  "note": "Run, station, large, dark"
  },
  {
   "type": "screen",
   "id": "S118",
   "name": "Add an exercise",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S119",
   "name": "Finish early",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S120",
   "name": "Discard unfinished workout",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S121",
   "name": "Workout summary",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:conditioning-0.34/15-summary p:conditioning-0.34/16-time p:hyrox-0.35/34-summary",
+  "note": "Finished early"
  },
  {
   "type": "screen",
   "id": "S122",
   "name": "Write failed: reload",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S123",
   "name": "Plate calculator",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S124",
   "name": "Build a workout",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "p:conditioning-0.34/01-structures p:conditioning-0.34/02-time p:conditioning-0.34/03-blocks p:conditioning-0.34/04-over p:conditioning-0.34/05-time-large-dark",
+  "note": "Empty, filled, over time, large"
  },
  {
   "type": "screen",
   "id": "S125",
   "name": "Build a workout: blocks",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:conditioning-0.34/01-structures p:conditioning-0.34/02-time p:conditioning-0.34/03-blocks p:conditioning-0.34/04-over p:conditioning-0.34/05-time-large-dark",
+  "note": "Empty, filled, over time, large"
  },
  {
   "type": "screen",
   "id": "S126",
   "name": "Build a workout: exercise target",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S127",
   "name": "Saved templates",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:conditioning-0.34/07-saved",
+  "note": "One saved"
  },
  {
   "type": "screen",
   "id": "S128",
   "name": "Choose exercise",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S130",
   "name": "Log a past workout",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "nav01-result",
+  "note": "Prefilled"
  },
  {
   "type": "screen",
   "id": "S131",
   "name": "Past workout: conditioning block",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S132",
   "name": "Past workout: guard dialogs",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S133",
   "name": "Strength workout detail",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S134",
   "name": "Strength workout list",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S140",
   "name": "Strength programme",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "tmpl-1 act-3 sess-1 sess-2",
+  "note": "None, active"
  },
  {
   "type": "screen",
   "id": "S141",
   "name": "Programme wizard",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "wiz-1 wiz-2 wiz-3 wiz-4 gen-1 gen-2 gen-3 pref-1 pref-2 pref-3 pref-4",
+  "note": "Older and current form"
  },
  {
   "type": "screen",
   "id": "S142",
   "name": "Programme preview",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "gprev-1 gprev-2 gprev-3 gprev-why",
+  "note": "New preview"
  },
  {
   "type": "screen",
   "id": "S143",
   "name": "Swap, progression and history of an exercise",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S144",
   "name": "Build my own programme",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "bld-1",
+  "note": "Start page only"
  },
  {
   "type": "screen",
   "id": "S145",
   "name": "Activate programme",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "act-1",
+  "note": "Confirm"
  },
  {
   "type": "screen",
   "id": "S146",
   "name": "Planned strength session",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S147",
   "name": "Move or skip a session",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S148",
   "name": "Keep as extra workout",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S150",
   "name": "Strength progress",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S151",
   "name": "Strength personal bests",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S152",
   "name": "Earlier personal bests (typed in)",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S153",
   "name": "Strength goals",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:strength-goals-0.33/overview-empty p:strength-goals-0.33/overview-dark-large",
+  "note": "Empty, several, large, dark"
  },
  {
   "type": "screen",
   "id": "S154",
   "name": "Strength goal detail",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:strength-goals-0.33/02-experienced-1 p:strength-goals-0.33/large-goal-1",
+  "note": "Experienced, race season, large"
  },
  {
   "type": "screen",
   "id": "S155",
   "name": "Strength goal form",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:strength-goals-0.33/form-new p:strength-goals-0.33/form-large",
+  "note": "New, edit, large"
  },
  {
   "type": "screen",
   "id": "S156",
   "name": "Delete goal",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S157",
   "name": "Recovery and muscle work",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S160",
   "name": "Exercise library",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "lib-1",
+  "note": "Starting points"
  },
  {
   "type": "screen",
   "id": "S161",
   "name": "Custom exercise",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S162",
   "name": "Exercise: Overview",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:user-experience-0.29/10-mobility-guide-overview",
+  "note": "Mobility guide"
  },
  {
   "type": "screen",
   "id": "S163",
   "name": "Exercise: How to",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:user-experience-0.29/10-mobility-guide-overview",
+  "note": "Mobility guide"
  },
  {
   "type": "screen",
   "id": "S164",
   "name": "Exercise: Progress",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S165",
   "name": "Exclude an exercise",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S166",
   "name": "Routines",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S167",
   "name": "Routine",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S170",
   "name": "Bouldering home",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "climb-1",
+  "note": "Empty"
  },
  {
   "type": "screen",
   "id": "S171",
   "name": "Bouldering session",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S172",
   "name": "Add or edit problem",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hybrid-coaching-0.30/12-flash-by-default",
+  "note": "New problem"
  },
  {
   "type": "screen",
   "id": "S173",
   "name": "Bouldering review",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S174",
   "name": "Bouldering detail",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S175",
   "name": "Bouldering history",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S176",
   "name": "Climbing projects",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S177",
   "name": "Climbing project",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hybrid-coaching-0.30/14-project-history p:hybrid-coaching-0.30/10-new-project",
+  "note": "Sent, new"
  },
  {
   "type": "screen",
   "id": "S178",
   "name": "Project editor",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hybrid-coaching-0.30/14-project-history p:hybrid-coaching-0.30/10-new-project",
+  "note": "Sent, new"
  },
  {
   "type": "screen",
   "id": "S179",
   "name": "Plan a climbing day",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S180",
   "name": "Gym colour grades",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S190",
   "name": "Settings",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "settings-1 settings-2 settings-3",
+  "note": "All sections"
  },
  {
   "type": "screen",
   "id": "S191",
   "name": "Settings: training",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S192",
   "name": "Settings: health connection",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S193",
   "name": "Settings: reminders",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S194",
   "name": "Settings: appearance and updates",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S195",
   "name": "Settings: training words",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Verified using applicable prior evidence",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S196",
   "name": "Settings: backup and restore",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "settings-data settings-data-2 restore-result",
+  "note": "Populated"
  },
  {
   "type": "screen",
   "id": "S197",
   "name": "Restore confirmation and result",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "restore-confirm restore-result restore-result-2",
+  "note": "Confirm, working, done"
  },
  {
   "type": "screen",
   "id": "S198",
   "name": "Diagnostics review and export",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S199",
   "name": "Storage and recording detail",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S200",
   "name": "Delete local data",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S201",
   "name": "Privacy, safety and licences",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S202",
   "name": "Widget settings list",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S203",
   "name": "Widget set-up with preview",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S204",
   "name": "Widget set-up from the launcher",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S210",
   "name": "Widget: Stride",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:product-maturity-0.31/widget-previews/1-clear-dark-small p:hyrox-0.35/40-widget-hyrox",
+  "note": "Previews, dark, large text"
  },
  {
   "type": "screen",
   "id": "S211",
   "name": "Widget: Clear",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:product-maturity-0.31/widget-previews/1-clear-dark-small p:hyrox-0.35/40-widget-hyrox",
+  "note": "Previews, dark, large text"
  },
  {
   "type": "screen",
   "id": "S212",
   "name": "Widget: Agenda",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:product-maturity-0.31/widget-previews/1-clear-dark-small p:hyrox-0.35/40-widget-hyrox",
+  "note": "Previews, dark, large text"
  },
  {
   "type": "screen",
@@ -1915,328 +1915,328 @@
   "name": "Lock Screen widget",
   "platforms": "iPhone",
   "android_evidence": "Not applicable",
-  "iphone_evidence": "Source only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S220",
   "name": "Health permission rationale",
   "platforms": "Android",
-  "android_evidence": "Not verified",
+  "android_evidence": "Source inspected only",
   "iphone_evidence": "Not applicable",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S221",
   "name": "Recording notification",
   "platforms": "Android",
-  "android_evidence": "Not verified",
+  "android_evidence": "Source inspected only",
   "iphone_evidence": "Not applicable",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S222",
   "name": "Rest and reminder notifications",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Source inspected only",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "screen",
   "id": "S223",
   "name": "Old main activity",
   "platforms": "Android",
-  "android_evidence": "Not verified",
+  "android_evidence": "Source inspected only",
   "iphone_evidence": "Not applicable",
   "shots": "",
-  "note": ""
+  "note": "Not opened in this audit"
  },
  {
   "type": "journey",
   "id": "J01",
   "name": "New runner sets up and gets a plan",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "onb-01 onb-05 onb-09 onb-10 onb-13 onb-15 empty-home-1",
+  "note": "Walked in the published app"
  },
  {
   "type": "journey",
   "id": "J02",
   "name": "New strength athlete starts without running questions",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "onb-01 empty-strength-1",
+  "note": "0.29 pictures and instrumented tests; the choice page was seen here"
  },
  {
   "type": "journey",
   "id": "J03",
   "name": "New climber records a first session",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hybrid-coaching-0.30/12-flash-by-default",
+  "note": "Instrumented and contract tests; 8 climbing contract tests rerun"
  },
  {
   "type": "journey",
   "id": "J04",
   "name": "Hybrid athlete restores a history and builds a plan",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "restore-confirm restore-result-2 home-1 plan-1",
+  "note": "Walked in the published app"
  },
  {
   "type": "journey",
   "id": "J05",
   "name": "Record a GPS run and review it",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "planned-1 p:user-experience-0.29/14-location-off p:user-experience-0.29/20-gps-run-detail",
+  "note": "Android run 51845454344 and iPhone run 51845454330; no phone"
  },
  {
   "type": "journey",
   "id": "J06",
   "name": "Log a treadmill run",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "runnow-1",
+  "note": "TreadmillEntryTest; entry page seen here"
  },
  {
   "type": "journey",
   "id": "J07",
   "name": "Gym Now: design, start, finish, see it in Progress",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "gymnow-1 p:conditioning-0.34/32-suggestion p:conditioning-0.34/15-summary",
+  "note": "Choices walked; start to finish proven on real storage by CriticalJourneysTest"
  },
  {
   "type": "journey",
   "id": "J08",
   "name": "Build a timed workout, do it, reuse it",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Automatically verified against production architecture",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:conditioning-0.34/02-time p:conditioning-0.34/54-time-up p:conditioning-0.34/07-saved",
+  "note": "CriticalJourneysTest and 10 conditioning tests rerun"
  },
  {
   "type": "journey",
   "id": "J09",
   "name": "Log a past workout, edit it, delete it",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "nav01-result plan-2",
+  "note": "Form opened here; correction and deletion proven by the storage audit test"
  },
  {
   "type": "journey",
   "id": "J10",
   "name": "Create a strength programme and activate it",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "wiz-1 bld-1 gen-1 pref-1 pref-4 gprev-1 act-1 sess-1 cal-day nav01-result",
+  "note": "Made and activated in the published app; the session itself was not started here"
  },
  {
   "type": "journey",
   "id": "J11",
   "name": "Set a strength goal and see it change the programme",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Automatically verified against production architecture",
+  "iphone_evidence": "Source inspected only",
+  "shots": "str-3 p:strength-goals-0.33/form-new p:strength-goals-0.33/02-experienced-1",
+  "note": "13 goal tests and two critical journeys rerun"
  },
  {
   "type": "journey",
   "id": "J12",
   "name": "Enter three half marathons and a HYROX",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "races-1 races-2 races-3 plan-1",
+  "note": "Walked, and simulated for the whole season"
  },
  {
   "type": "journey",
   "id": "J13",
   "name": "HYROX preparation from set-up to pacing",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Automatically verified against production architecture",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hyrox-0.35/01-overview p:hyrox-0.35/20-programme-offer p:hyrox-0.35/31-live-run p:hyrox-0.35/03-pacing",
+  "note": "Five critical journeys and 43 HYROX tests rerun"
  },
  {
   "type": "journey",
   "id": "J14",
   "name": "HYROX result",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Automatically verified against production architecture",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hyrox-0.35/08-result-form p:hyrox-0.35/09-result",
+  "note": "CriticalJourneysTest rerun"
  },
  {
   "type": "journey",
   "id": "J15",
   "name": "Check in when tired and accept a change",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hybrid-coaching-0.30/03-check-in p:hybrid-coaching-0.30/04-check-in-suggestions",
+  "note": "HybridCoaching030Test in run 51845454344"
  },
  {
   "type": "journey",
   "id": "J16",
   "name": "Weekly review",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "weekly-1 weekly-2 weekly-3",
+  "note": "Walked in the published app"
  },
  {
   "type": "journey",
   "id": "J17",
   "name": "Find an exercise and learn it",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "lib-1 p:user-experience-0.29/10-mobility-guide-overview",
+  "note": "Library opened; all pictures reviewed; catalogue checked"
  },
  {
   "type": "journey",
   "id": "J18",
   "name": "Bouldering session with a project",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hybrid-coaching-0.30/10-new-project p:hybrid-coaching-0.30/14-project-history",
+  "note": "Contract tests rerun; screens from 0.30"
  },
  {
   "type": "journey",
   "id": "J19",
   "name": "Move and skip sessions",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "cal-month cal-day",
+  "note": "Calendar walked; moving is covered by instrumented tests"
  },
  {
   "type": "journey",
   "id": "J20",
   "name": "Interrupted workout is recovered",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:user-experience-0.29/02-home-unfinished-session",
+  "note": "Instrumented tests; no phone"
  },
  {
   "type": "journey",
   "id": "J21",
   "name": "Back up, erase, restore",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "settings-data settings-data-2 restore-confirm restore-result restore-result-2",
+  "note": "Restore walked; four histories went through real storage and back"
  },
  {
   "type": "journey",
   "id": "J22",
   "name": "Widget is set up and matches the app",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hyrox-0.35/40-widget-hyrox",
+  "note": "Widget tests; not placed in this audit"
  },
  {
   "type": "journey",
   "id": "J23",
   "name": "Update from the previous version",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Signed update in run 51860018931"
  },
  {
   "type": "journey",
   "id": "J24",
   "name": "Health data connected, denied and revoked",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Blocked by environment or device limitations",
+  "iphone_evidence": "Source inspected only",
+  "shots": "health-1 p:health-intelligence-0.32/health-overview-light",
+  "note": "Stand-in providers only; not available on the emulator"
  },
  {
   "type": "journey",
   "id": "J25",
   "name": "Returning after a break",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Automatically verified against production architecture",
+  "iphone_evidence": "Source inspected only",
+  "shots": "weekly-3",
+  "note": "Policy simulations rerun; page seen, not completed"
  },
  {
   "type": "journey",
   "id": "J26",
   "name": "Large text and small screen",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hyrox-0.35/06-overview-large p:conditioning-0.34/14-large-dark",
+  "note": "Main tabs at 200% and dark here where captured; other pages from earlier releases; no screen reader"
  },
  {
   "type": "journey",
   "id": "J27",
   "name": "Diagnostics exported and reviewed",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
-  "shots": "",
-  "note": ""
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "settings-data-2",
+  "note": "0.31 tests"
  },
  {
   "type": "journey",
   "id": "J28",
   "name": "Season of several years stays usable",
   "platforms": "Android and iPhone",
-  "android_evidence": "Not verified",
-  "iphone_evidence": "Source only",
+  "android_evidence": "Automatically verified against production architecture",
+  "iphone_evidence": "Source inspected only",
   "shots": "",
-  "note": ""
+  "note": "Generated history through real storage; not a phone"
  }
 ]
