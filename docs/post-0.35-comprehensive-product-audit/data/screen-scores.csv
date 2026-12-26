@@ -1,0 +1,146 @@
+id,name,platform,reach,entry,Functional correctness,Usability,Information hierarchy,Accessibility,Data,Visual consistency,Responsiveness,overall,weight_assessed,states,shots,strengths,weaknesses,improvement,findings
+S001,Starting choice,Android and iPhone,Conditional,welcome,86,84,88,84,84,86,,85,95,First start,onb-01 onb-02,Five plain choices; says all can change later,No HYROX or conditioning choice,"Add HYROX to ""Train for a race""",FUNC-01
+S002,Baseline: running you already do,Android and iPhone,Conditional,baseline,82,70,66,78,74,78,,75,95,No history,onb-03 onb-04,Honest about missing data,"Words such as baseline, confidence and history window come before a new runner has any runs",Hide the detail when there is no history,ARCH-01
+S003,Baseline: fill gaps,Android and iPhone,Reachable,manual,,,,,,,,,0,,,,,,
+S004,Baseline: optional assessment,Android and iPhone,Reachable,assessment,,,,,,,,,0,,,,,,
+S005,Goal setup 1: goal,Android and iPhone,Reachable,goals,86,78,80,72,80,62,,78,95,"New, race chosen",onb-05 onb-06 onb-07,"Clear steps, privacy up front",Older look than the app; rows of 46 dp; HYROX missing,Rebuild on the shared form,ARCH-01 ACC-01 FUNC-01
+S006,Goal setup 2: approach,Android and iPhone,Reachable,goals,84,78,80,72,76,62,,77,95,New,onb-09,Sensible default; explains the words,Training strategy means little to a beginner,Move strategy behind More options,ARCH-01 ACC-01
+S007,Goal setup 3: week,Android and iPhone,Reachable,goals,84,74,76,76,78,62,,76,95,"New, more options open",onb-10 onb-11 onb-12,Good defaults; extras are folded away,Two grids of checkboxes; accepts 4 days for 3 runs without comment,Use the day chips used elsewhere,ARCH-01
+S008,Goal setup 4: review and verdict,Android and iPhone,Reachable,goals,88,80,84,78,88,62,,81,95,Not feasible,onb-13 onb-14 onb-15,"Tells the athlete plainly when the race is too soon, with choices","Long plain list; ""Unnamed race""",Group the summary,ARCH-01
+S009,Date picker,Android and iPhone,Reachable,FriendlyUi.kt,86,84,86,84,,74,,84,85,New,onb-08,Native date picker,Other forms ask for typed dates,Use this picker everywhere,UI-04
+S010,Home (Today),Android and iPhone,Reachable,home,84,82,86,82,78,88,,83,95,"No plan, plan, restored history, large text",empty-home-1 home-plan-1 home-plan-2 home-plan-3 home-restored-1 home-1 home-2 home-3 home-4 big-home-1 big-home-2 dark-home-1,One clear next action; the week and races in reach,Long page; with history but no plan it does not offer to make one; counts down to a B race first,Offer a plan; count down to the main race,UX-01 UX-06
+S011,How am I doing (check-in),Android and iPhone,Reachable,check-in,86,86,86,82,,86,,85,85,"Answers, suggestions",p:hybrid-coaching-0.30/03-check-in p:hybrid-coaching-0.30/04-check-in-suggestions,"One question, reversible choices, says when to see a doctor",Below the first screen of Home,Keep,
+S012,Weekly coaching review,Android and iPhone,Reachable,weekly,72,70,72,80,62,84,,73,95,"History, no plan",weekly-1 weekly-2 weekly-3,Shows evidence before advice,"""0 of 0 planned runs"" and ""still learning"" for 26 weeks of steady training",Say something useful from history alone,UX-02
+S013,Preview plan change,Android and iPhone,Conditional,weekly,,,,,,,,,0,,,,,,
+S014,Easier alternative after recovery,Android and iPhone,Conditional,home,,,,,,,,,0,,,,,,
+S020,Plan (this week),Android and iPhone,Reachable,plan,72,76,82,80,78,88,,78,95,"None, not feasible, active plan with gym",plan-noplan-1 empty-plan-1 plan-1 plan-3 plan-gym-1 plan-week2 big-plan-1,"Phases, races and the week on one page; honest readiness",A recorded gym workout opens an empty form,Fix the route,NAV-01 NAV-05
+S021,Whole running plan,Android and iPhone,Conditional,running-plan,,,,,,,,,0,,,,,,
+S022,Rebuild remaining programme,Android and iPhone,Conditional,plan,,,,,,,,,0,,,,,,
+S023,Planned workout,Android and iPhone,Conditional,workout/{id},84,76,78,80,78,86,,80,95,Easy run,planned-1 planned-2 planned-3,"Structure, effort and preparation in one place","""Take care with today's intensity"" on an easy run; the 0.4 km part holds six strides with walking",Drop the warning when it does not apply; describe strides as strides,UX-07
+S024,Choose recorded run,Android and iPhone,Conditional,workout/{id},,,,,,,,,0,,,,,,
+S030,Calendar: list,Android and iPhone,Reachable,calendar,76,66,64,80,74,84,,73,95,"Empty, history",empty-calendar-1 cal-a cal-b,Every sport in one list,Opens on the past and is titled as runs,Start at today,NAV-03 ACC-04
+S031,Calendar: week,Android and iPhone,Reachable,calendar,86,82,86,84,84,86,,85,95,History and plan,cal-month cal-month-2 big-cal-1,"Dense, readable, each day has a full spoken description",Letters need the key at first,Keep,
+S032,Calendar: month,Android and iPhone,Reachable,calendar,86,82,86,84,84,86,,85,95,History and plan,cal-month cal-month-2 big-cal-1,"Dense, readable, each day has a full spoken description",Letters need the key at first,Keep,
+S033,Calendar: day details,Android and iPhone,Reachable,calendar,48,58,80,80,66,84,,66,95,Planned gym day,cal-day nav01-result,Compact,A planned gym day opens a blank past-workout form on Android,Open the session,NAV-01
+S040,Races (season),Android and iPhone,Reachable,races,90,84,82,82,90,86,,86,95,Four races with conflicts,races-1 races-2 races-3,Spots races too close together and offers choices,Two warnings fill the first screen,Fold warnings after the first reading,
+S041,Add or edit a race,Android and iPhone,Reachable,races,84,76,82,76,84,82,,81,95,"New race, HYROX, priority",p:hyrox-0.35/10-race-goal p:hybrid-coaching-0.30/09-edit-race-priority,"Races, HYROX and importance in one form",HYROX date is typed as year-month-day,Use the date picker,UI-04 ACC-02
+S042,Rebuild for the season,Android and iPhone,Conditional,races,,,,,,,,,0,,,,,,
+S043,Remove race,Android and iPhone,Conditional,races,,,,,,,,,0,,,,,,
+S044,Race day (running),Android and iPhone,Conditional,race?id=,,,,,,,,,0,,,,,,
+S045,HYROX set-up,Android and iPhone,Conditional,races,86,80,84,80,88,86,,84,95,New,p:hyrox-0.35/11-category p:hyrox-0.35/12-assessment,Current rules and weights shown per division,Long; asks again for gym days already known,Fill in known answers,
+S046,HYROX: Overview,Android and iPhone,Conditional,race?id=,86,82,84,82,84,88,,84,95,"Little data, large text",hyrox-3 p:hyrox-0.35/01-overview p:hyrox-0.35/06-overview-large,"Says what helps most now, with a reason",Reached from three places under different labels,One label,
+S047,HYROX: Stations,Android and iPhone,Conditional,race?id=,88,82,84,82,88,88,,85,95,"Assessed, unassessed",p:hyrox-0.35/02-station p:hyrox-0.35/07-stations-large,Compares only like with like; never invents a value,Long list at large text,Keep,
+S048,HYROX: Pacing,Android and iPhone,Conditional,race?id=,86,78,80,80,86,86,,82,95,"Target, thin data",p:hyrox-0.35/03-pacing,"Says when figures are from a study, not the athlete",Dense,"Lead with the plan, fold the method",
+S049,HYROX: Practice,Android and iPhone,Conditional,race?id=,84,74,76,78,84,84,,80,95,Part of the race,p:hyrox-0.35/04-practice,Practice from single stations to a full rehearsal,Many choices at once,Offer one suggestion first,
+S050,HYROX: Race day,Android and iPhone,Conditional,race?id=,86,82,84,82,86,88,,84,95,Dark,p:hyrox-0.35/05-race-day-dark,"Short, practical list in race order",None found,Keep,
+S051,HYROX: Result,Android and iPhone,Conditional,race?id=,86,80,82,76,88,86,,83,95,"Form, saved",p:hyrox-0.35/08-result-form p:hyrox-0.35/09-result,Unknown splits stay unknown; result can be corrected,Message is away from the field,Mark the field,ACC-02
+S060,Run Now,Android and iPhone,Reachable,run-now,86,82,82,82,80,88,,83,95,Ready,runnow-1 runnow-2,"Outdoor, indoor and targets clearly apart",Preparation card shows twice as much as needed,Keep,
+S061,Run Now: step editor,Android,Conditional,run-now,,,,,,,,,0,,,,,,
+S062,Record a run: ready,Android and iPhone,Reachable,"spontaneous-run, record-run, execute/",84,82,84,82,82,86,,83,95,Location off,p:user-experience-0.29/14-location-off,Explains the permission and offers an indoor run,Not walked in this audit,Keep,
+S063,Location permission notice,Android and iPhone,Conditional,record-run,84,82,84,82,82,86,,83,95,Location off,p:user-experience-0.29/14-location-off,Explains the permission and offers an indoor run,Not walked in this audit,Keep,
+S064,Record a run: live,Android and iPhone,Conditional,record-run,,,,,,,,,0,,,,,,
+S065,Finish this run,Android and iPhone,Conditional,record-run,,,,,,,,,0,,,,,,
+S066,Discard this run,Android and iPhone,Conditional,record-run,,,,,,,,,0,,,,,,
+S067,Interrupted recording,Android and iPhone,Conditional,record-run,,,,,,,,,0,,,,,,
+S068,Treadmill or manual run,Android and iPhone,Reachable,run-now,,,,,,,,,0,,,,,,
+S069,How did it feel,Android and iPhone,Conditional,after a run,,,,,,,,,0,,,,,,
+S070,Race run,Android and iPhone,Conditional,race-run/,,,,,,,,,0,,,,,,
+S080,Run detail,Android and iPhone,Conditional,activity/{id},84,74,74,80,88,84,,80,95,"GPS run, large and dark",p:user-experience-0.29/20-gps-run-detail p:user-experience-0.29/21-gps-run-detail-200-dark,"Rich, accurate and editable",Very long page,Fold methods and secondary charts,
+S081,Correct distance or time,Android and iPhone,Conditional,activity/{id},,,,,,,,,0,,,,,,
+S082,Delete this run,Android and iPhone,Conditional,activity/{id},,,,,,,,,0,,,,,,
+S083,Assign a shoe,Android and iPhone,Conditional,activity/{id},,,,,,,,,0,,,,,,
+S084,Compare runs,Android and iPhone,Conditional,activity/{id},,,,,,,,,0,,,,,,
+S085,Link run to plan,Android and iPhone,Conditional,activity/{id},,,,,,,,,0,,,,,,
+S086,Workout and run history,Android and iPhone,Reachable,history?kind=,,,,,,,,,0,,,,,,
+S090,Progress,Android and iPhone,Reachable,progress,80,80,82,82,76,88,,81,95,"Empty, 26 weeks",empty-progress-1 prog-1 prog-2 prog-3 prog-4 prog-5 prog-6 big-prog-1,Clear figures with fair comparisons and links to detail,Counts runs from before the plan as part of planned distance; long,Count planned runs only,DATA-01
+S091,Personal bests (running),Android and iPhone,Reachable,progress/pbs,84,78,78,80,86,84,,81,95,History,pbs-run,Explains how a best is found,Must acknowledge each best,Let it fade by itself,
+S092,Training trends,Android and iPhone,Reachable,progress/trends,86,82,84,82,88,86,,84,95,History,trends,"Distance, time, pace and heart rate over chosen periods",Partial week looks like a drop,Mark the partial week in the chart,
+S093,Recorded milestones,Android and iPhone,Reachable,achievements,84,78,78,82,76,84,,81,95,History,milestones,No streaks or guilt,Far from everyday use,Keep,
+S094,Shoes,Android and iPhone,Reachable,shoes,,,,,,,,,0,,,,,,
+S100,Weight,Android and iPhone,Reachable,"progress/weight, progress/body",86,82,82,80,84,82,,83,95,Four readings,weight-1,Units and periods; honest scale,"""Month · Tap a point"" is small",Keep,
+S101,Height and healthy-range settings,Android and iPhone,Reachable,progress/body,80,72,74,80,72,82,,77,95,Off,body-1,Off by default; careful wording,Mixes protein advice with measurements,Split the two,
+S102,Health,Android and iPhone,Reachable,progress/health,82,80,84,82,86,88,,83,95,"Empty, no provider, populated, large, dark",health-1 p:health-intelligence-0.32/health-overview-light p:health-intelligence-0.32/health-overview-large p:health-intelligence-0.32/health-empty-light p:health-intelligence-0.32/health-resting-light,Compares only with the athlete's own past; optional,Never seen with real phone data,Prove on a phone,REL-01
+S103,Health measure detail,Android and iPhone,Conditional,progress/health/{measure},82,80,84,82,86,88,,83,95,"Empty, no provider, populated, large, dark",health-1 p:health-intelligence-0.32/health-overview-light p:health-intelligence-0.32/health-overview-large p:health-intelligence-0.32/health-empty-light p:health-intelligence-0.32/health-resting-light,Compares only with the athlete's own past; optional,Never seen with real phone data,Prove on a phone,REL-01
+S110,Strength,Android and iPhone,Reachable,strength,76,78,84,82,82,88,,81,95,"Empty, history, active programme",empty-strength-1 empty-strength-2 str-1 str-2 str-3 str-prog-1 str-prog-2 str-prog-3 big-str-1 dark-str-1,Strong first action; next session and goals in view,Create programme starts the older tool; Open session opens the whole programme,Fix both links,FUNC-02 NAV-04
+S111,Gym Now: design a workout,Android and iPhone,Reachable,gym-now,84,72,72,80,80,86,,79,95,Choices,gymnow-1 gymnow-2 gymnow-3 big-gym-1 p:conditioning-0.34/30-choices p:conditioning-0.34/31-choices,"Workouts fit the time, equipment and recent training","Six ways to begin, three of them alike",Lead with one suggestion,UX-04
+S112,Gym Now: preview,Android and iPhone,Reachable,gym-now,86,80,82,80,86,88,,83,95,"Conditioning, large, dark",p:conditioning-0.34/32-suggestion p:conditioning-0.34/34-suggestion-large-dark,"Pictures, reasons and one-tap replacement",Four similar buttons above the workout,"One Start, rest in a menu",
+S113,Replace an exercise,Android and iPhone,Conditional,"gym-now, gym-workout",,,,,,,,,0,,,,,,
+S114,Live strength workout,Android and iPhone,Conditional,gym-workout,86,82,82,78,86,86,,83,95,"Blocks, sets",p:conditioning-0.34/10-ready p:conditioning-0.34/20-superset,"Fast logging, correction and rest",Back is a text link here and an arrow elsewhere,Same bar as other pages,UI-05
+S115,Live timed block,Android and iPhone,Conditional,gym-workout,88,82,84,80,88,86,,85,95,"Circuit, EMOM, AMRAP, time up, large, dark",p:conditioning-0.34/11-circuit p:conditioning-0.34/22-emom p:conditioning-0.34/23-amrap p:conditioning-0.34/54-time-up p:conditioning-0.34/14-large-dark p:conditioning-0.34/12-ladder-round,Time running out never counts as work done,Round form is a tall dialog,Keep,
+S116,End block and round editing,Android and iPhone,Conditional,gym-workout,88,82,84,80,88,86,,85,95,"Circuit, EMOM, AMRAP, time up, large, dark",p:conditioning-0.34/11-circuit p:conditioning-0.34/22-emom p:conditioning-0.34/23-amrap p:conditioning-0.34/54-time-up p:conditioning-0.34/14-large-dark p:conditioning-0.34/12-ladder-round,Time running out never counts as work done,Round form is a tall dialog,Keep,
+S117,"Runs and stations, one part at a time",Android and iPhone,Conditional,gym-workout,86,84,86,82,84,88,,85,95,"Run, station, large, dark",p:hyrox-0.35/31-live-run p:hyrox-0.35/32-live-station p:hyrox-0.35/33-live-large-dark,One part at a time with one large button,No GPS for the runs,Consider GPS later,INT-01
+S118,Add an exercise,Android and iPhone,Conditional,gym-workout,,,,,,,,,0,,,,,,
+S119,Finish early,Android and iPhone,Conditional,gym-workout,,,,,,,,,0,,,,,,
+S120,Discard unfinished workout,Android and iPhone,Conditional,gym-workout,,,,,,,,,0,,,,,,
+S121,Workout summary,Android and iPhone,Conditional,gym-workout,86,82,82,80,88,86,,84,95,Finished early,p:conditioning-0.34/15-summary p:conditioning-0.34/16-time p:hyrox-0.35/34-summary,"Separates block time, rest and unknown time",Two sections repeat the exercises,Keep,
+S122,Write failed: reload,Android and iPhone,Conditional,gym-workout,,,,,,,,,0,,,,,,
+S123,Plate calculator,Android and iPhone,Conditional,gym-workout,,,,,,,,,0,,,,,,
+S124,Build a workout,Android and iPhone,Reachable,gym-workout-builder,84,74,78,78,86,86,,80,95,"Empty, filled, over time, large",p:conditioning-0.34/01-structures p:conditioning-0.34/02-time p:conditioning-0.34/03-blocks p:conditioning-0.34/04-over p:conditioning-0.34/05-time-large-dark,Shows planned time against time available,Many small buttons in each block,Move less-used buttons to a menu,ACC-02
+S125,Build a workout: blocks,Android and iPhone,Reachable,gym-workout-builder,84,74,78,78,86,86,,80,95,"Empty, filled, over time, large",p:conditioning-0.34/01-structures p:conditioning-0.34/02-time p:conditioning-0.34/03-blocks p:conditioning-0.34/04-over p:conditioning-0.34/05-time-large-dark,Shows planned time against time available,Many small buttons in each block,Move less-used buttons to a menu,ACC-02
+S126,Build a workout: exercise target,Android and iPhone,Conditional,gym-workout-builder,,,,,,,,,0,,,,,,
+S127,Saved templates,Android and iPhone,Reachable,gym-workout-builder,84,80,80,80,84,72,,81,95,One saved,p:conditioning-0.34/07-saved,Reuse in one tap,The main button is a different colour from the rest of strength,Use the sport colour,UI-05
+S128,Choose exercise,Android and iPhone,Reachable,ExercisePicker.kt,,,,,,,,,0,,,,,,
+S130,Log a past workout,Android and iPhone,Reachable,"strength/log, strength?date=",78,72,78,76,82,86,,78,95,Prefilled,nav01-result,Last time and copy-all save typing,Starts with an exercise the athlete did not choose,Start empty or from the plan,NAV-01 ACC-02
+S131,Past workout: conditioning block,Android and iPhone,Reachable,strength/log,,,,,,,,,0,,,,,,
+S132,Past workout: guard dialogs,Android and iPhone,Conditional,strength/log,,,,,,,,,0,,,,,,
+S133,Strength workout detail,Android and iPhone,Conditional,strength/source/{id},,,,,,,,,0,,,,,,
+S134,Strength workout list,Android and iPhone,Conditional,strength/history,,,,,,,,,0,,,,,,
+S140,Strength programme,Android and iPhone,Reachable,gym,72,62,64,80,78,72,,71,95,"None, active",tmpl-1 act-3 sess-1 sess-2,Dated sessions with exercises and minutes,Two similar buttons lead to two different tools; block names in lower case; odd button colour,One Create button,FUNC-02 ARCH-02 UI-05
+S141,Programme wizard,Android and iPhone,Reachable,gym-programme-templates,56,60,72,78,72,78,,67,95,Older and current form,wiz-1 wiz-2 wiz-3 wiz-4 gen-1 gen-2 gen-3 pref-1 pref-2 pref-3 pref-4,Clear chips and sensible defaults,"The form you reach first builds a six-week block that ignores HYROX and the season; the better one is five taps in and opens with ""0 capabilities""",Keep the current generator only,FUNC-02 ARCH-02 COACH-05 UX-05
+S142,Programme preview,Android and iPhone,Conditional,gym-programme-review/{id},72,66,64,78,80,78,,72,95,New preview,gprev-1 gprev-2 gprev-3 gprev-why,Nothing starts until accepted; every workout can be opened,A missing goal lift is hidden; 14-minute workouts for a 45-minute request are not explained,Show problems first,UX-05 COACH-05
+S143,"Swap, progression and history of an exercise",Android and iPhone,Conditional,gym-programme-review/,,,,,,,,,0,,,,,,
+S144,Build my own programme,Android and iPhone,Reachable,gym-programme-builder,,68,70,80,,72,,,60,Start page only,bld-1,Drafts are safe,Two Back buttons; hard to tell from the other builder,Rename and use the shared bar,UI-05 UX-03
+S145,Activate programme,Android and iPhone,Conditional,gym-programme-review/,88,86,88,82,,86,,86,85,Confirm,act-1,Says exactly what changes and what is kept,None found,Keep,
+S146,Planned strength session,Android and iPhone,Conditional,gym/session/{id},,,,,,,,,0,,,,,,
+S147,Move or skip a session,Android and iPhone,Conditional,gym/session/{id},,,,,,,,,0,,,,,,
+S148,Keep as extra workout,Android and iPhone,Conditional,gym-workout,,,,,,,,,0,,,,,,
+S150,Strength progress,Android and iPhone,Reachable,strength/analytics,,,,,,,,,0,,,,,,
+S151,Strength personal bests,Android and iPhone,Reachable,strength/pbs,,,,,,,,,0,,,,,,
+S152,Earlier personal bests (typed in),Android and iPhone,Reachable,strength/pbs/history,,,,,,,,,0,,,,,,
+S153,Strength goals,Android and iPhone,Reachable,strength/goals,86,82,84,82,84,84,,84,95,"Empty, several, large, dark",p:strength-goals-0.33/overview-empty p:strength-goals-0.33/overview-dark-large,Goals are optional; state and next step shown,None found,Keep,
+S154,Strength goal detail,Android and iPhone,Conditional,strength/goal/{id},88,82,84,82,90,88,,85,95,"Experienced, race season, large",p:strength-goals-0.33/02-experienced-1 p:strength-goals-0.33/large-goal-1,Compares only sets that match the goal; explains holds,Long,Keep,
+S155,Strength goal form,Android and iPhone,Reachable,strength/goal-form,84,76,80,76,84,84,,80,95,"New, edit, large",p:strength-goals-0.33/form-new p:strength-goals-0.33/form-large,Fields fit the goal type,Eleven goal types at once,Show the four most used first,ACC-02
+S156,Delete goal,Android and iPhone,Conditional,strength/goal/{id},,,,,,,,,0,,,,,,
+S157,Recovery and muscle work,Android and iPhone,Reachable,strength/recovery,,,,,,,,,0,,,,,,
+S160,Exercise library,Android and iPhone,Reachable,exercises,86,82,84,82,84,88,,84,95,Starting points,lib-1,"Search by other names, sections and filters",Two rows of chips run off the edge,Keep,
+S161,Custom exercise,Android and iPhone,Reachable,strength-custom-exercise,,,,,,,,,0,,,,,,
+S162,Exercise: Overview,Android and iPhone,Reachable,exercise/{id},88,84,86,82,86,90,,86,95,Mobility guide,p:user-experience-0.29/10-mobility-guide-overview,"Consistent pictures, steps, muscles and progress",Three pictures are incomplete,Replace those three,UI-01 UI-02 UI-03
+S163,Exercise: How to,Android and iPhone,Reachable,exercise/{id}?section=,88,84,86,82,86,90,,86,95,Mobility guide,p:user-experience-0.29/10-mobility-guide-overview,"Consistent pictures, steps, muscles and progress",Three pictures are incomplete,Replace those three,UI-01 UI-02 UI-03
+S164,Exercise: Progress,Android and iPhone,Reachable,exercise/{id}?section=,,,,,,,,,0,,,,,,
+S165,Exclude an exercise,Android and iPhone,Reachable,exercise/{id},,,,,,,,,0,,,,,,
+S166,Routines,Android and iPhone,Reachable,routines,,,,,,,,,0,,,,,,
+S167,Routine,Android and iPhone,Reachable,routine/{id},,,,,,,,,0,,,,,,
+S170,Bouldering home,Android and iPhone,Reachable,bouldering,84,82,86,82,,88,,84,85,Empty,climb-1,"One main action; past sessions, plans and projects follow",Not on the Strength tab where some would look,Keep,
+S171,Bouldering session,Android and iPhone,Reachable,bouldering/session,,,,,,,,,0,,,,,,
+S172,Add or edit problem,Android and iPhone,Conditional,bouldering/session,86,86,86,82,84,88,,85,95,New problem,p:hybrid-coaching-0.30/12-flash-by-default,Three taps to log a climb,None found,Keep,
+S173,Bouldering review,Android and iPhone,Conditional,bouldering/review,,,,,,,,,0,,,,,,
+S174,Bouldering detail,Android and iPhone,Conditional,bouldering/detail/{id},,,,,,,,,0,,,,,,
+S175,Bouldering history,Android and iPhone,Reachable,bouldering/history,,,,,,,,,0,,,,,,
+S176,Climbing projects,Android and iPhone,Reachable,bouldering/projects,,,,,,,,,0,,,,,,
+S177,Climbing project,Android and iPhone,Conditional,bouldering/project/{id},84,82,84,80,82,88,,83,95,"Sent, new",p:hybrid-coaching-0.30/14-project-history p:hybrid-coaching-0.30/10-new-project,Attempts across sessions,None found,Keep,
+S178,Project editor,Android and iPhone,Reachable,bouldering/projects,84,82,84,80,82,88,,83,95,"Sent, new",p:hybrid-coaching-0.30/14-project-history p:hybrid-coaching-0.30/10-new-project,Attempts across sessions,None found,Keep,
+S179,Plan a climbing day,Android and iPhone,Reachable,bouldering,,,,,,,,,0,,,,,,
+S180,Gym colour grades,Android and iPhone,Reachable,bouldering,,,,,,,,,0,,,,,,
+S190,Settings,Android and iPhone,Reachable,settings,86,82,84,82,,84,,84,85,All sections,settings-1 settings-2 settings-3,Grouped by purpose with a line on each,None found,Keep,
+S191,Settings: training,Android and iPhone,Reachable,settings,,,,,,,,,0,,,,,,
+S192,Settings: health connection,Android and iPhone,Reachable,settings,,,,,,,,,0,,,,,,
+S193,Settings: reminders,Android and iPhone,Reachable,settings,,,,,,,,,0,,,,,,
+S194,Settings: appearance and updates,Android and iPhone,Reachable,settings,,,,,,,,,0,,,,,,
+S195,Settings: training words,Android and iPhone,Reachable,settings,,,,,,,,,0,,,,,,
+S196,Settings: backup and restore,Android and iPhone,Reachable,settings,88,80,76,80,86,84,,83,95,Populated,settings-data settings-data-2 restore-result,Says what each kind of file holds,Long text before the buttons,Fold the detail,
+S197,Restore confirmation and result,Android and iPhone,Conditional,settings,88,82,86,78,90,84,,85,95,"Confirm, working, done",restore-confirm restore-result restore-result-2,"Checks first, then counts what came back",Only a thin bar while it works,"Say ""Restoring""",ACC-03
+S198,Diagnostics review and export,Android and iPhone,Reachable,settings,,,,,,,,,0,,,,,,
+S199,Storage and recording detail,Android and iPhone,Reachable,settings/storage,,,,,,,,,0,,,,,,
+S200,Delete local data,Android and iPhone,Reachable,settings,,,,,,,,,0,,,,,,
+S201,"Privacy, safety and licences",Android and iPhone,Reachable,settings,,,,,,,,,0,,,,,,
+S202,Widget settings list,Android and iPhone,Reachable,settings/widgets,,,,,,,,,0,,,,,,
+S203,Widget set-up with preview,Android and iPhone,Conditional,settings/widgets/{id},,,,,,,,,0,,,,,,
+S204,Widget set-up from the launcher,Android and iPhone,Conditional,WidgetConfigureActivity,,,,,,,,,0,,,,,,
+S210,Widget: Stride,Android and iPhone,Conditional,StrideWidget.kt,82,,84,80,84,88,,,75,"Previews, dark, large text",p:product-maturity-0.31/widget-previews/1-clear-dark-small p:hyrox-0.35/40-widget-hyrox,Three styles; content fits its size,Not tried on a launcher in this audit,Check on a phone,
+S211,Widget: Clear,Android and iPhone,Conditional,ClearWidget.kt,82,,84,80,84,88,,,75,"Previews, dark, large text",p:product-maturity-0.31/widget-previews/1-clear-dark-small p:hyrox-0.35/40-widget-hyrox,Three styles; content fits its size,Not tried on a launcher in this audit,Check on a phone,
+S212,Widget: Agenda,Android and iPhone,Conditional,AgendaWidget.kt,82,,84,80,84,88,,,75,"Previews, dark, large text",p:product-maturity-0.31/widget-previews/1-clear-dark-small p:hyrox-0.35/40-widget-hyrox,Three styles; content fits its size,Not tried on a launcher in this audit,Check on a phone,
+S213,Lock Screen widget,iPhone,Conditional,-,,,,,,,,,0,,,,,,
+S220,Health permission rationale,Android,Conditional,HealthPermissionRationaleActivity,,,,,,,,,0,,,,,,
+S221,Recording notification,Android,Conditional,RunRecordingService,,,,,,,,,0,,,,,,
+S222,Rest and reminder notifications,Android and iPhone,Conditional,"GymRestAlarmReceiver, reminders",,,,,,,,,0,,,,,,
+S223,Old main activity,Android,Unreachable,ui.MainActivity,,,,,,,,,0,,,,,,

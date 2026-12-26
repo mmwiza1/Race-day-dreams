@@ -1,0 +1,45 @@
+== gymlength-45 seed=hybrid
+tab:Strength
+top
+stap:Gym now
+stap:Design a workout for me
+stap:45 min
+stapx:Dumbbells
+stapx:Barbell
+stapx:Squat rack
+stapx:Bench
+stapx:Machines
+stapx:Cables
+stap:Review suggested workout
+wait:4
+pages:gymlength-45:3
+== gymlength-60 seed=hybrid
+tab:Strength
+top
+stap:Gym now
+stap:Design a workout for me
+stap:60 min
+stapx:Dumbbells
+stapx:Barbell
+stapx:Squat rack
+stapx:Bench
+stapx:Machines
+stapx:Cables
+stap:Review suggested workout
+wait:4
+pages:gymlength-60:3
+== gymlength-75 seed=hybrid
+tab:Strength
+top
+stap:Gym now
+stap:Design a workout for me
+stap:75 min
+stapx:Dumbbells
+stapx:Barbell
+stapx:Squat rack
+stapx:Bench
+stapx:Machines
+stapx:Cables
+stap:Review suggested workout
+wait:4
+pages:gymlength-75:3

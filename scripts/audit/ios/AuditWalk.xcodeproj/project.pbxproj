@@ -1,0 +1,19 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1; classes = {}; objectVersion = 56;
+ objects = {
+  C1 /* file */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuditWalk.swift; sourceTree = "<group>"; };
+  C2 = {isa = PBXBuildFile; fileRef = C1; };
+  C3 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AuditWalk.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+  C4 = {isa = PBXGroup; children = (C1, C5); sourceTree = "<group>"; };
+  C5 = {isa = PBXGroup; children = (C3); name = Products; sourceTree = "<group>"; };
+  C6 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (C2); runOnlyForDeploymentPostprocessing = 0; };
+  C7 = {isa = PBXNativeTarget; buildConfigurationList = C8; buildPhases = (C6); buildRules = (); dependencies = (); name = AuditWalk; productName = AuditWalk; productReference = C3; productType = "com.apple.product-type.bundle.ui-testing"; };
+  C8 = {isa = XCConfigurationList; buildConfigurations = (C9); defaultConfigurationName = Debug; };
+  C9 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {PRODUCT_NAME = AuditWalk; PRODUCT_BUNDLE_IDENTIFIER = org.racedaydreams.audit; GENERATE_INFOPLIST_FILE = YES; SWIFT_VERSION = 5.0; SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; CODE_SIGNING_ALLOWED = NO; TARGETED_DEVICE_FAMILY = "1,2"; ONLY_ACTIVE_ARCH = YES; }; };
+  CA = {isa = XCConfigurationList; buildConfigurations = (CB); defaultConfigurationName = Debug; };
+  CB = {isa = XCBuildConfiguration; name = Debug; buildSettings = {}; };
+  CC = {isa = PBXProject; attributes = {}; buildConfigurationList = CA; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; knownRegions = (en); mainGroup = C4; productRefGroup = C5; targets = (C7); };
+ };
+ rootObject = CC;
+}

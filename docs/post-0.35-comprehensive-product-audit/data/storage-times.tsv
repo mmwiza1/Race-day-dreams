@@ -1,0 +1,49 @@
+history	operation	median ms	90th percentile ms	samples
+4 weeks	Run summaries	11.08	17.90	20
+4 weeks	Runs used for coaching	4.61	5.02	20
+4 weeks	All runs in full	4.27	13.31	10
+4 weeks	Latest 100 strength workouts	1.11	1.26	20
+4 weeks	Whole strength history	0.63	4.51	10
+4 weeks	Bouldering history	0.50	3.72	20
+4 weeks	Weights	0.10	0.15	20
+4 weeks	Goals	0.07	0.15	20
+4 weeks	Complete backup	101.44	104.79	3
+4 weeks	Restore	89		1
+4 weeks	Backup size, kB	251		1
+4 weeks	Database size, kB	1004		1
+1 year	Run summaries	34.28	52.35	20
+1 year	Runs used for coaching	39.81	50.98	20
+1 year	All runs in full	27.45	46.69	10
+1 year	Latest 100 strength workouts	4.07	4.42	20
+1 year	Whole strength history	3.37	5.81	10
+1 year	Bouldering history	0.95	1.03	20
+1 year	Weights	0.55	0.61	20
+1 year	Goals	0.03	0.03	20
+1 year	Complete backup	703.20	817.09	3
+1 year	Restore	211		1
+1 year	Backup size, kB	2054		1
+1 year	Database size, kB	2896		1
+3 years	Run summaries	30.61	52.51	20
+3 years	Runs used for coaching	29.29	33.55	20
+3 years	All runs in full	28.98	34.70	10
+3 years	Latest 100 strength workouts	3.41	3.53	20
+3 years	Whole strength history	9.63	12.00	10
+3 years	Bouldering history	2.85	3.01	20
+3 years	Weights	1.09	1.11	20
+3 years	Goals	0.03	0.05	20
+3 years	Complete backup	847.97	918.11	3
+3 years	Restore	397		1
+3 years	Backup size, kB	2913		1
+3 years	Database size, kB	3876		1
+5 years	Run summaries	34.02	38.68	20
+5 years	Runs used for coaching	33.75	40.52	20
+5 years	All runs in full	34.59	39.26	10
+5 years	Latest 100 strength workouts	2.02	2.10	20
+5 years	Whole strength history	16.19	23.15	10
+5 years	Bouldering history	2.61	3.71	20
+5 years	Weights	1.70	1.82	20
+5 years	Goals	0.03	0.05	20
+5 years	Complete backup	1264.27	1313.28	3
+5 years	Restore	525		1
+5 years	Backup size, kB	3765		1
+5 years	Database size, kB	4876		1

@@ -92,6 +92,25 @@ the sole evidence for critical end-to-end functionality.
 - Cover the actual sequence: make, do, save, reopen, correct, reuse, back up and restore, as far as the feature reaches.
 - Prove a regression test once: put the defect back, see it fail, and take it out again.
 
+## Assurance of screens, routes and data — permanent standard (0.35 audit, 26 December 2026)
+
+These add to the CI batching, evidence reuse and artifact promotion rules above. They replace none of them.
+
+1. **Real persistence.** A critical journey that changes data is tested against the real production storage, not only against mocked repositories.
+2. **Routes.** Every new or materially changed navigation entry point is verified to open the destination it names.
+3. **Screens.** Every new or materially changed screen needs an authentic rendered screenshot that somebody has looked at.
+4. **Journeys.** Significant new functionality is walked end to end as an athlete would use it.
+5. **Both platforms.** Shared functionality is verified on each platform it affects. Shared code that works on Android can still fail inside the iPhone frame (FUNC-04, FUNC-05).
+6. **Parity.** Whenever functionality is added or materially changed, assess the other platform and update
+   `docs/post-0.35-comprehensive-product-audit/PARITY.md`. Explain or allocate every difference.
+7. **Regression.** A confirmed defect gets a test that fails without the fix.
+8. **Evidence has kinds.** Keep these apart, and never report one as another: source inspection, compilation, automated assertions, interactive traversal, physical-device verification.
+9. **Proportion.** Validation follows risk. Do not repeat the full screen audit or unaffected suites for a routine release.
+10. **Reuse.** Earlier successful evidence stays valid while implementation, dependencies, resources, configuration and relevant environment are equivalent.
+
+The findings register `docs/post-0.35-comprehensive-product-audit/FINDINGS.md` is the authoritative remediation backlog. Record how a finding was resolved; never delete it. How to do this cheaply:
+[docs/DEVELOPMENT_WORKFLOW.md](docs/DEVELOPMENT_WORKFLOW.md#checking-screens-and-routes).
+
 ## Mandatory UI design and visual acceptance
 
 Follow [docs/UI_DESIGN_STANDARDS.md](docs/UI_DESIGN_STANDARDS.md) and consult the

@@ -20,13 +20,19 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.35.0-test1 / 52 published
+## Current checkpoint — post-0.35 audit approved; 0.35.1 in progress
+
+- The audit (20A to 20I, PR #110) is approved: `docs/post-0.35-comprehensive-product-audit/README.md`. `FINDINGS.md` there is the authoritative backlog, `ROADMAP.md` the approved order.
+- Authorised: 0.35.1-test1 / 53 only, 26 findings, one remediation PR, checkpoints 21A to 21E. **There is no 0.35.2. Do not begin 0.36.**
+- New permanent rules: "Assurance of screens, routes and data" in AGENTS.md.
+
+## Earlier checkpoint — 0.35.0-test1 / 52 published
 
 - HYROX competition coaching, 19A–19H, is complete. PRs #107 and #108, release commit `b52f5b550`, built from `a080a7e6a`.
 - Start with `docs/hyrox-0.35/`: `19A-RESEARCH-AND-POLICY.md`, `IMPLEMENTATION_PLAN.md`, `19H-SIMULATIONS.md`, `19H-VALIDATION.md` and
   `PUBLICATION_EVIDENCE.md`. Nothing further is authorised.
 - One season, programme, workout store, best engine and run recorder. HYROX reads them; do not add a second of any.
-- After 0.35 the owner plans a full product audit: `docs/hyrox-0.35/NEXT_AUDIT.md`. **Do not start it without an instruction.**
+- After 0.35 the owner plans a full product audit: `docs/hyrox-0.35/NEXT_AUDIT.md`. It is finished; see above.
 - Shared *tests* must also compile for iPhone: use `Offsets.ofTotalSeconds(0)`, never `ZoneOffset.UTC`, which only exists on Android. Type-check
   tests as well as app code for iPhone after the last test is written.
 - Pull requests test the signed update between two builds of the *same* source, so a schema change meets the published schema only on

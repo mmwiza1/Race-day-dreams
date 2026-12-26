@@ -1,0 +1,1715 @@
+{
+ "J01": {
+  "android": "Interactively verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "onb-01",
+   "onb-05",
+   "onb-09",
+   "onb-10",
+   "onb-13",
+   "onb-15",
+   "empty-home-1"
+  ],
+  "note": "Walked in the published app"
+ },
+ "J02": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "onb-01",
+   "empty-strength-1"
+  ],
+  "note": "0.29 pictures and instrumented tests; the choice page was seen here"
+ },
+ "J03": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:hybrid-coaching-0.30/12-flash-by-default"
+  ],
+  "note": "Instrumented and contract tests; 8 climbing contract tests rerun"
+ },
+ "J04": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "restore-confirm",
+   "restore-result-2",
+   "home-1",
+   "plan-1"
+  ],
+  "note": "Walked in the published app"
+ },
+ "J05": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "planned-1",
+   "p:user-experience-0.29/14-location-off",
+   "p:user-experience-0.29/20-gps-run-detail"
+  ],
+  "note": "Android run 51845454344 and iPhone run 51845454330; no phone"
+ },
+ "J06": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "runnow-1"
+  ],
+  "note": "TreadmillEntryTest; entry page seen here"
+ },
+ "J07": {
+  "android": "Partially verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "gymnow-1",
+   "p:conditioning-0.34/32-suggestion",
+   "p:conditioning-0.34/15-summary"
+  ],
+  "note": "Choices walked; start to finish proven on real storage by CriticalJourneysTest"
+ },
+ "J08": {
+  "android": "Automatically verified against production architecture",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:conditioning-0.34/02-time",
+   "p:conditioning-0.34/54-time-up",
+   "p:conditioning-0.34/07-saved"
+  ],
+  "note": "CriticalJourneysTest and 10 conditioning tests rerun"
+ },
+ "J09": {
+  "android": "Partially verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "nav01-result",
+   "plan-2"
+  ],
+  "note": "Form opened here; correction and deletion proven by the storage audit test"
+ },
+ "J10": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "wiz-1",
+   "bld-1",
+   "gen-1",
+   "pref-1",
+   "pref-4",
+   "gprev-1",
+   "act-1",
+   "sess-1",
+   "cal-day",
+   "nav01-result"
+  ],
+  "note": "Made and activated in the published app; the session itself was not started here"
+ },
+ "J11": {
+  "android": "Automatically verified against production architecture",
+  "iphone": "Source inspected only",
+  "shots": [
+   "str-3",
+   "p:strength-goals-0.33/form-new",
+   "p:strength-goals-0.33/02-experienced-1"
+  ],
+  "note": "13 goal tests and two critical journeys rerun"
+ },
+ "J12": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "races-1",
+   "races-2",
+   "races-3",
+   "plan-1"
+  ],
+  "note": "Walked, and simulated for the whole season"
+ },
+ "J13": {
+  "android": "Automatically verified against production architecture",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:hyrox-0.35/01-overview",
+   "p:hyrox-0.35/20-programme-offer",
+   "p:hyrox-0.35/31-live-run",
+   "p:hyrox-0.35/03-pacing"
+  ],
+  "note": "Five critical journeys and 43 HYROX tests rerun"
+ },
+ "J14": {
+  "android": "Automatically verified against production architecture",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:hyrox-0.35/08-result-form",
+   "p:hyrox-0.35/09-result"
+  ],
+  "note": "CriticalJourneysTest rerun"
+ },
+ "J15": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:hybrid-coaching-0.30/03-check-in",
+   "p:hybrid-coaching-0.30/04-check-in-suggestions"
+  ],
+  "note": "HybridCoaching030Test in run 51845454344"
+ },
+ "J16": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "weekly-1",
+   "weekly-2",
+   "weekly-3"
+  ],
+  "note": "Walked in the published app"
+ },
+ "J17": {
+  "android": "Partially verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "lib-1",
+   "p:user-experience-0.29/10-mobility-guide-overview"
+  ],
+  "note": "Library opened; all pictures reviewed; catalogue checked"
+ },
+ "J18": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:hybrid-coaching-0.30/10-new-project",
+   "p:hybrid-coaching-0.30/14-project-history"
+  ],
+  "note": "Contract tests rerun; screens from 0.30"
+ },
+ "J19": {
+  "android": "Partially verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "cal-month",
+   "cal-day"
+  ],
+  "note": "Calendar walked; moving is covered by instrumented tests"
+ },
+ "J20": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:user-experience-0.29/02-home-unfinished-session"
+  ],
+  "note": "Instrumented tests; no phone"
+ },
+ "J21": {
+  "android": "Interactively verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "settings-data",
+   "settings-data-2",
+   "restore-confirm",
+   "restore-result",
+   "restore-result-2"
+  ],
+  "note": "Restore walked; four histories went through real storage and back"
+ },
+ "J22": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:hyrox-0.35/40-widget-hyrox"
+  ],
+  "note": "Widget tests; not placed in this audit"
+ },
+ "J23": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Signed update in run 51860018931"
+ },
+ "J24": {
+  "android": "Blocked by environment or device limitations",
+  "iphone": "Source inspected only",
+  "shots": [
+   "health-1",
+   "p:health-intelligence-0.32/health-overview-light"
+  ],
+  "note": "Stand-in providers only; not available on the emulator"
+ },
+ "J25": {
+  "android": "Automatically verified against production architecture",
+  "iphone": "Source inspected only",
+  "shots": [
+   "weekly-3"
+  ],
+  "note": "Policy simulations rerun; page seen, not completed"
+ },
+ "J26": {
+  "android": "Partially verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:hyrox-0.35/06-overview-large",
+   "p:conditioning-0.34/14-large-dark"
+  ],
+  "note": "Main tabs at 200% and dark here where captured; other pages from earlier releases; no screen reader"
+ },
+ "J27": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "settings-data-2"
+  ],
+  "note": "0.31 tests"
+ },
+ "J28": {
+  "android": "Automatically verified against production architecture",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Generated history through real storage; not a phone"
+ },
+ "S001": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "onb-01",
+   "onb-02"
+  ],
+  "note": "First start"
+ },
+ "S002": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "onb-03",
+   "onb-04"
+  ],
+  "note": "No history"
+ },
+ "S005": {
+  "android": "Interactively verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "onb-05",
+   "onb-06",
+   "onb-07"
+  ],
+  "note": "New, race chosen"
+ },
+ "S006": {
+  "android": "Interactively verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "onb-09"
+  ],
+  "note": "New"
+ },
+ "S007": {
+  "android": "Interactively verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "onb-10",
+   "onb-11",
+   "onb-12"
+  ],
+  "note": "New, more options open"
+ },
+ "S008": {
+  "android": "Interactively verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "onb-13",
+   "onb-14",
+   "onb-15"
+  ],
+  "note": "Not feasible"
+ },
+ "S009": {
+  "android": "Interactively verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "onb-08"
+  ],
+  "note": "New"
+ },
+ "S010": {
+  "android": "Interactively verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "empty-home-1",
+   "home-plan-1",
+   "home-plan-2",
+   "home-plan-3",
+   "home-restored-1",
+   "home-1",
+   "home-2",
+   "home-3",
+   "home-4",
+   "big-home-1",
+   "big-home-2",
+   "dark-home-1"
+  ],
+  "note": "No plan, plan, restored history, large text"
+ },
+ "S011": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:hybrid-coaching-0.30/03-check-in",
+   "p:hybrid-coaching-0.30/04-check-in-suggestions"
+  ],
+  "note": "Answers, suggestions"
+ },
+ "S012": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "weekly-1",
+   "weekly-2",
+   "weekly-3"
+  ],
+  "note": "History, no plan"
+ },
+ "S020": {
+  "android": "Interactively verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "plan-noplan-1",
+   "empty-plan-1",
+   "plan-1",
+   "plan-3",
+   "plan-gym-1",
+   "plan-week2",
+   "big-plan-1"
+  ],
+  "note": "None, not feasible, active plan with gym"
+ },
+ "S023": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "planned-1",
+   "planned-2",
+   "planned-3"
+  ],
+  "note": "Easy run"
+ },
+ "S030": {
+  "android": "Interactively verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "empty-calendar-1",
+   "cal-a",
+   "cal-b"
+  ],
+  "note": "Empty, history"
+ },
+ "S031": {
+  "android": "Interactively verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "cal-month",
+   "cal-month-2",
+   "big-cal-1"
+  ],
+  "note": "History and plan"
+ },
+ "S032": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "cal-month",
+   "cal-month-2",
+   "big-cal-1"
+  ],
+  "note": "History and plan"
+ },
+ "S033": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "cal-day",
+   "nav01-result"
+  ],
+  "note": "Planned gym day"
+ },
+ "S040": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "races-1",
+   "races-2",
+   "races-3"
+  ],
+  "note": "Four races with conflicts"
+ },
+ "S041": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "p:hyrox-0.35/10-race-goal",
+   "p:hybrid-coaching-0.30/09-edit-race-priority"
+  ],
+  "note": "New race, HYROX, priority"
+ },
+ "S045": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:hyrox-0.35/11-category",
+   "p:hyrox-0.35/12-assessment"
+  ],
+  "note": "New"
+ },
+ "S046": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "hyrox-3",
+   "p:hyrox-0.35/01-overview",
+   "p:hyrox-0.35/06-overview-large"
+  ],
+  "note": "Little data, large text"
+ },
+ "S047": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:hyrox-0.35/02-station",
+   "p:hyrox-0.35/07-stations-large"
+  ],
+  "note": "Assessed, unassessed"
+ },
+ "S048": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:hyrox-0.35/03-pacing"
+  ],
+  "note": "Target, thin data"
+ },
+ "S049": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:hyrox-0.35/04-practice"
+  ],
+  "note": "Part of the race"
+ },
+ "S050": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:hyrox-0.35/05-race-day-dark"
+  ],
+  "note": "Dark"
+ },
+ "S051": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "p:hyrox-0.35/08-result-form",
+   "p:hyrox-0.35/09-result"
+  ],
+  "note": "Form, saved"
+ },
+ "S060": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "runnow-1",
+   "runnow-2"
+  ],
+  "note": "Ready"
+ },
+ "S062": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "p:user-experience-0.29/14-location-off"
+  ],
+  "note": "Location off"
+ },
+ "S063": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:user-experience-0.29/14-location-off"
+  ],
+  "note": "Location off"
+ },
+ "S080": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:user-experience-0.29/20-gps-run-detail",
+   "p:user-experience-0.29/21-gps-run-detail-200-dark"
+  ],
+  "note": "GPS run, large and dark"
+ },
+ "S090": {
+  "android": "Interactively verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "empty-progress-1",
+   "prog-1",
+   "prog-2",
+   "prog-3",
+   "prog-4",
+   "prog-5",
+   "prog-6",
+   "big-prog-1"
+  ],
+  "note": "Empty, 26 weeks"
+ },
+ "S091": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "pbs-run"
+  ],
+  "note": "History"
+ },
+ "S092": {
+  "android": "Interactively verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "trends"
+  ],
+  "note": "History"
+ },
+ "S093": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "milestones"
+  ],
+  "note": "History"
+ },
+ "S100": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "weight-1"
+  ],
+  "note": "Four readings"
+ },
+ "S101": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "body-1"
+  ],
+  "note": "Off"
+ },
+ "S102": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "health-1",
+   "p:health-intelligence-0.32/health-overview-light",
+   "p:health-intelligence-0.32/health-overview-large",
+   "p:health-intelligence-0.32/health-empty-light",
+   "p:health-intelligence-0.32/health-resting-light"
+  ],
+  "note": "Empty, no provider, populated, large, dark"
+ },
+ "S103": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "health-1",
+   "p:health-intelligence-0.32/health-overview-light",
+   "p:health-intelligence-0.32/health-overview-large",
+   "p:health-intelligence-0.32/health-empty-light",
+   "p:health-intelligence-0.32/health-resting-light"
+  ],
+  "note": "Empty, no provider, populated, large, dark"
+ },
+ "S110": {
+  "android": "Interactively verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "empty-strength-1",
+   "empty-strength-2",
+   "str-1",
+   "str-2",
+   "str-3",
+   "str-prog-1",
+   "str-prog-2",
+   "str-prog-3",
+   "big-str-1",
+   "dark-str-1"
+  ],
+  "note": "Empty, history, active programme"
+ },
+ "S111": {
+  "android": "Interactively verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "gymnow-1",
+   "gymnow-2",
+   "gymnow-3",
+   "big-gym-1",
+   "p:conditioning-0.34/30-choices",
+   "p:conditioning-0.34/31-choices"
+  ],
+  "note": "Choices"
+ },
+ "S112": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:conditioning-0.34/32-suggestion",
+   "p:conditioning-0.34/34-suggestion-large-dark"
+  ],
+  "note": "Conditioning, large, dark"
+ },
+ "S114": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "p:conditioning-0.34/10-ready",
+   "p:conditioning-0.34/20-superset"
+  ],
+  "note": "Blocks, sets"
+ },
+ "S115": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:conditioning-0.34/11-circuit",
+   "p:conditioning-0.34/22-emom",
+   "p:conditioning-0.34/23-amrap",
+   "p:conditioning-0.34/54-time-up",
+   "p:conditioning-0.34/14-large-dark",
+   "p:conditioning-0.34/12-ladder-round"
+  ],
+  "note": "Circuit, EMOM, AMRAP, time up, large, dark"
+ },
+ "S116": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:conditioning-0.34/11-circuit",
+   "p:conditioning-0.34/22-emom",
+   "p:conditioning-0.34/23-amrap",
+   "p:conditioning-0.34/54-time-up",
+   "p:conditioning-0.34/14-large-dark",
+   "p:conditioning-0.34/12-ladder-round"
+  ],
+  "note": "Circuit, EMOM, AMRAP, time up, large, dark"
+ },
+ "S117": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:hyrox-0.35/31-live-run",
+   "p:hyrox-0.35/32-live-station",
+   "p:hyrox-0.35/33-live-large-dark"
+  ],
+  "note": "Run, station, large, dark"
+ },
+ "S121": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:conditioning-0.34/15-summary",
+   "p:conditioning-0.34/16-time",
+   "p:hyrox-0.35/34-summary"
+  ],
+  "note": "Finished early"
+ },
+ "S124": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "p:conditioning-0.34/01-structures",
+   "p:conditioning-0.34/02-time",
+   "p:conditioning-0.34/03-blocks",
+   "p:conditioning-0.34/04-over",
+   "p:conditioning-0.34/05-time-large-dark"
+  ],
+  "note": "Empty, filled, over time, large"
+ },
+ "S125": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:conditioning-0.34/01-structures",
+   "p:conditioning-0.34/02-time",
+   "p:conditioning-0.34/03-blocks",
+   "p:conditioning-0.34/04-over",
+   "p:conditioning-0.34/05-time-large-dark"
+  ],
+  "note": "Empty, filled, over time, large"
+ },
+ "S127": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:conditioning-0.34/07-saved"
+  ],
+  "note": "One saved"
+ },
+ "S130": {
+  "android": "Interactively verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "nav01-result"
+  ],
+  "note": "Prefilled"
+ },
+ "S140": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "tmpl-1",
+   "act-3",
+   "sess-1",
+   "sess-2"
+  ],
+  "note": "None, active"
+ },
+ "S141": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "wiz-1",
+   "wiz-2",
+   "wiz-3",
+   "wiz-4",
+   "gen-1",
+   "gen-2",
+   "gen-3",
+   "pref-1",
+   "pref-2",
+   "pref-3",
+   "pref-4"
+  ],
+  "note": "Older and current form"
+ },
+ "S142": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "gprev-1",
+   "gprev-2",
+   "gprev-3",
+   "gprev-why"
+  ],
+  "note": "New preview"
+ },
+ "S145": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "act-1"
+  ],
+  "note": "Confirm"
+ },
+ "S144": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "bld-1"
+  ],
+  "note": "Start page only"
+ },
+ "S153": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:strength-goals-0.33/overview-empty",
+   "p:strength-goals-0.33/overview-dark-large"
+  ],
+  "note": "Empty, several, large, dark"
+ },
+ "S154": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:strength-goals-0.33/02-experienced-1",
+   "p:strength-goals-0.33/large-goal-1"
+  ],
+  "note": "Experienced, race season, large"
+ },
+ "S155": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:strength-goals-0.33/form-new",
+   "p:strength-goals-0.33/form-large"
+  ],
+  "note": "New, edit, large"
+ },
+ "S160": {
+  "android": "Interactively verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "lib-1"
+  ],
+  "note": "Starting points"
+ },
+ "S162": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:user-experience-0.29/10-mobility-guide-overview"
+  ],
+  "note": "Mobility guide"
+ },
+ "S163": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:user-experience-0.29/10-mobility-guide-overview"
+  ],
+  "note": "Mobility guide"
+ },
+ "S170": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "climb-1"
+  ],
+  "note": "Empty"
+ },
+ "S172": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:hybrid-coaching-0.30/12-flash-by-default"
+  ],
+  "note": "New problem"
+ },
+ "S177": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:hybrid-coaching-0.30/14-project-history",
+   "p:hybrid-coaching-0.30/10-new-project"
+  ],
+  "note": "Sent, new"
+ },
+ "S178": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:hybrid-coaching-0.30/14-project-history",
+   "p:hybrid-coaching-0.30/10-new-project"
+  ],
+  "note": "Sent, new"
+ },
+ "S190": {
+  "android": "Interactively verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "settings-1",
+   "settings-2",
+   "settings-3"
+  ],
+  "note": "All sections"
+ },
+ "S196": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [
+   "settings-data",
+   "settings-data-2",
+   "restore-result"
+  ],
+  "note": "Populated"
+ },
+ "S197": {
+  "android": "Interactively verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [
+   "restore-confirm",
+   "restore-result",
+   "restore-result-2"
+  ],
+  "note": "Confirm, working, done"
+ },
+ "S210": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:product-maturity-0.31/widget-previews/1-clear-dark-small",
+   "p:hyrox-0.35/40-widget-hyrox"
+  ],
+  "note": "Previews, dark, large text"
+ },
+ "S211": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:product-maturity-0.31/widget-previews/1-clear-dark-small",
+   "p:hyrox-0.35/40-widget-hyrox"
+  ],
+  "note": "Previews, dark, large text"
+ },
+ "S212": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [
+   "p:product-maturity-0.31/widget-previews/1-clear-dark-small",
+   "p:hyrox-0.35/40-widget-hyrox"
+  ],
+  "note": "Previews, dark, large text"
+ },
+ "S003": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S004": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S013": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S014": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S021": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S022": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S024": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S042": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S043": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S044": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S061": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S064": {
+  "android": "Source inspected only",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S065": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S066": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S067": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S068": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S069": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S070": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S081": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S082": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S083": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S084": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S085": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S086": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S094": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S113": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S118": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S119": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S120": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S122": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S123": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S126": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S128": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S131": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S132": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S133": {
+  "android": "Source inspected only",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S134": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S143": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S146": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S147": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S148": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S150": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S151": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S152": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S156": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S157": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S161": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S164": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S165": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S166": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S167": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S171": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S173": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S174": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S175": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S176": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S179": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S180": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S191": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S192": {
+  "android": "Source inspected only",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S193": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S194": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S195": {
+  "android": "Source inspected only",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S198": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S199": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S200": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S201": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S202": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S203": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S204": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S213": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S220": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S221": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S222": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "S223": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "Not opened in this audit"
+ },
+ "F01": {
+  "android": "Partially verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F02": {
+  "android": "Partially verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F03": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F04": {
+  "android": "Partially verified",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F05": {
+  "android": "Partially verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F06": {
+  "android": "Interactively verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F07": {
+  "android": "Partially verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F08": {
+  "android": "Partially verified",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F09": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F10": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F11": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F12": {
+  "android": "Partially verified",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F13": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F14": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F15": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F16": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F17": {
+  "android": "Source inspected only",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F18": {
+  "android": "Partially verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F19": {
+  "android": "Partially verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F20": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F21": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F22": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F23": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F24": {
+  "android": "Partially verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F25": {
+  "android": "Partially verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F26": {
+  "android": "Partially verified",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F27": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F28": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F29": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F30": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F31": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F32": {
+  "android": "Partially verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F33": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F34": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F35": {
+  "android": "Partially verified",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F36": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F37": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F38": {
+  "android": "Partially verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F39": {
+  "android": "Interactively verified",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F40": {
+  "android": "Interactively verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F41": {
+  "android": "Verified using applicable prior evidence",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F42": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F43": {
+  "android": "Partially verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F44": {
+  "android": "Interactively verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F45": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F46": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F47": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F48": {
+  "android": "Source inspected only",
+  "iphone": "Source inspected only",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F49": {
+  "android": "Source inspected only",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F50": {
+  "android": "Interactively verified",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "From its screens"
+ },
+ "F51": {
+  "android": "Source inspected only",
+  "iphone": "Verified using applicable prior evidence",
+  "shots": [],
+  "note": "From its screens"
+ }
+}

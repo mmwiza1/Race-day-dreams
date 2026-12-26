@@ -1,0 +1,217 @@
+maker	athlete	equipment	level	asked min	mean min	shortest	longest	mean sets	mean exercises	says it is shorter
+programme	general	dumbbells	beginner	20	21	15	24	6.3	4.0	no
+Gym Now	general	dumbbells	beginner	20	19	19	19	6.0	3.0	yes
+programme	squat goal	dumbbells	beginner	20	22	15	24	6.3	4.0	no
+Gym Now	squat goal	dumbbells	beginner	20	21	21	21	6.0	3.0	yes
+programme	running first	dumbbells	beginner	20	21	15	24	6.3	4.0	no
+Gym Now	running first	dumbbells	beginner	20	19	19	19	6.0	3.0	yes
+programme	general	dumbbells	beginner	30	23	15	26	7.0	4.0	no
+Gym Now	general	dumbbells	beginner	30	30	30	30	10.0	4.0	no
+programme	squat goal	dumbbells	beginner	30	23	15	26	7.0	4.0	no
+Gym Now	squat goal	dumbbells	beginner	30	30	30	30	9.0	4.0	no
+programme	running first	dumbbells	beginner	30	23	15	26	7.0	4.0	no
+Gym Now	running first	dumbbells	beginner	30	30	30	30	10.0	4.0	no
+programme	general	dumbbells	beginner	45	23	15	26	7.0	4.0	no
+Gym Now	general	dumbbells	beginner	45	43	43	43	15.0	7.0	no
+programme	squat goal	dumbbells	beginner	45	23	15	26	7.0	4.0	no
+Gym Now	squat goal	dumbbells	beginner	45	43	43	43	15.0	7.0	no
+programme	running first	dumbbells	beginner	45	23	15	26	7.0	4.0	no
+Gym Now	running first	dumbbells	beginner	45	43	43	43	15.0	7.0	no
+programme	general	dumbbells	beginner	55	23	15	26	7.0	4.0	no
+programme	squat goal	dumbbells	beginner	55	23	15	26	7.0	4.0	no
+programme	running first	dumbbells	beginner	55	23	15	26	7.0	4.0	no
+programme	general	dumbbells	beginner	60	23	15	26	7.0	4.0	no
+Gym Now	general	dumbbells	beginner	60	45	45	45	16.0	8.0	yes
+programme	squat goal	dumbbells	beginner	60	23	15	26	7.0	4.0	no
+Gym Now	squat goal	dumbbells	beginner	60	45	45	45	16.0	8.0	yes
+programme	running first	dumbbells	beginner	60	23	15	26	7.0	4.0	no
+Gym Now	running first	dumbbells	beginner	60	45	45	45	16.0	8.0	yes
+programme	general	dumbbells	beginner	75	23	15	26	7.0	4.0	no
+Gym Now	general	dumbbells	beginner	75	45	45	45	16.0	8.0	yes
+programme	squat goal	dumbbells	beginner	75	23	15	26	7.0	4.0	no
+Gym Now	squat goal	dumbbells	beginner	75	45	45	45	16.0	8.0	yes
+programme	running first	dumbbells	beginner	75	23	15	26	7.0	4.0	no
+Gym Now	running first	dumbbells	beginner	75	45	45	45	16.0	8.0	yes
+programme	general	dumbbells	beginner	90	23	15	26	7.0	4.0	no
+programme	squat goal	dumbbells	beginner	90	23	15	26	7.0	4.0	no
+programme	running first	dumbbells	beginner	90	23	15	26	7.0	4.0	no
+programme	general	dumbbells	intermediate	20	23	22	24	7.0	3.2	no
+Gym Now	general	dumbbells	intermediate	20	21	21	21	6.0	3.0	no
+programme	squat goal	dumbbells	intermediate	20	24	24	24	7.0	3.2	no
+Gym Now	squat goal	dumbbells	intermediate	20	21	21	21	6.0	3.0	no
+programme	running first	dumbbells	intermediate	20	22	21	24	7.0	3.2	no
+Gym Now	running first	dumbbells	intermediate	20	21	21	21	6.0	3.0	no
+programme	general	dumbbells	intermediate	30	33	25	36	11.3	4.0	no
+Gym Now	general	dumbbells	intermediate	30	29	29	29	9.0	3.0	no
+programme	squat goal	dumbbells	intermediate	30	34	26	36	11.3	4.0	no
+Gym Now	squat goal	dumbbells	intermediate	30	29	29	29	9.0	3.0	no
+programme	running first	dumbbells	intermediate	30	28	25	29	9.4	4.0	no
+Gym Now	running first	dumbbells	intermediate	30	30	30	30	10.0	4.0	no
+programme	general	dumbbells	intermediate	45	47	35	51	17.0	6.0	no
+Gym Now	general	dumbbells	intermediate	45	44	44	44	16.0	5.0	no
+programme	squat goal	dumbbells	intermediate	45	47	35	51	17.0	6.0	no
+Gym Now	squat goal	dumbbells	intermediate	45	44	44	44	15.0	5.0	no
+programme	running first	dumbbells	intermediate	45	39	35	40	13.7	6.0	no
+Gym Now	running first	dumbbells	intermediate	45	45	45	45	15.0	7.0	no
+programme	general	dumbbells	intermediate	55	47	35	51	17.0	6.0	no
+programme	squat goal	dumbbells	intermediate	55	47	35	51	17.0	6.0	no
+programme	running first	dumbbells	intermediate	55	39	35	40	13.7	6.0	no
+programme	general	dumbbells	intermediate	60	47	35	51	17.0	6.0	no
+Gym Now	general	dumbbells	intermediate	60	59	59	59	21.0	7.0	no
+programme	squat goal	dumbbells	intermediate	60	47	35	51	17.0	6.0	no
+Gym Now	squat goal	dumbbells	intermediate	60	59	59	59	21.0	7.0	no
+programme	running first	dumbbells	intermediate	60	39	35	40	13.7	6.0	no
+Gym Now	running first	dumbbells	intermediate	60	46	46	46	16.0	8.0	no
+programme	general	dumbbells	intermediate	75	47	35	51	17.0	6.0	no
+Gym Now	general	dumbbells	intermediate	75	64	64	64	24.0	8.0	no
+programme	squat goal	dumbbells	intermediate	75	47	35	51	17.0	6.0	no
+Gym Now	squat goal	dumbbells	intermediate	75	64	64	64	24.0	8.0	no
+programme	running first	dumbbells	intermediate	75	39	35	40	13.7	6.0	no
+Gym Now	running first	dumbbells	intermediate	75	46	46	46	16.0	8.0	yes
+programme	general	dumbbells	intermediate	90	47	35	51	17.0	6.0	no
+programme	squat goal	dumbbells	intermediate	90	47	35	51	17.0	6.0	no
+programme	running first	dumbbells	intermediate	90	39	35	40	13.7	6.0	no
+programme	general	dumbbells	experienced	20	23	22	24	7.0	3.1	no
+Gym Now	general	dumbbells	experienced	20	21	21	21	6.0	3.0	no
+programme	squat goal	dumbbells	experienced	20	24	24	24	7.0	3.1	no
+Gym Now	squat goal	dumbbells	experienced	20	21	21	21	6.0	3.0	no
+programme	running first	dumbbells	experienced	20	22	21	24	7.0	3.1	no
+Gym Now	running first	dumbbells	experienced	20	21	21	21	6.0	3.0	no
+programme	general	dumbbells	experienced	30	34	25	36	11.7	4.0	no
+Gym Now	general	dumbbells	experienced	30	29	29	29	9.0	3.0	no
+programme	squat goal	dumbbells	experienced	30	35	26	36	11.7	4.0	no
+Gym Now	squat goal	dumbbells	experienced	30	29	29	29	9.0	3.0	no
+programme	running first	dumbbells	experienced	30	28	25	29	9.5	4.0	no
+Gym Now	running first	dumbbells	experienced	30	30	30	30	10.0	4.0	no
+programme	general	dumbbells	experienced	45	51	36	52	18.2	6.7	no
+Gym Now	general	dumbbells	experienced	45	44	44	44	16.0	5.0	no
+programme	squat goal	dumbbells	experienced	45	51	36	52	18.2	6.7	no
+Gym Now	squat goal	dumbbells	experienced	45	44	44	44	15.0	5.0	no
+programme	running first	dumbbells	experienced	45	44	36	46	15.8	6.7	no
+Gym Now	running first	dumbbells	experienced	45	45	45	45	15.0	7.0	no
+programme	general	dumbbells	experienced	55	54	36	57	19.4	6.7	no
+programme	squat goal	dumbbells	experienced	55	54	36	57	19.4	6.7	no
+programme	running first	dumbbells	experienced	55	44	36	46	15.8	6.7	no
+programme	general	dumbbells	experienced	60	54	36	57	19.4	6.7	no
+Gym Now	general	dumbbells	experienced	60	59	59	59	21.0	7.0	no
+programme	squat goal	dumbbells	experienced	60	54	36	57	19.4	6.7	no
+Gym Now	squat goal	dumbbells	experienced	60	59	59	59	21.0	7.0	no
+programme	running first	dumbbells	experienced	60	44	36	46	15.8	6.7	no
+Gym Now	running first	dumbbells	experienced	60	46	46	46	16.0	8.0	no
+programme	general	dumbbells	experienced	75	54	36	57	19.4	6.7	no
+Gym Now	general	dumbbells	experienced	75	72	72	72	28.0	9.0	no
+programme	squat goal	dumbbells	experienced	75	54	36	57	19.4	6.7	no
+Gym Now	squat goal	dumbbells	experienced	75	72	72	72	28.0	9.0	no
+programme	running first	dumbbells	experienced	75	44	36	46	15.8	6.7	no
+Gym Now	running first	dumbbells	experienced	75	46	46	46	16.0	8.0	yes
+programme	general	dumbbells	experienced	90	54	36	57	19.4	6.7	no
+programme	squat goal	dumbbells	experienced	90	54	36	57	19.4	6.7	no
+programme	running first	dumbbells	experienced	90	44	36	46	15.8	6.7	no
+programme	general	full gym	beginner	20	19	13	22	6.3	4.0	no
+Gym Now	general	full gym	beginner	20	21	21	21	6.0	3.0	no
+programme	squat goal	full gym	beginner	20	22	16	24	6.3	4.0	no
+Gym Now	squat goal	full gym	beginner	20	21	21	21	6.0	3.0	yes
+programme	running first	full gym	beginner	20	19	13	22	6.3	4.0	no
+Gym Now	running first	full gym	beginner	20	21	21	21	6.0	3.0	no
+programme	general	full gym	beginner	30	21	13	25	7.0	4.0	no
+Gym Now	general	full gym	beginner	30	30	30	30	10.0	5.0	no
+programme	squat goal	full gym	beginner	30	23	16	26	7.0	4.0	no
+Gym Now	squat goal	full gym	beginner	30	28	28	28	8.0	4.0	yes
+programme	running first	full gym	beginner	30	21	13	25	7.0	4.0	no
+Gym Now	running first	full gym	beginner	30	30	30	30	10.0	5.0	no
+programme	general	full gym	beginner	45	21	13	25	7.0	4.0	no
+Gym Now	general	full gym	beginner	45	44	44	44	16.0	8.0	no
+programme	squat goal	full gym	beginner	45	23	16	26	7.0	4.0	no
+Gym Now	squat goal	full gym	beginner	45	45	45	45	15.0	7.0	no
+programme	running first	full gym	beginner	45	21	13	25	7.0	4.0	no
+Gym Now	running first	full gym	beginner	45	44	44	44	16.0	8.0	no
+programme	general	full gym	beginner	55	21	13	25	7.0	4.0	no
+programme	squat goal	full gym	beginner	55	23	16	26	7.0	4.0	no
+programme	running first	full gym	beginner	55	21	13	25	7.0	4.0	no
+programme	general	full gym	beginner	60	21	13	25	7.0	4.0	no
+Gym Now	general	full gym	beginner	60	44	44	44	16.0	8.0	yes
+programme	squat goal	full gym	beginner	60	23	16	26	7.0	4.0	no
+Gym Now	squat goal	full gym	beginner	60	46	46	46	16.0	8.0	no
+programme	running first	full gym	beginner	60	21	13	25	7.0	4.0	no
+Gym Now	running first	full gym	beginner	60	44	44	44	16.0	8.0	yes
+programme	general	full gym	beginner	75	21	13	25	7.0	4.0	no
+Gym Now	general	full gym	beginner	75	44	44	44	16.0	8.0	yes
+programme	squat goal	full gym	beginner	75	23	16	26	7.0	4.0	no
+Gym Now	squat goal	full gym	beginner	75	46	46	46	16.0	8.0	yes
+programme	running first	full gym	beginner	75	21	13	25	7.0	4.0	no
+Gym Now	running first	full gym	beginner	75	44	44	44	16.0	8.0	yes
+programme	general	full gym	beginner	90	21	13	25	7.0	4.0	no
+programme	squat goal	full gym	beginner	90	23	16	26	7.0	4.0	no
+programme	running first	full gym	beginner	90	21	13	25	7.0	4.0	no
+programme	general	full gym	intermediate	20	27	25	27	7.0	3.2	no
+Gym Now	general	full gym	intermediate	20	21	21	21	6.0	3.0	no
+programme	squat goal	full gym	intermediate	20	27	26	30	7.0	3.2	no
+Gym Now	squat goal	full gym	intermediate	20	21	21	21	6.0	3.0	yes
+programme	running first	full gym	intermediate	20	26	25	26	7.0	3.2	no
+Gym Now	running first	full gym	intermediate	20	21	21	21	6.0	3.0	no
+programme	general	full gym	intermediate	30	35	27	37	11.3	4.0	no
+Gym Now	general	full gym	intermediate	30	29	29	29	9.0	3.0	no
+programme	squat goal	full gym	intermediate	30	39	31	42	11.3	4.0	no
+Gym Now	squat goal	full gym	intermediate	30	29	29	29	9.0	3.0	yes
+programme	running first	full gym	intermediate	30	31	27	32	9.7	4.0	no
+Gym Now	running first	full gym	intermediate	30	29	29	29	9.0	4.0	no
+programme	general	full gym	intermediate	45	49	38	52	17.0	6.0	no
+Gym Now	general	full gym	intermediate	45	44	44	44	15.0	5.0	no
+programme	squat goal	full gym	intermediate	45	50	38	53	17.0	6.0	no
+Gym Now	squat goal	full gym	intermediate	45	44	44	44	15.0	5.0	no
+programme	running first	full gym	intermediate	45	42	38	43	13.7	6.0	no
+Gym Now	running first	full gym	intermediate	45	43	43	43	14.0	7.0	no
+programme	general	full gym	intermediate	55	49	38	52	17.0	6.0	no
+programme	squat goal	full gym	intermediate	55	50	38	53	17.0	6.0	no
+programme	running first	full gym	intermediate	55	42	38	43	13.7	6.0	no
+programme	general	full gym	intermediate	60	49	38	52	17.0	6.0	no
+Gym Now	general	full gym	intermediate	60	60	60	60	22.0	7.0	no
+programme	squat goal	full gym	intermediate	60	50	38	53	17.0	6.0	no
+Gym Now	squat goal	full gym	intermediate	60	58	58	58	19.0	6.0	no
+programme	running first	full gym	intermediate	60	42	38	43	13.7	6.0	no
+Gym Now	running first	full gym	intermediate	60	50	50	50	16.0	8.0	no
+programme	general	full gym	intermediate	75	49	38	52	17.0	6.0	no
+Gym Now	general	full gym	intermediate	75	67	67	67	24.0	8.0	no
+programme	squat goal	full gym	intermediate	75	50	38	53	17.0	6.0	no
+Gym Now	squat goal	full gym	intermediate	75	70	70	70	24.0	8.0	no
+programme	running first	full gym	intermediate	75	42	38	43	13.7	6.0	no
+Gym Now	running first	full gym	intermediate	75	50	50	50	16.0	8.0	yes
+programme	general	full gym	intermediate	90	49	38	52	17.0	6.0	no
+programme	squat goal	full gym	intermediate	90	50	38	53	17.0	6.0	no
+programme	running first	full gym	intermediate	90	42	38	43	13.7	6.0	no
+programme	general	full gym	experienced	20	27	25	27	7.0	3.1	no
+Gym Now	general	full gym	experienced	20	21	21	21	6.0	3.0	no
+programme	squat goal	full gym	experienced	20	27	26	30	7.0	3.1	no
+Gym Now	squat goal	full gym	experienced	20	21	21	21	6.0	3.0	yes
+programme	running first	full gym	experienced	20	26	25	26	7.0	3.1	no
+Gym Now	running first	full gym	experienced	20	21	21	21	6.0	3.0	no
+programme	general	full gym	experienced	30	36	27	37	11.7	4.0	no
+Gym Now	general	full gym	experienced	30	29	29	29	9.0	3.0	no
+programme	squat goal	full gym	experienced	30	40	31	42	11.7	4.0	no
+Gym Now	squat goal	full gym	experienced	30	29	29	29	9.0	3.0	yes
+programme	running first	full gym	experienced	30	31	27	32	9.8	4.0	no
+Gym Now	running first	full gym	experienced	30	29	29	29	9.0	4.0	no
+programme	general	full gym	experienced	45	52	41	54	18.6	7.0	no
+Gym Now	general	full gym	experienced	45	44	44	44	15.0	5.0	no
+programme	squat goal	full gym	experienced	45	53	41	55	18.6	7.0	no
+Gym Now	squat goal	full gym	experienced	45	44	44	44	15.0	5.0	no
+programme	running first	full gym	experienced	45	48	41	49	16.8	7.0	no
+Gym Now	running first	full gym	experienced	45	43	43	43	14.0	7.0	no
+programme	general	full gym	experienced	55	55	41	57	20.4	7.0	no
+programme	squat goal	full gym	experienced	55	56	41	58	20.4	7.0	no
+programme	running first	full gym	experienced	55	48	41	49	16.8	7.0	no
+programme	general	full gym	experienced	60	55	41	57	20.4	7.0	no
+Gym Now	general	full gym	experienced	60	60	60	60	22.0	7.0	no
+programme	squat goal	full gym	experienced	60	56	41	58	20.4	7.0	no
+Gym Now	squat goal	full gym	experienced	60	58	58	58	19.0	6.0	no
+programme	running first	full gym	experienced	60	48	41	49	16.8	7.0	no
+Gym Now	running first	full gym	experienced	60	50	50	50	16.0	8.0	no
+programme	general	full gym	experienced	75	55	41	57	20.4	7.0	no
+Gym Now	general	full gym	experienced	75	75	75	75	28.0	9.0	no
+programme	squat goal	full gym	experienced	75	56	41	58	20.4	7.0	no
+Gym Now	squat goal	full gym	experienced	75	75	75	75	27.0	9.0	no
+programme	running first	full gym	experienced	75	48	41	49	16.8	7.0	no
+Gym Now	running first	full gym	experienced	75	50	50	50	16.0	8.0	yes
+programme	general	full gym	experienced	90	55	41	57	20.4	7.0	no
+programme	squat goal	full gym	experienced	90	56	41	58	20.4	7.0	no
+programme	running first	full gym	experienced	90	48	41	49	16.8	7.0	no

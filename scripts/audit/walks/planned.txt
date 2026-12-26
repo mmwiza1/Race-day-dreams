@@ -1,0 +1,8 @@
+== run-plan seed=hybrid audit
+tab:Plan
+pages:plan-seed:5
+top
+stap:Generate my programme
+wait:12
+pages:plan-made:6
+host:save planned

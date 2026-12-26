@@ -1,0 +1,37 @@
+equipment	level	asked min	week 1 mean min	whole plan mean min	fraction
+bodyweight only	beginner	20	14	20	1.00
+bodyweight only	beginner	45	14	22	0.48
+bodyweight only	beginner	60	14	22	0.36
+bodyweight only	beginner	90	14	22	0.24
+bodyweight only	intermediate	20	21	21	1.04
+bodyweight only	intermediate	45	31	41	0.92
+bodyweight only	intermediate	60	31	41	0.69
+bodyweight only	intermediate	90	31	41	0.46
+bodyweight only	experienced	20	21	21	1.04
+bodyweight only	experienced	45	31	42	0.94
+bodyweight only	experienced	60	31	42	0.70
+bodyweight only	experienced	90	31	42	0.47
+dumbbells and bench	beginner	20	15	21	1.04
+dumbbells and bench	beginner	45	15	23	0.51
+dumbbells and bench	beginner	60	15	23	0.38
+dumbbells and bench	beginner	90	15	23	0.25
+dumbbells and bench	intermediate	20	23	23	1.13
+dumbbells and bench	intermediate	45	35	47	1.05
+dumbbells and bench	intermediate	60	35	47	0.79
+dumbbells and bench	intermediate	90	35	47	0.53
+dumbbells and bench	experienced	20	23	23	1.13
+dumbbells and bench	experienced	45	39	51	1.12
+dumbbells and bench	experienced	60	39	54	0.89
+dumbbells and bench	experienced	90	39	54	0.60
+full gym	beginner	20	14	19	0.93
+full gym	beginner	45	14	21	0.46
+full gym	beginner	60	14	21	0.35
+full gym	beginner	90	14	21	0.23
+full gym	intermediate	20	26	27	1.33
+full gym	intermediate	45	39	49	1.09
+full gym	intermediate	60	39	49	0.82
+full gym	intermediate	90	39	49	0.55
+full gym	experienced	20	26	27	1.33
+full gym	experienced	45	42	52	1.16
+full gym	experienced	60	42	55	0.92
+full gym	experienced	90	42	55	0.61

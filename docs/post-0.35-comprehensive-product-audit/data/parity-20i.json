@@ -1,0 +1,482 @@
+[
+ {
+  "area": "Start",
+  "capability": "First choice of training",
+  "state": "Same",
+  "android": "Six choices",
+  "iphone": "Six choices",
+  "screens": "S001",
+  "findings": "",
+  "advice": ""
+ },
+ {
+  "area": "Start",
+  "capability": "Race set-up",
+  "state": "Differs",
+  "android": "Running history, then four steps with a verdict",
+  "iphone": "Empty Plan page, then one long form set to General Fitness",
+  "screens": "S002 S005 S008",
+  "findings": "UX-08",
+  "advice": "Use the guided steps on both"
+ },
+ {
+  "area": "Start",
+  "capability": "Strength-only start",
+  "state": "Differs",
+  "android": "Plan tab shows gym programmes",
+  "iphone": "Plan tab still shows running",
+  "screens": "S020",
+  "findings": "NAV-06",
+  "advice": "One rule for both"
+ },
+ {
+  "area": "Start",
+  "capability": "Climbing start",
+  "state": "Same",
+  "android": "First session saved",
+  "iphone": "First session saved",
+  "screens": "S170 S171 S172 S173",
+  "findings": "",
+  "advice": ""
+ },
+ {
+  "area": "Home",
+  "capability": "Today, week, races, unfinished workout",
+  "state": "Same",
+  "android": "Works",
+  "iphone": "Works",
+  "screens": "S010 S067",
+  "findings": "",
+  "advice": ""
+ },
+ {
+  "area": "Home",
+  "capability": "Check-in and weekly review",
+  "state": "Same",
+  "android": "Works",
+  "iphone": "Works",
+  "screens": "S011 S012",
+  "findings": "UX-02",
+  "advice": ""
+ },
+ {
+  "area": "Plan",
+  "capability": "Week and milestones",
+  "state": "Differs",
+  "android": "One card for movement routines",
+  "iphone": "14 links between the week and the details",
+  "screens": "S020 S021",
+  "findings": "UI-09",
+  "advice": "Use the card"
+ },
+ {
+  "area": "Plan",
+  "capability": "Planned run: move, skip, log by hand, choose a recording",
+  "state": "Missing on iPhone",
+  "android": "All present",
+  "iphone": "Start only",
+  "screens": "S023 S024 S147",
+  "findings": "FUNC-07",
+  "advice": "Use the shared page"
+ },
+ {
+  "area": "Plan",
+  "capability": "Finished gym workout opened from Plan",
+  "state": "Broken on one",
+  "android": "Empty log form",
+  "iphone": "Blank page",
+  "screens": "S133",
+  "findings": "NAV-05",
+  "advice": "Open the workout"
+ },
+ {
+  "area": "Races",
+  "capability": "Season, race form, conflicts, removal, race day",
+  "state": "Same",
+  "android": "Works",
+  "iphone": "Works",
+  "screens": "S040 S041 S043 S044",
+  "findings": "",
+  "advice": ""
+ },
+ {
+  "area": "Races",
+  "capability": "Start of a race recording",
+  "state": "Differs",
+  "android": "Names the race",
+  "iphone": "General heading",
+  "screens": "S070",
+  "findings": "",
+  "advice": "Name the race"
+ },
+ {
+  "area": "HYROX",
+  "capability": "Overview, stations, pacing, race day",
+  "state": "Same",
+  "android": "Works",
+  "iphone": "Works",
+  "screens": "S046 S047 S048 S050",
+  "findings": "",
+  "advice": ""
+ },
+ {
+  "area": "HYROX",
+  "capability": "Practice workout",
+  "state": "Broken on one",
+  "android": "Refused once, then starts",
+  "iphone": "Never starts",
+  "screens": "S049 S124 S117",
+  "findings": "FUNC-04",
+  "advice": "Load before opening"
+ },
+ {
+  "area": "Running",
+  "capability": "Record page",
+  "state": "Differs",
+  "android": "Choices in groups",
+  "iphone": "Flat list, location first",
+  "screens": "S060 S062",
+  "findings": "",
+  "advice": "Use the groups"
+ },
+ {
+  "area": "Running",
+  "capability": "GPS run: pace, pause, finish, discard, recovery",
+  "state": "Same",
+  "android": "Works",
+  "iphone": "Works",
+  "screens": "S064 S065 S066 S067",
+  "findings": "",
+  "advice": ""
+ },
+ {
+  "area": "Running",
+  "capability": "Start of recording",
+  "state": "Differs",
+  "android": "Free run records at once",
+  "iphone": "Asks to press Start recording",
+  "screens": "S060 S064",
+  "findings": "",
+  "advice": "Decide on one"
+ },
+ {
+  "area": "Running",
+  "capability": "Treadmill form",
+  "state": "Same",
+  "android": "\"Actual duration\"",
+  "iphone": "\"Duration\"",
+  "screens": "S068",
+  "findings": "",
+  "advice": "Same label"
+ },
+ {
+  "area": "Running",
+  "capability": "Correct, delete, link, shoe",
+  "state": "Same",
+  "android": "Works",
+  "iphone": "Works",
+  "screens": "S081 S082 S083 S085",
+  "findings": "UX-12",
+  "advice": ""
+ },
+ {
+  "area": "Running",
+  "capability": "Compare and look back",
+  "state": "Differs",
+  "android": "Shows the Dream Route here",
+  "iphone": "Names it but shows only the comparison",
+  "screens": "S084",
+  "findings": "",
+  "advice": "Check the condition for showing it"
+ },
+ {
+  "area": "Running",
+  "capability": "Recording notification",
+  "state": "Platform's own way",
+  "android": "Silent, with Pause",
+  "iphone": "System location sign",
+  "screens": "S221",
+  "findings": "",
+  "advice": ""
+ },
+ {
+  "area": "Calendar",
+  "capability": "List, week, month",
+  "state": "Same",
+  "android": "Gym first, then runs",
+  "iphone": "Gym first, then runs",
+  "screens": "S030 S031 S032",
+  "findings": "NAV-07",
+  "advice": ""
+ },
+ {
+  "area": "Calendar",
+  "capability": "Planned gym day",
+  "state": "Broken on one",
+  "android": "Opens a log form",
+  "iphone": "Opens the session",
+  "screens": "S033 S146",
+  "findings": "NAV-01",
+  "advice": "Follow iPhone"
+ },
+ {
+  "area": "Calendar",
+  "capability": "Combined workout and run history",
+  "state": "Missing on iPhone",
+  "android": "One list with filters",
+  "iphone": "Calendar list only",
+  "screens": "S086",
+  "findings": "",
+  "advice": "Accept, or share the page"
+ },
+ {
+  "area": "Strength",
+  "capability": "Live workout, rest, pause, recovery",
+  "state": "Same",
+  "android": "Works",
+  "iphone": "Works",
+  "screens": "S114 S120",
+  "findings": "NAV-08",
+  "advice": ""
+ },
+ {
+  "area": "Strength",
+  "capability": "Room on the live page",
+  "state": "Differs",
+  "android": "Whole page",
+  "iphone": "Five fixed links on top",
+  "screens": "S114 S124",
+  "findings": "UI-07",
+  "advice": "Remove them while training"
+ },
+ {
+  "area": "Strength",
+  "capability": "Log a past workout",
+  "state": "Differs",
+  "android": "Extra page first; asks before leaving",
+  "iphone": "Opens at once; keeps unsaved entries",
+  "screens": "S130 S132",
+  "findings": "",
+  "advice": "Follow iPhone"
+ },
+ {
+  "area": "Strength",
+  "capability": "Exercise picker",
+  "state": "Differs",
+  "android": "Name and muscle",
+  "iphone": "Name twice",
+  "screens": "S118 S128",
+  "findings": "UI-07",
+  "advice": "Pass the full text"
+ },
+ {
+  "area": "Strength",
+  "capability": "New programme form, preview, activation",
+  "state": "Same",
+  "android": "Works, after an extra page",
+  "iphone": "Works, opens at once",
+  "screens": "S141 S142 S145",
+  "findings": "COACH-05 UX-11",
+  "advice": ""
+ },
+ {
+  "area": "Strength",
+  "capability": "Older programme form",
+  "state": "Differs",
+  "android": "Still offered first in several places",
+  "iphone": "Not offered",
+  "screens": "S140 S141",
+  "findings": "FUNC-02 ARCH-02",
+  "advice": "Remove its entries"
+ },
+ {
+  "area": "Strength",
+  "capability": "Sessions of the active programme",
+  "state": "Differs",
+  "android": "On the programme page, with blocks and weeks",
+  "iphone": "Only under Gym now, Planned workouts",
+  "screens": "S140",
+  "findings": "FUNC-06",
+  "advice": "Share the page"
+ },
+ {
+  "area": "Strength",
+  "capability": "Goals, bests, trends, recovery",
+  "state": "Same",
+  "android": "Works",
+  "iphone": "Works",
+  "screens": "S150 S151 S153 S154 S157",
+  "findings": "DATA-02",
+  "advice": ""
+ },
+ {
+  "area": "Strength",
+  "capability": "Earlier best saved with an empty box",
+  "state": "Broken on one",
+  "android": "Programming message",
+  "iphone": "\"Choose an exercise.\"",
+  "screens": "S152",
+  "findings": "UI-06",
+  "advice": "Follow iPhone"
+ },
+ {
+  "area": "Strength",
+  "capability": "Library, guide, custom, exclude, routines",
+  "state": "Same",
+  "android": "Works",
+  "iphone": "Works; two ways back",
+  "screens": "S160 S161 S162 S163 S165 S166",
+  "findings": "UI-07",
+  "advice": ""
+ },
+ {
+  "area": "Bouldering",
+  "capability": "Session, projects, plan a day, gym grades",
+  "state": "Same",
+  "android": "Works",
+  "iphone": "Works",
+  "screens": "S170 S176 S179 S180",
+  "findings": "",
+  "advice": ""
+ },
+ {
+  "area": "Progress",
+  "capability": "Overview, running, strength, bouldering",
+  "state": "Same",
+  "android": "Works",
+  "iphone": "Works",
+  "screens": "S090",
+  "findings": "",
+  "advice": ""
+ },
+ {
+  "area": "Progress",
+  "capability": "Body weight",
+  "state": "Differs",
+  "android": "Row in Progress",
+  "iphone": "From Home or Health",
+  "screens": "S100",
+  "findings": "",
+  "advice": "Add the row"
+ },
+ {
+  "area": "Health",
+  "capability": "Sleep and other readings",
+  "state": "Same",
+  "android": "Works with made-up readings",
+  "iphone": "Works with made-up readings",
+  "screens": "S102",
+  "findings": "REL-01",
+  "advice": ""
+ },
+ {
+  "area": "Settings",
+  "capability": "Widgets pages",
+  "state": "Broken on one",
+  "android": "Clear, with preview",
+  "iphone": "Everything drawn on top of everything",
+  "screens": "S202 S203",
+  "findings": "FUNC-05",
+  "advice": "Put them in a page"
+ },
+ {
+  "area": "Settings",
+  "capability": "Reminders",
+  "state": "Missing on iPhone",
+  "android": "Runs only",
+  "iphone": "None",
+  "screens": "S193",
+  "findings": "",
+  "advice": "Decide"
+ },
+ {
+  "area": "Settings",
+  "capability": "Safety advice",
+  "state": "Missing on iPhone",
+  "android": "Shown",
+  "iphone": "Title only",
+  "screens": "S201",
+  "findings": "DOC-01",
+  "advice": "Show it"
+ },
+ {
+  "area": "Settings",
+  "capability": "Erase all data",
+  "state": "Missing on iPhone",
+  "android": "Works; message leaves things out",
+  "iphone": "\"Unavailable\"",
+  "screens": "S200",
+  "findings": "PRIV-01 PRIV-02",
+  "advice": "Add it"
+ },
+ {
+  "area": "Settings",
+  "capability": "Recording storage",
+  "state": "Differs",
+  "android": "A page of its own",
+  "iphone": "A part of Settings",
+  "screens": "S199",
+  "findings": "",
+  "advice": ""
+ },
+ {
+  "area": "Settings",
+  "capability": "Backup and restore",
+  "state": "Platform's own way",
+  "android": "Restored with exact counts",
+  "iphone": "File page opened; restore proven by the release tests only",
+  "screens": "S196 S197",
+  "findings": "",
+  "advice": ""
+ },
+ {
+  "area": "Whole app",
+  "capability": "Page name in the top bar",
+  "state": "Differs",
+  "android": "Always the app's name",
+  "iphone": "The page's name",
+  "screens": "S010",
+  "findings": "NAV-02",
+  "advice": "Follow iPhone"
+ },
+ {
+  "area": "Whole app",
+  "capability": "Names for screen readers",
+  "state": "Differs",
+  "android": "Set boxes without a name",
+  "iphone": "Many rows without a name",
+  "screens": "S114 S190",
+  "findings": "ACC-05 ACC-06",
+  "advice": "Fix each"
+ },
+ {
+  "area": "Whole app",
+  "capability": "Dates",
+  "state": "Differs",
+  "android": "One style",
+  "iphone": "Three or more styles",
+  "screens": "S010 S030 S130",
+  "findings": "UI-10",
+  "advice": "One style"
+ },
+ {
+  "area": "Whole app",
+  "capability": "Dark and larger text",
+  "state": "Same",
+  "android": "Readable",
+  "iphone": "Readable",
+  "screens": "S010 S020 S030 S090 S110",
+  "findings": "",
+  "advice": ""
+ },
+ {
+  "area": "Whole app",
+  "capability": "Settings page",
+  "state": "Platform's own way",
+  "android": "Full page",
+  "iphone": "Sheet closed by a tick",
+  "screens": "S190",
+  "findings": "",
+  "advice": ""
+ }
+]

@@ -1,0 +1,10 @@
+{
+ "ios": [],
+ "android": [
+  {
+   "name": "end11",
+   "api": 35,
+   "walks": "seed end"
+  }
+ ]
+}

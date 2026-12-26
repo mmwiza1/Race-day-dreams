@@ -1,0 +1,27 @@
+{
+ "source": "Apple accessibility audit (performAccessibilityAudit) during the iPhone walks, checkpoint 20I",
+ "pictures_audited": 569,
+ "kinds": [
+  {
+   "kind": "Element without description",
+   "reports": 307,
+   "pictures": 104
+  },
+  {
+   "kind": "Hit area too small",
+   "reports": 173,
+   "pictures": 94
+  },
+  {
+   "kind": "Text not accessible",
+   "reports": 90,
+   "pictures": 28
+  },
+  {
+   "kind": "Contrast",
+   "reports": 9,
+   "pictures": 6
+  }
+ ],
+ "note": "Raw reports, not faults: rows cut by the page edge and decorative pictures are included."
+}

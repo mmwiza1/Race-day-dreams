@@ -1,0 +1,95 @@
+== end-live seed=hybrid
+tab:Strength
+tap:Gym now
+stap:Design a workout for me
+stap:Review suggested workout
+wait:4
+stap:Start generated workout
+wait:4
+top
+field:1
+type:10
+hide
+stap:Save actual set
+wait:2
+host:save ended
+== end-recover seed=ended
+tab:Home
+stap:Review workout
+wait:2
+pages:recover-live:2
+stap:Discard unfinished workout
+wait:1
+shot:live-discard-ask
+== end-finish seed=ended
+tab:Home
+stap:Review workout
+wait:2
+stap:Review unfinished workout
+wait:3
+stap:Finish and save workout
+wait:1
+shot:finish-early-ask
+tap:Finish early and save
+wait:3
+pages:gym-summary:5
+tab:Progress
+tap:Strength training
+pages:progress-after-gym:3
+== end-delete seed=hybrid
+tab:Strength
+stap:Recent workouts
+stapn:2:See all
+wait:1
+a stap:View recorded workout
+i stap:Back Squat
+wait:2
+shot:gym-detail-open
+a stap:Workout options
+stap:Delete workout
+wait:1
+shot:gym-delete-ask
+== end-logblock seed=hybrid
+tab:Strength
+tap:Log workout
+a stap:Log strength workout
+wait:1
+stap:Fill in last working weight and reps
+stap:Save exercise
+wait:1
+stap:Blocks, circuits and intervals
+wait:1
+stap:Add a block
+wait:1
+pages:log-block:3
+== end-block seed=hybrid
+tab:Strength
+tap:Gym now
+stap:Build a workout
+stap:Plan by time or blocks
+wait:1
+stap:45 min
+wait:1
+stap:Ready-made structures
+wait:1
+pages:blocks:3
+stap:Five 5-minute blocks
+wait:1
+stap:Add block
+wait:1
+pages:block-kind:4
+== end-weight seed=hybrid
+tab:Home
+stap:Add weight
+wait:1
+a maybe:Record a measurement
+wait:1
+stap:Weight (
+clear
+type:900
+hide
+shot:body-typed
+a stap:Add weight
+i stapn:2:Add weight
+wait:1
+pages:body-invalid:2

@@ -1,0 +1,175 @@
+picture,source,theme,text,screens,journeys,path
+act-1,"This audit, published 0.35.0-test1",light,normal,S145,J10,docs/post-0.35-comprehensive-product-audit/screenshots/act-1.webp
+act-3,"This audit, published 0.35.0-test1",light,normal,S140,,docs/post-0.35-comprehensive-product-audit/screenshots/act-3.webp
+big-cal-1,"This audit, published 0.35.0-test1",dark,large,S031 S032,,docs/post-0.35-comprehensive-product-audit/screenshots/big-cal-1.webp
+big-gym-1,"This audit, published 0.35.0-test1",dark,large,S111,,docs/post-0.35-comprehensive-product-audit/screenshots/big-gym-1.webp
+big-home-1,"This audit, published 0.35.0-test1",dark,large,S010,,docs/post-0.35-comprehensive-product-audit/screenshots/big-home-1.webp
+big-home-2,"This audit, published 0.35.0-test1",dark,large,S010,,docs/post-0.35-comprehensive-product-audit/screenshots/big-home-2.webp
+big-plan-1,"This audit, published 0.35.0-test1",dark,large,S020,,docs/post-0.35-comprehensive-product-audit/screenshots/big-plan-1.webp
+big-prog-1,"This audit, published 0.35.0-test1",dark,large,S090,,docs/post-0.35-comprehensive-product-audit/screenshots/big-prog-1.webp
+big-str-1,"This audit, published 0.35.0-test1",dark,large,S110,,docs/post-0.35-comprehensive-product-audit/screenshots/big-str-1.webp
+bld-1,"This audit, published 0.35.0-test1",light,normal,S144,J10,docs/post-0.35-comprehensive-product-audit/screenshots/bld-1.webp
+body-1,"This audit, published 0.35.0-test1",light,normal,S101,,docs/post-0.35-comprehensive-product-audit/screenshots/body-1.webp
+cal-a,"This audit, published 0.35.0-test1",light,normal,S030,,docs/post-0.35-comprehensive-product-audit/screenshots/cal-a.webp
+cal-b,"This audit, published 0.35.0-test1",light,normal,S030,,docs/post-0.35-comprehensive-product-audit/screenshots/cal-b.webp
+cal-day,"This audit, published 0.35.0-test1",light,normal,S033,J10 J19,docs/post-0.35-comprehensive-product-audit/screenshots/cal-day.webp
+cal-month,"This audit, published 0.35.0-test1",light,normal,S031 S032,J19,docs/post-0.35-comprehensive-product-audit/screenshots/cal-month.webp
+cal-month-2,"This audit, published 0.35.0-test1",light,normal,S031 S032,,docs/post-0.35-comprehensive-product-audit/screenshots/cal-month-2.webp
+climb-1,"This audit, published 0.35.0-test1",light,normal,S170,,docs/post-0.35-comprehensive-product-audit/screenshots/climb-1.webp
+dark-home-1,"This audit, published 0.35.0-test1",dark,normal,S010,,docs/post-0.35-comprehensive-product-audit/screenshots/dark-home-1.webp
+dark-str-1,"This audit, published 0.35.0-test1",dark,normal,S110,,docs/post-0.35-comprehensive-product-audit/screenshots/dark-str-1.webp
+empty-calendar-1,"This audit, published 0.35.0-test1",light,normal,S030,,docs/post-0.35-comprehensive-product-audit/screenshots/empty-calendar-1.webp
+empty-home-1,"This audit, published 0.35.0-test1",light,normal,S010,J01,docs/post-0.35-comprehensive-product-audit/screenshots/empty-home-1.webp
+empty-plan-1,"This audit, published 0.35.0-test1",light,normal,S020,,docs/post-0.35-comprehensive-product-audit/screenshots/empty-plan-1.webp
+empty-progress-1,"This audit, published 0.35.0-test1",light,normal,S090,,docs/post-0.35-comprehensive-product-audit/screenshots/empty-progress-1.webp
+empty-strength-1,"This audit, published 0.35.0-test1",light,normal,S110,J02,docs/post-0.35-comprehensive-product-audit/screenshots/empty-strength-1.webp
+empty-strength-2,"This audit, published 0.35.0-test1",light,normal,S110,,docs/post-0.35-comprehensive-product-audit/screenshots/empty-strength-2.webp
+gen-1,"This audit, published 0.35.0-test1",light,normal,S141,J10,docs/post-0.35-comprehensive-product-audit/screenshots/gen-1.webp
+gen-2,"This audit, published 0.35.0-test1",light,normal,S141,,docs/post-0.35-comprehensive-product-audit/screenshots/gen-2.webp
+gen-3,"This audit, published 0.35.0-test1",light,normal,S141,,docs/post-0.35-comprehensive-product-audit/screenshots/gen-3.webp
+gprev-1,"This audit, published 0.35.0-test1",light,normal,S142,J10,docs/post-0.35-comprehensive-product-audit/screenshots/gprev-1.webp
+gprev-2,"This audit, published 0.35.0-test1",light,normal,S142,,docs/post-0.35-comprehensive-product-audit/screenshots/gprev-2.webp
+gprev-3,"This audit, published 0.35.0-test1",light,normal,S142,,docs/post-0.35-comprehensive-product-audit/screenshots/gprev-3.webp
+gprev-why,"This audit, published 0.35.0-test1",light,normal,S142,,docs/post-0.35-comprehensive-product-audit/screenshots/gprev-why.webp
+gymnow-1,"This audit, published 0.35.0-test1",light,normal,S111,J07,docs/post-0.35-comprehensive-product-audit/screenshots/gymnow-1.webp
+gymnow-2,"This audit, published 0.35.0-test1",light,normal,S111,,docs/post-0.35-comprehensive-product-audit/screenshots/gymnow-2.webp
+gymnow-3,"This audit, published 0.35.0-test1",light,normal,S111,,docs/post-0.35-comprehensive-product-audit/screenshots/gymnow-3.webp
+health-1,"This audit, published 0.35.0-test1",light,normal,S102 S103,J24,docs/post-0.35-comprehensive-product-audit/screenshots/health-1.webp
+home-1,"This audit, published 0.35.0-test1",light,normal,S010,J04,docs/post-0.35-comprehensive-product-audit/screenshots/home-1.webp
+home-2,"This audit, published 0.35.0-test1",light,normal,S010,,docs/post-0.35-comprehensive-product-audit/screenshots/home-2.webp
+home-3,"This audit, published 0.35.0-test1",light,normal,S010,,docs/post-0.35-comprehensive-product-audit/screenshots/home-3.webp
+home-4,"This audit, published 0.35.0-test1",light,normal,S010,,docs/post-0.35-comprehensive-product-audit/screenshots/home-4.webp
+home-plan-1,"This audit, published 0.35.0-test1",light,normal,S010,,docs/post-0.35-comprehensive-product-audit/screenshots/home-plan-1.webp
+home-plan-2,"This audit, published 0.35.0-test1",light,normal,S010,,docs/post-0.35-comprehensive-product-audit/screenshots/home-plan-2.webp
+home-plan-3,"This audit, published 0.35.0-test1",light,normal,S010,,docs/post-0.35-comprehensive-product-audit/screenshots/home-plan-3.webp
+home-restored-1,"This audit, published 0.35.0-test1",light,normal,S010,,docs/post-0.35-comprehensive-product-audit/screenshots/home-restored-1.webp
+hyrox-3,"This audit, published 0.35.0-test1",light,normal,S046,,docs/post-0.35-comprehensive-product-audit/screenshots/hyrox-3.webp
+lib-1,"This audit, published 0.35.0-test1",light,normal,S160,J17,docs/post-0.35-comprehensive-product-audit/screenshots/lib-1.webp
+milestones,"This audit, published 0.35.0-test1",light,normal,S093,,docs/post-0.35-comprehensive-product-audit/screenshots/milestones.webp
+nav01-result,"This audit, published 0.35.0-test1",light,normal,S033 S130,J09 J10,docs/post-0.35-comprehensive-product-audit/screenshots/nav01-result.webp
+onb-01,"This audit, published 0.35.0-test1",light,normal,S001,J01 J02,docs/post-0.35-comprehensive-product-audit/screenshots/onb-01.webp
+onb-02,"This audit, published 0.35.0-test1",light,normal,S001,,docs/post-0.35-comprehensive-product-audit/screenshots/onb-02.webp
+onb-03,"This audit, published 0.35.0-test1",light,normal,S002,,docs/post-0.35-comprehensive-product-audit/screenshots/onb-03.webp
+onb-04,"This audit, published 0.35.0-test1",light,normal,S002,,docs/post-0.35-comprehensive-product-audit/screenshots/onb-04.webp
+onb-05,"This audit, published 0.35.0-test1",light,normal,S005,J01,docs/post-0.35-comprehensive-product-audit/screenshots/onb-05.webp
+onb-06,"This audit, published 0.35.0-test1",light,normal,S005,,docs/post-0.35-comprehensive-product-audit/screenshots/onb-06.webp
+onb-07,"This audit, published 0.35.0-test1",light,normal,S005,,docs/post-0.35-comprehensive-product-audit/screenshots/onb-07.webp
+onb-08,"This audit, published 0.35.0-test1",light,normal,S009,,docs/post-0.35-comprehensive-product-audit/screenshots/onb-08.webp
+onb-09,"This audit, published 0.35.0-test1",light,normal,S006,J01,docs/post-0.35-comprehensive-product-audit/screenshots/onb-09.webp
+onb-10,"This audit, published 0.35.0-test1",light,normal,S007,J01,docs/post-0.35-comprehensive-product-audit/screenshots/onb-10.webp
+onb-11,"This audit, published 0.35.0-test1",light,normal,S007,,docs/post-0.35-comprehensive-product-audit/screenshots/onb-11.webp
+onb-12,"This audit, published 0.35.0-test1",light,normal,S007,,docs/post-0.35-comprehensive-product-audit/screenshots/onb-12.webp
+onb-13,"This audit, published 0.35.0-test1",light,normal,S008,J01,docs/post-0.35-comprehensive-product-audit/screenshots/onb-13.webp
+onb-14,"This audit, published 0.35.0-test1",light,normal,S008,,docs/post-0.35-comprehensive-product-audit/screenshots/onb-14.webp
+onb-15,"This audit, published 0.35.0-test1",light,normal,S008,J01,docs/post-0.35-comprehensive-product-audit/screenshots/onb-15.webp
+01-structures,"Earlier release, page unchanged",light,normal,S124 S125,,docs/conditioning-0.34/screenshots/01-structures.png
+02-time,"Earlier release, page unchanged",light,normal,S124 S125,J08,docs/conditioning-0.34/screenshots/02-time.png
+03-blocks,"Earlier release, page unchanged",light,normal,S124 S125,,docs/conditioning-0.34/screenshots/03-blocks.png
+04-over,"Earlier release, page unchanged",light,normal,S124 S125,,docs/conditioning-0.34/screenshots/04-over.png
+05-time-large-dark,"Earlier release, page unchanged",dark,large,S124 S125,,docs/conditioning-0.34/screenshots/05-time-large-dark.png
+07-saved,"Earlier release, page unchanged",light,normal,S127,J08,docs/conditioning-0.34/screenshots/07-saved.png
+10-ready,"Earlier release, page unchanged",light,normal,S114,,docs/conditioning-0.34/screenshots/10-ready.png
+11-circuit,"Earlier release, page unchanged",light,normal,S115 S116,,docs/conditioning-0.34/screenshots/11-circuit.png
+12-ladder-round,"Earlier release, page unchanged",light,normal,S115 S116,,docs/conditioning-0.34/screenshots/12-ladder-round.png
+14-large-dark,"Earlier release, page unchanged",dark,large,S115 S116,J26,docs/conditioning-0.34/screenshots/14-large-dark.png
+15-summary,"Earlier release, page unchanged",light,normal,S121,J07,docs/conditioning-0.34/screenshots/15-summary.png
+16-time,"Earlier release, page unchanged",light,normal,S121,,docs/conditioning-0.34/screenshots/16-time.png
+20-superset,"Earlier release, page unchanged",light,normal,S114,,docs/conditioning-0.34/screenshots/20-superset.png
+22-emom,"Earlier release, page unchanged",light,normal,S115 S116,,docs/conditioning-0.34/screenshots/22-emom.png
+23-amrap,"Earlier release, page unchanged",light,normal,S115 S116,,docs/conditioning-0.34/screenshots/23-amrap.png
+30-choices,"Earlier release, page unchanged",light,normal,S111,,docs/conditioning-0.34/screenshots/30-choices.png
+31-choices,"Earlier release, page unchanged",light,normal,S111,,docs/conditioning-0.34/screenshots/31-choices.png
+32-suggestion,"Earlier release, page unchanged",light,normal,S112,J07,docs/conditioning-0.34/screenshots/32-suggestion.png
+34-suggestion-large-dark,"Earlier release, page unchanged",dark,large,S112,,docs/conditioning-0.34/screenshots/34-suggestion-large-dark.png
+54-time-up,"Earlier release, page unchanged",light,normal,S115 S116,J08,docs/conditioning-0.34/screenshots/54-time-up.png
+health-empty-light,"Earlier release, page unchanged",light,normal,S102 S103,,docs/health-intelligence-0.32/screenshots/health-empty-light.png
+health-overview-large,"Earlier release, page unchanged",light,large,S102 S103,,docs/health-intelligence-0.32/screenshots/health-overview-large.png
+health-overview-light,"Earlier release, page unchanged",light,normal,S102 S103,J24,docs/health-intelligence-0.32/screenshots/health-overview-light.png
+health-resting-light,"Earlier release, page unchanged",light,normal,S102 S103,,docs/health-intelligence-0.32/screenshots/health-resting-light.png
+03-check-in,"Earlier release, page unchanged",light,normal,S011,J15,docs/hybrid-coaching-0.30/screenshots/03-check-in.png
+04-check-in-suggestions,"Earlier release, page unchanged",light,normal,S011,J15,docs/hybrid-coaching-0.30/screenshots/04-check-in-suggestions.png
+09-edit-race-priority,"Earlier release, page unchanged",light,normal,S041,,docs/hybrid-coaching-0.30/screenshots/09-edit-race-priority.png
+10-new-project,"Earlier release, page unchanged",light,normal,S177 S178,J18,docs/hybrid-coaching-0.30/screenshots/10-new-project.png
+12-flash-by-default,"Earlier release, page unchanged",light,normal,S172,J03,docs/hybrid-coaching-0.30/screenshots/12-flash-by-default.png
+14-project-history,"Earlier release, page unchanged",light,normal,S177 S178,J18,docs/hybrid-coaching-0.30/screenshots/14-project-history.png
+01-overview,"Earlier release, page unchanged",light,normal,S046,J13,docs/hyrox-0.35/screenshots/01-overview.png
+02-station,"Earlier release, page unchanged",light,normal,S047,,docs/hyrox-0.35/screenshots/02-station.png
+03-pacing,"Earlier release, page unchanged",light,normal,S048,J13,docs/hyrox-0.35/screenshots/03-pacing.png
+04-practice,"Earlier release, page unchanged",light,normal,S049,,docs/hyrox-0.35/screenshots/04-practice.png
+05-race-day-dark,"Earlier release, page unchanged",dark,normal,S050,,docs/hyrox-0.35/screenshots/05-race-day-dark.png
+06-overview-large,"Earlier release, page unchanged",light,large,S046,J26,docs/hyrox-0.35/screenshots/06-overview-large.png
+07-stations-large,"Earlier release, page unchanged",light,large,S047,,docs/hyrox-0.35/screenshots/07-stations-large.png
+08-result-form,"Earlier release, page unchanged",light,normal,S051,J14,docs/hyrox-0.35/screenshots/08-result-form.png
+09-result,"Earlier release, page unchanged",light,normal,S051,J14,docs/hyrox-0.35/screenshots/09-result.png
+10-race-goal,"Earlier release, page unchanged",light,normal,S041,,docs/hyrox-0.35/screenshots/10-race-goal.png
+11-category,"Earlier release, page unchanged",light,normal,S045,,docs/hyrox-0.35/screenshots/11-category.png
+12-assessment,"Earlier release, page unchanged",light,normal,S045,,docs/hyrox-0.35/screenshots/12-assessment.png
+20-programme-offer,"Earlier release, page unchanged",light,normal,,J13,docs/hyrox-0.35/screenshots/20-programme-offer.png
+31-live-run,"Earlier release, page unchanged",light,normal,S117,J13,docs/hyrox-0.35/screenshots/31-live-run.png
+32-live-station,"Earlier release, page unchanged",light,normal,S117,,docs/hyrox-0.35/screenshots/32-live-station.png
+33-live-large-dark,"Earlier release, page unchanged",dark,large,S117,,docs/hyrox-0.35/screenshots/33-live-large-dark.png
+34-summary,"Earlier release, page unchanged",light,normal,S121,,docs/hyrox-0.35/screenshots/34-summary.png
+40-widget-hyrox,"Earlier release, page unchanged",light,normal,S210 S211 S212,J22,docs/hyrox-0.35/screenshots/40-widget-hyrox.png
+1-clear-dark-small,"Earlier release, page unchanged",dark,normal,S210 S211 S212,,docs/product-maturity-0.31/widget-previews/1-clear-dark-small.png
+02-experienced-1,"Earlier release, page unchanged",light,normal,S154,J11,docs/strength-goals-0.33/screenshots/02-experienced-1.webp
+form-large,"Earlier release, page unchanged",light,large,S155,,docs/strength-goals-0.33/screenshots/form-large.webp
+form-new,"Earlier release, page unchanged",light,normal,S155,J11,docs/strength-goals-0.33/screenshots/form-new.webp
+large-goal-1,"Earlier release, page unchanged",light,large,S154,,docs/strength-goals-0.33/screenshots/large-goal-1.webp
+overview-dark-large,"Earlier release, page unchanged",dark,large,S153,,docs/strength-goals-0.33/screenshots/overview-dark-large.webp
+overview-empty,"Earlier release, page unchanged",light,normal,S153,,docs/strength-goals-0.33/screenshots/overview-empty.webp
+02-home-unfinished-session,"Earlier release, page unchanged",light,normal,,J20,docs/user-experience-0.29/screenshots/02-home-unfinished-session.png
+10-mobility-guide-overview,"Earlier release, page unchanged",light,normal,S162 S163,J17,docs/user-experience-0.29/screenshots/10-mobility-guide-overview.png
+14-location-off,"Earlier release, page unchanged",light,normal,S062 S063,J05,docs/user-experience-0.29/screenshots/14-location-off.png
+20-gps-run-detail,"Earlier release, page unchanged",light,normal,S080,J05,docs/user-experience-0.29/screenshots/20-gps-run-detail.png
+21-gps-run-detail-200-dark,"Earlier release, page unchanged",dark,large,S080,,docs/user-experience-0.29/screenshots/21-gps-run-detail-200-dark.png
+pbs-run,"This audit, published 0.35.0-test1",light,normal,S091,,docs/post-0.35-comprehensive-product-audit/screenshots/pbs-run.webp
+plan-1,"This audit, published 0.35.0-test1",light,normal,S020,J04 J12,docs/post-0.35-comprehensive-product-audit/screenshots/plan-1.webp
+plan-2,"This audit, published 0.35.0-test1",light,normal,,J09,docs/post-0.35-comprehensive-product-audit/screenshots/plan-2.webp
+plan-3,"This audit, published 0.35.0-test1",light,normal,S020,,docs/post-0.35-comprehensive-product-audit/screenshots/plan-3.webp
+plan-gym-1,"This audit, published 0.35.0-test1",light,normal,S020,,docs/post-0.35-comprehensive-product-audit/screenshots/plan-gym-1.webp
+plan-noplan-1,"This audit, published 0.35.0-test1",light,normal,S020,,docs/post-0.35-comprehensive-product-audit/screenshots/plan-noplan-1.webp
+plan-week2,"This audit, published 0.35.0-test1",light,normal,S020,,docs/post-0.35-comprehensive-product-audit/screenshots/plan-week2.webp
+planned-1,"This audit, published 0.35.0-test1",light,normal,S023,J05,docs/post-0.35-comprehensive-product-audit/screenshots/planned-1.webp
+planned-2,"This audit, published 0.35.0-test1",light,normal,S023,,docs/post-0.35-comprehensive-product-audit/screenshots/planned-2.webp
+planned-3,"This audit, published 0.35.0-test1",light,normal,S023,,docs/post-0.35-comprehensive-product-audit/screenshots/planned-3.webp
+pref-1,"This audit, published 0.35.0-test1",light,normal,S141,J10,docs/post-0.35-comprehensive-product-audit/screenshots/pref-1.webp
+pref-2,"This audit, published 0.35.0-test1",light,normal,S141,,docs/post-0.35-comprehensive-product-audit/screenshots/pref-2.webp
+pref-3,"This audit, published 0.35.0-test1",light,normal,S141,,docs/post-0.35-comprehensive-product-audit/screenshots/pref-3.webp
+pref-4,"This audit, published 0.35.0-test1",light,normal,S141,J10,docs/post-0.35-comprehensive-product-audit/screenshots/pref-4.webp
+prog-1,"This audit, published 0.35.0-test1",light,normal,S090,,docs/post-0.35-comprehensive-product-audit/screenshots/prog-1.webp
+prog-2,"This audit, published 0.35.0-test1",light,normal,S090,,docs/post-0.35-comprehensive-product-audit/screenshots/prog-2.webp
+prog-3,"This audit, published 0.35.0-test1",light,normal,S090,,docs/post-0.35-comprehensive-product-audit/screenshots/prog-3.webp
+prog-4,"This audit, published 0.35.0-test1",light,normal,S090,,docs/post-0.35-comprehensive-product-audit/screenshots/prog-4.webp
+prog-5,"This audit, published 0.35.0-test1",light,normal,S090,,docs/post-0.35-comprehensive-product-audit/screenshots/prog-5.webp
+prog-6,"This audit, published 0.35.0-test1",light,normal,S090,,docs/post-0.35-comprehensive-product-audit/screenshots/prog-6.webp
+races-1,"This audit, published 0.35.0-test1",light,normal,S040,J12,docs/post-0.35-comprehensive-product-audit/screenshots/races-1.webp
+races-2,"This audit, published 0.35.0-test1",light,normal,S040,J12,docs/post-0.35-comprehensive-product-audit/screenshots/races-2.webp
+races-3,"This audit, published 0.35.0-test1",light,normal,S040,J12,docs/post-0.35-comprehensive-product-audit/screenshots/races-3.webp
+restore-confirm,"This audit, published 0.35.0-test1",light,normal,S197,J04 J21,docs/post-0.35-comprehensive-product-audit/screenshots/restore-confirm.webp
+restore-result,"This audit, published 0.35.0-test1",light,normal,S196 S197,J21,docs/post-0.35-comprehensive-product-audit/screenshots/restore-result.webp
+restore-result-2,"This audit, published 0.35.0-test1",light,normal,S197,J04 J21,docs/post-0.35-comprehensive-product-audit/screenshots/restore-result-2.webp
+runnow-1,"This audit, published 0.35.0-test1",light,normal,S060,J06,docs/post-0.35-comprehensive-product-audit/screenshots/runnow-1.webp
+runnow-2,"This audit, published 0.35.0-test1",light,normal,S060,,docs/post-0.35-comprehensive-product-audit/screenshots/runnow-2.webp
+sess-1,"This audit, published 0.35.0-test1",light,normal,S140,J10,docs/post-0.35-comprehensive-product-audit/screenshots/sess-1.webp
+sess-2,"This audit, published 0.35.0-test1",light,normal,S140,,docs/post-0.35-comprehensive-product-audit/screenshots/sess-2.webp
+settings-1,"This audit, published 0.35.0-test1",light,normal,S190,,docs/post-0.35-comprehensive-product-audit/screenshots/settings-1.webp
+settings-2,"This audit, published 0.35.0-test1",light,normal,S190,,docs/post-0.35-comprehensive-product-audit/screenshots/settings-2.webp
+settings-3,"This audit, published 0.35.0-test1",light,normal,S190,,docs/post-0.35-comprehensive-product-audit/screenshots/settings-3.webp
+settings-data,"This audit, published 0.35.0-test1",light,normal,S196,J21,docs/post-0.35-comprehensive-product-audit/screenshots/settings-data.webp
+settings-data-2,"This audit, published 0.35.0-test1",light,normal,S196,J21 J27,docs/post-0.35-comprehensive-product-audit/screenshots/settings-data-2.webp
+str-1,"This audit, published 0.35.0-test1",light,normal,S110,,docs/post-0.35-comprehensive-product-audit/screenshots/str-1.webp
+str-2,"This audit, published 0.35.0-test1",light,normal,S110,,docs/post-0.35-comprehensive-product-audit/screenshots/str-2.webp
+str-3,"This audit, published 0.35.0-test1",light,normal,S110,J11,docs/post-0.35-comprehensive-product-audit/screenshots/str-3.webp
+str-prog-1,"This audit, published 0.35.0-test1",light,normal,S110,,docs/post-0.35-comprehensive-product-audit/screenshots/str-prog-1.webp
+str-prog-2,"This audit, published 0.35.0-test1",light,normal,S110,,docs/post-0.35-comprehensive-product-audit/screenshots/str-prog-2.webp
+str-prog-3,"This audit, published 0.35.0-test1",light,normal,S110,,docs/post-0.35-comprehensive-product-audit/screenshots/str-prog-3.webp
+tmpl-1,"This audit, published 0.35.0-test1",light,normal,S140,,docs/post-0.35-comprehensive-product-audit/screenshots/tmpl-1.webp
+trends,"This audit, published 0.35.0-test1",light,normal,S092,,docs/post-0.35-comprehensive-product-audit/screenshots/trends.webp
+weekly-1,"This audit, published 0.35.0-test1",light,normal,S012,J16,docs/post-0.35-comprehensive-product-audit/screenshots/weekly-1.webp
+weekly-2,"This audit, published 0.35.0-test1",light,normal,S012,J16,docs/post-0.35-comprehensive-product-audit/screenshots/weekly-2.webp
+weekly-3,"This audit, published 0.35.0-test1",light,normal,S012,J16 J25,docs/post-0.35-comprehensive-product-audit/screenshots/weekly-3.webp
+weight-1,"This audit, published 0.35.0-test1",light,normal,S100,,docs/post-0.35-comprehensive-product-audit/screenshots/weight-1.webp
+wiz-1,"This audit, published 0.35.0-test1",light,normal,S141,J10,docs/post-0.35-comprehensive-product-audit/screenshots/wiz-1.webp
+wiz-2,"This audit, published 0.35.0-test1",light,normal,S141,,docs/post-0.35-comprehensive-product-audit/screenshots/wiz-2.webp
+wiz-3,"This audit, published 0.35.0-test1",light,normal,S141,,docs/post-0.35-comprehensive-product-audit/screenshots/wiz-3.webp
+wiz-4,"This audit, published 0.35.0-test1",light,normal,S141,,docs/post-0.35-comprehensive-product-audit/screenshots/wiz-4.webp

@@ -1,0 +1,105 @@
+== deep-weekly seed=planned
+tab:Home
+stap:Weekly
+stap:Preview plan change
+pages:plan-change:3
+== deep-race-remove seed=planned
+tab:Home
+stap:Your races
+stap:Remove this race
+shot:race-remove-ask
+tap:Cancel
+stap:Rebuild programme
+shot:race-rebuild-ask
+== deep-shoe seed=planned
+tab:Calendar
+tapx:List
+stap:km
+stap:shoe
+pages:shoe-assign:2
+== deep-link seed=planned
+tab:Calendar
+tapx:List
+stap:km
+stap:Link to a planned workout
+pages:run-link:2
+== deep-manual seed=empty
+stap:Record my runs
+nav:Settings
+stap:Training
+pages:set-training-new:4
+== deep-body-invalid seed=hybrid
+nav:Settings
+stap:Health and connected data
+stap:Body measurements
+stap:Weight
+type:900
+hide
+stap:Save
+shot:body-invalid
+== deep-delete-data seed=hybrid
+nav:Settings
+stap:Data and storage
+stap:Delete
+shot:data-delete-ask
+tap:Cancel
+shot:data-delete-kept
+== deep-damaged seed=hybrid
+nav:Settings
+stap:Data and storage
+stap:Choose backup to restore
+wait:3
+i sysdump
+shot:restore-picker
+== deep-routine seed=hybrid
+tab:Strength
+stap:Exercises
+stap:mobility
+pages:mobility:3
+== deep-widget-change seed=hybrid
+nav:Settings
+stap:Widgets
+stap:Standard
+stap:Clear
+wait:1
+pages:widget-clear:3
+top
+stap:Agenda
+wait:1
+pages:widget-agenda:3
+== deep-years seed=years
+tab:Home
+pages:years-home:3
+tab:Progress
+pages:years-progress:4
+tab:Calendar
+tapx:List
+pages:years-list:2
+tapx:Month
+pages:years-month:1
+== deep-dark seed=hybrid theme=dark audit
+tab:Home
+pages:dark-home:4
+tab:Plan
+pages:dark-plan:3
+tab:Calendar
+pages:dark-calendar:2
+tab:Progress
+pages:dark-progress:4
+tab:Strength
+pages:dark-strength:4
+nav:Settings
+pages:dark-settings:2
+== deep-large seed=hybrid text=huge audit
+tab:Home
+pages:large-home:6
+tab:Plan
+pages:large-plan:4
+tab:Calendar
+pages:large-calendar:3
+tab:Progress
+pages:large-progress:6
+tab:Strength
+pages:large-strength:6
+nav:Settings
+pages:large-settings:3

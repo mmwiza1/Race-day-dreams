@@ -1,0 +1,137 @@
+== climb-home seed=hybrid audit
+tab:Strength
+stap:Bouldering
+pages:climb-home:6
+top
+stap:Plan a day
+pages:climb-plan:2
+== climb-project seed=hybrid audit
+tab:Strength
+stap:Bouldering
+stap:Start one
+pages:projects:2
+stap:New project
+pages:project-form:3
+stap:Name
+type:Blue corner
+hide
+stap:Save project
+wait:1
+pages:project:3
+== climb-gym seed=hybrid audit
+tab:Strength
+stap:Bouldering
+stap:Add a gym's grades
+pages:gym-grades:4
+== climb-history seed=hybrid audit
+tab:Strength
+stap:Bouldering
+stap:See all
+wait:1
+pages:climb-history:3
+stap:Example wall
+pages:climb-detail:4
+== hyrox seed=hybrid audit
+tab:Strength
+stap:Example HYROX
+pages:hyrox-overview:4
+top
+tap:Stations
+pages:hyrox-stations:6
+top
+tap:Pacing
+pages:hyrox-pacing:5
+top
+tap:Practice
+pages:hyrox-practice:5
+top
+tapx:Race day
+pages:hyrox-raceday:5
+== hyrox-edit seed=hybrid
+tab:Home
+stap:Your races
+stap:Example HYROX
+pages:hyrox-race:3
+== progress seed=hybrid audit
+tab:Progress
+pages:progress:6
+top
+tapx:Running
+pages:progress-running:6
+top
+tap:Strength training
+pages:progress-strength:6
+== progress-links seed=hybrid audit
+tab:Progress
+stap:Running PBs
+pages:running-pbs:4
+back
+stap:milestones
+pages:milestones:3
+== health seed=hybrid audit
+tab:Progress
+stap:Health
+pages:health:6
+stap:Sleep
+pages:health-sleep:4
+== body seed=hybrid audit
+nav:Settings
+stap:Health and connected data
+stap:Body measurements
+pages:body:5
+== calendar seed=hybrid audit
+tab:Calendar
+pages:cal-default:2
+wait:1
+tapx:Week
+wait:1
+top
+pages:cal-week:2
+tapx:Month
+pages:cal-month:2
+top
+stap:21 December
+pages:cal-day:2
+== settings seed=hybrid audit
+nav:Settings
+pages:settings:3
+tap:Training
+pages:set-training:4
+== settings-health seed=hybrid audit
+nav:Settings
+stap:Health and connected data
+pages:set-health:4
+== settings-remind seed=hybrid audit android
+nav:Settings
+stap:Reminders
+pages:set-reminders:3
+== settings-look seed=hybrid audit
+nav:Settings
+stap:Appearance
+pages:set-look:4
+== settings-words seed=hybrid audit
+nav:Settings
+stap:Training words
+pages:set-words:2
+== settings-data seed=hybrid audit
+nav:Settings
+stap:Data and storage
+pages:set-data:5
+== settings-diag seed=hybrid audit
+nav:Settings
+stap:Data and storage
+stap:Review diagnostics
+pages:set-diag:4
+== settings-privacy seed=hybrid audit
+nav:Settings
+stap:Privacy, safety
+pages:set-privacy:5
+== widgets seed=hybrid audit
+nav:Settings
+stap:Widgets
+pages:widgets:4
+i xy:100,265
+i wait:1
+a stap:Standard setup
+a stap:New widgets start
+pages:widget-setup:6
