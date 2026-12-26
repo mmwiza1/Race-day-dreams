@@ -1,0 +1,144 @@
+== x-conditioning seed=hybrid
+tab:Strength
+top
+stap:Gym now
+stap:Design a workout for me
+stapx:Conditioning
+wait:1
+pages:cond-form:4
+stap:Review suggested workout
+wait:4
+pages:cond-review:4
+stap:Start
+wait:4
+pages:cond-live:3
+stap:Start block
+wait:3
+pages:cond-block:3
+stap:Finish block
+wait:2
+pages:cond-end:2
+== x-practice seed=hybrid
+tab:Strength
+stap:Example HYROX
+stapx:Practice
+wait:1
+pages:hx-practice:4
+stap:Review this workout
+wait:3
+pages:hx-review:4
+stap:Start
+wait:4
+pages:hx-live:3
+stap:Start block
+wait:2
+pages:hx-part:2
+== x-result seed=hybrid
+tab:Strength
+stap:Example HYROX
+stap:Your races
+wait:1
+pages:hx-races:4
+== x-routine seed=hybrid
+tab:Progress
+stap:Training trends
+stap:Warm-ups
+wait:1
+stap:Start Quality
+wait:2
+pages:routine:3
+== x-history seed=hybrid android
+tab:Home
+stap:View activity history
+wait:2
+pages:run-history:3
+== x-storage seed=hybrid
+nav:Settings
+stap:Data and storage
+a stap:Storage & recording detail
+i stap:Recording storage
+wait:1
+pages:storage:4
+== x-runnow seed=hybrid
+tab:Home
+top
+stap:Run now
+wait:1
+a pages:runnow:4
+stap:Create custom workout
+wait:1
+pages:run-builder:4
+a stap:Add step
+a wait:1
+a pages:run-step:2
+== x-guard seed=hybrid
+tab:Strength
+top
+stap:Log workout
+wait:1
+stap:Fill in last
+wait:1
+back
+wait:1
+shot:log-leave
+== x-routes seed=hybrid
+tab:Calendar
+tapx:List
+stap:km
+stap:Compare and look back
+wait:1
+pages:run-lookback:4
+stap:Dream
+wait:2
+pages:dream:2
+== x-raceday-run seed=hybrid allow=1
+host:privacy grant location
+host:location 51.5000,-0.1200
+tab:Home
+stap:Race preparation
+stap:Prepare / start race
+wait:3
+pages:race-run:3
+== x-notes seed=hybrid android allow=1
+host:location 51.5000,-0.1200
+tab:Home
+top
+stap:Run now
+stap:Free run
+wait:2
+stap:Start recording
+wait:5
+shell:cmd statusbar expand-notifications
+wait:2
+shot:run-notification
+dump
+shell:cmd statusbar collapse
+== x-rationale seed=hybrid android
+shell:am start -a androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE org.racedaydreams
+wait:2
+pages:health-rationale:3
+== x-widget-config seed=hybrid android
+shell:appwidget grantbind --package org.racedaydreams --user 0
+shell:am start -n org.racedaydreams/.widgets.WidgetConfigureActivity --ei appWidgetId 1
+wait:3
+pages:widget-configure:3
+== x-links seed=hybrid android
+shell:dumpsys package org.racedaydreams | grep -A3 -i "scheme"
+shot:x-links
+== x-settings-more seed=hybrid audit
+nav:Settings
+stapx:Training
+stap:Session preferences
+wait:1
+pages:set-session:4
+back
+stap:Dream Route settings
+wait:1
+pages:set-dream:3
+== x-small seed=hybrid
+tab:Strength
+top
+stap:Log workout
+stap:Plates
+wait:1
+pages:plates:2

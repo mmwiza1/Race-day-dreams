@@ -1,12 +1,16 @@
 == deep-finish seed=live
 tab:Strength
 stap:Continue workout
+field:1
+type:12
+hide
 stap:Save actual set
 wait:1
-pages:live-set-saved:2
-stap:Finish early and save
+pages:live-rest:2
+stap:Finish and save workout
+wait:1
 shot:finish-early-ask
-stap:Finish
+tap:Finish early and save
 wait:3
 pages:gym-summary:5
 host:sql select count(*) from strength_sessions

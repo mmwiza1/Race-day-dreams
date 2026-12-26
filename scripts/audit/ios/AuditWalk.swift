@@ -145,6 +145,15 @@ final class AuditWalk: XCTestCase {
             let b = app.navigationBars.buttons[a].firstMatch
             if !b.waitForExistence(timeout: 8) { throw Stop(why: "no bar button \(a)") }
             b.tap(); usleep(1_300_000)
+        case "field":  // The nth box that takes typing and lies clear of the bars.
+            for _ in 0..<12 {
+                let bars = nodes().filter { $0.type == 21 || $0.type == 22 }.map(\.frame)
+                let f = nodes().filter { n in [49, 50, 52].contains(n.type) && n.frame.height > 20 && n.frame.midY > 60
+                    && n.frame.midY < size.height - 40 && !bars.contains { $0.contains(CGPoint(x: n.frame.midX, y: n.frame.midY)) } }
+                if f.count >= Int(a)! { let r = f[Int(a)! - 1].frame; at(r.midX, r.midY).tap(); usleep(900_000); return }
+                scroll(down: true, by: 0.3)
+            }
+            throw Stop(why: "no field \(a)")
         case "xy":
             let p = a.split(separator: ",").compactMap { Double($0) }; at(p[0], p[1]).tap(); usleep(900_000)
         case "type": app.typeText(a); usleep(500_000)

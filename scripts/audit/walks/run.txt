@@ -5,12 +5,6 @@ pages:plan-details:4
 top
 stap:Your races
 pages:races:5
-== run-rebuild seed=planned
-tab:Plan
-stap:Rebuild remaining programme
-pages:rebuild-dialog:1
-tap:Keep current plan
-shot:rebuild-kept
 == run-workout seed=planned audit
 tab:Home
 pages:home-planned:5
@@ -20,6 +14,8 @@ pages:workout:6
 == run-treadmill seed=planned
 tab:Home
 a stap:View workout
+a stap:Record actual run
+a wait:1
 i tapx:Record
 i wait:1
 stap:Log an indoor treadmill run
@@ -38,6 +34,8 @@ host:sql select id,source from activities order by rowid desc limit 2
 == run-choose seed=planned
 tab:Home
 stap:View workout
+a stap:Link completed activity
+a wait:1
 a stap:Choose recorded run
 pages:choose-run:2
 == run-week seed=planned audit
@@ -61,6 +59,8 @@ host:privacy grant location
 host:location 51.5000,-0.1200
 tab:Home
 stap:Run now
+a stap:Free run
+a wait:2
 stap:Start recording
 wait:2
 host:route 3.5 51.5000,-0.1200 51.5030,-0.1200 51.5030,-0.1150
@@ -85,6 +85,8 @@ host:privacy grant location
 host:location 51.5000,-0.1200
 tab:Home
 stap:Run now
+a stap:Free run
+a wait:2
 stap:Start recording
 wait:8
 stap:Finish
@@ -97,6 +99,8 @@ host:privacy grant location
 host:location 51.5000,-0.1200
 tab:Home
 stap:Run now
+a stap:Free run
+a wait:2
 stap:Start recording
 wait:12
 relaunch
@@ -105,6 +109,8 @@ pages:interrupted-home:2
 host:privacy revoke location
 tab:Home
 stap:Run now
+a stap:Free run
+a wait:2
 i stap:Allow location access
 a stap:Start recording
 wait:2
@@ -120,7 +126,7 @@ pages:run-detail:8
 tab:Calendar
 tapx:List
 stap:km
-i stap:Manage and source
+stap:Manage and source
 stap:Manage this run
 pages:run-manage:2
 stap:Correct distance or time
@@ -142,7 +148,7 @@ pages:run-corrected:2
 tab:Calendar
 tapx:List
 stap:km
-i stap:Manage and source
+stap:Manage and source
 stap:Manage this run
 stap:Delete run
 shot:run-delete-ask
@@ -166,7 +172,33 @@ tab:Home
 stap:Race preparation
 pages:raceday:6
 == run-shoes seed=planned
-nav:Settings
-stap:Health and connected data
-stap:Your shoes
+a tab:Progress
+a top
+a stap:Training trends
+a stap:View and manage shoes
+i nav:Settings
+i stapx:Training
+i stap:Your shoes
+wait:1
 pages:shoes:3
+== run-race-add seed=planned android
+tab:Home
+stap:Your races
+stap:Add a race
+stap:Race date
+wait:1
+shot:date-picker
+tap:next month
+wait:1
+tap:January 30
+tap:OK
+wait:1
+stap:Save race
+wait:2
+pages:race-added:4
+stap:Rebuild programme
+wait:1
+shot:season-rebuild-ask
+tapx:Rebuild
+wait:10
+pages:season-rebuilt:3

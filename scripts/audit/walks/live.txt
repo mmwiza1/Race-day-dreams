@@ -8,9 +8,21 @@ stap:Start generated workout
 wait:4
 pages:live:5
 top
-stap:Finish early
-pages:finish-early:1
-tap:Keep training
+stap:Save actual set
+wait:1
+shot:live-set-empty
+top
+a raw
+field:1
+type:10
+hide
+stap:Save actual set
+wait:1
+pages:live-set-saved:2
+stap:Finish and save workout
+wait:1
+shot:finish-early
+back
 stap:Pause workout
 shot:live-paused
 stap:Resume workout
