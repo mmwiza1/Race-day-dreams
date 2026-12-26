@@ -1,24 +1,14 @@
 {
  "ios": [
   {
-   "name": "plan",
+   "name": "setup",
    "device": "iPhone-17",
-   "walks": "planned r351 run"
+   "walks": "start"
   },
   {
-   "name": "gym",
+   "name": "settings",
    "device": "iPhone-17",
-   "walks": "programme gym close"
-  },
-  {
-   "name": "live",
-   "device": "iPhone-17",
-   "walks": "fixes live end"
-  },
-  {
-   "name": "small",
-   "device": "iPhone-SE-3rd-generation",
-   "walks": "small"
+   "walks": "other"
   }
  ],
  "android": [
@@ -41,6 +31,16 @@
    "name": "small",
    "api": 35,
    "walks": "seed planned fixes extra"
+  },
+  {
+   "name": "setup",
+   "api": 35,
+   "walks": "start"
+  },
+  {
+   "name": "settings",
+   "api": 35,
+   "walks": "seed other"
   }
  ]
 }
