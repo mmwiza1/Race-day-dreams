@@ -1,14 +1,9 @@
 {
  "ios": [
   {
-   "name": "setup",
+   "name": "again",
    "device": "iPhone-17",
-   "walks": "start"
-  },
-  {
-   "name": "settings",
-   "device": "iPhone-17",
-   "walks": "other"
+   "walks": "again"
   }
  ],
  "android": [
